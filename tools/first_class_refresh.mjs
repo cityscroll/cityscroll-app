@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,6 +11,14 @@ import { ANALYTICAL_PROJECTION_URL } from "../site/analytical_projection.mjs";
 import { PAYMENT_ANALYTICAL_PROJECTION_URL } from "../site/analytical_payment_projection.mjs";
 import { PERFORMANCE_EVIDENCE_ANALYTICAL_PROJECTION_URL } from "../site/analytical_performance_evidence.mjs";
 import { readSharedMeetingReadModelDocument } from "./lib/shared_meeting_read_model_io.mjs";
+
+import {
+  CONTRACTS_AWARDS_PIN,
+  CONTRACTS_AWARDS_RECEIPT,
+  LOOKUP_TAIL_PIN,
+  LOOKUP_TAIL_RECEIPT,
+} from "./lib/release_input_paths.mjs";
+import { withTempDirSync } from "./lib/with_temp_dir.mjs";
 
 export const FIRST_CLASS_REPORT_SCHEMA = "cityscroll.first_class_freshness_report.v1";
 export const FIRST_CLASS_REFRESH_RECEIPT_SCHEMA = "cityscroll.first_class_refresh_receipt.v1";
@@ -425,7 +433,7 @@ export function buildScheduledRefreshPlan(registry, { r2Registry = null } = {}) 
 function failedSources(refreshReceipt) {
   const result = new Set();
   for (const row of refreshReceipt?.commands || []) {
-    if (row.status === "failed") for (const sourceId of row.source_contract_ids || []) result.add(sourceId);
+    if (row.status === "failed" || row.blocked_by) for (const sourceId of row.source_contract_ids || []) result.add(sourceId);
   }
   return result;
 }
@@ -618,6 +626,106 @@ function loadDeliveryOwners(registry, root) {
   return existsSync(file) ? releaseGroupDeliveryOwners(registry, readJson(file)) : new Map();
 }
 
+// These commands open checkout files before they can do any useful work. In
+// particular, Checkbook and Doing Business import the Worker compiler, which
+// imports the staffing exams floor even when the command never queries exams.
+const WAREHOUSE_COMMAND_INPUTS = new Map([
+  ["warehouse/scripts/checkbook_contracts.mjs", ["staffing-exams"]],
+  ["tools/build_analytical_registered_contracts.mjs", ["staffing-exams"]],
+  ["tools/build_doing_business_warehouse_lookup.mjs", ["staffing-exams"]],
+  ["worker/scripts/build_remote_mcp_evidence.mjs", ["staffing-exams"]],
+  ["tools/build_exam_documents.mjs", ["staffing-exams"]],
+  ["tools/build_agency_constellation_documents.mjs", ["staffing-exams"]],
+  ["tools/build_agency_procurement_history_by_agency.mjs", ["contracts-registered"]],
+  ["tools/build_analytical_performance_evidence.mjs", ["contracts-registered"]],
+  ["tools/build_shared_procurement_read_model.mjs", ["contracts-registered"]],
+  ["tools/build_procurement_evidence.mjs", ["contracts-registered"]],
+  ["tools/build_committee_graph.mjs", ["person-hub", "official-committee-memberships"]],
+  ["tools/build_primary_documents.mjs", ["staffing-exams", "person-hub", "committee-graph"]],
+  ["tools/build_keyword_search_index.mjs", ["staffing-exams", "person-hub", "committee-graph"]],
+]);
+
+const WAREHOUSE_PINNED_INPUTS = new Map([
+  ["contracts-registered", [CONTRACTS_AWARDS_PIN, CONTRACTS_AWARDS_RECEIPT, "tools/hydrate_contracts_awards_release.mjs", "analytics-registered-contracts"]],
+  ["official-committee-memberships", [LOOKUP_TAIL_PIN, LOOKUP_TAIL_RECEIPT, "tools/hydrate_lookup_tail_release.mjs", "official-committee-memberships-lookup"]],
+]);
+
+// The warehouse runner also invokes a second rebuild graph. Carry the failed
+// current-run producers into that graph so its standalone builders cannot
+// turn a failed refresh into apparently current derived output.
+export function warehouseRebuildBlockers(sourceContracts, receipt, rebuildSteps) {
+  const failedCommands = new Set(receipt.commands
+    .filter((row) => row.kind === "acquisition" || row.kind === "owning-builder")
+    .filter((row) => row.status === "failed" || row.blocked_by)
+    .map((row) => commandKey(row.command)));
+  const failedArtifacts = new Map(sourceContracts.first_class_artifacts
+    .filter((artifact) => [artifact.acquisition_command, artifact.builder_command]
+      .some((command) => failedCommands.has(commandKey(command))))
+    .map((artifact) => [artifact.id, artifact.owning_builder]));
+  const failedInputs = new Set(failedArtifacts.keys());
+  for (const row of receipt.commands) {
+    if (row.kind === "pinned-input" && row.status === "failed") failedInputs.add(row.input_id);
+  }
+  const blockers = new Map();
+  for (const step of rebuildSteps) {
+    for (const tool of new Set([step.command[0], ...(step.covers || [])])) {
+      const input = (WAREHOUSE_COMMAND_INPUTS.get(tool) || []).find((id) => failedInputs.has(id));
+      if (input) blockers.set(step.id, input);
+      if (tool === failedArtifacts.get("staffing-exams")) blockers.set(step.id, "staffing-exams");
+      if (blockers.has(step.id)) break;
+    }
+  }
+  return blockers;
+}
+
+function needsWarehousePin(root, artifact, pinPath, datasetId) {
+  if (artifact) {
+    const file = join(root, artifact.public_artifact_path);
+    if (!existsSync(file)) return true;
+    // A local non-due manifest is usable only with its own shards. A pinned
+    // generation must never supply shards from another manifest.
+    return artifact.id === "contracts-registered"
+      && (readJson(file).shards || []).some((shard) => !existsSync(resolve(dirname(file), shard.path)));
+  }
+  const pin = join(root, pinPath);
+  if (!existsSync(pin)) return true; // The hydrator will report the missing pin.
+  const dataset = readJson(pin).datasets.find((row) => row.dataset_id === datasetId);
+  return !dataset?.files?.length || dataset.files.some((file) => !existsSync(join(root, file.path)));
+}
+
+function prepareWarehousePin(root, command, pinPath, receiptPath, spawnStep, temporaryFiles, temporaryDirs) {
+  return withTempDirSync("cityscroll-refresh-input", (scratch) => {
+    const result = spawnStep([...command, "--source-dir", scratch, "--pin", join(root, pinPath)]);
+    if (result?.error || result?.status !== 0) return { exitCode: result?.status ?? null };
+    const dataDir = join(scratch, "site/data");
+    // The pinned reader has already checked the route authority, digest and
+    // size of every file before placing any of the dataset in scratch.
+    const files = existsSync(dataDir)
+      ? readdirSync(dataDir, { withFileTypes: true, recursive: true })
+        .filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name)).sort()
+      : [];
+    for (const file of files) {
+      const dest = join(root, relative(scratch, file));
+      if (existsSync(dest) && !readFileSync(dest).equals(readFileSync(file))) {
+        throw new Error(`local input does not match the pinned generation: ${relative(root, dest)}`);
+      }
+    }
+    for (const file of files) {
+      const dest = join(root, relative(scratch, file));
+      if (existsSync(dest)) continue;
+      // determinism-lint: allow write only the refresh runner stages pinned inputs for its consumers
+      const createdDir = mkdirSync(dirname(dest), { recursive: true });
+      if (createdDir) {
+        for (let dir = dirname(dest); dir !== dirname(createdDir); dir = dirname(dir)) temporaryDirs.add(dir);
+      }
+      temporaryFiles.add(dest);
+      copyFileSync(file, dest);
+    }
+    const receipt = join(scratch, receiptPath);
+    return { exitCode: 0, releases: existsSync(receipt) ? readJson(receipt).datasets : [] };
+  });
+}
+
 export function runRefreshCommands(registry, options = {}) {
   const root = options.root || ROOT;
   const now = validInstant(options.now || new Date().toISOString());
@@ -660,106 +768,175 @@ export function runRefreshCommands(registry, options = {}) {
         : "not hosted-required (hosted_refresh_required: false); the warehouse-backed refresh rail owns this acquisition",
     });
   }
-  const seen = new Set();
-  const acquisitionFailed = new Set();
-  for (const kind of ["acquisition_command", "builder_command"]) {
+  const artifactsById = new Map(registry.first_class_artifacts.map((artifact) => [artifact.id, artifact]));
+  const runnableById = new Map(runnable.map((artifact) => [artifact.id, artifact]));
+  const steps = new Map();
+  for (const [field, kind] of [["acquisition_command", "acquisition"], ["builder_command", "owning-builder"]]) {
     for (const artifact of runnable) {
-      const command = artifact[kind];
+      const command = artifact[field];
       const key = commandKey(command);
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const declaredConsumers = selected.filter((candidate) => commandKey(candidate[kind]) === key);
-      const consumers = kind === "builder_command"
-        ? declaredConsumers.filter((candidate) => !acquisitionFailed.has(candidate.id))
-        : declaredConsumers;
-      if (!consumers.length) {
-        commands.push({
-          kind: "owning-builder",
-          command,
-          source_contract_ids: [...new Set(declaredConsumers.map((candidate) => candidate.source_contract_id))].sort(),
-          artifact_paths: declaredConsumers.map((candidate) => candidate.public_artifact_path).sort(),
-          status: "skipped",
-          exit_code: null,
-          reason: "acquisition failed; retained the last-known-good artifact",
+      if (!steps.has(key)) steps.set(key, { kind, command, consumers: [] });
+      const step = steps.get(key);
+      if (step.kind === kind) step.consumers.push(artifact);
+    }
+  }
+
+  const spawnStep = (command) => (options.spawn || spawnSync)(
+    command[0] === "node" ? process.execPath : command[0],
+    [join(root, command[1]), ...command.slice(2)],
+    { cwd: root, stdio: options.stdio || "inherit" },
+  );
+  function record(kind, command, consumers, status, exitCode, extra = {}) {
+    commands.push({
+      kind, command, status, exit_code: exitCode,
+      source_contract_ids: [...new Set(consumers.map((candidate) => candidate.source_contract_id))].sort(),
+      artifact_paths: [...new Set(consumers.map((candidate) => candidate.public_artifact_path))].sort(),
+      ...extra,
+    });
+  }
+
+  const outcomes = new Map();
+  const prepared = new Map();
+  const visiting = new Set();
+  const temporaryFiles = new Set();
+  const temporaryDirs = new Set();
+  function inputBlocker(command, consumers, declaredIds = []) {
+    const warehouseIds = rail === "all" ? WAREHOUSE_COMMAND_INPUTS.get(command[1]) || [] : [];
+    for (const id of new Set([...declaredIds, ...warehouseIds])) {
+      const producer = runnableById.get(id);
+      if (producer) {
+        const currentKey = commandKey(command);
+        const producerKeys = new Set([commandKey(producer.acquisition_command), commandKey(producer.builder_command)]);
+        for (const key of producerKeys) {
+          if (key !== currentKey && executeStep(key) !== "succeeded") return id;
+        }
+        continue;
+      }
+      const pin = warehouseIds.includes(id) && WAREHOUSE_PINNED_INPUTS.get(id);
+      if (!pin) continue;
+      if (!prepared.has(id)) {
+        const [pinPath, receiptPath, tool, datasetId] = pin;
+        const prepareCommand = ["node", tool, "--disposable-tree", "--dataset", datasetId];
+        let result;
+        try {
+          if (!needsWarehousePin(root, artifactsById.get(id), pinPath, datasetId)) {
+            prepared.set(id, true);
+            continue;
+          }
+          result = prepareWarehousePin(root, prepareCommand, pinPath, receiptPath, spawnStep, temporaryFiles, temporaryDirs);
+        } catch (error) {
+          result = { exitCode: null, reason: error.message };
+        }
+        const success = result.exitCode === 0;
+        prepared.set(id, success);
+        record("pinned-input", prepareCommand, consumers, success ? "succeeded" : "failed", result.exitCode, {
+          input_id: id,
+          ...(result.reason ? { reason: result.reason } : {}),
+          ...(result.releases?.length ? { input_releases: result.releases } : {}),
+        });
+      }
+      if (!prepared.get(id)) return id;
+    }
+    return null;
+  }
+
+  function executeStep(key) {
+    if (outcomes.has(key)) return outcomes.get(key);
+    if (visiting.has(key)) throw new Error(`first-class refresh command dependency cycle at ${key}`);
+    visiting.add(key);
+    const { kind, command, consumers: declared } = steps.get(key);
+    const consumers = kind === "owning-builder"
+      ? declared.filter((artifact) => executeStep(commandKey(artifact.acquisition_command)) === "succeeded")
+      : declared;
+    const blockedBy = consumers.length
+      ? inputBlocker(command, consumers, declared.flatMap((artifact) => artifact.depends_on || []))
+      : "acquisition";
+    let status = "skipped";
+    if (blockedBy) {
+      record(kind, command, declared, status, null, {
+        blocked_by: blockedBy,
+        reason: `required input ${blockedBy} did not succeed; retained the last-known-good artifact`,
+      });
+    } else {
+      const result = spawnStep(command);
+      status = result?.error || result?.status !== 0 ? "failed" : "succeeded";
+      record(kind, command, consumers, status, result?.status ?? null);
+    }
+    visiting.delete(key);
+    outcomes.set(key, status);
+    return status;
+  }
+
+  try {
+    // Preserve the acquisition pass for unrelated commands. Only a builder
+    // that supplies a declared input can be pulled forward by a waiting step.
+    for (const [key, step] of steps) {
+      if (step.kind === "acquisition"
+        && !step.consumers.some((artifact) => artifact.depends_on?.length)
+        && !(rail === "all" && WAREHOUSE_COMMAND_INPUTS.has(step.command[1]))) {
+        executeStep(key);
+      }
+    }
+    for (const key of steps.keys()) executeStep(key);
+    const materializerConsumers = new Map();
+    for (const artifact of runnable) {
+      for (const materializer of artifact.dependent_materializers || []) {
+        if (!materializerConsumers.has(materializer)) materializerConsumers.set(materializer, []);
+        materializerConsumers.get(materializer).push(artifact);
+      }
+    }
+    const hostedOwnedKeys = rail === "hosted" ? ownedCommandKeys(registry, owners) : new Map();
+    for (const [materializerPath, declaredConsumers] of materializerConsumers) {
+      const command = ["node", materializerPath];
+      if (hostedOwnedKeys.has(commandKey(command))) {
+        // A legacy family's dependent step that would rebuild a release group's
+        // cohort from committed inputs is the same acquisition by another name.
+        const deliveryOwner = hostedOwnedKeys.get(commandKey(command));
+        record("dependent-materializer", command, declaredConsumers, "skipped", null, {
+          delivery_owner: deliveryOwner,
+          reason: `delivered by ${deliveryOwner}: the hosted rail neither acquires nor commits this cohort, and builds derive from the pinned group instead`,
         });
         continue;
       }
-      const executable = command[0] === "node" ? process.execPath : command[0];
-      const args = command[0] === "node" ? [join(root, command[1]), ...command.slice(2)] : [join(root, command[1]), ...command.slice(2)];
-      const result = (options.spawn || spawnSync)(executable, args, { cwd: root, stdio: options.stdio || "inherit" });
-      const status = result?.error || result?.status !== 0 ? "failed" : "succeeded";
-      if (kind === "acquisition_command" && status === "failed") {
-        for (const consumer of consumers) acquisitionFailed.add(consumer.id);
+      const consumers = declaredConsumers.filter((candidate) => (
+        outcomes.get(commandKey(candidate.acquisition_command)) === "succeeded"
+        && outcomes.get(commandKey(candidate.builder_command)) === "succeeded"
+      ));
+      const priorStatus = outcomes.get(commandKey(command));
+      const blockedBy = !consumers.length ? "owning refresh"
+        : priorStatus && priorStatus !== "succeeded" ? "earlier command"
+          : inputBlocker(command, consumers);
+      if (blockedBy) {
+        record("dependent-materializer", command, declaredConsumers, "skipped", null, {
+          blocked_by: blockedBy,
+          reason: `required input ${blockedBy} did not succeed; retained the last-known-good artifact`,
+        });
+        continue;
       }
-      commands.push({
-        kind: kind === "acquisition_command" ? "acquisition" : "owning-builder",
-        command,
-        source_contract_ids: [...new Set(consumers.map((candidate) => candidate.source_contract_id))].sort(),
-        artifact_paths: consumers.map((candidate) => candidate.public_artifact_path).sort(),
-        status,
-        exit_code: result?.status ?? null,
-      });
+      const result = spawnStep(command);
+      const status = result?.error || result?.status !== 0 ? "failed" : "succeeded";
+      record("dependent-materializer", command, consumers, status, result?.status ?? null);
     }
-  }
-  const materializerConsumers = new Map();
-  for (const artifact of runnable) {
-    for (const materializer of artifact.dependent_materializers || []) {
-      if (!materializerConsumers.has(materializer)) materializerConsumers.set(materializer, []);
-      materializerConsumers.get(materializer).push(artifact);
+  } finally {
+    // These bytes are read inputs only. Remove them before the operator runner
+    // enumerates publishable outputs, including when a consumer failed.
+    for (const path of temporaryFiles) {
+      // determinism-lint: allow write refresh cleanup removes staged inputs before publication
+      if (existsSync(path)) unlinkSync(path);
     }
-  }
-  const hostedOwnedKeys = rail === "hosted" ? ownedCommandKeys(registry, owners) : new Map();
-  for (const [materializerPath, declaredConsumers] of materializerConsumers) {
-    const command = ["node", materializerPath];
-    if (hostedOwnedKeys.has(commandKey(command))) {
-      // A legacy family's dependent step that would rebuild a release group's
-      // cohort from committed inputs is the same acquisition by another name.
-      const deliveryOwner = hostedOwnedKeys.get(commandKey(command));
-      commands.push({
-        kind: "dependent-materializer",
-        command,
-        source_contract_ids: [...new Set(declaredConsumers.map((candidate) => candidate.source_contract_id))].sort(),
-        artifact_paths: declaredConsumers.map((candidate) => candidate.public_artifact_path).sort(),
-        status: "skipped",
-        exit_code: null,
-        delivery_owner: deliveryOwner,
-        reason: `delivered by ${deliveryOwner}: the hosted rail neither acquires nor commits this cohort, and builds derive from the pinned group instead`,
-      });
-      continue;
+    for (const dir of temporaryDirs) {
+      if (readdirSync(dir).length === 0) rmdirSync(dir);
     }
-    const consumers = declaredConsumers.filter((candidate) => !acquisitionFailed.has(candidate.id));
-    if (!consumers.length) {
-      commands.push({
-        kind: "dependent-materializer",
-        command,
-        source_contract_ids: [...new Set(declaredConsumers.map((candidate) => candidate.source_contract_id))].sort(),
-        artifact_paths: declaredConsumers.map((candidate) => candidate.public_artifact_path).sort(),
-        status: "skipped",
-        exit_code: null,
-        reason: "acquisition failed; retained the last-known-good artifact",
-      });
-      continue;
-    }
-    const result = (options.spawn || spawnSync)(process.execPath, [join(root, materializerPath)], { cwd: root, stdio: options.stdio || "inherit" });
-    const status = result?.error || result?.status !== 0 ? "failed" : "succeeded";
-    commands.push({
-      kind: "dependent-materializer",
-      command,
-      source_contract_ids: [...new Set(consumers.map((candidate) => candidate.source_contract_id))].sort(),
-      artifact_paths: consumers.map((candidate) => candidate.public_artifact_path).sort(),
-      status,
-      exit_code: result?.status ?? null,
-    });
   }
   const requiredPaths = new Set(selected
     .filter((artifact) => artifact.hosted_refresh_required === true)
     .map((artifact) => artifact.public_artifact_path));
-  const requiredFailure = commands.some((row) => row.status === "failed"
+  const requiredFailure = commands.some((row) => (row.status === "failed" || row.blocked_by)
     && row.artifact_paths.some((path) => requiredPaths.has(path)));
   return {
     schema: FIRST_CLASS_REFRESH_RECEIPT_SCHEMA,
     generated_at: now,
-    status: requiredFailure ? "failed" : commands.some((row) => row.status === "failed") ? "partial" : "succeeded",
+    status: requiredFailure ? "failed" : commands.some((row) => row.status === "failed" || row.blocked_by) ? "partial" : "succeeded",
     commands,
   };
 }
@@ -767,7 +944,7 @@ export function runRefreshCommands(registry, options = {}) {
 export function assertFirstClassRefreshSucceeded(receipt) {
   if (receipt?.status !== "failed") return;
   const failures = (receipt.commands || [])
-    .filter((row) => row.status === "failed")
+    .filter((row) => row.status === "failed" || row.blocked_by)
     .map((row) => row.command.join(" "));
   throw new Error(`required hosted first-class refresh failed:\n${failures.join("\n")}`);
 }

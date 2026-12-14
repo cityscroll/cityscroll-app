@@ -361,7 +361,7 @@ export const REBUILD_RECEIPT_PATH = ".artifacts/first-class-rebuild-receipt.json
  * throws or exits for an individual step failure, so a caller always gets a
  * complete accounting of what ran, what failed, and what was blocked.
  */
-export function runRebuildSequence(registry, root, env) {
+export function runRebuildSequence(registry, root, env, { inputBlockers = new Map() } = {}) {
   assertExecutables(registry, root);
   const before = dirtyPaths(root);
   const gaps = `\n### Read-model rebuild boundaries\n\n${registry.not_rebuilt.map((entry) => `- ${entry.builder} (${entry.disposition}): ${entry.reason}`).join("\n")}\n`;
@@ -370,7 +370,7 @@ export function runRebuildSequence(registry, root, env) {
   const results = [];
   const blocked = new Map();
   for (const step of registry.rebuild_sequence) {
-    const blockingDependency = (step.after || []).find((dependency) => blocked.has(dependency));
+    const blockingDependency = inputBlockers.get(step.id) || (step.after || []).find((dependency) => blocked.has(dependency));
     if (blockingDependency) {
       console.error(`skipping ${step.id}: blocked by ${blockingDependency}, which did not succeed`);
       results.push({ id: step.id, tool: step.command[0], status: "skipped", blocked_by: blockingDependency });
@@ -431,7 +431,7 @@ export async function runRebuildSequenceAsync(
   registry,
   root,
   env,
-  { concurrency = 1, skipCaptures = false } = {},
+  { concurrency = 1, skipCaptures = false, inputBlockers = new Map() } = {},
 ) {
   assertExecutables(registry, root);
   const effectiveEnv = withDerivedCacheEnv(env);
@@ -453,7 +453,7 @@ export async function runRebuildSequenceAsync(
     for (const id of [...pending]) {
       const step = stepById.get(id);
       const deps = step.after || [];
-      const blockingDependency = deps.find((dependency) => blocked.has(dependency));
+      const blockingDependency = inputBlockers.get(id) || deps.find((dependency) => blocked.has(dependency));
       if (blockingDependency) {
         console.error(`skipping ${step.id}: blocked by ${blockingDependency}, which did not succeed`);
         resultsById.set(step.id, { id: step.id, tool: step.command[0], status: "skipped", blocked_by: blockingDependency });
@@ -564,7 +564,7 @@ export function rebuildProcessExitCode(receipt) {
 async function runSequence(registry, root, env, options = {}) {
   const { results, stranded } = options.concurrency > 1 || options.skipCaptures
     ? await runRebuildSequenceAsync(registry, root, env, options)
-    : runRebuildSequence(registry, root, withDerivedCacheEnv(env));
+    : runRebuildSequence(registry, root, withDerivedCacheEnv(env), options);
   // Write the receipt before any exit so a stranded-path failure still names
   // its cause the same way a per-step failure does.
   const receipt = writeRebuildReceipt(root, results, { stranded });
@@ -675,8 +675,17 @@ async function main(argv) {
   const env = { ...process.env, CROL_BUILD_DAY: process.env.CROL_BUILD_DAY || new Date().toISOString().slice(0, 10) };
   const concurrency = parseConcurrency(argv, env);
   const skipCaptures = argv.includes("--skip-captures") || env.CITYSCROLL_SKIP_VISUAL_CAPTURES === "1";
+  const refreshReceiptIndex = argv.indexOf("--warehouse-refresh-receipt");
+  let inputBlockers = new Map();
+  if (refreshReceiptIndex >= 0) {
+    // The sparse R2 audit imports registry helpers from this file without any
+    // of the materialized site data that the refresh tool loads.
+    const { warehouseRebuildBlockers } = await import("../../tools/first_class_refresh.mjs");
+    const refreshReceipt = JSON.parse(readFileSync(resolve(ROOT, argv[refreshReceiptIndex + 1]), "utf8"));
+    inputBlockers = warehouseRebuildBlockers(sourceContracts, refreshReceipt, registry.rebuild_sequence);
+  }
   let receipt = null;
-  if (!argv.includes("--verify-only")) receipt = await runSequence(registry, ROOT, env, { concurrency, skipCaptures });
+  if (!argv.includes("--verify-only")) receipt = await runSequence(registry, ROOT, env, { concurrency, skipCaptures, inputBlockers });
   if (!argv.includes("--rebuild-only")) {
     const verification = verifyFreshnessTests(registry, ROOT, env);
     // Re-write the receipt so a verification-only failure is named beside the

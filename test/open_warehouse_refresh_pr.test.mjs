@@ -12,6 +12,13 @@ const mergeabilityPath = new URL("../tools/check_refresh_mergeability.sh", impor
 const publishPath = new URL("../tools/publish_refresh_data_commit.sh", import.meta.url).pathname;
 const stagePathsPath = new URL("../tools/stage_declared_refresh_paths.sh", import.meta.url).pathname;
 
+const readFixtureReceipt = 'if [ "$1" = "-p" ]; then exec "$REAL_NODE" "$@"; fi';
+const writeFixtureReceipt = [
+  '  [ "$3" = "--receipt-out" ] && [ -n "$4" ] || exit 1',
+  '  mkdir -p "$(dirname "$4")" || exit 1',
+  "  printf '{\"status\":\"succeeded\"}\\n' > \"$4\" || exit 1",
+];
+
 const run = (cmd, args, cwd, env = {}) => {
   const result = spawnSync(cmd, args, { cwd, encoding: "utf8", env: { ...process.env, ...env } });
   return result;
@@ -328,8 +335,12 @@ test("the warehouse runner replays its data commit when main moves after the fir
       join(binDir, "node"),
       [
         "#!/usr/bin/env bash",
+        readFixtureReceipt,
         'if [[ " $* " == *" --published-paths "* ]]; then printf "site/data/dataset.json\\n"; exit 0; fi',
-        'if [[ " $* " == *" --run-due "* ]]; then printf \'{"vintage":"second"}\\n\' > site/data/dataset.json; fi',
+        'if [ "$2" = "--run-due" ]; then',
+        ...writeFixtureReceipt,
+        "  printf '{\"vintage\":\"second\"}\\n' > site/data/dataset.json",
+        "fi",
         "exit 0",
       ].join("\n") + "\n",
     );
@@ -342,6 +353,7 @@ test("the warehouse runner replays its data commit when main moves after the fir
     const result = run("bash", [join(work, "ops", "first-class-refresh", "run-warehouse-refresh.sh"), "--in-worktree"], work, {
       PATH: `${binDir}:${process.env.PATH}`,
       REAL_GIT: realGit,
+      REAL_NODE: process.execPath,
       ADVANCE_MARKER: marker,
       ADVANCE_MAIN_FROM: upstream,
       CITYSCROLL_REPO: work,
@@ -510,11 +522,13 @@ test("the warehouse runner commits eligible files when an excluded path is also 
       join(binDir, "node"),
       [
         "#!/usr/bin/env bash",
+        readFixtureReceipt,
         'if [[ " $* " == *" --published-paths "* ]]; then',
         "  printf 'site\\n:(exclude)site/data/retired.json\\n:(exclude)site/data/retired_dir\\n'",
         "  exit 0",
         "fi",
-        'if [[ " $* " == *" --run-due "* ]]; then',
+        'if [ "$2" = "--run-due" ]; then',
+        ...writeFixtureReceipt,
         "  printf '{\"vintage\":\"second\"}\\n' > site/data/dataset.json",
         "  printf '{\"new\":1}\\n' > \"site/data/new file.json\"",
         "  printf '{\"retired\":1}\\n' > site/data/retired.json",
@@ -534,6 +548,7 @@ test("the warehouse runner commits eligible files when an excluded path is also 
 
     const result = run("bash", [join(work, "ops", "first-class-refresh", "run-warehouse-refresh.sh"), "--in-worktree"], work, {
       PATH: `${binDir}:${process.env.PATH}`,
+      REAL_NODE: process.execPath,
       CITYSCROLL_REPO: work,
       CITYSCROLL_WAREHOUSE_ROOT: warehouse,
     });

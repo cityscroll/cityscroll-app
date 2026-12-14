@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
 
@@ -153,6 +154,205 @@ test("refresh execution completes acquisitions before rebuilding affected artifa
   assert.deepEqual(receipt.commands.map((row) => row.kind), [
     "acquisition", "acquisition", "owning-builder", "dependent-materializer",
   ]);
+});
+
+const WAREHOUSE_RUN_AT = "2026-12-14T12:10:00.000Z";
+const CHECKBOOK = "warehouse/scripts/checkbook_contracts.mjs";
+const REGISTERED = "tools/build_analytical_registered_contracts.mjs";
+const HISTORY = "tools/build_agency_procurement_history_by_agency.mjs";
+const PERSON_HUB = "tools/build_person_hub.mjs";
+const COMMITTEE = "tools/build_committee_graph.mjs";
+const STAFFING = "tools/build_staffing_exams.mjs";
+const REMOTE_MCP = "worker/scripts/build_remote_mcp_evidence.mjs";
+const MEMBERSHIPS_PIN = "tools/hydrate_lookup_tail_release.mjs";
+const REGISTERED_INPUT = "site/data/analytics_registered_contracts.json";
+const REGISTERED_SHARD = "site/data/analytics_registered_contracts/shard-000.json";
+const PERSON_INPUT = "site/data/person_hub_lookup.json";
+const EXAMS_INPUT = "site/data/staffing_exams.json";
+const MEMBERSHIPS_INPUT = "site/data/official_committee_memberships_lookup.json";
+
+function fixtureJson(root, file, payload) {
+  const path = join(root, file);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, JSON.stringify(payload));
+}
+
+test("warehouse clean tree prepares registered shards, exams, people and memberships before their consumers", () => {
+  withTempDirSync("warehouse-refresh", (root) => {
+    const calls = [];
+    const missing = [];
+    const age = { generated_at: WAREHOUSE_RUN_AT };
+    const required = new Map([
+      [CHECKBOOK, [EXAMS_INPUT]],
+      [REGISTERED, [EXAMS_INPUT]],
+      [HISTORY, [REGISTERED_INPUT, REGISTERED_SHARD]],
+      [COMMITTEE, [PERSON_INPUT, MEMBERSHIPS_INPUT]],
+      [REMOTE_MCP, [EXAMS_INPUT]],
+    ]);
+    const receipt = runRefreshCommands(canonical(), {
+      root, now: WAREHOUSE_RUN_AT, all: true, deliveryOwners: new Map(),
+      spawn(_executable, [file, ...args]) {
+        const tool = file.slice(root.length + 1);
+        calls.push([tool, ...args]);
+        const absent = (required.get(tool) || []).filter((path) => !existsSync(join(root, path)));
+        if (absent.length) {
+          missing.push([tool, ...absent]);
+          return { status: 1 };
+        }
+        if (tool === STAFFING && args.length === 0) fixtureJson(root, EXAMS_INPUT, age);
+        if (tool === PERSON_HUB) fixtureJson(root, PERSON_INPUT, age);
+        if (tool === REGISTERED) {
+          fixtureJson(root, REGISTERED_INPUT, { ...age, shards: [{ path: "analytics_registered_contracts/shard-000.json" }] });
+          fixtureJson(root, REGISTERED_SHARD, { rows: [] });
+        }
+        if (tool === MEMBERSHIPS_PIN) fixtureJson(args[args.indexOf("--source-dir") + 1], MEMBERSHIPS_INPUT, age);
+        return { status: 0 };
+      },
+    });
+    assert.deepEqual(missing, []);
+    assert.equal(receipt.status, "succeeded");
+    for (const tool of [CHECKBOOK, REGISTERED, HISTORY, PERSON_HUB, COMMITTEE, REMOTE_MCP, MEMBERSHIPS_PIN]) {
+      assert.equal(calls.filter(([file]) => file === tool).length, 1, tool);
+    }
+    const position = (tool, ...flags) => calls.findIndex((call) => JSON.stringify(call) === JSON.stringify([tool, ...flags]));
+    assert.ok(position(STAFFING, "--refresh") < position(STAFFING));
+    assert.ok(position(STAFFING) < position(CHECKBOOK, "--refresh", "--publish"));
+    assert.ok(position(CHECKBOOK, "--refresh", "--publish") < position(REGISTERED));
+    assert.ok(position(REGISTERED) < position(HISTORY));
+    assert.ok(position(PERSON_HUB) < position(COMMITTEE));
+    const membership = calls.findIndex(([tool]) => tool === MEMBERSHIPS_PIN);
+    assert.deepEqual(calls[membership].slice(1, 4), ["--disposable-tree", "--dataset", "official-committee-memberships-lookup"]);
+    assert.ok(membership < position(COMMITTEE));
+    assert.equal(existsSync(join(root, MEMBERSHIPS_INPUT)), false);
+    assert.ok(existsSync(join(root, REGISTERED_INPUT)));
+    assert.ok(existsSync(join(root, REGISTERED_SHARD)));
+  });
+});
+
+test("a non-due registered manifest gets only verified pinned shards for its selected consumer", () => {
+  for (const mode of ["verified", "unavailable", "corrupt", "different-local-manifest"]) {
+    withTempDirSync("warehouse-pin", (root) => {
+      const registry = canonical();
+      registry.first_class_artifacts = registry.first_class_artifacts.filter(
+        (row) => ["contracts-registered", "agency-procurement-history-by-agency"].includes(row.id),
+      );
+      const manifest = { generated_at: WAREHOUSE_RUN_AT, shards: [{ path: "analytics_registered_contracts/shard-000.json" }] };
+      const localManifest = mode === "different-local-manifest" ? { ...manifest, fixture_variant: true } : manifest;
+      fixtureJson(root, REGISTERED_INPUT, localManifest);
+      const shard = { rows: [{ fixture: "registered contract" }] };
+      const payloads = new Map();
+      const files = [[REGISTERED_INPUT, manifest], [REGISTERED_SHARD, shard]].map(([path, payload]) => {
+        const body = JSON.stringify(payload);
+        const sha256 = createHash("sha256").update(body).digest("hex");
+        payloads.set(`/data/objects/${sha256}`, body);
+        return { path, sha256, bytes: Buffer.byteLength(body) };
+      });
+      fixtureJson(root, "ops/first-class-refresh/contracts-awards-release-pin.json", {
+        schema: "cityscroll.contracts_awards_release_pin.v1",
+        origin: "https://fixture.invalid",
+        datasets: [
+          { dataset_id: "unrelated-release", release_id: "unavailable", files: [{ ...files[0], path: "site/data/unrelated.json" }] },
+          { dataset_id: "analytics-registered-contracts", release_id: "fixture-release", files },
+        ],
+      });
+      // This preloader intercepts every request made by the actual pin reader.
+      // Channel paths always miss, and unexpected datasets cannot enter the tree.
+      const preload = join(root, "mock-release.mjs");
+      writeFileSync(preload, `
+        const objects = new Map(${JSON.stringify([...payloads])});
+        globalThis.fetch = async (url) => {
+          const body = objects.get(new URL(url).pathname);
+          if (!body || ${mode === "unavailable"}) return new Response(null, { status: 404 });
+          return new Response(${mode === "corrupt"} ? body.replace("fixture", "altered") : body, {
+            headers: { "x-cityscroll-data-plane": "r2" },
+          });
+        };
+      `);
+      const commands = [];
+      const receipt = runRefreshCommands(registry, {
+        root, now: WAREHOUSE_RUN_AT, deliveryOwners: new Map(),
+        spawn(executable, [file, ...args]) {
+          const tool = file.slice(root.length + 1);
+          commands.push(tool);
+          if (tool === "tools/hydrate_contracts_awards_release.mjs") {
+            return spawnSync(executable, ["--import", preload, join(ROOT, tool), ...args], { cwd: root, stdio: "pipe" });
+          }
+          if (tool === HISTORY) {
+            assert.deepEqual(JSON.parse(readFileSync(join(root, REGISTERED_SHARD), "utf8")), shard);
+          } else {
+            assert.equal(tool, "tools/build_source_health_observations.mjs");
+          }
+          return { status: 0 };
+        },
+      });
+      const pin = receipt.commands.find((row) => row.kind === "pinned-input");
+      assert.deepEqual(JSON.parse(readFileSync(join(root, REGISTERED_INPUT), "utf8")), localManifest);
+      assert.equal(existsSync(join(root, REGISTERED_SHARD)), false, "pin bytes must not reach publication");
+      assert.equal(existsSync(join(root, "site/data/unrelated.json")), false);
+      assert.equal(commands.includes(CHECKBOOK), false, "a non-due source must not be acquired");
+      if (mode === "verified") {
+        assert.equal(receipt.status, "succeeded");
+        assert.equal(pin.status, "succeeded");
+        assert.deepEqual(pin.input_releases, [{ dataset_id: "analytics-registered-contracts", release_id: "fixture-release", file_count: 2 }]);
+        assert.equal(commands.filter((tool) => tool === HISTORY).length, 1);
+      } else {
+        assert.equal(receipt.status, "partial", mode);
+        assert.equal(pin.status, "failed");
+        assert.equal(commands.includes(HISTORY), false);
+        assert.equal(receipt.commands.find((row) => row.command[1] === HISTORY).blocked_by, "contracts-registered");
+      }
+    });
+  }
+});
+
+test("selected producer failures block their dependents without falling back to retained files", () => {
+  for (const failedCommand of [STAFFING, CHECKBOOK, REGISTERED]) {
+    withTempDirSync("warehouse-refresh-failure", (root) => {
+      const registry = canonical();
+      registry.first_class_artifacts = registry.first_class_artifacts.filter(
+        (row) => ["contracts-registered", "agency-procurement-history-by-agency", "staffing-exams", "rules-domain"].includes(row.id),
+      );
+      fixtureJson(root, REGISTERED_INPUT, { fixture: "previous generation" });
+      fixtureJson(root, EXAMS_INPUT, { fixture: "previous generation" });
+      const calls = [];
+      const receipt = runRefreshCommands(registry, {
+        root, now: WAREHOUSE_RUN_AT, all: true, deliveryOwners: new Map(),
+        spawn(_executable, [file, ...flags]) {
+          const tool = file.slice(root.length + 1);
+          calls.push(tool);
+          // The exams acquisition succeeds here and its distinct owning builder fails.
+          return { status: tool === failedCommand && !(tool === STAFFING && flags.includes("--refresh")) ? 17 : 0 };
+        },
+      });
+      assert.equal(receipt.status, "partial");
+      const failure = receipt.commands.find((row) => row.status === "failed");
+      assert.equal(failure.command[1], failedCommand);
+      assert.equal(failure.exit_code, 17);
+      assert.equal(receipt.commands.some((row) => row.kind === "pinned-input"), false);
+      assert.equal(receipt.commands.find((row) => row.command[1] === HISTORY).blocked_by, "contracts-registered");
+      assert.equal(calls.includes(HISTORY), false);
+      assert.equal(calls.includes(CHECKBOOK), failedCommand !== STAFFING);
+      assert.ok(calls.includes("tools/build_rules_meetings_domain_observations.mjs"));
+    });
+  }
+});
+
+test("the hosted run does not prepare warehouse pinned inputs or execute a release-owned producer", () => {
+  const registry = canonical();
+  registry.first_class_artifacts = registry.first_class_artifacts.filter(
+    (row) => ["committee-graph", "person-hub", "rules-domain"].includes(row.id),
+  );
+  const calls = [];
+  const receipt = runRefreshCommands(registry, {
+    root: "/fixture", now: WAREHOUSE_RUN_AT, all: true, rail: "hosted",
+    deliveryOwners: new Map([["person-hub", "r2-release-group:fixture"]]),
+    spawn(_executable, [file]) { calls.push(file); return { status: 0 }; },
+  });
+  assert.equal(receipt.status, "succeeded");
+  assert.ok(calls.includes(`/fixture/${COMMITTEE}`));
+  assert.equal(calls.includes(`/fixture/${PERSON_HUB}`), false);
+  assert.equal(receipt.commands.some((row) => row.kind === "pinned-input"), false);
+  assert.equal(receipt.commands.find((row) => row.command[1] === PERSON_HUB).delivery_owner, "r2-release-group:fixture");
 });
 
 test("scheduled payment acquisition requests a new population instead of reusing the shared cache", () => {
