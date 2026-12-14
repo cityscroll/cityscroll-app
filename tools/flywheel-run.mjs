@@ -184,6 +184,7 @@ function main(argv = process.argv.slice(2)) {
   const inputs = loadDefaultInputs(ROOT, {
     mode: args.live ? "live" : "fixture",
     surfaceLoadPath: args.surfaceLoad,
+    dimensions: args.dimensions,
   });
   const ledger = loadLedger(args.ledger);
   const result = runMultiFlywheel({
