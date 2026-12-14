@@ -24,18 +24,31 @@ import {
   actionabilityInputFromSample,
   measureActionabilitySample,
 } from "./actionability_sample.mjs";
-import { collectActionPathCoverageRows } from "../tools/lib/action_path_coverage.mjs";
 import { resolveWarehouseSnapshotObservations } from "../tools/warehouse_snapshot_observation.mjs";
 import { createRequire } from "node:module";
 
 export { QUEUE_SCHEMA, MULTI_FLYWHEEL_POLICY_VERSION };
 
 const require = createRequire(import.meta.url);
+const ACTION_PATH_DIMENSION = "action-path";
+
+/**
+ * Action-path coverage imports the worker compile graph, which statically
+ * reads the generated staffing exams floor. Load that collector only when
+ * the action-path dimension is selected. An omitted or empty dimension list
+ * still means every dimension, including action-path.
+ */
+function actionPathCoverageRows(root, dimensions) {
+  const selected = Array.isArray(dimensions) && dimensions.length ? dimensions : null;
+  if (selected && !selected.includes(ACTION_PATH_DIMENSION)) return [];
+  const { collectActionPathCoverageRows } = require("../tools/lib/action_path_coverage.mjs");
+  return collectActionPathCoverageRows(root);
+}
 
 /**
  * Load default fixture inventories from a repo root.
  */
-export function loadDefaultInputs(root, { mode = "fixture", surfaceLoadPath = null } = {}) {
+export function loadDefaultInputs(root, { mode = "fixture", surfaceLoadPath = null, dimensions = null } = {}) {
   const readJson = (rel) => {
     const path = join(root, rel);
     if (!existsSync(path)) return null;
@@ -142,7 +155,7 @@ export function loadDefaultInputs(root, { mode = "fixture", surfaceLoadPath = nu
     cross_spine,
     cross_spine_bundles,
     actionability,
-    action_path_coverage_rows: collectActionPathCoverageRows(root),
+    action_path_coverage_rows: actionPathCoverageRows(root, dimensions),
   };
 }
 
