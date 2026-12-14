@@ -162,7 +162,7 @@ Reader-facing HTML uses canonical `cityscroll.org` paths. Existing API-host link
 | `/translate/<request_id>?lang=` | GET | **Informal notice translation** — original English remains the official record on the client; this returns an optional unofficial title+description aid. Glossary-pinned Haiku call on first miss only; D1 `notice_translations` + edge cache thereafter (no per-pageview upstream). Amounts, dates, PINs, Request IDs, agency names, and addresses must appear verbatim or the response is `{ok:false}` and nothing is cached. Daily ceiling `TRANSLATE_MAX_CALLS_PER_DAY` (default 150) on NEW translations only; cache hits never spend the meter | `ANTHROPIC_API_KEY` for first compute; degrades to `{ok:false}` |
 | `/stats` | GET | **Served-product coverage facts and a narrow search-usage summary** (`public-stats.v4`): the materialised coverage snapshot — per served record set, its record unit, counting rule, count and own evidence date — plus language coverage, plus `search_usage`: searches run and searches returning records, per named period, projected from a scheduled snapshot. Built from `site/data/served_coverage_snapshot.json` and one key read, so the route never fetches a publisher and never scans the receipt store; queries, results, readers, subscriptions, sends, and daily series are intentionally absent; edge-cached 15 min. | none |
 | `/source-health` | GET | **Public source-health facts** (`cityscroll.public_source_health.v1`): allowlisted source identity, publisher link, expected cadence, three separately labeled clocks, health, and separate relationship coverage. Operator receipts, errors, environment names, fingerprints, and internal gates are absent; unavailable data returns explicit nulls; edge-cached 15 min. | none |
-| `/passport-discovery` | GET | **Released PASSPort requests outside the City Record notice list** (`cityscroll.passport_discovery.v1`). Reads the completed daily RFx materialization and retained notice PINs. The candidate window is status `released` after trim and case fold, ordered by normalized EPIN and RFx id, at most 2,000 classified rows. Other statuses are not loaded. Exclusion counts are inside that window; `excluded.budget` is the unscanned released remainder. Information requests and competitive solicitations are counted separately. Each row carries source, RFx id, EPIN, name, agency, category, method, state, release, due, and the official handoff. Planned, expired, withdrawn, stale, undated, restricted, and partial imports are not confirmed open offers. Stable paging; edge-cached 5 min. No publisher read on the request. | none; `DB` |
+| `/passport-discovery` | GET | **Released PASSPort requests** (`cityscroll.passport_discovery.v1`). Defaults to requests outside the City Record notice list. Use [`include=rounds`](#passport-discovery) to include possible notice overlaps. Reads the completed daily RFx materialization and retained notice PINs. Stable paging, a five-minute cache, and no publisher read on the request. | none; `DB` |
 | `/events` | POST | Bounded first-party event intake. Accepts only the enumerations in `../docs/analytics-event-taxonomy.md`, caps payloads at 1 KiB, and writes one aggregate Analytics Engine point with no visitor identifier. | allowed site origin + production runtime binding + `USAGE_ANALYTICS` |
 | `/r/<kind>/<id>` | GET | **Count-only digest click-through** (R·B tier 3, team-approved 2026-07-02): bumps a per-day counter (`stats:click`, `stats:click.<kind>`) and 302s to the route-contract permalink on `cityscroll.org` (`/notices/<id>` for notice kinds, `/meetings/<id>` for meetings). Composite meeting ids are accepted after percent-decoding, bounded, and re-encoded into the fixed origin; the path never carries a redirect URL. No per-recipient tracking; digests disclose this in the footer. Contract: `src/lib/digest_routes.mjs` | none |
 | `/api` | GET | 302 → cityscroll.org/api.html (the API docs) | none |
@@ -189,6 +189,39 @@ Reader-facing HTML uses canonical `cityscroll.org` paths. Existing API-host link
 | `/admin/suggest-refresh` | POST | Runs the suggestion-chip validation (`/suggestions`' cron pipeline) on demand instead of waiting for the 13:00 UTC cron; returns the same summary JSON, fail-soft identical to the cron path | `ADMIN_KEY` → 404 if unset |
 | `/usage` | GET | Read-only Haiku spend report | `USAGE_KEY` → 404 if unset |
 | `/` `/health` | GET | liveness JSON (`status` remains `cityscroll-worker ok`) plus deploy `commit` SHA and wrangler `environment` | none |
+
+## PASSPort discovery
+
+Use `GET /passport-discovery?limit=25` for the default unmatched-only response.
+`GET /passport-discovery?include=rounds&limit=25` also returns otherwise admissible public RFx whose EPIN overlaps a retained City Record notice PIN. Every opt-in item adds one boolean, `notice_pin_match`. A value of `true` marks possible overlap under the existing PIN matcher. Consumers must corroborate round identity separately before reconciling the request with a notice. The flag carries no eligibility determination or notice record ID. A value of `false` means the retained PINs produced no match under the matcher. The default response omits this field.
+
+This example shows one item in `requests`.
+
+```json
+{
+  "id": "rfx:EDU26Y1001:41001",
+  "type": "information_request",
+  "source": "passport_public_rfx",
+  "rfp_id": "41001",
+  "epin": "EDU26Y1001",
+  "name": "Training services information request",
+  "agency": "Department of Education",
+  "category": "Educational Services",
+  "method": "RFI",
+  "state": "Released",
+  "release": "2026-12-01",
+  "due": "2026-12-20",
+  "official_handoff": {
+    "href": "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/41001",
+    "label": "PASSPort solicitation"
+  },
+  "notice_pin_match": true
+}
+```
+
+Use `id` to identify the round. It includes the normalized EPIN and RFx ID, so multiple rounds can share one EPIN. Requests sort by due instant, release instant, EPIN, then RFx ID. Pass the opaque `page.next_cursor` as `cursor` on the next request and keep the same mode, including `include=rounds` on every opt-in page. A null cursor ends traversal. The default limit is 25 and the maximum is 50. A cross-mode cursor returns HTTP 400 with `{"schema":"cityscroll.passport_discovery.v1","error":"invalid_cursor"}`. An empty, repeated, or unsupported `include` returns HTTP 400 with `{"schema":"cityscroll.passport_discovery.v1","error":"invalid_include"}`.
+
+Both modes classify up to 2,000 rows whose status trims and case-folds to `released`. The candidate scan orders by normalized EPIN and RFx ID. Rows with other statuses stay outside the scan. Future releases, expired deadlines, invalid dates, restricted requests, incomplete rows, and unclassified methods remain excluded. Counts describe the selected mode across the scanned window. In round mode `coverage.excluded.matched_notice` is zero because PIN overlap alone never excludes a row. `coverage.excluded.budget` counts the unscanned released remainder. A nonzero remainder or a page trimmed to the 48 KiB cap makes coverage `bounded`. Missing materializations and stale, interrupted, or partial imports return empty requests with the applicable coverage status.
 
 ## The daily digest (ZAP lookup + hearings + exams `0 8 * * *`; shadow `0 10 * * *` ≈ 6am ET; send `0 13 * * *` ≈ 9am ET)
 
