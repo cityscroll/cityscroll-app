@@ -1,9 +1,12 @@
 """Prove browser isolation without contacting a real public host."""
 import ast
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import os
 from pathlib import Path
+import runpy
 from threading import Thread
 import unittest
+from unittest.mock import patch
 from urllib.request import urlopen
 
 import cityscroll_browser as network_policy
@@ -26,6 +29,51 @@ def lint_direct_playwright_launchers(root):
 
 
 class BrowserNetworkTest(unittest.TestCase):
+    def test_project_smoke_loads_only_the_app_and_distinct_agency_documents(self):
+        seen = []
+
+        class Handler(BaseHTTPRequestHandler):
+            missing_agency = False
+
+            def do_GET(self):
+                seen.append(self.path)
+                if self.path in ("/", "/app/"):
+                    body = """
+                        <section id="project-connections" class="project-connections"
+                                 data-project-ref="project:fixture">
+                          <div class="pc-group" data-project-group="applicant" data-status="matched">
+                            <h3>Applied by</h3>
+                            <a href="/agencies/a/">A</a><a href="/agencies/a/">A again</a>
+                            <a href="/agencies/b/">B</a>
+                          </div>
+                        </section>"""
+                elif self.path == "/agencies/b/" and self.missing_agency:
+                    body = "<main>Route unavailable</main>"
+                else:
+                    body = """
+                        <main data-civic-object-kind="agency-constellation"><h1>Agency</h1></main>
+                        <script src="/unrelated.js"></script><img src="/unrelated.png">"""
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html")
+                self.end_headers()
+                self.wfile.write(body.encode())
+
+            def log_message(self, *args):
+                pass
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        base = f"http://127.0.0.1:{server.server_port}/"
+        with patch.dict(os.environ, CROL_BASE=base, CROL_PROJECT_CONNECTIONS_ID="fixture"):
+            smoke = runpy.run_path(str(Path(__file__).with_name("27_project_connections_live.py")))
+            smoke["main"]()
+            self.assertEqual(seen, ["/app/", "/agencies/a/", "/agencies/b/"])
+            Handler.missing_agency = True
+            with self.assertRaisesRegex(AssertionError, "agency document at /agencies/b/"):
+                smoke["main"]()
+
     def test_explicit_live_intent(self):
         name = "27_project_connections_live.py"
         for intent in ("", "carto-tiles"):
