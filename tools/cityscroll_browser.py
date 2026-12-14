@@ -9,6 +9,7 @@ import ipaddress
 import json
 import os
 from pathlib import Path
+import re
 import sys
 from urllib.parse import urlsplit
 import urllib.request
@@ -110,8 +111,8 @@ def guard_context(method):
         options["service_workers"] = "block"
         if budget.intent:
             original = options.get("user_agent") or "Mozilla/5.0"
-            if "CityScrollSmoke/" not in original:
-                options["user_agent"] = f"{original} {budget.agent}"
+            original = re.sub(r"CityScrollSmoke/[^ ()]+ \([^)]*\)", budget.agent, original)
+            options["user_agent"] = original if budget.agent in original else f"{original} {budget.agent}"
         result = method(self, *args, **options)
         context = result.context if isinstance(result, api.Page) else result
         if budget.intent:

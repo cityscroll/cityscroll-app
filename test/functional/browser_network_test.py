@@ -6,6 +6,7 @@ from threading import Thread
 import unittest
 from urllib.request import urlopen
 
+import cityscroll_browser as network_policy
 from cityscroll_browser import Budget, Error, sync_playwright
 
 
@@ -60,6 +61,30 @@ class BrowserNetworkTest(unittest.TestCase):
                     urlopen(remote + "/data")
             browser.close()
         self.assertEqual(set(seen), {"/", "/redirect"})
+
+    def test_live_context_replaces_mismatched_purpose_tag(self):
+        captured = {}
+
+        class Context:
+            def route(self, pattern, handler):
+                captured["route"] = pattern
+
+        def new_context(browser, **options):
+            captured.update(options)
+            return Context()
+
+        previous = network_policy.budget
+        network_policy.budget = Budget("27_project_connections_live.py", "project-connections")
+        try:
+            guarded = network_policy.guard_context(new_context)
+            guarded(None, user_agent="Mozilla/5.0 HeadlessChrome/123 CityScrollSmoke/1.0 (project-pivot)")
+        finally:
+            network_policy.budget = previous
+        self.assertEqual(
+            captured["user_agent"],
+            "Mozilla/5.0 HeadlessChrome/123 CityScrollSmoke/1.0 (project-connections)",
+        )
+        self.assertEqual(captured["route"], "**/*")
 
     def test_all_browser_launchers_use_policy(self):
         root = Path(__file__).resolve().parents[2]

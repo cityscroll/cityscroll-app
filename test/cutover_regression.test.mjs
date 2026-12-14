@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
+import {
+  normalizedExecutables,
+  normalizedRunCommands,
+  parseWorkflowText,
+} from "../tools/check_github_workflows_yaml.mjs";
 
 import {
   CUTOVER_TARGETS,
@@ -230,17 +234,20 @@ test("Following still rejects a GitHub origin header", async () => {
 });
 
 test("scheduled monitor is dispatchable but never a pull-request or merge-queue check", () => {
-  const workflow = readFileSync(
-    new URL("../.github/workflows/cutover-regression.yml", import.meta.url),
-    "utf8",
-  );
-  assert.match(workflow, /schedule:/);
-  assert.match(workflow, /workflow_dispatch:/);
-  assert.match(workflow, /node tools\/cutover_regression\.mjs/);
-  assert.match(workflow, /attachment-metadata\/receipt/);
-  assert.match(workflow, /CROL_DEMO_LINK_IDS: notice-cannonsville-attachment/);
-  assert.doesNotMatch(workflow, /continue-on-error/);
-  assert.doesNotMatch(workflow, /pull_request:|merge_group:|push:/);
+  const [config] = parseWorkflowText(readFileSync(
+    new URL("../.github/workflows/cutover-regression.yml", import.meta.url), "utf8",
+  ));
+  assert.deepEqual(Object.keys(config.on).sort(), ["schedule", "workflow_dispatch"]);
+  const steps = config.jobs.monitor.steps;
+  assert.ok(steps.some(step => normalizedExecutables(step.run).some(
+    argv => argv[0] === "node" && argv[1] === "tools/cutover_regression.mjs",
+  )));
+  assert.ok(steps.some(step => normalizedRunCommands(step.run).some(
+    argv => argv[0] === "curl"
+      && argv.includes("https://api.cityscroll.org/attachment-metadata/receipt")
+      && argv[argv.indexOf("--max-redirs") + 1] === "0",
+  )));
+  assert.ok(steps.every(step => !Object.hasOwn(step, "continue-on-error")));
 });
 
 test("scheduled browser checks select only published live contracts", () => {
@@ -250,7 +257,9 @@ test("scheduled browser checks select only published live contracts", () => {
   const { entries } = JSON.parse(readFileSync(new URL("../site/demo/demo-links.json", import.meta.url)));
   const steps = config.jobs.monitor.steps;
   assert.ok(steps.some(step => step.uses === "./.github/actions/setup-playwright"));
-  const demos = steps.filter(step => step.run?.includes("20_demo_links.py"));
+  const demos = steps.filter(step => normalizedExecutables(step.run).some(
+    argv => argv[0] === "python3" && argv[1] === "test/functional/20_demo_links.py",
+  ));
   assert.equal(demos.length, 2);
   for (const step of demos) {
     assert.ok(entries.some(entry => !entry.localOnly && entry.id === step.env.CROL_DEMO_LINK_IDS));

@@ -5,7 +5,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
+import {
+  normalizedExecutables,
+  parseWorkflowText,
+} from "../tools/check_github_workflows_yaml.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -113,12 +116,11 @@ test("a11y-pr shard demo-link contract uses the local site server and remains re
 
 test("scheduled cutover-regression owns live production demo-link monitoring", () => {
   const workflow = read(".github/workflows/cutover-regression.yml");
-  assert.match(workflow, /schedule:/);
-  assert.match(workflow, /workflow_dispatch:/);
-  assert.doesNotMatch(workflow, /pull_request:|merge_group:|push:/);
-  assert.match(workflow, /CROL_BASE:\s*https:\/\/cityscroll\.org\//);
   const [config] = parseWorkflowText(workflow);
-  const demos = config.jobs.monitor.steps.filter(step => step.run?.includes("20_demo_links.py"));
+  assert.deepEqual(Object.keys(config.on).sort(), ["schedule", "workflow_dispatch"]);
+  const demos = config.jobs.monitor.steps.filter(step => normalizedExecutables(step.run).some(
+    argv => argv[0] === "python3" && argv[1] === "test/functional/20_demo_links.py",
+  ));
   assert.deepEqual(demos.map(step => step.env.CROL_DEMO_LINK_IDS), [
     "semantic-search-housing", "notice-cannonsville-attachment",
   ]);

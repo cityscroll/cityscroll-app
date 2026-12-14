@@ -335,7 +335,7 @@ family_static_standards() {
     "python3 test/standards/{js_syntax,i18n_keys,i18n_refs,i18n_fallback_sync,es_diacritics,i18n_glossary,attribution,link_text,outline_guard,form_border_contrast,nyc_copy_lint,reader_register,public_surface_vocab,claim_first_prediction,page_metadata,brand_identity,no_official_marks,canonical_domain,link_targets,heading_punctuation,genai_disclosure,nl_input_clarity,demo_links}.py"
   run_and_fail python3 test/standards/preflight_unit_family_parity.py
   run_and_fail node tools/audit-required-check-parity.mjs --check
-  run_and_fail node --test test/browse_inspection_conformance.test.mjs
+  run_node_test test/browse_inspection_conformance.test.mjs
   run_and_fail python3 test/standards/js_syntax.py
   run_and_fail python3 test/standards/i18n_keys.py
   run_and_fail python3 test/standards/i18n_refs.py
@@ -632,7 +632,7 @@ if [[ "$RUN_FULL" == "1" ]]; then
   run_and_fail python3 -m playwright install --with-deps chromium
   run_banner "Retained browser journeys" "fixture-backed Chromium journeys" \
     "node --test test/browser/*.test.mjs"
-  run_and_fail node --test test/browser/*.test.mjs
+  run_node_test test/browser/*.test.mjs
   if node tools/home_cold_load.mjs; then
     run_banner "Performance budgets (local smoke)" "home.cold fixture" \
       "python3 test/performance/verify.py --budgets performance-budgets.json --fixtures test/performance/fixtures --fixture home.cold --site-root site --samples 1"
