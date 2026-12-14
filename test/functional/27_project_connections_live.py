@@ -15,6 +15,35 @@ BASE = os.environ.get("CROL_BASE", "https://cityscroll.org/").rstrip("/") + "/"
 PROJECT_ID = os.environ.get("CROL_PROJECT_CONNECTIONS_ID", "2024Q0135")
 
 
+def check_agency_pivots(browser, available):
+    links = available.locator('a[href^="/agencies/"]').all()
+    hrefs = dict.fromkeys(link.get_attribute("href") for link in links)
+    if not hrefs:
+        return
+
+    # Agency identity is published in the HTML. Pass main document requests
+    # through the context budget without booting each agency's application.
+    page = live_land_page(browser, "project-pivot", java_script_enabled=False)
+
+    def document_only(route):
+        if route.request.is_navigation_request() and route.request.frame == page.main_frame:
+            route.fallback()
+        else:
+            route.abort()
+
+    page.route("**/*", document_only)
+    try:
+        for href in hrefs:
+            response = page.goto(f"{BASE.rstrip('/')}{href}", wait_until="domcontentloaded", timeout=60_000)
+            agency = page.locator('main[data-civic-object-kind="agency-constellation"]')
+            if not response or not response.ok or not agency.count():
+                raise AssertionError(f"expected a published agency document at {href}")
+            if "could not connect" in page.locator("body").inner_text().lower():
+                raise AssertionError(f"agency pivot destination is unresolved: {href}")
+    finally:
+        page.close()
+
+
 def main() -> None:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
@@ -25,7 +54,8 @@ def main() -> None:
                 f"window.CROL_API_ORIGIN = {json.dumps(api_origin)}; "
                 f"window.CROL_API_FALLBACK_ORIGIN = {json.dumps(api_origin)};"
             )
-        page.goto(f"{BASE}#land/{PROJECT_ID}", wait_until="domcontentloaded", timeout=60_000)
+        # Root hash forwarding has its own coverage. Load the topic app once.
+        page.goto(f"{BASE}app/#land/{PROJECT_ID}", wait_until="domcontentloaded", timeout=60_000)
         page.wait_for_selector("#project-connections", state="attached", timeout=60_000)
         page.wait_for_timeout(2_000)
         available = page.locator(f'.project-connections[data-project-ref="project:{PROJECT_ID}"]')
@@ -70,16 +100,8 @@ def main() -> None:
                 raise AssertionError("unresolved EDC identity became an agency pivot")
             if PROJECT_ID == "2024Q0135" and "EDC - Economic Development Corporation for NYC (organization)" not in text:
                 raise AssertionError(f"unresolved applicant was not labeled as an organization: {text}")
+            check_agency_pivots(browser, available)
             print(f"project-connections browser smoke OK state=available groups={groups} ids={sorted(actual_groups)}")
-            pivot_page = live_land_page(browser, "project-pivot")
-            for link in available.locator('a[href^="/agencies/"]').all():
-                href = link.get_attribute("href")
-                if not href:
-                    continue
-                pivot_page.goto(f"{BASE.rstrip('/')}{href}", wait_until="domcontentloaded", timeout=60_000)
-                if "could not connect" in pivot_page.locator("body").inner_text().lower():
-                    raise AssertionError(f"agency pivot destination is unresolved: {href}")
-            pivot_page.close()
         elif not host.inner_html().strip():
             print("project-connections browser smoke OK state=omitted")
         else:
