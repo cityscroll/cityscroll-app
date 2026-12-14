@@ -157,7 +157,7 @@ test("A6: served desktop, narrow touch, keyboard, no-JavaScript, failed-detail, 
   const fixture = await startFixtureServer(html, rows);
   const python = [
     "import os",
-    "from playwright.sync_api import sync_playwright",
+    "from tools.cityscroll_browser import sync_playwright",
     "base = os.environ[\"CITYSCROLL_OBSERVE_BASE\"]",
     "with sync_playwright() as pw:",
     "    browser = pw.chromium.launch(headless=True)",

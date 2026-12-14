@@ -5237,7 +5237,7 @@ def diagnose_m04_freshness(
 
 
 def capture(*, origin: str = ORIGIN, api_origin: str = API_ORIGIN, half: str = "both") -> dict[str, Any]:
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     if half not in {"both", "worker", "pages"}:
         raise ValueError(f"half must be both|worker|pages, got {half!r}")
@@ -7531,7 +7531,7 @@ def capture_miniature(
       - one keyboard step observation
       - hermetic negative control (subprocess; recorded as control receipt field)
     """
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     ancestors = load_delivery_ancestors()
     prove_pins_on_default_branch(ancestors)
@@ -7876,7 +7876,7 @@ def run_focused_scoped_failed_observer(
         against exact detail URL+document resource
       - live scoped failed-detail fulfill row: check pass, satisfies_real True
     """
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     ancestors = load_delivery_ancestors()
     prove_pins_on_default_branch(ancestors)

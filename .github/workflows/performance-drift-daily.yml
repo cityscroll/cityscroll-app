@@ -34,6 +34,7 @@ jobs:
         id: generate
         continue-on-error: true
         env:
+          CITYSCROLL_LIVE_CHECK: performance-drift
           CROL_RUM_E2E: "1"
           CROL_RUM_E2E_GENERATE: "1"
           CROL_RUM_E2E_OUTPUT: artifacts/performance-drift/rum-generation

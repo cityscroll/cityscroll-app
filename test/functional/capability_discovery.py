@@ -26,7 +26,7 @@ import pathlib
 import re
 import sys
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BASE = os.environ.get("CROL_BASE", "http://localhost:8000/")

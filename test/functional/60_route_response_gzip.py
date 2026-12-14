@@ -14,7 +14,7 @@ import pathlib
 import sys
 import threading
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 ASSETS = pathlib.Path(__file__).parent / "assets"
 sys.path.insert(0, str(ASSETS))

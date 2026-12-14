@@ -709,17 +709,26 @@ test("production refresh command backfills and --check validates active consumer
   });
 });
 
-test("clean checkout keeps the pinned compact membership when parcel inputs are absent", () => {
-  const indexPath = path.join(ROOT, LAND_PLACE_MEMBERSHIP_PATH);
-  const indexBeforeBytes = readFileSync(indexPath);
-  const result = spawnSync(process.execPath, [path.join(ROOT, "tools/land_place_refresh.mjs")], {
-    cwd: ROOT,
-    encoding: "utf8",
+test("clean checkout keeps the pinned compact membership when parcel inputs are absent", async () => {
+  await withTempDir("land-place-clean-", (tempDir) => {
+    const indexPath = path.join(tempDir, "land_place_membership.json");
+    const indexBeforeBytes = readFileSync(path.join(ROOT, LAND_PLACE_MEMBERSHIP_PATH));
+    writeFileSync(indexPath, indexBeforeBytes);
+    // A developer may have hydrated the full mirror. Model the missing
+    // inputs explicitly and refuse any attempt to regenerate from them.
+    const result = spawnSync(process.execPath, [
+      path.join(ROOT, "tools/land_place_refresh.mjs"),
+      "--parcel-manifest", path.join(tempDir, "absent-manifest.json"),
+      "--catalog", path.join(tempDir, "absent-catalog.json"),
+      "--active-index", indexPath,
+      "--active-evidence-dir", path.join(tempDir, "evidence"),
+    ], { cwd: ROOT, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    const summary = JSON.parse(result.stdout.trim().split("\n").at(-1));
+    assert.equal(summary.status, "unchanged");
+    const active = loadActiveLandPlacePointer(path.join(ROOT, LAND_PLACE_PUBLIC_DIR));
+    assert.equal(summary.active_generation, active?.active_generation ?? JSON.parse(indexBeforeBytes).generation.id);
+    assert.deepEqual(readFileSync(indexPath), indexBeforeBytes);
   });
-  assert.equal(result.status, 0, result.stdout + result.stderr);
-  const summary = JSON.parse(result.stdout.trim().split("\n").at(-1));
-  assert.equal(summary.status, "unchanged");
-  assert.equal(summary.active_generation, JSON.parse(indexBeforeBytes).generation.id);
-  assert.deepEqual(readFileSync(indexPath), indexBeforeBytes);
 });
 }); // land_place_refresh describe

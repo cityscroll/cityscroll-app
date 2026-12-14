@@ -416,7 +416,7 @@ NO_SCRIPT_SPECIMENS = {"without-scripting-cpc-profile"}
 def capture() -> dict:
     sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
     from a11y_gate import failing_violations
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     required = [
         SITE / "agencies" / "index.html",

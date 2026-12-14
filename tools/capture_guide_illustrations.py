@@ -28,7 +28,7 @@ import argparse, base64, hashlib, json, math, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 from capture_guide_release import serve
 
 ROOT = Path(__file__).resolve().parents[1]

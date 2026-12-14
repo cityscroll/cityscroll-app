@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import os
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 from land_network import isolate_land_page
 
@@ -208,11 +208,11 @@ def check_network_boundary(browser) -> None:
         route.fulfill(body="escaped")
 
     page.context.route("**/*", trap)
+    page.route(url + "-mock", lambda route: route.fulfill(body="fixture"))
     isolate_land_page(page, BASE)
     probe = "url => fetch(url, {mode:'no-cors'}).then(() => true, () => false)"
     assert not page.evaluate(probe, url) and not escaped, "unmocked outcome read escaped"
-    page.route(url, lambda route: route.fulfill(body="fixture"))
-    assert page.evaluate(probe, url) and not escaped, "explicit fixture was blocked"
+    assert page.evaluate(probe, url + "-mock") and not escaped, "explicit fixture was blocked"
     page.close()
 
 

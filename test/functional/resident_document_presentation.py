@@ -684,7 +684,7 @@ def write_tools_manifest(captures: list[dict[str, object]], *, base: str, revisi
 
 
 def run_notice_tools(base: str, *, write_manifest: bool, revision: str) -> None:
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     captures: list[dict[str, object]] = []
     with sync_playwright() as playwright:
@@ -807,7 +807,7 @@ def write_subject_manifest(captures: list[dict[str, object]], *, base: str, revi
 
 
 def run_notice_subject(base: str, *, write_manifest: bool, revision: str) -> None:
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     captures: list[dict[str, object]] = []
     with sync_playwright() as playwright:
@@ -1434,7 +1434,7 @@ def main() -> None:
             run_notice_tools(base, write_manifest=args.write_manifest, revision=revision)
             return
 
-        from playwright.sync_api import sync_playwright
+        from cityscroll_browser import sync_playwright
 
         captures: list[dict[str, object]] = []
         with sync_playwright() as playwright:

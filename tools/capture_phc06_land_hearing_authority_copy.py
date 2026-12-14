@@ -33,7 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "test/functional/assets"))
 from a11y_gate import failing_violations  # noqa: E402
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 AXE = ROOT / "test/functional/assets/axe.min.js"

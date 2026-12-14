@@ -30,7 +30,7 @@ import threading
 import time
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 from procurement_disclosure_browser_readiness import (
     GOTO_TIMEOUT_MS,

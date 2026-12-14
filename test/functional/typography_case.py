@@ -601,7 +601,7 @@ def run_writer_self_tests() -> None:
 
 
 def run_typography_case(base: str | None = None, *, write_manifest: bool = False) -> None:
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     staging = server = None
     owns_server = False

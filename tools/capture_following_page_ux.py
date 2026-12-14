@@ -27,7 +27,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from PIL import Image, ImageDraw, ImageFont
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 LABEL = os.environ.get("CROL_REGROUND_LABEL", "after")

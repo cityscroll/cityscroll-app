@@ -44,7 +44,7 @@ import tempfile
 import sys
 from urllib.parse import parse_qs, unquote, urlparse
 
-from playwright.sync_api import Browser, BrowserContext, Page, Route, sync_playwright
+from cityscroll_browser import Browser, BrowserContext, Page, Route, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[2]

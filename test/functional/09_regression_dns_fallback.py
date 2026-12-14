@@ -2,7 +2,7 @@
 api.cityscroll.org unreachable (stale NXDOMAIN) must NOT kill worker features — workerFetch
 fails over to the workers.dev alias. Runs the pin→share flow twice: healthy DNS and NXDOMAIN."""
 import os, sys
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 BASE = os.environ.get("CROL_BASE", "http://localhost:8000/")
 results = []

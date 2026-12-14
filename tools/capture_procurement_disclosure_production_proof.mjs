@@ -2240,6 +2240,7 @@ async function main(argv = process.argv.slice(2)) {
   }
 }
 
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await import("./test_network.cjs");
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((error) => {
     console.error(error);

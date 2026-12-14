@@ -11,7 +11,7 @@ import tarfile
 import tempfile
 from typing import Any
 
-from playwright.sync_api import Browser, Page, sync_playwright
+from cityscroll_browser import Browser, Page, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[2]

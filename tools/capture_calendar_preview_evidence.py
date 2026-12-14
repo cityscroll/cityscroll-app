@@ -435,7 +435,7 @@ SPECIMENS = (
 def capture() -> dict:
     sys.path.insert(0, str(ROOT / "test" / "functional" / "assets"))
     from a11y_gate import failing_violations
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     IMAGES.mkdir(parents=True, exist_ok=True)
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)

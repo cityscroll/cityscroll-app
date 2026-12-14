@@ -10,7 +10,7 @@ import pathlib
 import pathlib
 import sys
 
-from playwright.sync_api import Route, TimeoutError as PlaywrightTimeoutError, sync_playwright
+from cityscroll_browser import Route, TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "assets"))
 from fixture_clock import pin_fixture_clock  # noqa: E402

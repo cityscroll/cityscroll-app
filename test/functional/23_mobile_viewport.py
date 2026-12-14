@@ -16,7 +16,7 @@ from pathlib import Path
 import sys
 import threading
 
-from playwright.sync_api import Page, sync_playwright
+from cityscroll_browser import Page, sync_playwright
 
 
 ROOT = Path(__file__).parents[2]

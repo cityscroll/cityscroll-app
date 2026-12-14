@@ -48,4 +48,6 @@ jobs:
           cmp "$RUNNER_TEMP/external-search-proof-receipt.json" \
             docs/evidence/external-search-consumer/receipt.json
       - name: Run independent consumer regression
+        env:
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node --test test/external_search_proof.test.mjs

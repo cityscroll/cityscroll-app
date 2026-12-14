@@ -19,7 +19,7 @@ from __future__ import annotations
 import os
 from datetime import datetime, timezone
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 BASE = os.environ.get("CROL_BASE", "https://cityscroll.org/").rstrip("/") + "/"
 

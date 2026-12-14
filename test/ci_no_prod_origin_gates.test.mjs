@@ -5,6 +5,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import {
+  normalizedExecutables,
+  parseWorkflowText,
+} from "../tools/check_github_workflows_yaml.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -112,18 +116,18 @@ test("a11y-pr shard demo-link contract uses the local site server and remains re
 
 test("scheduled cutover-regression owns live production demo-link monitoring", () => {
   const workflow = read(".github/workflows/cutover-regression.yml");
-  assert.match(workflow, /schedule:/);
-  assert.match(workflow, /workflow_dispatch:/);
-  assert.doesNotMatch(workflow, /pull_request:|merge_group:|push:/);
-  assert.match(workflow, /CROL_BASE:\s*https:\/\/cityscroll\.org\//);
-  assert.match(workflow, /Full public demo-link contract on production/);
-  assert.match(workflow, /python3 test\/functional\/20_demo_links\.py/);
-  // Full suite has no ID filter on the primary step (targeted attachment step may filter).
-  const fullStep = workflow.slice(
-    workflow.indexOf("Full public demo-link contract on production"),
-  );
-  const fullEnv = fullStep.slice(0, fullStep.indexOf("run:"));
-  assert.doesNotMatch(fullEnv, /CROL_DEMO_LINK_IDS/);
+  const [config] = parseWorkflowText(workflow);
+  assert.deepEqual(Object.keys(config.on).sort(), ["schedule", "workflow_dispatch"]);
+  const demos = config.jobs.monitor.steps.filter(step => normalizedExecutables(step.run).some(
+    argv => argv[0] === "python3" && argv[1] === "test/functional/20_demo_links.py",
+  ));
+  assert.deepEqual(demos.map(step => step.env.CROL_DEMO_LINK_IDS), [
+    "semantic-search-housing", "notice-cannonsville-attachment",
+  ]);
+  for (const { env } of demos) {
+    assert.equal(env.CITYSCROLL_LIVE_CHECK, "demo-links");
+    assert.equal(env.CROL_BASE, "https://cityscroll.org/");
+  }
 });
 
 test("Cloudflare Pages production deploy is push-triggered and not a PR gate", () => {

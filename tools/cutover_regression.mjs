@@ -224,6 +224,7 @@ compatibility host.`);
 }
 
 const isDirect = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isDirect) await import("./test_network.cjs");
 if (isDirect) {
   main().then((code) => {
     process.exitCode = code;

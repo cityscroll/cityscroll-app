@@ -3,7 +3,7 @@
 import base64
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 
 ROOT = Path(__file__).parents[2]

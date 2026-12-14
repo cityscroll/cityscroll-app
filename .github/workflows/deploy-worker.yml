@@ -971,13 +971,23 @@ jobs:
         # ping, one bounded static read, one bounded D1-backed read, and one
         # deliberately invalid call. A failure here — including tool-inventory
         # drift — fails this workflow run; see test/live_mcp_canary.test.mjs.
+        env:
+          CITYSCROLL_LIVE_CHECK: mcp
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node --test test/live_mcp_canary.test.mjs
       - name: Post-deploy live URL smoke
+        env:
+          CITYSCROLL_LIVE_CHECK: url-smoke
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node tools/live_url_smoke.mjs --timeout-ms 720000 --interval-ms 20000
       - name: Post-deploy project-connections API smoke
+        env:
+          CITYSCROLL_LIVE_CHECK: project-connections
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node tools/project_connections_smoke.mjs --timeout-ms 720000 --interval-ms 20000
       - name: Post-deploy project-connections browser smoke
         env:
+          CITYSCROLL_LIVE_CHECK: project-connections
           CROL_BASE: https://cityscroll.org/
           # Keep deploy conclusions tied to a committed read-model canary. The
           # script's default exercises a live fallback in scheduled monitoring.
@@ -985,6 +995,7 @@ jobs:
         run: python3 test/functional/27_project_connections_live.py
       - name: Post-deploy Following create-first contract
         env:
+          CITYSCROLL_LIVE_CHECK: demo-links
           CROL_BASE: https://cityscroll.org/
           CROL_DEMO_LINK_IDS: alerts-builder
         run: python3 test/functional/20_demo_links.py

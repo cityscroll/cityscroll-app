@@ -207,7 +207,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         BASE = f"http://127.0.0.1:{server.server_address[1]}/"
 
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
     failed = False
     with sync_playwright() as pw:
         for name, fn in (

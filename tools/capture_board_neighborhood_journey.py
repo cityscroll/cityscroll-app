@@ -362,7 +362,7 @@ def require_served_subjects(
 
 def launch_browser():
     try:
-        from playwright.sync_api import sync_playwright
+        from cityscroll_browser import sync_playwright
     except ImportError as error:  # pragma: no cover
         raise SystemExit(
             "Browser journey cannot run: Python Playwright is unavailable. "

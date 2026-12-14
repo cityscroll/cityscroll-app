@@ -113,7 +113,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--emit-json", action="store_true")
     args = parser.parse_args()
-    from playwright.sync_api import sync_playwright
+    from cityscroll_browser import sync_playwright
 
     server, base = start_server()
     try:

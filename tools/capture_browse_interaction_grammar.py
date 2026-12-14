@@ -13,7 +13,7 @@ import sys
 import tempfile
 import time
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]

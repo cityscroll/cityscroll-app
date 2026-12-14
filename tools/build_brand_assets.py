@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 import subprocess
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]

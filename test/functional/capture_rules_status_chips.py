@@ -20,7 +20,7 @@ import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from playwright.sync_api import Browser, Page, Route, sync_playwright
+from cityscroll_browser import Browser, Page, Route, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[2]

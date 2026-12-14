@@ -9,7 +9,7 @@ from __future__ import annotations
 import os
 from urllib.parse import parse_qs, urlparse
 
-from playwright.sync_api import Page, sync_playwright
+from cityscroll_browser import Page, sync_playwright
 
 
 BASE = os.environ.get("CROL_BASE", "http://localhost:8000").rstrip("/")

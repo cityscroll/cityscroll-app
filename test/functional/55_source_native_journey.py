@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urljoin
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = os.environ.get("CROL_BASE", "http://127.0.0.1:8000").rstrip("/")

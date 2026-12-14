@@ -17,7 +17,7 @@ import subprocess
 import threading
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 from lib.temp_workspace import cityscroll_temp_dir
 

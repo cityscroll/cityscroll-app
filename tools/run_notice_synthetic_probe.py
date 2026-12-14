@@ -85,7 +85,7 @@ def load_playwright() -> Any:
     path = browsers_path()
     os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(path)
     try:
-        from playwright.sync_api import sync_playwright
+        from cityscroll_browser import sync_playwright
     except ImportError as error:
         raise SystemExit(f"{RUNTIME_MISSING_ERROR} (no Playwright for {sys.executable}: {error})")
     if not any(path.glob("chromium-*")):

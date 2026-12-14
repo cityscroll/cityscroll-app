@@ -24,7 +24,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 from capture_guide_product_access import serve
 

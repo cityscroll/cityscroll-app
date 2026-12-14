@@ -11,7 +11,7 @@ import re
 import threading
 from urllib.parse import urlsplit
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[2]

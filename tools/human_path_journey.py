@@ -23,7 +23,7 @@ import os
 import sys
 import time
 
-from playwright.sync_api import sync_playwright
+from cityscroll_browser import sync_playwright
 
 
 def step(steps: list, ok: bool, name: str, detail: str = "") -> None:
