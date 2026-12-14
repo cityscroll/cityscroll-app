@@ -109,6 +109,10 @@ if [ "${CITYSCROLL_SKIP_R2_HYDRATE:-0}" != "1" ] && [ -f "tools/hydrate_r2_input
     --disposable-tree \
     --include-procurement \
     --allow-stale-procurement
+  # This runner is a warehouse producer, not a consumer build deriving from a
+  # pinned procurement group. Remove the consumer input receipt so procurement
+  # builders rebuild fresh artifacts with current sealed source provenance.
+  rm -f .artifacts/procurement-release-input-receipt.json
 fi
 
 # Bounded underlying acquisition for warehouse-dependent priority sources and
