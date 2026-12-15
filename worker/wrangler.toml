@@ -259,6 +259,11 @@ WRANGLER_ENV = ""
 # [[r2_buckets]]
 # binding = "SOURCE_VAULT"
 
+[[services]]
+binding = "WATCH_ROW_JUDGE"
+service = "cityscroll-procurement"
+entrypoint = "RowJudge"
+
 # Public content-addressed R2 data plane serving migrated /data/* datasets
 # from immutable sha256 blobs and atomic per-dataset channel manifests.
 [[r2_buckets]]

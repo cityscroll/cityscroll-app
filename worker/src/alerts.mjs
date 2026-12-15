@@ -46,6 +46,7 @@ import {
   rulesActionBandLabel,
 } from "./lib/rules_action_bands.mjs";
 import { encodeWatchFilter } from "./lib/filter.mjs";
+import { judgeWatchRows } from "./lib/watch_row_judge.mjs";
 import { runCheckbookPipeline } from "./checkbook.mjs";
 import { runMocsPlanPipeline } from "./mocs_plan.mjs";
 import { bumpStatAllTime, bumpCategoryStat, bumpHistDay } from "./lib/stats.mjs";
@@ -1064,7 +1065,7 @@ export async function processOneSub(env, s, ctx) {
       return { sub: s.key, skipped: "feature-gated", kind: "council-matter" };
     }
 
-    const forecasts = await matchForecasts(env, s, ctx.today);
+    const forecasts = Object.hasOwn(s.filter || {}, "judge") ? [] : await matchForecasts(env, s, ctx.today);
 
     // D1 fast path: use the notices mirror when DB is bound and its cursor is within 2 days
     // of today (mirror is fresh). Falls back to the live-SODA path on any failure or when the
@@ -1100,6 +1101,17 @@ export async function processOneSub(env, s, ctx) {
     // Narrowing counts only — nothing below reads the funnel to decide anything.
     const funnel = emptyFunnel();
     funnel.source_candidates = rows.length;
+    if (Object.hasOwn(s.filter || {}, "judge")) {
+      rows = await judgeWatchRows(env.WATCH_ROW_JUDGE, s.filter.judge, rows);
+      if (!rows) {
+        funnel.judge_unavailable = 1;
+        return {
+          sub: s.key, ...(previewId ? { previewId } : {}), kind: "subscription",
+          skipped: "judge-unavailable", freq: s.freq, selection_funnel: normalizeFunnel(funnel),
+        };
+      }
+      funnel.judge_rejected = funnel.source_candidates - rows.length;
+    }
     rows = rows.filter((row) => rowAfterDeliveryNotBefore(s, row));
     funnel.delivery_authorized = rows.length;
     const seen = await getSeen(env, s.key);
@@ -1161,6 +1173,9 @@ export async function processOneSub(env, s, ctx) {
     s = cutoff.watches[0] || s;
     if (s?.deleted) {
       return { sub: s.key, skipped: "deleted", kind: "subscription" };
+    }
+    if (outboxSection.skipped === "judge-changed") {
+      return { sub: s.key, kind: "subscription", skipped: outboxSection.skipped };
     }
     fresh = outboxSection.freshRows || fresh;
     // Forecasts are digest content too, and the rollup path counts them the same way.
@@ -1274,12 +1289,12 @@ export async function processOneSub(env, s, ctx) {
         // encodeWatchFilter()) or a lens deep-links don't cover (rezone links straight to ZAP
         // below, never through here).
         const w = encodeWatchFilter(s.lens, s.filter);
-        html = subDigestHtml(label, q.kind, fresh, unsubUrl, since, base, forecasts, lang, keywords, w, healthNote, sessionTok, manageUrl, ctx.today, catchUp);
+        html = subDigestHtml(label, q.kind, fresh, unsubUrl, since, base, forecasts, lang, keywords, w, healthNote, sessionTok, manageUrl, ctx.today, catchUp, s.filter?.judge?.floor);
       } else {
         subject = decision.action === "weekly-empty"
           ? `CityScroll: nothing new this week — ${label}`
           : `CityScroll: still watching — ${label}`;
-        html = quietHtml(label, decision.action, since, unsubUrl, lang, healthNote, manageUrl);
+        html = quietHtml(label, decision.action, since, unsubUrl, lang, healthNote, manageUrl, s.filter?.judge?.floor);
       }
       const payload = emailPayload(env, ctx.FROM, s.email, subject, html, `<${unsubUrl}>`, true);
       if (ctx.capturePreviews) preview = { subject, html, listUnsubscribe: `<${unsubUrl}>` };
@@ -1336,7 +1351,7 @@ export async function processOneSub(env, s, ctx) {
         }
       } else {
         // ALERTS_LIVE dry-run: render full payload, never call Resend / never bump counters.
-        if (!ctx.previewOnly && !ctx.suppressDryRunLogs) logDryRunEmail(payload);
+        if (!ctx.previewOnly && !ctx.suppressDryRunLogs) logDryRunEmail(payload, !!s.filter?.judge);
         if (ctx.onDryRun) await ctx.onDryRun();
       }
     }
@@ -1623,7 +1638,9 @@ export async function processAccountRollup(env, subs, ctx) {
           emitUsageEvent(env, { event: "digest_sent", lens: "account", surface: "email" });
         }
       } else {
-        if (!ctx.previewOnly && !ctx.suppressDryRunLogs) logDryRunEmail(payload);
+        if (!ctx.previewOnly && !ctx.suppressDryRunLogs) {
+          logDryRunEmail(payload, sections.some((sec) => sec.filter?.judge));
+        }
         if (ctx.onDryRun) await ctx.onDryRun();
       }
     }
@@ -1671,6 +1688,7 @@ export async function processAccountRollup(env, subs, ctx) {
         found: sec.found,
         action: sec.action,
         skipped: sec.skipped || null,
+        ...(sec.skipped === "judge-unavailable" ? { freq: sec.freq } : {}),
         error: sec.error || null,
         forecasts: sec.forecasts || 0,
         ...(sec.funnel ? { selection_funnel: normalizeFunnel(sec.funnel) } : {}),
@@ -1726,7 +1744,7 @@ async function evaluateSubSection(env, s, ctx) {
       return { ...base, status: SECTION_STATUS.SKIPPED, skipped: "feature-gated" };
     }
 
-    const forecasts = await matchForecasts(env, s, ctx.today);
+    const forecasts = Object.hasOwn(s.filter || {}, "judge") ? [] : await matchForecasts(env, s, ctx.today);
     const loaded = await loadWatchRows(env, s, ctx, q, { warnLabel: "alerts (rollup)" });
     if (loaded.evaluation?.status === TEXT_QUERY_EVAL_STATUS.unavailable) {
       return { ...base, status: SECTION_STATUS.SKIPPED, skipped: "text-query-unavailable", textQueryEvaluation: loaded.evaluation };
@@ -1747,6 +1765,14 @@ async function evaluateSubSection(env, s, ctx) {
     // Narrowing counts only — nothing below reads the funnel to decide anything.
     const funnel = emptyFunnel();
     funnel.source_candidates = rows.length;
+    if (Object.hasOwn(s.filter || {}, "judge")) {
+      rows = await judgeWatchRows(env.WATCH_ROW_JUDGE, s.filter.judge, rows);
+      if (!rows) {
+        funnel.judge_unavailable = 1;
+        return { ...base, status: SECTION_STATUS.SKIPPED, skipped: "judge-unavailable", funnel };
+      }
+      funnel.judge_rejected = funnel.source_candidates - rows.length;
+    }
     rows = rows.filter((row) => rowAfterDeliveryNotBefore(s, row));
     funnel.delivery_authorized = rows.length;
     const seen = await getSeen(env, s.key);
@@ -2279,6 +2305,10 @@ async function evaluateCatchUpSub(env, s, ctx) {
       };
     }
 
+    if (Object.hasOwn(s.filter || {}, "judge")) {
+      rows = await judgeWatchRows(env.WATCH_ROW_JUDGE, s.filter.judge, rows);
+      if (!rows) return { ...base, status: SECTION_STATUS.SKIPPED, skipped: "judge-unavailable", found: 0, new: 0 };
+    }
     rows = rows.filter((row) => rowAfterDeliveryNotBefore(s, row));
 
     // Property stage evaluation needs a set argument, but it must not read the legacy
@@ -2953,7 +2983,7 @@ function emailPayload(env, from, to, subject, html, listUnsub, oneClick) {
   return body;
 }
 
-function logDryRunEmail(payload) {
+function logDryRunEmail(payload, omitBody = false) {
   const safeUrl = (value) => String(value || "").replace(/([?&](?:token|s)=)[^&>\s]+/gi, "$1[redacted]");
   const safeHtml = payload.html ? payload.html.replace(/([?&](?:token|s)=)[^\"'&\s<]+/gi, "$1[redacted]") : payload.html;
   console.log("alerts dry-run (no send):", JSON.stringify({
@@ -2963,7 +2993,7 @@ function logDryRunEmail(payload) {
     subject: payload.subject,
     listUnsub: safeUrl(payload.headers?.["List-Unsubscribe"] || null),
     htmlBytes: payload.html ? payload.html.length : 0,
-    html: safeHtml,
+    ...(omitBody ? {} : { html: safeHtml }),
     headers: payload.headers ? { ...payload.headers, "List-Unsubscribe": safeUrl(payload.headers["List-Unsubscribe"]) } : null,
   }));
 }
@@ -3187,7 +3217,17 @@ function districtGroupedListHtml(rows, renderItem, esc) {
 // subs match by name, not keyword, so they pass none and get no evidence line, correctly).
 // w: this watch's encodeWatchFilter() output (w12-12) — null for a rezone digest, which links
 // straight to ZAP below and never touches CityScroll's own notice view.
-export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https://api.cityscroll.org", forecasts = [], lang = "en", keywords = [], w = null, healthNote = "", sessionTok = null, manageUrl = null, todayOverride = null, catchUp = false) {
+function judgeCoverage(floor) {
+  if (floor === "possible") return " Only strong and possible fits for your company.";
+  if (floor === "strong") return " Only strong fits for your company.";
+  return "";
+}
+
+function judgeNoteHtml(row, esc) {
+  return row.watch_judge_note ? ` <span style="color:#555;font-size:13px">${esc(row.watch_judge_note)}</span>` : "";
+}
+
+export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https://api.cityscroll.org", forecasts = [], lang = "en", keywords = [], w = null, healthNote = "", sessionTok = null, manageUrl = null, todayOverride = null, catchUp = false, judgeFloor = null) {
   const usd = (n) => (n == null || n === "" ? "" : "$" + Number(n).toLocaleString("en-US"));
   const esc = (s) => String(s == null ? "" : s).replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
   const cr = (id) => `https://a856-cityrecord.nyc.gov/RequestDetail/${encodeURIComponent(id)}`;
@@ -3351,7 +3391,7 @@ export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https:
       ? `<span style="color:#555;font-size:13px"><b>Matched at:</b> ${esc(propertyWatchStageLabel(r.property_watch.matched_at_stage))}${r.property_watch.transition ? ` · <b>${esc(r.property_watch.transition.label)}</b>` : ""}</span><br>`
       : "";
     const outcome = itemKind === "rules" ? renderCivicOutcomeTransition(r.post_event_outcome) : "";
-    return `<li data-digest-item="1"${itemClass} style="margin:0 0 14px"><b><a href="${noticeLink}">${titleHtml(titleText, ev, esc)}</a></b>
+    return `<li data-digest-item="1"${itemClass} style="margin:0 0 14px"><b><a href="${noticeLink}">${titleHtml(titleText, ev, esc)}</a></b>${judgeFloor ? judgeNoteHtml(r, esc) : ""}
       ${evidenceLineHtml(ev, esc, lang)}
       <span style="color:#555;font-size:13px">${meta}</span><br>
       ${propertyStage}
@@ -3431,7 +3471,7 @@ export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https:
     : "";
   return `<div style="font-family:Georgia,serif;max-width:620px">
     <h2 style="font-family:system-ui">CityScroll — ${esc(label)}</h2>
-    <p data-digest-coverage="${gapFill ? "catch-up" : "current"}" style="color:#555">${esc(countLine)}</p>
+    <p data-digest-coverage="${gapFill ? "catch-up" : "current"}" style="color:#555">${esc(countLine + judgeCoverage(judgeFloor))}</p>
     ${listHtml}
     ${forecastsHtml}
     ${healthNote}
@@ -3442,7 +3482,7 @@ export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https:
 // The "no news" email — a weekly check-in or a daily heartbeat. Same house style as the digest so
 // silence never reads as a malfunction: the subscriber hears from us on a predictable cadence.
 // Explicit still-subscribed sentence so quiet is never confused with an outage.
-export function quietHtml(label, action, since, unsubUrl, lang = "en", healthNote = "", manageUrl = null) {
+export function quietHtml(label, action, since, unsubUrl, lang = "en", healthNote = "", manageUrl = null, judgeFloor = null) {
   const esc = (s) => String(s == null ? "" : s).replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
   const sinceStr = since ? `since ${shortDate(since)}` : "so far";
   const leadKey = action === "weekly-empty" ? "quiet_nothing_week" : "quiet_still_watching";
@@ -3458,7 +3498,7 @@ export function quietHtml(label, action, since, unsubUrl, lang = "en", healthNot
     <h2 style="font-family:system-ui">CityScroll</h2>
     <p style="color:#333">${lead}</p>
     <p data-quiet-still-subscribed="1" style="color:#12181f;font-size:14px;margin:10px 0">${esc(stillTpl)}</p>
-    <p style="color:#666;font-size:13px">${esc(emailT(lang, "quiet_working"))}</p>
+    <p style="color:#666;font-size:13px">${esc(emailT(lang, "quiet_working") + judgeCoverage(judgeFloor))}</p>
     ${healthNote}
     <p style="color:#999;font-size:12px">${esc(emailT(lang, "quiet_subscribed"))} <a href="${esc(unsubUrl)}">${esc(emailT(lang, "digest_unsubscribe"))}</a> (one-click — ${esc(emailT(lang, "digest_unsub_immediate"))})${manageLine}. ${esc(emailT(lang, "digest_prefs_cutover"))}</p>
   </div>`;
@@ -3501,6 +3541,9 @@ export function rollupDigestHtml({
   const summaryLine = gapFill
     ? `${emailT(lang, "catch_up_intro", { n: totalNew, date: shortDate(since) })} · ${watchBit}`
     : `${totalNew} new · ${watchBit}${sinceBit}`;
+  const judgedCoverage = sections.filter((sec) => !sec.skipped && sec.filter?.judge)
+    .map((sec) => `${sections.length > 1 ? ` · ${sec.label || sec.queryLabel || "Watch"}:` : ""}${judgeCoverage(sec.filter.judge.floor)}`)
+    .join("");
   const today = /^\d{4}-\d{2}-\d{2}/.test(String(todayOverride || ""))
     ? String(todayOverride).slice(0, 10)
     : new Date().toISOString().slice(0, 10);
@@ -3646,7 +3689,7 @@ export function rollupDigestHtml({
         ? `<span style="color:#555;font-size:13px"><b>Matched at:</b> ${esc(propertyWatchStageLabel(r.property_watch.matched_at_stage))}${r.property_watch.transition ? ` · <b>${esc(r.property_watch.transition.label)}</b>` : ""}</span><br>`
         : "";
       const outcome = itemKind === "rules" ? renderCivicOutcomeTransition(r.post_event_outcome) : "";
-      return `<li data-digest-item="1"${itemClass} style="margin:0 0 12px"><b><a href="${noticeLink}">${titleHtml(titleText, ev, esc)}</a></b>
+      return `<li data-digest-item="1"${itemClass} style="margin:0 0 12px"><b><a href="${noticeLink}">${titleHtml(titleText, ev, esc)}</a></b>${sec.filter?.judge ? judgeNoteHtml(r, esc) : ""}
         ${evidenceLineHtml(ev, esc, lang)}
         <span style="color:#555;font-size:13px">${meta}</span><br>
         ${propertyStage}
@@ -3679,7 +3722,7 @@ export function rollupDigestHtml({
   const unsubImmediate = emailT(lang, "digest_unsub_immediate") || UNSUB_IMMEDIATE_COPY;
   return `<div style="font-family:Georgia,serif;max-width:620px">
     <h2 style="font-family:system-ui">CityScroll — your daily digest</h2>
-    <p data-rollup-summary="1" data-digest-coverage="${gapFill ? "catch-up" : "current"}" style="color:#555;font-size:14px">${esc(summaryLine)}</p>
+    <p data-rollup-summary="1" data-digest-coverage="${gapFill ? "catch-up" : "current"}" style="color:#555;font-size:14px">${esc(summaryLine + judgedCoverage)}</p>
     ${tocHtml}
     ${sectionHtml}
     <p style="color:#999;font-size:12px;margin-top:20px">

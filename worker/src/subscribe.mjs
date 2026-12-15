@@ -108,7 +108,10 @@ export async function handleSubscribe(req, env, { verifyTurnstile = verifySignup
   const lang = typeof body.lang === "string" ? body.lang : "en";
   if (!topicless) {
     const prepared = prepareWatchFilter(lens, body.filter);
-    if (!prepared.ok) return reply(req, { ok: false, reason: "unsupported-scope" }, 400, cors);
+    if (!prepared.ok) {
+      const reason = prepared.reason?.startsWith("judge-") ? prepared.reason : "unsupported-scope";
+      return reply(req, { ok: false, reason }, 400, cors);
+    }
     const resolvedMatter = resolveExactCouncilMatterWatch({ lens: prepared.lens, filter: prepared.filter });
     if (resolvedMatter.attempted && resolvedMatter.status !== "ok") {
       return reply(req, { ok: false, reason: "unsupported-scope" }, 400, cors);

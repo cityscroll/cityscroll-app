@@ -6,6 +6,8 @@
 // `filter` is that lens's already-sanitized filter (lib/filter.mjs sanitize()), so the daily
 // cron can replay it as a deterministic, free SODA query — no model call per run.
 
+import { canonicalWatchJudge } from "./watch_row_judge.mjs";
+
 export const CHANNELS = ["email", "sms"];
 export const FREQS = ["daily", "weekly"];
 // Canonical stored source for the weekly Contracts default. Kept stable so the
@@ -396,7 +398,9 @@ export async function ensureSubscriptionIdentity(record, legacyKey) {
 // same alert isn't stored twice. (Hashing is done by the caller via Web Crypto.)
 // IMPORTANT: `lang` is deliberately excluded — changing language must not duplicate a watch.
 export function subCanonical({ email, lens, filter }) {
-  return JSON.stringify({ email: normalizeEmail(email), lens, filter: filter || {} });
+  const judge = canonicalWatchJudge(filter?.judge);
+  const canonicalFilter = judge ? { ...filter, judge } : filter || {};
+  return JSON.stringify({ email: normalizeEmail(email), lens, filter: canonicalFilter });
 }
 
 /** Stable KV key shared by immediate signup and legacy confirmation-link replay. */

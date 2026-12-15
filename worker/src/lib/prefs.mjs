@@ -7,7 +7,7 @@
 // No passwords / full accounts — identity comes from the signed email link.
 
 import { normalizeEmail, FREQS, SUPPORTED_LANGS } from "./subscriptions.mjs";
-import { admitTextQuery, sanitize } from "./filter.mjs";
+import { admitTextQuery, admitWatchJudge, publicWatchFilter, sanitize } from "./filter.mjs";
 import { describeFilter } from "./confirm_email.mjs";
 import { stampWatchQueryRevision } from "./watch_query_revision.mjs";
 import { parseTextQueryControlParams, watchFilterFromTextQueryControls } from "../../../site/watch_text_query_ui.mjs";
@@ -54,7 +54,7 @@ export function toPrefsWatchRow(sub, key) {
   return {
     key: k,
     lens,
-    filter,
+    filter: publicWatchFilter(filter),
     query: describeFilter(lens, filter),
     freq: FREQS.includes(sub.freq) ? sub.freq : "daily",
     lang: SUPPORTED_LANGS.includes(sub.lang) ? sub.lang : "en",
@@ -93,6 +93,8 @@ export function applyWatchPatch(record, patch = {}) {
     // persisted watch instead of silently dropping the expression — sanitize
     // alone would convert a precise watch into an unfiltered one.
     const merged = { ...(next.filter || {}), ...patch.filter };
+    const judge = admitWatchJudge(lens, merged);
+    if (!judge.ok) return judge;
     const admission = admitTextQuery(lens, merged);
     if (!admission.ok) return { ok: false, reason: `text-query-${admission.code}` };
     next.filter = sanitize(lens, merged);

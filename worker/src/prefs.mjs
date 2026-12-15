@@ -506,7 +506,7 @@ function prefsHtmlResponse(email, watches, token, flash) {
   `;
 
   return new Response(htmlPage("Manage your watches", body), {
-    status: 200,
+    status: flash?.error?.startsWith("judge-") ? 400 : 200,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
   });
 }

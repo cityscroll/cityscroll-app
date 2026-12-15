@@ -295,3 +295,34 @@ test("e2e plus-tag explicit watches are marked test and stay out of real subscri
   assert.equal(record.status, "test");
   assert.equal(sent.length, 1, "welcome still discloses the watch; real digests stay skipped");
 });
+
+test("a malformed row judge returns a field-specific signup error", async () => {
+  const environment = configured();
+  const sent = [];
+  const response = await submit(environment, {
+    email: "reader@example.com", lens: "money",
+    filter: { keywords: ["repairs"], judge: { floor: "strong", profile: {} } },
+  }, sent);
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { ok: false, reason: "judge-invalid" });
+  assert.deepEqual((await environment.SUBS.list({ prefix: "sub:" })).keys, []);
+  assert.deepEqual(sent, []);
+});
+
+test("unsubscribe removes the watch with its reader profile", async () => {
+  const { request } = (await import("./fixtures/watch_row_judge.json", { with: { type: "json" } })).default;
+  const { signToken } = await import("optin-token");
+  const { handleUnsubscribe } = await import("../src/unsubscribe.mjs");
+  const key = "sub:judged";
+  const choice = { floor: request.floor, profile: request.profile };
+  const env = configured();
+  await env.SUBS.put(key, JSON.stringify({ email: "reader@example.com", lens: "money", filter: { judge: choice }, freq: "daily" }));
+  assert.deepEqual(JSON.parse(await env.SUBS.get(key)).filter.judge, choice);
+  const token = await signToken(env.TOKEN_SECRET, { k: key }, { ttlSeconds: 3600 });
+  const response = await handleUnsubscribe(
+    new Request(`https://api.cityscroll.org/unsubscribe?token=${encodeURIComponent(token)}`), env,
+  );
+  assert.equal(response.status, 200);
+  assert.equal(await env.SUBS.get(key), null);
+  assert.doesNotMatch(await env.ALERT_STATE.get("watchlog:latest"), /"judge"|"profile"|"roofing"/);
+});

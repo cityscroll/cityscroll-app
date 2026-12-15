@@ -38,6 +38,7 @@ const BINDING_SECTIONS = new Map([
   ["d1_databases", "D1 database"],
   ["kv_namespaces", "KV namespace"],
   ["r2_buckets", "R2 bucket"],
+  ["services", "Worker service binding"],
   ["analytics_engine_datasets", "Analytics Engine dataset"],
   ["queues.producers", "Queue producer"],
   ["queues.consumers", "Queue consumer"],
@@ -145,6 +146,7 @@ export function parseWranglerConfig(text) {
     if (["database_name", "dataset", "queue", "bucket_name", "id"].includes(field.key)) {
       pending.resource = pending.resource ?? field.value;
     }
+    if (section === "services" && field.key === "entrypoint") pending.resource = field.value;
   }
   flushPending();
 

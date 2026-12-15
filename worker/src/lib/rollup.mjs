@@ -244,6 +244,9 @@ export function rollupTocEntries(sections = []) {
     const label = sec.label || sec.queryLabel || sec.lens || "Watch";
     const id = rollupSectionAnchorId(label, i);
     if (sec.skipped) {
+      if (sec.skipped === "judge-unavailable" || sec.skipped === "judge-changed") {
+        return { id, label, count: 0, quiet: true, skipped: sec.skipped, statusLabel: "fit check unavailable" };
+      }
       const statusLabel = sec.skipped === "weekly"
         ? "weekly — next Monday"
         : sec.skipped === "paused"

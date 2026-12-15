@@ -210,6 +210,7 @@ export function toDigestRow(r) {
   };
   // Additive deadline transport: preserve projected metadata when a caller
   // already attached it (native digest merge / tests). Absent stays absent.
+  if (typeof r.category === "string") row.category_description = r.category;
   if (r.response_deadline) row.response_deadline = r.response_deadline;
   if (r.bid_opening) row.bid_opening = r.bid_opening;
   return row;

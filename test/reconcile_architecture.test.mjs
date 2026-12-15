@@ -345,6 +345,7 @@ test("architecture facts observe four cron triggers, active DATA_PLANE R2 bindin
       "RUM_ANALYTICS",
       "SUBS",
       "USAGE_ANALYTICS",
+      "WATCH_ROW_JUDGE",
       "queues.consumers:crol-digest-shadow-rebuild",
       "queues.consumers:crol-digest-shadow-rebuild-dlq",
       "queues.consumers:crol-digests",

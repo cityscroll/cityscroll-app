@@ -30,6 +30,7 @@
  *    constraint is not a permanent bar).
  */
 
+import { canonicalWatchJudge } from "./watch_row_judge.mjs";
 import { canonicalTextQuery } from "../../../site/watch_text_query.mjs";
 import {
   decideMeetingTextQuery,
@@ -316,6 +317,18 @@ export async function applyPreparedDigestQueryRevisionCutoff(env, watches, secti
       }
       continue;
     }
+    const preparedJudge = section.filter?.judge;
+    const currentJudge = watch.filter?.judge;
+    if ((preparedJudge != null || currentJudge != null) &&
+        JSON.stringify(canonicalWatchJudge(preparedJudge)) !== JSON.stringify(canonicalWatchJudge(currentJudge))) {
+      Object.assign(section, {
+        skipped: "judge-changed", status: "skipped", action: "none", new: 0, forecasts: 0,
+        freshRows: [], forecastRows: [], outboxItems: [], noticeIds: [], markSeenIds: [],
+      });
+      summary.rebuilt = true;
+      continue;
+    }
+    if (currentJudge && section.skipped) continue;
     const expression = watch.filter?.text_query || null;
     let recon = { cancelled: [], restored: [], query_revision: queryRevisionForFilter(watch.filter) };
     if (expression) {
@@ -330,7 +343,10 @@ export async function applyPreparedDigestQueryRevisionCutoff(env, watches, secti
       for (const item of membership) {
         if (item.status === "owed" && recon.restored.includes(item.item_id)) {
           const row = payloadRow(item);
-          if (row) restoredRows.push(row);
+          const eligible = currentJudge
+            ? section.sourceRows?.find((candidate) => candidate.request_id === row?.request_id && candidate.watch_judge_note)
+            : row;
+          if (eligible) restoredRows.push(eligible);
         }
       }
     }
@@ -355,6 +371,10 @@ export async function applyPreparedDigestQueryRevisionCutoff(env, watches, secti
       summary.restored.push(...recon.restored);
     }
     applyMembershipToSection(section, { cancelled: drop }, restoredRows);
+    if (currentJudge && section.freshRows?.length) {
+      const sourceOrder = new Map(section.sourceRows.map((row, index) => [row.request_id, index]));
+      section.freshRows.sort((left, right) => sourceOrder.get(left.request_id) - sourceOrder.get(right.request_id));
+    }
     section.queryRevision = recon.query_revision;
   }
 

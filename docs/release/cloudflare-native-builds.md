@@ -103,6 +103,7 @@ commented-out declaration is a reserved seam, not custody.
 | `FEEDBACK` | KV namespace | active |
 | `USAGE_ANALYTICS` | Analytics Engine dataset `crol_usage_events_v1` | active |
 | `RUM_ANALYTICS` | Analytics Engine dataset `crol_rum_observations_v1` | active |
+| `WATCH_ROW_JUDGE` | Worker service binding to the `RowJudge` entrypoint | active |
 | `DIGEST_QUEUE` | Queue producer for `crol-digests` | active |
 | `DIGEST_SHADOW_QUEUE` | Queue producer for `crol-digest-shadow-rebuild` | active |
 | `queues.consumers:crol-digest-shadow-rebuild` | Queue consumer for `crol-digest-shadow-rebuild` | active |

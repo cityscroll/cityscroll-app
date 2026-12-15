@@ -22,6 +22,9 @@ export const SKIP_TABLE = Object.freeze({
   'text-query-incomplete': [VERDICT.HELD, 'source-incomplete'],
   'land-geography-artifact-unavailable': [VERDICT.HELD, 'source-unavailable'],
   'award-lookup-failed': [VERDICT.HELD, 'source-unavailable'],
+  // The row judge gates delivery; without a current decision the watch waits and no state advances.
+  'judge-unavailable': [VERDICT.HELD, 'judge-unavailable'],
+  'judge-changed': [VERDICT.HELD, 'judge-changed'],
   'weekly': [VERDICT.IDLE, 'not-due'],
   'empty': [VERDICT.IDLE, 'empty-section'],
   'bad-job': [VERDICT.FAILED, 'bad-job'],

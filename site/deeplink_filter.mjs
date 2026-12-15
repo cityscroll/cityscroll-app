@@ -17,7 +17,7 @@ import { canonicalMeetingAvailability } from "./meeting_availability_filter.mjs"
 // rather than break rendering.
 const DEEPLINK_LENSES = {
   // Keep field-for-field parity with worker/src/lib/filter.mjs LENSES (deeplink_watch.test).
-  money:    ["keywords", "agency", "minAmount", "maxAmount", "category", "months", "noticeType", "excludeSpecial", "closingWeek", "minRemainingDays", "route", "name", "tab", "entity_refs_all", "connection_relation", "geographies", "place_role", "procurement_id", "processState"],
+  money:    ["keywords", "agency", "minAmount", "maxAmount", "category", "months", "noticeType", "excludeSpecial", "closingWeek", "minRemainingDays", "route", "name", "tab", "entity_refs_all", "connection_relation", "geographies", "place_role", "procurement_id", "processState", "judge"],
   people:   ["keywords", "lookupType", "view", "interest", "interestArea", "interestLabel", "examNumber", "subject_refs_all"],
   land:     ["keywords", "boro", "status", "stage", "communityDistrict", "councilDistrict", "nearMe", "procedure", "family", "regulatoryEffect", "filingEvidence", "futureAction", "attendance", "geographies", "place_role"],
   property: ["keywords", "agency", "process", "stage", "asset", "saleMethod", "priceBand", "sort", "borough", "neighborhood", "communityDistrict", "nearMe", "geographies", "place_role"],
@@ -191,6 +191,8 @@ function sanitizeDeepLinkFilter(lens, input){
   if(!out.access) delete out.access;
   if(!out.procurement_id) delete out.procurement_id;
   if(!out.processState) delete out.processState;
+  // Public watch links carry the query scope only: a judge choice never survives a deep link.
+  delete out.judge;
   if(!out.availability) delete out.availability;
   if(!out.provision_id) delete out.provision_id;
   if(!out.matter_ref) delete out.matter_ref;
