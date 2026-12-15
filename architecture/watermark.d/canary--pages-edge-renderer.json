@@ -2,8 +2,8 @@
   "schema": "cityscroll.architecture.watermark-shard.v1",
   "id": "canary:pages-edge-renderer",
   "owner": "canary:pages-edge-renderer",
-  "updated_at": "2026-12-15T09:12:14-05:00",
-  "commit": "ab97b06d73307942d2e74201c8a3fcd8f09a3ab1",
+  "updated_at": "2026-12-15T09:40:25-05:00",
+  "commit": "e96ff83a25d4f7b4c0c8f39f2686abc0ed64387c",
   "value": {
     "path": "site/pages_edge.mjs",
     "count": 23,
