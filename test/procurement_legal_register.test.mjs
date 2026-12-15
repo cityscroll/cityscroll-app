@@ -80,10 +80,10 @@ function rejects(mutate, pattern, { mutateSources } = {}) {
 test("(i) the seed validates against the baseline policy registry and retained sources", () => {
   validateProcurementPolicyRegistry(policyRegistry);
   assert.equal(validateLegalRegister(register, { policyRegistry, sources }), true);
-  assert.equal(register.entries.length, 52);
+  assert.equal(register.entries.length, 53);
   const counts = {};
   for (const e of register.entries) counts[e.review.status] = (counts[e.review.status] || 0) + 1;
-  assert.deepEqual(counts, { source_checked: 28, unreviewed: 24 });
+  assert.deepEqual(counts, { source_checked: 29, unreviewed: 24 });
   assert.equal(register.entries.filter((e) => e.review.status === "practitioner_reviewed").length, 0);
 });
 
@@ -93,7 +93,7 @@ test("(ii) every source_checked quote occurs literally in its retained source an
     assert.equal(register.sources.files[file].sha256, meta.sha256, file);
   }
   const checked = register.entries.filter((e) => e.review.status === "source_checked");
-  assert.equal(checked.length, 28);
+  assert.equal(checked.length, 29);
   for (const e of checked) {
     const a = e.authority;
     const text = sources[a.source_file];
@@ -246,15 +246,23 @@ test("(vii) every consumer path exists in the engine tree", () => {
 
 test("(viii) registerKnownAsOf returns what was believed on a recorded date", () => {
   const corrected = structuredClone(register);
-  const v1 = corrected.entries.find((e) => e.id.endsWith("from_2023_12_08"));
-  const v2 = { ...structuredClone(v1), record_version: 2, recorded_at: "2026-11-12", effective_from: "2023-12-19",
+  const id = "nyc.charter.311.i.1.mwbe_small_purchase_ceiling.from_2023_12_08";
+  const beforeRefresh = registerKnownAsOf(register, "2026-12-14").entries.find((e) => e.id === id);
+  const afterRefresh = registerKnownAsOf(register, "2026-12-15").entries.find((e) => e.id === id);
+  assert.equal(beforeRefresh.record_version, 1);
+  assert.equal(afterRefresh.record_version, 2);
+  assert.deepEqual(afterRefresh.effect, beforeRefresh.effect);
+  assert.equal(afterRefresh.effective_to, null);
+  assert.equal(afterRefresh.authority.quote, beforeRefresh.authority.quote);
+  assert.equal(afterRefresh.authority.context_quote, beforeRefresh.authority.context_quote);
+  assert.equal(effectFor({}, "mwbe_small_purchase_max_usd", { asOf: "2027-01-01", ...ctx }).value, 1500000);
+
+  const v3 = { ...structuredClone(afterRefresh), record_version: 3, recorded_at: "2026-12-16", effective_from: "2023-12-19",
     notes: "Hypothetical corrected reading for the test only." };
-  corrected.entries.push(v2);
+  corrected.entries.push(v3);
   assert.equal(validateLegalRegister(corrected, { policyRegistry, sources }), true);
-  const then = registerKnownAsOf(corrected, NOW).entries.find((e) => e.id === v1.id);
-  const later = registerKnownAsOf(corrected, "2026-11-12").entries.find((e) => e.id === v1.id);
-  assert.equal(then.record_version, 1);
-  assert.equal(later.record_version, 2);
+  const later = registerKnownAsOf(corrected, "2026-12-16").entries.find((e) => e.id === id);
+  assert.equal(later.record_version, 3);
   assert.equal(effectFor({}, "mwbe_small_purchase_max_usd", { asOf: "2023-12-10", register: registerKnownAsOf(corrected, NOW), policyRegistry }).value, 1500000);
   assert.equal(effectFor({}, "mwbe_small_purchase_max_usd", { asOf: "2023-12-10", register: corrected, policyRegistry }).value, "unknown");
   assert.equal(registerKnownAsOf(corrected, "2026-11-10").entries.length, 0);
