@@ -14,6 +14,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { BROWSE_GROUPS } from "../site/browse_view.mjs";
+import { evaluateMandateNodeWorthiness } from "../site/mandate_document.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -259,7 +260,60 @@ export function auditOntologyGrounding(doc) {
   };
 }
 
-export function buildBareRecordScorecard({ root = REPO_ROOT, browseGroups = BROWSE_GROUPS } = {}) {
+export function auditRulesRulemakingStitch(doc) {
+  if (!doc || !Array.isArray(doc.rows)) {
+    return {
+      available: false,
+      reason: "site/data/rules_domain_observations.json missing or malformed",
+    };
+  }
+  const rows = doc.rows;
+  const multiRows = rows.filter(
+    (row) => row?.rulemaking_join?.matched && (row?.rulemaking_join?.notice_count || 0) > 1,
+  );
+  const subjects = new Set(multiRows.map((row) => row.rulemaking_subject_ref).filter(Boolean));
+  return {
+    available: true,
+    retrieved_at: doc.retrieved_at || null,
+    row_count: rows.length,
+    multi_notice_row_count: multiRows.length,
+    multi_notice_rate: roundRate(multiRows.length, rows.length),
+    distinct_multi_notice_subjects: subjects.size,
+  };
+}
+
+export function auditMandateWorthiness(obligationsDoc, backlinksDoc) {
+  if (!obligationsDoc || !obligationsDoc.by_agency || typeof obligationsDoc.by_agency !== "object") {
+    return {
+      available: false,
+      reason: "obligations lookup not supplied",
+    };
+  }
+  const rows = Object.values(obligationsDoc.by_agency).flatMap((bucket) =>
+    Array.isArray(bucket?.obligations) ? bucket.obligations : [],
+  );
+  let worthyCount = 0;
+  let inlineOnlyCount = 0;
+  for (const row of rows) {
+    const res = evaluateMandateNodeWorthiness(row, {
+      backlinksLookup: backlinksDoc,
+      obligationsLookup: obligationsDoc,
+    });
+    if (res.worthy) worthyCount += 1;
+    else inlineOnlyCount += 1;
+  }
+  return {
+    available: true,
+    generated_at: obligationsDoc.generated_at || null,
+    total_obligations: rows.length,
+    worthy_count: worthyCount,
+    worthy_rate: roundRate(worthyCount, rows.length),
+    inline_only_count: inlineOnlyCount,
+    inline_only_rate: roundRate(inlineOnlyCount, rows.length),
+  };
+}
+
+export function buildBareRecordScorecard({ root = REPO_ROOT, browseGroups = BROWSE_GROUPS, agencyObligations = null } = {}) {
   const dataDir = path.join(root, "site", "data");
   const propertyCrossDomain = readJsonIfExists(path.join(dataDir, "property_cross_domain_lookup.json"));
   const vendorFootprint = readJsonIfExists(path.join(dataDir, "vendor_footprint_coverage.json"));
@@ -268,6 +322,7 @@ export function buildBareRecordScorecard({ root = REPO_ROOT, browseGroups = BROW
     path.join(dataDir, "non_council_outcome_sources", "community_board_graph_census.json"),
   );
   const mandateBacklinks = readJsonIfExists(path.join(dataDir, "notice_mandate_backlinks_lookup.json"));
+  const rulesDomain = readJsonIfExists(path.join(dataDir, "rules_domain_observations.json"));
   const councilLandMatters = readJsonIfExists(path.join(dataDir, "council_land_matter_links.json"));
   const ontology = readJsonIfExists(path.join(root, "ontology", "registry.v0.json"));
 
@@ -279,6 +334,8 @@ export function buildBareRecordScorecard({ root = REPO_ROOT, browseGroups = BROW
       vendors: auditVendors(vendorFootprint, dosLookup),
       community_boards: auditCommunityBoardCensus(cbCensus),
       mandate_backlinks: auditMandateBacklinks(mandateBacklinks),
+      mandate_worthiness: auditMandateWorthiness(agencyObligations, mandateBacklinks),
+      rules_rulemaking_stitch: auditRulesRulemakingStitch(rulesDomain),
       council_land_matters: auditCouncilLandMatters(councilLandMatters),
       ontology: auditOntologyGrounding(ontology),
     },
@@ -357,6 +414,16 @@ export function formatScorecardText(scorecard) {
   if (f.mandate_backlinks.available) {
     lines.push(
       `- Mandate backlinks: ${f.mandate_backlinks.linked_notice_count} notices, ${f.mandate_backlinks.linked_edge_count} edges`,
+    );
+  }
+  if (f.mandate_worthiness?.available) {
+    lines.push(
+      `- Mandate node-worthiness: ${f.mandate_worthiness.worthy_count}/${f.mandate_worthiness.total_obligations} linked (${(f.mandate_worthiness.worthy_rate * 100).toFixed(2)}%), ${f.mandate_worthiness.inline_only_count} inline-only`,
+    );
+  }
+  if (f.rules_rulemaking_stitch?.available) {
+    lines.push(
+      `- Rules multi-stage stitch: ${f.rules_rulemaking_stitch.multi_notice_row_count}/${f.rules_rulemaking_stitch.row_count} rows (${(f.rules_rulemaking_stitch.multi_notice_rate * 100).toFixed(1)}%) across ${f.rules_rulemaking_stitch.distinct_multi_notice_subjects} rulemakings`,
     );
   }
   if (f.council_land_matters.available) {
