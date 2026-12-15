@@ -1184,15 +1184,11 @@ function main(argv = process.argv.slice(2)) {
   const registry = readJson(join(root, "site/data/source_contracts.json"));
   const errors = validateFirstClassRefreshContracts(registry, { root });
   if (errors.length) throw new Error(`invalid first-class refresh contracts:\n${errors.join("\n")}`);
-  if (argv.includes("--check-registry")) console.log(`first-class refresh registry complete: ${registry.first_class_artifacts.length} artifacts`);
-  if (argv.includes("--write-plan")) {
-    const output = resolve(root, option(argv, "--plan-out", relative(root, PLAN_PATH)));
-    const r2RegistryFile = join(root, R2_REGISTRY_PATH);
-    writeJson(output, buildScheduledRefreshPlan(registry, {
-      r2Registry: existsSync(r2RegistryFile) ? readJson(r2RegistryFile) : null,
-    }));
-    console.log(`wrote ${relative(root, output)}`);
+  if (argv.includes("--list-due") && ["--run-due", "--write-plan", "--write-report", "--check-production", "--check-registry"]
+    .some((flag) => argv.includes(flag))) {
+    throw new Error("--list-due is a read-only preview and cannot be combined with execution, write or check modes");
   }
+  if (argv.includes("--check-registry")) console.log(`first-class refresh registry complete: ${registry.first_class_artifacts.length} artifacts`);
   const tier = option(argv, "--tier", "all");
   if (!FIRST_CLASS_REFRESH_TIERS.includes(tier)) {
     throw new Error(`unknown first-class refresh tier: ${tier}`);
@@ -1218,6 +1214,16 @@ function main(argv = process.argv.slice(2)) {
         builder_command: artifact.builder_command,
       })),
     }, null, 2));
+    // Here --run-all expands the preview only. Never fall through to acquisition.
+    return;
+  }
+  if (argv.includes("--write-plan")) {
+    const output = resolve(root, option(argv, "--plan-out", relative(root, PLAN_PATH)));
+    const r2RegistryFile = join(root, R2_REGISTRY_PATH);
+    writeJson(output, buildScheduledRefreshPlan(registry, {
+      r2Registry: existsSync(r2RegistryFile) ? readJson(r2RegistryFile) : null,
+    }));
+    console.log(`wrote ${relative(root, output)}`);
   }
   let refreshReceipt = null;
   if (argv.includes("--run-due") || argv.includes("--run-all")) {
