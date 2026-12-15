@@ -832,6 +832,8 @@ function relationRecordMarkup(row, kind, source) {
 
 function meetingHostLabel(row) {
   if (row.committee_name) return row.committee_name;
+  if (row.committee && typeof row.committee === "object" && row.committee.name) return row.committee.name;
+  if (typeof row.committee === "string" && row.committee.trim()) return row.committee.trim();
   if (String(row.from || "").startsWith("community-board-committee:")) return "Community Board committee";
   if (/full board/i.test(String(row.target_name || row.label || ""))) return "Full Board";
   return "Community Board";

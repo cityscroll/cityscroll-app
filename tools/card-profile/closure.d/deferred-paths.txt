@@ -111,6 +111,7 @@ site/data/legislative_matter_index.json
 site/data/legistar_sources/verification_receipts/legistar_depth_2026-07-30.json
 site/data/legistar_sources/verification_receipts/meeting_person_votes_2026-08-11.json
 site/data/legistar_sources/verification_receipts/meeting_person_votes_materialization_2026-08-11.json
+site/data/legistar_sources/verification_receipts/upcoming_council_meetings_latest.json
 site/data/mcp_tool_catalog.json
 site/data/meetings_location_residual_receipt.json
 site/data/meetings_location_residual_sources.json

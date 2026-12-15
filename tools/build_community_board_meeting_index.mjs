@@ -109,6 +109,74 @@ function boardCommunityDistrict(board) {
   return prefix ? `${prefix}${match[2]}` : null;
 }
 
+export function extractExplicitCommitteeFromTitle(title) {
+  const raw = clean(title, 300);
+  if (!raw) return null;
+  // Plural "committees" signals a joint or multi-committee meeting; do not collapse to one body.
+  if (/\bcommittees\b/i.test(raw)) return null;
+  if (/\bfull\s+board\b/i.test(raw) && !/\bexecutive\s+committee\b/i.test(raw)) return null;
+
+  const cleaned = raw
+    .replace(/^(?:CANCELED|CANCELLED|RESCHEDULED|POSTPONED)\s*[:–—-]\s*/i, "")
+    .replace(/^(?:(?:Manhattan|Brooklyn|Bronx|Queens|Staten\s+Island)\s+)?CB\s*\d+\s*(?:[:–—-]\s*|\s+)/i, "")
+    .replace(/^Public\s+Hearing(?:\s+on\b[^&]+?)?\s*(?:&|and|\+)\s*/i, "");
+
+  // Publisher pattern: "Committee Meeting: Arts and Culture" or "Committee Meeting – Public Safety"
+  const colonMatch = cleaned.match(/^Committee\s+Meeting\s*[:–—-]\s*(.+?)$/i);
+  if (colonMatch) {
+    const body = colonMatch[1]
+      .replace(/\s*[:–—-]\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d+.*$/i, "")
+      .replace(/\s+/g, " ")
+      .replace(/^[-:–—,\s]+|[-:–—,\s]+$/g, "")
+      .trim();
+    if (!body || /\bPublic\s+Hearing\b/i.test(body)) return null;
+    return /\bCommittee$/i.test(body) ? body : `${body} Committee`;
+  }
+
+  const match = cleaned.match(/^([A-Za-z0-9,&/()'"\u2018\u2019\-.\s]{2,110}?\bCommittee)\b/i);
+  if (!match) return null;
+  const name = match[1]
+    .replace(/\s+/g, " ")
+    .replace(/^[-:–—,\s]+|[-:–—,\s]+$/g, "")
+    .trim();
+  if (!name || /^Committee$/i.test(name) || /\bPublic\s+Hearing\b/i.test(name)) return null;
+  return name;
+}
+
+export function classifyCommunityBoardProceedingForm(record) {
+  const existing = clean(record?.proceeding_form, 60).toLowerCase();
+  if (existing === "public_hearing" || existing === "special_meeting" || existing === "meeting") {
+    return existing;
+  }
+  const title = clean(record?.title, 300);
+  if (/\bpublic\s+hearings?\b/i.test(title)) return "public_hearing";
+  if (/\bspecial\s+(?:board\s+|committee\s+|general\s+board\s+)?meeting\b/i.test(title)) {
+    return "special_meeting";
+  }
+  if (record?.record_kind === "event") return "meeting";
+  return null;
+}
+
+export function classifyCommunityBoardDocumentKind(record) {
+  const existing = clean(record?.document_kind, 60).toLowerCase();
+  if (existing) return existing;
+  if (record?.record_kind !== "document") return null;
+  const evidence = [
+    record?.source_record_id,
+    record?.record_id,
+    record?.document_url,
+    record?.record_url,
+    record?.source_url,
+    record?.title,
+  ].filter(Boolean).join(" ");
+  const hasAgenda = /\bagenda\b/i.test(evidence);
+  const hasMinutes = /\bminutes\b/i.test(evidence);
+  if (hasAgenda && hasMinutes) return "agenda_and_minutes";
+  if (hasAgenda) return "agenda";
+  if (hasMinutes) return "minutes";
+  return "document";
+}
+
 function committeeFromRecord(record) {
   if (record?.committee?.name) return record.committee;
   if (record?.convening_body_id && record?.convening_body_label) {
@@ -116,6 +184,15 @@ function committeeFromRecord(record) {
       name: record.convening_body_label,
       href: record.committee?.url || null,
       publisher_identifier: record.convening_body_publisher_identifier || null,
+    };
+  }
+  const titleCommittee = extractExplicitCommitteeFromTitle(record?.title);
+  if (titleCommittee) {
+    return {
+      name: titleCommittee,
+      href: null,
+      publisher_identifier: null,
+      source: "publisher_title",
     };
   }
   return null;
@@ -437,6 +514,7 @@ export function materializeCommunityBoardMeetingRow(record, board, observedAt, o
     observed_receipt: record.observed_receipt || null,
     adapter: record.observed_receipt?.parser || "html_pdf_v1",
   };
+  const resolvedCommittee = committeeFromRecord(record);
   const meeting = normalizeCommunityBoardMeeting({
     source_record_id: sourceRecordId,
     record_id: record.record_id,
@@ -461,7 +539,7 @@ export function materializeCommunityBoardMeetingRow(record, board, observedAt, o
     incidental_location_addresses: record.incidental_location_addresses || [],
     agenda_subject_places: record.agenda_subject_places || [],
     participation: record.participation,
-    committee: committeeFromRecord(record),
+    committee: resolvedCommittee,
     description: record.description,
     meeting_documents: record.meeting_documents || [],
     search_text: record.search_text,
@@ -512,6 +590,8 @@ export function materializeCommunityBoardMeetingRow(record, board, observedAt, o
     board_id: board.id,
     board_name: board.name || board.body_name || board.id,
     committee: meeting.committee,
+    ...(resolvedCommittee?.source ? { committee_source: resolvedCommittee.source } : {}),
+    proceeding_form: classifyCommunityBoardProceedingForm(record),
     description: meeting.description,
     participation: meeting.participation,
     meeting_documents: meeting.meeting_documents,
@@ -719,11 +799,15 @@ export async function buildCommunityBoardMeetingIndex({
       })
       : { records: [], receipt: sourceReceipt(descriptor, observedAt) });
     if (shouldFetch) fetched += 1;
-    let records = result.records.map((record) => ({
-      ...record,
-      source_role: descriptor.source_role,
-      source_url: record.source_url || descriptor.url || null,
-    }));
+    let records = result.records.map((record) => {
+      const enriched = {
+        ...record,
+        source_role: descriptor.source_role,
+        source_url: record.source_url || descriptor.url || null,
+      };
+      const documentKind = classifyCommunityBoardDocumentKind(enriched);
+      return documentKind ? { ...enriched, document_kind: documentKind } : enriched;
+    });
     // A failed publisher read is not evidence of an empty calendar. Retain
     // only this exact board/source/role's successful observations, including
     // their dates and attachments. The failed attempt gets its own receipt.
@@ -930,7 +1014,10 @@ export function rematerializeCommunityBoardMeetingIndex({
     const knownLinkedRecords = retained.filter((record) => knownLinkedIds.has(publisherIdentityOf(record)));
     const previousRecords = retained.filter((record) => !knownLinkedIds.has(publisherIdentityOf(record)));
     sourceRecordsByBoard[boardId] = [
-      ...other,
+      ...other.map((record) => {
+        const documentKind = classifyCommunityBoardDocumentKind(record);
+        return documentKind && !record.document_kind ? { ...record, document_kind: documentKind } : record;
+      }),
       ...unionRetainedMeetingDetailRecords({
         currentRecords: current,
         knownLinkedRecords,
