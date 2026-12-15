@@ -300,10 +300,9 @@ A verification failure is rewritten into
 `.artifacts/first-class-rebuild-receipt.json` beside the per-step accounting so
 the rebuild step's exit status and the receipt always name the same cause.
 
-The institution census refresh recounts measured artifact fingerprints and DOE
-populations. Its publisher source review remains frozen: the run summary explicitly
-states that it did not repeat that review. Other checker-only and warehouse-held
-operations also appear as named boundaries in the summary.
+The committed institution census check validates the frozen review. The separate
+warehouse census step replays changes against that review using the staged
+procurement candidate.
 
 Finally, the complete site and Worker CI test families run before a PR can be
 opened. This includes in-process freshness comparisons that never invoke a builder
@@ -530,3 +529,32 @@ A new ingest rewrites `warehouse/receipts/proof/ocp-recent-contract-awards_bulk_
 and `warehouse/manifests/wh02_load_manifest.json`, so the pinned checksums in
 `warehouse/derived_json_build_manifest.json#source_snapshot` must be restamped
 in the same change or the derived-JSON build boundary rejects the tree.
+
+### Department of Education contract census
+
+The warehouse stages and activates procurement according to the release switches.
+The DOE census runs separately using the staging receipt and the sealed model
+bytes. It reads the exact reviewed contract sets from the pinned published model,
+even in a checkout without historical Browse shards. CI checks the frozen review
+without reading a publisher.
+
+The replay writes its decision to `.artifacts/first-class-doe-census-receipt.json`.
+A failed replay exits nonzero and records pending review. When only the census
+fails, the warehouse runner reports “DOE census acceptance step failed (exit 1).
+Procurement data was staged, activated and published for release group
+`<GROUP_ID>`. The non-zero exit reflects census review only.” With activation off
+it says “staged, not activated”. A failed promotion is reported separately,
+without claiming publication. Dagster makes the same distinction in its
+non-blocking `doe_census_acceptance` check. The standalone replay can confirm
+only staging from its receipt.
+
+The Checkbook collector retains the first traversal by SHA-256 in
+`warehouse/raw/checkbook-contracts/census`, or under `CITYSCROLL_DOE_CENSUS_EVIDENCE_DIR`
+when set. The post-staging census replay repeats the traversal, checks coverage and
+source keys, and retains the verified acquisition by its own digest. Keep this
+warehouse evidence across checkout replacement. A new reviewed baseline must
+pin the group and model release, the model manifest SHA-256 and the matching
+`re_review.checkbook_acquisition_sha256` from the reviewed acquisition. The December
+14 review predates retained page coverage. The census will report pending review
+until a reviewed acquisition with complete coverage is available for the pinned
+baseline.

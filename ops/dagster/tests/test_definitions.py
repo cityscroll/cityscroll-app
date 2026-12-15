@@ -46,7 +46,7 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
         self.assertEqual(full_civic_12h_schedule.cron_schedule, "30 6,18 * * *")
         asset_graph = defs.resolve_asset_graph()
         check_names = {k.name for k in asset_graph.asset_check_keys}
-        self.assertEqual(check_names, {"check_procurement_freshness_slo"})
+        self.assertEqual(check_names, {"check_procurement_freshness_slo", "doe_census_acceptance"})
 
 
 if __name__ == "__main__":

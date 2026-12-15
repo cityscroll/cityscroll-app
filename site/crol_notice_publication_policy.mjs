@@ -74,7 +74,7 @@ export function publisherAmount(row = {}) {
   return null;
 }
 
-export function publisherAwardDay(row = {}) {
+export function publisherAwardDate(row = {}) {
   for (const field of [
     "start_date",
     "registration_date",
@@ -83,9 +83,13 @@ export function publisherAwardDay(row = {}) {
     "received",
   ]) {
     const day = parsePublisherDay(row?.[field]);
-    if (day) return day;
+    if (day) return { field, value: row[field], day };
   }
   return null;
+}
+
+export function publisherAwardDay(row = {}) {
+  return publisherAwardDate(row)?.day ?? null;
 }
 
 export function isCrolAwardPublicationDay(day, { now = new Date() } = {}) {

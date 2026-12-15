@@ -3,7 +3,7 @@
   "id": "cityscroll-engineering/data-plane-release-groups",
   "status": "implemented",
   "fingerprint": "data-plane-release-groups.v1-staged-cohort-single-writer",
-  "updated_at": "2026-12-01T00:00:00.000Z",
+  "updated_at": "2026-12-15T00:00:00.000Z",
   "projections": [
     {
       "id": "data-plane-publisher-cli",
@@ -12,6 +12,14 @@
     {
       "id": "release-group-stage-promote-rollback",
       "path": "tools/lib/data_release_group.mjs"
+    },
+    {
+      "id": "doe-institution-census-replay",
+      "path": "ops/first-class-refresh/rebuild-institution-census.mjs"
+    },
+    {
+      "id": "doe-institution-census-replay-fixtures",
+      "path": "test/authority_native_institution_census.test.mjs"
     },
     {
       "id": "channel-writer-exclusive-lock",
