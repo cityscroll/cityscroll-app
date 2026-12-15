@@ -1,0 +1,21 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/published-source-acquisition-evidence",
+  "status": "implemented",
+  "fingerprint": "published-source-acquisition-evidence.v1",
+  "updated_at": "2026-12-15T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "scoped-source-acquisition-producer",
+      "path": "tools/refresh_published_source_acquisitions.mjs"
+    },
+    {
+      "id": "active-release-acquisition-proof",
+      "path": "tools/lib/published_source_acquisition.mjs"
+    },
+    {
+      "id": "active-release-acquisition-tests",
+      "path": "test/source_acquisition_freshness.test.mjs"
+    }
+  ]
+}

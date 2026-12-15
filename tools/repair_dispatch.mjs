@@ -41,8 +41,9 @@ import { loadSourceContracts } from "./source_contracts.mjs";
 import { verifyLiveContract } from "./verify_source_contracts.mjs";
 import {
   buildSourceHealthObservations,
-  loadSourceHealthInputs,
+  loadWatchdogSourceHealthInputs,
 } from "./source_health_observations.mjs";
+import { PUBLISHED_ACQUISITION_SOURCES } from "./lib/published_source_acquisition.mjs";
 import { runScheduledJob } from "./external_schedule_runner.mjs";
 import { parseRepairSignature, upstreamFailureEvidence } from "./repair_findings.mjs";
 import { resolveCredential } from "./lib/credential_files.mjs";
@@ -301,6 +302,9 @@ export function createDispatchContext({
       },
       pathAbsentReason(reasons) {
         for (const reason of Array.isArray(reasons) ? reasons : []) {
+          if (reason === "acquisition-missing" && Object.hasOwn(PUBLISHED_ACQUISITION_SOURCES, subject)) {
+            return "the full civic refresh publishes this source's acquisition evidence with its R2 release, outside this scheduler";
+          }
           const declared = FRESHNESS_PATH_ABSENT_REASONS[reason];
           if (declared) return declared;
         }
@@ -311,7 +315,9 @@ export function createDispatchContext({
         const asOf = (options.now || now).toISOString();
         if (!observationCache) {
           const registry = loadSourceContracts();
-          const inputs = loadSourceHealthInputs(root, registry, { externalScheduleStateDir: stateDir });
+          const inputs = await loadWatchdogSourceHealthInputs(root, registry, {
+            asOf, externalScheduleStateDir: stateDir, fetchImpl, sourceId: contractId,
+          });
           observationCache = buildSourceHealthObservations(registry, { ...inputs, asOf });
         }
         const row = (observationCache.observations || []).find((entry) => entry.source_id === contractId);
