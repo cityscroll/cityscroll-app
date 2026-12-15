@@ -1,0 +1,29 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/money-open-posting-facts-projection",
+  "status": "implemented",
+  "fingerprint": "money-open-posting-facts-projection.v1",
+  "updated_at": "2026-12-15T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "money-open-posting-facts-builder",
+      "path": "tools/lib/money_open_posting_facts.mjs"
+    },
+    {
+      "id": "money-open-posting-facts-build-site",
+      "path": "tools/lib/batch_precompute_snapshots.mjs"
+    },
+    {
+      "id": "money-open-posting-facts-measurement",
+      "path": "tools/measure_money_open_posting_facts.mjs"
+    },
+    {
+      "id": "money-open-posting-facts-contract",
+      "path": "test/money_open_posting_facts.test.mjs"
+    },
+    {
+      "id": "money-open-posting-facts-parity-fixture",
+      "path": "test/fixtures/money_open_posting_facts/parity_population.json"
+    }
+  ]
+}

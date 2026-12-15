@@ -6,6 +6,7 @@ import { attachOpenNoticeCommodityCategories } from "./open_notice_commodity_cat
 import { attachOpenNoticeParticipation } from "./open_notice_participation.mjs";
 import { NOTICE_TEXT_FIELDS, attachOpenNoticeWorkSites } from "../../site/open_notice_work_site.mjs";
 import { attachMoneyNoticeDisplay } from "../../site/procurement_title_normalizer.mjs";
+import { buildMoneyOpenPostingFactsSnapshot } from "./money_open_posting_facts.mjs";
 
 // Pure builders for daily resident snapshots. Publisher requests belong to the
 // acquisition commands; browser filters read the resulting artifacts locally.
@@ -389,10 +390,15 @@ export function buildMoneyDefaultOpenSnapshot(rows, { now = new Date() } = {}) {
  * page ordered due_date then request_id, and the publisher's own count for the same
  * predicate. The projection states its count against that source count; a short, capped
  * or partly invalid pull is published as incomplete with its reasons, never as complete.
+ *
+ * With `postingFacts: true` the build also attaches the optional shared open-posting
+ * facts projection (tools/lib/money_open_posting_facts.mjs) under a non-enumerable
+ * `posting_facts` property. Shadow only: serializers and the byte bound see the same
+ * published v1 payload either way, and the default build attaches nothing.
  */
 export function buildMoneyOpenSolicitationsSnapshot(
   { rows, sourceCount, commodity = null, workSite = null } = {},
-  { now = new Date(), maxRows = MONEY_OPEN_SOLICITATIONS_MAX_ROWS, maxBytes = MONEY_OPEN_SOLICITATIONS_MAX_BYTES } = {},
+  { now = new Date(), maxRows = MONEY_OPEN_SOLICITATIONS_MAX_ROWS, maxBytes = MONEY_OPEN_SOLICITATIONS_MAX_BYTES, postingFacts = false } = {},
 ) {
   if (!Array.isArray(rows)) throw new Error("money open solicitations: rows must be an array");
   const count = Number(sourceCount);
@@ -496,6 +502,13 @@ export function buildMoneyOpenSolicitationsSnapshot(
   const bytes = Buffer.byteLength(`${JSON.stringify(payload, null, 2)}\n`);
   if (bytes > maxBytes) {
     throw new Error(`money open solicitations: ${bytes} bytes exceeds the ${maxBytes}-byte bound; last good artifact retained`);
+  }
+  if (postingFacts) {
+    Object.defineProperty(payload, "posting_facts", {
+      enumerable: false,
+      configurable: true,
+      value: buildMoneyOpenPostingFactsSnapshot(payload),
+    });
   }
   return payload;
 }
