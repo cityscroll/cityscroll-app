@@ -66,6 +66,7 @@ PROCUREMENT_REBUILD_TIMEOUT_S = 4 * 60 * 60
 OPTIONAL_REFRESH_BUDGET_S = 120 * 60
 PROCUREMENT_START_MARGIN_S = 15 * 60
 OPTIONAL_REFRESH_CUTOFF_TAG = "cityscroll/optional_refresh_cutoff"
+WAREHOUSE_DATA_PR_DATE_TAG = "cityscroll/warehouse_data_pr_date"
 OPTIONAL_REFRESH_DATASETS = {
     "open-notice-document-listings": "open-notice-document-listings",
     "open-procurement-documents": "open-procurement-documents",
@@ -687,6 +688,45 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
     except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
         context.log.warning(f"Optional refresh gap at {command}: {error}")
         return MaterializeResult(metadata={"status": "gap", "step": command, "reason": type(error).__name__})
+
+
+@asset(
+    group_name="publish",
+    deps=[r2_gap_refresh],
+    retry_policy=RetryPolicy(max_retries=0),
+    description="Deliver due Git-tracked warehouse outputs after data-store publication.",
+)
+def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
+    tags = context.run.tags
+    date = tags.get(WAREHOUSE_DATA_PR_DATE_TAG)
+    if not date:
+        return MaterializeResult(metadata={"status": "not_scheduled"})
+    try:
+        cutoff = float(tags.get(OPTIONAL_REFRESH_CUTOFF_TAG, "0"))
+        remaining = cutoff - time.time()
+        if not math.isfinite(remaining) or remaining <= 0:
+            return MaterializeResult(metadata={"status": "window_expired"})
+        env = build_refresh_env({
+            "CITYSCROLL_REPO": str(resolve_base_repo()),
+            "FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS": str(75 * 60 * 1000),
+        })
+        workspace = resolve_staging_workspace()
+        result = run_step(
+            ["bash", "ops/dagster/warehouse-data-pr.sh", date, str(workspace.with_name(workspace.name + "-data-pr"))],
+            cwd=workspace,
+            env=env,
+            timeout_s=min(OPTIONAL_REFRESH_BUDGET_S, remaining),
+            kill_process_group=True,
+            check=False,
+        )
+        if result.returncode:
+            context.log.warning(f"Warehouse data pull request exited {result.returncode}: {result.stderr_tail}")
+            return MaterializeResult(metadata={"status": "gap", "exit_code": result.returncode})
+        context.log.info(result.stdout_tail)
+        return MaterializeResult(metadata={"status": "completed"})
+    except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+        context.log.warning(f"Warehouse data pull request stopped ({type(error).__name__})")
+        return MaterializeResult(metadata={"status": "gap", "reason": type(error).__name__})
 
 
 @asset_check(

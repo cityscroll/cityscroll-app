@@ -58,6 +58,7 @@ export const FIRST_CLASS_REFRESH_RUN_HISTORY = Object.freeze({
 
 const RUN_RECEIPT_PATH = FIRST_CLASS_REFRESH_RUN_HISTORY.artifact_receipt_path;
 const RUN_HISTORY_PATH = FIRST_CLASS_REFRESH_RUN_HISTORY.history_path;
+const WAREHOUSE_RUN_HISTORY_PATH = "site/data/warehouse_refresh_run_history.json";
 const REFRESH_RECEIPT_PATH = ".artifacts/first-class-refresh-receipt.json";
 const REBUILD_RECEIPT_PATH = ".artifacts/first-class-rebuild-receipt.json";
 const CONTRACTS_PATH = "site/data/source_contracts.json";
@@ -100,6 +101,13 @@ function commandsFor(refreshReceipt, artifact) {
 
 function statusOfKind(commands, kind) {
   return commands.find((command) => command.kind === kind)?.status || null;
+}
+
+function dependentStatus(commands) {
+  const statuses = new Set(commands.filter(({ kind }) => kind === "dependent-materializer").map(({ status }) => status));
+  if (statuses.has("failed")) return "failed";
+  if (statuses.has("skipped")) return "skipped";
+  return statuses.size ? "succeeded" : "not_applicable";
 }
 
 /** Rebuild-step status, keyed by every builder path a step declares it covers. */
@@ -296,7 +304,9 @@ export function buildRunReceipt({
       due,
       acquisition_status: due ? (statusOfKind(commands, "acquisition") || "not_applicable") : "not_due",
       builder_status: due ? (statusOfKind(commands, "owning-builder") || "not_applicable") : "not_due",
-      rebuild_status: rebuildStatusFor(artifact, builderStatus),
+      rebuild_status: refreshReceipt?.useDependentStatuses
+        ? dependentStatus(commands)
+        : rebuildStatusFor(artifact, builderStatus),
       published: changed == null ? null : changed.includes(artifact.public_artifact_path),
     };
   }).sort((left, right) => left.public_artifact_path.localeCompare(right.public_artifact_path));
@@ -342,8 +352,33 @@ function codeRevision(root) {
 }
 
 function main(argv = process.argv.slice(2)) {
-  const registry = readJson(join(ROOT, CONTRACTS_PATH));
+  let registry = readJson(join(ROOT, CONTRACTS_PATH));
   if (!registry) throw new Error(`missing ${CONTRACTS_PATH}`);
+  const warehouse = argv.includes("--warehouse-history");
+  const historyRelPath = warehouse ? WAREHOUSE_RUN_HISTORY_PATH : RUN_HISTORY_PATH;
+  const argValues = (flag) => argv.flatMap((arg, index) => arg === flag ? [argv[index + 1]] : []);
+  let refreshReceipt;
+  let changed;
+  if (warehouse) {
+    // This rail stages only complete outputs before writing its history. Do
+    // not count incidental writes and data-store inputs as Git publication.
+    const datasetIds = new Set(argValues("--datasets")[0]?.split(","));
+    const artifacts = registry.first_class_artifacts.filter(({ id }) => datasetIds.has(id));
+    if (!artifacts.length || artifacts.length !== datasetIds.size) throw new Error("invalid warehouse history dataset scope");
+    registry = { ...registry, first_class_artifacts: artifacts };
+    const paths = argValues("--refresh-receipt");
+    if (!paths.length) throw new Error("warehouse history requires refresh receipts");
+    refreshReceipt = {
+      commands: paths.flatMap((path) => readJson(resolve(path)).commands),
+      useDependentStatuses: true,
+    };
+    const staged = spawnSync("git", ["diff", "--cached", "--name-only", "-z"], { cwd: ROOT, encoding: "utf8" });
+    if (staged.status !== 0) throw new Error("cannot read staged warehouse refresh paths");
+    changed = staged.stdout.split("\0");
+  } else {
+    refreshReceipt = readJson(join(ROOT, REFRESH_RECEIPT_PATH));
+    changed = changedPaths(ROOT);
+  }
 
   const pendingReceipts = pendingReceiptPaths(argv).map((path) => {
     const absolute = resolve(path);
@@ -351,12 +386,12 @@ function main(argv = process.argv.slice(2)) {
     return loadPendingRunHistory(readFileSync(absolute, "utf8"));
   });
 
-  const historyPath = join(ROOT, RUN_HISTORY_PATH);
+  const historyPath = join(ROOT, historyRelPath);
   const committedText = existsSync(historyPath) ? readFileSync(historyPath, "utf8") : null;
   const committedPrevious = committedText ? JSON.parse(committedText) : null;
   const committedDigest = committedText ? receiptSha256(committedText) : null;
   if (committedPrevious && committedPrevious.schema !== RUN_HISTORY_SCHEMA && committedPrevious.schema !== RUN_RECEIPT_SCHEMA) {
-    throw new Error(`committed refresh history at ${RUN_HISTORY_PATH} has an unexpected schema`);
+    throw new Error(`committed refresh history at ${historyRelPath} has an unexpected schema`);
   }
 
   const finishedAt = new Date().toISOString();
@@ -373,10 +408,10 @@ function main(argv = process.argv.slice(2)) {
 
   const receipt = buildRunReceipt({
     registry,
-    refreshReceipt: readJson(join(ROOT, REFRESH_RECEIPT_PATH)),
-    rebuildRegistry: readRebuildRegistry(ROOT),
-    rebuildReceipt: readJson(join(ROOT, REBUILD_RECEIPT_PATH)),
-    changed: changedPaths(ROOT),
+    refreshReceipt,
+    rebuildRegistry: warehouse ? null : readRebuildRegistry(ROOT),
+    rebuildReceipt: warehouse ? null : readJson(join(ROOT, REBUILD_RECEIPT_PATH)),
+    changed,
     now: finishedAt,
     run,
     priorRuns,
@@ -384,9 +419,8 @@ function main(argv = process.argv.slice(2)) {
   });
 
   const text = serialize(receipt);
-  const historyOut = join(ROOT, RUN_HISTORY_PATH);
-  mkdirSync(dirname(historyOut), { recursive: true });
-  writeFileSync(historyOut, text);
+  mkdirSync(dirname(historyPath), { recursive: true });
+  writeFileSync(historyPath, text);
 
   // Keep the workflow summary and the upload-artifact step on their existing
   // path while the pull request carries the retained history.
@@ -395,7 +429,7 @@ function main(argv = process.argv.slice(2)) {
   writeFileSync(artifactOut, text);
 
   console.log(
-    `wrote ${RUN_HISTORY_PATH} and ${RUN_RECEIPT_PATH}: ` +
+    `wrote ${historyRelPath} and ${RUN_RECEIPT_PATH}: ` +
       `run ${receipt.run.run_id} (${receipt.run.trigger}), ` +
       `${receipt.due_count} due, ${receipt.published_count} publishing, ` +
       `${receipt.total} declared, ${receipt.prior_runs.length} prior`,

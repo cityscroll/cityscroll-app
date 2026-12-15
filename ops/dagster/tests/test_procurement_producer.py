@@ -20,6 +20,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 from dagster import DagsterInstance, build_asset_context
@@ -40,6 +41,38 @@ SWITCHES = "tools/release_group_switches.mjs"
 PINNED_AT = "2026-12-10T22:24:26.058Z"
 RUN_AT = "2026-12-14T23:15:00.000Z"
 STAGED_GROUP = "20261214T233500Z-aaaaaaaaaaaa"
+
+
+class WarehouseDataPRAssetTest(unittest.TestCase):
+    def test_daily_tail_skips_ineligible_runs_and_bounds_failures(self) -> None:
+        now = dt.datetime.fromisoformat(RUN_AT).timestamp()
+        scheduled = {assets.WAREHOUSE_DATA_PR_DATE_TAG: "20261214"}
+        for tags, expected in [
+            ({}, "not_scheduled"),
+            ({**scheduled, assets.OPTIONAL_REFRESH_CUTOFF_TAG: str(now)}, "window_expired"),
+        ]:
+            with self.subTest(status=expected), mock.patch.object(assets.time, "time", return_value=now), (
+                mock.patch.object(assets, "run_step")
+            ) as step:
+                context = SimpleNamespace(run=SimpleNamespace(tags=tags))
+                result = assets.warehouse_data_pr.op.compute_fn.decorated_fn(context)
+                self.assertEqual(result.metadata["status"], expected)
+                step.assert_not_called()
+
+        for remaining in (30, assets.OPTIONAL_REFRESH_BUDGET_S + 60):
+            tags = {**scheduled, assets.OPTIONAL_REFRESH_CUTOFF_TAG: str(now + remaining)}
+            context = SimpleNamespace(run=SimpleNamespace(tags=tags), log=mock.Mock())
+            with (
+                mock.patch.object(assets.time, "time", return_value=now),
+                mock.patch.object(assets, "resolve_staging_workspace", return_value=Path("/fixture/staging")),
+                mock.patch.object(assets, "build_refresh_env", return_value={"GH_TOKEN": "fixture"}),
+                mock.patch.object(assets, "run_step", side_effect=subprocess.TimeoutExpired("fixture", remaining)) as step,
+            ):
+                result = assets.warehouse_data_pr.op.compute_fn.decorated_fn(context)
+            self.assertEqual(result.metadata["status"], "gap")
+            self.assertEqual(step.call_args.kwargs["timeout_s"], min(remaining, assets.OPTIONAL_REFRESH_BUDGET_S))
+            self.assertTrue(step.call_args.kwargs["kill_process_group"])
+            self.assertEqual(step.call_args.args[0][2:], ["20261214", "/fixture/staging-data-pr"])
 
 
 def _script(command: list[str]) -> str:

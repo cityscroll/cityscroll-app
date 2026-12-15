@@ -1,15 +1,15 @@
 # Warehouse refresh parity
 
-The retired [daily runner](../first-class-refresh/run-warehouse-refresh.sh) used
+The former [daily runner](../first-class-refresh/run-warehouse-refresh.sh) used
 both tiers and no rail filter. All 58 [first-class artifacts](../../site/data/source_contracts.json)
 were eligible. [Selection](../../tools/first_class_refresh.mjs) uses the artifact's
 vintage, with slack of the smaller of two hours and 10% of its cadence. Missing
 vintages are due. A shared command runs once in the registry graph.
 
-**Git delivery is still required.** The Council snapshot and the NAICS and NYC
+**Git delivery.** The Council snapshot and the NAICS and NYC
 commodity catalogs are tracked, warehouse-only inputs. The hosted run skips
-their acquisitions. No scheduled asset opens the warehouse data PR, so their
-new bytes and associated receipts stay in staging. The same applies to
+their acquisitions. The evening orchestration run delivers them and their
+associated receipts in the warehouse data PR. It also delivers
 warehouse-specific changes to the [City Record PIN chain](../../tools/build_city_record_pin_chain_lookup.mjs)
 and [agency history](../../tools/build_agency_procurement_history.mjs). Hosted
 builds can use the verified seed for the former and report an unavailable
@@ -68,12 +68,11 @@ claims about the age or success of any deployed release.
   [12 h schedule](cityscroll_dagster/definitions.py). **C** is `cohort_contracts_awards`,
   **M** is `cohort_meetings`, **L** is `cohort_land_use`, **E** is
   `cohort_entity_geo_lookup` and **D** is `r2_gap_refresh`. **S** is the
-  serve-lookup pass inside E.
+  serve-lookup pass inside E. **G** is the evening-only warehouse data PR.
 - **R2** means the full job's `r2_full_catalog_publish` using
   [the catalog publisher](../../tools/publish_data_release.mjs) with group members
   excluded. D uses the same publisher for its three catalog entries. **Git**
-  means a tracked output delivered by a data PR. **Git pending** needs a
-  warehouse data PR. A hosted build cannot carry changes from a separate
+  means a tracked output delivered by a data PR. A hosted build cannot carry changes from a separate
   warehouse worktree. **Group** includes projections derived at build time
   from the activated procurement model.
 
@@ -100,7 +99,7 @@ Schedule frequency is the opportunity to run, not a replacement for cadence.
 | `land-default` | H | 24 / 168 | Git |
 | `land-upcoming-hearings` | H | 24 / 168 | Git |
 | `meeting-notices` | H | 24 / 168 | Git |
-| `upcoming-council-meetings` | M acquisition only | 24 / 168 | Git pending |
+| `upcoming-council-meetings` | M acquisition, G | 24 / 168 | Git |
 | `meeting-outcomes` | H, M | 24 / 168 | Git |
 | `meetings-domain` | H | 24 / 168 | Git |
 | `contracts-open` | H | 24 / 36 | Git |
@@ -128,16 +127,16 @@ Schedule frequency is the opportunity to run, not a replacement for cadence.
 | `zap-bbl` | H, L, S | 24 / 720 | R2 |
 | `doing-business` | H, E, S | 168 / 4320 | R2 |
 | `sbs-certified-businesses` | H | 336 / 1440 | R2 |
-| `city-record-pin-chain` | H (seed), S | 168 / 4320 | Git, warehouse changes pending |
+| `city-record-pin-chain` | H (seed), S, G | 168 / 4320 | Git |
 | `community-board-budget-register` | H | 720 / 5040 | R2 |
 | `official-cfb-influence` | H | 168 / 720 | R2 |
 | `public-consultations` | H | 24 / 168 | Git |
 | `agency-program-sites` | H | 168 / 9600 | Git |
-| `agency-procurement-history` | H (limited) | 24 / 1080 | Git, warehouse changes pending |
+| `agency-procurement-history` | H (limited), G | 24 / 1080 | Git |
 | `agency-procurement-history-by-agency` | H, P (builder) | 24 / 36 | Git |
 | `procurement-evidence-capabilities` | H, P (builder) | 24 / 1080 | Git |
-| `procurement-codes-naics-2022` | None | 168 / 720 | Git pending |
-| `procurement-codes-nyc-commodity-directory` | None | 168 / 720 | Git pending |
+| `procurement-codes-naics-2022` | G | 168 / 720 | Git |
+| `procurement-codes-nyc-commodity-directory` | G | 168 / 720 | Git |
 | `irs-eo-bmf-ny` | H, S (retained input) | 168 / 4320 | R2 |
 | `nys-dol-contractor-registry` | H, S | 168 / 4320 | R2 |
 | `nyc-sca-prequalified-firms` | H, S | 168 / 4320 | R2 |
@@ -161,7 +160,7 @@ Its half-age thresholds are in days. A dash means no separate hard maximum.
 | ZAP projects | S | 90 / 180 d | R2 |
 | ZAP tax lots | S | 15 / 30 d | R2 |
 | Doing Business | S | 90 / 180 d | R2 |
-| City Record PIN chain | S | 90 / 180 d | Git pending |
+| City Record PIN chain | S, G | 90 / 180 d | Git |
 | IRS exempt organizations | S | 90 / 180 d | R2 |
 | State contractor registry | S | 90 / 180 d | R2 |
 | School construction firms | S | 90 / 180 d | R2 |
@@ -315,16 +314,30 @@ with tracked boundary files and a separate R2 overlay.
 | community-board-payroll-staff-count | H | Git |
 | organization-index | H | R2 |
 
-## Left for decision
+## Daily warehouse data pull request
 
-A separate follow-up owns delivery of these five Git-tracked outputs and their
-dependent Git changes and receipts.
+The 18:30 Eastern run checks these outputs after procurement, the full
+data-store catalog, and the scheduled gap refresh have had their publication
+opportunity.
 
-- Council calendar snapshot
-- NAICS 2022 procurement code catalog
-- NYC commodity directory procurement code catalog
-- City Record PIN chain
-- Agency procurement history
+- Council calendar snapshot, public Legistar receipt, and keyword search shards.
+- NAICS 2022 and NYC commodity directory catalogs, including the commodity
+  categories, shared catalog manifest, and Worker category index.
+- City Record PIN-chain lookup twins for the site and Worker.
+- Agency procurement history, its Checkbook acquisition receipt, procurement
+  evidence capabilities, and source-health observations.
 
-The meetings cohort still acquires the Council calendar ahead of its existing
-builders. The hosted PR continues to deliver its own tracked outputs.
+The existing due runner owns acquisition and build order. Council's dependent
+builders preserve the pinned shared meeting model used by the required search
+check. Council runs before the agency history acquisition writes a fresh
+Checkbook input. Data-store artifacts stay in scratch. The warehouse ledger
+uses the existing run-history format and retains earlier dated branch receipts
+separately from the hosted refresh's ledger.
+
+The step requires a change to a declared data path before it writes history or
+opens a pull request. It keeps earlier pull requests open when only part of
+the refresh succeeds. The existing exact-head checks govern queue admission.
+The step runs once a day, with no retries and a two-hour wall-clock limit
+including setup, refresh, and publication. The same 15-minute procurement
+margin can shorten that budget or skip the step entirely. A failure records a
+gap after the procurement and data-store publication steps.

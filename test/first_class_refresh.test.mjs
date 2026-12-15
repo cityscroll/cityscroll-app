@@ -126,6 +126,37 @@ test("the scoped due graph runs listings before documents and blocks documents w
   }
 });
 
+test("Git delivery preserves the pinned primary documents that keyword search reads", () => {
+  const primary = "tools/build_primary_documents.mjs";
+  const keyword = "tools/build_keyword_search_index.mjs";
+  const registry = {
+    first_class_artifacts: [{
+      ...artifact("council", "site/data/upcoming_council_meetings.json", "council"),
+      dependent_materializers: [primary, keyword],
+    }],
+  };
+  for (const preserveTrackedPrimaryDocuments of [false, true]) {
+    const materializers = [];
+    const receipt = runRefreshCommands(registry, {
+      root: "/fixture",
+      now: "2026-12-15T00:00:00Z",
+      rail: "hosted",
+      preserveTrackedPrimaryDocuments,
+      spawn(_node, [script, ...args]) {
+        if ([primary, keyword].some((materializer) => script === `/fixture/${materializer}`)) {
+          materializers.push([script, ...args]);
+        }
+        return { status: 0 };
+      },
+    });
+    assert.equal(receipt.status, "succeeded");
+    assert.deepEqual(materializers, [
+      [`/fixture/${primary}`, ...(preserveTrackedPrimaryDocuments ? ["--preserve-tracked"] : [])],
+      [`/fixture/${keyword}`],
+    ]);
+  }
+});
+
 test("named producer cohorts cannot be narrowed by a tier filter", () => {
   for (const tier of ["tier1", "tier2"]) {
     assert.throws(

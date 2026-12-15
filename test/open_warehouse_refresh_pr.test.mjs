@@ -668,3 +668,117 @@ function runWarehouseCensusFailure({ activation = 1, promotionExit = 0, catalogE
     rmSync(root, { recursive: true, force: true });
   }
 }
+
+test("the daily tail commits only scoped complete outputs and retains the replaced dated run", () => {
+  const f = fixture();
+  try {
+    git(f.work, "checkout", "main");
+    const daily = fileURLToPath(new URL("../ops/dagster/warehouse-data-pr.sh", import.meta.url));
+    const put = (path, text) => {
+      const parts = path.split("/");
+      const file = join(f.work, ...parts);
+      mkdirSync(join(f.work, ...parts.slice(0, -1)), { recursive: true });
+      writeFileSync(file, text);
+    };
+    const history = "site/data/warehouse_refresh_run_history.json";
+    const hostedHistory = "site/data/first_class_refresh_run_history.json";
+    const artifacts = [
+      ["upcoming-council-meetings", "site/data/upcoming_council_meetings.json"],
+      ["procurement-codes-naics-2022", "site/data/procurement_codes/naics-2022.json"],
+      ["procurement-codes-nyc-commodity-directory", "site/data/procurement_codes/nyc-commodity-status.json"],
+      ["city-record-pin-chain", "site/data/city_record_pin_chain_warehouse_lookup.json"],
+      ["agency-procurement-history", "site/data/agency_procurement_history.json"],
+    ];
+    const pinWorker = "worker/src/data/city_record_pin_chain_warehouse_lookup.json";
+    put("site/data/source_contracts.json", JSON.stringify({
+      first_class_artifacts: artifacts.map(([id, public_artifact_path]) => ({ id, public_artifact_path })),
+    }));
+    for (const path of [...artifacts.map(([, path]) => path), pinWorker, hostedHistory]) put(path, '{"vintage":"same"}');
+    for (const [name, path] of Object.entries({
+      "open_warehouse_refresh_pr.sh": scriptPath,
+      "publish_refresh_data_commit.sh": publishPath,
+      "queue_automation_pr_after_checks.sh": new URL("../tools/queue_automation_pr_after_checks.sh", import.meta.url),
+      "first_class_refresh_run_receipt.mjs": new URL("../tools/first_class_refresh_run_receipt.mjs", import.meta.url),
+    })) put(`tools/${name}`, readFileSync(path, "utf8"));
+    put("ops/first-class-refresh/rebuild-committed-read-models.mjs", "export function readRegistry() {}\n");
+    put("tools/check_refresh_mergeability.sh", "exit 0\n");
+    put("tools/check_unmerged_refresh_pr.mjs", "");
+    put("tools/check_retired_refresh_paths.mjs", "");
+    put("tools/first_class_refresh.mjs", `
+      import { readFileSync, writeFileSync } from "node:fs";
+      const { first_class_artifacts } = JSON.parse(readFileSync("site/data/source_contracts.json"));
+      const args = process.argv.slice(2);
+      const selected = args[args.indexOf("--datasets") + 1].split(",");
+      const due = process.env.FIXTURE_VINTAGE
+        ? first_class_artifacts.filter(({ id }) => ["city-record-pin-chain", "agency-procurement-history"].includes(id))
+        : [];
+      if (args.includes("--list-due")) {
+        if (selected.length !== 5 || first_class_artifacts.some(({ id }) => !selected.includes(id))) process.exit(2);
+        console.log(JSON.stringify({ due, due_count: due.length }));
+      } else {
+        if (selected.includes("agency-procurement-history") ? selected.length !== 1 : selected.length !== 3) process.exit(2);
+        const commands = due.filter(({ id }) => selected.includes(id)).map(({ id, public_artifact_path }) => {
+          writeFileSync(public_artifact_path, JSON.stringify({ vintage: process.env.FIXTURE_VINTAGE }));
+          return {
+            kind: "owning-builder", status: id === "city-record-pin-chain" ? "succeeded" : "failed",
+            artifact_paths: [public_artifact_path],
+          };
+        });
+        if (selected.includes("city-record-pin-chain")) {
+          writeFileSync(${JSON.stringify(pinWorker)}, JSON.stringify({ vintage: process.env.FIXTURE_VINTAGE }));
+        }
+        writeFileSync(${JSON.stringify(hostedHistory)}, "incidental write");
+        writeFileSync(args[args.indexOf("--receipt-out") + 1], JSON.stringify({ status: "partial", commands }));
+      }
+    `);
+    git(f.work, "add", ".");
+    git(f.work, "commit", "-m", "Seed scoped refresh fixtures");
+    git(f.work, "push", "origin", "main");
+
+    const branch = "data/warehouse-refresh-20260907";
+    const warehouse = join(f.root, "retained-warehouse");
+    mkdirSync(join(warehouse, "duckdb"), { recursive: true });
+    writeFileSync(join(warehouse, "duckdb", "cityscroll.duckdb"), "");
+    const invokeDaily = (vintage) => run("bash", [daily, "20260907", join(f.root, "daily")], f.work, {
+      PATH: `${f.binDir}:${process.env.PATH}`,
+      CITYSCROLL_REPO: f.work,
+      CITYSCROLL_WAREHOUSE_ROOT: warehouse,
+      CITYSCROLL_NODE_BIN: process.execPath,
+      GH_TOKEN: "fixture-credential",
+      GH_OLDER_PRS: "14",
+      FIXTURE_VINTAGE: vintage,
+    });
+
+    const noChange = invokeDaily("");
+    assert.equal(noChange.status, 0, noChange.stderr);
+    assert.equal(git(f.work, "ls-remote", "origin", branch), "");
+    assert.equal(ghCalls(f), "");
+    const unchanged = invokeDaily("same");
+    assert.equal(unchanged.status, 1, unchanged.stderr);
+    assert.match(unchanged.stdout, /No warehouse-backed dataset changes/);
+    assert.equal(git(f.work, "ls-remote", "origin", branch), "");
+    assert.equal(ghCalls(f), "");
+
+    const first = invokeDaily("first");
+    assert.equal(first.status, 1, first.stderr);
+    assert.match(first.stderr, /incomplete for agency-procurement-history/);
+    const dataCommit = `origin/${branch}`;
+    assert.deepEqual(git(f.work, "diff", "--name-only", "origin/main", dataCommit).split("\n"), [
+      artifacts[3][1], history, pinWorker,
+    ]);
+    const firstReceipt = JSON.parse(git(f.work, "show", `${dataCommit}:${history}`));
+    assert.equal(firstReceipt.run.trigger, "schedule");
+    assert.equal(firstReceipt.total, 5);
+    assert.equal(firstReceipt.published_count, 1);
+    assert.match(ghCalls(f), /pr create --head data\/warehouse-refresh-20260907 --base main/);
+    assert.doesNotMatch(ghCalls(f), /pr close|Co-authored-by|Generated with/i);
+
+    const second = invokeDaily("second");
+    assert.equal(second.status, 1, second.stderr);
+    const secondReceipt = JSON.parse(git(f.work, "show", `${dataCommit}:${history}`));
+    assert.deepEqual(secondReceipt.prior_runs.map(({ run_id }) => run_id), [firstReceipt.run.run_id]);
+    assert.equal(JSON.parse(git(f.work, "show", `${dataCommit}:${pinWorker}`)).vintage, "second");
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
