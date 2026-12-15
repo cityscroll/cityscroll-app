@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { performance } from "node:perf_hooks";
 import test from "node:test";
@@ -540,12 +540,99 @@ test("the hosted run does not prepare warehouse pinned inputs or execute a relea
     spawn(_executable, [file]) { calls.push(file); return { status: 0 }; },
   });
   assert.equal(receipt.status, "succeeded");
-  assert.ok(calls.includes(`/fixture/${COMMITTEE}`));
+  assert.equal(calls.includes(`/fixture/${COMMITTEE}`), false);
   assert.equal(calls.includes(`/fixture/${HYDRATE}`), false);
   assert.equal(calls.includes(`/fixture/${SHARED}`), false);
   assert.equal(calls.includes(`/fixture/${PERSON_HUB}`), false);
   assert.equal(receipt.commands.some((row) => row.kind === "pinned-input"), false);
   assert.equal(receipt.commands.find((row) => row.command[1] === PERSON_HUB).delivery_owner, "r2-release-group:fixture");
+});
+
+test("hosted refresh reads published awards and Council inputs while running the independent materializers", () => {
+  const registry = canonical();
+  const ids = ["committee-graph", "upcoming-council-meetings", "meeting-notices", "shared-meetings",
+    "ocp-awards", "contracts-open", "contracts-resident-snapshot"];
+  registry.first_class_artifacts = registry.first_class_artifacts.filter(({ id }) => ids.includes(id));
+  const warehouseOnly = [
+    COMMITTEE, "tools/acquire_upcoming_council_meetings.mjs", "tools/build_ocp_warehouse_lookup.mjs",
+  ];
+  const calls = [];
+  const receipt = runRefreshCommands(registry, {
+    root: "/fixture", now: WAREHOUSE_RUN_AT, all: true, rail: "hosted",
+    spawn(_executable, [file]) {
+      const command = file.slice("/fixture/".length);
+      calls.push(command);
+      return { status: warehouseOnly.includes(command) ? 1 : 0 };
+    },
+  });
+  for (const command of warehouseOnly) {
+    assert.ok(!calls.includes(command), command);
+    const skipped = receipt.commands.find((row) => row.command[1] === command);
+    assert.equal(skipped.status, "skipped", command);
+    assert.match(skipped.reason, /warehouse-backed refresh rail/, command);
+  }
+  for (const command of [
+    "tools/build_meeting_notice_materialization.mjs", "tools/build_primary_documents.mjs",
+    "tools/build_money_resident_snapshot.mjs", "tools/build_notice_context_lookup.mjs",
+  ]) assert.ok(calls.includes(command), command);
+  assert.equal(receipt.status, "succeeded");
+});
+
+test("warehouse refresh still attempts awards and blocks resident contract derivation on a failed producer", () => {
+  const registry = canonical();
+  const ids = ["ocp-awards", "contracts-open", "contracts-resident-snapshot"];
+  registry.first_class_artifacts = registry.first_class_artifacts.filter(({ id }) => ids.includes(id));
+  const calls = [];
+  const receipt = runRefreshCommands(registry, {
+    root: "/fixture", now: WAREHOUSE_RUN_AT, all: true,
+    spawn(_executable, [file]) {
+      const command = file.slice("/fixture/".length);
+      calls.push(command);
+      return { status: command === "tools/build_ocp_warehouse_lookup.mjs" ? 1 : 0 };
+    },
+  });
+  assert.equal(calls.filter((command) => command === "tools/build_ocp_warehouse_lookup.mjs").length, 1);
+  assert.ok(!calls.includes("tools/build_money_resident_snapshot.mjs"));
+  assert.ok(!calls.includes("tools/build_notice_context_lookup.mjs"));
+  const blocked = receipt.commands.find((row) => row.command[1] === "tools/build_money_resident_snapshot.mjs");
+  assert.equal(blocked.blocked_by, "ocp-awards");
+  assert.equal(receipt.status, "partial");
+});
+
+test("hosted resident contract builder consumes a verified awards pin in a cold checkout", () => {
+  withTempDirSync("hosted-contract-snapshot", (root) => {
+    const registry = canonical();
+    registry.first_class_artifacts = registry.first_class_artifacts.filter(
+      ({ id }) => ["ocp-awards", "contracts-resident-snapshot"].includes(id),
+    );
+    const snapshot = registry.first_class_artifacts.find(({ id }) => id === "contracts-resident-snapshot");
+    const publishedAt = "2026-12-10T22:24:26.058Z";
+    fixtureJson(root, "site/data/money_default_open.json", { generated_at: WAREHOUSE_RUN_AT, notices: [] });
+    fixtureJson(root, "site/data/money_domain_observations.json", { rows: [{ request_id: "fixture-award" }] });
+    const hydrate = pinnedInputs(root, {
+      "ocp-awards-warehouse-lookup": {
+        [AWARDS_INPUT]: { materialized_at: publishedAt, rows: [{ request_id: "fixture-award", vendor: "Fixture vendor" }] },
+      },
+    });
+    assert.ok(!existsSync(join(root, AWARDS_INPUT)));
+    assert.equal(hydrate(process.execPath, [
+      join(root, HYDRATE), "--source-dir", root, "--disposable-tree", "--dataset", "ocp-awards-warehouse-lookup",
+    ]).status, 0);
+    const builder = join(root, snapshot.builder_command[1]);
+    mkdirSync(dirname(builder), { recursive: true });
+    copyFileSync(join(ROOT, snapshot.builder_command[1]), builder);
+    const result = runRefreshCommands(registry, {
+      root, now: WAREHOUSE_RUN_AT, all: true, rail: "hosted", dependentMaterializers: false,
+      spawn(executable, [file, ...args]) {
+        assert.equal(file, builder);
+        return spawnSync(executable, [realpathSync(file), ...args], { cwd: root, stdio: "pipe" });
+      },
+    });
+    assert.equal(result.status, "succeeded");
+    const output = JSON.parse(readFileSync(join(root, snapshot.public_artifact_path)));
+    assert.equal(output.rows[0].vendor, "Fixture vendor");
+    assert.equal(output.source_vintages.award_warehouse, publishedAt);
+  });
 });
 
 test("scheduled payment acquisition requests a new population instead of reusing the shared cache", () => {

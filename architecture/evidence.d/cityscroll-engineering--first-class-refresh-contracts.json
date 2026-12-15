@@ -2,8 +2,8 @@
   "schema": "cityscroll.architecture-evidence-entry.v1",
   "id": "cityscroll-engineering/first-class-refresh-contracts",
   "status": "implemented",
-  "fingerprint": "first-class-refresh-contracts.v4-warehouse-input-order",
-  "updated_at": "2026-12-14T00:00:00.000Z",
+  "fingerprint": "first-class-refresh-contracts.v5-producer-rail-ownership",
+  "updated_at": "2026-12-15T00:00:00.000Z",
   "projections": [
     {
       "id": "source-contract-refresh-inventory",
