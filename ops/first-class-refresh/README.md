@@ -272,8 +272,11 @@ as production attachment evidence.
 Baseline geography is a coordinated generation rather than an independently
 publishable daily dataset. The scheduled acquisition observes publisher clocks
 with `--retain-unreviewed-generation`; when a source vintage advances, it exits
-without writing the new layer set and the refresh retains the last verified
-generation. An explicit `node tools/build_district_boundaries.mjs` run remains
+without writing the new layer set. Exit 3 is reserved for a hold after the
+committed layers, hashes and Worker twins pass verification. The refresh receipt
+records a skip for this acquisition and its unneeded builders. Shared builders
+still run for successful inputs. Missing or damaged layers and failed source
+reads remain failures. The hold does not advance the geography freshness clock. An explicit `node tools/build_district_boundaries.mjs` run remains
 the update path when its crosswalks, joins, and resident disclosures can move
 together.
 

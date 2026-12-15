@@ -87,17 +87,17 @@ export function retainedVintageFor(contract) {
  * it opens says whether the publisher stopped publishing or our acquisition
  * stopped landing. Without both dates a reader cannot tell those apart.
  */
-export function staleFinding(contract, { clockField, publisherAt, limitDays, kind = "source" }) {
+export function staleFinding(contract, { clockField, publisherAt, limitDays, kind = "source", sampled = false }) {
   const retained = retainedVintageFor(contract);
   const retainedAt = parsePublisherInstant(retained?.at);
   const age = Math.floor(ageDays(publisherAt));
-  const staleSide = !Number.isFinite(retainedAt)
+  const staleSide = sampled || !Number.isFinite(retainedAt)
     ? "unknown"
     : (retainedAt >= publisherAt ? "publisher" : "acquisition");
   const retainedText = Number.isFinite(retainedAt)
     ? `retained vintage ${isoDay(retainedAt)}${retained.artifact_path ? ` from ${retained.artifact_path} ${retained.field}` : ""}`
     : "retained vintage not declared";
-  const sideText = {
+  const sideText = sampled ? "an unordered sample cannot establish which side is behind" : {
     publisher: "our retained snapshot is at or after the publisher clock, so the publisher has not published since",
     acquisition: "our retained snapshot predates the publisher clock, so acquisition has not landed the publisher's latest",
     unknown: "no retained vintage is declared, so neither side can be shown as the stale one",
@@ -116,6 +116,7 @@ export function staleFinding(contract, { clockField, publisherAt, limitDays, kin
     retained_vintage_artifact: retained?.artifact_path || null,
     retained_vintage_field: retained?.field || null,
     stale_side: staleSide,
+    ...(sampled ? { bounded_sample: true } : {}),
   };
   return error;
 }
@@ -303,8 +304,10 @@ function checkbookRequest(contract) {
     ? "<criteria><name>status</name><type>value</type><value>registered</value></criteria>"
       + "<criteria><name>category</name><type>value</type><value>expense</value></criteria>"
     : "";
+  // Contracts are not ordered by registration date. Keep one bounded request.
+  const limit = dataType === "Contracts" && contract.max_stale_days ? 100 : 1;
   return `<request><type_of_data>${dataType}</type_of_data><records_from>1</records_from>`
-    + `<max_records>1</max_records><search_criteria>${criteria}</search_criteria></request>`;
+    + `<max_records>${limit}</max_records><search_criteria>${criteria}</search_criteria></request>`;
 }
 
 export async function verifyCheckbook(contract) {
@@ -321,8 +324,12 @@ export async function verifyCheckbook(contract) {
   const missing = contract.required_fields.filter((field) => !new RegExp(`<${field}(?:>|\\s)`).test(xml));
   if (missing.length) throw new Error(`${contract.id}: missing XML fields ${missing.join(", ")}`);
   if (contract.max_stale_days) {
-    const match = xml.match(/<prime_contract_registration_date>([^<]+)<\/prime_contract_registration_date>/);
-    const date = match && Date.parse(match[1]);
+    let date = -Infinity;
+    for (const [, transaction] of xml.matchAll(/<transaction>([\s\S]*?)<\/transaction>/g)) {
+      const raw = transaction.match(/<prime_contract_registration_date>([^<]+)<\/prime_contract_registration_date>/)?.[1];
+      const instant = parsePublisherInstant(raw);
+      if (Number.isFinite(instant) && instant <= Date.now()) date = Math.max(date, instant);
+    }
     if (!Number.isFinite(date)) throw new Error(`${contract.id}: no contract registration freshness date`);
     const age = ageDays(date);
     if (age > contract.max_stale_days) {
@@ -330,7 +337,8 @@ export async function verifyCheckbook(contract) {
         clockField: "prime_contract_registration_date",
         publisherAt: date,
         limitDays: contract.max_stale_days,
-        kind: "latest bounded sample",
+        kind: "newest registration in bounded sample",
+        sampled: true,
       });
     }
   }

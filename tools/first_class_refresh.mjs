@@ -5,6 +5,7 @@ import { spawnSync } from "node:child_process";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { GEOGRAPHY_HELD } from "./build_district_boundaries.mjs";
 import { BROWSE_FACETS } from "../site/browse_view.mjs";
 import { BROWSE_SURFACES } from "../site/browse_surface_contracts.mjs";
 import { ANALYTICAL_PROJECTION_URL } from "../site/analytical_projection.mjs";
@@ -1032,6 +1033,8 @@ export function runRefreshCommands(registry, options = {}) {
   }
 
   const outcomes = new Map();
+  const held = new Set();
+  const holdReason = "verified geography retained pending coordinated baseline review";
   const visiting = new Set();
   const { prepare, cleanInputs, acceptOutput } = warehouseInputs(root, artifactsById, spawnStep);
   // Several artifacts share this acquisition, including when registered
@@ -1070,7 +1073,9 @@ export function runRefreshCommands(registry, options = {}) {
       ? inputBlocker(command, consumers, declared.flatMap((artifact) => artifact.depends_on || []))
       : "acquisition";
     let status = "skipped";
-    if (blockedBy) {
+    if (declared.every((artifact) => held.has(artifact))) {
+      record(kind, command, declared, "skipped", null, { reason: holdReason });
+    } else if (blockedBy) {
       record(kind, command, declared, status, null, {
         blocked_by: blockedBy,
         reason: `required input ${blockedBy} did not succeed; retained the last-known-good artifact`,
@@ -1079,6 +1084,12 @@ export function runRefreshCommands(registry, options = {}) {
       const result = spawnStep(command);
       status = result?.error || result?.status !== 0 ? "failed" : "succeeded";
       let reason = result?.reason;
+      if (!result?.error && result?.status === GEOGRAPHY_HELD && kind === "acquisition"
+        && command[1] === "tools/build_district_boundaries.mjs" && command.includes("--retain-unreviewed-generation")) {
+        status = "skipped";
+        reason = holdReason;
+        for (const artifact of consumers) held.add(artifact);
+      }
       if (rail === "all" && status === "succeeded") {
         try {
           acceptOutput(command);
@@ -1123,6 +1134,10 @@ export function runRefreshCommands(registry, options = {}) {
           delivery_owner: deliveryOwner,
           reason: `delivered by ${deliveryOwner}: the hosted rail neither acquires nor commits this cohort, and builds derive from the pinned group instead`,
         });
+        continue;
+      }
+      if (declaredConsumers.every((artifact) => held.has(artifact))) {
+        record("dependent-materializer", command, declaredConsumers, "skipped", null, { reason: holdReason });
         continue;
       }
       const consumers = declaredConsumers.filter((candidate) => (

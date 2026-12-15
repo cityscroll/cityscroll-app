@@ -1532,3 +1532,27 @@ test("a refresh step that never exits is killed at the step deadline and recorde
     assert.equal(receipt.commands.find((row) => row.kind === "owning-builder").status, "skipped");
   });
 });
+
+test("a verified geography hold skips only its own work and a real failure stays red", () => {
+  const registry = canonical();
+  const run = (code) => runRefreshCommands(registry, {
+    artifactIds: ["community-board-geography"], rail: "hosted", deliveryOwners: new Map(),
+    spawn: (_, args) => {
+      assert.ok(args[0].endsWith("/build_district_boundaries.mjs"));
+      assert.ok(args.includes("--retain-unreviewed-generation"));
+      return {status: code};
+    },
+  });
+  const retained = run(3);
+  assert.equal(retained.status, "succeeded");
+  assert.equal(retained.commands.length, 4);
+  for (const row of retained.commands) {
+    assert.equal(row.status, "skipped");
+    assert.match(row.reason, /geography/);
+    assert.equal(row.blocked_by, undefined);
+  }
+  const broken = run(1);
+  assert.equal(broken.commands[0].status, "failed");
+  assert.equal(broken.commands[1].blocked_by, "acquisition");
+  assert.notEqual(broken.status, "succeeded");
+});
