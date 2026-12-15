@@ -160,7 +160,7 @@ export const BROWSE_GROUPS = Object.freeze([
     filterControls: ["kw", "agency", "minamt"],
     children: [
       { id: "contracts", facet: "contracts", label: "Contracts", linkLabel: "Browse contracts" },
-      { id: "vendors", label: "Vendors" },
+      { id: "vendors", route: "/vendors/", label: "Vendors", linkLabel: "Browse vendors" },
     ],
   },
   {
@@ -175,8 +175,8 @@ export const BROWSE_GROUPS = Object.freeze([
       { id: "people-directory", route: PEOPLE_ORGANIZATIONS_SURFACE.canonicalRoute, label: "People + organizations", linkLabel: "Browse people and organizations" },
       { id: "staffing", facet: "staffing", label: "Staffing", linkLabel: "Browse appointments" },
       { id: "community-boards", route: "/browse/people/#community-boards", label: "Community Boards", linkLabel: "Browse Community Boards" },
-      { id: "vendors", label: "Vendors" },
-      { id: "committees", label: "City Council committees" },
+      { id: "vendors", route: "/vendors/", label: "Vendors", linkLabel: "Browse vendors" },
+      { id: "committees", route: "/browse/people/?kind=committee", label: "City Council committees", linkLabel: "Browse committees" },
     ],
   },
   {
@@ -202,7 +202,6 @@ export const BROWSE_GROUPS = Object.freeze([
     filterControls: ["ruleskw"],
     children: [
       { id: "rules", facet: "rules", label: "Rules", linkLabel: "Browse rules" },
-      { id: "mandates", label: "Mandates" },
     ],
   },
   {
@@ -215,7 +214,7 @@ export const BROWSE_GROUPS = Object.freeze([
     filterControls: ["meetingskw", "meetingswhen", "meetingsboro", "meetingsagency"],
     children: [
       { id: "meetings", facet: "meetings", label: "Meetings", linkLabel: "Browse meetings" },
-      { id: "committees", label: "Committees" },
+      { id: "committees", route: "/browse/people/?kind=committee", label: "Committees", linkLabel: "Browse committees" },
     ],
   },
   {

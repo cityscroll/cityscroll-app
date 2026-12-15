@@ -77,3 +77,84 @@ test("a restored trail follows the notice when hydration replaces the initial ac
   context.CrolTraversal.render();
   assert.equal(removals, 1, "settled renders retain one trail without remounting it");
 });
+
+test("clicking an official link from /browse/people/ uses the browse page as source and strips trailing arrow glyphs", () => {
+  let clickHandler = null;
+  let assignedHref = null;
+  const browseRoot = {
+    dataset: { browseFacet: "people-list" },
+    querySelector: () => null,
+  };
+  const link = {
+    dataset: {
+      pivotSchema: "cityscroll.edge_summary.v1",
+      pivotStatus: "accepted",
+      pivotRelationLabel: "has member",
+      pivotTargetKind: "official",
+      pivotTargetId: "7824",
+    },
+    target: "",
+    textContent: "Sandy Nurse→",
+    getAttribute: (name) => (name === "href" ? "/officials/7824/" : ""),
+    querySelector: (selector) => (selector === ".ui-link-label" ? { textContent: "Sandy Nurse" } : null),
+  };
+  const context = {
+    ...traversal,
+    window: { LANG: "en" },
+    addEventListener: () => {},
+    location: {
+      href: "https://cityscroll.org/browse/people/",
+      pathname: "/browse/people/",
+      search: "",
+      hash: "",
+      assign(nextHref) { assignedHref = nextHref; },
+    },
+    document: {
+      body: {},
+      head: { appendChild: () => {} },
+      createElement: () => ({ dataset: {} }),
+      querySelectorAll: () => [],
+      addEventListener(type, fn) { if (type === "click") clickHandler = fn; },
+      querySelector(selector) {
+        if (selector === "[data-civic-object-kind]") {
+          // Regression guard: legacy /browse/people/ list cards carry data-civic-object-kind without being a document root.
+          return { dataset: { civicObjectKind: "community-board" }, querySelector: () => null };
+        }
+        if (selector === "[data-browse-facet]") return browseRoot;
+        if (selector === "main h1") return { textContent: "People + organizations" };
+        return null;
+      },
+    },
+  };
+  const source = readFileSync(new URL("../site/app/traversal.mjs", import.meta.url), "utf8");
+  runInNewContext(source.replace(/^import\s*\{[\s\S]*?\}\s*from[^;]+;/, ""), context);
+  assert.equal(typeof clickHandler, "function");
+  let prevented = false;
+  clickHandler({
+    button: 0,
+    defaultPrevented: false,
+    metaKey: false,
+    ctrlKey: false,
+    shiftKey: false,
+    altKey: false,
+    target: { closest: () => link },
+    preventDefault() { prevented = true; },
+  });
+  assert.equal(prevented, true);
+  assert.ok(assignedHref, "traversal click navigates with walk state");
+  const state = traversal.traversalFromHref(assignedHref);
+  assert.equal(state.status, "active");
+  assert.equal(state.hops.length, 1);
+  assert.deepEqual(state.hops[0].source, {
+    kind: "browse",
+    id: "people-list",
+    name: "People + organizations",
+    href: "/browse/people/",
+  });
+  assert.deepEqual(state.hops[0].destination, {
+    kind: "official",
+    id: "7824",
+    name: "Sandy Nurse",
+    href: "/officials/7824/",
+  });
+});

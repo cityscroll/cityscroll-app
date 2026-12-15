@@ -91,6 +91,9 @@ test("the Browse directory keeps every record family, its links and the search b
   assert.match(html, /<input id="browse-search-q" name="q" type="search" value=""/);
   assert.match(html, /data-external-bridge-slot="browse-banner"/);
   assert.match(html, /href="\/guide\/reference\/sources-and-coverage\/"/);
+  assert.doesNotMatch(html, /class="cap-directory-pill"/, "Browse directory renders no inert non-clickable child pills");
+  assert.match(html, /href="\/vendors\/"/);
+  assert.match(html, /href="\/browse\/people\/\?kind=committee"/);
   for (const groupId of Object.keys(BROWSE_DIRECTORY_COUNTED)) assert.match(html, new RegExp(`id="source-${groupId}"[^>]*data-capability-ref=`));
 });
 
