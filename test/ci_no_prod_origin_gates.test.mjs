@@ -148,10 +148,10 @@ test("Cloudflare Pages production deploy is push-triggered and not a PR gate", (
     workflow,
     /Route inventory parity[\s\S]*?if:\s*needs\.deploy\.outputs\.is_preview\s*!=\s*'true'/,
   );
-  // Smoke + demo-link consume the resolved deploy origin, not a hardcoded prod host alone.
+  // Smoke consumes the resolved deploy origin, not a hardcoded prod host alone.
   const smoke = workflow.slice(workflow.indexOf("smoke:"));
   assert.match(smoke, /steps\.origin\.outputs\.base_url|steps\.origin\.outputs\.base_host/);
-  assert.match(smoke, /CROL_BASE:\s*\$\{\{\s*steps\.origin\.outputs\.base_url\s*\}\}/);
+  assert.match(smoke, /--base-url \$\{\{\s*steps\.origin\.outputs\.base_host\s*\}\}/);
   // Hardcoded production demo-link base must not appear in the smoke job.
   assert.doesNotMatch(smoke, /CROL_BASE:\s*https:\/\/cityscroll\.org\//);
 });

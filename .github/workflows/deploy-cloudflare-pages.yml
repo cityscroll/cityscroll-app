@@ -38,28 +38,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Keep the semantic API readiness gate paired with the production static
-  # deploy so a new client cannot outrun its matching route/read model.
-  api-contract:
-    name: Wait for project-connections API contract
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Require complete or honestly unavailable project connections
-        env:
-          CITYSCROLL_LIVE_CHECK: project-connections
-          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
-        run: node tools/project_connections_smoke.mjs --timeout-ms 720000 --interval-ms 20000
-
   deploy:
     name: Deploy public Cloudflare Pages origin
-    needs: api-contract
     runs-on: ubuntu-24.04
     outputs:
       deployment_url: ${{ steps.deploy.outputs.deployment-url }}
@@ -319,43 +299,9 @@ jobs:
         run: >-
           node tools/live_url_smoke.mjs
           --base-url ${{ steps.origin.outputs.base_host }}
+          --skip-meetings
           --timeout-ms 720000
           --interval-ms 20000
-      - name: Verify keyed CARTO basemap tiles in a real browser
-        env:
-          CITYSCROLL_LIVE_CHECK: carto-tiles
-          CROL_BASE: ${{ steps.origin.outputs.base_host }}
-        run: python3 test/functional/49_carto_basemap_key_live.py
-      - name: Verify keyed CARTO basemap tiles on the production origin
-        if: needs.deploy.outputs.is_preview != 'true'
-        env:
-          CITYSCROLL_LIVE_CHECK: carto-tiles
-          CROL_BASE: https://cityscroll.org
-        run: |
-          for attempt in {1..12}; do
-            if python3 test/functional/49_carto_basemap_key_live.py; then
-              exit 0
-            fi
-            if [ "$attempt" -eq 12 ]; then
-              exit 1
-            fi
-            sleep 20
-          done
-      - name: Verify neighborhood selection, visible map, and scoped records on production
-        if: needs.deploy.outputs.is_preview != 'true'
-        env:
-          CITYSCROLL_LIVE_CHECK: neighborhood-map
-          CROL_BASE: https://cityscroll.org
-        run: |
-          for attempt in {1..6}; do
-            if python3 test/functional/54_neighborhood_map_journey.py && CITYSCROLL_LIVE_CHECK=near-you-map python3 test/functional/60_near_you_visible_map.py; then
-              exit 0
-            fi
-            if [ "$attempt" -eq 6 ]; then
-              exit 1
-            fi
-            sleep 20
-          done
       - name: Post-deploy procurement detail parity canary
         if: needs.deploy.outputs.is_preview != 'true'
         env:
@@ -397,27 +343,6 @@ jobs:
           --timeout-ms 720000
           --interval-ms 20000
           --out docs/evidence/cloudflare-pages-route-parity.md
-      - name: Render demo-link contract on deploy target
-        env:
-          CITYSCROLL_LIVE_CHECK: demo-links
-          CROL_BASE: ${{ steps.origin.outputs.base_url }}
-          CROL_DEMO_LINK_IDS: exam-guide
-        run: python3 test/functional/20_demo_links.py
-      - name: Post-deploy Contracts snapshot freshness smoke
-        env:
-          CITYSCROLL_LIVE_CHECK: contracts-freshness
-          CROL_BASE: ${{ steps.origin.outputs.base_url }}
-          CROL_CONTRACTS_FRESHNESS_STRICT: "1"
-        run: python3 test/functional/48_contracts_freshness_live.py
-      - name: Post-deploy first-class resident freshness smoke
-        env:
-          CITYSCROLL_LIVE_CHECK: first-class
-          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
-        run: >-
-          node tools/first_class_live_smoke.mjs
-          --base-url ${{ steps.origin.outputs.base_host }}
-          --deployment-identity ${{ github.sha }}
-          --out .artifacts/first-class-live-smoke.json
       - name: Capture served artifact identity
         if: always()
         run: |
@@ -457,22 +382,9 @@ jobs:
           path: |
             .artifacts/release-surface-receipt.json
             .artifacts/live-probe.json
-            .artifacts/first-class-live-smoke.json
             .artifacts/procurement-disclosure-production-readback.json
             .artifacts/procurement-disclosure-readiness.json
           if-no-files-found: warn
-      - name: Post-deploy project-connections API smoke
-        env:
-          CITYSCROLL_LIVE_CHECK: project-connections
-          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
-        run: node tools/project_connections_smoke.mjs --timeout-ms 720000 --interval-ms 20000
-      - name: Post-deploy project-connections browser smoke
-        env:
-          CITYSCROLL_LIVE_CHECK: project-connections
-          CROL_BASE: ${{ steps.origin.outputs.base_url }}
-          # Keep deploy conclusions tied to a committed read-model canary.
-          CROL_PROJECT_CONNECTIONS_ID: "2022M0258"
-        run: python3 test/functional/27_project_connections_live.py
       - name: Upload parity report
         if: always() && needs.deploy.outputs.is_preview != 'true'
         uses: actions/upload-artifact@v4

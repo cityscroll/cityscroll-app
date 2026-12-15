@@ -500,6 +500,7 @@ family_site_node() {
     test/people_organizations_community_boards.test.mjs
   run_and_fail node tools/no_live_external_reads.mjs --check
   run_and_fail node tools/civic_engine_boundary_guard.mjs --check
+  run_and_fail node tools/service_tiers_guard.mjs --check
   run_and_fail node tools/build_geocoder_address_index.mjs --check
   run_and_fail node tools/build_citywide_parcel_points.mjs --check
   run_and_fail node tools/build_parcel_memberships.mjs --check
