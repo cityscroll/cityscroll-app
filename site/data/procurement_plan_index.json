@@ -3,9 +3,9 @@
   "fiscal_year": 2027,
   "source_manifest": {
     "path": "site/data/procurement_planning_payload.json",
-    "sha256": "813eaed54df4b866d7c64c1564d316901364375562c700aa34777b55a03b4627",
-    "generated_at": "2026-12-10T18:02:59Z",
-    "plans_rows": 11829
+    "sha256": "c7d4c90063c54e9a8174492ca5087090b4b7f073463a484851a7196f997ce736",
+    "generated_at": "2026-12-15T16:20:16Z",
+    "plans_rows": 11834
   },
   "rule": {
     "agency_code": "publisher workbook file-name prefix, upper-cased (ACS_LL1_FY27.xlsx -> ACS)",
@@ -13,8 +13,8 @@
     "agency_id": "exactAgency() over worker/src/data/agency_crosswalk.json, by code then by Local Law 1 workbook label; ambiguous or absent stays null"
   },
   "totals": {
-    "rows_held": 11829,
-    "rows_listable": 11829,
+    "rows_held": 11834,
+    "rows_listable": 11834,
     "withheld": {
       "workbook_list_row": 0
     },
@@ -25,8 +25,8 @@
         "workbooks": 32
       },
       "ll63": {
-        "rows_held": 8997,
-        "rows_listable": 8997,
+        "rows_held": 9002,
+        "rows_listable": 9002,
         "workbooks": 102
       }
     }
@@ -37,7 +37,7 @@
   "shards": [
     {
       "path": "site/data/procurement_planning_payload/plans-000.json",
-      "sha256": "02df49f0275a98babbbb97db810262f19ea59c7b195bfe68bf577ecd6eee5b64",
+      "sha256": "5a9634761ec45a94848f751296b019d0a194bd7324a7d75be7eab5b0d7f6b906",
       "rows": 10000,
       "agency_codes": [
         "ACS",
@@ -86,8 +86,8 @@
     },
     {
       "path": "site/data/procurement_planning_payload/plans-001.json",
-      "sha256": "c2cd9e0d63e52226b988726b57dee19e7c9fd491c9e6aeadaf14339e37d587f8",
-      "rows": 1829,
+      "sha256": "598832db60f7eac57f32c3d56d6fe17228b500970f753eafb76ef3a3b73b394e",
+      "rows": 1834,
       "agency_codes": [
         "DPR",
         "DSNY",
@@ -853,8 +853,8 @@
         "DEPARTMENT OF FINANCE",
         "DOF"
       ],
-      "rows_held": 36,
-      "rows_listable": 36,
+      "rows_held": 38,
+      "rows_listable": 38,
       "withheld": {
         "workbook_list_row": 0
       },
@@ -866,7 +866,7 @@
           ]
         },
         "ll63": {
-          "rows_listable": 25,
+          "rows_listable": 27,
           "workbooks": [
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DOF_FY27LL63_NP_ADFY.xlsx",
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DOF_FY27LL63_RE_ADFY.xlsx",
@@ -880,15 +880,15 @@
         "2": 3,
         "3": 3,
         "4": 2,
-        "not_published": 12
+        "not_published": 14
       },
       "industries": {
         "Professional Services": 11,
-        "not_published": 25
+        "not_published": 27
       },
       "estimated_amount": {
         "published": 11,
-        "not_published": 25
+        "not_published": 27
       },
       "quality_flags": {},
       "shards": [
@@ -1104,8 +1104,8 @@
         "DEPARTMENT OF TRANSPORTATION",
         "DOT"
       ],
-      "rows_held": 2741,
-      "rows_listable": 2741,
+      "rows_held": 2743,
+      "rows_listable": 2743,
       "withheld": {
         "workbook_list_row": 0
       },
@@ -1117,7 +1117,7 @@
           ]
         },
         "ll63": {
-          "rows_listable": 2653,
+          "rows_listable": 2655,
           "workbooks": [
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DOT_FY27LL63_NP_ADFY.xlsx",
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DOT_FY27LL63_RE_ADFY.xlsx",
@@ -1131,18 +1131,18 @@
         "2": 945,
         "3": 341,
         "4": 377,
-        "not_published": 122
+        "not_published": 124
       },
       "industries": {
         "Construction Services": 7,
         "Goods <$1 million": 1,
         "Professional Services": 53,
         "Standard Services": 27,
-        "not_published": 2653
+        "not_published": 2655
       },
       "estimated_amount": {
         "published": 85,
-        "not_published": 2656
+        "not_published": 2658
       },
       "quality_flags": {},
       "shards": [
@@ -1566,8 +1566,8 @@
         "HRA",
         "HUMAN RESOURCES ADMINISTRATION"
       ],
-      "rows_held": 89,
-      "rows_listable": 89,
+      "rows_held": 90,
+      "rows_listable": 90,
       "withheld": {
         "workbook_list_row": 0
       },
@@ -1579,7 +1579,7 @@
           ]
         },
         "ll63": {
-          "rows_listable": 72,
+          "rows_listable": 73,
           "workbooks": [
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/HRA_FY27LL63_NP_ADFY.xlsx",
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/HRA_LL63_FY27_New.xlsx",
@@ -1592,17 +1592,17 @@
         "2": 7,
         "3": 5,
         "4": 1,
-        "not_published": 45
+        "not_published": 46
       },
       "industries": {
         "Goods <$1 million": 1,
         "Professional Services": 6,
         "Standard Services": 10,
-        "not_published": 72
+        "not_published": 73
       },
       "estimated_amount": {
         "published": 17,
-        "not_published": 72
+        "not_published": 73
       },
       "quality_flags": {},
       "shards": [
