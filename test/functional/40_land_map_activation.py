@@ -25,9 +25,9 @@ BASE = os.environ.get("CROL_BASE", "http://127.0.0.1:8000/").rstrip("/")
 LIST_ROUTE = "/browse/zoning/?boro=Queens&stage=public_review"
 PROJECTION = "data/land_project_map_points.json"
 BOUNDARY_PROJECTIONS = (
-    "data/geography/layers/borough/2026-05-26.json",
-    "data/geography/layers/community_district/2026-05-26.json",
-    "data/geography/layers/council_district/2026-05-26.json",
+    "data/geography/layers/borough/2026-11-02.json",
+    "data/geography/layers/community_district/2026-11-02.json",
+    "data/geography/layers/council_district/2026-11-02.json",
 )
 # Everything List must never wait on. `map_runtime.mjs` is not here: it is a same-origin
 # module with no assets of its own, and the List auto-selects its first row, so the selected

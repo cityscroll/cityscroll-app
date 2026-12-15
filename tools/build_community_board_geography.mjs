@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { readFile, writeFile } from "node:fs/promises";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -16,20 +16,33 @@ const OUTPUTS = [
 ];
 const RECEIPT = path.join(
   ROOT,
-  "site/data/community_board_geography/verification_receipts/overlay_2026-08-12.json",
+  "site/data/community_board_geography/verification_receipts/overlay_2026-12-15.json",
 );
-const OBSERVED_AT = "2026-08-12T00:00:00.000Z";
+const OBSERVED_AT = "2026-12-15T04:53:48.612Z";
 
-async function json(relative) {
-  return JSON.parse(await readFile(path.join(ROOT, relative), "utf8"));
+function buildOverlay(root = ROOT) {
+  const json = (relative) => JSON.parse(readFileSync(path.join(root, relative), "utf8"));
+  const sourceRegistry = json("site/data/non_council_outcome_sources/source_registry.json");
+  const boundaries = json("site/data/district_boundaries.json");
+  if (boundaries.boundary_vintage !== COMMUNITY_BOARD_GEOGRAPHY_VINTAGE) {
+    throw new Error("district boundaries do not match the reviewed board geography vintage");
+  }
+  return buildCommunityBoardGeography({ sourceRegistry, boundaries, observedAt: OBSERVED_AT });
+}
+
+// A pinned release can predate the reviewed boundary advance. Rebuild older
+// lookups in memory for standalone consumers without mutating the restored file.
+export function reviewedBoardGeographyBytes(bytes, root = ROOT) {
+  const vintage = JSON.parse(bytes).boundary_vintage;
+  if (vintage === COMMUNITY_BOARD_GEOGRAPHY_VINTAGE) return bytes;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(vintage) || vintage > COMMUNITY_BOARD_GEOGRAPHY_VINTAGE) {
+    throw new Error("unexpected community-board geography vintage");
+  }
+  return Buffer.from(`${JSON.stringify(buildOverlay(root), null, 2)}\n`);
 }
 
 async function main() {
-  const [sourceRegistry, boundaries] = await Promise.all([
-    json("site/data/non_council_outcome_sources/source_registry.json"),
-    json("site/data/district_boundaries.json"),
-  ]);
-  const doc = buildCommunityBoardGeography({ sourceRegistry, boundaries, observedAt: OBSERVED_AT });
+  const doc = buildOverlay();
   const serialized = `${JSON.stringify(doc, null, 2)}\n`;
   if (process.argv.includes("--check")) {
     for (const output of OUTPUTS) {
@@ -72,7 +85,9 @@ async function main() {
   }, null, 2));
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

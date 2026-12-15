@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 
 import { assertLandAuthoritySummaries } from "../site/land_authority_summary.mjs";
 import { materializeLandAuthoritySummaries } from "../site/land_authority_summary_materialize.mjs";
+import { reviewedBoardGeographyBytes } from "./build_community_board_geography.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const PAYLOAD_JSON = "site/data/land_authority_summary.json";
@@ -57,16 +58,17 @@ function readJsonIfExists(root, relativePath) {
 export function buildLandAuthoritySummaryFromRepo(root = ROOT) {
   const landDefault = JSON.parse(readFileSync(path.join(root, LAND_DEFAULT), "utf8"));
   const outcomesSeed = readJsonIfExists(root, LAND_OUTCOMES_SEED);
+  const geographyBytes = reviewedBoardGeographyBytes(readFileSync(path.join(root, GEOGRAPHY)), root);
   const artifactHashes = {
     land_default: sha256File(root, LAND_DEFAULT),
-    geography: sha256File(root, GEOGRAPHY),
+    geography: sha256Text(geographyBytes),
     upcoming_hearings: sha256File(root, HEARINGS),
   };
   if (outcomesSeed) artifactHashes.land_outcomes_seed = sha256File(root, LAND_OUTCOMES_SEED);
   const { payload, receipt } = materializeLandAuthoritySummaries({
     landDefault,
     outcomesSeed,
-    geography: JSON.parse(readFileSync(path.join(root, GEOGRAPHY), "utf8")),
+    geography: JSON.parse(geographyBytes),
     publishedOpportunities: JSON.parse(readFileSync(path.join(root, HEARINGS), "utf8")),
     asOf: landDefault.generated_at,
     generatedAt: landDefault.generated_at,

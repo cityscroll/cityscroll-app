@@ -52,7 +52,7 @@ export const LAND_DETAIL_BOUNDARY_ARTIFACTS = Object.freeze({
   [LAND_BOUNDARY_LAYER_CD]: Object.freeze({
     token: LAND_BOUNDARY_LAYER_CD,
     layer_type: "community_district",
-    artifact_url: "data/geography/layers/community_district/2026-05-26.json",
+    artifact_url: "data/geography/layers/community_district/2026-11-02.json",
     label: LAND_DETAIL_BOUNDARY_CD_LABEL,
   }),
 });

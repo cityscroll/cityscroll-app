@@ -14,6 +14,7 @@
 import { readFileSync, existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { reviewedBoardGeographyBytes } from "./build_community_board_geography.mjs";
 
 import {
   BOARD_NEIGHBORHOOD_INDEX_PATH,
@@ -31,7 +32,7 @@ const DEFAULT_PUBLIC_DIR = path.join(ROOT, BOARD_NEIGHBORHOOD_PUBLIC_DIR);
 const DEFAULT_ACTIVE_INDEX = path.join(ROOT, BOARD_NEIGHBORHOOD_INDEX_PATH);
 const DEFAULT_CROSSWALK = path.join(
   ROOT,
-  "site/data/geography/crosswalks/nta2020__community_district/26B__2026-05-26.json",
+  "site/data/geography/crosswalks/nta2020__community_district/26B__2026-11-02.json",
 );
 const DEFAULT_ONTOLOGY = path.join(ROOT, "site/data/community_board_geography_lookup.json");
 const DEFAULT_LABELS = path.join(ROOT, "site/data/geography/layers/nta2020/26B.json");
@@ -122,14 +123,17 @@ export function buildBoardNeighborhoodRefreshAdapters(options = {}) {
         throw error;
       }
       const crosswalk = loadJsonBytes(args.crosswalkPath);
-      const ontology = loadJsonBytes(args.ontologyPath);
+      const bytes = readFileSync(args.ontologyPath);
+      const ontologyBytes = args.ontologyPath === DEFAULT_ONTOLOGY
+        ? reviewedBoardGeographyBytes(bytes)
+        : bytes;
       const labels = loadJsonBytes(args.labelsPath);
       return {
         crosswalk: crosswalk.json,
-        geography: ontology.json,
+        geography: JSON.parse(ontologyBytes),
         ntaLayer: labels.json,
         crosswalkBytes: crosswalk.bytes,
-        ontologyBytes: ontology.bytes,
+        ontologyBytes,
         labelBytes: labels.bytes,
       };
     },
