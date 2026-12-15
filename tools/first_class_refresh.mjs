@@ -653,6 +653,35 @@ const WAREHOUSE_COMMAND_INPUTS = new Map([
   ["tools/build_keyword_search_index.mjs", ["staffing-exams", "person-hub", "committee-graph"]],
 ]);
 
+/**
+ * The artifacts one run must produce to rebuild a release group from fresh
+ * inputs: the group's own artifacts, what they declare they depend on, and the
+ * procurement inputs their commands read. Nothing here is read from a pinned
+ * release, so the group's vintage is this run's observation and not a copy of
+ * an earlier one.
+ */
+export function releaseGroupProducerArtifactIds(registry, r2Registry, groupName) {
+  const artifacts = registry?.first_class_artifacts || [];
+  const byId = new Map(artifacts.map((artifact) => [artifact.id, artifact]));
+  const owners = releaseGroupDeliveryOwners(registry, r2Registry);
+  const ids = new Set(artifacts.filter((artifact) => owners.get(artifact.id) === `r2-release-group:${groupName}`)
+    .map((artifact) => artifact.id));
+  if (!ids.size) throw new Error(`release group ${groupName} names no first-class artifact`);
+  const queue = [...ids];
+  while (queue.length) {
+    const artifact = byId.get(queue.pop());
+    const commandInputs = [artifact.acquisition_command, artifact.builder_command]
+      .flatMap((command) => WAREHOUSE_COMMAND_INPUTS.get(command?.[1]) || [])
+      .filter((id) => PROCUREMENT_INPUTS.includes(id));
+    for (const id of [...(artifact.depends_on || []), ...commandInputs]) {
+      if (!byId.has(id) || ids.has(id)) continue;
+      ids.add(id);
+      queue.push(id);
+    }
+  }
+  return artifacts.filter((artifact) => ids.has(artifact.id)).map((artifact) => artifact.id);
+}
+
 const contractsPin = (dataset) => [CONTRACTS_AWARDS_PIN, CONTRACTS_AWARDS_RECEIPT, "tools/hydrate_contracts_awards_release.mjs", dataset];
 const WAREHOUSE_PINNED_INPUTS = new Map([
   [SPINE, contractsPin(SPINE)],
@@ -873,9 +902,12 @@ export function runRefreshCommands(registry, options = {}) {
   if (!FIRST_CLASS_REFRESH_RAILS.includes(rail)) {
     throw new Error(`unknown first-class refresh rail: ${rail}`);
   }
-  const selected = orderFirstClassArtifacts(
-    selectedArtifactsForRun(registry, root, now, options.all === true),
-  );
+  // A producer run names its artifacts. They all run, whether or not they are
+  // due: a cohort sealed from one run cannot mix in an input another run left.
+  const named = options.artifactIds ? new Set(options.artifactIds) : null;
+  const selected = orderFirstClassArtifacts(named
+    ? (registry.first_class_artifacts || []).filter((artifact) => named.has(artifact.id))
+    : selectedArtifactsForRun(registry, root, now, options.all === true));
   const owners = options.deliveryOwners || loadDeliveryOwners(registry, root);
   // The hosted rails (Pages scheduled, push and manual refresh, and the hosted
   // refresh workflow) never acquire what a release group delivers.
@@ -1027,7 +1059,7 @@ export function runRefreshCommands(registry, options = {}) {
     }
     for (const key of steps.keys()) executeStep(key);
     const materializerConsumers = new Map();
-    for (const artifact of runnable) {
+    for (const artifact of options.dependentMaterializers === false ? [] : runnable) {
       for (const materializer of artifact.dependent_materializers || []) {
         if (!materializerConsumers.has(materializer)) materializerConsumers.set(materializer, []);
         materializerConsumers.get(materializer).push(artifact);

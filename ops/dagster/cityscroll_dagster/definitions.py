@@ -37,8 +37,17 @@ ALL_ASSETS = [
     r2_full_catalog_publish,
 ]
 
+# Every asset works in the one staging worktree and writes the one retained
+# warehouse catalog, and the procurement producer refreshes Checkbook itself.
+# Runs are therefore serialized through the instance's `duckdb_write` limit, and
+# the steps of a run execute one at a time, so no two writers ever share the
+# tree, the catalog, or the spine the procurement model seals.
+SINGLE_WRITER_RUN_TAGS = {"cityscroll/resource_class": "duckdb_write"}
+SINGLE_WRITER_EXECUTION = {"execution": {"config": {"multiprocess": {"max_concurrent": 1}}}}
+
 # Fast 6-hour procurement refresh: hydrates inputs, runs bounded warehouse acquire,
-# rebuilds procurement + money-award-links, and promotes R2 independently of other cohorts.
+# rebuilds the sealed procurement model + money-award-links from fresh inputs as the
+# producer, and promotes R2 independently of other cohorts.
 procurement_fast_refresh_job = define_asset_job(
     name="procurement_fast_refresh_job",
     selection=AssetSelection.assets(
@@ -47,6 +56,8 @@ procurement_fast_refresh_job = define_asset_job(
         cohort_procurement,
     ),
     description="High-cadence isolated procurement refresh + R2 release-group promotion (6h cadence).",
+    tags=SINGLE_WRITER_RUN_TAGS,
+    config=SINGLE_WRITER_EXECUTION,
 )
 
 # Full 12-hour civic catalog refresh across all isolated cohorts.
@@ -54,6 +65,8 @@ full_civic_refresh_job = define_asset_job(
     name="full_civic_refresh_job",
     selection=AssetSelection.all(),
     description="Full civic cohort refresh with per-cohort isolation and R2 publication (12h cadence).",
+    tags=SINGLE_WRITER_RUN_TAGS,
+    config=SINGLE_WRITER_EXECUTION,
 )
 
 procurement_6h_schedule = ScheduleDefinition(

@@ -1,0 +1,279 @@
+"""The procurement cohort is a producer: it rebuilds the release group's members
+from fresh inputs before it stages, and never stages what an earlier run left.
+
+Two kinds of check, neither of which contacts a publisher, a catalog or a bucket:
+
+* the fast and the full job run in process with every command recorded, so the
+  command chain, its order and its failure behaviour are the jobs' own;
+* the cohort asset runs the real producer entry point with the real `run_step`
+  against a miniature warehouse tree (skipped when no Node runtime is on PATH).
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from dagster import DagsterInstance, build_asset_context
+
+from cityscroll_dagster import assets
+from cityscroll_dagster.definitions import (
+    defs,
+    full_civic_refresh_job,
+    procurement_fast_refresh_job,
+)
+from cityscroll_dagster.runner import StepResult
+
+REPO = Path(__file__).resolve().parents[3]
+FIXTURE_HELPER = REPO / "test/helpers/procurement_producer_fixture.mjs"
+REBUILD = assets.PROCUREMENT_REBUILD_TOOL
+PINNED_AT = "2026-12-10T22:24:26.058Z"
+RUN_AT = "2026-12-14T23:15:00.000Z"
+STAGED_GROUP = "20261214T233500Z-aaaaaaaaaaaa"
+
+
+def _script(command: list[str]) -> str:
+    return command[1] if len(command) > 1 else command[0]
+
+
+def _flag(command: list[str], name: str) -> str | None:
+    return command[command.index(name) + 1] if name in command else None
+
+
+def _resolved(job):
+    resolve = getattr(defs, "resolve_job_def", None) or defs.get_job_def
+    return resolve(job.name)
+
+
+class RecordedChain:
+    """Stands in for `run_step`: records each command and leaves the receipts a
+    successful command would leave."""
+
+    def __init__(self, *, fail: str | None = None, silent: frozenset[str] = frozenset()) -> None:
+        self.commands: list[list[str]] = []
+        self.envs: list[dict[str, str]] = []
+        self.fail = fail
+        self.silent = silent
+
+    def __call__(self, command, *, cwd, env=None, timeout_s=0, check=True) -> StepResult:
+        command = list(command)
+        self.commands.append(command)
+        self.envs.append(dict(env or {}))
+        script = _script(command)
+        step = "stage" if "--stage-group" in command else "promote" if "--promote-group" in command else script
+        if self.fail == step:
+            raise RuntimeError(f"Command failed (exit 1, 0.0s): {' '.join(command)}")
+        receipt = _flag(command, "--receipt-out")
+        if receipt and step not in self.silent:
+            payload = {"status": "rebuilt", "members": [], "consumer_handoff": {"state": "hydrated", "retired": True}}
+            if step == "stage":
+                payload = {"group_id": STAGED_GROUP}
+            elif step == "promote":
+                payload = {"status": "promoted", "group_id": _flag(command, "--group-id")}
+            Path(receipt).parent.mkdir(parents=True, exist_ok=True)
+            Path(receipt).write_text(json.dumps(payload), encoding="utf-8")
+        stdout = "c" * 40 if command[:2] == ["git", "rev-parse"] else ""
+        return StepResult(command=command, returncode=0, duration_s=0.01, stdout_tail=stdout, stderr_tail="")
+
+    def steps(self) -> list[str]:
+        names = []
+        for command in self.commands:
+            if "--stage-group" in command:
+                names.append("stage")
+            elif "--promote-group" in command:
+                names.append("promote")
+            elif "--skip-group-members" in command:
+                names.append("publish-catalog")
+            elif command[0] != "git":
+                names.append(_script(command))
+        return names
+
+
+class ProcurementProducerChainTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp(prefix="cityscroll-dagster-chain-"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.workspace = self.tmp / "workspace"
+        self.workspace.mkdir()
+        warehouse = self.tmp / "warehouse/duckdb"
+        warehouse.mkdir(parents=True)
+        (warehouse / "cityscroll.duckdb").write_bytes(b"")
+        env = {
+            "CITYSCROLL_DAGSTER_WORKSPACE": str(self.workspace),
+            "CITYSCROLL_WAREHOUSE_ROOT": str(self.tmp / "warehouse"),
+            "CITYSCROLL_R2_PUBLISH_BUCKET": "fixture-bucket",
+            "CITYSCROLL_R2_PUBLISH_CHANNEL": "staging",
+        }
+        patcher = mock.patch.dict(os.environ, env)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        for name in ("CITYSCROLL_R2_PRODUCTION_WRITER", "CITYSCROLL_REFRESH_ENV_FILE", "CITYSCROLL_R2_TOKEN_FILE"):
+            os.environ.pop(name, None)
+
+    def _run(self, job, chain: RecordedChain):
+        with mock.patch.object(assets, "run_step", chain), mock.patch.object(
+            assets, "sync_staging_worktree", lambda *args, **kwargs: "c" * 40
+        ):
+            return _resolved(job).execute_in_process(instance=DagsterInstance.ephemeral(), raise_on_error=False)
+
+    def _cohort(self, chain: RecordedChain):
+        with mock.patch.object(assets, "run_step", chain):
+            return assets.cohort_procurement(build_asset_context())
+
+    def assert_producer_chain(self, chain: RecordedChain) -> None:
+        steps = chain.steps()
+        expected = ["tools/hydrate_r2_inputs.mjs", "tools/priority_source_warehouse_acquire.mjs", REBUILD, "stage", "promote"]
+        self.assertEqual([step for step in steps if step in expected], expected)
+        hydrate = next(c for c in chain.commands if _script(c) == "tools/hydrate_r2_inputs.mjs")
+        self.assertIn("--include-procurement", hydrate, "readers in the tree still get the active group")
+        # The members are built inside the producer run only.
+        self.assertNotIn("tools/build_money_award_links.mjs", steps)
+        self.assertNotIn("tools/build_shared_procurement_read_model.mjs", steps)
+        stage = next(c for c in chain.commands if "--stage-group" in c)
+        promote = next(c for c in chain.commands if "--promote-group" in c)
+        self.assertEqual(_flag(promote, "--group-id"), STAGED_GROUP)
+        self.assertEqual(_flag(stage, "--producer-commit"), "c" * 40)
+        for command in (stage, promote):
+            self.assertEqual(_flag(command, "--r2-api-bucket"), "fixture-bucket")
+            self.assertEqual(_flag(command, "--channel"), "staging")
+            env = chain.envs[chain.commands.index(command)]
+            self.assertEqual(env.get("CITYSCROLL_R2_PRODUCTION_WRITER"), "dagster-warehouse-refresh")
+
+    def test_fast_job_runs_the_producer_chain_on_a_cold_tree(self) -> None:
+        chain = RecordedChain()
+        result = self._run(procurement_fast_refresh_job, chain)
+        self.assertTrue(result.success)
+        self.assert_producer_chain(chain)
+        self.assertNotIn("publish-catalog", chain.steps())
+
+    def test_full_job_shares_the_same_producer_chain(self) -> None:
+        chain = RecordedChain()
+        result = self._run(full_civic_refresh_job, chain)
+        self.assertTrue(result.success)
+        self.assert_producer_chain(chain)
+        steps = chain.steps()
+        self.assertGreater(steps.index("publish-catalog"), steps.index("promote"))
+
+    def test_reused_tree_never_stages_from_receipts_an_earlier_run_left(self) -> None:
+        artifacts = self.workspace / ".artifacts"
+        artifacts.mkdir()
+        (artifacts / "procurement-producer-rebuild-receipt.json").write_text('{"status": "rebuilt"}')
+        (artifacts / "dagster-r2-procurement-stage.json").write_text('{"group_id": "20261201T000000Z-bbbbbbbbbbbb"}')
+
+        # A rebuild that exits cleanly but leaves no receipt is not a rebuild.
+        chain = RecordedChain(silent=frozenset({REBUILD}))
+        with self.assertRaisesRegex(RuntimeError, "no rebuilt receipt"):
+            self._cohort(chain)
+        self.assertEqual([s for s in chain.steps() if s in ("stage", "promote")], [])
+
+        # A stage that leaves no receipt cannot promote the earlier run's group.
+        chain = RecordedChain(silent=frozenset({"stage"}))
+        with self.assertRaisesRegex(RuntimeError, "missing group_id"):
+            self._cohort(chain)
+        self.assertNotIn("promote", chain.steps())
+
+        # And a healthy run on the same tree promotes its own group.
+        chain = RecordedChain()
+        self._cohort(chain)
+        self.assertEqual(_flag(next(c for c in chain.commands if "--promote-group" in c), "--group-id"), STAGED_GROUP)
+
+    def test_failed_rebuild_or_stage_changes_nothing_downstream(self) -> None:
+        chain = RecordedChain(fail=REBUILD)
+        with self.assertRaisesRegex(RuntimeError, "Command failed"):
+            self._cohort(chain)
+        self.assertEqual(chain.steps(), [REBUILD])
+
+        chain = RecordedChain(fail="stage")
+        with self.assertRaisesRegex(RuntimeError, "Command failed"):
+            self._cohort(chain)
+        self.assertNotIn("promote", chain.steps())
+
+    def test_no_bucket_means_no_publication(self) -> None:
+        os.environ.pop("CITYSCROLL_R2_PUBLISH_BUCKET")
+        chain = RecordedChain()
+        self._cohort(chain)
+        self.assertEqual(chain.steps(), [REBUILD])
+        self.assertNotIn("CITYSCROLL_R2_PRODUCTION_WRITER", chain.envs[0])
+
+    def test_jobs_serialize_every_writer(self) -> None:
+        for job in (procurement_fast_refresh_job, full_civic_refresh_job):
+            self.assertEqual(_resolved(job).tags.get("cityscroll/resource_class"), "duckdb_write")
+            self.assertEqual(job.config["execution"]["config"]["multiprocess"]["max_concurrent"], 1)
+        limits = (REPO / "ops/dagster/dagster.yaml").read_text(encoding="utf-8")
+        self.assertRegex(limits, r'value: "duckdb_write"\s+limit: 1')
+
+
+@unittest.skipUnless(shutil.which("node"), "needs a Node runtime on PATH")
+class ProcurementProducerRealRebuildTest(unittest.TestCase):
+    """The cohort asset with the real `run_step` and the real producer entry point."""
+
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp(prefix="cityscroll-dagster-rebuild-"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.workspace = self.tmp / "workspace"
+        subprocess.run(
+            ["node", str(FIXTURE_HELPER), "--make-tree", str(self.workspace), "--pinned-at", PINNED_AT],
+            check=True,
+            timeout=120,
+        )
+        env = {"CITYSCROLL_DAGSTER_WORKSPACE": str(self.workspace), "PRODUCER_FIXTURE_RUN_AT": RUN_AT}
+        patcher = mock.patch.dict(os.environ, env)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        for name in ("CITYSCROLL_R2_PUBLISH_BUCKET", "CITYSCROLL_REFRESH_ENV_FILE", "PRODUCER_FIXTURE_FAIL"):
+            os.environ.pop(name, None)
+
+    def _model(self) -> dict:
+        return json.loads((self.workspace / "site/data/shared_procurement_read_model.json").read_text())
+
+    def test_cold_then_reused_tree_rebuilds_a_sealed_cohort_each_run(self) -> None:
+        result = assets.cohort_procurement(build_asset_context())
+        self.assertEqual(result.metadata["promoted_group_id"].value, "dry-run")
+        self.assertEqual({m["vintage"] for m in result.metadata["rebuilt_members"].value}, {RUN_AT})
+        self.assertEqual(result.metadata["replaced_consumer_input"].value["state"], "absent")
+        first = self._model()
+        self.assertEqual(first["generated_at"], RUN_AT)
+        self.assertEqual(len(first["source_cohort"]["sources"]), 3)
+
+        # Same tree, next run: a receipt left by hydration names bytes the tree
+        # no longer holds. The producer retires it and rebuilds.
+        (self.workspace / ".artifacts/procurement-release-input-receipt.json").write_text(json.dumps({
+            "schema": "cityscroll.procurement_release_input_receipt.v1",
+            "status": "hydrated",
+            "group_id": STAGED_GROUP,
+            "input_digest": "0" * 64,
+        }))
+        later = "2026-12-15T05:15:00.000Z"
+        with mock.patch.dict(os.environ, {"PRODUCER_FIXTURE_RUN_AT": later, "PRODUCER_FIXTURE_SERIAL": "3"}):
+            result = assets.cohort_procurement(build_asset_context())
+        self.assertEqual(result.metadata["replaced_consumer_input"].value, {"state": "stale", "group_id": STAGED_GROUP, "retired": True})
+        second = self._model()
+        self.assertEqual(second["generated_at"], later)
+        self.assertNotEqual(second["source_cohort"]["source_model_fingerprint"], first["source_cohort"]["source_model_fingerprint"])
+        self.assertFalse((self.workspace / ".artifacts/procurement-release-input-receipt.json").exists())
+
+    def test_a_run_without_a_fresh_spine_raises_before_any_staging(self) -> None:
+        os.environ["CITYSCROLL_R2_PUBLISH_BUCKET"] = "fixture-bucket"
+        os.environ["PRODUCER_FIXTURE_FAIL"] = "warehouse/scripts/checkbook_contracts.mjs"
+        real_run_step = assets.run_step
+        commands: list[list[str]] = []
+
+        def recording(command, **kwargs):
+            commands.append(list(command))
+            return real_run_step(command, **kwargs)
+
+        with mock.patch.object(assets, "run_step", recording):
+            with self.assertRaisesRegex(RuntimeError, "procurement producer rebuild"):
+                assets.cohort_procurement(build_asset_context())
+        self.assertEqual([_script(c) for c in commands], [REBUILD], "nothing was staged or promoted")
+        receipt = json.loads((self.workspace / ".artifacts/procurement-producer-rebuild-receipt.json").read_text())
+        self.assertEqual(receipt["status"], "failed")
+
+
+if __name__ == "__main__":
+    unittest.main()
