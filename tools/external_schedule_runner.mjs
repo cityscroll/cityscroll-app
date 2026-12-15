@@ -9,7 +9,7 @@
  * Manual --job runs do not refresh. See docs/external-schedule-outbox.md.
  */
 
-import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
+import { readFile, readdir, mkdir, writeFile, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { hostname } from "node:os";
 import { spawn, spawnSync } from "node:child_process";
@@ -817,42 +817,46 @@ async function readProbeHealth(path) {
   }
 }
 
-async function runNoticeSyntheticProbe(job, context) {
-  const dir = join(context.stateDir, "jobs", job.id);
-  await mkdir(dir, { recursive: true });
-  const resultPath = join(dir, "probe-result.json");
-  const healthPath = join(dir, "probe-health.json");
-  const previousFailures = await readProbeHealth(healthPath);
+// The probe drives a browser and can take minutes, or hang, on a host under
+// memory pressure. The --due cycle has a hard external budget and also owes
+// every other monitor and the scheduler heartbeat, so the cycle never waits
+// for the probe: it starts a detached worker that owns its own lock, its own
+// timeout and its own result and health files, and the cycle reports the last
+// completed result. A worker still running when the next slot arrives is not
+// started a second time.
+export const NOTICE_SYNTHETIC_PROBE_TIMEOUT_MS = 20 * 60_000;
+export const NOTICE_SYNTHETIC_PROBE_LOCK_FILE = "probe.lock.json";
+export const NOTICE_SYNTHETIC_PROBE_LAST_FILE = "probe-last.json";
+// A lock whose worker has not yet recorded its pid is honoured this long.
+const PROBE_LOCK_STARTUP_GRACE_MS = 30_000;
 
-  // The probe is spawned exactly as it is documented, with no credential: it
-  // visits public pages and the observation path needs no key.
-  const python = noticeSyntheticProbePython();
-  const command = context.probeRunner || (async () => {
-    // Checked before spawning rather than after: an absent interpreter exits
-    // 127 with nothing said, and an interpreter without the package exits on
-    // an import line. Both are the same operator fault, and reporting it here
-    // is what keeps that fault out of the measurement's own failure classes.
-    if (!existsSync(python.path)) {
-      return {
-        code: 1,
-        stdout: "",
-        stderr: `${NOTICE_SYNTHETIC_PROBE_RUNTIME_MISSING}\n  no interpreter at ${python.path}${python.managed ? "" : " (selected by CROL_NOTICE_SYNTHETIC_PROBE_PYTHON)"}\n`,
-      };
-    }
-    return runProcess(
-      python.path,
-      [
-        NOTICE_SYNTHETIC_PROBE_SCRIPT,
-        "--pages", job.pages || NOTICE_SYNTHETIC_PROBE_PAGES,
-        "--base", process.env.CITYSCROLL_PUBLIC_BASE || "https://cityscroll.org",
-        "--run-key", context.runKey,
-        "--out", resultPath,
-      ],
-      { cwd: ROOT, env: { CITYSCROLL_LIVE_CHECK: "notice-vitals" } },
-    );
-  });
-  const run = await command({ resultPath, runKey: context.runKey, job });
-  await writeFile(join(dir, `${context.runKey}.log`), `${run.stdout || ""}${run.stderr || ""}`, "utf8");
+function pidAlive(pid) {
+  if (!Number.isSafeInteger(pid) || pid <= 0) return false;
+  try { process.kill(pid, 0); return true; } catch (error) { return error?.code === "EPERM"; }
+}
+
+function probeTimeoutMs(env = process.env) {
+  const value = Number(env.CROL_NOTICE_SYNTHETIC_PROBE_TIMEOUT_MS);
+  return Number.isFinite(value) && value > 0 ? value : NOTICE_SYNTHETIC_PROBE_TIMEOUT_MS;
+}
+
+async function readJsonFile(path) {
+  try { return JSON.parse(await readFile(path, "utf8")); } catch { return null; }
+}
+
+/** A lock is live while its worker exists and is inside its own deadline plus a kill margin. */
+export function probeLockIsLive(lock, nowMs = Date.now()) {
+  if (!lock || typeof lock !== "object") return false;
+  const startedMs = Date.parse(lock.started_at);
+  if (!Number.isFinite(startedMs)) return false;
+  if (lock.pid == null) return nowMs - startedMs < PROBE_LOCK_STARTUP_GRACE_MS;
+  const deadlineMs = startedMs + (Number(lock.timeout_ms) || NOTICE_SYNTHETIC_PROBE_TIMEOUT_MS) + 60_000;
+  return pidAlive(lock.pid) && nowMs < deadlineMs;
+}
+
+async function finalizeNoticeSyntheticProbe(job, { dir, resultPath, healthPath, runKey: key, now, run }) {
+  const previousFailures = await readProbeHealth(healthPath);
+  await writeFile(join(dir, `${key}.log`), `${run.stdout || ""}${run.stderr || ""}`, "utf8");
 
   let report = null;
   try { report = JSON.parse(await readFile(resultPath, "utf8")); } catch { report = null; }
@@ -861,13 +865,13 @@ async function runNoticeSyntheticProbe(job, context) {
   await writeFile(healthPath, `${JSON.stringify({
     schema: "cityscroll.notice_synthetic_probe_health.v1",
     job_id: job.id,
-    observed_at: context.now.toISOString(),
+    observed_at: now.toISOString(),
     consecutive_failures: consecutiveFailures,
     escalation_after: NOTICE_SYNTHETIC_PROBE_ESCALATION,
   }, null, 2)}\n`, "utf8");
 
   const result = {
-    observed_at: context.now.toISOString(),
+    observed_at: now.toISOString(),
     status: failed ? "degraded" : "healthy",
     command_exit: run.code,
     traffic_class: "synthetic",
@@ -882,8 +886,149 @@ async function runNoticeSyntheticProbe(job, context) {
   };
   return {
     result,
-    issue: issueIntent(job, context.runKey, result, noticeSyntheticProbeIssueMode(consecutiveFailures, previousFailures)),
+    issue: issueIntent(job, key, result, noticeSyntheticProbeIssueMode(consecutiveFailures, previousFailures)),
   };
+}
+
+async function spawnNoticeProbeProcess(job, { resultPath, runKey: key, timeoutMs }) {
+  const python = noticeSyntheticProbePython();
+  // Checked before spawning rather than after: an absent interpreter exits
+  // 127 with nothing said, and an interpreter without the package exits on
+  // an import line. Both are the same operator fault, and reporting it here
+  // is what keeps that fault out of the measurement's own failure classes.
+  if (!existsSync(python.path)) {
+    return {
+      code: 1,
+      stdout: "",
+      stderr: `${NOTICE_SYNTHETIC_PROBE_RUNTIME_MISSING}\n  no interpreter at ${python.path}${python.managed ? "" : " (selected by CROL_NOTICE_SYNTHETIC_PROBE_PYTHON)"}\n`,
+    };
+  }
+  return new Promise((resolveResult) => {
+    // Its own process group, so a timeout takes the browser children with it.
+    const child = spawn(python.path, [
+      NOTICE_SYNTHETIC_PROBE_SCRIPT,
+      "--pages", job.pages || NOTICE_SYNTHETIC_PROBE_PAGES,
+      "--base", process.env.CITYSCROLL_PUBLIC_BASE || "https://cityscroll.org",
+      "--run-key", key,
+      "--out", resultPath,
+    ], { cwd: ROOT, env: { ...process.env, CITYSCROLL_LIVE_CHECK: "notice-vitals" }, detached: true });
+    let stdout = "";
+    let stderr = "";
+    let timedOut = false;
+    child.stdout.on("data", (chunk) => { stdout += chunk; });
+    child.stderr.on("data", (chunk) => { stderr += chunk; });
+    child.on("error", (error) => { stderr += `${error.message}\n`; });
+    const timer = setTimeout(() => {
+      timedOut = true;
+      try { process.kill(-child.pid, "SIGKILL"); } catch { try { child.kill("SIGKILL"); } catch {} }
+    }, timeoutMs);
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      if (timedOut) stderr += `probe exceeded its ${timeoutMs} ms budget and was killed\n`;
+      resolveResult({ code: timedOut ? 124 : (code ?? 1), stdout, stderr });
+    });
+  });
+}
+
+/**
+ * The detached worker body: run one probe under the job's lock and deadline,
+ * record its health and result, queue its issue intent, and release the lock.
+ */
+export async function runNoticeSyntheticProbeWorker(job, { stateDir, slot, now = new Date(), probeRunner = null, timeoutMs = probeTimeoutMs() }) {
+  const dir = join(stateDir, "jobs", job.id);
+  await mkdir(dir, { recursive: true });
+  const lockPath = join(dir, NOTICE_SYNTHETIC_PROBE_LOCK_FILE);
+  const resultPath = join(dir, "probe-result.json");
+  const healthPath = join(dir, "probe-health.json");
+  const startedAt = new Date().toISOString();
+  await writeFile(lockPath, `${JSON.stringify({ job_id: job.id, slot, pid: process.pid, started_at: startedAt, timeout_ms: timeoutMs })}\n`, "utf8");
+  try {
+    const run = await (probeRunner || spawnNoticeProbeProcess)(job, { resultPath, runKey: slot, timeoutMs });
+    const output = await finalizeNoticeSyntheticProbe(job, { dir, resultPath, healthPath, runKey: slot, now: new Date(), run });
+    const workerKey = `${slot}-probe`;
+    await persistScheduleResult({ stateDir, now: new Date(), jobId: job.id, runKey: workerKey, result: output.result, issue: output.issue });
+    await writeFile(join(dir, NOTICE_SYNTHETIC_PROBE_LAST_FILE), `${JSON.stringify({ slot, completed_at: new Date().toISOString(), result: output.result }, null, 2)}\n`, "utf8");
+    return output;
+  } finally {
+    await rm(lockPath, { force: true });
+  }
+}
+
+/**
+ * Start a worker unless one is already running. Never waits for it.
+ * Returns whether a worker was started.
+ */
+async function startNoticeProbeWorker(job, { stateDir, slot }) {
+  const dir = join(stateDir, "jobs", job.id);
+  const lockPath = join(dir, NOTICE_SYNTHETIC_PROBE_LOCK_FILE);
+  const existing = await readJsonFile(lockPath);
+  if (existing && probeLockIsLive(existing)) return { started: false, reason: "previous-probe-still-running", running_slot: existing.slot || null };
+  // A dead or overdue worker left its lock behind; take it over.
+  if (existing?.pid && pidAlive(existing.pid)) { try { process.kill(existing.pid, "SIGKILL"); } catch {} }
+  const timeoutMs = probeTimeoutMs();
+  try {
+    await writeFile(lockPath, `${JSON.stringify({ job_id: job.id, slot, pid: null, started_at: new Date().toISOString(), timeout_ms: timeoutMs })}\n`, { encoding: "utf8", flag: existing ? "w" : "wx" });
+  } catch (error) {
+    if (error?.code === "EEXIST") return { started: false, reason: "previous-probe-still-running", running_slot: null };
+    throw error;
+  }
+  const child = spawn(process.execPath, [
+    fileURLToPath(import.meta.url),
+    "--notice-probe-worker", job.id,
+    "--slot", slot,
+    "--state-dir", stateDir,
+  ], { cwd: ROOT, env: process.env, detached: true, stdio: "ignore" });
+  child.on("error", () => {});
+  child.unref();
+  if (child.pid) {
+    await writeFile(lockPath, `${JSON.stringify({ job_id: job.id, slot, pid: child.pid, started_at: new Date().toISOString(), timeout_ms: timeoutMs })}\n`, "utf8");
+  }
+  return { started: true, reason: null, running_slot: slot };
+}
+
+async function runNoticeSyntheticProbe(job, context) {
+  const dir = join(context.stateDir, "jobs", job.id);
+  await mkdir(dir, { recursive: true });
+  const resultPath = join(dir, "probe-result.json");
+  const healthPath = join(dir, "probe-health.json");
+
+  // An injected runner (a test, or a rehearsal) runs inline under the caller's
+  // own control. The scheduled path below never does.
+  if (context.probeRunner) {
+    const run = await context.probeRunner({ resultPath, runKey: context.runKey, job });
+    return finalizeNoticeSyntheticProbe(job, { dir, resultPath, healthPath, runKey: context.runKey, now: context.now, run });
+  }
+
+  // A missing runtime is decided by one stat and costs the cycle nothing, so it
+  // is settled in the slot itself: the named setup fault reaches the slot log
+  // at once instead of waiting for a worker to rediscover it.
+  if (!existsSync(noticeSyntheticProbePython().path)) {
+    const run = await spawnNoticeProbeProcess(job, { resultPath, runKey: context.runKey, timeoutMs: probeTimeoutMs() });
+    return finalizeNoticeSyntheticProbe(job, { dir, resultPath, healthPath, runKey: context.runKey, now: context.now, run });
+  }
+
+  const started = await startNoticeProbeWorker(job, { stateDir: context.stateDir, slot: context.runKey });
+  const last = await readJsonFile(join(dir, NOTICE_SYNTHETIC_PROBE_LAST_FILE));
+  const result = {
+    observed_at: context.now.toISOString(),
+    // The cycle did its part by starting (or declining to restart) the probe;
+    // the probe's own verdict is filed by the worker. Never "healthy" on a
+    // probe nobody has completed.
+    status: "watching",
+    traffic_class: "synthetic",
+    measurement_group: "synthetic",
+    probe_worker_started: started.started,
+    probe_worker_skipped_reason: started.reason,
+    probe_running_slot: started.running_slot,
+    last_completed_slot: last?.slot ?? null,
+    last_completed_at: last?.completed_at ?? null,
+    last_completed_status: last?.result?.status ?? null,
+    consecutive_failures: last?.result?.consecutive_failures ?? null,
+    body: started.started
+      ? "The notice synthetic probe was started detached; its verdict is recorded when it completes."
+      : "A previous notice synthetic probe is still running, so none was started for this slot.",
+  };
+  return { result, issue: issueIntent(job, context.runKey, result, "none") };
 }
 
 const LEGAL_SOURCE_REGISTER_PATH = join(ROOT, "ontology", "procurement_legal_register.v1.json");
@@ -1880,6 +2025,14 @@ export async function publishHeartbeat(stateDir, now, dueJobs, options = {}) {
 }
 
 async function main() {
+  const workerJobId = arg("--notice-probe-worker");
+  if (workerJobId) {
+    const stateDir = arg("--state-dir") || process.env.CROL_EXTERNAL_SCHEDULE_STATE_DIR || join(ROOT, ".external-schedule-state");
+    const job = (await loadJobs()).jobs.find((row) => row.id === workerJobId && row.runner === "notice-synthetic-probe");
+    if (!job) throw new Error(`no notice-synthetic-probe job named ${workerJobId}`);
+    await runNoticeSyntheticProbeWorker(job, { stateDir, slot: arg("--slot") || runKey(new Date()) });
+    return;
+  }
   const stateDir = arg("--state-dir") || process.env.CROL_EXTERNAL_SCHEDULE_STATE_DIR || join(ROOT, ".external-schedule-state");
   let checkoutRefresh = null;
   if (process.env[CHECKOUT_REFRESH_HANDOFF]) {

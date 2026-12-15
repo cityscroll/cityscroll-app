@@ -90,6 +90,14 @@ Verification:
 node --test test/notice_synthetic_probe.test.mjs
 ```
 
+## The probe runs outside the cycle budget
+
+The `--due` cycle runs under a hard external timeout and owes every other monitor and the scheduler heartbeat, while a browser probe can take minutes or hang under memory pressure. The cycle therefore never waits for the Notice synthetic probe. At each probe slot it starts a detached worker (`--notice-probe-worker`) and reads the last completed result; the slot is recorded as `watching` with the previous verdict alongside.
+
+The worker owns its own lock (`probe.lock.json`), its own deadline (20 minutes, `CROL_NOTICE_SYNTHETIC_PROBE_TIMEOUT_MS` overrides it; the probe's process group is killed at the deadline and the slot counts as a failed slot), and its own `probe-result.json`, `probe-health.json` and `probe-last.json`. It queues the "Notice synthetic performance probe is failing" issue intent through the same outbox as every other monitor, so the escalation after consecutive failed slots is unchanged. A slot that arrives while a live worker still holds the lock does not start a second probe; a lock left by a dead or overdue worker is taken over. A missing probe runtime is still reported in the slot itself, because that check costs nothing.
+
+Verification: `node --test test/external_schedule_probe_budget.test.mjs`.
+
 ## The GitHub App delivery identity
 
 The site owner has chosen a GitHub App, not a machine user, as the identity the issue loop writes under. A machine user is an account: it has a password, a session, a recovery address, a seat, and a person who is ultimately responsible for it, and every one of those is a thing to secure and to hand over. An App installed on this repository alone is none of them. Its authority is an installation rather than an account, its permissions are declared once and repeated in the response to every mint, and the credential that actually authorizes a request is an installation token that expires in about an hour — so a leaked log line or a stale copy stops being useful without anyone having to revoke anything. The long-lived secret stays a private key on the scheduler host, is never transmitted, and only signs the short assertion the runner exchanges for a token.
