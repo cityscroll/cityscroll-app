@@ -119,6 +119,7 @@ import regulatoryAgenda from "./data/regulatory_agenda.json" with { type: "json"
 import { buildRulemakingObjects, rulemakingObjectForId } from "../worker/src/lib/rulemaking.mjs";
 import { buildCommitteeDocumentView, renderCommitteeDocument } from "./committee_document.mjs";
 import { buildLandProjectDocumentView, normalizeLandProjectId, renderLandProjectDocument } from "./land_project_document.mjs";
+import { buildOfficialDocumentView, normalizeOfficialId, renderOfficialDocument } from "./official_document.mjs";
 import { renderComposedObjectDocument } from "./composed_object_documents.mjs";
 import { buildParcelSpineView, parcelSpineShardPath, PARCEL_SPINE_DATA_ROOT, resolveParcelSpineRecord } from "./parcel_open_data_spines.mjs";
 import { buildLegislativeMatterDocument, renderLegislativeMatterDocument } from "./legislative_matter_document.mjs";
@@ -2263,6 +2264,19 @@ async function handleEntity(request, env, entity) {
   // A vendor document is a standalone page projected from the Contracts read;
   // only ?tab= keeps the interactive profile for its forecast and deep tabs.
   if (entity.family === "vendors" && !wantsInteractive) return handleVendor(request, env, id);
+  // A Council member in the materialized member list is a static-first
+  // document. ?tab= keeps the interactive profile, and so does the
+  // meeting-scoped ?event=/?notice= view, which is an interactive read of one
+  // roll call. An id the member list does not carry falls through unchanged.
+  if (
+    entity.family === "officials"
+    && !wantsInteractive
+    && !url.searchParams.has("event")
+    && !url.searchParams.has("notice")
+  ) {
+    const official = await handleOfficial(request, env, id);
+    if (official) return official;
+  }
   // Agency constellation documents are static-first (parcel-biography shape).
   // ?tab= keeps the interactive SPA profile for forecast/deep tabs. Only treat
   // a path hit as a constellation when the body is that document — ASSETS may
@@ -2321,6 +2335,46 @@ async function handleEntity(request, env, entity) {
     .transform(response);
   if (request.method === "HEAD") return new Response(null, { status: 200, headers: transformed.headers });
   return transformed;
+}
+
+/** Server-render one Council member, or null when the member list lacks the id. */
+async function handleOfficial(request, env, value) {
+  const id = normalizeOfficialId(value);
+  if (!id) return null;
+  const snapshotRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  const loadJson = async (path) => {
+    try {
+      const res = await staticAsset(env, snapshotRequest, path);
+      return res?.ok ? await res.json() : null;
+    } catch {
+      return null;
+    }
+  };
+  const people = await loadJson("/data/person_hub_lookup.json");
+  if (!people?.by_person_id?.[id]) return null;
+  const [committeeGraph, personVotes, geography] = await Promise.all([
+    loadJson("/data/committee_graph_lookup.json"),
+    loadJson("/data/person_votes_lookup.json"),
+    loadJson("/data/community_board_geography_lookup.json"),
+  ]);
+  let html = "";
+  try {
+    html = renderOfficialDocument(
+      buildOfficialDocumentView(id, { people, committeeGraph, personVotes, geography }),
+      { currentHref: request.url },
+    );
+  } catch (_error) {
+    html = "";
+  }
+  if (!html) return null;
+  const headers = {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400",
+    "X-Content-Type-Options": "nosniff",
+  };
+  return request.method === "HEAD"
+    ? new Response(null, { status: 200, headers })
+    : new Response(html, { status: 200, headers });
 }
 
 function committeeUnavailableResponse() {

@@ -57,3 +57,129 @@ test("stratified sample favors event diversity and retains both vintages", () =>
   assert.equal(selected.filter((row) => row.stratum === "modern_2025_2026").length, 30);
   assert.equal(selected.filter((row) => row.stratum === "historical_2019_2024").length, 30);
 });
+
+// Full-session acquisition, exercised against a scripted publisher. Every
+// record below is a fixture; nothing here reaches the network.
+const {
+  COUNCIL_SESSION,
+  SESSION_GATE,
+  measureSessionCoverage,
+  runCouncilSessionAcquisition,
+  sittingMemberIds,
+} = await import("../tools/build_official_roll_call_tranche.mjs");
+
+const MEASURED = "2026-06-30";
+const seat = (id, name, district, end = "2029-12-31") => ({
+  person_id: id,
+  person_name: name,
+  terms: [{ term_start: "2026-01-01", term_end: end, district }],
+});
+const HUB = {
+  101: seat("101", "Member One", "1"),
+  102: seat("102", "Member Two", "2"),
+  103: seat("103", "Member Three", "3"),
+  900: seat("900", "Former Member", "9", "2025-12-31"),
+};
+
+function sessionPublisher({ failEvents = new Set(), voters = ["101", "102", "103"], eventCount = 5 } = {}) {
+  const events = Array.from({ length: eventCount }, (_, i) => ({
+    EventId: 5000 + i,
+    EventDate: `2026-03-${String(i + 1).padStart(2, "0")}T00:00:00`,
+    EventBodyName: "Committee on Finance",
+  }));
+  const calls = [];
+  const fetchImpl = async (input) => {
+    const url = new URL(String(input));
+    calls.push(url.pathname);
+    const json = (body, status = 200) => new Response(JSON.stringify(body), {
+      status,
+      headers: { "content-type": "application/json" },
+    });
+    if (url.hostname === "data.cityofnewyork.us") return json([]);
+    const items = url.pathname.match(/\/Events\/(\d+)\/EventItems$/);
+    if (items) {
+      if (failEvents.has(items[1])) return json({ error: "unavailable" }, 500);
+      return json([
+        { EventItemId: Number(`${items[1]}1`), EventItemMatterId: 77, EventItemMatterFile: "Int 0001-2026", EventItemMatterName: "A fixture bill", EventItemActionName: "Approved by Committee", EventItemRollCallFlag: 1 },
+        { EventItemId: Number(`${items[1]}2`), EventItemMatterId: null, EventItemTitle: "Roll call" },
+      ]);
+    }
+    if (/\/EventItems\/\d+\/Votes$/.test(url.pathname)) {
+      return json([
+        ...voters.map((id) => ({ VotePersonId: Number(id), VotePersonName: HUB[id].person_name, VoteValueName: "Affirmative" })),
+        // Not in the member list: kept out of the materialized rows.
+        { VotePersonId: 555, VotePersonName: "Unlisted Person", VoteValueName: "Negative" },
+      ]);
+    }
+    if (url.pathname.endsWith("/Events")) {
+      return json(Number(url.searchParams.get("$skip") || 0) === 0 ? events : []);
+    }
+    return json([], 404);
+  };
+  return { fetchImpl, calls, events };
+}
+
+test("session gate declares full sitting-member coverage and an 80% hearing floor", () => {
+  assert.equal(COUNCIL_SESSION.start, "2026-01-01");
+  assert.equal(SESSION_GATE.minimum_sitting_member_coverage, 1);
+  assert.equal(SESSION_GATE.minimum_hearing_coverage, 0.8);
+  assert.deepEqual(sittingMemberIds(HUB, MEASURED), ["101", "102", "103"]);
+  assert.deepEqual(sittingMemberIds(HUB, ""), []);
+});
+
+test("session acquisition promotes exact-id rows for every sitting member", async () => {
+  const { fetchImpl, calls } = sessionPublisher();
+  const { receipt, peopleDoc, materialized } = await runCouncilSessionAcquisition({
+    token: "fixture-token", fetchImpl, measuredAt: MEASURED, personHub: HUB, write: false,
+  });
+  assert.equal(materialized, false, "write:false never touches a file");
+  const coverage = receipt.session_coverage;
+  assert.equal(coverage.held_event_count, 5);
+  assert.equal(coverage.hearing_coverage_rate, 1);
+  assert.equal(coverage.sitting_member_coverage_rate, 1);
+  assert.deepEqual(coverage.sitting_members_without_votes, []);
+  assert.equal(coverage.gate.promoted, true);
+  // Only matter-bearing items are probed: one per event.
+  assert.equal(calls.filter((path) => path.endsWith("/Votes")).length, 5);
+  assert.equal(peopleDoc.rows.length, 15);
+  assert.equal(peopleDoc.person_count, 3);
+  for (const row of peopleDoc.rows) {
+    assert.match(row.person_id, /^\d+$/);
+    assert.ok(HUB[row.person_id], "row binds to the member list by id");
+    assert.equal(row.vote, "Affirmative");
+    assert.ok(row.event_item_id && row.matter_id && row.event_date);
+    assert.equal(row.request_id, null, "no strict notice join, no notice");
+  }
+  assert.equal(peopleDoc.rows.some((row) => row.person_id === "555"), false);
+  assert.equal(receipt.after_live_audit.retained_person_id_rows, 20);
+  assert.equal(receipt.after_live_audit.member_list_bound_rows, 15);
+  assert.doesNotMatch(JSON.stringify(receipt), /fixture-token/);
+});
+
+test("session acquisition stays gated when a sitting member has no row or meetings fail", async () => {
+  const missing = sessionPublisher({ voters: ["101", "102"] });
+  const gated = await runCouncilSessionAcquisition({
+    token: "fixture-token", fetchImpl: missing.fetchImpl, measuredAt: MEASURED, personHub: HUB, write: false,
+  });
+  assert.equal(gated.receipt.session_coverage.sitting_member_coverage_rate, 0.6667);
+  assert.deepEqual(gated.receipt.session_coverage.sitting_members_without_votes, ["103"]);
+  assert.equal(gated.receipt.promotion_gate.promoted, false);
+  assert.equal(gated.peopleDoc, null, "a gated run materializes no rows");
+
+  // Two of five agendas fail: 60% of meetings acquired is below the floor, and
+  // a failed request is counted as a gap rather than as an empty roll call.
+  const failing = sessionPublisher({ failEvents: new Set(["5000", "5001"]) });
+  const degraded = await runCouncilSessionAcquisition({
+    token: "fixture-token", fetchImpl: failing.fetchImpl, measuredAt: MEASURED, personHub: HUB, write: false,
+  });
+  assert.equal(degraded.receipt.session_coverage.hearing_coverage_rate, 0.6);
+  assert.deepEqual(degraded.receipt.session_coverage.failed_event_ids, ["5000", "5001"]);
+  assert.equal(degraded.receipt.promotion_gate.hearing_coverage_pass, false);
+  assert.equal(degraded.peopleDoc, null);
+
+  await assert.rejects(
+    runCouncilSessionAcquisition({ token: "", fetchImpl: failing.fetchImpl, measuredAt: MEASURED, personHub: HUB, write: false }),
+    /LEGISTAR_API_TOKEN is required/,
+  );
+  assert.equal(measureSessionCoverage({ measuredAt: MEASURED, personHub: HUB }).gate.promoted, false);
+});

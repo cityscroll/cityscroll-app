@@ -1316,6 +1316,7 @@
         "site/board_neighborhood_refresh.mjs",
         "site/land_authority_summary_materialize.mjs",
         "site/land_detail_place_links.mjs",
+        "site/pages_edge.mjs",
         "worker/src/lib/zap_projects_lookup_kv.mjs",
         "worker/src/near_you.mjs",
         "worker/src/public_relationship_graph.mjs"
@@ -1715,7 +1716,8 @@
         "tools/build_rules_meetings_domain_observations.mjs"
       ],
       "served_reader_files": [
-        "site/app/entities.mjs"
+        "site/app/entities.mjs",
+        "site/pages_edge.mjs"
       ]
     },
     {
