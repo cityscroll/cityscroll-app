@@ -138,6 +138,7 @@ test("Tier-2 path filters include shared harness inputs and unpatterned shard te
   const shared = [
     "test/functional/cityscroll_browser.py",
     "tools/cityscroll_browser.py",
+    "tools/test_network.json",
     ".github/actions/setup-playwright/**",
     ".github/actions/use-site-artifact/**",
     ".github/workflows/ci.yml",
@@ -147,10 +148,10 @@ test("Tier-2 path filters include shared harness inputs and unpatterned shard te
     for (const dependency of shared) assert.ok(filters[name].includes(dependency), `${name}: ${dependency}`);
   }
   assert.ok(filters.tier2_land.includes("test/functional/capture_qr_share.py"));
-  for (const path of ["tools/property_a11y_census.mjs", "test/property_a11y_census*", "tools/near_you_reading_level.mjs"]) {
+  for (const path of ["tools/property_a11y_census.mjs", "test/property_a11y_census*", "tools/near_you_reading_level.mjs", "tools/test_network.json"]) {
     assert.ok(filters.frontend.includes(path), path);
   }
-  assert.ok(filters.tier2_near_you.includes("test/functional/route_response_text.py"));
+  assert.ok(filters.tier2_near_you.includes("test/functional/assets/route_response_text.py"));
   assert.ok(filters.tier2_near_you.includes("test/functional/60_route_response_gzip.py"));
 });
 
