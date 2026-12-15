@@ -102,6 +102,17 @@ test("a title typed twice and a venue that names its own address are each emitte
   assert.equal(meetingVenueDisplay({ title: "Room 5", venue: { name: "Room 5", address: null } }), "", "a venue that only repeats the title adds nothing");
 });
 
+test("a calendar label in the address field is not a second title or a location", () => {
+  const venue = { name: null, address: "General Board Meeting" };
+  const result = meetingsBrowseFromModel(modelOf([row("board", { title: "General Board", venue })]), {});
+  const [meeting] = result.results;
+  assert.equal(meeting.display_title, "General Board");
+  assert.equal(meeting.venue_display, null);
+  assert.equal(meeting.venue.address, "General Board Meeting", "keep the published address intact");
+  assert.equal(meetingVenueDisplay({ title: "General Board", venue: { name: "General Board Meeting Room" } }),
+    "General Board Meeting Room", "a longer venue still identifies a place");
+});
+
 test("every result row carries one display title, one venue line and one stage", () => {
   const result = meetingsBrowseFromModel(modelOf([
     row("a", { title: "Parks Committee Parks Committee", venue: { name: "Room 1", address: "Room 1" } }),

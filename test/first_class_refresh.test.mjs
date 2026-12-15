@@ -24,6 +24,8 @@ import {
 } from "../tools/first_class_refresh.mjs";
 import { collectServedVintages, servedVintageOverrides } from "../tools/procurement_group_vintage.mjs";
 import { withTempDir, withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
+import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
+import { stepsInvoking, workflowSteps } from "../tools/service_tiers_guard.mjs";
 import { wallClockISOString } from "./helpers/test_clock.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
@@ -50,6 +52,42 @@ function artifact(id, path, sourceId = "source-a") {
     production_evidence_field: `first_class.${id}`,
   };
 }
+
+test("listing every artifact in a tier does not launch a producer or write a receipt", () => {
+  for (const tier of ["tier1", "tier2"]) {
+    const now = "2026-12-15T00:00:00Z";
+    // Deny writes and child processes even if the read-only branch regresses.
+    const listed = spawnSync(process.execPath, [
+      "--experimental-permission", "--allow-fs-read=*", join(ROOT, "tools/first_class_refresh.mjs"),
+      "--list-due", "--run-all", "--tier", tier, "--now", now,
+    ], { encoding: "utf8", cwd: ROOT });
+    assert.equal(listed.status, 0, listed.stderr);
+    const expected = selectedArtifactsForRun(canonical(), ROOT, now, true, tier);
+    const report = JSON.parse(listed.stdout);
+    assert.equal(report.tier, tier);
+    assert.deepEqual(report.due.map(({ id }) => id), expected.map(({ id }) => id));
+  }
+});
+
+test("a refresh preview cannot silently bypass a requested check or write", () => {
+  for (const flag of ["--check-production", "--write-report", "--run-due", "--write-plan", "--check-registry"]) {
+    const result = spawnSync(process.execPath, [
+      "--experimental-permission", "--allow-fs-read=*", join(ROOT, "tools/first_class_refresh.mjs"),
+      "--list-due", flag,
+    ], { encoding: "utf8", cwd: ROOT });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /read-only preview/);
+  }
+});
+
+test("named producer cohorts cannot be narrowed by a tier filter", () => {
+  for (const tier of ["tier1", "tier2"]) {
+    assert.throws(
+      () => runRefreshCommands(canonical(), { artifactIds: ["contracts-registered"], tier }),
+      /named producer cohort cannot be combined with a refresh tier/,
+    );
+  }
+});
 
 test("canonical registry covers every first-class Browse, primary-document, Now, and contract-panel artifact", () => {
   const registry = canonical();
@@ -1233,13 +1271,20 @@ test("production build emits and retains the first-class freshness proof", () =>
   assert.match(build, /procurement_group_vintage\.mjs/);
   assert.match(build, /--served-vintages/);
   assert.match(build, /mergeResidentSnapshotRefreshEvidence/);
-  const workflow = readFileSync(new URL("../.github/workflows/deploy-cloudflare-pages.yml", import.meta.url), "utf8");
-  assert.match(workflow, /first-class-refresh-plan\.json/);
-  assert.match(workflow, /first-class-refresh-receipt\.json/);
-  assert.match(workflow, /first_class_freshness_report\.json/);
-  assert.doesNotMatch(workflow, /first_class_live_smoke\.mjs/);
-  const monitor = readFileSync(new URL("../.github/workflows/tier2-civic-monitor.yml", import.meta.url), "utf8");
-  assert.match(monitor, /first_class_live_smoke\.mjs/);
+  const [workflow] = parseWorkflowText(readFileSync(new URL("../.github/workflows/deploy-cloudflare-pages.yml", import.meta.url), "utf8"));
+  const [monitor] = parseWorkflowText(readFileSync(new URL("../.github/workflows/tier2-civic-monitor.yml", import.meta.url), "utf8"));
+  const retainedPaths = workflowSteps(workflow)
+    .filter((step) => step.uses === "actions/upload-artifact@v4")
+    .flatMap((step) => String(step.with?.path || "").split("\n"));
+  for (const artifact of [
+    ".artifacts/first-class-refresh-plan.json",
+    ".artifacts/first-class-refresh-receipt.json",
+    "_site/data/first_class_freshness_report.json",
+  ]) assert.ok(retainedPaths.includes(artifact), artifact);
+  assert.equal(stepsInvoking(workflow, "tools/first_class_live_smoke.mjs").length, 0);
+  const liveFreshness = stepsInvoking(monitor, "tools/first_class_live_smoke.mjs");
+  assert.equal(liveFreshness.length, 1);
+  assert.equal(liveFreshness[0]["continue-on-error"], true);
 });
 
 // Every committed derived artifact whose CI or test suite asserts it is reproducible from
