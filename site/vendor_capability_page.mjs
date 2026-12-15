@@ -16,6 +16,7 @@ import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import {
   VENDOR_DOCUMENT_SCHEMA,
   renderVendorContracts,
+  renderVendorCorporateEntity,
   renderVendorHero,
   renderVendorKpis,
   renderVendorProvenance,
@@ -256,6 +257,7 @@ export function vendorPageXmlPayload(view) {
     registered_total: view.registered_total ?? null,
     award_total: view.award_total ?? null,
     as_of: view.as_of || "",
+    ...(view.corporate_entity ? { corporate_entity: view.corporate_entity } : {}),
     agencies: (view.agencies || []).map((entry) => ({ name: entry.name, count: entry.count })),
     items: view.rows.map((row) => ({
       id: row.id,
@@ -362,7 +364,7 @@ export function renderVendorCapabilityPage(view, options = {}) {
     ? `${vendorSubtitle(view)} published under the vendor name ${view.name}.`
     : `Contracts and awards published under the vendor name ${view.name}.`;
   const body = view.state === "available"
-    ? `${renderVendorKpis(view)}${renderVendorContracts(view)}${renderVendorProvenance(view)}`
+    ? `${renderVendorKpis(view)}${renderVendorCorporateEntity(view)}${renderVendorContracts(view)}${renderVendorProvenance(view)}`
     : renderVendorStateBody(view);
   return renderCapabilityPageShell({
     route: view.canonical_href,

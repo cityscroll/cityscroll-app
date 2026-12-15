@@ -15,13 +15,14 @@
 //
 // The page runs no script and makes no network request in the browser.
 
-import { constellationLink } from "./affordance_grammar.mjs";
+import { constellationLink, officialSourceLink } from "./affordance_grammar.mjs";
 import { renderNodeActions, renderNodeSection } from "./civic_document_chrome.mjs";
 import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
 import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
 import { procurementVendorFollowHref } from "./procurement_document.mjs";
 import { vendorFootprintScopeHref } from "./vendor_footprint.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
+import defaultDosVendorLookup from "./data/dos_entities_vendor_lookup.json" with { type: "json" };
 
 export const VENDOR_DOCUMENT_SCHEMA = "cityscroll.vendor_document.v1";
 /** Rows requested from the capability and rows rendered inline. */
@@ -123,17 +124,53 @@ function sortRows(rows) {
 }
 
 /**
+ * Resolve one NY Department of State corporate entity record for a vendor stem.
+ * Strict link-not-merge policy: only `one_match` with exactly one record
+ * renders; `several_matches` and `candidates_only` remain unlinked (null).
+ */
+export function resolveVendorCorporateEntity(stem, dosLookup = defaultDosVendorLookup) {
+  const matchKey = vendorStemMatchKey(clean(stem, 320));
+  if (!matchKey || !Array.isArray(dosLookup?.matches)) return null;
+  const entry = dosLookup.matches.find((candidate) => (
+    candidate?.status === "one_match"
+    && Array.isArray(candidate.records)
+    && candidate.records.length === 1
+    && vendorStemMatchKey(clean(candidate.stem, 320)) === matchKey
+  ));
+  const record = entry?.records?.[0];
+  if (!record || !clean(record.register_record_id, 80) || !clean(record.name, 240)) return null;
+  const sourceUrl = clean(record.source_url, 400);
+  return {
+    dos_id: clean(record.register_record_id, 80),
+    legal_name: clean(record.name, 240),
+    entity_type: clean(record.entity_type, 160) || null,
+    status: clean(record.status, 60) || null,
+    jurisdiction: clean(record.published?.jurisdiction, 120) || null,
+    county: clean(record.published?.county, 120) || null,
+    filing_date: vendorDate(record.published?.initial_dos_filing_date) || null,
+    address: clean(record.address?.text, 300) || null,
+    source_url: /^https:\/\//i.test(sourceUrl) ? sourceUrl : null,
+  };
+}
+
+/**
  * @param {string} slug route segment, already decoded
  * @param {object|null} browse the `contracts.browse@1` result, or null when the read failed
+ * @param {{ dosLookup?: object|null }} [options]
  */
-export function buildVendorDocumentView(slug, browse) {
+export function buildVendorDocumentView(slug, browse, options = {}) {
   const stem = vendorStem(clean(slug, 320));
   if (stem.length < 3) return null;
+  const corporateEntity = resolveVendorCorporateEntity(
+    stem,
+    options.dosLookup === undefined ? defaultDosVendorLookup : options.dosLookup,
+  );
   const base = {
     schema: VENDOR_DOCUMENT_SCHEMA,
     stem,
     canonical_href: `/vendors/${encodeURIComponent(stem)}/`,
     as_of: vendorDate(browse?.freshness?.as_of || browse?.freshness?.generated_at),
+    corporate_entity: corporateEntity,
   };
   if (!browse || browse.availability === "unavailable" || !Array.isArray(browse.results)) {
     return { ...base, state: "unavailable", name: stem, rows: [] };
@@ -166,21 +203,32 @@ export function buildVendorDocumentView(slug, browse) {
   };
   const fallback = !rows.length ? registeredFallbackGroup(browse.registered_fallback, matchKey) : null;
   if (fallback) {
-    const sampleRows = fallback.contract_sample.map((sample) => ({
-      id: sample.id,
-      href: sample.href || `/browse/contracts/?mode=award&ap_contract_id=${encodeURIComponent(sample.id)}`,
-      notice_href: "",
-      title: `Registered contract ${sample.id}`,
-      vendor_name: fallback.label,
-      agency_name: "",
-      agency_href: "",
-      stage: "registered_contract",
-      stage_label: STAGE_LABEL.registered_contract,
-      amount: null,
-      registered_amount: null,
-      award_amount: null,
-      date: null,
-    }));
+    const fallbackAgencies = new Map();
+    const sampleRows = fallback.contract_sample.map((sample) => {
+      const agencyName = sample.agency_name || "";
+      const agencyRef = agencyName ? entityRouteRef("agency", agencyName) : "";
+      const agencyHref = agencyRef ? entityHref({ ref: agencyRef, label: agencyName }) : "";
+      if (agencyName) {
+        const entry = fallbackAgencies.get(agencyName) || { name: agencyName, href: agencyHref, count: 0 };
+        entry.count += 1;
+        fallbackAgencies.set(agencyName, entry);
+      }
+      return {
+        id: sample.id,
+        href: sample.href || `/browse/contracts/?mode=award&ap_contract_id=${encodeURIComponent(sample.id)}`,
+        notice_href: "",
+        title: sample.title || `Registered contract ${sample.id}`,
+        vendor_name: fallback.label,
+        agency_name: agencyName,
+        agency_href: agencyHref,
+        stage: "registered_contract",
+        stage_label: STAGE_LABEL.registered_contract,
+        amount: sample.amount,
+        registered_amount: sample.amount,
+        award_amount: null,
+        date: sample.date,
+      };
+    });
     return {
       ...base,
       as_of: fallback.as_of || base.as_of,
@@ -194,7 +242,7 @@ export function buildVendorDocumentView(slug, browse) {
       registered_count: fallback.contract_count,
       award_total: null,
       award_count: 0,
-      agencies: [],
+      agencies: [...fallbackAgencies.values()].sort((left, right) => right.count - left.count || left.name.localeCompare(right.name)),
       browse_href: fallback.browse_href,
     };
   }
@@ -299,6 +347,32 @@ export function renderVendorKpis(view) {
   return `<section class="vendor-summary" aria-label="Vendor totals"><dl class="vendor-kpis">${tiles.join("")}</dl>${pills}</section>`;
 }
 
+export function renderVendorCorporateEntity(view) {
+  const entity = view?.corporate_entity;
+  if (!entity?.dos_id || !entity?.legal_name) return "";
+  const facts = [
+    ["Registered name", entity.legal_name],
+    ["NY DOS ID", entity.dos_id],
+    entity.entity_type ? ["Entity type", entity.entity_type] : null,
+    entity.status ? ["Registry status", entity.status] : null,
+    entity.filing_date ? ["Initial filing date", entity.filing_date] : null,
+    entity.jurisdiction ? ["Jurisdiction", entity.county ? `${entity.jurisdiction} (${entity.county} County)` : entity.jurisdiction] : null,
+    entity.address ? ["Service address", entity.address] : null,
+  ].filter(Boolean);
+  const rows = facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("");
+  const source = entity.source_url
+    ? `<p class="vendor-dos-source">${officialSourceLink({ href: entity.source_url, label: "NY Department of State registry", className: "node-source-link", escape: esc })}</p>`
+    : "";
+  return renderNodeSection({
+    heading: "New York corporate registry",
+    headingId: "vendor-corporate-entity",
+    extraClass: "vendor-corporate-entity",
+    attrs: { "data-vendor-dos-entity": "1", "data-dos-id": entity.dos_id },
+    exportClass: "vendor_corporate_entity",
+    body: `<dl class="vendor-dos-facts">${rows}</dl>${source}`,
+  });
+}
+
 export function renderVendorContracts(view) {
   const shown = view.rows.slice(0, VENDOR_DOCUMENT_INLINE_LIMIT);
   const more = view.browse_href || view.rows.length > shown.length || view.truncated
@@ -372,7 +446,15 @@ function registeredFallbackGroup(raw, matchKey) {
     .map((item) => {
       const id = clean(item?.id, 120);
       const href = clean(item?.href, 600);
-      return id ? { id, href: href.startsWith("/") ? href : "" } : null;
+      const amount = typeof item?.amount === "number" && Number.isFinite(item.amount) ? item.amount : null;
+      return id ? {
+        id,
+        href: href.startsWith("/") ? href : "",
+        title: clean(item?.title || item?.short_title, 300),
+        agency_name: clean(item?.agency_name || item?.agency, 200),
+        amount,
+        date: clean(item?.date || item?.registered_date, 40) || null,
+      } : null;
     })
     .filter(Boolean);
   const drill = clean(raw.drill_through?.href, 600);

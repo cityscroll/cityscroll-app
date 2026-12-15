@@ -284,3 +284,69 @@ test("Checkbook-only top registered vendors fall back to contracts.analysis when
     assert.doesNotMatch(periniHtml, /No contracts match this vendor name/);
   });
 });
+
+test("vendor documents render NY DOS corporate registry only for exact one_match stems and preserve fallback details", () => {
+  const oneMatchBrowse = {
+    ...browse,
+    results: [{
+      procurement_id: "procurement:chinatown-1",
+      fields: {
+        vendor_name: "Chinatown Manpower Project Inc",
+        agency_name: "Department of Youth and Community Development",
+        short_title: "Workforce training services",
+        contract_amount: 250000,
+      },
+      lifecycle_stages: [{ stage: "award", status: "observed", amount: 250000, date: "2026-11-10" }],
+    }],
+  };
+  const matched = buildVendorDocumentView("CHINATOWN MANPOWER PROJECT", oneMatchBrowse);
+  assert.equal(matched.corporate_entity?.dos_id, "268736");
+  assert.equal(matched.corporate_entity?.legal_name, "CHINATOWN MANPOWER PROJECT, INC.");
+  const matchedHtml = renderVendorCapabilityPage(matched);
+  assert.match(matchedHtml, /data-vendor-dos-entity="1"/);
+  assert.match(matchedHtml, /268736/);
+  assert.match(matchedHtml, /DOMESTIC NOT-FOR-PROFIT CORPORATION/);
+  assert.match(matchedHtml, /https:\/\/data\.ny\.gov\/d\/n9v6-gdp6/);
+  assertNoLeaks(matchedHtml);
+
+  const ambiguousBrowse = {
+    ...browse,
+    results: [{
+      procurement_id: "procurement:cglobal-1",
+      fields: {
+        vendor_name: "C Global Consulting LLC",
+        agency_name: "Department of Transportation",
+        short_title: "Consulting services",
+      },
+      lifecycle_stages: [{ stage: "award", status: "observed", amount: 50000, date: "2026-11-10" }],
+    }],
+  };
+  const ambiguous = buildVendorDocumentView("C GLOBAL CONSULTING", ambiguousBrowse);
+  assert.equal(ambiguous.corporate_entity, null, "several_matches must never auto-link a corporate entity");
+  assert.doesNotMatch(renderVendorCapabilityPage(ambiguous), /data-vendor-dos-entity="1"/);
+
+  const richFallback = buildVendorDocumentView("TRANSFORMATIVE REFORM GROUP", {
+    capability_reference: "contracts.browse@1",
+    availability: "empty",
+    results: [],
+    total_matches: 0,
+    freshness: { as_of: "2026-12-02T00:00:00Z" },
+    registered_fallback: {
+      label: "Transformative Reform Group LLC",
+      value: 500000,
+      contract_count: 1,
+      contract_sample: [{
+        id: "CT185020258803144",
+        title: "Bridge structural repair",
+        agency_name: "Department of Transportation",
+        amount: 500000,
+        date: "2026-10-15",
+      }],
+    },
+  });
+  assert.equal(richFallback.rows[0].title, "Bridge structural repair");
+  assert.equal(richFallback.rows[0].agency_name, "Department of Transportation");
+  assert.equal(richFallback.rows[0].amount, 500000);
+  assert.equal(richFallback.rows[0].date, "2026-10-15");
+  assert.equal(richFallback.agencies.length, 1);
+});
