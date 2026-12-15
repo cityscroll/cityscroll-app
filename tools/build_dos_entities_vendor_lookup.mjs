@@ -31,12 +31,13 @@ const MIN_SPACING_MS = 1100;
 const SCHEMA = "cityscroll.dos_entities_vendor_lookup.v1";
 
 function parseArgs(argv) {
-  const out = { check: false, fixture: false, fromSoda: false, limit: null };
+  const out = { check: false, fixture: false, fromSoda: false, exactOnly: false, limit: null };
   for (let i = 2; i < argv.length; i++) {
     if (argv[i] === "--check") out.check = true;
     else if (argv[i] === "--fixture") out.fixture = true;
     // determinism-lint: allow external-data opt-in SODA acquisition flag; --check never sets it
     else if (argv[i] === "--from-soda") out.fromSoda = true;
+    else if (argv[i] === "--exact-only") out.exactOnly = true;
     else if (argv[i] === "--limit") out.limit = Number(argv[++i]);
   }
   return out;
@@ -56,11 +57,15 @@ function loadExisting() {
 }
 
 function collectVendorNames({ limit = null } = {}) {
-  const names = new Set();
+  const counts = new Map();
+  const bump = (value) => {
+    const key = String(value || "").trim();
+    if (key) counts.set(key, (counts.get(key) || 0) + 1);
+  };
   const ocpPath = path.join(ROOT, "site/data/ocp_awards_warehouse_lookup.json");
   if (existsSync(ocpPath)) {
     const ocp = JSON.parse(readFileSync(ocpPath, "utf8"));
-    for (const r of ocp.rows || []) if (r.vendor_name) names.add(String(r.vendor_name));
+    for (const r of ocp.rows || []) if (r.vendor_name) bump(r.vendor_name);
   }
   const shardDir = path.join(ROOT, "site/data/analytics_registered_contracts");
   if (existsSync(shardDir)) {
@@ -69,11 +74,13 @@ function collectVendorNames({ limit = null } = {}) {
       const rows = doc.rows || doc.records || [];
       for (const r of rows) {
         const v = r.prime_vendor || r.vendor_name;
-        if (v) names.add(String(v));
+        if (v) bump(v);
       }
     }
   }
-  let list = [...names].sort();
+  let list = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([name]) => name);
   if (limit != null) list = list.slice(0, limit);
   return list;
 }
@@ -175,6 +182,8 @@ function buildFixtureDoc(collected_at) {
 
 export async function buildFromSoda({
   limit = null,
+  exactOnly = false,
+  previous = null,
   fetchImpl = fetch,
   waitFn = defaultWait,
   // determinism-lint: allow clock acquisition receipt timestamp only outside --check
@@ -184,7 +193,12 @@ export async function buildFromSoda({
 } = {}) {
   const names = collectVendorNames({ limit });
   const timestamps = [];
-  const matches = [];
+  const matchesByStem = new Map();
+  for (const prev of previous?.matches || []) {
+    if (prev?.stem && Array.isArray(prev.records) && prev.records.length) {
+      matchesByStem.set(prev.stem, prev);
+    }
+  }
   const counts = {
     one_match: 0,
     several_matches: 0,
@@ -197,9 +211,12 @@ export async function buildFromSoda({
 
   const readRows = async (url) => {
     const last = timestamps[timestamps.length - 1];
-    const t = now();
-    if (last != null && t - last < MIN_SPACING_MS) {
-      await waitFn(MIN_SPACING_MS - (t - last));
+    if (last != null) {
+      let gap = now() - last;
+      while (gap < MIN_SPACING_MS) {
+        await waitFn(MIN_SPACING_MS - gap + 25);
+        gap = now() - last;
+      }
     }
     timestamps.push(now());
     const res = await fetchImpl(url, {
@@ -238,44 +255,50 @@ export async function buildFromSoda({
       const hit = byName.get(key);
       if (hit?.length) {
         const records = hit.map((r) => mapDosRow(r, { queried_at: collected_at }));
-        matches.push({
-          stem: vendorStem(name),
+        const stem = vendorStem(name);
+        matchesByStem.set(stem, {
+          stem,
           input: name,
           status: records.length === 1 ? "one_match" : "several_matches",
           records,
         });
         counts[records.length === 1 ? "one_match" : "several_matches"]++;
-        resolved.add(vendorStem(name));
+        resolved.add(stem);
+      } else if (exactOnly) {
+        counts.no_match++;
       }
     }
   }
 
-  // Token query for unresolved stems
-  for (const name of names) {
-    const stem = vendorStem(name);
-    if (resolved.has(stem)) continue;
-    const out = await lookupDosByName(name, { readRows, now: () => new Date(collected_at) });
-    counts[out.status] = (counts[out.status] || 0) + 1;
-    if (out.status === "one_match" || out.status === "several_matches") {
-      matches.push({
-        stem,
-        input: name,
-        status: out.status,
-        records: out.records,
-      });
-      resolved.add(stem);
+  // Token query for unresolved stems (skipped in --exact-only mode)
+  if (!exactOnly) {
+    for (const name of names) {
+      const stem = vendorStem(name);
+      if (resolved.has(stem)) continue;
+      const out = await lookupDosByName(name, { readRows, now: () => new Date(collected_at) });
+      counts[out.status] = (counts[out.status] || 0) + 1;
+      if (out.status === "one_match" || out.status === "several_matches") {
+        matchesByStem.set(stem, {
+          stem,
+          input: name,
+          status: out.status,
+          records: out.records,
+        });
+        resolved.add(stem);
+      }
     }
   }
 
   assertRequestSpacing(timestamps);
 
+  const matches = [...matchesByStem.values()].sort((a, b) => a.stem.localeCompare(b.stem));
   return {
     schema: SCHEMA,
     collected_at,
     source_url: "https://data.ny.gov/resource/n9v6-gdp6.json",
     dataset_id: "n9v6-gdp6",
     coverage: {
-      mode: "from_soda",
+      mode: exactOnly ? "from_soda_exact" : "from_soda",
       vendor_names_considered: names.length,
       matched_stems: matches.length,
       outcomes: counts,
@@ -283,7 +306,7 @@ export async function buildFromSoda({
     },
     spacing_ms: MIN_SPACING_MS,
     link_policy: "candidate_only",
-    matches: matches.sort((a, b) => a.stem.localeCompare(b.stem)),
+    matches,
   };
 }
 
@@ -348,13 +371,13 @@ async function main(argv = process.argv) {
         // unreachable
       }
       if (args.fromSoda) {
-        doc = await buildFromSoda({ limit: args.limit });
+        doc = await buildFromSoda({ limit: args.limit, exactOnly: args.exactOnly, previous });
       } else {
         // determinism-lint: allow clock fixture materialization timestamp only outside --check
         doc = buildFixtureDoc(new Date().toISOString());
       }
     } else {
-      doc = await buildFromSoda({ limit: args.limit });
+      doc = await buildFromSoda({ limit: args.limit, exactOnly: args.exactOnly, previous });
     }
     const decision = decideRegisterPublish({
       register: "dos_entities",
