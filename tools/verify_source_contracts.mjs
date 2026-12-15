@@ -328,7 +328,7 @@ export async function verifyCheckbook(contract) {
     for (const [, transaction] of xml.matchAll(/<transaction>([\s\S]*?)<\/transaction>/g)) {
       const raw = transaction.match(/<prime_contract_registration_date>([^<]+)<\/prime_contract_registration_date>/)?.[1];
       const instant = parsePublisherInstant(raw);
-      if (Number.isFinite(instant) && instant <= Date.now()) date = Math.max(date, instant);
+      if (Number.isFinite(instant) && ageDays(instant) >= 0) date = Math.max(date, instant);
     }
     if (!Number.isFinite(date)) throw new Error(`${contract.id}: no contract registration freshness date`);
     const age = ageDays(date);

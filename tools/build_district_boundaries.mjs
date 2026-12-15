@@ -33,9 +33,9 @@ import {
   normalizeCommunityDistrictSource,
   normalizeCouncilDistrictSource,
 } from "./lib/district_boundary_source_adapters.mjs";
+import { GEOGRAPHY_HELD } from "./lib/refresh_exit_codes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const GEOGRAPHY_HELD = 3;
 const SITE_UNIFIED = join(ROOT, "site/data/district_boundaries.json");
 const WORKER_UNIFIED = join(ROOT, "worker/src/data/district_boundaries.json");
 const SITE_COUNCIL = join(ROOT, "site/data/council_district_boundaries.json");
