@@ -1309,3 +1309,17 @@ test("every csv source contract is checked by the csv live verifier", async (t) 
     assert.doesNotMatch(detail, /no live verifier/);
   }
 });
+
+test("Checkbook connection errors in HTTP 200 bodies use the outage path and disclose no diagnostics", async (t) => {
+  const original = globalThis.fetch;
+  t.after(() => { globalThis.fetch = original; });
+  const contract = loadSourceContracts().contracts.find(({ id }) => id === "checkbook-contracts");
+  globalThis.fetch = async () => new Response("SQLSTATE[08006] [7] could not connect to server: Connection refused\nprivate diagnostics");
+  await assert.rejects(verifyCheckbook(contract), {
+    message: "checkbook-contracts: upstream_unavailable database connection failed",
+  });
+  for (const body of ["<result>error</result>", "<result>success</result>", "SQLSTATE[42000] invalid field"]) {
+    globalThis.fetch = async () => new Response(body);
+    await assert.rejects(verifyCheckbook(contract), /not a successful tabular XML result/);
+  }
+});

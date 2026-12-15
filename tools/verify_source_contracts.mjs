@@ -317,6 +317,11 @@ export async function verifyCheckbook(contract) {
   });
   if (!response.ok) throw new Error(`${contract.id}: HTTP ${response.status}`);
   const xml = await response.text();
+  // The publisher sometimes returns a database connection diagnostic as
+  // HTTP 200. Report an outage without copying infrastructure details.
+  if (/^\s*SQLSTATE\[08006\]/i.test(xml)) {
+    throw new Error(`${contract.id}: upstream_unavailable database connection failed`);
+  }
   if (!/<result>\s*success\s*<\/result>/.test(xml) || !/<transaction>[\s\S]*<\/transaction>/.test(xml)) {
     throw new Error(`${contract.id}: response is not a successful tabular XML result`);
   }
