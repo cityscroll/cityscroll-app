@@ -2288,7 +2288,7 @@ async function handleCommittee(request, env, id) {
 }
 
 function landProjectUnavailableResponse() {
-  const body = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Land-use project not found · CityScroll</title></head><body><main><h1>Land-use project not found</h1><p>This land-use application is not in the current materialized catalog.</p><p><a href="/browse/zoning/">Browse land &amp; zoning</a></p></main></body></html>`;
+  const body = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Land-use project not found · CityScroll</title>${renderCivicDocumentAssets("/")}</head><body><main><h1>Land-use project not found</h1><p>This land-use application is not in the current materialized catalog.</p><p><a href="/browse/zoning/">Browse land &amp; zoning</a></p></main></body></html>`;
   return new Response(body, {
     status: 404,
     headers: {

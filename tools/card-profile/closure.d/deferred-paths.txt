@@ -85,6 +85,7 @@ site/data/dcas_vehicle_auctions.json
 site/data/district_boundaries.json
 site/data/district_weekly_digests.json
 site/data/doing_business_sources/verification_receipts/doing_business_entities_2026-07-30.json
+site/data/dos_entities_vendor_lookup.json
 site/data/e_designation_project_digest.json
 site/data/exam_sources/README.md
 site/data/exam_sources/dcas_open_competitive.json

@@ -48,7 +48,6 @@ test("land project document normalizes ZAP IDs and builds connected sections fro
   const boardPositions = readJson("data/community_board_land_positions.json");
   const landMatterLinks = readJson("data/council_land_matter_links.json");
   const matterIndex = readJson("data/legislative_matter_index.json");
-  const crossDomain = readJson("data/property_cross_domain_lookup.json");
   const upcomingHearings = readJson("data/land_upcoming_hearings.json");
 
   const linkedProjectId = Object.keys(landMatterLinks.projects || {})
@@ -63,7 +62,6 @@ test("land project document normalizes ZAP IDs and builds connected sections fro
     boardPositions,
     landMatterLinks,
     matterIndex,
-    crossDomain,
     upcomingHearings,
   });
   assert.equal(view.schema, LAND_PROJECT_DOCUMENT_SCHEMA);
@@ -98,7 +96,33 @@ test("Pages edge serves /projects/<id>/ server-side and returns 404 for unknown 
 
   const missing = await edgeWorker.fetch(new Request("https://cityscroll.org/projects/9999Z9999/"), env);
   assert.equal(missing.status, 404);
-  assert.match(await missing.text(), /Land-use project not found/);
+  const missingHtml = await missing.text();
+  assert.match(missingHtml, /Land-use project not found/);
+  assert.match(missingHtml, /href="\/brand\.css"/);
+});
+
+test("Pages resolves catalog-only projects and exact parcel links from published data when assets are absent", async () => {
+  const project_id = "2022M0258";
+  const datasets = {
+    "/data/land_project_catalog.json": { projects: [{ project_id, project_name: "Catalog project" }] },
+    "/data/property_cross_domain_lookup.json": { by_bbl: {
+      "1006440001": { land_projects: [{ project_id }] },
+      "1006440002": { land_projects: [{ project_id: "2022M0259" }] },
+    } },
+  };
+  const env = {
+    ASSETS: { fetch: async () => new Response(null, { status: 404 }) },
+    DATA_PLANE_FETCH: async (url) => {
+      const data = datasets[new URL(url).pathname];
+      return data ? Response.json(data) : new Response(null, { status: 404 });
+    },
+  };
+  const res = await edgeWorker.fetch(new Request(`https://cityscroll.org/projects/${project_id}/`), env);
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  assert.match(html, /Catalog project/);
+  assert.match(html, /href="\/parcels\/1006440001\//);
+  assert.doesNotMatch(html, /1006440002/);
 });
 
 test("traversal paths accept canonical /projects/<id>/ routes", () => {

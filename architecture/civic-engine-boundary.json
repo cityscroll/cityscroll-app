@@ -64,6 +64,7 @@
       "/people",
       "/people/",
       "/procurements/*",
+      "/projects/*",
       "/rules",
       "/rules/*",
       "/vendors",

@@ -1442,6 +1442,7 @@
         "site/land_project_catalog.mjs",
         "site/land_project_map_points.mjs",
         "site/notice_module_preload.mjs",
+        "site/pages_edge.mjs",
         "site/resident_snapshot_queries.mjs",
         "worker/src/lib/compile.mjs"
       ]
@@ -1748,7 +1749,8 @@
       ],
       "served_reader_files": [
         "site/agency_source_identity_contract.mjs",
-        "site/app/property.mjs"
+        "site/app/property.mjs",
+        "site/pages_edge.mjs"
       ]
     },
     {
