@@ -15,6 +15,7 @@
 // While off, every route 404s exactly as before the feature existed, so no
 // user-visible sign-in appears and existing routing is unchanged.
 
+import { isMailConfigured } from "./lib/mail_transport.mjs";
 import { corsHeaders, isAllowedRequestOrigin } from "./lib/cors.mjs";
 import { verifySignupTurnstile } from "./lib/signup_turnstile.mjs";
 import { sendTransactionalEmail } from "./lib/transactional_mail.mjs";
@@ -176,7 +177,7 @@ async function handleLogin(req, env, cors) {
   const idempotencyKey = `cityscroll-login/${await sha256Hex(challengeToken)}`;
 
   try {
-    await sendLoginMail(env, email, confirmUrl, idempotencyKey);
+    await sendLoginMail(env, email, confirmUrl, idempotencyKey, req);
     await db.markDelivered(challengeToken);
     await observeAcceptedEnrollment(env, {
       route: LOGIN_ROUTE, actor, challenge: "verified", welcomeOutcome: "sent",
@@ -192,8 +193,8 @@ async function handleLogin(req, env, cors) {
   return generic202(cors, intentCookieHeader(intentSecret));
 }
 
-async function sendLoginMail(env, email, confirmUrl, idempotencyKey) {
-  if (!env.RESEND_API_KEY) {
+async function sendLoginMail(env, email, confirmUrl, idempotencyKey, request) {
+  if (!isMailConfigured(env, request)) {
     const error = new Error("mail-not-configured");
     error.deliveryStatus = "rejected";
     throw error;
@@ -208,7 +209,7 @@ async function sendLoginMail(env, email, confirmUrl, idempotencyKey) {
         subject: "Finish signing in to CityScroll",
         html: loginEmailHtml(confirmUrl),
         idempotencyKey,
-      });
+      }, { kind: "login", request });
     } catch (err) {
       lastError = err;
       if (err?.deliveryStatus !== "indeterminate") throw err; // rejected: do not retry

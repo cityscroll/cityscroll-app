@@ -2022,6 +2022,7 @@ worker/migrations/0037_cityscroll_accounts.sql
 worker/migrations/0038_operator_recipient_holds.sql
 worker/migrations/0039_enrollment_instrumentation.sql
 worker/migrations/0041_passport_stage.sql
+worker/migrations/0042_mail_sink.sql
 worker/ops-contract.v1.json
 worker/scripts/analytics-dev-token.mjs
 worker/scripts/backfill-history.mjs
@@ -2203,6 +2204,7 @@ worker/src/lib/legistar_join.mjs
 worker/src/lib/legistar_source_records.mjs
 worker/src/lib/lifecycle_coherence.mjs
 worker/src/lib/lineage.mjs
+worker/src/lib/mail_transport.mjs
 worker/src/lib/matter_coverage_recovery.mjs
 worker/src/lib/matter_coverage_recovery_operator_view.mjs
 worker/src/lib/matter_exact_refresh.mjs
@@ -2488,6 +2490,7 @@ worker/test/hearings.test.mjs
 worker/test/helpers/digest_backfill_fixture.mjs
 worker/test/helpers/entity_intelligence_d1.mjs
 worker/test/helpers/mail_recipient.mjs
+worker/test/helpers/mail_sink.mjs
 worker/test/helpers/matter_coverage_recovery_oracle.mjs
 worker/test/helpers/matter_exact_refresh_oracle.mjs
 worker/test/helpers/matter_observation_d1.mjs

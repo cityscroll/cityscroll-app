@@ -6,6 +6,7 @@
 // INBOUND_MAX_PER_DAY, default 100), per-sender daily limit (5), input size cap,
 // auto-reply/loop guards, and fail-closed when secrets are missing.
 
+import { deliverMail, isMailConfigured } from "./lib/mail_transport.mjs";
 import PostalMime from "postal-mime";
 import { parseLensFilter } from "./nl.mjs";
 import { isValidEmail, buildSubscription, redactEmail, isSelfOriginEmail } from "./lib/subscriptions.mjs";
@@ -42,7 +43,7 @@ export function shouldIgnore(from, headers = new Map()) {
 
 export async function handleInboundEmail(message, env) {
   // Fail closed: without these, we can neither enroll nor reply safely.
-  if (!env.TOKEN_SECRET || !env.RESEND_API_KEY || !env.SUBS) return;
+  if (!env.TOKEN_SECRET || !isMailConfigured(env) || !env.SUBS) return;
 
   const parsed = await PostalMime.parse(message.raw);
   const headers = new Map((parsed.headers || []).map((h) => [String(h.key).toLowerCase(), String(h.value)]));
@@ -94,10 +95,7 @@ async function reply(env, to, subject, text) {
   // Known-suppressed recipients get no reply attempt.
   if (await deliveryHoldForSend(env, to)) return;
   const fromHdr = env.ALERTS_FROM || "CityScroll <alerts@crol-list.org>";
-  const r = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { "content-type": "application/json", authorization: `Bearer ${env.RESEND_API_KEY}` },
-    body: JSON.stringify({ from: fromHdr, to, subject: "Re: " + (subject || "your CityScroll request"), text }),
-  });
+  const payload = { from: fromHdr, to, subject: "Re: " + (subject || "your CityScroll request"), text };
+  const r = await deliverMail(env, payload, { kind: "inbound-reply" });
   if (!r.ok) throw new Error(`Resend ${r.status}`);
 }

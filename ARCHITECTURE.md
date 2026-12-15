@@ -96,6 +96,8 @@ Scheduled, manual-admin, and host-side acquisition consumes City Record and othe
 
 The Land map pins read a committed lot-centroid lookup that outlives the retained ZAP window: a project that has left the window still resolves on its Land page, so a regenerate never drops a lot the previous generation mapped. Fresh publisher coordinates win, a previously mapped lot the extract did not return is carried forward, and a lot leaves only through the explicit removal list in [`tools/lib/mappluto_acquisition.mjs`](tools/lib/mappluto_acquisition.mjs). [`test/bbl_mappluto_centroids.test.mjs`](test/bbl_mappluto_centroids.test.mjs) fails a regenerate that shrinks the lookup without one.
 
+All outbound Worker email passes through one [transport](worker/src/lib/mail_transport.mjs). Production uses Resend with the caller's existing payload and delivery rules. Development can capture the same messages in the existing D1 database for local inspection. The sink keeps the newest 200 messages and uses the signup production-surface check to keep token-bearing captures off production. The [mail transport checks](worker/test/mail_transport.test.mjs) exercise that fallback, the inbox boundary, and retention.
+
 The main external outputs are the public site and record documents, saved-search feeds, email digests, public aggregate statistics, and bounded public entity and process views. Operator and spend views are keyed server routes. The system has no CLI product surface; deployment is through the site and Worker pipelines documented in [`docs/release/cloudflare-native-builds.md`](docs/release/cloudflare-native-builds.md), which separates what this repository configures from what only a provider dashboard can confirm.
 
 ## Building blocks

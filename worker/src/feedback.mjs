@@ -1,6 +1,6 @@
 // POST /feedback — public feedback intake (bug / feature idea / general / research question / beta tester).
 // Rate-limited (per-IP + per-address daily caps in KV), strict field validation, and FAIL
-// CLOSED (503) until RESEND_API_KEY + FEEDBACK are set. Turnstile is not required on this
+// CLOSED (503) until mail + FEEDBACK are set. Turnstile is not required on this
 // path: rate limits + validation are the spam controls (same posture as /subscribe).
 //
 // On a valid submission it does BOTH:
@@ -14,6 +14,7 @@
 // It deliberately does NOT auto-file GitHub issues (a public form that opens issues is a spam
 // vector); the operator triages the archive and files real issues by hand.
 
+import { deliverMail, isMailConfigured } from "./lib/mail_transport.mjs";
 import { validateFeedback } from "./lib/feedback.mjs";
 import { corsHeaders, isAllowedRequestOrigin } from "./lib/cors.mjs";
 import { overActorLimit } from "./lib/meter.mjs";
@@ -31,7 +32,7 @@ export async function handleFeedback(req, env) {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST") return json({ ok: false, reason: "method" }, 405, cors);
 
-  if (!env.RESEND_API_KEY || !env.FEEDBACK) {
+  if (!isMailConfigured(env, req) || !env.FEEDBACK) {
     return json({ ok: false, reason: "not-configured" }, 503, cors);
   }
 
@@ -62,7 +63,7 @@ export async function handleFeedback(req, env) {
     return json({ ok: false, reason: "send-failed" }, 502, cors);
   }
   try {
-    await notifyFeedback(env, record);
+    await notifyFeedback(env, record, req);
   } catch {
     return json({ ok: false, reason: "send-failed" }, 502, cors);
   }
@@ -80,7 +81,7 @@ export function feedbackNotificationSender(env) {
 }
 
 // User-submitted feedback stays on the shared feedback route.
-async function notifyFeedback(env, r) {
+async function notifyFeedback(env, r, request) {
   const from = feedbackNotificationSender(env);
   const to = env.FEEDBACK_TO || DEFAULT_TO;
   const label = {
@@ -104,11 +105,7 @@ async function notifyFeedback(env, r) {
     text: notifyText(r, label),
   };
   if (r.email) payload.reply_to = r.email; // Resend REST: reply-to so the operator can just Reply
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { "content-type": "application/json", authorization: `Bearer ${env.RESEND_API_KEY}` },
-    body: JSON.stringify(payload),
-  });
+  const res = await deliverMail(env, payload, { kind: "feedback", request });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
 }
 
