@@ -1,0 +1,75 @@
+# Instant rollback for the canonical Cloudflare Pages production origin.
+# Uses Cloudflare Pages' immutable deployment rollback API (no rebuild of old
+# code against newer data), then verifies external HTTP 200 health.
+name: Rollback Cloudflare Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      deployment_id:
+        description: "Target deployment UUID, 8-char subdomain prefix (e.g. 5a679d72), or 'previous_good'"
+        required: true
+        default: "previous_good"
+        type: string
+      reason:
+        description: "Operational reason for rollback (recorded in step summary)"
+        required: true
+        type: string
+      verify_url:
+        description: "Optional extra URL to assert HTTP 200 after rollback (e.g. a meeting detail page)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    name: Roll back Cloudflare Pages production origin
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Execute instant Cloudflare Pages rollback and verify HTTP 200
+        id: rollback
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOYMENT_ID: ${{ inputs.deployment_id }}
+          VERIFY_URL: ${{ inputs.verify_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(rollback --deployment-id "$DEPLOYMENT_ID" --github-output "$GITHUB_OUTPUT")
+          if [ -n "$VERIFY_URL" ]; then
+            args+=(--verify-url "$VERIFY_URL")
+          fi
+          node tools/pages_rollback.mjs "${args[@]}"
+      - name: Write rollback receipt
+        if: always()
+        env:
+          REASON: ${{ inputs.reason }}
+          REQUESTED_ID: ${{ inputs.deployment_id }}
+          RESTORED_ID: ${{ steps.rollback.outputs.restored_deployment_id }}
+          RESTORED_URL: ${{ steps.rollback.outputs.restored_url }}
+          VERIFIED: ${{ steps.rollback.outputs.verified }}
+        shell: bash
+        run: |
+          {
+            echo "## Cloudflare Pages Rollback"
+            echo
+            echo "- **Reason:** $REASON"
+            echo "- **Requested target:** \`$REQUESTED_ID\`"
+            echo "- **Restored deployment:** \`$RESTORED_ID\` ($RESTORED_URL)"
+            echo "- **External HTTP 200 verification:** \`$VERIFIED\`"
+          } >> "$GITHUB_STEP_SUMMARY"

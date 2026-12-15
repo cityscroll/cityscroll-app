@@ -64,6 +64,7 @@ jobs:
     outputs:
       deployment_url: ${{ steps.deploy.outputs.deployment-url }}
       pages_alias: ${{ steps.deploy.outputs.pages-deployment-alias-url }}
+      previous_deployment_id: ${{ steps.prev_prod.outputs.deployment_id }}
       is_preview: ${{ steps.branch.outputs.is_preview }}
       smoke_base: ${{ steps.branch.outputs.smoke_base }}
     steps:
@@ -88,6 +89,14 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: node tools/ensure_stable_pages.mjs project
+      - name: Capture active production deployment before promoting
+        id: prev_prod
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          node tools/pages_rollback.mjs capture-current --github-output "$GITHUB_OUTPUT" || echo "deployment_id=" >> "$GITHUB_OUTPUT"
       - name: Build verified site artifact
         uses: ./.github/actions/build-site
         with:
@@ -480,3 +489,53 @@ jobs:
           name: cloudflare-pages-route-parity
           path: docs/evidence/cloudflare-pages-route-parity.md
           if-no-files-found: ignore
+
+  rollback-on-smoke-failure:
+    name: Auto-rollback production Pages on smoke failure
+    needs: [deploy, smoke]
+    if: >-
+      failure()
+      && needs.deploy.result == 'success'
+      && needs.smoke.result == 'failure'
+      && needs.deploy.outputs.is_preview != 'true'
+      && needs.deploy.outputs.previous_deployment_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Roll back Cloudflare Pages to prior healthy production deployment
+        id: auto_rollback
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          PREV_ID: ${{ needs.deploy.outputs.previous_deployment_id }}
+          FAILED_URL: ${{ needs.deploy.outputs.deployment_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/pages_rollback.mjs rollback \
+            --deployment-id "$PREV_ID" \
+            --exclude-url "$FAILED_URL" \
+            --github-output "$GITHUB_OUTPUT"
+      - name: Record automatic rollback receipt
+        if: always()
+        env:
+          FAILED_URL: ${{ needs.deploy.outputs.deployment_url }}
+          PREV_ID: ${{ needs.deploy.outputs.previous_deployment_id }}
+          RESTORED_ID: ${{ steps.auto_rollback.outputs.restored_deployment_id }}
+          RESTORED_URL: ${{ steps.auto_rollback.outputs.restored_url }}
+          VERIFIED: ${{ steps.auto_rollback.outputs.verified }}
+        shell: bash
+        run: |
+          {
+            echo "## Automatic Cloudflare Pages Rollback"
+            echo
+            echo "Post-deploy smoke failed for \`$FAILED_URL\`; restored prior production deployment \`$RESTORED_ID\` ($RESTORED_URL, requested \`$PREV_ID\`)."
+            echo
+            echo "External HTTP 200 verification: \`$VERIFIED\`"
+          } >> "$GITHUB_STEP_SUMMARY"

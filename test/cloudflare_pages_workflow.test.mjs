@@ -223,3 +223,17 @@ test("post-deploy smoke checks the deployed Contracts snapshot freshness", () =>
   assert.match(smoke, /CROL_CONTRACTS_FRESHNESS_STRICT: "1"/);
   assert.match(smoke, /python3 test\/functional\/48_contracts_freshness_live\.py/);
 });
+
+test("Cloudflare Pages auto-rolls back on production smoke failure and exposes a manual rollback workflow", () => {
+  const deploy = read(".github/workflows/deploy-cloudflare-pages.yml");
+  assert.match(deploy, /tools\/pages_rollback\.mjs capture-current/);
+  assert.match(deploy, /rollback-on-smoke-failure:/);
+  assert.match(deploy, /needs\.smoke\.result == 'failure'/);
+  assert.match(deploy, /tools\/pages_rollback\.mjs rollback/);
+
+  const rollback = read(".github/workflows/rollback-cloudflare-pages.yml");
+  assert.match(rollback, /workflow_dispatch:/);
+  assert.match(rollback, /group:\s*cloudflare-pages-production/);
+  assert.match(rollback, /tools\/pages_rollback\.mjs/);
+  assert.match(rollback, /secrets\.CLOUDFLARE_API_TOKEN/);
+});
