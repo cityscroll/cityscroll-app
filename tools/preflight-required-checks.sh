@@ -473,22 +473,6 @@ preflight_site_paths_changed() {
   return 1
 }
 
-# Clean checkouts omit release-owned shards. Validate both stages whenever
-# the directory is present, including a partial or broken local hydration.
-preflight_parcel_checks() {
-  local dir=site/data/parcel-geography
-  if [[ ! -e "$dir" && ! -L "$dir" ]] && node -e '
-    const { datasets } = require("./ops/first-class-refresh/r2-data-plane-datasets.json");
-    const parcel = datasets.filter(d => d.dataset_id === "parcel-geography");
-    process.exit(parcel.length === 1 && parcel[0].git_commit === false ? 0 : 1);
-  '; then
-    echo "ok parcel geography retired to R2 (git_commit=false), no local snapshot"
-    return
-  fi
-  run_and_fail node tools/build_citywide_parcel_points.mjs --check
-  run_and_fail node tools/build_parcel_memberships.mjs --check
-}
-
 family_site_node() {
   run_and_fail python3 test/functional/browser_network_test.py
   run_and_fail python3 test/functional/land_network_test.py
@@ -518,7 +502,7 @@ family_site_node() {
   run_and_fail node tools/civic_engine_boundary_guard.mjs --check
   run_and_fail node tools/service_tiers_guard.mjs --check
   run_and_fail node tools/build_geocoder_address_index.mjs --check
-  preflight_parcel_checks
+  run_and_fail bash tools/verify_local_parcel_snapshot.sh
   run_and_fail node tools/check_pages_bundle_node_builtins.mjs
   # CI's site-node family fails test/card_profile.test.mjs when a new site/
   # module is tracked but missing from the committed sparse patterns. derive
