@@ -70,6 +70,9 @@ function semanticRecord(candidate, scopeRef) {
   const supplied = candidate.calendar_record || candidate.source_record || candidate.record;
   if (!supplied || typeof supplied !== "object") return null;
   const record = { ...supplied };
+  if (record.source?.system === "zap-api-outcomes" && record.status === "Completed") {
+    record.status = "completed";
+  }
   const ref = text(candidate.object_ref || supplied.object_ref || supplied.subject_ref || candidate.ref, 240);
   if (ref) record.object_ref = ref;
   record.scope_ref = scopeRef;

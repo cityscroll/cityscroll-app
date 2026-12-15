@@ -115,6 +115,7 @@ import {
 import { renderRulemakingDocument } from "./rulemaking_document.mjs";
 import { renderRegulatoryAgendaDocument } from "./regulatory_agenda_document.mjs";
 import regulatoryAgenda from "./data/regulatory_agenda.json" with { type: "json" };
+import deploymentRoutes from "./_routes.json" with { type: "json" };
 import { buildRulemakingObjects, rulemakingObjectForId } from "../worker/src/lib/rulemaking.mjs";
 import { buildCommitteeDocumentView, renderCommitteeDocument } from "./committee_document.mjs";
 import { buildLegislativeMatterDocument, renderLegislativeMatterDocument } from "./legislative_matter_document.mjs";
@@ -1362,10 +1363,11 @@ async function staticAsset(env, request, pathname) {
       : (...args) => fetch(...args);
     try {
       const r2Response = await fetchImpl(new URL(pathname, origin).toString(), {
+        method: request.method,
         headers: { Accept: "application/json" },
         cf: { cacheTtl: 300, cacheEverything: true },
       });
-      if (r2Response?.ok) return r2Response;
+      if (r2Response?.ok && !isMissingDataAsset(r2Response, pathname)) return r2Response;
     } catch {
       // Fall through to the original miss when the data plane is unreachable.
     }
@@ -2346,6 +2348,11 @@ export default {
     if (!env?.ASSETS) return new Response("Static asset binding unavailable", { status: 503 });
     if (!['GET', 'HEAD'].includes(request.method)) return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
     const url = new URL(request.url);
+    // These retired datasets reach Pages directly on deployment hosts. Only
+    // exact data paths declared in the deployment manifest get the fallback.
+    if (url.pathname.startsWith("/data/") && deploymentRoutes.include.includes(url.pathname)) {
+      return staticAsset(env, request, url.pathname);
+    }
     if (["GET", "HEAD"].includes(request.method)) {
       const defaultHome = await handleDefaultLocalHome(request, env, url);
       if (defaultHome) return defaultHome;

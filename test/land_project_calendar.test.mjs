@@ -156,7 +156,8 @@ test("connected-calendar month view renders across a dense, mixed past/future ac
         relation: "project_process",
         object_ref: "project:2026M0001:milestone:certification",
         title: "Certification",
-        event_date: "2026-03-10T09:00:00-04:00",
+        time: { value: "2026-03-10T09:00:00-04:00", basis: "publisher_record" },
+        status: "Completed",
         canonical_url: "https://cityscroll.org/projects/2026M0001",
         source: { system: "zap-api-outcomes", record_id: "certification", url: CALENDAR_SOURCE },
         provenance: { basis: "publisher_record" },
@@ -174,6 +175,7 @@ test("connected-calendar month view renders across a dense, mixed past/future ac
   });
   const records = projectCalendarRecordsForRecord(record);
   const displayed = boundedDisplayOccurrences(records, WIDE_DISPLAY_BOUNDS);
+  assert.equal(displayed.find((item) => item.object_ref.endsWith(":milestone:certification"))?.status, "completed");
   const view = buildCompactMonthView(displayed, { today: FIXTURE_TODAY });
   assert.equal(view.render, true);
   assert.equal(view.occurrence_days.includes("2026-03-05"), true, "past filing date is in the rendered month");

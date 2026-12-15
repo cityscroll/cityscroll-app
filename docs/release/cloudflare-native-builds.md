@@ -117,6 +117,11 @@ commented-out declaration is a reserved seam, not custody.
 back transparently to Cloudflare Pages for any path not yet migrated. Enrolled
 `/agencies/<slug>/relationships-data.json` views use the same bucket through
 exact apex zone routes, one per enrolled path.
+On direct Pages deployment hosts, the retired Land datasets listed in
+[`site/_routes.json`](../../site/_routes.json) first check the deployment's
+static assets, then read the published release through the API host on a miss.
+This lets the deployment browser smoke verify the actual Land page and map
+without switching the page to the production origin.
 `DATA_PLANE_GROUP_READS` (route) and `PROCUREMENT_GROUP_READS` (contracts API
 reader) are both `"true"`: they switch on immutable release-group reads
 under `/data/releases/procurement/`, and the Pages project carries its own
