@@ -11,9 +11,9 @@ import {
   validateSourceContracts,
 } from "./source_contracts.mjs";
 
-export function generatedSourceFiles() {
+export function generatedSourceFiles(snapshotOptions) {
   const registry = loadSourceContracts();
-  const errors = validateSourceContracts(registry);
+  const errors = validateSourceContracts(registry, snapshotOptions);
   if (errors.length) throw new Error(errors.join("\n"));
   const coverage = awardCoverage(AWARD_SOURCE_REGISTRY);
   return {
@@ -21,9 +21,9 @@ export function generatedSourceFiles() {
   };
 }
 
-export function checkGeneratedSourceFiles() {
+export function checkGeneratedSourceFiles(snapshotOptions) {
   const mismatches = [];
-  for (const [path, expected] of Object.entries(generatedSourceFiles())) {
+  for (const [path, expected] of Object.entries(generatedSourceFiles(snapshotOptions))) {
     let actual = "";
     try { actual = readFileSync(path, "utf8"); } catch { /* missing output */ }
     if (actual !== expected) mismatches.push(path);
@@ -34,18 +34,18 @@ export function checkGeneratedSourceFiles() {
 function main() {
   const check = process.argv.includes("--check");
   const files = generatedSourceFiles();
-  if (check) {
-    const mismatches = checkGeneratedSourceFiles();
-    if (mismatches.length) {
-      for (const path of mismatches) console.error(`out of date: ${path}`);
-      process.exitCode = 1;
-      return;
-    }
-    console.log(`source docs current (${Object.keys(files).length} files)`);
+  if (!check) {
+    for (const [path, contents] of Object.entries(files)) writeFileSync(path, contents);
+    console.log(`generated ${Object.keys(files).length} source docs`);
     return;
   }
-  for (const [path, contents] of Object.entries(files)) writeFileSync(path, contents);
-  console.log(`generated ${Object.keys(files).length} source docs`);
+  const mismatches = checkGeneratedSourceFiles();
+  if (mismatches.length) {
+    for (const path of mismatches) console.error(`out of date: ${path}`);
+    process.exitCode = 1;
+    return;
+  }
+  console.log(`source docs current (${Object.keys(files).length} files)`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || "").href) main();

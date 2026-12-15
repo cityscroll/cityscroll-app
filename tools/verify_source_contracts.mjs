@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { AWARD_SOURCE_REGISTRY } from "../site/external_awards.js";
+import { withTempDir } from "./lib/with_temp_dir.mjs";
+import { DEFAULT_PIN, hydrateContractsAwardsRelease } from "./hydrate_contracts_awards_release.mjs";
 import { checkGeneratedSourceFiles } from "./generate_source_docs.mjs";
 import { contentDigest } from "./lib/source_content_digest.mjs";
 import {
@@ -318,6 +320,11 @@ export async function verifyCheckbook(contract) {
   });
   if (!response.ok) throw new Error(`${contract.id}: HTTP ${response.status}`);
   const xml = await response.text();
+  // The publisher sometimes returns a database connection diagnostic as
+  // HTTP 200. Report an outage without copying infrastructure details.
+  if (/^\s*SQLSTATE\[08006\]/i.test(xml)) {
+    throw new Error(`${contract.id}: upstream_unavailable database connection failed`);
+  }
   if (!/<result>\s*success\s*<\/result>/.test(xml) || !/<transaction>[\s\S]*<\/transaction>/.test(xml)) {
     throw new Error(`${contract.id}: response is not a successful tabular XML result`);
   }
@@ -962,15 +969,32 @@ export async function verifyLiveContract(contract, options = {}) {
   throw new Error(`${contract.id}: no live verifier for ${contract.kind}`);
 }
 
+// The scheduled checkout has no generated awards files. Use one pinned
+// dataset for both checks, without replacing any checkout bytes.
+export async function withMonitorSnapshot(check, { hydrate = hydrateContractsAwardsRelease } = {}) {
+  return withTempDir("monitor-snapshot", async (root) => {
+    await hydrate({
+      root, pinPath: join(ROOT, DEFAULT_PIN), disposableTree: true,
+      datasetId: "ocp-awards-warehouse-lookup",
+    });
+    return check({ root });
+  });
+}
+
 export async function verifySourceContracts({ live = false } = {}) {
+  if (live) return withMonitorSnapshot((options) => checkContracts(true, options));
+  return checkContracts(false);
+}
+
+async function checkContracts(live, snapshotOptions) {
   const registry = loadSourceContracts();
   const fixtures = loadSourceContractFixtures();
   const errors = [
-    ...validateSourceContracts(registry),
+    ...validateSourceContracts(registry, snapshotOptions),
     ...validateSourceContractFixtures(registry, fixtures),
     ...verifyCodeReferences(registry),
   ];
-  const generated = checkGeneratedSourceFiles();
+  const generated = checkGeneratedSourceFiles(snapshotOptions);
   errors.push(...generated.map((path) => `generated source doc is out of date: ${path}`));
 
   const coverage = awardCoverage(AWARD_SOURCE_REGISTRY);

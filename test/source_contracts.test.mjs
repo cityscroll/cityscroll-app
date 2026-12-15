@@ -1,4 +1,5 @@
-import { mkdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -23,6 +24,9 @@ import {
   verifyCodeReferences,
 } from "../tools/source_contracts.mjs";
 import {
+  hydrateContractsAwardsRelease,
+} from "../tools/hydrate_contracts_awards_release.mjs";
+import {
   contentDigest,
   formatFetchError,
   freshnessLimit,
@@ -30,6 +34,7 @@ import {
   verifyCsv,
   verifyHtml,
   verifyLiveContract,
+  withMonitorSnapshot,
   verifySocrata,
 } from "../tools/verify_source_contracts.mjs";
 
@@ -84,6 +89,102 @@ test("OCP and ZAP contracts record their warehouse product snapshots", () => {
       assert.match(contract.warehouse_snapshot.materialized_at, /^\d{4}-\d{2}-\d{2}T/);
     }
   }
+});
+
+test("live verification reads the pinned OCP snapshot in isolation and fails closed", async () => {
+  const expectedPinPath = fileURLToPath(new URL("../ops/first-class-refresh/contracts-awards-release-pin.json", import.meta.url));
+  const expectedDataset = "ocp-awards-warehouse-lookup";
+  const artifact = "site/data/ocp_awards_warehouse_lookup.json";
+  const workspaceArtifact = fileURLToPath(new URL(`../${artifact}`, import.meta.url));
+  const workspacePin = readFileSync(expectedPinPath);
+  const workspaceRegistry = readFileSync(REGISTRY_PATH);
+  const workspaceArtifactDigest = existsSync(workspaceArtifact)
+    ? createHash("sha256").update(readFileSync(workspaceArtifact)).digest("hex")
+    : null;
+  const releasePin = JSON.parse(workspacePin);
+  assert.deepEqual(
+    releasePin.datasets.find((dataset) => dataset.dataset_id === expectedDataset)?.files.map((file) => file.path),
+    [artifact],
+  );
+
+  const body = Buffer.from(JSON.stringify({
+    dataset_id: "qyyg-4tf5", materialized_at: "2026-12-01T00:00:00Z", row_count: 1, rows: [{}],
+  }));
+  const digest = createHash("sha256").update(body).digest("hex");
+  const writeControlledPin = (root) => {
+    const controlledPinPath = join(root, "controlled-pin.json");
+    writeFileSync(controlledPinPath, JSON.stringify({
+      schema: "cityscroll.contracts_awards_release_pin.v1",
+      origin: "https://controlled.invalid",
+      datasets: [{
+        dataset_id: expectedDataset,
+        release_id: "controlled-release",
+        files: [{ path: artifact, sha256: digest, bytes: body.length }],
+      }],
+    }));
+    return controlledPinPath;
+  };
+  let scratch;
+  const hydrate = async ({ root, pinPath, datasetId, disposableTree }) => {
+    scratch = root;
+    assert.equal(pinPath, expectedPinPath);
+    assert.equal(datasetId, expectedDataset);
+    assert.equal(disposableTree, true);
+    return hydrateContractsAwardsRelease({
+      root,
+      pinPath: writeControlledPin(root),
+      datasetId,
+      disposableTree,
+      fetchImpl: async (url) => {
+        assert.equal(url, `https://controlled.invalid/data/objects/${digest}`);
+        return new Response(body, { headers: { "x-cityscroll-data-plane": "r2" } });
+      },
+    });
+  };
+  await withMonitorSnapshot(({ root }) => {
+    assert.equal(root, scratch);
+    assert.deepEqual(validateSourceContracts(loadSourceContracts(), { root }), []);
+    assert.deepEqual(checkGeneratedSourceFiles({ root }), []);
+    unlinkSync(join(root, artifact));
+    assert.throws(() => checkGeneratedSourceFiles({ root }), /lookup .* missing/);
+  }, { hydrate });
+  assert.equal(existsSync(scratch), false);
+  let failedScratch;
+  const failedRequests = [];
+  await assert.rejects(withMonitorSnapshot(() => assert.fail("no probes on a bad pin"), {
+    hydrate: async ({ root, pinPath, datasetId, disposableTree }) => {
+      failedScratch = root;
+      assert.equal(pinPath, expectedPinPath);
+      assert.equal(datasetId, expectedDataset);
+      assert.equal(disposableTree, true);
+      return hydrateContractsAwardsRelease({
+        root,
+        pinPath: writeControlledPin(root),
+        datasetId,
+        disposableTree,
+        fetchImpl: async (url) => {
+          failedRequests.push(url);
+          return new Response("untrusted", { headers: {
+            "x-cityscroll-data-plane": "r2",
+            "x-cityscroll-data-release": `${expectedDataset}@controlled-release`,
+          } });
+        },
+      });
+    },
+  }), /bytes do not match the pin/);
+  assert.equal(existsSync(failedScratch), false);
+  assert.deepEqual(failedRequests, [
+    `https://controlled.invalid/data/objects/${digest}`,
+    "https://controlled.invalid/data/ocp_awards_warehouse_lookup.json",
+  ]);
+  assert.deepEqual(readFileSync(expectedPinPath), workspacePin);
+  assert.deepEqual(readFileSync(REGISTRY_PATH), workspaceRegistry);
+  assert.equal(
+    existsSync(workspaceArtifact)
+      ? createHash("sha256").update(readFileSync(workspaceArtifact)).digest("hex")
+      : null,
+    workspaceArtifactDigest,
+  );
 });
 
 test("a refreshed OCP lookup moves the resolved observation and leaves the registry bytes alone", () => {
@@ -1206,6 +1307,20 @@ test("every csv source contract is checked by the csv live verifier", async (t) 
     const detail = await verifyLiveContract(contract);
     assert.match(detail, /csv · \d+ columns · sample row · \d+d old \(Last-Modified\)/, contract.id);
     assert.doesNotMatch(detail, /no live verifier/);
+  }
+});
+
+test("Checkbook connection errors in HTTP 200 bodies use the outage path and disclose no diagnostics", async (t) => {
+  const original = globalThis.fetch;
+  t.after(() => { globalThis.fetch = original; });
+  const contract = loadSourceContracts().contracts.find(({ id }) => id === "checkbook-contracts");
+  globalThis.fetch = async () => new Response("SQLSTATE[08006] [7] could not connect to server: Connection refused\nprivate diagnostics");
+  await assert.rejects(verifyCheckbook(contract), {
+    message: "checkbook-contracts: upstream_unavailable database connection failed",
+  });
+  for (const body of ["<result>error</result>", "<result>success</result>", "SQLSTATE[42000] invalid field"]) {
+    globalThis.fetch = async () => new Response(body);
+    await assert.rejects(verifyCheckbook(contract), /not a successful tabular XML result/);
   }
 });
 

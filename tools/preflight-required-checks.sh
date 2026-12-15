@@ -502,8 +502,7 @@ family_site_node() {
   run_and_fail node tools/civic_engine_boundary_guard.mjs --check
   run_and_fail node tools/service_tiers_guard.mjs --check
   run_and_fail node tools/build_geocoder_address_index.mjs --check
-  run_and_fail node tools/build_citywide_parcel_points.mjs --check
-  run_and_fail node tools/build_parcel_memberships.mjs --check
+  run_and_fail bash tools/verify_local_parcel_snapshot.sh
   run_and_fail node tools/check_pages_bundle_node_builtins.mjs
   # CI's site-node family fails test/card_profile.test.mjs when a new site/
   # module is tracked but missing from the committed sparse patterns. derive
