@@ -10,6 +10,14 @@
       "path": "site/browse_capability_page.mjs"
     },
     {
+      "id": "property-directory-capability-page",
+      "path": "site/property_capability_page.mjs"
+    },
+    {
+      "id": "property-directory-contract-test",
+      "path": "test/property_capability_page.test.mjs"
+    },
+    {
       "id": "capability-ui-tier1-route-matrix",
       "path": "tools/capability_ui_route_matrix.mjs"
     },

@@ -1323,3 +1323,33 @@ test("Checkbook connection errors in HTTP 200 bodies use the outage path and dis
     await assert.rejects(verifyCheckbook(contract), /not a successful tabular XML result/);
   }
 });
+
+test("Checkbook registrations are unordered and a bounded sample cannot establish a publisher outage", async (t) => {
+  const contract = loadSourceContracts().contracts.find((c) => c.id === "checkbook-contracts");
+  const original = globalThis.fetch;
+  t.after(() => { globalThis.fetch = original; });
+  let dates = ["2000-01-01", new Date().toISOString().slice(0, 10), "2001-01-01"];
+  let request;
+  let population = 101;
+  globalThis.fetch = async (_, init) => {
+    request = init.body;
+    const rows = dates.map((day) => "<transaction>" + contract.required_fields.map((field) =>
+      "<" + field + ">" + (field === "prime_contract_registration_date" ? day : "example") + "</" + field + ">"
+    ).join("") + "</transaction>").join("");
+    return new Response(`<response><result>success</result><record_count>${population}</record_count>${rows}</response>`);
+  };
+  assert.equal(await verifyCheckbook(contract), "Contracts");
+  assert.match(request, /<max_records>100<\/max_records>/);
+  dates = Array(100).fill("2000-01-01");
+  await assert.rejects(verifyCheckbook(contract), /freshness undetermined/);
+  dates = ["2000-01-01", "2001-01-01"];
+  population = dates.length;
+  await assert.rejects(verifyCheckbook(contract), (error) => {
+    assert.equal(error.finding.publisher_updated_at, "2001-01-01T00:00:00.000Z");
+    assert.equal(error.finding.stale_side, "unknown");
+    assert.match(error.message, /bounded sample/);
+    return true;
+  });
+  dates = ["unreadable"];
+  await assert.rejects(verifyCheckbook(contract), /registration freshness date/);
+});

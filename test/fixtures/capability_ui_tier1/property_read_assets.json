@@ -1,0 +1,66 @@
+{
+  "property_domain_observations": {
+    "property_rows": [
+      {
+        "request_id": "20260805001",
+        "short_title": "Disposition hearing & revised terms",
+        "start_date": "2026-08-05",
+        "property_location": {
+          "boroughs": ["Manhattan"],
+          "addresses": [
+            {"bbl": "1000730008", "label": "16 South Street"},
+            {"bbl": null, "label": "Mismatched Venue"}
+          ]
+        }
+      },
+      {
+        "request_id": "20260804005",
+        "short_title": "Sealed bids for city equipment",
+        "start_date": "2026-08-04",
+        "property_location": {"boroughs": ["Queens"]}
+      }
+    ]
+  },
+  "property_cross_domain_lookup": {
+    "provenance": {"methods": ["exact_bbl_v1"]},
+    "by_bbl": {
+      "1000730008": {
+        "bbl": "1000730008",
+        "parcel_ref": "bbl:1000730008",
+        "property_notices": [{"request_id": "20260805001"}, {"request_id": "20260805001"}],
+        "land_projects": [{"project_id": "2025M0001"}],
+        "ll48": {"items": [{"bbl": "1000730008", "address": "Pier 16 South Street"}]}
+      },
+      "1000730009": {
+        "bbl": "1000730009",
+        "parcel_ref": "bbl:1000730008",
+        "property_notices": [{"request_id": "20260804005"}]
+      }
+    }
+  },
+  "land_project_catalog": {
+    "projects": [
+      {"project_id": "2025M0001", "public_status": "Filed"},
+      {"project_id": "2025K0001", "public_status": "In Public Review"},
+      {"project_id": "2025K0002", "public_status": "Completed"}
+    ]
+  },
+  "zap_bbl_warehouse_lookup": {
+    "rows": [
+      {"project_id": "2025M0001", "bbls": ["1000730008"]},
+      {"project_id": "2025K0001", "bbls": ["3030310015", "3030310015"]},
+      {"project_id": "2025K0002", "bbls": ["3030310016"]}
+    ]
+  },
+  "dob_cofo_lookup": {
+    "method": "exact_bbl_v1",
+    "by_bbl": {
+      "1000730008": [{"bbl": "1000730008", "job_number": "J1"}, {"bbl": "1000730008", "job_number": "J2"}],
+      "3030310015": [{"bbl": "3030310016", "job_number": "J3"}]
+    }
+  },
+  "tax_lien_sale_bbl": {
+    "field_order": ["stage"],
+    "rows": {"1000730008": ["notice_30"], "3030310016": ["sold"]}
+  }
+}
