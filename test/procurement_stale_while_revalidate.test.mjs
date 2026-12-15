@@ -160,7 +160,7 @@ test("unified R2 hydrator covers all 4 pinned cohorts and is wired into run-ware
 
   const warehouseScript = readFileSync(path.join(REPO, "ops/first-class-refresh/run-warehouse-refresh.sh"), "utf8");
   assert.match(warehouseScript, /tools\/hydrate_r2_inputs\.mjs/);
-  assert.match(warehouseScript, /--allow-stale-procurement/);
+  assert.doesNotMatch(warehouseScript, /--(?:include|allow-stale)-procurement/);
 
   const pagesBuild = readFileSync(path.join(REPO, "tools/build_cloudflare_pages.mjs"), "utf8");
   assert.match(pagesBuild, /if \(!refreshResidentSnapshots\) hydrateArgs\.push\("--allow-stale"\)/);

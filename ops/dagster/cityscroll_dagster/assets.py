@@ -253,7 +253,15 @@ def cohort_procurement(context: AssetExecutionContext) -> MaterializeResult:
 
     promoted_group_id: str | None = None
     r2_args = _r2_common_args(env)
+    switches = None
     if r2_args:
+        switches = run_step(
+            [node, "tools/release_group_switches.mjs", "--group", "procurement"],
+            cwd=workspace,
+            env=env,
+            timeout_s=30,
+        ).stdout_tail.strip()
+    if switches in ("stage=1 activate=0", "stage=1 activate=1"):
         head_sha = run_step(["git", "rev-parse", "HEAD"], cwd=workspace, env=env, timeout_s=30).stdout_tail.strip()
         run_id = f"dagster-procurement-{context.run_id[:8]}"
 
@@ -280,26 +288,29 @@ def cohort_procurement(context: AssetExecutionContext) -> MaterializeResult:
         if not staged_group_id:
             raise RuntimeError(f"Staging receipt missing group_id: {stage_receipt}")
 
-        run_step(
-            [
-                node,
-                "tools/publish_data_release.mjs",
-                *r2_args,
-                "--promote-group",
-                "procurement",
-                "--group-id",
-                staged_group_id,
-                "--app-commit",
-                head_sha,
-                "--receipt-out",
-                str(promote_receipt),
-            ],
-            cwd=workspace,
-            env=env,
-            timeout_s=300,
-        )
-        promoted_group_id = staged_group_id
-        context.log.info(f"Promoted procurement R2 release group: {promoted_group_id}")
+        if switches == "stage=1 activate=1":
+            run_step(
+                [
+                    node,
+                    "tools/publish_data_release.mjs",
+                    *r2_args,
+                    "--promote-group",
+                    "procurement",
+                    "--group-id",
+                    staged_group_id,
+                    "--app-commit",
+                    head_sha,
+                    "--receipt-out",
+                    str(promote_receipt),
+                ],
+                cwd=workspace,
+                env=env,
+                timeout_s=300,
+            )
+            promoted_group_id = staged_group_id
+            context.log.info(f"Promoted procurement R2 release group: {promoted_group_id}")
+    elif r2_args:
+        context.log.info("Procurement release group staging is disabled.")
     else:
         context.log.info("CITYSCROLL_R2_PUBLISH_BUCKET unset; skipping live R2 promotion.")
 

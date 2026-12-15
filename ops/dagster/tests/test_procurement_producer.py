@@ -10,10 +10,13 @@ Two kinds of check, neither of which contacts a publisher, a catalog or a bucket
 """
 from __future__ import annotations
 
+import datetime as dt
+import io
 import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -27,11 +30,12 @@ from cityscroll_dagster.definitions import (
     full_civic_refresh_job,
     procurement_fast_refresh_job,
 )
-from cityscroll_dagster.runner import StepResult
+from cityscroll_dagster.runner import StepResult, run_step
 
 REPO = Path(__file__).resolve().parents[3]
 FIXTURE_HELPER = REPO / "test/helpers/procurement_producer_fixture.mjs"
 REBUILD = assets.PROCUREMENT_REBUILD_TOOL
+SWITCHES = "tools/release_group_switches.mjs"
 PINNED_AT = "2026-12-10T22:24:26.058Z"
 RUN_AT = "2026-12-14T23:15:00.000Z"
 STAGED_GROUP = "20261214T233500Z-aaaaaaaaaaaa"
@@ -54,11 +58,18 @@ class RecordedChain:
     """Stands in for `run_step`: records each command and leaves the receipts a
     successful command would leave."""
 
-    def __init__(self, *, fail: str | None = None, silent: frozenset[str] = frozenset()) -> None:
+    def __init__(
+        self,
+        *,
+        fail: str | None = None,
+        silent: frozenset[str] = frozenset(),
+        switches: str = "stage=1 activate=1",
+    ) -> None:
         self.commands: list[list[str]] = []
         self.envs: list[dict[str, str]] = []
         self.fail = fail
         self.silent = silent
+        self.switches = switches
 
     def __call__(self, command, *, cwd, env=None, timeout_s=0, check=True) -> StepResult:
         command = list(command)
@@ -78,6 +89,8 @@ class RecordedChain:
             Path(receipt).parent.mkdir(parents=True, exist_ok=True)
             Path(receipt).write_text(json.dumps(payload), encoding="utf-8")
         stdout = "c" * 40 if command[:2] == ["git", "rev-parse"] else ""
+        if script == SWITCHES:
+            stdout = self.switches + "\n"
         return StepResult(command=command, returncode=0, duration_s=0.01, stdout_tail=stdout, stderr_tail="")
 
     def steps(self) -> list[str]:
@@ -116,9 +129,20 @@ class ProcurementProducerChainTest(unittest.TestCase):
             os.environ.pop(name, None)
 
     def _run(self, job, chain: RecordedChain):
-        with mock.patch.object(assets, "run_step", chain), mock.patch.object(
-            assets, "sync_staging_worktree", lambda *args, **kwargs: "c" * 40
+        # The in-process jobs also execute the freshness check. Serve its
+        # public head and descriptor from fixtures, with a fixed clock.
+        head = {"group_id": STAGED_GROUP}
+        descriptor = {"members": [{"dataset_id": "money-award-links", "observed_at": RUN_AT}]}
+        responses = [io.BytesIO(json.dumps(payload).encode("utf-8")) for payload in (head, descriptor)]
+        now = dt.datetime.fromisoformat(RUN_AT)
+        with (
+            mock.patch.object(assets, "run_step", chain),
+            mock.patch.object(assets, "sync_staging_worktree", return_value="c" * 40),
+            mock.patch.object(assets.urllib.request, "urlopen", side_effect=responses),
+            mock.patch.object(assets, "_dt", wraps=dt) as clock,
         ):
+            clock.datetime.fromisoformat.side_effect = dt.datetime.fromisoformat
+            clock.datetime.now.return_value = now
             return _resolved(job).execute_in_process(instance=DagsterInstance.ephemeral(), raise_on_error=False)
 
     def _cohort(self, chain: RecordedChain):
@@ -127,7 +151,7 @@ class ProcurementProducerChainTest(unittest.TestCase):
 
     def assert_producer_chain(self, chain: RecordedChain) -> None:
         steps = chain.steps()
-        expected = ["tools/hydrate_r2_inputs.mjs", "tools/priority_source_warehouse_acquire.mjs", REBUILD, "stage", "promote"]
+        expected = ["tools/hydrate_r2_inputs.mjs", "tools/priority_source_warehouse_acquire.mjs", REBUILD, SWITCHES, "stage", "promote"]
         self.assertEqual([step for step in steps if step in expected], expected)
         hydrate = next(c for c in chain.commands if _script(c) == "tools/hydrate_r2_inputs.mjs")
         self.assertIn("--include-procurement", hydrate, "readers in the tree still get the active group")
@@ -192,6 +216,36 @@ class ProcurementProducerChainTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Command failed"):
             self._cohort(chain)
         self.assertNotIn("promote", chain.steps())
+
+    def test_publication_honors_the_procurement_switches(self) -> None:
+        for switches, expected_steps in (
+            ("stage=0 activate=0", []),
+            ("stage=1 activate=0", ["stage"]),
+            ("stage=1 activate=1", ["stage", "promote"]),
+        ):
+            with self.subTest(switches=switches):
+                chain = RecordedChain(switches=switches)
+                self._cohort(chain)
+                self.assertEqual(chain.steps(), [REBUILD, SWITCHES, *expected_steps])
+                command = next(c for c in chain.commands if _script(c) == SWITCHES)
+                self.assertEqual(_flag(command, "--group"), "procurement")
+
+    def test_failed_switch_resolution_blocks_publication(self) -> None:
+        chain = RecordedChain(fail=SWITCHES)
+        with self.assertRaisesRegex(RuntimeError, "Command failed"):
+            self._cohort(chain)
+        self.assertEqual(chain.steps(), [REBUILD, SWITCHES])
+
+    def test_run_step_failure_reports_both_output_tails(self) -> None:
+        command = [
+            sys.executable,
+            "-c",
+            "import sys; print('fixture output'); print('fixture error', file=sys.stderr); sys.exit(2)",
+        ]
+        with self.assertRaises(RuntimeError) as raised:
+            run_step(command, cwd=self.workspace, env={})
+        self.assertIn("stdout tail:\nfixture output", str(raised.exception))
+        self.assertIn("stderr tail:\nfixture error", str(raised.exception))
 
     def test_no_bucket_means_no_publication(self) -> None:
         os.environ.pop("CITYSCROLL_R2_PUBLISH_BUCKET")

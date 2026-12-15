@@ -98,20 +98,18 @@ fi
 # against data this same run just refreshed.
 tools/install_worker_dependencies.sh
 
-# Hydrate all R2-retired input cohorts (meetings, contracts/awards, org/entity/geo,
-# lookup-tail, and active procurement release group with stale-while-revalidate) into
-# this ephemeral worktree before acquisition and dependent builders run. Without this
-# shared hydration step, retired datasets are absent on disk in a clean worktree and
-# trigger cascading ENOENT / ERR_MODULE_NOT_FOUND failures across downstream builders.
+# Procurement is output here. A group input receipt would force the shared
+# model to derive from the prior release. Leave contracts/awards to the
+# first-class graph too, so it can verify the Checkbook seed and select the
+# missing producers before it stages any read-only fallback inputs.
 if [ "${CITYSCROLL_SKIP_R2_HYDRATE:-0}" != "1" ] && [ -f "tools/hydrate_r2_inputs.mjs" ]; then
   node tools/hydrate_r2_inputs.mjs \
     --source-dir "$CITYSCROLL_REPO" \
     --disposable-tree \
-    --include-procurement \
-    --allow-stale-procurement
+    --cohorts meetings,org_entity_geo,lookup_tail
   # This runner is a warehouse producer, not a consumer build deriving from a
-  # pinned procurement group. Remove the consumer input receipt so procurement
-  # builders rebuild fresh artifacts with current sealed source provenance.
+  # pinned procurement group. Remove any leftover consumer input receipt so
+  # procurement builders rebuild with current sealed source provenance.
   rm -f .artifacts/procurement-release-input-receipt.json
 fi
 

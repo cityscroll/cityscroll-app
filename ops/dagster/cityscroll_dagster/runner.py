@@ -171,7 +171,8 @@ def run_step(
     if check and proc.returncode != 0:
         raise RuntimeError(
             f"Command failed (exit {proc.returncode}, {duration}s): {' '.join(command)}\n"
-            f"stderr tail:\n{result.stderr_tail}"
+            f"stderr tail:\n{result.stderr_tail}\n"
+            f"stdout tail:\n{result.stdout_tail}"
         )
     return result
 
