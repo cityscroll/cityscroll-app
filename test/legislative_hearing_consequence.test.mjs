@@ -12,18 +12,17 @@ import test from "node:test";
 import {
   LEGISLATIVE_MATTER_LOOKUP_NOT_ENSURED,
   TESTIMONY_RECORD_LABEL,
-  ensureLegislativeMatterLookup,
   projectLegislativeHearingConsequence,
   renderLegislativeHearingConsequence,
   resetLegislativeMatterLookupCache,
   useLegislativeMatterLookup,
 } from "../site/legislative_hearing_consequence.mjs";
 import { renderMeetingDocument } from "../site/meeting_document.mjs";
+import { ensureLegislativeMatterLookupFromCheckout } from "../tools/lib/legislative_matter_lookup_checkout.mjs";
 
-// Prime the request-path lazy lookup once for this suite (same dynamic import
-// the Worker uses). Keeps project/render sync contracts and avoids a static
-// JSON import on the Worker startup graph.
-await ensureLegislativeMatterLookup();
+// Prime the lazy lookup once for this suite from the restored checkout copy.
+// Keeps project/render sync contracts; site modules never import the lookup.
+await ensureLegislativeMatterLookupFromCheckout();
 test.after(() => {
   resetLegislativeMatterLookupCache();
 });
@@ -224,7 +223,7 @@ test("A6: a later published vote on the same matter surfaces as the next officia
     assert.doesNotMatch(html, /No published amendment or vote/);
   } finally {
     resetLegislativeMatterLookupCache();
-    await ensureLegislativeMatterLookup();
+    await ensureLegislativeMatterLookupFromCheckout();
   }
 });
 
@@ -248,7 +247,7 @@ test("A6/negative rule: a hearing that is itself the matter's most recent appear
     assert.match(html, /No published amendment or vote on this matter has followed this hearing yet/);
   } finally {
     resetLegislativeMatterLookupCache();
-    await ensureLegislativeMatterLookup();
+    await ensureLegislativeMatterLookupFromCheckout();
   }
 });
 
@@ -269,14 +268,13 @@ test("negative rule: an empty record produces no state, no matter, and no render
   assert.equal(renderLegislativeHearingConsequence({}), "");
 });
 
-test("legislative_matter_lookup stays off the Worker startup graph (dynamic import only)", () => {
+test("legislative_matter_lookup is never imported by the module, statically or on demand", () => {
+  // It is a data-plane release the Pages deployment does not hold: an import
+  // of it rejects at the edge. A static import would also re-enter the Worker
+  // startup CPU budget. The caller supplies the read instead.
   const source = readFileSync(new URL("../site/legislative_hearing_consequence.mjs", import.meta.url), "utf8");
-  assert.equal(
-    /import\s+[^;]*legislative_matter_lookup\.json[^;]*with\s*\{\s*type:\s*"json"\s*\}/.test(source),
-    false,
-    "static JSON import would re-enter the Worker startup CPU budget",
-  );
-  assert.match(source, /import\(\s*["']\.\/data\/legislative_matter_lookup\.json["']/);
+  assert.doesNotMatch(source, /import\s+[^;]*legislative_matter_lookup\.json/);
+  assert.doesNotMatch(source, /import\s*\(/);
 });
 
 test("unprimed single-matter projection fails loudly instead of silently emptying next-event facts", async () => {
@@ -296,7 +294,7 @@ test("unprimed single-matter projection fails loudly instead of silently emptyin
       (error) => error instanceof Error && error.message === LEGISLATIVE_MATTER_LOOKUP_NOT_ENSURED,
     );
   } finally {
-    await ensureLegislativeMatterLookup();
+    await ensureLegislativeMatterLookupFromCheckout();
   }
 });
 
@@ -316,14 +314,14 @@ test("explicit useLegislativeMatterLookup empty install keeps the honest no-next
     );
   } finally {
     resetLegislativeMatterLookupCache();
-    await ensureLegislativeMatterLookup();
+    await ensureLegislativeMatterLookupFromCheckout();
   }
 });
 
-test("ensureLegislativeMatterLookup binds the real production lookup (nonempty)", async () => {
+test("the checkout loader binds the real production lookup (nonempty)", async () => {
   resetLegislativeMatterLookupCache();
   // Assert on the LOADED return — an independent disk read would not prove the loader.
-  const loaded = await ensureLegislativeMatterLookup();
+  const loaded = await ensureLegislativeMatterLookupFromCheckout();
   const production = JSON.parse(
     readFileSync(new URL("../site/data/legislative_matter_lookup.json", import.meta.url), "utf8"),
   );
@@ -367,6 +365,6 @@ test("static-build caller with an ensured fixture lookup keeps exact next-event 
     assert.doesNotMatch(html, /No published amendment or vote on this matter has followed this hearing yet/);
   } finally {
     resetLegislativeMatterLookupCache();
-    await ensureLegislativeMatterLookup();
+    await ensureLegislativeMatterLookupFromCheckout();
   }
 });

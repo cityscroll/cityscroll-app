@@ -15,13 +15,13 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
-import { ensureLegislativeMatterLookup } from "../site/legislative_hearing_consequence.mjs";
+import { ensureLegislativeMatterLookupFromCheckout } from "./lib/legislative_matter_lookup_checkout.mjs";
 import { renderMeetingDocument } from "../site/meeting_document.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT_DIR = path.join(ROOT, "site/.phc04-capture-tmp");
 
-await ensureLegislativeMatterLookup();
+await ensureLegislativeMatterLookupFromCheckout();
 
 
 const goldFixtures = JSON.parse(

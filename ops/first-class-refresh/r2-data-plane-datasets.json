@@ -1456,6 +1456,7 @@
       "owner_files": [
         "tools/build_legislative_matter_documents.mjs",
         "tools/capture_phc04_legislative_consequence.mjs",
+        "tools/lib/legislative_matter_lookup_checkout.mjs",
         "tools/render_agenda_project_group_fixtures.mjs",
         "tools/render_legislative_matter_calendar_fixtures.mjs",
         "tools/render_legislative_matter_history_fixtures.mjs",

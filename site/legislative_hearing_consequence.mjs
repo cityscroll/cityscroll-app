@@ -27,11 +27,16 @@
  *    own observed appearance history, named as the next official event rather
  *    than as any individual comment's effect. A matter with no later observed
  *    appearance, or one whose only later appearances are holds or referrals,
- *    states honestly that no amendment or vote has followed yet.
+ *    states honestly that no amendment or vote has followed yet. A lookup
+ *    that could not be read says nothing either way: the block then omits the
+ *    next-event line instead of claiming that nothing followed.
  *
- * The lookup JSON is loaded on first use (dynamic import), not at module
- * evaluation: a static `import … with { type: "json" }` would put its parse on
- * the Worker startup CPU graph (validation error 10021 once past 512 KiB).
+ * The lookup is a pinned data-plane release that the Pages deployment does not
+ * upload, so this module never imports it. The caller supplies the read:
+ * the edge reads the published asset with its data-plane fallback, and
+ * build-time callers read the restored checkout copy. Nothing is loaded at
+ * module evaluation, which also keeps the parse off the Worker startup CPU
+ * graph (validation error 10021 once past 512 KiB).
  */
 
 import { OFFICIAL_SOURCES } from "./consequence_projection.mjs";
@@ -41,12 +46,17 @@ export const LEGISLATIVE_HEARING_CONSEQUENCE_SCHEMA = "cityscroll.legislative_he
 
 export const TESTIMONY_RECORD_LABEL = "Public testimony given at this hearing becomes part of the official hearing record";
 
+export const LEGISLATIVE_MATTER_LOOKUP_SCHEMA = "cityscroll.legislative_matter_lookup.v1";
+export const LEGISLATIVE_MATTER_LOOKUP_PATH = "/data/legislative_matter_lookup.json";
+
 const EMPTY_LEGISLATIVE_MATTER_LOOKUP = Object.freeze({
-  schema: "cityscroll.legislative_matter_lookup.v1",
+  schema: LEGISLATIVE_MATTER_LOOKUP_SCHEMA,
   matters: Object.freeze({}),
 });
 
-export const LEGISLATIVE_MATTER_LOOKUP_NOT_ENSURED = "legislative_matter_lookup was not ensured; call ensureLegislativeMatterLookup() (or useLegislativeMatterLookup in tests) before projecting hearing-consequence next-event facts";
+export const LEGISLATIVE_MATTER_LOOKUP_NOT_ENSURED = "legislative_matter_lookup was not ensured; call ensureLegislativeMatterLookup(load) (or useLegislativeMatterLookup in tests) before projecting hearing-consequence next-event facts";
+export const LEGISLATIVE_MATTER_LOOKUP_LOADER_REQUIRED = "ensureLegislativeMatterLookup(load) needs a load function: the lookup is a data-plane release and is never imported as a module";
+export const LEGISLATIVE_MATTER_LOOKUP_UNREADABLE = "legislative_matter_lookup could not be read as a cityscroll.legislative_matter_lookup.v1 document";
 
 // Ready only after ensure() or an explicit use() — never silently default to empty.
 let legislativeMatterLookup = null;
@@ -68,26 +78,47 @@ export function resetLegislativeMatterLookupCache() {
   legislativeMatterLookupPromise = null;
 }
 
+function isLegislativeMatterLookup(payload) {
+  return Boolean(
+    payload
+      && typeof payload === "object"
+      && payload.schema === LEGISLATIVE_MATTER_LOOKUP_SCHEMA
+      && payload.matters
+      && typeof payload.matters === "object"
+      && !Array.isArray(payload.matters),
+  );
+}
+
 /**
- * Load and memoize site/data/legislative_matter_lookup.json off the Worker
- * startup path. Request handlers and static/capture renderers await this before
- * sync project/render so next-event facts are never silently empty.
+ * Read and memoize the legislative matter lookup through `load`, an async
+ * function returning the parsed document. Request handlers and static/capture
+ * renderers await this before sync project/render.
+ *
+ * A read that throws, or returns anything other than the lookup document,
+ * rejects and is not remembered: the next call reads again. A caller that
+ * must still render passes `legislativeMatterLookupUnavailable` to the render
+ * instead of installing an empty lookup, so an unread lookup is never shown
+ * as "nothing followed".
  */
-export async function ensureLegislativeMatterLookup() {
+export async function ensureLegislativeMatterLookup(load) {
   if (legislativeMatterLookupReady) return legislativeMatterLookup;
+  if (typeof load !== "function") throw new TypeError(LEGISLATIVE_MATTER_LOOKUP_LOADER_REQUIRED);
   if (!legislativeMatterLookupPromise) {
-    legislativeMatterLookupPromise = import("./data/legislative_matter_lookup.json", { with: { type: "json" } })
-      .then((module) => {
-        if (!legislativeMatterLookupReady) {
-          legislativeMatterLookup = module.default || EMPTY_LEGISLATIVE_MATTER_LOOKUP;
-          legislativeMatterLookupReady = true;
-        }
+    const pending = Promise.resolve()
+      .then(() => load())
+      .then((payload) => {
+        if (!isLegislativeMatterLookup(payload)) throw new Error(LEGISLATIVE_MATTER_LOOKUP_UNREADABLE);
+        // A reset or an explicit use() while this read was in flight wins.
+        if (legislativeMatterLookupPromise !== pending) return payload;
+        legislativeMatterLookup = payload;
+        legislativeMatterLookupReady = true;
         return legislativeMatterLookup;
       })
       .catch((error) => {
-        legislativeMatterLookupPromise = null;
+        if (legislativeMatterLookupPromise === pending) legislativeMatterLookupPromise = null;
         throw error;
       });
+    legislativeMatterLookupPromise = pending;
   }
   return legislativeMatterLookupPromise;
 }
@@ -168,7 +199,7 @@ function nextPublishedAmendmentOrVote(matterId, afterRequestId) {
  * consequence facts. Non-`single` states carry no matter and no facts, by
  * design (see module doc): the caller renders nothing for them.
  */
-export function projectLegislativeHearingConsequence(record = {}, override = null) {
+export function projectLegislativeHearingConsequence(record = {}, override = null, { lookupUnavailable = false } = {}) {
   const continuation = projectCouncilHearingMatterContinuation(record, override);
   if (continuation.state !== "single") {
     return Object.freeze({
@@ -179,6 +210,7 @@ export function projectLegislativeHearingConsequence(record = {}, override = nul
       process_position: null,
       testimony_record: null,
       next_event: null,
+      next_event_state: null,
     });
   }
   const matter = continuation.matters[0];
@@ -195,7 +227,13 @@ export function projectLegislativeHearingConsequence(record = {}, override = nul
     label: TESTIMONY_RECORD_LABEL,
     source_url: OFFICIAL_SOURCES.councilTestimony,
   });
-  const nextEvent = nextPublishedAmendmentOrVote(matter.matter_id, continuation.request_id);
+  // An unread lookup is not evidence that nothing followed: keep it a distinct state.
+  const nextEvent = lookupUnavailable
+    ? null
+    : nextPublishedAmendmentOrVote(matter.matter_id, continuation.request_id);
+  const nextEventState = lookupUnavailable
+    ? "lookup_unavailable"
+    : (nextEvent ? "published" : "none_published");
   return Object.freeze({
     schema: LEGISLATIVE_HEARING_CONSEQUENCE_SCHEMA,
     meeting_id: continuation.meeting_id,
@@ -204,12 +242,16 @@ export function projectLegislativeHearingConsequence(record = {}, override = nul
     process_position: processPosition,
     testimony_record: testimonyRecord,
     next_event: nextEvent,
+    next_event_state: nextEventState,
   });
 }
 
 /** Render the PHC-04 consequence block. Sits above the existing matter continuation. */
-export function renderLegislativeHearingConsequence(record = {}, override = null, { sectionClass = "node-section civic-object-section meeting-section" } = {}) {
-  const projection = projectLegislativeHearingConsequence(record, override);
+export function renderLegislativeHearingConsequence(record = {}, override = null, {
+  sectionClass = "node-section civic-object-section meeting-section",
+  lookupUnavailable = false,
+} = {}) {
+  const projection = projectLegislativeHearingConsequence(record, override, { lookupUnavailable });
   if (projection.state !== "single") return "";
   const rows = [];
   if (projection.process_position) {
@@ -219,7 +261,7 @@ export function renderLegislativeHearingConsequence(record = {}, override = null
   }
   const testimonyHref = safeHttps(projection.testimony_record.source_url);
   rows.push(`<p class="legislative-consequence-testimony">${esc(projection.testimony_record.label)}${testimonyHref ? ` — <a href="${esc(testimonyHref)}" rel="noopener noreferrer">official source</a>` : ""}. Any questions committee members asked witnesses are a separate activity from public testimony, and neither one by itself decides the matter.</p>`);
-  rows.push(projection.next_event
+  if (projection.next_event_state !== "lookup_unavailable") rows.push(projection.next_event
     ? `<p class="legislative-consequence-next-event">Next official event on this matter: ${esc(projection.next_event.label)}${projection.next_event.date ? ` <time datetime="${esc(projection.next_event.date)}">(${esc(projection.next_event.date)})</time>` : ""}${projection.next_event.source_url ? ` — <a href="${esc(projection.next_event.source_url)}" rel="noopener noreferrer">official source</a>` : ""}.</p>`
     : `<p class="legislative-consequence-next-event legislative-consequence-unknown">No published amendment or vote on this matter has followed this hearing yet.</p>`);
   return `<section class="${sectionClass} legislative-hearing-consequence" data-legislative-hearing-consequence="1" data-matter-id="${esc(projection.matter.matter_id)}"><h2>What happens with this matter</h2>${rows.join("")}</section>`;

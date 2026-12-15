@@ -306,7 +306,9 @@ Bottom-up, the way it's built: public Socrata feeds and Checkbook are the ground
   apex hosts (`cityscroll.org`, `crol-list.org`) plus a deep route for HTTP 200 with real page
   content (cache-busted; bounded retry for Pages/Fastly redirect-cache lag). A redirect loop,
   non-200, empty body, or error shell fails the deploy workflow with URL and status-chain
-  diagnostics instead of reporting a green deploy.
+  diagnostics instead of reporting a green deploy. A published meeting that answers HTTP 500 on
+  two attempts in a row ends the retry window early, and a spent request budget reports the
+  failures observed before it ran out rather than the budget message alone.
 
 ## Surface
 
