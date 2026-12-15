@@ -292,7 +292,9 @@ export function meetingVenueDisplay(row) {
       line = n.includes(fold(first)) ? [name, ...rest].join(", ") : `${name}, ${address}`;
     }
   }
-  return line && fold(line) !== title ? line : "";
+  const venueKey = fold(line);
+  // Some calendars repeat the meeting label in the venue field.
+  return line && venueKey !== title && venueKey !== `${title} meeting` ? line : "";
 }
 
 /** Observed process stage of one meeting: scheduled, agenda, held, outcomes, or unstaged. */
