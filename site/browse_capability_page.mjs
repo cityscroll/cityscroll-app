@@ -14,7 +14,9 @@ import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import { resolveProcurementBridge } from "./external_bridge.mjs";
 import { loadContractsPage, parseContractsQuery } from "./contracts_capability_page.mjs";
 import { loadExamsPage, parseExamsQuery } from "./exams_capability_page.mjs";
+import { loadLandPage, parseLandQuery } from "./land_capability_page.mjs";
 import { buildMeetingsResult, parseMeetingsQuery, withBsaSessions } from "./meetings_capability_page.mjs";
+import { loadPeoplePage, parsePeopleQuery } from "./people_capability_page.mjs";
 import { loadRulesPage, parseRulesQuery } from "./rules_capability_page.mjs";
 
 export const BROWSE_DIRECTORY_SCHEMA = "cityscroll.browse_directory.v1";
@@ -29,6 +31,8 @@ export const BROWSE_DIRECTORY_SEARCH_ROUTE = "/search/";
  */
 export const BROWSE_DIRECTORY_COUNTED = Object.freeze({
   money: Object.freeze({ collection: "contracts", capability: "contracts.browse@1", unit: ["open solicitation", "open solicitations"] }),
+  "people-organizations": Object.freeze({ collection: "people", capability: "organizations.browse@1", unit: ["person or organization", "people and organizations"] }),
+  "land-property": Object.freeze({ collection: "land", capability: "land.projects.browse@1", unit: ["land-use application", "land-use applications"] }),
   "rules-mandates": Object.freeze({ collection: "rules", capability: "rules.browse@1", unit: ["rule notice", "rule notices"] }),
   "meetings-decisions": Object.freeze({ collection: "meetings", capability: "meetings.browse@1", unit: ["meeting", "meetings"] }),
   exams: Object.freeze({ collection: "exams", capability: "exams.browse@1", unit: ["civil-service exam", "civil-service exams"] }),
@@ -96,6 +100,8 @@ async function countedCollection(family, read) {
 export async function loadBrowseDirectory({ readAsset, clock, env = {}, loadMeetingsModel } = {}) {
   const reads = {
     contracts: async () => (await loadContractsPage(parseContractsQuery(""), { env, readAsset, clock })).result,
+    people: async () => (await loadPeoplePage(parsePeopleQuery(""), { readAsset })).result,
+    land: async () => (await loadLandPage(parseLandQuery(""), { readAsset })).result,
     rules: async () => (await loadRulesPage(parseRulesQuery(""), { readAsset })).result,
     exams: async () => (await loadExamsPage(parseExamsQuery(""), { readAsset, clock })).result,
     meetings: async () => {

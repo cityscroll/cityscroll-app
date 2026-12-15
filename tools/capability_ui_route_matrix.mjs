@@ -167,12 +167,14 @@ export async function verifyAllCapabilityRoutes(checks = null) {
       import("../site/meetings_capability_page.mjs"),
       import("../site/rules_capability_page.mjs"),
       import("../site/exams_capability_page.mjs"),
+      import("../site/people_capability_page.mjs"),
+      import("../site/land_capability_page.mjs"),
       import("../site/vendor_capability_page.mjs"),
       import("../site/vendor_document.mjs"),
       import("../site/shared_meeting_edge_load.mjs"),
     ]),
   ]);
-  const [browse, contracts, meetings, rules, exams, vendorPage, vendorDocument, meetingLoad] = pages;
+  const [browse, contracts, meetings, rules, exams, people, land, vendorPage, vendorDocument, meetingLoad] = pages;
   const instant = pinnedEvaluationInstant();
   const { fetchImpl, refused, open } = await replayedReads(handleContractsBrowse);
   const ASSETS = assetBinding();
@@ -284,6 +286,8 @@ export async function verifyAllCapabilityRoutes(checks = null) {
     const failures = [];
     const totals = {
       "contracts.browse@1": (await contractsPayload("")).total_matches,
+      "organizations.browse@1": (await people.loadPeoplePage(people.parsePeopleQuery(""), { readAsset })).result.total_matches,
+      "land.projects.browse@1": (await land.loadLandPage(land.parseLandQuery(""), { readAsset })).result.total_matches,
       "rules.browse@1": (await rules.loadRulesPage(rules.parseRulesQuery(""), { readAsset })).result.total_matches,
       "exams.browse@1": (await exams.loadExamsPage(exams.parseExamsQuery(""), { readAsset, clock: new Date() })).result.total_matches,
       "meetings.browse@1": meetings.buildMeetingsResult(await meetingsModel(), meetings.parseMeetingsQuery("")).result.total_matches,
