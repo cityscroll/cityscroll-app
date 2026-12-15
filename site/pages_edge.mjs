@@ -118,6 +118,8 @@ import regulatoryAgenda from "./data/regulatory_agenda.json" with { type: "json"
 import { buildRulemakingObjects, rulemakingObjectForId } from "../worker/src/lib/rulemaking.mjs";
 import { buildCommitteeDocumentView, renderCommitteeDocument } from "./committee_document.mjs";
 import { buildLandProjectDocumentView, normalizeLandProjectId, renderLandProjectDocument } from "./land_project_document.mjs";
+import { renderComposedObjectDocument } from "./composed_object_documents.mjs";
+import { buildParcelSpineView, parcelSpineShardPath, PARCEL_SPINE_DATA_ROOT, resolveParcelSpineRecord } from "./parcel_open_data_spines.mjs";
 import { buildLegislativeMatterDocument, renderLegislativeMatterDocument } from "./legislative_matter_document.mjs";
 import { resolvePublishedMatterLookup } from "./matter_publication_generation.mjs";
 import { renderNoticeBitemporalHistory } from "./civic_time_ledger.mjs";
@@ -804,8 +806,37 @@ async function handleExam(request, env, examNumber) {
   return transformed;
 }
 
-async function handleComposedObject(request, env, pathname, canonicalPath) {
-  const asset = await staticAsset(env, request, pathname);
+/**
+ * Render /parcels/<bbl>/ from its materialized exact-BBL shard. Returns null
+ * when the shard or the record is absent so the static document still serves.
+ */
+async function parcelSpineDocument(request, env, bbl, asOf) {
+  const shardPath = parcelSpineShardPath(bbl);
+  if (!shardPath) return null;
+  const snapshotRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  const loadJson = async (path) => {
+    try {
+      const res = await staticAsset(env, snapshotRequest, path);
+      return res?.ok ? await res.json() : null;
+    } catch {
+      return null;
+    }
+  };
+  const record = resolveParcelSpineRecord(await loadJson(shardPath), bbl);
+  if (!record) return null;
+  const manifest = await loadJson(`${PARCEL_SPINE_DATA_ROOT}/manifest.json`);
+  const view = buildParcelSpineView(record, { receipts: manifest?.receipts || null });
+  if (!view) return null;
+  try {
+    const html = renderComposedObjectDocument(view, { asOf: asOf || null });
+    return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
+  } catch {
+    return null;
+  }
+}
+
+async function handleComposedObject(request, env, pathname, canonicalPath, { asset: prepared = null } = {}) {
+  const asset = prepared || await staticAsset(env, request, pathname);
   if (!asset.ok) return asset;
   const canonical = `https://cityscroll.org${canonicalPath}`;
   const externalReturn = externalReturnSpec(request.url, { env });
@@ -2452,8 +2483,12 @@ export default {
     if (parcel) {
       const path = `/parcels/${parcel}/`;
       const asOf = String(url.searchParams.get("as_of") || "").trim();
-      const canonical = /^\d{4}-\d{2}-\d{2}$/.test(asOf) ? `${path}?as_of=${asOf}` : path;
-      return handleComposedObject(request, env, path, canonical);
+      const validAsOf = /^\d{4}-\d{2}-\d{2}$/.test(asOf) ? asOf : "";
+      const canonical = validAsOf ? `${path}?as_of=${asOf}` : path;
+      // The exact-BBL shard carries the wider civic parcel universe and the
+      // open-data spines; the static document remains the fallback.
+      const spine = await parcelSpineDocument(request, env, parcel, validAsOf);
+      return handleComposedObject(request, env, path, canonical, spine ? { asset: spine } : {});
     }
     const committee = safeCommittee(url.pathname);
     if (committee) return handleCommittee(request, env, committee);
