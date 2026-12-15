@@ -9,6 +9,7 @@
  *   node tools/audit_bare_records.mjs
  *   node tools/audit_bare_records.mjs --json
  *   node tools/audit_bare_records.mjs --check [--max-browse-dead-pills 0]
+ * The default Browse limit is zero.
  */
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -356,12 +357,13 @@ export function evaluateScorecardChecks(scorecard, thresholds = {}) {
     }
   }
 
-  if (f.browse?.available && Number.isFinite(thresholds.maxBrowseDeadPills)) {
-    if (f.browse.dead_pill_count > thresholds.maxBrowseDeadPills) {
-      failures.push(
-        `browse.dead_pill_count=${f.browse.dead_pill_count} exceeds max=${thresholds.maxBrowseDeadPills}`,
-      );
-    }
+  const maxBrowseDeadPills = thresholds.maxBrowseDeadPills ?? 0;
+  if (!Number.isInteger(maxBrowseDeadPills) || maxBrowseDeadPills < 0) {
+    failures.push("maxBrowseDeadPills must be a nonnegative integer");
+  } else if (f.browse?.available && f.browse.dead_pill_count > maxBrowseDeadPills) {
+    failures.push(
+      `browse.dead_pill_count=${f.browse.dead_pill_count} exceeds max=${maxBrowseDeadPills}`,
+    );
   }
 
   if (f.community_boards?.available && Number.isFinite(thresholds.maxCbDiscardedSlots)) {
