@@ -11,9 +11,9 @@ import {
   evaluateDataPublication,
   evaluateGeneratedEvidenceFreshness,
   evaluateGenerationReceipt,
-  evaluateLiveProbe,
   evaluateMonitorState,
   evaluatePagesDeployment,
+  evaluatePagesLiveSmoke,
   evaluateServedArtifactFreshness,
   evaluateWorkerRelease,
   evaluateWorkerStartup,
@@ -197,7 +197,12 @@ async function main(argv = process.argv.slice(2)) {
 
   const liveProbePath = argument(argv, "--live-probe");
   stages.live_smoke = liveProbePath
-    ? evaluateLiveProbe(json(liveProbePath))
+    ? evaluatePagesLiveSmoke(json(liveProbePath), {
+      sourceCommitSha,
+      artifactHash: expectedManifest?.artifact_hash,
+      manifestSourceCommitSha: expectedManifest?.source_commit_sha,
+      pagesDeployment: stages.pages_deployment,
+    })
     : { status: "UNKNOWN", findings: ["live probe evidence was not supplied"], evidence: {} };
 
   const alertPath = argument(argv, "--alert-evidence");

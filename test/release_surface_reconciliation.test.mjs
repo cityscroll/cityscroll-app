@@ -15,6 +15,8 @@ import {
   evaluateLiveProbe,
   evaluateMonitorState,
   evaluatePagesDeployment,
+  evaluatePagesLiveSmoke,
+  PAGES_SMOKE_CHECKS,
   reconcileCardProjection,
   evaluateWorkerRelease,
   evaluateWorkerStartup,
@@ -178,6 +180,137 @@ test("Pages deployment evidence can be joined to the existing release receipt", 
     assert.equal(updated.status, "PASS");
     assert.equal(updated.stages.pages_deployment.evidence.deployment_url, "https://pages.example.invalid/deploy-1");
     assert.ok(updated.required_stages.includes("pages_deployment"));
+  });
+});
+
+function pagesReceipt() {
+  return buildReleaseSurfaceReceipt({
+    sourceCommitSha: SOURCE_SHA,
+    generatedAt: NOW.toISOString(),
+    requiredStages: ["pages_deployment"],
+    stages: {
+      pages_deployment: {
+        status: "PASS",
+        evidence: {
+          provider_status: "success",
+          deployment_url: "https://pages.example.invalid/deploy-1",
+          source_commit_sha: SOURCE_SHA,
+          manifest_source_commit_sha: SOURCE_SHA,
+          artifact_hash: ARTIFACT_HASH,
+        },
+      },
+    },
+  });
+}
+
+const readback = {
+  status: "PASS", probe_status: "success", http_status: 200,
+  source_commit_sha: SOURCE_SHA, served_artifact_hash: ARTIFACT_HASH,
+  workflow_sha: SOURCE_SHA, is_preview: false,
+  job_status: "success",
+  step_outcomes: Object.fromEntries(Object.keys(PAGES_SMOKE_CHECKS).map(id => [id, "success"])),
+};
+
+function reconcileSmoke(probe, receipt = pagesReceipt()) {
+  return evaluatePagesLiveSmoke(probe, {
+    sourceCommitSha: receipt.source_commit_sha,
+    artifactHash: receipt.artifact_hash,
+    pagesDeployment: receipt.stages.pages_deployment,
+  });
+}
+
+test("Pages requires every applicable smoke outcome even when the job and readback succeed", () => {
+  assert.equal(reconcileSmoke(readback).status, "PASS");
+  for (const id of Object.keys(PAGES_SMOKE_CHECKS)) {
+    for (const outcome of ["failure", "skipped", "cancelled", "unknown", "", undefined]) {
+      const probe = { ...readback, step_outcomes: { ...readback.step_outcomes, [id]: outcome } };
+      const result = reconcileSmoke(probe);
+      assert.equal(result.status, outcome === "failure" ? "FAIL" : "UNKNOWN", id);
+      assert.ok(result.reason.includes(id));
+    }
+  }
+  for (const job_status of ["failure", "cancelled", "", undefined]) {
+    assert.notEqual(reconcileSmoke({ ...readback, job_status }).status, "PASS");
+  }
+  const preview = { ...readback, is_preview: true, step_outcomes: { ...readback.step_outcomes } };
+  for (const [id, scope] of Object.entries(PAGES_SMOKE_CHECKS)) {
+    if (scope === "production") preview.step_outcomes[id] = "skipped";
+  }
+  assert.equal(reconcileSmoke(preview).status, "PASS");
+  assert.equal(reconcileSmoke({ ...preview, is_preview: false }).status, "UNKNOWN");
+  preview.step_outcomes.project_connections_browser = "skipped";
+  assert.equal(reconcileSmoke(preview).status, "UNKNOWN");
+});
+
+test("Pages smoke binds the served identity to the workflow, release and deployed manifest", () => {
+  const otherSha = "c".repeat(40);
+  const otherHash = "d".repeat(64);
+  for (const change of [
+    { workflow_sha: otherSha }, { source_commit_sha: otherSha }, { served_artifact_hash: otherHash },
+    { source_commit_sha: null }, { served_artifact_hash: null }, { http_status: 503 },
+    { probe_status: "failed" }, { status: "FAIL" },
+  ]) {
+    assert.equal(reconcileSmoke({ ...readback, ...change }).status, "FAIL", JSON.stringify(change));
+  }
+  for (const change of [
+    { source_commit_sha: otherSha }, { manifest_source_commit_sha: otherSha },
+    { artifact_hash: otherHash }, { artifact_hash: null }, { provider_status: "failure" },
+  ]) {
+    const receipt = pagesReceipt();
+    Object.assign(receipt.stages.pages_deployment.evidence, change);
+    assert.equal(reconcileSmoke(readback, receipt).status, "FAIL", JSON.stringify(change));
+  }
+  assert.equal(reconcileSmoke(readback, { ...pagesReceipt(), artifact_hash: null }).status, "FAIL");
+  assert.equal(reconcileSmoke(readback, { ...pagesReceipt(), source_commit_sha: null }).status, "FAIL");
+});
+
+test("Pages live smoke cannot turn a failed target and skipped checks into a manifest-only PASS", async () => {
+  await withTempDir("release-smoke", async directory => {
+    const path = join(directory, "receipt.json");
+    const probe = join(directory, "probe.json");
+    writeReleaseSurfaceReceipt(pagesReceipt(), path);
+    await writeFile(probe, JSON.stringify({
+      ...readback,
+      job_status: "failure",
+      step_outcomes: { deploy_target: "failure", project_connections_api: "skipped", project_connections_browser: "skipped" },
+    }));
+    const result = spawnSync(process.execPath, [
+      "tools/update_release_surface_receipt.mjs", "--receipt", path,
+      "--stage", "live_smoke", "--required-stage", "live_smoke",
+      "--status", "PASS", "--evidence-file", probe,
+    ], { encoding: "utf8" });
+    const receipt = JSON.parse(await readFile(path, "utf8"));
+    const smoke = receipt.stages.live_smoke;
+    assert.equal(smoke.status, "FAIL", result.stderr);
+    assert.equal(receipt.status, "FAIL");
+    assert.ok(receipt.required_stages.includes("live_smoke"));
+    assert.equal(smoke.evidence.http_status, 200);
+    assert.equal(smoke.evidence.step_outcomes.deploy_target, "failure");
+    assert.match(receipt.findings.join(" "), /deploy_target.*failure/);
+    assert.match(receipt.findings.join(" "), /project_connections_browser.*skipped/);
+  });
+});
+
+test("rebuilding a Pages receipt cannot promote readback without smoke outcomes", async () => {
+  await withTempDir("release-readback", async directory => {
+    const path = join(directory, "receipt.json");
+    const probe = join(directory, "probe.json");
+    const pages = join(directory, "pages.json");
+    const manifest = join(directory, "manifest.json");
+    await writeFile(pages, JSON.stringify(pagesReceipt().stages.pages_deployment.evidence));
+    await writeFile(manifest, JSON.stringify({ source_commit_sha: SOURCE_SHA, artifact_hash: ARTIFACT_HASH }));
+    for (const [evidence, expected] of [[readback, "PASS"], [{ ...readback, step_outcomes: {} }, "UNKNOWN"]]) {
+      await writeFile(probe, JSON.stringify(evidence));
+      const result = spawnSync(process.execPath, [
+        "tools/check_release_surface_reconciliation.mjs", "--output", path,
+        "--source-commit", SOURCE_SHA, "--expected-manifest", manifest,
+        "--pages-evidence", pages, "--live-probe", probe, "--required-stages", "live_smoke",
+      ], { encoding: "utf8" });
+      assert.equal(result.status, expected === "PASS" ? 0 : 1, result.stderr);
+      const receipt = JSON.parse(await readFile(path, "utf8"));
+      assert.equal(receipt.stages.live_smoke.status, expected);
+      assert.equal(receipt.status, expected);
+    }
   });
 });
 

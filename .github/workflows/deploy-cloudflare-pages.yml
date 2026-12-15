@@ -313,6 +313,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "Smoke origin: ${base}/ (preview=${IS_PREVIEW})"
       - name: Smoke deploy target
+        id: deploy_target
         env:
           CITYSCROLL_LIVE_CHECK: url-smoke
           NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
@@ -322,11 +323,13 @@ jobs:
           --timeout-ms 720000
           --interval-ms 20000
       - name: Verify keyed CARTO basemap tiles in a real browser
+        id: carto_target
         env:
           CITYSCROLL_LIVE_CHECK: carto-tiles
           CROL_BASE: ${{ steps.origin.outputs.base_host }}
         run: python3 test/functional/49_carto_basemap_key_live.py
       - name: Verify keyed CARTO basemap tiles on the production origin
+        id: carto_production
         if: needs.deploy.outputs.is_preview != 'true'
         env:
           CITYSCROLL_LIVE_CHECK: carto-tiles
@@ -342,6 +345,7 @@ jobs:
             sleep 20
           done
       - name: Verify neighborhood selection, visible map, and scoped records on production
+        id: neighborhood_map
         if: needs.deploy.outputs.is_preview != 'true'
         env:
           CITYSCROLL_LIVE_CHECK: neighborhood-map
@@ -357,6 +361,7 @@ jobs:
             sleep 20
           done
       - name: Post-deploy procurement detail parity canary
+        id: procurement_detail
         if: needs.deploy.outputs.is_preview != 'true'
         env:
           CITYSCROLL_LIVE_CHECK: procurement-detail
@@ -366,6 +371,7 @@ jobs:
           CITYSCROLL_PROCUREMENT_API_BASE_URL: https://api.cityscroll.org
         run: node --test test/live_procurement_detail_canary.test.mjs
       - name: Post-deploy procurement disclosure reader-proof collection
+        id: procurement_disclosure
         if: needs.deploy.outputs.is_preview != 'true'
         env:
           CITYSCROLL_LIVE_CHECK: procurement-disclosure
@@ -386,6 +392,7 @@ jobs:
           # and the readiness summary all use that in-memory envelope.
           node tools/capture_procurement_disclosure_production_proof.mjs --production --artifacts-dir .artifacts
       - name: Route inventory parity vs live site (production only)
+        id: route_parity
         if: needs.deploy.outputs.is_preview != 'true'
         env:
           CITYSCROLL_LIVE_CHECK: pages-parity
@@ -398,18 +405,21 @@ jobs:
           --interval-ms 20000
           --out docs/evidence/cloudflare-pages-route-parity.md
       - name: Render demo-link contract on deploy target
+        id: demo_links
         env:
           CITYSCROLL_LIVE_CHECK: demo-links
           CROL_BASE: ${{ steps.origin.outputs.base_url }}
           CROL_DEMO_LINK_IDS: exam-guide
         run: python3 test/functional/20_demo_links.py
       - name: Post-deploy Contracts snapshot freshness smoke
+        id: contracts_freshness
         env:
           CITYSCROLL_LIVE_CHECK: contracts-freshness
           CROL_BASE: ${{ steps.origin.outputs.base_url }}
           CROL_CONTRACTS_FRESHNESS_STRICT: "1"
         run: python3 test/functional/48_contracts_freshness_live.py
       - name: Post-deploy first-class resident freshness smoke
+        id: first_class_freshness
         env:
           CITYSCROLL_LIVE_CHECK: first-class
           NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
@@ -418,8 +428,40 @@ jobs:
           --base-url ${{ steps.origin.outputs.base_host }}
           --deployment-identity ${{ github.sha }}
           --out .artifacts/first-class-live-smoke.json
-      - name: Capture served artifact identity
+      - name: Post-deploy project-connections API smoke
+        id: project_connections_api
+        env:
+          CITYSCROLL_LIVE_CHECK: project-connections
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
+        run: node tools/project_connections_smoke.mjs --timeout-ms 720000 --interval-ms 20000
+      - name: Post-deploy project-connections browser smoke
+        id: project_connections_browser
+        env:
+          CITYSCROLL_LIVE_CHECK: project-connections
+          CROL_BASE: ${{ steps.origin.outputs.base_url }}
+          # Keep deploy conclusions tied to a committed read-model canary.
+          CROL_PROJECT_CONNECTIONS_ID: "2022M0258"
+        run: python3 test/functional/27_project_connections_live.py
+      - name: Capture served artifact identity and finalize live smoke
         if: always()
+        env:
+          IS_PREVIEW: ${{ needs.deploy.outputs.is_preview }}
+          SMOKE_JOB_STATUS: ${{ job.status }}
+          SMOKE_OUTCOMES: |
+            {
+              "deploy_target": "${{ steps.deploy_target.outcome }}",
+              "carto_target": "${{ steps.carto_target.outcome }}",
+              "carto_production": "${{ steps.carto_production.outcome }}",
+              "neighborhood_map": "${{ steps.neighborhood_map.outcome }}",
+              "procurement_detail": "${{ steps.procurement_detail.outcome }}",
+              "procurement_disclosure": "${{ steps.procurement_disclosure.outcome }}",
+              "route_parity": "${{ steps.route_parity.outcome }}",
+              "demo_links": "${{ steps.demo_links.outcome }}",
+              "contracts_freshness": "${{ steps.contracts_freshness.outcome }}",
+              "first_class_freshness": "${{ steps.first_class_freshness.outcome }}",
+              "project_connections_api": "${{ steps.project_connections_api.outcome }}",
+              "project_connections_browser": "${{ steps.project_connections_browser.outcome }}"
+            }
         run: |
           set -euo pipefail
           mkdir -p .artifacts
@@ -440,13 +482,15 @@ jobs:
           } catch (error) {
             evidence.reason = String(error?.message || error);
           }
+          evidence.workflow_sha = process.env.GITHUB_SHA;
+          evidence.is_preview = process.env.IS_PREVIEW === "true";
+          evidence.job_status = process.env.SMOKE_JOB_STATUS;
+          evidence.step_outcomes = JSON.parse(process.env.SMOKE_OUTCOMES);
           writeFileSync(".artifacts/live-probe.json", JSON.stringify(evidence, null, 2) + "\n");
           NODE
-          probe_status="$(node -e 'const x=require("./.artifacts/live-probe.json"); process.stdout.write(x.status || "UNKNOWN")')"
           node tools/update_release_surface_receipt.mjs \
             --receipt .artifacts/release-surface-receipt.json \
             --stage live_smoke \
-            --status "$probe_status" \
             --required-stage live_smoke \
             --evidence-file .artifacts/live-probe.json
       - name: Retain final Pages release-surface receipt
@@ -461,18 +505,6 @@ jobs:
             .artifacts/procurement-disclosure-production-readback.json
             .artifacts/procurement-disclosure-readiness.json
           if-no-files-found: warn
-      - name: Post-deploy project-connections API smoke
-        env:
-          CITYSCROLL_LIVE_CHECK: project-connections
-          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
-        run: node tools/project_connections_smoke.mjs --timeout-ms 720000 --interval-ms 20000
-      - name: Post-deploy project-connections browser smoke
-        env:
-          CITYSCROLL_LIVE_CHECK: project-connections
-          CROL_BASE: ${{ steps.origin.outputs.base_url }}
-          # Keep deploy conclusions tied to a committed read-model canary.
-          CROL_PROJECT_CONNECTIONS_ID: "2022M0258"
-        run: python3 test/functional/27_project_connections_live.py
       - name: Upload parity report
         if: always() && needs.deploy.outputs.is_preview != 'true'
         uses: actions/upload-artifact@v4

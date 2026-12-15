@@ -416,6 +416,74 @@ export function evaluateLiveProbe({
   });
 }
 
+// Only these production checks may be skipped on a preview deployment.
+export const PAGES_SMOKE_CHECKS = Object.freeze({
+  deploy_target: "all",
+  carto_target: "all",
+  carto_production: "production",
+  neighborhood_map: "production",
+  procurement_detail: "production",
+  procurement_disclosure: "production",
+  route_parity: "production",
+  demo_links: "all",
+  contracts_freshness: "all",
+  first_class_freshness: "all",
+  project_connections_api: "all",
+  project_connections_browser: "all",
+});
+
+export function evaluatePagesLiveSmoke(probe, {
+  sourceCommitSha,
+  artifactHash,
+  pagesDeployment,
+  manifestSourceCommitSha = pagesDeployment?.evidence?.manifest_source_commit_sha,
+}) {
+  const deployed = pagesDeployment?.evidence;
+  const identity = evaluateLiveProbe({
+    probe_status: probe?.probe_status,
+    http_status: probe?.http_status,
+    source_commit_sha: probe?.source_commit_sha,
+    served_artifact_hash: probe?.served_artifact_hash,
+    expectedSourceCommitSha: sourceCommitSha,
+    expectedArtifactHash: artifactHash,
+  });
+  const failures = [...identity.findings];
+  if (probe?.http_status !== 200 || probe?.status !== "PASS") {
+    failures.push(probe?.reason || "served artifact readback did not pass");
+  }
+  if (pagesDeployment?.status !== "PASS" || deployed?.provider_status !== "success") {
+    failures.push("Pages deployment did not succeed");
+  }
+  if (!validSha(sourceCommitSha) || sourceCommitSha !== probe?.workflow_sha
+      || sourceCommitSha !== deployed?.source_commit_sha || sourceCommitSha !== manifestSourceCommitSha) {
+    failures.push("Pages workflow, receipt and deployment manifest must identify the same commit");
+  }
+  if (!validArtifactHash(artifactHash) || artifactHash !== deployed?.artifact_hash) {
+    failures.push("Pages deployment artifact hash is missing or does not match the release receipt");
+  }
+
+  const incomplete = [];
+  function requireSuccess(name, outcome) {
+    if (outcome === "success") return;
+    const findings = outcome === "failure" ? failures : incomplete;
+    findings.push(`Pages smoke ${name} outcome is ${outcome || "missing"}`);
+  }
+  requireSuccess("job", probe?.job_status);
+  for (const [id, scope] of Object.entries(PAGES_SMOKE_CHECKS)) {
+    const outcome = probe?.step_outcomes?.[id];
+    if (scope === "production" && probe?.is_preview === true && outcome === "skipped") continue;
+    requireSuccess(id, outcome);
+  }
+  const status = failures.length ? "FAIL" : incomplete.length ? "UNKNOWN" : "PASS";
+  return statusResult(status, [...failures, ...incomplete], {
+    ...identity.evidence,
+    workflow_sha: probe?.workflow_sha,
+    is_preview: probe?.is_preview,
+    job_status: probe?.job_status,
+    step_outcomes: probe?.step_outcomes,
+  });
+}
+
 export function evaluateAlertDelivery({
   status,
   outcome,

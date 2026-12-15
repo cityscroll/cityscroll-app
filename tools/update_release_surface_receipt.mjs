@@ -6,6 +6,7 @@ import {
   RELEASE_STATUS,
   RELEASE_SURFACE_RECEIPT_SCHEMA,
   RELEASE_SURFACE_STAGES,
+  evaluatePagesLiveSmoke,
   writeReleaseSurfaceReceipt,
 } from "./release_surface_reconciliation.mjs";
 
@@ -26,8 +27,8 @@ const manifestPath = argument(argv, "--manifest");
 const evidencePath = argument(argv, "--evidence-file");
 const reason = argument(argv, "--reason");
 const requiredStage = argument(argv, "--required-stage");
-if (!receiptPath || !stage || !RELEASE_STATUS.includes(status)) {
-  throw new Error("Usage: node tools/update_release_surface_receipt.mjs --receipt FILE --stage STAGE --status PASS|FAIL|UNKNOWN [--deployment-url URL]");
+if (!receiptPath || !stage || (stage !== "live_smoke" && !RELEASE_STATUS.includes(status))) {
+  throw new Error("Usage: node tools/update_release_surface_receipt.mjs --receipt FILE (--stage STAGE --status PASS|FAIL|UNKNOWN | --stage live_smoke --evidence-file FILE)");
 }
 if (requiredStage && !RELEASE_SURFACE_STAGES.includes(requiredStage)) {
   throw new Error("unknown required release-surface stage: " + requiredStage);
@@ -39,28 +40,37 @@ if (!Object.hasOwn(receipt.stages || {}, stage)) throw new Error("unknown releas
 
 let evidence = {};
 if (evidencePath) evidence = JSON.parse(readFileSync(evidencePath, "utf8"));
-if (deploymentUrl) evidence = { ...evidence, deployment_url: deploymentUrl };
-if (deploymentId) evidence = { ...evidence, deployment_id: deploymentId };
-if (providerStatus) evidence = { ...evidence, provider_status: providerStatus };
-if (sourceCommitSha) evidence = { ...evidence, source_commit_sha: sourceCommitSha };
-if (manifestPath) {
-  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-  evidence = {
-    ...evidence,
-    artifact_hash: manifest.artifact_hash || null,
-    manifest_source_commit_sha: manifest.source_commit_sha || null,
+const required = new Set(receipt.required_stages || []);
+if (stage === "live_smoke") {
+  // Recompute from this run alone. A successful readback cannot certify smoke.
+  receipt.stages.live_smoke = evaluatePagesLiveSmoke(evidence, {
+    sourceCommitSha: receipt.source_commit_sha,
+    artifactHash: receipt.artifact_hash,
+    pagesDeployment: receipt.stages.pages_deployment,
+  });
+  required.add(stage);
+} else {
+  if (deploymentUrl) evidence = { ...evidence, deployment_url: deploymentUrl };
+  if (deploymentId) evidence = { ...evidence, deployment_id: deploymentId };
+  if (providerStatus) evidence = { ...evidence, provider_status: providerStatus };
+  if (sourceCommitSha) evidence = { ...evidence, source_commit_sha: sourceCommitSha };
+  if (manifestPath) {
+    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+    evidence = {
+      ...evidence,
+      artifact_hash: manifest.artifact_hash || null,
+      manifest_source_commit_sha: manifest.source_commit_sha || null,
+    };
+  }
+  const oldEvidence = receipt.stages[stage]?.evidence || {};
+  const findings = reason ? [reason] : (status === "PASS" ? [] : [stage + " is " + status]);
+  receipt.stages[stage] = {
+    status,
+    reason: reason || (status === "PASS" ? "evidence reconciled" : stage + " is " + status),
+    findings,
+    evidence: { ...oldEvidence, ...evidence },
   };
 }
-const oldEvidence = receipt.stages[stage]?.evidence || {};
-const findings = reason ? [reason] : (status === "PASS" ? [] : [stage + " is " + status]);
-receipt.stages[stage] = {
-  status,
-  reason: reason || (status === "PASS" ? "evidence reconciled" : stage + " is " + status),
-  findings,
-  evidence: { ...oldEvidence, ...evidence },
-};
-
-const required = new Set(receipt.required_stages || []);
 if (requiredStage) required.add(requiredStage);
 receipt.required_stages = [...required];
 const requiredRows = [...required].map((name) => receipt.stages[name]).filter(Boolean);

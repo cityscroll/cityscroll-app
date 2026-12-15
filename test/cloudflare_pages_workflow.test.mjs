@@ -11,6 +11,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
+import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
+import { PAGES_SMOKE_CHECKS } from "../tools/release_surface_reconciliation.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -178,6 +180,36 @@ test("Pages deploy retains and binds release-surface evidence", () => {
   assert.match(workflow, /actions\/upload-artifact@v4/);
   assert.match(workflow, /cloudflare-pages-release-evidence-\$\{\{ github\.run_id \}\}/);
   assert.match(workflow, /if-no-files-found: warn/);
+});
+
+test("Pages finalizes smoke after every release check, even on failure", () => {
+  const [{ jobs }] = parseWorkflowText(read(".github/workflows/deploy-cloudflare-pages.yml"));
+  const steps = jobs.smoke.steps;
+  const checks = steps.filter(step => step.env?.CITYSCROLL_LIVE_CHECK);
+  const finalize = steps.find(step => step.run?.includes("--stage live_smoke"));
+  const upload = steps.find(step => step.with?.name === "cloudflare-pages-release-evidence-final");
+  assert.equal(checks.length, 12);
+  assert.equal(checks.filter(step => step.env.CITYSCROLL_LIVE_CHECK === "project-connections").length, 2);
+  assert.ok(checks.every(step => steps.indexOf(step) < steps.indexOf(finalize)),
+    "both project-connections checks must precede the final receipt");
+  assert.ok(steps.indexOf(finalize) < steps.indexOf(upload));
+  assert.equal(finalize.if, "always()");
+  assert.equal(upload.if, "always()");
+  assert.match(upload.with.path, /release-surface-receipt\.json/);
+  assert.match(upload.with.path, /live-probe\.json/);
+  assert.equal(finalize.env.SMOKE_JOB_STATUS, "${{ job.status }}");
+  assert.equal(finalize.env.IS_PREVIEW, "${{ needs.deploy.outputs.is_preview }}");
+  const outcomes = JSON.parse(finalize.env.SMOKE_OUTCOMES);
+  assert.deepEqual(outcomes, Object.fromEntries(checks.map(({ id }) => [id, "${{ steps." + id + ".outcome }}"])));
+  assert.deepEqual(Object.keys(outcomes).sort(), Object.keys(PAGES_SMOKE_CHECKS).sort());
+  for (const check of checks) {
+    const condition = PAGES_SMOKE_CHECKS[check.id] === "production" ? "needs.deploy.outputs.is_preview != 'true'" : undefined;
+    assert.equal(check.if, condition, check.name);
+    assert.ok(!check["continue-on-error"]);
+  }
+  assert.match(finalize.run, /evidence\.workflow_sha = process\.env\.GITHUB_SHA/);
+  assert.match(finalize.run, /--evidence-file \.artifacts\/live-probe\.json/);
+  assert.doesNotMatch(finalize.run, /--status/);
 });
 
 test("production Pages deploys automatically for every main push without blocking on unrelated live refreshes", () => {
