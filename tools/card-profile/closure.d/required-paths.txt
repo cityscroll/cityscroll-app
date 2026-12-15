@@ -2320,6 +2320,7 @@ worker/src/lib/usage.mjs
 worker/src/lib/vendor_document_evidence.mjs
 worker/src/lib/warehouse_route_scoped_shards.mjs
 worker/src/lib/watch_query_revision.mjs
+worker/src/lib/watch_row_judge.mjs
 worker/src/lib/watch_seen_membership.mjs
 worker/src/lib/watch_text_query_meetings.mjs
 worker/src/lib/watch_text_query_procurement.mjs
@@ -2485,6 +2486,7 @@ worker/test/fixtures/predictions/build_cases.mjs
 worker/test/fixtures/predictions/expected_calibration.json
 worker/test/fixtures/research_read_output_schemas.v1.json
 worker/test/fixtures/subject-registry/pin_bearing_awards.json
+worker/test/fixtures/watch_row_judge.json
 worker/test/fixtures/watch_text_query/meeting_notice_materialization.json
 worker/test/following.test.mjs
 worker/test/forecast_scoring.test.mjs

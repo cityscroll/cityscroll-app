@@ -1,7 +1,7 @@
 // Pure unit tests for the lens-aware /nl sanitizer. No network, no API key — `npm test`.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sanitize, LENSES, MAX_INPUT, MAX_CALLS_PER_DAY, encodeWatchFilter } from "../src/lib/filter.mjs";
+import { sanitize, LENSES, MAX_INPUT, MAX_CALLS_PER_DAY, encodeWatchFilter, prepareWatchFilter } from "../src/lib/filter.mjs";
 
 test("money: canonical construction example normalizes", () => {
   const out = sanitize("money", {
@@ -287,4 +287,64 @@ test("encodeWatchFilter: nothing worth carrying (empty filter, or an unregistere
 test("encodeWatchFilter: an unsanitary/malicious filter is clamped through sanitize() first, same as any /nl output", () => {
   const w = encodeWatchFilter("money", { keywords: ["education"], minAmount: "'; DROP TABLE notices; --", agency: { toString: () => "nope" } });
   assert.deepEqual(JSON.parse(decodeURIComponent(w)), { lens: "money", filter: { keywords: ["education"] } });
+});
+
+test("money judge has bounded admission and keeps its profile private in links", async () => {
+  const { request, refusals } = (await import("./fixtures/watch_row_judge.json", { with: { type: "json" } })).default;
+  const { subscriptionKey } = await import("../src/lib/subscriptions.mjs");
+  const { alertsFixUrl } = await import("../src/lib/search_health.mjs");
+  const { applyWatchPatch } = await import("../src/lib/prefs.mjs");
+  const judge = { floor: request.floor, profile: request.profile };
+  const plain = { keywords: ["repairs"], minRemainingDays: 14 };
+  const prepared = prepareWatchFilter("money", { ...plain, judge });
+  assert.ok(prepared.ok);
+  assert.deepEqual(prepared.filter.judge, judge);
+  assert.deepEqual(sanitize("money", { judge }).judge, judge);
+  assert.equal(prepareWatchFilter("people", { judge }).reason, "judge-unsupported-lens");
+
+  const withJudge = (next) => ({ email: "profile@example.com", lens: "money", filter: { ...prepared.filter, judge: next } });
+  const reordered = { ...judge, profile: Object.fromEntries(Object.entries(judge.profile).reverse()) };
+  reordered.profile.priorities = Object.fromEntries(Object.entries(judge.profile.priorities).reverse());
+  assert.equal(await subscriptionKey(withJudge(judge)), await subscriptionKey(withJudge(reordered)));
+  assert.notEqual(await subscriptionKey(withJudge(judge)),
+    await subscriptionKey(withJudge({ ...judge, profile: { ...judge.profile, days: 15 } })));
+  assert.deepEqual(applyWatchPatch(withJudge(judge), { keywords: ["roofing"] }).record.filter.judge, judge);
+
+  const link = encodeWatchFilter("money", { ...plain, judge });
+  assert.equal(link, encodeWatchFilter("money", plain));
+  assert.deepEqual(JSON.parse(decodeURIComponent(link)).filter, plain);
+  const fix = alertsFixUrl("money", { ...plain, judge }, "weekly");
+  assert.equal(fix, alertsFixUrl("money", plain, "weekly"));
+  assert.deepEqual(JSON.parse(new URLSearchParams(new URL(fix).hash.split("?")[1]).get("filter")), plain);
+
+  const invalid = [
+    null, [], false, { ...judge, extra: 1 }, { floor: judge.floor },
+    ...refusals.map(({ floor, profilePatch }) => ({
+      floor: floor ?? judge.floor, profile: { ...judge.profile, ...profilePatch },
+    })),
+    ...[
+      { work: "x".repeat(201) }, { work: 1 }, { places: Array(7).fill("Queens") }, { places: "Queens" },
+      { days: -1 }, { days: 1.5 }, { days: "14" }, { categories: Array(21).fill("007") },
+      { categories: [7] }, { categories: ["1234"] }, { categories: [""] },
+      { priorities: { work: 101, response: -1, location: 0, mwbe: 0 } },
+      { priorities: { work: 40.5, response: 24.5, location: 20, mwbe: 15 } },
+      { priorities: { ...judge.profile.priorities, extra: 0 } },
+    ].map((patch) => ({ ...judge, profile: { ...judge.profile, ...patch } })),
+  ];
+  for (const value of invalid) {
+    assert.equal(prepareWatchFilter("money", { judge: value }).reason, "judge-invalid", JSON.stringify(value));
+    assert.equal(applyWatchPatch(withJudge(judge), { filter: { judge: value } }).reason, "judge-invalid");
+  }
+
+  for (const days of [0, 365]) {
+    const profile = {
+      ...judge.profile, days, work: "x".repeat(200), categories: Array(20).fill("007"),
+      places: ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island", "Citywide"],
+      priorities: { work: 100, response: 0, location: 0, mwbe: 0 },
+    };
+    for (const certification of [null, "yes", "no", "applying"]) {
+      const bounded = { floor: "strong", profile: { ...profile, certification } };
+      assert.deepEqual(prepareWatchFilter("money", { judge: bounded }).filter.judge, bounded);
+    }
+  }
 });

@@ -25,6 +25,7 @@ import {
 } from "../../../site/money_watch_min_remaining_days.mjs";
 import { prepareLandNtaWatchFilter } from "../../../site/land_nta_watch_scope.mjs";
 import { normalizeLandFilingEvidenceFilter } from "../../../site/land_filing_evidence_facet.mjs";
+import { canonicalWatchJudge } from "./watch_row_judge.mjs";
 
 export const MAX_INPUT = 600;          // characters of NL we accept (a paragraph, not a novel)
 export const MAX_CALLS_PER_DAY = 300;  // denial-of-wallet ceiling
@@ -61,7 +62,7 @@ export const LENSES = {
   // Discovery parity (2026-08): district/process/deadline/entity fields are first-class so
   // NL can route to the same deep links the UI already supports (council/cd, process rails,
   // closing-this-week, agency forecast tab) — not only keyword lists.
-  money:    ["keywords", "agency", "minAmount", "maxAmount", "category", "months", "noticeType", "excludeSpecial", "closingWeek", "minRemainingDays", "route", "name", "tab", "entity_refs_all", "connection_relation", "geographies", "place_role", "procurement_id", "processState"],
+  money:    ["keywords", "agency", "minAmount", "maxAmount", "category", "months", "noticeType", "excludeSpecial", "closingWeek", "minRemainingDays", "route", "name", "tab", "entity_refs_all", "connection_relation", "geographies", "place_role", "procurement_id", "processState", "judge"],
   people:   ["keywords", "lookupType", "view", "interest", "interestArea", "interestLabel", "examNumber", "subject_refs_all"],
   // Land watch fields track site/land_filter_parity.mjs reachesWatchScope dimensions.
   // Wire aliases: borough→boro, keyword→keywords. stage + filingEvidence are first-class
@@ -110,6 +111,8 @@ const BOROS = ["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"];
 // Clamp one field to a safe, well-formed value. Anything unexpected → null / empty.
 function clampField(name, v) {
   switch (name) {
+    case "judge":
+      return canonicalWatchJudge(v);
     case "keywords":
       return Array.isArray(v) ? v.map((k) => String(k).toLowerCase().trim()).filter(Boolean).slice(0, 4) : [];
     case "geographies":
@@ -367,6 +370,7 @@ export function sanitize(lens, input) {
   if (!out.processState) delete out.processState;
   if (!out.availability) delete out.availability;
   if (!out.provision_id) delete out.provision_id;
+  if (resolvedLens !== "money" || !out.judge) delete out.judge;
   if (!out.interest) delete out.interest;
   if (!out.matter_ref) delete out.matter_ref;
   if (!out.matter_scope_version) delete out.matter_scope_version;
@@ -425,7 +429,17 @@ export function admitTextQuery(lens, rawFilter) {
  * Validate exact-matter attempts before sanitize can drop them into all meetings,
  * and refuse precise-watch expressions that this lens cannot admit.
  */
+export function admitWatchJudge(lens, filter) {
+  if (!Object.hasOwn(filter || {}, "judge")) return { ok: true };
+  if (resolveLens(lens) !== "money") return { ok: false, reason: "judge-unsupported-lens" };
+  return canonicalWatchJudge(filter.judge)
+    ? { ok: true }
+    : { ok: false, reason: "judge-invalid" };
+}
+
 export function prepareWatchFilter(lens, filter) {
+  const judge = admitWatchJudge(lens, filter);
+  if (!judge.ok) return { ...judge, lens: null, filter: {} };
   const availability = admitMeetingAvailability(lens, filter);
   if (!availability.ok) {
     return { ok: false, reason: `meeting-availability-${availability.errors[0]?.code || "invalid"}`, lens: null, filter: {} };
@@ -491,6 +505,13 @@ export function filterConfidence(lens, filter) {
   return hasSignal ? "high" : "low";
 }
 
+// A watch's public query scope is safe to carry in links and browser handoffs.
+export function publicWatchFilter(filter) {
+  if (!Object.hasOwn(filter || {}, "judge")) return filter || {};
+  const { judge, ...scope } = filter;
+  return scope;
+}
+
 // Digest deep-links (w12-12): carry the originating watch's own filter in the notice link's URL
 // fragment, so the site can re-render the same Matched-evidence + interpretation-echo the reader
 // would have seen running the watch themselves — no server-side state, nothing identifying beyond
@@ -502,7 +523,7 @@ export function encodeWatchFilter(lens, filter) {
   if (!resolved || !(LENSES[resolved] || LENSES[lens])) return null;
   const clamped = sanitize(resolved, filter);
   const compact = {};
-  for (const [name, v] of Object.entries(clamped)) {
+  for (const [name, v] of Object.entries(publicWatchFilter(clamped))) {
     if (v === null || v === false || (Array.isArray(v) && v.length === 0)) continue;
     compact[name] = v;
   }

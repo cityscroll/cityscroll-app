@@ -1062,3 +1062,27 @@ test("Worker cron, D1 migration, and independent scheduled wake monitor are wire
   assert.doesNotMatch(workflow, /schedule:|issues:\s*write|issues\.create/);
   assert.match(schedules, /"runner": "digest-shadow"/);
 });
+
+test("a judged watch raises an ops finding on its third consecutive failed rehearsal", () => {
+  const watch = {
+    previewId: "watch:sample", skipped: "judge-unavailable", freq: "weekly",
+    selection_funnel: { source_candidates: 5, judge_unavailable: 1 },
+  };
+  const judgeHistory = [
+    { day: "2026-08-03", unavailable: ["watch:sample"] },
+    { day: "2026-08-10", unavailable: ["watch:sample"] },
+  ];
+  const now = new Date("2026-08-17T10:00:00.000Z");
+  const run = { results: [{ previewId: "digest:sample", sections: [watch], selection_funnel: watch.selection_funnel }] };
+  const skipped = buildDigestShadowSummary({ run, now, judgeHistory: judgeHistory.slice(1) });
+  assert.deepEqual(skipped.judge_unavailable_watch_ids, ["watch:sample"]);
+  assert.equal(skipped.selection_funnel.judge_unavailable, 1);
+  assert.deepEqual(skipped.redlines, []);
+  const failed = buildDigestShadowSummary({ run, now, judgeHistory });
+  assert.deepEqual(failed.redlines.map(({ code }) => code), ["judge-unavailable"]);
+  assert.deepEqual(failed.affected_digest_ids, []);
+  const otherWatch = buildDigestShadowSummary({
+    run, now, judgeHistory: [{ day: "2026-08-03", unavailable: ["watch:other"] }, judgeHistory[1]],
+  });
+  assert.deepEqual(otherWatch.redlines, []);
+});

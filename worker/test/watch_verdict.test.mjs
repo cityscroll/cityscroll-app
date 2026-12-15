@@ -31,6 +31,8 @@ const BAGS = [
   { id: "dry-run", bag: { dryRun: true, action: "match", new: 2 } },
   { id: "shadow-hold", bag: { skipped: "shadow-hold" } },
   { id: "text-query-unavailable", bag: { skipped: "text-query-unavailable" } },
+  { id: "judge-unavailable", bag: { skipped: "judge-unavailable" } },
+  { id: "judge-changed", bag: { skipped: "judge-changed" } },
   { id: "text-query-incomplete", bag: { skipped: "text-query-incomplete" } },
   { id: "land-artifact-unavailable", bag: { skipped: "land-geography-artifact-unavailable" } },
   { id: "award-lookup-failed", bag: { skipped: "award-lookup-failed" } },
@@ -71,6 +73,8 @@ const EXPECTED = {
   "dry-run": { class: "held", reason: "rehearsal", subscriber_line: "Waiting", desk_cause: "dry_run" },
   "shadow-hold": { class: "held", reason: "safety-hold", subscriber_line: "Waiting", desk_cause: "skipped" },
   "text-query-unavailable": { class: "held", reason: "source-unavailable", subscriber_line: "Waiting", desk_cause: "skipped" },
+  "judge-unavailable": { class: "held", reason: "judge-unavailable", subscriber_line: "Waiting", desk_cause: "skipped" },
+  "judge-changed": { class: "held", reason: "judge-changed", subscriber_line: "Waiting", desk_cause: "skipped" },
   "text-query-incomplete": { class: "held", reason: "source-incomplete", subscriber_line: "Waiting", desk_cause: "skipped" },
   "land-artifact-unavailable": { class: "held", reason: "source-unavailable", subscriber_line: "Waiting", desk_cause: "skipped" },
   "award-lookup-failed": { class: "held", reason: "source-unavailable", subscriber_line: "Waiting", desk_cause: "skipped" },
@@ -100,7 +104,7 @@ const EXPECTED = {
   "NEG-sent-and-rehearsal": { class: "held", reason: "rehearsal", subscriber_line: "Waiting", desk_cause: "dry_run" },
 };
 
-const EXPECTED_TALLY = { off: 5, blocked: 5, held: 9, idle: 7, delivered: 4, failed: 6 };
+const EXPECTED_TALLY = { off: 5, blocked: 5, held: 11, idle: 7, delivered: 4, failed: 6 };
 
 /** Historical receipts/day-log entries may still carry the prior idle class name. */
 const STORED_V1 = {

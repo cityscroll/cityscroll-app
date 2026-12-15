@@ -10,6 +10,7 @@
 // quiet status and the note shown can never disagree about what "matched" means.
 
 import { daysBetween } from "./digest.mjs";
+import { publicWatchFilter } from "./filter.mjs";
 import { emailT } from "./i18n.mjs";
 
 // 8 weeks: long enough that a normal slow stretch for a narrow watch doesn't false-positive,
@@ -46,7 +47,7 @@ export function searchHealthStatus({ health, createdAt, today, thresholdDays = Q
 export function alertsFixUrl(lens, filter, freq, base = "https://cityscroll.org") {
   const params = new URLSearchParams();
   params.set("lens", lens || "");
-  params.set("filter", JSON.stringify(filter || {}));
+  params.set("filter", JSON.stringify(publicWatchFilter(filter)));
   if (freq) params.set("freq", freq);
   return `${base}/#alerts?${params.toString()}`;
 }

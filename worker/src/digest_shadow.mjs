@@ -248,6 +248,7 @@ function watchCount(result, entity, { digestId, watchId }) {
     skip_reason: entity.skipped || null,
     matched_row_count: Number.isFinite(matched) ? matched : null,
     digest_action: entity.action || result.action || null,
+    ...(entity.selection_funnel?.judge_rejected ? { judge_rejected: entity.selection_funnel.judge_rejected } : {}),
   };
 }
 
@@ -373,10 +374,30 @@ export function compactDigestShadowResult(result) {
   return { result: compact, contentRedlines };
 }
 
+function unavailableJudges(results) {
+  return results.flatMap((result) => result.sections || [result])
+    .filter((watch) => watch.skipped === "judge-unavailable" && watch.previewId)
+    .map((watch) => ({ id: watch.previewId, interval: watch.freq === "weekly" ? 7 : 1 }));
+}
+
+async function readJudgeHistory(db, results, day) {
+  if (!db || !unavailableJudges(results).length) return [];
+  try {
+    const { results: rows } = await db.prepare(`SELECT run_day AS day,
+        json_extract(summary_json, '$.judge_unavailable_watch_ids') AS unavailable
+      FROM digest_shadow_runs WHERE run_day IN (?, ?, ?, ?) AND status <> 'STARTED'`)
+      .bind(...[1, 2, 7, 14].map((offset) => dayOffset(day, -offset))).all();
+    return rows.map((row) => ({ day: row.day, unavailable: JSON.parse(row.unavailable || "[]") }));
+  } catch {
+    return [];
+  }
+}
+
 /** Pure detector + contract builder. */
 export function buildDigestShadowSummary({
   run,
   history = [],
+  judgeHistory = [],
   now = new Date(),
   ontologyDelta = null,
   validationScope = "full",
@@ -417,6 +438,17 @@ export function buildDigestShadowSummary({
   }));
   const totalItems = previews.reduce((sum, preview) => sum + preview.item_count, 0);
   const redlines = [];
+
+  const unavailable = unavailableJudges(results);
+  const unavailableByDay = new Map(judgeHistory.map((entry) => [entry.day, new Set(entry.unavailable)]));
+  const persistentlyUnavailable = unavailable.filter(({ id, interval }) =>
+    [interval, interval * 2].every((offset) => unavailableByDay.get(dayOffset(day, -offset))?.has(id)));
+  if (persistentlyUnavailable.length) {
+    redlines.push(redline(
+      "judge-unavailable", "run", "The row judge was unavailable on three consecutive watch runs.",
+      { watch_count: persistentlyUnavailable.length },
+    ));
+  }
 
   const upstreamIncidents = [];
   for (const result of results) {
@@ -472,7 +504,8 @@ export function buildDigestShadowSummary({
   const observations = [];
   for (const watch of watchCounts) {
     const previous = historicMax.get(watch.historical_id) || { count: 0, day: null, hadZeroMatchDay: false };
-    if (watch.evaluation_state === "evaluated" && watch.item_count === 0 && previous.count > 0 && !quietWatermark) {
+    if (watch.evaluation_state === "evaluated" && watch.item_count === 0 && previous.count > 0
+        && !quietWatermark && !(watch.judge_rejected && watch.matched_row_count === 0)) {
       const evidence = {
         current_item_count: 0,
         // The query returned nothing at all: this is the number that makes the finding a
@@ -544,7 +577,8 @@ export function buildDigestShadowSummary({
   // A source that did not answer is already reported, and is a sufficient explanation for a day
   // that built fewer items than usual. Raising a second, differently-worded finding for the same
   // outage would only put a name on it that points at us.
-  const aggregateComparable = upstreamIncidents.length === 0;
+  const aggregateComparable = upstreamIncidents.length === 0 && !selectionFunnel.judge_unavailable
+    && !(selectionFunnel.judge_rejected > 0 && selectionFunnel.judge_rejected === selectionFunnel.source_candidates);
   if (validationScope === "full" && quietWatermark) {
     // Informational: candidates were present and the seen watermark already held them.
     // This is not an attention redline and it does not hold anyone's mail.
@@ -703,6 +737,7 @@ export function buildDigestShadowSummary({
     trailing_baseline: trailingBaseline,
     trailing_baseline_method: baseline.method,
     selection_funnel: selectionFunnel,
+    ...(unavailable.length ? { judge_unavailable_watch_ids: [...new Set(unavailable.map(({ id }) => id))] } : {}),
     owed_drain_checks: owedDrainChecks,
     collapse_stage: collapse?.stage || null,
     observations,
@@ -797,16 +832,20 @@ export async function validateDigestShadowRun(env, run, {
     .map((result) => result.previewId || result.sub || result.watch);
   const lastGoodPreviews = await readLastGoodPreviews(env.DB, failedDigestIds, day);
   const heartbeatDays = Number(env?.HEARTBEAT_DAYS) || DEFAULT_HEARTBEAT_DAYS;
-  return buildDigestShadowSummary({ run, history, now: at, ontologyDelta, lastGoodPreviews, renderedContentRedlines, heartbeatDays });
+  const judgeHistory = await readJudgeHistory(env.DB, run?.results || [], day);
+  return buildDigestShadowSummary({ run, history, judgeHistory, now: at, ontologyDelta, lastGoodPreviews, renderedContentRedlines, heartbeatDays });
 }
 
 export async function validateDigestShadowTargets(env, results, { now = new Date(), renderedContentRedlines = null } = {}) {
   const at = new Date(now);
-  const history = await readHistory(env, at.toISOString().slice(0, 10));
+  const day = at.toISOString().slice(0, 10);
+  const history = await readHistory(env, day);
+  const judgeHistory = await readJudgeHistory(env.DB, results || [], day);
   const heartbeatDays = Number(env?.HEARTBEAT_DAYS) || DEFAULT_HEARTBEAT_DAYS;
   return (results || []).map((result) => buildDigestShadowSummary({
     run: { results: [result] },
     history,
+    judgeHistory,
     now: at,
     validationScope: "digest",
     heartbeatDays,

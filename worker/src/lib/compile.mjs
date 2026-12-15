@@ -813,6 +813,7 @@ export function compileSub(sub, todayISO) {
     // Verbatim dataset values; single-quote-escaped for SODA. These two clauses are shared
     // by both branches below — an alert can name a category and/or an agency regardless of
     // whether it's watching awards or open solicitations.
+    const fields = f.judge ? CR_SELECT + ",category_description" : CR_SELECT;
     const catClause = f.category ? ` AND category_description='${String(f.category).replace(/'/g, "''")}'` : "";
     const agency = typeof f.agency === "string" && f.agency.trim() ? f.agency.trim().replace(/'/g, "''") : null;
     const agencyClause = agencyScope.status === "ok"
@@ -833,7 +834,7 @@ export function compileSub(sub, todayISO) {
       let where = `type_of_notice_description='Award' AND contract_amount >= ${Number(f.minAmount) || 1} AND contract_amount < 10000000000`;
       if (f.maxAmount) where += ` AND contract_amount <= ${Number(f.maxAmount)}`;
       const awardParams = {
-        "$select": CR_SELECT,
+        "$select": fields,
         "$where": where + catClause + agencyClause,
         "$order": "start_date DESC", "$limit": "25",
       };
@@ -850,7 +851,7 @@ export function compileSub(sub, todayISO) {
       where += ` AND due_date <= '${monthsFromISO(todayISO, Number(f.months))}'`;
     }
     const params = {
-      "$select": CR_SELECT,
+      "$select": fields,
       "$where": where + catClause + agencyClause,
       "$order": "due_date ASC", "$limit": String(SOLICITATION_PAGE_LIMIT),
     };

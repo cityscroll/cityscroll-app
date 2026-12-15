@@ -97,6 +97,14 @@ id = "abc"
   assert.equal(bindings.filter((binding) => binding.active).length, 1);
 });
 
+test("the configured row judge uses a named service entrypoint", () => {
+  const { bindings } = buildReleaseInfrastructureFacts();
+  const judge = bindings.find((binding) => binding.name === "WATCH_ROW_JUDGE");
+  assert.equal(judge?.section, "services");
+  assert.equal(judge?.resource, "RowJudge");
+  assert.equal(judge?.active, true);
+});
+
 test("an uncommented binding whose enable flag is off is not counted active", () => {
   const bindings = classifyBindings(parseWranglerConfig(`
 [vars]

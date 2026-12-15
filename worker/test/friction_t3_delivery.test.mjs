@@ -406,3 +406,176 @@ test("delivery A5: SODA path honors pass/fail clocks into the mail sink", async 
     restoreSnapshot();
   }
 });
+
+const JUDGE_VECTOR = read("worker/test/fixtures/watch_row_judge.json");
+const PROFILE_MARKER = "synthetic private company answer";
+const JUDGE_CHOICE = {
+  floor: JUDGE_VECTOR.request.floor,
+  profile: { ...JUDGE_VECTOR.request.profile, work: PROFILE_MARKER },
+};
+
+function judgeNoticeRows() {
+  return JUDGE_VECTOR.request.rows.map((row, index) => ({
+    ...row,
+    start_date: "2026-11-11",
+    pin: `FIXTURE-${index}`,
+    ...(index === 0 ? { selection_method_description: "Competitive Sealed Bids" } : {}),
+    contact_email: "not-in-the-judge-request@example.com",
+  }));
+}
+
+function keepFixtureRows(input) {
+  const response = structuredClone(JUDGE_VECTOR.response);
+  response.judged[0].note = "Note <fit> & details";
+  response.kept.reverse();
+  assert.deepEqual(input, {
+    ...JUDGE_CHOICE,
+    rows: JUDGE_VECTOR.request.rows.map((row, i) =>
+      i === 0 ? { ...row, selection_method_description: "Competitive Sealed Bids" } : row),
+  });
+  return response;
+}
+
+test("the bound row judge selects source order and renders escaped notes in both digests", async (t) => {
+  const restoreSnapshot = useProcurementDigestSnapshot({ schema: DIGEST.schema, rows: [] });
+  t.after(restoreSnapshot);
+  const logs = t.mock.method(console, "log", () => {});
+  for (const rollup of [false, true]) {
+    const sqlite = openOutboxDb();
+    t.after(() => sqlite.close());
+    const sub = await moneySub({ filter: { judge: JUDGE_CHOICE, keywords: ["roofing"] }, keySuffix: "judge" });
+    const plain = await moneySub({ keySuffix: "plain" });
+    const watches = rollup ? [sub, plain] : [sub];
+    const sent = [];
+    const analytics = [];
+    const env = mailEnv(sqlite, Object.fromEntries(watches.map((watch) => [watch.key, JSON.stringify(watch)])),
+      { [`lastsent:${sub.key}`]: "2026-11-11", [`lastsent:${plain.key}`]: "2026-11-11" },
+      sent, { sodaRows: judgeNoticeRows() });
+    let calls = 0;
+    env.WATCH_ROW_JUDGE = { judge(input) { calls++; return keepFixtureRows(input); } };
+    env.ANALYTICS_ENVIRONMENT = "production";
+    env.USAGE_ANALYTICS = { writeDataPoint(point) { analytics.push(point); } };
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = env.fetch;
+    try {
+      const now = JUDGE_VECTOR.now;
+      const rehearsal = await withPinnedClock(now, () => processOneSub({ ...env, DB: null }, sub, runCtx(now, {
+        LIVE: false, advanceState: false,
+      })));
+      assert.equal(rehearsal.new, 2);
+      assert.equal(calls, 1);
+      assert.equal(await env.ALERT_STATE.get(`seen:${sub.key}`), null);
+      assert.equal(sent.length, 0);
+      const result = await withPinnedClock(now, () => rollup
+        ? processAccountRollup(env, watches, runCtx(now))
+        : processOneSub(env, sub, runCtx(now)));
+      assert.equal(result.sent, true, JSON.stringify(result.error || result.sections || result.skipped));
+      assert.equal(calls, 2);
+      assert.equal((await listDeliveredItemIds(env.DB, sub.watch_id)).length, 2);
+      assert.equal(sent.length, 1);
+      const html = sent[0].html;
+      const judgedHtml = html.split("Only strong and possible fits for your company.")[1].split("</section>")[0];
+      assert.match(judgedHtml, /<\/a><\/b> <span[^>]+>Note &lt;fit&gt; &amp; details/);
+      assert.match(judgedHtml, /Roofing[\s\S]+Repair/);
+      assert.doesNotMatch(judgedHtml, /Cleaning|<fit>|synthetic private company answer/);
+      assert.ok(analytics.length > 0);
+      assert.doesNotMatch(JSON.stringify(analytics), /judge|profile|synthetic private company answer/);
+      for (const match of html.matchAll(/href="([^"]+)"/g)) {
+        assert.doesNotMatch(decodeURIComponent(match[1]), /"judge"|"profile"|synthetic private company answer/);
+      }
+
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  }
+  assert.ok(logs.mock.calls.length > 0);
+  assert.doesNotMatch(JSON.stringify(logs.mock.calls.map(({ arguments: args }) => args)),
+    /"profile"|synthetic private company answer/);
+});
+
+test("row judge failure skips delivery without seen or outbox effects", async (t) => {
+  t.after(useProcurementDigestSnapshot({ schema: DIGEST.schema, rows: [] }));
+  const input = Array.from({ length: 61 }, (_, index) => ({
+    request_id: String(20261112001 + index), agency_name: "Agency",
+    short_title: `Synthetic notice ${index}`, start_date: "2026-11-11", due_date: "2026-12-30",
+  }));
+  const expected = JUDGE_VECTOR.now;
+  const { judgeWatchRows } = await import("../src/lib/watch_row_judge.mjs");
+  const good = ({ rows }) => {
+    const judged = rows.map(({ request_id }) => ({
+      request_id, verdict: "strong", points: 65, checked: 65, note: "Synthetic note",
+    }));
+    return { model: "session-fit.v1", judged, kept: judged.map((row) => row.request_id) };
+  };
+  for (const [mode, binding] of [
+    ["absent", undefined],
+    ["throw", { judge() { throw new Error(PROFILE_MARKER); } }],
+    ["refusal", { judge() { return { ok: false, reason: PROFILE_MARKER }; } }],
+    ["partial", { judge(batch) {
+      if (batch.rows.length === 60) return good(batch);
+      return { ...good(batch), judged: [] };
+    } }],
+    ["mismatched", { judge(batch) { return { ...good(batch), kept: ["99999999999"] }; } }],
+  ]) {
+    const sqlite = openOutboxDb();
+    t.after(() => sqlite.close());
+    const sub = await moneySub({ filter: { judge: JUDGE_CHOICE, noticeType: "award" }, keySuffix: mode });
+    const sent = [];
+    const env = mailEnv(sqlite, { [sub.key]: JSON.stringify(sub) }, {}, sent, { sodaRows: input });
+    const sizes = [];
+    if (binding) env.WATCH_ROW_JUDGE = { judge(batch) { sizes.push(batch.rows.length); return binding.judge(batch); } };
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = env.fetch;
+    try {
+      const result = await withPinnedClock(expected, () => processOneSub(env, sub, runCtx(expected)));
+      assert.equal(result.skipped, "judge-unavailable", mode);
+      assert.equal(result.selection_funnel.judge_unavailable, 1);
+      assert.equal(await env.ALERT_STATE.get(`seen:${sub.key}`), null);
+      assert.deepEqual(await listWatchMembership(env.DB, sub.watch_id), []);
+      assert.deepEqual(sent, []);
+      assert.doesNotMatch(JSON.stringify(result), /synthetic private company answer/);
+      if (mode === "partial") assert.deepEqual(sizes, [60, 1]);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  }
+
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const result = judgeWatchRows({ judge: () => new Promise(() => {}) }, JUDGE_CHOICE, input);
+  t.mock.timers.tick(2_001);
+  assert.equal(await result, null);
+});
+
+test("a judged watch with no fits follows the quiet cadence and uses the public fix link", async (t) => {
+  t.after(useProcurementDigestSnapshot({ schema: DIGEST.schema, rows: [] }));
+  const sqlite = openOutboxDb();
+  t.after(() => sqlite.close());
+  const sub = await moneySub({ filter: { judge: JUDGE_CHOICE, keywords: ["roofing"] }, keySuffix: "quiet-judge" });
+  const sent = [];
+  const env = mailEnv(sqlite, { [sub.key]: JSON.stringify(sub) },
+    { [`lastsent:${sub.key}`]: "2026-11-11" }, sent, { sodaRows: judgeNoticeRows() });
+  env.WATCH_ROW_JUDGE = { judge: (input) => ({
+    ...keepFixtureRows(input), kept: [],
+  }) };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = env.fetch;
+  try {
+    const now = JUDGE_VECTOR.now;
+    const quiet = await withPinnedClock(now, () => processOneSub(env, sub, runCtx(now)));
+    assert.equal(quiet.action, "none");
+    assert.equal(sent.length, 0);
+    assert.deepEqual(await listWatchMembership(env.DB, sub.watch_id), []);
+    await env.ALERT_STATE.put(`lastsent:${sub.key}`, "2026-07-01");
+    const checkIn = await withPinnedClock(now, () => processOneSub(env, sub, runCtx(now)));
+    assert.equal(checkIn.action, "heartbeat");
+    assert.equal(sent.length, 1);
+    const href = sent[0].html.match(/href="([^"]+#alerts\?[^"]+)"/)?.[1].replaceAll("&amp;", "&");
+    const { alertsFixUrl } = await import("../src/lib/search_health.mjs");
+    const { judge, ...plain } = sub.filter;
+    assert.equal(href, alertsFixUrl(sub.lens, plain, sub.freq));
+    const params = new URLSearchParams(new URL(href).hash.split("?")[1]);
+    assert.deepEqual(JSON.parse(params.get("filter")), plain);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

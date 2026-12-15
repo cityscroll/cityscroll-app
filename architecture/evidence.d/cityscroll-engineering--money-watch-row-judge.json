@@ -1,0 +1,21 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/money-watch-row-judge",
+  "status": "implemented",
+  "fingerprint": "money-watch-row-judge.v1",
+  "updated_at": "2026-12-15T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "bound-row-judge",
+      "path": "worker/src/lib/watch_row_judge.mjs"
+    },
+    {
+      "id": "row-judge-wire-fixture",
+      "path": "worker/test/fixtures/watch_row_judge.json"
+    },
+    {
+      "id": "rehearsal-contract",
+      "path": "worker/test/digest_shadow.test.mjs"
+    }
+  ]
+}

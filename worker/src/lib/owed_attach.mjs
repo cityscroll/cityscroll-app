@@ -249,6 +249,19 @@ export function attachOwedRows(sections, owed) {
 
   const grouped = new Map();
   const add = (section, entry, via) => {
+    if (Object.hasOwn(section.filter || {}, "judge")) {
+      const current = section.sourceRows?.find((row) => row.request_id === entry.row.request_id && row.watch_judge_note);
+      if (!current) {
+        receipt.unattached.push({
+          item_id: publicIdentityRef(entry.item.item_id),
+          watch_id: publicIdentityRef(entry.item.watch_id),
+          lens: publicIdentityRef(entry.item.lens),
+          reason: OWED_ATTACH_REASONS.FILTER_MISMATCH,
+        });
+        return;
+      }
+      entry = { ...entry, row: current };
+    }
     const bucket = grouped.get(section) || [];
     bucket.push(entry);
     grouped.set(section, bucket);

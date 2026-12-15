@@ -1,0 +1,39 @@
+{
+  "now": "2026-11-12T12:00:00Z",
+  "request": {
+    "profile": {
+      "work": "roofing",
+      "places": ["Queens"],
+      "days": 14,
+      "priorities": {"work": 40, "response": 25, "location": 20, "mwbe": 15},
+      "certification": null,
+      "categories": []
+    },
+    "floor": "possible",
+    "rows": [
+      {"request_id":"20261112003", "short_title":"Roofing", "agency_name":"Agency", "due_date":"2026-12-30"},
+      {"request_id":"20261112001", "short_title":"Cleaning", "agency_name":"Agency", "due_date":"2026-12-30"},
+      {"request_id":"20261112002", "short_title":"Roofing", "agency_name":"Agency", "due_date":"2026-11-14"},
+      {"request_id":"20261112004", "short_title":"Repair", "agency_name":"Agency", "due_date":"", "category_description":"Roofing"}
+    ]
+  },
+  "refusals": [
+    {"floor":"weak","reason":"floor"},
+    {"profilePatch":{"days":366},"reason":"days"},
+    {"profilePatch":{"categories":["A"]},"reason":"categories"},
+    {"profilePatch":{"places":["Unknown"]},"reason":"places"},
+    {"profilePatch":{"certification":true},"reason":"certification"},
+    {"profilePatch":{"priorities":{"work":40,"response":25,"location":20,"mwbe":14}},"reason":"priorities"},
+    {"profilePatch":{"extra":1},"reason":"profile"}
+  ],
+  "response": {
+    "model": "session-fit.v1",
+    "judged": [
+      {"request_id":"20261112003","verdict":"strong","points":65,"checked":65,"note":"Strong fit · 65 of 65 pts checked"},
+      {"request_id":"20261112001","verdict":"weak","points":25,"checked":65,"note":"Weak fit · 25 of 65 pts checked"},
+      {"request_id":"20261112002","verdict":null,"points":40,"checked":65,"note":null},
+      {"request_id":"20261112004","verdict":"strong","points":40,"checked":40,"note":"Strong fit · 40 of 40 pts checked"}
+    ],
+    "kept": ["20261112003","20261112004"]
+  }
+}

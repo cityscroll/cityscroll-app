@@ -45,6 +45,9 @@ export function emptyFunnel() {
 export function normalizeFunnel(funnel) {
   const out = emptyFunnel();
   for (const stage of FUNNEL_STAGES) out[stage] = count(funnel?.[stage]);
+  for (const key of ["judge_unavailable", "judge_rejected"]) {
+    if (count(funnel?.[key])) out[key] = count(funnel[key]);
+  }
   return out;
 }
 
@@ -53,7 +56,7 @@ export function mergeFunnels(funnels = []) {
   const out = emptyFunnel();
   for (const funnel of funnels) {
     const normalized = normalizeFunnel(funnel);
-    for (const stage of FUNNEL_STAGES) out[stage] += normalized[stage];
+    for (const [key, value] of Object.entries(normalized)) out[key] = (out[key] || 0) + value;
   }
   return out;
 }
