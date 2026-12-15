@@ -362,6 +362,26 @@ function considersGapCandidate(gap, generatedAt) {
   };
 }
 
+function validCommitteeNodes(graph) {
+  if (graph?.publication !== "published") return [];
+  const seen = new Set();
+  const out = [];
+  for (const node of Array.isArray(graph?.nodes) ? graph.nodes : []) {
+    const id = exactBodyId(node?.properties?.body_id);
+    if (!id || seen.has(id)) continue;
+    if (
+      node?.id === `committee:${id}`
+      && node?.type === "committee"
+      && exactText(node?.name)
+      && exactText(node?.name) === exactText(node?.properties?.body_name)
+    ) {
+      seen.add(id);
+      out.push({ id, node });
+    }
+  }
+  return out;
+}
+
 export function resolveCouncilCommitteeRoles(inputs = {}) {
   const graph = inputs.committeeGraph || inputs.graph || null;
   const proceedings = inputs.proceedings || defaultProceedings;
@@ -371,13 +391,14 @@ export function resolveCouncilCommitteeRoles(inputs = {}) {
   );
   const candidates = [];
   const extras = new Map();
+  const committeeNodes = validCommitteeNodes(graph);
+  const validIds = new Set(committeeNodes.map((entry) => entry.id));
 
-  const node = committeeNode(graph, ZONING_FRANCHISES_BODY_ID);
-  if (node) {
+  for (const { id, node } of committeeNodes) {
     const candidate = hasCommitteeCandidate(node, generatedAt);
     candidates.push(candidate);
-    extras.set(`has_committee:${ZONING_FRANCHISES_COMMITTEE_ID}`, {
-      body_id: ZONING_FRANCHISES_BODY_ID,
+    extras.set(`has_committee:committee:${id}`, {
+      body_id: id,
       join_method: "exact_legistar_body_id",
     });
   }
@@ -410,7 +431,7 @@ export function resolveCouncilCommitteeRoles(inputs = {}) {
     if (!committeeNode(graph, join.body_id)) continue;
     const candidate = hostsMeetingCandidate(row, join, generatedAt);
     candidates.push(candidate);
-    extras.set(`hosts_meeting:${join.meeting_id}`, {
+    extras.set(`hosts_meeting:committee:${join.body_id}:${join.meeting_id}`, {
       body_id: join.body_id,
       request_id: join.request_id,
       event_id: join.event_id,
@@ -422,21 +443,23 @@ export function resolveCouncilCommitteeRoles(inputs = {}) {
   }
 
   for (const edge of Array.isArray(graph?.public_edges) ? graph.public_edges : []) {
-    if (edge?.type !== "member_of" || exactBodyId(edge.to) !== ZONING_FRANCHISES_BODY_ID) continue;
+    if (edge?.type !== "member_of") continue;
+    const bodyId = exactBodyId(edge.to);
+    if (!bodyId || !validIds.has(bodyId)) continue;
     const officialId = exactOfficialId(edge.from);
     if (!officialId || !edge.valid_from) continue;
     const member = membershipCandidate(edge, "member_of", generatedAt);
     candidates.push(member);
-    extras.set(`member_of:${officialId}`, {
-      body_id: ZONING_FRANCHISES_BODY_ID,
+    extras.set(`member_of:${bodyId}:${officialId}`, {
+      body_id: bodyId,
       title: exactText(edge.title, 160),
       is_chair: edge.is_chair === true,
     });
     if (edge.is_chair === true) {
       const chair = membershipCandidate(edge, "chairs", generatedAt);
       candidates.push(chair);
-      extras.set(`chairs:${officialId}`, {
-        body_id: ZONING_FRANCHISES_BODY_ID,
+      extras.set(`chairs:${bodyId}:${officialId}`, {
+        body_id: bodyId,
         title: exactText(edge.title, 160),
         is_chair: true,
       });
@@ -444,7 +467,8 @@ export function resolveCouncilCommitteeRoles(inputs = {}) {
   }
 
   for (const gap of gapRows(proceedings)) {
-    if (exactBodyId(gap.body_id) !== ZONING_FRANCHISES_BODY_ID) continue;
+    const gapBodyId = exactBodyId(gap.body_id);
+    if (!gapBodyId || !validIds.has(gapBodyId)) continue;
     if (gap.kind === "land-matter") {
       candidates.push(considersGapCandidate(gap, generatedAt));
     }
@@ -458,9 +482,14 @@ export function resolveCouncilCommitteeRoles(inputs = {}) {
 
   const resolved = resolveCivicInstitutionRoleEdges(candidates);
   const stamp = (edge) => {
-    const key = `${edge.relation_id}:${edge.to}`;
-    const alt = `${edge.relation_id}:${exactOfficialId(edge.from)}`;
-    const extra = extras.get(key) || extras.get(alt) || {};
+    const toBody = exactBodyId(edge.to);
+    const fromBody = exactBodyId(edge.from);
+    const fromOfficial = exactOfficialId(edge.from);
+    const extra = extras.get(`${edge.relation_id}:${edge.from}:${edge.to}`)
+      || extras.get(`${edge.relation_id}:${edge.to}`)
+      || (toBody && fromOfficial ? extras.get(`${edge.relation_id}:${toBody}:${fromOfficial}`) : null)
+      || (fromBody ? extras.get(`${edge.relation_id}:committee:${fromBody}:${edge.to}`) : null)
+      || {};
     return decorate(edge, extra);
   };
   return Object.freeze({
@@ -469,7 +498,7 @@ export function resolveCouncilCommitteeRoles(inputs = {}) {
     unknown: Object.freeze(resolved.unknown.map(stamp)),
     unresolved: Object.freeze(resolved.unresolved.map(stamp)),
     gaps: Object.freeze(gapRows(proceedings).filter((gap) => (
-      exactBodyId(gap.body_id) === ZONING_FRANCHISES_BODY_ID
+      validIds.has(exactBodyId(gap.body_id))
     )).map((gap) => Object.freeze({ ...gap }))),
   });
 }
@@ -499,9 +528,13 @@ export function councilCommitteeRolesForInstitution(canonicalId, inputs = {}) {
     });
   }
   const resolved = resolveCouncilCommitteeRoles(inputs);
+  const proceedingBodyIds = new Set([
+    ZONING_FRANCHISES_BODY_ID,
+    ...proceedingRows(inputs.proceedings || defaultProceedings).map((row) => exactBodyId(row.body_id)).filter(Boolean),
+  ]);
   const keep = (edge) => (
-    edge.relation_id === "has_committee"
-    || edge.relation_id === "part_of"
+    (edge.relation_id === "has_committee" && proceedingBodyIds.has(exactBodyId(edge.to)))
+    || (edge.relation_id === "part_of" && proceedingBodyIds.has(exactBodyId(edge.from)))
   );
   return Object.freeze({
     accepted: Object.freeze(resolved.accepted.filter(keep).map((edge) => orientForCouncil(edge, canonicalId))),
@@ -514,7 +547,7 @@ export function councilCommitteeRolesForInstitution(canonicalId, inputs = {}) {
 
 export function councilCommitteeRolesForCommittee(bodyId, inputs = {}) {
   const id = exactBodyId(bodyId);
-  if (id !== ZONING_FRANCHISES_BODY_ID) {
+  if (!id) {
     return Object.freeze({
       accepted: Object.freeze([]),
       held: Object.freeze([]),
@@ -524,18 +557,25 @@ export function councilCommitteeRolesForCommittee(bodyId, inputs = {}) {
     });
   }
   const resolved = resolveCouncilCommitteeRoles(inputs);
+  const hostedMeetings = new Set(
+    [...resolved.accepted, ...resolved.held, ...resolved.unknown, ...resolved.unresolved]
+      .filter((edge) => edge.relation_id === "hosts_meeting" && exactBodyId(edge.from) === id)
+      .map((edge) => edge.to),
+  );
+  const committeeGaps = resolved.gaps.filter((gap) => exactBodyId(gap.body_id) === id);
+  const gapMeetings = new Set(committeeGaps.map((gap) => exactText(gap.meeting_id, 160)).filter(Boolean));
   const keep = (edge) => (
     exactBodyId(edge.from) === id
     || exactBodyId(edge.to) === id
-    || (edge.object_kind === "meeting" && edge.from_kind === "committee")
-    || (edge.from_kind === "meeting" && edge.object_kind === "land-matter")
+    || (edge.from_kind === "meeting" && edge.object_kind === "land-matter"
+      && (hostedMeetings.has(edge.from) || gapMeetings.has(edge.from)))
   );
   return Object.freeze({
     accepted: Object.freeze(resolved.accepted.filter(keep)),
     held: Object.freeze(resolved.held.filter(keep)),
     unknown: Object.freeze(resolved.unknown.filter(keep)),
     unresolved: Object.freeze(resolved.unresolved.filter(keep)),
-    gaps: resolved.gaps,
+    gaps: Object.freeze(committeeGaps),
   });
 }
 

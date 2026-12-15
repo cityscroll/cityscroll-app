@@ -24,15 +24,19 @@ function ensureStyles() {
   document.head.appendChild(link);
 }
 
+function cleanDestinationName(value) {
+  return clean(value).replace(/\s*[→↗]+$/g, "").trim();
+}
+
 function currentNode() {
-  const civic = document.querySelector("[data-civic-object-kind]");
+  const civic = document.querySelector("main[data-civic-object-kind], [data-node-document='1'][data-civic-object-kind]");
   if (civic) {
     const ref = civic.dataset.subjectRef || "";
     const split = ref.indexOf(":");
     return {
       kind: civic.dataset.civicObjectKind || (split > 0 ? ref.slice(0, split) : "record"),
       id: split > 0 ? ref.slice(split + 1) : ref || null,
-      name: civic.querySelector("h1")?.textContent || "record",
+      name: clean(civic.querySelector("h1")?.textContent) || "record",
       href: currentHref(),
     };
   }
@@ -40,28 +44,39 @@ function currentNode() {
   if (notice) return {
     kind: "notice",
     id: notice.dataset.noticeId || null,
-    name: notice.querySelector(".rolename")?.textContent || "Notice",
+    name: clean(notice.querySelector(".rolename")?.textContent) || "Notice",
     href: currentHref(),
   };
   const official = document.querySelector("[data-official-id]");
-  if (official) return { kind: "official", id: official.dataset.officialId, name: official.querySelector(".rolename")?.textContent, href: currentHref() };
+  if (official) return { kind: "official", id: official.dataset.officialId, name: clean(official.querySelector(".rolename")?.textContent), href: currentHref() };
   const agency = document.querySelector("[data-agency-id]");
-  if (agency) return { kind: "agency", id: agency.dataset.agencyId, name: agency.dataset.agencyName || agency.querySelector(".rolename")?.textContent, href: currentHref() };
+  if (agency) return { kind: "agency", id: agency.dataset.agencyId, name: clean(agency.dataset.agencyName || agency.querySelector(".rolename")?.textContent), href: currentHref() };
   const vendor = document.querySelector("[data-vendor-stem]");
-  if (vendor) return { kind: "vendor", id: vendor.dataset.vendorStem, name: vendor.querySelector(".rolename")?.textContent, href: currentHref() };
+  if (vendor) return { kind: "vendor", id: vendor.dataset.vendorStem, name: clean(vendor.querySelector(".rolename")?.textContent), href: currentHref() };
   const browse = document.querySelector("[data-browse-facet]");
-  if (browse) return { kind: "browse", id: browse.dataset.browseFacet, name: browse.querySelector(".browse-static-summary")?.textContent || browse.dataset.browseFacet, href: currentHref() };
+  if (browse) {
+    const heading = clean(document.querySelector(["main", "h1"].join(" "))?.textContent);
+    return {
+      kind: "browse",
+      id: browse.dataset.browseFacet,
+      name: heading || clean(browse.querySelector(".browse-static-summary")?.textContent) || browse.dataset.browseFacet,
+      href: currentHref(),
+    };
+  }
   const near = document.querySelector("[data-near-you-root]");
-  if (near) return { kind: "place", id: near.dataset.level || "near-you", name: near.querySelector("h1")?.textContent || "Place", href: currentHref() };
-  return { kind: "record", id: null, name: document.querySelector(["main", "h1"].join(" "))?.textContent || "record", href: currentHref() };
+  if (near) return { kind: "place", id: near.dataset.level || "near-you", name: clean(near.querySelector("h1")?.textContent) || "Place", href: currentHref() };
+  return { kind: "record", id: null, name: clean(document.querySelector(["main", "h1"].join(" "))?.textContent) || "record", href: currentHref() };
 }
 
 function destinationFromLink(link) {
-  const target = link.querySelector(".edge-summary-target")?.textContent || link.dataset.pivotTargetName || link.textContent;
+  const target = link.querySelector(".edge-summary-target")?.textContent
+    || link.querySelector(".ui-link-label")?.textContent
+    || link.dataset.pivotTargetName
+    || link.textContent;
   return {
     kind: link.dataset.pivotTargetKind || "record",
     id: link.dataset.pivotTargetId || null,
-    name: clean(target || link.dataset.pivotTargetKind || "record"),
+    name: cleanDestinationName(target) || clean(link.dataset.pivotTargetKind) || "record",
     href: link.getAttribute("href") || "",
   };
 }

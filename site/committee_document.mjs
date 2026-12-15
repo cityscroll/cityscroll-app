@@ -16,7 +16,6 @@ import {
 import {
   councilCommitteeRolesForCommittee,
   landMatterJoinState,
-  ZONING_FRANCHISES_BODY_ID,
 } from "./civic_institution_council_committees.mjs";
 
 const clean = (value, max = 500) => String(value ?? "")
@@ -79,14 +78,21 @@ export function buildCommitteeDocumentView(graph = {}, people = {}, value, extra
     href: `/officials/${encodeURIComponent(member.official_id)}/`,
     periods: membershipPeriods(member.edges),
   })).sort((left, right) => left.name.localeCompare(right.name, "en-US"));
-  const proceedingRoles = id === ZONING_FRANCHISES_BODY_ID
-    ? councilCommitteeRolesForCommittee(id, {
-      committeeGraph: graph,
-      proceedings: extras.proceedings,
-      meetingOutcomes: extras.meetingOutcomes,
-      generatedAt: graph.generated_at,
-    })
-    : null;
+  const candidateRoles = councilCommitteeRolesForCommittee(id, {
+    committeeGraph: graph,
+    proceedings: extras.proceedings,
+    meetingOutcomes: extras.meetingOutcomes,
+    generatedAt: graph.generated_at,
+  });
+  const hasProceedingEvidence = (candidateRoles.accepted || []).some((edge) => (
+    (edge.relation_id === "hosts_meeting" || edge.relation_id === "chairs" || edge.relation_id === "considers")
+    && edge.linking
+  )) || (candidateRoles.gaps || []).length > 0;
+  const proceedingRoles = hasProceedingEvidence ? candidateRoles : null;
+  const hasLandMatterContext = Boolean(proceedingRoles) && (
+    (proceedingRoles.accepted || []).some((edge) => edge.relation_id === "considers" && edge.status === "accepted")
+    || (proceedingRoles.gaps || []).some((gap) => gap.kind === "land-matter")
+  );
   return {
     schema: "cityscroll.committee_document.v1",
     id,
@@ -96,7 +102,7 @@ export function buildCommitteeDocumentView(graph = {}, people = {}, value, extra
     generated_at: clean(graph.generated_at, 80) || null,
     members,
     proceeding_roles: proceedingRoles,
-    land_matter_join: proceedingRoles ? landMatterJoinState(proceedingRoles) : null,
+    land_matter_join: hasLandMatterContext ? landMatterJoinState(proceedingRoles) : null,
     // The other committees reached through this committee's own members, read
     // from the graph and the people lookup this document already loads, so the
     // section adds no request. The as-of day is the snapshot's own vintage: a
@@ -194,18 +200,20 @@ function renderCommitteeProceedingSection(view) {
       ${roleReceipt(edge)}
     </li>`).join("");
   const join = view.land_matter_join;
-  const matterHtml = join?.status === "joined" && join.href
-    ? `<p><a class="ui-constellation-link" data-role-relation="considers" href="${esc(join.href)}">${esc(join.matter_id)}</a></p>`
-    : `<p class="muted node-muted" data-matter-join="unavailable" data-matter-id="${esc(join?.matter_id || "")}">Matter join unavailable${join?.label ? ` — ${esc(join.label)}` : ""}.</p>`;
+  const matterHtml = !join
+    ? ""
+    : join.status === "joined" && join.href
+      ? `<p><a class="ui-constellation-link" data-role-relation="considers" href="${esc(join.href)}">${esc(join.matter_id)}</a></p>`
+      : `<p class="muted node-muted" data-matter-join="unavailable" data-matter-id="${esc(join.matter_id || "")}">Matter join unavailable${join.label ? ` — ${esc(join.label)}` : ""}.</p>`;
   const augGap = (roles.gaps || []).find((gap) => gap.kind === "meeting");
   const augHtml = augGap
-    ? `<p class="muted node-muted" data-proceeding-gap="2026-08-12">${esc(augGap.label || "August 12, 2026 proceeding is not in the current snapshot")}</p>`
+    ? `<p class="muted node-muted" data-proceeding-gap="${esc(augGap.target || "2026-08-12")}">${esc(augGap.label || "August 12, 2026 proceeding is not in the current snapshot")}</p>`
     : "";
   const body = [
     meetingItems ? `<ul class="node-record-list">${meetingItems}</ul>` : "",
     augHtml,
     chairs.length ? `<h3 class="node-subhead">Chair</h3><ul class="node-record-list">${chairItems}</ul>` : "",
-    `<h3 class="node-subhead">Land-use matter</h3>${matterHtml}`,
+    matterHtml ? `<h3 class="node-subhead">Land-use matter</h3>${matterHtml}` : "",
   ].filter(Boolean).join("");
   return renderNodeSection({
     heading: "Source-qualified proceeding",

@@ -282,3 +282,106 @@ test("Council routes, meeting facets, official rows, and agency subject refs sta
   const otherCommittee = councilCommitteeRolesForCommittee("5261", sources());
   assert.equal(otherCommittee.accepted.length, 0);
 });
+
+test("any published Council committee resolves its own chair and meetings without unrelated land-matter fallback", () => {
+  const financeBodyId = "11";
+  const financeCommitteeId = `committee:${financeBodyId}`;
+  const multiGraph = {
+    ...GRAPH,
+    nodes: [
+      ...GRAPH.nodes,
+      {
+        id: financeCommitteeId,
+        type: "committee",
+        name: "Committee on Finance",
+        properties: { body_id: financeBodyId, body_name: "Committee on Finance" },
+        provenance: {
+          source: {
+            system: "nyc_legistar_office_records",
+            id: financeBodyId,
+            url: "https://webapi.legistar.com/v1/nyc/persons/7748/officerecords",
+          },
+          source_fields: ["OfficeRecordBodyId", "OfficeRecordBodyName"],
+          observed_at: "2026-08-12T14:37:51Z",
+        },
+      },
+    ],
+    public_edges: [
+      ...GRAPH.public_edges,
+      {
+        type: "member_of",
+        from: "official:7748",
+        to: financeCommitteeId,
+        title: "Chair",
+        is_chair: true,
+        valid_from: "2026-01-15",
+        valid_to: null,
+        source_url: "https://webapi.legistar.com/v1/nyc/persons/7748/officerecords",
+        source_row_hash: "finance-chair-row",
+        provenance: {
+          source: {
+            system: "nyc_legistar_office_records",
+            id: "officerecord:7748:11:finance-chair-row",
+            url: "https://webapi.legistar.com/v1/nyc/persons/7748/officerecords",
+          },
+          observed_at: "2026-08-12T14:37:51Z",
+        },
+      },
+    ],
+  };
+  const multiPeople = {
+    by_person_id: {
+      ...PEOPLE.by_person_id,
+      "7748": { person_id: "7748", person_name: "Justin L. Brannan" },
+    },
+  };
+  const multiProceedings = {
+    ...proceedings,
+    rows: [
+      ...proceedings.rows,
+      {
+        body_id: financeBodyId,
+        committee_id: financeCommitteeId,
+        committee_name: "Committee on Finance",
+        meeting_id: "meeting:city_record:20260715001",
+        request_id: "20260715001",
+        event_id: "22599",
+        event_body_id: financeBodyId,
+        event_date: "2026-07-28",
+        join_method: COMMITTEE_PROCEEDING_JOIN_METHOD,
+        source_receipt: "legistar:event:22599:eventbodyid",
+        source_url: "https://webapi.legistar.com/v1/nyc/events/22599",
+        observed_at: "2026-08-10T13:08:13.019Z",
+      },
+    ],
+  };
+  const multiOutcomes = {
+    by_notice: {
+      ...OUTCOMES.by_notice,
+      "20260715001": {
+        request_id: "20260715001",
+        snapshot_state: "present",
+        event: { event_id: "22599", date: "2026-07-28" },
+      },
+    },
+  };
+  const councilRoles = councilCommitteeRolesForInstitution(COUNCIL_CANONICAL_ID, {
+    committeeGraph: multiGraph,
+    proceedings: multiProceedings,
+    meetingOutcomes: multiOutcomes,
+  });
+  assert.equal(councilRoles.accepted.some((edge) => edge.relation_id === "has_committee" && edge.to === financeCommitteeId), true);
+  const view = buildCommitteeDocumentView(multiGraph, multiPeople, financeBodyId, {
+    proceedings: multiProceedings,
+    meetingOutcomes: multiOutcomes,
+  });
+  assert.ok(view.proceeding_roles, "Finance committee resolves proceeding roles");
+  assert.equal(view.land_matter_join, null, "Finance committee does not inherit Zoning & Franchises land-matter fallback");
+  const html = renderCommitteeDocument(view);
+  assert.match(html, /data-role-relation="hosts_meeting"/);
+  assert.match(html, /data-meeting-id="meeting:city_record:20260715001"/);
+  assert.match(html, /data-role-relation="chairs"/);
+  assert.match(html, /Justin L\. Brannan/);
+  assert.doesNotMatch(html, /LU-0120-2026/);
+  assert.doesNotMatch(html, /Land-use matter/);
+});
