@@ -33,6 +33,7 @@ import {
   normalizeCommunityDistrictSource,
   normalizeCouncilDistrictSource,
 } from "./lib/district_boundary_source_adapters.mjs";
+import { GEOGRAPHY_HELD } from "./lib/refresh_exit_codes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_UNIFIED = join(ROOT, "site/data/district_boundaries.json");
@@ -491,8 +492,9 @@ async function main(argv = process.argv.slice(2)) {
     return;
   }
   const bundle = argv.includes("--fixture") ? fixtureBundle() : await buildBundleFromOpenData();
-  if (argv.includes("--retain-unreviewed-generation") && existsSync(SITE_REGISTRY)) {
-    const committedRegistry = JSON.parse(readFileSync(SITE_REGISTRY, "utf8"));
+  if (argv.includes("--retain-unreviewed-generation")) {
+    const { errors, registry: committedRegistry } = checkLayer();
+    if (errors.length) throw new Error("Cannot retain geography: " + errors.join("; "));
     const advances = unreviewedGeographyGenerations(bundle, committedRegistry);
     if (advances.length) {
       console.error(
@@ -500,7 +502,8 @@ async function main(argv = process.argv.slice(2)) {
           .map((row) => `${row.type} ${row.previous} -> ${row.observed}`)
           .join(", ")}`,
       );
-      process.exitCode = 1;
+      // Distinguish a verified no-write hold from both a publication and a failed read.
+      process.exitCode = GEOGRAPHY_HELD;
       return;
     }
   }

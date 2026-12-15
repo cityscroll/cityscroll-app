@@ -11,6 +11,7 @@ import { ANALYTICAL_PROJECTION_URL } from "../site/analytical_projection.mjs";
 import { PAYMENT_ANALYTICAL_PROJECTION_URL } from "../site/analytical_payment_projection.mjs";
 import { PERFORMANCE_EVIDENCE_ANALYTICAL_PROJECTION_URL } from "../site/analytical_performance_evidence.mjs";
 import { readSharedMeetingReadModelDocument } from "./lib/shared_meeting_read_model_io.mjs";
+import { GEOGRAPHY_HELD } from "./lib/refresh_exit_codes.mjs";
 
 import {
   CONTRACTS_AWARDS_PIN,
@@ -431,10 +432,12 @@ export function buildScheduledRefreshPlan(registry, { r2Registry = null } = {}) 
   };
 }
 
-function failedSources(refreshReceipt) {
+function degradedSources(refreshReceipt) {
   const result = new Set();
   for (const row of refreshReceipt?.commands || []) {
-    if (row.status === "failed" || row.blocked_by) for (const sourceId of row.source_contract_ids || []) result.add(sourceId);
+    if (row.status === "failed" || row.blocked_by || row.retained_generation) {
+      for (const sourceId of row.source_contract_ids || []) result.add(sourceId);
+    }
   }
   return result;
 }
@@ -444,7 +447,7 @@ export function buildFirstClassFreshnessReport(registry, options = {}) {
   const now = validInstant(options.now || new Date().toISOString());
   if (!now) throw new Error("first-class freshness report requires a valid evaluation timestamp");
   const healthBySource = new Map((options.observations?.observations || []).map((row) => [row.source_id, row.health?.status]));
-  const failed = failedSources(options.refreshReceipt);
+  const failed = degradedSources(options.refreshReceipt);
   const surfaces = (registry?.first_class_artifacts || []).map((artifact) => {
     const source = effectiveArtifactSource(root, artifact, options.servedVintages);
     const ageHours = source.vintage == null ? null : (Date.parse(now) - Date.parse(source.vintage)) / 3_600_000;
@@ -1032,6 +1035,8 @@ export function runRefreshCommands(registry, options = {}) {
   }
 
   const outcomes = new Map();
+  const held = new Set();
+  const holdReason = "verified geography retained pending coordinated baseline review";
   const visiting = new Set();
   const { prepare, cleanInputs, acceptOutput } = warehouseInputs(root, artifactsById, spawnStep);
   // Several artifacts share this acquisition, including when registered
@@ -1070,7 +1075,9 @@ export function runRefreshCommands(registry, options = {}) {
       ? inputBlocker(command, consumers, declared.flatMap((artifact) => artifact.depends_on || []))
       : "acquisition";
     let status = "skipped";
-    if (blockedBy) {
+    if (declared.every((artifact) => held.has(artifact))) {
+      record(kind, command, declared, "skipped", null, { reason: holdReason });
+    } else if (blockedBy) {
       record(kind, command, declared, status, null, {
         blocked_by: blockedBy,
         reason: `required input ${blockedBy} did not succeed; retained the last-known-good artifact`,
@@ -1079,6 +1086,12 @@ export function runRefreshCommands(registry, options = {}) {
       const result = spawnStep(command);
       status = result?.error || result?.status !== 0 ? "failed" : "succeeded";
       let reason = result?.reason;
+      if (!result?.error && result?.status === GEOGRAPHY_HELD && kind === "acquisition"
+        && command[1] === "tools/build_district_boundaries.mjs" && command.includes("--retain-unreviewed-generation")) {
+        status = "skipped";
+        reason = holdReason;
+        for (const artifact of consumers) held.add(artifact);
+      }
       if (rail === "all" && status === "succeeded") {
         try {
           acceptOutput(command);
@@ -1087,7 +1100,9 @@ export function runRefreshCommands(registry, options = {}) {
           reason = error.message;
         }
       }
-      record(kind, command, consumers, status, result?.status ?? null, { reason });
+      record(kind, command, consumers, status, result?.status ?? null, {
+        reason, ...(status === "skipped" ? { retained_generation: true } : {}),
+      });
     }
     visiting.delete(key);
     outcomes.set(key, status);
@@ -1125,6 +1140,10 @@ export function runRefreshCommands(registry, options = {}) {
         });
         continue;
       }
+      if (declaredConsumers.every((artifact) => held.has(artifact))) {
+        record("dependent-materializer", command, declaredConsumers, "skipped", null, { reason: holdReason });
+        continue;
+      }
       const consumers = declaredConsumers.filter((candidate) => (
         outcomes.get(commandKey(candidate.acquisition_command)) === "succeeded"
         && outcomes.get(commandKey(candidate.builder_command)) === "succeeded"
@@ -1155,7 +1174,7 @@ export function runRefreshCommands(registry, options = {}) {
   return {
     schema: FIRST_CLASS_REFRESH_RECEIPT_SCHEMA,
     generated_at: now,
-    status: requiredFailure ? "failed" : commands.some((row) => row.status === "failed" || row.blocked_by) ? "partial" : "succeeded",
+    status: requiredFailure ? "failed" : commands.some((row) => row.status === "failed" || row.blocked_by || row.retained_generation) ? "partial" : "succeeded",
     commands,
   };
 }
