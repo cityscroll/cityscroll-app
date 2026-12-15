@@ -286,7 +286,7 @@ export function auditMandateWorthiness(obligationsDoc, backlinksDoc) {
   if (!obligationsDoc || !obligationsDoc.by_agency || typeof obligationsDoc.by_agency !== "object") {
     return {
       available: false,
-      reason: "site/data/agency_obligations_lookup.json not hydrated",
+      reason: "obligations lookup not supplied",
     };
   }
   const rows = Object.values(obligationsDoc.by_agency).flatMap((bucket) =>
@@ -313,7 +313,7 @@ export function auditMandateWorthiness(obligationsDoc, backlinksDoc) {
   };
 }
 
-export function buildBareRecordScorecard({ root = REPO_ROOT, browseGroups = BROWSE_GROUPS } = {}) {
+export function buildBareRecordScorecard({ root = REPO_ROOT, browseGroups = BROWSE_GROUPS, agencyObligations = null } = {}) {
   const dataDir = path.join(root, "site", "data");
   const propertyCrossDomain = readJsonIfExists(path.join(dataDir, "property_cross_domain_lookup.json"));
   const vendorFootprint = readJsonIfExists(path.join(dataDir, "vendor_footprint_coverage.json"));
@@ -322,7 +322,6 @@ export function buildBareRecordScorecard({ root = REPO_ROOT, browseGroups = BROW
     path.join(dataDir, "non_council_outcome_sources", "community_board_graph_census.json"),
   );
   const mandateBacklinks = readJsonIfExists(path.join(dataDir, "notice_mandate_backlinks_lookup.json"));
-  const agencyObligations = readJsonIfExists(path.join(dataDir, "agency_obligations_lookup.json"));
   const rulesDomain = readJsonIfExists(path.join(dataDir, "rules_domain_observations.json"));
   const councilLandMatters = readJsonIfExists(path.join(dataDir, "council_land_matter_links.json"));
   const ontology = readJsonIfExists(path.join(root, "ontology", "registry.v0.json"));
