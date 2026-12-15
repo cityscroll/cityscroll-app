@@ -98,7 +98,9 @@ test("live verification reads the pinned OCP snapshot in isolation and fails clo
   const workspaceArtifact = fileURLToPath(new URL(`../${artifact}`, import.meta.url));
   const workspacePin = readFileSync(expectedPinPath);
   const workspaceRegistry = readFileSync(REGISTRY_PATH);
-  assert.equal(existsSync(workspaceArtifact), false);
+  const workspaceArtifactDigest = existsSync(workspaceArtifact)
+    ? createHash("sha256").update(readFileSync(workspaceArtifact)).digest("hex")
+    : null;
   const releasePin = JSON.parse(workspacePin);
   assert.deepEqual(
     releasePin.datasets.find((dataset) => dataset.dataset_id === expectedDataset)?.files.map((file) => file.path),
@@ -177,7 +179,12 @@ test("live verification reads the pinned OCP snapshot in isolation and fails clo
   ]);
   assert.deepEqual(readFileSync(expectedPinPath), workspacePin);
   assert.deepEqual(readFileSync(REGISTRY_PATH), workspaceRegistry);
-  assert.equal(existsSync(workspaceArtifact), false);
+  assert.equal(
+    existsSync(workspaceArtifact)
+      ? createHash("sha256").update(readFileSync(workspaceArtifact)).digest("hex")
+      : null,
+    workspaceArtifactDigest,
+  );
 });
 
 test("a refreshed OCP lookup moves the resolved observation and leaves the registry bytes alone", () => {
