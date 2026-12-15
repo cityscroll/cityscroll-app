@@ -1,6 +1,6 @@
 {
  "schema": "cityscroll.procurement_legal_register.v1",
- "version": "2026-11-11.2",
+ "version": "2026-12-15.1",
  "description": "Cited, dated register of what CityScroll believes about NYC procurement law. Numbers for PPB 3-08 bands live only in ontology/registry.v0.json procurement_policy_registry; entries point there with realized_by.",
  "baseline": {
   "repository": "cityscroll-app",
@@ -19,8 +19,10 @@
     "bytes": 73230
    },
    "charter-311.md": {
-    "sha256": "4238fa2dbd67c1a2a7a56b89462ff7c1567d518b61520f7da086752c4477ca31",
-    "bytes": 9704
+    "sha256": "30221742b3664079bf625a86a2f299165d99a8de91768cadb07d3f9e14d3f5c5",
+    "bytes": 9793,
+    "retrieved_on": "2026-12-15",
+    "current_through": "Current through Local Law 2026/178, enacted December 12, 2026 (as stated by the mirror)"
    },
    "ppb-1-01.md": {
     "sha256": "1c13368321b3ab905def81747ef0f718ad2eac1bc7a7ea0790811cc1e6d64b8c",
@@ -728,10 +730,10 @@
     "context_quote": "i. In addition to other rules authorized by this section, the board may provide by rule that:",
     "context_quote_sha256": "a66c04884cf7ef3aaef207e6f28bfb1556a68cf5c3faf1005bdf12724e9d5a87",
     "source_file": "charter-311.md",
-    "source_sha256": "4238fa2dbd67c1a2a7a56b89462ff7c1567d518b61520f7da086752c4477ca31",
+    "source_sha256": "30221742b3664079bf625a86a2f299165d99a8de91768cadb07d3f9e14d3f5c5",
     "url": "https://github.com/BetaNYC/nyc-charter-laws-rules",
-    "retrieved_on": "2026-11-11",
-    "current_through": "Administrative Code through L.L. 2026/163 (enacted 2026-11-07); rules effective through 2026-11-08 (as stated by the mirror)"
+    "retrieved_on": "2026-12-15",
+    "current_through": "Current through Local Law 2026/178, enacted December 12, 2026 (as stated by the mirror)"
    },
    "applies_when": {},
    "effect": {
@@ -761,6 +763,54 @@
     "site/procurement_coverage_labels.mjs"
    ],
    "notes": "Charter authorization for the PPB rule, not the rule itself; PPB 3-08(c)(1)(iv) adopts it by reference. The policy registry copies this amount as mwbe_small_purchase.applicability.maximum_authorized_amount; the validator checks equality and the effective-date divergence."
+  },
+  {
+   "id": "nyc.charter.311.i.1.mwbe_small_purchase_ceiling.from_2023_12_08",
+   "record_version": 2,
+   "statement": "Charter 311(i)(1) lets the PPB authorize agencies to buy goods, services and construction from certified M/WBEs without a formal competitive process up to $1,500,000.",
+   "kind": "threshold",
+   "jurisdiction": "nyc",
+   "authority": {
+    "instrument": "charter",
+    "section": "311(i)(1)",
+    "quote": "1. agencies may make procurements of goods, services and construction for amounts not exceeding one million five hundred thousand dollars from businesses certified as minority or women-owned business enterprises pursuant to section thirteen hundred four of the charter without a formal competitive process.",
+    "quote_sha256": "69c92d6de410a25b0b6237be58b4b15cb959d7b1039cdd6d80c1b5ae7c85c508",
+    "context_quote": "i. In addition to other rules authorized by this section, the board may provide by rule that:",
+    "context_quote_sha256": "a66c04884cf7ef3aaef207e6f28bfb1556a68cf5c3faf1005bdf12724e9d5a87",
+    "source_file": "charter-311.md",
+    "source_sha256": "30221742b3664079bf625a86a2f299165d99a8de91768cadb07d3f9e14d3f5c5",
+    "url": "https://github.com/BetaNYC/nyc-charter-laws-rules",
+    "retrieved_on": "2026-12-15",
+    "current_through": "Current through Local Law 2026/178, enacted December 12, 2026 (as stated by the mirror)"
+   },
+   "applies_when": {},
+   "effect": {
+    "mwbe_small_purchase_max_usd": 1500000
+   },
+   "corresponds_to": {
+    "registry": "procurement_policy_registry",
+    "family": "mwbe_small_purchase",
+    "field": [
+     "applicability",
+     "maximum_authorized_amount"
+    ]
+   },
+   "effective_from": "2023-12-08",
+   "effective_to": null,
+   "in_force_as_of": "2025-03-09",
+   "effective_from_basis": "The quote is source-checked. effective_from follows the retained history entry 'Am. 2023 N.Y. Laws Ch. 719, 12/8/2023, eff. 12/8/2023'; attributing the $1.5M amount to ch. 719 relies on secondary sources, one of which gives 2023-12-19. in_force_as_of is the last listed amendment (L.L. 2024/107, eff. 3/9/2025).",
+   "recorded_at": "2026-12-15",
+   "supersedes": "nyc.charter.311.i.1.mwbe_small_purchase_ceiling.from_2022_10_06@1",
+   "review": {
+    "status": "source_checked",
+    "by": "source-capture check",
+    "on": "2026-12-15"
+   },
+   "consumers": [
+    "ontology/registry.v0.json",
+    "site/procurement_coverage_labels.mjs"
+   ],
+   "notes": "Charter authorization for the PPB rule, not the rule itself; PPB 3-08(c)(1)(iv) adopts it by reference. The policy registry copies this amount as mwbe_small_purchase.applicability.maximum_authorized_amount; the validator checks equality and the effective-date divergence. The amendment to Charter § 311 by Local Law 172 of 2026 takes effect on 2027-01-01. The City Council lists it as Charter Revision Referendums file T2026-2984 (no introduction number), enacted 2026-12-01. Its § 4 amends only subdivision a, numbering existing Procurement Policy Board provisions and requiring the board to meet regularly and at least quarterly. Subdivision i, paragraph 1, including the $1,500,000 ceiling and the quoted wording, is unchanged. Council record https://legistar.council.nyc.gov/LegislationDetail.aspx?GUID=C46275DE-EFDF-4923-8F67-9305C157421E&ID=8344373. Adopted amendments, Question 2, https://legistar.council.nyc.gov/View.ashx?M=F&ID=16196736&GUID=B14AE927-83E6-463C-AC69-B52EC666CC8C.\n\nEnacted § 4\n§ 4. Subdivision a of section 311 of the New York city charter, as amended by local law number 20 for the year 2004, is amended to read as follows:\na. There shall be a procurement policy board consisting of five members, three of whom shall be appointed by the mayor and two of whom shall be appointed by the comptroller. Each member shall serve at the pleasure of the appointing official.\n1. Members shall have demonstrated sufficient business or professional experience to discharge the functions of the board.\n2. At least one member appointed by the mayor and one member appointed by the comptroller shall not hold any other public office or public employment. The remaining members shall not be prohibited from holding any other public office or employment provided that no member may have substantial authority for the procurement of goods, services or construction pursuant to this chapter.\n3. The mayor shall designate the chair.\n4. The board shall meet on a regular basis and no less than quarterly.\n\nEffective-date clause added by § 7 as Charter § 1152(q)(3)\n(3) The amendments to the charter amending section 311, as approved by the electors on November 3, 2026, shall take effect on January 1, 2027."
   },
   {
    "id": "nyc.ppb.1-01.client_services_alias_human_services",

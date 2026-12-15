@@ -14,7 +14,7 @@ function deepFreeze(value) {
 export const PROCUREMENT_LEGAL_PROJECTION = deepFreeze({
  "schema": "cityscroll.procurement_legal_projection.v1",
  "generated_from": {
-  "legal_register_version": "2026-11-11.2",
+  "legal_register_version": "2026-12-15.1",
   "policy_registry_version": "effective-2023-06-03-amended-through-2025-09-26"
  },
  "policy": {
@@ -693,7 +693,7 @@ export const PROCUREMENT_LEGAL_PROJECTION = deepFreeze({
    "quote": null
   },
   "nyc.charter.311.i.1.mwbe_small_purchase_ceiling.from_2023_12_08": {
-   "record_version": 1,
+   "record_version": 2,
    "kind": "threshold",
    "instrument": "charter",
    "section": "311(i)(1)",

@@ -230,7 +230,7 @@ test("(v) the register is deep-equal before and after every watch and docket cal
   // review statuses are never upgraded or downgraded
   const receipt = compareSourceCaptures(register, allObserved({ "ppb-3-08.md": flipped }));
   assert.equal(receipt.mutates_register, false);
-  assert.equal(register.entries.filter((e) => e.review.status === "source_checked").length, 28);
+  assert.equal(register.entries.filter((e) => e.review.status === "source_checked").length, 29);
   assert.equal(register.entries.filter((e) => e.review.status === "unreviewed").length, 24);
   assert.ok(!JSON.stringify(receipt).includes('"review_status"'));
 });
@@ -321,7 +321,7 @@ test("(vi) CLI: clean run uses ranged requests, writes state, and a second run i
   const bytes = Object.values(receipt.acquisition).reduce((sum, a) => sum + a.bytes_fetched, 0);
   assert.ok(bytes < total, `ranged bytes ${bytes} stay below the aggregates ${total}`);
   assert.equal(readFileSync(join(stateDir, "last-good/ppb-3-08.md"), "utf8"), retained("ppb-3-08.md"));
-  assert.equal(register.entries.length, 52);
+  assert.equal(register.entries.length, 53);
 
   const second = makeStub(aggregates);
   const again = await runSourceWatch({ register, targets: stubTargets, fetchImpl: second.fetchImpl, stateDir, now });

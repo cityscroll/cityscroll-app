@@ -86,9 +86,9 @@ function recordAfter(row) {
 }
 
 // ---------------------------------------------------------------- A1/A2/A3: the register
-test("A1: the delivered register is version 2026-11-11.2 with 52 records over ten sources, and validates", () => {
-  assert.equal(register.version, "2026-11-11.2");
-  assert.equal(register.entries.length, 52);
+test("A1: the delivered register is version 2026-12-15.1 with 53 records over ten sources, and validates", () => {
+  assert.equal(register.version, "2026-12-15.1");
+  assert.equal(register.entries.length, 53);
   assert.equal(Object.keys(register.sources.files).length, 10);
   assert.equal(legal.validateLegalRegister(register, { policyRegistry, sources }), true);
 });
