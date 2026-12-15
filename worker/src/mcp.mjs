@@ -1,3 +1,4 @@
+import { isMailConfigured } from "./lib/mail_transport.mjs";
 import { boundResearchToolResult } from "../../capabilities/research_response_limits.mjs";
 // POST /mcp — stateless remote MCP server (Streamable HTTP, single JSON-RPC response
 // per POST; spec-valid for tools-only servers). Adapted from Dev Doshi's crol-alert.
@@ -663,7 +664,7 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
       return text(previewText(p));
     }
     case "create_watch": {
-      if (!env.TOKEN_SECRET || !env.RESEND_API_KEY || !env.SUBS) return toolError("Watch creation isn't configured on this deployment.");
+      if (!env.TOKEN_SECRET || !isMailConfigured(env, req) || !env.SUBS) return toolError("Watch creation isn't configured on this deployment.");
       const { enrollAndWelcome } = await import("./subscribe.mjs");
       const email = String(args.email || "").trim();
       const lens = String(args.lens || "");
@@ -680,7 +681,7 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
       if (p.error) return toolError(p.error);
       const sub = buildSubscription({ email, lens, filter: p.filter, freq: args.freq === "weekly" ? "weekly" : "daily" });
       try {
-        await enrollAndWelcome(env, sub, { source: "mcp" });
+        await enrollAndWelcome(env, sub, { source: "mcp", request: req });
       } catch {
         return toolError("The watch could not be created — try again later.");
       }

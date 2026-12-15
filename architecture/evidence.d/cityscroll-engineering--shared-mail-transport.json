@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/shared-mail-transport",
+  "status": "implemented",
+  "fingerprint": "shared-mail-transport.v1",
+  "updated_at": "2026-12-14T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "worker-mail-transport",
+      "path": "worker/src/lib/mail_transport.mjs"
+    },
+    {
+      "id": "mail-transport-contract",
+      "path": "worker/test/mail_transport.test.mjs"
+    },
+    {
+      "id": "watch-mail-scenario",
+      "path": "worker/test/mail_sink_scenario.test.mjs"
+    },
+    {
+      "id": "mail-development-guide",
+      "path": "docs/development/mail.md"
+    }
+  ]
+}

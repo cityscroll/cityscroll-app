@@ -6,9 +6,10 @@
 // weekly NYC-contracts default; any other missing-topic request is rejected until the
 // reader previews a scope on Following.
 //
-// FAIL CLOSED: returns 503 until TOKEN_SECRET + RESEND_API_KEY + SUBS are configured.
+// FAIL CLOSED: returns 503 until TOKEN_SECRET + mail + SUBS are configured.
 // Turnstile and rate limits run before any write or email send.
 
+import { isMailConfigured } from "./lib/mail_transport.mjs";
 import { prepareWatchFilter, resolveLens } from "./lib/filter.mjs";
 import {
   confirmExactMatterWatch,
@@ -64,7 +65,7 @@ export async function handleSubscribe(req, env, { verifyTurnstile = verifySignup
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST") return reply(req, { ok: false, reason: "method" }, 405, cors);
 
-  if (!env.TOKEN_SECRET || !env.RESEND_API_KEY || !env.SUBS) {
+  if (!env.TOKEN_SECRET || !isMailConfigured(env, req) || !env.SUBS) {
     return reply(req, { ok: false, reason: "not-configured" }, 503, cors);
   }
 
@@ -127,7 +128,7 @@ export async function handleSubscribe(req, env, { verifyTurnstile = verifySignup
       source: explicitSource,
     });
     try {
-      const enrolled = await enrollAndWelcome(env, sub, { source: explicitSource || "following" });
+      const enrolled = await enrollAndWelcome(env, sub, { source: explicitSource || "following", request: req });
       await observeAcceptedEnrollment(env, {
         route: SIGNUP_ROUTE, actor, challenge: "verified", welcomeOutcome: enrolled.welcome?.status,
       });
@@ -145,7 +146,7 @@ export async function handleSubscribe(req, env, { verifyTurnstile = verifySignup
 
   const sub = buildTopiclessIntent({ email, source: TOPICLESS_SOURCE, lang });
   try {
-    const enrolled = await enrollAndWelcome(env, sub, { source: TOPICLESS_SOURCE });
+    const enrolled = await enrollAndWelcome(env, sub, { source: TOPICLESS_SOURCE, request: req });
     await observeAcceptedEnrollment(env, {
       route: SIGNUP_ROUTE, actor, challenge: "verified", welcomeOutcome: enrolled.welcome?.status,
     });
@@ -169,7 +170,7 @@ export async function handleSubscribe(req, env, { verifyTurnstile = verifySignup
 }
 
 /** Shared immediate-enrollment transaction for web, inbound email, and MCP surfaces. */
-export async function enrollAndWelcome(env, candidate, { source = "following" } = {}) {
+export async function enrollAndWelcome(env, candidate, { source = "following", request } = {}) {
   const topicless = isTopiclessIntent(candidate);
   const key = topicless ? await topiclessIntentKey(candidate.email, candidate.source) : await subscriptionKey(candidate);
   let existing = null;
@@ -239,7 +240,7 @@ export async function enrollAndWelcome(env, candidate, { source = "following" } 
       freq: record.freq,
       lang: record.lang,
       noTopicDefault: topicless,
-    });
+    }, { request });
   } catch (cause) {
     const error = new Error("welcome email send failed", { cause });
     error.code = "send-failed";
@@ -258,7 +259,7 @@ export async function enrollAndWelcome(env, candidate, { source = "following" } 
  * idempotency key inside the bounded retry window, then throws send-failed so
  * the caller's existing error contract is preserved.
  */
-export async function deliverWelcomeOnce(env, email, template, { previewOnly = false } = {}) {
+export async function deliverWelcomeOnce(env, email, template, { previewOnly = false, request } = {}) {
   const hold = await deliveryHoldForSend(env, email);
   if (hold) {
     if (!previewOnly) await markWelcomeSuppressed(env.DB, { email, reason: hold.reason, provenance: hold.provenance });
@@ -267,14 +268,14 @@ export async function deliverWelcomeOnce(env, email, template, { previewOnly = f
   if (previewOnly) return { status: "hold-clear", holds: [] };
   if (!env.DB?.prepare) {
     // No ledger binding (local/unconfigured deploy): legacy direct send.
-    await sendWelcome(env, email, template);
+    await sendWelcome(env, email, template, { request });
     return { status: "sent", authority: "none" };
   }
   const claim = await claimWelcomeDelivery(env.DB, { email });
   if (!claim.ok) return { status: "claim-unavailable" };
   if (!claim.owned) return { status: "skipped", reason: `welcome-${claim.row?.state || "claimed"}` };
   try {
-    const provider = await sendWelcome(env, email, template, { idempotencyKey: claim.idempotencyKey });
+    const provider = await sendWelcome(env, email, template, { idempotencyKey: claim.idempotencyKey, request });
     await completeWelcomeDelivery(env.DB, {
       email,
       claimToken: claim.claimToken,
@@ -293,7 +294,7 @@ export async function deliverWelcomeOnce(env, email, template, { previewOnly = f
   }
 }
 
-export async function sendWelcome(env, to, template, { idempotencyKey = null } = {}) {
+export async function sendWelcome(env, to, template, { idempotencyKey = null, request } = {}) {
   return sendTransactionalEmail(env, {
     to,
     subject: welcomeSubject(template.lang),
@@ -303,7 +304,7 @@ export async function sendWelcome(env, to, template, { idempotencyKey = null } =
       "List-Unsubscribe": `<${template.unsubscribeUrl}>`,
       "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
     },
-  });
+  }, { kind: "welcome", request });
 }
 
 async function unsubscribeLink(env, subKey) {

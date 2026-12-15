@@ -1,3 +1,5 @@
+import { RESEND_API_ORIGIN } from "./mail_transport.mjs";
+
 // The provider's daily usage includes inbound mail and all sending paths.
 export function providerDailyQuota(report) {
   const daily = report?.emails?.daily;
@@ -13,7 +15,7 @@ export function providerDailyQuota(report) {
 }
 
 export async function readProviderDailyQuota(env) {
-  const res = await fetch("https://api.resend.com/usage", {
+  const res = await fetch(`${RESEND_API_ORIGIN}/usage`, {
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}` },
     signal: AbortSignal.timeout(8000),
     // Workers returns redirects to the caller in manual mode. The status

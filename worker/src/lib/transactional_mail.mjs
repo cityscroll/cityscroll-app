@@ -9,7 +9,7 @@
 // network, parse, 408/409, and 5xx failures are `indeterminate` (safe to retry
 // the same idempotency key); other non-2xx responses are `rejected`.
 
-const RESEND_ENDPOINT = "https://api.resend.com/emails";
+import { deliverMail } from "./mail_transport.mjs";
 
 /**
  * Send one transactional email through the engine's existing Resend sender.
@@ -24,26 +24,20 @@ const RESEND_ENDPOINT = "https://api.resend.com/emails";
  * @returns {Promise<object>} the provider response body on acceptance.
  * @throws {Error & {deliveryStatus:"indeterminate"|"rejected"}} on failure.
  */
-export async function sendTransactionalEmail(env, { to, subject, html, idempotencyKey = null, headers = undefined } = {}) {
+export async function sendTransactionalEmail(
+  env,
+  { to, subject, html, idempotencyKey = null, headers = undefined } = {},
+  { kind = "transactional", request } = {},
+) {
   // The sender is operational configuration (set in wrangler [vars]), never a
   // hardcoded address: ALERTS_FROM is the engine's canonical transactional sender.
   const from = env.ALERTS_FROM || env.ALERTS_REPLY_TO;
-  const requestHeaders = {
-    "content-type": "application/json",
-    authorization: `Bearer ${env.RESEND_API_KEY}`,
-  };
-  if (idempotencyKey) requestHeaders["Idempotency-Key"] = idempotencyKey;
-
   const body = { from, to, subject, html };
   if (headers) body.headers = headers;
 
   let response;
   try {
-    response = await fetch(RESEND_ENDPOINT, {
-      method: "POST",
-      headers: requestHeaders,
-      body: JSON.stringify(body),
-    });
+    response = await deliverMail(env, body, { kind, request, idempotencyKey });
   } catch (error) {
     error.deliveryStatus = "indeterminate";
     throw error;

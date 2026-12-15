@@ -1,3 +1,4 @@
+import { deliverMail } from "./lib/mail_transport.mjs";
 import { feedbackNotificationSender } from "./feedback.mjs";
 
 // Technical notices use a dedicated mailbox, independent of user feedback routing.
@@ -11,11 +12,7 @@ export async function notifyOperator(env, { subject, text, html }) {
     text,
     html: html || `<pre style="white-space:pre-wrap">${String(text).replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]))}</pre>`,
   };
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { "content-type": "application/json", authorization: `Bearer ${env.RESEND_API_KEY}` },
-    body: JSON.stringify(payload),
-  });
+  const res = await deliverMail(env, payload, { kind: "operator" });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
   return res.json();
 }
