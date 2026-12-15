@@ -204,6 +204,8 @@ if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
   # A malformed switches file is a failed run, never a quiet "off".
   group_switches="$(node tools/release_group_switches.mjs --group procurement)" || exit 1
   if [[ "$group_switches" == stage=1* ]]; then
+    # A cohort denied by the group gate must not retry as individual datasets.
+    group_extra_flags+=(--skip-group-members)
     mkdir -p .artifacts
     set +e
     node tools/publish_data_release.mjs "${r2_args[@]}" --stage-group procurement \
@@ -219,9 +221,6 @@ if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
         --receipt-out .artifacts/r2-group-promotion-receipt.json
       group_status=$?
       set -e
-      if [ "$group_status" -eq 0 ]; then
-        group_extra_flags+=(--skip-group-members)
-      fi
     fi
     if [ "$group_status" -ne 0 ]; then
       echo "R2 release-group publication exited $group_status; the active group is unchanged. Retired paths stay out of Git; the last promoted group remains active." >&2

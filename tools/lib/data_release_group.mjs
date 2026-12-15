@@ -287,6 +287,7 @@ export async function stageReleaseGroup({
   now = () => new Date(),
   concurrency = DEFAULT_CONCURRENCY,
   policyFor = (member) => readSourcePolicy(rootDir, member.source_policy_id),
+  verifyCandidate = null,
 }) {
   if (!store) throw new Error("store is required");
   if (!producerCommit) throw new Error("producerCommit is required to stage a group");
@@ -375,6 +376,13 @@ export async function stageReleaseGroup({
     members: memberRecords,
     derivation_hash: derivationHash,
   }, { groupName });
+  if (verifyCandidate) {
+    try {
+      await verifyCandidate(descriptor, prepared);
+    } catch (error) {
+      throw await failure(store, groupName, "candidate_review_required", error.message, { ...base, group_id: groupId });
+    }
+  }
   const descriptorBytes = jsonBytes(descriptor);
   const descriptorKey = groupKeyFor(groupName, groupId);
   const wrote = await putIfAbsentOrSame(store, descriptorKey, descriptorBytes, "group descriptor");

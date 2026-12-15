@@ -29,10 +29,6 @@
       "reason": "The pinned client interoperability receipt contains the refreshed provider semantic hashes."
     },
     {
-      "path": "warehouse/fixtures/authority-native-procurement/institution_source_census.v1.json",
-      "reason": "Only measured census fields move with refreshed populations; source review remains frozen."
-    },
-    {
       "path": "test/fixtures/comparative_signal_evaluation/frozen-cases.json",
       "reason": "The precision gate matches the refreshed award measurement against this inspection. A peer-count movement that keeps the same award, rank, and agency is recorded here with the snapshot date, and that record has to travel with the refresh."
     },
@@ -764,7 +760,7 @@
     {
       "builder": "tools/check_institution_source_census.mjs",
       "disposition": "review-only",
-      "reason": "The measured artifact fingerprints and DOE counts are rebuilt separately. This checker validates the frozen source review; the refresh does not repeat that human review or advance its observation date."
+      "reason": "This checker validates the frozen source review. Production procurement staging independently records the DOE movement replay in its run receipts."
     }
   ],
   "additional_gate_builders": [

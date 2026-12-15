@@ -1,278 +1,308 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-
+import assert from "node:assert/strict";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import test from "node:test";
+import { gzipSync } from "node:zlib";
 import {
-  DOE_REVIEWED_CHECKBOOK_ADDITIONS,
-  DOE_REVIEWED_WINDOW_EXPIRATIONS,
-  checkCensus,
-  doeCensusCountDecision,
-  doeCensusReviewRecord,
-  loadServedDoeContractIds,
-  refreshExistingSnapshot,
-} from '../tools/check_institution_source_census.mjs';
+  DOE_CENSUS_PATH, rebuildInstitutionCensus, replayDoeCensus,
+} from "../ops/first-class-refresh/rebuild-institution-census.mjs";
+import { buildSharedProcurementReadModelShardArtifacts } from "../site/procurement_read_model_shards.mjs";
+import { buildProcurementArtifacts } from "../tools/build_shared_procurement_read_model.mjs";
+import { checkReviewedCensus } from "../tools/check_institution_source_census.mjs";
+import { SPINE_SOURCE_PATH, sha256Bytes } from "../tools/lib/procurement_index_coherence.mjs";
+import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
+import {
+  DOE_CENSUS_RECEIPT, censusPageEvidence, createCheckbookCensusAcquisition, verifyCheckbookCensusAcquisition,
+} from "../warehouse/lib/checkbook_census_acquisition.mjs";
+import { selectCheckbookContractsForGraph } from "../warehouse/lib/checkbook_contracts.mjs";
+import { PROCUREMENT_GROUP_VIEW_SCHEMA } from "../site/procurement_release_reader.mjs";
+import { stageReleaseGroup } from "../tools/lib/data_release_group.mjs";
+import { createLocalObjectStore } from "../tools/publish_data_release.mjs";
+import { groupKeyFor } from "../worker/src/lib/data_plane_manifest.mjs";
 
-const census = JSON.parse(readFileSync(
-  fileURLToPath(new URL('../warehouse/fixtures/authority-native-procurement/institution_source_census.v1.json', import.meta.url)),
-  'utf8',
-));
-const supersededReview = census.doe_missing_record_census.superseded_human_review;
-const checkoutModel = JSON.parse(readFileSync(
-  new URL('../site/data/shared_procurement_read_model.json', import.meta.url),
-));
-// Required CI still builds the pinned December 10 cohort. Keep verifying its
-// frozen fingerprints while the separate guard change handles rolling inputs.
-const usesSupersededSnapshot = checkoutModel.generated_at === supersededReview?.measured_at;
+const census = JSON.parse(readFileSync(new URL(`../${DOE_CENSUS_PATH}`, import.meta.url)));
+const baselinePull = "2026-12-14T18:00:00.000Z";
+const candidatePull = "2026-12-16T18:00:00.000Z";
+const producer = "a".repeat(40);
+const checkbook = "checkbook_contracts";
+const protectedPair = "city_record+passport_public_contracts";
+const protectedPassport = "passport_public_contracts";
+const agency = "Department of Education";
+const beforeGroup = "20261214T180000Z-aaaaaaaaaaaa";
+const beforeRelease = "20261214T180000Z-bbbbbbbbbbbb";
+const afterGroup = "20261216T180000Z-cccccccccccc";
+const afterRelease = "20261216T180000Z-dddddddddddd";
+const json = (value) => Buffer.from(JSON.stringify(value));
 
-test('institution source census is internally consistent and fail-closed', () => {
-  if (usesSupersededSnapshot) {
-    for (const { path, sha256 } of Object.values(supersededReview.snapshot.artifacts)) {
-      const artifact = readFileSync(new URL(`../${path}`, import.meta.url));
-      assert.equal(createHash('sha256').update(artifact).digest('hex'), sha256, path);
-    }
-    assert.throws(checkCensus, /browse_rows fingerprint drifted/);
-    return;
-  }
-  // sources/fixtures/doe_canonical_rows are the committed census's own counts — this
-  // gate only requires checkCensus() to still agree with the committed fixture (via its
-  // sha256/count consistency checks) and that no DOE corpus has been demonstrated missing,
-  // not a second hardcoded copy of population counts that drift with a routine data refresh.
-  assert.deepEqual(checkCensus(), {
-    sources: census.sources.length,
-    fixtures: census.fixtures.length,
-    doe_rows: census.doe_missing_record_census.doe_canonical_rows,
-    doe_missing_rows: 0
-  });
-});
-
-test('refresh accepts the re-reviewed DOE count and refuses a different one', () => {
+test("the one-time DOE re-baseline keeps the reviewed inventory and its evidence", () => {
+  checkReviewedCensus(census);
   const section = census.doe_missing_record_census;
-  const servedIds = loadServedDoeContractIds();
-  const reviewedAdditions = [...DOE_REVIEWED_CHECKBOOK_ADDITIONS].sort();
-  assert.equal(section.demonstrated_missing_rows, 0);
-  assert.equal(section.production_card_proposed, false);
-  const evidenceDay = String(section.re_review.evidence_artifact || "").match(/doe-census-(\d{4}-\d{2}-\d{2})\//)?.[1];
-  assert.ok(evidenceDay, "the DOE review evidence path names the review day");
-  assert.equal(section.re_review.reviewed_at, evidenceDay);
-  assert.equal(section.re_review.reviewer, 'delegated reviewer');
-  assert.equal(section.re_review.authority, 'standing site-owner direction');
-  if (usesSupersededSnapshot) {
-    assert.equal(servedIds.size, supersededReview.measured_doe_canonical_rows);
-    assert.equal(supersededReview.status, 'superseded');
-    assert.equal(supersededReview.resolved_at, section.re_review.reviewed_at);
-  } else if (section.pending_human_review) {
-    assert.equal(servedIds.size, section.pending_human_review.measured_doe_canonical_rows);
-    assert.notEqual(servedIds.size, section.doe_canonical_rows);
-    assert.equal(typeof section.pending_human_review.reason, 'string');
-  } else {
-    assert.equal(servedIds.size, section.doe_canonical_rows);
+  const review = section.re_review;
+  const evidence = readFileSync(new URL(`../${review.evidence_artifact}`, import.meta.url), "utf8");
+  const [header, ...movements] = evidence.trimEnd().split("\n");
+  assert.equal(header, "contract_id,direction,cause_class,award_day,registration_date");
+  const ids = new Set();
+  const removed = [];
+  const added = [];
+  const causes = { window_expiry: 0, window_entry: 0, registered_feed_entry: 0 };
+  for (const movement of movements) {
+    const [id, direction, cause] = movement.split(",");
+    assert.ok(!ids.has(id), id);
+    assert.ok(Object.hasOwn(causes, cause), cause);
+    assert.equal(direction, cause === "window_expiry" ? "removed" : "added", id);
+    ids.add(id);
+    causes[cause] += 1;
+    (direction === "added" ? added : removed).push(id);
   }
-
-  const reviewedExpirations = [...DOE_REVIEWED_WINDOW_EXPIRATIONS].sort();
-  const servedMatchesReview = !section.pending_human_review && !usesSupersededSnapshot;
-  if (section.re_review.reviewed_at === '2026-12-15') {
-    const review = section.re_review;
-    const evidence = readFileSync(new URL(`../${review.evidence_artifact}`, import.meta.url), 'utf8');
-    const [header, ...movements] = evidence.trimEnd().split('\n');
-    assert.equal(header, 'contract_id,direction,cause_class,award_day,registration_date');
-    const ids = new Set();
-    const added = [];
-    const removed = [];
-    const causeCounts = { window_expiry: 0, window_entry: 0, registered_feed_entry: 0 };
-    for (const movement of movements) {
-      const [id, direction, cause] = movement.split(',');
-      assert.ok(!ids.has(id), `duplicate movement for ${id}`);
-      ids.add(id);
-      assert.ok(Object.hasOwn(causeCounts, cause), cause);
-      assert.equal(direction, cause === 'window_expiry' ? 'removed' : 'added', id);
-      causeCounts[cause] += 1;
-      (direction === 'added' ? added : removed).push(id);
-      if (servedMatchesReview) assert.equal(servedIds.has(id), direction === 'added', id);
-    }
-    assert.deepEqual(causeCounts, { window_expiry: 97, window_entry: 40, registered_feed_entry: 17 });
-    assert.deepEqual(added.sort(), review.added_contract_ids);
-    assert.deepEqual(removed.sort(), review.removed_contract_ids);
-    assert.equal(review.previous_doe_canonical_rows, 4663);
-    assert.equal(section.doe_canonical_rows, review.previous_doe_canonical_rows + added.length - removed.length);
-    assert.deepEqual(section.doe_source_combinations, {
-      'city_record+passport_public_contracts': 431,
-      passport_public_contracts: 7,
-      checkbook_contracts: 4185,
-    });
-  } else if (section.re_review.reviewed_at === '2026-12-06') {
-    // The reviewed 2026-12-06 movement has been applied by a refresh.
-    assert.deepEqual([...section.re_review.added_contract_ids].sort(), reviewedAdditions);
-    assert.deepEqual([...section.re_review.removed_contract_ids].sort(), reviewedExpirations);
-    assert.equal(section.re_review.previous_doe_canonical_rows, 4678);
-    assert.equal(
-      section.doe_canonical_rows,
-      4678 + reviewedAdditions.length - reviewedExpirations.length,
-    );
-    assert.equal(section.doe_canonical_rows, 4663);
-    assert.match(section.re_review.reason, /9 newly observed Department of Education Checkbook contracts, and 24 expirations at the 365-day lower cutoff/);
-    if (servedMatchesReview) {
-      for (const id of reviewedAdditions) assert.equal(servedIds.has(id), true);
-      for (const id of reviewedExpirations) assert.equal(servedIds.has(id), false);
-    }
-  } else if (section.re_review.reviewed_at === '2026-12-05') {
-    // The 2026-12-06 movement is reviewed but not yet applied: the census still
-    // records the 2026-12-05 population, and the served population must still be
-    // that one, with every reviewed expiration served and no reviewed addition
-    // served. A served population that moved without the census does not pass.
-    assert.equal(section.doe_canonical_rows, 4678);
-    assert.equal(section.re_review.previous_doe_canonical_rows, 4682);
-    assert.match(section.re_review.reason, /8 newly observed Department of Education Checkbook contracts, and 12 expirations at the 365-day lower cutoff/);
-    if (servedMatchesReview) {
-      for (const id of reviewedAdditions) assert.equal(servedIds.has(id), false);
-      for (const id of reviewedExpirations) assert.equal(servedIds.has(id), true);
-    }
-  } else if (section.re_review.reviewed_at === '2026-12-04') {
-    // The 2026-12-05 movement is reviewed but not yet applied: the census still
-    // records the 2026-12-04 population, and the served population must still be
-    // that one, with every reviewed expiration served and no reviewed addition
-    // served. A served population that moved without the census does not pass.
-    assert.equal(section.doe_canonical_rows, 4682);
-    assert.equal(section.re_review.previous_doe_canonical_rows, 4679);
-    assert.match(section.re_review.reason, /13 newly observed Department of Education Checkbook contracts, and 10 expirations at the 365-day lower cutoff/);
-    if (servedMatchesReview) {
-      for (const id of reviewedAdditions) assert.equal(servedIds.has(id), false);
-      for (const id of reviewedExpirations) assert.equal(servedIds.has(id), true);
-    }
-  } else if (section.re_review.added_contract_ids) {
-    assert.deepEqual([...section.re_review.added_contract_ids].sort(), reviewedAdditions);
-    assert.equal(section.doe_canonical_rows, 4677 + reviewedAdditions.length);
-    assert.equal(section.re_review.previous_doe_canonical_rows, 4677);
-    if (servedMatchesReview) {
-      for (const id of reviewedAdditions) assert.equal(servedIds.has(id), true);
-    }
-  } else {
-    assert.equal(section.doe_canonical_rows, 4677);
-    assert.equal(section.re_review.previous_doe_canonical_rows, 4679);
-    assert.match(section.re_review.reason, /0 newly observed Checkbook-only contracts and 2 expirations at the 365-day lower cutoff/);
-    if (servedMatchesReview) {
-      for (const id of reviewedAdditions) assert.equal(servedIds.has(id), false);
-    }
-  }
-
-  const accepted = refreshExistingSnapshot({ write: false });
-  assert.equal(accepted.recordedCount, section.doe_canonical_rows);
-  if (accepted.pendingHumanReview) {
-    const measurement = usesSupersededSnapshot ? supersededReview : section.pending_human_review;
-    assert.equal(accepted.measuredCount, measurement.measured_doe_canonical_rows);
-  } else {
-    assert.equal(accepted.measuredCount, section.doe_canonical_rows);
-  }
-
-  assert.throws(
-    () => refreshExistingSnapshot({
-      recordedDoeCanonicalRows: section.doe_canonical_rows,
-      measuredDoeCanonicalRows: section.doe_canonical_rows + 1,
-    }),
-    new RegExp(`DOE canonical row count changed \\(${section.doe_canonical_rows} -> ${section.doe_canonical_rows + 1}\\)`),
-  );
-});
-
-test('DOE census count moves only for the reviewed Checkbook additions', () => {
-  const recorded = new Set(['kept-a', 'kept-b']);
-  assert.equal(doeCensusCountDecision({
-    recordedIds: recorded,
-    measuredIds: new Set(recorded),
-    recordedCount: 2,
-  }).action, 'keep');
-
-  const measured = new Set([...recorded, ...DOE_REVIEWED_CHECKBOOK_ADDITIONS]);
-  const applied = doeCensusCountDecision({
-    recordedIds: recorded,
-    measuredIds: measured,
-    recordedCount: 2,
-  });
-  // With no reviewed additions pending, an identical set is a plain keep.
-  assert.equal(applied.action, DOE_REVIEWED_CHECKBOOK_ADDITIONS.length ? 'apply_reviewed_additions' : 'keep');
-  assert.equal(applied.count, 2 + DOE_REVIEWED_CHECKBOOK_ADDITIONS.length);
-
-  const extra = doeCensusCountDecision({
-    recordedIds: recorded,
-    measuredIds: new Set([...measured, 'CT1-extra']),
-    recordedCount: 2,
-  });
-  assert.equal(extra.action, 'refuse');
-
-  const swapped = doeCensusCountDecision({
-    recordedIds: recorded,
-    measuredIds: new Set(['kept-a', ...DOE_REVIEWED_CHECKBOOK_ADDITIONS, 'CT1-swapped']),
-    recordedCount: 2,
-  });
-  assert.equal(swapped.action, 'refuse');
-  assert.match(swapped.reason, /unreviewed contract-id difference/);
-
-  if (DOE_REVIEWED_CHECKBOOK_ADDITIONS.length) {
-    const additionRecord = doeCensusReviewRecord({
-      decision: applied,
-      previous: { reviewed_at: '2026-11-27' },
-      reviewedAt: '2026-11-29',
-    });
-    assert.equal(additionRecord.previous_doe_canonical_rows, applied.count - applied.added.length);
-    assert.equal(additionRecord.removed_contract_ids, undefined);
-    assert.equal(additionRecord.reason, `${applied.added.length} newly observed Department of Education Checkbook contracts, inside the 365-day award window`);
+  assert.deepEqual(causes, { window_expiry: 97, window_entry: 40, registered_feed_entry: 17 });
+  assert.deepEqual(added.sort(), review.added_contract_ids);
+  assert.deepEqual(removed.sort(), review.removed_contract_ids);
+  assert.equal(section.doe_canonical_rows, 4623);
+  assert.equal(section.doe_canonical_rows, review.previous_doe_canonical_rows + added.length - removed.length);
+  assert.equal(section.superseded_human_review.status, "superseded");
+  for (const { path, sha256 } of Object.values(section.superseded_human_review.snapshot.artifacts)) {
+    const artifact = new URL(`../${path}`, import.meta.url);
+    if (existsSync(artifact)) assert.equal(sha256Bytes(readFileSync(artifact)), sha256, path);
   }
 });
 
-test('DOE census count moves for the reviewed additions together with the reviewed expiration', () => {
-  const expirations = [...DOE_REVIEWED_WINDOW_EXPIRATIONS].sort();
-  const additions = [...DOE_REVIEWED_CHECKBOOK_ADDITIONS].sort();
-  const recorded = new Set(['kept-a', ...expirations]);
-  const measured = new Set(['kept-a', ...additions]);
-  const applied = doeCensusCountDecision({
-    recordedIds: recorded,
-    measuredIds: measured,
-    recordedCount: recorded.size,
-  });
-  assert.equal(applied.action, 'apply_reviewed_window_movement');
-  assert.equal(applied.count, measured.size);
-  assert.deepEqual(applied.added, additions);
-  assert.deepEqual(applied.removed, expirations);
-  assert.equal(applied.count, recorded.size - expirations.length + additions.length);
+function raw(id, start, registered = "2025-11-01") {
+  return {
+    id, start, registered, sourceFiscalYears: ["2027"], agency, vendor: `Vendor ${id}`,
+    vendorRecordType: "Prime Vendor", status: "registered", current: 1000,
+  };
+}
 
-  const removalOnly = doeCensusCountDecision({
-    recordedIds: recorded,
-    measuredIds: new Set(['kept-a']),
-    recordedCount: recorded.size,
+function acquisition(rows, pulledAt) {
+  const pages = [];
+  for (let i = 0; i < rows.length; i += 2) {
+    pages.push(censusPageEvidence({
+      fiscal_year: 2027, offset: i + 1, record_count: rows.length,
+      sha256: "9".repeat(64), rows: rows.slice(i, i + 2),
+    }));
+  }
+  return createCheckbookCensusAcquisition({
+    source: {
+      endpoint: "https://www.checkbooknyc.com/api",
+      type_of_data: "Contracts", status: "registered", category: "expense", fiscal_years: [2027],
+      started_at: pulledAt, pulled_at: pulledAt, verified_at: pulledAt,
+    },
+    pageSize: 2, pages, verificationPages: structuredClone(pages), rawRows: rows,
   });
-  // Removal alone is the reviewed movement only when no reviewed additions are pending.
-  assert.equal(removalOnly.action, additions.length ? 'refuse' : 'apply_reviewed_window_movement');
-  const partialRemoval = doeCensusCountDecision({
-    recordedIds: recorded,
-    measuredIds: new Set(['kept-a', expirations[0]]),
-    recordedCount: recorded.size,
-  });
-  assert.equal(partialRemoval.action, 'refuse');
+}
 
-  const otherRemoval = doeCensusCountDecision({
-    recordedIds: new Set(['kept-a', 'CT-other']),
-    measuredIds: measured,
-    recordedCount: 2,
-  });
-  assert.equal(otherRemoval.action, 'refuse');
+const expiring = raw("EXPIRING", "2025-12-15");
+const entering = raw("ENTERING", "2026-12-15");
+const newContract = raw("NEW", "2026-04-01", "2026-12-15");
+const retained = raw("RETAINED", "2026-01-01");
+const fixtureBefore = [expiring, entering, retained];
+const fixtureAfter = [...fixtureBefore, newContract];
 
-  const record = doeCensusReviewRecord({
-    decision: applied,
-    previous: { reviewed_at: '2026-11-30' },
-    reviewedAt: '2026-12-06',
-  });
-  assert.equal(record.reviewed_at, '2026-12-06');
-  assert.equal(record.previous_doe_canonical_rows, applied.count - applied.added.length + applied.removed.length);
-  assert.deepEqual(record.added_contract_ids, additions);
-  assert.deepEqual(record.removed_contract_ids, expirations);
-  assert.equal(record.evidence_artifact, 'docs/evidence/authority-native-procurement/doe-census-2026-12-06/movement.csv');
-  assert.match(record.reason, /9 newly observed Department of Education Checkbook contracts, and 24 expirations at the 365-day lower cutoff/);
+function served(id, sources = [checkbook]) {
+  return {
+    agency_name: agency, contract_id: id, source_systems: sources,
+    checkbook_source_contract_id: id, checkbook_source_observations: 1,
+  };
+}
 
-  const evidence = readFileSync(
-    fileURLToPath(new URL('../docs/evidence/authority-native-procurement/doe-census-2026-12-06/movement.csv', import.meta.url)),
-    'utf8',
-  );
-  for (const id of [...additions, ...expirations]) assert.match(evidence, new RegExp(id));
-  assert.match(evidence, /2025-12-06/);
-  assert.match(evidence, /expired_before_floor/);
+function comparison(afterRows = fixtureAfter) {
+  const protectedRows = [served("PAIR", ["city_record", "passport_public_contracts"]), served("PASSPORT", ["passport_public_contracts"])];
+  return {
+    reviewed: { doe_source_combinations: { [protectedPair]: 1, [protectedPassport]: 1, [checkbook]: 2 } },
+    before: {
+      rows: [...protectedRows, served("EXPIRING"), served("RETAINED")],
+      modelTime: baselinePull, acquisition: verifyCheckbookCensusAcquisition(acquisition(fixtureBefore, baselinePull)),
+    },
+    after: {
+      rows: [...protectedRows, served("ENTERING"), served("NEW"), served("RETAINED")],
+      modelTime: candidatePull, acquisition: verifyCheckbookCensusAcquisition(acquisition(afterRows, candidatePull)),
+    },
+    receipt: {},
+  };
+}
+
+test("replays a lower-cutoff expiry, an upper-cutoff entry and an exact new registration", () => {
+  const input = comparison();
+  replayDoeCensus(input);
+  const { movements } = input.receipt;
+  assert.deepEqual(movements.map((item) => [item.contract_id, item.direction, item.cause]), [
+    ["ENTERING", "added", "window_crossing"],
+    ["NEW", "added", "new_registration"],
+    ["EXPIRING", "removed", "window_crossing"],
+  ]);
+  assert.deepEqual(movements[0].before.award_date, { field: "start_date", value: "2026-12-15", day: "2026-12-15" });
+  assert.deepEqual(movements[0].before.amount, { value: 1000, min_exclusive: 0, max_exclusive: 10000000000, passes: true });
+  assert.deepEqual(movements[0].before.window_utc, { lower_inclusive: "2025-12-14", upper_inclusive: "2026-12-14" });
+  assert.deepEqual(movements[0].after.window_utc, { lower_inclusive: "2025-12-16", upper_inclusive: "2026-12-16" });
+  assert.deepEqual([movements[0].before.eligible, movements[0].after.eligible], [false, true]);
+  assert.deepEqual([movements[2].before.eligible, movements[2].after.eligible], [true, false]);
+  assert.equal(movements[1].before.exact_id_in_registered_acquisition, false);
+  assert.equal(movements[1].registration_date, "2026-12-15");
+});
+
+test("an unexplained ID blocks even when all candidate source counts are unchanged", () => {
+  const input = comparison([expiring, entering, retained, raw("UNEXPLAINED", "2025-12-01", "2026-12-15")]);
+  input.after.rows[3] = served("UNEXPLAINED");
+  assert.throws(() => replayDoeCensus(input), /Unexplained DOE Checkbook-only added contract UNEXPLAINED/);
+});
+
+test("a same-count ID substitution in either protected group blocks", () => {
+  for (const [index, sources] of [[0, ["city_record", "passport_public_contracts"]], [1, ["passport_public_contracts"]]]) {
+    const input = comparison();
+    input.after.rows[index] = served("REPLACEMENT", sources);
+    assert.throws(() => replayDoeCensus(input), /Protected DOE contract ID set changed/);
+  }
+});
+
+test("a partial page set or equal-count replacement of a source key blocks", () => {
+  const missing = acquisition(fixtureAfter, candidatePull);
+  missing.pages.pop();
+  assert.throws(() => verifyCheckbookCensusAcquisition(missing), /Partial or unstable Checkbook page coverage.*offset 3/);
+
+  const unstable = acquisition(fixtureAfter, candidatePull);
+  unstable.verification_pages[0].keys[0] = JSON.stringify(["REPLACED", "prime vendor", null]);
+  assert.throws(() => verifyCheckbookCensusAcquisition(unstable), /Unstable Checkbook source key coverage/);
+});
+
+test("a candidate row registered before the baseline pull does not prove later registration", () => {
+  const input = comparison([expiring, entering, retained, { ...newContract, registered: "2026-12-13" }]);
+  assert.throws(() => replayDoeCensus(input), /Registration date does not prove a later Checkbook registration for NEW/);
+  const future = comparison([expiring, entering, retained, { ...newContract, registered: "2026-12-16T19:00:00Z" }]);
+  assert.throws(() => replayDoeCensus(future), /Registration date does not prove a later Checkbook registration for NEW/);
+});
+
+test("ambiguous joins, status changes and identity corrections require review", () => {
+  const ambiguous = comparison();
+  ambiguous.after.rows[2] = { ...served("ENTERING"), checkbook_source_observations: 2 };
+  assert.throws(() => replayDoeCensus(ambiguous), /Ambiguous exact Checkbook observation join/);
+
+  const corrected = comparison([{ ...expiring, vendor: "Changed vendor" }, entering, retained, newContract]);
+  assert.throws(() => replayDoeCensus(corrected), /Checkbook identity or agency correction/);
+
+  const changed = comparison();
+  changed.after.acquisition.rows.get("ENTERING").status = "pending";
+  assert.throws(() => replayDoeCensus(changed), /registered status for ENTERING/);
+});
+
+function modelFixture(rows, vintage, releaseId) {
+  const proof = acquisition(rows, vintage);
+  const proofBytes = json(proof);
+  const proofSha = sha256Bytes(proofBytes);
+  const selection = selectCheckbookContractsForGraph(proof.rows, [], [], { now: vintage });
+  const spine = {
+    generated_at: vintage,
+    sources: { [checkbook]: {
+      population_backed: true, pulled_at: vintage, census_acquisition_sha256: proofSha,
+      population: { sha256: proof.normalized_sha256 },
+    } },
+    rows: { checkbook_contracts: selection.rows },
+  };
+  const { model } = buildProcurementArtifacts(spine, { rows: [] }, { mtaSources: { rows: [] } });
+  const { manifest, shards } = buildSharedProcurementReadModelShardArtifacts(model);
+  const manifestBytes = json(manifest);
+  const files = new Map([
+    ["shared_procurement_read_model.json", manifestBytes],
+    ...shards.map((shard, i) => [manifest.shards[i].path, Buffer.from(`${JSON.stringify(shard, null, 2)}\n`)]),
+  ]);
+  const member = {
+    dataset_id: "shared-procurement-read-model", release_id: releaseId,
+    observed_at: vintage, manifest_sha256: sha256Bytes(json([...files.keys()])),
+    files: [...files].map(([path, bytes]) => ({ path, sha256: sha256Bytes(bytes), bytes: bytes.length })),
+  };
+  return { spine, proofBytes, proofSha, member, files, modelSha: sha256Bytes(manifestBytes) };
+}
+
+test("retired Browse shards use the pinned published release and write a fail-closed receipt", async () => {
+  await withTempDir("doe-census", async (root) => {
+    const old = modelFixture(fixtureBefore, baselinePull, beforeRelease);
+    const next = modelFixture(fixtureAfter, candidatePull, afterRelease);
+    const requests = [];
+    const basePath = `/data/releases/procurement/${beforeGroup}/`;
+    const transport = async (path) => {
+      requests.push(path);
+      assert.ok(path.startsWith(basePath), path);
+      const suffix = path.slice(basePath.length);
+      if (suffix === "descriptor.json") {
+        return Response.json({
+          schema: PROCUREMENT_GROUP_VIEW_SCHEMA, group_id: beforeGroup, group_name: "procurement",
+          schema_major: 1, producer_commit: producer, members: [old.member],
+        });
+      }
+      const bytes = old.files.get(suffix);
+      return bytes ? new Response(bytes, { headers: {
+        "x-cityscroll-data-group": beforeGroup, "x-cityscroll-data-sha256": sha256Bytes(bytes),
+      } }) : new Response(null, { status: 404 });
+    };
+    const fixtureCensus = structuredClone(census);
+    Object.assign(fixtureCensus.doe_missing_record_census, {
+      doe_canonical_rows: 2,
+      doe_source_combinations: { [protectedPair]: 0, [protectedPassport]: 0, [checkbook]: 2 },
+      re_review: { release_group: beforeGroup, model_release: beforeRelease, checkbook_acquisition_sha256: old.proofSha },
+    });
+    fixtureCensus.existing_snapshot = { generated_at: baselinePull, artifacts: { shared_read_model: { sha256: old.modelSha } } };
+    const censusBytes = json(fixtureCensus);
+    const evidenceDir = join(root, "acquisitions");
+    const write = (path, bytes) => {
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, bytes);
+    };
+    write(join(root, DOE_CENSUS_PATH), censusBytes);
+    write(join(root, SPINE_SOURCE_PATH), json(next.spine));
+    write(join(evidenceDir, `${old.proofSha}.json.gz`), gzipSync(old.proofBytes));
+    write(join(evidenceDir, `${next.proofSha}.json.gz`), gzipSync(next.proofBytes));
+    const run = () => rebuildInstitutionCensus({
+      root, transport, evidenceDir, modelFiles: next.files,
+      descriptor: { group_id: afterGroup, producer: { commit: producer }, members: [next.member] },
+    });
+    const accepted = await run();
+    assert.equal(accepted.status, "accepted");
+    assert.ok(requests.some((path) => path.endsWith("/shared_procurement_read_model/shard-000.json")));
+    assert.equal(accepted.before.release_id, beforeRelease);
+    assert.equal(accepted.before.output_sha256, old.member.manifest_sha256);
+    assert.equal(accepted.before.acquisition_sha256, old.proofSha);
+    assert.equal(accepted.before.coverage[0].observed_rows, 3);
+    assert.equal(accepted.after.release_id, afterRelease);
+    assert.equal(accepted.after.spine_sha256, sha256Bytes(json(next.spine)));
+    assert.equal(accepted.movements.length, 3);
+
+    write(join(evidenceDir, `${next.proofSha}.json.gz`), gzipSync("{}"));
+    await assert.rejects(run, /DOE census pending review: Invalid candidate Checkbook acquisition receipt digest/);
+    const blocked = JSON.parse(readFileSync(join(root, DOE_CENSUS_RECEIPT)));
+    assert.equal(blocked.status, "pending_human_review");
+    assert.match(blocked.pending_human_review.reason, /Invalid candidate Checkbook acquisition receipt digest/);
+    assert.deepEqual(readFileSync(join(root, DOE_CENSUS_PATH)), censusBytes);
+
+    // Exercise the warehouse release boundary. A failed census must leave no
+    // stageable descriptor even though content-addressed blobs can exist.
+    const store = createLocalObjectStore(join(root, "store"));
+    const registry = JSON.parse(readFileSync(new URL("../ops/first-class-refresh/r2-data-plane-datasets.json", import.meta.url)));
+    const options = {
+      store, rootDir: root, registry, groupName: "procurement", producerCommit: producer,
+      now: () => new Date(candidatePull),
+      policyFor: () => ({ vintage_fields: ["generated_at"], hard_maximum_age_hours: 24 }),
+      verifyCandidate: (descriptor, prepared) => {
+        const files = prepared.find(({ member }) => member.dataset_id === next.member.dataset_id).hashed;
+        return rebuildInstitutionCensus({
+          root, descriptor, transport, evidenceDir,
+          modelFiles: new Map(files.map(({ servedPath, bytes }) => [servedPath.slice("data/".length), bytes])),
+        });
+      },
+    };
+    for (const [path, bytes] of next.files) write(join(root, "site/data", path), bytes);
+    write(join(root, "site/data/money_award_links.json"), json({
+      schema: "cityscroll.money_award_links.v1", generated_at: candidatePull, count: 1,
+    }));
+    let refusedGroup;
+    await assert.rejects(() => stageReleaseGroup(options), (error) => {
+      assert.equal(error.code, "candidate_review_required", error.message);
+      assert.match(error.receipt.failure_message, /Invalid candidate Checkbook acquisition receipt digest/);
+      refusedGroup = error.receipt.group_id;
+      return true;
+    });
+    assert.equal(await store.getBytes(groupKeyFor("procurement", refusedGroup)), null);
+    write(join(evidenceDir, `${next.proofSha}.json.gz`), gzipSync(next.proofBytes));
+    const staged = await stageReleaseGroup(options);
+    assert.equal(staged.status, "staged");
+    assert.equal(staged.group_id, refusedGroup);
+  });
 });

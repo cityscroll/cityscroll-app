@@ -530,3 +530,19 @@ A new ingest rewrites `warehouse/receipts/proof/ocp-recent-contract-awards_bulk_
 and `warehouse/manifests/wh02_load_manifest.json`, so the pinned checksums in
 `warehouse/derived_json_build_manifest.json#source_snapshot` must be restamped
 in the same change or the derived-JSON build boundary rejects the tree.
+
+### Department of Education contract census
+
+Production procurement staging reads the exact reviewed contract sets from the pinned
+published model. CI checks the frozen review without reading a publisher. The warehouse
+writes its census decision to `.artifacts/first-class-doe-census-receipt.json` and can stage
+only when that decision accepts the candidate.
+
+The Checkbook collector retains the registered expense acquisition by SHA-256 in
+`warehouse/raw/checkbook-contracts/census`, or under `CITYSCROLL_DOE_CENSUS_EVIDENCE_DIR`
+when set. Keep the reviewed acquisition in this warehouse evidence directory across
+checkout replacement. A new reviewed baseline must pin the group and model release, the
+model manifest SHA-256 and the matching `re_review.checkbook_acquisition_sha256` from the
+reviewed acquisition. The December 14 review predates retained page coverage. Until
+a reviewed acquisition with complete coverage is available for the pinned baseline,
+staging records pending review and leaves the prior group active.

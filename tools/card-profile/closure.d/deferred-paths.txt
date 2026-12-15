@@ -216,6 +216,7 @@ warehouse/fixtures/zap-projects/product_seed.csv
 warehouse/fixtures/zap-projects/sample.csv
 warehouse/lib/attachment_tables_extract.py
 warehouse/lib/attachment_text_extract.py
+warehouse/lib/checkbook_census_acquisition.mjs
 warehouse/lib/navigator_rfx_documents.mjs
 warehouse/lib/ocp_catalog_freshness.mjs
 warehouse/lib/procurement_parcel_relations.mjs

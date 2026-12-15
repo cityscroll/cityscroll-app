@@ -5292,7 +5292,6 @@
       "dependent_materializers": [
         "tools/build_analytical_performance_evidence.mjs",
         "tools/build_primary_documents.mjs",
-        "tools/check_institution_source_census.mjs",
         "tools/build_shared_procurement_read_model.mjs",
         "tools/build_procurement_evidence.mjs"
       ],
@@ -6181,8 +6180,7 @@
       ],
       "dependent_materializers": [
         "tools/build_money_resident_snapshot.mjs",
-        "tools/build_primary_documents.mjs",
-        "tools/check_institution_source_census.mjs"
+        "tools/build_primary_documents.mjs"
       ],
       "normal_refresh_cadence_hours": 24,
       "warning_age_hours": 336,
