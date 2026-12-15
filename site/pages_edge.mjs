@@ -2074,9 +2074,14 @@ async function handleBrowse(request, env, facet) {
   // The Rules document owns its own address: its agency filter is a display name,
   // which the legacy agency-to-scope rewrite below would turn into a facet it ignores.
   if (facet === "rules") return handleRulesPage(request, env, url);
-  // Land is a browse facet. People is a browse concept, so its same opt-in
-  // (`?ui=cap` or `PEOPLE_CAPABILITY_PAGE="true"`) is in handleBrowseConcept.
-  if (facet === "zoning" && url.searchParams.get("view") !== "map" && (url.searchParams.get("ui") === "cap" || env?.LAND_CAPABILITY_PAGE === "true")) {
+  // Land is a browse facet and now serves the capability page by default (unless
+  // map view or explicit `?ui=legacy` / `LAND_CAPABILITY_PAGE="false"` opt-out).
+  if (
+    facet === "zoning"
+    && url.searchParams.get("view") !== "map"
+    && url.searchParams.get("ui") !== "legacy"
+    && env?.LAND_CAPABILITY_PAGE !== "false"
+  ) {
     return handleLandPage(request, env, url);
   }
   const canonical = canonicalizeBrowseUrl(url.href);
@@ -2132,10 +2137,19 @@ async function handleConsultation(request, env, route) {
 
 async function handleBrowseConcept(request, env, concept) {
   const url = new URL(request.url);
-  // People is a browse concept, so the facet opt-in in handleBrowse never runs.
-  // Honor the same switch the land facet uses before the built directory is served.
-  if (concept === "people" && (url.searchParams.get("ui") === "cap" || env?.PEOPLE_CAPABILITY_PAGE === "true")) {
+  // People is a browse concept and now serves the capability page by default
+  // unless explicit `?ui=legacy` or `PEOPLE_CAPABILITY_PAGE="false"` opt-out.
+  if (
+    concept === "people"
+    && url.searchParams.get("ui") !== "legacy"
+    && env?.PEOPLE_CAPABILITY_PAGE !== "false"
+  ) {
     return handlePeoplePage(request, env, url);
+  }
+  if (concept === "places" && url.searchParams.get("ui") !== "legacy") {
+    const target = new URL("/near-you/", url.origin);
+    target.search = url.search;
+    return Response.redirect(target.toString(), 302);
   }
   return staticAsset(env, request, `/browse/${concept}/`);
 }

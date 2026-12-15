@@ -128,32 +128,46 @@ function capabilityAssetEnv() {
   };
 }
 
-test("Pages edge serves the people capability document for ?ui=cap and leaves the default directory on the built page", async () => {
+test("Pages edge serves people and zoning capability documents by default, keeps ?ui=legacy fallback, and redirects /browse/places/ to /near-you/", async () => {
   const env = capabilityAssetEnv();
-  const optedIn = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/people/?ui=cap"), env);
-  assert.equal(optedIn.status, 200);
-  assert.match(optedIn.headers.get("content-type"), /text\/html/);
-  const capabilityHtml = await optedIn.text();
+  const plainPeople = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/people/"), env);
+  assert.equal(plainPeople.status, 200);
+  assert.match(plainPeople.headers.get("content-type"), /text\/html/);
+  const capabilityHtml = await plainPeople.text();
   assert.match(capabilityHtml, /<title>People &amp; agencies/);
   assert.match(capabilityHtml, /data-capability-ref="organizations\.browse@1"/);
   assert.match(capabilityHtml, /Bronx Community Board 1/);
   assert.doesNotMatch(capabilityHtml, /legacy people directory/);
   assert.ok(Buffer.byteLength(capabilityHtml) < 35_000);
 
-  const zoning = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/zoning/?ui=cap"), env);
-  assert.equal(zoning.status, 200);
-  assert.match(await zoning.text(), /<title>Land-use applications/);
+  const filteredPeople = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/people/?q=Bronx"), env);
+  assert.equal(filteredPeople.status, 200);
+  assert.match(await filteredPeople.text(), /data-capability-ref="organizations\.browse@1"/);
 
-  const plain = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/people/"), env);
-  assert.equal(plain.status, 200);
-  assert.equal(plain.headers.get("cache-control"), "public, max-age=0, must-revalidate");
-  assert.match(await plain.text(), /legacy people directory/);
+  const legacyPeople = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/people/?ui=legacy"), env);
+  assert.equal(legacyPeople.status, 200);
+  assert.equal(legacyPeople.headers.get("cache-control"), "public, max-age=0, must-revalidate");
+  assert.match(await legacyPeople.text(), /legacy people directory/);
 
-  const filtered = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/people/?q=Bronx"), env);
-  assert.match(await filtered.text(), /legacy people directory/);
+  const plainZoning = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/zoning/"), env);
+  assert.equal(plainZoning.status, 200);
+  assert.match(await plainZoning.text(), /<title>Land-use applications/);
 
-  const places = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/places/?ui=cap"), env);
-  assert.match(await places.text(), /<title>Places<\/title>/);
+  const mapZoning = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/zoning/?view=map"), env);
+  assert.equal(mapZoning.status, 200);
+  assert.match(await mapZoning.text(), /legacy zoning/);
+
+  const legacyZoning = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/zoning/?ui=legacy"), env);
+  assert.equal(legacyZoning.status, 200);
+  assert.match(await legacyZoning.text(), /legacy zoning/);
+
+  const placesRedirect = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/places/?boro=Brooklyn"), env);
+  assert.equal(placesRedirect.status, 302);
+  assert.equal(placesRedirect.headers.get("location"), "https://cityscroll.org/near-you/?boro=Brooklyn");
+
+  const legacyPlaces = await edgeWorker.fetch(new Request("https://cityscroll.org/browse/places/?ui=legacy"), env);
+  assert.equal(legacyPlaces.status, 200);
+  assert.match(await legacyPlaces.text(), /<title>Places<\/title>/);
 });
 
 test("Tranche 2: contracts_capability_page uses singular grammar for 1 registered contract / 1 open RFP", () => {
