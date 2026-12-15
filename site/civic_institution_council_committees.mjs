@@ -528,9 +528,13 @@ export function councilCommitteeRolesForInstitution(canonicalId, inputs = {}) {
     });
   }
   const resolved = resolveCouncilCommitteeRoles(inputs);
+  const proceedingBodyIds = new Set([
+    ZONING_FRANCHISES_BODY_ID,
+    ...proceedingRows(inputs.proceedings || defaultProceedings).map((row) => exactBodyId(row.body_id)).filter(Boolean),
+  ]);
   const keep = (edge) => (
-    edge.relation_id === "has_committee"
-    || edge.relation_id === "part_of"
+    (edge.relation_id === "has_committee" && proceedingBodyIds.has(exactBodyId(edge.to)))
+    || (edge.relation_id === "part_of" && proceedingBodyIds.has(exactBodyId(edge.from)))
   );
   return Object.freeze({
     accepted: Object.freeze(resolved.accepted.filter(keep).map((edge) => orientForCouncil(edge, canonicalId))),
