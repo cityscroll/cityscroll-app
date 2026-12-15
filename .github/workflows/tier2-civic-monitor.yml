@@ -1,0 +1,132 @@
+# Observational daily monitor for Tier-2 civic verticals and multi-domain
+# upstream freshness. Runs against https://cityscroll.org (where the Worker
+# serves R2-retired /data/* datasets) and records pass/fail telemetry without
+# blocking Cloudflare Pages code deploys or pull-request merges.
+#
+# Service tier contract: architecture/service-tiers.json
+name: Tier-2 civic vertical monitor
+
+on:
+  schedule:
+    # Daily after the morning deploy/refresh window (11:25 UTC).
+    - cron: "25 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tier2-civic-monitor
+  cancel-in-progress: true
+
+jobs:
+  observe:
+    name: Observe Tier-2 live surfaces (non-blocking)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: ./.github/actions/setup-playwright
+
+      - name: Observe keyed CARTO basemap tiles on production
+        id: carto
+        continue-on-error: true
+        env:
+          CITYSCROLL_LIVE_CHECK: carto-tiles
+          CROL_BASE: https://cityscroll.org
+        run: python3 test/functional/49_carto_basemap_key_live.py
+
+      - name: Observe neighborhood selection and visible map on production
+        id: neighborhood_map
+        continue-on-error: true
+        env:
+          CITYSCROLL_LIVE_CHECK: neighborhood-map
+          CROL_BASE: https://cityscroll.org
+        run: python3 test/functional/54_neighborhood_map_journey.py
+
+      - name: Observe Near You visible map on production
+        id: near_you_map
+        continue-on-error: true
+        env:
+          CITYSCROLL_LIVE_CHECK: near-you-map
+          CROL_BASE: https://cityscroll.org
+        run: python3 test/functional/60_near_you_visible_map.py
+
+      - name: Observe exam-guide demo link on production
+        id: exam_guide
+        continue-on-error: true
+        env:
+          CITYSCROLL_LIVE_CHECK: demo-links
+          CROL_BASE: https://cityscroll.org/
+          CROL_DEMO_LINK_IDS: exam-guide
+        run: python3 test/functional/20_demo_links.py
+
+      - name: Observe project-connections API contract
+        id: project_connections_api
+        continue-on-error: true
+        env:
+          CITYSCROLL_LIVE_CHECK: project-connections
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
+        run: node tools/project_connections_smoke.mjs --timeout-ms 120000 --interval-ms 20000
+
+      - name: Observe project-connections browser surface on production
+        id: project_connections_browser
+        continue-on-error: true
+        env:
+          CITYSCROLL_LIVE_CHECK: project-connections
+          CROL_BASE: https://cityscroll.org/
+          CROL_PROJECT_CONNECTIONS_ID: "2022M0258"
+        run: python3 test/functional/27_project_connections_live.py
+
+      - name: Observe Contracts snapshot freshness on production
+        id: contracts_freshness
+        continue-on-error: true
+        env:
+          CITYSCROLL_LIVE_CHECK: contracts-freshness
+          CROL_BASE: https://cityscroll.org/
+          CROL_CONTRACTS_FRESHNESS_STRICT: "1"
+        run: python3 test/functional/48_contracts_freshness_live.py
+
+      - name: Observe multi-domain first-class freshness on production
+        id: first_class_freshness
+        continue-on-error: true
+        env:
+          CITYSCROLL_LIVE_CHECK: first-class
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
+        run: |
+          mkdir -p .artifacts
+          node tools/first_class_live_smoke.mjs \
+            --base-url https://cityscroll.org \
+            --out .artifacts/first-class-live-smoke.json
+
+      - name: Retain observational receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tier2-civic-monitor-${{ github.run_id }}
+          path: .artifacts/first-class-live-smoke.json
+          if-no-files-found: ignore
+
+      - name: Publish Tier-2 observational summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Tier-2 Civic Vertical Monitor (Non-Blocking)"
+            echo ""
+            echo "| Surface | Outcome |"
+            echo "| --- | --- |"
+            echo "| Land CARTO basemap tiles | ${{ steps.carto.outcome }} |"
+            echo "| Neighborhood map journey | ${{ steps.neighborhood_map.outcome }} |"
+            echo "| Near You visible map | ${{ steps.near_you_map.outcome }} |"
+            echo "| Exam guide demo link | ${{ steps.exam_guide.outcome }} |"
+            echo "| Project connections API | ${{ steps.project_connections_api.outcome }} |"
+            echo "| Project connections browser | ${{ steps.project_connections_browser.outcome }} |"
+            echo "| Contracts snapshot freshness | ${{ steps.contracts_freshness.outcome }} |"
+            echo "| Multi-domain first-class freshness | ${{ steps.first_class_freshness.outcome }} |"
+          } >> "$GITHUB_STEP_SUMMARY"

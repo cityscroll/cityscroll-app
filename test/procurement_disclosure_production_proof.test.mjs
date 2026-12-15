@@ -1018,8 +1018,9 @@ test("pages deploy collects live disclosure proof once per non-preview deploymen
   }
   assert.match(workflow, new RegExp(`\\.artifacts/${DEPLOY_READBACK_ARTIFACT}`));
   assert.match(workflow, new RegExp(`\\.artifacts/${DEPLOY_READINESS_ARTIFACT}`));
-  assert.match(workflow, /CROL_CONTRACTS_FRESHNESS_STRICT: "1"/);
-  assert.match(workflow, /python3 test\/functional\/48_contracts_freshness_live\.py/);
+  const monitor = readFileSync(join(ROOT, ".github/workflows/tier2-civic-monitor.yml"), "utf8");
+  assert.match(monitor, /CROL_CONTRACTS_FRESHNESS_STRICT: "1"/);
+  assert.match(monitor, /python3 test\/functional\/48_contracts_freshness_live\.py/);
 });
 
 test("production collection request binds deployment URL, API, browser, and commit", () => {

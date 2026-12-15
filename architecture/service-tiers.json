@@ -1,0 +1,119 @@
+{
+  "schema": "cityscroll.service_tiers.v1",
+  "invariant": "CityScroll operates as a tiered monorepo. Tier-1 surfaces (procurement data plane, Worker API/account/email/search spine, and core Pages bridge routes) are release-blocking in CI and production deploys. Tier-2 civic verticals (Land/Zoning/CARTO, Meetings/Legistar/Community Boards/calendars, Property/Parcels/Near You, Exams/Guides, Rules/Mandates/Officials) remain published and observable on a daily non-blocking monitor, and only run domain browser/census gates in CI when their own paths change.",
+  "tiers": {
+    "tier1": {
+      "label": "Release-Blocking Spine",
+      "release_blocking": true,
+      "domains": [
+        "procurement",
+        "worker-api-account",
+        "core-pages-bridges"
+      ],
+      "pages_routes": [
+        "/",
+        "/about.html",
+        "/agencies/*",
+        "/contracts",
+        "/contracts/",
+        "/notices/*",
+        "/procurements/*",
+        "/vendors",
+        "/vendors/*"
+      ],
+      "worker_routes": [
+        "api.cityscroll.org",
+        "cityscroll.org/account*",
+        "cityscroll.org/data/*",
+        "cityscroll.org/following*",
+        "cityscroll.org/prefs*"
+      ],
+      "required_pages_deploy_checks": [
+        "tools/live_url_smoke.mjs",
+        "test/live_procurement_detail_canary.test.mjs",
+        "tools/capture_procurement_disclosure_production_proof.mjs",
+        "tools/pages_route_parity.mjs"
+      ],
+      "refresh_artifact_ids": [
+        "agency-procurement-history",
+        "agency-procurement-history-by-agency",
+        "contracts-agency-filter",
+        "contracts-award-links",
+        "contracts-nycha-awarded-contracts",
+        "contracts-open",
+        "contracts-open-population",
+        "contracts-payments",
+        "contracts-performance-evidence",
+        "contracts-procurement-query",
+        "contracts-procurement-rows",
+        "contracts-registered",
+        "contracts-resident-snapshot",
+        "doing-business",
+        "dos-entities",
+        "nyc-sca-prequalified-firms",
+        "nys-dol-contractor-registry",
+        "ocp-awards",
+        "open-notice-document-listings",
+        "open-procurement-documents",
+        "procurement-codes-naics-2022",
+        "procurement-codes-nyc-commodity-directory",
+        "procurement-evidence-capabilities",
+        "sbs-certified-businesses"
+      ]
+    },
+    "tier2": {
+      "label": "Best-Effort Observational Civic Verticals",
+      "release_blocking": false,
+      "domains": [
+        "land-zoning-carto",
+        "meetings-legislative-calendars",
+        "property-parcels-near-you",
+        "exams-guides",
+        "rules-mandates-officials"
+      ],
+      "pages_routes": [
+        "/administrative-code/*",
+        "/browse/zoning/*",
+        "/committees/*",
+        "/consultations/*",
+        "/districts/*",
+        "/exams",
+        "/exams/*",
+        "/guide/*",
+        "/land",
+        "/land/",
+        "/mandates/*",
+        "/matters/*",
+        "/meeting.ics",
+        "/meetings/*",
+        "/near-you*",
+        "/officials/*",
+        "/parcels/*",
+        "/people",
+        "/people/",
+        "/rules",
+        "/rules/*"
+      ],
+      "monitor_workflow": ".github/workflows/tier2-civic-monitor.yml",
+      "forbidden_pages_deploy_blockers": [
+        "test/functional/49_carto_basemap_key_live.py",
+        "test/functional/54_neighborhood_map_journey.py",
+        "test/functional/60_near_you_visible_map.py",
+        "test/functional/20_demo_links.py",
+        "test/functional/27_project_connections_live.py",
+        "test/functional/48_contracts_freshness_live.py",
+        "tools/first_class_live_smoke.mjs",
+        "tools/project_connections_smoke.mjs"
+      ],
+      "domain_scoped_ci_shards": {
+        "land-interaction": "tier2_land",
+        "land-quality": "tier2_land",
+        "near-search": "tier2_near_you"
+      },
+      "domain_scoped_reading_level_tools": {
+        "tools/property_a11y_census.mjs": "tier2_property",
+        "tools/near_you_reading_level.mjs": "tier2_near_you"
+      }
+    }
+  }
+}

@@ -32,6 +32,14 @@ on:
         description: Refresh every dataset, not only the ones that are due.
         type: boolean
         default: false
+      tier:
+        description: Service tier scope to refresh (all, tier1 procurement spine, or tier2 observational verticals).
+        type: choice
+        options:
+          - all
+          - tier1
+          - tier2
+        default: all
 
 permissions:
   contents: write
@@ -172,7 +180,8 @@ jobs:
           export COMMITTEE_RETRIEVED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           mode="--run-due"
           if [ "${{ inputs.run_all }}" = "true" ]; then mode="--run-all"; fi
-          node tools/first_class_refresh.mjs "$mode" --rail hosted
+          tier="${{ inputs.tier || 'all' }}"
+          node tools/first_class_refresh.mjs "$mode" --rail hosted --tier "$tier"
 
       - name: Rebuild the committed read models the refreshed datasets feed
         # --run-due stops after each dataset's owning builder. The keyword search
