@@ -378,6 +378,45 @@ test("unavailable or invalid seeds and unsuccessful producers block the model an
   }
 });
 
+test("a reused warehouse treats an existing Checkbook spine as a seed", () => {
+  for (const mode of ["fresh", "unchanged", "failed-payments"]) {
+    withTempDirSync("warehouse-spine-seed", (root) => {
+      const registry = canonical();
+      for (const artifact of registry.first_class_artifacts) {
+        fixtureJson(root, artifact.public_artifact_path, { generated_at: WAREHOUSE_RUN_AT });
+      }
+      fixtureJson(root, EXAMS_INPUT, {});
+      // Even an already population-backed spine from an earlier run is only a seed.
+      fixtureJson(root, SPINE, published);
+      const calls = [];
+      const receipt = runRefreshCommands(registry, {
+        root, now: WAREHOUSE_RUN_AT, all: true,
+        spawn(_executable, [file]) {
+          const tool = file.slice(root.length + 1);
+          calls.push(tool);
+          if (tool === CHECKBOOK && mode !== "unchanged") {
+            fixtureJson(root, SPINE, {
+              ...published,
+              rows: { checkbook_contracts: [{ prime_contract_id: "CT-2" }] },
+            });
+          }
+          return { status: tool === PAYMENTS && mode === "failed-payments" ? 17 : 0 };
+        },
+      });
+      assert.ok(calls.includes(CHECKBOOK), mode);
+      assert.ok(calls.includes(PAYMENTS), mode);
+      assert.equal(calls.includes(HYDRATE), false, mode);
+      assert.equal(calls.includes(SHARED), mode === "fresh", mode);
+      const failure = receipt.commands.find((row) => row.command[1] ===
+        (mode === "failed-payments" ? PAYMENTS : CHECKBOOK));
+      assert.equal(failure?.status, mode === "fresh" ? "succeeded" : "failed", mode);
+      if (mode === "unchanged") {
+        assert.match(failure.reason, /did not publish a population-backed procurement spine/);
+      }
+    });
+  }
+});
+
 test("standalone rebuild stages only missing non-due companions and never substitutes for a selected producer", async () => {
   await withTempDir("spine-rebuild", async (root) => {
     fixtureJson(root, SPINE, published);
@@ -461,7 +500,7 @@ test("selected producer failures block their dependents without falling back to 
       registry.first_class_artifacts = registry.first_class_artifacts.filter(
         (row) => ["contracts-registered", "ocp-awards", "agency-procurement-history-by-agency", "staffing-exams", "rules-domain"].includes(row.id),
       );
-      fixtureJson(root, SPINE, published);
+      fixtureJson(root, SPINE, seed);
       fixtureJson(root, AWARDS_INPUT, { rows: [] });
       fixtureJson(root, REGISTERED_INPUT, { fixture: "previous generation" });
       fixtureJson(root, EXAMS_INPUT, { fixture: "previous generation" });
@@ -471,6 +510,7 @@ test("selected producer failures block their dependents without falling back to 
         spawn(_executable, [file, ...flags]) {
           const tool = file.slice(root.length + 1);
           calls.push(tool);
+          if (tool === CHECKBOOK && failedCommand !== CHECKBOOK) fixtureJson(root, SPINE, published);
           // The exams acquisition succeeds here and its distinct owning builder fails.
           return { status: tool === failedCommand && !(tool === STAFFING && flags.includes("--refresh")) ? 17 : 0 };
         },

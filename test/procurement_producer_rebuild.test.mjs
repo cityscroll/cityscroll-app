@@ -338,19 +338,21 @@ test("a producer run that does not yield one fresh cohort fails before staging a
   } finally { s.done(); }
 });
 
-test("an old pinned spine cannot be staged as a new cohort even when the model is rebuilt from it", async () => {
+test("an unchanged pinned spine blocks the model before staging", async () => {
   const s = scratch();
   try {
     await seedActiveGroup(s);
     const tree = s.tree("warehouse");
     await hydrate(s, tree, RUNS[3]);
+    const hydratedModel = bytesOf(tree, READ_MODEL_PATH);
     const run = produce(tree, RUNS[3], { serial: 1, env: { PRODUCER_FIXTURE_CHECKBOOK: "unchanged" } });
     assert.equal(run.status, 1);
-    // The model was rebuilt from the four-day-old pinned spine and sealed it.
-    assert.equal(JSON.parse(bytesOf(tree, READ_MODEL_PATH)).generated_at, PINNED_AT);
-    // Staging is not reached after a failed rebuild; if it were, its own
-    // member checks still refuse a cohort whose members are days apart.
-    await assert.rejects(stageAndPromote(s, tree, RUNS[3]), /members were not produced by one warehouse run/);
+    assert.ok(run.receipt.findings.some((finding) =>
+      /did not publish a population-backed procurement spine/.test(finding)));
+    assert.deepEqual(bytesOf(tree, READ_MODEL_PATH), hydratedModel);
+    // Other source files can advance independently. Staging still rejects a
+    // retained model whose source seal no longer matches the tree.
+    await assert.rejects(stageAndPromote(s, tree, RUNS[3]), /do not match the sealed source cohort; refusing to stage/);
   } finally { s.done(); }
 });
 
