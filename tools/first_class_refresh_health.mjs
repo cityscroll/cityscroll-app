@@ -11,6 +11,17 @@ export const FIRST_CLASS_REFRESH_STALE_HOURS = 36;
 const completed = (run) => run?.status === "completed" && run?.conclusion;
 const succeeded = (run) => run.conclusion === "success";
 
+// Only a repair started after the latest scheduled attempt can attest to
+// recovery. A failed manual experiment never increments the scheduled streak.
+function eligibleRepair(run, latestScheduled, now, staleHours) {
+  const started = Date.parse(run.created_at);
+  const finished = Date.parse(run.updated_at);
+  return run.event === "workflow_dispatch" && run.head_branch === "main"
+    && completed(run) && succeeded(run)
+    && started > Date.parse(latestScheduled?.created_at || "1970-01-01")
+    && started <= finished && finished <= now && now - finished < staleHours * 3_600_000;
+}
+
 export function evaluateFirstClassRefreshHealth(runs, {
   asOf = new Date().toISOString(),
   failureThreshold = FIRST_CLASS_REFRESH_FAILURE_THRESHOLD,
@@ -21,12 +32,15 @@ export function evaluateFirstClassRefreshHealth(runs, {
   const scheduled = [...(runs || [])]
     .filter((run) => run?.event === "schedule" && completed(run))
     .sort((left, right) => Date.parse(right.created_at) - Date.parse(left.created_at));
+  const recovery = (runs || []).filter((run) => eligibleRepair(run, scheduled[0], now, staleHours)
+    && run.display_title === "First-class dataset refresh (all)")
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0];
   const recentFailures = [];
   for (const run of scheduled) {
-    if (succeeded(run)) break;
+    if (recovery || succeeded(run)) break;
     recentFailures.push(run);
   }
-  const lastSuccess = scheduled.find(succeeded) || null;
+  const lastSuccess = recovery || scheduled.find(succeeded) || null;
   const lastSuccessAt = lastSuccess?.updated_at || lastSuccess?.created_at || null;
   const successAgeHours = lastSuccessAt ? (now - Date.parse(lastSuccessAt)) / 3_600_000 : null;
   const failureStreak = recentFailures.length >= failureThreshold;
@@ -70,7 +84,7 @@ The scheduled First-class dataset refresh is unhealthy.
 | --- | --- | --- |
 ${rows}
 
-This issue is maintained automatically and will close after a successful scheduled run restores the health window.
+This issue is maintained automatically and will close after a successful scheduled refresh or a newer successful manual refresh of all tiers on main restores the health window.
 `;
 }
 
@@ -108,11 +122,14 @@ export async function reconcileFirstClassRefreshIssue({
   const duplicates = managedIssues.filter((issue) => issue.number !== canonical?.number);
   if (evaluation.healthy) {
     if (!canonical) return { action: "none" };
+    const proof = evaluation.last_success;
+    const trigger = proof?.event === "workflow_dispatch" ? "manual all-tier" : "scheduled";
+    const link = proof?.html_url ? ` [run ${proof.run_number}](${proof.html_url})` : "";
     for (const issue of managedIssues) {
       await closeIssue(
         request,
         issue,
-        `${issue.body || FIRST_CLASS_REFRESH_ISSUE_MARKER}\n\nRecovered after a successful scheduled refresh.`,
+        `${issue.body || FIRST_CLASS_REFRESH_ISSUE_MARKER}\n\nRecovered after a successful ${trigger} refresh${link}.`,
       );
     }
     return {
@@ -145,6 +162,21 @@ export async function reconcileFirstClassRefreshIssue({
   };
 }
 
+// Dispatches already running when scoped titles shipped have no tier in
+// the runs API. Accept only the runner's exact all-tier command preamble.
+async function legacyAllTierRun(run, request) {
+  const { jobs } = await request("GET", `/actions/runs/${run.id}/jobs?per_page=100`);
+  const job = jobs.find((row) => row.name === "Refresh due first-class datasets" && succeeded(row));
+  if (!job) return false;
+  const logs = await request("GET", `/actions/jobs/${job.id}/logs`);
+  if (!logs) return false;
+  const lines = logs.replace(/\x1b\[[0-9;]*m/g, "").replace(/^\d{4}-\d\d-\d\dT[\d:.]+Z /gm, "");
+  const step = lines.split("##[group]Run set -o pipefail").slice(1)
+    .map((group) => group.split("##[endgroup]")[0])
+    .find((group) => group.includes("node tools/first_class_refresh.mjs"));
+  return /^tier="all"\r?\nnode tools\/first_class_refresh\.mjs "\$mode" --rail hosted --tier "\$tier"\r?$/m.test(step || "");
+}
+
 export async function checkFirstClassRefreshHealth({
   repository = process.env.GITHUB_REPOSITORY,
   token = process.env.GITHUB_TOKEN,
@@ -165,11 +197,34 @@ export async function checkFirstClassRefreshHealth({
       },
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
+    if (path.endsWith("/logs")) return response.ok ? response.text() : null;
     if (!response.ok) throw new Error(`GitHub API ${method} ${path} failed: HTTP ${response.status}`);
     return response.status === 204 ? null : response.json();
   };
   const runPayload = await request("GET", "/actions/workflows/first-class-refresh.yml/runs?event=schedule&per_page=50");
-  const evaluation = evaluateFirstClassRefreshHealth(runPayload.workflow_runs, { asOf });
+  const runs = runPayload.workflow_runs;
+  let evaluation = evaluateFirstClassRefreshHealth(runs, { asOf });
+  if (!evaluation.healthy) {
+    const dispatches = await request("GET", "/actions/workflows/first-class-refresh.yml/runs?event=workflow_dispatch&branch=main&status=success&per_page=50");
+    const manual = dispatches.workflow_runs;
+    evaluation = evaluateFirstClassRefreshHealth([...runs, ...manual], { asOf });
+    if (!evaluation.healthy) {
+      const legacyCandidates = manual.filter((run) => run.display_title === "First-class dataset refresh"
+        && eligibleRepair(run, evaluation.recent_failures[0] || evaluation.last_success, Date.parse(asOf), FIRST_CLASS_REFRESH_STALE_HOURS))
+        .sort((left, right) => Date.parse(right.created_at) - Date.parse(left.created_at));
+      let legacy = null;
+      for (const candidate of legacyCandidates) {
+        if (await legacyAllTierRun(candidate, request)) {
+          legacy = candidate;
+          break;
+        }
+      }
+      if (legacy) {
+        evaluation = evaluateFirstClassRefreshHealth([...runs, { ...legacy, display_title: "First-class dataset refresh (all)" }], { asOf });
+        evaluation.last_success = legacy;
+      }
+    }
+  }
   const failures = [];
   for (const run of evaluation.recent_failures.slice(0, 5)) {
     const jobs = await request("GET", `/actions/runs/${run.id}/jobs?per_page=100`);

@@ -293,7 +293,7 @@ async function publisherDeclaredVintage(contract, field) {
   return latest;
 }
 
-function checkbookRequest(contract) {
+function checkbookRequest(contract, fiscalYear) {
   const dataType = contract.data_type;
   if (dataType === "Spending") {
     // Product path: Contracts-then-Spending-by-contract_id (PIN is rejected on Spending).
@@ -306,17 +306,18 @@ function checkbookRequest(contract) {
     ? "<criteria><name>status</name><type>value</type><value>registered</value></criteria>"
       + "<criteria><name>category</name><type>value</type><value>expense</value></criteria>"
     : "";
-  // Contracts are not ordered by registration date. Keep one bounded request.
+  const year = fiscalYear ? `<criteria><name>fiscal_year</name><type>value</type><value>${fiscalYear}</value></criteria>` : "";
+  // Contracts are not ordered by registration date. Bound each page.
   const limit = dataType === "Contracts" && contract.max_stale_days ? 100 : 1;
   return `<request><type_of_data>${dataType}</type_of_data><records_from>1</records_from>`
-    + `<max_records>${limit}</max_records><search_criteria>${criteria}</search_criteria></request>`;
+    + `<max_records>${limit}</max_records><search_criteria>${criteria}${year}</search_criteria></request>`;
 }
 
-export async function verifyCheckbook(contract) {
+async function fetchCheckbookPage(contract, fiscalYear) {
   const response = await labeledFetch(contract.id, "checkbook-api", contract.endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/xml" },
-    body: checkbookRequest(contract),
+    body: checkbookRequest(contract, fiscalYear),
   });
   if (!response.ok) throw new Error(`${contract.id}: HTTP ${response.status}`);
   const xml = await response.text();
@@ -324,6 +325,27 @@ export async function verifyCheckbook(contract) {
   // HTTP 200. Report an outage without copying infrastructure details.
   if (/^\s*SQLSTATE\[08006\]/i.test(xml)) {
     throw new Error(`${contract.id}: upstream_unavailable database connection failed`);
+  }
+  return xml;
+}
+
+// An unbounded-year search can report millions of matches but return the
+// no-results message. Retry that contradiction only, using the same filter
+// as the registered-expense warehouse collector. Never accept an empty page.
+function contradictoryPage(xml) {
+  return /<code>\s*1\s*<\/code>/.test(xml) && /<record_count>\s*[1-9]\d*\s*<\/record_count>/.test(xml)
+    && !xml.includes("<transaction>");
+}
+
+// determinism-lint: inject clock callers can supply a fixed instant; live monitoring defaults to its observation time
+export async function verifyCheckbook(contract, { now = Date.now() } = {}) {
+  let xml = await fetchCheckbookPage(contract);
+  const retry = contract.data_type === "Contracts" && contract.max_stale_days && contradictoryPage(xml);
+  if (retry) {
+    const observedAt = new Date(now);
+    const fiscalYear = observedAt.getUTCFullYear() + (observedAt.getUTCMonth() >= 6 ? 1 : 0);
+    xml = await fetchCheckbookPage(contract, fiscalYear);
+    if (contradictoryPage(xml)) throw new Error(`${contract.id}: upstream_unavailable empty page despite matching records`);
   }
   if (!/<result>\s*success\s*<\/result>/.test(xml) || !/<transaction>[\s\S]*<\/transaction>/.test(xml)) {
     throw new Error(`${contract.id}: response is not a successful tabular XML result`);
@@ -347,7 +369,7 @@ export async function verifyCheckbook(contract) {
       // A recent row proves activity. Absence proves nothing on a truncated
       // or partially dated page, so fail the monitor without alleging staleness.
       const total = Number(xml.match(/<record_count>\s*(\d+)\s*<\/record_count>/)?.[1]);
-      if (total !== dated) {
+      if (retry || total !== dated) {
         throw new Error(`${contract.id}: registration freshness undetermined; incomplete bounded sample of ${dated} dated contracts`);
       }
       throw staleFinding(contract, {
@@ -958,7 +980,7 @@ async function verifyXlsx(contract) {
 
 export async function verifyLiveContract(contract, options = {}) {
   if (contract.kind === "socrata") return verifySocrata(contract, options);
-  if (contract.kind === "checkbook") return verifyCheckbook(contract);
+  if (contract.kind === "checkbook") return verifyCheckbook(contract, options);
   if (contract.kind === "arcgis") return verifyArcgis(contract);
   if (contract.kind === "geosearch") return verifyGeosearch(contract, options);
   if (contract.kind === "html") return verifyHtml(contract);
