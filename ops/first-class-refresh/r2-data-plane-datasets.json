@@ -792,6 +792,9 @@
         "tools/build_composed_object_documents.mjs",
         "tools/build_dob_cofo_lookup.mjs",
         "tools/build_parcel_open_data_spines.mjs"
+      ],
+      "served_reader_files": [
+        "site/property_capability_page.mjs"
       ]
     },
     {
@@ -954,6 +957,9 @@
         "tools/build_composed_object_documents.mjs",
         "tools/build_parcel_open_data_spines.mjs",
         "tools/build_tax_lien_sale_predictions.mjs"
+      ],
+      "served_reader_files": [
+        "site/property_capability_page.mjs"
       ]
     },
     {
@@ -1080,6 +1086,7 @@
         "site/bbl_mappluto_centroids.mjs",
         "site/land_place_membership.mjs",
         "site/land_project_map_points.mjs",
+        "site/property_capability_page.mjs",
         "worker/src/lib/zap_bbl_warehouse_lookup.mjs",
         "worker/src/project_connections.mjs",
         "worker/src/zap_outcomes.mjs"
@@ -1454,6 +1461,7 @@
         "site/land_project_map_points.mjs",
         "site/notice_module_preload.mjs",
         "site/pages_edge.mjs",
+        "site/property_capability_page.mjs",
         "site/resident_snapshot_queries.mjs",
         "worker/src/lib/compile.mjs"
       ]
@@ -1768,7 +1776,8 @@
       "served_reader_files": [
         "site/agency_source_identity_contract.mjs",
         "site/app/property.mjs",
-        "site/pages_edge.mjs"
+        "site/pages_edge.mjs",
+        "site/property_capability_page.mjs"
       ]
     },
     {
