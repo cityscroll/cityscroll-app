@@ -21,6 +21,11 @@ export const MAIL_LEGS = Object.freeze([
     exercisable: true,
   }),
   Object.freeze({
+    id: "mail_delivery",
+    name: "Welcome and digest delivery probes",
+    exercisable: true,
+  }),
+  Object.freeze({
     id: "inbound_worker_consumer",
     name: "Email Routing to Worker consumer",
     exercisable: false,
@@ -238,10 +243,16 @@ function hasFlag(flag, argv = process.argv.slice(2)) {
 }
 
 export function classifyMailLegs(snapshot) {
-  const findings = mailLegFindings({ outbound_ops: snapshot?.outbound_ops || null });
+  const findings = mailLegFindings(snapshot ?? {});
+  const delivery = snapshot?.delivery;
+  const routed = delivery?.status === "routed";
+  const pending = routed && [delivery.welcome, delivery.digest].some((probe) => probe.status === "pending");
+  const status = routed
+    ? `welcome ${delivery.welcome.status}, digest ${delivery.digest.status}`
+    : delivery?.status || "off";
   return {
     ok: findings.length === 0,
-    pending: false,
+    pending,
     findings,
     legs: [
       {
@@ -253,6 +264,11 @@ export function classifyMailLegs(snapshot) {
             : "not_run",
         ok: snapshot?.outbound_ops ? snapshot.outbound_ops.accepted === true : null,
         note: "Provider acceptance only; destination delivery is not observed on this rail.",
+      },
+      {
+        id: "mail_delivery",
+        status,
+        ok: delivery?.findings?.length ? false : routed && !pending ? true : null,
       },
       {
         id: "inbound_worker_consumer",

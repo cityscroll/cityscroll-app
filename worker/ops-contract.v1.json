@@ -1037,7 +1037,15 @@
         "GET"
       ],
       "auth": "ADMIN_KEY",
-      "description": "Mail-leg receipt health. Inbound subscriptions and their canary retired on 2026-09-08; residual mail is receipt-only and old canary state cannot fail health. GET returns 503 for rejected emergency operations sends without retrying the dead mail rail. Routine reliability findings are Desk-only, while subscriber and product outbound delivery is unchanged. The Gmail forward leg remains unprobed."
+      "description": "Mail-leg receipt health. Inbound subscriptions and their canary retired on 2026-09-08; residual mail is receipt-only and old canary state cannot fail health. GET returns 503 for rejected emergency operations sends or late and failed delivery probes after the first receipt. Routine reliability findings are Desk-only, while subscriber and product outbound delivery is unchanged. The Gmail forward leg remains unprobed."
+    },
+    {
+      "path": "/admin/mail-probe",
+      "methods": [
+        "GET"
+      ],
+      "auth": "ADMIN_KEY",
+      "description": "The newest 30 received delivery probes with subject, HTML, transit time and sender checks."
     },
     {
       "path": "/admin/reliability/mail-quota",

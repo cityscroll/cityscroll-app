@@ -1165,6 +1165,7 @@
 /worker/src/land_projects.mjs
 /worker/src/land_upcoming_hearings.mjs
 /worker/src/lib/
+/worker/src/mail_probe.mjs
 /worker/src/mcp.mjs
 /worker/src/meeting_outcomes.mjs
 /worker/src/mirror.mjs
