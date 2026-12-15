@@ -10,9 +10,9 @@ name: First-class dataset refresh
 #
 # Datasets whose acquisition reads the retained analytical warehouse cannot run
 # here: a hosted runner has no warehouse catalog. Their refresh runs on the
-# machine that holds it — see ops/first-class-refresh/README.md. Their
-# acquisition is still attempted so the receipt records the gap honestly, and a
-# failed acquisition leaves the last verified artifact in place.
+# machine that holds it — see ops/first-class-refresh/README.md. The hosted
+# receipt identifies the owning rail for warehouse-only acquisitions, and
+# hosted readers hydrate the published inputs before materializing.
 #
 # Datasets whose publisher refuses the hosted runners' egress cannot be
 # refreshed here either, and attempting them is worse than skipping: the
