@@ -738,6 +738,7 @@
 /site/oath_trial_observation.mjs
 /site/observer_calendar_occurrences.mjs
 /site/official_connections.mjs
+/site/official_document.mjs
 /site/official_influence.mjs
 /site/official_influence_ui.mjs
 /site/official_profile_navigation.mjs
