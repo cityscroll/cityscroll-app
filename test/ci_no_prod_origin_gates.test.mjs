@@ -9,6 +9,7 @@ import {
   normalizedExecutables,
   parseWorkflowText,
 } from "../tools/check_github_workflows_yaml.mjs";
+import { stepsInvoking } from "../tools/service_tiers_guard.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -131,27 +132,17 @@ test("scheduled cutover-regression owns live production demo-link monitoring", (
 });
 
 test("Cloudflare Pages production deploy is push-triggered and not a PR gate", () => {
-  const workflow = read(".github/workflows/deploy-cloudflare-pages.yml");
-  assert.match(workflow, /workflow_dispatch:/);
-  assert.match(workflow, /^\s+push:\n\s+branches:\s*\[main\]/m);
-  assert.doesNotMatch(workflow, /^\s+pull_request:/m);
-  // A daily schedule refreshes the Contracts (Money) resident snapshot; it is
-  // still not a PR gate, so pull_request/merge_group stay excluded above.
-  assert.match(workflow, /^\s+schedule:/m);
-  // Both automatic and manual releases deploy the production branch.
-  assert.match(workflow, /branch="main"/);
-  assert.match(workflow, /--branch=\$\{\{\s*steps\.branch\.outputs\.branch\s*\}\}/);
-  assert.match(workflow, /is_preview/);
-  assert.match(workflow, /deployment_url|deployment-url/);
-  // The fallback still smokes the resolved deploy origin and checks route parity.
-  assert.match(
-    workflow,
-    /Route inventory parity[\s\S]*?if:\s*needs\.deploy\.outputs\.is_preview\s*!=\s*'true'/,
-  );
-  // Smoke consumes the resolved deploy origin, not a hardcoded prod host alone.
-  const smoke = workflow.slice(workflow.indexOf("smoke:"));
-  assert.match(smoke, /steps\.origin\.outputs\.base_url|steps\.origin\.outputs\.base_host/);
-  assert.match(smoke, /--base-url \$\{\{\s*steps\.origin\.outputs\.base_host\s*\}\}/);
-  // Hardcoded production demo-link base must not appear in the smoke job.
-  assert.doesNotMatch(smoke, /CROL_BASE:\s*https:\/\/cityscroll\.org\//);
+  const [workflow] = parseWorkflowText(read(".github/workflows/deploy-cloudflare-pages.yml"));
+  assert.deepEqual(Object.keys(workflow.on).sort(), ["push", "schedule", "workflow_dispatch"]);
+  assert.deepEqual(workflow.on.push.branches, ["main"]);
+  assert.equal(workflow.jobs.smoke.needs, "deploy");
+  const liveSmoke = stepsInvoking(workflow, "tools/live_url_smoke.mjs");
+  assert.equal(liveSmoke.length, 1);
+  assert.ok(normalizedExecutables(liveSmoke[0].run).some((argv) => (
+    argv.includes("--base-url") && argv.includes("steps.origin.outputs.base_host")
+  )));
+  const parity = stepsInvoking(workflow, "tools/pages_route_parity.mjs");
+  assert.equal(parity.length, 1);
+  assert.equal(parity[0].if, "needs.deploy.outputs.is_preview != 'true'");
+  assert.ok(workflow.jobs.smoke.steps.every((step) => step.env?.CROL_BASE !== "https://cityscroll.org/"));
 });

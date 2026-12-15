@@ -55,6 +55,8 @@ import {
   selectDisclosureBrowserOrigin,
 } from "../tools/capture_procurement_disclosure_production_proof.mjs";
 import { productionPathObservation, productionProvenance } from "../tools/lib/production_provenance.mjs";
+import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
+import { stepsInvoking } from "../tools/service_tiers_guard.mjs";
 import { solicitationFixture } from "./fixtures/procurement_project_context_fixtures.mjs";
 import { testClockISOString, withPinnedClock } from "./helpers/test_clock.mjs";
 import { searchFamilyForResult } from "../site/search_lens_handoff.mjs";
@@ -1018,9 +1020,11 @@ test("pages deploy collects live disclosure proof once per non-preview deploymen
   }
   assert.match(workflow, new RegExp(`\\.artifacts/${DEPLOY_READBACK_ARTIFACT}`));
   assert.match(workflow, new RegExp(`\\.artifacts/${DEPLOY_READINESS_ARTIFACT}`));
-  const monitor = readFileSync(join(ROOT, ".github/workflows/tier2-civic-monitor.yml"), "utf8");
-  assert.match(monitor, /CROL_CONTRACTS_FRESHNESS_STRICT: "1"/);
-  assert.match(monitor, /python3 test\/functional\/48_contracts_freshness_live\.py/);
+  const [monitor] = parseWorkflowText(readFileSync(join(ROOT, ".github/workflows/tier2-civic-monitor.yml"), "utf8"));
+  const freshness = stepsInvoking(monitor, "test/functional/48_contracts_freshness_live.py");
+  assert.equal(freshness.length, 1);
+  assert.equal(freshness[0]["continue-on-error"], true);
+  assert.equal(freshness[0].env.CROL_CONTRACTS_FRESHNESS_STRICT, "1");
 });
 
 test("production collection request binds deployment URL, API, browser, and commit", () => {
