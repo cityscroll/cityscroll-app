@@ -126,3 +126,24 @@ test("parcel biographies are complete civic-object documents with exact-BBL watc
   assert.match(htmlAsOf, /data-as-of="2021-12-31"/);
   assert.match(htmlAsOf, /dated records on or before/);
 });
+
+test("parcel documents bind Place and connected agencies, use canonical /notices/ links, and omit CofO/LL48 self-loops", () => {
+  const propertyObservations = JSON.parse(readFileSync(new URL("../site/data/property_domain_observations.json", import.meta.url), "utf8"));
+  const landPlaceMembership = JSON.parse(readFileSync(new URL("../site/data/land_place_membership.json", import.meta.url), "utf8"));
+  const bbl = Object.keys(crossDomain.by_bbl).find((id) => cofo.by_bbl[id] && crossDomain.by_bbl[id]?.property_notices?.length);
+  assert.ok(bbl, "expected a parcel with property notice and CofO fixture rows");
+  const view = buildParcelBiographyView({ bbl, crossDomain, taxLien, cofo, propertyObservations, landPlaceMembership });
+  assert.ok(view.governance?.borough?.href, "parcel governance includes deterministic borough link");
+  assert.ok(view.governance?.agencies?.length >= 1, "parcel governance includes connected agency");
+  const html = renderComposedObjectDocument(view);
+  assert.match(html, /data-parcel-governance="1"/);
+  assert.match(html, /<h2[^>]*>Place and connected agencies<\/h2>/);
+  assert.match(html, /href="\/near-you\/\?boro=/);
+  assert.match(html, /href="\/agencies\/[^"]+\/"/);
+  assert.match(html, /href="\/notices\/[A-Za-z0-9_-]+"/);
+  assert.doesNotMatch(html, /href="#notice\//, "standalone parcel document links notices via canonical /notices/<id>");
+  const cofoSection = html.slice(html.indexOf('id="parcel-biography-cofo"'));
+  assert.doesNotMatch(cofoSection, /href="#property\?/, "CofO items do not self-loop back to the parcel");
+  assert.doesNotMatch(html, /<\/span><span class="edge-summary-as-of"/, "multiple freshness timestamps are visually separated");
+  assert.deepEqual(detectNodePageCruft(html), []);
+});

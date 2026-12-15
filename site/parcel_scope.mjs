@@ -13,7 +13,27 @@ import {
   routeHashFromScope,
   scopeWithEntity,
 } from "./scope_v0.mjs";
+import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
+import { communityBoardPageHref } from "./community_board_links.mjs";
 import { decodeTaxLienBbl } from "./tax_lien_cycle_context.mjs";
+
+const BBL_BOROUGH_BY_DIGIT = Object.freeze({
+  "1": "Manhattan",
+  "2": "Bronx",
+  "3": "Brooklyn",
+  "4": "Queens",
+  "5": "Staten Island",
+});
+
+const CD_PREFIX_TO_BOROUGH_SLUG = Object.freeze({
+  M: { slug: "manhattan", label: "Manhattan" },
+  X: { slug: "bronx", label: "Bronx" },
+  K: { slug: "brooklyn", label: "Brooklyn" },
+  Q: { slug: "queens", label: "Queens" },
+  R: { slug: "staten-island", label: "Staten Island" },
+});
+
+const PLACEHOLDER_ADDRESS_RE = /^(?:address not listed|not listed|n\/a|none|unknown|various|citywide)\b/i;
 
 export const PARCEL_REF_RE = /^bbl:(\d{10})$/;
 export const PARCEL_BIOGRAPHY_LABEL = "Observed parcel biography";
@@ -114,6 +134,7 @@ function noticeItems(source = []) {
       label: clean(notice.label || requestId),
       date: clean(notice.when || notice.date, 40) || null,
       date_basis: clean(notice.date_basis || "City Record event/start date", 100),
+      agency_name: clean(notice.agency_name, 200) || null,
       source: "City Record Online",
       relation: "sits_on_parcel",
       confidence: "strong",
@@ -192,12 +213,138 @@ function cofoItems(cofo, bbl) {
   }));
 }
 
+function communityBoardFromDistrictCode(code) {
+  const match = clean(code, 20).toUpperCase().match(/^([MXKQR])(\d{1,2})$/);
+  if (!match) return null;
+  const info = CD_PREFIX_TO_BOROUGH_SLUG[match[1]];
+  const num = Number(match[2]);
+  if (!info || !Number.isInteger(num) || num < 1 || num > 18) return null;
+  const bodyId = `${info.slug}-cb-${String(num).padStart(2, "0")}`;
+  const href = communityBoardPageHref(bodyId);
+  if (!href) return null;
+  return {
+    code: `${match[1]}${String(num).padStart(2, "0")}`,
+    body_id: bodyId,
+    label: `${info.label} Community Board ${num}`,
+    href,
+  };
+}
+
+/**
+ * Derive deterministic place and governance links for one exact BBL from
+ * already-materialized parcel, property-observation, and land-place records.
+ */
+export function buildParcelGovernanceContext({
+  bbl,
+  propertySource = [],
+  landSource = [],
+  ll48Source = [],
+  lien = null,
+  propertyObservations = null,
+  landPlaceMembership = null,
+} = {}) {
+  const normalizedBbl = clean(bbl, 40);
+  if (!/^\d{10}$/.test(normalizedBbl)) return null;
+  const boroughName = BBL_BOROUGH_BY_DIGIT[normalizedBbl[0]] || null;
+  const borough = boroughName
+    ? { name: boroughName, href: `/near-you/?boro=${encodeURIComponent(boroughName)}` }
+    : null;
+
+  const agencyMap = new Map();
+  const addAgency = (rawName) => {
+    for (const part of String(rawName ?? "").split(";")) {
+      const name = clean(part, 200);
+      if (!name) continue;
+      const ref = entityRouteRef("agency", name);
+      const href = ref ? entityHref({ ref, label: name }) : null;
+      const key = href || name.toLowerCase();
+      if (!agencyMap.has(key)) agencyMap.set(key, { name, ref: ref || null, href: href || null });
+    }
+  };
+  for (const notice of Array.isArray(propertySource) ? propertySource : []) addAgency(notice?.agency_name);
+  for (const item of Array.isArray(ll48Source) ? ll48Source : []) addAgency(item?.agency);
+
+  const addressSet = new Set();
+  const neighborhoodSet = new Set();
+  const addAddress = (raw) => {
+    const text = clean(raw, 200);
+    if (text && !PLACEHOLDER_ADDRESS_RE.test(text)) addressSet.add(text);
+  };
+  for (const item of Array.isArray(ll48Source) ? ll48Source : []) addAddress(item?.address);
+  if (lien?.nta_name) neighborhoodSet.add(clean(lien.nta_name, 160));
+
+  const propRows = Array.isArray(propertyObservations?.property_rows)
+    ? propertyObservations.property_rows
+    : [];
+  if (propRows.length) {
+    const noticeIds = new Set(
+      (Array.isArray(propertySource) ? propertySource : [])
+        .map((notice) => clean(notice?.request_id, 80))
+        .filter(Boolean),
+    );
+    for (const row of propRows) {
+      if (!noticeIds.has(clean(row?.request_id, 80))) continue;
+      addAgency(row?.agency_name);
+      const addresses = Array.isArray(row?.property_location?.addresses)
+        ? row.property_location.addresses
+        : [];
+      for (const entry of addresses) {
+        if (clean(entry?.bbl, 40) !== normalizedBbl) continue;
+        addAddress(entry?.label);
+        if (entry?.neighborhood) neighborhoodSet.add(clean(entry.neighborhood, 160));
+      }
+    }
+  }
+
+  const boardMap = new Map();
+  const councilSet = new Set();
+  const byProject = landPlaceMembership?.by_project || {};
+  for (const project of Array.isArray(landSource) ? landSource : []) {
+    const projectId = clean(project?.project_id, 80);
+    const membership = projectId ? byProject[projectId] : null;
+    if (!membership || typeof membership !== "object") continue;
+    const layers = membership.layers || {};
+    for (const code of Array.isArray(layers.community_district?.places) ? layers.community_district.places : []) {
+      const board = communityBoardFromDistrictCode(code);
+      if (board && !boardMap.has(board.body_id)) boardMap.set(board.body_id, board);
+    }
+    for (const dist of Array.isArray(layers.council_district?.places) ? layers.council_district.places : []) {
+      const num = clean(dist, 20);
+      if (/^(?:[1-9]|[1-4]\d|5[01])$/.test(num)) councilSet.add(num);
+    }
+  }
+
+  const council_districts = [...councilSet]
+    .sort((a, b) => Number(a) - Number(b))
+    .map((district) => ({
+      district,
+      label: `Council District ${district}`,
+      href: `/districts/council/${encodeURIComponent(district)}/digest/`,
+    }));
+
+  return {
+    borough,
+    addresses: [...addressSet].sort((a, b) => a.localeCompare(b, "en-US")),
+    neighborhoods: [...neighborhoodSet].sort((a, b) => a.localeCompare(b, "en-US")),
+    agencies: [...agencyMap.values()].sort((a, b) => a.name.localeCompare(b.name, "en-US")),
+    community_boards: [...boardMap.values()].sort((a, b) => a.label.localeCompare(b.label, "en-US")),
+    council_districts,
+  };
+}
+
 /**
  * Assemble one bounded observed biography from committed materializations.
  * Owner/counterparty candidates are intentionally absent: current measured
  * public coverage is zero, and tentative ER output cannot render as fact.
  */
-export function buildObservedParcelBiography({ bbl, crossDomain, taxLien, cofo } = {}) {
+export function buildObservedParcelBiography({
+  bbl,
+  crossDomain,
+  taxLien,
+  cofo,
+  propertyObservations = null,
+  landPlaceMembership = null,
+} = {}) {
   const ref = parcelRef(bbl);
   if (!ref) return { ok: false, reason: "invalid_bbl" };
   if (!exactMaterialization(crossDomain)) {
@@ -308,6 +455,16 @@ export function buildObservedParcelBiography({ bbl, crossDomain, taxLien, cofo }
     },
   };
 
+  const governance = buildParcelGovernanceContext({
+    bbl,
+    propertySource,
+    landSource,
+    ll48Source,
+    lien,
+    propertyObservations,
+    landPlaceMembership,
+  });
+
   return {
     ok: true,
     schema_version: 1,
@@ -316,6 +473,7 @@ export function buildObservedParcelBiography({ bbl, crossDomain, taxLien, cofo }
     parcel_ref: ref,
     method: EXACT_BBL_METHOD,
     observed_only: true,
+    governance,
     sections,
   };
 }

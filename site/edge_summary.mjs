@@ -614,7 +614,7 @@ export function renderEdgeSummaryRail(records, {
       : `<p class="entity-pivot-source">Related from ${escapeHTML(source.name)}</p>`)
     : "";
   const asOfDates = [...new Set(normalized.map((record) => provenanceValue(record.as_of)).filter(Boolean))];
-  const asOf = asOfDates.map(renderAsOfWidget).join("");
+  const asOf = asOfDates.map(renderAsOfWidget).join(" · ");
   return `<section class="edge-summary-rail ${escapeHTML(className)}" data-edge-summary-schema="${EDGE_SUMMARY_SCHEMA}" data-entity-pivot-schema="${ENTITY_PIVOT_SCHEMA}" aria-labelledby="${escapeHTML(id)}"><h2 id="${escapeHTML(id)}">${escapeHTML(heading)}${asOf ? `<span class="edge-summary-freshness"> · ${asOf}</span>` : ""}</h2>${sourceAffordance}<ul>${items}</ul></section>`;
 }
 

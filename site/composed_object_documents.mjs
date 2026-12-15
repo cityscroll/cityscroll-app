@@ -74,10 +74,23 @@ export function parcelSubjectRef(bbl) {
   return parcelRef(bbl) || null;
 }
 
-export function buildParcelBiographyView({ bbl, crossDomain, taxLien, cofo } = {}) {
-  const view = buildObservedParcelBiography({ bbl, crossDomain, taxLien, cofo });
+export function buildParcelBiographyView({
+  bbl,
+  crossDomain,
+  taxLien,
+  cofo,
+  propertyObservations = null,
+  landPlaceMembership = null,
+} = {}) {
+  const view = buildObservedParcelBiography({
+    bbl,
+    crossDomain,
+    taxLien,
+    cofo,
+    propertyObservations,
+    landPlaceMembership,
+  });
   if (!view.ok) return null;
-  const sections = view.sections || {};
   return { ...view, kind: "parcel", id: view.bbl, path: parcelPath(view.bbl), subject_ref: view.parcel_ref };
 }
 
@@ -219,9 +232,39 @@ function subjectLink(ref, hrefOverride = null, source = {}) {
   }) : esc(label);
 }
 
-function parcelRecordItem(item, view) {
+function canonicalParcelItemHref(item, view, kind) {
+  const ref = clean(item?.subject_ref);
+  if (ref.startsWith("notice:")) {
+    const noticeHref = subjectHref(ref);
+    if (noticeHref) return noticeHref;
+  }
+  // Never emit a self-looping anchor back to this same parcel for CofO, LL48, or tax-lien rows.
+  if (kind === "cofo" || kind === "ll48" || kind === "tax_lien") return null;
+  const raw = clean(item?.href);
+  if (raw && view?.bbl && raw === parcelBiographyHref(view.bbl)) return null;
+  return raw || subjectHref(ref);
+}
+
+function parcelItemDetails(item, kind) {
+  const parts = [];
+  if (kind === "ll48") {
+    if (item.agency) parts.push(clean(item.agency));
+    if (item.current_uses) parts.push(clean(item.current_uses));
+  } else if (kind === "cofo") {
+    if (item.application_status) parts.push(clean(item.application_status));
+    if (item.filing_status && item.filing_status !== item.application_status) parts.push(clean(item.filing_status));
+  } else if (kind === "tax_lien") {
+    if (item.outcome) parts.push(clean(item.outcome));
+    if (item.nta_name) parts.push(clean(item.nta_name));
+  } else if (kind === "property" && item.agency_name) {
+    parts.push(clean(item.agency_name));
+  }
+  return parts.filter(Boolean).join(" · ");
+}
+
+function parcelRecordItem(item, view, kind = "") {
   const label = readerLabel(clean(item.label || item.id), "Record");
-  const href = item.href || subjectHref(item.subject_ref);
+  const href = canonicalParcelItemHref(item, view, kind);
   // Primary travel is internal (the constellation link). Source name is omit-by-default;
   // a trailing ↗ opens the official record only when a genuine deep link exists.
   const main = href
@@ -251,17 +294,113 @@ function parcelRecordItem(item, view) {
       escape: esc,
     })}`
     : "";
+  const detail = parcelItemDetails(item, kind);
   const date = clean(item.date);
+  const meta = [detail, date].filter(Boolean).join(" · ");
   return `<li class="node-record">
     <div class="node-record-main">${main}${provenance}</div>
-    ${date ? `<span class="muted node-muted">${esc(date)}</span>` : ""}
+    ${meta ? `<span class="muted node-muted">${esc(meta)}</span>` : ""}
   </li>`;
+}
+
+function parcelGovernanceMarkup(view) {
+  const gov = view?.governance;
+  if (!gov || typeof gov !== "object") return "";
+  const rows = [];
+  if (gov.addresses?.length) {
+    rows.push(`<li class="node-record"><div class="node-record-main"><strong>Observed address:</strong> ${esc(gov.addresses.slice(0, 3).join("; "))}</div></li>`);
+  }
+  if (gov.borough?.href) {
+    const boroughLink = constellationLink({
+      href: gov.borough.href,
+      label: gov.borough.name,
+      className: "composed-object-link",
+      attributes: {
+        "data-pivot-schema": ENTITY_PIVOT_SCHEMA,
+        "data-pivot-status": "accepted",
+        "data-pivot-relation-label": "located in",
+        "data-pivot-target-kind": "place",
+        "data-pivot-target-id": gov.borough.name,
+        "data-pivot-source-kind": "parcel",
+        "data-pivot-source-id": view.bbl || "",
+      },
+      escape: esc,
+    });
+    const neighborhood = gov.neighborhoods?.length ? ` · ${esc(gov.neighborhoods.join(", "))}` : "";
+    rows.push(`<li class="node-record"><div class="node-record-main"><strong>Borough:</strong> ${boroughLink}${neighborhood}</div></li>`);
+  }
+  if (gov.community_boards?.length) {
+    const links = gov.community_boards.map((board) => constellationLink({
+      href: board.href,
+      label: board.label,
+      className: "composed-object-link",
+      attributes: {
+        "data-pivot-schema": ENTITY_PIVOT_SCHEMA,
+        "data-pivot-status": "accepted",
+        "data-pivot-relation-label": "in community district",
+        "data-pivot-target-kind": "community-board",
+        "data-pivot-target-id": board.body_id,
+        "data-pivot-source-kind": "parcel",
+        "data-pivot-source-id": view.bbl || "",
+      },
+      escape: esc,
+    })).join(", ");
+    rows.push(`<li class="node-record"><div class="node-record-main"><strong>Community Board:</strong> ${links}</div></li>`);
+  }
+  if (gov.council_districts?.length) {
+    const links = gov.council_districts.map((item) => constellationLink({
+      href: item.href,
+      label: item.label,
+      className: "composed-object-link",
+      attributes: {
+        "data-pivot-schema": ENTITY_PIVOT_SCHEMA,
+        "data-pivot-status": "accepted",
+        "data-pivot-relation-label": "in council district",
+        "data-pivot-target-kind": "district",
+        "data-pivot-target-id": item.district,
+        "data-pivot-source-kind": "parcel",
+        "data-pivot-source-id": view.bbl || "",
+      },
+      escape: esc,
+    })).join(", ");
+    rows.push(`<li class="node-record"><div class="node-record-main"><strong>City Council district:</strong> ${links}</div></li>`);
+  }
+  if (gov.agencies?.length) {
+    const links = gov.agencies.map((agency) => (agency.href
+      ? constellationLink({
+        href: agency.href,
+        label: agency.name,
+        className: "composed-object-link",
+        attributes: {
+          "data-pivot-schema": ENTITY_PIVOT_SCHEMA,
+          "data-pivot-status": "accepted",
+          "data-pivot-relation-label": "named agency",
+          "data-pivot-target-kind": "agency",
+          "data-pivot-target-id": agency.ref || agency.name,
+          "data-pivot-source-kind": "parcel",
+          "data-pivot-source-id": view.bbl || "",
+        },
+        escape: esc,
+      })
+      : esc(agency.name))).join(", ");
+    rows.push(`<li class="node-record"><div class="node-record-main"><strong>Connected agencies:</strong> ${links}</div></li>`);
+  }
+  if (!rows.length) return "";
+  return renderNodeSection({
+    heading: "Place and connected agencies",
+    headingId: "parcel-governance-heading",
+    exportClass: "object_members",
+    extraClass: "node-card civic-object-section parcel-governance",
+    attrs: { "data-parcel-governance": "1", id: "parcel-governance" },
+    body: `<ul class="node-record-list">${rows.join("")}</ul>`,
+  });
 }
 
 function parcelMembersMarkup(view) {
   // One top-level card per civic-process section that has items. Empty sections
   // are omitted entirely (no "no records listed" absence disclaimers).
-  return orderedParcelSections(view.sections || {}).map(([kind, section]) => {
+  const governance = parcelGovernanceMarkup(view);
+  const sections = orderedParcelSections(view.sections || {}).map(([kind, section]) => {
     const label = parcelSectionLabel(kind);
     if (!label || !section.items?.length) return "";
     return renderNodeSection({
@@ -269,9 +408,10 @@ function parcelMembersMarkup(view) {
       exportClass: "object_members",
       extraClass: "node-card civic-object-section",
       attrs: { "data-parcel-biography-domain": kind, id: `parcel-biography-${kind}` },
-      body: `<ul class="node-record-list">${section.items.map((item) => parcelRecordItem(item, view)).join("")}</ul>`,
+      body: `<ul class="node-record-list">${section.items.map((item) => parcelRecordItem(item, view, kind)).join("")}</ul>`,
     });
   }).filter(Boolean).join("");
+  return `${governance}${sections}`;
 }
 
 function parcelLedgerView(view) {
