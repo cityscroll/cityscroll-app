@@ -20,6 +20,7 @@ const NOW = new Date("2026-08-29T14:10:30.000Z");
 test("mail-leg catalog keeps the Gmail forward dashboard-gated", () => {
   assert.deepEqual(MAIL_LEGS.map((leg) => leg.id), [
     "outbound_ops_mailbox",
+    "mail_delivery",
     "inbound_worker_consumer",
     "inbound_gmail_forward",
   ]);
@@ -39,6 +40,21 @@ test("fixture snapshot preserves outbound health and retires the worker consumer
   assert.equal(byId.inbound_worker_consumer.ok, null);
   assert.equal(byId.inbound_gmail_forward.status, "unprobed");
   assert.equal(byId.inbound_gmail_forward.ok, null);
+});
+
+test("mail delivery is unprobed until routing works and reports each kind on a miss", () => {
+  const delivery = { status: "not routed yet", findings: [] };
+  const unrouted = classifyMailLegs({ delivery });
+  assert.equal(unrouted.legs.find((leg) => leg.id === "mail_delivery").ok, null);
+  const result = classifyMailLegs({ delivery: {
+    status: "routed", welcome: { status: "fresh" }, digest: { status: "late" },
+    findings: ["mail probe digest missed its 24-hour delivery deadline"],
+  } });
+  const leg = result.legs.find((item) => item.id === "mail_delivery");
+  assert.equal(result.ok, false);
+  assert.equal(leg.ok, false);
+  assert.equal(leg.status, "welcome fresh, digest late");
+  assert.match(result.findings[0], /digest missed/);
 });
 
 test("unmatched historical canaries do not fail the retired leg", () => {

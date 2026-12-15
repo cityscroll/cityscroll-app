@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/mail-delivery-probes",
+  "status": "implemented",
+  "fingerprint": "mail-delivery-probes.v1",
+  "updated_at": "2026-12-15T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "probe-delivery",
+      "path": "worker/src/mail_probe.mjs"
+    },
+    {
+      "id": "probe-health",
+      "path": "worker/src/lib/mail_probe_state.mjs"
+    },
+    {
+      "id": "probe-inbox",
+      "path": "worker/migrations/0043_mail_probes.sql"
+    },
+    {
+      "id": "probe-contract",
+      "path": "worker/test/mail_probe.test.mjs"
+    }
+  ]
+}

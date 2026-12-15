@@ -5,6 +5,7 @@
 // Deployed with `wrangler deploy` (free — no per-deploy charge, unlike Netlify).
 // Secrets via `wrangler secret put` (ANTHROPIC_API_KEY, RESEND_API_KEY); see README.
 
+import { receiveMailProbe, sendDailyMailProbes } from "./mail_probe.mjs";
 import { handleMailSink } from "./lib/mail_transport.mjs";
 import { handleNl } from "./nl.mjs";
 import { handleCheckbook, handleForecast, handleForecastAccuracy } from "./checkbook.mjs";
@@ -51,6 +52,7 @@ import {
   handleAdminSchedulerHeartbeat,
   handleAdminOpsHealth,
   handleAdminMailWatchdog,
+  handleAdminMailProbe,
   handleAdminMailQuota,
   handleAdminRecipientSuppressionsReconcile,
 } from "./admin.mjs";
@@ -666,6 +668,7 @@ const worker = {
     if (pathname === "/admin/reliability/scheduler") return handleAdminSchedulerHeartbeat(request, env);
     if (pathname === "/admin/reliability/ops-health") return handleAdminOpsHealth(request, env);
     if (pathname === "/admin/reliability/mail-quota") return handleAdminMailQuota(request, env);
+    if (pathname === "/admin/mail-probe") return handleAdminMailProbe(request, env);
     if (pathname === "/admin/reliability/mail") return handleAdminMailWatchdog(request, env);
     if (pathname === "/admin/digest-send-test") return handleAdminDigestSendTest(request, env);
     if (pathname === "/admin/suggest-refresh") return handleAdminSuggestRefresh(request, env);
@@ -689,7 +692,13 @@ const worker = {
       kind: "scheduled",
       trigger: event.cron,
       scheduledTime: event.scheduledTime,
-    }, (measuredEnv, measuredCtx) => worker.runScheduled(event, measuredEnv, measuredCtx));
+    }, (measuredEnv, measuredCtx) => {
+      if (event.cron === "0 13 * * *" && event.costProbe !== true) {
+        measuredCtx.waitUntil(runAdvisoryStep(measuredEnv, "mail probe", (signal) =>
+          sendDailyMailProbes(measuredEnv, event.scheduledTime, signal)));
+      }
+      return worker.runScheduled(event, measuredEnv, measuredCtx);
+    });
   },
 
   async runScheduled(event, env, ctx) {
@@ -1204,6 +1213,11 @@ const worker = {
   // Inbound subscribe-by-email retired 2026-09-08; retain residual-traffic receipts.
   async email(message, env, ctx) {
     ctx.waitUntil((async () => {
+      try {
+        if (await receiveMailProbe(env, message)) return;
+      } catch {
+        console.error("mail probe receipt failed");
+      }
       try { await recordInboundEmailReceipt(env, message); }
       catch (error) { console.error("inbound receipt failed:", String(error?.message || error)); }
       console.log(JSON.stringify({ event: "inbound-email-retired", count: 1 }));
