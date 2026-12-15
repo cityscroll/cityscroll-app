@@ -78,7 +78,7 @@ function routeSupportsTraversal(href) {
       || /^(?:notice|official|agency|vendor|land)\/[A-Za-z0-9_%~-]+$/.test(fragment);
   }
   return entityPivotRouteStatus(route).verified
-    || /^\/(?:notices|officials|agencies|vendors|browse|near-you|parcels|districts|packs)(?:\/[^?#]*)?\/?(?:\?.*)?(?:#.*)?$/.test(route);
+    || /^\/(?:notices|officials|agencies|vendors|browse|near-you|parcels|projects|districts|packs)(?:\/[^?#]*)?\/?(?:\?.*)?(?:#.*)?$/.test(route);
 }
 
 function normalizeScope(scope) {

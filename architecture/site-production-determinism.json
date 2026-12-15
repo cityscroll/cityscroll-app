@@ -414,6 +414,7 @@
     "site/land_project_catalog.mjs",
     "site/land_project_connected_calendar.mjs",
     "site/land_project_decision_relations.mjs",
+    "site/land_project_document.mjs",
     "site/land_project_geography.mjs",
     "site/land_project_geometry.mjs",
     "site/land_project_map_points.mjs",

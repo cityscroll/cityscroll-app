@@ -117,6 +117,7 @@ import { renderRegulatoryAgendaDocument } from "./regulatory_agenda_document.mjs
 import regulatoryAgenda from "./data/regulatory_agenda.json" with { type: "json" };
 import { buildRulemakingObjects, rulemakingObjectForId } from "../worker/src/lib/rulemaking.mjs";
 import { buildCommitteeDocumentView, renderCommitteeDocument } from "./committee_document.mjs";
+import { buildLandProjectDocumentView, normalizeLandProjectId, renderLandProjectDocument } from "./land_project_document.mjs";
 import { buildLegislativeMatterDocument, renderLegislativeMatterDocument } from "./legislative_matter_document.mjs";
 import { resolvePublishedMatterLookup } from "./matter_publication_generation.mjs";
 import { renderNoticeBitemporalHistory } from "./civic_time_ledger.mjs";
@@ -265,6 +266,11 @@ function safeCommittee(pathname) {
   return match ? match[1] : null;
 }
 
+function safeLandProject(pathname) {
+  const match = pathname.match(/^\/projects\/([A-Za-z0-9][A-Za-z0-9_-]{3,31})\/?$/);
+  return match ? normalizeLandProjectId(match[1]) || null : null;
+}
+
 function safeAdminCode(pathname) {
   const match = pathname.match(/^\/administrative-code\/([^/?#]{1,80})\/?$/);
   return match ? match[1] : null;
@@ -330,6 +336,7 @@ export function edgeRequestKind(urlValue) {
   if (safeMonitorPack(url.pathname)) return "monitor-pack";
   if (safeDistrictDigest(url.pathname)) return "district-digest";
   if (safeParcel(url.pathname)) return "parcel";
+  if (safeLandProject(url.pathname)) return "land-project";
   if (safeCommittee(url.pathname)) return "committee";
   if (safeAdminCode(url.pathname)) return "legal-code";
   if (safeConsultations(url.pathname)) return "consultation";
@@ -2280,6 +2287,60 @@ async function handleCommittee(request, env, id) {
     : new Response(html, { status: 200, headers });
 }
 
+function landProjectUnavailableResponse() {
+  const body = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Land-use project not found · CityScroll</title>${renderCivicDocumentAssets("/")}</head><body><main><h1>Land-use project not found</h1><p>This land-use application is not in the current materialized catalog.</p><p><a href="/browse/zoning/">Browse land &amp; zoning</a></p></main></body></html>`;
+  return new Response(body, {
+    status: 404,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "public, max-age=60, s-maxage=60",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+async function handleLandProject(request, env, id) {
+  const snapshotRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  const loadJson = async (path) => {
+    try {
+      const res = await staticAsset(env, snapshotRequest, path);
+      return res?.ok ? await res.json() : null;
+    } catch {
+      return null;
+    }
+  };
+  const [catalog, defaultUlurp, placeMembership, boardPositions, landMatterLinks, matterIndex, crossDomain, upcomingHearings] = await Promise.all([
+    loadJson("/data/land_project_catalog.json"),
+    loadJson("/data/land_default_ulurp.json"),
+    loadJson("/data/land_place_membership.json"),
+    loadJson("/data/community_board_land_positions.json"),
+    loadJson("/data/council_land_matter_links.json"),
+    loadJson("/data/legislative_matter_index.json"),
+    loadJson("/data/property_cross_domain_lookup.json"),
+    loadJson("/data/land_upcoming_hearings.json"),
+  ]);
+  const view = buildLandProjectDocumentView(id, {
+    catalog,
+    defaultUlurp,
+    placeMembership,
+    boardPositions,
+    landMatterLinks,
+    matterIndex,
+    crossDomain,
+    upcomingHearings,
+  });
+  if (!view) return landProjectUnavailableResponse();
+  const html = renderLandProjectDocument(view, { currentHref: request.url });
+  const headers = {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400",
+    "X-Content-Type-Options": "nosniff",
+  };
+  return request.method === "HEAD"
+    ? new Response(null, { status: 200, headers })
+    : new Response(html, { status: 200, headers });
+}
+
 function handleDataHealth(request, env) {
   if (!DATA_HEALTH_PUBLIC) {
     const headers = {
@@ -2382,6 +2443,8 @@ export default {
     }
     const committee = safeCommittee(url.pathname);
     if (committee) return handleCommittee(request, env, committee);
+    const landProject = safeLandProject(url.pathname);
+    if (landProject) return handleLandProject(request, env, landProject);
     const adminCode = safeAdminCode(url.pathname);
     if (adminCode) return handleAdminCode(request, env, adminCode);
     const consultation = safeConsultations(url.pathname);
