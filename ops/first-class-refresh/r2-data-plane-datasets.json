@@ -785,7 +785,8 @@
       "owner_files": [
         "site/app/property.mjs",
         "tools/build_composed_object_documents.mjs",
-        "tools/build_dob_cofo_lookup.mjs"
+        "tools/build_dob_cofo_lookup.mjs",
+        "tools/build_parcel_open_data_spines.mjs"
       ]
     },
     {
@@ -945,6 +946,7 @@
         "site/app/property.mjs",
         "site/tax_lien_cycle_context.mjs",
         "tools/build_composed_object_documents.mjs",
+        "tools/build_parcel_open_data_spines.mjs",
         "tools/build_tax_lien_sale_predictions.mjs"
       ]
     },
@@ -1051,6 +1053,7 @@
         "tools/build_land_project_geometry_source.mjs",
         "tools/build_land_project_map_points.mjs",
         "tools/build_later_housing_activity.mjs",
+        "tools/build_parcel_open_data_spines.mjs",
         "tools/build_property_cross_domain.mjs",
         "tools/build_zap_bbl_warehouse_lookup.mjs",
         "tools/land_place_refresh.mjs",
@@ -1427,6 +1430,7 @@
         "tools/build_land_project_catalog.mjs",
         "tools/build_land_project_geometry.mjs",
         "tools/build_land_project_map_points.mjs",
+        "tools/build_parcel_open_data_spines.mjs",
         "tools/capture_place_navigation_release.py",
         "tools/check_refresh_exact_count_assertions.mjs",
         "tools/land_place_refresh.mjs",
@@ -1740,6 +1744,7 @@
         "tools/build_composed_object_documents.mjs",
         "tools/build_dob_cofo_lookup.mjs",
         "tools/build_keyword_search_index.mjs",
+        "tools/build_parcel_open_data_spines.mjs",
         "tools/build_project_agency_vendor_evidence.mjs",
         "tools/build_property_cross_domain.mjs",
         "tools/build_property_disposition_cohort.mjs",

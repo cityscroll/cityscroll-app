@@ -23,6 +23,7 @@ import {
 } from "./parcel_scope.mjs";
 import { bblReaderLabel } from "./bbl_reader.mjs";
 import { buildParcelBiographyEdgeSummary } from "./parcel_biography_ui.mjs";
+import { parcelOpenDataSectionLabel } from "./parcel_open_data_spines.mjs";
 import { asOfFilterCanNarrow, buildLedgerSummary, projectAgencyConstellationAsOf, renderCivicTimeLedgerPanel } from "./civic_time_ledger.mjs";
 import { ENTITY_PIVOT_SCHEMA, renderEdgeSummaryRail } from "./edge_summary.mjs";
 import { readerLabel } from "./reader_surface_labels.mjs";
@@ -106,7 +107,7 @@ export function parcelSectionLabel(kind) {
           ? "Property disposition"
           : kind === "land"
             ? "Land-use process"
-            : null;
+            : parcelOpenDataSectionLabel(kind);
 }
 
 export { parcelItemOfficialSource };
@@ -258,6 +259,8 @@ function parcelItemDetails(item, kind) {
     if (item.nta_name) parts.push(clean(item.nta_name));
   } else if (kind === "property" && item.agency_name) {
     parts.push(clean(item.agency_name));
+  } else if (parcelOpenDataSectionLabel(kind) && item.detail) {
+    parts.push(clean(item.detail));
   }
   return parts.filter(Boolean).join(" · ");
 }
@@ -396,6 +399,24 @@ function parcelGovernanceMarkup(view) {
   });
 }
 
+/** Trailing provenance line for an exact-BBL open-data section. */
+function parcelSectionProvenanceMarkup(section) {
+  const sources = (Array.isArray(section?.provenance) ? section.provenance : [])
+    .filter((entry) => entry?.status !== "not_joined" && /^https:\/\/data\.cityofnewyork\.us\/d\/[a-z0-9]{4}-[a-z0-9]{4}$/.test(clean(entry?.landing_page)));
+  if (!sources.length) return "";
+  const links = sources.map((entry) => officialSourceLink({
+    href: entry.landing_page,
+    label: clean(entry.name),
+    className: "node-source-link",
+    escape: esc,
+  })).join(" · ");
+  const shown = section.items.length;
+  const total = Number.isFinite(section.row_count) ? section.row_count : shown;
+  const scope = total > shown ? `Showing the ${shown} most recent of ${total} rows matched by exact BBL.` : "Matched by exact BBL.";
+  const vintage = clean(section.coverage?.vintage).slice(0, 10);
+  return `<p class="muted node-muted" data-parcel-spine-provenance="1">${esc(scope)}${vintage ? ` ${esc(`Source checked ${vintage}.`)}` : ""} ${links}</p>`;
+}
+
 function parcelMembersMarkup(view) {
   // One top-level card per civic-process section that has items. Empty sections
   // are omitted entirely (no "no records listed" absence disclaimers).
@@ -408,7 +429,7 @@ function parcelMembersMarkup(view) {
       exportClass: "object_members",
       extraClass: "node-card civic-object-section",
       attrs: { "data-parcel-biography-domain": kind, id: `parcel-biography-${kind}` },
-      body: `<ul class="node-record-list">${section.items.map((item) => parcelRecordItem(item, view, kind)).join("")}</ul>`,
+      body: `<ul class="node-record-list">${section.items.map((item) => parcelRecordItem(item, view, kind)).join("")}</ul>${parcelSectionProvenanceMarkup(section)}`,
     });
   }).filter(Boolean).join("");
   return `${governance}${sections}`;
