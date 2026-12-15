@@ -47,7 +47,7 @@ import {
 } from "./lib/scheduler_checkout_refresh.mjs";
 import {
   buildSourceHealthObservations,
-  loadSourceHealthInputs,
+  loadWatchdogSourceHealthInputs,
 } from "./source_health_observations.mjs";
 import {
   evaluatePublicationCycle,
@@ -592,10 +592,13 @@ async function runSourceContracts(job, context) {
   return { result, intents };
 }
 
-async function runFreshnessWatchdog(job, context) {
+export async function runFreshnessWatchdog(job, context, { root = ROOT, fetchImpl } = {}) {
   const registry = loadSourceContracts();
-  const inputs = loadSourceHealthInputs(ROOT, registry, { externalScheduleStateDir: context.stateDir });
-  const projection = buildSourceHealthObservations(registry, { ...inputs, asOf: context.now.toISOString() });
+  const asOf = context.now.toISOString();
+  const inputs = await loadWatchdogSourceHealthInputs(root, registry, {
+    asOf, externalScheduleStateDir: context.stateDir, fetchImpl,
+  });
+  const projection = buildSourceHealthObservations(registry, { ...inputs, asOf });
   const stale = projection.observations
     .filter((row) => row.freshness_watchdog?.status === "STALE")
     .map((row) => ({

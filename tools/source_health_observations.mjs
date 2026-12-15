@@ -18,6 +18,10 @@ import {
   servingObservationDate,
 } from "./priority_source_health_closure.mjs";
 import { passportReceiptsFromMeta } from "../worker/src/lib/source_acquisition_receipt.mjs";
+import {
+  PUBLISHED_ACQUISITION_SOURCES,
+  readPublishedAcquisition,
+} from "./lib/published_source_acquisition.mjs";
 
 const SERVE_ARTIFACTS = Object.freeze({
   city_record_pin_chain: "site/data/city_record_pin_chain_warehouse_lookup.json",
@@ -469,10 +473,12 @@ function acquisitionCadenceDays(contract) {
  * A contract whose declared basis is `checked_acquired` treats a successful
  * check as the freshness evidence — the check is what proves the retained copy
  * still matches the publisher — so the newer of the two clocks is the honest
- * one. Every other basis is measured against the acquisition clock alone.
+ * one. For the three activated R2 sources, only the producer's acquisition
+ * evidence can attest that the active revision was successfully observed.
  */
 function acquisitionEvidenceAt(contract, observation) {
   const acquiredAt = validAt(observation?.acquired_at);
+  if (Object.hasOwn(PUBLISHED_ACQUISITION_SOURCES, contract?.id)) return acquiredAt;
   if (String(contract?.freshness_contract?.clock_basis || "") !== "checked_acquired") return acquiredAt;
   const checkedAt = validAt(observation?.checked_at);
   if (!acquiredAt) return checkedAt;
@@ -492,9 +498,8 @@ function missingRunId(sourceId, at) {
  * | `monitor-missing` | the scheduler heartbeat is absent or older than the expected number of slots | unchanged by anything a contract declares — daily scheduler liveness is deliberately independent from source cadence, so a weekly source still requires the daily heartbeat to prove its next acquisition is intentionally not due |
  * | `acquisition-missing` | the contract declares an explicit owned acquisition cadence (`freshness_contract.acquisition_cadence_days`, or `acquisition_cadence_days`) and the evidence clock it is measured against is older than that cadence | the contract declares no acquisition cadence — publisher cadence prose is never read as one, because publisher-side freshness is judged by the live source-contract check against `max_stale_days` |
  *
- * The evidence clock for `acquisition-missing` is `acquired_at`, except where
- * the contract declares `clock_basis: "checked_acquired"`, in which case it is
- * the newer of `checked_at` and `acquired_at`.
+ * The evidence clock for `acquisition-missing` is `acquired_at`. Other
+ * `checked_acquired` contracts can also use a newer `checked_at`.
  */
 export function evaluateFreshnessWatchdog(contract, observation = {}, options = {}) {
   const now = validAt(options.now);
@@ -1216,6 +1221,37 @@ export function loadSourceHealthInputs(root, registry, options = {}) {
     runtimeServedSourceIds: [...runtimeServedSourceIds(root, registry)],
     coverageCensus: existsSync(coveragePath) ? readJson(coveragePath) : null,
   };
+}
+
+export async function loadWatchdogSourceHealthInputs(root, registry, options = {}) {
+  const inputs = loadSourceHealthInputs(root, registry, options);
+  const artifacts = new Map((registry.first_class_artifacts || []).map((artifact) => [artifact.id, artifact]));
+  const sources = new Set((registry.contracts || []).map(({ id }) => id));
+  const releases = await Promise.all(Object.entries(PUBLISHED_ACQUISITION_SOURCES)
+    .filter(([sourceId]) => sources.has(sourceId) && (!options.sourceId || options.sourceId === sourceId))
+    .map(async ([sourceId, { artifactId, datasetId }]) => {
+      const artifact = artifacts.get(artifactId);
+      if (artifact?.source_contract_id !== sourceId) return null;
+      try {
+        const active = await readPublishedAcquisition(artifact, datasetId, options);
+        if (!active?.receipt || (options.asOf && Date.parse(active.receipt.observed_at) > Date.parse(options.asOf))) return null;
+        return {
+          ...active.receipt,
+          adapter: "activated-r2-source-acquisition",
+          path: artifact.public_artifact_path,
+          production_provenance: { release: active.release, sha256: active.digest },
+        };
+      } catch {
+        return null;
+      }
+    }));
+  // Immutable build pins and warehouse proof copies may lag the active R2
+  // channel. A failed read leaves the watchdog without that acquisition.
+  inputs.warehouseReceipts = [
+    ...inputs.warehouseReceipts.filter(({ source_id }) => !Object.hasOwn(PUBLISHED_ACQUISITION_SOURCES, source_id)),
+    ...releases.filter(Boolean),
+  ];
+  return inputs;
 }
 
 export function sourceHealthProjectionText(projection) {

@@ -456,6 +456,7 @@
         "site/organization_record.mjs",
         "site/organization_search.mjs",
         "site/sbs_certified_business_lookup.mjs",
+        "tools/lib/published_source_acquisition.mjs",
         "worker/src/organization_search_route.mjs"
       ]
     },
@@ -1536,6 +1537,9 @@
         "tools/acquire_nycha_awarded_contracts.mjs",
         "tools/build_money_award_links.mjs",
         "tools/lib/nycha_awarded_contracts.mjs"
+      ],
+      "served_reader_files": [
+        "tools/lib/published_source_acquisition.mjs"
       ]
     },
     {
@@ -1570,6 +1574,7 @@
         "site/observer_calendar_occurrences.mjs",
         "site/search_document_contract.mjs",
         "site/shared_meeting_read_model.mjs",
+        "tools/lib/published_source_acquisition.mjs",
         "worker/src/lib/compile.mjs",
         "worker/src/lib/filter.mjs"
       ]

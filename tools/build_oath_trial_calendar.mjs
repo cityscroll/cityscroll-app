@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync, renameSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
@@ -30,11 +31,16 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   const receiptInput = process.argv[4];
   if (!input) throw new Error("usage: build_oath_trial_calendar.mjs <captured-csv> [output] [capture-receipt]");
   const captureReceipt = receiptInput ? JSON.parse(readFileSync(receiptInput, "utf8")) : null;
+  const bytes = readFileSync(input);
+  if (captureReceipt && (captureReceipt.bytes !== bytes.length
+    || captureReceipt.source_revision !== createHash("sha256").update(bytes).digest("hex"))) {
+    throw new Error("OATH capture bytes do not match the acquisition receipt");
+  }
   const observedAt = captureReceipt?.observed_at || process.env.OATH_OBSERVED_AT || new Date().toISOString();
   const sourceRevision = captureReceipt?.source_revision || process.env.OATH_SOURCE_REVISION || null;
   const receipt = captureReceipt ? { ...captureReceipt, parser: "oath_trial_calendar_acquisition.v1" } : null;
   const result = buildOathTrialCalendar({
-    csv: readFileSync(input, "utf8"),
+    csv: bytes.toString("utf8"),
     sourceUrl: OATH_TRIAL_CALENDAR_SOURCE_URL,
     observedAt,
     sourceRevision,
