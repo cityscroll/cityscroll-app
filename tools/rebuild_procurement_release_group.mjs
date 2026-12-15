@@ -28,6 +28,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { releaseGroupProducerArtifactIds, runRefreshCommands } from "./first_class_refresh.mjs";
+import {
+  PUBLISHED_ACQUISITION_SOURCES,
+  publishedAcquisitionReceipt,
+} from "./lib/published_source_acquisition.mjs";
 import { resolveGroupDefinition } from "./lib/data_release_group.mjs";
 import {
   SPINE_SOURCE_PATH,
@@ -187,6 +191,20 @@ export function rebuildProcurementReleaseGroup({
     ...(stdio ? { stdio } : {}),
   });
   const { findings, members, sourceCohort } = inspectProducedCohort({ root, definition, groupArtifacts, refresh, before });
+  // NYCHA is already acquired as an input to the procurement cohort. Bind its
+  // successful observation to the exact bytes for the independent R2 release.
+  const nychaId = "nycha-awarded-contracts";
+  const nycha = registry.first_class_artifacts.find(({ id }) => id === PUBLISHED_ACQUISITION_SOURCES[nychaId].artifactId);
+  const sourceAcquisitions = {};
+  if (!findings.length && nycha && refresh.commands.some((row) => row.kind === "acquisition"
+    && row.status === "succeeded" && row.source_contract_ids.includes(nychaId))) {
+    const file = path.join(root, nycha.public_artifact_path);
+    const payload = readJsonOrNull(file);
+    const receipt = publishedAcquisitionReceipt(nychaId, payload);
+    if (receipt && Date.parse(receipt.observed_at) >= Date.parse(refresh.generated_at)) {
+      sourceAcquisitions[nychaId] = { receipt, artifact_sha256: digestIfPresent(file) };
+    }
+  }
   return {
     schema: PRODUCER_REBUILD_RECEIPT_SCHEMA,
     generated_at: refresh.generated_at,
@@ -196,6 +214,7 @@ export function rebuildProcurementReleaseGroup({
     artifact_ids: artifactIds,
     members,
     source_cohort: sourceCohort,
+    source_acquisitions: sourceAcquisitions,
     findings,
     commands: refresh.commands,
   };

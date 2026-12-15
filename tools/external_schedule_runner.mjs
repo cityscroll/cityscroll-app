@@ -47,7 +47,7 @@ import {
 } from "./lib/scheduler_checkout_refresh.mjs";
 import {
   buildSourceHealthObservations,
-  loadSourceHealthInputs,
+  loadWatchdogSourceHealthInputs,
 } from "./source_health_observations.mjs";
 import {
   evaluatePublicationCycle,
@@ -172,7 +172,7 @@ export function sourceFindings(output) {
 
 function clockLines(finding) {
   if (!finding) return [];
-  const side = {
+  const side = finding.bounded_sample ? "Stale side: undetermined from an unordered sample." : {
     publisher: "Stale side: the publisher. Our retained snapshot is at or after the publisher clock.",
     acquisition: "Stale side: our acquisition. The publisher has published past our retained snapshot.",
     unknown: "Stale side: undetermined. This source declares no retained vintage to compare.",
@@ -592,10 +592,13 @@ async function runSourceContracts(job, context) {
   return { result, intents };
 }
 
-async function runFreshnessWatchdog(job, context) {
+export async function runFreshnessWatchdog(job, context, { root = ROOT, fetchImpl } = {}) {
   const registry = loadSourceContracts();
-  const inputs = loadSourceHealthInputs(ROOT, registry, { externalScheduleStateDir: context.stateDir });
-  const projection = buildSourceHealthObservations(registry, { ...inputs, asOf: context.now.toISOString() });
+  const asOf = context.now.toISOString();
+  const inputs = await loadWatchdogSourceHealthInputs(root, registry, {
+    asOf, externalScheduleStateDir: context.stateDir, fetchImpl,
+  });
+  const projection = buildSourceHealthObservations(registry, { ...inputs, asOf });
   const stale = projection.observations
     .filter((row) => row.freshness_watchdog?.status === "STALE")
     .map((row) => ({
@@ -632,6 +635,7 @@ async function runFreshnessWatchdog(job, context) {
       healthy
         ? "Source evidence freshness watchdog is current."
         : `Source evidence freshness is STALE for ${stale.length} source contract(s).`,
+      ...stale.map((row) => `${row.source_contract_id} (${row.reasons.join(", ")}).`),
       publicationFinding.ok
         ? "Desk publication cycle is current."
         : `Desk publication cycle failing_stage=${publicationFinding.failing_stage || "unknown"}: ${publicationFinding.findings.join("; ")}`,

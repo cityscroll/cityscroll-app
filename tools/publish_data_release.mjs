@@ -47,6 +47,7 @@ import {
 } from "./lib/data_release_group.mjs";
 import { withWriterLock } from "./lib/data_release_writer_lock.mjs";
 import { assertProcurementSourceCohort } from "./lib/procurement_release_input.mjs";
+import { PUBLISHED_ACQUISITION_SOURCES } from "./lib/published_source_acquisition.mjs";
 import {
   expandDatasetFiles,
   hashDatasetFiles,
@@ -420,6 +421,7 @@ export async function publishDatasetRelease({
   now = () => new Date(),
   concurrency = DEFAULT_CONCURRENCY,
   dryRun = false,
+  expectedPreviousRelease = null,
 }) {
   if (!store) throw new Error("store is required");
   if (retainedPaths.some((file) => !paths.includes(file))) {
@@ -433,6 +435,9 @@ export async function publishDatasetRelease({
   const existingChannel = await store.getJson(channelKeyFor(channel));
   assertNotGroupMember(existingChannel, datasetId, "publish");
   const previous = existingChannel?.datasets?.[datasetId] || null;
+  if (expectedPreviousRelease && previous?.release_id !== expectedPreviousRelease) {
+    throw new Error(`active release of ${datasetId} changed during acquisition`);
+  }
 
   const landRetained = datasetId === "land-place-generations"
     ? await prepareLandPlaceRelease({ expanded, channelDoc: existingChannel, previous, store, concurrency })
@@ -708,6 +713,8 @@ function parseCli(argv) {
     appCommit: null,
     verifyBytes: false,
     skipGroupMembers: false,
+    skipPublishedSourceAcquisitions: false,
+    expectedPreviousRelease: null,
     receiptOut: null,
     lockDir: null,
     lockWaitMs: 0,
@@ -740,6 +747,13 @@ function parseCli(argv) {
     else if (arg === "--app-commit") parsed.appCommit = argv[++i];
     else if (arg === "--verify-bytes") parsed.verifyBytes = true;
     else if (arg === "--skip-group-members") parsed.skipGroupMembers = true;
+    else if (arg === "--skip-published-source-acquisitions") parsed.skipPublishedSourceAcquisitions = true;
+    else if (arg === "--expected-previous-release") {
+      parsed.expectedPreviousRelease = argv[++i];
+      if (!parsed.expectedPreviousRelease || parsed.expectedPreviousRelease.startsWith("--")) {
+        throw new Error("--expected-previous-release requires a release id");
+      }
+    }
     else if (arg === "--receipt-out") parsed.receiptOut = argv[++i];
     else if (arg === "--lock-dir") parsed.lockDir = argv[++i];
     else if (arg === "--lock-wait-ms") parsed.lockWaitMs = Number.parseInt(argv[++i], 10) || 0;
@@ -854,11 +868,16 @@ async function main() {
     const duplicates = duplicatePublishedRoutes(registry);
     if (duplicates.length) throw new Error(`multiple R2 route owners: ${JSON.stringify(duplicates)}`);
     const grouped = new Set(Object.values(registry.release_groups || {}).flatMap((g) => g.members.map((m) => m.dataset_id)));
+    const separatelyRefreshed = new Set(Object.values(PUBLISHED_ACQUISITION_SOURCES).map(({ datasetId }) => datasetId));
     const datasets = (registry.datasets || []).filter((entry) => !opts.tier || opts.tier === "all" || entry.tier === opts.tier);
     const receipts = await underLock(async () => {
       const channelDoc = await store.getJson(channelKeyFor(opts.channel));
       const out = [];
       for (const entry of datasets) {
+        if (opts.skipPublishedSourceAcquisitions && separatelyRefreshed.has(entry.dataset_id)) {
+          out.push({ dataset_id: entry.dataset_id, changed: false, skipped: "published_source_acquisition" });
+          continue;
+        }
         // A member of an active group moves only with its group. Until a group
         // is active (or when the caller hands members to groups), members that
         // are not claimed publish alone exactly as they always have.
@@ -902,6 +921,7 @@ async function main() {
     observedAt: opts.observedAt || new Date().toISOString(),
     concurrency: opts.concurrency,
     dryRun: opts.dryRun,
+    expectedPreviousRelease: opts.expectedPreviousRelease,
   }));
   emit(receipt, opts.receiptOut);
 }

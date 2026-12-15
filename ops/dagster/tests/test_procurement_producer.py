@@ -98,12 +98,14 @@ class RecordedChain:
         fail: str | None = None,
         silent: frozenset[str] = frozenset(),
         switches: str = "stage=1 activate=1",
+        source_acquisitions: list[dict] | None = None,
     ) -> None:
         self.commands: list[list[str]] = []
         self.envs: list[dict[str, str]] = []
         self.fail = fail
         self.silent = silent
         self.switches = switches
+        self.source_acquisitions = source_acquisitions or []
 
     def __call__(self, command, *, cwd, env=None, timeout_s=0, check=True) -> StepResult:
         command = list(command)
@@ -119,12 +121,19 @@ class RecordedChain:
                 stderr_tail="DOE census acceptance step pending review. Reason: unexplained fixture contract",
             )
         receipt = _flag(command, "--receipt-out")
+        if script == "tools/refresh_published_source_acquisitions.mjs":
+            receipt_path = cwd / command[2]
+            receipt_path.parent.mkdir(parents=True, exist_ok=True)
+            receipt_path.write_text(json.dumps({"sources": self.source_acquisitions}), encoding="utf-8")
         if receipt and step not in self.silent:
             payload = {"status": "rebuilt", "members": [], "consumer_handoff": {"state": "hydrated", "retired": True}}
             if step == "stage":
                 payload = {"group_id": STAGED_GROUP}
             elif step == "promote":
                 payload = {"status": "promoted", "group_id": _flag(command, "--group-id")}
+            elif "--expected-previous-release" in command:
+                payload = {"dataset_id": _flag(command, "--dataset"), "release_id": "fixture-new-release"}
+                receipt = cwd / receipt
             Path(receipt).parent.mkdir(parents=True, exist_ok=True)
             Path(receipt).write_text(json.dumps(payload), encoding="utf-8")
         stdout = "c" * 40 if command[:2] == ["git", "rev-parse"] else ""
@@ -250,6 +259,33 @@ class ProcurementProducerChainTest(unittest.TestCase):
         message = check.metadata["message"].value
         self.assertIn(f"Procurement data was staged, not activated for release group {STAGED_GROUP}", message)
         self.assertNotIn("published", message)
+
+    def test_production_catalog_publishes_only_admitted_source_acquisitions(self) -> None:
+        os.environ["CITYSCROLL_R2_PUBLISH_CHANNEL"] = "production"
+        fixture_path = "site/data/fixture-acquisition.json"
+        chain = RecordedChain(source_acquisitions=[
+            {"dataset_id": "nycha-awarded-contracts-snapshot", "status": "acquisition_not_advanced"},
+            {
+                "dataset_id": "oath-trial-calendar", "status": "ready",
+                "paths": [fixture_path],
+                "active_release": "oath-trial-calendar@fixture-old-release",
+                "receipt": {"observed_at": RUN_AT},
+            },
+            {"dataset_id": "sbs-certified-businesses", "status": "not_due"},
+        ])
+        with mock.patch.object(assets, "run_step", chain):
+            result = assets.r2_full_catalog_publish(build_asset_context())
+        catalog, refresh, publish = chain.commands
+        self.assertIn("--skip-published-source-acquisitions", catalog)
+        self.assertEqual(_script(refresh), "tools/refresh_published_source_acquisitions.mjs")
+        self.assertEqual(_flag(publish, "--dataset"), "oath-trial-calendar")
+        self.assertEqual(_flag(publish, "--path"), fixture_path)
+        self.assertEqual(_flag(publish, "--expected-previous-release"), "fixture-old-release")
+        self.assertEqual(_flag(publish, "--observed-at"), RUN_AT)
+        self.assertEqual(
+            [row["status"] for row in result.metadata["source_acquisition_results"].value],
+            ["acquisition_not_advanced", "published", "not_due"],
+        )
 
     def test_reused_tree_never_stages_from_receipts_an_earlier_run_left(self) -> None:
         artifacts = self.workspace / ".artifacts"

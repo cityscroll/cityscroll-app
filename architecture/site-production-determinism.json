@@ -653,6 +653,7 @@
     "site/property_action_character.mjs",
     "site/property_action_projection.mjs",
     "site/property_agency_ui.mjs",
+    "site/property_capability_page.mjs",
     "site/property_commercial_ui.mjs",
     "site/property_commercial.mjs",
     "site/property_decision_data.mjs",

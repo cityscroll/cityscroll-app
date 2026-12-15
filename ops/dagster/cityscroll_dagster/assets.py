@@ -528,19 +528,72 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
     r2_args = _r2_common_args(env)
     published = False
     duration_s = 0.0
+    acquisition_results = []
+    production = env.get("CITYSCROLL_R2_PUBLISH_CHANNEL", "production") == "production"
     if r2_args:
         res = run_step(
-            [node, "tools/publish_data_release.mjs", *r2_args, "--skip-group-members"],
+            [
+                node, "tools/publish_data_release.mjs", *r2_args,
+                "--skip-group-members",
+                *(["--skip-published-source-acquisitions"] if production else []),
+            ],
             cwd=workspace,
             env=env,
             timeout_s=900,
         )
         published = True
         duration_s = res.duration_s
+    if r2_args and production:
+        receipt_path = ".artifacts/dagster-published-source-acquisitions.json"
+        (workspace / receipt_path).unlink(missing_ok=True)
+        prepared = run_step(
+            [node, "tools/refresh_published_source_acquisitions.mjs", receipt_path],
+            cwd=workspace,
+            env=env,
+        )
+        duration_s += prepared.duration_s
+        acquisition_results = (read_json_if_exists(workspace / receipt_path) or {}).get("sources")
+        if not isinstance(acquisition_results, list):
+            raise RuntimeError("The source acquisition preparation receipt is missing")
+        # The catalog pass excludes these three dataset IDs. Each acquired
+        # dataset uses the same publisher and channel writer lock as the catalog.
+        single_args = r2_args[r2_args.index("--r2-api-bucket"):]
+        for source in acquisition_results:
+            if source["status"] != "ready":
+                continue
+            paths = [arg for path in source["paths"] for arg in ("--path", path)]
+            dataset = source["dataset_id"]
+            receipt_out = f".artifacts/dagster-source-release-{dataset}.json"
+            (workspace / receipt_out).unlink(missing_ok=True)
+            source["status"] = "publish_failed"
+            try:
+                result = run_step(
+                    [
+                        node, "tools/publish_data_release.mjs", *single_args,
+                        "--dataset", dataset, *paths,
+                        "--expected-previous-release", source["active_release"].split("@", 1)[1],
+                        "--observed-at", source["receipt"]["observed_at"],
+                        "--receipt-out", receipt_out,
+                    ],
+                    cwd=workspace,
+                    env=env,
+                    timeout_s=300,
+                    check=False,
+                )
+            except subprocess.TimeoutExpired:
+                source["status"] = "publish_unconfirmed"
+                continue
+            duration_s += result.duration_s
+            if result.returncode == 0:
+                release = read_json_if_exists(workspace / receipt_out)
+                if release and release.get("dataset_id") == dataset and release.get("release_id"):
+                    source["status"] = "published"
+                    source["published_release"] = release["release_id"]
     return MaterializeResult(
         metadata={
             "r2_published": MetadataValue.bool(published),
             "duration_s": MetadataValue.float(duration_s),
+            "source_acquisition_results": MetadataValue.json(acquisition_results),
         }
     )
 

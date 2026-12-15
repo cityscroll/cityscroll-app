@@ -456,6 +456,7 @@
         "site/organization_record.mjs",
         "site/organization_search.mjs",
         "site/sbs_certified_business_lookup.mjs",
+        "tools/lib/published_source_acquisition.mjs",
         "worker/src/organization_search_route.mjs"
       ]
     },
@@ -791,6 +792,9 @@
         "tools/build_composed_object_documents.mjs",
         "tools/build_dob_cofo_lookup.mjs",
         "tools/build_parcel_open_data_spines.mjs"
+      ],
+      "served_reader_files": [
+        "site/property_capability_page.mjs"
       ]
     },
     {
@@ -953,6 +957,9 @@
         "tools/build_composed_object_documents.mjs",
         "tools/build_parcel_open_data_spines.mjs",
         "tools/build_tax_lien_sale_predictions.mjs"
+      ],
+      "served_reader_files": [
+        "site/property_capability_page.mjs"
       ]
     },
     {
@@ -1079,6 +1086,7 @@
         "site/bbl_mappluto_centroids.mjs",
         "site/land_place_membership.mjs",
         "site/land_project_map_points.mjs",
+        "site/property_capability_page.mjs",
         "worker/src/lib/zap_bbl_warehouse_lookup.mjs",
         "worker/src/project_connections.mjs",
         "worker/src/zap_outcomes.mjs"
@@ -1453,6 +1461,7 @@
         "site/land_project_map_points.mjs",
         "site/notice_module_preload.mjs",
         "site/pages_edge.mjs",
+        "site/property_capability_page.mjs",
         "site/resident_snapshot_queries.mjs",
         "worker/src/lib/compile.mjs"
       ]
@@ -1536,6 +1545,9 @@
         "tools/acquire_nycha_awarded_contracts.mjs",
         "tools/build_money_award_links.mjs",
         "tools/lib/nycha_awarded_contracts.mjs"
+      ],
+      "served_reader_files": [
+        "tools/lib/published_source_acquisition.mjs"
       ]
     },
     {
@@ -1570,6 +1582,7 @@
         "site/observer_calendar_occurrences.mjs",
         "site/search_document_contract.mjs",
         "site/shared_meeting_read_model.mjs",
+        "tools/lib/published_source_acquisition.mjs",
         "worker/src/lib/compile.mjs",
         "worker/src/lib/filter.mjs"
       ]
@@ -1763,7 +1776,8 @@
       "served_reader_files": [
         "site/agency_source_identity_contract.mjs",
         "site/app/property.mjs",
-        "site/pages_edge.mjs"
+        "site/pages_edge.mjs",
+        "site/property_capability_page.mjs"
       ]
     },
     {

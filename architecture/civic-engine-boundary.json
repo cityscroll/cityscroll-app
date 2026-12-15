@@ -61,6 +61,7 @@
       "/meetings/*",
       "/notices/*",
       "/officials/*",
+      "/parcels/*",
       "/people",
       "/people/",
       "/procurements/*",
