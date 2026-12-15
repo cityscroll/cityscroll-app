@@ -36,6 +36,9 @@ test("Tranche 2: people_capability_page renders real people_organizations_read_m
   const fullLoaded = await loadPeoplePage(parsePeopleQuery("ui=cap"), { readAsset: readSiteAsset });
   assert.equal(fullLoaded.result.availability, "complete");
   assert.ok(fullLoaded.kindCounts.all > 100);
+  assert.ok(fullLoaded.result.results.every((row) => row.kind !== "notice-only-hire" && row.kind !== "exact-person-appointment"), "default People capability view leads with connected civic hubs");
+  const hiresOnly = await loadPeoplePage(parsePeopleQuery("ui=cap&kind=notice-only-hire"), { readAsset: readSiteAsset });
+  assert.ok(hiresOnly.result.results.every((row) => row.kind === "notice-only-hire"), "notice-only hires remain reachable via explicit kind tab");
   const html = renderPeopleCapabilityPage(fullLoaded.result, {
     state: fullLoaded.state,
     kindCounts: fullLoaded.kindCounts,

@@ -35,6 +35,21 @@ const KIND_LABELS = Object.freeze({
   "notice-only-hire": "Hires",
 });
 
+/**
+ * Default landing kinds prioritize connected civic hubs over unjoined
+ * staffing notices and repeated historical Council term rows; those secondary
+ * kinds remain directly selectable through their own kind tabs or keyword search.
+ */
+export const PEOPLE_HUB_DEFAULT_KINDS = Object.freeze(new Set([
+  "community-board",
+  "agency",
+  "official",
+  "committee",
+  "vendor",
+  "community-board-person",
+  "community-board-committee",
+]));
+
 const clean = (value, max = 240) => String(value ?? "")
   .replace(/[\u0000-\u001f\u007f]/g, " ")
   .replace(/\s+/g, " ")
@@ -85,19 +100,21 @@ export function peopleCapabilityInput(state) {
 }
 
 function summarizeKinds(model) {
-  const counts = { all: 0 };
+  const counts = { all: 0, hubs: 0 };
   const rows = Array.isArray(model?.rows) ? model.rows : [];
   counts.all = rows.length;
   for (const row of rows) {
     if (!row?.kind) continue;
     counts[row.kind] = (counts[row.kind] || 0) + 1;
+    if (PEOPLE_HUB_DEFAULT_KINDS.has(row.kind)) counts.hubs += 1;
   }
   return counts;
 }
 
 export async function loadPeoplePage(state, { readAsset } = {}) {
-  let kindCounts = { all: 0 };
+  let kindCounts = { all: 0, hubs: 0 };
   let modelGeneratedAt = null;
+  const hubDefaultOnly = !state.kind && !state.q;
   const provider = {
     capabilityReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE,
     providerId: ORGANIZATIONS_BROWSE_PROVIDER_ID,
@@ -107,7 +124,10 @@ export async function loadPeoplePage(state, { readAsset } = {}) {
       const model = await response.json();
       kindCounts = summarizeKinds(model);
       modelGeneratedAt = model?.generated_at || null;
-      return organizationsBrowseFromModel(model, input);
+      const effectiveModel = hubDefaultOnly && Array.isArray(model?.rows)
+        ? { ...model, rows: model.rows.filter((row) => PEOPLE_HUB_DEFAULT_KINDS.has(row?.kind)) }
+        : model;
+      return organizationsBrowseFromModel(effectiveModel, input);
     },
   };
   try {
@@ -124,7 +144,8 @@ export async function loadPeoplePage(state, { readAsset } = {}) {
 function renderKindBar(state, kindCounts) {
   const link = (label, kind, count, current) =>
     `<a class="cap-hub-tab" href="${esc(peopleHref(state, { set: { kind }, drop: ["cursor"] }))}"${current ? ' aria-current="page"' : ""}>${esc(label)} <span class="cap-tab-count">${esc(Number(count).toLocaleString("en-US"))}</span></a>`;
-  const items = [link("All", "", kindCounts.all ?? 0, !state.kind)];
+  const defaultCount = kindCounts.hubs ?? kindCounts.all ?? 0;
+  const items = [link("Organizations & people", "", defaultCount, !state.kind)];
   for (const kind of Object.keys(KIND_LABELS)) {
     const count = kindCounts[kind] || 0;
     if (!count && state.kind !== kind) continue;
@@ -153,7 +174,22 @@ function renderRow(row) {
   const href = typeof row.href === "string" && row.href.startsWith("/") ? row.href : "";
   const titleHtml = href ? `<a href="${esc(href)}">${esc(label)}</a>` : esc(label);
   const kindLabel = KIND_LABELS[row.kind] || row.institution_label || row.kind || "";
-  const metaParts = [row.borough, row.district ? `District ${row.district}` : "", row.detail].filter(Boolean);
+  const connectionSignals = [];
+  if (Number.isInteger(row.award_count) && row.award_count > 0) {
+    connectionSignals.push(`${row.award_count.toLocaleString("en-US")} award${row.award_count === 1 ? "" : "s"}`);
+  }
+  if (Number.isInteger(row.agency_count) && row.agency_count > 0) {
+    connectionSignals.push(`${row.agency_count.toLocaleString("en-US")} agenc${row.agency_count === 1 ? "y" : "ies"}`);
+  }
+  if (Number.isInteger(row.member_count) && row.member_count > 0) {
+    connectionSignals.push(`${row.member_count.toLocaleString("en-US")} member${row.member_count === 1 ? "" : "s"}`);
+  }
+  const metaParts = [
+    row.borough,
+    row.district ? `District ${row.district}` : "",
+    ...connectionSignals,
+    row.detail,
+  ].filter(Boolean);
   const meta = metaParts.length ? `<p class="cap-row-meta">${esc(metaParts.join(" · "))}</p>` : "";
   return `<li class="cap-row" data-id="${esc(row.id)}" data-kind="${esc(row.kind || "")}"><div class="cap-row-main"><h2 class="cap-row-title">${titleHtml}</h2>${meta}</div><div class="cap-row-aside">${kindLabel ? `<span class="cap-signal">${esc(kindLabel)}</span>` : ""}</div></li>`;
 }
