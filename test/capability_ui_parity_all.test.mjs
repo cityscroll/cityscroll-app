@@ -50,7 +50,7 @@ test("every capability route renders through the edge within budget and matches 
   const rendered = report.routes.filter((route) => route.status === 200);
   assert.ok(rendered.length >= 12, `${rendered.length} rendered routes`);
   assert.ok(report.routes.length >= 16, `${report.routes.length} routes in the matrix`);
-  for (const route of ["/browse/", "/browse/contracts/", "/browse/meetings/", "/browse/rules/", "/browse/exams/", "/vendors/"]) {
+  for (const route of ["/browse/", "/browse/contracts/", "/browse/meetings/", "/browse/property/", "/browse/rules/", "/browse/exams/", "/vendors/"]) {
     assert.ok(rendered.some((entry) => entry.route === route), `no rendered route ${route}`);
   }
   for (const family of ["/notices/", "/procurements/", "/vendors/"]) {

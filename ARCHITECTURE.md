@@ -349,6 +349,17 @@ host's application-shell fallback. Two routes keep their earlier document on pur
 on them has no capability to project from: Now at `/now/` (property sale and auction events, the
 month calendar and place-scoped filtering) and the interactive vendor profile behind `?tab=`.
 
+The Property directory at `/browse/property/` projects a single bounded
+[`property.browse@1`](capabilities/property.mjs) result into HTML and semantic XML. The
+[Pages read](site/property_capability_page.mjs) admits tax lots from the materialized disposition
+graph and active ZAP project lots. LL48, certificates of occupancy, and published tax liens attach
+by exact BBL. Each parcel reports how many of those process layers have evidence. Disposition
+notices without a parcel link remain searchable as separate notice records. Saved URLs with filters
+owned by the disposition explorer still serve that explorer. Pages serves a listed
+lot's directory evidence if its fuller parcel biography is unavailable. The
+[property route test](test/property_capability_page.test.mjs) checks the 50 KB HTML budget,
+filtering, both formats, and the parcel fallback using fixed evidence.
+
 Capability routes are verified in two tiers. Tier 1 is
 `node tools/verify_capability_ui_tier1.mjs --all` ([`tools/capability_ui_route_matrix.mjs`](tools/capability_ui_route_matrix.mjs)):
 it renders every capability route and record family through the real edge worker in process over the
