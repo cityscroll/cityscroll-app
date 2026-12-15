@@ -702,7 +702,8 @@
         "tools/lib/open_notice_work_site_resolver.mjs",
         "tools/lib/parcel_membership_materialization.mjs",
         "tools/local_site_server.py",
-        "tools/serve_near_you_capture.mjs"
+        "tools/serve_near_you_capture.mjs",
+        "tools/verify_local_parcel_snapshot.sh"
       ]
     },
     {
