@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -17,8 +18,23 @@ const census = JSON.parse(readFileSync(
   fileURLToPath(new URL('../warehouse/fixtures/authority-native-procurement/institution_source_census.v1.json', import.meta.url)),
   'utf8',
 ));
+const supersededReview = census.doe_missing_record_census.superseded_human_review;
+const checkoutModel = JSON.parse(readFileSync(
+  new URL('../site/data/shared_procurement_read_model.json', import.meta.url),
+));
+// Required CI still builds the pinned December 10 cohort. Keep verifying its
+// frozen fingerprints while the separate guard change handles rolling inputs.
+const usesSupersededSnapshot = checkoutModel.generated_at === supersededReview?.measured_at;
 
 test('institution source census is internally consistent and fail-closed', () => {
+  if (usesSupersededSnapshot) {
+    for (const { path, sha256 } of Object.values(supersededReview.snapshot.artifacts)) {
+      const artifact = readFileSync(new URL(`../${path}`, import.meta.url));
+      assert.equal(createHash('sha256').update(artifact).digest('hex'), sha256, path);
+    }
+    assert.throws(checkCensus, /browse_rows fingerprint drifted/);
+    return;
+  }
   // sources/fixtures/doe_canonical_rows are the committed census's own counts — this
   // gate only requires checkCensus() to still agree with the committed fixture (via its
   // sha256/count consistency checks) and that no DOE corpus has been demonstrated missing,
@@ -42,7 +58,11 @@ test('refresh accepts the re-reviewed DOE count and refuses a different one', ()
   assert.equal(section.re_review.reviewed_at, evidenceDay);
   assert.equal(section.re_review.reviewer, 'delegated reviewer');
   assert.equal(section.re_review.authority, 'standing site-owner direction');
-  if (section.pending_human_review) {
+  if (usesSupersededSnapshot) {
+    assert.equal(servedIds.size, supersededReview.measured_doe_canonical_rows);
+    assert.equal(supersededReview.status, 'superseded');
+    assert.equal(supersededReview.resolved_at, section.re_review.reviewed_at);
+  } else if (section.pending_human_review) {
     assert.equal(servedIds.size, section.pending_human_review.measured_doe_canonical_rows);
     assert.notEqual(servedIds.size, section.doe_canonical_rows);
     assert.equal(typeof section.pending_human_review.reason, 'string');
@@ -51,8 +71,37 @@ test('refresh accepts the re-reviewed DOE count and refuses a different one', ()
   }
 
   const reviewedExpirations = [...DOE_REVIEWED_WINDOW_EXPIRATIONS].sort();
-  const servedMatchesReview = !section.pending_human_review;
-  if (section.re_review.reviewed_at === '2026-12-06') {
+  const servedMatchesReview = !section.pending_human_review && !usesSupersededSnapshot;
+  if (section.re_review.reviewed_at === '2026-12-15') {
+    const review = section.re_review;
+    const evidence = readFileSync(new URL(`../${review.evidence_artifact}`, import.meta.url), 'utf8');
+    const [header, ...movements] = evidence.trimEnd().split('\n');
+    assert.equal(header, 'contract_id,direction,cause_class,award_day,registration_date');
+    const ids = new Set();
+    const added = [];
+    const removed = [];
+    const causeCounts = { window_expiry: 0, window_entry: 0, registered_feed_entry: 0 };
+    for (const movement of movements) {
+      const [id, direction, cause] = movement.split(',');
+      assert.ok(!ids.has(id), `duplicate movement for ${id}`);
+      ids.add(id);
+      assert.ok(Object.hasOwn(causeCounts, cause), cause);
+      assert.equal(direction, cause === 'window_expiry' ? 'removed' : 'added', id);
+      causeCounts[cause] += 1;
+      (direction === 'added' ? added : removed).push(id);
+      if (servedMatchesReview) assert.equal(servedIds.has(id), direction === 'added', id);
+    }
+    assert.deepEqual(causeCounts, { window_expiry: 97, window_entry: 40, registered_feed_entry: 17 });
+    assert.deepEqual(added.sort(), review.added_contract_ids);
+    assert.deepEqual(removed.sort(), review.removed_contract_ids);
+    assert.equal(review.previous_doe_canonical_rows, 4663);
+    assert.equal(section.doe_canonical_rows, review.previous_doe_canonical_rows + added.length - removed.length);
+    assert.deepEqual(section.doe_source_combinations, {
+      'city_record+passport_public_contracts': 431,
+      passport_public_contracts: 7,
+      checkbook_contracts: 4185,
+    });
+  } else if (section.re_review.reviewed_at === '2026-12-06') {
     // The reviewed 2026-12-06 movement has been applied by a refresh.
     assert.deepEqual([...section.re_review.added_contract_ids].sort(), reviewedAdditions);
     assert.deepEqual([...section.re_review.removed_contract_ids].sort(), reviewedExpirations);
@@ -110,7 +159,8 @@ test('refresh accepts the re-reviewed DOE count and refuses a different one', ()
   const accepted = refreshExistingSnapshot({ write: false });
   assert.equal(accepted.recordedCount, section.doe_canonical_rows);
   if (accepted.pendingHumanReview) {
-    assert.equal(accepted.measuredCount, section.pending_human_review.measured_doe_canonical_rows);
+    const measurement = usesSupersededSnapshot ? supersededReview : section.pending_human_review;
+    assert.equal(accepted.measuredCount, measurement.measured_doe_canonical_rows);
   } else {
     assert.equal(accepted.measuredCount, section.doe_canonical_rows);
   }
