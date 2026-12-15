@@ -5967,6 +5967,9 @@
     },
     {
       "id": "open-procurement-documents",
+      "depends_on": [
+        "open-notice-document-listings"
+      ],
       "public_artifact_path": "site/data/procurement_documents.json",
       "primary_routes": [
         "/browse/contracts/"

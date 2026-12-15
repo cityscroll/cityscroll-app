@@ -13,8 +13,11 @@ from dagster import (
     define_asset_job,
     run_failure_sensor,
 )
+from dagster._utils.schedules import cron_string_iterator
 
 from cityscroll_dagster.assets import (
+    OPTIONAL_REFRESH_CUTOFF_TAG,
+    PROCUREMENT_START_MARGIN_S,
     check_procurement_freshness_slo,
     cohort_contracts_awards,
     cohort_entity_geo_lookup,
@@ -22,6 +25,7 @@ from cityscroll_dagster.assets import (
     cohort_meetings,
     cohort_procurement,
     r2_full_catalog_publish,
+    r2_gap_refresh,
     r2_pinned_inputs,
     warehouse_priority_acquire,
 )
@@ -35,6 +39,7 @@ ALL_ASSETS = [
     cohort_land_use,
     cohort_entity_geo_lookup,
     r2_full_catalog_publish,
+    r2_gap_refresh,
 ]
 
 # Every asset works in the one staging worktree and writes the one retained
@@ -77,11 +82,21 @@ procurement_6h_schedule = ScheduleDefinition(
     description="Refresh procurement & money-award-links every 6 hours (4 recovery windows inside the 36h SLO).",
 )
 
+
+def _optional_refresh_tags(context) -> dict[str, str]:
+    tick = context.scheduled_execution_time.timestamp()
+    next_procurement = next(cron_string_iterator(
+        tick + 1, procurement_6h_schedule.cron_schedule, procurement_6h_schedule.execution_timezone,
+    ))
+    return {OPTIONAL_REFRESH_CUTOFF_TAG: str(next_procurement.timestamp() - PROCUREMENT_START_MARGIN_S)}
+
+
 full_civic_12h_schedule = ScheduleDefinition(
     name="full_civic_12h_schedule",
     job=full_civic_refresh_job,
     cron_schedule="30 6,18 * * *",
     execution_timezone="America/New_York",
+    tags_fn=_optional_refresh_tags,
     description="Refresh all CityScroll civic cohorts twice daily with isolated per-cohort asset retries.",
 )
 

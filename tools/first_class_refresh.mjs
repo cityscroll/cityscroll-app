@@ -573,9 +573,10 @@ export function dueSlackHours(cadenceHours) {
   return Math.min(DUE_SLACK_HOURS, Number(cadenceHours) * 0.1);
 }
 
-export function selectedArtifactsForRun(registry, root, now, all, tier = "all") {
+export function selectedArtifactsForRun(registry, root, now, all, tier = "all", datasetIds = null) {
   const tier1Ids = tier === "all" ? null : loadTier1RefreshArtifactIds(root, registry);
   return (registry.first_class_artifacts || []).filter((artifact) => {
+    if (datasetIds && !datasetIds.has(artifact.id)) return false;
     if (!matchesTier(artifact.id, tier, tier1Ids)) return false;
     if (all) return true;
     const source = artifactSource(root, artifact);
@@ -958,7 +959,7 @@ export function runRefreshCommands(registry, options = {}) {
   const named = options.artifactIds ? new Set(options.artifactIds) : null;
   const selected = orderFirstClassArtifacts(named
     ? (registry.first_class_artifacts || []).filter((artifact) => named.has(artifact.id))
-    : selectedArtifactsForRun(registry, root, now, options.all === true, tier));
+    : selectedArtifactsForRun(registry, root, now, options.all === true, tier, options.datasetIds));
   const owners = options.deliveryOwners || loadDeliveryOwners(registry, root);
   // The hosted rails (Pages scheduled, push and manual refresh, and the hosted
   // refresh workflow) never acquire what a release group delivers.
@@ -1193,11 +1194,22 @@ function main(argv = process.argv.slice(2)) {
   if (!FIRST_CLASS_REFRESH_TIERS.includes(tier)) {
     throw new Error(`unknown first-class refresh tier: ${tier}`);
   }
+  let datasetIds = null;
+  if (argv.includes("--datasets")) {
+    if ((!argv.includes("--run-due") && !argv.includes("--list-due")) || argv.includes("--run-all")) {
+      throw new Error("--datasets requires --run-due or --list-due");
+    }
+    datasetIds = new Set((option(argv, "--datasets") || "").split(","));
+    const known = new Set(registry.first_class_artifacts.map(({ id }) => id));
+    for (const id of datasetIds) {
+      if (!known.has(id)) throw new Error(`unknown first-class refresh dataset: ${id || "(empty)"}`);
+    }
+  }
   if (argv.includes("--list-due")) {
     // Read-only rehearsal: report what a refresh run would select, run nothing.
     // determinism-lint: allow clock the due list is evaluated against the caller's production instant
     const now = validInstant(option(argv, "--now", new Date().toISOString()));
-    const due = selectedArtifactsForRun(registry, root, now, argv.includes("--run-all"), tier);
+    const due = selectedArtifactsForRun(registry, root, now, argv.includes("--run-all"), tier, datasetIds);
     console.log(JSON.stringify({
       schema: FIRST_CLASS_DUE_LIST_SCHEMA,
       generated_at: now,
@@ -1238,6 +1250,7 @@ function main(argv = process.argv.slice(2)) {
       // publisher refuses there.
       rail: option(argv, "--rail", "all"),
       tier,
+      datasetIds,
     });
     const output = resolve(root, option(argv, "--receipt-out", relative(root, RECEIPT_PATH)));
     writeJson(output, refreshReceipt);

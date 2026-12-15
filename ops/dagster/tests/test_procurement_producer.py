@@ -297,6 +297,103 @@ class ProcurementProducerChainTest(unittest.TestCase):
         self.assertRegex(limits, r'value: "duckdb_write"\s+limit: 1')
 
 
+@unittest.skipUnless(shutil.which("node") and shutil.which("rsync"), "needs Node and rsync on PATH")
+class OptionalRefreshTest(unittest.TestCase):
+    def test_failed_or_timed_out_refresh_keeps_verified_publication(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            workspace = root / "staging"
+            catalog_path = workspace / assets.R2_CATALOG
+            catalog_path.parent.mkdir(parents=True)
+            shutil.copyfile(REPO / assets.R2_CATALOG, catalog_path)
+            tracked = workspace / "site/data/source_health_observations.json"
+            tracked.parent.mkdir(parents=True)
+            tracked.write_text("shared worktree", encoding="utf-8")
+            catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+            paths = {
+                relative_path if relative_path.endswith(".json") else f"{relative_path}/fixture-shard.json"
+                for row in catalog["datasets"]
+                if row["dataset_id"] in assets.OPTIONAL_REFRESH_DATASETS.values()
+                for relative_path in row["paths"]
+            }
+            env = {
+                "CITYSCROLL_DAGSTER_WORKSPACE": str(workspace),
+                "CITYSCROLL_R2_PUBLISH_BUCKET": "fixture",
+                "CITYSCROLL_NODE_BIN": shutil.which("node"),
+            }
+            instant = dt.datetime.fromisoformat(RUN_AT).timestamp()
+            context = build_asset_context()
+            tagged_run = mock.Mock(tags={assets.OPTIONAL_REFRESH_CUTOFF_TAG: str(instant + 37)})
+            store = root / "store"
+            calls = []
+
+            def execute(argv, *, cwd, timeout_s, **kwargs):
+                self.assertLessEqual(timeout_s, 37)
+                self.assertTrue(kwargs["kill_process_group"])
+                calls.append(argv[1])
+                if argv[0] == "rsync":
+                    return run_step(argv, cwd=cwd, timeout_s=timeout_s, **kwargs)
+                if argv[1] == "tools/publish_data_release.mjs":
+                    registry = _flag(argv, "--registry")
+                    selected = json.loads(Path(registry).read_text(encoding="utf-8"))
+                    self.assertEqual({row["dataset_id"] for row in selected["datasets"]},
+                                     set(assets.OPTIONAL_REFRESH_DATASETS.values()))
+                    return run_step([
+                        argv[0], str(REPO / argv[1]), "--registry", registry,
+                        "--root-dir", str(cwd), "--store-dir", str(store), "--channel", "fixture",
+                        "--lock-dir", str(root / "locks"), "--skip-group-members",
+                        "--observed-at", RUN_AT, "--receipt-out", _flag(argv, "--receipt-out"),
+                    ], cwd=cwd, timeout_s=timeout_s, **kwargs)
+                self.assertEqual(argv[1], "tools/first_class_refresh.mjs")
+                self.assertIn("--run-due", argv)
+                self.assertEqual(set(_flag(argv, "--datasets").split(",")), set(assets.OPTIONAL_REFRESH_DATASETS))
+                self.assertEqual(kwargs["env"]["FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS"], "4500000")
+                for relative_path in paths:
+                    output = cwd / relative_path
+                    if mode != "succeeded":
+                        self.assertEqual(output.read_text(encoding="utf-8"), '"succeeded"')
+                    output.parent.mkdir(parents=True, exist_ok=True)
+                    output.write_text(json.dumps(mode), encoding="utf-8")
+                (cwd / tracked.relative_to(workspace)).write_text("scratch only", encoding="utf-8")
+                if mode == "timeout":
+                    raise subprocess.TimeoutExpired(argv, timeout_s)
+                if mode == "exhausted":
+                    clock.monotonic.return_value = 37
+                receipt_status = "partial" if mode == "partial" else "succeeded"
+                Path(_flag(argv, "--receipt-out")).write_text(json.dumps({
+                    "status": receipt_status, "commands": [{"status": receipt_status}],
+                }), encoding="utf-8")
+
+            with (
+                mock.patch.dict(os.environ, env, clear=True),
+                mock.patch.object(assets, "time", wraps=assets.time) as clock,
+                mock.patch.object(type(context), "run", new=mock.PropertyMock(return_value=tagged_run)),
+                mock.patch.object(assets, "run_step", side_effect=execute),
+            ):
+                clock.time.return_value = instant
+                clock.monotonic.return_value = 0
+                mode = "succeeded"
+                self.assertEqual(assets.r2_gap_refresh(context).metadata["status"], "published")
+                pointer = next(store.rglob("fixture.json"))
+                verified = pointer.read_bytes()
+                for mode, step, reason in (
+                    ("partial", "refresh", "ValueError"),
+                    ("timeout", "refresh", "TimeoutExpired"),
+                    ("exhausted", "publish", "TimeoutError"),
+                ):
+                    calls.clear()
+                    metadata = assets.r2_gap_refresh(context).metadata
+                    self.assertEqual(metadata, {"status": "gap", "step": step, "reason": reason})
+                    self.assertNotIn("tools/publish_data_release.mjs", calls)
+                    self.assertEqual(pointer.read_bytes(), verified)
+                    self.assertEqual(tracked.read_text(encoding="utf-8"), "shared worktree")
+                tagged_run.tags[assets.OPTIONAL_REFRESH_CUTOFF_TAG] = str(instant)
+                calls.clear()
+                self.assertEqual(assets.r2_gap_refresh(context).metadata["status"], "gap")
+                self.assertEqual(calls, [])
+                self.assertEqual(pointer.read_bytes(), verified)
+
+
 @unittest.skipUnless(shutil.which("node"), "needs a Node runtime on PATH")
 class ProcurementProducerRealRebuildTest(unittest.TestCase):
     """The cohort asset with the real `run_step` and the real producer entry point."""

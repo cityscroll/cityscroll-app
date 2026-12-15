@@ -80,6 +80,52 @@ test("a refresh preview cannot silently bypass a requested check or write", () =
   }
 });
 
+test("the dataset selector intersects the due list and rejects unknown ids", () => {
+  const now = "2026-12-15T00:00:00Z";
+  const ids = new Set(["open-notice-document-listings", "open-procurement-documents"]);
+  const args = [join(ROOT, "tools/first_class_refresh.mjs"), "--list-due", "--now", now, "--datasets"];
+  const result = spawnSync(process.execPath, [...args, [...ids].join(",")], { encoding: "utf8", cwd: ROOT });
+  assert.equal(result.status, 0, result.stderr);
+  const expected = selectedArtifactsForRun(canonical(), ROOT, now, false).filter(({ id }) => ids.has(id));
+  assert.deepEqual(JSON.parse(result.stdout).due.map(({ id }) => id), expected.map(({ id }) => id));
+  for (const bad of ["", "unknown-dataset", "open-procurement-documents,"]) {
+    const invalid = spawnSync(process.execPath, [...args, bad], { encoding: "utf8", cwd: ROOT });
+    assert.equal(invalid.status, 1);
+    assert.match(invalid.stderr, /unknown first-class refresh dataset/);
+  }
+});
+
+test("the scoped due graph runs listings before documents and blocks documents when listings fail", () => {
+  const registry = canonical();
+  const now = "2026-12-15T00:00:00Z";
+  const listings = registry.first_class_artifacts.find(({ id }) => id === "open-notice-document-listings");
+  const documents = registry.first_class_artifacts.find(({ id }) => id === "open-procurement-documents");
+  const evidence = registry.first_class_artifacts.find(({ id }) => id === "contracts-performance-evidence");
+  const datasetIds = new Set([documents.id, listings.id, evidence.id]);
+  for (const fails of [false, true]) {
+    withTempDirSync("selected-refresh", (root) => {
+      // A selected but fresh dataset is still excluded. All other due policies
+      // are outside the scope, even when their files are absent.
+      fixtureJson(root, evidence.public_artifact_path, { generated_at: now });
+      const calls = [];
+      const receipt = runRefreshCommands(registry, {
+        root, now, datasetIds,
+        spawn(_executable, [file]) {
+          const command = file.slice(root.length + 1);
+          calls.push(command);
+          return { status: fails && command === listings.owning_builder ? 1 : 0 };
+        },
+      });
+      assert.deepEqual(calls, fails ? [listings.owning_builder] : [
+        listings.owning_builder, documents.owning_builder, ...documents.dependent_materializers,
+      ]);
+      assert.equal(receipt.status, fails ? "partial" : "succeeded");
+      assert.equal(receipt.commands.find(({ command }) => command[1] === documents.owning_builder)?.blocked_by,
+        fails ? listings.id : undefined);
+    });
+  }
+});
+
 test("named producer cohorts cannot be narrowed by a tier filter", () => {
   for (const tier of ["tier1", "tier2"]) {
     assert.throws(

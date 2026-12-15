@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import signal
 import subprocess
 import tempfile
 import time
@@ -146,20 +147,32 @@ def run_step(
     *,
     cwd: Path,
     env: Mapping[str, str] | None = None,
-    timeout_s: int = DEFAULT_STEP_TIMEOUT_S,
+    timeout_s: float = DEFAULT_STEP_TIMEOUT_S,
     check: bool = True,
+    kill_process_group: bool = False,
 ) -> StepResult:
     """Execute one bounded command, returning structured timing and log tails."""
     run_env = dict(env) if env is not None else build_refresh_env()
     started = time.monotonic()
-    proc = subprocess.run(
-        list(command),
-        cwd=str(cwd),
-        env=run_env,
-        capture_output=True,
-        text=True,
-        timeout=timeout_s,
-    )
+    if kill_process_group:
+        with subprocess.Popen(
+            list(command), cwd=cwd, env=run_env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            text=True, start_new_session=True,
+        ) as child:
+            try:
+                stdout, stderr = child.communicate(timeout=timeout_s)
+            except BaseException:
+                # Include subprocesses spawned by the Node entry point, such as PDF converters.
+                try:
+                    os.killpg(child.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                raise
+            proc = subprocess.CompletedProcess(command, child.returncode, stdout, stderr)
+    else:
+        proc = subprocess.run(
+            list(command), cwd=cwd, env=run_env, capture_output=True, text=True, timeout=timeout_s,
+        )
     duration = round(time.monotonic() - started, 2)
     result = StepResult(
         command=list(command),
