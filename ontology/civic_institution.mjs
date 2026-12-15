@@ -832,6 +832,17 @@ function tryTypedObject(value, kind) {
         href: `/meetings/${encodeURIComponent(meetingId)}`,
       });
     }
+    const legistarEvent = raw.match(/^meeting:nyc_legistar_events:(\d{1,12})$/);
+    if (legistarEvent) {
+      const eventId = legistarEvent[1];
+      const meetingId = `meeting:nyc_legistar_events:${eventId}`;
+      return Object.freeze({
+        id: meetingId,
+        canonical_id: eventId,
+        kind: "meeting",
+        href: `/meetings/${encodeURIComponent(meetingId)}`,
+      });
+    }
     const match = raw.match(/^(?:meetings:notice:|notice:)?(\d{8,12})$/);
     if (!match) return null;
     const noticeId = match[1];
