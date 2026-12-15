@@ -3,7 +3,7 @@
 // shared capability shell; this module owns the read, the stem identity, the
 // row projection and the fragments the page is built from.
 //
-// The view is a pure projection of one `contracts.browse@1` result
+// The view is a pure projection of the vendor-scoped `contracts.browse@1` response
 // (capabilities/contracts.mjs), the capability that owns contract rows by
 // vendor. The entity-dossier and entity-relationships capabilities publish
 // canonical agencies and resolved entities only and answer `not_yet_public`
@@ -15,13 +15,14 @@
 //
 // The page runs no script and makes no network request in the browser.
 
+import { resolveAgencyIdentity } from "./agency_identity.mjs";
 import { constellationLink, officialSourceLink } from "./affordance_grammar.mjs";
 import { renderNodeActions, renderNodeSection } from "./civic_document_chrome.mjs";
 import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
 import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
 import { procurementVendorFollowHref } from "./procurement_document.mjs";
 import { vendorFootprintScopeHref } from "./vendor_footprint.mjs";
-import { vendorStem } from "./vendor_stem.mjs";
+import { vendorStem, vendorStemMatchKey } from "./vendor_stem.mjs";
 import defaultDosVendorLookup from "./data/dos_entities_vendor_lookup.json" with { type: "json" };
 
 export const VENDOR_DOCUMENT_SCHEMA = "cityscroll.vendor_document.v1";
@@ -100,6 +101,7 @@ function contractRow(result) {
     : "";
   return {
     id,
+    contract_id: clean(fields.contract_id, 320) || null,
     href: clean(result?.compatibility?.canonical_href, 600) || `/procurements/${encodeURIComponent(id)}`,
     notice_href: /^\/notices\/[A-Za-z0-9_-]{1,80}$/.test(noticeHref) ? noticeHref : "",
     title,
@@ -153,6 +155,57 @@ export function resolveVendorCorporateEntity(stem, dosLookup = defaultDosVendorL
   };
 }
 
+function addAgencyAmount(agencies, agency, key, amount) {
+  if (!Number.isFinite(amount)) return;
+  const label = clean(agency) || null;
+  const identity = label ? resolveAgencyIdentity(label) : null;
+  const keyForAgency = identity?.matched ? identity.canonical_id : label;
+  const entry = agencies.get(keyForAgency) || {
+    agency: identity?.matched ? identity.canonical_name : label,
+    award_amount: null,
+    registered_amount: null,
+    paid_amount: null,
+  };
+  entry[key] = (Math.round((entry[key] ?? 0) * 100) + Math.round(amount * 100)) / 100;
+  agencies.set(keyForAgency, entry);
+}
+
+function withVendorEvidence(view, evidence) {
+  if (evidence?.schema !== "cityscroll.vendor_evidence.v1" || evidence.stem !== view.stem) return view;
+  const payments = evidence.payments;
+  const paidByContract = new Map((payments?.by_contract || []).map((row) => [row.contract_id, row.paid_amount]));
+  const rows = view.rows.map((row) => {
+    const paid = paidByContract.get(row.contract_id);
+    return Number.isFinite(paid) ? { ...row, paid_amount: paid } : row;
+  });
+
+  const agencies = new Map();
+  if (payments) {
+    for (const row of rows) {
+      const agency = row.agency_name || null;
+      addAgencyAmount(agencies, agency, "award_amount", row.award_amount);
+      addAgencyAmount(agencies, agency, "registered_amount", row.registered_amount);
+    }
+    for (const row of payments.by_agency) addAgencyAmount(agencies, row.agency, "paid_amount", row.paid_amount);
+  }
+  return {
+    ...view,
+    rows,
+    ...(payments && agencies.size ? { checkbook_spending: {
+      as_of: vendorDate(payments.as_of),
+      fiscal_years: payments.fiscal_years,
+      agencies: [...agencies.values()].sort((a, b) => (a.agency || "").localeCompare(b.agency || "")),
+      source_url: "https://www.checkbooknyc.com/",
+    } } : {}),
+    ...(evidence.mwbe_categories?.length ? { checkbook_mwbe: {
+      categories: evidence.mwbe_categories,
+      source_url: "https://www.checkbooknyc.com/",
+    } } : {}),
+    ...(evidence.doing_business ? { doing_business: evidence.doing_business } : {}),
+    ...(evidence.campaign_finance ? { campaign_finance: evidence.campaign_finance } : {}),
+  };
+}
+
 /**
  * @param {string} slug route segment, already decoded
  * @param {object|null} browse the `contracts.browse@1` result, or null when the read failed
@@ -175,6 +228,7 @@ export function buildVendorDocumentView(slug, browse, options = {}) {
   if (!browse || browse.availability === "unavailable" || !Array.isArray(browse.results)) {
     return { ...base, state: "unavailable", name: stem, rows: [] };
   }
+  const projectEvidence = (view) => withVendorEvidence(view, browse.vendor_evidence);
   const matchKey = vendorStemMatchKey(stem);
   const seen = new Set();
   const rows = [];
@@ -215,6 +269,7 @@ export function buildVendorDocumentView(slug, browse, options = {}) {
       }
       return {
         id: sample.id,
+        contract_id: sample.id,
         href: sample.href || `/browse/contracts/?mode=award&ap_contract_id=${encodeURIComponent(sample.id)}`,
         notice_href: "",
         title: sample.title || `Registered contract ${sample.id}`,
@@ -229,7 +284,7 @@ export function buildVendorDocumentView(slug, browse, options = {}) {
         date: sample.date,
       };
     });
-    return {
+    return projectEvidence({
       ...base,
       as_of: fallback.as_of || base.as_of,
       state: "available",
@@ -239,19 +294,19 @@ export function buildVendorDocumentView(slug, browse, options = {}) {
       truncated: fallback.contract_count > sampleRows.length,
       total_matches: fallback.contract_count,
       registered_total: fallback.value,
-      registered_count: fallback.contract_count,
+      registered_count: fallback.amount_count,
       award_total: null,
       award_count: 0,
       agencies: [...fallbackAgencies.values()].sort((left, right) => right.count - left.count || left.name.localeCompare(right.name)),
       browse_href: fallback.browse_href,
-    };
+    });
   }
   // A page past the read limit lists the newest rows and counts only what it
   // lists; the total is the capability's own match count for the filter.
   const truncated = Boolean(browse.pagination?.truncated);
-  return {
+  return projectEvidence({
     ...base,
-    state: rows.length ? "available" : "empty",
+    state: rows.length ? "available" : browse.registered_fallback_unavailable ? "unavailable" : "empty",
     name: names[0] || stem,
     names,
     rows,
@@ -262,7 +317,7 @@ export function buildVendorDocumentView(slug, browse, options = {}) {
     award_total: sum("award_amount"),
     award_count: rows.filter((row) => row.award_amount != null).length,
     agencies: [...agencies.values()].sort((left, right) => right.count - left.count || left.name.localeCompare(right.name)),
-  };
+  });
 }
 
 function plural(count, one, many = `${one}s`) {
@@ -299,6 +354,7 @@ function renderContractRow(row) {
     row.stage_label ? `<span class="vendor-stage" data-stage="${esc(row.stage)}">${esc(row.stage_label)}</span>` : "",
     row.amount != null ? `<span class="vendor-amount">${esc(vendorMoney(row.amount))}</span>` : "",
     row.date ? `<span class="vendor-date">${esc(vendorDate(row.date))}</span>` : "",
+    row.paid_amount != null ? `<span class="vendor-amount">Matched Checkbook payments ${esc(vendorMoney(row.paid_amount))}</span>` : "",
   ].filter(Boolean).join("");
   const notice = row.notice_href
     ? `<a class="vendor-notice-link" href="${esc(row.notice_href)}">City Record notice</a>`
@@ -373,13 +429,54 @@ export function renderVendorCorporateEntity(view) {
   });
 }
 
+function vendorSource(record, label) {
+  return officialSourceLink({ href: record.source_url, label, className: "node-source-link", escape: esc });
+}
+
+export function renderVendorEvidence(view) {
+  const spending = view.checkbook_spending;
+  const years = spending?.fiscal_years.map((year) => `FY${year}`).join(", ");
+  const paidRows = spending?.agencies.map((row) => {
+    const facts = [
+      ["Awards", row.award_amount],
+      ["Registered", row.registered_amount],
+      ["Paid", row.paid_amount],
+    ].filter(([, amount]) => amount != null).map(([label, amount]) => `${label} ${vendorMoney(amount)}`);
+    return `<li class="node-record"><strong>${esc(row.agency || "Agency not published")}</strong> <span>${esc(facts.join(" · "))}</span></li>`;
+  }).join("");
+  const money = spending ? renderNodeSection({
+    heading: "Awards, registrations and payments by agency",
+    headingId: "vendor-checkbook-spending",
+    exportClass: "vendor_checkbook_spending",
+    body: `<p>Awards and registrations come from this page’s contract records. Checkbook payments cover the matching payee${years ? ` in ${esc(years)}` : ""}${spending.as_of ? ` as of ${esc(spending.as_of)}` : ""}.</p><ul class="node-record-list">${paidRows}</ul><p>${vendorSource(spending, "Checkbook NYC spending")}</p>`,
+  }) : "";
+  const mwbe = view.checkbook_mwbe
+    ? `<li><strong>M/WBE category in Checkbook contracts</strong> <span>${esc(view.checkbook_mwbe.categories.join(", "))}</span> · ${vendorSource(view.checkbook_mwbe, "Checkbook NYC contracts")}</li>`
+    : "";
+  const doing = view.doing_business
+    ? `<li>${vendorSource(view.doing_business, "Doing Business Search record")} <span>${esc(view.doing_business.name)}${view.doing_business.start_date ? ` · Listed since ${esc(vendorDate(view.doing_business.start_date))}` : ""}</span></li>`
+    : "";
+  const cfb = view.campaign_finance
+    ? `<li>${vendorSource(view.campaign_finance, "Campaign Finance Board contribution records")} <span>${esc(view.campaign_finance.name)} appears as a business contributor in City Council filings since 2021${view.campaign_finance.as_of ? ` as of ${esc(vendorDate(view.campaign_finance.as_of))}` : ""}.</span></li>`
+    : "";
+  const sources = mwbe || doing || cfb ? renderNodeSection({
+    heading: "Certification and public filings",
+    headingId: "vendor-public-filings",
+    exportClass: "vendor_public_filings",
+    body: `<ul class="node-record-list">${mwbe}${doing}${cfb}</ul>`,
+  }) : "";
+  return money + sources;
+}
+
 export function renderVendorContracts(view) {
   const shown = view.rows.slice(0, VENDOR_DOCUMENT_INLINE_LIMIT);
   const more = view.browse_href || view.rows.length > shown.length || view.truncated
     ? (() => {
       const href = view.browse_href || vendorFootprintScopeHref(entityRouteRef("vendor", view.stem), "awards");
+      const label = view.browse_href ? "Browse registered contracts"
+        : `Browse all ${view.total_matches.toLocaleString("en-US")} matching contracts`;
       return href
-        ? `<p class="vendor-more"><a href="${esc(href)}">Browse all ${esc(view.total_matches.toLocaleString("en-US"))} matching contracts</a></p>`
+        ? `<p class="vendor-more"><a href="${esc(href)}">${esc(label)}</a></p>`
         : "";
     })()
     : "";
@@ -416,16 +513,6 @@ export function renderVendorStateBody(view) {
 }
 
 /**
- * Stem match key that folds possessive apostrophe splits (`CHILDREN S` ↔
- * `CHILDRENS`) so CROL (`The Children's Aid Society`) and PASSPort
- * (`THE CHILDRENS AID SOCIETY`) match the same vendor document while keeping
- * `vendorStem()` URLs byte-stable.
- */
-export function vendorStemMatchKey(value) {
-  return vendorStem(value).replace(/\b([A-Z]{2,})\s+S\b/g, "$1S");
-}
-
-/**
  * Pass the full vendor stem to `contracts.browse@1` (which folds punctuation
  * and possessive apostrophes identically) so multi-word names with dropped
  * apostrophes, initials, or ampersands are never truncated to a single common
@@ -441,7 +528,7 @@ function registeredFallbackGroup(raw, matchKey) {
   if (!label || vendorStemMatchKey(label) !== matchKey) return null;
   const value = typeof raw.value === "number" && Number.isFinite(raw.value) ? raw.value : null;
   const contractCount = Number.isInteger(raw.contract_count) && raw.contract_count > 0 ? raw.contract_count : 0;
-  if (value == null || !contractCount) return null;
+  if (!contractCount) return null;
   const sample = (Array.isArray(raw.contract_sample) ? raw.contract_sample : [])
     .map((item) => {
       const id = clean(item?.id, 120);
@@ -453,7 +540,7 @@ function registeredFallbackGroup(raw, matchKey) {
         title: clean(item?.title || item?.short_title, 300),
         agency_name: clean(item?.agency_name || item?.agency, 200),
         amount,
-        date: clean(item?.date || item?.registered_date, 40) || null,
+        date: clean(item?.date || item?.registration_date || item?.registered_date, 40) || null,
       } : null;
     })
     .filter(Boolean);
@@ -462,6 +549,7 @@ function registeredFallbackGroup(raw, matchKey) {
     label,
     value,
     contract_count: contractCount,
+    amount_count: Number.isInteger(raw.amount_count) ? raw.amount_count : contractCount,
     contract_sample: sample,
     browse_href: drill.startsWith("/") ? drill : "",
     as_of: vendorDate(raw.as_of),
@@ -500,6 +588,7 @@ export async function readVendorContracts(env, stem) {
   const url = new URL(origin);
   url.searchParams.set("vendor", vendorContractsFilter(stem));
   url.searchParams.set("limit", String(VENDOR_DOCUMENT_READ_LIMIT));
+  url.searchParams.set("vendor_document", "1");
   try {
     const response = await fetch(url, {
       headers: { Accept: "application/json" },
@@ -512,7 +601,7 @@ export async function readVendorContracts(env, stem) {
     const matchKey = vendorStemMatchKey(stem);
     const hasDetailMatch = Array.isArray(body.results)
       && body.results.some((result) => vendorStemMatchKey(clean(result?.fields?.vendor_name, 200)) === matchKey);
-    if (!hasDetailMatch) {
+    if (!hasDetailMatch && !Object.hasOwn(body, "registered_fallback")) {
       const registeredFallback = await readVendorRegisteredFallback(origin, stem);
       if (registeredFallback) return { ...body, registered_fallback: registeredFallback };
     }

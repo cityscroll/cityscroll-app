@@ -19,7 +19,8 @@
  * Three rules keep a quiet publisher cheap and a resumed one visible:
  *
  *  1. Rows are read only when the publisher's clock has moved past the one the
- *     retained artifact records. A quiet publisher costs the metadata request
+ *     retained artifact records, or when the retained artifact lacks business
+ *     contributor evidence. A quiet publisher costs the metadata request
  *     and nothing else.
  *  2. A run that changes neither the publisher clock nor the edges themselves
  *     rewrites nothing at all inside the declared cadence window, so repeated
@@ -44,6 +45,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   measureCfbRecipientJoin,
   buildCfbInfluenceLookup,
+  cfbBusinessDonors,
 } from "../site/official_influence.mjs";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -155,21 +157,37 @@ async function collectRows({ fetchImpl = fetch } = {}) {
   return rows;
 }
 
+// The general recent window is dominated by individual donors. Read business
+// filings separately so a donor outside that window can still be linked.
+export async function collectCfbBusinessRows({ fetchImpl = fetch } = {}) {
+  const limit = 1000;
+  const params = new URLSearchParams({
+    $where: "election >= '2021' AND officecd = '5' AND c_code in ('CORP','LLC','PART')",
+    $select: "name,c_code",
+    $order: ":id",
+    $limit: String(limit),
+  });
+  const rows = await requestJson(`${RESOURCE_URL}?${params}`, { fetchImpl });
+  // Truncation could hide another donor with the same stem.
+  if (!Array.isArray(rows) || rows.length >= limit) throw new Error("CFB business contributor snapshot is incomplete");
+  return rows;
+}
+
 /**
  * Materialize the edges from rows already read, without contacting anyone.
  * Separated from the acquisition so the same code path can be exercised
  * against the retained sample.
  */
-export function materialize(rows, { hub, publisherUpdated, retrievedAt, checkedAt }) {
+export function materialize(rows, { hub, publisherUpdated, retrievedAt, checkedAt, businessRows = rows }) {
   const measurement = measureCfbRecipientJoin(rows.slice(0, KILL_LIMIT), hub);
-  const lookup = canonicalArtifact(buildCfbInfluenceLookup({
+  const lookup = buildCfbInfluenceLookup({
     cfbRows: measurement.gate?.promoted ? rows : rows.slice(0, KILL_LIMIT),
     personHubLookup: hub,
     measurement,
     retrievedAt,
-  }));
+  });
   const stamped = {
-    ...lookup,
+    ...canonicalArtifact({ ...lookup, business_donors: lookup.gate.promoted ? cfbBusinessDonors(businessRows) : [] }),
     retrieved_at: retrievedAt,
     checked_at: checkedAt,
     publisher_updated_at: publisherUpdated,
@@ -214,9 +232,10 @@ export async function acquire({
   const metadata = rows ? { rowsUpdatedAt: null } : await requestJson(METADATA_URL, { fetchImpl });
   const publisherUpdated = rows ? retained?.publisher_updated_at || null : publisherUpdatedAt(metadata);
   const publisherMoved = !retained || !publisherUpdated || publisherUpdated !== retained.publisher_updated_at;
+  const needsBusinessDonors = !Array.isArray(retained?.business_donors);
   const withinCadence = hoursSince(retained?.checked_at, now) < CHECK_CADENCE_HOURS;
 
-  if (retained && !publisherMoved && !force && withinCadence) {
+  if (retained && !publisherMoved && !needsBusinessDonors && !force && withinCadence) {
     return {
       outcome: "unchanged_within_cadence",
       wrote_artifact: false,
@@ -224,7 +243,7 @@ export async function acquire({
       checked_at: retained.checked_at,
     };
   }
-  if (retained && !publisherMoved && !force) {
+  if (retained && !publisherMoved && !needsBusinessDonors && !force) {
     // The publisher has not moved, so the edges cannot have. Record only that
     // the check happened: the freshness gate measures when this dataset was
     // last confirmed, not when the Campaign Finance Board last filed.
@@ -239,9 +258,12 @@ export async function acquire({
   }
 
   const hub = readJson(hubPath);
-  const source = rows || await collectRows({ fetchImpl });
+  const [source, businessRows] = rows
+    ? [rows, rows]
+    : await Promise.all([collectRows({ fetchImpl }), collectCfbBusinessRows({ fetchImpl })]);
   if (!source.length) throw new Error("publisher returned no contribution rows; retained edges stand");
   const built = materialize(source, {
+    businessRows,
     hub,
     publisherUpdated,
     retrievedAt: now,

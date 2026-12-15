@@ -108,7 +108,7 @@ const popcount = (m) => { let c = 0; while (m) { c += m & 1; m >>>= 1; } return 
  * Open the index from its manifest and stems file. Returns {status:"ok", index} or a not_indexed
  * response. Builds the in-memory token postings and vocabulary (per isolate, once).
  */
-export async function openOrganizationIndex(readFile) {
+export async function openOrganizationIndex(readFile, { exactOnly = false } = {}) {
   let manifest; let stemsDoc;
   try { manifest = await readFile(MANIFEST_PATH); } catch (e) { return notIndexed("manifest_unavailable", String(e?.message || e)); }
   if (!manifest || manifest.schema !== INDEX_SCHEMA) return notIndexed("manifest_schema", manifest?.schema ?? null);
@@ -124,14 +124,14 @@ export async function openOrganizationIndex(readFile) {
     const [s, m, withheld] = stemsDoc.stems[i];
     if (i > 0 && !(s > stems[i - 1])) return notIndexed("stems_order", s);
     stems[i] = s; masks[i] = m; nameWithheld[i] = withheld ? 1 : 0;
-    if (withheld) continue;
+    if (withheld || exactOnly) continue;
     for (const t of new Set(stemTokens(s))) {
       let p = postings.get(t); if (!p) { p = []; postings.set(t, p); } p.push(i);
     }
   }
   for (const [t, p] of postings) postings.set(t, Int32Array.from(p));
   const index = { manifest, stems, masks, nameWithheld, postings, blocks: null, readFile, shardCache: new Map() };
-  vocabularyBlocks(index);
+  if (!exactOnly) vocabularyBlocks(index);
   return { status: "ok", index };
 }
 

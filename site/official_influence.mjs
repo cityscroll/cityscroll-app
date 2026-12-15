@@ -409,6 +409,21 @@ export function measureCfbRecipientJoin(cfbRows = [], personHubLookup = {}) {
   };
 }
 
+// Keep organization contributors separate from the recipient aggregates:
+// donor labels there also represent people and can be collapsed by stem.
+export function cfbBusinessDonors(rows) {
+  const donors = new Map();
+  for (const row of rows) {
+    const name = clean(row.name);
+    const code = row.c_code;
+    if (name && ["CORP", "LLC", "PART"].includes(code)) {
+      donors.set(JSON.stringify([name, code]), { name, contributor_code: code });
+    }
+  }
+  return [...donors.values()].sort((a, b) => a.name.localeCompare(b.name)
+    || a.contributor_code.localeCompare(b.contributor_code));
+}
+
 /**
  * Aggregate CFB contributions to officials (recipient side only).
  * Donor org identity is retained as display + org_key when present; no vendor invent.

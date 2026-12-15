@@ -111,6 +111,7 @@ async function build({ input, receipt, generatedAt, output = DEFAULT_OUTPUT } = 
         transaction_count: 0,
         actual_payment_amount: 0,
         contract_ids: new Set(),
+        missing_contract_id: false,
       };
       groups.set(key, group);
     }
@@ -118,6 +119,7 @@ async function build({ input, receipt, generatedAt, output = DEFAULT_OUTPUT } = 
     group.actual_payment_amount = Math.round((group.actual_payment_amount + amount) * 100) / 100;
     const contractId = clean(cells[index.get("contract_id")]);
     if (contractId) group.contract_ids.add(contractId);
+    else group.missing_contract_id = true;
   }
   if (!index) throw new Error("payment projection requires a CSV header");
   const actualChecksum = checksum.digest("hex");
@@ -147,6 +149,7 @@ async function build({ input, receipt, generatedAt, output = DEFAULT_OUTPUT } = 
       // broad aggregates retain only their count so the served artifact stays
       // bounded and does not duplicate a large payment export.
       contract_id: group.contract_ids.size === 1 ? [...group.contract_ids][0] : null,
+      contract_id_complete: group.contract_ids.size === 1 && !group.missing_contract_id,
     }))
     .sort((left, right) => String(left.agency || "").localeCompare(String(right.agency || ""))
       || String(left.payee_name || "").localeCompare(String(right.payee_name || ""))

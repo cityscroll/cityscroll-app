@@ -18,3 +18,13 @@ export function vendorStem(value) {
   } while (stem !== previous && stem.length > 3);
   return stem;
 }
+
+/**
+ * Stem match key that folds possessive apostrophe splits (`CHILDREN S` ↔
+ * `CHILDRENS`) so CROL (`The Children's Aid Society`) and PASSPort
+ * (`THE CHILDRENS AID SOCIETY`) match the same vendor document while keeping
+ * `vendorStem()` URLs byte-stable.
+ */
+export function vendorStemMatchKey(value) {
+  return vendorStem(value).replace(/\b([A-Z]{2,})\s+S\b/g, "$1S");
+}

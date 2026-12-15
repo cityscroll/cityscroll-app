@@ -142,10 +142,29 @@ export function combineAnalyticalProjection(manifest, shards = []) {
  * Load a projection document through its index, following shards when the
  * document is sharded. `fetchJson` reads one document-relative URL.
  */
-export async function loadAnalyticalProjectionDocument(url, fetchJson) {
+export async function loadAnalyticalProjectionDocument(url, fetchJson, { keepRow } = {}) {
   const manifest = await fetchJson(url);
-  if (!isShardedAnalyticalProjection(manifest)) return manifest;
+  if (!isShardedAnalyticalProjection(manifest)) {
+    return keepRow && Array.isArray(manifest?.rows)
+      ? { ...manifest, rows: manifest.rows.filter(keepRow) }
+      : manifest;
+  }
   const base = String(url).slice(0, String(url).lastIndexOf("/") + 1);
+  if (keepRow) {
+    // Exact vendor fallback needs only matching rows. Release each parsed
+    // shard before reading the next so memory depends on one shard.
+    const selected = [];
+    let count = 0;
+    for (const descriptor of manifest.shards) {
+      const shard = await fetchJson(`${base}${descriptor.path}`);
+      if (shard?.schema !== ANALYTICAL_PROJECTION_SHARD_SCHEMA || !Array.isArray(shard.rows)
+        || shard.rows.length !== descriptor.row_count) return null;
+      count += shard.rows.length;
+      selected.push(shard.rows.filter(keepRow));
+    }
+    if (count !== manifest.row_count) return null;
+    return combineAnalyticalProjection(manifest, selected.map((rows) => ({ rows })));
+  }
   const shards = await Promise.all(analyticalProjectionShardPaths(manifest)
     .map((path) => fetchJson(`${base}${path}`)));
   // A missing shard is a truncated population, not a smaller one. Report the

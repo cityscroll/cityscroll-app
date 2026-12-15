@@ -2,8 +2,8 @@
   "schema": "cityscroll.architecture-evidence-entry.v1",
   "id": "cityscroll-engineering/vendor-canonical-document",
   "status": "implemented",
-  "fingerprint": "vendor-canonical-document.v1",
-  "updated_at": "2026-12-01T00:00:00.000Z",
+  "fingerprint": "vendor-canonical-document.v2",
+  "updated_at": "2026-12-15T00:00:00.000Z",
   "projections": [
     {
       "id": "vendor-document-projection",
@@ -20,6 +20,14 @@
     {
       "id": "built-site-edge-server",
       "path": "tools/serve_built_site_with_edge.mjs"
+    },
+    {
+      "id": "vendor-document-worker-evidence",
+      "path": "worker/src/lib/vendor_document_evidence.mjs"
+    },
+    {
+      "id": "vendor-document-worker-evidence-test",
+      "path": "worker/test/contracts.test.mjs"
     }
   ]
 }

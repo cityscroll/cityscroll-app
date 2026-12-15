@@ -350,3 +350,60 @@ test("vendor documents render NY DOS corporate registry only for exact one_match
   assert.equal(richFallback.rows[0].date, "2026-10-15");
   assert.equal(richFallback.agencies.length, 1);
 });
+
+test("vendor HTML and XML show Checkbook spending, registration facts and verified public links", async () => {
+  const asOf = "2026-12-15";
+  const responseBody = {
+    capability_reference: "contracts.browse@1",
+    availability: "empty",
+    results: [],
+    registered_fallback: {
+      label: "North Coast LLC", value: 600, contract_count: 2, amount_count: 1, as_of: asOf,
+      contract_sample: [
+        { id: "CT-1", title: "Tree care", agency: "Parks", amount: 600, registration_date: "2026-12-10" },
+        { id: "CT-2", agency: "Health", amount: null, registration_date: null },
+      ],
+    },
+    vendor_evidence: {
+      schema: "cityscroll.vendor_evidence.v1", stem: "NORTH COAST",
+      payments: {
+        as_of: asOf, fiscal_years: [2026],
+        by_agency: [{ agency: "Parks", paid_amount: 12.15 }, { agency: "Health", paid_amount: 0 }],
+        by_contract: [{ contract_id: "CT-1", paid_amount: 12.15 }],
+      },
+      mwbe_categories: ["Women (Non-Minority)"],
+      doing_business: { name: "North Coast LLC", source_url: "https://data.cityofnewyork.us/d/72mk-a8z7", start_date: "2020-02-01", as_of: asOf },
+      campaign_finance: { name: "NORTH COAST LLC", source_url: "https://data.cityofnewyork.us/d/rjkp-yttg", as_of: asOf },
+    },
+  };
+  await withContractsRead(async () => Response.json(responseBody), async (requested) => {
+    const url = "https://cityscroll.org/vendors/NORTH%20COAST/";
+    const html = await (await edgeWorker.fetch(new Request(url), edgeEnv())).text();
+    const xml = await (await edgeWorker.fetch(new Request(`${url}?format=xml`), edgeEnv())).text();
+    assert.match(html, /Registered \$600 · Paid \$12\.15/);
+    assert.match(html, /Health<\/strong> <span>Paid \$0<\/span>/);
+    assert.match(html, /Tree care/);
+    assert.match(html, /Dec 10, 2026/);
+    assert.match(html, /Matched Checkbook payments \$12\.15/);
+    assert.match(html, /M\/WBE category in Checkbook contracts/);
+    assert.match(xml, /<registered_amount type="number">600<\/registered_amount>/);
+    assert.match(xml, /<paid_amount type="number">12\.15<\/paid_amount>/);
+    assert.match(xml, /<paid_amount type="number">0<\/paid_amount>/);
+    assert.match(xml, /<date>2026-12-10<\/date>/);
+    for (const text of [html, xml]) {
+      assert.match(text, /Women \(Non-Minority\)/);
+      assert.match(text, /data\.cityofnewyork\.us\/d\/72mk-a8z7/);
+      assert.match(text, /data\.cityofnewyork\.us\/d\/rjkp-yttg/);
+    }
+    assert.equal(requested.length, 2, "the exact fallback is part of the single Contracts read per representation");
+    assert.ok(requested.every((read) => new URL(read).searchParams.get("vendor_document") === "1"));
+  });
+
+  const detail = structuredClone(browse);
+  detail.vendor_evidence = { ...responseBody.vendor_evidence, stem: "ABM INDUSTRY GROUPS" };
+  const view = buildVendorDocumentView("ABM INDUSTRY GROUPS", detail);
+  assert.equal(view.checkbook_spending.agencies.find((row) => row.agency === "Law Department").award_amount, 209598);
+  assert.equal(view.checkbook_spending.agencies.find((row) => row.agency === "Parks").registered_amount, null);
+  assert.equal(view.rows[0].paid_amount, undefined);
+  assert.equal(buildVendorDocumentView("ABM INDUSTRY GROUPS", { ...detail, vendor_evidence: responseBody.vendor_evidence }).checkbook_spending, undefined);
+});

@@ -2,6 +2,8 @@
 // capabilities. The provider reads only committed, bounded read models;
 // publisher APIs and source-record tables are not request-time dependencies.
 
+import { vendorStem, vendorStemMatchKey } from "../../site/vendor_stem.mjs";
+import { readVendorEvidence } from "./lib/vendor_document_evidence.mjs";
 import { loadAnalyticalProjectionDocument } from "../../site/analytical_projection_shards.mjs";
 import {
   composeProcurementBrowseCapabilityContract,
@@ -122,26 +124,30 @@ async function readStaticJson(path) {
   return response.json();
 }
 
-async function readAnalyticalProjectionJson(path) {
+async function readAnalyticalProjectionJson(path, { signal } = {}) {
   const response = await fetch(`${ANALYTICAL_PROJECTION_ORIGIN}/${path}`, {
     headers: { Accept: "application/json" },
+    signal,
     cf: { cacheTtl: 300, cacheEverything: true },
   });
   if (!response.ok) throw new Error(`registered contract analytical projection ${response.status}`);
   return response.json();
 }
 
-async function readAnalyticalProjection(env) {
+async function readAnalyticalProjection(env, { keepRow, signal } = {}) {
   const injected = env?.ANALYTICAL_PROJECTION
     || env?.ANALYTICAL_REGISTERED_CONTRACTS
     || (env?.schema === ANALYTICAL_PROJECTION_SCHEMA ? env : null);
-  if (injected && typeof injected === "object") return injected;
+  if (injected && typeof injected === "object") return keepRow
+    ? { ...injected, rows: injected.rows.filter(keepRow) }
+    : injected;
   // The published document is the index; the population it names lives in
   // bounded shards beside it. A shard that cannot be read fails the request
   // rather than answering from a partial population.
   const projection = await loadAnalyticalProjectionDocument(
     ANALYTICAL_PROJECTION_URL,
-    readAnalyticalProjectionJson,
+    (path) => readAnalyticalProjectionJson(path, { signal }),
+    { keepRow },
   );
   if (!projection) throw new Error("registered contract analytical projection is incomplete");
   return projection;
@@ -202,7 +208,8 @@ function decodeCursor(cursor) {
  * `summary` reads exactly what it read before.
  */
 function registeredContractSummary(row) {
-  const amount = Number(row.current_registered_amount);
+  const amount = row.current_registered_amount == null || row.current_registered_amount === ""
+    ? null : Number(row.current_registered_amount);
   return {
     title: clean(row.contract_purpose) || null,
     vendor: clean(row.prime_vendor) || null,
@@ -341,7 +348,9 @@ export function workerContractsBrowse(env) {
         const { manifest, entries } = await readBrowseCapabilityIndex(env);
         const cursorId = decodeCursor(input.cursor);
         if (input.cursor && !cursorId) throw new Error("invalid cursor");
-        const matches = entries.filter((entry) => procurementBrowseCapabilityEntryMatches(entry, input));
+        const vendorKey = env?.VENDOR_DOCUMENT_STEM ? vendorStemMatchKey(env.VENDOR_DOCUMENT_STEM) : null;
+        const matches = entries.filter((entry) => procurementBrowseCapabilityEntryMatches(entry, input)
+          && (!vendorKey || vendorStemMatchKey(entry.vendor) === vendorKey));
         const after = cursorId ? matches.findIndex((entry) => entry.procurement_id === cursorId) : -1;
         if (cursorId && after < 0) throw new Error("invalid cursor");
         const limit = input.limit || CONTRACTS_BROWSE_LIMITS.default;
@@ -649,6 +658,59 @@ export async function handleContract(request, env) {
   return json(result, 200, "public, max-age=60, s-maxage=300, stale-while-revalidate=3600");
 }
 
+async function vendorRegisteredFallback(env, stem) {
+  const projection = await readAnalyticalProjection(env, {
+    keepRow: (row) => vendorStem(row.prime_vendor) === stem,
+    signal: AbortSignal.timeout(3500),
+  });
+  const rows = [...new Map(projection.rows.map((row) => [row.prime_contract_id, row])).values()]
+    .sort((a, b) => clean(b.registration_date).localeCompare(clean(a.registration_date))
+      || a.prime_contract_id.localeCompare(b.prime_contract_id));
+  if (!rows.length) return { fallback: null, rows, names: [] };
+  const summaries = rows.map(registeredContractSummary);
+  const amounts = summaries.map((row) => row.amount).filter(Number.isFinite);
+  const value = amounts.length
+    ? amounts.reduce((sum, amount) => sum + Math.round(amount * 100), 0) / 100
+    : null;
+  return {
+    fallback: {
+      label: summaries[0].vendor,
+      value,
+      contract_count: rows.length,
+      amount_count: amounts.length,
+      as_of: projection.snapshot_date || projection.generated_at || null,
+      contract_sample: rows.slice(0, 10).map((row, index) => ({
+        id: row.prime_contract_id,
+        ...summaries[index],
+      })),
+      drill_through: { href: analyticalDrillThroughHref({ prime_vendor: summaries[0].vendor }) },
+    },
+    rows,
+    names: [...new Set(summaries.map((row) => row.vendor))],
+  };
+}
+
+async function withVendorDocument(result, env, stem) {
+  const detail = result.results.filter((row) => vendorStem(row?.fields?.vendor_name) === stem);
+  const registered = result.results.length ? null : await vendorRegisteredFallback(env, stem).catch(() => null);
+  const signal = AbortSignal.timeout(2000);
+  const readFile = env?.VENDOR_EVIDENCE_READER || ((path) => readAnalyticalProjectionJson(path, { signal }));
+  const vendorEvidence = await readVendorEvidence(readFile, stem, {
+    contractIds: new Set([
+      ...detail.map((row) => row.fields.contract_id),
+      ...(registered?.fallback?.contract_sample || []).map((row) => row.id),
+    ].filter(Boolean)),
+    names: detail.length ? detail.map((row) => row.fields.vendor_name) : registered?.names || [],
+    categories: registered?.rows.map((row) => row.prime_vendor_mwbe_category).filter(Boolean),
+  });
+  return {
+    ...result,
+    registered_fallback: registered?.fallback ?? null,
+    ...(!result.results.length && !registered ? { registered_fallback_unavailable: true } : {}),
+    vendor_evidence: vendorEvidence,
+  };
+}
+
 export async function handleContractsBrowse(request, env) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders() });
   if (request.method !== "GET") return json({ ok: false, reason: "method" }, 405);
@@ -668,8 +730,13 @@ export async function handleContractsBrowse(request, env) {
     delete args.order;
   }
   const input = mcpContractsBrowseInput(args);
+  const stem = vendorStem(input.vendor);
+  const vendorDocument = args.vendor_document === "1" && !registered && stem.length >= 3
+    && !wantsSemanticXml(request) && !formatRequested(request);
   try {
-    const scopedEnv = refinement ? { ...env, REGISTERED_PAGE_REFINEMENT: refinement } : env;
+    let scopedEnv = env;
+    if (refinement) scopedEnv = { ...env, REGISTERED_PAGE_REFINEMENT: refinement };
+    if (vendorDocument) scopedEnv = { ...env, VENDOR_DOCUMENT_STEM: stem };
     const result = await executeContractsBrowse(providerForBrowse(scopedEnv), input);
     if (result.availability === "unavailable") return json(result, 503);
     if (wantsSemanticXml(request)) {
@@ -679,7 +746,8 @@ export async function handleContractsBrowse(request, env) {
       });
     }
     if (formatRequested(request)) return new Response(formatContractsBrowseText(result), { status: 200, headers: { ...corsHeaders(), "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=60" } });
-    return json(result, 200, "public, max-age=60, s-maxage=300, stale-while-revalidate=3600");
+    const payload = vendorDocument ? await withVendorDocument(result, scopedEnv, stem) : result;
+    return json(payload, 200, "public, max-age=60, s-maxage=300, stale-while-revalidate=3600");
   } catch (error) {
     const invalid = /(?:field|bounded|string|finite|integer|amount|cursor|does not accept)/i.test(String(error?.message || error));
     return json({ ok: false, reason: invalid ? "invalid-request" : "unavailable" }, invalid ? 400 : 503);
