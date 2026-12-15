@@ -71,7 +71,7 @@ test("Pages edge passes /browse/ documents through without injecting front-door 
       },
     },
   };
-  const browse = await pagesEdge.fetch(new Request("https://cityscroll.org/browse/people/"), env);
+  const browse = await pagesEdge.fetch(new Request("https://cityscroll.org/browse/staffing/"), env);
   assert.equal(browse.status, 200);
   const html = await browse.text();
   assert.match(html, /Browse civic records/);
