@@ -952,6 +952,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # Full commit history without file contents, so the commit the live
+          # endpoint reports can be resolved even when it is not this run's
+          # head. A depth-one checkout knows only its own head and would call
+          # every other real commit unknown.
+          fetch-depth: 0
+          filter: blob:none
       - uses: pnpm/action-setup@v4
         with:
           version: 10.15.1
@@ -965,6 +971,17 @@ jobs:
         # Needed only for the CS-10 canary below, which uses the pinned
         # @modelcontextprotocol/sdk client from worker/node_modules.
         run: tools/install_worker_dependencies.sh
+      - name: Wait for the live endpoint to serve this revision
+        # A promotion does not reach every edge location at once. Probing
+        # straight after the deploy job can be answered by the previous
+        # version, so wait (bounded) until /health reports this run's commit
+        # before any live check describes the deployment. A timeout here means
+        # the endpoint never reached the deployed commit; it is reported
+        # separately from a malformed or unknown commit.
+        env:
+          CITYSCROLL_LIVE_CHECK: deployed-commit
+          NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
+        run: node tools/wait_for_live_deployed_commit.mjs --expected-commit "$GITHUB_SHA" --timeout-seconds 300 --interval-seconds 5
       - name: CS-10 · Live MCP endpoint canary
         # Crosses public DNS to the just-deployed production MCP endpoint:
         # initialize, tools/list against the generated deployed inventory,
@@ -973,6 +990,7 @@ jobs:
         # drift — fails this workflow run; see test/live_mcp_canary.test.mjs.
         env:
           CITYSCROLL_LIVE_CHECK: mcp
+          CS10_EXPECTED_COMMIT: ${{ github.sha }}
           NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
         run: node --test test/live_mcp_canary.test.mjs
       - name: Post-deploy live URL smoke

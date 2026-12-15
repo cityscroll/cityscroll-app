@@ -36,6 +36,7 @@
     "live_assistant_setup_sources.test.mjs": ["assistant-sources", 32],
     "mocs_plan.test.mjs": ["mocs-sources", 3],
     "live_url_smoke.mjs": ["url-smoke", 160],
+    "wait_for_live_deployed_commit.mjs": ["deployed-commit", 80],
     "project_connections_smoke.mjs": ["project-connections", 38],
     "first_class_live_smoke.mjs": ["first-class", 100],
     "cutover_regression.mjs": ["cutover", 80],

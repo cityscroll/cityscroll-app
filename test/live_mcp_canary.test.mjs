@@ -278,6 +278,17 @@ if (process.env.CS10_SKIP_LIVE_CANARY || process.env.CITYSCROLL_LIVE_CHECK !== "
     // Never trust a self-reported commit on its own: it must resolve to a real
     // object in this checkout's own git history.
     assert.equal(receipt.deployment.commit_verified_in_git_history, true, `reported commit ${receipt.deployment.commit} is not a known object in this repository's history`);
+    // The deploy workflow waits for the endpoint to serve the commit it just
+    // deployed before this run starts, and names that commit here. A receipt
+    // describing any other deployment is not evidence about this one.
+    const expectedCommit = process.env.CS10_EXPECTED_COMMIT;
+    if (expectedCommit) {
+      assert.equal(
+        String(receipt.deployment.commit).toLowerCase(),
+        expectedCommit.toLowerCase(),
+        `live endpoint reports commit ${receipt.deployment.commit}, not the deployed commit ${expectedCommit}`,
+      );
+    }
   });
 
   test("A7: a deliberately invalid tool call fails without server exception or data leakage", () => {
