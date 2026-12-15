@@ -186,10 +186,10 @@ test("A6: seeded Sheepshead Bay and City Hall bundles, vintages, layer order, an
   assert.equal(sheepshead.membership.nta2020.subtype, "residential");
   assert.equal(sheepshead.membership.community_district.id, "K15");
   assert.equal(sheepshead.membership.community_district.label, "Brooklyn Community District 15");
-  assert.equal(sheepshead.membership.community_district.boundary_vintage, "2026-05-26");
+  assert.equal(sheepshead.membership.community_district.boundary_vintage, "2026-11-02");
   assert.equal(sheepshead.membership.council_district.id, "48");
   assert.equal(sheepshead.membership.council_district.label, "City Council District 48");
-  assert.equal(sheepshead.membership.council_district.boundary_vintage, "2026-05-26");
+  assert.equal(sheepshead.membership.council_district.boundary_vintage, "2026-11-02");
   assert.equal(sheepshead.membership.police_precinct.id, "61");
   assert.equal(sheepshead.membership.police_precinct.label, "Police Precinct 61");
   assert.equal(sheepshead.membership.police_precinct.boundary_vintage, "26B");

@@ -66,7 +66,7 @@ test("overlay reproduces the 237-pair many-to-many census and rejects centroid s
   assert.equal(doc.receipt.centroid_proxy, "rejected");
   assert.equal(doc.gate.publication_allowed, true);
   assert.equal(doc.public_edges.filter((edge) => edge.type === "intersects").length, 237);
-  assert.ok(doc.public_edges.every((edge) => edge.boundary_vintage === "2026-05-26"));
+  assert.ok(doc.public_edges.every((edge) => edge.boundary_vintage === "2026-11-02"));
   assert.ok(doc.public_edges.filter((edge) => edge.type === "intersects")
     .every((edge) => edge.intersection_method === "polygon_segment_crossing_or_containment"));
   const index = buildCommunityDistrictCouncilIntersectsIndex(doc);

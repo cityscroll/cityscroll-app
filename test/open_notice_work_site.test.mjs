@@ -196,7 +196,7 @@ test("resolved: a LOCATION label places the hospital in its district, with the q
   assert.equal(site.community_district.key, "geography:community_district:X07");
   assert.equal(site.community_district.id, "X07");
   assert.equal(site.community_district.area_kind, "community_district");
-  assert.equal(site.community_district.boundary_vintage, "2026-05-26");
+  assert.equal(site.community_district.boundary_vintage, "2026-11-02");
   assert.equal(site.located_by, "point_containment");
 });
 
@@ -405,7 +405,7 @@ test("coverage names the cohort: counts add up, every reason is keyed, and the r
   assert.equal(coverage.sites_published, notices.reduce((sum, notice) => sum + notice.work_sites.length, 0));
   assert.match(coverage.rule, /work site only when the notice presents it as the place of the work/);
   assert.equal(coverage.resolver.address.version, "26c");
-  assert.equal(coverage.resolver.boundary.vintage, "2026-05-26");
+  assert.equal(coverage.resolver.boundary.vintage, "2026-11-02");
   assert.equal(coverage.resolver.boundary.geometry_fidelity, "full");
 });
 

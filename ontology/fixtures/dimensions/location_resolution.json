@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.location_resolution_inventory.v0",
-  "measured_at": "2026-08-19",
+  "measured_at": "2026-12-15",
   "note": "Located rates are rebuilt from the two pinned hand-labelled corpora. District rates use the existing geocoded civic-scope pins. Registered geography layers report independent boundary vintages and coverage through this existing Data Health dimension; the legacy district_boundaries scalar is compatibility-only. map_aggregates mirrors district_activity sources (located rates, unlocated_reasons, citywide/virtual bags) so zero-located and high no_place_signal map lenses emit flywheel cards.",
   "lenses": [
     {
@@ -28,20 +28,20 @@
   ],
   "map_aggregates": {
     "schema": "cityscroll.district_activity.v1",
-    "boundary_vintage": "2026-05-26",
-    "built_at": "2026-08-18T20:16:02.958Z",
+    "boundary_vintage": "2026-11-02",
+    "built_at": "2026-12-15T05:04:03.059Z",
     "path": "site/data/district_activity.json",
     "sources": {
       "land": {
         "corpus": "land_project_catalog",
-        "counted": 244,
-        "located": 244,
+        "counted": 243,
+        "located": 243,
         "located_rate": 1,
         "by_method": {
-          "publisher_council": 217,
-          "publisher_district": 22,
+          "published_project_lot": 234,
           "citywide": 3,
-          "unknown": 2
+          "publisher_council": 5,
+          "publisher_district": 1
         }
       },
       "property": {
@@ -56,32 +56,30 @@
       },
       "meetings": {
         "corpus": "shared_meeting_read_model",
-        "counted": 185,
-        "located": 172,
-        "located_rate": 0.9297297297297298,
+        "counted": 1241,
+        "located": 1079,
+        "located_rate": 0.8694601128122482,
         "by_method": {
-          "community_board_ontology": 58,
-          "rule_default_citywide": 13,
-          "stamped": 6,
-          "civic_address_pip": 41,
-          "matter_body_borough": 21,
-          "classic_affected_area": 1,
-          "matter_title_place": 9,
-          "venue_line": 9,
-          "virtual_only": 5,
-          "venue_column": 6,
-          "citywide": 2,
+          "community_board_ontology": 590,
+          "civic_address_pip": 34,
+          "parcel_membership": 383,
+          "rule_default_citywide": 10,
+          "stamped": 9,
+          "matter_title_place": 8,
+          "matter_body_borough": 36,
+          "venue_line": 4,
+          "venue_column": 4,
           "neighborhood_place": 1
         }
       },
       "rules": {
         "corpus": "rules_domain_observations",
-        "counted": 100,
-        "located": 100,
+        "counted": 88,
+        "located": 88,
         "located_rate": 1,
         "by_method": {
-          "citywide": 97,
-          "matter_title_place": 3
+          "citywide": 86,
+          "matter_title_place": 2
         }
       },
       "money": {
@@ -102,16 +100,16 @@
       "land": 0,
       "property": 0,
       "rules": 0,
-      "meetings": 13,
+      "meetings": 16,
       "money": 212
     },
     "unlocated_reasons": {
       "land": {},
       "property": {},
       "meetings": {
-        "body_place_omitted": 3,
-        "multi_event_directory": 9,
-        "external_board_page_needed": 1
+        "no_place_signal": 2,
+        "body_place_omitted": 6,
+        "external_board_page_needed": 8
       },
       "rules": {},
       "money": {
@@ -121,15 +119,15 @@
     "citywide": {
       "land": 3,
       "property": 0,
-      "rules": 97,
-      "meetings": 15,
+      "rules": 86,
+      "meetings": 10,
       "money": 42
     },
     "virtual": {
       "land": 0,
       "property": 0,
       "rules": 0,
-      "meetings": 5,
+      "meetings": 0,
       "money": 0
     }
   },
@@ -198,16 +196,16 @@
       "layer_class": "administrative",
       "source_contract_id": "community-district-boundaries",
       "dataset_id": "5crt-au7u",
-      "boundary_vintage": "2026-05-26",
-      "vintage_at": "2026-05-26T19:36:29.000Z",
+      "boundary_vintage": "2026-11-02",
+      "vintage_at": "2026-11-02T19:40:00.000Z",
       "max_stale_days": 730,
       "status": "contracted",
       "coverage_status": "complete",
       "feature_count": 5,
       "expected_feature_count": 5,
       "coverage_comparison": "exact",
-      "layer_path": "site/data/geography/layers/borough/2026-05-26.json",
-      "full_layer_path": "data/geography/layers/borough/2026-05-26.full.json"
+      "layer_path": "site/data/geography/layers/borough/2026-11-02.json",
+      "full_layer_path": "data/geography/layers/borough/2026-11-02.full.json"
     },
     {
       "id": "geography-layer-business-improvement-district",
@@ -232,16 +230,16 @@
       "layer_class": "community_administrative",
       "source_contract_id": "community-district-boundaries",
       "dataset_id": "5crt-au7u",
-      "boundary_vintage": "2026-05-26",
-      "vintage_at": "2026-05-26T19:36:29.000Z",
+      "boundary_vintage": "2026-11-02",
+      "vintage_at": "2026-11-02T19:40:00.000Z",
       "max_stale_days": 730,
       "status": "contracted",
       "coverage_status": "complete",
       "feature_count": 71,
       "expected_feature_count": 59,
       "coverage_comparison": "at_least",
-      "layer_path": "site/data/geography/layers/community_district/2026-05-26.json",
-      "full_layer_path": "data/geography/layers/community_district/2026-05-26.full.json"
+      "layer_path": "site/data/geography/layers/community_district/2026-11-02.json",
+      "full_layer_path": "data/geography/layers/community_district/2026-11-02.full.json"
     },
     {
       "id": "geography-layer-council-district",
@@ -249,16 +247,16 @@
       "layer_class": "political",
       "source_contract_id": "city-council-district-boundaries",
       "dataset_id": "872g-cjhh",
-      "boundary_vintage": "2026-05-26",
-      "vintage_at": "2026-05-26T19:35:31.000Z",
+      "boundary_vintage": "2026-11-02",
+      "vintage_at": "2026-11-02T19:34:16.000Z",
       "max_stale_days": 730,
       "status": "contracted",
       "coverage_status": "complete",
       "feature_count": 51,
       "expected_feature_count": 51,
       "coverage_comparison": "exact",
-      "layer_path": "site/data/geography/layers/council_district/2026-05-26.json",
-      "full_layer_path": "data/geography/layers/council_district/2026-05-26.full.json"
+      "layer_path": "site/data/geography/layers/council_district/2026-11-02.json",
+      "full_layer_path": "data/geography/layers/council_district/2026-11-02.full.json"
     },
     {
       "id": "geography-layer-nta2020",
@@ -300,16 +298,16 @@
       "layer_class": "service_administrative",
       "source_contract_id": "dsny-district-boundaries",
       "dataset_id": "i6mn-amj2",
-      "boundary_vintage": "2024-04-10",
-      "vintage_at": "2024-04-10T10:00:05.000Z",
+      "boundary_vintage": "2026-09-16",
+      "vintage_at": "2026-09-16T10:06:14.000Z",
       "max_stale_days": 730,
       "status": "contracted",
       "coverage_status": "complete",
       "feature_count": 59,
       "expected_feature_count": 59,
       "coverage_comparison": "exact",
-      "layer_path": "site/data/geography/layers/sanitation_district/2024-04-10.json",
-      "full_layer_path": "data/geography/layers/sanitation_district/2024-04-10.full.json"
+      "layer_path": "site/data/geography/layers/sanitation_district/2026-09-16.json",
+      "full_layer_path": "data/geography/layers/sanitation_district/2026-09-16.full.json"
     }
   ]
 }

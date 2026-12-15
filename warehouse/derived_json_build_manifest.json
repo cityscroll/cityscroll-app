@@ -199,10 +199,22 @@
       ]
     },
     {
+      "id": "community-board-geography",
+      "generator": "tools/build_community_board_geography.mjs",
+      "source_paths": [
+        "site/data/non_council_outcome_sources/source_registry.json",
+        "site/data/district_boundaries.json"
+      ],
+      "output_paths": [
+        "site/data/community_board_geography_lookup.json",
+        "site/data/community_board_geography/verification_receipts/overlay_2026-12-15.json"
+      ]
+    },
+    {
       "id": "board-neighborhood-refresh",
       "generator": "tools/board_neighborhood_refresh.mjs",
       "source_paths": [
-        "site/data/geography/crosswalks/nta2020__community_district/26B__2026-05-26.json",
+        "site/data/geography/crosswalks/nta2020__community_district/26B__2026-11-02.json",
         "site/data/community_board_geography_lookup.json",
         "site/data/geography/layers/nta2020/26B.json"
       ],

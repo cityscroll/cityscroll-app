@@ -533,7 +533,7 @@ export function buildBoardNeighborhoodIndexFromSources({
 
   // Source hashes recorded on the committed index keep the B01 relative paths.
   const sourceHashes = {
-    "geography/crosswalks/nta2020__community_district/26B__2026-05-26.json": inputHashes.crosswalk,
+    "geography/crosswalks/nta2020__community_district/26B__2026-11-02.json": inputHashes.crosswalk,
     "community_board_geography_lookup.json": inputHashes.ontology,
     "geography/layers/nta2020/26B.json": inputHashes.labels,
   };

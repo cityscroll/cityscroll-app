@@ -94,7 +94,7 @@ def test_boundary_context_is_sourced_and_explicit():
         assert page.locator(".land-map-boundary-label[data-land-boundary-link='K03']").count() == 1
         assert page.locator(".land-map-boundary-evidence").count() == 1
         page.locator(".land-map-boundary-evidence summary").press("Enter")
-        assert "2026-05-26" in page.locator(".land-map-boundary-evidence").inner_text()
+        assert "2026-11-02" in page.locator(".land-map-boundary-evidence").inner_text()
         assert "NYC Department of City Planning" in page.locator(".land-map-boundary-evidence").inner_text()
         assert page.locator(".land-map-choropleth, [data-land-map-value], .fill-density").count() == 0
 

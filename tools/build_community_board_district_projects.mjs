@@ -14,6 +14,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { buildCommunityBoardDistrictProjects } from "../warehouse/lib/community_board_district_projects.mjs";
+import { reviewedBoardGeographyBytes } from "./build_community_board_geography.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const GEOGRAPHY = join(ROOT, "site/data/community_board_geography_lookup.json");
@@ -25,7 +26,7 @@ function readJson(path) {
 }
 
 export function buildArtifact() {
-  const geography = readJson(GEOGRAPHY);
+  const geography = JSON.parse(reviewedBoardGeographyBytes(readFileSync(GEOGRAPHY)));
   const projects = readJson(PROJECTS);
   return buildCommunityBoardDistrictProjects({
     geography,

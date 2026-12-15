@@ -118,7 +118,7 @@ function loadShared() {
   return {
     index: readJson("site/data/land_place_membership.json"),
     nta: readJson("site/data/geography/layers/nta2020/26B.json"),
-    cd: readJson("site/data/geography/layers/community_district/2026-05-26.json"),
+    cd: readJson("site/data/geography/layers/community_district/2026-11-02.json"),
   };
 }
 
@@ -583,7 +583,7 @@ describe("A4: controls, legend contrast, keyboard affordances, and measured view
     assert.match(html, new RegExp(LAND_DETAIL_BOUNDARY_CONTEXT_NOTE));
     assert.match(html, /aria-pressed="true"/);
     assert.match(html, /data-land-boundary-vintage="26B"/);
-    assert.match(html, /data-land-boundary-vintage="2026-05-26"/);
+    assert.match(html, /data-land-boundary-vintage="2026-11-02"/);
 
     const ratioInk = contrastRatio(
       LAND_DETAIL_BOUNDARY_LEGEND_COLORS.ink,
@@ -609,7 +609,7 @@ describe("A4: controls, legend contrast, keyboard affordances, and measured view
     );
     assert.equal(
       LAND_DETAIL_BOUNDARY_ARTIFACTS.cd.artifact_url,
-      "data/geography/layers/community_district/2026-05-26.json",
+      "data/geography/layers/community_district/2026-11-02.json",
     );
     assert.ok(existsSync(join(REPO, "site", LAND_DETAIL_BOUNDARY_ARTIFACTS.nta.artifact_url)));
     assert.ok(existsSync(join(REPO, "site", LAND_DETAIL_BOUNDARY_ARTIFACTS.cd.artifact_url)));

@@ -113,6 +113,17 @@ test("every result row carries one display title, one venue line and one stage",
   assert.equal(first.title, "Parks Committee Parks Committee", "the publisher's own fields stay as published");
 });
 
+test("a venue field containing only the meeting label does not repeat the card title", () => {
+  const venue = { address: "General Board Meeting" };
+  const result = meetingsBrowseFromModel(modelOf([
+    row("label-only", { title: "General Board", venue }),
+    row("with-address", { title: "General Board", venue: { address: "Borough Hall, 209 Joralemon Street" } }),
+  ]), {});
+  assert.deepEqual(result.results[0].venue, venue);
+  assert.equal(result.results[0].venue_display, null);
+  assert.equal(result.results[1].venue_display, "Borough Hall, 209 Joralemon Street");
+});
+
 test("meetings.browse@1 pages 25 by default with an explicit next_cursor and total_count", () => {
   assert.equal(MEETINGS_BROWSE_LIMITS.default, 25);
   const rows = Array.from({ length: 60 }, (_, i) => row(String(i).padStart(3, "0"), { event_date: `2026-12-${String(1 + (i % 28)).padStart(2, "0")}T10:00:00` }));

@@ -683,16 +683,26 @@ test("location-resolution measures corpora, districts, and boundary vintage with
   assert.equal(result.metrics.district_rates.community_resolution_rate, 1);
   assert.equal(result.metrics.district_rates.council_resolution_rate, 1);
   assert.equal(result.metrics.district_rates.district_resolution_rate, 1);
-  // All seven registered layers stamp independent vintages and complete
-  // per-layer coverage. DSNY's publisher clock is deliberately visible as
-  // stale rather than being collapsed into a citywide minimum date.
-  assert.equal(result.metrics.boundary_metrics.checked, 7);
-  assert.equal(result.metrics.boundary_metrics.stale, 1);
-  assert.equal(result.metrics.boundary_metrics.current, 6);
-  assert.equal(result.metrics.boundary_metrics.boundary_vintage_current_rate, 6 / 7);
-  assert.equal(result.metrics.boundary_metrics.coverage_complete, 7);
-  assert.equal(result.metrics.boundary_metrics.coverage_incomplete, 0);
-  assert.deepEqual(Object.keys(result.metrics.boundary_metrics.geography_layers), [
+  // Each layer has its own freshness window at the inventory's measurement date.
+  const metrics = result.metrics.boundary_metrics;
+  const measuredAt = Date.parse(inventory.measured_at);
+  const staleIds = [];
+  for (const layer of inventory.boundaries) {
+    const expiresAt = Date.parse(layer.vintage_at) + layer.max_stale_days * 86_400_000;
+    assert.equal(metrics.geography_layers[layer.layer_type].vintage_current, measuredAt <= expiresAt, layer.layer_type);
+    if (measuredAt > expiresAt) staleIds.push(layer.id);
+  }
+  const current = inventory.boundaries.length - staleIds.length;
+  assert.equal(metrics.checked, 7);
+  assert.equal(metrics.stale, staleIds.length);
+  assert.equal(metrics.current, current);
+  assert.equal(metrics.boundary_vintage_current_rate, current / metrics.checked);
+  const staleCards = result.cards.filter((c) => c.evidence?.kind === "boundary-vintage-staleness");
+  assert.equal(staleCards.length, staleIds.length ? 1 : 0);
+  if (staleIds.length) assert.deepEqual(staleCards[0].evidence.stale_boundaries.map((b) => b.id), staleIds);
+  assert.equal(metrics.coverage_complete, 7);
+  assert.equal(metrics.coverage_incomplete, 0);
+  assert.deepEqual(Object.keys(metrics.geography_layers), [
     "borough",
     "business_improvement_district",
     "community_district",

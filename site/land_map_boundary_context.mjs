@@ -18,19 +18,19 @@ export const LAND_MAP_BOUNDARY_CONTEXT_SCHEMA = "cityscroll.land_map_boundary_co
 const BOUNDARY_DEFINITIONS = Object.freeze([
   Object.freeze({
     level: "borough",
-    artifactUrl: "data/geography/layers/borough/2026-05-26.json",
+    artifactUrl: "data/geography/layers/borough/2026-11-02.json",
     idPattern: /^[1-5]$/,
     shortLabel: (record) => record.label,
   }),
   Object.freeze({
     level: "community_district",
-    artifactUrl: "data/geography/layers/community_district/2026-05-26.json",
+    artifactUrl: "data/geography/layers/community_district/2026-11-02.json",
     idPattern: /^(?:M|X|K|Q|R)\d{2}$/,
     shortLabel: (record) => `CD ${Number(String(record.boundary_id).slice(1))}`,
   }),
   Object.freeze({
     level: "council_district",
-    artifactUrl: "data/geography/layers/council_district/2026-05-26.json",
+    artifactUrl: "data/geography/layers/council_district/2026-11-02.json",
     idPattern: /^(?:[1-9]|[1-4]\d|5[01])$/,
     shortLabel: (record) => `Council ${record.boundary_id}`,
   }),
