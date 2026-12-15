@@ -17,7 +17,7 @@ import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
 import { communityBoardPageHref } from "./community_board_links.mjs";
 import { decodeTaxLienBbl } from "./tax_lien_cycle_context.mjs";
 
-const BBL_BOROUGH_BY_DIGIT = Object.freeze({
+export const BBL_BOROUGH_BY_DIGIT = Object.freeze({
   "1": "Manhattan",
   "2": "Bronx",
   "3": "Brooklyn",

@@ -13,6 +13,7 @@
     "/matters/*",
     "/meetings/*",
     "/projects/*",
+    "/parcels/*",
     "/procurements/*",
     "/agencies/*",
     "/vendors",

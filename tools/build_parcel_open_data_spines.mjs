@@ -20,6 +20,7 @@ import { buildParcelBiographyView } from "../site/composed_object_documents.mjs"
 import {
   bblFromParts,
   buildParcelUniverse,
+  activeZapBblsByProject,
   normalizeSpineBbl,
   parcelSpinePopulationFailures,
   PARCEL_SPINE_MANIFEST_SCHEMA,
@@ -40,7 +41,6 @@ const LL48_DATASET_ID = "4e2n-s75z";
 const PAGE_LIMIT = 50000;
 const ACRIS_DOCUMENTS_PER_LOT = 25;
 const ACRIS_DEED_TYPES = Object.freeze(["DEED", "DEEDO", "DEED, TS", "DEED, LE", "DEED, RC", "DEEDP"]);
-const TERMINAL_ZAP_STATUSES = new Set(["completed", "withdrawn", "terminated", "disapproved"]);
 const BOROUGH_NAME = Object.freeze({ 1: "MANHATTAN", 2: "BRONX", 3: "BROOKLYN", 4: "QUEENS", 5: "STATEN ISLAND" });
 
 const clean = (value, max = 500) => String(value ?? "")
@@ -339,18 +339,7 @@ async function fetchAcris(bbls, options) {
   return sliceAcrisDeeds(documentsByBbl, masterRows);
 }
 
-/** Active ZAP lots: catalog projects that are not in a terminal public status. */
-export function activeZapBblsByProject(catalog, zapBbl) {
-  const bblsByProject = new Map((zapBbl?.rows || []).map((row) => [clean(row.project_id, 80), row.bbls || []]));
-  const out = new Map();
-  for (const project of catalog?.projects || []) {
-    const id = clean(project?.project_id, 80);
-    if (!id || TERMINAL_ZAP_STATUSES.has(clean(project.public_status, 60).toLowerCase())) continue;
-    const bbls = (bblsByProject.get(id) || []).map(normalizeSpineBbl).filter(Boolean);
-    if (bbls.length) out.set(id, { project, bbls: [...new Set(bbls)].sort() });
-  }
-  return out;
-}
+export { activeZapBblsByProject };
 
 /** BSA applications filed in the dataset's two most recent filing years. */
 export function recentBsaBbls(rows) {
