@@ -314,6 +314,11 @@ const BROAD_SCOPE_CUE = /\b(?:citywide(?!\s+(?:administ\w+|procurement|personnel
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const PHONE_RE = /(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g;
 
+/** Publisher text with contact emails and phone numbers removed, for any quote the open list republishes. */
+export function removeContactDetails(text) {
+  return String(text ?? "").replace(EMAIL_RE, "[email removed]").replace(PHONE_RE, "[phone removed]").trim();
+}
+
 /** The quoted sentence, trimmed to word boundaries around the address and with contact details removed. */
 export function quoteFor(segment, mention, headingAbove = null) {
   let text = headingAbove ? `${headingAbove} ${segment}` : segment;
@@ -326,7 +331,7 @@ export function quoteFor(segment, mention, headingAbove = null) {
     if (to < text.length) to = text.lastIndexOf(" ", to) > from ? text.lastIndexOf(" ", to) : to;
     text = `${from > 0 ? "…" : ""}${text.slice(from, to)}${to < text.length ? "…" : ""}`;
   }
-  return text.replace(EMAIL_RE, "[email removed]").replace(PHONE_RE, "[phone removed]").trim();
+  return removeContactDetails(text);
 }
 
 /**
