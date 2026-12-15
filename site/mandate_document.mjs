@@ -7,7 +7,7 @@ import {
   procurementObjectTarget,
 } from "./notice_object_links.mjs";
 import { canonicalMandateId } from "./mandate_subject_ref.mjs";
-import { renderMandateProvisionJoin } from "./statutory_mandate_provision_join.mjs";
+import { joinMandateToProvisions, renderMandateProvisionJoin } from "./statutory_mandate_provision_join.mjs";
 
 export const MANDATE_DOCUMENT_SCHEMA = "cityscroll.mandate_document.v1";
 
@@ -152,6 +152,62 @@ function deadlineText(row) {
   ) || null;
 }
 
+/**
+ * Mandate Node-Worthiness Gate.
+ *
+ * A statutory mandate earns a standalone Browse/Search destination only when it
+ * carries at least one observed civic link (publication notice evidence,
+ * provenance-complete related civic edge, or verified statutory provision join).
+ * Zero-edge mandates stay inline under their agency's obligations section.
+ */
+export function evaluateMandateNodeWorthiness(row = {}, {
+  noticeEvidence = null,
+  relatedEdges = null,
+  provisionJoin = null,
+  backlinksLookup = null,
+  obligationsLookup = null,
+  lookupProvision = null,
+} = {}) {
+  const id = mandateId(row);
+  const inlineNoticeRefs = (Array.isArray(row?.notice_evidence_refs) ? row.notice_evidence_refs : [])
+    .map((value) => {
+      const m = clean(value, 100).match(/^notice:([A-Za-z0-9_-]{1,80})$/i);
+      return m ? noticeEvidenceTarget(m[1]) : null;
+    })
+    .filter((item) => item?.kind === "notice" && item.id);
+  const explicitNotices = (Array.isArray(noticeEvidence) ? noticeEvidence : [])
+    .map((item) => (typeof item === "string" ? noticeEvidenceTarget(item) : item))
+    .filter((item) => item?.kind === "notice" && item.id);
+  const lookupNotices = id && backlinksLookup ? noticeEvidenceForMandate(backlinksLookup, id) : [];
+  const linkedNoticeIds = new Set([...inlineNoticeRefs, ...explicitNotices, ...lookupNotices].map((item) => item.id));
+
+  const explicitRelated = Array.isArray(relatedEdges)
+    ? relatedEdges.filter((item) => item?.href && item?.label && item?.provenance?.claim_id)
+    : [];
+  const lookupRelated = id && obligationsLookup ? relatedCivicEdgesForMandate(obligationsLookup, id) : [];
+  const relatedEdgeCount = Math.max(explicitRelated.length, lookupRelated.length);
+
+  const effectiveProvisionJoin = provisionJoin || (lookupProvision ? joinMandateToProvisions(row, { lookupProvision }) : null);
+  const acceptedProvisionCount = (effectiveProvisionJoin?.edges || [])
+    .filter((edge) => edge?.status === "accepted" && edge?.provision_id)
+    .length;
+
+  const agencyId = clean(row?.agency_id, 120);
+  const inlineFallbackHref = agencyId && /^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(agencyId)
+    ? `/agencies/${encodeURIComponent(agencyId)}/#agency-statutory-mandates`
+    : null;
+
+  const worthy = linkedNoticeIds.size > 0 || relatedEdgeCount > 0 || acceptedProvisionCount > 0;
+  return {
+    worthy,
+    linked_notice_count: linkedNoticeIds.size,
+    related_edge_count: relatedEdgeCount,
+    accepted_provision_count: acceptedProvisionCount,
+    inline_fallback_href: inlineFallbackHref,
+    reason: worthy ? "linked_civic_edges" : "no_linked_civic_edges",
+  };
+}
+
 /** Empty string means the record did not pass the deontic-object gate. */
 export function renderMandateDocument(row = {}, { noticeEvidence = [], relatedEdges = [], provisionJoin = null } = {}) {
   const target = mandateObjectTarget(row);
@@ -202,6 +258,14 @@ export function renderMandateDocument(row = {}, { noticeEvidence = [], relatedEd
   const source = sourceHref
     ? officialSourceLink({ href: sourceHref, label: "Source law", className: "node-source-link", escape: esc })
     : "";
+  const worthiness = evaluateMandateNodeWorthiness(row, {
+    noticeEvidence: evidence,
+    relatedEdges: relations,
+    provisionJoin,
+  });
+  const worthinessSection = !worthiness.worthy
+    ? `<section class="node-section civic-object-section mandate-worthiness-note" data-mandate-inline-only="1"><h2>Linked civic records</h2><p>No City Record notices, rules, contracts, meetings, or statutory provisions are linked to this mandate yet.${worthiness.inline_fallback_href ? ` <a href="${esc(worthiness.inline_fallback_href)}">View all statutory mandates for ${esc(agency || "this agency")}</a>.` : ""}</p></section>`
+    : "";
   const canonical = `/mandates/${encodeURIComponent(id)}`;
   return `<!doctype html>
 <html lang="en">
@@ -216,13 +280,14 @@ export function renderMandateDocument(row = {}, { noticeEvidence = [], relatedEd
 </head>
 <body>
 <header class="document-mast"><div class="document-mast-inner"><a class="document-brand brand-lockup home" href="/" aria-label="CityScroll home">CityScroll</a><nav class="document-nav" aria-label="Primary"><a href="/now/">Now</a><a href="/near-you/">Near you</a><a href="/following/">Following</a><a href="/browse/">Browse</a><a href="/guide/">Guide</a></nav></div></header>
-<main id="main" class="civic-document node-document mandate-document" data-civic-object-kind="mandate" data-mandate-id="${esc(id)}" data-schema="${MANDATE_DOCUMENT_SCHEMA}" tabindex="-1">
+<main id="main" class="civic-document node-document mandate-document" data-civic-object-kind="mandate" data-mandate-id="${esc(id)}" data-mandate-node-worthiness="${worthiness.worthy ? "linked" : "inline-only"}" data-schema="${MANDATE_DOCUMENT_SCHEMA}" tabindex="-1">
   <p class="node-back"><a href="${esc(backHref)}">${backLabel}</a></p>
   <section class="node-hero civic-object-hero mandate-hero"><p class="node-kicker civic-object-kicker">Statutory mandate</p><h1>${esc(duty)}</h1><p class="node-lede">${esc(agency)}</p></section>
   <section class="node-section civic-object-section mandate-facts"><h2>Mandate</h2><dl>${facts.map(([label, value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join("")}</dl>${source ? `<p>${source}</p>` : ""}</section>
   ${renderMandateProvisionJoin(provisionJoin)}
   ${evidenceSection}
   ${relationSection}
+  ${worthinessSection}
 </main>
 </body>
 </html>`;

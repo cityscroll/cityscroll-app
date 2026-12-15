@@ -143,6 +143,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:application-license-renewal",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DCWP",
+        "request_ids": [
+          "20261203003"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -275,6 +289,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:altered-digitally-disclosures-listings-property-rental",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DCWP",
+        "request_ids": [
+          "20261118031"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -402,6 +430,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dep:asbestos-variance",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DEP",
+        "request_ids": [
+          "20261124018"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -529,6 +571,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcp:department-number-planning-rulemaking-street",
+      "related_notices": [
+        {
+          "request_id": "20261008005",
+          "role": "hearing",
+          "title": "Department of City Planning Proposed Street Number Rulemaking",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "City Planning",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DCP + title-core overlap (100%) + date (49d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DCP",
+        "request_ids": [
+          "20261008005",
+          "20261125037"
+        ],
+        "basis": "agency DCP + title-core overlap (100%) + date (49d)",
+        "role": "adoption"
       }
     },
     {
@@ -661,6 +734,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dob:basement-cellar-eligible-establishment-program-residence-residences-temporary",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOB",
+        "request_ids": [
+          "20261124045"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -794,6 +881,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:activity-citywide-coordination-event-management-mayor-office-permit-street",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20261125030"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "adoption"
       }
     },
     {
@@ -922,6 +1023,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dsny:commercial-organics",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DSNY",
+        "request_ids": [
+          "20261123015"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -1055,6 +1170,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:expansion-extension-filing-non-permanent-primary-process-residence-surcharge",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20261124047"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "adoption"
       }
     },
     {
@@ -1182,6 +1311,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dob:containment-netting",
+      "related_notices": [
+        {
+          "request_id": "20260826001",
+          "role": "hearing",
+          "title": "Proposed Rule - Rule relating to Containment Netting",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Buildings",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DOB + title-core overlap (100%) + date (90d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DOB",
+        "request_ids": [
+          "20260826001",
+          "20261120022"
+        ],
+        "basis": "agency DOB + title-core overlap (100%) + date (90d)",
+        "role": "notice"
       }
     },
     {
@@ -1314,6 +1474,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:hpd:assistance-establishment-families-implement-individuals-program-rental-requireme",
+      "related_notices": [
+        {
+          "request_id": "20260929023",
+          "role": "hearing",
+          "title": "Proposed Rule - City Housing Assistance Program",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Housing Preservation and Development",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency HPD + title-core overlap (67%) + date (57d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "HPD",
+        "request_ids": [
+          "20260929023",
+          "20261118025"
+        ],
+        "basis": "agency HPD + title-core overlap (67%) + date (57d)",
+        "role": "adoption"
       }
     },
     {
@@ -1447,6 +1638,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dsny:amount-failure-lots-maintain-vacant-violation",
+      "related_notices": [
+        {
+          "request_id": "20260921011",
+          "role": "hearing",
+          "title": "DSNY Proposed Rule Relating to the Violation Amount for the Failure to Maintain Vacant Lots",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Sanitation",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DSNY + title-core overlap (100%) + date (53d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DSNY",
+        "request_ids": [
+          "20260921011",
+          "20261113013"
+        ],
+        "basis": "agency DSNY + title-core overlap (100%) + date (53d)",
+        "role": "notice"
       }
     },
     {
@@ -1576,6 +1798,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dsny:agencies-institutions-recycling",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DSNY",
+        "request_ids": [
+          "20261112013"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -1704,6 +1940,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dob:conservation-energy",
+      "related_notices": [
+        {
+          "request_id": "20260715041",
+          "role": "hearing",
+          "title": "Amendments to Rules Relating to the Energy Conservation Code",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Buildings",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DOB + title-core overlap (100%) + date (110d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DOB",
+        "request_ids": [
+          "20260715041",
+          "20261102022"
+        ],
+        "basis": "agency DOB + title-core overlap (100%) + date (110d)",
+        "role": "notice"
       }
     },
     {
@@ -1835,6 +2102,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dot:commercial-fhv-markings-meters-parking-taxi-vehicle",
+      "related_notices": [
+        {
+          "request_id": "20260714029",
+          "role": "hearing",
+          "title": "Notice of Public Hearing and Opportunity to Comment- FHV and Taxi Parking at Commercial Meters and Commercial Vehicle Markings",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Transportation",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DOT + title-core overlap (100%) + date (107d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DOT",
+        "request_ids": [
+          "20260714029",
+          "20261029014"
+        ],
+        "basis": "agency DOT + title-core overlap (100%) + date (107d)",
+        "role": "adoption"
       }
     },
     {
@@ -1965,6 +2263,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:automated-customer-extension-service",
+      "related_notices": [
+        {
+          "request_id": "20261009014",
+          "role": "hearing",
+          "title": "DCWP NOH Rules Relating to Automated Customer Service Systems",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Consumer and Worker Protection",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DCWP + title-core overlap (75%) + date (10d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DCWP",
+        "request_ids": [
+          "20261009014",
+          "20261023021"
+        ],
+        "basis": "agency DCWP + title-core overlap (75%) + date (10d)",
+        "role": "notice"
       }
     },
     {
@@ -2094,6 +2423,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dob:certain-inspectors-qualified",
+      "related_notices": [
+        {
+          "request_id": "20260803026",
+          "role": "hearing",
+          "title": "Proposed Rule - Amendment of Rules relating to Certain Qualified Inspectors",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Buildings",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DOB + title-core overlap (100%) + date (81d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DOB",
+        "request_ids": [
+          "20260803026",
+          "20261023011"
+        ],
+        "basis": "agency DOB + title-core overlap (100%) + date (81d)",
+        "role": "notice"
       }
     },
     {
@@ -2224,6 +2584,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcp:environmental-fee-quality-review-rulemaking-update",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DCP",
+        "request_ids": [
+          "20261027004"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -2351,6 +2725,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:tlc:driver-medallion-penalty-program-proposal-reduction-relief",
+      "related_notices": [
+        {
+          "request_id": "20260706044",
+          "role": "hearing",
+          "title": "Driver Relief Penalty Reduction and Medallion Relief Program Rule Proposal.",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Taxi and Limousine Commission",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency TLC + title-core overlap (100%) + date (108d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "TLC",
+        "request_ids": [
+          "20260706044",
+          "20261022008"
+        ],
+        "basis": "agency TLC + title-core overlap (100%) + date (108d)",
+        "role": "notice"
       }
     },
     {
@@ -2479,6 +2884,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:amend-fair-fares-program",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20261026033"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "adoption"
       }
     },
     {
@@ -2610,6 +3029,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:cecm-extension-fair-moratorium-sapo-street",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20261014024"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -2743,6 +3176,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dob:compensation-design-electrical-fees-licensing-permits-professionals-registered",
+      "related_notices": [
+        {
+          "request_id": "20260814012",
+          "role": "hearing",
+          "title": "Proposed Rule - Amendment of Rules regarding Fees for Electrical Permits and Licensing and Compensation of Registered Design Professionals",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Buildings",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DOB + title-core overlap (100%) + date (62d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DOB",
+        "request_ids": [
+          "20260814012",
+          "20261015021"
+        ],
+        "basis": "agency DOB + title-core overlap (100%) + date (62d)",
+        "role": "notice"
       }
     },
     {
@@ -2872,6 +3336,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:collectors-date-debt-effective",
+      "related_notices": [
+        {
+          "request_id": "20260810007",
+          "role": "hearing",
+          "title": "DCWP NOH Rules Relating to Amendment of Debt Collectors Rule Effective Date",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Consumer and Worker Protection",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DCWP + title-core overlap (100%) + date (64d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260810007",
+          "20261013036"
+        ],
+        "basis": "agency DCWP + title-core overlap (100%) + date (64d)",
+        "role": "hearing"
       }
     },
     {
@@ -3002,6 +3497,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:automated-customer-extension-service",
+      "related_notices": [
+        {
+          "request_id": "20261023021",
+          "role": "notice",
+          "title": "DCWP Automated Customer Service Comment Extension",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Consumer and Worker Protection",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DCWP + title-core overlap (75%) + date (10d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DCWP",
+        "request_ids": [
+          "20261009014",
+          "20261023021"
+        ],
+        "basis": "agency DCWP + title-core overlap (75%) + date (10d)",
+        "role": "hearing"
       }
     },
     {
@@ -3130,6 +3656,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dsny:containerization-expanding-program",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DSNY",
+        "request_ids": [
+          "20261009010"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -3257,6 +3797,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dob:alarms-gas-natural",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOB",
+        "request_ids": [
+          "20261008001"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -3390,6 +3944,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcp:affordable-appeals-board-cpc-dcp-expedited-housing-land-procedure-review-use",
+      "related_notices": [
+        {
+          "request_id": "20260714002",
+          "role": "hearing",
+          "title": "CPC and DCP Proposed Rules: Expedited Land Use Review Procedure and Affordable Housing Appeals Board",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "City Planning Commission",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DCP + title-core overlap (100%) + date (87d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DCP",
+        "request_ids": [
+          "20260714002",
+          "20261006007"
+        ],
+        "basis": "agency DCP + title-core overlap (100%) + date (87d)",
+        "role": "adoption"
       }
     },
     {
@@ -3518,6 +4103,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcp:department-number-planning-rulemaking-street",
+      "related_notices": [
+        {
+          "request_id": "20261125037",
+          "role": "adoption",
+          "title": "Notice of Adoption of the Department of City Planning's Street Number Rules",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "City Planning",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DCP + title-core overlap (100%) + date (49d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DCP",
+        "request_ids": [
+          "20261008005",
+          "20261125037"
+        ],
+        "basis": "agency DCP + title-core overlap (100%) + date (49d)",
+        "role": "hearing"
       }
     },
     {
@@ -3645,6 +4261,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dot:dining-nyc-out-program",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOT",
+        "request_ids": [
+          "20261006029"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -3777,6 +4407,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dsny:disposal-household-improper-penalty-regulated-waste",
+      "related_notices": [
+        {
+          "request_id": "20260812019",
+          "role": "hearing",
+          "title": "DSNY Amendment of Penalty for Improper Disposal of Regulated Household Waste",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Sanitation",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DSNY + title-core overlap (100%) + date (51d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DSNY",
+        "request_ids": [
+          "20260812019",
+          "20261005002"
+        ],
+        "basis": "agency DSNY + title-core overlap (100%) + date (51d)",
+        "role": "adoption"
       }
     },
     {
@@ -3904,6 +4565,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dohmh:dust-lead",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOHMH",
+        "request_ids": [
+          "20260929001"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -4031,6 +4706,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dohmh:surveillance-syndromic",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOHMH",
+        "request_ids": [
+          "20260924006"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -4160,6 +4849,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dohmh:medical-room-schools-standards",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOHMH",
+        "request_ids": [
+          "20260924007"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -4288,6 +4991,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dob:ancillary-dwelling-units",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOB",
+        "request_ids": [
+          "20260925024"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -4423,6 +5140,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:certain-expansion-extension-file-non-permanent-primary-processes-residences-surc",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20260929011"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -4559,6 +5290,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:amend-approval-commission-designated-landmarks-preservation-properties-proposing",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20260922022"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -4686,6 +5431,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:hpd:assistance-establishment-families-implement-individuals-program-rental-requireme",
+      "related_notices": [
+        {
+          "request_id": "20261118025",
+          "role": "adoption",
+          "title": "Notice of Adoption of rules relating to the establishment of requirements to implement a new rental assistance voucher program for families and individuals",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Housing Preservation and Development",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency HPD + title-core overlap (67%) + date (57d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "HPD",
+        "request_ids": [
+          "20260929023",
+          "20261118025"
+        ],
+        "basis": "agency HPD + title-core overlap (67%) + date (57d)",
+        "role": "hearing"
       }
     },
     {
@@ -4828,6 +5604,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:accommodations-age-appeal-based-basis-cchr-certified-complaints-contents-crimina",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20260921017"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "adoption"
       }
     },
     {
@@ -4955,6 +5745,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dohmh:records-vital",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOHMH",
+        "request_ids": [
+          "20260923003"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -5084,6 +5888,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:general-vending-waitlist",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260922027"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -5216,6 +6034,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dsny:amount-failure-lots-maintain-vacant-violation",
+      "related_notices": [
+        {
+          "request_id": "20261113013",
+          "role": "notice",
+          "title": "DSNY Final Rule Relating to the Violation Amount for the Failure to Maintain Vacant Lots",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Sanitation",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DSNY + title-core overlap (100%) + date (53d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DSNY",
+        "request_ids": [
+          "20260921011",
+          "20261113013"
+        ],
+        "basis": "agency DSNY + title-core overlap (100%) + date (53d)",
+        "role": "hearing"
       }
     },
     {
@@ -5347,6 +6196,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:13-adjudication-health-law-oath-re-state-violations",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20260915032"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -5492,6 +6355,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dsny:brooklyn-cwz-dates-east-implementation-manhattan-northeast-queens-re-west",
+      "related_notices": [
+        {
+          "request_id": "20260708002",
+          "role": "hearing",
+          "title": "DSNY Proposed Implementation Dates Regarding Brooklyn East, Manhattan Northeast, Queens West, and Manhattan West CWZs",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Sanitation",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DSNY + title-core overlap (89%) + date (63d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DSNY",
+        "request_ids": [
+          "20260708002",
+          "20260910002"
+        ],
+        "basis": "agency DSNY + title-core overlap (89%) + date (63d)",
+        "role": "notice"
       }
     },
     {
@@ -5621,6 +6515,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:12-68-fair-fares-nyc-program",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20260911005"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -5750,6 +6658,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dot:network-route-truck-updates",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOT",
+        "request_ids": [
+          "20260813023"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "adoption"
       }
     },
     {
@@ -5877,6 +6799,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dob:containment-netting",
+      "related_notices": [
+        {
+          "request_id": "20261120022",
+          "role": "notice",
+          "title": "Rules relating to Containment Netting",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Buildings",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DOB + title-core overlap (100%) + date (90d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DOB",
+        "request_ids": [
+          "20260826001",
+          "20261120022"
+        ],
+        "basis": "agency DOB + title-core overlap (100%) + date (90d)",
+        "role": "hearing"
       }
     },
     {
@@ -6003,6 +6956,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dot:notice:20260819001",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOT",
+        "request_ids": [
+          "20260819001"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "adoption"
       }
     },
     {
@@ -6136,6 +7103,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dob:compensation-design-electrical-fees-licensing-permits-professionals-registered",
+      "related_notices": [
+        {
+          "request_id": "20261015021",
+          "role": "notice",
+          "title": "Amendment of Rules regarding Fees for Electrical Permits and Licensing and Compensation of Registered Design Professionals",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Buildings",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DOB + title-core overlap (100%) + date (62d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DOB",
+        "request_ids": [
+          "20260814012",
+          "20261015021"
+        ],
+        "basis": "agency DOB + title-core overlap (100%) + date (62d)",
+        "role": "hearing"
       }
     },
     {
@@ -6264,6 +7262,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dob:designs-shed-sidewalk",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOB",
+        "request_ids": [
+          "20260817025"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -6390,6 +7402,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:hpd:16-421-workbook",
+      "related_notices": [
+        {
+          "request_id": "20260618036",
+          "role": "hearing",
+          "title": "Proposed Amendment to 421-a(16) Workbook Rules",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Housing Preservation and Development",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency HPD + title-core overlap (100%) + date (55d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "HPD",
+        "request_ids": [
+          "20260618036",
+          "20260817019"
+        ],
+        "basis": "agency HPD + title-core overlap (100%) + date (55d)",
+        "role": "adoption"
       }
     },
     {
@@ -6520,6 +7563,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:collector-debt-penalty-schedule",
+      "related_notices": [
+        {
+          "request_id": "20260622072",
+          "role": "notice",
+          "title": "DCWP NOA Debt Collector Penalty Schedule",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Consumer and Worker Protection",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DCWP + title-core overlap (67%) + date (52d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260622072",
+          "20260810008"
+        ],
+        "basis": "agency DCWP + title-core overlap (67%) + date (52d)",
+        "role": "notice"
       }
     },
     {
@@ -6652,6 +7726,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dsny:disposal-household-improper-penalty-regulated-waste",
+      "related_notices": [
+        {
+          "request_id": "20261005002",
+          "role": "adoption",
+          "title": "Notice of Adoption DSNY Amendment of Penalty for Improper Disposal of Regulated Household Waste",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Sanitation",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DSNY + title-core overlap (100%) + date (51d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DSNY",
+        "request_ids": [
+          "20260812019",
+          "20261005002"
+        ],
+        "basis": "agency DSNY + title-core overlap (100%) + date (51d)",
+        "role": "hearing"
       }
     },
     {
@@ -6782,6 +7887,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:facilities-self-storage-warehouses",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260811002"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -6911,6 +8030,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:collectors-date-debt-effective",
+      "related_notices": [
+        {
+          "request_id": "20261013036",
+          "role": "hearing",
+          "title": "DCWP NOA Amendment of Debt Collectors Effective Date",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Consumer and Worker Protection",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DCWP + title-core overlap (100%) + date (64d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260810007",
+          "20261013036"
+        ],
+        "basis": "agency DCWP + title-core overlap (100%) + date (64d)",
+        "role": "hearing"
       }
     },
     {
@@ -7039,6 +8189,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:disclosures-fee-preparation-tax",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260810005"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -7169,6 +8333,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dohmh:care-personal-products-restricted-substances",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOHMH",
+        "request_ids": [
+          "20260806002"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -7299,6 +8477,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:hpd:485-applications-pursuant-rptl",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "HPD",
+        "request_ids": [
+          "20260807021"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -7425,6 +8617,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dohmh:inspections-rat",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOHMH",
+        "request_ids": [
+          "20260803009"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -7549,6 +8755,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:notice:20260804037",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20260804037"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "adoption"
       }
     },
     {
@@ -7677,6 +8897,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dob:certain-inspectors-qualified",
+      "related_notices": [
+        {
+          "request_id": "20261023011",
+          "role": "notice",
+          "title": "Final Rule - Amendment of Rules relating to Certain Qualified Inspectors",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Buildings",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DOB + title-core overlap (100%) + date (81d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DOB",
+        "request_ids": [
+          "20260803026",
+          "20261023011"
+        ],
+        "basis": "agency DOB + title-core overlap (100%) + date (81d)",
+        "role": "hearing"
       }
     },
     {
@@ -7805,6 +9056,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:laws-licensing",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260729026"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -7940,6 +9205,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:certain-emergency-expansion-extension-file-non-primary-processes-residences-surc",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20260804030"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -8067,6 +9346,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dob:incomplete-inspections",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOB",
+        "request_ids": [
+          "20260728026"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -8196,6 +9489,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:2026-explanatory-findings-orders-rgb-statements",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20260715005"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -8323,6 +9630,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dob:conservation-energy",
+      "related_notices": [
+        {
+          "request_id": "20261102022",
+          "role": "notice",
+          "title": "FINAL RULE - AMENDMENTS TO RULES RELATING TO THE ENERGY CONSERVATION CODE",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Buildings",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DOB + title-core overlap (100%) + date (110d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DOB",
+        "request_ids": [
+          "20260715041",
+          "20261102022"
+        ],
+        "basis": "agency DOB + title-core overlap (100%) + date (110d)",
+        "role": "hearing"
       }
     },
     {
@@ -8455,6 +9793,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dot:commercial-fhv-markings-meters-parking-taxi-vehicle",
+      "related_notices": [
+        {
+          "request_id": "20261029014",
+          "role": "adoption",
+          "title": "Notice of Adoption-FHV and Taxi Parking at Commercial Meters and Commercial Vehicle Markings",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Transportation",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DOT + title-core overlap (100%) + date (107d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DOT",
+        "request_ids": [
+          "20260714029",
+          "20261029014"
+        ],
+        "basis": "agency DOT + title-core overlap (100%) + date (107d)",
+        "role": "hearing"
       }
     },
     {
@@ -8583,6 +9952,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:notice:20260715045",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260715045"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -8711,6 +10094,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:company-properties-utility",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20260714024"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "adoption"
       }
     },
     {
@@ -8844,6 +10241,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcp:affordable-appeals-board-cpc-dcp-expedited-housing-land-procedure-review-use",
+      "related_notices": [
+        {
+          "request_id": "20261006007",
+          "role": "adoption",
+          "title": "Notice of Adoption of Expedited Land Use Review Procedure and Affordable Housing Appeals Board Rules",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "City Planning Commission",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DCP + title-core overlap (100%) + date (87d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DCP",
+        "request_ids": [
+          "20260714002",
+          "20261006007"
+        ],
+        "basis": "agency DCP + title-core overlap (100%) + date (87d)",
+        "role": "hearing"
       }
     },
     {
@@ -8972,6 +10400,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:gv-licenses-waitlist",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260713006"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -9194,6 +10636,37 @@
         "method": "city_record_getfile_pdf_v1",
         "source": "attachment_text",
         "retained_from_snapshot": "2026-09-09T11:58:02.083Z"
+      },
+      "rulemaking_subject_ref": "rulemaking:dsny:brooklyn-cwz-dates-east-implementation-manhattan-northeast-queens-re-west",
+      "related_notices": [
+        {
+          "request_id": "20260910002",
+          "role": "notice",
+          "title": "DSNY Final Rule re Implementation Dates re Brooklyn East Manhattan Northeast Queens West and Manhattan West CWZ",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Sanitation",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DSNY + title-core overlap (89%) + date (63d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DSNY",
+        "request_ids": [
+          "20260708002",
+          "20260910002"
+        ],
+        "basis": "agency DSNY + title-core overlap (89%) + date (63d)",
+        "role": "hearing"
       }
     },
     {
@@ -9376,6 +10849,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:period-reopening",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20260708018"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "proposal"
       }
     },
     {
@@ -9504,6 +10991,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dob:sheds-sidewalk",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOB",
+        "request_ids": [
+          "20260707025"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -9632,6 +11133,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dot:bicycle-owned-racks",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOT",
+        "request_ids": [
+          "20260706041"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "adoption"
       }
     },
     {
@@ -9763,6 +11278,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:does-not-primary-property-residence-serve-surcharge",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20260710033"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "adoption"
       }
     },
     {
@@ -9893,6 +11422,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:tlc:driver-medallion-penalty-program-proposal-reduction-relief",
+      "related_notices": [
+        {
+          "request_id": "20261022008",
+          "role": "notice",
+          "title": "Medallion Relief Program Rules",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Taxi and Limousine Commission",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency TLC + title-core overlap (100%) + date (108d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "TLC",
+        "request_ids": [
+          "20260706044",
+          "20261022008"
+        ],
+        "basis": "agency TLC + title-core overlap (100%) + date (108d)",
+        "role": "hearing"
       }
     },
     {
@@ -10020,6 +11580,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:financing-pace-program",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20260701025"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "adoption"
       }
     },
     {
@@ -10148,6 +11722,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:fees-junk",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260626036"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -10276,6 +11864,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:cancellation-subscriptions",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260626035"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -10407,6 +12009,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:drivers-hvfhv-protections-requirements-services",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260626034"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     },
     {
@@ -10538,6 +12154,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dsny:10-buildings-containerization-containing-dwelling-more-requirements-units",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DSNY",
+        "request_ids": [
+          "20260624032"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "adoption"
       }
     },
     {
@@ -10672,6 +12302,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:485-affordable-comptroller-construction-neighborhoods-office-regulations-wage-yo",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20260624035"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "adoption"
       }
     },
     {
@@ -10802,6 +12446,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:collector-debt-penalty-schedule",
+      "related_notices": [
+        {
+          "request_id": "20260810008",
+          "role": "notice",
+          "title": "Notice of Change of Effective Date SHIELD Penalty Schedule",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Consumer and Worker Protection",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency DCWP + title-core overlap (67%) + date (52d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260622072",
+          "20260810008"
+        ],
+        "basis": "agency DCWP + title-core overlap (67%) + date (52d)",
+        "role": "notice"
       }
     },
     {
@@ -10928,6 +12603,37 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:hpd:16-421-workbook",
+      "related_notices": [
+        {
+          "request_id": "20260817019",
+          "role": "adoption",
+          "title": "Notice of Adoption of 421-a(16) Workbook Rule Amendment",
+          "notice_date": null,
+          "event_date": null,
+          "stage": null,
+          "agency": "Housing Preservation and Development",
+          "join": {
+            "matched": true,
+            "confidence": "high",
+            "basis": "agency HPD + title-core overlap (100%) + date (55d)",
+            "method": "title_agency_window"
+          }
+        }
+      ],
+      "rulemaking_join": {
+        "matched": true,
+        "method": "title_agency_window",
+        "confidence": "high",
+        "notice_count": 2,
+        "agency": "HPD",
+        "request_ids": [
+          "20260618036",
+          "20260817019"
+        ],
+        "basis": "agency HPD + title-core overlap (100%) + date (55d)",
+        "role": "hearing"
       }
     },
     {
@@ -11058,6 +12764,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:tlc:agenda-commission-limousine-regulatory-taxi",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "TLC",
+        "request_ids": [
+          "20260617037"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -11187,6 +12907,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dohmh:agenda-fy2027-regulatory",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DOHMH",
+        "request_ids": [
+          "20260618004"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -11318,6 +13052,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:act-earned-off-protected-safe-sick-time-under",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260612002"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -11446,6 +13194,20 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:agency:2027-agenda-aging-fy-nyc-regulatory",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": null,
+        "request_ids": [
+          "20260612037"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "notice"
       }
     },
     {
@@ -11579,7 +13341,26 @@
         },
         "confidence_tier": "strong",
         "source": "rule-scope"
+      },
+      "rulemaking_subject_ref": "rulemaking:dcwp:delivery-food-party-recordkeeping-requirements-services-third",
+      "related_notices": [],
+      "rulemaking_join": {
+        "matched": false,
+        "method": "single_notice",
+        "confidence": "singleton",
+        "notice_count": 1,
+        "agency": "DCWP",
+        "request_ids": [
+          "20260609003"
+        ],
+        "basis": "single City Record notice (no confident siblings)",
+        "role": "hearing"
       }
     }
-  ]
+  ],
+  "rulemaking_stitch": {
+    "method": "attachRulemakingSiblings",
+    "multi_notice_rows": 32,
+    "distinct_multi_notice_subjects": 16
+  }
 }

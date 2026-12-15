@@ -50,6 +50,7 @@ import {
   normalizeMeetingOrigin,
 } from "../site/meeting_origin.mjs";
 import { normalizeCityRecordMeeting } from "../site/meeting_object_contract.mjs";
+import { attachRulemakingSiblings } from "../worker/src/lib/rules.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_RULES = path.join(ROOT, "site/data/rules_domain_observations.json");
@@ -127,6 +128,7 @@ function parseArgs(argv) {
     windowDays: 180,
     skipPeople: false,
     rulesOnly: false,
+    stitchRulesOnly: false,
     meetingStampsOnly: false,
     peopleOnly: false,
     residualOnly: false,
@@ -136,6 +138,7 @@ function parseArgs(argv) {
     if (a === "--check") out.check = true;
     else if (a === "--skip-people") out.skipPeople = true;
     else if (a === "--rules-only") out.rulesOnly = true;
+    else if (a === "--stitch-rules-only") out.stitchRulesOnly = true;
     else if (a === "--meeting-stamps-only") out.meetingStampsOnly = true;
     else if (a === "--people-only") out.peopleOnly = true;
     else if (a === "--residual-only") out.residualOnly = true;
@@ -404,6 +407,10 @@ export function buildRulesObservationRows(rawRows, previousDoc = null) {
       rule_evidence_densify: { ...receipt, retained_from_snapshot: vintage },
     };
   }).filter(Boolean);
+}
+
+export function buildStitchedRulesObservationRows(rawRows, previousDoc = null) {
+  return attachRulemakingSiblings(buildRulesObservationRows(rawRows, previousDoc));
 }
 
 // Publisher free-text the committed domain snapshots must not carry. The shared
@@ -828,6 +835,37 @@ async function main() {
     return;
   }
 
+  if (args.stitchRulesOnly) {
+    if (!existsSync(OUT_RULES)) {
+      throw new Error("stitch-rules-only requires the Rules snapshot");
+    }
+    const current = JSON.parse(readFileSync(OUT_RULES, "utf8"));
+    const stitched = attachRulemakingSiblings(current.rows || []);
+    const multiNoticeCount = stitched.filter(
+      (row) => row.rulemaking_join?.matched && (row.rulemaking_join?.notice_count || 0) > 1,
+    ).length;
+    const distinctMultiSubjects = new Set(
+      stitched
+        .filter((row) => row.rulemaking_join?.matched && (row.rulemaking_join?.notice_count || 0) > 1)
+        .map((row) => row.rulemaking_subject_ref),
+    ).size;
+    const next = {
+      ...current,
+      row_count: stitched.length,
+      rulemaking_stitch: {
+        method: "attachRulemakingSiblings",
+        multi_notice_rows: multiNoticeCount,
+        distinct_multi_notice_subjects: distinctMultiSubjects,
+      },
+      rows: stitched,
+    };
+    writeFileSync(OUT_RULES, `${JSON.stringify(next, null, 2)}\n`);
+    console.log(
+      `stitched ${path.relative(ROOT, OUT_RULES)} rows=${stitched.length} multi_notice_rows=${multiNoticeCount} subjects=${distinctMultiSubjects}`,
+    );
+    return;
+  }
+
   const since = new Date(Date.now() - args.windowDays * 24 * 60 * 60 * 1000)
     .toISOString()
     .slice(0, 10);
@@ -846,7 +884,7 @@ async function main() {
   const previousRules = existsSync(OUT_RULES)
     ? JSON.parse(readFileSync(OUT_RULES, "utf8"))
     : null;
-  const rules = buildRulesObservationRows(rulesRaw, previousRules);
+  const rules = buildStitchedRulesObservationRows(rulesRaw, previousRules);
   const meetings = hearingsRaw.map(cleanHearing).filter(Boolean);
   let previousMeetings = null;
   if (existsSync(OUT_MEETINGS)) {

@@ -14,6 +14,7 @@ import {
 import { mandateObjectTarget, noticeEvidenceTarget } from "./notice_object_links.mjs";
 import { SEARCH_DOCUMENT_SCHEMA, admitSearchDocument } from "./search_document_contract.mjs";
 import { joinMandateToProvisions } from "./statutory_mandate_provision_join.mjs";
+import { evaluateMandateNodeWorthiness } from "./mandate_document.mjs";
 
 export const UNIVERSAL_SEARCH_MANDATE_PRODUCER_SCHEMA =
   "cityscroll.universal_search_mandate_producer.v1";
@@ -197,10 +198,16 @@ function projectionEnvelope({ documents = [], sourceCount = 0, reasons = {}, loo
 
 /**
  * Project an enacted-law mandate lookup into validated SearchDocuments.
- * Rows that fail quote certification or the existing mandate object gate remain
- * explicit in coverage and never reach the search admission boundary.
+ * Rows that fail quote certification, the mandate object gate, or the
+ * Node-Worthiness Gate (requiring >=1 linked civic edge or verified statutory
+ * provision join when `requireLinkedEdge` is enabled) remain explicit in
+ * coverage and never reach the search admission boundary.
  */
-export function projectMandateSearchDocuments(lookup = {}, { lookupProvision = null } = {}) {
+export function projectMandateSearchDocuments(lookup = {}, {
+  lookupProvision = null,
+  backlinksLookup = null,
+  requireLinkedEdge = true,
+} = {}) {
   if (!validLookup(lookup)) {
     return projectionEnvelope({ reason: "invalid_law_mandate_lookup" });
   }
@@ -230,6 +237,17 @@ export function projectMandateSearchDocuments(lookup = {}, { lookupProvision = n
     if (seen.has(objectRef)) {
       reject("duplicate_object_ref");
       continue;
+    }
+    if (requireLinkedEdge) {
+      const worthiness = evaluateMandateNodeWorthiness(row, {
+        backlinksLookup,
+        obligationsLookup: lookup,
+        lookupProvision,
+      });
+      if (!worthiness.worthy) {
+        reject("no_linked_civic_edges");
+        continue;
+      }
     }
     const admitted = admitSearchDocument(candidateFor(row, target, lawMatterId, lookupProvision), {
       outcome: "indexed",
