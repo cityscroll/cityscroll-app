@@ -514,11 +514,32 @@ export function buildFirstClassFreshnessReport(registry, options = {}) {
 
 export const FIRST_CLASS_REFRESH_TIERS = Object.freeze(["all", "tier1", "tier2"]);
 
-export function loadTier1RefreshArtifactIds(root = ROOT) {
+export function loadTier1RefreshArtifactIds(root = ROOT, registry = null) {
   const tiersPath = join(root, "architecture/service-tiers.json");
-  if (!existsSync(tiersPath)) return new Set();
   const doc = readJson(tiersPath);
-  return new Set(doc?.tiers?.tier1?.refresh_artifact_ids || []);
+  const ids = doc?.tiers?.tier1?.refresh_artifact_ids;
+  if (doc?.schema !== "cityscroll.service_tiers.v1" || !Array.isArray(ids) || !ids.length
+      || ids.some((id) => typeof id !== "string" || !id.trim() || id !== id.trim())
+      || new Set(ids).size !== ids.length) {
+    throw new Error(`Invalid service-tiers manifest or Tier-1 refresh_artifact_ids in ${tiersPath}`);
+  }
+  const artifactRegistry = registry || readJson(join(root, "site/data/source_contracts.json"));
+  const artifacts = artifactRegistry?.first_class_artifacts;
+  if (!Array.isArray(artifacts) || !artifacts.length) {
+    throw new Error(`Invalid first-class artifact registry for scoped refresh selection in ${root}`);
+  }
+  const registryIds = new Set(artifacts.map((artifact) => artifact?.id).filter(Boolean));
+  const unknown = ids.filter((id) => !registryIds.has(id));
+  const tier1Ids = new Set(ids);
+  const tier1Count = artifacts.filter((artifact) => tier1Ids.has(artifact.id)).length;
+  const tier2Count = artifacts.length - tier1Count;
+  if (unknown.length || !tier1Count || !tier2Count) {
+    const reason = unknown.length
+      ? `unknown IDs: ${unknown.join(", ")}`
+      : `empty ${tier1Count ? "Tier-2" : "Tier-1"} scoped selection`;
+    throw new Error(`Invalid Tier-1 refresh_artifact_ids in ${tiersPath}: ${reason}`);
+  }
+  return tier1Ids;
 }
 
 function matchesTier(artifactId, tier = "all", tier1Ids = null) {
@@ -553,7 +574,7 @@ export function dueSlackHours(cadenceHours) {
 }
 
 export function selectedArtifactsForRun(registry, root, now, all, tier = "all") {
-  const tier1Ids = tier === "all" ? null : loadTier1RefreshArtifactIds(root);
+  const tier1Ids = tier === "all" ? null : loadTier1RefreshArtifactIds(root, registry);
   return (registry.first_class_artifacts || []).filter((artifact) => {
     if (!matchesTier(artifact.id, tier, tier1Ids)) return false;
     if (all) return true;
@@ -928,6 +949,9 @@ export function runRefreshCommands(registry, options = {}) {
   const tier = options.tier || "all";
   if (!FIRST_CLASS_REFRESH_TIERS.includes(tier)) {
     throw new Error(`unknown first-class refresh tier: ${tier}`);
+  }
+  if (options.artifactIds && tier !== "all") {
+    throw new Error("A named producer cohort cannot be combined with a refresh tier");
   }
   // A producer run names its artifacts. They all run, whether or not they are
   // due: a cohort sealed from one run cannot mix in an input another run left.

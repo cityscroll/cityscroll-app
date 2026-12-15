@@ -6,6 +6,11 @@ import {
   classifyProjectConnectionsResponse,
   runProjectConnectionsSmoke,
 } from "../tools/project_connections_smoke.mjs";
+import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
+import {
+  stepsInvoking,
+  workflowUsesAction,
+} from "../tools/service_tiers_guard.mjs";
 
 const availableBody = {
   ok: true,
@@ -69,19 +74,16 @@ test("smoke retries incomplete responses until the contract is complete", async 
 });
 
 test("Worker deploy and the Tier-2 monitor verify project connections without blocking Pages deploys", () => {
-  const pages = readFileSync(new URL("../.github/workflows/deploy-cloudflare-pages.yml", import.meta.url), "utf8");
-  const worker = readFileSync(new URL("../.github/workflows/deploy-worker.yml", import.meta.url), "utf8");
-  const monitor = readFileSync(new URL("../.github/workflows/tier2-civic-monitor.yml", import.meta.url), "utf8");
-  assert.doesNotMatch(pages, /project_connections_smoke\.mjs/);
-  assert.doesNotMatch(pages, /27_project_connections_live\.py/);
+  const [pages] = parseWorkflowText(readFileSync(new URL("../.github/workflows/deploy-cloudflare-pages.yml", import.meta.url), "utf8"));
+  const [worker] = parseWorkflowText(readFileSync(new URL("../.github/workflows/deploy-worker.yml", import.meta.url), "utf8"));
+  const [monitor] = parseWorkflowText(readFileSync(new URL("../.github/workflows/tier2-civic-monitor.yml", import.meta.url), "utf8"));
+  assert.equal(stepsInvoking(pages, "tools/project_connections_smoke.mjs").length, 0);
+  assert.equal(stepsInvoking(pages, "test/functional/27_project_connections_live.py").length, 0);
   for (const workflow of [worker, monitor]) {
-    assert.match(workflow, /project_connections_smoke\.mjs/);
-    assert.match(workflow, /setup-playwright/);
-    assert.match(workflow, /27_project_connections_live\.py/);
-    assert.match(
-      workflow,
-      /CROL_PROJECT_CONNECTIONS_ID:\s*"2022M0258"/,
-      "project-connections smoke must use the committed warehouse canary instead of a live-fallback record",
-    );
+    assert.equal(stepsInvoking(workflow, "tools/project_connections_smoke.mjs").length, 1);
+    assert.ok(workflowUsesAction(workflow, "./.github/actions/setup-playwright"));
+    const browser = stepsInvoking(workflow, "test/functional/27_project_connections_live.py");
+    assert.equal(browser.length, 1);
+    assert.equal(browser[0].env.CROL_PROJECT_CONNECTIONS_ID, "2022M0258");
   }
 });

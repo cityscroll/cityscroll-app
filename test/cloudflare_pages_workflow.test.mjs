@@ -12,6 +12,12 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
 
+import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
+import {
+  stepsInvoking,
+  workflowUsesAction,
+} from "../tools/service_tiers_guard.mjs";
+
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 test("Cloudflare Pages is the sole public static deployment path", () => {
@@ -66,18 +72,15 @@ test("Pages hostname smoke and public route parity run after deploy", () => {
 });
 
 test("Tier-2 civil-service exam demo link runs in the non-blocking daily monitor rather than blocking Pages deploys", () => {
-  const workflow = read(".github/workflows/deploy-cloudflare-pages.yml");
-  const smoke = workflow.slice(workflow.indexOf("smoke:"));
-  assert.doesNotMatch(smoke, /python3 test\/functional\/20_demo_links\.py/);
-  assert.doesNotMatch(smoke, /continue-on-error:\s*true/);
-  assert.doesNotMatch(smoke, /CROL_BASE:\s*https:\/\/cityscroll\.org\//);
-  assert.doesNotMatch(smoke, /CROL_BASE:\s*https:\/\/cityscroll\.pages\.dev\//);
-
-  const monitor = read(".github/workflows/tier2-civic-monitor.yml");
-  assert.match(monitor, /uses: \.\/\.github\/actions\/setup-playwright/);
-  assert.match(monitor, /CROL_DEMO_LINK_IDS: exam-guide/);
-  assert.match(monitor, /python3 test\/functional\/20_demo_links\.py/);
-  assert.match(monitor, /continue-on-error:\s*true/);
+  const [pages] = parseWorkflowText(read(".github/workflows/deploy-cloudflare-pages.yml"));
+  const [monitor] = parseWorkflowText(read(".github/workflows/tier2-civic-monitor.yml"));
+  assert.equal(stepsInvoking(pages, "test/functional/20_demo_links.py").length, 0);
+  assert.ok(workflowUsesAction(monitor, "./.github/actions/setup-playwright"));
+  const demos = stepsInvoking(monitor, "test/functional/20_demo_links.py");
+  assert.equal(demos.length, 1);
+  assert.equal(demos[0]["continue-on-error"], true);
+  assert.equal(demos[0].env.CROL_DEMO_LINK_IDS, "exam-guide");
+  assert.equal(demos[0].env.CROL_BASE, "https://cityscroll.org/");
 });
 
 test("visible-map production smoke opens /near-you/ rather than the promoted homepage", () => {
@@ -220,10 +223,11 @@ test("Contracts resident-snapshot refresh is a separate control from the existin
 });
 
 test("Contracts snapshot live freshness runs in the observational monitor rather than blocking code deploys", () => {
-  const workflow = read(".github/workflows/deploy-cloudflare-pages.yml");
-  const smoke = workflow.slice(workflow.indexOf("smoke:"));
-  assert.doesNotMatch(smoke, /python3 test\/functional\/48_contracts_freshness_live\.py/);
-  const monitor = read(".github/workflows/tier2-civic-monitor.yml");
-  assert.match(monitor, /CROL_CONTRACTS_FRESHNESS_STRICT: "1"/);
-  assert.match(monitor, /python3 test\/functional\/48_contracts_freshness_live\.py/);
+  const [pages] = parseWorkflowText(read(".github/workflows/deploy-cloudflare-pages.yml"));
+  const [monitor] = parseWorkflowText(read(".github/workflows/tier2-civic-monitor.yml"));
+  assert.equal(stepsInvoking(pages, "test/functional/48_contracts_freshness_live.py").length, 0);
+  const freshness = stepsInvoking(monitor, "test/functional/48_contracts_freshness_live.py");
+  assert.equal(freshness.length, 1);
+  assert.equal(freshness[0]["continue-on-error"], true);
+  assert.equal(freshness[0].env.CROL_CONTRACTS_FRESHNESS_STRICT, "1");
 });

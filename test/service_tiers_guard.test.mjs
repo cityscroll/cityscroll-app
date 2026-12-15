@@ -1,11 +1,17 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { evaluateServiceTiers } from "../tools/service_tiers_guard.mjs";
+import {
+  evaluateServiceTiers,
+  parseWorkflow,
+  stepsInvoking,
+  workflowSteps,
+} from "../tools/service_tiers_guard.mjs";
 import {
   loadTier1RefreshArtifactIds,
   productionFreshnessFindings,
@@ -27,16 +33,17 @@ test("service_tiers_guard.mjs --check passes on the committed repository", () =>
 
 test("evaluateServiceTiers rejects re-introducing Tier-2 blockers into Pages deploy or push triggers on monitor", () => {
   const manifest = JSON.parse(read("architecture/service-tiers.json"));
-  const pagesWorkflow = read(".github/workflows/deploy-cloudflare-pages.yml");
-  const monitorWorkflow = read(".github/workflows/tier2-civic-monitor.yml");
-  const ciWorkflow = read(".github/workflows/ci.yml");
+  const pagesWorkflow = parseWorkflow(read(".github/workflows/deploy-cloudflare-pages.yml"));
+  const monitorWorkflow = parseWorkflow(read(".github/workflows/tier2-civic-monitor.yml"));
+  const ciWorkflow = parseWorkflow(read(".github/workflows/ci.yml"));
 
   assert.deepEqual(
     evaluateServiceTiers({ manifest, pagesWorkflow, monitorWorkflow, ciWorkflow }),
     [],
   );
 
-  const pollutedPages = `${pagesWorkflow}\n      - run: python3 test/functional/49_carto_basemap_key_live.py\n`;
+  const pollutedPages = structuredClone(pagesWorkflow);
+  pollutedPages.jobs.smoke.steps.push({ run: "python3 test/functional/49_carto_basemap_key_live.py" });
   const pollutedErrors = evaluateServiceTiers({
     manifest,
     pagesWorkflow: pollutedPages,
@@ -48,7 +55,8 @@ test("evaluateServiceTiers rejects re-introducing Tier-2 blockers into Pages dep
     "re-adding Land CARTO smoke to Pages deploy must fail the guard",
   );
 
-  const pushTriggeredMonitor = monitorWorkflow.replace("on:\n", "on:\n  push:\n    branches: [main]\n");
+  const pushTriggeredMonitor = structuredClone(monitorWorkflow);
+  pushTriggeredMonitor.on.push = { branches: ["main"] };
   const monitorErrors = evaluateServiceTiers({
     manifest,
     pagesWorkflow,
@@ -59,6 +67,91 @@ test("evaluateServiceTiers rejects re-introducing Tier-2 blockers into Pages dep
     monitorErrors.some((e) => e.includes("never push or pull_request")),
     "making the Tier-2 monitor push-triggered must fail the guard",
   );
+
+  const commentedOnly = structuredClone(monitorWorkflow);
+  commentedOnly.jobs.observe.steps = commentedOnly.jobs.observe.steps.filter((step) => (
+    !stepsInvoking({ jobs: { observe: { steps: [step] } } }, "test/functional/20_demo_links.py").length
+  ));
+  commentedOnly.jobs.observe.steps.push({ run: "# python3 test/functional/20_demo_links.py" });
+  assert.ok(evaluateServiceTiers({
+    manifest,
+    pagesWorkflow,
+    monitorWorkflow: commentedOnly,
+    ciWorkflow,
+  }).some((e) => e.includes("20_demo_links.py")));
+});
+
+test("production checks must run after deploy and monitor commands must be enabled", () => {
+  const inputs = {
+    manifest: JSON.parse(read("architecture/service-tiers.json")),
+    pagesWorkflow: parseWorkflow(read(".github/workflows/deploy-cloudflare-pages.yml")),
+    monitorWorkflow: parseWorkflow(read(".github/workflows/tier2-civic-monitor.yml")),
+    ciWorkflow: parseWorkflow(read(".github/workflows/ci.yml")),
+  };
+  function rejects(change, expected) {
+    const copy = structuredClone(inputs);
+    change(copy);
+    assert.match(evaluateServiceTiers(copy).join("\n"), expected);
+  }
+  rejects(({ pagesWorkflow: w }) => { w.jobs.smoke.needs = []; }, /Tier-1/);
+  rejects(({ pagesWorkflow: w }) => { w.jobs.smoke.if = false; }, /Tier-1/);
+  rejects(({ pagesWorkflow: w }) => {
+    w.jobs.smoke.steps.find((s) => s.run?.includes("tools/pages_route_parity.mjs")).if = "false";
+  }, /pages_route_parity/);
+  rejects(({ monitorWorkflow: w }) => { w.jobs.observe.if = false; }, /20_demo_links/);
+  rejects(({ ciWorkflow: w }) => {
+    const s = Object.values(w.jobs).flatMap((job) => job.steps || []).find((step) => step.id === "scope");
+    s.run = s.run.replace("needs.changes.outputs.tier2_land", "needs.changes.outputs.frontend");
+  }, /land-interaction/);
+  rejects(({ ciWorkflow: w }) => {
+    const s = w.jobs["reading-level"].steps.find((step) => step.run?.includes("property_a11y_census.mjs"));
+    s.run = s.run.replace("needs.changes.outputs.tier2_property", "needs.changes.outputs.frontend");
+  }, /property_a11y_census/);
+});
+
+test("a scoped refresh cannot silently lose its release gates", (t) => {
+  const root = mkdtempSync(path.join(tmpdir(), "service-tiers-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const registry = { first_class_artifacts: [{ id: "contracts-open" }, { id: "bsa-calendar" }] };
+  const select = (tier) => selectedArtifactsForRun(registry, root, "2026-12-15T00:00:00Z", true, tier);
+  assert.deepEqual(select("all"), registry.first_class_artifacts);
+  assert.throws(() => select("tier1"), /service-tiers/);
+  assert.throws(() => select("tier2"), /service-tiers/);
+  mkdirSync(path.join(root, "architecture"));
+  const manifest = JSON.parse(read("architecture/service-tiers.json"));
+  for (const ids of [[], [" "], "contracts-open", ["contracts-open", "contracts-open"]]) {
+    manifest.tiers.tier1.refresh_artifact_ids = ids;
+    writeFileSync(path.join(root, "architecture/service-tiers.json"), JSON.stringify(manifest));
+    assert.throws(() => productionFreshnessFindings({ surfaces: [] }, { tier: "tier1", root }), /refresh_artifact_ids/);
+  }
+  for (const ids of [["contracts-opne"], ["contracts-open", "bsa-calendar"]]) {
+    manifest.tiers.tier1.refresh_artifact_ids = ids;
+    writeFileSync(path.join(root, "architecture/service-tiers.json"), JSON.stringify(manifest));
+    assert.throws(() => select("tier1"), /unknown IDs|empty Tier-2 scoped selection/);
+  }
+});
+
+test("Tier-2 path filters include shared harness inputs and unpatterned shard tests", () => {
+  const ci = parseWorkflow(read(".github/workflows/ci.yml"));
+  const filterStep = workflowSteps(ci).find((step) => step.uses === "dorny/paths-filter@v3");
+  const filters = parseWorkflow(filterStep.with.filters, "ci.yml#paths-filter");
+  const shared = [
+    "test/functional/cityscroll_browser.py",
+    "tools/cityscroll_browser.py",
+    ".github/actions/setup-playwright/**",
+    ".github/actions/use-site-artifact/**",
+    ".github/workflows/ci.yml",
+    ".node-version",
+  ];
+  for (const name of ["tier2_land", "tier2_near_you"]) {
+    for (const dependency of shared) assert.ok(filters[name].includes(dependency), `${name}: ${dependency}`);
+  }
+  assert.ok(filters.tier2_land.includes("test/functional/capture_qr_share.py"));
+  for (const path of ["tools/property_a11y_census.mjs", "test/property_a11y_census*", "tools/near_you_reading_level.mjs"]) {
+    assert.ok(filters.frontend.includes(path), path);
+  }
+  assert.ok(filters.tier2_near_you.includes("test/functional/route_response_text.py"));
+  assert.ok(filters.tier2_near_you.includes("test/functional/60_route_response_gzip.py"));
 });
 
 test("first_class_refresh tier1 scope isolates procurement artifacts from Tier-2 staleness", () => {
@@ -68,6 +161,7 @@ test("first_class_refresh tier1 scope isolates procurement artifacts from Tier-2
 
   const tier1Selected = selectedArtifactsForRun(registry, ROOT, "2026-12-15T00:00:00Z", true, "tier1");
   const tier2Selected = selectedArtifactsForRun(registry, ROOT, "2026-12-15T00:00:00Z", true, "tier2");
+  assert.deepEqual(new Set(tier1Selected.map((row) => row.id)), tier1Ids);
   assert.ok(tier1Selected.length > 0 && tier2Selected.length > 0);
   assert.equal(tier1Selected.length + tier2Selected.length, registry.first_class_artifacts.length);
   assert.ok(tier1Selected.every((row) => tier1Ids.has(row.id)));
@@ -81,9 +175,9 @@ test("first_class_refresh tier1 scope isolates procurement artifacts from Tier-2
   };
   assert.deepEqual(productionFreshnessFindings(fakeReport, { tier: "tier1", root: ROOT }), []);
   assert.equal(productionFreshnessFindings(fakeReport, { tier: "all", root: ROOT }).length, 1);
+  fakeReport.surfaces[0].freshness_state = "stale";
+  assert.match(productionFreshnessFindings(fakeReport, { tier: "tier1", root: ROOT }).join(), /money_default_open/);
 
-  const build = read("tools/build_cloudflare_pages.mjs");
-  assert.match(build, /"--tier",\s*"tier1"/);
 });
 
 test("live_url_smoke --skip-meetings omits Tier-2 meeting targets for Pages deploy smoke", () => {
