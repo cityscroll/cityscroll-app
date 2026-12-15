@@ -1,3 +1,4 @@
+import { readMailProbes } from "./lib/mail_probe_state.mjs";
 import { providerDailyQuota, readProviderDailyQuota } from "./lib/provider_quota.mjs";
 import { deliverWelcomeOnce } from "./subscribe.mjs";
 import { OPS_NOTIFICATION_POLICY } from "./lib/ops_notification_policy.mjs";
@@ -398,7 +399,7 @@ export async function handleAdminOpsHealth(req, env, { now = new Date() } = {}) 
     generated_at: now.toISOString(),
     watchdog: {
       scheduler: { ok: scheduler.ok, scheduler_ok: scheduler.scheduler_ok, publication_ok: scheduler.publication_ok, findings: scheduler.findings.slice(0, 20), heartbeat: scheduler.heartbeat },
-      mail: { ok: mail.ok, findings: mail.findings.slice(0, 20), history: mail.findings_history.slice(0, 30) },
+      mail: { ok: mail.ok, delivery: mail.delivery, findings: mail.findings.slice(0, 20), history: mail.findings_history.slice(0, 30) },
     },
     freshness: freshness || { status: "unavailable", receipts: [] },
     alerts: projectedAlerts,
@@ -448,6 +449,13 @@ export async function handleAdminMailQuota(req, env) {
   }
   return privateJson({ quota, drill, alert, ...(welcome ? { welcome } : {}) },
     quota.status === "unavailable" ? 503 : 200);
+}
+
+export async function handleAdminMailProbe(req, env) {
+  const auth = checkAdminKey(req, env);
+  if (!auth.ok) return auth.res;
+  if (req.method !== "GET") return privateJson({ error: "method" }, 405);
+  return privateJson({ messages: await readMailProbes(env) }, 200);
 }
 
 export async function handleAdminMailWatchdog(req, env, { now = new Date() } = {}) {

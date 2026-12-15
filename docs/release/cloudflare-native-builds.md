@@ -80,7 +80,7 @@ daily aggregate unchanged.
 | `0 8 * * *` | Publishes the Council meeting-outcomes view first, retrying a transient failure of its first publisher reads a bounded number of times. It then independently refreshes the sell-facing ZAP project lookup and then force-rematerializes Land outcomes from that lookup; it also refreshes Land upcoming hearings and staffing exams into `ALERT_STATE`, so those reads do not wait behind the digest chain. |
 | `0 10 * * *` | Delivery-free digest shadow rehearsal. It renders and validates without sending; three calendar days without a `READY` rehearsal holds delivery. After the rehearsal hand-off it re-attempts the Council meeting-outcomes refresh once, as a fresh acquisition, only when the stored view was not generated at or after that day's `0 8 * * *` window. |
 | `0 12 * * *` | PASSPort Public contracts and RFx only. One dump is staged at a time, and the run returns before search-use refresh, notice ingest, prewarm, digest delivery, and shared rehearsal reconciliation. |
-| `0 13 * * *` | The delivery chain: Socrata to D1 ingest refresh, prior-cycle pre-warm, hearings, Property and vendor projection rebuilds, payroll title mart refresh, then digest fan-out under the send caps. |
+| `0 13 * * *` | The delivery chain: Socrata to D1 ingest refresh, prior-cycle pre-warm, hearings, Property and vendor projection rebuilds, payroll title mart refresh, then digest fan-out under the send caps. In parallel, the [mail delivery check](../mail-leg-health.md#delivery-probes) sends one welcome and one sample digest to the configured probe mailbox when live. |
 
 **UTC is authoritative.** These are the expressions Cloudflare schedules, and
 they do not shift with New York's daylight-saving changes; the local clock a

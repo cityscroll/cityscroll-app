@@ -1,3 +1,4 @@
+import { mailDeliverySnapshot } from "./lib/mail_probe_state.mjs";
 import { opsNotificationDecision } from "./lib/ops_notification_policy.mjs";
 import { evaluateSuppressionFreshness, suppressionReconcileMaxAgeMs } from "./lib/recipient_suppression.mjs";
 import { digestDayLogKey, sentWatchKeysFromDayLog } from "./lib/digest_ops.mjs";
@@ -544,6 +545,9 @@ async function watermarkStalenessFromStore(env, today, priorDay, delivery) {
 
 export function mailFindingKind(text) {
   const value = String(text || "");
+  if (value === "mail probe storage unavailable") return "mail-probe-storage";
+  const probe = /^mail probe (welcome|digest) (missed|failed)/.exec(value);
+  if (probe) return `mail-probe-${probe[1]}-${probe[2]}`;
   if (/human operations mailbox/i.test(value)) return "human-target";
   if (/canary send was not accepted/i.test(value)) return "canary-send-rejected";
   if (/was not received/i.test(value)) return "canary-missing";
@@ -557,11 +561,12 @@ export function mailFindingShouldAlert(kind) {
 }
 
 export function mailLegFindings(state = {}) {
-  return state.outbound_ops?.accepted === false ? ["ops mailbox send was not accepted"] : [];
+  const findings = state.outbound_ops?.accepted === false ? ["ops mailbox send was not accepted"] : [];
+  return findings.concat(state.delivery?.findings ?? []);
 }
 
 export function mailWatchdogHasMailFindings(findings = []) {
-  return findings.some((item) => String(item).startsWith("mail: ") || /canary|ops mailbox send|mail-leg/i.test(item));
+  return findings.some((item) => String(item).startsWith("mail: ") || /canary|ops mailbox send|mail-leg|mail probe/i.test(item));
 }
 
 export async function recordInboundEmailReceipt(env, message, now = new Date()) {
@@ -591,11 +596,13 @@ export async function mailWatchdogSnapshot(env, { now = new Date() } = {}) {
   const inbound = await readJson(env?.ALERT_STATE, MAIL_INBOUND_LATEST_KEY);
   const outboundOps = await readJson(env?.ALERT_STATE, MAIL_OUTBOUND_LATEST_KEY);
   const history = await readJson(env?.ALERT_STATE, MAIL_FINDINGS_HISTORY_KEY);
-  const findings = mailLegFindings({ outbound_ops: outboundOps });
+  const delivery = await mailDeliverySnapshot(env, now);
+  const findings = mailLegFindings({ outbound_ops: outboundOps, delivery });
   return {
     ok: findings.length === 0,
     findings,
     as_of: now.toISOString(),
+    delivery,
     inbound_status: "retired",
     retired_at: "2026-09-08",
     inbound,
@@ -1239,7 +1246,7 @@ export async function emitMailExceptionAlerts(env, snapshot, { now = new Date() 
       text,
       delivery_status: deliveryStatus,
       reason,
-      source_receipt: MAIL_OUTBOUND_LATEST_KEY,
+      source_receipt: kind.startsWith("mail-probe-") ? "/admin/reliability/mail" : MAIL_OUTBOUND_LATEST_KEY,
     });
   }
   if (records.length) await appendMailFindingsHistory(env, records, now);

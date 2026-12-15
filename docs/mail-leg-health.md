@@ -6,13 +6,14 @@ A failure on one does not prove a failure on the other.
 | Leg | Path | How it is checked |
 |---|---|---|
 | Outbound operations mailbox | Worker Resend send for a validated `production-emergency` incident | Routine findings and repair judgments stay silent in Desk. Only validated production emergencies are email eligible; rejected or indeterminate emergency sends remain visible. |
+| Delivery probes | Resend → owned mailbox → Worker | Per-kind transit time and SPF, DKIM and DMARC results after the first arrival. |
 | Inbound Worker consumer | Legacy Email Routing → Worker `email()` handler | Retired 2026-09-08; residual deliveries record receipts and a countable `inbound-email-retired` log event, without parsing, enrollment, or replies. |
 | Inbound Gmail forward | `alerts@crol-list.org` and the domain catch-all | Dashboard-gated; this repo cannot observe the destination inbox |
 
 Subscribe-by-email and its inbound canary were retired on 2026-09-08.
 Existing watches, the Following page, digests, and other subscriber or product mail are unchanged.
 `GET /admin/reliability/mail` reports the inbound leg as `retired`; old canary
-receipts, missing matches, and elapsed probe deadlines cannot fail health or page.
+receipts, missing matches and deadlines for that retired canary cannot fail health or page.
 The former canary POST action is no longer supported (HTTP 405), and scheduled
 checks only read health. Rejected emergency operations sends still produce HTTP 503 and
 remain visible through the scheduled reliability check without retrying a dead mail leg.
@@ -22,6 +23,29 @@ infrastructure definition or deployment API step manages it here. In the
 [Cloudflare dashboard](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/#disable-a-routing-rule),
 select the legacy domain, open Compute → Email Service → Email Routing → Routing
 Rules, and toggle the `subscribe` rule to Disabled. Until then the handler is receipt-only.
+
+## Delivery probes
+
+Create one enabled Email Routing rule for the exact address `mail-probe@cityscroll.org`
+with action **Send to a Worker** and destination `cityscroll-worker`. Leave all
+other addresses and the catch-all unchanged. Remove `MAIL_PROBE_ADDRESS` to
+disable this check.
+
+At 13:00 UTC, only with `ALERTS_LIVE=true`, the Worker sends a welcome and a
+one-item sample digest directly through the mail transport. Each has a unique
+`X-Mail-Probe-Id` header, the same ID in the body and a `[probe]` subject.
+The messages use no subscriber records or access tokens. The scheduled cost
+rehearsal skips these sends.
+
+The `delivery` item on `GET /admin/reliability/mail` reports `not routed yet`
+without a delivery finding until either kind first arrives. Then each kind
+has a 24-hour deadline. A missing or late delivery or failed sender check
+produces a finding. A newer pending send cannot clear it. Missing sender
+checks remain null. The Worker accepts each ID once for up to 48 hours.
+
+Use `GET /admin/mail-probe` with `ADMIN_KEY` to inspect the newest 30 delivered
+messages as private, uncached JSON. Only this read includes the subject and
+HTML. Treat received HTML as untrusted content.
 
 ## Pre/post-cutover gate
 
@@ -93,8 +117,8 @@ secrets are supplied. Fixture `--recovery` does not call providers.
 
 ## Receipts
 
-- Inbound Worker deliveries write `ops:mail:inbound:latest` with destination,
+- Residual inbound Worker deliveries write `ops:mail:inbound:latest` with destination,
   observation time, and `disposition: retired`. Message bodies and senders are not stored.
 - Eligible emergency operations-mailbox sends write `ops:mail:outbound:latest` with Resend acceptance; routine findings and repair judgments do not send.
-- Historical canary receipts are ignored; no new probe or token-match receipts are written.
+- Historical canary receipts are ignored. The separate delivery probes use the D1 `mail_probes` table.
 - Exception findings append a bounded history at `ops:mail:findings:history`.
