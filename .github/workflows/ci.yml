@@ -40,6 +40,9 @@ jobs:
       perf: ${{ steps.filter.outputs.perf }}
       worker: ${{ steps.filter.outputs.worker }}
       docs: ${{ steps.filter.outputs.docs }}
+      tier2_land: ${{ steps.filter.outputs.tier2_land }}
+      tier2_near_you: ${{ steps.filter.outputs.tier2_near_you }}
+      tier2_property: ${{ steps.filter.outputs.tier2_property }}
       # true only when every changed path is the machine changelog data contract.
       # Used so required checks
       # still report SUCCESS on changelog-only PRs without running the full suite —
@@ -135,6 +138,53 @@ jobs:
             docs:
               - 'docs/**'
               - '*.md'
+            # Tier-2 domain path filters (architecture/service-tiers.json):
+            # scope Land, Near You, and Property browser/census gates so Tier-1
+            # procurement and Worker changes do not run unrelated Tier-2 checks.
+            tier2_land:
+              - 'site/land/**'
+              - 'site/*land*'
+              - 'site/parcels/**'
+              - 'site/browse/**'
+              - 'site/project_calendar*'
+              - 'site/project_connections*'
+              - 'site/assets/**'
+              - 'site/app/**'
+              - 'site/index.html'
+              - 'test/functional/*land*'
+              - 'test/functional/*zoning*'
+              - 'test/functional/*carto*'
+              - 'tools/local_site_server.py'
+              - 'tools/run_a11y_*.sh'
+              - 'tools/prepare_functional_site.sh'
+              - '.github/actions/build-site/**'
+            tier2_near_you:
+              - 'site/near-you/**'
+              - 'site/*near_you*'
+              - 'site/*neighborhood*'
+              - 'site/districts/**'
+              - 'site/search/**'
+              - 'site/community/**'
+              - 'site/assets/**'
+              - 'site/app/**'
+              - 'site/index.html'
+              - 'tools/near_you_reading_level.mjs'
+              - 'site/near-you-reading-level-ratchet.json'
+              - 'test/functional/*near*'
+              - 'test/functional/*neighborhood*'
+              - 'test/functional/*search*'
+              - 'tools/local_site_server.py'
+              - 'tools/run_a11y_*.sh'
+              - 'tools/prepare_functional_site.sh'
+              - '.github/actions/build-site/**'
+            tier2_property:
+              - 'site/property/**'
+              - 'site/*property*'
+              - 'site/parcels/**'
+              - 'tools/property_a11y_census.mjs'
+              - 'site/property-a11y-ratchet.json'
+              - 'test/property_a11y_census*'
+              - 'site/data/action_link_health.json'
       - name: Classify path set (changelog_only / docs_only / unit_full)
         id: path_class
         env:
@@ -753,6 +803,9 @@ jobs:
       - name: Civic-engine open-core boundary gate
         if: matrix.family == 'site-node' && matrix.shard == 1
         run: node tools/civic_engine_boundary_guard.mjs --check
+      - name: Tiered monorepo service contract gate
+        if: matrix.family == 'site-node' && matrix.shard == 1
+        run: node tools/service_tiers_guard.mjs --check
       - name: Pages Function Node built-in import gate
         if: matrix.family == 'site-node' && matrix.shard == 1
         run: node tools/check_pages_bundle_node_builtins.mjs
@@ -1321,26 +1374,51 @@ jobs:
       matrix:
         shard: [near-search, procurement-history, land-interaction, land-quality]
     steps:
+      - name: Resolve domain scope for functional shard
+        id: scope
+        if: always()
+        shell: bash
+        run: |
+          run=true
+          reason="required"
+          if [ "${{ needs.changes.outputs.unit_full }}" != "true" ] || [ "${{ needs.changes.outputs.frontend }}" != "true" ]; then
+            run=false
+            reason="non-frontend or fast-path diff"
+          elif [ "${{ github.event_name }}" != "schedule" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            if [ "${{ matrix.shard }}" = "land-interaction" ] || [ "${{ matrix.shard }}" = "land-quality" ]; then
+              if [ "${{ needs.changes.outputs.tier2_land }}" != "true" ]; then
+                run=false
+                reason="Tier-2 Land shard skipped (tier2_land=${{ needs.changes.outputs.tier2_land }})"
+              fi
+            elif [ "${{ matrix.shard }}" = "near-search" ]; then
+              if [ "${{ needs.changes.outputs.tier2_near_you }}" != "true" ]; then
+                run=false
+                reason="Tier-2 Near You shard skipped (tier2_near_you=${{ needs.changes.outputs.tier2_near_you }})"
+              fi
+            fi
+          fi
+          echo "run=${run}" >> "$GITHUB_OUTPUT"
+          echo "reason=${reason}" >> "$GITHUB_OUTPUT"
       - name: Functional shard fast path
-        if: always() && (needs.changes.outputs.unit_full != 'true' || needs.changes.outputs.frontend != 'true')
-        run: echo "No required functional shard is needed for this path set."
+        if: always() && steps.scope.outputs.run != 'true'
+        run: echo "No required functional shard is needed for this path set (${{ steps.scope.outputs.reason }})."
       - name: Fail when the shared site artifact is unavailable
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result != 'success'
+        if: always() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result != 'success'
         run: |
           echo "The shared verified browser site artifact job did not succeed: ${{ needs.browser-pr-site.result }}"
           exit 1
       - uses: actions/checkout@v4
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
+        if: success() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result == 'success'
         with:
           persist-credentials: false
       - uses: actions/setup-node@v4
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
+        if: success() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result == 'success'
         with:
           node-version-file: .node-version
       - uses: ./.github/actions/ensure-meetings-release
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
+        if: success() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result == 'success'
       - name: Restore and verify exact-input site artifact
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
+        if: success() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
         with:
           artifact-name: browser-pr-site-${{ github.run_id }}
@@ -1348,31 +1426,31 @@ jobs:
         # near-search builds primary documents from the checkout copy
         # (serve_near_you_capture), including the awards lookup. procurement-history
         # reads the same bytes from the served site. The action restores both.
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success' && (matrix.shard == 'procurement-history' || matrix.shard == 'near-search')
+        if: success() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result == 'success' && (matrix.shard == 'procurement-history' || matrix.shard == 'near-search')
         uses: ./.github/actions/ensure-contracts-awards-release
         with:
           overlay-site-dir: _site
       - name: Overlay the pinned organization and geography release onto the browser site
         # near-search builds district activity from the checkout. Land shards
         # read the ZAP lookup and district activity from the served site.
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success' && (matrix.shard == 'near-search' || matrix.shard == 'land-interaction' || matrix.shard == 'land-quality')
+        if: success() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result == 'success' && (matrix.shard == 'near-search' || matrix.shard == 'land-interaction' || matrix.shard == 'land-quality')
         uses: ./.github/actions/ensure-org-entity-geo-release
         with:
           overlay-site-dir: _site
       - name: Overlay the pinned lookup tail release onto the browser site
         # Land shards read the catalog from the served site. Near-search and
         # procurement-history read the same lookup cohort from that site.
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
+        if: success() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/ensure-lookup-tail-release
         with:
           overlay-site-dir: _site
       - uses: ./.github/actions/setup-playwright
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
+        if: success() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result == 'success'
       - name: Run required functional shard
-        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
+        if: success() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result == 'success'
         run: tools/run_a11y_ci_shard.sh "functional-${{ matrix.shard }}" primary
       - name: Upload functional shard evidence
-        if: always() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.browser-pr-site.result == 'success'
+        if: always() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: required-functional-${{ matrix.shard }}-logs-${{ github.run_id }}
@@ -1754,16 +1832,24 @@ jobs:
             --max-grade 7 \
             --format gh-annotations \
             following/index.html
-          node tools/property_a11y_census.mjs \
-            --limit 50000 \
-            --ratchet-baseline site/property-a11y-ratchet.json \
-            --format markdown
+          if [ "${{ needs.changes.outputs.tier2_property }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node tools/property_a11y_census.mjs \
+              --limit 50000 \
+              --ratchet-baseline site/property-a11y-ratchet.json \
+              --format markdown
+          else
+            echo "Skipping Tier-2 property_a11y_census.mjs (tier2_property=${{ needs.changes.outputs.tier2_property }})."
+          fi
           node tools/now_reading_level.mjs \
             --baseline site/now-reading-level-ratchet.json \
             --format markdown
-          node tools/near_you_reading_level.mjs \
-            --baseline site/near-you-reading-level-ratchet.json \
-            --format markdown
+          if [ "${{ needs.changes.outputs.tier2_near_you }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node tools/near_you_reading_level.mjs \
+              --baseline site/near-you-reading-level-ratchet.json \
+              --format markdown
+          else
+            echo "Skipping Tier-2 near_you_reading_level.mjs (tier2_near_you=${{ needs.changes.outputs.tier2_near_you }})."
+          fi
       # Opt-in only — a manually-labeled PR gets LLM-drafted plain-language suggestions as
       # PR-ready JSON (not auto-applied; a human reviews and accepts/discards). Needs
       # READABLE_OR_ELSE_LLM_BASE / READABLE_OR_ELSE_LLM_KEY / READABLE_OR_ELSE_LLM_MODEL

@@ -65,17 +65,19 @@ test("Pages hostname smoke and public route parity run after deploy", () => {
   );
 });
 
-test("post-deploy smoke renders real civil-service exam rows on the deploy target", () => {
+test("Tier-2 civil-service exam demo link runs in the non-blocking daily monitor rather than blocking Pages deploys", () => {
   const workflow = read(".github/workflows/deploy-cloudflare-pages.yml");
   const smoke = workflow.slice(workflow.indexOf("smoke:"));
-  assert.match(smoke, /uses: \.\/\.github\/actions\/setup-playwright/);
-  assert.match(smoke, /CROL_BASE:\s*\$\{\{\s*steps\.origin\.outputs\.base_url\s*\}\}/);
-  assert.match(smoke, /CROL_DEMO_LINK_IDS: exam-guide/);
-  assert.match(smoke, /python3 test\/functional\/20_demo_links\.py/);
+  assert.doesNotMatch(smoke, /python3 test\/functional\/20_demo_links\.py/);
   assert.doesNotMatch(smoke, /continue-on-error:\s*true/);
-  // Must not hardcode production or the stable pages.dev alias as CROL_BASE.
   assert.doesNotMatch(smoke, /CROL_BASE:\s*https:\/\/cityscroll\.org\//);
   assert.doesNotMatch(smoke, /CROL_BASE:\s*https:\/\/cityscroll\.pages\.dev\//);
+
+  const monitor = read(".github/workflows/tier2-civic-monitor.yml");
+  assert.match(monitor, /uses: \.\/\.github\/actions\/setup-playwright/);
+  assert.match(monitor, /CROL_DEMO_LINK_IDS: exam-guide/);
+  assert.match(monitor, /python3 test\/functional\/20_demo_links\.py/);
+  assert.match(monitor, /continue-on-error:\s*true/);
 });
 
 test("visible-map production smoke opens /near-you/ rather than the promoted homepage", () => {
@@ -217,9 +219,11 @@ test("Contracts resident-snapshot refresh is a separate control from the existin
   );
 });
 
-test("post-deploy smoke checks the deployed Contracts snapshot freshness", () => {
+test("Contracts snapshot live freshness runs in the observational monitor rather than blocking code deploys", () => {
   const workflow = read(".github/workflows/deploy-cloudflare-pages.yml");
   const smoke = workflow.slice(workflow.indexOf("smoke:"));
-  assert.match(smoke, /CROL_CONTRACTS_FRESHNESS_STRICT: "1"/);
-  assert.match(smoke, /python3 test\/functional\/48_contracts_freshness_live\.py/);
+  assert.doesNotMatch(smoke, /python3 test\/functional\/48_contracts_freshness_live\.py/);
+  const monitor = read(".github/workflows/tier2-civic-monitor.yml");
+  assert.match(monitor, /CROL_CONTRACTS_FRESHNESS_STRICT: "1"/);
+  assert.match(monitor, /python3 test\/functional\/48_contracts_freshness_live\.py/);
 });

@@ -68,23 +68,20 @@ test("smoke retries incomplete responses until the contract is complete", async 
   assert.equal(result.attempts, 2);
 });
 
-test("production deploys gate API readiness before Pages and verify the rendered section after deploy", () => {
+test("Worker deploy and the Tier-2 monitor verify project connections without blocking Pages deploys", () => {
   const pages = readFileSync(new URL("../.github/workflows/deploy-cloudflare-pages.yml", import.meta.url), "utf8");
   const worker = readFileSync(new URL("../.github/workflows/deploy-worker.yml", import.meta.url), "utf8");
-  assert.match(pages, /api-contract:[\s\S]*project_connections_smoke\.mjs/);
-  assert.match(pages, /needs:\s*api-contract/);
-  for (const workflow of [pages, worker]) {
+  const monitor = readFileSync(new URL("../.github/workflows/tier2-civic-monitor.yml", import.meta.url), "utf8");
+  assert.doesNotMatch(pages, /project_connections_smoke\.mjs/);
+  assert.doesNotMatch(pages, /27_project_connections_live\.py/);
+  for (const workflow of [worker, monitor]) {
     assert.match(workflow, /project_connections_smoke\.mjs/);
     assert.match(workflow, /setup-playwright/);
     assert.match(workflow, /27_project_connections_live\.py/);
-    const browserSmoke = workflow.match(
-      /      - name: Post-deploy project-connections browser smoke[\s\S]*?(?=\n      - name:|$)/,
-    )?.[0];
-    assert.ok(browserSmoke, "expected the post-deploy browser smoke step");
     assert.match(
-      browserSmoke,
+      workflow,
       /CROL_PROJECT_CONNECTIONS_ID:\s*"2022M0258"/,
-      "deploy smoke must use the committed warehouse canary instead of a live-fallback record",
+      "project-connections smoke must use the committed warehouse canary instead of a live-fallback record",
     );
   }
 });

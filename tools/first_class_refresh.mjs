@@ -512,8 +512,29 @@ export function buildFirstClassFreshnessReport(registry, options = {}) {
   };
 }
 
-export function productionFreshnessFindings(report) {
+export const FIRST_CLASS_REFRESH_TIERS = Object.freeze(["all", "tier1", "tier2"]);
+
+export function loadTier1RefreshArtifactIds(root = ROOT) {
+  const tiersPath = join(root, "architecture/service-tiers.json");
+  if (!existsSync(tiersPath)) return new Set();
+  const doc = readJson(tiersPath);
+  return new Set(doc?.tiers?.tier1?.refresh_artifact_ids || []);
+}
+
+function matchesTier(artifactId, tier = "all", tier1Ids = null) {
+  if (!tier || tier === "all") return true;
+  if (!FIRST_CLASS_REFRESH_TIERS.includes(tier)) {
+    throw new Error(`unknown first-class refresh tier: ${tier}`);
+  }
+  const set = tier1Ids || loadTier1RefreshArtifactIds(ROOT);
+  return tier === "tier1" ? set.has(artifactId) : !set.has(artifactId);
+}
+
+export function productionFreshnessFindings(report, options = {}) {
+  const tier = options.tier || "all";
+  const tier1Ids = tier === "all" ? null : (options.tier1Ids || loadTier1RefreshArtifactIds(options.root || ROOT));
   return (report?.surfaces || [])
+    .filter((surface) => matchesTier(surface.id, tier, tier1Ids))
     .filter((surface) => surface.production_freshness_gate !== "report_only")
     .filter((surface) => ["stale", "unavailable"].includes(surface.freshness_state))
     .map((surface) => `${surface.public_artifact_path}: ${surface.freshness_state} first-class artifact (vintage ${surface.source_vintage || "unknown"})`);
@@ -531,8 +552,10 @@ export function dueSlackHours(cadenceHours) {
   return Math.min(DUE_SLACK_HOURS, Number(cadenceHours) * 0.1);
 }
 
-export function selectedArtifactsForRun(registry, root, now, all) {
+export function selectedArtifactsForRun(registry, root, now, all, tier = "all") {
+  const tier1Ids = tier === "all" ? null : loadTier1RefreshArtifactIds(root);
   return (registry.first_class_artifacts || []).filter((artifact) => {
+    if (!matchesTier(artifact.id, tier, tier1Ids)) return false;
     if (all) return true;
     const source = artifactSource(root, artifact);
     if (!source.vintage) return true;
@@ -902,12 +925,16 @@ export function runRefreshCommands(registry, options = {}) {
   if (!FIRST_CLASS_REFRESH_RAILS.includes(rail)) {
     throw new Error(`unknown first-class refresh rail: ${rail}`);
   }
+  const tier = options.tier || "all";
+  if (!FIRST_CLASS_REFRESH_TIERS.includes(tier)) {
+    throw new Error(`unknown first-class refresh tier: ${tier}`);
+  }
   // A producer run names its artifacts. They all run, whether or not they are
   // due: a cohort sealed from one run cannot mix in an input another run left.
   const named = options.artifactIds ? new Set(options.artifactIds) : null;
   const selected = orderFirstClassArtifacts(named
     ? (registry.first_class_artifacts || []).filter((artifact) => named.has(artifact.id))
-    : selectedArtifactsForRun(registry, root, now, options.all === true));
+    : selectedArtifactsForRun(registry, root, now, options.all === true, tier));
   const owners = options.deliveryOwners || loadDeliveryOwners(registry, root);
   // The hosted rails (Pages scheduled, push and manual refresh, and the hosted
   // refresh workflow) never acquire what a release group delivers.
@@ -1147,14 +1174,19 @@ function main(argv = process.argv.slice(2)) {
     }));
     console.log(`wrote ${relative(root, output)}`);
   }
+  const tier = option(argv, "--tier", "all");
+  if (!FIRST_CLASS_REFRESH_TIERS.includes(tier)) {
+    throw new Error(`unknown first-class refresh tier: ${tier}`);
+  }
   if (argv.includes("--list-due")) {
     // Read-only rehearsal: report what a refresh run would select, run nothing.
     // determinism-lint: allow clock the due list is evaluated against the caller's production instant
     const now = validInstant(option(argv, "--now", new Date().toISOString()));
-    const due = selectedArtifactsForRun(registry, root, now, argv.includes("--run-all"));
+    const due = selectedArtifactsForRun(registry, root, now, argv.includes("--run-all"), tier);
     console.log(JSON.stringify({
       schema: FIRST_CLASS_DUE_LIST_SCHEMA,
       generated_at: now,
+      tier,
       registry: "site/data/source_contracts.json#first_class_artifacts",
       due_count: due.length,
       due: due.map((artifact) => ({
@@ -1180,6 +1212,7 @@ function main(argv = process.argv.slice(2)) {
       // runners passes `--rail hosted` so it never attempts an acquisition a
       // publisher refuses there.
       rail: option(argv, "--rail", "all"),
+      tier,
     });
     const output = resolve(root, option(argv, "--receipt-out", relative(root, RECEIPT_PATH)));
     writeJson(output, refreshReceipt);
@@ -1209,9 +1242,9 @@ function main(argv = process.argv.slice(2)) {
       console.log(`wrote ${relative(root, output)} status=${report.status}`);
     }
     if (argv.includes("--check-production")) {
-      const findings = productionFreshnessFindings(report);
-      if (findings.length) throw new Error(`first-class production freshness failed:\n${findings.join("\n")}`);
-      console.log(`first-class production freshness accepted: ${report.surface_count} artifacts`);
+      const findings = productionFreshnessFindings(report, { tier, root });
+      if (findings.length) throw new Error(`first-class production freshness failed (tier=${tier}):\n${findings.join("\n")}`);
+      console.log(`first-class production freshness accepted (tier=${tier}): ${report.surface_count} artifacts`);
     }
   }
 }

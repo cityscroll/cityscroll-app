@@ -1005,9 +1005,13 @@ export function targetsFromCli(opts) {
   }
   if (opts.baseUrl) {
     const base = String(opts.baseUrl).replace(/\/+$/, "");
-    return [
+    const baseTargets = [
       { id: "base-apex", url: `${base}/`, marker: CONTENT_MARKER },
       { id: "base-about", url: `${base}/about.html`, marker: CONTENT_MARKER },
+    ];
+    if (opts.skipMeetings) return baseTargets;
+    return [
+      ...baseTargets,
       ...meetingTargetsForBase(base),
     ];
   }
@@ -1024,6 +1028,7 @@ function parseArgs(argv) {
     targetSet: "default",
     withJourney: true,
     namedChecksOnly: false,
+    skipMeetings: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -1035,6 +1040,7 @@ function parseArgs(argv) {
     else if (arg === "--set") opts.targetSet = argv[++i];
     else if (arg === "--with-journey") opts.withJourney = true;
     else if (arg === "--skip-journey") opts.withJourney = false;
+    else if (arg === "--skip-meetings") opts.skipMeetings = true;
     else if (arg === "--named-checks-only") opts.namedChecksOnly = true;
     else if (arg === "--help" || arg === "-h") opts.help = true;
   }

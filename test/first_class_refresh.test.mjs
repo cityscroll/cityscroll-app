@@ -1110,7 +1110,9 @@ test("production build emits and retains the first-class freshness proof", () =>
   assert.match(workflow, /first-class-refresh-plan\.json/);
   assert.match(workflow, /first-class-refresh-receipt\.json/);
   assert.match(workflow, /first_class_freshness_report\.json/);
-  assert.match(workflow, /first_class_live_smoke\.mjs/);
+  assert.doesNotMatch(workflow, /first_class_live_smoke\.mjs/);
+  const monitor = readFileSync(new URL("../.github/workflows/tier2-civic-monitor.yml", import.meta.url), "utf8");
+  assert.match(monitor, /first_class_live_smoke\.mjs/);
 });
 
 // Every committed derived artifact whose CI or test suite asserts it is reproducible from

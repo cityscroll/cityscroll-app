@@ -223,6 +223,7 @@ if (refreshResidentSnapshots) {
   runNode(sourceDir, "first_class_refresh.mjs", [
     "--run-due",
     "--rail", "hosted",
+    "--tier", "tier1",
     "--receipt-out", firstClassRefreshReceiptPath,
   ]);
 }
@@ -277,7 +278,7 @@ if (procurementGroup || refreshResidentSnapshots) {
 if (existsSync(firstClassRefreshReceiptPath)) {
   freshnessReportArgs.push("--receipt", firstClassRefreshReceiptPath);
 }
-if (refreshResidentSnapshots) freshnessReportArgs.push("--check-production");
+if (refreshResidentSnapshots) freshnessReportArgs.push("--check-production", "--tier", "tier1");
 runNode(sourceDir, "first_class_refresh.mjs", freshnessReportArgs);
 firstClassFreshnessReport = JSON.parse(readFileSync(firstClassReportPath, "utf8"));
 // The derived boundary builds the page from the previous report; rebuild it
