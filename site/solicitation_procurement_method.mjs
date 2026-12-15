@@ -60,6 +60,11 @@ function evidence(value) {
   return plainText(value).replace(/\s+/g, " ").trim().slice(0, 280);
 }
 
+/** The notice body the extractors read: every description, other-info and printout field, as plain text. */
+export function solicitationNoticeBody(row = {}) {
+  return noticeBody(row);
+}
+
 function noticeBody(row) {
   return plainText(
     [

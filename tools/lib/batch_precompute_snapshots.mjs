@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { attachOpenNoticeCommodityCategories } from "./open_notice_commodity_category.mjs";
+import { attachOpenNoticeParticipation } from "./open_notice_participation.mjs";
 import { NOTICE_TEXT_FIELDS, attachOpenNoticeWorkSites } from "../../site/open_notice_work_site.mjs";
 import { attachMoneyNoticeDisplay } from "../../site/procurement_title_normalizer.mjs";
 
@@ -446,6 +447,21 @@ export function buildMoneyOpenSolicitationsSnapshot(
     published = attached.notices;
     workSiteCoverage = attached.coverage;
   }
+  // The participation facts read the same notice text as the work site, joined by request_id
+  // before the text is dropped. Additive to the v1 envelope: a separately versioned header
+  // block and one row field, so a reader of the existing fields is unaffected.
+  let participation = null;
+  if (workSite) {
+    const attached = attachOpenNoticeParticipation(published, {
+      textRows: workSite.textRows,
+      unavailableReason: workSite.unavailable || null,
+      asOf: calendarDayISO(now),
+      observedAt: workSite.observedAt || null,
+      sourceUrl: workSite.sourceUrl || `https://data.cityofnewyork.us/d/${CITY_RECORD_DATASET}`,
+    });
+    published = attached.notices;
+    participation = attached.participation;
+  }
   const payload = {
     schema: MONEY_OPEN_SOLICITATIONS_SCHEMA,
     schema_version: 1,
@@ -475,6 +491,7 @@ export function buildMoneyOpenSolicitationsSnapshot(
     notices: published,
     ...(commodityCategoryCoverage ? { commodity_category_coverage: commodityCategoryCoverage } : {}),
     ...(workSiteCoverage ? { work_site_coverage: workSiteCoverage } : {}),
+    ...(participation ? { participation } : {}),
   };
   const bytes = Buffer.byteLength(`${JSON.stringify(payload, null, 2)}\n`);
   if (bytes > maxBytes) {
