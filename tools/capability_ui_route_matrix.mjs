@@ -56,6 +56,7 @@ export const RETIRED_FALLBACK_PROBES = Object.freeze([
   "/browse/index.html",
   "/browse/contracts/index.html",
   "/browse/meetings/index.html",
+  "/browse/property/index.html",
   "/browse/rules/index.html",
   "/browse/exams/index.html",
   "/browse/contracts/archive/",
@@ -70,12 +71,14 @@ function readJsonFile(path) {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 
-function assetBinding() {
+function assetBinding({ propertyFixtures = {} } = {}) {
   const cache = new Map();
   return {
     async fetch(request) {
       let pathname;
       try { pathname = decodeURIComponent(new URL(request.url).pathname); } catch { pathname = ""; }
+      const name = pathname.match(/^\/data\/([a-z_]+)\.json$/)?.[1];
+      if (name && Object.hasOwn(propertyFixtures, name)) return Response.json(propertyFixtures[name]);
       const file = resolve(SITE, `.${pathname}`);
       if (file.startsWith(`${SITE}${sep}`) && existsSync(file) && statSync(file).isFile()) {
         if (!cache.has(file)) cache.set(file, readFileSync(file));
@@ -172,9 +175,10 @@ export async function verifyAllCapabilityRoutes(checks = null) {
       import("../site/vendor_capability_page.mjs"),
       import("../site/vendor_document.mjs"),
       import("../site/shared_meeting_edge_load.mjs"),
+      import("../site/property_capability_page.mjs"),
     ]),
   ]);
-  const [browse, contracts, meetings, rules, exams, people, land, vendorPage, vendorDocument, meetingLoad] = pages;
+  const [browse, contracts, meetings, rules, exams, people, land, vendorPage, vendorDocument, meetingLoad, property] = pages;
   const instant = pinnedEvaluationInstant();
   const { fetchImpl, refused, open } = await replayedReads(handleContractsBrowse);
   const ASSETS = assetBinding();
@@ -200,6 +204,13 @@ export async function verifyAllCapabilityRoutes(checks = null) {
     const state = contracts.parseContractsQuery(search);
     return (await contracts.loadContractsPage(state, { env, readAsset, clock: new Date(), fetchImpl })).result;
   };
+  const propertyAssets = assetBinding({
+    propertyFixtures: readJsonFile(resolve(FIXTURES, "capability_ui_tier1/property_read_assets.json")),
+  });
+  const propertyEnv = { ...env, ASSETS: propertyAssets };
+  const propertyPayload = async (search) => (await property.loadPropertyPage(property.parsePropertyQuery(new URLSearchParams(search)), {
+    readAsset: (path) => propertyAssets.fetch(new Request(`${ORIGIN}${path}`)),
+  })).result;
   const matrix = [
     {
       route: "/browse/",
@@ -218,6 +229,13 @@ export async function verifyAllCapabilityRoutes(checks = null) {
       route: "/browse/meetings/?when=past",
       capability: "meetings.browse@1",
       payload: async () => meetings.meetingsViewPayload(meetings.buildMeetingsResult(await meetingsModel(), meetings.parseMeetingsQuery("when=past")).result),
+    },
+    { route: "/browse/property/", capability: "property.browse@1", env: propertyEnv, payload: () => propertyPayload("") },
+    {
+      route: "/browse/property/?borough=Manhattan&q=South+Street&process=cofo",
+      capability: "property.browse@1",
+      env: propertyEnv,
+      payload: () => propertyPayload("borough=Manhattan&q=South+Street&process=cofo"),
     },
     { route: "/browse/rules/", capability: "rules.browse@1", payload: async () => (await rules.loadRulesPage(rules.parseRulesQuery(""), { readAsset })).result },
     { route: "/browse/rules/?stage=adoption", capability: "rules.browse@1", payload: async () => (await rules.loadRulesPage(rules.parseRulesQuery("stage=adoption"), { readAsset })).result },
@@ -240,7 +258,8 @@ export async function verifyAllCapabilityRoutes(checks = null) {
     const out = [];
     for (const entry of matrix) {
       const failures = [];
-      const response = await edge.fetch(new Request(`${ORIGIN}${entry.route}`), env);
+      const routeEnv = entry.env || env;
+      const response = await edge.fetch(new Request(`${ORIGIN}${entry.route}`), routeEnv);
       const html = await response.text();
       if (response.status !== 200) failures.push(`[${entry.route}] HTTP ${response.status}`);
       if (isApplicationShell(html)) failures.push(`[${entry.route}] served the application shell`);
@@ -253,7 +272,7 @@ export async function verifyAllCapabilityRoutes(checks = null) {
       if (entry.capability) {
         if (!html.includes(`data-capability-ref="${entry.capability}"`)) failures.push(`[${entry.route}] missing data-capability-ref="${entry.capability}"`);
         const xmlRequest = new Request(`${ORIGIN}${entry.route}`, { headers: { Accept: "application/xml" } });
-        const xmlResponse = await edge.fetch(xmlRequest, env);
+        const xmlResponse = await edge.fetch(xmlRequest, routeEnv);
         const xml = await xmlResponse.text();
         if (!/application\/xml/.test(xmlResponse.headers.get("content-type") || "")) failures.push(`[${entry.route}] XML view is not served as XML`);
         if (!xml.includes(`capability="${entry.capability}"`)) failures.push(`[${entry.route}] XML view names another capability`);

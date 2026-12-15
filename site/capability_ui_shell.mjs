@@ -80,6 +80,7 @@ export function renderCapabilityPageShell({
   externalBridge = null,
   bodyHtml = "",
   xmlHref = "",
+  showMcpLink = true,
   islandScript = "",
   assetPrefix = "/",
   mastScope = null,
@@ -108,7 +109,7 @@ export function renderCapabilityPageShell({
     ? `\n  <link rel="alternate" type="application/xml" title="Semantic XML view" href="${esc(xmlHref)}">`
     : "";
   const xmlUtility = xmlHref
-    ? `<div class="cap-prov-bar"><span class="cap-utility-row"><span>Structured view:</span> <a href="${esc(xmlHref)}">Semantic XML →</a> <a href="/use-with-ai/">Use with AI (MCP) →</a></span></div>`
+    ? `<div class="cap-prov-bar"><span class="cap-utility-row"><span>Structured view:</span> <a href="${esc(xmlHref)}">Semantic XML →</a>${showMcpLink ? ' <a href="/use-with-ai/">Use with AI (MCP) →</a>' : ""}</span></div>`
     : "";
   const islandTag = islandScript
     ? `\n  <script type="module" src="${esc(islandScript)}"></script>`

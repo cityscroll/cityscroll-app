@@ -75,7 +75,8 @@ import {
   joinsForProvision,
   mandateRowsFromLookup,
 } from "./statutory_mandate_provision_join.mjs";
-import { canonicalizeBrowseUrl, legacyBrowseRecordSearchTarget } from "./route_migration.mjs";
+import { PROPERTY_LAYERS } from "../capabilities/property.mjs";
+import { canonicalizeBrowseUrl, legacyBrowseRecordSearchTarget, LEGACY_ROUTE_PARAMETERS } from "./route_migration.mjs";
 import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
 import { renderEntityPivotLink } from "./edge_summary.mjs";
 import { buildLocalConstellation, renderLocalConstellationHTML } from "./local_constellation.mjs";
@@ -2100,11 +2101,39 @@ async function handleLandPage(request, env, url) {
   }, env);
 }
 
+async function handlePropertyPage(request, env, url) {
+  const page = await import("./property_capability_page.mjs");
+  const snapshotRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  const { state, result } = await page.loadPropertyPage(page.parsePropertyQuery(url.searchParams), {
+    readAsset: (path) => staticAsset(env, snapshotRequest, path),
+  });
+  return capabilityDocumentResponse(request, url, result, {
+    html: (extra) => page.renderPropertyCapabilityPage(result, { state, ...extra }),
+    xml: () => page.renderPropertyCapabilityXml(result, { state }),
+  }, env);
+}
+
 async function handleBrowse(request, env, facet) {
   const url = new URL(request.url);
   // The Rules document owns its own address: its agency filter is a display name,
   // which the legacy agency-to-scope rewrite below would turn into a facet it ignores.
   if (facet === "rules") return handleRulesPage(request, env, url);
+  if (facet === "property") {
+    if (url.pathname === "/browse/property") {
+      url.pathname = "/browse/property/";
+      return Response.redirect(url, 301);
+    }
+    const legacyFilters = [...url.searchParams].some(([key, value]) => {
+      if (!value || key === "q" || key === "boro" || !LEGACY_ROUTE_PARAMETERS.property.has(key)) return false;
+      return key !== "process" || (value !== "all" && !Object.hasOwn(PROPERTY_LAYERS, value.toLowerCase()));
+    });
+    if (wantsSemanticXml(request) || (url.searchParams.get("ui") !== "legacy" && !legacyFilters)) {
+      return handlePropertyPage(request, env, url);
+    }
+    if ([...url.searchParams.keys()].every((key) => key === "ui" || key === "lang")) {
+      return staticAsset(env, request, "/browse/property/");
+    }
+  }
   // Land is a browse facet and now serves the capability page by default (unless
   // map view or explicit `?ui=legacy` / `LAND_CAPABILITY_PAGE="false"` opt-out).
   if (
@@ -2488,7 +2517,27 @@ export default {
       // The exact-BBL shard carries the wider civic parcel universe and the
       // open-data spines; the static document remains the fallback.
       const spine = await parcelSpineDocument(request, env, parcel, validAsOf);
-      return handleComposedObject(request, env, path, canonical, spine ? { asset: spine } : {});
+      if (spine) return handleComposedObject(request, env, path, canonical, { asset: spine });
+      const snapshot = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+      const asset = await staticAsset(env, snapshot, path);
+      if (asset.ok && !/data-primary-context="home"|id="tab-money"/.test(await asset.clone().text())) {
+        return handleComposedObject(request, env, path, canonical, { asset });
+      }
+      const page = await import("./property_capability_page.mjs");
+      const { result } = await page.loadPropertyPage({ q: parcel, borough: "", process: "", page: 1 }, {
+        readAsset: (assetPath) => staticAsset(env, snapshot, assetPath),
+      });
+      const row = result.results[0];
+      if (row) {
+        const summary = new Response(page.renderPropertyParcelSummary(row), {
+          headers: { "Content-Type": "text/html; charset=utf-8" },
+        });
+        return handleComposedObject(request, env, path, canonical, { asset: summary });
+      }
+      return new Response(request.method === "HEAD" ? null : "Parcel not available.\n", {
+        status: 404,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+      });
     }
     const committee = safeCommittee(url.pathname);
     if (committee) return handleCommittee(request, env, committee);
