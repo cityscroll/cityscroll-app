@@ -9,7 +9,9 @@ and promoting cleanly to Cloudflare R2.
 import datetime as _dt
 import json
 import os
+import subprocess
 import urllib.request
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, Optional
 
@@ -17,6 +19,7 @@ from dagster import (
     AssetCheckExecutionContext,
     AssetCheckResult,
     AssetCheckSeverity,
+    AssetCheckSpec,
     AssetExecutionContext,
     Backoff,
     Jitter,
@@ -53,6 +56,8 @@ PROCUREMENT_ORIGIN = os.environ.get(
 )
 
 PROCUREMENT_REBUILD_TOOL = "tools/rebuild_procurement_release_group.mjs"
+DOE_CENSUS_TOOL = "ops/first-class-refresh/rebuild-institution-census.mjs"
+DOE_CENSUS_CHECK = "doe_census_acceptance"
 # The rebuild bounds each of its commands itself (90 minutes by default). This
 # outer bound only stops a run that no longer makes progress at all.
 PROCUREMENT_REBUILD_TIMEOUT_S = 4 * 60 * 60
@@ -203,13 +208,14 @@ def warehouse_priority_acquire(context: AssetExecutionContext) -> MaterializeRes
     deps=[warehouse_priority_acquire],
     retry_policy=COHORT_RETRY_POLICY,
     op_tags={"cityscroll/resource_class": "r2_publish"},
+    check_specs=[AssetCheckSpec(name=DOE_CENSUS_CHECK, asset="cohort_procurement", blocking=False)],
     description=(
         "Isolated procurement cohort: as the producer, rebuilds the sealed shared procurement read model and "
         "money-award-links together from fresh warehouse inputs, then stages/promotes the immutable R2 "
         "procurement release group independently of other civic feeds."
     ),
 )
-def cohort_procurement(context: AssetExecutionContext) -> MaterializeResult:
+def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeResult]:
     env = build_refresh_env()
     workspace = resolve_staging_workspace()
     node = _node_bin(env)
@@ -314,7 +320,43 @@ def cohort_procurement(context: AssetExecutionContext) -> MaterializeResult:
     else:
         context.log.info("CITYSCROLL_R2_PUBLISH_BUCKET unset; skipping live R2 promotion.")
 
-    return MaterializeResult(
+    census_status = "not_applicable"
+    passed = True
+    message = "No production procurement group was staged"
+    if switches in ("stage=1 activate=0", "stage=1 activate=1") and env.get(
+        "CITYSCROLL_R2_PUBLISH_CHANNEL", "production"
+    ) == "production":
+        try:
+            census = run_step(
+                [node, DOE_CENSUS_TOOL, "--stage-receipt", str(stage_receipt)],
+                cwd=workspace,
+                env=env,
+                timeout_s=18 * 60,
+                check=False,
+            )
+            passed = census.returncode == 0
+            message = (census.stdout_tail if passed else census.stderr_tail).strip()
+            if not message:
+                message = f"DOE census replay exited {census.returncode}"
+        except (OSError, subprocess.TimeoutExpired) as error:
+            passed = False
+            message = f"DOE census subprocess failed: {error}"
+        if not passed:
+            outcome = "staged, activated and published" if promoted_group_id else "staged, not activated"
+            message = (
+                f"DOE census acceptance step failed. Procurement data was {outcome} for release group {staged_group_id}. "
+                f"This check reflects census review only. {message}"
+            )
+            context.log.error(message)
+        census_status = "accepted" if passed else "failed"
+
+    yield MaterializeResult(
+        check_results=[AssetCheckResult(
+            check_name=DOE_CENSUS_CHECK,
+            passed=passed,
+            severity=AssetCheckSeverity.ERROR,
+            metadata={"status": MetadataValue.text(census_status), "message": MetadataValue.text(message)},
+        )],
         metadata={
             "builders_succeeded": MetadataValue.int(len(summary["succeeded"])),
             "duration_s": MetadataValue.float(round(rebuild.duration_s + summary["duration_s"], 2)),

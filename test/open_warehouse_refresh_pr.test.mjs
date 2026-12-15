@@ -478,6 +478,26 @@ exit "$status"
 });
 
 test("warehouse inputs permit a sealed procurement rebuild and only eligible files are committed", () => {
+  runWarehouseCensusFailure({});
+});
+
+test("the warehouse reports a census failure separately from a failed promotion", () => {
+  runWarehouseCensusFailure({ promotionExit: 7 });
+});
+
+test("the warehouse reports staging only when procurement activation is off", () => {
+  runWarehouseCensusFailure({ activation: 0 });
+});
+
+test("a catalog error prevents a census-only failure claim", () => {
+  runWarehouseCensusFailure({ catalogExit: 8 });
+});
+
+test("a later data branch failure prevents a census-only failure claim", () => {
+  runWarehouseCensusFailure({ openerExit: 9 });
+});
+
+function runWarehouseCensusFailure({ activation = 1, promotionExit = 0, catalogExit = 0, openerExit = 0 }) {
   const root = mkdtempSync(join(tmpdir(), "warehouse-refresh-ignored-"));
   try {
     const remote = join(root, "remote.git");
@@ -507,7 +527,7 @@ test("warehouse inputs permit a sealed procurement rebuild and only eligible fil
     writeFileSync(join(work, "tools", "hydrate_r2_inputs.mjs"), "// captured by the fixture node below");
     writeFileSync(join(work, "tools", "install_worker_dependencies.sh"), "#!/usr/bin/env bash\nexit 0\n");
     writeFileSync(join(work, "tools", "with_local_a11y_python.sh"), "#!/usr/bin/env bash\n\"$@\"\n");
-    writeFileSync(join(work, "tools", "open_warehouse_refresh_pr.sh"), `#!/usr/bin/env bash\n: > "${openerCalled}"\n`);
+    writeFileSync(join(work, "tools", "open_warehouse_refresh_pr.sh"), `#!/usr/bin/env bash\n: > "${openerCalled}"\nexit "$OPENER_EXIT"\n`);
     for (const path of [
       join(work, "tools", "install_worker_dependencies.sh"),
       join(work, "tools", "with_local_a11y_python.sh"),
@@ -525,6 +545,35 @@ test("warehouse inputs permit a sealed procurement rebuild and only eligible fil
       [
         "#!/usr/bin/env bash",
         readFixtureReceipt,
+        'if [ "$1" = "-e" ]; then exec "$REAL_NODE" "$@"; fi',
+        'if [ "$1" = "tools/release_group_switches.mjs" ]; then printf "stage=1 activate=%s\\n" "$ACTIVATE"; exit 0; fi',
+        'if [ "$1" = "tools/publish_data_release.mjs" ]; then',
+        '  case " $* " in',
+        '    *" --stage-group "*)',
+        '      printf "stage\\n" >> "$PUBLISH_STEPS"',
+        '      printf "%s\\n" "$STAGE_RECEIPT_JSON" > "${*: -1}"',
+        '      ;;',
+        '    *" --promote-group "*)',
+        '      [[ " $* " == *" --group-id 20260906T000000Z-aaaaaaaaaaaa "* ]] || exit 2',
+        '      printf "promote\\n" >> "$PUBLISH_STEPS"',
+        '      exit "$PROMOTION_EXIT" ;;',
+        '    *)',
+        '      if [ "$ACTIVATE" = 1 ] && [ "$PROMOTION_EXIT" = 0 ]; then',
+        '        [[ " $* " == *" --skip-group-members "* ]] || exit 2',
+        '      else',
+        '        [[ " $* " != *" --skip-group-members "* ]] || exit 2',
+        '      fi',
+        '      printf "publish\\n" >> "$PUBLISH_STEPS"',
+        '      exit "$CATALOG_EXIT" ;;',
+        '  esac',
+        '  exit 0',
+        'fi',
+        'if [[ "$1" == */rebuild-institution-census.mjs ]]; then',
+        '  [ "$2" = "--stage-receipt" ] && [ -s "$3" ] || exit 2',
+        '  printf "census\\n" >> "$PUBLISH_STEPS"',
+        '  printf "DOE census acceptance step pending review. Reason: unexplained fixture contract\\n" >&2',
+        '  exit 1',
+        'fi',
         'if [ "$1" = "tools/hydrate_r2_inputs.mjs" ]; then',
         '  shift',
         '  printf "%s\\n" "$@" > "$HYDRATION_ARGS"',
@@ -557,15 +606,45 @@ test("warehouse inputs permit a sealed procurement rebuild and only eligible fil
     mkdirSync(join(warehouse, "duckdb"), { recursive: true });
     writeFileSync(join(warehouse, "duckdb", "cityscroll.duckdb"), "fixture");
 
+    const groupId = "20260906T000000Z-aaaaaaaaaaaa";
     const result = run("bash", [join(work, "ops", "first-class-refresh", "run-warehouse-refresh.sh"), "--in-worktree"], work, {
       PATH: `${binDir}:${process.env.PATH}`,
       REAL_NODE: process.execPath,
       HYDRATION_ARGS: join(root, "hydration-args"),
+      PUBLISH_STEPS: join(root, "publish-steps"),
+      STAGE_RECEIPT_JSON: JSON.stringify({ group_id: groupId }),
+      ACTIVATE: String(activation),
+      PROMOTION_EXIT: String(promotionExit),
+      CATALOG_EXIT: String(catalogExit),
+      OPENER_EXIT: String(openerExit),
+      CITYSCROLL_R2_PUBLISH_BUCKET: "fixture-bucket",
+      CITYSCROLL_R2_PUBLISH_CHANNEL: "production",
       CITYSCROLL_SKIP_R2_HYDRATE: "0",
       CITYSCROLL_REPO: work,
       CITYSCROLL_WAREHOUSE_ROOT: warehouse,
     });
-    assert.equal(result.status, 0, `${result.stderr}\n${result.stdout}`);
+    assert.equal(result.status, openerExit || promotionExit || catalogExit || 1, `${result.stderr}\n${result.stdout}`);
+    assert.match(result.stderr, /unexplained fixture contract/);
+    const summaries = result.stderr.split("\n").filter((text) => text.startsWith("DOE census acceptance step failed"));
+    assert.equal(summaries.length, 1, result.stderr);
+    const [line] = summaries;
+    assert.ok(line.includes(`release group ${groupId}`), result.stderr);
+    if (promotionExit || catalogExit || openerExit) {
+      assert.doesNotMatch(result.stderr, /\bpublished\b|census review only/i);
+      if (promotionExit) assert.match(line, /activation failed \(exit 7\)/);
+      if (catalogExit) assert.match(result.stderr, /R2 data-plane publication exited 8/);
+      if (openerExit) assert.match(line, /data branch also failed/);
+    } else {
+      assert.match(line, /non-zero exit reflects census review only/i);
+      if (activation) assert.match(line, /Procurement data was staged, activated and published/);
+      else {
+        assert.match(line, /Procurement data was staged, not activated/);
+        assert.doesNotMatch(result.stderr, /\bpublished\b/i);
+      }
+    }
+    assert.equal(readFileSync(join(root, "publish-steps"), "utf8"),
+      activation ? "stage\npromote\npublish\ncensus\n" : "stage\npublish\ncensus\n");
+    if (!activation || promotionExit || catalogExit || openerExit) return;
     const args = readFileSync(join(root, "hydration-args"), "utf8").trim().split("\n");
     assert.ok(args.includes("--disposable-tree"));
     const producers = run(process.execPath, [fileURLToPath(new URL("./helpers/warehouse_procurement.mjs", import.meta.url)), ...args], work);
@@ -588,4 +667,4 @@ test("warehouse inputs permit a sealed procurement rebuild and only eligible fil
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
-});
+}
