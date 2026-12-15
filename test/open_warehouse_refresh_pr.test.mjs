@@ -525,6 +525,29 @@ test("warehouse inputs permit a sealed procurement rebuild and only eligible fil
       [
         "#!/usr/bin/env bash",
         readFixtureReceipt,
+        'if [ "$1" = "-e" ]; then exec "$REAL_NODE" "$@"; fi',
+        'if [ "$1" = "tools/release_group_switches.mjs" ]; then printf "stage=1 activate=1\\n"; exit 0; fi',
+        'if [ "$1" = "tools/publish_data_release.mjs" ]; then',
+        '  case " $* " in',
+        '    *" --stage-group "*)',
+        '      printf "stage\\n" >> "$PUBLISH_STEPS"',
+        '      printf "%s\\n" "$STAGE_RECEIPT_JSON" > "${*: -1}"',
+        '      ;;',
+        '    *" --promote-group "*)',
+        '      [[ " $* " == *" --group-id 20260906T000000Z-aaaaaaaaaaaa "* ]] || exit 2',
+        '      printf "promote\\n" >> "$PUBLISH_STEPS"',
+        '      ;;',
+        '    *" --skip-group-members "*) printf "publish\\n" >> "$PUBLISH_STEPS" ;;',
+        '    *) exit 2 ;;',
+        '  esac',
+        '  exit 0',
+        'fi',
+        'if [[ "$1" == */rebuild-institution-census.mjs ]]; then',
+        '  [ "$2" = "--stage-receipt" ] && [ -s "$3" ] || exit 2',
+        '  printf "census\\n" >> "$PUBLISH_STEPS"',
+        '  printf "DOE census pending review: unexplained fixture contract\\n" >&2',
+        '  exit 1',
+        'fi',
         'if [ "$1" = "tools/hydrate_r2_inputs.mjs" ]; then',
         '  shift',
         '  printf "%s\\n" "$@" > "$HYDRATION_ARGS"',
@@ -561,11 +584,17 @@ test("warehouse inputs permit a sealed procurement rebuild and only eligible fil
       PATH: `${binDir}:${process.env.PATH}`,
       REAL_NODE: process.execPath,
       HYDRATION_ARGS: join(root, "hydration-args"),
+      PUBLISH_STEPS: join(root, "publish-steps"),
+      STAGE_RECEIPT_JSON: JSON.stringify({ group_id: "20260906T000000Z-aaaaaaaaaaaa" }),
+      CITYSCROLL_R2_PUBLISH_BUCKET: "fixture-bucket",
+      CITYSCROLL_R2_PUBLISH_CHANNEL: "production",
       CITYSCROLL_SKIP_R2_HYDRATE: "0",
       CITYSCROLL_REPO: work,
       CITYSCROLL_WAREHOUSE_ROOT: warehouse,
     });
-    assert.equal(result.status, 0, `${result.stderr}\n${result.stdout}`);
+    assert.equal(result.status, 1, `${result.stderr}\n${result.stdout}`);
+    assert.match(result.stderr, /DOE census pending review: unexplained fixture contract/);
+    assert.equal(readFileSync(join(root, "publish-steps"), "utf8"), "stage\npromote\npublish\ncensus\n");
     const args = readFileSync(join(root, "hydration-args"), "utf8").trim().split("\n");
     assert.ok(args.includes("--disposable-tree"));
     const producers = run(process.execPath, [fileURLToPath(new URL("./helpers/warehouse_procurement.mjs", import.meta.url)), ...args], work);

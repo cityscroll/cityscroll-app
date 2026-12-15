@@ -814,19 +814,9 @@ async function main() {
     const commit = opts.producerCommit
       || spawnSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout.trim();
     if (opts.stageGroup === "procurement") assertProcurementSourceCohort(rootDir);
-    const verifyCandidate = opts.stageGroup === "procurement" && opts.channel === "production"
-      ? async (descriptor, prepared) => {
-        const { rebuildInstitutionCensus } = await import("../ops/first-class-refresh/rebuild-institution-census.mjs");
-        const model = prepared.find(({ member }) => member.dataset_id === "shared-procurement-read-model");
-        return rebuildInstitutionCensus({
-          root: rootDir,
-          descriptor,
-          modelFiles: new Map(model.hashed.map(({ servedPath, bytes }) => [servedPath.slice("data/".length), bytes])),
-        });
-      } : null;
     await emitGroupResult(stageReleaseGroup({
       store, rootDir, registry: readRegistry(), groupName: opts.stageGroup,
-      producerCommit: commit, runId: opts.runId, concurrency: opts.concurrency, verifyCandidate,
+      producerCommit: commit, runId: opts.runId, concurrency: opts.concurrency,
     }), opts.receiptOut);
     return;
   }

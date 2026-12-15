@@ -35,6 +35,7 @@ from cityscroll_dagster.runner import StepResult, run_step
 REPO = Path(__file__).resolve().parents[3]
 FIXTURE_HELPER = REPO / "test/helpers/procurement_producer_fixture.mjs"
 REBUILD = assets.PROCUREMENT_REBUILD_TOOL
+CENSUS = assets.DOE_CENSUS_TOOL
 SWITCHES = "tools/release_group_switches.mjs"
 PINNED_AT = "2026-12-10T22:24:26.058Z"
 RUN_AT = "2026-12-14T23:15:00.000Z"
@@ -78,7 +79,12 @@ class RecordedChain:
         script = _script(command)
         step = "stage" if "--stage-group" in command else "promote" if "--promote-group" in command else script
         if self.fail == step:
-            raise RuntimeError(f"Command failed (exit 1, 0.0s): {' '.join(command)}")
+            if check:
+                raise RuntimeError(f"Command failed (exit 1, 0.0s): {' '.join(command)}")
+            return StepResult(
+                command=command, returncode=1, duration_s=0.01, stdout_tail="",
+                stderr_tail="DOE census pending review: unexplained fixture contract",
+            )
         receipt = _flag(command, "--receipt-out")
         if receipt and step not in self.silent:
             payload = {"status": "rebuilt", "members": [], "consumer_handoff": {"state": "hydrated", "retired": True}}
@@ -147,7 +153,7 @@ class ProcurementProducerChainTest(unittest.TestCase):
 
     def _cohort(self, chain: RecordedChain):
         with mock.patch.object(assets, "run_step", chain):
-            return assets.cohort_procurement(build_asset_context())
+            return next(assets.cohort_procurement(build_asset_context()))
 
     def assert_producer_chain(self, chain: RecordedChain) -> None:
         steps = chain.steps()
@@ -182,6 +188,22 @@ class ProcurementProducerChainTest(unittest.TestCase):
         self.assert_producer_chain(chain)
         steps = chain.steps()
         self.assertGreater(steps.index("publish-catalog"), steps.index("promote"))
+
+    def test_failed_census_check_allows_full_catalog_publication(self) -> None:
+        os.environ["CITYSCROLL_R2_PUBLISH_CHANNEL"] = "production"
+        chain = RecordedChain(fail=CENSUS)
+        result = self._run(full_civic_refresh_job, chain)
+        self.assertTrue(result.success)
+        steps = chain.steps()
+        self.assertLess(steps.index("stage"), steps.index("promote"))
+        self.assertLess(steps.index("promote"), steps.index(CENSUS))
+        self.assertIn("publish-catalog", steps)
+        census = next(c for c in chain.commands if _script(c) == CENSUS)
+        staged = next(c for c in chain.commands if "--stage-group" in c)
+        self.assertEqual(_flag(census, "--stage-receipt"), _flag(staged, "--receipt-out"))
+        check = next(c for c in result.get_asset_check_evaluations() if c.check_name == assets.DOE_CENSUS_CHECK)
+        self.assertFalse(check.passed)
+        self.assertIn("DOE census pending review", check.metadata["message"].value)
 
     def test_reused_tree_never_stages_from_receipts_an_earlier_run_left(self) -> None:
         artifacts = self.workspace / ".artifacts"
@@ -286,7 +308,7 @@ class ProcurementProducerRealRebuildTest(unittest.TestCase):
         return json.loads((self.workspace / "site/data/shared_procurement_read_model.json").read_text())
 
     def test_cold_then_reused_tree_rebuilds_a_sealed_cohort_each_run(self) -> None:
-        result = assets.cohort_procurement(build_asset_context())
+        result = next(assets.cohort_procurement(build_asset_context()))
         self.assertEqual(result.metadata["promoted_group_id"].value, "dry-run")
         self.assertEqual({m["vintage"] for m in result.metadata["rebuilt_members"].value}, {RUN_AT})
         self.assertEqual(result.metadata["replaced_consumer_input"].value["state"], "absent")
@@ -304,7 +326,7 @@ class ProcurementProducerRealRebuildTest(unittest.TestCase):
         }))
         later = "2026-12-15T05:15:00.000Z"
         with mock.patch.dict(os.environ, {"PRODUCER_FIXTURE_RUN_AT": later, "PRODUCER_FIXTURE_SERIAL": "3"}):
-            result = assets.cohort_procurement(build_asset_context())
+            result = next(assets.cohort_procurement(build_asset_context()))
         self.assertEqual(result.metadata["replaced_consumer_input"].value, {"state": "stale", "group_id": STAGED_GROUP, "retired": True})
         second = self._model()
         self.assertEqual(second["generated_at"], later)
@@ -323,7 +345,7 @@ class ProcurementProducerRealRebuildTest(unittest.TestCase):
 
         with mock.patch.object(assets, "run_step", recording):
             with self.assertRaisesRegex(RuntimeError, "procurement producer rebuild"):
-                assets.cohort_procurement(build_asset_context())
+                next(assets.cohort_procurement(build_asset_context()))
         self.assertEqual([_script(c) for c in commands], [REBUILD], "nothing was staged or promoted")
         receipt = json.loads((self.workspace / ".artifacts/procurement-producer-rebuild-receipt.json").read_text())
         self.assertEqual(receipt["status"], "failed")

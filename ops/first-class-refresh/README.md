@@ -300,10 +300,9 @@ A verification failure is rewritten into
 `.artifacts/first-class-rebuild-receipt.json` beside the per-step accounting so
 the rebuild step's exit status and the receipt always name the same cause.
 
-The institution census refresh recounts measured artifact fingerprints and DOE
-populations. Its publisher source review remains frozen: the run summary explicitly
-states that it did not repeat that review. Other checker-only and warehouse-held
-operations also appear as named boundaries in the summary.
+The committed institution census check validates the frozen review. The separate
+warehouse census step replays changes against that review using the staged
+procurement candidate.
 
 Finally, the complete site and Worker CI test families run before a PR can be
 opened. This includes in-process freshness comparisons that never invoke a builder
@@ -533,16 +532,24 @@ in the same change or the derived-JSON build boundary rejects the tree.
 
 ### Department of Education contract census
 
-Production procurement staging reads the exact reviewed contract sets from the pinned
-published model. CI checks the frozen review without reading a publisher. The warehouse
-writes its census decision to `.artifacts/first-class-doe-census-receipt.json` and can stage
-only when that decision accepts the candidate.
+The warehouse stages and activates procurement according to the release switches.
+The DOE census runs separately using the staging receipt and the sealed model
+bytes. It reads the exact reviewed contract sets from the pinned published model,
+even in a checkout without historical Browse shards. CI checks the frozen review
+without reading a publisher.
 
-The Checkbook collector retains the registered expense acquisition by SHA-256 in
+The replay writes its decision to `.artifacts/first-class-doe-census-receipt.json`.
+A failed replay exits nonzero and records pending review. The warehouse shell
+runner reports that failure after publication. Dagster records it as a failed
+non-blocking asset check after staging and any enabled activation.
+
+The Checkbook collector retains the first traversal by SHA-256 in
 `warehouse/raw/checkbook-contracts/census`, or under `CITYSCROLL_DOE_CENSUS_EVIDENCE_DIR`
-when set. Keep the reviewed acquisition in this warehouse evidence directory across
-checkout replacement. A new reviewed baseline must pin the group and model release, the
-model manifest SHA-256 and the matching `re_review.checkbook_acquisition_sha256` from the
-reviewed acquisition. The December 14 review predates retained page coverage. Until
-a reviewed acquisition with complete coverage is available for the pinned baseline,
-staging records pending review and leaves the prior group active.
+when set. The post-staging census replay repeats the traversal, checks coverage and
+source keys, and retains the verified acquisition by its own digest. Keep this
+warehouse evidence across checkout replacement. A new reviewed baseline must
+pin the group and model release, the model manifest SHA-256 and the matching
+`re_review.checkbook_acquisition_sha256` from the reviewed acquisition. The December
+14 review predates retained page coverage. The census will report pending review
+until a reviewed acquisition with complete coverage is available for the pinned
+baseline.

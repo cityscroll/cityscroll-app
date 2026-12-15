@@ -1,8 +1,11 @@
+import { createHash } from "node:crypto";
 import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { normalizeCheckbookContractRows, sha256Json } from "./checkbook_contracts.mjs";
 
 export const CHECKBOOK_CENSUS_ACQUISITION = "cityscroll.checkbook_census_acquisition.v1";
+export const CHECKBOOK_CENSUS_CAPTURE = "cityscroll.checkbook_census_capture.v1";
 export const CHECKBOOK_CONTRACTS_ENDPOINT = "https://www.checkbooknyc.com/api";
 export const DOE_CENSUS_RECEIPT = ".artifacts/first-class-doe-census-receipt.json";
 export const DOE_CENSUS_RULE = "cityscroll.doe_census_movement.v1";
@@ -37,6 +40,20 @@ function sourceKey(row) {
 
 export function censusPageEvidence({ fiscal_year, offset, record_count, sha256, rows }) {
   return { fiscal_year, offset, record_count, sha256, keys: rows.map(sourceKey) };
+}
+
+export function retainCheckbookCensusEvidence(directory, evidence) {
+  const body = JSON.stringify(evidence);
+  const digest = createHash("sha256").update(body).digest("hex");
+  const target = join(directory, `${digest}.json.gz`);
+  const temporary = `${target}.${process.pid}.tmp`;
+  // determinism-lint: allow write retain warehouse evidence by content digest
+  mkdirSync(directory, { recursive: true, mode: 0o700 });
+  // determinism-lint: allow write the evidence stays in the warehouse
+  writeFileSync(temporary, gzipSync(body), { mode: 0o600 });
+  // determinism-lint: allow write complete the content-addressed evidence atomically
+  renameSync(temporary, target);
+  return digest;
 }
 
 function coverage(pages, { fiscal_years: years, page_size: size }) {
@@ -81,6 +98,13 @@ function coverage(pages, { fiscal_years: years, page_size: size }) {
   }
   if (index !== pages.length) throw new Error("Checkbook has pages outside its declared fiscal-year coverage");
   return { partitions, contractIds };
+}
+
+export function validateCheckbookCensusCapture(capture) {
+  if (capture?.schema !== CHECKBOOK_CENSUS_CAPTURE) {
+    throw new Error("Invalid Checkbook census capture");
+  }
+  coverage(capture.pages, { fiscal_years: capture.source?.fiscal_years, page_size: capture.page_size });
 }
 
 export function verifyCheckbookCensusAcquisition(evidence) {

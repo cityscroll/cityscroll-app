@@ -6,10 +6,8 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
-  renameSync,
   writeFileSync,
 } from "node:fs";
-import { gzipSync } from "node:zlib";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,7 +18,8 @@ import {
   sha256Json,
 } from "../lib/checkbook_contracts.mjs";
 import {
-  CHECKBOOK_CONTRACTS_ENDPOINT, censusPageEvidence, createCheckbookCensusAcquisition, writeDoeCensusReceipt,
+  CHECKBOOK_CENSUS_ACQUISITION, CHECKBOOK_CENSUS_CAPTURE, CHECKBOOK_CONTRACTS_ENDPOINT,
+  censusPageEvidence, retainCheckbookCensusEvidence, validateCheckbookCensusCapture, writeDoeCensusReceipt,
 } from "../lib/checkbook_census_acquisition.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -184,7 +183,7 @@ function fixtureFetcher(args) {
   };
 }
 
-function liveFetcher(args) {
+function liveFetcher(args, signal) {
   let lastRequestAt = 0;
   return async ({ year, offset }) => {
     const elapsed = Date.now() - lastRequestAt;
@@ -196,7 +195,7 @@ function liveFetcher(args) {
     try {
       const response = await fetch(ENDPOINT, {
         method: "POST",
-        signal: controller.signal,
+        signal: signal ? AbortSignal.any([controller.signal, signal]) : controller.signal,
         headers: { "Content-Type": "application/xml", "User-Agent": USER_AGENT },
         body: contractsRequestXml(year, offset, args.pageSize),
       });
@@ -216,6 +215,7 @@ async function collectPages(args) {
   const fetchPage = args.fromFixture ? fixtureFetcher(args) : liveFetcher(args);
   const rawRows = [];
   const censusPages = [];
+  let censusProblem;
   let checkpointHits = 0;
   let fetchedPages = 0;
 
@@ -275,9 +275,15 @@ async function collectPages(args) {
         sourceFiscalYears: [String(year)],
       }));
       rawRows.push(...transactions);
-      if (args.publish) censusPages.push(censusPageEvidence({
-        fiscal_year: year, offset, record_count: count, sha256: sha256(xml), rows: transactions,
-      }));
+      if (args.publish && !censusProblem) {
+        try {
+          censusPages.push(censusPageEvidence({
+            fiscal_year: year, offset, record_count: count, sha256: sha256(xml), rows: transactions,
+          }));
+        } catch (error) {
+          censusProblem = error;
+        }
+      }
       if (transactions.length === 0 && offset <= expectedCount) {
         throw new Error(`empty page before population end for FY${year} offset ${offset}`);
       }
@@ -297,15 +303,16 @@ async function collectPages(args) {
       .sort((a, b) => a.fiscal_year - b.fiscal_year || a.offset - b.offset),
   );
   writeJson(checkpointPath, checkpoint);
-  return { rawRows, checkpoint, checkpointHits, fetchedPages, censusPages };
+  return { rawRows, checkpoint, checkpointHits, fetchedPages, censusPages, censusProblem };
 }
 
-async function retainCensusAcquisition(args, collection, source) {
+export async function verifyCapturedCensusPages(capture, { signal, now = () => new Date() } = {}) {
+  validateCheckbookCensusCapture(capture);
   // The publisher supplies no snapshot token. A second independent traversal
   // checks partition counts and source keys even when the first counts stayed flat.
-  const fetchPage = liveFetcher(args);
+  const fetchPage = liveFetcher({ pageSize: capture.page_size, delayMs: MIN_DELAY_MS }, signal);
   const verificationPages = [];
-  for (const { fiscal_year: year, offset, record_count: count } of collection.censusPages) {
+  for (const { fiscal_year: year, offset, record_count: count } of capture.pages) {
     const { xml } = await fetchPage({ year, offset });
     if (!checkbookSuccess(xml) || responseRecordCount(xml) !== count) {
       throw new Error(`Unstable Checkbook coverage on verification pass for FY${year} offset ${offset}`);
@@ -314,22 +321,12 @@ async function retainCensusAcquisition(args, collection, source) {
       fiscal_year: year, offset, record_count: count, sha256: sha256(xml), rows: parseContractTransactions(xml),
     }));
   }
-  const evidence = createCheckbookCensusAcquisition({
-    source: { ...source, started_at: collection.checkpoint.started_at, verified_at: new Date().toISOString() },
-    pageSize: args.pageSize,
-    pages: collection.censusPages,
-    verificationPages,
-    rawRows: collection.rawRows,
-  });
-  const body = JSON.stringify(evidence);
-  const digest = sha256(body);
-  const directory = resolve(process.env.CITYSCROLL_DOE_CENSUS_EVIDENCE_DIR || join(DEFAULT_STAGE, "census"));
-  mkdirSync(directory, { recursive: true, mode: 0o700 });
-  const target = join(directory, `${digest}.json.gz`);
-  const temporary = `${target}.${process.pid}.tmp`;
-  writeFileSync(temporary, gzipSync(body), { mode: 0o600 });
-  renameSync(temporary, target);
-  return digest;
+  return {
+    ...capture,
+    schema: CHECKBOOK_CENSUS_ACQUISITION,
+    source: { ...capture.source, verified_at: now().toISOString() },
+    verification_pages: verificationPages,
+  };
 }
 
 function sourceInputs() {
@@ -416,7 +413,7 @@ function publishToSpine(receipt, selection) {
     population_backed: true,
     source_url: receipt.source.endpoint,
     pulled_at: receipt.source.pulled_at,
-    census_acquisition_sha256: receipt.checksums.census_acquisition_sha256,
+    census_capture_sha256: receipt.checksums.census_capture_sha256,
     population: {
       api_transaction_rows: receipt.population.api_transaction_rows,
       normalized_unique_contracts: receipt.population.normalized_unique_contracts,
@@ -475,7 +472,21 @@ export async function runCheckbookContractsCollector(args) {
   );
   const receipt = publicReceipt(args, collection, normalized, selection);
   if (args.publish) {
-    receipt.checksums.census_acquisition_sha256 = await retainCensusAcquisition(args, collection, receipt.source);
+    try {
+      if (collection.censusProblem) throw collection.censusProblem;
+      const directory = resolve(process.env.CITYSCROLL_DOE_CENSUS_EVIDENCE_DIR || join(DEFAULT_STAGE, "census"));
+      receipt.checksums.census_capture_sha256 = retainCheckbookCensusEvidence(directory, {
+        schema: CHECKBOOK_CENSUS_CAPTURE,
+        source: { ...receipt.source, started_at: collection.checkpoint.started_at },
+        page_size: args.pageSize,
+        pages: collection.censusPages,
+        observed_rows: collection.rawRows.length,
+        normalized_sha256: receipt.checksums.normalized_contracts_sha256,
+        rows: normalized.rows,
+      });
+    } catch (error) {
+      console.error(`DOE census capture failed: ${clean(error?.message || error)}`);
+    }
   }
   writeJson(args.snapshot, {
     schema: "cityscroll.checkbook_contracts.normalized.v1",

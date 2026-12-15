@@ -537,7 +537,7 @@
       ]
     },
     {
-      "id": "institution-census-measurements",
+      "id": "institution-census-review",
       "command": [
         "ops/first-class-refresh/rebuild-institution-census.mjs"
       ],
@@ -760,7 +760,7 @@
     {
       "builder": "tools/check_institution_source_census.mjs",
       "disposition": "review-only",
-      "reason": "This checker validates the frozen source review. Production procurement staging independently records the DOE movement replay in its run receipts."
+      "reason": "This checker validates the frozen source review. The warehouse records DOE movement replay separately from procurement publication."
     }
   ],
   "additional_gate_builders": [

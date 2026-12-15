@@ -1,6 +1,7 @@
-/** Warehouse-only DOE census replay before a procurement group can be staged. */
+/** Review DOE census acceptance independently of procurement publication. */
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import {
   CROL_AWARD_PUBLICATION_POLICY,
@@ -20,18 +21,24 @@ import {
   resolveGroupCandidates,
 } from "../../site/procurement_release_reader.mjs";
 import {
+  retainCheckbookCensusEvidence,
   verifyCheckbookCensusAcquisition,
   writeDoeCensusReceipt,
 } from "../../warehouse/lib/checkbook_census_acquisition.mjs";
+import { verifyCapturedCensusPages } from "../../warehouse/scripts/checkbook_contracts.mjs";
 import { deriveFromModel } from "../../tools/build_shared_procurement_read_model.mjs";
 import { DOE_AGENCY_PATTERN, checkReviewedCensus } from "../../tools/check_institution_source_census.mjs";
+import { expandDatasetFiles, hashDatasetFiles } from "../../tools/lib/data_release_files.mjs";
+import { resolveGroupDefinition, validateGroupDescriptor } from "../../tools/lib/data_release_group.mjs";
 import { SPINE_SOURCE_PATH, fingerprintFromSourceCohort, sha256Bytes } from "../../tools/lib/procurement_index_coherence.mjs";
+import { GROUP_SCHEMA, RECEIPT_SCHEMA } from "../../worker/src/lib/data_plane_manifest.mjs";
 
 export const DOE_CENSUS_PATH = "warehouse/fixtures/authority-native-procurement/institution_source_census.v1.json";
 const CHECKBOOK = "checkbook_contracts";
 const PROTECTED = ["city_record+passport_public_contracts", "passport_public_contracts"];
 const SOURCE_NAMES = new Set(["city_record", "passport_public_contracts", CHECKBOOK]);
 const EVIDENCE_DIR = "warehouse/raw/checkbook-contracts/census";
+const RELEASE_REGISTRY = "ops/first-class-refresh/r2-data-plane-datasets.json";
 const isDigest = (value) => /^[a-f0-9]{64}$/.test(value);
 const hashJson = (value) => sha256Bytes(Buffer.from(JSON.stringify(value)));
 
@@ -261,7 +268,7 @@ export async function readPublishedDoeBaseline({ review, modelSha, modelTime, tr
   }
   const [candidate] = await resolveGroupCandidates({
     transport, pinnedGroupId: review.release_group, verifyBytes: true,
-    // Historical cohort only. Candidate freshness is enforced by staging.
+    // Evaluate the immutable baseline at its own vintage.
     now: () => Date.parse(modelTime),
   });
   const group = await candidate.open();
@@ -275,49 +282,79 @@ export async function readPublishedDoeBaseline({ review, modelSha, modelTime, tr
   });
 }
 
-function loadAcquisition(directory, snapshot, label) {
-  const digest = snapshot.acquisitionDigest;
-  if (!isDigest(digest)) throw new Error(`Missing ${label} Checkbook acquisition receipt digest`);
+function loadCensusEvidence(directory, digest, label) {
+  if (!isDigest(digest)) throw new Error(`Missing ${label} digest`);
   let bytes;
   try {
     bytes = gunzipSync(readFileSync(join(directory, `${digest}.json.gz`)));
   } catch {
-    throw new Error(`Missing or unreadable ${label} Checkbook acquisition receipt ${digest}`);
+    throw new Error(`Missing or unreadable ${label} ${digest}`);
   }
-  if (sha256Bytes(bytes) !== digest) throw new Error(`Invalid ${label} Checkbook acquisition receipt digest`);
-  const acquisition = verifyCheckbookCensusAcquisition(JSON.parse(bytes));
+  if (sha256Bytes(bytes) !== digest) throw new Error(`Invalid ${label} digest`);
+  return JSON.parse(bytes);
+}
+
+function bindAcquisition(snapshot, evidence, label) {
+  const acquisition = verifyCheckbookCensusAcquisition(evidence);
   if (acquisition.source.pulled_at !== snapshot.modelTime) throw new Error(`Wrong pull in ${label} Checkbook acquisition receipt`);
-  return acquisition;
+  snapshot.acquisition = acquisition;
+  return {
+    ...snapshot.binding,
+    acquisition_sha256: snapshot.acquisitionDigest,
+    normalized_contracts_sha256: acquisition.normalized_sha256,
+    acquisition: acquisition.source,
+    observed_rows: acquisition.observed_rows,
+    coverage: acquisition.coverage,
+    verification: acquisition.verification,
+  };
+}
+
+function readCandidateStageReceipt(root, stageReceiptPath) {
+  let stage;
+  try {
+    stage = JSON.parse(readFileSync(resolve(root, stageReceiptPath)));
+  } catch (error) {
+    throw new Error("Missing or unreadable procurement staging receipt for the DOE census candidate", { cause: error });
+  }
+  if (stage?.schema !== RECEIPT_SCHEMA || stage.kind !== "stage" || stage.status !== "staged") {
+    throw new Error("Missing successful procurement staging receipt for the DOE census candidate");
+  }
+  return stage;
 }
 
 export async function rebuildInstitutionCensus({
-  root, descriptor, modelFiles,
-  transport = createHttpGroupTransport(),
+  root, stageReceiptPath,
+  transport,
   evidenceDir = process.env.CITYSCROLL_DOE_CENSUS_EVIDENCE_DIR || join(root, EVIDENCE_DIR),
 }) {
   const receipt = {
     selector: CROL_AWARD_PUBLICATION_POLICY,
     status: "pending_human_review",
-    candidate_group_id: descriptor.group_id,
+    candidate_group_id: null,
   };
   try {
+    const staged = readCandidateStageReceipt(root, stageReceiptPath);
+    receipt.candidate_group_id = staged.group_id ?? null;
+    const descriptor = validateGroupDescriptor({ ...staged, schema: GROUP_SCHEMA }, { groupName: "procurement" });
     const census = JSON.parse(readFileSync(join(root, DOE_CENSUS_PATH)));
     checkReviewedCensus(census);
     const reviewed = census.doe_missing_record_census;
     const review = reviewed.re_review;
     const snapshot = census.existing_snapshot;
     receipt.reviewed_group_id = review.release_group;
-    if (!isDigest(review.checkbook_acquisition_sha256)) {
-      throw new Error("Missing reviewed Checkbook acquisition receipt digest for the pinned release");
+    const member = descriptor.members.find((entry) => entry.dataset_id === PROCUREMENT_MANIFEST_DATASET);
+    const registry = JSON.parse(readFileSync(join(root, RELEASE_REGISTRY)));
+    const definition = resolveGroupDefinition(registry, "procurement");
+    const model = definition.members.find((entry) => entry.dataset_id === PROCUREMENT_MANIFEST_DATASET);
+    const files = hashDatasetFiles(expandDatasetFiles(root, model.paths));
+    if (hashJson(files.map(({ entry }) => entry)) !== member?.manifest_sha256) {
+      throw new Error("Candidate DOE model bytes differ from the staging receipt");
     }
-    const before = await readPublishedDoeBaseline({
-      review, modelSha: snapshot.artifacts.shared_read_model.sha256, modelTime: snapshot.generated_at, transport,
-    });
-    receipt.before = before.binding;
+    const modelFiles = new Map(files.map(({ servedPath, bytes }) => [servedPath.slice("data/".length), bytes]));
     const spineBytes = readFileSync(join(root, SPINE_SOURCE_PATH));
     const checkbook = JSON.parse(spineBytes).sources?.checkbook_contracts;
     const after = await readCensusModel({
-      member: descriptor.members.find((entry) => entry.dataset_id === PROCUREMENT_MANIFEST_DATASET),
+      member,
       groupId: descriptor.group_id, producerCommit: descriptor.producer.commit,
       readBytes: (path) => {
         const file = modelFiles.get(path);
@@ -331,20 +368,38 @@ export async function rebuildInstitutionCensus({
       || checkbook?.population_backed !== true) {
       throw new Error("Candidate Checkbook spine does not match the model seal and vintage");
     }
-    for (const [label, side] of [["before", before], ["after", after]]) {
-      side.acquisition = loadAcquisition(evidenceDir, side, label === "before" ? "reviewed" : "candidate");
-      Object.assign(receipt[label], {
-        acquisition_sha256: side.acquisitionDigest,
-        normalized_contracts_sha256: side.acquisition.normalized_sha256,
-        acquisition: side.acquisition.source,
-        observed_rows: side.acquisition.observed_rows,
-        coverage: side.acquisition.coverage,
-        verification: side.acquisition.verification,
-      });
+    let evidence;
+    if (checkbook.census_capture_sha256 != null) {
+      const captureDigest = checkbook.census_capture_sha256;
+      receipt.after.capture_sha256 = captureDigest;
+      const capture = loadCensusEvidence(evidenceDir, captureDigest, "candidate Checkbook census capture");
+      if (capture.source?.pulled_at !== after.modelTime || capture.normalized_sha256 !== checkbook.population?.sha256) {
+        throw new Error("Candidate Checkbook census capture differs from its sealed spine");
+      }
+      evidence = await verifyCapturedCensusPages(capture, { signal: AbortSignal.timeout(15 * 60_000) });
+    } else {
+      evidence = loadCensusEvidence(evidenceDir, after.acquisitionDigest, "candidate Checkbook acquisition receipt");
     }
+    Object.assign(receipt.after, bindAcquisition(after, evidence, "candidate"));
     if (checkbook.population?.sha256 !== after.acquisition.normalized_sha256) {
       throw new Error("Candidate Checkbook acquisition population digest differs from its sealed spine");
     }
+    if (checkbook.census_capture_sha256 != null) {
+      receipt.after.acquisition_sha256 = retainCheckbookCensusEvidence(evidenceDir, evidence);
+    }
+    if (!isDigest(review.checkbook_acquisition_sha256)) {
+      throw new Error("Missing reviewed Checkbook acquisition receipt digest for the pinned release");
+    }
+    const signal = AbortSignal.timeout(120_000);
+    const before = await readPublishedDoeBaseline({
+      review, modelSha: snapshot.artifacts.shared_read_model.sha256, modelTime: snapshot.generated_at,
+      transport: transport ?? createHttpGroupTransport({
+        fetchImpl: (url, options) => fetch(url, { ...options, signal }),
+      }),
+    });
+    receipt.before = before.binding;
+    const reviewedEvidence = loadCensusEvidence(evidenceDir, before.acquisitionDigest, "reviewed Checkbook acquisition receipt");
+    Object.assign(receipt.before, bindAcquisition(before, reviewedEvidence, "reviewed"));
     replayDoeCensus({ before, after, reviewed, receipt });
     receipt.status = "accepted";
     return receipt;
@@ -353,5 +408,23 @@ export async function rebuildInstitutionCensus({
     throw new Error(`DOE census pending review: ${error.message}`);
   } finally {
     writeDoeCensusReceipt(root, receipt);
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const root = process.cwd();
+    const args = process.argv.slice(2);
+    if (args.length === 0) {
+      checkReviewedCensus(JSON.parse(readFileSync(join(root, DOE_CENSUS_PATH))));
+    } else if (args.length === 2 && args[0] === "--stage-receipt") {
+      await rebuildInstitutionCensus({ root, stageReceiptPath: args[1] });
+      console.log("DOE census replay accepted");
+    } else {
+      throw new Error("Usage: node ops/first-class-refresh/rebuild-institution-census.mjs [--stage-receipt PATH]");
+    }
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
   }
 }

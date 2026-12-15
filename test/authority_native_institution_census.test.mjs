@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import {
-  DOE_CENSUS_PATH, rebuildInstitutionCensus, replayDoeCensus,
+  DOE_CENSUS_PATH, replayDoeCensus,
 } from "../ops/first-class-refresh/rebuild-institution-census.mjs";
 import { buildSharedProcurementReadModelShardArtifacts } from "../site/procurement_read_model_shards.mjs";
 import { buildProcurementArtifacts } from "../tools/build_shared_procurement_read_model.mjs";
@@ -12,13 +14,14 @@ import { checkReviewedCensus } from "../tools/check_institution_source_census.mj
 import { SPINE_SOURCE_PATH, sha256Bytes } from "../tools/lib/procurement_index_coherence.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 import {
-  DOE_CENSUS_RECEIPT, censusPageEvidence, createCheckbookCensusAcquisition, verifyCheckbookCensusAcquisition,
+  CHECKBOOK_CENSUS_CAPTURE, CHECKBOOK_CONTRACTS_ENDPOINT, DOE_CENSUS_RECEIPT,
+  censusPageEvidence, createCheckbookCensusAcquisition, verifyCheckbookCensusAcquisition,
 } from "../warehouse/lib/checkbook_census_acquisition.mjs";
 import { selectCheckbookContractsForGraph } from "../warehouse/lib/checkbook_contracts.mjs";
 import { PROCUREMENT_GROUP_VIEW_SCHEMA } from "../site/procurement_release_reader.mjs";
-import { stageReleaseGroup } from "../tools/lib/data_release_group.mjs";
+import { promoteReleaseGroup, stageReleaseGroup } from "../tools/lib/data_release_group.mjs";
 import { createLocalObjectStore } from "../tools/publish_data_release.mjs";
-import { groupKeyFor } from "../worker/src/lib/data_plane_manifest.mjs";
+import { channelKeyFor, groupKeyFor } from "../worker/src/lib/data_plane_manifest.mjs";
 
 const census = JSON.parse(readFileSync(new URL(`../${DOE_CENSUS_PATH}`, import.meta.url)));
 const baselinePull = "2026-12-14T18:00:00.000Z";
@@ -30,8 +33,6 @@ const protectedPassport = "passport_public_contracts";
 const agency = "Department of Education";
 const beforeGroup = "20261214T180000Z-aaaaaaaaaaaa";
 const beforeRelease = "20261214T180000Z-bbbbbbbbbbbb";
-const afterGroup = "20261216T180000Z-cccccccccccc";
-const afterRelease = "20261216T180000Z-dddddddddddd";
 const json = (value) => Buffer.from(JSON.stringify(value));
 
 test("the one-time DOE re-baseline keeps the reviewed inventory and its evidence", () => {
@@ -184,15 +185,17 @@ test("ambiguous joins, status changes and identity corrections require review", 
   assert.throws(() => replayDoeCensus(changed), /registered status for ENTERING/);
 });
 
-function modelFixture(rows, vintage, releaseId) {
+function modelFixture(rows, vintage, { releaseId, capture = false } = {}) {
   const proof = acquisition(rows, vintage);
-  const proofBytes = json(proof);
+  const { verification_pages, ...captured } = proof;
+  const proofBytes = json(capture ? { ...captured, schema: CHECKBOOK_CENSUS_CAPTURE } : proof);
   const proofSha = sha256Bytes(proofBytes);
   const selection = selectCheckbookContractsForGraph(proof.rows, [], [], { now: vintage });
   const spine = {
     generated_at: vintage,
     sources: { [checkbook]: {
-      population_backed: true, pulled_at: vintage, census_acquisition_sha256: proofSha,
+      population_backed: true, pulled_at: vintage,
+      [capture ? "census_capture_sha256" : "census_acquisition_sha256"]: proofSha,
       population: { sha256: proof.normalized_sha256 },
     } },
     rows: { checkbook_contracts: selection.rows },
@@ -212,27 +215,40 @@ function modelFixture(rows, vintage, releaseId) {
   return { spine, proofBytes, proofSha, member, files, modelSha: sha256Bytes(manifestBytes) };
 }
 
-test("retired Browse shards use the pinned published release and write a fail-closed receipt", async () => {
+test("the warehouse advances procurement while DOE census acceptance remains strict", async () => {
   await withTempDir("doe-census", async (root) => {
-    const old = modelFixture(fixtureBefore, baselinePull, beforeRelease);
-    const next = modelFixture(fixtureAfter, candidatePull, afterRelease);
-    const requests = [];
-    const basePath = `/data/releases/procurement/${beforeGroup}/`;
-    const transport = async (path) => {
-      requests.push(path);
-      assert.ok(path.startsWith(basePath), path);
-      const suffix = path.slice(basePath.length);
-      if (suffix === "descriptor.json") {
-        return Response.json({
-          schema: PROCUREMENT_GROUP_VIEW_SCHEMA, group_id: beforeGroup, group_name: "procurement",
-          schema_major: 1, producer_commit: producer, members: [old.member],
-        });
-      }
-      const bytes = old.files.get(suffix);
-      return bytes ? new Response(bytes, { headers: {
-        "x-cityscroll-data-group": beforeGroup, "x-cityscroll-data-sha256": sha256Bytes(bytes),
-      } }) : new Response(null, { status: 404 });
+    const write = (path, bytes) => {
+      const target = join(root, path);
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, bytes);
     };
+    const old = modelFixture(fixtureBefore, baselinePull, { releaseId: beforeRelease });
+    const next = modelFixture(fixtureAfter, candidatePull, { capture: true });
+    const registryPath = "ops/first-class-refresh/r2-data-plane-datasets.json";
+    const registry = JSON.parse(readFileSync(new URL(`../${registryPath}`, import.meta.url)));
+    write(registryPath, json(registry));
+    const store = createLocalObjectStore(join(root, "store"));
+    const groupName = "procurement";
+    const channel = "production";
+    const stage = async (fixture, vintage) => {
+      write(SPINE_SOURCE_PATH, json(fixture.spine));
+      for (const [path, bytes] of fixture.files) write(`site/data/${path}`, bytes);
+      write("site/data/money_award_links.json", json({
+        schema: "cityscroll.money_award_links.v1", generated_at: vintage, count: 1,
+      }));
+      return stageReleaseGroup({
+        store, rootDir: root, registry, groupName, producerCommit: producer,
+        now: () => new Date(vintage),
+        policyFor: () => ({ vintage_fields: ["generated_at"], hard_maximum_age_hours: 24 }),
+      });
+    };
+    const promote = (groupId, vintage) => promoteReleaseGroup({
+      store, groupName, groupId, channel, lockDir: join(root, "locks"),
+      now: () => new Date(vintage), appCommit: producer, writer: "test",
+    });
+    const initial = await stage(old, baselinePull);
+    await promote(initial.group_id, baselinePull);
+
     const fixtureCensus = structuredClone(census);
     Object.assign(fixtureCensus.doe_missing_record_census, {
       doe_canonical_rows: 2,
@@ -241,68 +257,111 @@ test("retired Browse shards use the pinned published release and write a fail-cl
     });
     fixtureCensus.existing_snapshot = { generated_at: baselinePull, artifacts: { shared_read_model: { sha256: old.modelSha } } };
     const censusBytes = json(fixtureCensus);
-    const evidenceDir = join(root, "acquisitions");
-    const write = (path, bytes) => {
-      mkdirSync(dirname(path), { recursive: true });
-      writeFileSync(path, bytes);
+    write(DOE_CENSUS_PATH, censusBytes);
+    const writeProof = (fixture, bytes = fixture.proofBytes) => {
+      write(`warehouse/raw/checkbook-contracts/census/${fixture.proofSha}.json.gz`, gzipSync(bytes));
     };
-    write(join(root, DOE_CENSUS_PATH), censusBytes);
-    write(join(root, SPINE_SOURCE_PATH), json(next.spine));
-    write(join(evidenceDir, `${old.proofSha}.json.gz`), gzipSync(old.proofBytes));
-    write(join(evidenceDir, `${next.proofSha}.json.gz`), gzipSync(next.proofBytes));
-    const run = () => rebuildInstitutionCensus({
-      root, transport, evidenceDir, modelFiles: next.files,
-      descriptor: { group_id: afterGroup, producer: { commit: producer }, members: [next.member] },
+    writeProof(old);
+
+    // Replay the pinned HTTP response in the census subprocess. The fixture
+    // supplies no local copy of the historical Browse population.
+    const basePath = `/data/releases/procurement/${beforeGroup}/`;
+    const responses = Object.fromEntries([...old.files].map(([path, bytes]) => [
+      basePath + path, {
+        base64: bytes.toString("base64"),
+        headers: { "x-cityscroll-data-group": beforeGroup, "x-cityscroll-data-sha256": sha256Bytes(bytes) },
+      },
+    ]));
+    responses[basePath + "descriptor.json"] = {
+      base64: json({
+        schema: PROCUREMENT_GROUP_VIEW_SCHEMA, group_id: beforeGroup, group_name: "procurement",
+        schema_major: 1, producer_commit: producer, members: [old.member],
+      }).toString("base64"),
+    };
+    const verificationPages = [fixtureAfter.slice(0, 2), fixtureAfter.slice(2)].map((rows) => {
+      const transactions = rows.map(({ id }) =>
+        `<transaction><prime_contract_id>${id}</prime_contract_id><vendor_record_type>Prime Vendor</vendor_record_type></transaction>`);
+      return `<response><status><result>success</result></status><record_count>${fixtureAfter.length}</record_count>${transactions.join("")}</response>`;
     });
-    const accepted = await run();
+    write("pinned-fetch.mjs", String.raw`
+      import { mock } from "node:test";
+      mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-16T18:01:00.000Z") });
+      const responses = ${JSON.stringify(responses)};
+      const pages = ${JSON.stringify(verificationPages)};
+      globalThis.fetch = async (url, options) => {
+        if (url === ${JSON.stringify(CHECKBOOK_CONTRACTS_ENDPOINT)}) {
+          const offset = Number(options.body.match(/<records_from>(\d+)<\/records_from>/)?.[1]);
+          const page = pages[(offset - 1) / 2];
+          return page ? new Response(page) : new Response(null, { status: 404 });
+        }
+        const item = responses[new URL(url).pathname];
+        return item
+          ? new Response(Buffer.from(item.base64, "base64"), { headers: item.headers })
+          : new Response(null, { status: 404 });
+      };
+    `);
+    const censusTool = fileURLToPath(new URL("../ops/first-class-refresh/rebuild-institution-census.mjs", import.meta.url));
+    const stageReceiptPath = ".artifacts/stage.json";
+    const run = () => {
+      const result = spawnSync(process.execPath, [
+        "--import", "./pinned-fetch.mjs", censusTool, "--stage-receipt", stageReceiptPath,
+      ], { cwd: root, encoding: "utf8", timeout: 30_000 });
+      if (result.error) throw result.error;
+      return result;
+    };
+    const receipt = () => JSON.parse(readFileSync(join(root, DOE_CENSUS_RECEIPT)));
+
+    const missing = run();
+    assert.equal(missing.status, 1);
+    assert.match(missing.stderr, /DOE census pending review: Missing or unreadable procurement staging receipt/);
+    assert.equal(receipt().status, "pending_human_review");
+
+    writeProof(next);
+    const staged = await stage(next, candidatePull);
+    write(stageReceiptPath, json(staged));
+    const success = run();
+    assert.equal(success.status, 0, success.stderr);
+    const accepted = receipt();
     assert.equal(accepted.status, "accepted");
-    assert.ok(requests.some((path) => path.endsWith("/shared_procurement_read_model/shard-000.json")));
     assert.equal(accepted.before.release_id, beforeRelease);
     assert.equal(accepted.before.output_sha256, old.member.manifest_sha256);
     assert.equal(accepted.before.acquisition_sha256, old.proofSha);
     assert.equal(accepted.before.coverage[0].observed_rows, 3);
-    assert.equal(accepted.after.release_id, afterRelease);
+    assert.equal(accepted.after.release_id, staged.members.find((m) => m.dataset_id === old.member.dataset_id).release_id);
     assert.equal(accepted.after.spine_sha256, sha256Bytes(json(next.spine)));
+    assert.equal(accepted.after.capture_sha256, next.proofSha);
+    assert.notEqual(accepted.after.acquisition_sha256, next.proofSha);
+    assert.equal(accepted.after.verification[0].observed_rows, fixtureAfter.length);
     assert.equal(accepted.movements.length, 3);
 
-    write(join(evidenceDir, `${next.proofSha}.json.gz`), gzipSync("{}"));
-    await assert.rejects(run, /DOE census pending review: Invalid candidate Checkbook acquisition receipt digest/);
-    const blocked = JSON.parse(readFileSync(join(root, DOE_CENSUS_RECEIPT)));
-    assert.equal(blocked.status, "pending_human_review");
-    assert.match(blocked.pending_human_review.reason, /Invalid candidate Checkbook acquisition receipt digest/);
-    assert.deepEqual(readFileSync(join(root, DOE_CENSUS_PATH)), censusBytes);
+    writeProof(next, json({}));
+    const invalidProof = run();
+    assert.equal(invalidProof.status, 1);
+    assert.match(invalidProof.stderr, /DOE census pending review: Invalid candidate Checkbook census capture digest/);
+    assert.equal(receipt().status, "pending_human_review");
 
-    // Exercise the warehouse release boundary. A failed census must leave no
-    // stageable descriptor even though content-addressed blobs can exist.
-    const store = createLocalObjectStore(join(root, "store"));
-    const registry = JSON.parse(readFileSync(new URL("../ops/first-class-refresh/r2-data-plane-datasets.json", import.meta.url)));
-    const options = {
-      store, rootDir: root, registry, groupName: "procurement", producerCommit: producer,
-      now: () => new Date(candidatePull),
-      policyFor: () => ({ vintage_fields: ["generated_at"], hard_maximum_age_hours: 24 }),
-      verifyCandidate: (descriptor, prepared) => {
-        const files = prepared.find(({ member }) => member.dataset_id === next.member.dataset_id).hashed;
-        return rebuildInstitutionCensus({
-          root, descriptor, transport, evidenceDir,
-          modelFiles: new Map(files.map(({ servedPath, bytes }) => [servedPath.slice("data/".length), bytes])),
-        });
-      },
-    };
-    for (const [path, bytes] of next.files) write(join(root, "site/data", path), bytes);
-    write(join(root, "site/data/money_award_links.json"), json({
-      schema: "cityscroll.money_award_links.v1", generated_at: candidatePull, count: 1,
-    }));
-    let refusedGroup;
-    await assert.rejects(() => stageReleaseGroup(options), (error) => {
-      assert.equal(error.code, "candidate_review_required", error.message);
-      assert.match(error.receipt.failure_message, /Invalid candidate Checkbook acquisition receipt digest/);
-      refusedGroup = error.receipt.group_id;
-      return true;
-    });
-    assert.equal(await store.getBytes(groupKeyFor("procurement", refusedGroup)), null);
-    write(join(evidenceDir, `${next.proofSha}.json.gz`), gzipSync(next.proofBytes));
-    const staged = await stageReleaseGroup(options);
-    assert.equal(staged.status, "staged");
-    assert.equal(staged.group_id, refusedGroup);
+    const suspect = modelFixture(
+      fixtureAfter.map((row) => row.id === entering.id ? { ...row, start: "2026-12-16" } : row),
+      candidatePull,
+    );
+    writeProof(suspect);
+    const advanced = await stage(suspect, candidatePull);
+    assert.equal(advanced.status, "staged");
+    assert.ok(await store.getBytes(groupKeyFor(groupName, advanced.group_id)));
+    const promoted = await promote(advanced.group_id, candidatePull);
+    assert.equal(promoted.status, "promoted");
+    assert.equal(promoted.previous_group_id, initial.group_id);
+    write(stageReceiptPath, json(advanced));
+
+    const blocked = run();
+    const reason = /Unexplained DOE Checkbook-only added contract ENTERING/;
+    assert.equal(blocked.status, 1);
+    assert.match(blocked.stderr, /DOE census pending review:/);
+    assert.match(blocked.stderr, reason);
+    assert.equal(receipt().status, "pending_human_review");
+    assert.equal(receipt().candidate_group_id, advanced.group_id);
+    assert.match(receipt().pending_human_review.reason, reason);
+    assert.equal((await store.getJson(channelKeyFor(channel))).groups.procurement.group_id, advanced.group_id);
+    assert.deepEqual(readFileSync(join(root, DOE_CENSUS_PATH)), censusBytes);
   });
 });

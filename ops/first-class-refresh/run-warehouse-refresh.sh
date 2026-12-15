@@ -190,6 +190,7 @@ fi
 #                                 leave group members to the group). Staging and activation on.
 #   CITYSCROLL_R2_STAGE_GROUPS / CITYSCROLL_R2_ACTIVATE_GROUPS = 0 or 1 in the
 #                                 environment override the file for one run.
+census_stage_receipt=""
 if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
   r2_args=(
     --registry "$SCRIPT_DIR/r2-data-plane-datasets.json"
@@ -204,23 +205,29 @@ if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
   # A malformed switches file is a failed run, never a quiet "off".
   group_switches="$(node tools/release_group_switches.mjs --group procurement)" || exit 1
   if [[ "$group_switches" == stage=1* ]]; then
-    # A cohort denied by the group gate must not retry as individual datasets.
-    group_extra_flags+=(--skip-group-members)
     mkdir -p .artifacts
+    stage_receipt=.artifacts/r2-group-stage-receipt.json
+    rm -f "$stage_receipt"
     set +e
     node tools/publish_data_release.mjs "${r2_args[@]}" --stage-group procurement \
       --producer-commit "$(git rev-parse HEAD)" --run-id "$DATA_BRANCH" \
-      --receipt-out .artifacts/r2-group-stage-receipt.json
+      --receipt-out "$stage_receipt"
     group_status=$?
     set -e
+    if [ "$group_status" -eq 0 ] && [ "${CITYSCROLL_R2_PUBLISH_CHANNEL:-production}" = production ]; then
+      census_stage_receipt="$stage_receipt"
+    fi
     if [ "$group_status" -eq 0 ] && [[ "$group_switches" == *"activate=1" ]]; then
-      staged_group_id="$(node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(".artifacts/r2-group-stage-receipt.json","utf8")).group_id)')"
+      staged_group_id="$(node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).group_id)' "$stage_receipt")"
       set +e
       node tools/publish_data_release.mjs "${r2_args[@]}" --promote-group procurement \
         --group-id "$staged_group_id" --app-commit "$(git rev-parse HEAD)" \
         --receipt-out .artifacts/r2-group-promotion-receipt.json
       group_status=$?
       set -e
+      if [ "$group_status" -eq 0 ]; then
+        group_extra_flags+=(--skip-group-members)
+      fi
     fi
     if [ "$group_status" -ne 0 ]; then
       echo "R2 release-group publication exited $group_status; the active group is unchanged. Retired paths stay out of Git; the last promoted group remains active." >&2
@@ -238,6 +245,16 @@ if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
     if [ "$rebuild_status" -eq 0 ]; then
       rebuild_status="$r2_status"
     fi
+  fi
+fi
+
+# The census judges the exact staged bytes after R2 publication, before the
+# data branch may replay onto a newer base. Preserve its exit for run reporting.
+if [ -n "$census_stage_receipt" ]; then
+  census_status=0
+  node "$SCRIPT_DIR/rebuild-institution-census.mjs" --stage-receipt "$census_stage_receipt" || census_status=$?
+  if [ "$rebuild_status" -eq 0 ]; then
+    rebuild_status="$census_status"
   fi
 fi
 
