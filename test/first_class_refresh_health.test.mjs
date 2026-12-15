@@ -228,3 +228,50 @@ test("the watchdog verifies scope for a repair dispatched before tiered run titl
     assert.equal(changes.some(change => change.state === "closed"), tier === "all");
   }
 });
+
+test("a newer narrow legacy dispatch does not hide an older all-tier repair", async () => {
+  const { checkFirstClassRefreshHealth } = await import("../tools/first_class_refresh_health.mjs");
+  const legacyDispatches = [
+    { ...repair, id: 5, run_number: 5, created_at: "2026-09-22T11:00:00.000Z", updated_at: "2026-09-22T11:00:00.000Z", display_title: "First-class dataset refresh" },
+    { ...repair, display_title: "First-class dataset refresh" },
+  ];
+  const checkedRuns = [];
+  const changes = [];
+  const fetchImpl = async (url, { method, body }) => {
+    const { pathname, searchParams } = new URL(url);
+    if (method === "PATCH") {
+      changes.push(JSON.parse(body));
+      return Response.json({});
+    }
+    if (pathname.endsWith("/runs")) {
+      if (searchParams.get("event") === "schedule") return Response.json({ workflow_runs: outage });
+      return Response.json({ workflow_runs: legacyDispatches });
+    }
+    const runMatch = pathname.match(/\/actions\/runs\/(\d+)\/jobs$/);
+    if (runMatch) {
+      const runId = Number(runMatch[1]);
+      checkedRuns.push(runId);
+      return Response.json({ jobs: [
+        { id: 70 + runId, name: "Refresh due first-class datasets", conclusion: "success" },
+      ] });
+    }
+    const jobMatch = pathname.match(/\/actions\/jobs\/(\d+)\/logs$/);
+    if (jobMatch) {
+      const tier = Number(jobMatch[1]) === 75 ? "tier2" : "all";
+      return new Response([
+        "2026-09-22T10:00:00Z ##[group]Run set -o pipefail",
+        `2026-09-22T10:00:00Z tier="${tier}"`,
+        "2026-09-22T10:00:00Z node tools/first_class_refresh.mjs \"$mode\" --rail hosted --tier \"$tier\"",
+        "2026-09-22T10:00:00Z ##[endgroup]",
+      ].join("\n"));
+    }
+    assert.ok(pathname.endsWith("/issues"));
+    return Response.json([{ number: 42, body: FIRST_CLASS_REFRESH_ISSUE_MARKER }]);
+  };
+
+  const outcome = await checkFirstClassRefreshHealth({ repository: "owner/repo", token: "test", fetchImpl, asOf });
+
+  assert.equal(outcome.action, "closed");
+  assert.deepEqual(checkedRuns, [5, 4]);
+  assert.equal(changes.some((change) => change.state === "closed"), true);
+});

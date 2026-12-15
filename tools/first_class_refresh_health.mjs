@@ -209,10 +209,19 @@ export async function checkFirstClassRefreshHealth({
     const manual = dispatches.workflow_runs;
     evaluation = evaluateFirstClassRefreshHealth([...runs, ...manual], { asOf });
     if (!evaluation.healthy) {
-      const legacy = manual.find((run) => run.display_title === "First-class dataset refresh"
-        && eligibleRepair(run, evaluation.recent_failures[0] || evaluation.last_success, Date.parse(asOf), FIRST_CLASS_REFRESH_STALE_HOURS));
-      if (legacy && await legacyAllTierRun(legacy, request)) {
+      const legacyCandidates = manual.filter((run) => run.display_title === "First-class dataset refresh"
+        && eligibleRepair(run, evaluation.recent_failures[0] || evaluation.last_success, Date.parse(asOf), FIRST_CLASS_REFRESH_STALE_HOURS))
+        .sort((left, right) => Date.parse(right.created_at) - Date.parse(left.created_at));
+      let legacy = null;
+      for (const candidate of legacyCandidates) {
+        if (await legacyAllTierRun(candidate, request)) {
+          legacy = candidate;
+          break;
+        }
+      }
+      if (legacy) {
         evaluation = evaluateFirstClassRefreshHealth([...runs, { ...legacy, display_title: "First-class dataset refresh (all)" }], { asOf });
+        evaluation.last_success = legacy;
       }
     }
   }
