@@ -11,6 +11,7 @@ from cityscroll_dagster.assets import (
     OPTIONAL_REFRESH_BUDGET_S,
     OPTIONAL_REFRESH_CUTOFF_TAG,
     PROCUREMENT_START_MARGIN_S,
+    WAREHOUSE_DATA_PR_DATE_TAG,
 )
 
 from cityscroll_dagster.definitions import (
@@ -37,6 +38,7 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
             "cohort_entity_geo_lookup",
             "r2_full_catalog_publish",
             "r2_gap_refresh",
+            "warehouse_data_pr",
         }
         self.assertEqual(keys, expected)
 
@@ -52,20 +54,24 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
         for asset_def in ALL_ASSETS:
             op_def = asset_def.op
             self.assertIsNotNone(op_def.retry_policy, f"{asset_def.key} missing retry policy")
-            if asset_def.key.to_user_string() == "r2_gap_refresh":
+            if asset_def.key.to_user_string() in {"r2_gap_refresh", "warehouse_data_pr"}:
                 self.assertEqual(op_def.retry_policy.max_retries, 0)
             else:
                 self.assertGreaterEqual(op_def.retry_policy.max_retries, 2)
 
-    def test_optional_refresh_is_terminal_and_fits_declared_schedule_window(self) -> None:
+    def test_optional_refreshes_follow_publication_and_fit_declared_schedule_window(self) -> None:
         full = defs.resolve_job_def(full_civic_refresh_job.name)
         fast = defs.resolve_job_def(procurement_fast_refresh_job.name)
         self.assertTrue(full.graph.has_node_named("r2_gap_refresh"))
         self.assertFalse(fast.graph.has_node_named("r2_gap_refresh"))
+        self.assertTrue(full.graph.has_node_named("warehouse_data_pr"))
+        self.assertFalse(fast.graph.has_node_named("warehouse_data_pr"))
         graph = defs.resolve_asset_graph()
         optional = next(k for k in graph.materializable_asset_keys if k.to_user_string() == "r2_gap_refresh")
         self.assertEqual({k.to_user_string() for k in graph.get(optional).parent_keys}, {"r2_full_catalog_publish"})
-        self.assertFalse(graph.get(optional).child_keys)
+        daily = next(k for k in graph.materializable_asset_keys if k.to_user_string() == "warehouse_data_pr")
+        self.assertEqual(graph.get(daily).parent_keys, {optional})
+        self.assertFalse(graph.get(daily).child_keys)
         self.assertGreaterEqual(PROCUREMENT_START_MARGIN_S, 15 * 60)
 
         # Tick direction and timezone match Dagster's scheduler, including
@@ -74,6 +80,7 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
         full_ticks = cron_string_iterator(
             year.timestamp(), full_civic_12h_schedule.cron_schedule, full_civic_12h_schedule.execution_timezone,
         )
+        dates = []
         for tick in full_ticks:
             if tick.timestamp() >= (year + timedelta(days=366)).timestamp():
                 break
@@ -86,6 +93,12 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
                 scheduled_execution_time=tick,
             ))
             self.assertEqual(float(evaluation.run_requests[0].tags[OPTIONAL_REFRESH_CUTOFF_TAG]), cutoff)
+            date_tag = evaluation.run_requests[0].tags.get(WAREHOUSE_DATA_PR_DATE_TAG)
+            self.assertEqual(date_tag, tick.strftime("%Y%m%d") if tick.hour == 18 else None)
+            if date_tag:
+                dates.append(date_tag)
+        self.assertEqual(len(dates), 366)
+        self.assertEqual(len(dates), len(set(dates)))
 
     def test_schedules_and_checks_registered(self) -> None:
         self.assertEqual(procurement_6h_schedule.cron_schedule, "15 */6 * * *")

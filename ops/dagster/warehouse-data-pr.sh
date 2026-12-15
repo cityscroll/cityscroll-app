@@ -1,0 +1,173 @@
+#!/usr/bin/env bash
+# The daily Git delivery tail. Dagster owns the shared writer and the deadline.
+set -euo pipefail
+
+date_id="${1:?scheduled date is required}"
+worktree="${2:?dedicated worktree is required}"
+source_checkout="$PWD"
+[[ "$date_id" =~ ^[0-9]{8}$ ]] || exit 2
+: "${CITYSCROLL_REPO:?source checkout is required}"
+: "${CITYSCROLL_WAREHOUSE_ROOT:?retained warehouse is required}"
+: "${GH_TOKEN:?the existing refresh automation token is required}"
+if [ ! -f "$CITYSCROLL_WAREHOUSE_ROOT/duckdb/cityscroll.duckdb" ]; then
+  echo "The retained warehouse catalog is unavailable." >&2
+  exit 1
+fi
+
+# Use the same environment credential for Git and gh, including a re-push
+# after the existing mergeability check. Do not persist it in Git config.
+export GIT_TERMINAL_PROMPT=0 GH_PROMPT_DISABLED=1
+export GIT_CONFIG_COUNT=2
+export GIT_CONFIG_KEY_0=credential.https://github.com.helper GIT_CONFIG_VALUE_0=
+export GIT_CONFIG_KEY_1=credential.https://github.com.helper GIT_CONFIG_VALUE_1='!gh auth git-credential'
+
+base=main
+prefix=data/warehouse-refresh-
+ref="refs/heads/${prefix}${date_id}"
+node="${CITYSCROLL_NODE_BIN:-node}"
+history=site/data/warehouse_refresh_run_history.json
+council=upcoming-council-meetings
+codes=procurement-codes-naics-2022,procurement-codes-nyc-commodity-directory
+pin=city-record-pin-chain
+agency="agency-procurement-history"
+FIRST_CLASS_REFRESH_STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+export FIRST_CLASS_REFRESH_STARTED_AT
+
+# Reuse just this worktree. A killed run is safe to reset on the next tick.
+# Exclude the linked toolchains from pruning and reuse the prepared checkout's
+# dependencies. The base checkout need only supply the Git worktree.
+git -C "$CITYSCROLL_REPO" fetch --quiet origin "+refs/heads/$base:refs/remotes/origin/$base"
+if [ ! -f "$worktree/.git" ]; then
+  git -C "$CITYSCROLL_REPO" worktree add --quiet --force --detach "$worktree" "origin/$base"
+fi
+cd "$worktree"
+git checkout --quiet --detach --force "origin/$base"
+git clean -ffdxq -e /node_modules -e /worker/node_modules -e /warehouse/.venv
+for directory in node_modules worker/node_modules warehouse/.venv; do
+  if [ ! -e "$directory" ] && [ -d "$source_checkout/$directory" ]; then
+    ln -s "$source_checkout/$directory" "$directory"
+  fi
+done
+
+selection="$council,$codes,$pin,$agency"
+due="$("$node" tools/first_class_refresh.mjs --list-due --datasets "$selection" --now "$FIRST_CLASS_REFRESH_STARTED_AT")"
+if [ "$("$node" -p 'JSON.parse(require("node:fs").readFileSync(0)).due_count' <<< "$due")" = 0 ]; then
+  echo "No warehouse Git outputs are due."
+  exit 0
+fi
+
+mkdir -p .artifacts
+receipt_args=()
+failed=0
+
+refresh() {
+  local datasets="$1" receipt="$2"
+  shift 2
+  receipt_args+=(--refresh-receipt "$receipt")
+  if ! "$node" tools/first_class_refresh.mjs --run-due --datasets "$datasets" \
+    --now "$FIRST_CLASS_REFRESH_STARTED_AT" --receipt-out "$receipt" "$@"; then
+    failed=1
+  fi
+}
+
+# Only complete outputs may be staged. The two code catalogs share a manifest.
+stage_complete() {
+  local receipt="$1" datasets="$2" verdict
+  shift 2
+  verdict="$("$node" --input-type=module - "$receipt" "$datasets" <<'NODE'
+import { readFileSync } from "node:fs";
+
+const [receiptPath, selected] = process.argv.slice(2);
+const { first_class_artifacts: artifacts } = JSON.parse(readFileSync("site/data/source_contracts.json", "utf8"));
+const ids = new Set(selected.split(","));
+const paths = new Set(artifacts.filter(({ id }) => ids.has(id)).map(({ public_artifact_path }) => public_artifact_path));
+const { commands } = JSON.parse(readFileSync(receiptPath, "utf8"));
+const relevant = commands.filter(({ artifact_paths }) => artifact_paths.some((path) => paths.has(path)));
+console.log(relevant.some(({ status }) => status !== "succeeded") ? "incomplete" : relevant.length ? "complete" : "not_due");
+NODE
+)"
+  case "$verdict" in
+    complete) git add -u -- "$@" ;;
+    incomplete)
+      failed=1
+      echo "Warehouse refresh incomplete for $datasets. Retaining the prior generation." >&2 ;;
+  esac
+}
+
+# Match the required search freshness gate's pinned inputs. Run Council's
+# dependents before the warehouse history acquisition can replace the spine
+# inside this worktree. The procurement release itself is published elsewhere.
+if "$node" -e 'process.exit(JSON.parse(require("node:fs").readFileSync(0)).due.some(({ id }) => id === process.argv[1]) ? 0 : 1)' "$council" <<< "$due"; then
+  "$node" tools/hydrate_r2_inputs.mjs --disposable-tree
+  "$node" tools/build_shared_procurement_read_model.mjs
+  council_receipt=.artifacts/warehouse-council-refresh.json
+  # A Git-only refresh must leave the pinned shared meeting model in place for
+  # keyword search, which required CI rebuilds against the same model.
+  refresh "$council" "$council_receipt" --preserve-tracked-primary-documents
+  stage_complete "$council_receipt" "$council" \
+    site/data/upcoming_council_meetings.json \
+    site/data/legistar_sources/verification_receipts/upcoming_council_meetings_latest.json \
+    worker/src/data/keyword_search_index_shards
+fi
+
+catalogs_receipt=.artifacts/warehouse-catalogs-refresh.json
+refresh "$codes,$pin" "$catalogs_receipt"
+stage_complete "$catalogs_receipt" "$codes" \
+  site/data/procurement_codes/naics-2022.json \
+  site/data/procurement_codes/nyc-commodity-status.json \
+  site/data/procurement_codes/nyc-commodity-categories.json \
+  site/data/procurement_code_catalog_manifest.json \
+  worker/src/data/nyc_commodity_l3_categories.json
+stage_complete "$catalogs_receipt" "$pin" \
+  site/data/city_record_pin_chain_warehouse_lookup.json \
+  worker/src/data/city_record_pin_chain_warehouse_lookup.json
+agency_receipt=.artifacts/warehouse-agency-history-refresh.json
+refresh "$agency" "$agency_receipt"
+stage_complete "$agency_receipt" "$agency" \
+  site/data/agency_procurement_history.json \
+  warehouse/receipts/proof/checkbook_contracts_population_latest.json \
+  site/data/procurement_evidence_capabilities.json \
+  site/data/source_health_observations.json
+
+if git diff --cached --quiet; then
+  echo "No warehouse-backed dataset changes."
+  exit "$failed"
+fi
+git diff --cached --name-only --diff-filter=ACMRT | "$node" tools/check_retired_refresh_paths.mjs
+
+# Keep unmerged receipts before replacing a dated tip or superseding an older
+# pull request. This rail has its own ledger so the hosted refresh cannot
+# overwrite a concurrent warehouse history append.
+pending_args=()
+remote_refs="$(git ls-remote --heads origin "${prefix}*")"
+expected=""
+index=0
+while IFS=$'\t' read -r sha remote_ref; do
+  [ -n "$remote_ref" ] || continue
+  if [ "$remote_ref" = "$ref" ]; then expected="$sha"; fi
+  if git merge-base --is-ancestor "$sha" HEAD 2>/dev/null; then continue; fi
+  git fetch --quiet --no-tags --refmap= origin "$remote_ref"
+  if git cat-file -e "FETCH_HEAD:$history" 2>/dev/null; then
+    path=".artifacts/pending-warehouse-history-$index.json"
+    git show "FETCH_HEAD:$history" > "$path"
+    pending_args+=(--pending-receipt "$path")
+    index=$((index + 1))
+  fi
+done <<< "$remote_refs"
+
+GITHUB_EVENT_NAME=schedule "$node" tools/first_class_refresh_run_receipt.mjs \
+  --warehouse-history --datasets "$selection" "${receipt_args[@]}" ${pending_args[@]+"${pending_args[@]}"}
+git add -- "$history"
+git commit --quiet -m "Refresh warehouse-backed resident datasets"
+git checkout --quiet -B "${ref#refs/heads/}"
+bash tools/publish_refresh_data_commit.sh "$base"
+if git diff --quiet HEAD^ HEAD -- . ":(exclude)$history"; then
+  echo "The current base already contains the warehouse dataset changes."
+  exit "$failed"
+fi
+git -c pack.threads=1 -c pack.windowMemory=128m -c pack.packSizeLimit=256m push --quiet \
+  --force-with-lease="$ref:$expected" origin "HEAD:$ref"
+WAREHOUSE_REFRESH_KEEP_PREDECESSORS="$failed" \
+  bash tools/open_warehouse_refresh_pr.sh "${ref#refs/heads/}" "$base" "$prefix"
+"$node" tools/check_unmerged_refresh_pr.mjs || echo "The unmerged refresh check could not finish." >&2
+exit "$failed"

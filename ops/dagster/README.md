@@ -4,7 +4,7 @@ Self-hosted Dagster code location replacing the monolithic 1x/day `com.cityscrol
 
 ## Why Dagster
 - **Per-cohort failure isolation:** `cohort_procurement` (`shared-procurement-read-model` + `money-award-links`) refreshes and promotes its immutable R2 release group independently of `cohort_meetings`, `cohort_land_use`, and `cohort_contracts_awards`.
-- **Automatic exponential backoff retries:** The existing cohorts retry with exponential backoff. The terminal data-store gap refresh has no retries and skips when its schedule window has expired.
+- **Automatic exponential backoff retries:** The existing cohorts retry with exponential backoff. The data-store gap and Git delivery steps skip expired windows and have no retries.
 - **High-cadence recovery windows:** `procurement_6h_schedule` runs every 6 hours (4 recovery windows inside the 36h data-plane SLO) and `full_civic_12h_schedule` runs twice daily.
 - **Unified R2 hydration:** `r2_pinned_inputs` invokes `tools/hydrate_r2_inputs.mjs --disposable-tree --include-procurement --allow-stale-procurement` on a clean worktree before any builder runs.
 - **Consumer hydration, then producer rebuild:** hydration gives every reader in the tree the active procurement group and leaves a consumer receipt for it. `cohort_procurement` is the producer of the next group, so it runs `tools/rebuild_procurement_release_group.mjs`, which retires that receipt, reruns the fresh inputs the model seals (awards, the Checkbook spine, registered contracts, payments) together with the award links and the sealed model in one run of the shared refresh graph, and exits non-zero unless they are one new cohort. Staging and promotion run only after it succeeds and keep their own freshness, skew, identity and source-cohort checks. The same reviewed release-group switches as the shell runner control staging and activation. Receipts left in the reused worktree by an earlier run are removed before each run.
@@ -14,13 +14,14 @@ Self-hosted Dagster code location replacing the monolithic 1x/day `com.cityscrol
 ## Refresh parity
 
 The [parity tables](refresh-parity.md) map the former daily refresh to the
-current producers and list the five Git-tracked outputs for a separate
-follow-up. The twice-daily job ends with a due check for three data-store
-datasets. Its isolated workspace uses `rsync` on the warehouse machine.
+current producers. The twice-daily job checks three data-store datasets after
+publication. The evening run then checks five Git-tracked datasets for a dated
+data pull request. Git delivery uses the installed warehouse refresh automation
+token for both the branch push and pull request.
 
 After merge, re-sync the installed orchestration copy on the warehouse machine
-and reload the code location so the full schedule picks up the new asset and
-cutoff tag.
+and reload the code location so the full schedule picks up the Git delivery
+asset and daily date tag.
 
 ## Local / Operator Setup
 

@@ -53,6 +53,12 @@ bash "$SCRIPT_DIR/queue_automation_pr_after_checks.sh" "$current_pr" "$head_sha"
 head_sha="$(git rev-parse HEAD)"
 echo "Queued pull request #${current_pr} at ${head_sha}."
 
+# A partial refresh can ship its complete datasets, but may not carry the
+# full data generation in an older pull request.
+if [ "${WAREHOUSE_REFRESH_KEEP_PREDECESSORS:-0}" = 1 ]; then
+  exit 0
+fi
+
 # A dated branch is useful evidence for a particular run, but its pull request
 # is not an independent release after a newer run has rebuilt from current
 # main. Keep exactly one open warehouse refresh: the queued head above. Never

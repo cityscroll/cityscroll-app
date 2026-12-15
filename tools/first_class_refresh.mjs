@@ -1140,9 +1140,14 @@ export function runRefreshCommands(registry, options = {}) {
         });
         continue;
       }
-      const result = spawnStep(command);
+      // Git-only delivery must keep the same pinned meeting model the
+      // required search check reads. Full rebuilds retain their usual mode.
+      const materializerCommand = options.preserveTrackedPrimaryDocuments && materializerPath === "tools/build_primary_documents.mjs"
+        ? [...command, "--preserve-tracked"]
+        : command;
+      const result = spawnStep(materializerCommand);
       const status = result?.error || result?.status !== 0 ? "failed" : "succeeded";
-      record("dependent-materializer", command, consumers, status, result?.status ?? null, { reason: result?.reason });
+      record("dependent-materializer", materializerCommand, consumers, status, result?.status ?? null, { reason: result?.reason });
     }
   } finally {
     cleanInputs();
@@ -1251,6 +1256,7 @@ function main(argv = process.argv.slice(2)) {
       rail: option(argv, "--rail", "all"),
       tier,
       datasetIds,
+      preserveTrackedPrimaryDocuments: argv.includes("--preserve-tracked-primary-documents"),
     });
     const output = resolve(root, option(argv, "--receipt-out", relative(root, RECEIPT_PATH)));
     writeJson(output, refreshReceipt);

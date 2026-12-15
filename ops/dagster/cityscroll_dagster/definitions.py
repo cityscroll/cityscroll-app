@@ -4,6 +4,7 @@ import shutil
 import subprocess
 from pathlib import Path
 from typing import Optional
+from zoneinfo import ZoneInfo
 
 from dagster import (
     AssetSelection,
@@ -18,6 +19,7 @@ from dagster._utils.schedules import cron_string_iterator
 from cityscroll_dagster.assets import (
     OPTIONAL_REFRESH_CUTOFF_TAG,
     PROCUREMENT_START_MARGIN_S,
+    WAREHOUSE_DATA_PR_DATE_TAG,
     check_procurement_freshness_slo,
     cohort_contracts_awards,
     cohort_entity_geo_lookup,
@@ -27,6 +29,7 @@ from cityscroll_dagster.assets import (
     r2_full_catalog_publish,
     r2_gap_refresh,
     r2_pinned_inputs,
+    warehouse_data_pr,
     warehouse_priority_acquire,
 )
 
@@ -40,6 +43,7 @@ ALL_ASSETS = [
     cohort_entity_geo_lookup,
     r2_full_catalog_publish,
     r2_gap_refresh,
+    warehouse_data_pr,
 ]
 
 # Every asset works in the one staging worktree and writes the one retained
@@ -84,11 +88,15 @@ procurement_6h_schedule = ScheduleDefinition(
 
 
 def _optional_refresh_tags(context) -> dict[str, str]:
-    tick = context.scheduled_execution_time.timestamp()
+    scheduled = context.scheduled_execution_time.astimezone(ZoneInfo(procurement_6h_schedule.execution_timezone))
+    tick = scheduled.timestamp()
     next_procurement = next(cron_string_iterator(
         tick + 1, procurement_6h_schedule.cron_schedule, procurement_6h_schedule.execution_timezone,
     ))
-    return {OPTIONAL_REFRESH_CUTOFF_TAG: str(next_procurement.timestamp() - PROCUREMENT_START_MARGIN_S)}
+    tags = {OPTIONAL_REFRESH_CUTOFF_TAG: str(next_procurement.timestamp() - PROCUREMENT_START_MARGIN_S)}
+    if scheduled.hour == 18:
+        tags[WAREHOUSE_DATA_PR_DATE_TAG] = scheduled.strftime("%Y%m%d")
+    return tags
 
 
 full_civic_12h_schedule = ScheduleDefinition(
