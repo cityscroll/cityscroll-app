@@ -337,12 +337,13 @@ function contradictoryPage(xml) {
     && !xml.includes("<transaction>");
 }
 
-export async function verifyCheckbook(contract) {
+// determinism-lint: inject clock callers can supply a fixed instant; live monitoring defaults to its observation time
+export async function verifyCheckbook(contract, { now = Date.now() } = {}) {
   let xml = await fetchCheckbookPage(contract);
   const retry = contract.data_type === "Contracts" && contract.max_stale_days && contradictoryPage(xml);
   if (retry) {
-    const now = new Date();
-    const fiscalYear = now.getUTCFullYear() + (now.getUTCMonth() >= 6 ? 1 : 0);
+    const observedAt = new Date(now);
+    const fiscalYear = observedAt.getUTCFullYear() + (observedAt.getUTCMonth() >= 6 ? 1 : 0);
     xml = await fetchCheckbookPage(contract, fiscalYear);
     if (contradictoryPage(xml)) throw new Error(`${contract.id}: upstream_unavailable empty page despite matching records`);
   }
@@ -979,7 +980,7 @@ async function verifyXlsx(contract) {
 
 export async function verifyLiveContract(contract, options = {}) {
   if (contract.kind === "socrata") return verifySocrata(contract, options);
-  if (contract.kind === "checkbook") return verifyCheckbook(contract);
+  if (contract.kind === "checkbook") return verifyCheckbook(contract, options);
   if (contract.kind === "arcgis") return verifyArcgis(contract);
   if (contract.kind === "geosearch") return verifyGeosearch(contract, options);
   if (contract.kind === "html") return verifyHtml(contract);
