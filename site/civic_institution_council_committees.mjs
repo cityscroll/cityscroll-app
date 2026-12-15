@@ -118,7 +118,12 @@ export function verifyCommitteeMeetingJoin(row = {}, { meetingOutcomes = null } 
   const meetingId = exactText(row.meeting_id, 160);
   const eventId = exactText(row.event_id, 40);
   const eventBodyId = exactBodyId(row.event_body_id);
-  if (!bodyId || !requestId || !eventId || !eventBodyId) {
+  const isDirectLegistarEvent = !requestId
+    && Boolean(eventId)
+    && row.source_system === "nyc_legistar_events"
+    && meetingId === `meeting:nyc_legistar_events:${eventId}`;
+
+  if (!bodyId || !eventId || !eventBodyId || (!requestId && !isDirectLegistarEvent)) {
     return Object.freeze({ accepted: false, reason: "exact_join_fields_missing" });
   }
   if (eventBodyId !== bodyId) {
@@ -127,13 +132,13 @@ export function verifyCommitteeMeetingJoin(row = {}, { meetingOutcomes = null } 
   if (row.join_method !== COMMITTEE_PROCEEDING_JOIN_METHOD) {
     return Object.freeze({ accepted: false, reason: "join_method_not_exact_event_body_id" });
   }
-  if (meetingId !== `meeting:city_record:${requestId}`) {
+  if (!isDirectLegistarEvent && meetingId !== `meeting:city_record:${requestId}`) {
     return Object.freeze({ accepted: false, reason: "meeting_id_mismatch" });
   }
   if (isNameOnlyCommitteeIdentity(row.committee_name) && !bodyId) {
     return Object.freeze({ accepted: false, reason: "name_only_committee" });
   }
-  if (meetingOutcomes) {
+  if (meetingOutcomes && !isDirectLegistarEvent) {
     const outcome = outcomeForNotice(meetingOutcomes, requestId);
     if (!outcome || exactText(outcome.event?.event_id, 40) !== eventId) {
       return Object.freeze({ accepted: false, reason: "event_receipt_missing" });
@@ -142,7 +147,7 @@ export function verifyCommitteeMeetingJoin(row = {}, { meetingOutcomes = null } 
   return Object.freeze({
     accepted: true,
     body_id: bodyId,
-    request_id: requestId,
+    request_id: requestId || null,
     meeting_id: meetingId,
     event_id: eventId,
     event_body_id: eventBodyId,
@@ -197,12 +202,13 @@ function hasCommitteeCandidate(node, generatedAt) {
 }
 
 function hostsMeetingCandidate(row, join, generatedAt) {
+  const suffix = join.request_id || exactText(row.event_date, 32) || join.event_id;
   return {
     subject: `committee:${join.body_id}`,
     object: join.meeting_id,
     objectDisplayName: exactText(row.committee_name, 240)
-      ? `${exactText(row.committee_name, 240)} · ${join.request_id}`
-      : join.request_id,
+      ? `${exactText(row.committee_name, 240)} · ${suffix}`
+      : suffix,
     objectHref: `/meetings/${encodeURIComponent(join.meeting_id)}`,
     subjectHref: `/committees/${encodeURIComponent(join.body_id)}/`,
     relation: "hosts_meeting",
@@ -217,13 +223,13 @@ function hostsMeetingCandidate(row, join, generatedAt) {
       sourceRecordId: join.event_id,
       sourceField: row.source_field || "eventbodyid",
       sourceValue: join.event_body_id,
-      sourceUrl: row.source_url,
+      sourceUrl: row.source_url || row.legistar_event_url,
       sourceDataset: "nyc_legistar_events",
       observedAt: row.observed_at || generatedAt,
     }),
     evidenceRefs: [
       join.meeting_id,
-      `city_record:${join.request_id}`,
+      ...(join.request_id ? [`city_record:${join.request_id}`] : []),
       row.source_receipt || `legistar:event:${join.event_id}:eventbodyid`,
     ],
   };
@@ -530,7 +536,10 @@ export function councilCommitteeRolesForInstitution(canonicalId, inputs = {}) {
   const resolved = resolveCouncilCommitteeRoles(inputs);
   const proceedingBodyIds = new Set([
     ZONING_FRANCHISES_BODY_ID,
-    ...proceedingRows(inputs.proceedings || defaultProceedings).map((row) => exactBodyId(row.body_id)).filter(Boolean),
+    ...proceedingRows(inputs.proceedings || defaultProceedings)
+      .filter((row) => Boolean(exactRequestId(row.request_id)))
+      .map((row) => exactBodyId(row.body_id))
+      .filter(Boolean),
   ]);
   const keep = (edge) => (
     (edge.relation_id === "has_committee" && proceedingBodyIds.has(exactBodyId(edge.to)))
