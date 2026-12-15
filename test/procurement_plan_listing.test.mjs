@@ -245,8 +245,8 @@ test("(v) the generated index equals a rebuild and a recount; a one-row change i
   assert.equal(index.schema, PLAN_INDEX_SCHEMA);
   assert.equal(index.source_manifest.sha256, sha256(FULL_MANIFEST_BYTES));
   assert.deepEqual(index.totals, {
-    rows_held: 11829, rows_listable: 11829, withheld: { workbook_list_row: 0 },
-    by_source: { ll1: { rows_held: 2832, rows_listable: 2832, workbooks: 32 }, ll63: { rows_held: 8997, rows_listable: 8997, workbooks: 102 } },
+    rows_held: 11834, rows_listable: 11834, withheld: { workbook_list_row: 0 },
+    by_source: { ll1: { rows_held: 2832, rows_listable: 2832, workbooks: 32 }, ll63: { rows_held: 9002, rows_listable: 9002, workbooks: 102 } },
   });
   assert.ok(Buffer.byteLength(committedBytes) < 128 * 1024);
   for (const agency of index.agencies) {
@@ -284,7 +284,7 @@ test("(v) the plan families register in the existing v3 capability registry with
   const [ll1, ll63] = planCapabilityFamilies(index);
   assert.equal(ll1.id, "agency-plans-ll1");
   assert.equal(ll63.id, "agency-plans-ll63");
-  assert.equal(ll1.source_as_of, "2026-12-10");
+  assert.equal(ll1.source_as_of, "2026-12-15");
   assert.equal(ll1.agency_ids.length, 32);
   assert.equal(ll63.agency_ids.length, 36);
   const registryHasPlans = current.families.some((f) => f.id === "agency-plans-ll1" || f.id === "agency-plans-ll63");

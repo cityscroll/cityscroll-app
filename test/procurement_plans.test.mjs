@@ -350,7 +350,7 @@ test("RC-1 public materialization uses receipt-backed Pages-safe shards", () => 
     "utf8",
   ));
   const receipt = JSON.parse(readFileSync(
-    join(ROOT, "site/data/procurement_plan_sources/verification_receipts/procurement_plans_2026-12-10.json"),
+    join(ROOT, "site/data/procurement_plan_sources/verification_receipts/procurement_plans_2026-12-15.json"),
     "utf8",
   ));
   assert.equal(manifest.schema, "cityscroll.procurement_planning.manifest.v1");
@@ -361,6 +361,8 @@ test("RC-1 public materialization uses receipt-backed Pages-safe shards", () => 
     "utf8",
   ));
   assert.equal(lookup.schema, "cityscroll.procurement_planning.thread-lookup.v1");
+  assert.equal(receipt.observed_at, manifest.generated_at);
+  assert.equal(lookup.generated_at, manifest.generated_at);
   assert.equal(receipt.payload_contract.production_bridge_edges, lookup.rows.length);
   assert.ok(lookup.rows.length > 0, "prefix re-measure ships bridge edges");
   assert.ok(
