@@ -11,6 +11,12 @@ const digests = JSON.parse(readFileSync(join(SITE, "data/district_weekly_digests
 const crossDomain = JSON.parse(readFileSync(join(SITE, "data/property_cross_domain_lookup.json"), "utf8"));
 const taxLien = JSON.parse(readFileSync(join(SITE, "data/tax_lien_sale_bbl.json"), "utf8"));
 const cofo = JSON.parse(readFileSync(join(SITE, "data/dob_cofo_lookup.json"), "utf8"));
+const propertyObservations = existsSync(join(SITE, "data/property_domain_observations.json"))
+  ? JSON.parse(readFileSync(join(SITE, "data/property_domain_observations.json"), "utf8"))
+  : null;
+const landPlaceMembership = existsSync(join(SITE, "data/land_place_membership.json"))
+  ? JSON.parse(readFileSync(join(SITE, "data/land_place_membership.json"), "utf8"))
+  : null;
 
 export function composedObjectDocumentOutputs() {
   const outputs = [];
@@ -23,7 +29,7 @@ export function composedObjectDocumentOutputs() {
     outputs.push([join(SITE, districtDigestPath(district), "index.html"), renderComposedObjectDocument(view)]);
   }
   for (const bbl of Object.keys(crossDomain.by_bbl || {}).sort()) {
-    const view = buildParcelBiographyView({ bbl, crossDomain, taxLien, cofo });
+    const view = buildParcelBiographyView({ bbl, crossDomain, taxLien, cofo, propertyObservations, landPlaceMembership });
     if (view) outputs.push([join(SITE, parcelPath(bbl), "index.html"), renderComposedObjectDocument(view)]);
   }
   return outputs;
