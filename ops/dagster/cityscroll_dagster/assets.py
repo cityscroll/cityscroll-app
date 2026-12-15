@@ -8,8 +8,10 @@ and promoting cleanly to Cloudflare R2.
 """
 import datetime as _dt
 import json
+import math
 import os
 import subprocess
+import time
 import urllib.request
 from collections.abc import Iterator
 from pathlib import Path
@@ -61,19 +63,28 @@ DOE_CENSUS_CHECK = "doe_census_acceptance"
 # The rebuild bounds each of its commands itself (90 minutes by default). This
 # outer bound only stops a run that no longer makes progress at all.
 PROCUREMENT_REBUILD_TIMEOUT_S = 4 * 60 * 60
+OPTIONAL_REFRESH_BUDGET_S = 120 * 60
+PROCUREMENT_START_MARGIN_S = 15 * 60
+OPTIONAL_REFRESH_CUTOFF_TAG = "cityscroll/optional_refresh_cutoff"
+OPTIONAL_REFRESH_DATASETS = {
+    "open-notice-document-listings": "open-notice-document-listings",
+    "open-procurement-documents": "open-procurement-documents",
+    "contracts-performance-evidence": "analytics-performance-evidence",
+}
+R2_CATALOG = "ops/first-class-refresh/r2-data-plane-datasets.json"
 
 
 def _node_bin(env: dict[str, str]) -> str:
     return env.get("CITYSCROLL_NODE_BIN", "node")
 
 
-def _r2_common_args(env: dict[str, str]) -> list[str]:
+def _r2_common_args(env: dict[str, str], registry: str = R2_CATALOG) -> list[str]:
     bucket = env.get("CITYSCROLL_R2_PUBLISH_BUCKET", "").strip()
     if not bucket:
         return []
     args = [
         "--registry",
-        "ops/first-class-refresh/r2-data-plane-datasets.json",
+        registry,
         "--tier",
         env.get("CITYSCROLL_R2_PUBLISH_TIER", "all"),
         "--r2-api-bucket",
@@ -531,6 +542,98 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
             "duration_s": MetadataValue.float(duration_s),
         }
     )
+
+
+@asset(
+    group_name="publish",
+    deps=[r2_full_catalog_publish],
+    retry_policy=RetryPolicy(max_retries=0),
+    description="Refresh three due data-store datasets within the remaining procurement schedule window.",
+)
+def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
+    # The cutoff comes from the original schedule tick. A late start or a run
+    # re-execution cannot borrow time from the next procurement window.
+    command = "schedule window"
+
+    def run(label: str, argv: list[str], limit_s: int, cwd: Path, env: dict[str, str]) -> None:
+        nonlocal command
+        command = label
+        remaining = min(deadline - time.monotonic(), cutoff - time.time())
+        if remaining <= 0:
+            raise TimeoutError("optional refresh window exhausted")
+        run_step(argv, cwd=cwd, env=env, timeout_s=min(remaining, limit_s), kill_process_group=True)
+
+    try:
+        cutoff = float(context.run.tags.get(OPTIONAL_REFRESH_CUTOFF_TAG, "0"))
+        remaining = cutoff - time.time()
+        if not math.isfinite(remaining) or remaining <= 0:
+            raise TimeoutError("no scheduled time remains before the procurement margin")
+        deadline = time.monotonic() + min(OPTIONAL_REFRESH_BUDGET_S, remaining)
+        env = build_refresh_env({"FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS": str(75 * 60 * 1000)})
+        if not _r2_common_args(env):
+            raise ValueError("data-store publisher is not configured")
+        workspace = resolve_staging_workspace()
+        catalog = read_json_if_exists(workspace / R2_CATALOG) or {}
+        release_ids = set(OPTIONAL_REFRESH_DATASETS.values())
+        catalog["datasets"] = [row for row in catalog.get("datasets", []) if row["dataset_id"] in release_ids]
+        if {row["dataset_id"] for row in catalog["datasets"] if row.get("git_commit") is False} != release_ids:
+            raise ValueError("optional refresh datasets must have data-store-only release contracts")
+        paths = [path for row in catalog["datasets"] for path in row["paths"]]
+
+        # The graph can write a candidate before exiting nonzero and also runs
+        # its usual dependent materializers. Keep all of those writes out of the
+        # shared worktree. Only a published generation supplies later due checks.
+        scratch = workspace.with_name(workspace.name + "-optional-refresh")
+        active = scratch / "active"
+        prior = active.readlink() if active.is_symlink() else None
+        slot = Path("b" if prior == Path("a") else "a")
+        candidate = scratch / slot
+        candidate.mkdir(parents=True, exist_ok=True)
+        run("prepare workspace", [
+            "rsync", "-a", "--delete", "--delete-excluded", "--exclude=/.git",
+            *[f"--exclude=/{path}" for path in paths],
+            f"{workspace}/", f"{candidate}/",
+        ], 10 * 60, workspace, env)
+        if prior in (Path("a"), Path("b")):
+            verified = scratch / prior
+            prior_paths = [path for path in paths if (verified / path).exists()]
+            if prior_paths:
+                run("copy verified inputs", ["rsync", "-aR", *prior_paths, f"{candidate}/"], 5 * 60, verified, env)
+
+        artifacts = candidate / ".artifacts"
+        artifacts.mkdir(exist_ok=True)
+        receipt_path = artifacts / "optional-first-class-refresh.json"
+        receipt_path.unlink(missing_ok=True)
+        node = _node_bin(env)
+        run("refresh", [
+            node, "tools/first_class_refresh.mjs", "--run-due",
+            "--datasets", ",".join(OPTIONAL_REFRESH_DATASETS), "--receipt-out", str(receipt_path),
+        ], 105 * 60, candidate, env)
+        receipt = read_json_if_exists(receipt_path) or {}
+        if receipt.get("status") != "succeeded":
+            raise ValueError("refresh incomplete, see the first-class refresh receipt")
+        if not receipt["commands"]:
+            return MaterializeResult(metadata={"status": "not_due"})
+
+        registry = artifacts / "optional-publish-catalog.json"
+        registry.write_text(json.dumps(catalog), encoding="utf-8")
+        publication = artifacts / "optional-publish-receipt.json"
+        publication.unlink(missing_ok=True)
+        run("publish", [
+            node, "tools/publish_data_release.mjs", *_r2_common_args(env, str(registry)),
+            "--skip-group-members", "--receipt-out", str(publication),
+        ], 15 * 60, candidate, env)
+        published = read_json_if_exists(publication) or {}
+        if {row["dataset_id"] for row in published.get("datasets", []) if not row.get("skipped")} != release_ids:
+            raise ValueError("publication did not verify all optional datasets")
+        next_active = scratch / "next-active"
+        next_active.unlink(missing_ok=True)
+        next_active.symlink_to(slot)
+        next_active.replace(active)
+        return MaterializeResult(metadata={"status": "published"})
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
+        context.log.warning(f"Optional refresh gap at {command}: {error}")
+        return MaterializeResult(metadata={"status": "gap", "step": command, "reason": type(error).__name__})
 
 
 @asset_check(
