@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, chmodSync 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 const scriptPath = new URL("../tools/open_warehouse_refresh_pr.sh", import.meta.url).pathname;
 const runnerPath = new URL("../ops/first-class-refresh/run-warehouse-refresh.sh", import.meta.url).pathname;
@@ -476,7 +477,7 @@ exit "$status"
   }
 });
 
-test("the warehouse runner commits eligible files when an excluded path is also ignored", () => {
+test("warehouse inputs permit a sealed procurement rebuild and only eligible files are committed", () => {
   const root = mkdtempSync(join(tmpdir(), "warehouse-refresh-ignored-"));
   try {
     const remote = join(root, "remote.git");
@@ -503,6 +504,7 @@ test("the warehouse runner commits eligible files when an excluded path is also 
     writeFileSync(join(work, "ops", "first-class-refresh", "preflight.sh"), readFileSync(preflightPath));
     writeFileSync(join(work, "tools", "publish_refresh_data_commit.sh"), readFileSync(publishPath));
     writeFileSync(join(work, "tools", "stage_declared_refresh_paths.sh"), readFileSync(stagePathsPath));
+    writeFileSync(join(work, "tools", "hydrate_r2_inputs.mjs"), "// captured by the fixture node below");
     writeFileSync(join(work, "tools", "install_worker_dependencies.sh"), "#!/usr/bin/env bash\nexit 0\n");
     writeFileSync(join(work, "tools", "with_local_a11y_python.sh"), "#!/usr/bin/env bash\n\"$@\"\n");
     writeFileSync(join(work, "tools", "open_warehouse_refresh_pr.sh"), `#!/usr/bin/env bash\n: > "${openerCalled}"\n`);
@@ -523,11 +525,20 @@ test("the warehouse runner commits eligible files when an excluded path is also 
       [
         "#!/usr/bin/env bash",
         readFixtureReceipt,
+        'if [ "$1" = "tools/hydrate_r2_inputs.mjs" ]; then',
+        '  shift',
+        '  printf "%s\\n" "$@" > "$HYDRATION_ARGS"',
+        '  mkdir -p .artifacts',
+        '  touch .artifacts/procurement-release-input-receipt.json',
+        '  exit 0',
+        'fi',
         'if [[ " $* " == *" --published-paths "* ]]; then',
         "  printf 'site\\n:(exclude)site/data/retired.json\\n:(exclude)site/data/retired_dir\\n'",
         "  exit 0",
         "fi",
         'if [ "$2" = "--run-due" ]; then',
+        '  [ -s "$HYDRATION_ARGS" ] || exit 1',
+        '  [ ! -e .artifacts/procurement-release-input-receipt.json ] || exit 1',
         ...writeFixtureReceipt,
         "  printf '{\"vintage\":\"second\"}\\n' > site/data/dataset.json",
         "  printf '{\"new\":1}\\n' > \"site/data/new file.json\"",
@@ -549,10 +560,16 @@ test("the warehouse runner commits eligible files when an excluded path is also 
     const result = run("bash", [join(work, "ops", "first-class-refresh", "run-warehouse-refresh.sh"), "--in-worktree"], work, {
       PATH: `${binDir}:${process.env.PATH}`,
       REAL_NODE: process.execPath,
+      HYDRATION_ARGS: join(root, "hydration-args"),
+      CITYSCROLL_SKIP_R2_HYDRATE: "0",
       CITYSCROLL_REPO: work,
       CITYSCROLL_WAREHOUSE_ROOT: warehouse,
     });
     assert.equal(result.status, 0, `${result.stderr}\n${result.stdout}`);
+    const args = readFileSync(join(root, "hydration-args"), "utf8").trim().split("\n");
+    assert.ok(args.includes("--disposable-tree"));
+    const producers = run(process.execPath, [fileURLToPath(new URL("./helpers/warehouse_procurement.mjs", import.meta.url)), ...args], work);
+    assert.equal(producers.status, 0, producers.stderr);
     const committed = git(work, "-c", "core.quotePath=false", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD")
       .split("\n")
       .filter(Boolean);

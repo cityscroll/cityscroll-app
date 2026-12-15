@@ -837,7 +837,7 @@ function warehouseInputs(root, artifactsById, spawnStep) {
         const bytes = readFileSync(spine);
         const doc = JSON.parse(bytes);
         if (!doc?.rows || !doc?.sources) throw new Error("invalid procurement spine");
-        if (temporaryFiles.has(spine)) seedDigest = sha256Bytes(bytes);
+        seedDigest = sha256Bytes(bytes);
       }
     } catch (error) {
       result = { exitCode: null, reason: error.message };
