@@ -1544,7 +1544,15 @@ test("a verified geography hold skips only its own work and a real failure stays
     },
   });
   const retained = run(3);
-  assert.equal(retained.status, "succeeded");
+  assert.equal(retained.status, "partial");
+  assert.doesNotThrow(() => assertFirstClassRefreshSucceeded(retained));
+  const geo = registry.first_class_artifacts.find((item) => item.id === "community-board-geography");
+  const state = (refreshReceipt) => buildFirstClassFreshnessReport({first_class_artifacts: [geo]}, {
+    now: "2026-12-15T12:00:00Z", servedVintages: {[geo.id]: {vintage: "2026-11-01T00:00:00Z", population: 59}},
+    refreshReceipt,
+  }).surfaces[0].freshness_state;
+  assert.equal(state(null), "fresh");
+  assert.equal(state(retained), "degraded");
   assert.equal(retained.commands.length, 4);
   for (const row of retained.commands) {
     assert.equal(row.status, "skipped");

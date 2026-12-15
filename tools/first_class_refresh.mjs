@@ -432,10 +432,12 @@ export function buildScheduledRefreshPlan(registry, { r2Registry = null } = {}) 
   };
 }
 
-function failedSources(refreshReceipt) {
+function degradedSources(refreshReceipt) {
   const result = new Set();
   for (const row of refreshReceipt?.commands || []) {
-    if (row.status === "failed" || row.blocked_by) for (const sourceId of row.source_contract_ids || []) result.add(sourceId);
+    if (row.status === "failed" || row.blocked_by || row.retained_generation) {
+      for (const sourceId of row.source_contract_ids || []) result.add(sourceId);
+    }
   }
   return result;
 }
@@ -445,7 +447,7 @@ export function buildFirstClassFreshnessReport(registry, options = {}) {
   const now = validInstant(options.now || new Date().toISOString());
   if (!now) throw new Error("first-class freshness report requires a valid evaluation timestamp");
   const healthBySource = new Map((options.observations?.observations || []).map((row) => [row.source_id, row.health?.status]));
-  const failed = failedSources(options.refreshReceipt);
+  const failed = degradedSources(options.refreshReceipt);
   const surfaces = (registry?.first_class_artifacts || []).map((artifact) => {
     const source = effectiveArtifactSource(root, artifact, options.servedVintages);
     const ageHours = source.vintage == null ? null : (Date.parse(now) - Date.parse(source.vintage)) / 3_600_000;
@@ -1098,7 +1100,9 @@ export function runRefreshCommands(registry, options = {}) {
           reason = error.message;
         }
       }
-      record(kind, command, consumers, status, result?.status ?? null, { reason });
+      record(kind, command, consumers, status, result?.status ?? null, {
+        reason, ...(status === "skipped" ? { retained_generation: true } : {}),
+      });
     }
     visiting.delete(key);
     outcomes.set(key, status);
@@ -1170,7 +1174,7 @@ export function runRefreshCommands(registry, options = {}) {
   return {
     schema: FIRST_CLASS_REFRESH_RECEIPT_SCHEMA,
     generated_at: now,
-    status: requiredFailure ? "failed" : commands.some((row) => row.status === "failed" || row.blocked_by) ? "partial" : "succeeded",
+    status: requiredFailure ? "failed" : commands.some((row) => row.status === "failed" || row.blocked_by || row.retained_generation) ? "partial" : "succeeded",
     commands,
   };
 }

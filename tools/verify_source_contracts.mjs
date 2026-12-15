@@ -325,14 +325,24 @@ export async function verifyCheckbook(contract) {
   if (missing.length) throw new Error(`${contract.id}: missing XML fields ${missing.join(", ")}`);
   if (contract.max_stale_days) {
     let date = -Infinity;
+    let dated = 0;
     for (const [, transaction] of xml.matchAll(/<transaction>([\s\S]*?)<\/transaction>/g)) {
       const raw = transaction.match(/<prime_contract_registration_date>([^<]+)<\/prime_contract_registration_date>/)?.[1];
       const instant = parsePublisherInstant(raw);
-      if (Number.isFinite(instant) && ageDays(instant) >= 0) date = Math.max(date, instant);
+      if (Number.isFinite(instant) && ageDays(instant) >= 0) {
+        dated++;
+        date = Math.max(date, instant);
+      }
     }
     if (!Number.isFinite(date)) throw new Error(`${contract.id}: no contract registration freshness date`);
     const age = ageDays(date);
     if (age > contract.max_stale_days) {
+      // A recent row proves activity. Absence proves nothing on a truncated
+      // or partially dated page, so fail the monitor without alleging staleness.
+      const total = Number(xml.match(/<record_count>\s*(\d+)\s*<\/record_count>/)?.[1]);
+      if (total !== dated) {
+        throw new Error(`${contract.id}: registration freshness undetermined; incomplete bounded sample of ${dated} dated contracts`);
+      }
       throw staleFinding(contract, {
         clockField: "prime_contract_registration_date",
         publisherAt: date,
