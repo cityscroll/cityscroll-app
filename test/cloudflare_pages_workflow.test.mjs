@@ -223,3 +223,13 @@ test("post-deploy smoke checks the deployed Contracts snapshot freshness", () =>
   assert.match(smoke, /CROL_CONTRACTS_FRESHNESS_STRICT: "1"/);
   assert.match(smoke, /python3 test\/functional\/48_contracts_freshness_live\.py/);
 });
+
+test("artifact-fidelity edge smoke runs against built _site in PR CI and before production deploy", () => {
+  const ci = read(".github/workflows/ci.yml");
+  assert.match(ci, /tools\/smoke_pages_edge_artifact\.mjs --site-dir _site/);
+
+  const deploy = read(".github/workflows/deploy-cloudflare-pages.yml");
+  const edgeSmoke = deploy.indexOf("tools/smoke_pages_edge_artifact.mjs --site-dir _site");
+  const pagesDeploy = deploy.indexOf("pages deploy _site");
+  assert.ok(edgeSmoke >= 0 && edgeSmoke < pagesDeploy, "edge artifact smoke must gate before pages deploy");
+});

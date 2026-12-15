@@ -173,6 +173,7 @@ jobs:
         run: |
           node tools/check_pages_bundle_sizes.mjs --site-dir _site
           node tools/measure_pages_functions_bundle.mjs
+          node tools/smoke_pages_edge_artifact.mjs --site-dir _site
       - name: Deploy to Cloudflare Pages
         id: deploy
         uses: cloudflare/wrangler-action@v3.14.1

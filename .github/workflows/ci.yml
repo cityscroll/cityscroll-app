@@ -107,6 +107,7 @@ jobs:
               - '.github/actions/setup-playwright/**'
               - '.node-version'
               - '.github/workflows/deploy-cloudflare-pages.yml'
+              - 'tools/smoke_pages_edge_artifact.mjs'
             # Subset of frontend that can move the static 20-sample budget.
             # Excludes site/data/** (receipts, join JSON), pure Markdown under site/,
             # and deploy workflow metadata that a11y still wants as frontend.
@@ -1281,6 +1282,9 @@ jobs:
       - name: Check Cloudflare Pages per-file size budget
         if: success() && needs.changes.outputs.unit_full == 'true' && (needs.changes.outputs.frontend == 'true' || needs.changes.outputs.perf == 'true')
         run: node tools/check_pages_bundle_sizes.mjs --site-dir _site
+      - name: Smoke Cloudflare Pages edge worker against built _site artifact
+        if: success() && needs.changes.outputs.unit_full == 'true' && (needs.changes.outputs.frontend == 'true' || needs.changes.outputs.perf == 'true')
+        run: node tools/smoke_pages_edge_artifact.mjs --site-dir _site
       - name: Save exact-input site cache
         if: success() && needs.changes.outputs.unit_full == 'true' && (needs.changes.outputs.frontend == 'true' || needs.changes.outputs.perf == 'true') && steps.cached-site.outputs.ready != 'true'
         uses: actions/cache/save@v4
