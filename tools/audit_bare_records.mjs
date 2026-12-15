@@ -1,0 +1,419 @@
+#!/usr/bin/env node
+/**
+ * Deterministic bare-record and civic graph-binding scorecard.
+ *
+ * Measures sparse/dead-end entity surfaces across committed and hydrated
+ * CityScroll artifacts without network access or side effects.
+ *
+ * Usage:
+ *   node tools/audit_bare_records.mjs
+ *   node tools/audit_bare_records.mjs --json
+ *   node tools/audit_bare_records.mjs --check [--max-browse-dead-pills 0]
+ */
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { BROWSE_GROUPS } from "../site/browse_view.mjs";
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+export const SCORECARD_SCHEMA = "cityscroll.bare_record_scorecard.v1";
+
+function readJsonIfExists(filePath) {
+  if (!existsSync(filePath)) return null;
+  return JSON.parse(readFileSync(filePath, "utf8"));
+}
+
+function roundRate(numerator, denominator) {
+  if (!denominator || denominator <= 0) return 0;
+  return Number((numerator / denominator).toFixed(4));
+}
+
+export function auditBrowseGroups(groups = BROWSE_GROUPS) {
+  const list = Array.isArray(groups) ? groups : [];
+  let totalPills = 0;
+  const deadPills = [];
+  for (const group of list) {
+    const children = Array.isArray(group?.children) ? group.children : [];
+    for (const child of children) {
+      totalPills += 1;
+      const hasDestination = Boolean(
+        (typeof child?.route === "string" && child.route.trim()) ||
+          (typeof child?.facet === "string" && child.facet.trim()),
+      );
+      if (!hasDestination) {
+        deadPills.push({
+          group_id: String(group?.id || ""),
+          child_id: String(child?.id || ""),
+          label: String(child?.label || ""),
+        });
+      }
+    }
+  }
+  return {
+    available: true,
+    group_count: list.length,
+    total_pills: totalPills,
+    dead_pill_count: deadPills.length,
+    dead_pill_rate: roundRate(deadPills.length, totalPills),
+    dead_pills: deadPills,
+  };
+}
+
+export function auditParcels(doc) {
+  if (!doc || typeof doc !== "object" || !doc.by_bbl || typeof doc.by_bbl !== "object") {
+    return {
+      available: false,
+      reason: "site/data/property_cross_domain_lookup.json not hydrated",
+    };
+  }
+  const entries = Object.values(doc.by_bbl);
+  let singleSectionCount = 0;
+  let singleRecordCount = 0;
+  let withAgencyNameCount = 0;
+  let withLandProjectsCount = 0;
+  let withLl48Count = 0;
+
+  for (const row of entries) {
+    const notices = Array.isArray(row?.property_notices) ? row.property_notices : [];
+    const projects = Array.isArray(row?.land_projects) ? row.land_projects : [];
+    const ll48List = Array.isArray(row?.ll48)
+      ? row.ll48
+      : row?.ll48 && typeof row.ll48 === "object" && Object.keys(row.ll48).length > 0
+        ? [row.ll48]
+        : [];
+
+    const activeSections =
+      (notices.length > 0 ? 1 : 0) +
+      (projects.length > 0 ? 1 : 0) +
+      (ll48List.length > 0 ? 1 : 0);
+    const totalRecords = notices.length + projects.length + ll48List.length;
+
+    if (activeSections <= 1) singleSectionCount += 1;
+    if (totalRecords <= 1) singleRecordCount += 1;
+    if (projects.length > 0) withLandProjectsCount += 1;
+    if (ll48List.length > 0) withLl48Count += 1;
+    if (notices.some((n) => typeof n?.agency_name === "string" && n.agency_name.trim().length > 0)) {
+      withAgencyNameCount += 1;
+    }
+  }
+
+  return {
+    available: true,
+    generated_at: doc.generated_at || null,
+    parcel_count: entries.length,
+    single_section_count: singleSectionCount,
+    single_section_rate: roundRate(singleSectionCount, entries.length),
+    single_record_count: singleRecordCount,
+    single_record_rate: roundRate(singleRecordCount, entries.length),
+    with_agency_name_count: withAgencyNameCount,
+    with_land_projects_count: withLandProjectsCount,
+    with_ll48_count: withLl48Count,
+  };
+}
+
+export function auditVendors(footprintDoc, dosDoc) {
+  if (!footprintDoc || !Array.isArray(footprintDoc.rows)) {
+    return {
+      available: false,
+      reason: "site/data/vendor_footprint_coverage.json missing or malformed",
+    };
+  }
+  const rows = footprintDoc.rows;
+  let singleEligibleCount = 0;
+  let unlinkedCount = 0;
+  let multiEligibleCount = 0;
+
+  for (const raw of rows) {
+    const parts = String(raw || "").split("|");
+    const linked = Number.parseInt(parts[1] || "0", 10) || 0;
+    const eligible = Number.parseInt(parts[2] || "0", 10) || 0;
+    if (eligible <= 1) singleEligibleCount += 1;
+    else multiEligibleCount += 1;
+    if (linked <= 0) unlinkedCount += 1;
+  }
+
+  const dosMatches =
+    dosDoc && dosDoc.matches && typeof dosDoc.matches === "object"
+      ? Object.values(dosDoc.matches)
+      : [];
+  let dosOneMatchCount = 0;
+  let dosSeveralMatchesCount = 0;
+  let dosNoMatchCount = 0;
+  for (const m of dosMatches) {
+    if (m?.status === "one_match" && Array.isArray(m.records) && m.records.length === 1) {
+      dosOneMatchCount += 1;
+    } else if (m?.status === "several_matches") {
+      dosSeveralMatchesCount += 1;
+    } else {
+      dosNoMatchCount += 1;
+    }
+  }
+
+  return {
+    available: true,
+    generated_at: footprintDoc.generated_at || null,
+    vendor_count: rows.length,
+    single_eligible_contract_count: singleEligibleCount,
+    single_eligible_contract_rate: roundRate(singleEligibleCount, rows.length),
+    multi_eligible_contract_count: multiEligibleCount,
+    unlinked_award_vendor_count: unlinkedCount,
+    dos_lookup_available: Boolean(dosDoc && dosDoc.matches),
+    dos_entry_count: dosMatches.length,
+    dos_one_match_count: dosOneMatchCount,
+    dos_several_matches_count: dosSeveralMatchesCount,
+    dos_no_match_count: dosNoMatchCount,
+  };
+}
+
+export function auditCommunityBoardCensus(doc) {
+  if (!doc || typeof doc !== "object" || !doc.summary) {
+    return {
+      available: false,
+      reason: "community_board_graph_census.json missing or malformed",
+    };
+  }
+  const summary = doc.summary;
+  const totalSlots = Number(summary.board_dimension_slots || 0);
+  const modeled = Number(summary.grounded_slots_already_modeled || 0);
+  const discarded = Number(summary.source_present_but_discarded_slots || 0);
+  const unresolved = Number(summary.unresolved_slots || 0);
+  return {
+    available: true,
+    observed_on: doc.observed_on || null,
+    board_count: Number(summary.board_count || 0),
+    dimension_count: Number(summary.dimension_count || 0),
+    board_dimension_slots: totalSlots,
+    grounded_slots_already_modeled: modeled,
+    modeled_rate: roundRate(modeled, totalSlots),
+    source_present_but_discarded_slots: discarded,
+    discarded_rate: roundRate(discarded, totalSlots),
+    unresolved_slots: unresolved,
+    unresolved_rate: roundRate(unresolved, totalSlots),
+  };
+}
+
+export function auditMandateBacklinks(doc) {
+  if (!doc || typeof doc !== "object" || !doc.counts) {
+    return {
+      available: false,
+      reason: "notice_mandate_backlinks_lookup.json missing or malformed",
+    };
+  }
+  return {
+    available: true,
+    generated_at: doc.generated_at || null,
+    linked_notice_count: Number(doc.counts.notices || 0),
+    linked_edge_count: Number(doc.counts.edges || 0),
+    by_relation: { ...(doc.counts.by_relation || {}) },
+  };
+}
+
+export function auditCouncilLandMatters(doc) {
+  if (!doc || typeof doc !== "object") {
+    return {
+      available: false,
+      reason: "council_land_matter_links.json missing or malformed",
+    };
+  }
+  const matters = doc.matters && typeof doc.matters === "object" ? Object.keys(doc.matters).length : 0;
+  const projects = doc.projects && typeof doc.projects === "object" ? Object.keys(doc.projects).length : 0;
+  return {
+    available: true,
+    generated_at: doc.generated_at || null,
+    linked_matter_count: matters,
+    linked_project_count: projects,
+  };
+}
+
+function countByGrounding(items) {
+  const counts = { built: 0, partial: 0, gap: 0, other: 0 };
+  for (const item of Array.isArray(items) ? items : []) {
+    const g = String(item?.grounding || "").toLowerCase();
+    if (g === "built" || g === "partial" || g === "gap") counts[g] += 1;
+    else counts.other += 1;
+  }
+  return counts;
+}
+
+export function auditOntologyGrounding(doc) {
+  if (!doc || typeof doc !== "object") {
+    return {
+      available: false,
+      reason: "ontology/registry.v0.json missing or malformed",
+    };
+  }
+  const objectTypes = Array.isArray(doc.object_types) ? doc.object_types : [];
+  const linkTypes = Array.isArray(doc.link_types) ? doc.link_types : [];
+  const objCounts = countByGrounding(objectTypes);
+  const linkCounts = countByGrounding(linkTypes);
+  return {
+    available: true,
+    version: doc.version || null,
+    object_type_count: objectTypes.length,
+    object_types_by_grounding: objCounts,
+    object_built_rate: roundRate(objCounts.built, objectTypes.length),
+    link_type_count: linkTypes.length,
+    link_types_by_grounding: linkCounts,
+    link_built_rate: roundRate(linkCounts.built, linkTypes.length),
+  };
+}
+
+export function buildBareRecordScorecard({ root = REPO_ROOT, browseGroups = BROWSE_GROUPS } = {}) {
+  const dataDir = path.join(root, "site", "data");
+  const propertyCrossDomain = readJsonIfExists(path.join(dataDir, "property_cross_domain_lookup.json"));
+  const vendorFootprint = readJsonIfExists(path.join(dataDir, "vendor_footprint_coverage.json"));
+  const dosLookup = readJsonIfExists(path.join(dataDir, "dos_entities_vendor_lookup.json"));
+  const cbCensus = readJsonIfExists(
+    path.join(dataDir, "non_council_outcome_sources", "community_board_graph_census.json"),
+  );
+  const mandateBacklinks = readJsonIfExists(path.join(dataDir, "notice_mandate_backlinks_lookup.json"));
+  const councilLandMatters = readJsonIfExists(path.join(dataDir, "council_land_matter_links.json"));
+  const ontology = readJsonIfExists(path.join(root, "ontology", "registry.v0.json"));
+
+  return {
+    schema: SCORECARD_SCHEMA,
+    families: {
+      browse: auditBrowseGroups(browseGroups),
+      parcels: auditParcels(propertyCrossDomain),
+      vendors: auditVendors(vendorFootprint, dosLookup),
+      community_boards: auditCommunityBoardCensus(cbCensus),
+      mandate_backlinks: auditMandateBacklinks(mandateBacklinks),
+      council_land_matters: auditCouncilLandMatters(councilLandMatters),
+      ontology: auditOntologyGrounding(ontology),
+    },
+  };
+}
+
+export function evaluateScorecardChecks(scorecard, thresholds = {}) {
+  const failures = [];
+  if (!scorecard || scorecard.schema !== SCORECARD_SCHEMA) {
+    failures.push("invalid scorecard schema");
+    return { ok: false, failures };
+  }
+  const f = scorecard.families || {};
+
+  for (const required of ["browse", "vendors", "community_boards", "mandate_backlinks", "council_land_matters", "ontology"]) {
+    if (!f[required]?.available) {
+      failures.push(`required family '${required}' is unavailable: ${f[required]?.reason || "missing"}`);
+    }
+  }
+
+  if (f.browse?.available && Number.isFinite(thresholds.maxBrowseDeadPills)) {
+    if (f.browse.dead_pill_count > thresholds.maxBrowseDeadPills) {
+      failures.push(
+        `browse.dead_pill_count=${f.browse.dead_pill_count} exceeds max=${thresholds.maxBrowseDeadPills}`,
+      );
+    }
+  }
+
+  if (f.community_boards?.available && Number.isFinite(thresholds.maxCbDiscardedSlots)) {
+    if (f.community_boards.source_present_but_discarded_slots > thresholds.maxCbDiscardedSlots) {
+      failures.push(
+        `community_boards.source_present_but_discarded_slots=${f.community_boards.source_present_but_discarded_slots} exceeds max=${thresholds.maxCbDiscardedSlots}`,
+      );
+    }
+  }
+
+  if (f.parcels?.available && Number.isFinite(thresholds.maxParcelSingleSectionRate)) {
+    if (f.parcels.single_section_rate > thresholds.maxParcelSingleSectionRate) {
+      failures.push(
+        `parcels.single_section_rate=${f.parcels.single_section_rate} exceeds max=${thresholds.maxParcelSingleSectionRate}`,
+      );
+    }
+  }
+
+  if (f.ontology?.available) {
+    if (f.ontology.object_type_count <= 0) failures.push("ontology.object_type_count must be > 0");
+    if (f.ontology.link_type_count <= 0) failures.push("ontology.link_type_count must be > 0");
+  }
+
+  return { ok: failures.length === 0, failures };
+}
+
+export function formatScorecardText(scorecard) {
+  const f = scorecard.families;
+  const lines = [
+    `Bare-Record & Graph-Binding Scorecard (${scorecard.schema})`,
+    `- Browse pills: ${f.browse.total_pills} total, ${f.browse.dead_pill_count} dead (${(f.browse.dead_pill_rate * 100).toFixed(1)}%)`,
+  ];
+  if (f.parcels.available) {
+    lines.push(
+      `- Parcels: ${f.parcels.parcel_count} BBLs, ${f.parcels.single_section_count} single-section (${(f.parcels.single_section_rate * 100).toFixed(1)}%), ${f.parcels.single_record_count} single-record (${(f.parcels.single_record_rate * 100).toFixed(1)}%), ${f.parcels.with_agency_name_count} with agency_name`,
+    );
+  } else {
+    lines.push(`- Parcels: unavailable (${f.parcels.reason})`);
+  }
+  if (f.vendors.available) {
+    lines.push(
+      `- Vendors: ${f.vendors.vendor_count} indexed, ${f.vendors.single_eligible_contract_count} single-contract (${(f.vendors.single_eligible_contract_rate * 100).toFixed(1)}%), DOS one_match=${f.vendors.dos_one_match_count} several_matches=${f.vendors.dos_several_matches_count}`,
+    );
+  }
+  if (f.community_boards.available) {
+    lines.push(
+      `- Community Boards: ${f.community_boards.grounded_slots_already_modeled}/${f.community_boards.board_dimension_slots} modeled, ${f.community_boards.source_present_but_discarded_slots} discarded, ${f.community_boards.unresolved_slots} unresolved`,
+    );
+  }
+  if (f.mandate_backlinks.available) {
+    lines.push(
+      `- Mandate backlinks: ${f.mandate_backlinks.linked_notice_count} notices, ${f.mandate_backlinks.linked_edge_count} edges`,
+    );
+  }
+  if (f.council_land_matters.available) {
+    lines.push(
+      `- Council land-matter bridges: ${f.council_land_matters.linked_matter_count} matters -> ${f.council_land_matters.linked_project_count} ZAP projects`,
+    );
+  }
+  if (f.ontology.available) {
+    const o = f.ontology.object_types_by_grounding;
+    const l = f.ontology.link_types_by_grounding;
+    lines.push(
+      `- Ontology grounding: ${f.ontology.object_type_count} objects (${o.built} built, ${o.partial} partial, ${o.gap} gap); ${f.ontology.link_type_count} links (${l.built} built, ${l.partial} partial, ${l.gap} gap)`,
+    );
+  }
+  return lines.join("\n");
+}
+
+function parseArgs(argv) {
+  const opts = {
+    json: false,
+    check: false,
+    root: REPO_ROOT,
+    thresholds: {},
+  };
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--json") opts.json = true;
+    else if (arg === "--check") opts.check = true;
+    else if (arg === "--root" && argv[i + 1]) {
+      opts.root = path.resolve(argv[i + 1]);
+      i += 1;
+    } else if (arg === "--max-browse-dead-pills" && argv[i + 1]) {
+      opts.thresholds.maxBrowseDeadPills = Number(argv[i + 1]);
+      i += 1;
+    } else if (arg === "--max-cb-discarded-slots" && argv[i + 1]) {
+      opts.thresholds.maxCbDiscardedSlots = Number(argv[i + 1]);
+      i += 1;
+    } else if (arg === "--max-parcel-single-section-rate" && argv[i + 1]) {
+      opts.thresholds.maxParcelSingleSectionRate = Number(argv[i + 1]);
+      i += 1;
+    } else {
+      throw new Error(`unknown argument: ${arg}`);
+    }
+  }
+  return opts;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const opts = parseArgs(process.argv.slice(2));
+  const scorecard = buildBareRecordScorecard({ root: opts.root });
+  const evaluation = evaluateScorecardChecks(scorecard, opts.thresholds);
+  const output = opts.json
+    ? JSON.stringify({ ...scorecard, check: evaluation }, null, 2)
+    : formatScorecardText(scorecard);
+  process.stdout.write(`${output}\n`);
+  if (opts.check && !evaluation.ok) {
+    process.stderr.write(`bare-record scorecard check failed:\n- ${evaluation.failures.join("\n- ")}\n`);
+    process.exit(1);
+  }
+}
