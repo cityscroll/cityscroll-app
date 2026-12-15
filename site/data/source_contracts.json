@@ -5425,6 +5425,7 @@
       "resident_stale_behavior": "Withhold current committee-membership claims when the graph exceeds its hard age.",
       "resident_unavailable_behavior": "Show committee relationships as unavailable; never imply that committees have no members.",
       "production_evidence_field": "first_class.committee_graph",
+      "hosted_refresh_required": false,
       "freshness_source": "served_release"
     },
     {
@@ -5765,6 +5766,7 @@
       "resident_stale_behavior": "Do not describe Council calendar hearings as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show Council calendar coverage as unavailable; never report that no Council hearings exist because acquisition failed.",
       "production_evidence_field": "first_class.upcoming_council_meetings",
+      "hosted_refresh_required": false,
       "production_freshness_gate": "block"
     },
     {
@@ -6130,12 +6132,16 @@
       "source_contract_id": "ocp-recent-contract-awards",
       "acquisition_command": [
         "node",
-        "tools/build_ocp_warehouse_lookup.mjs"
+        "tools/build_money_resident_snapshot.mjs"
       ],
       "owning_builder": "tools/build_money_resident_snapshot.mjs",
       "builder_command": [
         "node",
         "tools/build_money_resident_snapshot.mjs"
+      ],
+      "depends_on": [
+        "contracts-open",
+        "ocp-awards"
       ],
       "dependent_materializers": [
         "tools/build_notice_context_lookup.mjs",
@@ -6265,6 +6271,7 @@
       "resident_stale_behavior": "Do not describe award totals as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show award coverage as unavailable; never infer that no awards exist.",
       "production_evidence_field": "first_class.ocp_awards",
+      "hosted_refresh_required": false,
       "freshness_source": "served_release"
     },
     {

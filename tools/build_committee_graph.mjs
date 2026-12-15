@@ -12,6 +12,7 @@ import {
   committeeGateAllowsPublication,
 } from "../site/committee_graph.mjs";
 import { fetchLegistarPersonOfficeRecords } from "../worker/src/lib/legistar_client.mjs";
+import { readLegistarToken } from "./build_upcoming_council_meetings_snapshot.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUTS = [
@@ -21,7 +22,6 @@ const RECEIPT = path.join(
   ROOT,
   "site/data/committee_graph/verification_receipts/committee_sample_2026-08-12.json",
 );
-const OBSERVED_AT = process.env.COMMITTEE_RETRIEVED_AT || "2026-08-12T00:00:00.000Z";
 // The publication gate is the dated 30-person sample: 20 current-term, 5 recent-former, 5 Socrata overlap.
 
 async function json(relative) {
@@ -114,7 +114,7 @@ async function main() {
     console.log(`committee graph ok sample_complete=${existingReceipt.sample_acquisition?.complete === true} publication=${existingGraph.publication}`);
     return;
   }
-  const credential = process.env.LEGISTAR_API_TOKEN || "";
+  const credential = readLegistarToken();
   if (!credential && existsSync(OUTPUTS[0])) {
     // Without a credential the sample cannot be re-verified, and the gate would
     // publish an empty graph. An empty graph reads as "these committees have no
@@ -125,6 +125,8 @@ async function main() {
       + "instead of republishing it as held",
     );
   }
+  // determinism-lint: allow clock only acquisition records the current observation; fixtures inject an instant
+  const observedAt = process.env.COMMITTEE_RETRIEVED_AT || new Date().toISOString();
   const acquisition = await acquire(sample.personIds, credential);
   if (!acquisition.sampleComplete && existsSync(OUTPUTS[0])) {
     // A refused or failed sample request cannot re-verify the gate either, and
@@ -138,7 +140,7 @@ async function main() {
     );
   }
   const gate = buildCommitteeGateReceipt({
-    observedAt: OBSERVED_AT,
+    observedAt,
     samplePersonIds: sample.personIds,
     currentPersonIds: sample.currentIds,
     formerPersonIds: sample.formerIds,
@@ -149,13 +151,13 @@ async function main() {
   });
   gate.sample_acquisition = {
     complete: acquisition.sampleComplete,
-    retrieved_at: OBSERVED_AT,
+    retrieved_at: observedAt,
     request_errors: acquisition.request_errors || [],
   };
   gate.gate.publication_allowed = committeeGateAllowsPublication(gate) && acquisition.sampleComplete;
   gate.gate.publication_status = gate.gate.publication_allowed ? "published" : "held";
   const graph = buildCommitteeGraph(acquisition.rows || [], people, {
-    retrievedAt: OBSERVED_AT,
+    retrievedAt: observedAt,
     gate: gate.gate,
   });
   graph.gate = gate;

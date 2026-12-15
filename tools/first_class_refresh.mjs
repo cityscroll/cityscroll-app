@@ -667,6 +667,7 @@ const WAREHOUSE_COMMAND_INPUTS = new Map([
   ["tools/build_agency_procurement_history_by_agency.mjs", ["contracts-registered"]],
   ["tools/build_analytical_performance_evidence.mjs", ["contracts-registered"]],
   ["tools/build_shared_procurement_read_model.mjs", PROCUREMENT_INPUTS],
+  ["tools/build_money_resident_snapshot.mjs", ["ocp-awards"]],
   ["tools/build_procurement_crosswalk.mjs", [SPINE]],
   ["tools/check_institution_source_census.mjs", [SPINE]],
   ["tools/build_first_payment_timing.mjs", ["contracts-registered"]],
@@ -1012,11 +1013,6 @@ export function runRefreshCommands(registry, options = {}) {
   // Several artifacts share this acquisition, including when registered
   // contracts are not due. It is the only writer of the spine in this graph.
   const checkbookKey = [...steps.keys()].find((key) => steps.get(key).command[1] === CHECKBOOK);
-  // The resident snapshot can also select the awards builder independently.
-  const awards = artifactsById.get("ocp-awards");
-  if (rail === "all" && awards && steps.has(commandKey(awards.builder_command))) {
-    runnableById.set(awards.id, awards);
-  }
   function inputBlocker(command, consumers, declaredIds = []) {
     const warehouseIds = rail === "all" ? WAREHOUSE_COMMAND_INPUTS.get(command[1]) || [] : [];
     for (const id of new Set([...declaredIds, ...warehouseIds])) {

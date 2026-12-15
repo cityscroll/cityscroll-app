@@ -106,28 +106,30 @@ within a minute. A pull request that still shows zero checks means the secret is
 missing, expired, or lacks permission to push a branch and open a pull request
 in this repository.
 
-A hosted runner cannot refresh every dataset. `site/data/ocp_awards_warehouse_lookup.json`
-and its dependants are materialised from the retained analytical warehouse — a
-DuckDB catalog plus the ingest receipts that record each source snapshot's
-checksum and row count. The catalog is deliberately not in the repository, and
-the builder refuses to fall back to fixture or seed rows, so on a runner without
-a catalog the acquisition fails and the last verified artifact is kept. The
-scheduled workflow records that failure in its run summary rather than hiding it.
+The OCP awards producer requires the retained DuckDB catalog and its WH-02
+ingest receipt. Its source policy assigns it to the warehouse rail. Hosted
+refreshes hydrate the independently published awards lookup through the
+contracts and awards pin, then build the resident contract snapshot from it
+and the City Record projections. When a warehouse run selects both producers,
+the snapshot waits for the awards producer and retains its last verified
+output if that producer fails.
 
-Publisher-refused datasets ride the same machine through the registry switch
-instead of a per-dataset condition: an artifact that declares
-`hosted_refresh_required: false` is skipped outright by the hosted workflow's
-`--rail hosted` run — the receipt records the skip — because its acquisition
-can only complete from egress the publisher accepts (see "Open-notice document
-listings" below). Artifacts with no such declaration are still attempted on
-the hosted rail, and a failure there keeps the last verified artifact.
+The registry assigns both the Legistar office-record sample and the upcoming
+Council calendar acquisition to the warehouse rail after repeated refusals
+on hosted runs. Both commands use the configured `LEGISTAR_API_TOKEN_FILE`
+or `LEGISTAR_API_TOKEN`. Hosted refreshes use the published committee graph
+and the retained Council calendar, and can still acquire City Record meeting
+notices. The same `hosted_refresh_required: false` switch routes the open-notice
+document listings. The hosted receipt records which acquisitions are assigned to
+the warehouse rail, and warehouse receipts still report acquisition failures.
 
 These datasets refresh on the machine that holds the warehouse:
 
 | dataset | owning builder |
 | --- | --- |
 | `site/data/ocp_awards_warehouse_lookup.json` | `tools/build_ocp_warehouse_lookup.mjs` |
-| `site/data/money_resident_snapshot.json` | `tools/build_ocp_warehouse_lookup.mjs` |
+| `site/data/committee_graph_lookup.json` | `tools/build_committee_graph.mjs` |
+| `site/data/upcoming_council_meetings.json` | `tools/build_upcoming_council_meetings_snapshot.mjs` (after `tools/acquire_upcoming_council_meetings.mjs`) |
 | `site/data/procurement_browse_rows.json` | `tools/build_shared_procurement_read_model.mjs` (rematerializes from retained spine + OCP awards; warehouse half refreshes those inputs) |
 | `site/data/procurement_browse_query.json` | `tools/build_shared_procurement_read_model.mjs` (rematerializes from retained spine + OCP awards; warehouse half refreshes those inputs) |
 | `site/data/analytics_registered_contracts.json` | `tools/build_analytical_registered_contracts.mjs` |
