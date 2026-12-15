@@ -1,4 +1,6 @@
 name: First-class dataset refresh
+# The runs API omits dispatch inputs. Expose the same scope used by the builder.
+run-name: First-class dataset refresh (${{ inputs.tier || 'all' }})
 
 # Every first-class resident dataset declares a refresh cadence in
 # site/data/source_contracts.json#first_class_artifacts, and production refuses

@@ -1353,3 +1353,24 @@ test("Checkbook registrations are unordered and a bounded sample cannot establis
   dates = ["unreadable"];
   await assert.rejects(verifyCheckbook(contract), /registration freshness date/);
 });
+
+test("Checkbook retries a contradictory empty registration page once with a fiscal-year bound", async (t) => {
+  const original = globalThis.fetch;
+  t.after(() => { globalThis.fetch = original; });
+  const contract = loadSourceContracts().contracts.find(({ id }) => id === "checkbook-contracts");
+  const requests = [];
+  const empty = "<response><status><result>success</result><messages><message><code>1</code></message></messages></status><record_count>5924076</record_count></response>";
+  const today = new Date().toISOString().slice(0, 10);
+  const row = contract.required_fields.map((key) => `<${key}>${today}</${key}>`).join("");
+  globalThis.fetch = async (_, { body }) => {
+    requests.push(body);
+    return new Response(requests.length === 2
+      ? `<response><result>success</result><transaction>${row}</transaction></response>` : empty);
+  };
+  assert.equal(await verifyCheckbook(contract), "Contracts");
+  assert.equal(requests.length, 2);
+  assert.doesNotMatch(requests[0], /fiscal_year/);
+  assert.match(requests[1], /<name>fiscal_year<\/name><type>value<\/type><value>\d{4}<\/value>/);
+  await assert.rejects(verifyCheckbook(contract), /upstream_unavailable/);
+  assert.equal(requests.length, 4);
+});

@@ -151,3 +151,80 @@ test("recovery closes every managed issue left by an earlier duplicate", async (
   assert.deepEqual(calls.map((call) => call.path), ["/issues/41", "/issues/42"]);
   assert.ok(calls.every((call) => call.body.state === "closed"));
 });
+
+const outage = [
+  run(3, "failure", "2026-09-22T06:40:00.000Z"),
+  run(2, "failure", "2026-09-21T06:40:00.000Z"),
+];
+const repair = {
+  ...run(4, "success", "2026-09-22T10:00:00.000Z"),
+  event: "workflow_dispatch", head_branch: "main", display_title: "First-class dataset refresh (all)",
+};
+
+test("a newer all-tier repair closes the managed alert and identifies its evidence", async () => {
+  const evaluation = evaluateFirstClassRefreshHealth([...outage, repair], { asOf });
+  assert.equal(evaluation.healthy, true);
+  assert.equal(evaluation.last_success.id, 4);
+  assert.equal(evaluation.consecutive_failures, 0);
+  const calls = [];
+  await reconcileFirstClassRefreshIssue({
+    evaluation, openIssue: { number: 42, body: FIRST_CLASS_REFRESH_ISSUE_MARKER },
+    request: async (method, path, body) => calls.push({ method, path, body }),
+  });
+  assert.equal(calls[0].body.state, "closed");
+  assert.match(calls[0].body.body, /manual/);
+  assert.ok(calls[0].body.body.includes(repair.html_url));
+});
+
+test("incomplete, narrow, stale, off-main and superseded dispatches cannot recover a scheduled outage", () => {
+  for (const patch of [
+    { status: "in_progress" }, { conclusion: "failure" }, { head_branch: "topic" },
+    { display_title: "First-class dataset refresh (tier1)" },
+    { display_title: "First-class dataset refresh (tier2)" },
+    { display_title: "First-class dataset refresh" },
+    { created_at: outage[0].created_at },
+    { created_at: "2026-09-22T06:00:00Z" },
+    { updated_at: "2026-09-23T06:00:00Z" },
+  ]) {
+    const health = evaluateFirstClassRefreshHealth([...outage, { ...repair, ...patch }], { asOf });
+    assert.equal(health.healthy, false, JSON.stringify(patch));
+  }
+  assert.equal(evaluateFirstClassRefreshHealth([...outage, repair], {
+    asOf: "2026-09-23T22:00:00Z",
+  }).healthy, false);
+});
+
+test("the watchdog verifies scope for a repair dispatched before tiered run titles", async () => {
+  const { checkFirstClassRefreshHealth } = await import("../tools/first_class_refresh_health.mjs");
+  for (const tier of ["all", "tier2", null]) {
+    const changes = [];
+    const fetchImpl = async (url, { method, body }) => {
+      const { pathname, searchParams } = new URL(url);
+      if (method === "PATCH") {
+        changes.push(JSON.parse(body));
+        return Response.json({});
+      }
+      if (pathname.endsWith("/runs")) {
+        if (searchParams.get("event") === "schedule") return Response.json({ workflow_runs: outage });
+        assert.equal(searchParams.get("branch"), "main");
+        assert.equal(searchParams.get("event"), "workflow_dispatch");
+        return Response.json({ workflow_runs: [{ ...repair, display_title: "First-class dataset refresh" }] });
+      }
+      if (pathname.endsWith("/jobs")) return Response.json({ jobs: [
+        { id: 78, name: "Refresh due first-class datasets", conclusion: "success" },
+      ] });
+      if (pathname.endsWith("/jobs/78/logs")) return tier === null ? new Response("", { status: 410 })
+        : new Response([
+          '2026-09-22T10:00:00Z ##[group]Run set -o pipefail',
+          `2026-09-22T10:00:00Z \x1b[36;1mtier="${tier}"\x1b[0m`,
+          '2026-09-22T10:00:00Z node tools/first_class_refresh.mjs "$mode" --rail hosted --tier "$tier"',
+          '2026-09-22T10:00:00Z ##[endgroup]',
+        ].join("\n"));
+      assert.ok(pathname.endsWith("/issues"));
+      return Response.json([{ number: 42, body: FIRST_CLASS_REFRESH_ISSUE_MARKER }]);
+    };
+    const outcome = await checkFirstClassRefreshHealth({ repository: "owner/repo", token: "test", fetchImpl, asOf });
+    assert.equal(outcome.action, tier === "all" ? "closed" : "updated");
+    assert.equal(changes.some(change => change.state === "closed"), tier === "all");
+  }
+});
