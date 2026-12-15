@@ -8,7 +8,7 @@
     "dataset_id": "hgx4-8ukb",
     "source_url": "https://data.cityofnewyork.us/d/hgx4-8ukb",
     "observed_on": "2026-12-10T23:16:39.443Z",
-    "boundary_vintage": "2026-05-26"
+    "boundary_vintage": "2026-11-02"
   },
   "counts": {
     "registry_boards": 59,

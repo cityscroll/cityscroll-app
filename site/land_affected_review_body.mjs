@@ -30,7 +30,7 @@ export const AFFECTED_REVIEW_BODY_DERIVATION = Object.freeze({
 
 const BOARD_ID = /^[a-z]+(?:-[a-z]+)*-cb-\d{2}$/;
 const CD_RE = /^([MXKQR])(\d{2})$/;
-const DEFAULT_BOUNDARY_VINTAGE = "2026-05-26";
+const DEFAULT_BOUNDARY_VINTAGE = "2026-11-02";
 
 function communityBoardIdFromCovers(communityDistrictId, geography = {}) {
   const cd = clean(communityDistrictId).match(/^([MXKQR]\d{2})$/i)?.[1]?.toUpperCase() || null;

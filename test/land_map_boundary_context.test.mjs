@@ -31,7 +31,7 @@ function payload(level, features, extra = {}) {
     class: level === "council_district" ? "political" : level === "community_district" ? "community_administrative" : "administrative",
     geometry_fidelity: "simplified",
     source: SOURCE,
-    vintage: { id: "2026-05-26", published_at: "2026-05-26T00:00:00.000Z" },
+    vintage: { id: "2026-11-02", published_at: "2026-11-02T00:00:00.000Z" },
     crs: "EPSG:4326",
     features,
     ...extra,
@@ -62,9 +62,9 @@ test("the committed boundary inventory names all supported levels and provenance
   assert.equal(LAND_MAP_BOUNDARY_CONTEXT_SCHEMA, "cityscroll.land_map_boundary_context.v1");
   assert.deepEqual(LAND_MAP_BOUNDARY_LEVELS, ["borough", "community_district", "council_district"]);
   assert.deepEqual(LAND_MAP_BOUNDARY_ARTIFACTS, [
-    { level: "borough", artifact_url: "data/geography/layers/borough/2026-05-26.json" },
-    { level: "community_district", artifact_url: "data/geography/layers/community_district/2026-05-26.json" },
-    { level: "council_district", artifact_url: "data/geography/layers/council_district/2026-05-26.json" },
+    { level: "borough", artifact_url: "data/geography/layers/borough/2026-11-02.json" },
+    { level: "community_district", artifact_url: "data/geography/layers/community_district/2026-11-02.json" },
+    { level: "council_district", artifact_url: "data/geography/layers/council_district/2026-11-02.json" },
   ]);
 });
 
@@ -80,7 +80,7 @@ test("valid context records are deterministic, labelled, sourced, versioned, and
     assert.equal(record.disclosure_state, "disclosed");
     assert.equal(record.geometry_artifact.format, "GeoJSON");
     assert.equal(record.geometry_artifact.coordinate_system, "EPSG:4326");
-    assert.equal(record.vintage.id, "2026-05-26");
+    assert.equal(record.vintage.id, "2026-11-02");
     assert.equal(record.source.publisher, SOURCE.publisher);
     assert.equal("project_id" in record, false);
     assert.equal("count" in record, false);
@@ -104,14 +104,13 @@ test("missing and malformed artifacts disclose missingness without erasing healt
 });
 
 test("LM-12: a layer request that never settles degrades to 'unavailable' within its budget instead of hanging the whole context", async () => {
-  const now = Date.now();
+  const started = performance.now();
   const context = await loadLandMapBoundaryContext(async (url) => {
     if (url.includes("council_district")) return new Promise(() => {}); // never resolves or rejects
     if (url.includes("community_district")) return { ok: true, json: async () => payload("community_district", [feature("K03", "Brooklyn Community District 3")]) };
     return { ok: true, json: async () => payload("borough", [feature("3", "Brooklyn")]) };
   }, { timeoutMs: 30 });
-  const nowMs = Date.now();
-  assert.ok(nowMs - now < 500, "a hung layer must not hold the whole context open anywhere near a real request budget");
+  assert.ok(performance.now() - started < 500, "a hung layer must not hold the whole context open anywhere near a real request budget");
   assert.equal(context.state, "partial");
   assert.deepEqual(context.missing, ["council_district"]);
   assert.equal(context.records.length, 2, "the two healthy layers still resolved");
@@ -125,7 +124,7 @@ test("boundary labels are explicit canonical links and geometry is non-interacti
   assert.equal((html.match(/<a class="land-map-boundary-label/g) || []).length, 3);
   assert.match(html, /data-land-boundary-level="community_district"/);
   assert.match(html, /data-land-boundary-source="test-boundaries"/);
-  assert.match(html, /data-land-boundary-vintage="2026-05-26"/);
+  assert.match(html, /data-land-boundary-vintage="2026-11-02"/);
   assert.match(html, /data-land-boundary-disclosure="disclosed"/);
   assert.match(html, /pointer-events="none"/);
   assert.doesNotMatch(html, /data-land-map-project|data-land-map-value|choropleth|fill-density/);

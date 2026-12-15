@@ -151,7 +151,7 @@ test("A3 each accepted edge retains geography, vintage, profile version, rule, a
   const projection = project(warehouseRow("2025K0305"));
   for (const edge of projection.edges) {
     assert.ok(edge.source_community_districts.length);
-    assert.equal(edge.boundary_vintage, "2026-05-26");
+    assert.equal(edge.boundary_vintage, geography.boundary_vintage);
     assert.equal(edge.profile_version, LAND_PROCEDURE_PROFILE_REGISTRY_VERSION);
     assert.equal(edge.legal_basis.citation, "NYC Charter § 196");
     assert.ok(edge.derivation_rule);

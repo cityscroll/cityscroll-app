@@ -21,6 +21,7 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
+import { reviewedBoardGeographyBytes } from "../tools/build_community_board_geography.mjs";
 import {
   boardDistrictRegistry,
   buildCommunityBoardDistrictProjects,
@@ -48,7 +49,10 @@ const SHIPPING_LANGS = globalThis.window.SHIPPING_LANGS;
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 
-const GEOGRAPHY = read("site/data/community_board_geography_lookup.json");
+// The pinned lookup can predate the reviewed boundaries used for publication.
+const GEOGRAPHY = JSON.parse(reviewedBoardGeographyBytes(
+  readFileSync(new URL("../site/data/community_board_geography_lookup.json", import.meta.url)),
+));
 const ZAP = read("site/data/zap_projects_warehouse_lookup.json");
 const LOOKUP = read("site/data/community_board_district_projects.json");
 const REGISTRY = read("site/data/non_council_outcome_sources/source_registry.json");

@@ -42,12 +42,13 @@ import {
   writeBoardNeighborhoodRefreshReceipt,
 } from "../site/board_neighborhood_refresh.mjs";
 import { runBoardNeighborhoodRefresh } from "../tools/board_neighborhood_refresh.mjs";
+import { reviewedBoardGeographyBytes } from "../tools/build_community_board_geography.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CROSSWALK = path.join(
   ROOT,
-  "site/data/geography/crosswalks/nta2020__community_district/26B__2026-05-26.json",
+  "site/data/geography/crosswalks/nta2020__community_district/26B__2026-11-02.json",
 );
 const ONTOLOGY = path.join(ROOT, "site/data/community_board_geography_lookup.json");
 const LABELS = path.join(ROOT, "site/data/geography/layers/nta2020/26B.json");
@@ -194,7 +195,7 @@ test("A2 [outcome] covers/crosswalk changes rebuild; calendar-only and unchanged
       crosswalkBytes: readFileSync(paths.crosswalkPath),
       ontologyBytes: readFileSync(paths.ontologyPath),
       labelBytes: readFileSync(paths.labelsPath),
-      boundaryGeneration: { nta2020: "26B", community_district: "2026-05-26" },
+      boundaryGeneration: { nta2020: "26B", community_district: "2026-11-02" },
     });
     const plan = planBoardNeighborhoodRefresh({
       previousHashes: hashes,
@@ -483,12 +484,32 @@ test("A5 [boundary,verification] observes immutable publish before active pointe
   });
 });
 
-test("derived manifest registers board-neighborhood-refresh before constellation", () => {
+test("a prior lookup yields the reviewed overlay without changing the restored bytes", () => {
+  const prior = Buffer.from(JSON.stringify({ boundary_vintage: "2026-05-26" }));
+  const current = reviewedBoardGeographyBytes(prior);
+  const overlay = JSON.parse(current);
+  assert.equal(JSON.parse(prior).boundary_vintage, "2026-05-26");
+  assert.equal(overlay.boundary_vintage, loadJson(CROSSWALK).source_vintages.to);
+  assert.equal(overlay.gate.publication_allowed, true);
+  assert.equal(overlay.gate.observed_pair_count, 237);
+  assert.equal(reviewedBoardGeographyBytes(current), current);
+  for (const boundary_vintage of [null, "2099-12-31"]) {
+    const unexpected = Buffer.from(JSON.stringify({ boundary_vintage }));
+    assert.throws(() => reviewedBoardGeographyBytes(unexpected), /unexpected.*vintage/);
+  }
+});
+
+test("derived manifest builds the reviewed board overlay before neighborhoods and constellation", () => {
   const manifest = loadJson(path.join(ROOT, "warehouse/derived_json_build_manifest.json"));
   const ids = manifest.generated_families.map((family) => family.id);
+  const overlayAt = ids.indexOf("community-board-geography");
   const refreshAt = ids.indexOf("board-neighborhood-refresh");
   const constellationAt = ids.indexOf("community-board-constellation");
-  assert.ok(refreshAt >= 0);
+  assert.ok(overlayAt >= 0 && overlayAt < refreshAt);
+  const overlay = manifest.generated_families[overlayAt];
+  assert.equal(overlay.generator, "tools/build_community_board_geography.mjs");
+  assert.ok(overlay.source_paths.includes("site/data/district_boundaries.json"));
+  assert.ok(overlay.output_paths.includes("site/data/community_board_geography_lookup.json"));
   assert.ok(constellationAt > refreshAt);
   const family = manifest.generated_families[refreshAt];
   assert.equal(family.generator, "tools/board_neighborhood_refresh.mjs");

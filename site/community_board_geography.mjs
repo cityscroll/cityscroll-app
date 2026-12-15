@@ -23,7 +23,7 @@ import { nearYouUrlFromScope } from "./scope_v0.mjs";
 import { scopeFromNearYouUrl } from "./near_you_scope_runtime.mjs";
 
 export const COMMUNITY_BOARD_GEOGRAPHY_SCHEMA = "cityscroll.community_board_geography.v1";
-export const COMMUNITY_BOARD_GEOGRAPHY_VINTAGE = "2026-05-26";
+export const COMMUNITY_BOARD_GEOGRAPHY_VINTAGE = "2026-11-02";
 export const COMMUNITY_BOARD_OVERLAY_EXPECTED_PAIRS = 237;
 
 // One board body has two reader projections. Keep the governance vocabulary

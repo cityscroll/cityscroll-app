@@ -59,7 +59,7 @@ const NAMED_ADDRESSES = [
 ];
 
 /** Grounded expectations from the pinned registered polygons (26B NTA /
- * 2026-05-26 districts): typed memberships of each official parcel point. */
+ * 2026-11-02 districts): typed memberships of each official parcel point. */
 const EXPECTED_MEMBERSHIPS = {
   3066990010: { borough: "3", community_district: "K14", council_district: "45", nta2020: "BK1403", police_precinct: "70" },
   3076200025: { borough: "3", community_district: "K14", council_district: "45", nta2020: "BK1403", police_precinct: "70" },
@@ -254,12 +254,12 @@ test("A1: official anchor points materialize their named typed memberships throu
     assert.equal(bundle.lat, row.lat);
     assert.equal(bundle.lon, row.lon);
     // Independent vintages: NTA/precinct answer from 26B, districts from
-    // 2026-05-26, each provenance carrying its own digest.
+    // 2026-11-02, each provenance carrying its own digest.
     assert.equal(bundle.memberships.nta2020.vintage, "26B");
     assert.equal(bundle.memberships.police_precinct.vintage, "26B");
-    assert.equal(bundle.memberships.community_district.vintage, "2026-05-26");
-    assert.equal(bundle.memberships.council_district.vintage, "2026-05-26");
-    assert.equal(bundle.memberships.borough.vintage, "2026-05-26");
+    assert.equal(bundle.memberships.community_district.vintage, "2026-11-02");
+    assert.equal(bundle.memberships.council_district.vintage, "2026-11-02");
+    assert.equal(bundle.memberships.borough.vintage, "2026-11-02");
     for (const type of PARCEL_MEMBERSHIP_LAYERS) {
       assert.match(bundle.memberships[type].sha256, /^[0-9a-f]{64}$/);
       assert.equal(bundle.memberships[type].geometry_fidelity, "full");
@@ -317,7 +317,7 @@ test("A1: the committed citywide generation carries the same memberships and pas
   // Independent vintages recorded per layer.
   assert.deepEqual(
     PARCEL_MEMBERSHIP_LAYERS.map((type) => block.layers[type].vintage),
-    ["2026-05-26", "2026-05-26", "2026-05-26", "26B", "26B"],
+    ["2026-11-02", "2026-11-02", "2026-11-02", "26B", "26B"],
   );
 
   // The four named parcels read back from the committed shards with the

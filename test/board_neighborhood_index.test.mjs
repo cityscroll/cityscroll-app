@@ -29,7 +29,7 @@ function readJson(relative) {
 
 function loadProductionInputs() {
   const crosswalk = readJson(
-    "site/data/geography/crosswalks/nta2020__community_district/26B__2026-05-26.json",
+    "site/data/geography/crosswalks/nta2020__community_district/26B__2026-11-02.json",
   );
   const geography = readJson("site/data/community_board_geography_lookup.json");
   const ntaLayer = readJson("site/data/geography/layers/nta2020/26B.json");
@@ -144,7 +144,7 @@ test("A3: K56 stays a special district; duplicate/unpublished covers fail with r
         type: "covers",
         from: "community-board:brooklyn-cb-99",
         to: "community-district:K12",
-        boundary_vintage: "2026-05-26",
+        boundary_vintage: "2026-11-02",
       },
     ],
   };

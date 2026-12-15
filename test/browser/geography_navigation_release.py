@@ -422,8 +422,8 @@ def capture_production_route(
                 "deployed_version": dict(deployed_version),
                 "data_vintages": {
                     "nta": "26B",
-                    "community": "2026-05-26",
-                    "council": "2026-05-26",
+                    "community": "2026-11-02",
+                    "council": "2026-11-02",
                     "precinct": "26B",
                     "served_revision": served_sha,
                 },
@@ -1659,8 +1659,8 @@ def main() -> int:
             }
             capture["data_vintages"] = {
                 "nta": "26B",
-                "community": "2026-05-26",
-                "council": "2026-05-26",
+                "community": "2026-11-02",
+                "council": "2026-11-02",
                 "precinct": "26B",
             }
             capture["artifact"] = f"capture-manifest.json#capture-{capture['name']}"
@@ -1678,8 +1678,8 @@ def main() -> int:
             },
             "data_vintages": {
                 "nta": "26B",
-                "community": "2026-05-26",
-                "council": "2026-05-26",
+                "community": "2026-11-02",
+                "council": "2026-11-02",
                 "precinct": "26B",
             },
             "image_binaries_committed": False,

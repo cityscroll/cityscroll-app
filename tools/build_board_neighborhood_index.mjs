@@ -14,6 +14,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { reviewedBoardGeographyBytes } from "./build_community_board_geography.mjs";
 
 import {
   BOARD_NEIGHBORHOOD_INDEX_PATH,
@@ -26,7 +27,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT = path.join(ROOT, BOARD_NEIGHBORHOOD_INDEX_PATH);
 const CROSSWALK = path.join(
   ROOT,
-  "site/data/geography/crosswalks/nta2020__community_district/26B__2026-05-26.json",
+  "site/data/geography/crosswalks/nta2020__community_district/26B__2026-11-02.json",
 );
 const GEOGRAPHY = path.join(ROOT, "site/data/community_board_geography_lookup.json");
 const NTA_LAYER = path.join(ROOT, "site/data/geography/layers/nta2020/26B.json");
@@ -42,14 +43,14 @@ async function readJson(absolute) {
 async function buildDocument() {
   const [crosswalkBytes, geographyBytes, ntaLayerBytes] = await Promise.all([
     readFile(CROSSWALK),
-    readFile(GEOGRAPHY),
+    readFile(GEOGRAPHY).then(reviewedBoardGeographyBytes),
     readFile(NTA_LAYER),
   ]);
   const crosswalk = JSON.parse(crosswalkBytes.toString("utf8"));
   const geography = JSON.parse(geographyBytes.toString("utf8"));
   const ntaLayer = JSON.parse(ntaLayerBytes.toString("utf8"));
   const sourceHashes = {
-    "geography/crosswalks/nta2020__community_district/26B__2026-05-26.json": sha256Bytes(crosswalkBytes),
+    "geography/crosswalks/nta2020__community_district/26B__2026-11-02.json": sha256Bytes(crosswalkBytes),
     "community_board_geography_lookup.json": sha256Bytes(geographyBytes),
     "geography/layers/nta2020/26B.json": sha256Bytes(ntaLayerBytes),
   };
