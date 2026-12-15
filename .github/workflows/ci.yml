@@ -1290,6 +1290,11 @@ jobs:
             _site.sha256
             _site.identity.json
           key: browser-pr-site-${{ runner.os }}-${{ steps.site-identity.outputs.build-input-identity }}
+      - name: Package verified site artifact
+        if: success() && needs.changes.outputs.unit_full == 'true' && (needs.changes.outputs.frontend == 'true' || needs.changes.outputs.perf == 'true')
+        # A single archive keeps the site and both verification files together
+        # when consumers download and extract the run artifact.
+        run: tar -cf browser-pr-site.tar _site _site.sha256 _site.identity.json
       - name: Upload shared verified site artifact
         if: success() && needs.changes.outputs.unit_full == 'true' && (needs.changes.outputs.frontend == 'true' || needs.changes.outputs.perf == 'true')
         uses: actions/upload-artifact@v4
@@ -1297,10 +1302,7 @@ jobs:
           # Keep the handoff stable when "rerun failed jobs" advances run_attempt
           # without rerunning this already-successful producer job.
           name: browser-pr-site-${{ github.run_id }}
-          path: |
-            _site
-            _site.sha256
-            _site.identity.json
+          path: browser-pr-site.tar
           if-no-files-found: error
           overwrite: true
           retention-days: 1

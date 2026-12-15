@@ -43,6 +43,8 @@ test("shared browser artifact is exact-input cached and every consumer verifies 
   assert.doesNotMatch(producer, /name: browser-pr-site-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}/);
   assert.match(producer, /_site\.sha256/);
   assert.match(producer, /_site\.identity\.json/);
+  assert.match(producer, /tar -cf browser-pr-site\.tar _site _site\.sha256 _site\.identity\.json/);
+  assert.match(producer, /name: Upload shared verified site artifact[\s\S]*?path: browser-pr-site\.tar\n/);
   assert.match(producer, /node-version-file: \.node-version/);
   assert.doesNotMatch(producer, /node-version:\s*["']?22["']?\s*$/m);
 
@@ -67,6 +69,7 @@ test("shared browser artifact is exact-input cached and every consumer verifies 
     consumer.indexOf("Restore exact-input site cache"),
   );
   assert.match(validateStep, /steps\.download\.outcome.*"success"/);
+  assert.match(validateStep, /tar -xf browser-pr-site\.tar\n[\s\S]*?site_artifact_identity\.mjs verify/);
   assert.match(validateStep, /exit 1/);
   assert.doesNotMatch(validateStep, /echo "ready=false".*rebuild/i);
 });

@@ -44,6 +44,7 @@ runs:
         # A successful download that fails identity/digest checks is not a miss.
         # Rebuilding here abandons the shared producer bytes and often burns the
         # entire performance-shard timeout (~15m) on a cold Pages build (~12m+).
+        tar -xf browser-pr-site.tar
         if ! node tools/site_artifact_identity.mjs verify --commit-sha "$GITHUB_SHA"; then
           echo "ready=false" >> "$GITHUB_OUTPUT"
           echo "Run-scoped site artifact '${{ inputs.artifact-name }}' downloaded but failed verification; refusing rebuild." >&2
