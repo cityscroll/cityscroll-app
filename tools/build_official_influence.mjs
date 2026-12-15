@@ -24,7 +24,10 @@ import {
   buildLobbyInfluenceLookup,
   measureCfbRecipientJoin,
   buildCfbInfluenceLookup,
+  cfbBusinessDonors,
 } from "../site/official_influence.mjs";
+
+import { collectCfbBusinessRows } from "./acquire_official_cfb_influence.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const HUB = path.join(ROOT, "site/data/person_hub_lookup.json");
@@ -142,9 +145,11 @@ async function main() {
 
   let lobbyRows;
   let cfbRows;
+  let cfbBusinessRows;
   if (args.fixture) {
     lobbyRows = JSON.parse(readFileSync(path.join(FIXTURE_DIR, "elobbyist_sample.json"), "utf8"));
     cfbRows = JSON.parse(readFileSync(path.join(FIXTURE_DIR, "cfb_sample.json"), "utf8"));
+    cfbBusinessRows = cfbRows;
   } else {
     lobbyRows = await sodaCollect(
       LOBBY_SODA,
@@ -164,6 +169,7 @@ async function main() {
       },
       CFB_MATERIALIZE_LIMIT,
     );
+    cfbBusinessRows = await collectCfbBusinessRows();
   }
 
   const lobbyKill = lobbyRows.slice(0, LOBBY_KILL_LIMIT);
@@ -186,7 +192,7 @@ async function main() {
   });
 
   writeJson(LOBBY_OUT, lobbyLookup);
-  writeJson(CFB_OUT, cfbLookup);
+  writeJson(CFB_OUT, { ...cfbLookup, business_donors: cfbLookup.gate.promoted ? cfbBusinessDonors(cfbBusinessRows) : [] });
 
   const receipt = {
     schema: "cityscroll.person_hub_influence_receipt.v1",

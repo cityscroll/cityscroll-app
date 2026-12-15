@@ -32,7 +32,7 @@ const ROWS = [
  * One acquisition against a temporary tree, with a stubbed publisher whose
  * calls are recorded. Nothing here reaches the network.
  */
-async function run(root, { now, metadata = METADATA, rows = ROWS, force = false } = {}) {
+async function run(root, { now, metadata = METADATA, rows = ROWS, businessRows = [], force = false } = {}) {
   const requested = [];
   const result = await acquire({
     now,
@@ -42,7 +42,9 @@ async function run(root, { now, metadata = METADATA, rows = ROWS, force = false 
     hubPath: join(root, "person_hub_lookup.json"),
     fetchImpl: async (url) => {
       requested.push(String(url));
-      const body = String(url).includes("/api/views/") ? metadata : rows.slice(0, 1000);
+      const parsed = new URL(url);
+      const body = parsed.pathname.includes("/api/views/") ? metadata
+        : parsed.searchParams.get("$select") === "name,c_code" ? businessRows : rows.slice(0, 1000);
       return { ok: true, status: 200, json: async () => body };
     },
   });
@@ -174,4 +176,45 @@ test("a publisher outage leaves the retained edges exactly as they were", async 
 test("the committed artifact carries the stamps the scheduled refresh reads", () => {
   const findings = inspectRetained().findings;
   assert.deepEqual(findings, []);
+});
+
+test("a legacy snapshot refreshes business donor types even when the publisher clock is unchanged", async () => {
+  await withTempDir("cfb-typed-donors", async (root) => {
+    seed(root);
+    await run(root, { now: "2026-09-07T12:00:00.000Z" });
+    const old = artifactAt(root);
+    delete old.business_donors;
+    old.content_fingerprint = contentFingerprint(old);
+    writeFileSync(join(root, "official_cfb_influence_lookup.json"), JSON.stringify(old));
+
+    const base = { recipid: "1", recipname: "Marte", candfirst: "Christopher", amnt: "250", election: "2025", officecd: "5" };
+    const business = { ...base, name: "North Coast LLC", c_code: "LLC" };
+    const { result, requested } = await run(root, {
+      now: "2026-09-08T12:00:00.000Z",
+      businessRows: [business, business, { ...base, name: "Individual Donor", c_code: "IND" }],
+    });
+    assert.equal(result.outcome, "rebuilt_changed");
+    assert.ok(requested.some((url) => {
+      const params = new URL(url).searchParams;
+      return params.get("$select") === "name,c_code" && params.get("$where")?.includes("c_code in");
+    }));
+    const refreshed = artifactAt(root);
+    assert.equal(refreshed.publisher_updated_at, old.publisher_updated_at);
+    assert.deepEqual(refreshed.business_donors, [{ name: "North Coast LLC", contributor_code: "LLC" }]);
+  });
+});
+
+test("a capped business contributor result leaves the verified snapshot standing", async () => {
+  await withTempDir("cfb-business-cap", async (root) => {
+    seed(root);
+    await run(root, { now: "2026-09-07T12:00:00.000Z" });
+    const before = artifactAt(root);
+
+    await assert.rejects(run(root, {
+      now: "2026-09-08T12:00:00.000Z",
+      force: true,
+      businessRows: Array.from({ length: 1000 }, (_, index) => ({ name: `Test Company ${index}`, c_code: "CORP" })),
+    }), /CFB business contributor snapshot is incomplete/);
+    assert.deepEqual(artifactAt(root), before);
+  });
 });

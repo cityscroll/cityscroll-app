@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { chmodSync, existsSync, lstatSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -228,6 +229,38 @@ describe("payment population short-page guard", () => {
 });
 
 describe("payment population fixture acquisition", () => {
+  it("marks a single-contract aggregate incomplete when any payment lacks a contract ID", async () => {
+    await withTempDir("checkbook-payment-contract-completeness", async (stage) => {
+      const input = join(stage, "payments.csv");
+      const receipt = join(stage, "receipt.json");
+      const output = join(stage, "projection.json");
+      const rows = [
+        "agency,payee_name,fiscal_year,check_amount,contract_id",
+        "Parks,North Coast LLC,2026,25.50,CT-1",
+        "Parks,North Coast LLC,2026,-5.50,",
+        "Health,North Coast LLC,2026,13,CT-2",
+      ];
+      const csv = `${rows.join("\n")}\n`;
+      writeFileSync(input, csv);
+      writeFileSync(receipt, JSON.stringify({
+        status: "complete",
+        source: { acquisition_mode: "fixture", pulled_at: "2026-08-26T12:00:00.000Z" },
+        conversion: { csv: { row_count: 3 } },
+        population: { normalized_rows: 3 },
+        reconciliation: { reconciled: true, normalized_rows: 3 },
+        checksums: { normalized_csv_sha256: createHash("sha256").update(csv).digest("hex") },
+      }));
+      const run = spawnSync(process.execPath, [
+        "tools/build_analytical_payments.mjs", "--input", input, "--receipt", receipt, "--output", output,
+      ], { cwd: ROOT, encoding: "utf8" });
+      assert.equal(run.status, 0, run.stderr);
+      const projected = JSON.parse(readFileSync(output, "utf8"));
+      assert.deepEqual(projected.rows.map((row) => [
+        row.agency, row.contract_id, row.contract_id_complete, row.actual_payment_amount,
+      ]), [["Health", "CT-2", true, 13], ["Parks", "CT-1", false, 20]]);
+    });
+  });
+
   it("writes a named population receipt and normalized CSV", async () => {
     await withTempDir("checkbook-payment-population-test", async (stage) => {
       const receipt = join(stage, "receipt.json");

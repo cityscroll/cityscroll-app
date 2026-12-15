@@ -17,6 +17,7 @@ import {
   VENDOR_DOCUMENT_SCHEMA,
   renderVendorContracts,
   renderVendorCorporateEntity,
+  renderVendorEvidence,
   renderVendorHero,
   renderVendorKpis,
   renderVendorProvenance,
@@ -258,6 +259,10 @@ export function vendorPageXmlPayload(view) {
     award_total: view.award_total ?? null,
     as_of: view.as_of || "",
     ...(view.corporate_entity ? { corporate_entity: view.corporate_entity } : {}),
+    ...(view.checkbook_spending ? { checkbook_spending: view.checkbook_spending } : {}),
+    ...(view.checkbook_mwbe ? { checkbook_mwbe: view.checkbook_mwbe } : {}),
+    ...(view.doing_business ? { doing_business: view.doing_business } : {}),
+    ...(view.campaign_finance ? { campaign_finance: view.campaign_finance } : {}),
     agencies: (view.agencies || []).map((entry) => ({ name: entry.name, count: entry.count })),
     items: view.rows.map((row) => ({
       id: row.id,
@@ -265,6 +270,7 @@ export function vendorPageXmlPayload(view) {
       agency: row.agency_name,
       stage: row.stage_label,
       amount: row.amount,
+      ...(row.paid_amount != null ? { paid_amount: row.paid_amount } : {}),
       date: row.date,
       href: row.href,
     })),
@@ -364,8 +370,8 @@ export function renderVendorCapabilityPage(view, options = {}) {
     ? `${vendorSubtitle(view)} published under the vendor name ${view.name}.`
     : `Contracts and awards published under the vendor name ${view.name}.`;
   const body = view.state === "available"
-    ? `${renderVendorKpis(view)}${renderVendorCorporateEntity(view)}${renderVendorContracts(view)}${renderVendorProvenance(view)}`
-    : renderVendorStateBody(view);
+    ? `${renderVendorKpis(view)}${renderVendorCorporateEntity(view)}${renderVendorEvidence(view)}${renderVendorContracts(view)}${renderVendorProvenance(view)}`
+    : `${renderVendorEvidence(view)}${renderVendorStateBody(view)}`;
   return renderCapabilityPageShell({
     route: view.canonical_href,
     title: `${view.name} · Vendor`,
