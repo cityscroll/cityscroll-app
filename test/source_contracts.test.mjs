@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -30,6 +30,7 @@ import {
   verifyCsv,
   verifyHtml,
   verifyLiveContract,
+  withMonitorSnapshot,
   verifySocrata,
 } from "../tools/verify_source_contracts.mjs";
 
@@ -84,6 +85,31 @@ test("OCP and ZAP contracts record their warehouse product snapshots", () => {
       assert.match(contract.warehouse_snapshot.materialized_at, /^\d{4}-\d{2}-\d{2}T/);
     }
   }
+});
+
+test("live verification reads the pinned OCP snapshot in isolation and fails closed", async () => {
+  const artifact = OBSERVED_SNAPSHOT_ARTIFACTS["ocp-recent-contract-awards"].artifact;
+  let scratch;
+  const hydrate = async ({ root, datasetId, disposableTree }) => {
+    scratch = root;
+    assert.equal(datasetId, "ocp-awards-warehouse-lookup");
+    assert.equal(disposableTree, true);
+    mkdirSync(dirname(join(root, artifact)), { recursive: true });
+    writeFileSync(join(root, artifact), JSON.stringify({
+      dataset_id: "qyyg-4tf5", materialized_at: "2026-12-01T00:00:00Z", row_count: 1, rows: [{}],
+    }));
+  };
+  await withMonitorSnapshot(({ root }) => {
+    assert.equal(root, scratch);
+    assert.deepEqual(validateSourceContracts(loadSourceContracts(), { root }), []);
+    assert.deepEqual(checkGeneratedSourceFiles({ root }), []);
+    unlinkSync(join(root, artifact));
+    assert.throws(() => checkGeneratedSourceFiles({ root }), /lookup .* missing/);
+  }, { hydrate });
+  assert.equal(existsSync(scratch), false);
+  await assert.rejects(withMonitorSnapshot(() => assert.fail("no probes on a bad pin"), {
+    hydrate: async () => { throw new Error("pin mismatch"); },
+  }), /pin mismatch/);
 });
 
 test("a refreshed OCP lookup moves the resolved observation and leaves the registry bytes alone", () => {

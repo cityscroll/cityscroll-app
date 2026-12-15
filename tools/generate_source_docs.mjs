@@ -11,9 +11,9 @@ import {
   validateSourceContracts,
 } from "./source_contracts.mjs";
 
-export function generatedSourceFiles() {
+export function generatedSourceFiles(snapshotOptions) {
   const registry = loadSourceContracts();
-  const errors = validateSourceContracts(registry);
+  const errors = validateSourceContracts(registry, snapshotOptions);
   if (errors.length) throw new Error(errors.join("\n"));
   const coverage = awardCoverage(AWARD_SOURCE_REGISTRY);
   return {
@@ -21,9 +21,9 @@ export function generatedSourceFiles() {
   };
 }
 
-export function checkGeneratedSourceFiles() {
+export function checkGeneratedSourceFiles(snapshotOptions) {
   const mismatches = [];
-  for (const [path, expected] of Object.entries(generatedSourceFiles())) {
+  for (const [path, expected] of Object.entries(generatedSourceFiles(snapshotOptions))) {
     let actual = "";
     try { actual = readFileSync(path, "utf8"); } catch { /* missing output */ }
     if (actual !== expected) mismatches.push(path);

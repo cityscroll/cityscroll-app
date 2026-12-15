@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { AWARD_SOURCE_REGISTRY } from "../site/external_awards.js";
+import { withTempDir } from "./lib/with_temp_dir.mjs";
+import { DEFAULT_PIN, hydrateContractsAwardsRelease } from "./hydrate_contracts_awards_release.mjs";
 import { checkGeneratedSourceFiles } from "./generate_source_docs.mjs";
 import { contentDigest } from "./lib/source_content_digest.mjs";
 import {
@@ -944,15 +946,32 @@ export async function verifyLiveContract(contract, options = {}) {
   throw new Error(`${contract.id}: no live verifier for ${contract.kind}`);
 }
 
+// The scheduled checkout has no generated awards files. Use one pinned
+// dataset for both checks, without replacing any checkout bytes.
+export async function withMonitorSnapshot(check, { hydrate = hydrateContractsAwardsRelease } = {}) {
+  return withTempDir("monitor-snapshot", async (root) => {
+    await hydrate({
+      root, pinPath: join(ROOT, DEFAULT_PIN), disposableTree: true,
+      datasetId: "ocp-awards-warehouse-lookup",
+    });
+    return check({ root });
+  });
+}
+
 export async function verifySourceContracts({ live = false } = {}) {
+  if (live) return withMonitorSnapshot((options) => checkContracts(true, options));
+  return checkContracts(false);
+}
+
+async function checkContracts(live, snapshotOptions) {
   const registry = loadSourceContracts();
   const fixtures = loadSourceContractFixtures();
   const errors = [
-    ...validateSourceContracts(registry),
+    ...validateSourceContracts(registry, snapshotOptions),
     ...validateSourceContractFixtures(registry, fixtures),
     ...verifyCodeReferences(registry),
   ];
-  const generated = checkGeneratedSourceFiles();
+  const generated = checkGeneratedSourceFiles(snapshotOptions);
   errors.push(...generated.map((path) => `generated source doc is out of date: ${path}`));
 
   const coverage = awardCoverage(AWARD_SOURCE_REGISTRY);

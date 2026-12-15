@@ -206,7 +206,7 @@ function validateRepublishContentCheck(label, freshness) {
   return errors;
 }
 
-export function validateSourceContracts(registry) {
+export function validateSourceContracts(registry, snapshotOptions) {
   const errors = [];
   if (registry?.schema_version !== 1) errors.push("schema_version must be 1");
   if (!Array.isArray(registry?.contracts) || registry.contracts.length === 0) {
@@ -349,7 +349,7 @@ export function validateSourceContracts(registry) {
         if (!snapshot.artifact) {
           errors.push(`${label}: warehouse_snapshot needs artifact`);
         }
-        errors.push(...resolveWarehouseSnapshotObservation(contract).problems);
+        errors.push(...resolveWarehouseSnapshotObservation(contract, snapshotOptions).problems);
       } else {
         if (!snapshot.artifact || !snapshot.materialized_at) {
           errors.push(`${label}: warehouse_snapshot needs artifact and materialized_at`);
