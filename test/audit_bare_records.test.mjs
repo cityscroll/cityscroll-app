@@ -155,3 +155,19 @@ test("buildBareRecordScorecard and CLI --json --check succeed on repo artifacts"
   assert.ok(parsed.families.vendors.vendor_count > 0);
   assert.ok(parsed.families.ontology.object_type_count > 0);
 });
+
+test("scorecard checks reject a dead Browse pill by default", () => {
+  const scorecard = buildBareRecordScorecard({
+    root: REPO_ROOT,
+    browseGroups: [{ id: "money", children: [{ id: "vendors", label: "Vendors" }] }],
+  });
+  assert.deepEqual(evaluateScorecardChecks(scorecard), {
+    ok: false,
+    failures: ["browse.dead_pill_count=1 exceeds max=0"],
+  });
+  assert.equal(evaluateScorecardChecks(scorecard, { maxBrowseDeadPills: 1 }).ok, true);
+  assert.deepEqual(evaluateScorecardChecks(scorecard, { maxBrowseDeadPills: NaN }), {
+    ok: false,
+    failures: ["maxBrowseDeadPills must be a nonnegative integer"],
+  });
+});
