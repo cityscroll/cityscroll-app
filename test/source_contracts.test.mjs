@@ -1,4 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -22,6 +23,9 @@ import {
   validateSourceContracts,
   verifyCodeReferences,
 } from "../tools/source_contracts.mjs";
+import {
+  hydrateContractsAwardsRelease,
+} from "../tools/hydrate_contracts_awards_release.mjs";
 import {
   contentDigest,
   formatFetchError,
@@ -88,16 +92,52 @@ test("OCP and ZAP contracts record their warehouse product snapshots", () => {
 });
 
 test("live verification reads the pinned OCP snapshot in isolation and fails closed", async () => {
-  const artifact = OBSERVED_SNAPSHOT_ARTIFACTS["ocp-recent-contract-awards"].artifact;
-  let scratch;
-  const hydrate = async ({ root, datasetId, disposableTree }) => {
-    scratch = root;
-    assert.equal(datasetId, "ocp-awards-warehouse-lookup");
-    assert.equal(disposableTree, true);
-    mkdirSync(dirname(join(root, artifact)), { recursive: true });
-    writeFileSync(join(root, artifact), JSON.stringify({
-      dataset_id: "qyyg-4tf5", materialized_at: "2026-12-01T00:00:00Z", row_count: 1, rows: [{}],
+  const expectedPinPath = fileURLToPath(new URL("../ops/first-class-refresh/contracts-awards-release-pin.json", import.meta.url));
+  const expectedDataset = "ocp-awards-warehouse-lookup";
+  const artifact = "site/data/ocp_awards_warehouse_lookup.json";
+  const workspaceArtifact = fileURLToPath(new URL(`../${artifact}`, import.meta.url));
+  const workspacePin = readFileSync(expectedPinPath);
+  const workspaceRegistry = readFileSync(REGISTRY_PATH);
+  assert.equal(existsSync(workspaceArtifact), false);
+  const releasePin = JSON.parse(workspacePin);
+  assert.deepEqual(
+    releasePin.datasets.find((dataset) => dataset.dataset_id === expectedDataset)?.files.map((file) => file.path),
+    [artifact],
+  );
+
+  const body = Buffer.from(JSON.stringify({
+    dataset_id: "qyyg-4tf5", materialized_at: "2026-12-01T00:00:00Z", row_count: 1, rows: [{}],
+  }));
+  const digest = createHash("sha256").update(body).digest("hex");
+  const writeControlledPin = (root) => {
+    const controlledPinPath = join(root, "controlled-pin.json");
+    writeFileSync(controlledPinPath, JSON.stringify({
+      schema: "cityscroll.contracts_awards_release_pin.v1",
+      origin: "https://controlled.invalid",
+      datasets: [{
+        dataset_id: expectedDataset,
+        release_id: "controlled-release",
+        files: [{ path: artifact, sha256: digest, bytes: body.length }],
+      }],
     }));
+    return controlledPinPath;
+  };
+  let scratch;
+  const hydrate = async ({ root, pinPath, datasetId, disposableTree }) => {
+    scratch = root;
+    assert.equal(pinPath, expectedPinPath);
+    assert.equal(datasetId, expectedDataset);
+    assert.equal(disposableTree, true);
+    return hydrateContractsAwardsRelease({
+      root,
+      pinPath: writeControlledPin(root),
+      datasetId,
+      disposableTree,
+      fetchImpl: async (url) => {
+        assert.equal(url, `https://controlled.invalid/data/objects/${digest}`);
+        return new Response(body, { headers: { "x-cityscroll-data-plane": "r2" } });
+      },
+    });
   };
   await withMonitorSnapshot(({ root }) => {
     assert.equal(root, scratch);
@@ -107,9 +147,37 @@ test("live verification reads the pinned OCP snapshot in isolation and fails clo
     assert.throws(() => checkGeneratedSourceFiles({ root }), /lookup .* missing/);
   }, { hydrate });
   assert.equal(existsSync(scratch), false);
+  let failedScratch;
+  const failedRequests = [];
   await assert.rejects(withMonitorSnapshot(() => assert.fail("no probes on a bad pin"), {
-    hydrate: async () => { throw new Error("pin mismatch"); },
-  }), /pin mismatch/);
+    hydrate: async ({ root, pinPath, datasetId, disposableTree }) => {
+      failedScratch = root;
+      assert.equal(pinPath, expectedPinPath);
+      assert.equal(datasetId, expectedDataset);
+      assert.equal(disposableTree, true);
+      return hydrateContractsAwardsRelease({
+        root,
+        pinPath: writeControlledPin(root),
+        datasetId,
+        disposableTree,
+        fetchImpl: async (url) => {
+          failedRequests.push(url);
+          return new Response("untrusted", { headers: {
+            "x-cityscroll-data-plane": "r2",
+            "x-cityscroll-data-release": `${expectedDataset}@controlled-release`,
+          } });
+        },
+      });
+    },
+  }), /bytes do not match the pin/);
+  assert.equal(existsSync(failedScratch), false);
+  assert.deepEqual(failedRequests, [
+    `https://controlled.invalid/data/objects/${digest}`,
+    "https://controlled.invalid/data/ocp_awards_warehouse_lookup.json",
+  ]);
+  assert.deepEqual(readFileSync(expectedPinPath), workspacePin);
+  assert.deepEqual(readFileSync(REGISTRY_PATH), workspaceRegistry);
+  assert.equal(existsSync(workspaceArtifact), false);
 });
 
 test("a refreshed OCP lookup moves the resolved observation and leaves the registry bytes alone", () => {
