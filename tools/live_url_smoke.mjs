@@ -845,10 +845,26 @@ function fixtureResponse(hop) {
   };
 }
 
+// The live-check request budget (tools/test_network.cjs) refuses every request
+// after the limit, so each later probe would only repeat this message.
+const REQUEST_BUDGET_EXHAUSTED = /exceeded its budget of \d+ external requests/;
+
+/** A stable key for "this target failed this way" across attempts. */
+function serverErrorKey(result) {
+  return result.meetingId && result.finalStatus === 500 ? `${result.id}|${result.meetingId}` : null;
+}
+
 /**
  * Poll targets until all pass or the retry window elapses.
  *
- * @returns {Promise<{ ok: boolean, results: object[], attempts: number, failures: string[] }>}
+ * Two outcomes end the window early, because waiting cannot change them:
+ *  - a meeting resolved from the deployment's own published catalog answers
+ *    HTTP 500 on two attempts in a row. The page exists and the deployed code
+ *    throws while rendering it; propagation does not fix that.
+ *  - the live-check request budget is spent. The failures reported are the
+ *    ones observed before the budget ran out, not the budget message alone.
+ *
+ * @returns {Promise<{ ok: boolean, results: object[], attempts: number, failures: string[], budgetExhausted?: boolean }>}
  */
 export async function runSmoke({
   targets = DEFAULT_TARGETS,
@@ -868,6 +884,7 @@ export async function runSmoke({
   let attempts = 0;
   let lastResults = [];
   let lastFailures = [];
+  let previousServerErrors = new Set();
 
   while (true) {
     attempts += 1;
@@ -916,23 +933,52 @@ export async function runSmoke({
         meetingTitle: target.meetingTitle, resolutionWarning: target.resolutionWarning,
         resolutionProof: target.resolutionProof });
     }
+    const serverErrors = new Set(results.map(serverErrorKey).filter(Boolean));
+    const repeatedServerErrors = new Set([...serverErrors].filter((key) => previousServerErrors.has(key)));
+    previousServerErrors = serverErrors;
+    const describe = (r) => formatFailure({
+      url: r.url,
+      statusChain: r.statusChain,
+      body: r.body,
+      reason: (r.meetingId
+        ? `meeting ${r.meetingId}, expected title ${JSON.stringify(r.meetingTitle)}: ${r.classification.reason}`
+        : r.classification.reason)
+        + (repeatedServerErrors.has(serverErrorKey(r))
+          ? " on two attempts in a row; the published meeting exists and the deployed code fails to render it, so the smoke stopped without waiting out the window"
+          : ""),
+    });
+    const failed = results.filter((r) => !r.classification.ok);
+    const spent = failed.filter((r) => REQUEST_BUDGET_EXHAUSTED.test(r.classification.reason || ""));
+    if (spent.length) {
+      // Report what was actually wrong: this attempt's failures that are not
+      // the budget itself, or else the last attempt that ran in full.
+      const observed = failed.filter((r) => !spent.includes(r)).map(describe);
+      const carried = observed.length ? observed : lastFailures;
+      const budgetReason = spent[0].classification.reason.match(REQUEST_BUDGET_EXHAUSTED)[0];
+      return {
+        ok: false,
+        results: observed.length || !lastResults.length ? results : lastResults,
+        attempts,
+        budgetExhausted: true,
+        failures: [
+          ...carried,
+          `LIVE URL SMOKE STOPPED: request budget ${budgetReason} on attempt ${attempts}`
+            + (carried.length
+              ? "; the failures above are the ones observed before it ran out"
+              : "; no target had answered before it ran out"),
+        ],
+      };
+    }
     lastResults = results;
-    lastFailures = results
-      .filter((r) => !r.classification.ok)
-      .map((r) => formatFailure({
-        url: r.url,
-        statusChain: r.statusChain,
-        body: r.body,
-        reason: r.meetingId
-          ? `meeting ${r.meetingId}, expected title ${JSON.stringify(r.meetingTitle)}: ${r.classification.reason}`
-          : r.classification.reason,
-      }));
+    lastFailures = failed.map(describe);
 
     if (lastFailures.length === 0) {
       return { ok: true, results, attempts, failures: [] };
     }
     // A wrong source or a pin mismatch will not change inside the propagation window.
     if (deterministicFailure) break;
+    // Neither will a published meeting the deployed code cannot render.
+    if (repeatedServerErrors.size) break;
 
     const remaining = deadline - now();
     if (remaining <= 0) break;

@@ -921,8 +921,12 @@ export function renderMeetingDocument(record = {}, readModel = {}, options = {})
   // the same strict join council_hearing_matter_continuation.mjs already
   // proved and renders nothing outside its exact single-matter state, so this
   // never duplicates or races that gating.
+  // A caller that could not read the legislative matter lookup says so; the
+  // block then omits the next-event line instead of claiming nothing followed.
   const legislativeConsequenceSection = record.source_system === "city_record"
-    ? renderLegislativeHearingConsequence(record)
+    ? renderLegislativeHearingConsequence(record, null, {
+      lookupUnavailable: options.legislativeMatterLookupUnavailable === true,
+    })
     : "";
   const noticeMeta = [
     ["Type", readerEnum(record.type_of_notice_description, {

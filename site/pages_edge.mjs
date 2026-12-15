@@ -566,11 +566,27 @@ async function handleMeeting(request, env, meetingId) {
       record,
       await loadHearingContextAgendaArtifact(env, snapshotRequest),
     );
-    // Legislative next-event facts read a lookup kept off the Worker startup
-    // graph; prime it before the sync meeting document render.
-    const { ensureLegislativeMatterLookup } = await import("./legislative_hearing_consequence.mjs");
-    await ensureLegislativeMatterLookup();
-    const html = renderMeetingDocument(record, payload, { currentHref: request.url });
+    // Legislative next-event facts read a lookup that is a data-plane release,
+    // not part of this deployment. Prime it before the sync meeting document
+    // render; a lookup that cannot be read costs only the next-event line.
+    let legislativeMatterLookupUnavailable = false;
+    try {
+      const {
+        LEGISLATIVE_MATTER_LOOKUP_PATH,
+        ensureLegislativeMatterLookup,
+      } = await import("./legislative_hearing_consequence.mjs");
+      await ensureLegislativeMatterLookup(async () => {
+        const response = await staticAsset(env, snapshotRequest, LEGISLATIVE_MATTER_LOOKUP_PATH);
+        if (!response.ok) throw new Error(`legislative matter lookup answered ${response.status}`);
+        return response.json();
+      });
+    } catch (_error) {
+      legislativeMatterLookupUnavailable = true;
+    }
+    const html = renderMeetingDocument(record, payload, {
+      currentHref: request.url,
+      legislativeMatterLookupUnavailable,
+    });
     if (isMeetingDocumentHtml(html, decoded)) {
       const headers = new Headers({
         "Content-Type": "text/html; charset=utf-8",
@@ -1316,12 +1332,23 @@ function assetRequest(request, pathname) {
   return new Request(url, request);
 }
 
+/**
+ * Cloudflare Pages answers a path the deployment does not hold with the HTML
+ * app shell and status 200. For a JSON dataset that is a miss, not a document.
+ */
+function isMissingDataAsset(response, pathname) {
+  if (response.status === 404) return true;
+  return response.status === 200
+    && /\.json$/i.test(pathname)
+    && /\btext\/html\b/i.test(response.headers?.get?.("content-type") || "");
+}
+
 async function staticAsset(env, request, pathname) {
   const response = await env.ASSETS.fetch(assetRequest(request, pathname));
   if (
-    response.status === 404
-    && typeof pathname === "string"
+    typeof pathname === "string"
     && pathname.startsWith("/data/")
+    && isMissingDataAsset(response, pathname)
     && (
       typeof env?.DATA_PLANE_FETCH === "function"
       || env?.CF_PAGES === "1"
@@ -1340,8 +1367,17 @@ async function staticAsset(env, request, pathname) {
       });
       if (r2Response?.ok) return r2Response;
     } catch {
-      // Fall through to the original 404 when the data plane is unreachable.
+      // Fall through to the original miss when the data plane is unreachable.
     }
+  }
+  // Never hand a caller the app shell as if it were the dataset it asked for.
+  if (
+    response.status === 200
+    && typeof pathname === "string"
+    && pathname.startsWith("/data/")
+    && isMissingDataAsset(response, pathname)
+  ) {
+    return new Response(null, { status: 404, headers: { "Cache-Control": "no-store" } });
   }
   return response;
 }
