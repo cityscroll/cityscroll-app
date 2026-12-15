@@ -1,0 +1,21 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/meeting-route-retired-lookup-read",
+  "status": "implemented",
+  "fingerprint": "meeting-route-retired-lookup-read.v1",
+  "updated_at": "2026-12-15T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "meeting-route-retired-lookup-read-test",
+      "path": "test/meeting_route_retired_lookup.test.mjs"
+    },
+    {
+      "id": "pages-function-deployment-membership-test",
+      "path": "test/pages_functions_bundle_budget.test.mjs"
+    },
+    {
+      "id": "live-url-smoke-truthful-failure-test",
+      "path": "test/live_url_smoke.test.mjs"
+    }
+  ]
+}

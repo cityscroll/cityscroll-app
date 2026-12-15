@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { publicDataPath } from "../tools/hydrate_meetings_release.mjs";
+import network from "../tools/test_network.cjs";
 import {
   API_HEALTH_MARKER,
   CONTENT_MARKER,
@@ -853,4 +854,104 @@ test("a transient data-plane miss retries inside the budget and then checks the 
   for (const historical of CANONICAL_MEETING_TARGETS) {
     assert.ok(!fixture.requests.some((url) => url.includes(encodeURIComponent(historical.meetingId))));
   }
+});
+
+// ---- A published meeting the deployed code cannot render, and a spent request budget ----
+
+const WORKER_EXCEPTION = "error code: 1101";
+
+test("a resolved meeting answering 500 stops after its second attempt and names the status", async () => {
+  const fixture = deploymentFetch({ pageResponse: () => rich(500, WORKER_EXCEPTION) });
+  const clock = smokeClock({ timeoutMs: 720000, intervalMs: 20000 });
+  const result = await runSmoke({
+    targets: targetsFromCli({ baseUrl: DEPLOY }),
+    fetchImpl: fixture.fetchImpl,
+    ...clock,
+    ...proofOptions(fixture),
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.attempts, 2);
+  assert.equal(clock.sleeps(), 1);
+  assert.equal(result.failures.length, 2);
+  for (const [index, row] of [rows[2], rows[1]].entries()) {
+    assert.ok(result.failures[index].includes(row.meeting_id));
+    assert.match(result.failures[index], /final status 500, expected 200 on two attempts in a row/);
+    assert.ok(result.failures[index].includes(WORKER_EXCEPTION));
+  }
+});
+
+test("a single 500 on a resolved meeting is retried and can recover", async () => {
+  let failed = false;
+  const fixture = deploymentFetch({
+    pageResponse: (row) => {
+      if (row.meeting_id !== rows[1].meeting_id || failed) return undefined;
+      failed = true;
+      return rich(500, "temporarily unavailable");
+    },
+  });
+  const clock = smokeClock({ timeoutMs: 720000, intervalMs: 20000 });
+  const result = await runSmoke({
+    targets: targetsFromCli({ baseUrl: DEPLOY }),
+    fetchImpl: fixture.fetchImpl,
+    ...clock,
+    ...proofOptions(fixture),
+  });
+  assert.equal(result.ok, true, result.failures.join("\n"));
+  assert.equal(result.attempts, 2);
+});
+
+/** The live-check budget as the smoke meets it: the same wrapper, over a fixture transport. */
+function budgeted(fetchImpl, limit) {
+  const previousExitCode = process.exitCode;
+  const counted = network.countedFetch((request) => fetchImpl(request.url), "url-smoke", limit);
+  // The wrapper marks the process failed; a unit test restores what it found.
+  return { fetchImpl: counted, restore: () => { process.exitCode = previousExitCode; } };
+}
+
+test("a spent request budget reports the failure seen before it ran out, and stops", async (t) => {
+  // Only one meeting fails, with a status the smoke keeps retrying, so the budget is what ends the run.
+  const fixture = deploymentFetch({
+    pageResponse: (row) => row.meeting_id === rows[1].meeting_id ? rich(404, "Page not found") : undefined,
+  });
+  const budget = budgeted(fixture.fetchImpl, 20);
+  t.after(budget.restore);
+  const clock = smokeClock({ timeoutMs: 720000, intervalMs: 20000 });
+  const result = await runSmoke({
+    targets: targetsFromCli({ baseUrl: DEPLOY }),
+    fetchImpl: budget.fetchImpl,
+    ...clock,
+    ...proofOptions(fixture),
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.budgetExhausted, true);
+  // It did not wait out the twelve-minute window against a budget that refuses every request.
+  assert.ok(clock.sleeps() < 10, `slept ${clock.sleeps()} times`);
+  const report = result.failures.join("\n");
+  assert.ok(report.includes(rows[1].meeting_id));
+  assert.match(report, /final status 404, expected 200/);
+  assert.match(result.failures.at(-1), /^LIVE URL SMOKE STOPPED: request budget exceeded its budget of 20 external requests on attempt \d+; the failures above/);
+  assert.ok(result.failures.length >= 2);
+  assert.ok(
+    result.failures.slice(0, -1).every((line) => !/exceeded its budget/.test(line)),
+    "the budget message must not stand in for an observed failure",
+  );
+});
+
+test("a budget spent before any target answered says so instead of inventing a cause", async (t) => {
+  const fixture = deploymentFetch();
+  const budget = budgeted(fixture.fetchImpl, 0);
+  t.after(budget.restore);
+  const clock = smokeClock({ timeoutMs: 720000, intervalMs: 20000 });
+  const result = await runSmoke({
+    targets: targetsFromCli({ baseUrl: DEPLOY }),
+    fetchImpl: budget.fetchImpl,
+    ...clock,
+    ...proofOptions(fixture),
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.budgetExhausted, true);
+  assert.equal(result.attempts, 1);
+  assert.equal(clock.sleeps(), 0);
+  assert.deepEqual(result.failures.length, 1);
+  assert.match(result.failures[0], /no target had answered before it ran out/);
 });
