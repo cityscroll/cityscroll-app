@@ -5,6 +5,7 @@
 // Deployed with `wrangler deploy` (free — no per-deploy charge, unlike Netlify).
 // Secrets via `wrangler secret put` (ANTHROPIC_API_KEY, RESEND_API_KEY); see README.
 
+import { handleMailSink } from "./lib/mail_transport.mjs";
 import { handleNl } from "./nl.mjs";
 import { handleCheckbook, handleForecast, handleForecastAccuracy } from "./checkbook.mjs";
 import { handleUsage } from "./usage.mjs";
@@ -511,7 +512,9 @@ async function handleCostControlProbe(request, env) {
 
 const worker = {
   async fetch(request, env, ctx) {
-    const { pathname, hostname } = new URL(request.url);
+    const url = new URL(request.url);
+    const { pathname, hostname } = url;
+    if (pathname === "/__mail" || pathname.startsWith("/__mail/")) return handleMailSink(request, env, url);
     if (pathname === "/admin/cost-control-probe" && request.method === "POST") {
       return handleCostControlProbe(request, env);
     }

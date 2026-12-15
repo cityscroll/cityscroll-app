@@ -7,6 +7,7 @@
 // Privacy: recipient identities are sha256 hex digests of the normalized address.
 // Receipts carry counts only — never addresses — so they are safe for shared logs.
 
+import { RESEND_API_ORIGIN } from "./mail_transport.mjs";
 import { isValidEmail, normalizeEmail } from "./subscriptions.mjs";
 import { operatorQuarantineForRecipient } from "./operator_quarantine.mjs";
 
@@ -328,7 +329,7 @@ export async function reconcileRecipientSuppressions(db, providerPages, {
   return receipt;
 }
 
-const RESEND_SUPPRESSIONS_URL = "https://api.resend.com/suppressions";
+const RESEND_SUPPRESSIONS_URL = `${RESEND_API_ORIGIN}/suppressions`;
 const RESEND_PAGE_LIMIT = 100;
 
 /**

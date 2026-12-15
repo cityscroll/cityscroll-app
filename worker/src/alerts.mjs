@@ -20,6 +20,7 @@ import { opsNotificationDecision } from "./lib/ops_notification_policy.mjs";
 import cfg from "../alerts.config.json" with { type: "json" };
 import { capDecision } from "@jimdc/sendcap";
 import { signToken, listUnsubscribe } from "optin-token";
+import { deliverMail, isMailConfigured } from "./lib/mail_transport.mjs";
 import { issueEmailSessionToken } from "./session.mjs";
 import { compileSub, ensureProcurementDigestSnapshot, getProcurementDigestSnapshot, mergeCompiledRows, rowsForCompiledQuery, vendorStem } from "./lib/compile.mjs";
 import { mergeSolicitationCoverageRows, SOLICITATION_COVERAGE_CAP } from "./lib/solicitation_coverage.mjs";
@@ -2972,7 +2973,7 @@ export async function sendOpsAlert(env, { guard, signature, subject, text, emerg
   const incidentSignature = typeof signature === "string" ? signature.trim().slice(0, 128) : "";
   if (!incidentSignature) return { accepted: false, reason: "incident-signature-required" };
   const { recordOutboundOpsSendReceipt } = await import("./reliability_watchdogs.mjs");
-  if (!env?.RESEND_API_KEY) {
+  if (!isMailConfigured(env)) {
     const result = { accepted: false, reason: "resend-not-configured" };
     await recordOutboundOpsSendReceipt(env, result, new Date(observedAt));
     return result;
@@ -2987,6 +2988,7 @@ export async function sendOpsAlert(env, { guard, signature, subject, text, emerg
   try {
     const accepted = await sendEmail(env, env.ALERTS_FROM || "CityScroll <alerts@cityscroll.org>", OPS_ALERT_TO,
       subject || `CityScroll reliability alert: ${safeGuard}`, body, null, false, {
+        kind: "operator",
         idempotencyKey: incidentSignature,
         timeoutMs: providerTimeoutMs,
       });
@@ -3002,24 +3004,17 @@ export async function sendOpsAlert(env, { guard, signature, subject, text, emerg
 }
 
 async function sendEmail(env, from, to, subject, html, listUnsub, oneClick, options = {}) {
-  // Callers must gate on ALERTS_LIVE / ctx.LIVE before invoking — this only hits Resend.
   const body = emailPayload(env, from, to, subject, html, listUnsub, oneClick);
-  const headers = {
-    "content-type": "application/json",
-    authorization: `Bearer ${env.RESEND_API_KEY}`,
-  };
-  if (options.idempotencyKey) headers["Idempotency-Key"] = options.idempotencyKey;
   const timeoutMs = Number(options.timeoutMs);
   const controller = Number.isFinite(timeoutMs) && timeoutMs > 0 ? new AbortController() : null;
   const timeout = controller ? setTimeout(() => controller.abort(new Error("Resend request timed out")), timeoutMs) : null;
   try {
     let r;
     try {
-      r = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers,
-        body: JSON.stringify(body),
-        ...(controller ? { signal: controller.signal } : {}),
+      r = await deliverMail(env, body, {
+        kind: options.kind || "digest",
+        idempotencyKey: options.idempotencyKey,
+        signal: controller?.signal,
       });
     } catch (error) {
       error.deliveryStatus = "indeterminate";
