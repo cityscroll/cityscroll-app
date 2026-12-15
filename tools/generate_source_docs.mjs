@@ -34,18 +34,18 @@ export function checkGeneratedSourceFiles(snapshotOptions) {
 function main() {
   const check = process.argv.includes("--check");
   const files = generatedSourceFiles();
-  if (check) {
-    const mismatches = checkGeneratedSourceFiles();
-    if (mismatches.length) {
-      for (const path of mismatches) console.error(`out of date: ${path}`);
-      process.exitCode = 1;
-      return;
-    }
-    console.log(`source docs current (${Object.keys(files).length} files)`);
+  if (!check) {
+    for (const [path, contents] of Object.entries(files)) writeFileSync(path, contents);
+    console.log(`generated ${Object.keys(files).length} source docs`);
     return;
   }
-  for (const [path, contents] of Object.entries(files)) writeFileSync(path, contents);
-  console.log(`generated ${Object.keys(files).length} source docs`);
+  const mismatches = checkGeneratedSourceFiles();
+  if (mismatches.length) {
+    for (const path of mismatches) console.error(`out of date: ${path}`);
+    process.exitCode = 1;
+    return;
+  }
+  console.log(`source docs current (${Object.keys(files).length} files)`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || "").href) main();
