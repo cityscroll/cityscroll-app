@@ -342,6 +342,11 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
             passed = False
             message = f"DOE census subprocess failed: {error}"
         if not passed:
+            outcome = "staged, activated and published" if promoted_group_id else "staged, not activated"
+            message = (
+                f"DOE census acceptance step failed. Procurement data was {outcome} for release group {staged_group_id}. "
+                f"This check reflects census review only. {message}"
+            )
             context.log.error(message)
         census_status = "accepted" if passed else "failed"
 

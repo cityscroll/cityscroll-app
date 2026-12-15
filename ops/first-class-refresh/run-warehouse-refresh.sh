@@ -75,11 +75,46 @@ if [ "$DRY_RUN" = "1" ]; then
   exit 0
 fi
 
+# Report at exit so a later Git publication failure cannot look like a
+# census-only failure. Staging alone never proves activation.
+census_status=0
+refresh_complete=0
+# Both worktree modes call this through their EXIT trap.
+# shellcheck disable=SC2329
+report_census_failure() {
+  [ "$census_status" -ne 0 ] || return 0
+  local outcome="staged" detail=""
+  if [ "$group_status" -ne 0 ]; then
+    detail=" Procurement activation failed (exit $group_status)."
+  elif [[ "$group_switches" != *"activate=1" ]]; then
+    outcome="staged, not activated"
+  elif [ "$rebuild_status" -eq 0 ] && [ "$refresh_complete" -eq 1 ]; then
+    outcome="staged, activated and published"
+  else
+    outcome="staged and activated"
+  fi
+  if [ "$refresh_complete" -ne 1 ]; then
+    detail+=" Publication of the warehouse data branch also failed."
+  elif [ "$rebuild_status" -eq 0 ]; then
+    detail=" The non-zero exit reflects census review only."
+  fi
+  echo "DOE census acceptance step failed (exit $census_status). Procurement data was $outcome for release group $staged_group_id.$detail" >&2
+}
+
+finish_refresh() {
+  refresh_complete=1
+  if [ "$rebuild_status" -ne 0 ]; then
+    exit "$rebuild_status"
+  fi
+  exit "$census_status"
+}
+
 # When invoked via bootstrap-warehouse-refresh.sh (--in-worktree), this run
 # owns a fresh detached worktree created from origin/$DEFAULT_BRANCH, so it can
 # never collide with or self-dirty the base checkout.
 DATA_BRANCH="${DATA_BRANCH_PREFIX}$(date -u +%Y%m%d)"
 if [ "$IN_WORKTREE" = "1" ]; then
+  trap report_census_failure EXIT
   git checkout --quiet -B "$DATA_BRANCH" "origin/$DEFAULT_BRANCH"
 else
   # preflight() is not wrapped in the exit trap below: a refusal on a dirty,
@@ -87,7 +122,7 @@ else
   # not touch it further. The trap only guards the run once preflight has
   # succeeded and put the checkout on the default branch.
   preflight || exit 1
-  trap return_to_default_branch EXIT
+  trap 'report_census_failure; return_to_default_branch' EXIT
   git checkout --quiet -B "$DATA_BRANCH" "$DEFAULT_BRANCH"
 fi
 
@@ -191,6 +226,9 @@ fi
 #   CITYSCROLL_R2_STAGE_GROUPS / CITYSCROLL_R2_ACTIVATE_GROUPS = 0 or 1 in the
 #                                 environment override the file for one run.
 census_stage_receipt=""
+read_staged_group_id() {
+  node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).group_id)' "$1"
+}
 if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
   r2_args=(
     --registry "$SCRIPT_DIR/r2-data-plane-datasets.json"
@@ -218,7 +256,7 @@ if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
       census_stage_receipt="$stage_receipt"
     fi
     if [ "$group_status" -eq 0 ] && [[ "$group_switches" == *"activate=1" ]]; then
-      staged_group_id="$(node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).group_id)' "$stage_receipt")"
+      staged_group_id="$(read_staged_group_id "$stage_receipt")"
       set +e
       node tools/publish_data_release.mjs "${r2_args[@]}" --promote-group procurement \
         --group-id "$staged_group_id" --app-commit "$(git rev-parse HEAD)" \
@@ -251,10 +289,9 @@ fi
 # The census judges the exact staged bytes after R2 publication, before the
 # data branch may replay onto a newer base. Preserve its exit for run reporting.
 if [ -n "$census_stage_receipt" ]; then
-  census_status=0
   node "$SCRIPT_DIR/rebuild-institution-census.mjs" --stage-receipt "$census_stage_receipt" || census_status=$?
-  if [ "$rebuild_status" -eq 0 ]; then
-    rebuild_status="$census_status"
+  if [ "$census_status" -ne 0 ] && [[ "$group_switches" != *"activate=1" ]]; then
+    staged_group_id="$(read_staged_group_id "$census_stage_receipt")" || staged_group_id="(ID unavailable)"
   fi
 fi
 
@@ -275,7 +312,7 @@ fi
 
 if [ -z "$(git status --porcelain -- "${commit_paths[@]}")" ]; then
   echo "No warehouse-backed dataset changes."
-  exit "$rebuild_status"
+  finish_refresh
 fi
 
 # Same enumeration as the hosted refresh: git add exits 1 when an excluded
@@ -291,4 +328,4 @@ publish_current_data_branch
 
 # The pull request above already carries whatever rebuilt cleanly; this only
 # decides whether the run itself is reported healthy.
-exit "$rebuild_status"
+finish_refresh

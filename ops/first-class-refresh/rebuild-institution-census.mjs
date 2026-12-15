@@ -404,8 +404,12 @@ export async function rebuildInstitutionCensus({
     receipt.status = "accepted";
     return receipt;
   } catch (error) {
-    receipt.pending_human_review = { reason: error.message };
-    throw new Error(`DOE census pending review: ${error.message}`);
+    // The stage receipt cannot establish whether the caller activated the group.
+    const group = receipt.candidate_group_id ? ` for staged procurement release group ${receipt.candidate_group_id}` : "";
+    const message = `DOE census acceptance step pending review${group}. `
+      + `This check does not change procurement publication. Reason: ${error.message}`;
+    receipt.pending_human_review = { reason: error.message, message };
+    throw new Error(message);
   } finally {
     writeDoeCensusReceipt(root, receipt);
   }

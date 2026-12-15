@@ -539,9 +539,14 @@ even in a checkout without historical Browse shards. CI checks the frozen review
 without reading a publisher.
 
 The replay writes its decision to `.artifacts/first-class-doe-census-receipt.json`.
-A failed replay exits nonzero and records pending review. The warehouse shell
-runner reports that failure after publication. Dagster records it as a failed
-non-blocking asset check after staging and any enabled activation.
+A failed replay exits nonzero and records pending review. When only the census
+fails, the warehouse runner reports “DOE census acceptance step failed (exit 1).
+Procurement data was staged, activated and published for release group
+`<GROUP_ID>`. The non-zero exit reflects census review only.” With activation off
+it says “staged, not activated”. A failed promotion is reported separately,
+without claiming publication. Dagster makes the same distinction in its
+non-blocking `doe_census_acceptance` check. The standalone replay can confirm
+only staging from its receipt.
 
 The Checkbook collector retains the first traversal by SHA-256 in
 `warehouse/raw/checkbook-contracts/census`, or under `CITYSCROLL_DOE_CENSUS_EVIDENCE_DIR`

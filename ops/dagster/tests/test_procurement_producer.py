@@ -83,7 +83,7 @@ class RecordedChain:
                 raise RuntimeError(f"Command failed (exit 1, 0.0s): {' '.join(command)}")
             return StepResult(
                 command=command, returncode=1, duration_s=0.01, stdout_tail="",
-                stderr_tail="DOE census pending review: unexplained fixture contract",
+                stderr_tail="DOE census acceptance step pending review. Reason: unexplained fixture contract",
             )
         receipt = _flag(command, "--receipt-out")
         if receipt and step not in self.silent:
@@ -203,7 +203,20 @@ class ProcurementProducerChainTest(unittest.TestCase):
         self.assertEqual(_flag(census, "--stage-receipt"), _flag(staged, "--receipt-out"))
         check = next(c for c in result.get_asset_check_evaluations() if c.check_name == assets.DOE_CENSUS_CHECK)
         self.assertFalse(check.passed)
-        self.assertIn("DOE census pending review", check.metadata["message"].value)
+        message = check.metadata["message"].value
+        self.assertIn("DOE census acceptance step failed", message)
+        self.assertIn(f"Procurement data was staged, activated and published for release group {STAGED_GROUP}", message)
+        self.assertIn("census review only", message)
+        self.assertIn("unexplained fixture contract", message)
+
+    def test_census_failure_with_activation_off_reports_staging_only(self) -> None:
+        os.environ["CITYSCROLL_R2_PUBLISH_CHANNEL"] = "production"
+        chain = RecordedChain(fail=CENSUS, switches="stage=1 activate=0")
+        check = self._cohort(chain).check_results[0]
+        self.assertFalse(check.passed)
+        message = check.metadata["message"].value
+        self.assertIn(f"Procurement data was staged, not activated for release group {STAGED_GROUP}", message)
+        self.assertNotIn("published", message)
 
     def test_reused_tree_never_stages_from_receipts_an_earlier_run_left(self) -> None:
         artifacts = self.workspace / ".artifacts"

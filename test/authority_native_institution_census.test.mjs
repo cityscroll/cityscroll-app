@@ -313,7 +313,7 @@ test("the warehouse advances procurement while DOE census acceptance remains str
 
     const missing = run();
     assert.equal(missing.status, 1);
-    assert.match(missing.stderr, /DOE census pending review: Missing or unreadable procurement staging receipt/);
+    assert.match(missing.stderr, /DOE census acceptance step pending review.*Missing or unreadable procurement staging receipt/);
     assert.equal(receipt().status, "pending_human_review");
 
     writeProof(next);
@@ -337,7 +337,7 @@ test("the warehouse advances procurement while DOE census acceptance remains str
     writeProof(next, json({}));
     const invalidProof = run();
     assert.equal(invalidProof.status, 1);
-    assert.match(invalidProof.stderr, /DOE census pending review: Invalid candidate Checkbook census capture digest/);
+    assert.match(invalidProof.stderr, /DOE census acceptance step pending review.*Invalid candidate Checkbook census capture digest/);
     assert.equal(receipt().status, "pending_human_review");
 
     const suspect = modelFixture(
@@ -356,7 +356,10 @@ test("the warehouse advances procurement while DOE census acceptance remains str
     const blocked = run();
     const reason = /Unexplained DOE Checkbook-only added contract ENTERING/;
     assert.equal(blocked.status, 1);
-    assert.match(blocked.stderr, /DOE census pending review:/);
+    assert.match(blocked.stderr, /DOE census acceptance step/);
+    assert.ok(blocked.stderr.includes(`staged procurement release group ${advanced.group_id}`));
+    assert.ok(blocked.stderr.includes(receipt().pending_human_review.message));
+    assert.doesNotMatch(blocked.stderr, /\bpublished\b/i, "staging alone cannot prove publication");
     assert.match(blocked.stderr, reason);
     assert.equal(receipt().status, "pending_human_review");
     assert.equal(receipt().candidate_group_id, advanced.group_id);
