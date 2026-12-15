@@ -135,6 +135,14 @@ function buildBoardRow(board, registryRow, meetingIndex, receipts) {
     clean(row.committee)
     || (row.committee && typeof row.committee === "object" && clean(row.committee.name))
   ));
+  const titleHarvestedCommitteeRows = typedCommitteeRows.filter((row) => (
+    row?.committee_source === "publisher_title"
+    || (row?.committee && typeof row.committee === "object" && row.committee.source === "publisher_title")
+  ));
+  const typedHearingRows = hearingRows.filter((row) => row?.proceeding_form === "public_hearing");
+  const typedAgendaRows = agendaRows.filter((row) => (
+    row?.document_kind === "agenda" || row?.document_kind === "agenda_and_minutes"
+  ));
   const typedHostRows = meetingRows.filter((row) => (
     clean(row.host_body)
     || clean(row.host_body_id)
@@ -150,11 +158,18 @@ function buildBoardRow(board, registryRow, meetingIndex, receipts) {
       0,
       "The current inventory defines upcoming_meetings and minutes only; the Council Legistar committee registry is out of scope.",
     ),
-    committee_identity_in_calendar_or_source_data: titleSignalOrUnknown(
-      committeeRows.length,
-      "meeting_title_explicit_committee_signal",
-      "The publisher title names a committee, but the current materialized row has no typed committee identity.",
-    ),
+    committee_identity_in_calendar_or_source_data: titleHarvestedCommitteeRows.length > 0
+      ? slot(
+        "already modeled",
+        "typed_committee_identity_from_calendar",
+        typedCommitteeRows.length,
+        "Explicit committee names from publisher calendar titles are materialized as typed committee fields.",
+      )
+      : titleSignalOrUnknown(
+        committeeRows.length,
+        "meeting_title_explicit_committee_signal",
+        "The publisher title names a committee, but the current materialized row has no typed committee identity.",
+      ),
     board_roster: slot(
       "requires another official source",
       "no_roster_source_role_or_current_cb_person_model",
@@ -189,22 +204,36 @@ function buildBoardRow(board, registryRow, meetingIndex, receipts) {
       board.minutes,
       "indexed_minutes_documents",
     ),
-    agendas: titleSignalOrUnknown(
-      agendaRows.length,
-      "indexed_document_url_or_identifier_agenda_signal",
-      "Agenda-looking publisher documents are retained as source records, not as typed agenda objects.",
-    ),
+    agendas: typedAgendaRows.length > 0
+      ? slot(
+        "already modeled",
+        "typed_agenda_document_kind",
+        typedAgendaRows.length,
+        "Agenda documents in board source records carry an explicit typed document_kind field.",
+      )
+      : titleSignalOrUnknown(
+        agendaRows.length,
+        "indexed_document_url_or_identifier_agenda_signal",
+        "Agenda-looking publisher documents are retained as source records, not as typed agenda objects.",
+      ),
     recommendations_resolutions: slot(
       "requires another official source",
       "no_exact_recommendation_or_resolution_source_record_model",
       0,
       "Minutes metadata alone does not establish a recommendation, resolution, or its publisher identity.",
     ),
-    public_hearings: titleSignalOrUnknown(
-      hearingRows.length,
-      "meeting_title_explicit_public_hearing_signal",
-      "The publisher title says public hearing, but the current row has no orthogonal typed proceeding field.",
-    ),
+    public_hearings: typedHearingRows.length > 0
+      ? slot(
+        "already modeled",
+        "typed_proceeding_form_public_hearing",
+        typedHearingRows.length,
+        "Public hearing events carry an explicit orthogonal proceeding_form field.",
+      )
+      : titleSignalOrUnknown(
+        hearingRows.length,
+        "meeting_title_explicit_public_hearing_signal",
+        "The publisher title says public hearing, but the current row has no orthogonal typed proceeding field.",
+      ),
   };
 
   const eventTitles = [...new Set(committeeRows.map((row) => clean(row.title)).filter(Boolean))].sort();
