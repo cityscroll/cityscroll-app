@@ -1008,6 +1008,7 @@
    "test/fixtures/batch-precompute/money_open_solicitations_raw.json",
    "test/fixtures/interpret-preview/money_resident_snapshot.json",
    "test/fixtures/money_action_field_cases.json",
+   "test/fixtures/money_open_posting_facts/parity_population.json",
    "test/fixtures/source_contracts/source-shapes.json",
    "test/performance/fixtures/contracts.keyword-housing.json",
    "test/performance/fixtures/home.cold.json",
