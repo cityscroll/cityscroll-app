@@ -1,7 +1,16 @@
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
+import { realignHydratedNychaAwardLinks } from "../tools/build_money_award_links.mjs";
 import { NYCHA_SNAPSHOT_SCHEMA } from "../tools/lib/nycha_awarded_contracts.mjs";
 import { realignNychaLinksToSnapshot } from "../tools/lib/money_award_links.mjs";
+import {
+  INPUT_RECEIPT_SCHEMA,
+  inspectHydratedInput,
+  treeInputDigest,
+} from "../tools/lib/procurement_release_input.mjs";
 
 function snapshot(rows) {
   return {
@@ -82,4 +91,55 @@ test("NYCHA links that name a contract missing from the pinned snapshot are join
   assert.equal(linked.length, next.coverage.nycha.totals.linked);
   const again = realignNychaLinksToSnapshot(next, snapshot([contract("kept-1", "50331")]));
   assert.equal(again.changed, 0);
+});
+
+test("realigning hydrated NYCHA links reseals the procurement input digest", () => {
+  const root = mkdtempSync(join(tmpdir(), "nycha-realign-digest-"));
+  try {
+    const links = artifact([{
+      request_id: "20260101001",
+      pin: "2617125",
+      agency_name: "Housing Authority",
+      agency_id: "housing-authority",
+      solicitation_date: "2025-01-10",
+      response_due_date: null,
+      reason: "linked_nycha_rfq",
+      link_state: "linked",
+      awards: [{ contract_number: "2617125", vendor_name: "Newer Vendor" }],
+    }]);
+    mkdirSync(join(root, "site/data"), { recursive: true });
+    mkdirSync(join(root, "ops/first-class-refresh"), { recursive: true });
+    mkdirSync(join(root, ".artifacts"), { recursive: true });
+    writeFileSync(join(root, "site/data/money_award_links.json"), `${JSON.stringify(links, null, 2)}\n`);
+    writeFileSync(join(root, "site/data/nycha_awarded_contracts_snapshot.json"), `${JSON.stringify(snapshot([]), null, 2)}\n`);
+    writeFileSync(join(root, "ops/first-class-refresh/r2-data-plane-datasets.json"), `${JSON.stringify({
+      release_groups: {
+        procurement: {
+          members: [{ dataset_id: "money-award-links" }],
+        },
+      },
+      datasets: [{
+        dataset_id: "money-award-links",
+        paths: ["site/data/money_award_links.json"],
+      }],
+    }, null, 2)}\n`);
+    const before = treeInputDigest(root);
+    writeFileSync(join(root, ".artifacts/procurement-release-input-receipt.json"), `${JSON.stringify({
+      schema: INPUT_RECEIPT_SCHEMA,
+      status: "hydrated",
+      group_id: "20261216T000000Z-aaaaaaaaaaaa",
+      input_digest: before,
+    }, null, 2)}\n`);
+    const changed = realignHydratedNychaAwardLinks(root);
+    assert.ok(changed >= 1);
+    const inspected = inspectHydratedInput(root);
+    assert.equal(inspected.state, "hydrated", inspected.message);
+    const receipt = JSON.parse(readFileSync(join(root, ".artifacts/procurement-release-input-receipt.json"), "utf8"));
+    assert.equal(receipt.input_digest, inspected.actualDigest);
+    assert.notEqual(receipt.input_digest, before);
+    assert.equal(receipt.post_hydration_realignment, "nycha_award_links");
+    assert.equal(receipt.group_id, "20261216T000000Z-aaaaaaaaaaaa");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

@@ -8,7 +8,7 @@
  * a tree that has since changed.
  */
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { canonicalJson } from "../../worker/src/lib/data_plane_manifest.mjs";
@@ -83,6 +83,33 @@ export function inspectHydratedInput(rootDir) {
  * error, never silently ignored: the tree is neither the committed input nor
  * the group it claims.
  */
+/**
+ * The hydrated receipt must name the bytes the publication will check.
+ * A post-hydration realignment of a group member (NYCHA award links joined
+ * to the snapshot in this tree) changes those bytes. Reseal the digest so
+ * the receipt describes the tree, and keep the group id.
+ * Returns true when the digest was rewritten.
+ */
+export function resealHydratedInputDigest(rootDir, { reason = null } = {}) {
+  const file = path.join(rootDir, INPUT_RECEIPT_PATH);
+  if (!existsSync(file)) return false;
+  let receipt;
+  try {
+    receipt = JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return false;
+  }
+  if (receipt?.schema !== INPUT_RECEIPT_SCHEMA || receipt.status !== "hydrated") return false;
+  const actual = treeInputDigest(rootDir);
+  if (actual === receipt.input_digest && !reason) return false;
+  if (actual === receipt.input_digest) return false;
+  receipt.input_digest = actual;
+  if (reason) receipt.post_hydration_realignment = reason;
+  // determinism-lint: allow write hosted realignment reseals the digest of the group it just joined
+  writeFileSync(file, `${JSON.stringify(receipt, null, 2)}\n`);
+  return true;
+}
+
 export function readHydratedInput(rootDir) {
   const inspected = inspectHydratedInput(rootDir);
   if (inspected.state === "stale" || inspected.state === "invalid") {
