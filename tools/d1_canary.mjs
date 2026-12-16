@@ -38,7 +38,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { DEFAULT_MAX_OPS_PER_BATCH, planBatches, publishBounded } from "./d1_bounded_publisher.mjs";
+import { DEFAULT_MAX_OPS_PER_BATCH, planBatches, publishBounded, resolvePartitionOps } from "./d1_bounded_publisher.mjs";
 import { PLAN_SCHEMA } from "./d1_delta_plan.mjs";
 import { modelEntry } from "./d1_manifest.mjs";
 import { TABLE_COLUMNS, keyColumns, tableRows } from "./d1_stable_keys.mjs";
@@ -760,12 +760,35 @@ export async function verifyPartitionScopeCompletely({
 }
 
 /**
+ * Publication batches must be no larger than the canary row cap, so a
+ * row-capped slice is a prefix of the wide plan's batches and those batches
+ * keep the same ids. A shorter slice under the same ordinal would make the
+ * wide phase skip operations it had not applied.
+ */
+export function canaryBatchOpCap({ maxOpsPerBatch, policy }) {
+  const cap = Math.min(maxOpsPerBatch, policy.canary.max_rows);
+  if (!Number.isInteger(cap) || cap < 1) canaryFail("canary batch cap must be a positive integer");
+  return cap;
+}
+
+/** Largest multiple of the batch size that still fits in the row cap. */
+export function alignedCanaryRowCap({ maxRows, batchOps }) {
+  if (!Number.isInteger(maxRows) || maxRows < 1) canaryFail("canary row cap must be a positive integer");
+  if (!Number.isInteger(batchOps) || batchOps < 1) canaryFail("canary batch size must be a positive integer");
+  const aligned = Math.floor(maxRows / batchOps) * batchOps;
+  if (aligned < 1) canaryFail("canary row cap does not cover one publication batch");
+  return aligned;
+}
+
+/**
  * Select a bounded partition set from a delta plan: every changed partition
  * is a candidate, greedily accepted in (model_id, partition) order while
  * staying within the policy's canary scope. A candidate whose own row count
- * already exceeds the row bound is skipped rather than admitted oversize.
- * Refuses (rather than silently running with nothing selected) when the plan
- * has real changes but none fit the policy at all.
+ * already exceeds the row bound is skipped rather than admitted whole.
+ * When every changed partition is over the row bound, select a row-capped
+ * prefix of the first one (`row_cap` on that selection, `sliced: true`)
+ * instead of refusing the release. Refuses only when that prefix cannot be
+ * formed. An empty change set still selects nothing and passes.
  */
 export function selectCanaryScope({ plan, policy, maxPartitions = null, maxRows = null }) {
   if (!plan || plan.schema !== PLAN_SCHEMA) canaryFail("canary requires a delta plan (cityscroll.d1-delta-plan.v2)");
@@ -798,14 +821,44 @@ export function selectCanaryScope({ plan, policy, maxPartitions = null, maxRows 
     rows += candidate.rows;
   }
 
+  let sliced = false;
   if (candidates.length > 0 && selected.length === 0) {
-    canaryFail(
-      `no changed partition fits the canary policy (max_partitions=${policy.canary.max_partitions}, max_rows=${policy.canary.max_rows}); `
-      + "shrink the release or widen the policy before publishing production-wide",
-    );
+    if (boundPartitions < 1 || boundRows < 1) {
+      canaryFail(
+        `no changed partition fits the canary policy (max_partitions=${policy.canary.max_partitions}, max_rows=${policy.canary.max_rows}); `
+        + "shrink the release or widen the policy before publishing production-wide",
+      );
+    }
+    const candidate = candidates[0];
+    const rowCap = Math.min(boundRows, candidate.rows);
+    selected.push({ model_id: candidate.model_id, partition: candidate.partition, row_cap: rowCap });
+    rows = rowCap;
+    sliced = true;
   }
 
-  return { selected, rows, candidate_count: candidates.length, truncated: candidates.length > selected.length };
+  return {
+    selected,
+    rows,
+    candidate_count: candidates.length,
+    truncated: candidates.length > selected.length || sliced,
+    sliced,
+  };
+}
+
+/**
+ * Shrink a sliced selection so its op count is a whole number of publication
+ * batches. Whole-partition selections are unchanged.
+ */
+export function alignCanarySlice(scope, batchOps) {
+  if (!scope?.sliced) return scope;
+  const aligned = Math.min(scope.rows, alignedCanaryRowCap({ maxRows: scope.rows, batchOps }));
+  return {
+    ...scope,
+    rows: aligned,
+    selected: scope.selected.map((item) => (
+      Number.isInteger(item.row_cap) ? { ...item, row_cap: aligned } : item
+    )),
+  };
 }
 
 function totalsForPartitions(partitions) {
@@ -820,17 +873,68 @@ function totalsForPartitions(partitions) {
   return totals;
 }
 
-/** A delta plan reduced to exactly the selected (model_id, partition) pairs, same schema, ready for planBatches. */
-export function scopedDeltaPlan(plan, selected) {
+function opIdentity(op) {
+  return `${op.table}|${op.key}`;
+}
+
+function countsForOps(ops) {
+  const counts = { insert: ops.insert.length, update: ops.update.length, delete: ops.delete.length, unchanged: 0, total_ops: 0 };
+  counts.total_ops = counts.insert + counts.update + counts.delete;
+  return counts;
+}
+
+/**
+ * Keep the first `rowCap` resolved operations of one partition. The retained
+ * set is a prefix of resolvePartitionOps, so re-planning it reproduces that
+ * prefix and the same leading batch ids.
+ */
+function trimPartitionToRowCap({ entry, planModel, partitionPlan, sourceDocument, rowCap }) {
+  const currentRows = tableRows(entry, sourceDocument).rows;
+  const currentRowsByKey = new Map(currentRows.map((row) => [`${row.table}|${row.key}`, row]));
+  const resolved = resolvePartitionOps(entry, { ...planModel, partitions: [partitionPlan] }, currentRowsByKey);
+  const prefix = (resolved[0]?.ops || []).slice(0, rowCap);
+  const keep = new Set(prefix.map((op) => `${op.table}|${op.key_values.join("|")}`));
+  const ops = {
+    insert: (partitionPlan.ops?.insert || []).filter((op) => keep.has(opIdentity(op))),
+    update: (partitionPlan.ops?.update || []).filter((op) => keep.has(opIdentity(op))),
+    delete: (partitionPlan.ops?.delete || []).filter((op) => keep.has(opIdentity(op))),
+  };
+  if (countsForOps(ops).total_ops !== prefix.length) {
+    canaryFail(`row-capped slice for ${planModel.model_id} ${partitionPlan.partition} did not match the publication prefix`);
+  }
+  return { ...partitionPlan, ops, counts: countsForOps(ops) };
+}
+
+/**
+ * A delta plan reduced to exactly the selected (model_id, partition) pairs,
+ * same schema, ready for planBatches. A selection with `row_cap` keeps only
+ * that many leading operations.
+ */
+export function scopedDeltaPlan(plan, selected, { manifest = null, sourceDocuments = null } = {}) {
   const wanted = new Map();
-  for (const { model_id, partition } of selected) {
-    if (!wanted.has(model_id)) wanted.set(model_id, new Set());
-    wanted.get(model_id).add(partition);
+  for (const item of selected) {
+    if (!wanted.has(item.model_id)) wanted.set(item.model_id, new Map());
+    wanted.get(item.model_id).set(item.partition, item.row_cap ?? null);
   }
   const models = plan.models
     .filter((model) => wanted.has(model.model_id))
     .map((model) => {
-      const partitions = model.partitions.filter((partition) => wanted.get(model.model_id).has(partition.partition));
+      const limits = wanted.get(model.model_id);
+      const partitions = model.partitions
+        .filter((partition) => limits.has(partition.partition))
+        .map((partition) => {
+          const rowCap = limits.get(partition.partition);
+          if (!Number.isInteger(rowCap)) return partition;
+          if (!manifest || !sourceDocuments) canaryFail("a row-capped canary slice needs the manifest and source documents");
+          const entry = modelEntry(manifest, model.model_id);
+          return trimPartitionToRowCap({
+            entry,
+            planModel: model,
+            partitionPlan: partition,
+            sourceDocument: sourceDocuments[model.model_id],
+            rowCap,
+          });
+        });
       return { ...model, partitions, totals: totalsForPartitions(partitions) };
     });
   return { ...plan, models };
@@ -864,7 +968,13 @@ export function buildCanaryEvidence({ generation, policy, scope, publishReceipt 
     status,
     reason,
     policy: { max_partitions: policy.canary.max_partitions, max_rows: policy.canary.max_rows },
-    scope: { candidate_count: scope.candidate_count, selected: scope.selected, rows: scope.rows, truncated: scope.truncated },
+    scope: {
+      candidate_count: scope.candidate_count,
+      selected: scope.selected,
+      rows: scope.rows,
+      truncated: scope.truncated,
+      sliced: Boolean(scope.sliced),
+    },
     publish_status: publishReceipt?.status ?? null,
     findings,
     findings_count: findings.length,
@@ -874,12 +984,128 @@ export function buildCanaryEvidence({ generation, policy, scope, publishReceipt 
   return { ...base, content_hash: sha256Hex(stableStringify(base)) };
 }
 
+async function lookupRow({ entry, table, keyValues, adapter }) {
+  const columns = TABLE_COLUMNS[table];
+  if (!columns) canaryFail(`no TABLE_COLUMNS entry for ${table}`);
+  return adapter.select(
+    `SELECT ${columns.join(", ")} FROM ${table} WHERE ${keyPredicate(entry, table, keyValues)}`,
+    [],
+  );
+}
+
+function representativeRows(entry, upserts, rowsByKey) {
+  const applied = new Set(upserts.map((op) => opIdentity(op)));
+  const rowsByTable = new Map();
+  for (const op of upserts) {
+    const row = rowsByKey.get(`${op.table}|${op.key}`);
+    if (!row) continue;
+    const identity = entry.tables.find((table) => table.name === op.table)?.identity;
+    if (identity?.strategy === "companion") continue;
+    const companions = entry.tables
+      .filter((table) => table.identity?.strategy === "companion" && table.identity.of === op.table)
+      .map((table) => table.name);
+    if (companions.some((table) => !applied.has(`${table}|${op.key}`))) continue;
+    if (!rowsByTable.has(op.table)) rowsByTable.set(op.table, []);
+    rowsByTable.get(op.table).push(row);
+  }
+  return rowsByTable;
+}
+
+function sliceWritesWatermark(entry, partition, partitionPlan) {
+  const target = WATERMARK_TARGETS[entry.model_id];
+  if (!target) return true;
+  const key = target.keyValue ?? partition;
+  const ops = [
+    ...(partitionPlan.ops?.insert || []),
+    ...(partitionPlan.ops?.update || []),
+    ...(partitionPlan.ops?.delete || []),
+  ];
+  return ops.some((op) => op.table === target.table && op.key === key);
+}
+
+/**
+ * Prove the applied row cap, not the rest of a large partition. Pre-existing
+ * rows and not-yet-published tail rows are reconciled after the wide delta.
+ */
+export async function verifySlicedCanary({ manifest, sourceDocuments, adapter, plan }) {
+  const findings = [];
+  const watermarks = [];
+  const representativeQueries = [];
+  let rowsScanned = 0;
+
+  for (const planModel of plan.models) {
+    const entry = modelEntry(manifest, planModel.model_id);
+    const sourceDocument = sourceDocuments[planModel.model_id];
+    const rowsByKey = new Map(tableRows(entry, sourceDocument).rows.map((row) => [`${row.table}|${row.key}`, row]));
+    for (const partitionPlan of planModel.partitions) {
+      const partition = partitionPlan.partition;
+      const upserts = [...(partitionPlan.ops?.insert || []), ...(partitionPlan.ops?.update || [])];
+      const deletes = partitionPlan.ops?.delete || [];
+      for (const op of deletes) {
+        rowsScanned += 1;
+        const observed = await lookupRow({ entry, table: op.table, keyValues: op.key_values, adapter });
+        if (observed.length > 0) {
+          findings.push({
+            classification: "stale", model_id: entry.model_id, table: op.table, partition, key: op.key,
+          });
+        }
+      }
+      for (const op of upserts) {
+        rowsScanned += 1;
+        const expected = rowsByKey.get(`${op.table}|${op.key}`);
+        const observed = await lookupRow({ entry, table: op.table, keyValues: op.key_values, adapter });
+        if (!expected) {
+          findings.push({
+            classification: "missing", model_id: entry.model_id, table: op.table, partition, key: op.key,
+          });
+        } else if (observed.length === 0) {
+          findings.push({
+            classification: "missing", model_id: entry.model_id, table: op.table, partition, key: op.key,
+          });
+        } else if (observed.length > 1) {
+          findings.push({
+            classification: "duplicate", model_id: entry.model_id, table: op.table, partition, key: op.key, observed_count: observed.length,
+          });
+        } else if (normalizedColumnsJson(expected.columns) !== normalizedColumnsJson(observed[0])) {
+          findings.push({
+            classification: "stale", model_id: entry.model_id, table: op.table, partition, key: op.key,
+          });
+        }
+      }
+      if (sliceWritesWatermark(entry, partition, partitionPlan)) {
+        watermarks.push(await verifyWatermark({ entry, sourceDocument, partition, adapter }));
+      } else {
+        watermarks.push({
+          model_id: entry.model_id,
+          partition,
+          status: "not_in_slice",
+          expected: expectedWatermark(entry, sourceDocument, partition),
+          observed: null,
+        });
+      }
+      const representativeQuery = REPRESENTATIVE_QUERY[entry.model_id];
+      if (representativeQuery) {
+        representativeQueries.push(await representativeQuery({
+          entry,
+          partition,
+          rowsByTable: representativeRows(entry, upserts, rowsByKey),
+          adapter,
+        }));
+      }
+    }
+  }
+
+  return { findings: sortFindings(findings), watermarks, representativeQueries, rowsScanned };
+}
+
 /**
  * Run a canary: select a bounded partition set, apply it through the
  * existing bounded publisher against `adapter`, then verify. When nothing in
- * the plan changed, the canary trivially passes with an empty scope. Never
- * returns a receipt claiming the generation was accepted; that stays the
- * caller's decision, gated on evidence.status === "passed".
+ * the plan changed, the canary trivially passes with an empty scope. A
+ * partition larger than the row cap is proved by a prefix of its publication
+ * batches, not by raising the cap. Never returns a receipt claiming the
+ * generation was accepted; that stays the caller's decision, gated on
+ * evidence.status === "passed".
  */
 export async function runCanary({
   plan, manifest, sourceDocuments, generation, policy,
@@ -888,21 +1114,27 @@ export async function runCanary({
   recordedAt = new Date().toISOString(),
 }) {
   validateReleasePolicy(policy);
-  const scope = selectCanaryScope({ plan, policy, maxPartitions, maxRows });
+  const batchOps = canaryBatchOpCap({ maxOpsPerBatch, policy });
+  const scope = alignCanarySlice(
+    selectCanaryScope({ plan, policy, maxPartitions, maxRows }),
+    batchOps,
+  );
 
   if (scope.selected.length === 0) {
     return buildCanaryEvidence({ generation, policy, scope, publishReceipt: null, verification: null, recordedAt });
   }
 
-  const canaryPlan = scopedDeltaPlan(plan, scope.selected);
-  const batchPlan = planBatches({ plan: canaryPlan, manifest, sourceDocuments, generation, maxOpsPerBatch });
+  const canaryPlan = scopedDeltaPlan(plan, scope.selected, { manifest, sourceDocuments });
+  const batchPlan = planBatches({ plan: canaryPlan, manifest, sourceDocuments, generation, maxOpsPerBatch: batchOps });
   const publishReceipt = await publishBounded({ batchPlan, manifest, fenceStore, holder, fingerprint, executor });
 
   if (publishReceipt.status !== "complete") {
     return buildCanaryEvidence({ generation, policy, scope, publishReceipt, verification: null, recordedAt });
   }
 
-  const verification = await verifyPartitionScope({ manifest, sourceDocuments, adapter, selection: scope.selected });
+  const verification = scope.sliced
+    ? await verifySlicedCanary({ manifest, sourceDocuments, adapter, plan: canaryPlan })
+    : await verifyPartitionScope({ manifest, sourceDocuments, adapter, selection: scope.selected });
   return buildCanaryEvidence({ generation, policy, scope, publishReceipt, verification, recordedAt });
 }
 

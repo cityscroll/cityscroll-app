@@ -202,12 +202,16 @@ test("canary refuses an explicit scope request larger than the policy allows", (
   assert.throws(() => selectCanaryScope({ plan, policy, maxRows: 11 }), D1CanaryError);
 });
 
-test("canary refuses to run when no changed partition fits the policy scope at all", () => {
+test("canary slices the first oversized partition when none fits whole", () => {
   const prior = snapshotFor(manifest, baseSources());
   const current = snapshotFor(manifest, changedSources());
   const plan = planDelta({ prior, current });
   const policy = testPolicy({ canary: { max_partitions: 5, max_rows: 1 } });
-  assert.throws(() => selectCanaryScope({ plan, policy }), /no changed partition fits the canary policy/);
+  const scope = selectCanaryScope({ plan, policy });
+  assert.equal(scope.sliced, true);
+  assert.equal(scope.rows, 1);
+  assert.equal(scope.truncated, true);
+  assert.deepEqual(scope.selected, [{ model_id: "keyword_search", partition: "alpha", row_cap: 1 }]);
 });
 
 test("canary refuses a rebuild plan; it only canaries an incremental delta", () => {

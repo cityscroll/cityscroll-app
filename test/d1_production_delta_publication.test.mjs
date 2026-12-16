@@ -331,6 +331,56 @@ test("production delta applies keyed inserts, updates, explicit deletes, and no 
   assert.ok(receipt.models.every((model) => model.delta_counts && model.batch_count !== null));
 });
 
+test("a keyword partition larger than the canary row cap publishes through a bounded slice", { skip: !DatabaseSync }, async () => {
+  const extra = 120;
+  const prior = structuredClone(fixture.prior);
+  const current = structuredClone(fixture.prior);
+  const family = current.keyword_search.families.alpha;
+  family.as_of = "2026-09-12T00:00:00Z";
+  for (let index = 0; index < extra; index += 1) {
+    family.documents.push({
+      title: `Roster member ${index}`,
+      summary: "Community board roster",
+      object_ref: `person:roster-${String(index).padStart(4, "0")}`,
+    });
+  }
+  family.indexed_count = family.documents.length;
+  family.source_row_count = family.documents.length;
+  const sources = { prior, current };
+  const priorSnapshot = snapshotFor(manifest, sources.prior);
+  const currentSnapshot = snapshotFor(manifest, sources.current);
+  const { fenceStore, generation, holder } = await claimed(currentSnapshot, "roster-canary-slice");
+  const db = openDatabase(sources.prior);
+  const adapter = databaseAdapter(db, { generation, holder });
+
+  const result = await runProductionDelta({
+    priorSnapshot, currentSnapshot, manifest, sourceDocuments: sources.current,
+    generation, fingerprint, holder, fenceStore, adapter, appliedBatchStore: adapter,
+    policy, maxOpsPerBatch: 500, now: clock,
+  });
+
+  const keyword = result.plan.models.find((model) => model.model_id === "keyword_search");
+  const alpha = keyword.partitions.find((partition) => partition.partition === "alpha");
+  assert.ok(alpha.counts.total_ops > policy.canary.max_rows);
+  assert.equal(result.outcome, "published");
+  assert.equal(result.canaryEvidence.status, "passed");
+  assert.equal(result.canaryEvidence.policy.max_rows, policy.canary.max_rows);
+  assert.equal(result.canaryEvidence.scope.sliced, true);
+  assert.equal(result.canaryEvidence.scope.rows, policy.canary.max_rows);
+  assert.equal(result.canaryEvidence.scope.selected[0].partition, "alpha");
+  assert.equal(result.canaryEvidence.scope.selected[0].row_cap, policy.canary.max_rows);
+  assert.equal(result.reconcileReport.consistent, true);
+  assert.equal(new Set(adapter.executions).size, adapter.executions.length, "canary batches are not replayed by the wide phase");
+  assert.equal(adapter.executions.length, result.batchPlan.batches.length);
+  assert.ok(result.batchPlan.batches.every((batch) => batch.op_count <= policy.canary.max_rows));
+  const published = db.prepare("SELECT COUNT(*) AS n FROM keyword_search_documents WHERE family_id = 'alpha'").get().n;
+  assert.equal(published, family.documents.length);
+  const sampleId = "alpha:person:roster-0000";
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM keyword_search_fts WHERE document_id = ?").get(sampleId).n, 1);
+  const tailId = `alpha:person:roster-${String(extra - 1).padStart(4, "0")}`;
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM keyword_search_documents WHERE document_id = ?").get(tailId).n, 1);
+});
+
 test("oversized changed partitions reconcile completely in bounded windows", { skip: !DatabaseSync }, async () => {
   const sources = oversizedOcpSources();
   const priorSnapshot = snapshotFor(manifest, sources.prior);
