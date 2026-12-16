@@ -1126,7 +1126,8 @@
       ],
       "owner_files": [
         "capabilities/procurement_lifecycle_spine_read.mjs",
-        "tools/build_shared_procurement_read_model.mjs"
+        "tools/build_shared_procurement_read_model.mjs",
+        "tools/lib/notice_subject_release_pins.mjs"
       ],
       "served_reader_files": [
         "site/notice_subject_projection.mjs",

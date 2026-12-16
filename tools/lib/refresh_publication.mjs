@@ -7,6 +7,8 @@ import {
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { PINNED_R2_COHORTS } from "../hydrate_r2_inputs.mjs";
+import { derivedReleasePinDigests } from "./notice_subject_release_pins.mjs";
+import { readHydratedInput } from "./procurement_release_input.mjs";
 import { withTempDirSync } from "./with_temp_dir.mjs";
 
 // A Git-only publication must be reproducible after CI rehydrates these same
@@ -38,6 +40,15 @@ export function hostedReleasePins(root) {
     if (path !== "site/data/land_default_ulurp.json" || !/^[a-f0-9]{64}$/.test(sha256) ||
         (pins.has(path) && pins.get(path) !== sha256)) throw new Error("invalid Land defaults binding");
     pins.set(path, sha256);
+  }
+  // Hydration restores the lookup-tail object, then the hosted workflow derives
+  // notice-subject buckets from the procurement group. Those buckets are the
+  // verified input for the rest of the run. Every other pin stays on its release.
+  if (readHydratedInput(root)) {
+    for (const [path, digest] of derivedReleasePinDigests(root)) {
+      if (!pins.has(path)) throw new Error(`derived notice-subject bucket is not a release input: ${path}`);
+      pins.set(path, digest);
+    }
   }
   return pins;
 }
