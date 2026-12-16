@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -24,6 +23,7 @@ import {
   updatePinText,
 } from "../tools/lib/linked_release_generation.mjs";
 import { runLandLinkedBuild, runLandLinkedPropose } from "../tools/refresh_linked_land_generation.mjs";
+import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const VINTAGE = "2026-12-10T22:46:39.021Z";
@@ -246,131 +246,150 @@ test("pin text for one dataset does not rewrite a sibling", () => {
 });
 
 test("a failed build restores the previous defaults and names that dataset", () => {
-  const root = mkdtempSync(join(tmpdir(), "land-linked-build-"));
-  const file = join(root, LAND_DEFAULT_PATH);
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, "prior-defaults");
-  const decision = runLandLinkedBuild({
-    root,
-    spawn(_executable, args) {
-      assert.match(args[0], /build_batch_precompute_snapshots\.mjs$/);
-      assert.equal(args[1], "--land-only");
-      writeFileSync(file, "partial-defaults");
-      return { status: 1 };
-    },
+  withTempDirSync("land-linked-build", (root) => {
+    const file = join(root, LAND_DEFAULT_PATH);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, "prior-defaults");
+    const decision = runLandLinkedBuild({
+      root,
+      spawn(_executable, args) {
+        assert.match(args[0], /build_batch_precompute_snapshots\.mjs$/);
+        assert.equal(args[1], "--land-only");
+        writeFileSync(file, "partial-defaults");
+        return { status: 1 };
+      },
+    });
+    assert.equal(decision.status, "gap");
+    assert.equal(decision.gaps[0].dataset_id, "land-default");
+    assert.equal(readFileSync(file, "utf8"), "prior-defaults");
   });
-  assert.equal(decision.status, "gap");
-  assert.equal(decision.gaps[0].dataset_id, "land-default");
-  assert.equal(readFileSync(file, "utf8"), "prior-defaults");
 });
 
 test("propose publishes the bound bytes, checks them, and leaves siblings in place", () => {
-  const root = mkdtempSync(join(tmpdir(), "land-linked-propose-"));
-  const source = join(root, "source");
-  const work = join(root, "work");
-  const sample = generation();
-  for (const [rel, text] of [
-    [LAND_DEFAULT_PATH, sample.defaultsText],
-    [ZAP_PROJECTS_PATH, sample.zapProjectsText],
-    [ZAP_BBL_PATH, sample.zapBblText],
-    [LAND_CATALOG_PATH, sample.catalogText],
-  ]) {
-    const file = join(source, rel);
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, text);
-  }
-  const before = pins();
-  for (const [rel, pin] of Object.entries(before)) {
-    const file = join(work, rel);
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, `${JSON.stringify(pin, null, 2)}\n`);
-  }
-  mkdirSync(dirname(join(work, LAND_DEFAULT_PATH)), { recursive: true });
-  writeFileSync(join(work, LAND_DEFAULT_PATH), "old-defaults");
-  const calls = [];
-  const decision = runLandLinkedPropose({
-    sourceRoot: source,
-    worktree: work,
-    env: { CITYSCROLL_R2_PUBLISH_BUCKET: "fixture-bucket", CITYSCROLL_R2_PUBLISH_CHANNEL: "staging" },
-    spawn(_executable, args) {
-      calls.push(args);
-      const datasetFlag = args.indexOf("--dataset");
-      if (datasetFlag !== -1) {
-        const datasetId = args[datasetFlag + 1];
-        const observed = args[args.indexOf("--observed-at") + 1];
-        if (datasetId === "land-project-catalog") assert.equal(observed, VINTAGE);
-        if (datasetId === "zap-projects-warehouse-lookup") assert.equal(observed, PROJECTS_AT);
-        writeFileSync(args[args.indexOf("--receipt-out") + 1], JSON.stringify({
-          dataset_id: datasetId,
-          release_id: `next-${datasetId}`,
-          previous_release_id: `prior-${datasetId}`,
-          changed: true,
-        }));
+  withTempDirSync("land-linked-propose", (root) => {
+    const source = join(root, "source");
+    const work = join(root, "work");
+    const sample = generation();
+    for (const [rel, text] of [
+      [LAND_DEFAULT_PATH, sample.defaultsText],
+      [ZAP_PROJECTS_PATH, sample.zapProjectsText],
+      [ZAP_BBL_PATH, sample.zapBblText],
+      [LAND_CATALOG_PATH, sample.catalogText],
+    ]) {
+      const file = join(source, rel);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, text);
+    }
+    const before = pins();
+    for (const [rel, pin] of Object.entries(before)) {
+      const file = join(work, rel);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, `${JSON.stringify(pin, null, 2)}\n`);
+    }
+    mkdirSync(dirname(join(work, LAND_DEFAULT_PATH)), { recursive: true });
+    writeFileSync(join(work, LAND_DEFAULT_PATH), "old-defaults");
+    const calls = [];
+    const decision = runLandLinkedPropose({
+      sourceRoot: source,
+      worktree: work,
+      env: { CITYSCROLL_R2_PUBLISH_BUCKET: "fixture-bucket", CITYSCROLL_R2_PUBLISH_CHANNEL: "staging" },
+      spawn(_executable, args) {
+        calls.push(args);
+        const datasetFlag = args.indexOf("--dataset");
+        if (datasetFlag !== -1) {
+          const datasetId = args[datasetFlag + 1];
+          const observed = args[args.indexOf("--observed-at") + 1];
+          if (datasetId === "land-project-catalog") assert.equal(observed, VINTAGE);
+          if (datasetId === "zap-projects-warehouse-lookup") assert.equal(observed, PROJECTS_AT);
+          writeFileSync(args[args.indexOf("--receipt-out") + 1], JSON.stringify({
+            dataset_id: datasetId,
+            release_id: `next-${datasetId}`,
+            previous_release_id: `prior-${datasetId}`,
+            changed: true,
+          }));
+          return { status: 0 };
+        }
         return { status: 0 };
-      }
-      return { status: 0 };
-    },
+      },
+    });
+    assert.equal(decision.status, "proposed", JSON.stringify(decision.gaps));
+    assert.equal(calls.filter((args) => args.includes("--rollback")).length, 0);
+    assert.equal(readFileSync(join(work, LAND_DEFAULT_PATH), "utf8"), sample.defaultsText);
+    const catalogPin = JSON.parse(readFileSync(join(work, LOOKUP_TAIL_PIN), "utf8"));
+    assert.equal(catalogPin.datasets.find((row) => row.dataset_id === "staffing-exams").release_id, "20261213T152134Z-4857eac71ff3");
+    assert.equal(catalogPin.datasets.find((row) => row.dataset_id === "land-project-catalog").release_id, "next-land-project-catalog");
+    assert.ok(calls.some((args) => args.some((arg) => String(arg).endsWith("tools/land_place_refresh.mjs")) && args.includes("--check")));
+    assert.ok(calls.some((args) => args.some((arg) => String(arg).endsWith("tools/build_land_project_catalog.mjs")) && args.includes("--check")));
+    assert.ok(calls.some((args) => args.some((arg) => String(arg).endsWith("tools/build_keyword_search_index.mjs")) && args.includes("--check")));
+    assert.ok(calls.some((args) => args.some((arg) => String(arg).endsWith("worker/scripts/build_remote_mcp_evidence.mjs")) && args.includes("--check")));
   });
-  assert.equal(decision.status, "proposed", JSON.stringify(decision.gaps));
-  assert.equal(calls.filter((args) => args.includes("--rollback")).length, 0);
-  assert.equal(readFileSync(join(work, LAND_DEFAULT_PATH), "utf8"), sample.defaultsText);
-  const catalogPin = JSON.parse(readFileSync(join(work, LOOKUP_TAIL_PIN), "utf8"));
-  assert.equal(catalogPin.datasets.find((row) => row.dataset_id === "staffing-exams").release_id, "20261213T152134Z-4857eac71ff3");
-  assert.equal(catalogPin.datasets.find((row) => row.dataset_id === "land-project-catalog").release_id, "next-land-project-catalog");
-  assert.ok(calls.some((args) => args.some((arg) => String(arg).endsWith("tools/land_place_refresh.mjs")) && args.includes("--check")));
-  assert.ok(calls.some((args) => args.some((arg) => String(arg).endsWith("tools/build_land_project_catalog.mjs")) && args.includes("--check")));
-  assert.ok(calls.some((args) => args.some((arg) => String(arg).endsWith("tools/build_keyword_search_index.mjs")) && args.includes("--check")));
-  assert.ok(calls.some((args) => args.some((arg) => String(arg).endsWith("worker/scripts/build_remote_mcp_evidence.mjs")) && args.includes("--check")));
 });
 
 test("an upload failure during propose rolls back the moved member and restores git bytes", () => {
-  const root = mkdtempSync(join(tmpdir(), "land-linked-upload-"));
-  const source = join(root, "source");
-  const work = join(root, "work");
-  const sample = generation();
-  for (const [rel, text] of [
-    [LAND_DEFAULT_PATH, sample.defaultsText],
-    [ZAP_PROJECTS_PATH, sample.zapProjectsText],
-    [ZAP_BBL_PATH, sample.zapBblText],
-    [LAND_CATALOG_PATH, sample.catalogText],
-  ]) {
-    const file = join(source, rel);
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, text);
-  }
-  for (const [rel, pin] of Object.entries(pins())) {
-    const file = join(work, rel);
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, `${JSON.stringify(pin, null, 2)}\n`);
-  }
-  mkdirSync(dirname(join(work, LAND_DEFAULT_PATH)), { recursive: true });
-  writeFileSync(join(work, LAND_DEFAULT_PATH), "old-defaults");
-  const rollbacks = [];
-  const decision = runLandLinkedPropose({
-    sourceRoot: source,
-    worktree: work,
-    env: { CITYSCROLL_R2_PUBLISH_BUCKET: "fixture-bucket" },
-    spawn(_executable, args) {
-      if (args.includes("--rollback")) {
-        rollbacks.push(args[args.indexOf("--rollback") + 1]);
+  withTempDirSync("land-linked-upload", (root) => {
+    const source = join(root, "source");
+    const work = join(root, "work");
+    const sample = generation();
+    for (const [rel, text] of [
+      [LAND_DEFAULT_PATH, sample.defaultsText],
+      [ZAP_PROJECTS_PATH, sample.zapProjectsText],
+      [ZAP_BBL_PATH, sample.zapBblText],
+      [LAND_CATALOG_PATH, sample.catalogText],
+    ]) {
+      const file = join(source, rel);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, text);
+    }
+    for (const [rel, pin] of Object.entries(pins())) {
+      const file = join(work, rel);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, `${JSON.stringify(pin, null, 2)}\n`);
+    }
+    mkdirSync(dirname(join(work, LAND_DEFAULT_PATH)), { recursive: true });
+    writeFileSync(join(work, LAND_DEFAULT_PATH), "old-defaults");
+    const rollbacks = [];
+    const decision = runLandLinkedPropose({
+      sourceRoot: source,
+      worktree: work,
+      env: { CITYSCROLL_R2_PUBLISH_BUCKET: "fixture-bucket" },
+      spawn(_executable, args) {
+        if (args.includes("--rollback")) {
+          rollbacks.push(args[args.indexOf("--rollback") + 1]);
+          return { status: 0 };
+        }
+        const datasetId = args[args.indexOf("--dataset") + 1];
+        if (datasetId === "zap-projects-warehouse-lookup") return { status: 1 };
+        writeFileSync(args[args.indexOf("--receipt-out") + 1], JSON.stringify({
+          dataset_id: datasetId,
+          release_id: `next-${datasetId}`,
+          changed: true,
+        }));
         return { status: 0 };
-      }
-      const datasetId = args[args.indexOf("--dataset") + 1];
-      if (datasetId === "zap-projects-warehouse-lookup") return { status: 1 };
-      writeFileSync(args[args.indexOf("--receipt-out") + 1], JSON.stringify({
-        dataset_id: datasetId,
-        release_id: `next-${datasetId}`,
-        changed: true,
-      }));
-      return { status: 0 };
-    },
+      },
+    });
+    assert.equal(decision.status, "gap");
+    assert.deepEqual(decision.gaps.map((row) => row.dataset_id), ["zap-projects-warehouse-lookup"]);
+    assert.deepEqual(rollbacks, ["zap-bbl-warehouse-lookup"]);
+    assert.equal(readFileSync(join(work, LAND_DEFAULT_PATH), "utf8"), "old-defaults");
+    const property = JSON.parse(readFileSync(join(work, ORG_ENTITY_GEO_PIN), "utf8"));
+    assert.equal(property.datasets.find((row) => row.dataset_id === "property-resident-snapshot").release_id, "prior-property");
   });
-  assert.equal(decision.status, "gap");
-  assert.deepEqual(decision.gaps.map((row) => row.dataset_id), ["zap-projects-warehouse-lookup"]);
-  assert.deepEqual(rollbacks, ["zap-bbl-warehouse-lookup"]);
-  assert.equal(readFileSync(join(work, LAND_DEFAULT_PATH), "utf8"), "old-defaults");
-  const property = JSON.parse(readFileSync(join(work, ORG_ENTITY_GEO_PIN), "utf8"));
-  assert.equal(property.datasets.find((row) => row.dataset_id === "property-resident-snapshot").release_id, "prior-property");
+});
+
+test("land linked scratch is removed when a fixture assertion fails", () => {
+  for (const prefix of ["land-linked-build", "land-linked-propose", "land-linked-upload"]) {
+    let rootPath;
+    assert.throws(() => {
+      withTempDirSync(prefix, (root) => {
+        rootPath = root;
+        mkdirSync(join(root, "partial"), { recursive: true });
+        writeFileSync(join(root, "partial", "bytes"), "partial");
+        assert.fail(`${prefix} fixture assertion failed`);
+      });
+    }, new RegExp(`${prefix} fixture assertion failed`));
+    assert.equal(existsSync(rootPath), false, prefix);
+    assert.match(rootPath.split("/").pop(), new RegExp(`^cityscroll-${prefix}-`));
+  }
 });
 
 test("retained generations match the installed schedules, and known orphans stay visible", () => {
