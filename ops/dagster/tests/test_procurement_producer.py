@@ -38,6 +38,7 @@ FIXTURE_HELPER = REPO / "test/helpers/procurement_producer_fixture.mjs"
 REBUILD = assets.PROCUREMENT_REBUILD_TOOL
 CENSUS = assets.DOE_CENSUS_TOOL
 SWITCHES = "tools/release_group_switches.mjs"
+GATE = "tools/refresh_owner_epoch.mjs"
 PINNED_AT = "2026-12-10T22:24:26.058Z"
 RUN_AT = "2026-12-14T23:15:00.000Z"
 STAGED_GROUP = "20261214T233500Z-aaaaaaaaaaaa"
@@ -62,11 +63,16 @@ class WarehouseDataPRAssetTest(unittest.TestCase):
         for remaining in (30, assets.OPTIONAL_REFRESH_BUDGET_S + 60):
             tags = {**scheduled, assets.OPTIONAL_REFRESH_CUTOFF_TAG: str(now + remaining)}
             context = SimpleNamespace(run=SimpleNamespace(tags=tags), log=mock.Mock())
+            def side_effect(command, **kwargs):
+                if GATE in command:
+                    return StepResult(command=list(command), returncode=0, duration_s=0.01, stdout_tail="", stderr_tail="")
+                raise subprocess.TimeoutExpired(command, remaining)
+
             with (
                 mock.patch.object(assets.time, "time", return_value=now),
                 mock.patch.object(assets, "resolve_staging_workspace", return_value=Path("/fixture/staging")),
                 mock.patch.object(assets, "build_refresh_env", return_value={"GH_TOKEN": "fixture"}),
-                mock.patch.object(assets, "run_step", side_effect=subprocess.TimeoutExpired("fixture", remaining)) as step,
+                mock.patch.object(assets, "run_step", side_effect=side_effect) as step,
             ):
                 result = assets.warehouse_data_pr.op.compute_fn.decorated_fn(context)
             self.assertEqual(result.metadata["status"], "gap")
@@ -345,7 +351,8 @@ class ProcurementProducerChainTest(unittest.TestCase):
             with self.subTest(switches=switches):
                 chain = RecordedChain(switches=switches)
                 self._cohort(chain)
-                self.assertEqual(chain.steps(), [REBUILD, SWITCHES, *expected_steps])
+                gate = [GATE] if expected_steps else []
+                self.assertEqual(chain.steps(), [REBUILD, SWITCHES, *gate, *expected_steps])
                 command = next(c for c in chain.commands if _script(c) == SWITCHES)
                 self.assertEqual(_flag(command, "--group"), "procurement")
 

@@ -55,6 +55,8 @@ due="$("$node" tools/first_class_refresh.mjs --list-due --datasets "$selection" 
 due_count="$("$node" -p 'JSON.parse(require("node:fs").readFileSync(0)).due_count' <<< "$due")"
 
 mkdir -p .artifacts
+owner_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+"$node" "$owner_root/tools/refresh_owner_epoch.mjs" --entry warehouse-job --phase acquire --scope owned --write-ticket .artifacts/refresh-owner-epoch-ticket.json
 receipt_args=()
 failed=0
 
@@ -283,6 +285,7 @@ if [ "${#receipt_args[@]}" -eq 0 ]; then
   printf '%s\n' '{"commands":[]}' > .artifacts/warehouse-land-history.json
   receipt_args+=(--refresh-receipt .artifacts/warehouse-land-history.json)
 fi
+"$node" "$owner_root/tools/refresh_owner_epoch.mjs" --entry warehouse-job --phase publish --ticket-file .artifacts/refresh-owner-epoch-ticket.json
 git diff --cached --name-only --diff-filter=ACMRT | "$node" tools/check_retired_refresh_paths.mjs
 
 # Keep unmerged receipts before replacing a dated tip or superseding an older

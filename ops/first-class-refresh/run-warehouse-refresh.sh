@@ -46,6 +46,7 @@ publish_current_data_branch() {
 }
 
 if [ "$PUBLISH_ONLY" = "1" ]; then
+  node tools/refresh_owner_epoch.mjs --entry legacy-hook --phase publish --ticket-file .artifacts/refresh-owner-epoch-ticket.json
   DATA_BRANCH="${DATA_BRANCH_PREFIX}$(date -u +%Y%m%d)"
   if ! git show-ref --verify --quiet "refs/heads/$DATA_BRANCH"; then
     echo "publish-only: $DATA_BRANCH does not exist in this checkout." >&2
@@ -151,7 +152,10 @@ fi
 # Bounded underlying acquisition for warehouse-dependent priority sources and
 # the two source-health observation producers runs before rematerialization.
 # This refuses undocumented bulk ingest; an unchanged old catalog is not
-# freshness proof.
+# freshness proof. The owner ticket is captured before any publisher contact
+# and checked again before the final publication below.
+mkdir -p .artifacts
+node tools/refresh_owner_epoch.mjs --entry legacy-hook --phase acquire --scope owned --write-ticket .artifacts/refresh-owner-epoch-ticket.json
 node tools/priority_source_warehouse_acquire.mjs --bounded
 
 # Retired procurement document refreshes read the active immutable release
@@ -206,6 +210,8 @@ if [ "$refresh_status" != "succeeded" ] && [ "$rebuild_status" -eq 0 ]; then
   echo "First-class refresh reported $refresh_status. See $refresh_receipt." >&2
   rebuild_status=1
 fi
+
+node tools/refresh_owner_epoch.mjs --entry legacy-hook --phase publish --ticket-file .artifacts/refresh-owner-epoch-ticket.json
 
 # Publish R2-backed datasets BEFORE Git staging. Members of a proved release
 # group stay out of the Git commit even when this run's publication fails:

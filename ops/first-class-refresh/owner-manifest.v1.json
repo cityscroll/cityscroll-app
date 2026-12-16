@@ -1,0 +1,67 @@
+{
+  "schema": "cityscroll.refresh_owner_manifest.v1",
+  "epoch": 1,
+  "switches": false,
+  "retained_writers": true,
+  "retained_defaults": true,
+  "schedules": [
+    {
+      "id": "hosted-all-tier",
+      "cron": "40 6 * * *",
+      "status": "unchanged"
+    },
+    {
+      "id": "legacy-hook",
+      "hour": 7,
+      "minute": 10,
+      "status": "unchanged"
+    },
+    {
+      "id": "dagster/procurement_6h_schedule",
+      "cron": "15 */6 * * *",
+      "status": "unchanged"
+    },
+    {
+      "id": "dagster/full_civic_12h_schedule",
+      "cron": "30 6,18 * * *",
+      "status": "unchanged"
+    },
+    {
+      "id": "action-dispatch",
+      "kind": "workflow_dispatch",
+      "status": "unchanged"
+    }
+  ],
+  "members": [
+    {
+      "id": "shared-procurement-read-model",
+      "tier": 1,
+      "builder": "cohort_procurement",
+      "retained_owner": "warehouse",
+      "owner": "warehouse",
+      "epoch": 1,
+      "retained_entries": ["warehouse-job", "legacy-hook"],
+      "schedule_ids": ["dagster/procurement_6h_schedule"]
+    },
+    {
+      "id": "money-award-links",
+      "tier": 1,
+      "builder": "cohort_procurement",
+      "retained_owner": "warehouse",
+      "owner": "warehouse",
+      "epoch": 1,
+      "retained_entries": ["warehouse-job", "legacy-hook"],
+      "schedule_ids": ["dagster/procurement_6h_schedule"]
+    },
+    {
+      "id": "resident-datasets",
+      "tier": "all",
+      "builder": "tools/first_class_refresh.mjs",
+      "retained_owner": "legacy",
+      "owner": "legacy",
+      "epoch": 1,
+      "retained_entries": ["hosted-all-tier", "action-dispatch", "warehouse-job", "legacy-hook"],
+      "schedule_ids": ["hosted-all-tier", "legacy-hook", "dagster/full_civic_12h_schedule", "action-dispatch"]
+    }
+  ]
+}

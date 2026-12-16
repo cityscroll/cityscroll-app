@@ -172,6 +172,23 @@ jobs:
           node tools/build_shared_procurement_read_model.mjs --derived-only
           node tools/build_shared_procurement_read_model.mjs --derived-only --check
 
+      - name: Admit this run under the owner manifest
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            entry=action-dispatch
+          else
+            entry=hosted-all-tier
+          fi
+          tier="${{ inputs.tier || 'all' }}"
+          mkdir -p .artifacts
+          node tools/refresh_owner_epoch.mjs \
+            --entry "$entry" \
+            --phase acquire \
+            --scope owned \
+            --tier "$tier" \
+            --write-ticket .artifacts/refresh-owner-epoch-ticket.json
+
       - name: Run the declared acquisition and builder for every due dataset
         id: acquire
         env:
@@ -373,6 +390,19 @@ jobs:
       # still reaches this step and exits cleanly with "No dataset changes to
       # publish", which is how a caller tells an idempotent no-op apart from a
       # run that refreshed something it could not publish.
+      - name: Re-check the owner epoch before publication
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            entry=action-dispatch
+          else
+            entry=hosted-all-tier
+          fi
+          node tools/refresh_owner_epoch.mjs \
+            --entry "$entry" \
+            --phase publish \
+            --ticket-file .artifacts/refresh-owner-epoch-ticket.json
+
       - name: Open a pull request with the refreshed datasets
         env:
           GH_TOKEN: ${{ secrets.REFRESH_PR_TOKEN }}

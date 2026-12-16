@@ -91,6 +91,22 @@ def _node_bin(env: dict[str, str]) -> str:
     return env.get("CITYSCROLL_NODE_BIN", "node")
 
 
+OWNER_EPOCH_TOOL = "tools/refresh_owner_epoch.mjs"
+OWNER_EPOCH_TICKET = ".artifacts/refresh-owner-epoch-ticket.json"
+
+
+def _require_owner_epoch(workspace, env, phase: str) -> None:
+    """Refuse acquisition or publication when this job's owner epoch is stale."""
+    node = _node_bin(env)
+    ticket = str(workspace / OWNER_EPOCH_TICKET)
+    command = [node, OWNER_EPOCH_TOOL, "--entry", "warehouse-job", "--phase", phase]
+    if phase == "acquire":
+        command += ["--scope", "owned", "--write-ticket", ticket]
+    else:
+        command += ["--ticket-file", ticket]
+    run_step(command, cwd=workspace, env=env, timeout_s=60)
+
+
 def _r2_common_args(env: dict[str, str], registry: str = R2_CATALOG) -> list[str]:
     bucket = env.get("CITYSCROLL_R2_PUBLISH_BUCKET", "").strip()
     if not bucket:
@@ -213,6 +229,7 @@ def warehouse_priority_acquire(context: AssetExecutionContext) -> MaterializeRes
         raise RuntimeError(
             f"Retained DuckDB catalog missing at {warehouse_root}/duckdb/cityscroll.duckdb"
         )
+    _require_owner_epoch(workspace, env, "acquire")
     res = run_step(
         [_node_bin(env), "tools/priority_source_warehouse_acquire.mjs", "--bounded"],
         cwd=workspace,
@@ -295,6 +312,7 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
         head_sha = run_step(["git", "rev-parse", "HEAD"], cwd=workspace, env=env, timeout_s=30).stdout_tail.strip()
         run_id = f"dagster-procurement-{context.run_id[:8]}"
 
+        _require_owner_epoch(workspace, env, "publish")
         run_step(
             [
                 node,
@@ -721,6 +739,7 @@ def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
             "FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS": str(75 * 60 * 1000),
         })
         workspace = resolve_staging_workspace()
+        _require_owner_epoch(workspace, env, "publish")
         result = run_step(
             ["bash", "ops/dagster/warehouse-data-pr.sh", date, str(workspace.with_name(workspace.name + "-data-pr"))],
             cwd=workspace,

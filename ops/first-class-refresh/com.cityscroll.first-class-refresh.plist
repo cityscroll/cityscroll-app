@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Job definition for the warehouse-backed first-class dataset refresh.
-  Not installed by this repository; see README.md in this directory.
+  The script checks the versioned owner manifest before acquisition and again
+  before publication. Not installed by this repository; see README.md in this directory.
   Replace every REPLACE-ME value before installing.
 -->
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
