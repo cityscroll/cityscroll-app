@@ -51,10 +51,7 @@ done
 
 selection="$council,$codes,$pin,$agency"
 due="$("$node" tools/first_class_refresh.mjs --list-due --datasets "$selection" --now "$FIRST_CLASS_REFRESH_STARTED_AT")"
-if [ "$("$node" -p 'JSON.parse(require("node:fs").readFileSync(0)).due_count' <<< "$due")" = 0 ]; then
-  echo "No warehouse Git outputs are due."
-  exit 0
-fi
+due_count="$("$node" -p 'JSON.parse(require("node:fs").readFileSync(0)).due_count' <<< "$due")"
 
 mkdir -p .artifacts
 receipt_args=()
@@ -107,6 +104,9 @@ NODE
   esac
 }
 
+# The other Git datasets can be quiet on a night when Land is still due.
+# Land publication below still runs. These refreshes do not.
+if [ "$due_count" != 0 ]; then
 # Match the required search freshness gate's pinned inputs. Run Council's
 # dependents before the warehouse history acquisition can replace the spine
 # inside this worktree. The procurement release itself is published elsewhere.
@@ -172,10 +172,56 @@ if git diff --cached --name-only -- site/data/source_health_observations.json | 
     exit 1
   fi
 fi
+fi
+
+# Land defaults are tracked. The catalog and both ZAP inputs are pinned objects.
+# The cohort builds them in this checkout. Publish and pin them together, or
+# leave the previous generation in place for the whole set.
+if [ -f "$source_checkout/tools/refresh_linked_land_generation.mjs" ]; then
+  land_receipt=.artifacts/warehouse-land-linked.json
+  if "$node" "$source_checkout/tools/refresh_linked_land_generation.mjs" --propose \
+      --source-root "$source_checkout" --worktree "$PWD" --receipt-out "$land_receipt"; then
+    git add -u -- \
+      site/data/land_default_ulurp.json \
+      site/data/land_project_map_points.json \
+      site/data/land_project_map_points_receipt.json \
+      site/data/land_authority_summary.json \
+      site/data/land_authority_summary_receipt.json \
+      artifacts/capability-spine/remote-mcp.json \
+      ops/first-class-refresh/lookup-tail-release-pin.json \
+      ops/first-class-refresh/org-entity-geo-release-pin.json
+    if [ -d site/data/land-project-geometry ]; then
+      git add -A -- site/data/land-project-geometry
+    fi
+    if [ -d worker/src/data/keyword_search_index_shards ]; then
+      git add -A -- worker/src/data/keyword_search_index_shards
+    fi
+  else
+    failed=1
+    echo "Land linked generation was not published. Retaining the prior generation." >&2
+    git checkout --quiet -- \
+      site/data/land_default_ulurp.json \
+      site/data/land_project_map_points.json \
+      site/data/land_project_map_points_receipt.json \
+      site/data/land_authority_summary.json \
+      site/data/land_authority_summary_receipt.json \
+      artifacts/capability-spine/remote-mcp.json \
+      ops/first-class-refresh/lookup-tail-release-pin.json \
+      ops/first-class-refresh/org-entity-geo-release-pin.json || true
+  fi
+fi
 
 if git diff --cached --quiet; then
+  if [ "$due_count" = 0 ]; then
+    echo "No warehouse Git outputs are due."
+    exit 0
+  fi
   echo "No warehouse-backed dataset changes."
   exit "$failed"
+fi
+if [ "${#receipt_args[@]}" -eq 0 ]; then
+  printf '%s\n' '{"commands":[]}' > .artifacts/warehouse-land-history.json
+  receipt_args+=(--refresh-receipt .artifacts/warehouse-land-history.json)
 fi
 git diff --cached --name-only --diff-filter=ACMRT | "$node" tools/check_retired_refresh_paths.mjs
 

@@ -72,6 +72,18 @@ OPTIONAL_REFRESH_DATASETS = {
     "open-procurement-documents": "open-procurement-documents",
     "contracts-performance-evidence": "analytics-performance-evidence",
 }
+# The evening data PR publishes these together with the tracked Land defaults.
+# The catalog pass must not activate them on their own.
+LAND_LINKED_DATASET_IDS = (
+    "zap-bbl-warehouse-lookup",
+    "zap-projects-warehouse-lookup",
+    "land-project-catalog",
+)
+LAND_COHORT_BUILDERS = [
+    ["tools/refresh_linked_land_generation.mjs", "--build"],
+    ["tools/build_land_project_map_points.mjs"],
+    ["tools/build_land_authority_summary.mjs"],
+]
 R2_CATALOG = "ops/first-class-refresh/r2-data-plane-datasets.json"
 
 
@@ -448,7 +460,10 @@ def cohort_meetings(context: AssetExecutionContext) -> MaterializeResult:
     group_name="land_use",
     deps=[warehouse_priority_acquire],
     retry_policy=COHORT_RETRY_POLICY,
-    description="Isolated ZAP, BBL, land project catalog, map points, and authority summary cohort.",
+    description=(
+        "Isolated Land cohort. Tracked defaults are built with --land-only before "
+        "both ZAP inputs, the catalog, map points, and the authority summary."
+    ),
 )
 def cohort_land_use(context: AssetExecutionContext) -> MaterializeResult:
     env = build_refresh_env()
@@ -457,13 +472,7 @@ def cohort_land_use(context: AssetExecutionContext) -> MaterializeResult:
         context,
         workspace,
         env,
-        [
-            ["tools/build_zap_bbl_warehouse_lookup.mjs", "--all"],
-            ["tools/build_zap_warehouse_lookup.mjs", "--from-soda"],
-            ["tools/build_land_project_catalog.mjs"],
-            ["tools/build_land_project_map_points.mjs"],
-            ["tools/build_land_authority_summary.mjs"],
-        ],
+        LAND_COHORT_BUILDERS,
         continue_on_optional_failure=True,
     )
     return MaterializeResult(
@@ -535,6 +544,7 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
             [
                 node, "tools/publish_data_release.mjs", *r2_args,
                 "--skip-group-members",
+                *[arg for dataset_id in LAND_LINKED_DATASET_IDS for arg in ("--skip-dataset", dataset_id)],
                 *(["--skip-published-source-acquisitions"] if production else []),
             ],
             cwd=workspace,

@@ -1073,6 +1073,7 @@
         "tools/land_place_refresh.mjs",
         "tools/lib/entity_intelligence_build.mjs",
         "tools/lib/land_mapability_census.mjs",
+        "tools/lib/linked_release_generation.mjs",
         "tools/lib/warehouse_route_scoped_publication.mjs",
         "tools/source_health_observations.mjs",
         "tools/worker_startup_budget.mjs",
@@ -1452,6 +1453,7 @@
         "tools/check_refresh_exact_count_assertions.mjs",
         "tools/land_place_refresh.mjs",
         "tools/lib/district_activity.mjs",
+        "tools/lib/linked_release_generation.mjs",
         "tools/serve_following_land_preview.mjs"
       ],
       "served_reader_files": [
@@ -1885,6 +1887,7 @@
         "tools/capture_phc06_land_hearing_authority_copy.mjs",
         "tools/lib/connected_history_cohort.mjs",
         "tools/lib/entity_intelligence_build.mjs",
+        "tools/lib/linked_release_generation.mjs",
         "tools/lib/warehouse_route_scoped_publication.mjs",
         "tools/render_project_matter_connection_fixtures.mjs",
         "tools/retain_ulurp_recommendation_source_records.mjs",

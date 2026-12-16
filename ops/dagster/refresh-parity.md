@@ -96,7 +96,7 @@ Schedule frequency is the opportunity to run, not a replacement for cadence.
 | `community-board-meetings` | H, M | 24 / 168 | R2 |
 | `community-board-people` | H | 168 / 1080 | Git |
 | `community-board-committees` | H | 168 / 1080 | Git |
-| `land-default` | H | 24 / 168 | Git |
+| `land-default` | L, G | 24 / 168 | Git + pin |
 | `land-upcoming-hearings` | H | 24 / 168 | Git |
 | `meeting-notices` | H | 24 / 168 | Git |
 | `upcoming-council-meetings` | M acquisition, G | 24 / 168 | Git |
@@ -333,6 +333,18 @@ check. Council runs before the agency history acquisition writes a fresh
 Checkbook input. Data-store artifacts stay in scratch. The warehouse ledger
 uses the existing run-history format and retains earlier dated branch receipts
 separately from the hosted refresh's ledger.
+
+The hosted rail also retains every artifact whose bytes are in a release pin, plus any artifact that shares that command. These have no command in the installed cohort schedules or the procurement producer, so the pin keeps the last generation: `address-geography-refresh`, `agency-constellation`, `community-board-budget-register`, `community-board-geography`, `meeting-notices`, `oath-trial-calendar`, `official-cfb-influence`, `people-organizations`, `person-hub`, `property-domain`, `property-resident`, `sbs-certified-businesses`, `shared-meetings`, and `staffing-exams`. Staffing exams, the property pair, and meeting notices are the 168-hour cases. Land defaults are not in that list.
+
+The same step proposes the Land generation. The cohort builds tracked defaults
+with `--land-only` before either ZAP input and the catalog. The catalog pass
+does not activate those three datasets. This step publishes them with the
+existing release publisher and, only when the defaults digest matches the
+catalog and both ZAP inputs, stages the defaults with the two release pins.
+Map, search, and evidence checks run after a clean rehydrate. A moved
+dependency, upload failure, mismatched digest, or failed check rolls the set
+back and leaves every other pin row and Git dataset staged. The hosted rail
+still retains that pair; this evening schedule is what advances it.
 
 The step requires a change to a declared data path before it writes history or
 opens a pull request. It keeps earlier pull requests open when only part of

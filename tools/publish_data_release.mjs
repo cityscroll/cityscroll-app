@@ -730,6 +730,7 @@ function parseCli(argv) {
     channel: "production",
     observedAt: null,
     dryRun: false,
+    skipDatasets: [],
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -747,6 +748,11 @@ function parseCli(argv) {
     else if (arg === "--app-commit") parsed.appCommit = argv[++i];
     else if (arg === "--verify-bytes") parsed.verifyBytes = true;
     else if (arg === "--skip-group-members") parsed.skipGroupMembers = true;
+    else if (arg === "--skip-dataset") {
+      const datasetId = argv[++i];
+      if (!datasetId || datasetId.startsWith("--")) throw new Error("--skip-dataset requires a dataset id");
+      parsed.skipDatasets.push(datasetId);
+    }
     else if (arg === "--skip-published-source-acquisitions") parsed.skipPublishedSourceAcquisitions = true;
     else if (arg === "--expected-previous-release") {
       parsed.expectedPreviousRelease = argv[++i];
@@ -874,6 +880,10 @@ async function main() {
       const channelDoc = await store.getJson(channelKeyFor(opts.channel));
       const out = [];
       for (const entry of datasets) {
+        if (opts.skipDatasets.includes(entry.dataset_id)) {
+          out.push({ dataset_id: entry.dataset_id, changed: false, skipped: "linked_generation" });
+          continue;
+        }
         if (opts.skipPublishedSourceAcquisitions && separatelyRefreshed.has(entry.dataset_id)) {
           out.push({ dataset_id: entry.dataset_id, changed: false, skipped: "published_source_acquisition" });
           continue;
