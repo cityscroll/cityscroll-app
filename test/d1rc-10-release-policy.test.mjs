@@ -140,6 +140,8 @@ test("the policy documents explicit recovery, invoice authority, and dashboard l
   const doc = readFileSync(join(ROOT, "docs/d1-release-policy-v1.md"), "utf8");
   assert.match(doc, /d1-explicit-rebuild-v1\.md/);
   assert.match(doc, /unattended explicit rebuild/);
+  assert.match(doc, /abandoned before it is accepted/);
+  assert.match(doc, /exact contract or PIN search is not emptied/);
   assert.match(doc, /Cloudflare's final invoice is the authority/);
   assert.match(doc, /dashboard usage\s+may lag/);
   assert.match(doc, /operating budget report links here/);

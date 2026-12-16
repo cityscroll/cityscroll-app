@@ -366,10 +366,78 @@ test("bounded batches stage a rebuild plan with table resets before inserts", ()
   const rebuildPlan = planDelta({ prior: null, current, rebuild: "first publication" });
   const batchPlan = planBatches({ plan: rebuildPlan, manifest, sourceDocuments: baseSources(), generation: 1 });
   assert.ok(batchPlan.batches.length > 0);
+  const other = batchPlan.batches.find((batch) => batch.model_id !== "keyword_search");
+  assert.ok(other);
+  assert.equal(other.ops[0].kind, "truncate");
   const keyword = batchPlan.batches.find((batch) => batch.model_id === "keyword_search");
   assert.ok(keyword);
-  assert.equal(keyword.ops[0].kind, "truncate");
-  assert.match(renderBatch(modelEntry(manifest, "keyword_search"), keyword.ops), /DELETE FROM keyword_search_fts;/);
+  assert.ok(keyword.ops.every((op) => op.kind !== "truncate"));
+  assert.doesNotMatch(
+    renderBatch(modelEntry(manifest, "keyword_search"), keyword.ops),
+    /DELETE FROM keyword_search_(documents|fts|families);/,
+  );
+});
+
+test("keyword search rebuild keeps exact identifiers until absent rows are deleted last", { skip: !DatabaseSync && "node:sqlite unavailable" }, () => {
+  const sources = baseSources();
+  sources.keyword_search.families.alpha.documents.push({
+    title: "City Sanctuary Facility",
+    object_ref: "procurement:contract:CT107120258801626",
+    search_text: "CT107120258801626 07124E0044001",
+    source_observation_refs: ["checkbook:CT107120258801626"],
+  });
+  sources.keyword_search.families.alpha.indexed_count = 3;
+  sources.keyword_search.families.alpha.source_row_count = 3;
+  const current = snapshotFor(manifest, sources);
+  const rebuildPlan = planDelta({ prior: null, current, rebuild: "missing snapshot recovery" });
+  const batchPlan = planBatches({
+    plan: rebuildPlan, manifest, sourceDocuments: sources, generation: 4, maxOpsPerBatch: 2,
+  });
+  const keywordBatches = batchPlan.batches.filter((batch) => batch.model_id === "keyword_search");
+  assert.ok(keywordBatches.length > 2);
+  assert.ok(keywordBatches.every((batch) => batch.ops.every((op) => op.kind !== "truncate")));
+
+  const db = openDatabase();
+  seedRebuild(db, sources);
+  db.prepare(`INSERT INTO keyword_search_documents (
+    document_id, family_id, ordinal, object_ref, source_observation_refs_json, document_json, search_text
+  ) VALUES (?, 'alpha', 99, 'procurement:contract:GONE', '[]', '{}', 'retired identifier')`)
+    .run("alpha:retired");
+
+  const orphanDelete = "DELETE FROM keyword_search_documents WHERE document_id NOT IN";
+  for (const batch of keywordBatches) {
+    const sql = renderBatch(modelEntry(manifest, "keyword_search"), batch.ops);
+    if (sql.includes(orphanDelete)) break;
+    db.exec(sql);
+    const visible = db.prepare(
+      "SELECT COUNT(*) AS n FROM keyword_search_documents WHERE object_ref = ?",
+    ).get("procurement:contract:CT107120258801626").n;
+    assert.equal(visible, 1, "exact contract id stays readable before the rebuild finishes");
+  }
+  assert.equal(
+    db.prepare("SELECT COUNT(*) AS n FROM keyword_search_documents WHERE object_ref = ?")
+      .get("procurement:contract:GONE").n,
+    1,
+    "rows absent from the new baseline stay until the closing delete",
+  );
+
+  for (const batch of keywordBatches) {
+    db.exec(renderBatch(modelEntry(manifest, "keyword_search"), batch.ops));
+  }
+  assert.equal(
+    db.prepare("SELECT COUNT(*) AS n FROM keyword_search_documents WHERE object_ref = ?")
+      .get("procurement:contract:CT107120258801626").n,
+    1,
+  );
+  assert.equal(
+    db.prepare("SELECT COUNT(*) AS n FROM keyword_search_documents WHERE object_ref = ?")
+      .get("procurement:contract:GONE").n,
+    0,
+  );
+  assert.equal(
+    db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name = 'keyword_search_rebuild_ids'").get().n,
+    0,
+  );
 });
 
 test(`the default bound is sized for a bounded batch (${DEFAULT_MAX_OPS_PER_BATCH} ops)`, () => {

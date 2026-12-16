@@ -63,9 +63,17 @@ export const RECOVERY_BOOTSTRAP_REASONS = new Set([
 
 /**
  * Resolve whether fence state carries a published delta snapshot baseline.
- * A claimed/accepted/abandoned fence (for example generation 21 left behind
- * after a migration failure) is not a baseline — callers must route that shape
- * to missing-snapshot recovery instead of exiting.
+ * A claimed/accepted/abandoned fence with no recorded baseline (for example
+ * generation 21 left behind after a migration failure) is not a baseline —
+ * callers must route that shape to missing-snapshot recovery instead of exiting.
+ *
+ * A claim that has not been accepted still names the published generation it
+ * superseded. Canary refusal and other pre-write failures abandon that claim
+ * without mutating D1. Treating the abandon itself as a missing baseline would
+ * start an explicit rebuild, and that rebuild deletes the keyword-search
+ * tables before the replacement rows commit, so exact contract and PIN
+ * searches return nothing until the rebuild finishes. The recorded baseline
+ * keeps the next deploy on the delta path.
  */
 export function resolvePriorSnapshotBaseline(state) {
   if (
@@ -79,6 +87,22 @@ export function resolvePriorSnapshotBaseline(state) {
       status: "published",
       snapshot_key: snapshotKeyForGeneration(state.generation),
       generation: state.generation,
+      recovery: null,
+    };
+  }
+
+  if (
+    state
+    && state.schema === D1_GENERATION_FENCE_SCHEMA
+    && state.status !== "published"
+    && state.accepted_at == null
+    && Number.isInteger(state.baseline_generation)
+    && state.baseline_generation >= 1
+  ) {
+    return {
+      status: "published",
+      snapshot_key: snapshotKeyForGeneration(state.baseline_generation),
+      generation: state.baseline_generation,
       recovery: null,
     };
   }

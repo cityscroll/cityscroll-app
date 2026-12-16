@@ -82,7 +82,12 @@ retains the newly captured current snapshot, withholds the keyed delta path,
 and runs an unattended explicit rebuild that republishes the current baseline
 and writes a fresh generation-qualified snapshot before completing the fence.
 The next deploy can then plan and apply a delta. The missing baseline is never
-treated as an empty or zero-row prior. The `disable_incremental_publication`
+treated as an empty or zero-row prior. A claim abandoned before it is accepted
+still names the published generation it superseded, and the next deploy plans
+a delta against that snapshot instead of rebuilding. A keyword-search rebuild
+upserts replacement rows before it deletes identifiers absent from the new
+baseline, so an exact contract or PIN search is not emptied while the rebuild
+is in progress. The `disable_incremental_publication`
 kill switch pauses both ordinary deltas and this recovery path. Operator-
 directed rebuilds remain available through the separate explicit rebuild
 workflow.

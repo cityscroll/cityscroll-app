@@ -10,7 +10,7 @@ import { statementsForModel } from "../tools/build_worker_d1_read_models.mjs";
 import { publishBounded, planBatches, renderBatch } from "../tools/d1_bounded_publisher.mjs";
 import { verifyPartitionScopeCompletely } from "../tools/d1_canary.mjs";
 import { planDelta, snapshotFor, watermarksFromSnapshot } from "../tools/d1_delta_plan.mjs";
-import { abandonGeneration, claimGeneration, completeGeneration, createMemoryStateStore } from "../tools/d1_generation_fence.mjs";
+import { abandonGeneration, checkGenerationCommit, claimGeneration, completeGeneration, createMemoryStateStore } from "../tools/d1_generation_fence.mjs";
 import { loadManifest, modelEntry } from "../tools/d1_manifest.mjs";
 import { buildPublicationReceipt } from "../tools/d1_publication_receipt.mjs";
 import {
@@ -202,6 +202,53 @@ test("classifies Wrangler's colon-form missing snapshot error for the published 
     assert.equal(recovery?.published_generation, missingSnapshotFixture.published_state.generation);
     assert.equal(recovery?.snapshot_key, "d1-publication:snapshot:v2:20");
   }
+});
+
+test("a pre-accept abandon keeps the published snapshot instead of rebuilding search", async () => {
+  const store = createMemoryStateStore();
+  const watermarks = { keyword_search: { procurements: "2026-12-16T10:00:16.877Z" } };
+  const publishedFingerprint = "a".repeat(64);
+  const failedFingerprint = "c".repeat(64);
+  const acceptedFingerprint = "d".repeat(64);
+  const claim = (holder, fingerprint, now) => claimGeneration({
+    store, holder, fingerprint, watermarks, now, leaseMs: 60_000,
+  });
+
+  const first = await claim("Deploy worker:1:1", publishedFingerprint, 0);
+  assert.equal(first.state.baseline_generation, undefined);
+  const accepted = await checkGenerationCommit({
+    store, generation: first.generation, holder: first.state.holder, fingerprint: publishedFingerprint, now: 1_000,
+  });
+  assert.equal(accepted.committable, true);
+  assert.equal((await completeGeneration({
+    store, generation: first.generation, holder: first.state.holder, fingerprint: publishedFingerprint, now: 2_000,
+  })).completed, true);
+
+  const refused = await claim("Deploy worker:49843196302:1", failedFingerprint, 3_000);
+  assert.equal(refused.state.baseline_generation, first.generation);
+  assert.equal(refused.state.accepted_at, null);
+  const abandoned = await abandonGeneration({
+    store, generation: refused.generation, holder: refused.state.holder, fingerprint: failedFingerprint, now: 4_000,
+  });
+  assert.equal(abandoned.abandoned, true);
+  const resolved = resolvePriorSnapshotBaseline(await store.read());
+  assert.equal(resolved.status, "published");
+  assert.equal(resolved.generation, first.generation);
+  assert.equal(resolved.snapshot_key, snapshotKeyForGeneration(first.generation));
+  assert.equal(resolved.recovery, null);
+
+  const writing = await claim("Deploy worker:3:1", acceptedFingerprint, 5_000);
+  assert.equal(writing.state.baseline_generation, first.generation);
+  const writingCommit = await checkGenerationCommit({
+    store, generation: writing.generation, holder: writing.state.holder, fingerprint: acceptedFingerprint, now: 6_000,
+  });
+  assert.equal(writingCommit.committable, true);
+  await abandonGeneration({
+    store, generation: writing.generation, holder: writing.state.holder, fingerprint: acceptedFingerprint, now: 7_000,
+  });
+  const afterWrite = resolvePriorSnapshotBaseline(await store.read());
+  assert.equal(afterWrite.status, "missing");
+  assert.equal(afterWrite.recovery?.reason, NO_DELTA_SNAPSHOT_BASELINE_REASON);
 });
 
 test("claimed fence with no published baseline routes prior-snapshot-key to missing recovery", () => {
