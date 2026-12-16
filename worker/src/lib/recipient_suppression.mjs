@@ -429,60 +429,68 @@ export async function reconcileRecipientSuppressions(db, providerPages, {
 
   // A scheduled read never authorizes a removal. Keep the old cursor
   // until an operator has reviewed any disappearance or change of authority.
-  if (automatic && (lifted.length || receipt.preserved || receipt.reinstated)) {
+  if (automatic && (lifted.length || receipt.reinstated)) {
     return { ...receipt, status: "review-required" };
   }
   if (receipt.mode !== "apply") return receipt;
 
   // 4. Apply: targeted upserts and lifts, then advance the authority cursor.
   try {
+    const expectedState = state?.last_authority
+      ? {
+          clause: `EXISTS (SELECT 1 FROM recipient_suppression_state
+            WHERE id = 1 AND last_authority = ? AND last_reconciliation_id = ?)`,
+          bindings: [state.last_authority, state.last_reconciliation_id],
+        }
+      : {
+          clause: "NOT EXISTS (SELECT 1 FROM recipient_suppression_state WHERE id = 1)",
+          bindings: [],
+        };
+    const statements = [];
     for (const [hash, entry] of [...added, ...reinstated]) {
       if (automatic) {
-        // A conflicting row might be a concurrent write or a different authority.
-        // Never replace it on the automatic path.
-        await db.prepare(`INSERT INTO recipient_suppressions
+        statements.push(db.prepare(`INSERT INTO recipient_suppressions
           (recipient_hash, reason, provenance, suppressed_at, first_seen_at, lifted_at, reconciliation_id)
-          VALUES (?, ?, ?, ?, ?, NULL, ?)`)
-          .bind(hash, entry.reason, provenance, entry.suppressed_at, at, receipt.reconciliation_id)
-          .run();
+          SELECT ?, ?, ?, ?, ?, NULL, ? WHERE ${expectedState.clause}`)
+          .bind(hash, entry.reason, provenance, entry.suppressed_at, at, receipt.reconciliation_id,
+            ...expectedState.bindings));
         continue;
       }
-      await db.prepare(`INSERT INTO recipient_suppressions
+      statements.push(db.prepare(`INSERT INTO recipient_suppressions
           (recipient_hash, reason, provenance, suppressed_at, first_seen_at, lifted_at, reconciliation_id)
-        VALUES (?, ?, ?, ?, ?, NULL, ?)
+        SELECT ?, ?, ?, ?, ?, NULL, ? WHERE ${expectedState.clause}
         ON CONFLICT(recipient_hash) DO UPDATE SET
           reason = excluded.reason, provenance = excluded.provenance,
           suppressed_at = excluded.suppressed_at, lifted_at = NULL,
           reconciliation_id = excluded.reconciliation_id`)
-        .bind(hash, entry.reason, provenance, entry.suppressed_at, at, receipt.reconciliation_id)
-        .run();
+        .bind(hash, entry.reason, provenance, entry.suppressed_at, at, receipt.reconciliation_id,
+          ...expectedState.bindings));
     }
     for (const [hash, entry] of updated) {
-      await db.prepare(`UPDATE recipient_suppressions
+      statements.push(db.prepare(`UPDATE recipient_suppressions
           SET reason = ?, suppressed_at = ?, reconciliation_id = ?
-        WHERE recipient_hash = ? AND lifted_at IS NULL`)
-        .bind(entry.reason, entry.suppressed_at, receipt.reconciliation_id, hash)
-        .run();
+        WHERE recipient_hash = ? AND lifted_at IS NULL AND ${expectedState.clause}`)
+        .bind(entry.reason, entry.suppressed_at, receipt.reconciliation_id, hash,
+          ...expectedState.bindings));
     }
     for (const row of lifted) {
-      await db.prepare(`UPDATE recipient_suppressions
+      statements.push(db.prepare(`UPDATE recipient_suppressions
           SET lifted_at = ?, reconciliation_id = ?
-        WHERE recipient_hash = ? AND lifted_at IS NULL`)
-        .bind(at, receipt.reconciliation_id, row.recipient_hash)
-        .run();
+        WHERE recipient_hash = ? AND lifted_at IS NULL AND ${expectedState.clause}`)
+        .bind(at, receipt.reconciliation_id, row.recipient_hash, ...expectedState.bindings));
     }
-    const advanced = await db.prepare(`INSERT INTO recipient_suppression_state
-        (id, last_authority, last_reconciliation_id, applied_at)
-      VALUES (1, ?, ?, ?)
-      ON CONFLICT(id) DO UPDATE SET
-        last_authority = excluded.last_authority,
-        last_reconciliation_id = excluded.last_reconciliation_id,
-        applied_at = excluded.applied_at
-      WHERE excluded.last_authority > recipient_suppression_state.last_authority
-        OR (excluded.last_authority = recipient_suppression_state.last_authority
-          AND excluded.last_reconciliation_id = recipient_suppression_state.last_reconciliation_id)`)
-      .bind(receipt.authority, receipt.reconciliation_id, at)
-      .run();
+    const advance = state?.last_authority
+      ? db.prepare(`UPDATE recipient_suppression_state
+          SET last_authority = ?, last_reconciliation_id = ?, applied_at = ?
+          WHERE id = 1 AND last_authority = ? AND last_reconciliation_id = ?`)
+        .bind(receipt.authority, receipt.reconciliation_id, at,
+          state.last_authority, state.last_reconciliation_id)
+      : db.prepare(`INSERT INTO recipient_suppression_state
+          (id, last_authority, last_reconciliation_id, applied_at)
+          VALUES (1, ?, ?, ?)`)
+        .bind(receipt.authority, receipt.reconciliation_id, at);
+    const results = await db.batch([...statements, advance]);
+    const advanced = results.at(-1);
     if (advanced?.meta?.changes === 0) return { ...receipt, status: "authority-conflict" };
   } catch (error) {
     return { ...receipt, status: "db-apply-failed", error: String(error?.message || error).slice(0, 200) };
@@ -501,10 +509,10 @@ const RESEND_PAGE_LIMIT = 100;
  */
 export async function* fetchProviderSuppressionPages(env, {
   fetchImpl = globalThis.fetch,
-  now = new Date(),
 } = {}) {
   if (!env?.RESEND_API_KEY) throw new Error("resend-not-configured");
   const cursors = new Set();
+  const recordIds = new Set();
   let after = null;
   for (;;) {
     const url = new URL(RESEND_SUPPRESSIONS_URL);
@@ -526,15 +534,22 @@ export async function* fetchProviderSuppressionPages(env, {
       throw new Error("provider-suppressions-invalid-page");
     }
     const rows = body.data;
-    const entries = rows.map((row) => ({
-      email: row?.email,
-      reason: row?.origin || row?.reason || "provider-suppressed",
-      suppressed_at: row?.created_at || now.toISOString(),
-    }));
+    const entries = rows.map((row) => {
+      const id = typeof row?.id === "string" ? row.id.trim() : "";
+      const reason = typeof (row?.origin || row?.reason) === "string"
+        ? (row.origin || row.reason).trim()
+        : "";
+      const createdAt = typeof row?.created_at === "string" ? row.created_at.trim() : "";
+      if (!id || recordIds.has(id) || !reason || !createdAt || !Number.isFinite(Date.parse(createdAt))) {
+        throw new Error("provider-suppressions-invalid-entry");
+      }
+      recordIds.add(id);
+      return { email: row?.email, reason, suppressed_at: createdAt };
+    });
     yield { entries };
     if (!body?.has_more || rows.length === 0) return;
     const lastId = rows[rows.length - 1]?.id;
-    if (!lastId || cursors.has(lastId) || cursors.size >= 99) {
+    if (!lastId || cursors.has(lastId)) {
       throw new Error("provider-suppressions-pagination-stuck");
     }
     cursors.add(lastId);
@@ -582,7 +597,7 @@ export async function runProviderSuppressionReconcile(env, {
   const resolvedAuthority = authority || providerSuppressionAuthority(now);
   return reconcileRecipientSuppressions(
     env.DB,
-    fetchProviderSuppressionPages(env, { fetchImpl, now }),
+    fetchProviderSuppressionPages(env, { fetchImpl }),
     { mode: mode === "apply" ? "apply" : "dry-run", authority: resolvedAuthority, now },
   );
 }
@@ -593,7 +608,7 @@ export async function refreshProviderSuppressions(env, {
 } = {}) {
   if (env.ANALYTICS_ENVIRONMENT !== "production") return { status: "disabled" };
   const receipt = await reconcileRecipientSuppressions(
-    env.DB, fetchProviderSuppressionPages(env, { fetchImpl, now }),
+    env.DB, fetchProviderSuppressionPages(env, { fetchImpl }),
     { mode: "apply", automatic: true, authority: providerSuppressionAuthority(now), now },
   );
   if (!receipt.applied) throw new Error("provider refresh refused: " + receipt.status);

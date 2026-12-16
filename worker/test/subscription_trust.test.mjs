@@ -59,23 +59,36 @@ function seedOperatorHold(sqlite, hash, { heldAt = "2026-03-01T00:00:00Z", prove
 function d1() {
   const sqlite = new DatabaseSync(":memory:");
   sqlite.exec(MIGRATION);
+  const prepare = (sql) => {
+    const statement = sqlite.prepare(sql);
+    return {
+      bind(...params) {
+        return {
+          async run() {
+            const result = statement.run(...params);
+            return { meta: { changes: Number(result.changes || 0) } };
+          },
+          async first() { return statement.get(...params) || null; },
+          async all() { return { results: statement.all(...params) }; },
+        };
+      },
+    };
+  };
   return {
     sqlite,
     DB: {
-      prepare(sql) {
-        const statement = sqlite.prepare(sql);
-        return {
-          bind(...params) {
-            return {
-              async run() {
-                const result = statement.run(...params);
-                return { meta: { changes: Number(result.changes || 0) } };
-              },
-              async first() { return statement.get(...params) || null; },
-              async all() { return { results: statement.all(...params) }; },
-            };
-          },
-        };
+      prepare,
+      async batch(statements) {
+        sqlite.exec("BEGIN");
+        try {
+          const results = [];
+          for (const statement of statements) results.push(await statement.run());
+          sqlite.exec("COMMIT");
+          return results;
+        } catch (error) {
+          sqlite.exec("ROLLBACK");
+          throw error;
+        }
       },
     },
   };
@@ -743,6 +756,25 @@ test("fetchProviderSuppressionPages pages the Resend export and maps origin to r
   assert.match(calls[1], /after=page1-last/);
 });
 
+test("fetchProviderSuppressionPages accepts complete exports over one hundred pages", async () => {
+  let page = 0;
+  const fetchImpl = async () => {
+    page += 1;
+    return resendListResponse([{
+      id: `page-${page}`,
+      email: `reader-${page}@example.com`,
+      origin: "bounce",
+      created_at: "2026-02-01T00:00:00Z",
+    }], { has_more: page < 101 });
+  };
+  let entries = 0;
+  for await (const batch of fetchProviderSuppressionPages({ RESEND_API_KEY: "rk_test" }, { fetchImpl })) {
+    entries += batch.entries.length;
+  }
+  assert.equal(page, 101);
+  assert.equal(entries, 101);
+});
+
 test("runProviderSuppressionReconcile dry-run then apply is idempotent", async () => {
   const { DB, sqlite } = d1();
   const rows = [
@@ -808,6 +840,11 @@ test("daily provider refresh advances only complete, non-lifting exports", async
   const env = { DB, RESEND_API_KEY: "fixture", ANALYTICS_ENVIRONMENT: "production" };
   const row = { id: "1", email: fixtureRecipient("held"), origin: "bounce", created_at: "2026-02-01T00:00:00Z" };
   seedOperatorHold(sqlite, await recipientHash(row.email));
+  const legacyHash = await recipientHash(fixtureRecipient("legacy-hold"));
+  sqlite.prepare(`INSERT INTO recipient_suppressions
+    (recipient_hash, reason, provenance, suppressed_at, first_seen_at, reconciliation_id)
+    VALUES (?, 'desk review', 'operator-desk', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z', 'recon:manual')`)
+    .run(legacyHash);
   const refresh = (body, day = 10) => refreshProviderSuppressions(env, {
     now: new Date("2026-02-" + day + "T08:00:00Z"),
     fetchImpl: async () => Response.json(body),
@@ -817,11 +854,16 @@ test("daily provider refresh advances only complete, non-lifting exports", async
     authority: "2026-02-01T08:00:00Z", mode: "apply", now: new Date("2026-02-01T08:00:00Z"),
   });
   assert.equal((await refresh({ data: [row], has_more: false })).added, 1);
+  assert.equal(sqlite.prepare("SELECT lifted_at FROM recipient_suppressions WHERE recipient_hash = ?").get(legacyHash).lifted_at, null);
   const at = () => sqlite.prepare("SELECT applied_at FROM recipient_suppression_state").get().applied_at;
   const initial = at();
   for (const body of [
     {}, {data:[row]}, {data:[],has_more:true}, {data:[],has_more:false},
     {data:[row,{}],has_more:false}, {data:[row,row],has_more:false},
+    {data:[{...row,id:undefined}],has_more:false},
+    {data:[{...row,origin:undefined}],has_more:false},
+    {data:[{...row,created_at:undefined}],has_more:false},
+    {data:[{...row,created_at:"not-a-date"}],has_more:false},
     {data:[{...row,email:fixtureRecipient("other")}],has_more:false},
     {data:[row],has_more:true},
   ]) {
@@ -832,5 +874,43 @@ test("daily provider refresh advances only complete, non-lifting exports", async
   assert.equal((await refresh({data:[row],has_more:false},12)).unchanged,1);
   assert.notEqual(at(),initial);
   assert.equal((await refreshProviderSuppressions({...env, ANALYTICS_ENVIRONMENT:"preview"})).status,"disabled");
+  sqlite.close();
+});
+
+test("automatic refresh loses an authority race without leaving row writes", async () => {
+  const { refreshProviderSuppressions } = await import("../src/lib/recipient_suppression.mjs");
+  const { DB, sqlite } = d1();
+  await reconcileRecipientSuppressions(DB, [{ entries: [] }], {
+    authority: "2026-02-01T08:00:00Z", mode: "apply", now: new Date("2026-02-01T08:00:00Z"),
+  });
+  const automaticRow = {
+    id: "automatic", email: fixtureRecipient("automatic"), origin: "bounce",
+    created_at: "2026-02-01T00:00:00Z",
+  };
+  const operatorRow = {
+    email: fixtureRecipient("operator"), reason: "complaint", suppressed_at: "2026-02-02T00:00:00Z",
+  };
+  const originalBatch = DB.batch.bind(DB);
+  let raced = false;
+  DB.batch = async (statements) => {
+    if (!raced) {
+      raced = true;
+      const operator = await reconcileRecipientSuppressions(DB, [{ entries: [operatorRow] }], {
+        authority: "2026-02-11T08:00:00Z", mode: "apply", now: new Date("2026-02-11T08:00:00Z"),
+      });
+      assert.equal(operator.applied, true);
+    }
+    return originalBatch(statements);
+  };
+  await assert.rejects(refreshProviderSuppressions({
+    DB, RESEND_API_KEY: "fixture", ANALYTICS_ENVIRONMENT: "production",
+  }, {
+    now: new Date("2026-02-10T08:00:00Z"),
+    fetchImpl: async () => Response.json({ data: [automaticRow], has_more: false }),
+  }), /authority-conflict/);
+  assert.equal(await suppressionForRecipient(DB, automaticRow.email), null);
+  assert.equal((await suppressionForRecipient(DB, operatorRow.email))?.reason, "complaint");
+  assert.equal(sqlite.prepare("SELECT last_authority FROM recipient_suppression_state").get().last_authority,
+    "2026-02-11T08:00:00Z");
   sqlite.close();
 });

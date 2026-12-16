@@ -43,20 +43,33 @@ const handlePack = (req, env) => realHandlePack(req, env, { verifyTurnstile: asy
 function d1() {
   const sqlite = new DatabaseSync(":memory:");
   sqlite.exec(MIGRATION);
+  const prepare = (sql) => {
+    const statement = sqlite.prepare(sql);
+    return {
+      bind(...params) {
+        return {
+          async run() { const result = statement.run(...params); return { meta: { changes: Number(result.changes || 0) } }; },
+          async first() { return statement.get(...params) || null; },
+          async all() { return { results: statement.all(...params) }; },
+        };
+      },
+    };
+  };
   return {
     sqlite,
     DB: {
-      prepare(sql) {
-        const statement = sqlite.prepare(sql);
-        return {
-          bind(...params) {
-            return {
-              async run() { const result = statement.run(...params); return { meta: { changes: Number(result.changes || 0) } }; },
-              async first() { return statement.get(...params) || null; },
-              async all() { return { results: statement.all(...params) }; },
-            };
-          },
-        };
+      prepare,
+      async batch(statements) {
+        sqlite.exec("BEGIN");
+        try {
+          const results = [];
+          for (const statement of statements) results.push(await statement.run());
+          sqlite.exec("COMMIT");
+          return results;
+        } catch (error) {
+          sqlite.exec("ROLLBACK");
+          throw error;
+        }
       },
     },
   };
