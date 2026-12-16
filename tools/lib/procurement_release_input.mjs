@@ -110,6 +110,65 @@ export function resealHydratedInputDigest(rootDir, { reason = null } = {}) {
   return true;
 }
 
+/**
+ * Whether committed artifacts derived from the hydrated group can be
+ * reproduced by a reader that rebuilds the model from this checkout's own
+ * spine, awards, and MTA inputs, which is what continuous integration does.
+ *
+ * A hydrated group is trusted as one sealed cohort, so the coherence check
+ * deliberately does not compare it with the checkout. That is right for a
+ * build that only serves the group. It is wrong for a refresh that commits
+ * read models derived from it: when the activated group was produced from a
+ * later input vintage than the releases this checkout pins, every committed
+ * artifact derived from the group disagrees with the model CI reconstructs.
+ * An unhydrated checkout is reproducible by definition.
+ */
+export function hydratedGroupReproducibility(rootDir, { hydration = inspectHydratedInput(rootDir) } = {}) {
+  if (hydration.state === "absent") return { state: "not_hydrated", reproducible: true, group_id: null, mismatched: [] };
+  const groupId = hydration.receipt?.group_id || null;
+  if (hydration.state !== "hydrated") {
+    return { state: hydration.state, reproducible: false, group_id: groupId, mismatched: [], reason: hydration.message };
+  }
+  let sealed = null;
+  try {
+    sealed = JSON.parse(readFileSync(path.join(rootDir, READ_MODEL_PATH), "utf8")).source_cohort || null;
+  } catch {
+    sealed = null;
+  }
+  if (!fingerprintFromSourceCohort(sealed)) {
+    return { state: "hydrated", reproducible: false, group_id: groupId, mismatched: [], reason: "the hydrated procurement model has no sealed source cohort" };
+  }
+  const paths = [SPINE_SOURCE_PATH, AWARDS_SOURCE_PATH, MTA_SOURCE_PATH];
+  const missing = paths.filter((relative) => !existsSync(path.join(rootDir, relative)));
+  if (missing.length) {
+    return { state: "hydrated", reproducible: false, group_id: groupId, mismatched: [], reason: `checkout is missing procurement inputs: ${missing.join(", ")}` };
+  }
+  const [spineBytes, awardsBytes, mtaBytes] = paths.map((relative) => readFileSync(path.join(rootDir, relative)));
+  const checkout = sourceCohortFromBytes({ spineBytes, awardsBytes, mtaBytes });
+  const mismatched = [];
+  for (let index = 0; index < checkout.sources.length; index += 1) {
+    const mine = checkout.sources[index];
+    const theirs = sealed.sources[index];
+    if (mine.sha256 !== theirs.sha256) {
+      mismatched.push({ role: mine.role, path: mine.path, group_sha256: theirs.sha256, checkout_sha256: mine.sha256 });
+    }
+  }
+  return { state: "hydrated", reproducible: mismatched.length === 0, group_id: groupId, mismatched };
+}
+
+export function describeGroupReproducibility(result) {
+  if (!result || result.reproducible) return [];
+  const lines = [
+    `procurement release group ${result.group_id || "(unknown)"} cannot be reproduced from this checkout's pinned inputs; ` +
+      "read models derived from it would fail the checks that rebuild the model from those inputs",
+  ];
+  if (result.reason) lines.push(result.reason);
+  for (const row of result.mismatched || []) {
+    lines.push(`${row.role} input ${row.path}: group sealed ${row.group_sha256}, checkout holds ${row.checkout_sha256}`);
+  }
+  return lines;
+}
+
 export function readHydratedInput(rootDir) {
   const inspected = inspectHydratedInput(rootDir);
   if (inspected.state === "stale" || inspected.state === "invalid") {
