@@ -14,6 +14,8 @@ import {
   renderDataHealthPage,
 } from "../site/data_health_page.mjs";
 import { dataHealthPageHtml } from "../tools/build_data_health_page.mjs";
+import { buildBareRecordScorecard } from "../tools/audit_bare_records.mjs";
+import { BARE_RECORD_SCORECARD_FAMILIES, BARE_RECORD_SCORECARD_METRICS } from "../site/data_health_page.mjs";
 import { detectNodePageCruft } from "../site/civic_document_chrome.mjs";
 
 const GENERATED_AT = "2026-08-18T12:00:00.000Z";
@@ -68,7 +70,8 @@ test("data health page materializes the committed public artifact without reques
   const committed = JSON.parse(readFileSync(new URL("../site/data/source_health_public.json", import.meta.url)));
   const firstClassPath = new URL("../site/data/first_class_freshness_report.json", import.meta.url);
   const firstClassReport = existsSync(firstClassPath) ? JSON.parse(readFileSync(firstClassPath)) : null;
-  const html = renderDataHealthPage(committed, { firstClassReport });
+  const bareRecordScorecard = buildBareRecordScorecard();
+  const html = renderDataHealthPage(committed, { firstClassReport, bareRecordScorecard });
   const built = readFileSync(new URL("../site/data-health/index.html", import.meta.url), "utf8");
 
   assert.equal(committed.schema, "cityscroll.public_source_health.v1");
@@ -89,6 +92,32 @@ test("data health page materializes the committed public artifact without reques
   assert.doesNotMatch(html, /all operational|all systems operational|data may be incomplete|may be incomplete/i);
   assert.doesNotMatch(html, /join_coverage|snapshot_sha|contract_fingerprint|row_count|auth_token|runbook|reason_codes|source_id=|date_reported_as_of|Official source/);
   assert.equal(detectNodePageCruft(html).length, 0);
+  assert.match(html, /data-bare-record-scorecard/);
+  for (const [familyId] of BARE_RECORD_SCORECARD_FAMILIES) {
+    assert.match(html, new RegExp(`data-scorecard-family="${familyId}"`));
+  }
+  const section = html.slice(html.indexOf("data-bare-record-scorecard"), html.indexOf("data-health-group", html.indexOf("data-bare-record-scorecard") + 10));
+  for (const [metricId] of BARE_RECORD_SCORECARD_METRICS) {
+    const occurrences = section.match(new RegExp(`data-metric="${metricId}"`, "g")) || [];
+    assert.equal(occurrences.length, BARE_RECORD_SCORECARD_FAMILIES.length, metricId);
+  }
+  assert.match(section, /data-scorecard-family="browse"[\s\S]*data-metric="browse_dead_pill_count" data-metric-state="measured"/);
+  assert.match(section, /data-scorecard-family="parcels" data-scorecard-state="unavailable"/);
+  assert.match(section, /data-scorecard-family="vendors"[\s\S]*data-metric="single_section_rate" data-metric-state="not-yet-joined"/);
+  assert.match(section, /data-scorecard-family="mandate_worthiness"[\s\S]*data-scorecard-state="unavailable"/);
+  assert.doesNotMatch(section, /data-metric-state="not-yet-joined"[^>]*data-metric-value="0"|data-metric="total_pages" data-metric-state="measured"/);
+  const measuredParcel = renderDataHealthPage(committed, {
+    firstClassReport,
+    bareRecordScorecard: {
+      schema: "cityscroll.bare_record_scorecard.v1",
+      families: {
+        ...bareRecordScorecard.families,
+        parcels: { available: true, single_section_rate: 0.5 },
+      },
+    },
+  });
+  assert.match(measuredParcel, /data-scorecard-family="parcels"[\s\S]*data-metric="single_section_rate" data-metric-state="measured" data-metric-value="0.5"/);
+  assert.match(measuredParcel, /data-scorecard-family="ontology"[\s\S]*data-metric="single_section_rate" data-metric-state="not-yet-joined"/);
 });
 
 test("first-class freshness remains distinct from an empty population on Data health", () => {

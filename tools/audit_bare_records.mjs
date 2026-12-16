@@ -31,10 +31,19 @@ function roundRate(numerator, denominator) {
   return Number((numerator / denominator).toFixed(4));
 }
 
+function browseSelfLoop(child) {
+  const route = typeof child?.route === "string" ? child.route.trim() : "";
+  if (!route || route.includes("/")) return false;
+  if (route === "#" || route === "#/") return true;
+  const id = String(child?.id || "").trim();
+  return Boolean(id) && route === `#${id}`;
+}
+
 export function auditBrowseGroups(groups = BROWSE_GROUPS) {
   const list = Array.isArray(groups) ? groups : [];
   let totalPills = 0;
   const deadPills = [];
+  const selfLoops = [];
   for (const group of list) {
     const children = Array.isArray(group?.children) ? group.children : [];
     for (const child of children) {
@@ -43,13 +52,13 @@ export function auditBrowseGroups(groups = BROWSE_GROUPS) {
         (typeof child?.route === "string" && child.route.trim()) ||
           (typeof child?.facet === "string" && child.facet.trim()),
       );
-      if (!hasDestination) {
-        deadPills.push({
-          group_id: String(group?.id || ""),
-          child_id: String(child?.id || ""),
-          label: String(child?.label || ""),
-        });
-      }
+      const pill = {
+        group_id: String(group?.id || ""),
+        child_id: String(child?.id || ""),
+        label: String(child?.label || ""),
+      };
+      if (!hasDestination) deadPills.push(pill);
+      else if (browseSelfLoop(child)) selfLoops.push(pill);
     }
   }
   return {
@@ -59,6 +68,8 @@ export function auditBrowseGroups(groups = BROWSE_GROUPS) {
     dead_pill_count: deadPills.length,
     dead_pill_rate: roundRate(deadPills.length, totalPills),
     dead_pills: deadPills,
+    self_loop_count: selfLoops.length,
+    self_loops: selfLoops,
   };
 }
 
@@ -368,6 +379,9 @@ export function evaluateScorecardChecks(scorecard, thresholds = {}) {
     failures.push(
       `browse.dead_pill_count=${f.browse.dead_pill_count} exceeds max=${maxBrowseDeadPills}`,
     );
+  }
+  if (f.browse?.available && Number(f.browse.self_loop_count) > 0) {
+    failures.push(`browse.self_loop_count=${f.browse.self_loop_count} exceeds max=0`);
   }
 
   if (f.community_boards?.available && Number.isFinite(thresholds.maxCbDiscardedSlots)) {

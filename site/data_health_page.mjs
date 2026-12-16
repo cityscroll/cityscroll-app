@@ -20,6 +20,26 @@ import { renderAskWithAiLink } from "./ai_discovery.mjs";
 
 export const DATA_HEALTH_PATH = "/data-health/";
 export const DATA_HEALTH_TITLE = "Data health";
+export const BARE_RECORD_SCORECARD_SCHEMA = "cityscroll.bare_record_scorecard.v1";
+export const BARE_RECORD_SCORECARD_FAMILIES = Object.freeze([
+  ["browse", "Browse"],
+  ["parcels", "Parcels"],
+  ["vendors", "Vendors"],
+  ["community_boards", "Community boards"],
+  ["mandate_backlinks", "Agency mandates"],
+  ["mandate_worthiness", "Mandate records"],
+  ["rules_rulemaking_stitch", "Rules"],
+  ["council_land_matters", "Council land matters"],
+  ["ontology", "Record types"],
+]);
+export const BARE_RECORD_SCORECARD_METRICS = Object.freeze([
+  ["total_pages", "Pages"],
+  ["single_section_rate", "Single-section share"],
+  ["zero_cross_domain_rate", "No cross-domain link"],
+  ["median_typed_outbound_edges", "Median typed outbound links"],
+  ["legacy_hash_link_count", "Legacy hash links"],
+  ["browse_dead_pill_count", "Browse links with no destination"],
+]);
 
 const FIRST_CLASS_REPORT_SCHEMA = "cityscroll.first_class_freshness_report.v1";
 const FIRST_CLASS_STATUS_LABELS = Object.freeze({
@@ -423,6 +443,7 @@ export function buildDataHealthView(projection, options = {}) {
       groups: [],
       source_count: null,
       first_class: firstClassView(options.firstClassReport),
+      bare_record_scorecard: null,
     };
   }
   const cards = projection.sources
@@ -441,7 +462,67 @@ export function buildDataHealthView(projection, options = {}) {
       .map((area) => ({ ...area, sources: grouped.get(area.id) || [] }))
       .filter((area) => area.sources.length),
     first_class: firstClassView(options.firstClassReport),
+    bare_record_scorecard: bareRecordScorecardView(options.bareRecordScorecard),
   };
+}
+
+function measuredBareRecordMetric(familyId, family, metricId) {
+  if (!family || family.available !== true) return { state: "unavailable", value: null };
+  if (familyId === "browse" && metricId === "browse_dead_pill_count" && Number.isInteger(family.dead_pill_count)) {
+    return { state: "measured", value: family.dead_pill_count };
+  }
+  if (familyId === "parcels" && metricId === "single_section_rate" && Number.isFinite(family.single_section_rate)) {
+    return { state: "measured", value: family.single_section_rate };
+  }
+  return { state: "not-yet-joined", value: null };
+}
+
+export function bareRecordScorecardView(scorecard) {
+  if (!scorecard) return null;
+  const accepted = scorecard.schema === BARE_RECORD_SCORECARD_SCHEMA && scorecard.families && typeof scorecard.families === "object";
+  const families = accepted ? scorecard.families : {};
+  return {
+    available: accepted,
+    families: BARE_RECORD_SCORECARD_FAMILIES.map(([id, label]) => {
+      const family = accepted ? families[id] : null;
+      const familyState = family?.available === true ? "measured" : "unavailable";
+      return {
+        id,
+        label,
+        state: familyState,
+        metrics: BARE_RECORD_SCORECARD_METRICS.map(([metricId, metricLabel]) => {
+          const metric = accepted ? measuredBareRecordMetric(id, family, metricId) : { state: "unavailable", value: null };
+          return { id: metricId, label: metricLabel, ...metric };
+        }),
+      };
+    }),
+  };
+}
+
+function renderBareRecordMetric(metric) {
+  const shown = metric.state === "measured"
+    ? String(metric.value)
+    : metric.state === "unavailable"
+      ? "Unavailable"
+      : "Not joined";
+  const valueAttr = metric.state === "measured" ? ` data-metric-value="${esc(metric.value)}"` : "";
+  return `<div data-metric="${esc(metric.id)}" data-metric-state="${esc(metric.state)}"${valueAttr}><dt>${esc(metric.label)}</dt><dd>${esc(shown)}</dd></div>`;
+}
+
+function renderBareRecordSection(scorecard) {
+  if (!scorecard) return "";
+  const note = scorecard.available
+    ? "Each public record family lists only measures this scorecard actually computed. A measure that is not joined is not zero."
+    : "The record-link scorecard could not be read. No family is treated as empty.";
+  const cards = scorecard.families.map((family) => `<article class="data-health-card" data-scorecard-family="${esc(family.id)}" data-scorecard-state="${esc(family.state)}">
+    <header class="data-health-card-head"><h3>${esc(family.label)}</h3></header>
+    <dl class="data-health-clocks">${family.metrics.map(renderBareRecordMetric).join("")}</dl>
+  </article>`).join("");
+  return `<section class="data-health-group" data-bare-record-scorecard aria-labelledby="data-health-bare-records">
+    <h2 id="data-health-bare-records">Record links</h2>
+    <p class="data-health-note">${note}</p>
+    <div class="data-health-cards">${cards}</div>
+  </section>`;
 }
 
 function renderClock(clock) {
@@ -581,7 +662,7 @@ export function renderDataHealthBody(view) {
       <p class="data-health-crosslink">For how many records CityScroll holds, see <a href="/stats.html">Stats</a>.</p>
       ${asOf}
     </header>
-    ${renderFirstClassSection(view.first_class)}${view.groups.map(renderGroup).join("")}
+    ${renderFirstClassSection(view.first_class)}${renderBareRecordSection(view.bare_record_scorecard)}${view.groups.map(renderGroup).join("")}
   </main>`;
 }
 
