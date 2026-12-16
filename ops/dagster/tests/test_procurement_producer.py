@@ -252,6 +252,32 @@ class ProcurementProducerChainTest(unittest.TestCase):
         for dataset_id in assets.LAND_LINKED_DATASET_IDS:
             self.assertIn(dataset_id, catalog)
 
+        self.assertIn("parcel-open-data-spines", catalog)
+        build = next(c for c in chain.commands if _script(c) == "tools/build_parcel_open_data_spines.mjs")
+        self.assertEqual(build[2:], ["--from-live"])
+        publish = next(c for c in chain.commands if _flag(c, "--dataset") == "parcel-open-data-spines")
+        self.assertEqual(_flag(publish, "--path"), "site/data/parcel-spines")
+        self.assertLess(chain.commands.index(catalog), chain.commands.index(build))
+        self.assertLess(chain.commands.index(build), chain.commands.index(publish))
+
+    def test_parcel_failure_never_publishes_an_old_directory(self) -> None:
+        old = self.workspace / "site/data/parcel-spines/manifest.json"
+        old.parent.mkdir(parents=True)
+        old.write_text("{}")
+        run_parcels = assets.r2_parcel_spines.op.compute_fn.decorated_fn
+        context = SimpleNamespace(run=SimpleNamespace(tags={}))
+        chain = RecordedChain(fail="tools/build_parcel_open_data_spines.mjs")
+        with mock.patch.object(assets, "run_step", chain), self.assertRaisesRegex(RuntimeError, "Command failed"):
+            run_parcels(context)
+        self.assertEqual(chain.steps(), ["tools/build_parcel_open_data_spines.mjs"])
+        with mock.patch.dict(os.environ, {"CITYSCROLL_R2_PUBLISH_TIER": "wave1"}), mock.patch.object(assets, "run_step") as step:
+            run_parcels(context)
+            step.assert_not_called()
+        context.run.tags[assets.OPTIONAL_REFRESH_CUTOFF_TAG] = "1"
+        with mock.patch.object(assets, "run_step") as step, self.assertRaises(TimeoutError):
+            run_parcels(context)
+        step.assert_not_called()
+
     def test_failed_census_check_allows_full_catalog_publication(self) -> None:
         os.environ["CITYSCROLL_R2_PUBLISH_CHANNEL"] = "production"
         chain = RecordedChain(fail=CENSUS)

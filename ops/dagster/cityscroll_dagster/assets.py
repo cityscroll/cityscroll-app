@@ -84,6 +84,7 @@ LAND_COHORT_BUILDERS = [
     ["tools/build_land_project_map_points.mjs"],
     ["tools/build_land_authority_summary.mjs"],
 ]
+PARCEL_DATASET = "parcel-open-data-spines"
 R2_CATALOG = "ops/first-class-refresh/r2-data-plane-datasets.json"
 
 
@@ -562,6 +563,7 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
             [
                 node, "tools/publish_data_release.mjs", *r2_args,
                 "--skip-group-members",
+                "--skip-dataset", PARCEL_DATASET,
                 *[arg for dataset_id in LAND_LINKED_DATASET_IDS for arg in ("--skip-dataset", dataset_id)],
                 *(["--skip-published-source-acquisitions"] if production else []),
             ],
@@ -624,6 +626,43 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
             "source_acquisition_results": MetadataValue.json(acquisition_results),
         }
     )
+
+
+@asset(
+    group_name="publish",
+    deps=[r2_full_catalog_publish],
+    retry_policy=RetryPolicy(max_retries=0),
+    op_tags={"cityscroll/resource_class": "r2_publish"},
+    description="Build and verify exact-lot parcel shards before releasing the directory together.",
+)
+def r2_parcel_spines(context: AssetExecutionContext) -> MaterializeResult:
+    env = build_refresh_env()
+    args = _r2_common_args(env)
+    if not args or env.get("CITYSCROLL_R2_PUBLISH_TIER", "all") not in {"all", "wave3"}:
+        return MaterializeResult(metadata={"status": "not_selected"})
+    workspace = resolve_staging_workspace()
+    node = _node_bin(env)
+    cutoff = float(context.run.tags.get(OPTIONAL_REFRESH_CUTOFF_TAG, "inf"))
+
+    def budget(seconds: int) -> float:
+        remaining = cutoff - time.time()
+        if not remaining > 0:
+            raise TimeoutError("Parcel refresh reached the procurement schedule margin")
+        return min(seconds, remaining)
+
+    # The builder checks all shards and population floors before replacing
+    # the directory. Never publish a retained tree after a failed acquisition.
+    run_step(
+        [node, "tools/build_parcel_open_data_spines.mjs", "--from-live"],
+        cwd=workspace, env=env, timeout_s=budget(75 * 60),
+    )
+    _require_owner_epoch(workspace, env, "publish")
+    run_step(
+        [node, "tools/publish_data_release.mjs", "--dataset", PARCEL_DATASET,
+         "--path", "site/data/parcel-spines", *args[args.index("--r2-api-bucket"):]],
+        cwd=workspace, env=env, timeout_s=budget(900),
+    )
+    return MaterializeResult(metadata={"status": "published"})
 
 
 @asset(
