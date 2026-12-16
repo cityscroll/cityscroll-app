@@ -92,6 +92,26 @@ kill switch pauses both ordinary deltas and this recovery path. Operator-
 directed rebuilds remain available through the separate explicit rebuild
 workflow.
 
+### Interrupted missing-snapshot recovery
+
+Recovery checks the generation before each transaction. It renews the lease
+when four minutes or less remain. That margin covers a 90-second write, a
+90-second confirmation and one minute of headroom. New batches stop after
+five minutes without a committed batch or 75 minutes in total. The limit
+controls admission. It never interrupts an in-flight transaction to admit a
+new writer.
+
+A failed command can still have committed. Check the generation, holder,
+fingerprint and batch checkpoint against the atomic D1 marker. A positive
+match proves the transaction completed. An absent marker alone cannot prove
+a failed transaction while the remote command may still be pending. Keep
+the recovery fenced if the outcome is unknown, even after the lease expires.
+Both cleanup paths refuse to abandon an unconfirmed write. A replacement
+runner also refuses to reclaim an expired, accepted recovery. Resolve the
+outstanding transaction and reconcile the published data and snapshot before
+explicitly abandoning that generation or completing it with verification
+evidence. Preserve the last good snapshot throughout recovery.
+
 ## Watermark provenance in a receipt
 
 Each model in a publication receipt carries the lexicographic extremes of its
