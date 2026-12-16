@@ -213,37 +213,40 @@ test("reconciliation folds a complete multi-page export, normalizes, and preserv
   assert.equal(operatorRow.lifted_at, null);
 });
 
-test("same-recipient provenance collisions require review without writes", async () => {
-  const { sqlite, DB } = d1();
-  const email = "operator-flagged@example.com";
-  const hash = await recipientHash(email);
-  sqlite.prepare(`INSERT INTO recipient_suppressions
-    (recipient_hash, reason, provenance, suppressed_at, first_seen_at, reconciliation_id)
-    VALUES (?, 'desk review', 'operator-desk', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z', 'recon:manual')`)
-    .run(hash);
-  await reconcileRecipientSuppressions(DB, [{ entries: [] }], {
-    authority: "2026-02-01T00:00:00Z", mode: "apply",
-  });
-  const pages = [{ entries: [{
-    email, reason: "bounce", suppressed_at: "2026-02-02T00:00:00Z",
-  }] }];
-  for (const options of [
-    { authority: "2026-02-10T00:00:00Z" },
-    { authority: "2026-02-10T00:00:00Z", mode: "apply" },
-    { authority: "2026-02-10T00:00:00Z", mode: "apply", automatic: true },
-  ]) {
-    const receipt = await reconcileRecipientSuppressions(DB, pageSource(pages), options);
-    assert.equal(receipt.status, "review-required");
-    assert.equal(receipt.applied, false);
+test("active and lifted provenance collisions require review without writes", async () => {
+  for (const liftedAt of [null, "2026-01-15T00:00:00Z"]) {
+    const { sqlite, DB } = d1();
+    const email = "operator-flagged@example.com";
+    const hash = await recipientHash(email);
+    sqlite.prepare(`INSERT INTO recipient_suppressions
+      (recipient_hash, reason, provenance, suppressed_at, first_seen_at, lifted_at, reconciliation_id)
+      VALUES (?, 'desk review', 'operator-desk', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z', ?, 'recon:manual')`)
+      .run(hash, liftedAt);
+    await reconcileRecipientSuppressions(DB, [{ entries: [] }], {
+      authority: "2026-02-01T00:00:00Z", mode: "apply",
+    });
+    const pages = [{ entries: [{
+      email, reason: "bounce", suppressed_at: "2026-02-02T00:00:00Z",
+    }] }];
+    for (const options of [
+      { authority: "2026-02-10T00:00:00Z" },
+      { authority: "2026-02-10T00:00:00Z", mode: "apply" },
+      { authority: "2026-02-10T00:00:00Z", mode: "apply", automatic: true },
+    ]) {
+      const receipt = await reconcileRecipientSuppressions(DB, pageSource(pages), options);
+      assert.equal(receipt.status, "review-required");
+      assert.equal(receipt.applied, false);
+    }
+    const row = sqlite.prepare(`SELECT reason, provenance, lifted_at, reconciliation_id
+      FROM recipient_suppressions WHERE recipient_hash = ?`).get(hash);
+    assert.equal(row.reason, "desk review");
+    assert.equal(row.provenance, "operator-desk");
+    assert.equal(row.lifted_at, liftedAt);
+    assert.equal(row.reconciliation_id, "recon:manual");
+    assert.equal(sqlite.prepare("SELECT last_authority FROM recipient_suppression_state").get().last_authority,
+      "2026-02-01T00:00:00Z");
+    sqlite.close();
   }
-  const row = sqlite.prepare(`SELECT reason, provenance, reconciliation_id
-    FROM recipient_suppressions WHERE recipient_hash = ?`).get(hash);
-  assert.equal(row.reason, "desk review");
-  assert.equal(row.provenance, "operator-desk");
-  assert.equal(row.reconciliation_id, "recon:manual");
-  assert.equal(sqlite.prepare("SELECT last_authority FROM recipient_suppression_state").get().last_authority,
-    "2026-02-01T00:00:00Z");
-  sqlite.close();
 });
 
 test("a partial provider failure applies nothing and reports the failure", async () => {

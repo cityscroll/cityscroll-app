@@ -399,11 +399,11 @@ export async function reconcileRecipientSuppressions(db, providerPages, {
   const existingByHash = new Map(existingRows.map((row) => [row.recipient_hash, row]));
   let preservedRows = [];
   try {
-    const result = await db.prepare(`SELECT recipient_hash FROM recipient_suppressions
-      WHERE provenance != ? AND lifted_at IS NULL`).bind(provenance).all();
+    const result = await db.prepare(`SELECT recipient_hash, lifted_at FROM recipient_suppressions
+      WHERE provenance != ?`).bind(provenance).all();
     if (!Array.isArray(result?.results)) return { ...receipt, status: "db-read-failed" };
     preservedRows = result.results;
-    receipt.preserved = preservedRows.length;
+    receipt.preserved = preservedRows.filter((row) => !row.lifted_at).length;
   } catch (error) {
     return { ...receipt, status: "db-read-failed", error: String(error?.message || error).slice(0, 200) };
   }
