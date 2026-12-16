@@ -2156,6 +2156,7 @@ worker/src/lib/data_plane_manifest.mjs
 worker/src/lib/data_plane_origin.mjs
 worker/src/lib/declared_interest_routing.mjs
 worker/src/lib/delivery_events.mjs
+worker/src/lib/delivery_reconciliation.mjs
 worker/src/lib/deprecated_opt_in_recovery_manifest.mjs
 worker/src/lib/digest.mjs
 worker/src/lib/digest_funnel.mjs
@@ -2472,6 +2473,7 @@ worker/test/fixtures/civic-time/money_award.json
 worker/test/fixtures/civic-time/rules_comment_open.json
 worker/test/fixtures/civic-time/rules_comment_revised.json
 worker/test/fixtures/claim-layer/ocp_joined_awards.json
+worker/test/fixtures/delivery-reconciliation/synthetic_ledger.v1.json
 worker/test/fixtures/entity-intelligence/meeting_outcomes_materialized_v2.json
 worker/test/fixtures/entity-intelligence/rules_materialized_v2.json
 worker/test/fixtures/forecast-accuracy/frozen_set.json
