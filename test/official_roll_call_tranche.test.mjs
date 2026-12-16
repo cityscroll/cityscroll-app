@@ -85,6 +85,10 @@ const HUB = {
   103: seat("103", "Member Three", "3"),
   900: seat("900", "Former Member", "9", "2025-12-31"),
 };
+const FAST_PACING = {
+  pacingNow: () => 0,
+  pacingSleep: async () => {},
+};
 
 function sessionPublisher({ failEvents = new Set(), voters = ["101", "102", "103"], eventCount = 5, eventsStatus = 200 } = {}) {
   const events = Array.from({ length: eventCount }, (_, i) => ({
@@ -136,6 +140,7 @@ test("session gate declares full sitting-member coverage and an 80% hearing floo
 test("session acquisition promotes exact-id rows for every sitting member", async () => {
   const { fetchImpl, calls } = sessionPublisher();
   const { receipt, peopleDoc, materialized } = await runCouncilSessionAcquisition({
+    ...FAST_PACING,
     token: "fixture-token", fetchImpl, measuredAt: MEASURED, personHub: HUB, write: false,
   });
   assert.equal(materialized, false, "write:false never touches a file");
@@ -165,6 +170,7 @@ test("session acquisition promotes exact-id rows for every sitting member", asyn
 test("session acquisition stays gated when a sitting member has no row or meetings fail", async () => {
   const missing = sessionPublisher({ voters: ["101", "102"] });
   const gated = await runCouncilSessionAcquisition({
+    ...FAST_PACING,
     token: "fixture-token", fetchImpl: missing.fetchImpl, measuredAt: MEASURED, personHub: HUB, write: false,
   });
   assert.equal(gated.receipt.session_coverage.sitting_member_coverage_rate, 0.6667);
@@ -176,6 +182,7 @@ test("session acquisition stays gated when a sitting member has no row or meetin
   // a failed request is counted as a gap rather than as an empty roll call.
   const failing = sessionPublisher({ failEvents: new Set(["5000", "5001"]) });
   const degraded = await runCouncilSessionAcquisition({
+    ...FAST_PACING,
     token: "fixture-token", fetchImpl: failing.fetchImpl, measuredAt: MEASURED, personHub: HUB, write: false,
   });
   assert.equal(degraded.receipt.session_coverage.hearing_coverage_rate, 0.6);
@@ -213,6 +220,7 @@ test("session publication requires 51 people and 30 events and keeps the previou
 
   try {
     const published = await runCouncilSessionAcquisition({
+      ...FAST_PACING,
       token: "fixture-token",
       fetchImpl: sessionPublisher({ voters: sittingIds, eventCount: 30 }).fetchImpl,
       measuredAt: MEASURED,
@@ -238,6 +246,7 @@ test("session publication requires 51 people and 30 events and keeps the previou
     writeFileSync(peoplePath, previous);
     unlinkSync(votesPath);
     const coveredButSmall = await runCouncilSessionAcquisition({
+      ...FAST_PACING,
       token: "fixture-token",
       fetchImpl: sessionPublisher().fetchImpl,
       measuredAt: MEASURED,
@@ -251,6 +260,7 @@ test("session publication requires 51 people and 30 events and keeps the previou
     assert.equal(readFileSync(peoplePath, "utf8"), previous, "coverage without the population floor does not publish");
 
     const short = await runCouncilSessionAcquisition({
+      ...FAST_PACING,
       token: "fixture-token",
       fetchImpl: sessionPublisher({ voters: sittingIds.slice(0, 19), eventCount: 7 }).fetchImpl,
       measuredAt: MEASURED,
@@ -264,6 +274,7 @@ test("session publication requires 51 people and 30 events and keeps the previou
     assert.equal(existsSync(votesPath), false);
 
     const rejected = await runCouncilSessionAcquisition({
+      ...FAST_PACING,
       token: "rejected-token",
       fetchImpl: sessionPublisher({
         voters: sittingIds,
@@ -288,5 +299,58 @@ test("session publication requires 51 people and 30 events and keeps the previou
     assert.equal(JSON.stringify(health).includes("rejected-token"), false);
   } finally {
     rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("session paces requests, reports exact refusal attempts, and retains prior data", async () => {
+  for (const [stage, status, suffix, expectedAttempts] of [
+    ["events", 429, "/Events", 1],
+    ["event_items", 403, "/EventItems", 2],
+    ["votes", 401, "/Votes", 22],
+    ["votes", 429, "/Votes", 22],
+  ]) {
+    const dir = mkdtempSync(join(tmpdir(), "session-stop-"));
+    try {
+      const paths = { people: join(dir, "people"), votes: join(dir, "votes"), receiptDir: dir, health: join(dir, "health") };
+      for (const path of [paths.people, paths.votes]) writeFileSync(path, "previous");
+      const publisher = sessionPublisher({ eventCount: 20 });
+      let denied = 0;
+      let afterDenial = 0;
+      let monotonicMs = 0;
+      const legistarStartTimes = [];
+      const result = await runCouncilSessionAcquisition({
+        pacingNow: () => monotonicMs,
+        pacingSleep: async (delayMs) => { monotonicMs += delayMs; },
+        personHub: HUB, measuredAt: MEASURED, outputPaths: paths, token: "private-fixture",
+        fetchImpl: async (input, init) => {
+          const url = new URL(input);
+          if (url.hostname === "webapi.legistar.com") legistarStartTimes.push(monotonicMs);
+          if (denied) afterDenial++;
+          if (url.pathname.endsWith(suffix)) {
+            denied++;
+            return new Response("private-fixture", { status });
+          }
+          return publisher.fetchImpl(input, init);
+        },
+      });
+      assert.equal(denied, 1);
+      assert.equal(afterDenial, 0);
+      assert.equal(result.materialized, false);
+      const health = JSON.parse(readFileSync(paths.health));
+      assert.equal(health.stage, stage);
+      assert.equal(health.http_status, status);
+      assert.equal(health.requests_attempted, expectedAttempts);
+      assert.equal(legistarStartTimes.length, expectedAttempts);
+      assert.deepEqual(
+        legistarStartTimes,
+        Array.from({ length: expectedAttempts }, (_, index) => index * 500),
+      );
+      assert.equal(health.reason, status === 429 ? "rate-limited" : status === 403 ? "access-denied" : "credential-rejected");
+      assert.equal(health.tranche_retained, true);
+      assert.ok(!JSON.stringify(result).includes("private-fixture"));
+      for (const path of [paths.people, paths.votes]) assert.equal(readFileSync(path, "utf8"), "previous");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   }
 });

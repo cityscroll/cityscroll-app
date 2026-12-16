@@ -82,6 +82,7 @@ export const SESSION_POPULATION = Object.freeze({
 });
 const SESSION_EVENT_MAX_PAGES = 30;
 const SESSION_HEALTH_NAME = "official_roll_call_session_source_health.json";
+const LEGISTAR_REQUEST_INTERVAL_MS = 500;
 
 const NOTICE_SELECT = [
   "request_id", "event_date", "short_title", "agency_name", "start_date",
@@ -633,9 +634,10 @@ function writeJson(file, value) {
   writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-function credentialRejectionReason(window) {
-  if (window?.kind === "forbidden" || window?.status === 403) return "credential-rejected";
-  if (window?.kind === "token-absent") return "credential-absent";
+function sessionStopReason(status, stage) {
+  if (status === 429) return "rate-limited";
+  if (status === 403 && stage !== "events") return "access-denied";
+  if (status === 401 || status === 403) return "credential-rejected";
   return "";
 }
 
@@ -668,6 +670,8 @@ function sessionPeopleRow(result, person) {
 export async function runCouncilSessionAcquisition({
   token,
   fetchImpl = fetch,
+  pacingNow = () => performance.now(),
+  pacingSleep = (delayMs) => new Promise((resolve) => setTimeout(resolve, delayMs)),
   measuredAt = DATE_STAMP(),
   personHub = null,
   write = true,
@@ -679,17 +683,26 @@ export async function runCouncilSessionAcquisition({
   const paths = outputPathsFor(outputPaths || {});
   const hub = personHub || loadPersonHub();
   const windowEnd = nextDay(day);
-  const eventsWindow = await fetchLegistarEventsWindow({
-    token,
-    fetchImpl,
-    startDate: `${COUNCIL_SESSION.start}T00:00:00Z`,
-    endDate: `${windowEnd}T00:00:00Z`,
-    pageSize: EVENT_PAGE_SIZE,
-    maxPages: SESSION_EVENT_MAX_PAGES,
-  });
-  const rejection = credentialRejectionReason(eventsWindow);
-  if (rejection) {
-    const sourceHealth = sessionSourceHealth({ measuredAt: day, reason: rejection });
+  // A refusal applies to the session. Keep one Council request in flight so
+  // another worker cannot continue dispatching after a refusal. Cap live
+  // starts at two per second, independent of the publisher's own limits.
+  let nextStart = 0;
+  let attempts = 0;
+  let stop = null;
+  let stage = "events";
+  const councilFetch = async (url, init) => {
+    if (stop) throw new Error("session stopped");
+    const wait = nextStart - pacingNow();
+    if (wait > 0) await pacingSleep(Math.ceil(wait));
+    nextStart = pacingNow() + LEGISTAR_REQUEST_INTERVAL_MS;
+    attempts++;
+    const response = await fetchImpl(url, init);
+    const reason = sessionStopReason(response.status, stage);
+    if (reason) stop = { reason, stage, http_status: response.status, requests_attempted: attempts };
+    return response;
+  };
+  const retained = () => {
+    const sourceHealth = { ...sessionSourceHealth({ measuredAt: day, reason: stop.reason }), ...stop };
     if (write) writeJson(paths.health, sourceHealth);
     return {
       receipt: null,
@@ -699,7 +712,16 @@ export async function runCouncilSessionAcquisition({
       publishable: false,
       sourceHealth,
     };
-  }
+  };
+  const eventsWindow = await fetchLegistarEventsWindow({
+    token,
+    fetchImpl: councilFetch,
+    startDate: `${COUNCIL_SESSION.start}T00:00:00Z`,
+    endDate: `${windowEnd}T00:00:00Z`,
+    pageSize: EVENT_PAGE_SIZE,
+    maxPages: SESSION_EVENT_MAX_PAGES,
+  });
+  if (stop) return retained();
   if (!eventsWindow.ok) {
     const suffix = eventsWindow.status ? `-${eventsWindow.kind}-${eventsWindow.status}` : `-${eventsWindow.kind}`;
     throw new Error(`legistar-events${suffix}`);
@@ -721,22 +743,27 @@ export async function runCouncilSessionAcquisition({
     if (hit && !requestByEvent.has(String(hit.event_id))) requestByEvent.set(String(hit.event_id), CLEAN(notice.request_id));
   }
 
+  stage = "event_items";
   const eventResults = await boundedMap(events, async (event) => {
+    if (stop) return null;
     const eventId = CLEAN(event.EventId);
     try {
-      const items = await fetchLegistarEventItems({ eventId, token, fetchImpl });
+      const items = await fetchLegistarEventItems({ eventId, token, fetchImpl: councilFetch });
       if (!Array.isArray(items)) return { event_id: eventId, event, ok: false, items: [] };
       return { event_id: eventId, event, ok: true, items };
     } catch {
       return { event_id: eventId, event, ok: false, items: [] };
     }
-  }, ITEM_CONCURRENCY);
+  }, 1);
+  if (stop) return retained();
 
   const candidates = eventResults.flatMap(({ event, event_id: eventId, items }) => items
     .filter((item) => item?.EventItemId && item?.EventItemMatterId && voteLikely(item))
     .map((item) => ({ event, item, request_id: requestByEvent.get(eventId) || "" })));
 
+  stage = "votes";
   const voteResults = await boundedMap(candidates, async (candidate) => {
+    if (stop) return null;
     const itemId = CLEAN(candidate.item.EventItemId);
     const base = {
       event_id: CLEAN(candidate.event.EventId),
@@ -748,7 +775,7 @@ export async function runCouncilSessionAcquisition({
     };
     let rawRows;
     try {
-      rawRows = await fetchLegistarItemVoteRows({ itemId, token, fetchImpl });
+      rawRows = await fetchLegistarItemVoteRows({ itemId, token, fetchImpl: councilFetch });
     } catch {
       return { ...base, ok: false, rawRows: [], retained: [] };
     }
@@ -765,7 +792,8 @@ export async function runCouncilSessionAcquisition({
     const bound = retained.filter((person) =>
       CLEAN(hub[CLEAN(person.person_id)]?.person_id) === CLEAN(person.person_id));
     return { ...base, ok: true, rawRows, retained, bound };
-  }, VOTE_CONCURRENCY);
+  }, 1);
+  if (stop) return retained();
 
   const coverage = measureSessionCoverage({ events, eventResults, voteResults, personHub: hub, measuredAt: day });
   const publishable = Boolean(coverage.gate.promoted && coverage.population.pass);
@@ -890,7 +918,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     runCouncilSessionAcquisition({ token })
       .then(({ receipt, receiptPath, materialized, sourceHealth }) => {
         if (sourceHealth) {
-          console.log(`session roll calls: source ${sourceHealth.status} credential ${sourceHealth.credential} reason ${sourceHealth.reason}; previous tranche retained`);
+          console.log(`session roll calls: source ${sourceHealth.status} credential ${sourceHealth.credential} reason ${sourceHealth.reason} stage=${sourceHealth.stage} http=${sourceHealth.http_status} attempts=${sourceHealth.requests_attempted}; previous tranche retained`);
           return;
         }
         const c = receipt.session_coverage;
