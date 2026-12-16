@@ -509,7 +509,7 @@ export function projectDigestShadowDegradedReceipt(receipt, summary, hold) {
   };
 }
 
-async function readPendingDarkHold(store) {
+export async function readPendingDarkHold(store) {
   if (!store?.get) return { status: "unavailable", pending: null };
   try {
     const raw = await store.get(DARK_HOLD_PENDING_KEY);

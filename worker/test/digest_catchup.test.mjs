@@ -11,6 +11,7 @@ import {
   isMultiDayLagRecovery,
   processOneSub,
   runDigestShadowRecoveryCatchUp,
+  runAlerts, consumeDigestJob,
 } from "../src/alerts.mjs";
 import { readDigestShadowDegradedReceipt } from "../src/digest_shadow_hold.mjs";
 import { toDayLogEntry, correctnessCheck, buildDayLog } from "../src/lib/digest_ops.mjs";
@@ -437,4 +438,35 @@ test("toRollupDayLogEntry: traffic_class catch_up is preserved", () => {
   }, { day: "2026-07-31" });
   assert.equal(e.action, "match");
   assert.equal(e.traffic_class, "catch_up");
+});
+
+test("a READY rehearsal cannot release pending recovery through cron or old queue jobs", async () => {
+  const key = "digest:shadow:dark-hold:pending";
+  for (const raw of ['{"catch_up_required":true}', "broken", "unavailable"]) {
+    const kv = new MockKV();
+    await kv.put(key, raw);
+    if (raw === "unavailable") kv.get = async () => { throw Error("offline"); };
+    const env = { ALERT_STATE: kv, ALERTS_LIVE: "true" };
+    const opts = { persist: false, skipSubscriptions: true, skipForecastingPipelines: true,
+      shadowHoldState: { source_status: "READY" } };
+    await assert.rejects(runAlerts(env, [], opts), /recovery requires review/);
+    await assert.rejects(consumeDigestJob(env, "old", opts), /recovery requires review/);
+    assert.equal(kv.store.get(key), raw);
+  }
+});
+
+test("production cannot acknowledge pending recovery by toggling delivery off", async () => {
+  const env = { WRANGLER_ENV: "production", ALERT_STATE: new MockKV() };
+  await assert.rejects(runDigestShadowRecoveryCatchUp(env, { catch_up_required: true },
+    { runCatchUpFn: () => assert.fail("must not start backfill") }), /recovery requires review/);
+});
+
+test("preview capture overrides live defaults without queuing or writing receipts", async () => {
+  const kv = new MockKV();
+  const out = await runAlerts({ ALERTS_LIVE: "true", ALERT_STATE: kv, SUBS: new MockKV(),
+    QUEUE_DIGESTS: "true", DIGEST_QUEUE: { sendBatch: () => assert.fail("unexpected queue") } },
+    [], { capturePreviews: true, live: true, skipForecastingPipelines: true });
+  assert.equal(out.live, false);
+  assert.equal(out.receipt.mode, "inline");
+  assert.equal(kv.store.size, 0);
 });

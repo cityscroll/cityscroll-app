@@ -126,6 +126,7 @@ import {
 import {
   announceDigestShadowDegrade,
   completeDigestShadowRecovery,
+  readPendingDarkHold,
   digestShadowId,
   eligibleDigestJobsByHold,
   isDigestHeld,
@@ -540,11 +541,23 @@ const SODA_RETRY_DELAYS_MS = Object.freeze([250, 1000]);
 // Keep their complete read bounded without treating the short retry backoff as a read limit.
 const SODA_RETRY_BUDGET_MS = 60_000;
 
+// A clean rehearsal describes today's sources. It cannot approve a backlog release.
+// Queue retries can arrive independently of cron and must check the durable marker too.
+async function requireRecoveryClear(env, hold, live) {
+  if (!live && env.ALERTS_LIVE !== "true" && env.WRANGLER_ENV !== "production") return;
+  const status = hold?.pending_catch_up_status;
+  if (hold?.catch_up_required || (status != null && status !== "absent")
+      || (await readPendingDarkHold(env.ALERT_STATE)).status !== "absent") {
+    throw new Error("digest recovery requires review before delivery");
+  }
+}
+
 export async function runDigestShadowRecoveryCatchUp(env, shadowHold, {
   now = new Date(),
   runCatchUpFn = runCatchUpDigests,
 } = {}) {
   if (!shadowHold?.catch_up_required) return null;
+  await requireRecoveryClear(env, shadowHold);
   const result = await runCatchUpFn(env, { minLagDays: 1 });
   const incomplete = (result?.results || []).filter((item) => item?.error
     || item?.capped
@@ -572,6 +585,11 @@ export async function runDigestShadowRecoveryCatchUp(env, shadowHold, {
 }
 
 export async function runAlerts(env, watches = cfg.watches || [], options = {}) {
+  if (options.capturePreviews || options.previewOnly) {
+    options = { ...options, live: false, previewOnly: true, capturePreviews: true,
+      forceInline: true, persist: false, advanceState: false, skipForecastingPipelines: true,
+      suppressDryRunLogs: true };
+  }
   const throwIfAborted = () => options.signal?.throwIfAborted?.();
   const reportProgress = async (progress) => {
     throwIfAborted();
@@ -602,6 +620,7 @@ export async function runAlerts(env, watches = cfg.watches || [], options = {}) 
       darkDays: env.DIGEST_SHADOW_DARK_DAYS,
       alertEnv: env,
     }));
+  if (!options.capturePreviews) await requireRecoveryClear(env, shadowHold, LIVE);
   const heldDigestIds = new Set(shadowHold?.active_digest_ids || []);
   const holdAllDigests = shadowHold?.delivery_policy === "ALL_DIGESTS_HELD";
   const shadowRecovery = options.capturePreviews
@@ -2046,6 +2065,7 @@ export async function consumeDigestJob(env, jobOrKey, options = {}) {
     darkDays: env.DIGEST_SHADOW_DARK_DAYS,
     alertEnv: env,
   });
+  await requireRecoveryClear(env, shadowHold);
   let daily = await getSendCount(env, day);
   const ctx = {
     FROM: env.ALERTS_FROM || "CityScroll <alerts@cityscroll.org>",

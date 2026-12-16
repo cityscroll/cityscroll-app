@@ -1884,6 +1884,7 @@ tools/read_rum_drift.mjs
 tools/rebuild_flywheel_ledger.mjs
 tools/reconcile-money-ledger.mjs
 tools/reconcile_architecture.mjs
+tools/reconcile_recipient_suppressions.mjs
 tools/refresh_land_zap_freshness.mjs
 tools/release_surface_reconciliation.mjs
 tools/render_alert_temporal_email.mjs
@@ -2161,6 +2162,7 @@ worker/src/lib/digest_funnel.mjs
 worker/src/lib/digest_item_awareness.mjs
 worker/src/lib/digest_ops.mjs
 worker/src/lib/digest_outbox.mjs
+worker/src/lib/digest_recovery_preview.mjs
 worker/src/lib/digest_routes.mjs
 worker/src/lib/district_owed_recovery.mjs
 worker/src/lib/doing_business_join.mjs
