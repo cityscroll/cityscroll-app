@@ -615,3 +615,37 @@ test("reconcile is a no-op without a database and never cancels another watch", 
   assert.equal(statuses(sqlite, change.watch_id)[`notice:${SOLARWINDS}`], `cancelled:${QUERY_REVISION_SUPPRESSION}`);
   sqlite.close();
 });
+
+test("preview applies current exclusions without committing membership changes", async () => {
+  const { sqlite, DB } = makeDb();
+  const key = "sub:preview";
+  const record = await watchRecord({ key, filter: { text_query: softwareNoMaint } });
+  const env = envFor({ DB, SUBS: kv({ [key]: JSON.stringify(record) }) });
+  queueE1(sqlite, record);
+  const changes = () => sqlite.prepare("SELECT total_changes() n").get().n;
+  const before = changes();
+  await withCapturedProvider(async (sent) => {
+    const result = await processOneSub(env, { ...record, key },
+      { ...ctx(), LIVE: false, previewOnly: true, advanceState: false });
+    assert.doesNotMatch(result.preview.html, /20260723004/);
+    assert.equal(sent.length, 0);
+    assert.equal(changes(), before);
+  });
+  sqlite.close();
+});
+
+test("a recovery hold appearing during composition prevents provider submission", async () => {
+  const { sqlite, DB } = makeDb();
+  const key = "sub:pending";
+  const record = await watchRecord({ key, filter: { text_query: softwareQuery } });
+  const env = envFor({ DB, SUBS: kv({ [key]: JSON.stringify(record) }) });
+  queueE1(sqlite, record);
+  await withCapturedProvider(async (sent) => {
+    const result = await processOneSub(env, { ...record, key }, { ...ctx(),
+      onBeforeQueryRevisionCutoff: () => env.ALERT_STATE.put("digest:shadow:dark-hold:pending",
+        JSON.stringify({ catch_up_required: true })) });
+    assert.equal(sent.length, 0);
+    assert.match(result.error, /recovery requires review/);
+  });
+  sqlite.close();
+});

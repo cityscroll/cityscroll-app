@@ -1,0 +1,11 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/digest-recovery-review",
+  "status": "implemented",
+  "fingerprint": "digest-recovery-review.v1",
+  "updated_at": "2026-12-16T00:00:00.000Z",
+  "projections": [
+    { "id": "digest-recovery-review", "path": "worker/src/lib/digest_recovery_preview.mjs" },
+    { "id": "digest-recovery-interlock", "path": "worker/test/digest_catchup.test.mjs" }
+  ]
+}

@@ -2,6 +2,10 @@
 
 Use this folio when changing the civic engine. Revise the relevant passage when a rule changes. Keep the reason someone might otherwise forget and link the implementation or check that settles the question. The [detailed architecture](https://github.com/cityscroll/cityscroll-app/blob/main/docs/architecture.md) owns the invariants. The decision records linked below preserve the original evidence and alternatives.
 
+## Can a successful rehearsal release a missed digest?
+
+A rehearsal checks current inputs. It cannot decide which missed updates a reader should get. Both the scheduler and queue consumer stop live delivery while a recovery marker is pending or unreadable. Preview capture runs inline with delivery, state advancement and receipt writes disabled. The offline weekly recovery preview compares outstanding matches with current open notices and returns at most three unchanged deadlines for review. It cannot release mail or acknowledge omitted items. Check with `node --test worker/test/digest_catchup.test.mjs worker/test/digest_recovery_preview.test.mjs`.
+
 ## Which tests need a network connection?
 
 Use a pinned release or a fixture to test the data. Exercise the built site on loopback and fulfill special responses in the test. [Browser checks](tools/cityscroll_browser.py) deny external traffic by default, including requests continued by page routes. The [Node test runner policy](tools/test_network.cjs) allows local servers and IPC. Run Node tests through the repository gates or preload the policy for a focused command, for example `node --require ./tools/test_network.cjs --test test/test_network.test.mjs`.

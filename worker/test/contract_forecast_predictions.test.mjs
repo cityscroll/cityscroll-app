@@ -165,6 +165,9 @@ test("matchForecasts fires once on warning_date and writes the golden sent key",
   };
 
   assert.equal(forecastIsDeliverableOn(enriched, today), true);
+  const preview = await matchForecasts(env, sub, today, { previewOnly: true });
+  assert.equal(preview.length, 1);
+  assert.equal(await env.ALERT_STATE.get(`sent:fc:CTA123:${subKey}`), null);
   const matched = await matchForecasts(env, sub, today);
   assert.equal(matched.length, 1);
   assert.equal(matched[0].contract_id, "CTA123");

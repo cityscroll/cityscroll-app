@@ -10,9 +10,8 @@ import {
   readDigestDayLog,
   isMultiDayLagRecovery,
   processOneSub,
-  runDigestShadowRecoveryCatchUp,
+  runAlerts, consumeDigestJob,
 } from "../src/alerts.mjs";
-import { readDigestShadowDegradedReceipt } from "../src/digest_shadow_hold.mjs";
 import { toDayLogEntry, correctnessCheck, buildDayLog } from "../src/lib/digest_ops.mjs";
 import { toRollupDayLogEntry } from "../src/lib/rollup.mjs";
 
@@ -88,59 +87,6 @@ function withFetch(handler) {
   globalThis.fetch = async (url, options) => handler(String(url), options);
   return () => { globalThis.fetch = previous; };
 }
-
-test("shadow recovery clears the pending marker once catch-up evaluation completes", async () => {
-  const ALERT_STATE = new MockKV();
-  const pending = {
-    contract: "digest-shadow-degraded-decision.v1",
-    decision_id: "2026-08-01:HOLD_ALL_DARK_PERIOD",
-    run_day: "2026-08-01",
-    decision: "HOLD_ALL_DARK_PERIOD",
-    attention_status: "open",
-    catch_up_required: true,
-  };
-  await ALERT_STATE.put("digest:shadow:dark-hold:pending", JSON.stringify(pending));
-  const calls = [];
-  const out = await runDigestShadowRecoveryCatchUp(
-    { ALERT_STATE },
-    { catch_up_required: true, recovery_of: pending },
-    {
-      now: "2026-08-04T13:00:00.000Z",
-      runCatchUpFn: async (_env, options) => {
-        calls.push(options);
-        return { live: false, evaluation_only: true, candidates: 2, sentThisRun: 0, results: [] };
-      },
-    },
-  );
-  assert.deepEqual(calls, [{ minLagDays: 1 }]);
-  assert.equal(out.pending, undefined);
-  assert.equal(out.receipt.decision, "CATCH_UP_SENT_ON_RECOVERY");
-  assert.equal(out.receipt.catch_up.live, false);
-  assert.equal(out.receipt.attention_status, "closed");
-  assert.equal(await ALERT_STATE.get("digest:shadow:dark-hold:pending"), null,
-    "completed evaluation clears the pending marker");
-  assert.equal((await readDigestShadowDegradedReceipt(ALERT_STATE)).decision, "CATCH_UP_SENT_ON_RECOVERY");
-});
-
-test("shadow recovery keeps the pending marker when catch-up evaluation is incomplete", async () => {
-  const ALERT_STATE = new MockKV();
-  const pending = {
-    decision_id: "2026-08-01:HOLD_ALL_DARK_PERIOD",
-    decision: "HOLD_ALL_DARK_PERIOD",
-    attention_status: "open",
-    catch_up_required: true,
-  };
-  await ALERT_STATE.put("digest:shadow:dark-hold:pending", JSON.stringify(pending));
-  await assert.rejects(runDigestShadowRecoveryCatchUp(
-    { ALERT_STATE },
-    { catch_up_required: true, recovery_of: pending },
-    {
-      now: "2026-08-04T13:00:00.000Z",
-      runCatchUpFn: async () => ({ live: false, evaluation_only: true, candidates: 1, results: [{ error: "read failed" }] }),
-    },
-  ), /incomplete/);
-  assert.ok(await ALERT_STATE.get("digest:shadow:dark-hold:pending"));
-});
 
 test("catch-up evaluates a non-date meetings predicate without a lastsent date floor", async () => {
   const { env, sqlite } = createEnv();
@@ -437,4 +383,41 @@ test("toRollupDayLogEntry: traffic_class catch_up is preserved", () => {
   }, { day: "2026-07-31" });
   assert.equal(e.action, "match");
   assert.equal(e.traffic_class, "catch_up");
+});
+
+test("a READY rehearsal cannot release pending recovery through cron or old queue jobs", async () => {
+  const key = "digest:shadow:dark-hold:pending";
+  for (const raw of ['{"catch_up_required":true}', "broken", "unavailable"]) {
+    const kv = new MockKV();
+    await kv.put(key, raw);
+    if (raw === "unavailable") kv.get = async () => { throw Error("offline"); };
+    const env = { ALERT_STATE: kv, ALERTS_LIVE: "true" };
+    const opts = { persist: false, skipSubscriptions: true, skipForecastingPipelines: true,
+      shadowHoldState: { source_status: "READY" } };
+    await assert.rejects(runAlerts(env, [], opts), /recovery requires review/);
+    await assert.rejects(consumeDigestJob(env, "old", opts), /recovery requires review/);
+    assert.equal(kv.store.get(key), raw);
+  }
+});
+
+test("turning delivery off cannot acknowledge a pending recovery in any environment", async () => {
+  for (const WRANGLER_ENV of ["production", "development", undefined]) {
+    const ALERT_STATE = new MockKV();
+    const key = "digest:shadow:dark-hold:pending";
+    const pending = { catch_up_required: true };
+    await ALERT_STATE.put(key, JSON.stringify(pending));
+    await assert.rejects(runAlerts({ WRANGLER_ENV, ALERT_STATE, ALERTS_LIVE: "false" }, [],
+      { shadowHoldState: pending, persist: false }), /recovery requires review/);
+    assert.equal(await ALERT_STATE.get(key), JSON.stringify(pending));
+  }
+});
+
+test("preview capture overrides live defaults without queuing or writing receipts", async () => {
+  const kv = new MockKV();
+  const out = await runAlerts({ ALERTS_LIVE: "true", ALERT_STATE: kv, SUBS: new MockKV(),
+    QUEUE_DIGESTS: "true", DIGEST_QUEUE: { sendBatch: () => assert.fail("unexpected queue") } },
+    [], { capturePreviews: true, live: true, skipForecastingPipelines: true });
+  assert.equal(out.live, false);
+  assert.equal(out.receipt.mode, "inline");
+  assert.equal(kv.store.size, 0);
 });

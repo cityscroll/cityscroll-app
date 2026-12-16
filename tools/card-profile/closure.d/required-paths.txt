@@ -2162,6 +2162,7 @@ worker/src/lib/digest_funnel.mjs
 worker/src/lib/digest_item_awareness.mjs
 worker/src/lib/digest_ops.mjs
 worker/src/lib/digest_outbox.mjs
+worker/src/lib/digest_recovery_preview.mjs
 worker/src/lib/digest_routes.mjs
 worker/src/lib/district_owed_recovery.mjs
 worker/src/lib/doing_business_join.mjs

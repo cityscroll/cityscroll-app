@@ -509,7 +509,7 @@ export function projectDigestShadowDegradedReceipt(receipt, summary, hold) {
   };
 }
 
-async function readPendingDarkHold(store) {
+export async function readPendingDarkHold(store) {
   if (!store?.get) return { status: "unavailable", pending: null };
   try {
     const raw = await store.get(DARK_HOLD_PENDING_KEY);
@@ -528,37 +528,6 @@ async function readPendingDarkHold(store) {
   } catch {
     return { status: "unavailable", pending: null };
   }
-}
-
-export async function completeDigestShadowRecovery(store, {
-  now = new Date(),
-  recoveryOf = null,
-  catchUp = null,
-} = {}) {
-  if (!store) return null;
-  const evaluatedAt = iso(now);
-  const receipt = {
-    contract: DIGEST_SHADOW_DEGRADED_CONTRACT,
-    decision_id: `${evaluatedAt.slice(0, 10)}:CATCH_UP_SENT_ON_RECOVERY`,
-    run_day: evaluatedAt.slice(0, 10),
-    evaluated_at: evaluatedAt,
-    source_status: "READY",
-    delivery_policy: "ALL_DIGESTS_ELIGIBLE",
-    fail_policy: "recovered",
-    decision: "CATCH_UP_SENT_ON_RECOVERY",
-    signal: "desk_loud",
-    attention_status: "closed",
-    catch_up_required: false,
-    recovery_of: recoveryOf?.decision_id || null,
-    catch_up: catchUp || null,
-    observation: "a READY rehearsal completed catch-up evaluation, queued owed items for the ordinary digest, and cleared the dark-period hold",
-  };
-  await Promise.all([
-    store.put(DEGRADED_LATEST_KEY, JSON.stringify(receipt)),
-    store.put(`digest:shadow:degraded:${receipt.run_day}`, JSON.stringify(receipt)),
-    store.delete(DARK_HOLD_PENDING_KEY),
-  ]);
-  return receipt;
 }
 
 async function persistState(db, state) {
@@ -709,7 +678,7 @@ export async function resolveDigestShadowHold(db, {
         ...state,
         catch_up_required: true,
         recovery_of: pendingLookup.pending,
-        observation: "READY rehearsal restored delivery; catch-up is required before the normal send",
+        observation: "READY rehearsal succeeded. Recovery review is required before delivery.",
       };
     }
   }
