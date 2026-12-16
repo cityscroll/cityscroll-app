@@ -68,10 +68,13 @@ claims about the age or success of any deployed release.
   [12 h schedule](cityscroll_dagster/definitions.py). **C** is `cohort_contracts_awards`,
   **M** is `cohort_meetings`, **L** is `cohort_land_use`, **E** is
   `cohort_entity_geo_lookup` and **D** is `r2_gap_refresh`. **S** is the
-  serve-lookup pass inside E. **G** is the evening-only warehouse data PR.
+  serve-lookup pass inside E. **X** is `r2_parcel_spines`. **G** is the
+  evening-only warehouse data PR.
 - **R2** means the full job's `r2_full_catalog_publish` using
   [the catalog publisher](../../tools/publish_data_release.mjs) with group members
-  excluded. D uses the same publisher for its three catalog entries. **Git**
+  and the parcel directory excluded. X builds and verifies the parcel directory,
+  then uses the same publisher for that dataset alone; D uses it for its three
+  catalog entries. **Git**
   means a tracked output delivered by a data PR. A hosted build cannot carry changes from a separate
   warehouse worktree. **Group** includes projections derived at build time
   from the activated procurement model.
@@ -170,6 +173,7 @@ Its half-age thresholds are in days. A dash means no separate hard maximum.
 | Later housing activity | S | ZAP changes / — | Git |
 | Stage and activate procurement | P | Both jobs / member limits | Group |
 | Non-group catalog | `r2_full_catalog_publish` | Full job / source limits | R2 |
+| Exact-BBL parcel spines | X, after the non-group catalog | Full job / schedule margin | R2 |
 | Three data-store gaps | D, after the non-group catalog | Full job / source limits | R2 |
 | DOE acceptance replay | P | Production stage / — | Non-blocking check |
 | Dated warehouse data PR | None | Previously daily on change / — | Git pending |
