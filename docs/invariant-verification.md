@@ -69,6 +69,8 @@ Key contract rules enforced by `tools/validate_invariant_check.mjs`:
 - **Honest defect attribution:** `found_first[]` is strictly for confirmed, unmutated defects revealed first by the verification run and not already caught by baseline ordinary checks. Historical replays, killed mutants, pre-known bugs, and un-replayed model-only counterexamples belong in `also_covers[]` (or remain open model findings), never `found_first[]`. Duplicate or cross-listed `defect_id` values are rejected.
 - **Public/private boundary:** receipts validated for public sharing must contain no local home/runner paths, internal URLs, private planning slugs, allowance logs, raw prompts, or private reviewer identities. Do not commit a growing per-PR receipt log into public Git.
 
+Aggregate many receipts with the deterministic rollup in §7. Do not hand-write the counts.
+
 ## 5. Independent reviewer rubric
 
 An independent reviewer checks six criteria before accepting a verification receipt:
@@ -91,3 +93,70 @@ An independent reviewer checks six criteria before accepting a verification rece
 - **Attribution:** <new confirmed defect or known-coverage reference; never conflated>
 - **Retained check:** `<repo-relative test path>` (`<reproducible offline command>`)
 ```
+
+## 7. Deterministic receipt rollup
+
+`tools/rollup_invariant_checks.mjs` reads one `cityscroll.invariant_check_cohort.v1` document and writes one `cityscroll.invariant_check_rollup.v1` summary. The cohort lists each `change_key` and the receipt attempts for that change. The tool accepts only receipts that pass `tools/validate_invariant_check.mjs`. It does not read prose summaries.
+
+```bash
+node tools/rollup_invariant_checks.mjs path/to/cohort.json
+```
+
+Change-denominated fields, from the canonical receipt of each change:
+
+| Field | Meaning |
+| --- | --- |
+| `eligible` | `eligible: true` and the receipt validated |
+| `excluded` / `no_rule` | `eligible: false` with one `no_rule_reason` |
+| `blocked` | Eligible, and no rule reached passed, inconclusive, or counterexample |
+| `unassessed` | Missing receipt, invalid receipt, mismatched `change_key`, or conflicting retry |
+| `clean` / `inconclusive` / `counterexample` | Eligible checked changes, by strongest terminal rule status |
+
+`checked` is `clean + inconclusive + counterexample`. `assessed` is `eligible + excluded`. The yield denominator is `eligible`. When that count is zero the denominator is `null`, not zero and not an invented rate.
+
+Canonical receipt: among valid attempts for one `change_key`, sort by `tested_sha` then `run_id` and keep the last. Earlier attempts are retries. Identical replays of the same attempt count once. Metrics use the canonical receipt only.
+
+Defect fields use `root_cause_id` when present, otherwise `defect_id`:
+
+- `new_first_confirmed` — distinct roots with a qualifying `found_first` entry that the cohort does not also record as already known or baseline-caught.
+- `new_first_fixed` — those roots marked `fixed: true` or `disposition: "fixed"`.
+- `marginal_confirmed` — `new_first_confirmed` roots that are still unfixed. `new_first_confirmed = marginal_confirmed + new_first_fixed`.
+- `already_known` — distinct pre-known, historical, review-named, or baseline-caught roots, including a first-found claim withdrawn because another change records the same root as already known.
+- `false_alarms` — leads marked `false_alarm` that are not a surviving first-found root.
+- `open_defects` — unfixed `marginal_confirmed` roots, plus a counterexample rule that names no defect.
+- `historical_replays` — distinct roots whose `source_kind` is `historical_replay`.
+- `model_only_counterexamples` — unreplayed model leads. They are not `open_defects` and not yield.
+- `duplicate_root_reports` — extra changes that repeat a qualifying `found_first` root already counted.
+
+Method counts are rule counts on canonical receipts. The keys are only `proof`, `spec_check`, `bounded_check`, `property_test`, `no_rule`, and `blocked`. Integration-evidence classes are not verification methods; a receipt that uses one does not validate and the change stays `unassessed`.
+
+`mutations.attempts` counts `break_controls` on canonical receipts. `mutations.detected` counts `outcome: "failed_as_expected"`.
+
+Timing and allowance:
+
+- `elapsed_ms`, `cpu_ms`, `ci_incremental_ms`, and `exploration_ms` sum canonical receipts only when every assessed receipt has a number for that field. Otherwise the field is `null`.
+- `agent_usage` sums only when every assessed receipt reports the same `metric` and `source`. Otherwise it is `null`.
+- `allowance.allowance_log` is always `null` in the public summary. Allowance ledgers and raw prompts are not rollup inputs.
+
+The summary's `claims` stay false for production truth, source completeness, formal verification of the repository, and a blocking merge gate. Replaying the same cohort, in any change or attempt order, produces byte-identical counts.
+
+A cohort that contains a local home path, an internal URL, a runner path, a private field, or prompt text is rejected. The rejection does not copy that text into the summary.
+
+## 8. Advisory shadow mode (14 days, reversible)
+
+Shadow mode is an advisory practice for maintainers. It is not a merge gate. Adopting it, pausing it, or stopping it does not change a ruleset, a required status check, a workflow matrix, or production monitoring.
+
+For each change, before editing, record one eligibility decision:
+
+1. **Eligible.** Derive the rule, run the strongest fitting method (a bounded check is the usual retained check), and validate one `cityscroll.invariant_check.v1` receipt. Keep the retained `node:test` file in its owning test family.
+2. **Ineligible.** Record exactly one `no_rule_reason`. Do not mark the change passed.
+
+An independent reviewer reproduces the retained check from the repo-relative `test_locator` and applies the rubric in §5. The receipt's `reviewer.status` records that check. The reviewer does not invent counts.
+
+At a review point, put the cohort's validated receipts through §7. Use that summary for yield, known coverage, mutation detection, timing, and usage. Do not replace it with a hand-written tally. Missing receipts stay `unassessed`. Unknown usage stays `null`.
+
+Private allowance accounting and any private brief injection stay with the private execution owner. Do not commit allowance logs, prompt contents, runner paths, or a growing per-change receipt log to public Git. The public repository keeps the protocol, the validator, the rollup, and the retained checks.
+
+The advisory window is 14 days of per-change eligibility decisions and validated receipts. A later look-back reads a closed window. This document does not close that look-back and does not promote the practice to a required check.
+
+To reverse the practice, stop capturing advisory receipts. Retained unit tests stay. No ruleset edit is required to stop.

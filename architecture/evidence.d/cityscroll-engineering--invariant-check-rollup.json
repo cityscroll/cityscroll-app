@@ -1,0 +1,29 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/invariant-check-rollup",
+  "status": "implemented",
+  "fingerprint": "invariant-check-rollup.v1",
+  "updated_at": "2026-12-16T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "invariant-check-rollup",
+      "path": "tools/rollup_invariant_checks.mjs"
+    },
+    {
+      "id": "invariant-check-rollup-test",
+      "path": "test/invariant_check_rollup.test.mjs"
+    },
+    {
+      "id": "invariant-check-cohort-builder",
+      "path": "test/fixtures/invariant-verification/build_cohort.mjs"
+    },
+    {
+      "id": "invariant-check-cohort-fixture",
+      "path": "test/fixtures/invariant-verification/cohort.v1.json"
+    },
+    {
+      "id": "invariant-verification-protocol",
+      "path": "docs/invariant-verification.md"
+    }
+  ]
+}
