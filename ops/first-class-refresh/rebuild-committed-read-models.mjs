@@ -349,6 +349,81 @@ function assertExecutables(registry, root) {
 
 export const REBUILD_RECEIPT_SCHEMA = "cityscroll.first_class_rebuild_receipt.v1";
 export const REBUILD_RECEIPT_PATH = ".artifacts/first-class-rebuild-receipt.json";
+export const NON_BLOCKING_SKIP_REASONS = new Set([
+  "visual_captures_skipped",
+  "retained_release_pin",
+]);
+
+// A hosted publication restores every pinned release after the rebuild. Re-running
+// the staffing builder against wall-clock today fails its source window, and a
+// successful run would still be thrown away after restamping tracked receipts.
+// Keep the verified generation while its open-window clock is inside the
+// artifact's hard maximum age. Past that age the step fails closed.
+export function retainedReleaseDecision(step, { releasePins, root, buildDay } = {}) {
+  const output = step?.retained_release_output;
+  if (!output || !releasePins?.has?.(output)) return null;
+  const maxHours = Number(step.retained_release_max_age_hours);
+  if (!Number.isInteger(maxHours) || maxHours <= 0) {
+    return { status: "failed", reason: `${step.id} retained release is missing a positive whole-hour maximum` };
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(buildDay || ""))) {
+    return { status: "failed", reason: `${step.id} retained release check has no build day` };
+  }
+  let artifact;
+  try {
+    artifact = JSON.parse(readFileSync(join(root, output), "utf8"));
+  } catch {
+    return { status: "failed", reason: `${step.id} retained release output is unreadable: ${output}` };
+  }
+  const clock = artifact?.open_window_as_of || artifact?.sources_retrieved_as_of || "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(clock)) {
+    return { status: "failed", reason: `${step.id} retained release has no open-window clock` };
+  }
+  const ageDays = Math.max(0, Math.floor(
+    (Date.parse(`${buildDay}T00:00:00Z`) - Date.parse(`${clock}T00:00:00Z`)) / 86_400_000,
+  ));
+  if (!Number.isFinite(ageDays)) {
+    return { status: "failed", reason: `${step.id} retained release clock is not a calendar day` };
+  }
+  if (ageDays * 24 > maxHours) {
+    return {
+      status: "failed",
+      reason: `${step.id} retained release is past its ${maxHours}h hard maximum (${ageDays} days; clock ${clock})`,
+    };
+  }
+  return {
+    status: "skipped",
+    skip_reason: "retained_release_pin",
+    retained_clock: clock,
+    age_days: ageDays,
+  };
+}
+
+function takeRetainedRelease(step, { releasePins, root, env }) {
+  const decision = retainedReleaseDecision(step, {
+    releasePins,
+    root,
+    buildDay: env?.CROL_BUILD_DAY,
+  });
+  if (!decision) return null;
+  const tool = step.command[0];
+  if (decision.status === "failed") {
+    console.error(`rebuild step ${step.id} failed (${tool}): ${decision.reason}`);
+    return { id: step.id, tool, status: "failed", reason: decision.reason, block: true };
+  }
+  console.log(
+    `skipping ${step.id}: retained release pin ${step.retained_release_output} at ${decision.retained_clock} (${decision.age_days} days)`,
+  );
+  return {
+    id: step.id,
+    tool,
+    status: "skipped",
+    skip_reason: decision.skip_reason,
+    retained_clock: decision.retained_clock,
+    age_days: decision.age_days,
+    block: false,
+  };
+}
 
 /**
  * Run every declared rebuild step, in registry order, without letting one
@@ -365,7 +440,7 @@ export const REBUILD_RECEIPT_PATH = ".artifacts/first-class-rebuild-receipt.json
 export function runRebuildSequence(registry, root, env, { inputBlockers = new Map(), isolatePublication, checkpoint, releasePins } = {}) {
   if (isolatePublication) {
     return withPublicationCheckpoint(root, publishedPaths(registry), finish =>
-      runRebuildSequence(registry, root, env, { inputBlockers, checkpoint: finish }), releasePins);
+      runRebuildSequence(registry, root, env, { inputBlockers, checkpoint: finish, releasePins }), releasePins);
   }
   assertExecutables(registry, root);
   const before = dirtyPaths(root);
@@ -380,6 +455,13 @@ export function runRebuildSequence(registry, root, env, { inputBlockers = new Ma
       console.error(`skipping ${step.id}: blocked by ${blockingDependency}, which did not succeed`);
       results.push({ id: step.id, tool: step.command[0], status: "skipped", blocked_by: blockingDependency });
       blocked.set(step.id, blockingDependency);
+      continue;
+    }
+    const retained = takeRetainedRelease(step, { releasePins, root, env });
+    if (retained) {
+      const { block, ...row } = retained;
+      results.push(row);
+      if (block) blocked.set(step.id, step.id);
       continue;
     }
     const [tool, ...args] = step.command;
@@ -437,7 +519,7 @@ export async function runRebuildSequenceAsync(
   registry,
   root,
   env,
-  { concurrency = 1, skipCaptures = false, inputBlockers = new Map() } = {},
+  { concurrency = 1, skipCaptures = false, inputBlockers = new Map(), releasePins } = {},
 ) {
   assertExecutables(registry, root);
   const effectiveEnv = withDerivedCacheEnv(env);
@@ -477,6 +559,15 @@ export async function runRebuildSequenceAsync(
             status: "skipped",
             skip_reason: "visual_captures_skipped",
           });
+          pending.delete(id);
+          progressed = true;
+          continue;
+        }
+        const retained = takeRetainedRelease(step, { releasePins, root, env: effectiveEnv });
+        if (retained) {
+          const { block, ...row } = retained;
+          resultsById.set(step.id, row);
+          if (block) blocked.set(step.id, step.id);
           pending.delete(id);
           progressed = true;
           continue;
@@ -560,7 +651,7 @@ export function rebuildProcessExitCode(receipt) {
   if ((receipt.stranded || []).length) return 1;
   if (receipt.failed > 0) return 1;
   const blockingSkips = Array.isArray(receipt.steps)
-    ? receipt.steps.filter((row) => row.status === "skipped" && row.skip_reason !== "visual_captures_skipped").length
+    ? receipt.steps.filter((row) => row.status === "skipped" && !NON_BLOCKING_SKIP_REASONS.has(row.skip_reason)).length
     : receipt.skipped;
   if (blockingSkips > 0) return 1;
   if ((receipt.verification?.failed || 0) > 0) return 1;

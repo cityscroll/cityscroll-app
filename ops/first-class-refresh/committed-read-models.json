@@ -84,7 +84,9 @@
       "covers": [
         "tools/build_staffing_exams.mjs"
       ],
-      "note": "Its --check gate runs in the site-node test family (test/staffing_exams.test.mjs), not static-standards, so it is declared in additional_gate_builders below.",
+      "note": "Its --check gate runs in the site-node test family (test/staffing_exams.test.mjs), not static-standards, so it is declared in additional_gate_builders below. Hosted publication retains the pinned artifact: the checkpoint restores those bytes, so the rebuild keeps the generation when its open-window clock is inside hard_maximum_age_hours and fails closed after that.",
+      "retained_release_output": "site/data/staffing_exams.json",
+      "retained_release_max_age_hours": 168,
       "after": [
         "list-depth-closed-exams"
       ]
