@@ -2476,6 +2476,7 @@ worker/test/fixtures/civic-time/rules_comment_open.json
 worker/test/fixtures/civic-time/rules_comment_revised.json
 worker/test/fixtures/claim-layer/ocp_joined_awards.json
 worker/test/fixtures/delivery-reconciliation/synthetic_ledger.v1.json
+worker/test/fixtures/digest-recovery-proof/synthetic_scenario.v1.json
 worker/test/fixtures/entity-intelligence/meeting_outcomes_materialized_v2.json
 worker/test/fixtures/entity-intelligence/rules_materialized_v2.json
 worker/test/fixtures/forecast-accuracy/frozen_set.json

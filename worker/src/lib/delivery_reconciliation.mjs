@@ -333,3 +333,67 @@ export async function diagnoseDeliveryReservations({ db, days, accounts = [], pr
   const deliveries = await readDeliveryLedgerWindow(db, days);
   return buildAccountDiagnostics({ days, accounts, deliveries, providerEvidence });
 }
+
+export const MAX_CHECKED_ACCOUNTS = 500;
+
+// In order of precedence. `none` is reported only when every examined attempt is settled.
+export const MISSED_RUN_STOP_CONDITIONS = Object.freeze([
+  "recovery-hold-unreadable",
+  "recovery-review-pending",
+  "nothing-examined",
+  "uncertain-attempts",
+  "missed-runs",
+  "none",
+]);
+
+/**
+ * Read-only check of missed scheduled runs. A clean rehearsal describes today's sources and
+ * says nothing about earlier editions, so the rehearsal status is echoed and never consulted:
+ * a READY rehearsal with no recovery marker still reports every missed or uncertain attempt.
+ *
+ * The rehearsal status and the recovery hold reading arrive as plain data. The result holds
+ * bounded counts, reason codes and one explicit stop condition; it carries no account,
+ * delivery or provider identifier and it decides nothing. Delivery stays disabled either way.
+ */
+export async function checkMissedScheduledRuns({
+  db, days, accounts = [], providerEvidence = null, rehearsalStatus = null, recoveryHoldStatus = null,
+} = {}) {
+  const list = Array.isArray(accounts) ? accounts : [];
+  if (list.length > MAX_CHECKED_ACCOUNTS) {
+    throw new TypeError(`missed-run check is limited to ${MAX_CHECKED_ACCOUNTS} accounts`);
+  }
+  const diagnostic = await diagnoseDeliveryReservations({ db, days, accounts: list, providerEvidence });
+  if (diagnostic.accounts.length > MAX_CHECKED_ACCOUNTS) {
+    throw new TypeError(`missed-run check is limited to ${MAX_CHECKED_ACCOUNTS} accounts`);
+  }
+  const summary = projectAutomationSummary(diagnostic);
+  const hold = recoveryHoldStatus === "pending" || recoveryHoldStatus === "absent" ? recoveryHoldStatus : "unreadable";
+  const found = new Set();
+  if (hold === "unreadable") found.add("recovery-hold-unreadable");
+  if (hold === "pending") found.add("recovery-review-pending");
+  if (summary.attempts.total === 0) found.add("nothing-examined");
+  if (summary.attempts.by_state.uncertain > 0) found.add("uncertain-attempts");
+  if (summary.attempts.by_state.missed > 0) found.add("missed-runs");
+  const conditions = MISSED_RUN_STOP_CONDITIONS.filter((condition) => found.has(condition));
+  return {
+    schema: DELIVERY_RECONCILIATION_SCHEMA,
+    check: "missed-scheduled-runs",
+    rehearsal: rehearsalStatus === "READY" ? "ready" : "not-ready",
+    recovery_hold: hold,
+    bounds: {
+      scheduled_days: summary.scheduled_days,
+      max_scheduled_days: MAX_SCHEDULED_DAYS,
+      accounts: summary.accounts.total,
+      max_accounts: MAX_CHECKED_ACCOUNTS,
+    },
+    provider_evidence: summary.provider_evidence,
+    accounts: summary.accounts,
+    attempts: summary.attempts,
+    stop: {
+      required: conditions.length > 0,
+      condition: conditions[0] || "none",
+      conditions,
+    },
+    delivery: "disabled",
+  };
+}
