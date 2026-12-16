@@ -15,6 +15,8 @@
 //        # a street address the notice presents as the place of the work, placed in a
 //        # community district from the committed address, tax-lot and boundary snapshots.
 //        # A failed text read is recorded and does not drop the City Record rows.
+//        # A missing address index records a stable reason and still measures participation
+//        # from the notice text. Publication never stores the missing file's machine path.
 //
 // Snapshots are commit-time artifacts (inline-at-build). Browser readers filter
 // them locally; only this acquisition command contacts publisher sources.
@@ -213,24 +215,36 @@ export async function buildAll({
       if (commodity.slice) results.passport_rfx_commodity_slice = commodity.slice;
     }
     let workSite;
+    const observedAt = now.toISOString();
+    let textRows = null;
+    let textFailure = null;
     try {
-      const textRows = fixture
+      textRows = fixture
         ? await loadFixture("open_notice_text.json")
         : await fetchMoneyOpenSolicitationText(fetchImpl, now);
-      const geocode = createCommittedAddressGeocoder({ useFixtureFallback: Boolean(fixture) });
-      const layerData = loadFullBoundaryLayers();
-      workSite = {
-        textRows,
-        observedAt: now.toISOString(),
-        geocode,
-        layerData,
-        resolverSources: workSiteResolverSources({ geocode, layerData }),
-      };
     } catch (error) {
-      workSite = {
-        unavailable: String(error?.message || error).slice(0, 180),
-        observedAt: now.toISOString(),
-      };
+      textFailure = sanitizePublicFailure(error);
+    }
+    if (textFailure) {
+      workSite = openNoticeWorkSiteInput({ textFailure, observedAt });
+    } else {
+      try {
+        const geocode = createCommittedAddressGeocoder({ useFixtureFallback: Boolean(fixture) });
+        const layerData = loadFullBoundaryLayers();
+        workSite = openNoticeWorkSiteInput({
+          textRows,
+          observedAt,
+          geocode,
+          layerData,
+          resolverSources: workSiteResolverSources({ geocode, layerData }),
+        });
+      } catch (error) {
+        workSite = openNoticeWorkSiteInput({
+          textRows,
+          observedAt,
+          geoFailure: sanitizePublicFailure(error),
+        });
+      }
     }
     results.money_open_solicitations = buildMoneyOpenSolicitationsSnapshot(
       { ...population, commodity, workSite },
@@ -296,6 +310,44 @@ async function main() {
         : `wrote ${path.relative(ROOT, row.path)} (${row.bytes} bytes)`,
     );
   }
+}
+
+// Committed artifacts are public. Node's ENOENT text includes the runner's
+// absolute path, which the home-path gate rejects, so a missing local snapshot
+// becomes a stable reason instead of that text.
+export function sanitizePublicFailure(error) {
+  const located = `${error?.path || ""}\n${error?.message || error || ""}`;
+  const missingFile = error?.code === "ENOENT" || error?.code === "EACCES" || located.includes("ENOENT");
+  if (missingFile || /\/(?:Users|home)\//.test(located)) {
+    if (located.includes("address-index")) return "address_index_unavailable";
+    if (located.includes("parcel-geography")) return "parcel_geography_unavailable";
+    return "local_input_unavailable";
+  }
+  return String(error?.message || error || "unavailable").replace(/\s+/g, " ").slice(0, 180);
+}
+
+// Text failure withholds both work-site placement and participation. A geocoder
+// failure still keeps the notice text, and placement says why it could not run.
+export function openNoticeWorkSiteInput({
+  textRows = null,
+  textFailure = null,
+  geocode = null,
+  layerData = null,
+  geoFailure = null,
+  observedAt = null,
+  resolverSources = null,
+} = {}) {
+  if (textFailure) return { textUnavailable: textFailure, observedAt };
+  if (geoFailure) {
+    return {
+      textRows,
+      observedAt,
+      geocode: () => ({ status: "unknown", reason: geoFailure }),
+      layerData: [],
+      resolverSources: null,
+    };
+  }
+  return { textRows, observedAt, geocode, layerData, resolverSources };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
