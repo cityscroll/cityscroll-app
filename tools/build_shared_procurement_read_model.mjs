@@ -38,6 +38,7 @@ import {
   sourceCohortFromBytes,
   sourceModelFingerprint,
 } from "./lib/procurement_index_coherence.mjs";
+import { noticeSubjectBucketDocuments } from "./lib/notice_subject_release_pins.mjs";
 import { moduleSourceFingerprint } from "./lib/module_source_fingerprint.mjs";
 import {
   buildCheckReceipt,
@@ -46,11 +47,6 @@ import {
 } from "./lib/generated_artifact_check_receipt.mjs";
 import { checkNoticeProcurementSubjectsLookup } from "../site/notice_subject_projection.mjs";
 import { readHydratedInput } from "./lib/procurement_release_input.mjs";
-import {
-  NOTICE_SUBJECT_BUCKET_COUNT,
-  NOTICE_SUBJECT_BUCKET_SCHEMA,
-  noticeSubjectBucketPath,
-} from "../capabilities/procurement_lifecycle_spine_read.mjs";
 
 const SPINE = new URL("../site/data/procurement_spine_sources.json", import.meta.url);
 const RETAINED_FAMILIES = new URL("../site/data/passport_sources/retained_contract_families.json", import.meta.url);
@@ -443,40 +439,15 @@ function shardedModelGroup(model) {
 
 // The same notice-to-contract relation as the lookup above, split into small
 // buckets so a Worker answering one notice reads one bucket, not the whole file.
+// Serialization lives in one module so publication digests match these bytes.
 function noticeSubjectBucketGroup(model, paths = DEFAULT_PATHS) {
-  const lookup = buildSharedProcurementReadModelShardArtifacts(model).noticeSubjects;
-  const buckets = new Map();
-  for (const [noticeId, subjects] of Object.entries(lookup.by_notice || {})) {
-    const path = noticeSubjectBucketPath(noticeId);
-    if (!buckets.has(path)) buckets.set(path, {});
-    buckets.get(path)[noticeId] = subjects.map((subject) => ({
-      procurement_id: subject.procurement_id,
-      href: subject.href,
-    }));
-  }
-  const outputs = [];
-  const names = new Set();
-  for (let index = 0; index < NOTICE_SUBJECT_BUCKET_COUNT; index += 1) {
-    const name = `bucket-${index.toString(16).padStart(2, "0")}.json`;
-    names.add(name);
-    const byNotice = buckets.get(`notice_procurement_subjects/${name}`) || {};
-    outputs.push([
-      new URL(name, paths.noticeSubjectBucketDir),
-      `${JSON.stringify({
-        schema: NOTICE_SUBJECT_BUCKET_SCHEMA,
-        version: 1,
-        generated_at: lookup.generated_at,
-        source_model_fingerprint: lookup.source_model_fingerprint,
-        by_notice: byNotice,
-      })}\n`,
-    ]);
-  }
+  const documents = noticeSubjectBucketDocuments(model);
   return {
     artifactLabel: "stale notice procurement subjects bucket",
     shardLabel: "stale notice procurement subjects bucket",
     shardDir: paths.noticeSubjectBucketDir,
-    expectedNames: names,
-    outputs,
+    expectedNames: new Set(documents.map((document) => document.path.split("/").at(-1))),
+    outputs: documents.map((document) => [new URL(document.path, paths.root), document.body]),
   };
 }
 
@@ -564,13 +535,17 @@ function browseQueryGroup(browse, sourceModelFingerprint, paths = DEFAULT_PATHS)
 function writeGroups(groups) {
   for (const group of groups) {
     if (group.shardDir) {
+      // determinism-lint: allow write derived procurement outputs are emitted only after --check returns
       mkdirSync(group.shardDir, { recursive: true });
       for (const name of shardNamesOnDisk(group.shardDir)) {
+        // determinism-lint: allow write derived procurement outputs are emitted only after --check returns
         if (!group.expectedNames.has(name)) rmSync(new URL(name, group.shardDir));
       }
     }
     for (const [outputPath, content] of group.outputs) {
+      // determinism-lint: allow write derived procurement outputs are emitted only after --check returns
       mkdirSync(dirname(fileURLToPath(outputPath)), { recursive: true });
+      // determinism-lint: allow write derived procurement outputs are emitted only after --check returns
       writeFileSync(outputPath, content);
     }
   }
@@ -655,7 +630,9 @@ function writeCheckReceipt(model, groups) {
     inputs: inputDigests(),
     groups: receiptGroups(groups),
   });
+  // determinism-lint: allow write the check receipt is recorded only by the full build, not by --check
   mkdirSync(new URL("./", CHECK_RECEIPT), { recursive: true });
+  // determinism-lint: allow write the check receipt is recorded only by the full build, not by --check
   writeFileSync(CHECK_RECEIPT, `${JSON.stringify(receipt, null, 2)}\n`);
 }
 

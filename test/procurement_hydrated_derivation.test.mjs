@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -23,6 +23,9 @@ import {
   deriveFromModel,
   derivePinnedInputsFromHydratedGroup,
 } from "../tools/build_shared_procurement_read_model.mjs";
+import { derivedReleasePinDigests } from "../tools/lib/notice_subject_release_pins.mjs";
+import { hostedReleasePins, verifyReleasePins } from "../tools/lib/refresh_publication.mjs";
+import { NOTICE_SUBJECT_BUCKET_COUNT } from "../capabilities/procurement_lifecycle_spine_read.mjs";
 import { readProcurementBrowsePopulation } from "../tools/lib/procurement_browse_population_io.mjs";
 import {
   INPUT_RECEIPT_PATH,
@@ -347,6 +350,83 @@ test("pinned Browse inputs are derived from the hydrated group, and the populati
     assert.deepEqual(groupBytes(root), before);
   } finally {
     globalThis.fetch = previousFetch;
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("notice-subject pin digests require a hydrated procurement group", () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), "cityscroll-derived-unhydrated-"));
+  try {
+    assert.throws(() => derivedReleasePinDigests(root), /hydrated procurement group/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("hosted refresh authenticates notice-subject buckets against the hydrated group, not the lookup-tail pin", () => {
+  const { root } = hydratedCohortTree();
+  try {
+    const pinDir = path.join(REPO, "ops/first-class-refresh");
+    const destDir = path.join(root, "ops/first-class-refresh");
+    for (const name of readdirSync(pinDir)) {
+      if (name.endsWith("-release-pin.json")) copyFileSync(path.join(pinDir, name), path.join(destDir, name));
+    }
+    const defaultsPath = "site/data/land_default_ulurp.json";
+    const defaultsBody = readFileSync(path.join(REPO, defaultsPath));
+    const defaultsDigest = createHash("sha256").update(defaultsBody).digest("hex");
+    const catalogPath = "site/data/land_project_catalog.json";
+    const catalogBody = JSON.stringify({
+      sources: { defaults: { path: defaultsPath, sha256: defaultsDigest } },
+    });
+    const catalogDigest = createHash("sha256").update(catalogBody).digest("hex");
+    for (const name of readdirSync(destDir).filter((entry) => entry.endsWith("-release-pin.json"))) {
+      const pin = JSON.parse(readFileSync(path.join(destDir, name), "utf8"));
+      let changed = false;
+      for (const dataset of pin.datasets || []) {
+        for (const file of dataset.files || []) {
+          if (file.path !== catalogPath) continue;
+          file.sha256 = catalogDigest;
+          file.bytes = Buffer.byteLength(catalogBody);
+          changed = true;
+        }
+      }
+      if (changed) writeFileSync(path.join(destDir, name), JSON.stringify(pin));
+    }
+    mkdirSync(path.dirname(path.join(root, defaultsPath)), { recursive: true });
+    writeFileSync(path.join(root, defaultsPath), defaultsBody);
+    writeFileSync(path.join(root, catalogPath), catalogBody);
+
+    const bucket = "site/data/notice_procurement_subjects/bucket-00.json";
+    const bucketFile = path.join(root, bucket);
+    mkdirSync(path.dirname(bucketFile), { recursive: true });
+    writeFileSync(bucketFile, "{\"schema\":\"stale-pin\"}\n");
+    const staleDigest = sha256File(bucketFile);
+    const pinned = JSON.parse(readFileSync(path.join(destDir, "lookup-tail-release-pin.json"), "utf8"));
+    const published = pinned.datasets
+      .find((dataset) => dataset.dataset_id === "notice-procurement-subject-buckets")
+      .files.find((file) => file.path === bucket).sha256;
+    assert.notEqual(published, staleDigest);
+
+    derivePinnedInputsFromHydratedGroup(root);
+    const digests = derivedReleasePinDigests(root);
+    assert.equal(digests.size, NOTICE_SUBJECT_BUCKET_COUNT);
+    assert.equal(digests.get(bucket), sha256File(bucketFile));
+    assert.notEqual(digests.get(bucket), published);
+    assert.throws(
+      () => verifyReleasePins(root, new Map([[bucket, published]])),
+      new RegExp(`missing or mismatched pinned release input: ${bucket}`),
+    );
+
+    const pins = hostedReleasePins(root);
+    assert.equal(pins.get(bucket), digests.get(bucket));
+    assert.notEqual(pins.get(defaultsPath), undefined);
+    verifyReleasePins(root, new Map([[bucket, pins.get(bucket)]]));
+    writeFileSync(bucketFile, "{\"schema\":\"tampered\"}\n");
+    assert.throws(
+      () => verifyReleasePins(root, new Map([[bucket, pins.get(bucket)]])),
+      new RegExp(`missing or mismatched pinned release input: ${bucket}`),
+    );
+  } finally {
     rmSync(root, { recursive: true, force: true });
   }
 });
