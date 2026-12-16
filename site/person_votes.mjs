@@ -107,13 +107,6 @@ export function sortPersonVotes(votes) {
  * @returns {object}
  */
 export function buildPersonVotesLookup(peopleDocOrRows, opts = {}) {
-  const limitPerPerson = Number.isFinite(opts.limitPerPerson)
-    ? Math.max(1, opts.limitPerPerson)
-    : 40;
-  const totalLimit = Number.isFinite(opts.totalLimit)
-    ? Math.max(1, opts.totalLimit)
-    : 800;
-
   const isDoc =
     peopleDocOrRows
     && typeof peopleDocOrRows === "object"
@@ -124,6 +117,15 @@ export function buildPersonVotesLookup(peopleDocOrRows, opts = {}) {
     : Array.isArray(peopleDocOrRows)
       ? peopleDocOrRows
       : [];
+  const limitPerPerson = Number.isFinite(opts.limitPerPerson)
+    ? Math.max(1, opts.limitPerPerson)
+    : 40;
+  const sessionRollCall = isDoc && peopleDocOrRows.source?.densify === "council_session_roll_call_acquisition";
+  const totalLimit = Number.isFinite(opts.totalLimit)
+    ? Math.max(1, opts.totalLimit)
+    : sessionRollCall
+      ? Math.max(rows.length, limitPerPerson * 51)
+      : 800;
   const source = isDoc && peopleDocOrRows.source
     ? { ...peopleDocOrRows.source }
     : {
@@ -203,6 +205,9 @@ export function buildPersonVotesLookup(peopleDocOrRows, opts = {}) {
       opts.retentionReceipt || null,
     ),
     by_person_id,
+    ...(isDoc && peopleDocOrRows.member_vote_states && typeof peopleDocOrRows.member_vote_states === "object"
+      ? { member_vote_states: peopleDocOrRows.member_vote_states }
+      : {}),
     provenance: {
       method: "people_domain_by_person_index",
       claim: "source_assertion",

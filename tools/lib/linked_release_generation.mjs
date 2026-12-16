@@ -32,6 +32,7 @@ export const RETAINED_PIN_DATASETS = Object.freeze([
   Object.freeze({ artifact_id: "official-cfb-influence", dataset_id: "official-cfb-influence-lookup", pin: LOOKUP_TAIL_PIN, path: "site/data/official_cfb_influence_lookup.json" }),
   Object.freeze({ artifact_id: "people-organizations", dataset_id: "people-organizations-read-model", pin: LOOKUP_TAIL_PIN, path: "site/data/people_organizations_read_model.json" }),
   Object.freeze({ artifact_id: "person-hub", dataset_id: "person-hub-lookup", pin: LOOKUP_TAIL_PIN, path: "site/data/person_hub_lookup.json" }),
+  Object.freeze({ artifact_id: "official-roll-call-session", dataset_id: "person-votes-lookup", pin: LOOKUP_TAIL_PIN, path: "site/data/person_votes_lookup.json" }),
   Object.freeze({ artifact_id: "property-resident", dataset_id: "property-resident-snapshot", pin: LOOKUP_TAIL_PIN, path: "site/data/property_resident_snapshot.json" }),
   Object.freeze({ artifact_id: "shared-meetings", dataset_id: "shared-meeting-read-model", pin: MEETINGS_PIN, path: "site/data/shared_meeting_read_model.json" }),
   Object.freeze({ artifact_id: "staffing-exams", dataset_id: "staffing-exams", pin: LOOKUP_TAIL_PIN, path: "site/data/staffing_exams.json" }),

@@ -224,6 +224,15 @@ export function buildOfficialDocumentView(value, {
   });
   const colleagues = coservice?.state === "matched" ? coservice.colleagues : [];
   const votes = recordedVotes(id, personVotes, publishedMatters);
+  const namedVoteState = personVotes?.member_vote_states?.[id];
+  const voteState = votes.total > 0
+    ? "recorded"
+    : namedVoteState === "no_recorded_vote"
+      ? "no_recorded_vote"
+      : personVotes?.source_health?.status === "unavailable"
+        && personVotes?.source_health?.credential === "LEGISTAR_API_TOKEN"
+        ? "unavailable"
+        : "unstated";
 
   return {
     schema: OFFICIAL_DOCUMENT_SCHEMA,
@@ -254,6 +263,7 @@ export function buildOfficialDocumentView(value, {
     colleague_count: colleagues.length,
     votes: votes.rows,
     vote_count: votes.total,
+    vote_state: voteState,
     votes_day: day(personVotes?.retrieved_at) || null,
   };
 }
@@ -348,13 +358,20 @@ export function renderOfficialDocument(view, { currentHref = "" } = {}) {
     return `<li class="node-record" data-event-id="${esc(vote.event_id)}"><div class="node-record-main"><strong>${esc(vote.vote)}</strong> · ${main}</div><span class="muted node-muted">${esc([vote.event_date, vote.body, vote.action].filter(Boolean).join(" · "))}</span></li>`;
   }).join("");
   const votesBody = view.vote_count > 0
-    ? `<p class="muted node-muted">Showing ${view.votes.length} of ${view.vote_count} recorded roll-call votes in this collection${view.votes_day ? `, gathered ${esc(view.votes_day)}` : ""}. Each row is the Council's own published vote label.</p><ul class="node-record-list">${voteRows}</ul><p><a class="ui-constellation-link" id="official-skim" href="${esc(view.interactive_href)}#official-skim">See every recorded vote by meeting</a></p>`
-    : `<p data-official-votes-state="unstated">This collection of Council roll calls holds no vote recorded under this member's ID. That is a limit of the collection. It does not say how, or whether, this member voted.</p>`;
+    ? `<p class="muted node-muted" data-official-votes-state="recorded">Showing ${view.votes.length} of ${view.vote_count} recorded roll-call votes in this collection${view.votes_day ? `, gathered ${esc(view.votes_day)}` : ""}. Each row is the Council's own published vote label.</p><ul class="node-record-list">${voteRows}</ul><p><a class="ui-constellation-link" id="official-skim" href="${esc(view.interactive_href)}#official-skim">See every recorded vote by meeting</a></p>`
+    : view.vote_state === "no_recorded_vote"
+      ? `<p data-official-votes-state="no_recorded_vote">This completed session collection holds no roll-call vote recorded under this member's ID. That is the publisher's record for this collection. It does not say how this member voted on items that were not taken by roll call.</p>`
+      : view.vote_state === "unavailable"
+        ? `<p data-official-votes-state="unavailable">Recorded roll-call votes are unavailable because the credential LEGISTAR_API_TOKEN was not accepted. The previous collection stays in place. This is not a count of votes.</p>`
+        : `<p data-official-votes-state="unstated">This collection of Council roll calls holds no vote recorded under this member's ID. That is a limit of the collection. It does not say how, or whether, this member voted.</p>`;
   const votesSection = renderNodeSection({
     heading: "Roll-call votes",
     headingId: "official-votes",
     extraClass: "node-card civic-object-section",
-    attrs: { "data-official-votes": String(view.vote_count) },
+    attrs: {
+      "data-official-votes": String(view.vote_count),
+      "data-official-votes-state": view.vote_state || "unstated",
+    },
     body: votesBody,
     exportClass: "object_members",
   });

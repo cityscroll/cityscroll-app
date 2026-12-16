@@ -25,6 +25,12 @@ Worker secret `LEGISTAR_API_TOKEN`. Never commit the value.
 Open Data `m48u-yjt8` remains a free event-identity freeze through **2024-12-19**
 (no vote/agenda-item columns). Live Web API is the path for modern depth.
 
+The scheduled warehouse refresh runs the full current Council session with the
+configured `LEGISTAR_API_TOKEN`. If that credential is rejected, the refresh
+records the credential unavailable and keeps the last tranche. It does not
+publish an empty tranche, and a missing tranche is not zero votes. The manual
+source-contract workflow remains a fallback.
+
 ## Product decision (authenticated)
 
 Strict notice → Legistar event joins (`exact_date_body_tokens` on `EventBodyName`):

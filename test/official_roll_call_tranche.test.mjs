@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
+import { existsSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 
 import {
+  HOLDOUT_EVENT_TARGET,
   ROLL_CALL_GATE,
   SAMPLE_STRATA,
+  SESSION_POPULATION,
   selectStratifiedEventItems,
 } from "../tools/build_official_roll_call_tranche.mjs";
 
@@ -81,7 +86,7 @@ const HUB = {
   900: seat("900", "Former Member", "9", "2025-12-31"),
 };
 
-function sessionPublisher({ failEvents = new Set(), voters = ["101", "102", "103"], eventCount = 5 } = {}) {
+function sessionPublisher({ failEvents = new Set(), voters = ["101", "102", "103"], eventCount = 5, eventsStatus = 200 } = {}) {
   const events = Array.from({ length: eventCount }, (_, i) => ({
     EventId: 5000 + i,
     EventDate: `2026-03-${String(i + 1).padStart(2, "0")}T00:00:00`,
@@ -106,12 +111,13 @@ function sessionPublisher({ failEvents = new Set(), voters = ["101", "102", "103
     }
     if (/\/EventItems\/\d+\/Votes$/.test(url.pathname)) {
       return json([
-        ...voters.map((id) => ({ VotePersonId: Number(id), VotePersonName: HUB[id].person_name, VoteValueName: "Affirmative" })),
+        ...voters.map((id) => ({ VotePersonId: Number(id), VotePersonName: HUB[id]?.person_name || `Member ${id}`, VoteValueName: "Affirmative" })),
         // Not in the member list: kept out of the materialized rows.
         { VotePersonId: 555, VotePersonName: "Unlisted Person", VoteValueName: "Negative" },
       ]);
     }
     if (url.pathname.endsWith("/Events")) {
+      if (eventsStatus !== 200) return json({ Message: "Invalid Token" }, eventsStatus);
       return json(Number(url.searchParams.get("$skip") || 0) === 0 ? events : []);
     }
     return json([], 404);
@@ -182,4 +188,105 @@ test("session acquisition stays gated when a sitting member has no row or meetin
     /LEGISTAR_API_TOKEN is required/,
   );
   assert.equal(measureSessionCoverage({ measuredAt: MEASURED, personHub: HUB }).gate.promoted, false);
+});
+
+test("session publication requires 51 people and 30 events and keeps the previous tranche when the credential is rejected", async () => {
+  assert.equal(SESSION_POPULATION.minimum_person_count, 51);
+  assert.equal(SESSION_POPULATION.minimum_event_count, HOLDOUT_EVENT_TARGET);
+  assert.equal(HOLDOUT_EVENT_TARGET, 30);
+
+  const canary = "1000";
+  const second = "1001";
+  const former = "900";
+  const sittingIds = Array.from({ length: 51 }, (_, index) => String(1000 + index));
+  const hub = { [former]: seat(former, "Former Member", "9", "2025-12-31") };
+  for (const id of sittingIds) hub[id] = seat(id, `Member ${id}`, String((Number(id) % 51) + 1));
+
+  const root = mkdtempSync(join(tmpdir(), "roll-call-session-"));
+  const peoplePath = join(root, "people.json");
+  const votesPath = join(root, "votes.json");
+  const healthPath = join(root, "health.json");
+  const receiptDir = join(root, "receipts");
+  const previous = `${JSON.stringify({ person_count: 19, event_count: 7, rows: [{ person_id: canary }] })}\n`;
+  writeFileSync(peoplePath, previous);
+  const outputPaths = { people: peoplePath, votes: votesPath, health: healthPath, receiptDir };
+
+  try {
+    const published = await runCouncilSessionAcquisition({
+      token: "fixture-token",
+      fetchImpl: sessionPublisher({ voters: sittingIds, eventCount: 30 }).fetchImpl,
+      measuredAt: MEASURED,
+      personHub: hub,
+      write: true,
+      outputPaths,
+    });
+    assert.equal(published.publishable, true);
+    assert.equal(published.materialized, true);
+    assert.ok(published.peopleDoc.person_count >= 51);
+    assert.ok(published.peopleDoc.event_count >= 30);
+    const publishedIds = new Set(published.peopleDoc.rows.map((row) => row.person_id));
+    assert.equal(publishedIds.has(canary), true);
+    assert.equal(publishedIds.has(second), true);
+    assert.equal(publishedIds.has(former), false, "a former member is not given this session's votes");
+    assert.equal(publishedIds.has("555"), false, "an id outside the member list stays unlinked");
+    assert.equal(published.peopleDoc.member_vote_states[canary], "recorded");
+    assert.equal(published.peopleDoc.member_vote_states[second], "recorded");
+    assert.equal(published.receipt.session_coverage.sitting_member_states.find((row) => row.person_id === former), undefined);
+    assert.equal(JSON.stringify(published.receipt).includes("fixture-token"), false);
+    assert.equal(existsSync(votesPath), true);
+
+    writeFileSync(peoplePath, previous);
+    unlinkSync(votesPath);
+    const coveredButSmall = await runCouncilSessionAcquisition({
+      token: "fixture-token",
+      fetchImpl: sessionPublisher().fetchImpl,
+      measuredAt: MEASURED,
+      personHub: HUB,
+      write: true,
+      outputPaths,
+    });
+    assert.equal(coveredButSmall.receipt.promotion_gate.promoted, true);
+    assert.equal(coveredButSmall.publishable, false);
+    assert.equal(coveredButSmall.materialized, false);
+    assert.equal(readFileSync(peoplePath, "utf8"), previous, "coverage without the population floor does not publish");
+
+    const short = await runCouncilSessionAcquisition({
+      token: "fixture-token",
+      fetchImpl: sessionPublisher({ voters: sittingIds.slice(0, 19), eventCount: 7 }).fetchImpl,
+      measuredAt: MEASURED,
+      personHub: hub,
+      write: true,
+      outputPaths,
+    });
+    assert.equal(short.publishable, false);
+    assert.equal(short.materialized, false);
+    assert.equal(readFileSync(peoplePath, "utf8"), previous, "a short tranche does not replace the previous file");
+    assert.equal(existsSync(votesPath), false);
+
+    const rejected = await runCouncilSessionAcquisition({
+      token: "rejected-token",
+      fetchImpl: sessionPublisher({
+        voters: sittingIds,
+        eventCount: 30,
+        eventsStatus: 403,
+      }).fetchImpl,
+      measuredAt: MEASURED,
+      personHub: hub,
+      write: true,
+      outputPaths,
+    });
+    assert.equal(rejected.materialized, false);
+    assert.equal(rejected.sourceHealth.status, "unavailable");
+    assert.equal(rejected.sourceHealth.credential, "LEGISTAR_API_TOKEN");
+    assert.equal(rejected.sourceHealth.reason, "credential-rejected");
+    assert.equal(rejected.sourceHealth.tranche_retained, true);
+    assert.equal(readFileSync(peoplePath, "utf8"), previous);
+    assert.equal(existsSync(votesPath), false);
+    const health = JSON.parse(readFileSync(healthPath, "utf8"));
+    assert.equal(health.status, "unavailable");
+    assert.equal(health.credential, "LEGISTAR_API_TOKEN");
+    assert.equal(JSON.stringify(health).includes("rejected-token"), false);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
