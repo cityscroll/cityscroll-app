@@ -110,6 +110,11 @@ export function refreshDiagnostics(receipt, rebuild, previous, annotate) {
     }
     if (row.status === "skipped" && row.skip_reason !== "visual_captures_skipped") blocked.add(identifier(row.id));
   }
+  if (rebuild?.schema === "cityscroll.first_class_rebuild_receipt.v1") {
+    for (const row of rebuild.verification?.families || []) {
+      if (row.status === "failed") failures.push(`| ${identifier(row.family)} | — | verification | Test suite |`);
+    }
+  }
   const lines = [];
   if (!valid) lines.push("Refresh receipt unavailable. Check the failed job before assigning a dataset.");
   if (failures.length) {

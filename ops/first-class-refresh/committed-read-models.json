@@ -602,7 +602,9 @@
     {
       "id": "capture-site",
       "command": [
-        "tools/build_public_site.mjs"
+        "tools/build_public_site.mjs",
+        "--capture-data",
+        "officials"
       ],
       "covers": [
         "tools/build_public_site.mjs"

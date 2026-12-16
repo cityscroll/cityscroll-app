@@ -252,6 +252,10 @@ function hearingDecision(row, body) {
   return matter ? hearingPlainText(matter[1]) : title || "The notice does not give a short plain-language summary.";
 }
 function normalizeHearingRow(row) {
+  // BSA sessions arrive as complete meeting objects. The City Record fallback
+  // would replace their session identity with an absent notice request ID.
+  if (row && row.source_system === "bsa_calendar" && row.schema === "cityscroll.meeting_object.v1"
+    && String(row.meeting_id || "").indexOf("meeting:bsa_calendar:") === 0) return row;
   if (row && (row.source_system === "nyc_legistar_events"
     || String(row.meeting_id || "").indexOf("meeting:nyc_legistar_events:") === 0)) {
     var eventId = String(row.event_id || row.publisher_identifier

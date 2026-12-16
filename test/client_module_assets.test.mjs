@@ -17,11 +17,11 @@ function writePublicDocument(root, route, marker) {
   writeFileSync(join(directory, "index.html"), `<!doctype html><html><head><title>${marker}</title></head><body><main>${marker}</main></body></html>`);
 }
 
-function buildPublicFixture(source, destination) {
+function buildPublicFixture(source, destination, ...flags) {
   return spawnSync(process.execPath, [
     "tools/build_public_site.mjs",
     "--source-dir", source,
-    "--site-dir", destination,
+    "--site-dir", destination, ...flags,
   ], {
     cwd: REPOSITORY_ROOT,
     encoding: "utf8",
@@ -93,5 +93,25 @@ test("client asset guard rejects an unpublished local import", async () => {
       checkClientModuleAssets({ siteDir: temporary }),
       /Client module graph has missing assets: \/capabilities\/missing\.mjs/,
     );
+  });
+});
+
+test("the refresh capture site supplies the two Worker lookups without adding them to Pages", async () => {
+  await withTempDir("capture-data", async temporary => {
+    const source = join(temporary, "source");
+    const destination = join(temporary, "public");
+    writePublicDocument(source, "", "home");
+    const lookups = ["committee_graph_lookup.json", "person_hub_lookup.json"];
+    mkdirSync(join(source, "data"));
+    writeFileSync(join(source, "_config.yml"), "exclude:\n  - data/committee_graph_lookup.json\n  - data/person_hub_lookup.json\n");
+    for (const file of lookups) writeFileSync(join(source, "data", file), JSON.stringify({ file }));
+    const step = JSON.parse(readFileSync(join(REPOSITORY_ROOT, "ops/first-class-refresh/committed-read-models.json")))
+      .rebuild_sequence.find(row => row.id === "capture-site");
+    const capture = buildPublicFixture(source, destination, ...step.command.slice(1));
+    assert.equal(capture.status, 0, capture.stderr);
+    for (const file of lookups) assert.deepEqual(JSON.parse(readFileSync(join(destination, "data", file))), { file });
+    const production = buildPublicFixture(source, destination);
+    assert.equal(production.status, 0, production.stderr);
+    for (const file of lookups) assert.equal(existsSync(join(destination, "data", file)), false);
   });
 });

@@ -61,9 +61,18 @@ test("the one-time DOE re-baseline keeps the reviewed inventory and its evidence
   assert.equal(section.doe_canonical_rows, 4623);
   assert.equal(section.doe_canonical_rows, review.previous_doe_canonical_rows + added.length - removed.length);
   assert.equal(section.superseded_human_review.status, "superseded");
-  for (const { path, sha256 } of Object.values(section.superseded_human_review.snapshot.artifacts)) {
+  // Seal the reviewed inventory even on a checkout hydrated from a later
+  // release. The same filenames serve successive procurement vintages.
+  const snapshot = section.superseded_human_review.snapshot;
+  assert.equal(sha256Bytes(Buffer.from(JSON.stringify(snapshot))),
+    "9e4f462fb5ba09604127fd4ae3892a40ac9b523e6277347565bee9036802e7a3");
+  for (const { path, sha256 } of Object.values(snapshot.artifacts)) {
     const artifact = new URL(`../${path}`, import.meta.url);
-    if (existsSync(artifact)) assert.equal(sha256Bytes(readFileSync(artifact)), sha256, path);
+    if (!existsSync(artifact)) continue;
+    const bytes = readFileSync(artifact);
+    const vintage = JSON.parse(bytes).generated_at;
+    assert.ok(Date.parse(vintage) >= Date.parse(snapshot.generated_at), path);
+    if (Date.parse(vintage) === Date.parse(snapshot.generated_at)) assert.equal(sha256Bytes(bytes), sha256, path);
   }
 });
 
