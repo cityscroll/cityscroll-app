@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, unlinkSync, writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { performance } from "node:perf_hooks";
 import test from "node:test";
@@ -23,6 +25,7 @@ import {
   withWarehouseRebuildInputs,
 } from "../tools/first_class_refresh.mjs";
 import { collectServedVintages, servedVintageOverrides } from "../tools/procurement_group_vintage.mjs";
+import { hostedReleasePins, verifyReleasePins } from "../tools/lib/refresh_publication.mjs";
 import { withTempDir, withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
 import { stepsInvoking, workflowSteps } from "../tools/service_tiers_guard.mjs";
@@ -308,6 +311,38 @@ function fixtureJson(root, file, payload) {
   const path = join(root, file);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, JSON.stringify(payload));
+}
+
+function withHostedReleaseFixture(run) {
+  withTempDirSync("hosted-release", root => {
+    const expected = new Map();
+    const directory = join(ROOT, "ops/first-class-refresh");
+    const defaultsPath = "site/data/land_default_ulurp.json";
+    const defaultsBody = readFileSync(join(ROOT, defaultsPath));
+    const defaultsDigest = createHash("sha256").update(defaultsBody).digest("hex");
+    const catalogPath = "site/data/land_project_catalog.json";
+    const catalogBody = JSON.stringify({
+      sources: { defaults: { path: defaultsPath, sha256: defaultsDigest } },
+    });
+    const catalogDigest = createHash("sha256").update(catalogBody).digest("hex");
+    for (const filename of readdirSync(directory).filter(name => name.endsWith("-release-pin.json")).sort()) {
+      const pin = JSON.parse(readFileSync(join(directory, filename), "utf8"));
+      for (const dataset of pin.datasets) {
+        for (const file of dataset.files) {
+          if (file.path === catalogPath) {
+            file.sha256 = catalogDigest;
+            file.bytes = Buffer.byteLength(catalogBody);
+          }
+          expected.set(file.path, file.sha256);
+        }
+      }
+      fixtureJson(root, join("ops/first-class-refresh", filename), pin);
+    }
+    fixtureJson(root, catalogPath, JSON.parse(catalogBody));
+    mkdirSync(dirname(join(root, defaultsPath)), { recursive: true });
+    writeFileSync(join(root, defaultsPath), defaultsBody);
+    run({ root, expected, catalogPath, catalogBody, defaultsPath, defaultsDigest });
+  });
 }
 
 // Run the real dataset selector and digest verifier with no network access.
@@ -1649,5 +1684,80 @@ test("a required producer that writes before failing cannot contaminate its succ
     assert.deepEqual(receipt.required_failure_paths, ["site/bad.json"]);
     assert.equal(receipt.status, "failed");
     assert.throws(() => assertFirstClassRefreshSucceeded(receipt), /required hosted/);
+  });
+});
+
+test("hosted Git refresh keeps release inputs immutable across successful writers and shared producers", () => {
+  withTempDirSync("hosted-pin", (root) => {
+    const rel = "site/data/input.json";
+    const file = join(root, rel);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, "pinned");
+    const pinned = artifact("input", rel);
+    const sibling = artifact("sibling", "site/sibling.json");
+    const reader = { ...artifact("reader", "site/reader.json"),
+      acquisition_command: ["node", "tools/other.mjs"], builder_command: ["node", "tools/read.mjs"] };
+    const registry = { first_class_artifacts: [sibling, reader, pinned] };
+    const ran = [];
+    const receipt = runRefreshCommands(registry, {
+      root, now: WAREHOUSE_RUN_AT, all: true, rail: "hosted", isolatePaths: ["site"],
+      releasePins: new Map([[rel, createHash("sha256").update("pinned").digest("hex")]]),
+      spawn(_exe, [tool]) {
+        ran.push(tool);
+        if (tool.endsWith("/other.mjs")) {
+          writeFileSync(file, "producer-only");
+          writeFileSync(join(root, "site/keep"), "current");
+        }
+        if (tool.endsWith("/read.mjs")) writeFileSync(join(root, "site/result"), readFileSync(file));
+        return { status: 0 };
+      },
+    });
+    assert.equal(readFileSync(join(root, "site/result"), "utf8"), "pinned");
+    assert.equal(readFileSync(join(root, "site/keep"), "utf8"), "current");
+    assert.ok(!ran.some(tool => tool.endsWith("/acquire.mjs")));
+    assert.deepEqual(receipt.commands.find(row => row.delivery_owner === "r2-release-pin")?.artifact_paths,
+      [rel, "site/sibling.json"]);
+    assert.equal(receipt.status, "partial");
+    const warehouse = runRefreshCommands(registry, { root, now: WAREHOUSE_RUN_AT, all: true,
+      spawn() { return { status: 0 }; } });
+    assert.ok(warehouse.commands.some(row => row.command[1] === "tools/acquire.mjs" && row.status === "succeeded"));
+  });
+});
+
+test("the hosted publication boundary covers every hydrated cohort and rejects drift", () => {
+  withHostedReleaseFixture(({ root, expected, catalogPath, catalogBody, defaultsPath, defaultsDigest }) => {
+    const pins = hostedReleasePins(root);
+    const direct = new Map(pins);
+    direct.delete(defaultsPath);
+    assert.deepEqual(direct, expected);
+
+    writeFileSync(join(root, catalogPath), "mutated by verification");
+    assert.throws(() => hostedReleasePins(root), /missing or mismatched/);
+    unlinkSync(join(root, catalogPath));
+    assert.throws(() => hostedReleasePins(root), /missing or mismatched/);
+    writeFileSync(join(root, catalogPath), catalogBody);
+
+    unlinkSync(join(root, defaultsPath));
+    assert.throws(() => verifyReleasePins(root, new Map([[defaultsPath, defaultsDigest]])), /missing or mismatched/);
+    writeFileSync(join(root, defaultsPath), "mutated by verification");
+    assert.throws(() => verifyReleasePins(root, new Map([[defaultsPath, defaultsDigest]])), /missing or mismatched/);
+  });
+});
+
+test("a pinned Land catalog binds the tracked defaults CI uses to reproduce it", () => {
+  withHostedReleaseFixture(({ root, catalogPath, defaultsPath, defaultsDigest }) => {
+    const source = JSON.parse(readFileSync(join(root, catalogPath), "utf8")).sources.defaults;
+    const item = canonical().first_class_artifacts.find(a => a.id === "land-default");
+    assert.equal(source.path, item.public_artifact_path);
+    const pins = hostedReleasePins(root);
+    assert.equal(pins.get(defaultsPath), defaultsDigest);
+    verifyReleasePins(root, new Map([[defaultsPath, defaultsDigest]]));
+    const receipt = runRefreshCommands({ first_class_artifacts: [item] }, {
+      root, now: WAREHOUSE_RUN_AT, all: true, rail: "hosted", isolatePaths: ["site"],
+      releasePins: new Map([[defaultsPath, defaultsDigest]]),
+      spawn() { throw new Error("defaults cannot advance independently of the catalog"); },
+    });
+    assert.equal(receipt.commands[0].retained_generation, true);
+    assert.equal(receipt.status, "partial");
   });
 });
