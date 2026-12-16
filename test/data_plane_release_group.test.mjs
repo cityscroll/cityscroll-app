@@ -686,3 +686,68 @@ test("the shipped procurement group resolves against the registry and the review
   assert.equal(GROUP_SCHEMA, "cityscroll.data_plane_release_group.v1");
   assert.ok(releaseKeyFor("money-award-links", "20261130T193000Z-abcdef123456"));
 });
+
+test("modeled traces: failure-before-apply, lost acknowledgement, sentinel preservation, and explicit rollback", async () => {
+  const s = scratch();
+  try {
+    const inner = createLocalObjectStore(path.join(s.dir, "store"));
+    const locks = path.join(s.dir, "locks");
+    await seedUnrelated(inner);
+    const sentinel = (await inner.getJson(channelKeyFor(CHANNEL))).routes["data/unrelated.json"];
+    const rootA = path.join(s.dir, "run-a");
+    const rootB = path.join(s.dir, "run-b");
+    writeRun(rootA, { tag: "A" });
+    writeRun(rootB, { tag: "B", vintage: "2026-11-30T19:10:00.000Z", linksVintage: "2026-11-30T19:40:00.000Z" });
+    const stagedA = await stage(inner, rootA);
+    const stagedB = await stage(inner, rootB);
+
+    // trace:failure-before-apply — the PUT never lands, so readback refuses a success receipt.
+    const dropped = recordingStore(inner, {
+      onPut: async (key, bytes, meta, real) => {
+        if (key === channelKeyFor(CHANNEL)) throw new Error("ECONNRESET");
+        return real.put(key, bytes, meta);
+      },
+    });
+    await assert.rejects(
+      () => promote(dropped, stagedA.group_id, locks),
+      (error) => error.code === "not_applied" && error.receipt.status === "failed",
+    );
+    assert.equal((await inner.getJson(channelKeyFor(CHANNEL))).groups, undefined);
+    assert.deepEqual((await inner.getJson(channelKeyFor(CHANNEL))).routes["data/unrelated.json"], sentinel);
+
+    // trace:lost-put-ack — the bytes land and the acknowledgement is lost. Readback, not the ack, decides.
+    const lostAck = recordingStore(inner, {
+      onPut: async (key, bytes, meta, real) => {
+        await real.put(key, bytes, meta);
+        if (key === channelKeyFor(CHANNEL)) throw new Error("socket hang up");
+        return undefined;
+      },
+    });
+    const promotedA = await promote(lostAck, stagedA.group_id, locks);
+    assert.equal(promotedA.status, "promoted");
+    assert.equal(promotedA.resolution, "applied_after_uncertain_put");
+    assert.equal(promotedA.activated, true);
+
+    const promotedB = await promote(inner, stagedB.group_id, locks);
+    assert.equal(promotedB.status, "promoted");
+    assert.equal(promotedB.previous_group_id, stagedA.group_id);
+
+    // trace:explicit-rollback — the whole previous cohort comes back, and the sentinel stays.
+    const rolled = await rollbackReleaseGroup({
+      store: inner, groupName: "procurement", channel: CHANNEL, lockDir: locks, now: () => NOW,
+    });
+    assert.equal(rolled.status, "rolled_back");
+    assert.equal(rolled.group_id, stagedA.group_id);
+    const channel = await inner.getJson(channelKeyFor(CHANNEL));
+    assert.equal(channel.groups.procurement.group_id, stagedA.group_id);
+    assert.equal(
+      channel.routes["data/money_award_links.json"].release_id,
+      stagedA.members.find((member) => member.dataset_id === "money-award-links").release_id,
+    );
+    assert.equal(
+      channel.routes["data/shared_procurement_read_model/shard-001.json"].release_id,
+      stagedA.members.find((member) => member.dataset_id === "shared-procurement-read-model").release_id,
+    );
+    assert.deepEqual(channel.routes["data/unrelated.json"], sentinel);
+  } finally { s.done(); }
+});

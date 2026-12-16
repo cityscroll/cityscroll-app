@@ -1,0 +1,13 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/r2-release-group-invariant-exploration",
+  "status": "implemented",
+  "fingerprint": "r2-release-group-invariant-exploration.v1-single-host-bfs",
+  "updated_at": "2026-12-16T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "release-group-state-explorer",
+      "path": "test/r2_release_group_invariants.test.mjs"
+    }
+  ]
+}
