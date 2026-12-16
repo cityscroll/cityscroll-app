@@ -10,10 +10,8 @@ import {
   readDigestDayLog,
   isMultiDayLagRecovery,
   processOneSub,
-  runDigestShadowRecoveryCatchUp,
   runAlerts, consumeDigestJob,
 } from "../src/alerts.mjs";
-import { readDigestShadowDegradedReceipt } from "../src/digest_shadow_hold.mjs";
 import { toDayLogEntry, correctnessCheck, buildDayLog } from "../src/lib/digest_ops.mjs";
 import { toRollupDayLogEntry } from "../src/lib/rollup.mjs";
 
@@ -89,59 +87,6 @@ function withFetch(handler) {
   globalThis.fetch = async (url, options) => handler(String(url), options);
   return () => { globalThis.fetch = previous; };
 }
-
-test("shadow recovery clears the pending marker once catch-up evaluation completes", async () => {
-  const ALERT_STATE = new MockKV();
-  const pending = {
-    contract: "digest-shadow-degraded-decision.v1",
-    decision_id: "2026-08-01:HOLD_ALL_DARK_PERIOD",
-    run_day: "2026-08-01",
-    decision: "HOLD_ALL_DARK_PERIOD",
-    attention_status: "open",
-    catch_up_required: true,
-  };
-  await ALERT_STATE.put("digest:shadow:dark-hold:pending", JSON.stringify(pending));
-  const calls = [];
-  const out = await runDigestShadowRecoveryCatchUp(
-    { ALERT_STATE },
-    { catch_up_required: true, recovery_of: pending },
-    {
-      now: "2026-08-04T13:00:00.000Z",
-      runCatchUpFn: async (_env, options) => {
-        calls.push(options);
-        return { live: false, evaluation_only: true, candidates: 2, sentThisRun: 0, results: [] };
-      },
-    },
-  );
-  assert.deepEqual(calls, [{ minLagDays: 1 }]);
-  assert.equal(out.pending, undefined);
-  assert.equal(out.receipt.decision, "CATCH_UP_SENT_ON_RECOVERY");
-  assert.equal(out.receipt.catch_up.live, false);
-  assert.equal(out.receipt.attention_status, "closed");
-  assert.equal(await ALERT_STATE.get("digest:shadow:dark-hold:pending"), null,
-    "completed evaluation clears the pending marker");
-  assert.equal((await readDigestShadowDegradedReceipt(ALERT_STATE)).decision, "CATCH_UP_SENT_ON_RECOVERY");
-});
-
-test("shadow recovery keeps the pending marker when catch-up evaluation is incomplete", async () => {
-  const ALERT_STATE = new MockKV();
-  const pending = {
-    decision_id: "2026-08-01:HOLD_ALL_DARK_PERIOD",
-    decision: "HOLD_ALL_DARK_PERIOD",
-    attention_status: "open",
-    catch_up_required: true,
-  };
-  await ALERT_STATE.put("digest:shadow:dark-hold:pending", JSON.stringify(pending));
-  await assert.rejects(runDigestShadowRecoveryCatchUp(
-    { ALERT_STATE },
-    { catch_up_required: true, recovery_of: pending },
-    {
-      now: "2026-08-04T13:00:00.000Z",
-      runCatchUpFn: async () => ({ live: false, evaluation_only: true, candidates: 1, results: [{ error: "read failed" }] }),
-    },
-  ), /incomplete/);
-  assert.ok(await ALERT_STATE.get("digest:shadow:dark-hold:pending"));
-});
 
 test("catch-up evaluates a non-date meetings predicate without a lastsent date floor", async () => {
   const { env, sqlite } = createEnv();
@@ -455,10 +400,16 @@ test("a READY rehearsal cannot release pending recovery through cron or old queu
   }
 });
 
-test("production cannot acknowledge pending recovery by toggling delivery off", async () => {
-  const env = { WRANGLER_ENV: "production", ALERT_STATE: new MockKV() };
-  await assert.rejects(runDigestShadowRecoveryCatchUp(env, { catch_up_required: true },
-    { runCatchUpFn: () => assert.fail("must not start backfill") }), /recovery requires review/);
+test("turning delivery off cannot acknowledge a pending recovery in any environment", async () => {
+  for (const WRANGLER_ENV of ["production", "development", undefined]) {
+    const ALERT_STATE = new MockKV();
+    const key = "digest:shadow:dark-hold:pending";
+    const pending = { catch_up_required: true };
+    await ALERT_STATE.put(key, JSON.stringify(pending));
+    await assert.rejects(runAlerts({ WRANGLER_ENV, ALERT_STATE, ALERTS_LIVE: "false" }, [],
+      { shadowHoldState: pending, persist: false }), /recovery requires review/);
+    assert.equal(await ALERT_STATE.get(key), JSON.stringify(pending));
+  }
 });
 
 test("preview capture overrides live defaults without queuing or writing receipts", async () => {

@@ -137,7 +137,7 @@ function decisionForPayload(row, expression, watch) {
  * Re-evaluate unsent membership for one watch against its current expression.
  * Never touches delivered rows, other watches, or other accounts.
  */
-export async function reconcileWatchOwedMembership(db, { watch, now = null } = {}) {
+export async function reconcileWatchOwedMembership(db, { watch, now = null, readOnly = false } = {}) {
   const result = {
     watch_id: watch?.watch_id || null,
     query_revision: watch?.query_revision || queryRevisionForFilter(watch?.filter) || null,
@@ -167,7 +167,7 @@ export async function reconcileWatchOwedMembership(db, { watch, now = null } = {
     const decision = decisionForPayload(row, expression, watch);
     if (item.status === "owed") {
       if (decision.match) {
-        await stampOutboxQueryRevision(db, {
+        if (!readOnly) await stampOutboxQueryRevision(db, {
           watchId: item.watch_id,
           itemId: item.item_id,
           queryRevision: revision,
@@ -176,7 +176,7 @@ export async function reconcileWatchOwedMembership(db, { watch, now = null } = {
         continue;
       }
       const suppression = suppressionForItem(item, watch, decision);
-      await cancelOwedItemForQueryRevision(db, {
+      if (!readOnly) await cancelOwedItemForQueryRevision(db, {
         watchId: item.watch_id,
         itemId: item.item_id,
         queryRevision: revision,
@@ -191,7 +191,7 @@ export async function reconcileWatchOwedMembership(db, { watch, now = null } = {
     }
     if (item.status === "cancelled" && item.last_error === QUERY_REVISION_SUPPRESSION) {
       if (!decision.match) continue;
-      const restored = await restoreQueryRevisionCancelledItem(db, {
+      const restored = readOnly || await restoreQueryRevisionCancelledItem(db, {
         watchId: item.watch_id,
         itemId: item.item_id,
         queryRevision: revision,
@@ -293,6 +293,7 @@ export async function applyPreparedDigestQueryRevisionCutoff(env, watches, secti
     min_remaining_days_exclusions: [],
   };
   const db = env?.DB || null;
+  const readOnly = ctx.previewOnly === true;
   const byWatchId = new Map();
   for (const watch of current) {
     if (watch?.watch_id) byWatchId.set(watch.watch_id, watch);
@@ -302,7 +303,7 @@ export async function applyPreparedDigestQueryRevisionCutoff(env, watches, secti
     const watch = byWatchId.get(watchId);
     if (!watch || watch.deleted || watch.paused) {
       if (watch?.deleted && watchId && db) {
-        await cancelOwedItemsForWatch(db, { watchId, reason: "cancelled:watch-removed" });
+        if (!readOnly) await cancelOwedItemsForWatch(db, { watchId, reason: "cancelled:watch-removed" });
         summary.deleted.push(watchId);
       }
       if (watch?.deleted || watch?.paused) {
@@ -333,7 +334,7 @@ export async function applyPreparedDigestQueryRevisionCutoff(env, watches, secti
     let recon = { cancelled: [], restored: [], query_revision: queryRevisionForFilter(watch.filter) };
     if (expression) {
       recon = await reconcileWatchOwedMembership(db, {
-        watch,
+        watch, readOnly,
         now: ctx.now || ctx.today || null,
       });
     }
@@ -341,7 +342,7 @@ export async function applyPreparedDigestQueryRevisionCutoff(env, watches, secti
     if (recon.restored.length && db) {
       const membership = await listWatchMembership(db, watch.watch_id);
       for (const item of membership) {
-        if (item.status === "owed" && recon.restored.includes(item.item_id)) {
+        if ((readOnly || item.status === "owed") && recon.restored.includes(item.item_id)) {
           const row = payloadRow(item);
           const eligible = currentJudge
             ? section.sourceRows?.find((candidate) => candidate.request_id === row?.request_id && candidate.watch_judge_note)
@@ -358,7 +359,7 @@ export async function applyPreparedDigestQueryRevisionCutoff(env, watches, secti
     const deliveredIds = db ? await listDeliveredItemIds(db, watch.watch_id) : [];
     const membership = db ? await listWatchMembership(db, watch.watch_id) : [];
     const cancelledIds = membership
-      .filter((item) => item.status === "cancelled")
+      .filter((item) => item.status === "cancelled" && !recon.restored.includes(item.item_id))
       .map((item) => item.item_id);
     const drop = [
       ...recon.cancelled,
