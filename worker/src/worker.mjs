@@ -74,6 +74,8 @@ import { handleWorkerHealth } from "./lib/worker_health.mjs";
 import { snapshotHistDay, ensureHistEra } from "./lib/stats.mjs";
 import { handleRedirect } from "./redirect.mjs";
 import { enqueueDigestJobs, runAlerts, consumeDigestJob } from "./alerts.mjs";
+import { consumeRecoveryJob, isDigestRecoveryJob } from "./lib/digest_recovery_checkpoint.mjs";
+import { readPendingDarkHold } from "./digest_shadow_hold.mjs";
 import { recordDigestDeliveryReceipt, recordDigestDeliveryStarted, recordDigestQueueFailure, recordDigestShadowReceipt, recordInboundEmailReceipt } from "./reliability_watchdogs.mjs";
 import { redactEmail } from "./lib/subscriptions.mjs";
 import { recoverDeprecatedDoubleOptIn } from "./recovered_signups.mjs";
@@ -1269,6 +1271,15 @@ const worker = {
         continue;
       }
       try {
+        // A recovery evaluation job is settled by its own checkpoint and never reaches the
+        // sender. No input loader is wired, so it is refused without evaluating.
+        if (isDigestRecoveryJob(msg.body)) {
+          await consumeRecoveryJob({
+            db: env.DB, job: msg.body, pendingHold: await readPendingDarkHold(env.ALERT_STATE),
+          });
+          msg.ack();
+          continue;
+        }
         // Body is { type, key?, email?, keys? } or legacy { key }.
         await consumeDigestJob(env, msg.body || {});
         msg.ack();
