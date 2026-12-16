@@ -1596,3 +1596,27 @@ test("a verified geography hold skips only its own work and a real failure stays
   assert.equal(broken.commands[1].blocked_by, "acquisition");
   assert.notEqual(broken.status, "succeeded");
 });
+
+test("rejecting thin meeting notices at acquisition isolates the failure from required calendars", () => {
+  const registry = canonical();
+  const ids = ["meeting-notices", "shared-meetings", "people-organizations", "pdc-calendar", "oath-trial-calendar"];
+  registry.first_class_artifacts = registry.first_class_artifacts.filter(({ id }) => ids.includes(id));
+  const run = failedTool => runRefreshCommands(registry, {
+    root: "/fixture", now: WAREHOUSE_RUN_AT, all: true, rail: "hosted",
+    spawn(_executable, [file]) {
+      return { status: file === "/fixture/tools/" + failedTool ? 1 : 0 };
+    },
+  });
+  const retained = run("build_meeting_notice_materialization.mjs");
+  assert.equal(retained.status, "partial");
+  assert.deepEqual(retained.required_failure_paths, []);
+  assert.deepEqual(retained.commands.filter(row => row.status === "failed").map(row => row.source_contract_ids), [["city-record"]]);
+  const calendars = ["site/data/oath_trial_calendar.json", "site/data/pdc_calendar.json"];
+  for (const path of calendars) {
+    assert.ok(retained.commands.some(row => row.kind === "dependent-materializer"
+      && row.command[1] === "tools/build_primary_documents.mjs" && row.artifact_paths.includes(path) && row.status === "succeeded"));
+  }
+  const corrupt = run("build_primary_documents.mjs");
+  assert.equal(corrupt.status, "failed");
+  assert.deepEqual(corrupt.required_failure_paths, calendars);
+});
