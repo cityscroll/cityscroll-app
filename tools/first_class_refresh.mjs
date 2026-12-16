@@ -1009,6 +1009,9 @@ export function runRefreshCommands(registry, options = {}) {
   }
 
   const spawnStep = (command) => {
+    const tool = command[1];
+    const log = /^[a-zA-Z0-9_./-]+$/.test(tool) ? options.actionsLog : null;
+    log?.(`::group::${tool}`);
     const result = (options.spawn || spawnSync)(
       command[0] === "node" ? process.execPath : command[0],
       [join(root, command[1]), ...command.slice(2)],
@@ -1020,6 +1023,7 @@ export function runRefreshCommands(registry, options = {}) {
         maxBuffer: 1024 * 1024,
       },
     );
+    log?.("::endgroup::");
     if (result?.error?.code === "ETIMEDOUT") {
       return { ...result, reason: `step exceeded the ${stepTimeoutMs} ms deadline and was stopped` };
     }
@@ -1174,22 +1178,26 @@ export function runRefreshCommands(registry, options = {}) {
   const requiredPaths = new Set(selected
     .filter((artifact) => artifact.hosted_refresh_required === true)
     .map((artifact) => artifact.public_artifact_path));
-  const requiredFailure = commands.some((row) => (row.status === "failed" || row.blocked_by)
-    && row.artifact_paths.some((path) => requiredPaths.has(path)));
+  const requiredFailures = new Set(commands
+    .filter((row) => row.status === "failed" || row.blocked_by)
+    .flatMap((row) => row.artifact_paths.filter((path) => requiredPaths.has(path))));
   return {
     schema: FIRST_CLASS_REFRESH_RECEIPT_SCHEMA,
     generated_at: now,
-    status: requiredFailure ? "failed" : commands.some((row) => row.status === "failed" || row.blocked_by || row.retained_generation) ? "partial" : "succeeded",
+    required_failure_paths: [...requiredFailures].sort(),
+    status: requiredFailures.size ? "failed" : commands.some((row) => row.status === "failed" || row.blocked_by || row.retained_generation) ? "partial" : "succeeded",
     commands,
   };
 }
 
 export function assertFirstClassRefreshSucceeded(receipt) {
   if (receipt?.status !== "failed") return;
-  const failures = (receipt.commands || [])
-    .filter((row) => row.status === "failed" || row.blocked_by)
-    .map((row) => row.command.join(" "));
-  throw new Error(`required hosted first-class refresh failed:\n${failures.join("\n")}`);
+  const commands = receipt.commands || [];
+  const describe = (row) => `${row.kind} ${row.command[1]}`;
+  const failures = commands.filter((row) => row.status === "failed").map(describe);
+  const blocked = commands.filter((row) => row.blocked_by).map(describe);
+  throw new Error([`required hosted first-class refresh failed:`, ...failures,
+    ...(blocked.length ? ["Blocked downstream:", ...blocked] : [])].join("\n"));
 }
 
 function option(argv, name, fallback = null) {
@@ -1273,6 +1281,7 @@ function main(argv = process.argv.slice(2)) {
       // runners passes `--rail hosted` so it never attempts an acquisition a
       // publisher refuses there.
       rail: option(argv, "--rail", "all"),
+      actionsLog: process.env.GITHUB_ACTIONS === "true" ? console.log : null,
       tier,
       datasetIds,
       preserveTrackedPrimaryDocuments: argv.includes("--preserve-tracked-primary-documents"),

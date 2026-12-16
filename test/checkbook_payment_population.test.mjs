@@ -178,6 +178,9 @@ describe("payment population short-page guard", () => {
             const key = \`fy\${year}:\${from}\`;
             const n = (calls.get(key) || 0) + 1;
             calls.set(key, n);
+            if (from === 3 && n <= Number(process.env.MOCK_HTTP_ATTEMPTS || 0)) {
+              return { ok: false, status: Number(process.env.MOCK_HTTP_STATUS), text: async () => "" };
+            }
             let xml = pages[key];
             if (!xml) throw new Error("missing fixture page " + key);
             if (process.env.MOCK_SHORT_PAGE_OFFSET === String(from) && n <= Number(process.env.MOCK_SHORT_PAGE_ATTEMPTS || 99)) {
@@ -213,6 +216,16 @@ describe("payment population short-page guard", () => {
         assert.notEqual(failed.status, 0);
         assert.match(`${failed.stderr}\n${failed.stdout}`, /short page for FY2026 offset 3/);
         assert.equal(JSON.parse(readFileSync(pointerPath, "utf8")).version, goodVersion);
+
+        for (const status of ["503", "400"]) {
+          const outage = refresh({ MOCK_HTTP_ATTEMPTS: status === "503" ? "3" : "1", MOCK_HTTP_STATUS: status });
+          assert.notEqual(outage.status, 0);
+          assert.match(outage.stderr, new RegExp("HTTP " + status + " for FY2026 offset 3"));
+          assert.equal(JSON.parse(readFileSync(pointerPath, "utf8")).version, goodVersion);
+        }
+        const transient = refresh({ MOCK_HTTP_ATTEMPTS: "1", MOCK_HTTP_STATUS: "503" });
+        assert.equal(transient.status, 0, transient.stderr);
+        assert.match(transient.stderr, /HTTP 503 for FY2026 offset 3/);
 
         const recovered = refresh({
           MOCK_SHORT_PAGE_OFFSET: "3",

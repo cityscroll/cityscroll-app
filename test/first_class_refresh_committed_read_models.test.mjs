@@ -200,6 +200,13 @@ test("a failing rebuild step still reaches the summary and pull-request steps, a
     /timeout-minutes:\s*120/,
     "job wall must cover measured acquisition+rebuild+check-wait (up to ~102m)",
   );
+  const acquire = named("Run the declared acquisition and builder for every due dataset");
+  assert.match(acquire, /id: acquire/);
+  assert.doesNotMatch(acquire, /continue-on-error/);
+  const report = named("Identify failed datasets and blocked work");
+  assert.match(report, /failure\(\) && steps\.acquire\.outcome == 'failure'/);
+  assert.match(report, /refreshDiagnostics/);
+  assert.match(report, /GITHUB_STEP_SUMMARY/);
   const rebuild = named("Rebuild the committed read models the refreshed datasets feed");
   assert.match(rebuild, /id:\s*rebuild/);
   assert.match(rebuild, /continue-on-error:\s*true/, "a failed rebuild step must not fail the job or skip the steps after it");

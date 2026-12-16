@@ -812,7 +812,8 @@ test("required hosted acquisition failures fail the scheduled refresh after pres
   });
   assert.equal(receipt.status, "failed");
   assert.equal(receipt.commands.find((row) => row.kind === "owning-builder")?.status, "skipped");
-  assert.throws(() => assertFirstClassRefreshSucceeded(receipt), /required hosted first-class refresh failed/);
+  assert.deepEqual(receipt.required_failure_paths, ["site/data/required.json"]);
+  assert.throws(() => assertFirstClassRefreshSucceeded(receipt), /required hosted first-class refresh failed[\s\S]*Blocked downstream/);
 });
 
 test("required hosted parsing failures fail the scheduled refresh", () => {

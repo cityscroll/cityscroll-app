@@ -275,3 +275,80 @@ test("a newer narrow legacy dispatch does not hide an older all-tier repair", as
   assert.deepEqual(checkedRuns, [5, 4]);
   assert.equal(changes.some((change) => change.state === "closed"), true);
 });
+
+test("an acquisition failure names its owners and separates blocked work from expected skips", async () => {
+  const { refreshDiagnostics } = await import("../tools/first_class_refresh_health.mjs");
+  const receipt = { schema: "cityscroll.first_class_refresh_receipt.v1", commands: [
+    { kind: "acquisition", command: ["node", "tools/payments.mjs", "--secret=private"], status: "failed",
+      source_contract_ids: ["checkbook-spending"], artifact_paths: ["site/data/analytics_payments.json"], exit_code: 1 },
+    { kind: "owning-builder", command: ["node", "tools/build_primary_documents.mjs"], status: "failed",
+      source_contract_ids: ["city-record"], artifact_paths: ["site/data/shared_meeting_read_model.json"], exit_code: 1 },
+    { kind: "dependent-materializer", command: ["node", "tools/build_timing.mjs"], status: "skipped", blocked_by: "owning refresh" },
+    { kind: "acquisition", command: ["node", "tools/warehouse.mjs"], status: "skipped", delivery_owner: "warehouse" },
+    { kind: "acquisition", command: ["node", "tools/geography.mjs"], status: "skipped", retained_generation: true },
+  ] };
+  const annotations = [];
+  const report = refreshDiagnostics({ ...receipt, status: "failed" }, null, null, line => annotations.push(line));
+  assert.equal(annotations.length, 2);
+  assert.match(annotations[0], /^::error file=tools\/payments.mjs,title=acquisition failed::analytics_payments.json/);
+  assert.doesNotMatch(annotations.join(""), /private|warehouse|geography|build_timing/);
+  assert.match(report, /2 direct failures/);
+  assert.match(report, /checkbook-spending/);
+  assert.match(report, /analytics_payments/);
+  assert.match(report, /shared_meeting_read_model/);
+  assert.match(report, /build_timing/);
+  assert.doesNotMatch(report, /private|warehouse|geography/);
+});
+
+test("a failed manual attempt supplies diagnostics without changing the scheduled streak", async () => {
+  const { checkFirstClassRefreshHealth } = await import("../tools/first_class_refresh_health.mjs");
+  const { zipJsonFiles } = await import("../tools/lib/zip_json.mjs");
+  const zip = zipJsonFiles([{ name: ".artifacts/first-class-refresh-receipt.json", json: {
+    schema: "cityscroll.first_class_refresh_receipt.v1", commands: [{
+      kind: "acquisition", command: ["node", "tools/exams.mjs"], status: "failed", exit_code: 1,
+      source_contract_ids: ["annual-examination-schedule"], artifact_paths: ["site/data/staffing_exams.json"],
+    }],
+  } }]);
+  for (const missing of [false, true]) {
+    const changes = [];
+    const fetchImpl = async (url, { method, body }) => {
+      const { pathname, searchParams } = new URL(url);
+      if (method === "PATCH") {
+        changes.push(JSON.parse(body));
+        return Response.json({});
+      }
+      if (pathname.endsWith("/runs")) {
+        return Response.json({ workflow_runs: searchParams.get("event") === "schedule" ? outage
+          : [{ ...repair, conclusion: "failure" }] });
+      }
+      if (pathname.endsWith("/jobs")) return Response.json({ jobs: [{ name: "Refresh", conclusion: "failure" }] });
+      if (pathname.endsWith("/runs/4/artifacts")) return Response.json({ artifacts: [
+        { id: 99, name: "first-class-refresh-receipts-4" },
+      ] });
+      if (pathname.endsWith("/artifacts/99/zip")) return missing ? new Response("", { status: 404 }) : new Response(zip);
+      assert.ok(pathname.endsWith("/issues"));
+      return Response.json([{ number: 42, body: FIRST_CLASS_REFRESH_ISSUE_MARKER }]);
+    };
+    const result = await checkFirstClassRefreshHealth({ repository: "owner/repo", token: "test", fetchImpl, asOf });
+    assert.equal(result.action, "updated");
+    assert.equal(changes.length, 1);
+    assert.match(changes[0].body, /2 consecutive scheduled runs failed/);
+    assert.ok(changes[0].body.includes(repair.html_url));
+    assert.match(changes[0].body, missing ? /receipt unavailable/i : /staffing_exams/);
+  }
+});
+
+test("only a matching successful output proves recovery, even when a different tool fails", async () => {
+  const { refreshDiagnostics } = await import("../tools/first_class_refresh_health.mjs");
+  const failed = (path) => ({ kind: "acquisition", status: "failed", artifact_paths: [path], command: ["node", "tools/build.mjs"] });
+  const previous = { schema: "cityscroll.first_class_refresh_receipt.v1", commands: [failed("a.json"), failed("b.json"), failed("c.json")] };
+  const current = { ...previous, commands: [
+    { ...failed("a.json"), status: "succeeded" },
+    { ...failed("b.json"), status: "skipped" },
+    failed("d.json"),
+  ], required_failure_paths: ["d.json"] };
+  const report = refreshDiagnostics(current, null, previous);
+  assert.match(report, /Required outputs affected.*d.json/);
+  assert.match(report, /Succeeded on retry.*a.json/);
+  assert.doesNotMatch(report, /b\.json|c\.json/);
+});

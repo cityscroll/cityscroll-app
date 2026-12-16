@@ -173,6 +173,7 @@ jobs:
           node tools/build_shared_procurement_read_model.mjs --derived-only --check
 
       - name: Run the declared acquisition and builder for every due dataset
+        id: acquire
         env:
           LEGISTAR_API_TOKEN: ${{ secrets.LEGISTAR_API_TOKEN }}
         run: |
@@ -252,6 +253,18 @@ jobs:
             site/data/first_class_freshness_report.json
           if-no-files-found: warn
 
+      - name: Identify failed datasets and blocked work
+        if: failure() && steps.acquire.outcome == 'failure'
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, existsSync, readFileSync } from "node:fs";
+          import { refreshDiagnostics } from "./tools/first_class_refresh_health.mjs";
+          const file = ".artifacts/first-class-refresh-receipt.json";
+          const receipt = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+          const report = refreshDiagnostics(receipt, null, null, console.log);
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, "## Dataset refresh failed\n\n" + report + "\n");
+          NODE
+
       - name: Summarise what refreshed
         run: |
           set -euo pipefail
@@ -259,6 +272,7 @@ jobs:
           import { existsSync, readFileSync } from "node:fs";
           const readJson = (path) => existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null;
           const receipt = readJson(".artifacts/first-class-refresh-receipt.json");
+          import { refreshDiagnostics } from "./tools/first_class_refresh_health.mjs";
           const report = readJson("site/data/first_class_freshness_report.json");
           const rebuild = readJson(".artifacts/first-class-rebuild-receipt.json");
           const run = readJson(".artifacts/first-class-refresh-run-receipt.json");
@@ -271,11 +285,8 @@ jobs:
           } else {
             console.log("## First-class freshness: no report was written\n");
           }
-          const failedAcquisitions = (receipt?.commands || []).filter((c) => c.status !== "succeeded");
-          if (failedAcquisitions.length) {
-            console.log(`\n### Commands that did not run cleanly\n`);
-            for (const c of failedAcquisitions) console.log(`- \`${c.command.join(" ")}\` — ${c.status}${c.reason ? ` (${c.reason})` : ""}`);
-          }
+          const problems = refreshDiagnostics(receipt, null, null, line => console.error(line));
+          if (problems) console.log("\n### Acquisition and builder problems\n\n" + problems);
           // One failed or skipped rebuild step no longer stops this run from
           // reaching this summary or the pull request below it: whatever the
           // other steps rebuilt is still published, and this table is exactly
@@ -370,7 +381,7 @@ jobs:
       - name: Fail the run if the rebuild reported a problem
         if: always()
         run: |
-          if [ "${{ steps.rebuild.outcome }}" != "success" ]; then
+          if [ "${{ steps.rebuild.outcome }}" = "failure" ]; then
             echo "the rebuild step reported one or more problems; see the run summary and .artifacts/first-class-rebuild-receipt.json" >&2
             exit 1
           fi
