@@ -264,13 +264,18 @@ test("a failing rebuild step still reaches the summary and pull-request steps, a
     /steps\.rebuild\.outcome != 'success'/,
     "skip-queue-wait must key off the rebuild step outcome",
   );
-  const failClosed = named("Fail the run if the rebuild reported a problem");
-  assert.match(failClosed, /if:\s*always\(\)/, "the final visibility check must run even if a later step also failed");
-  assert.match(failClosed, /steps\.rebuild\.outcome/, "the final step must check the rebuild step's own outcome");
-  const summariseAt = workflow.indexOf("Summarise what refreshed");
-  const openPrAt = workflow.indexOf("Open a pull request with the refreshed datasets");
-  const failAt = workflow.indexOf("Fail the run if the rebuild reported a problem");
-  assert.ok(summariseAt > 0 && openPrAt > summariseAt && failAt > openPrAt, "publication must happen before the run is failed for visibility");
+  const failClosed = semanticStep("Fail the run if the rebuild reported a problem");
+  assert.equal(failClosed.if, "always()", "the final visibility check must run even if a later step also failed");
+  for (const [outcome, expectedStatus] of [["failure", 1], ["skipped", 0], ["success", 0]]) {
+    const result = spawnSync("bash", ["-c", failClosed.run.replaceAll("${{ steps.rebuild.outcome }}", outcome)], {
+      encoding: "utf8",
+    });
+    assert.equal(result.status, expectedStatus, `${outcome} rebuild outcome produced unexpected exit status: ${result.stderr}`);
+  }
+  const summariseAt = workflowSteps.indexOf(semanticStep("Summarise what refreshed"));
+  const openPrAt = workflowSteps.indexOf(semanticStep("Open a pull request with the refreshed datasets"));
+  const failAt = workflowSteps.indexOf(failClosed);
+  assert.ok(summariseAt >= 0 && openPrAt > summariseAt && failAt > openPrAt, "publication must happen before the run is failed for visibility");
 });
 
 test("the paths the refresh publishes are declared once and exist", () => {
