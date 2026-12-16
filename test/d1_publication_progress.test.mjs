@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
@@ -14,7 +15,7 @@ import {
   publishBounded,
 } from "../tools/d1_bounded_publisher.mjs";
 import { planDelta, snapshotFor, watermarksFromSnapshot } from "../tools/d1_delta_plan.mjs";
-import { claimGeneration, createMemoryStateStore } from "../tools/d1_generation_fence.mjs";
+import { abandonGeneration, checkGenerationCommit, claimGeneration, createMemoryStateStore, reclaimGeneration, renewGeneration } from "../tools/d1_generation_fence.mjs";
 import { loadManifest } from "../tools/d1_manifest.mjs";
 import {
   createWranglerD1PublicationAdapter,
@@ -312,4 +313,124 @@ test("a second observation of a finished checkpoint does not add batches", { ski
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("recovery checks every write but does not rewrite a healthy lease per batch", {skip: !DatabaseSync}, async () => {
+  const current = sources();
+  const snapshot = snapshotFor(manifest, current);
+  const plan = planDelta({ prior: null, current: snapshot, rebuild: "fixture rebuild" });
+  const holder = "recovery-test";
+  const trial = async (recovery, advanceMs = 1000) => {
+    const fenceStore = createMemoryStateStore();
+    let wall = FIXED_NOW, changes = 0, checks = 0;
+    const {generation} = await claimGeneration({
+      store:fenceStore, holder, fingerprint, watermarks:watermarksFromSnapshot(snapshot), now:wall,
+    });
+    const batchPlan = planBatches({ plan, manifest, sourceDocuments:current, generation, maxOpsPerBatch:1 });
+    batchPlan.batches = batchPlan.batches.slice(0, 8);
+    const db = openDatabase();
+    const adapter = createWranglerD1PublicationAdapter({
+      database:"fixture", generation, fingerprint, holder,
+      run:sqliteRun(db,{advance:()=>{wall+=advanceMs;}}),
+    });
+    const counted = {
+      ...fenceStore,
+      read: async (...args) => { checks++; return fenceStore.read(...args); },
+      compareAndSet: async (...args) => { changes++; return fenceStore.compareAndSet(...args); },
+    };
+    const receipt = await publishBounded({
+      batchPlan, manifest, fenceStore:counted, holder, fingerprint, recovery,
+      executor:adapter, appliedBatchStore:adapter, now:()=>wall, monotonicNow:()=>wall,
+    });
+    db.close();
+    return { status:receipt.status, changes, checks, writes:adapter.commands.execute };
+  };
+  const before = await trial(false);
+  const after = await trial(true);
+  assert.equal(after.status,"complete");
+  assert.equal(after.writes,before.writes);
+  assert.ok(after.checks >= after.writes);
+  assert.equal(after.changes,1);
+  assert.equal(before.changes,before.writes);
+  const stale = await trial(true,310_000);
+  assert.equal(stale.status,"stopped_permanent_error");
+  assert.equal(stale.writes,0);
+});
+
+test("a lost write response keeps the stop record until the exact marker is proved", async () => {
+  const dir = mkdtempSync(join(tmpdir(),"recovery-proof-"));
+  const pendingPath = join(dir,"unconfirmed-write.json");
+  let marker = null;
+  const adapter = createWranglerD1PublicationAdapter({
+    database:"fixture", generation:3, holder:"proof", fingerprint, pendingPath,
+    run: async (argv) => {
+      if (argv.includes("--file")) throw new Error("lost response");
+      return {stdout:JSON.stringify([{results:[{checkpoint_id:marker}]}])};
+    },
+  });
+  try {
+    const batch = {batch_id:"3:m:p:0",model_id:"m",partition:"p",ordinal:0,op_count:1,estimated_writes:1};
+    await assert.rejects(adapter.execute("SELECT 1;", batch), /lost response/);
+    assert.equal(await adapter.has(batch.batch_id, batch), false);
+    marker=JSON.parse(readFileSync(pendingPath,"utf8")).checkpoint_id;
+    assert.equal(await adapter.has(batch.batch_id,batch),true);
+    assert.throws(()=>readFileSync(pendingPath),{code:"ENOENT"});
+  } finally {
+    rmSync(dir,{recursive:true,force:true});
+  }
+});
+
+test("both recovery cleanup contexts preserve an unresolved write marker", () => {
+  const dir = mkdtempSync(join(tmpdir(), "recovery-cleanup-"));
+  const markerDir = join(dir, ".artifacts", "d1-missing-snapshot-recovery");
+  const markerPath = join(markerDir, "unconfirmed-write.json");
+  const guard = join(ROOT, "tools", "guard_recovery_cleanup.mjs");
+  mkdirSync(join(dir, "worker"), { recursive: true });
+  mkdirSync(markerDir, { recursive: true });
+  try {
+    for (const { label, cwd, marker } of [
+      { label: "recovery-trap", cwd: join(dir, "worker"), marker: "../.artifacts/d1-missing-snapshot-recovery/unconfirmed-write.json" },
+      { label: "final-cleanup", cwd: dir, marker: ".artifacts/d1-missing-snapshot-recovery/unconfirmed-write.json" },
+    ]) {
+      const abandoned = join(dir, `${label}.txt`);
+      const command = [
+        guard,
+        "--marker", marker,
+        "--ignore-command-failure",
+        "--",
+        process.execPath,
+        "-e",
+        "require('node:fs').writeFileSync(process.argv[1], 'abandoned')",
+        abandoned,
+      ];
+      writeFileSync(markerPath, JSON.stringify({ checkpoint_id: label }));
+      const blocked = spawnSync(process.execPath, command, { cwd, encoding: "utf8" });
+      assert.equal(blocked.status, 1, `${label} must remain fenced while the marker exists`);
+      assert.equal(existsSync(markerPath), true);
+      assert.equal(existsSync(abandoned), false);
+
+      rmSync(markerPath);
+      const cleared = spawnSync(process.execPath, command, { cwd, encoding: "utf8" });
+      assert.equal(cleared.status, 0, cleared.stderr);
+      assert.equal(readFileSync(abandoned, "utf8"), "abandoned");
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("an interrupted recovery stays fenced on another runner after lease expiry until reconciled", async () => {
+  const store = createMemoryStateStore();
+  const claim = { store, holder: "first", fingerprint, watermarks: {}, now: 1000, leaseMs: 1000 };
+  const { generation } = await claimGeneration(claim);
+  const first = { ...claim, generation, recovery: true };
+  assert.equal((await checkGenerationCommit(first)).committable, true);
+  assert.equal((await renewGeneration({ ...first, now: 1500 })).renewed, true);
+  const next = { ...claim, now: 3000, holder: "second" };
+  for (const attempt of [claimGeneration, reclaimGeneration]) {
+    await assert.rejects(attempt(next), /reconciliation required/);
+  }
+  assert.equal((await checkGenerationCommit({ ...first, now: 3000 })).committable, false);
+  assert.equal((await abandonGeneration({ ...first, now: 3100 })).abandoned, true);
+  assert.equal((await claimGeneration({ ...next, now: 3200 })).generation, generation + 1);
 });

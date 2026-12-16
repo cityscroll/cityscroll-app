@@ -523,7 +523,10 @@ jobs:
           set -euo pipefail
           node ../tools/worker_deploy_fence.mjs live-assert
           abandon_fence() {
-            node ../tools/d1_generation_fence.mjs abandon \
+            node ../tools/guard_recovery_cleanup.mjs \
+              --marker ../.artifacts/d1-missing-snapshot-recovery/unconfirmed-write.json \
+              --ignore-command-failure -- \
+              node ../tools/d1_generation_fence.mjs abandon \
               --generation "$D1_FENCE_GENERATION" \
               --holder "$D1_FENCE_HOLDER" \
               --fingerprint "${{ steps.d1-deploy-fingerprint.outputs.fingerprint }}" \
@@ -616,14 +619,17 @@ jobs:
         run: |
           set -euo pipefail
           node tools/worker_deploy_fence.mjs live-assert
-          node tools/d1_generation_fence.mjs abandon \
+          node tools/guard_recovery_cleanup.mjs \
+            --marker .artifacts/d1-missing-snapshot-recovery/unconfirmed-write.json \
+            --ignore-command-failure -- \
+            node tools/d1_generation_fence.mjs abandon \
             --generation "$D1_FENCE_GENERATION" \
             --holder "$D1_FENCE_HOLDER" \
             --fingerprint "${{ steps.d1-deploy-fingerprint.outputs.fingerprint }}" \
             --key d1-publication:state:v1 \
             --binding ALERT_STATE --remote --config worker/wrangler.toml \
             --ledger .artifacts/d1-generation-ledger.json \
-            --receipt .artifacts/d1-generation-abandon.json || true
+            --receipt .artifacts/d1-generation-abandon.json
       # release-control card d1-07: exactly one durable, machine-readable receipt per
       # D1 publication decision and generation, covering every exit path above (gate
       # skip, fence busy, publish success, publisher failure, and a superseded/abandoned

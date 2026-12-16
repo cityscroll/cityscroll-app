@@ -44,7 +44,7 @@ import { PLAN_SCHEMA, SNAPSHOT_SCHEMA, planDelta } from "./d1_delta_plan.mjs";
 import { D1_GENERATION_FENCE_SCHEMA, createFileLedger, createWranglerKvStore } from "./d1_generation_fence.mjs";
 import { loadManifest } from "./d1_manifest.mjs";
 import { buildReconcileReport, selectReconcileScope } from "./d1_reconcile.mjs";
-import { createWranglerInvoker } from "./lib/wrangler_exec.mjs";
+import { createWranglerInvoker, runWrangler } from "./lib/wrangler_exec.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -392,7 +392,7 @@ export async function runMissingSnapshotRecovery({
 
   const publishReceipt = await publishBounded({
     batchPlan, manifest, fenceStore, fenceLedger, holder, fingerprint,
-    executor: adapter, appliedBatchStore, now, monotonicNow,
+    executor: adapter, appliedBatchStore, now, monotonicNow, recovery: true,
     progressContext: progressContext ? {
       ...progressContext,
       stage: "recover_missing_snapshot",
@@ -510,6 +510,7 @@ export function createWranglerD1PublicationAdapter({
   generation,
   holder,
   run = null,
+  pendingPath = null,
 } = {}) {
   if (!database) fail("database is required");
   if (!Number.isInteger(generation) || generation < 1) fail("generation must be a positive integer");
@@ -528,6 +529,7 @@ export function createWranglerD1PublicationAdapter({
     const { stdout } = await invokeTracked([...base, "--command", bindSql(sql, params), "--json"], "query");
     return parseWranglerRows(stdout);
   };
+  let pending = null;
   const checkpointFor = (batch) => applicationCheckpointId(fingerprint, batch, { generation, holder });
   return {
     commands,
@@ -539,6 +541,11 @@ export function createWranglerD1PublicationAdapter({
       const file = join(dir, "batch.sql");
       writeFileSync(file, `${sql.trim()}\n${marker}\n`);
       try {
+        if (pendingPath) {
+          pending = checkpointFor(batch);
+          mkdirSync(dirname(pendingPath), { recursive: true });
+          writeFileSync(pendingPath, JSON.stringify({ generation, checkpoint_id: pending }), { flag: "wx" });
+        }
         await invokeTracked([...base, "--file", file], "execute");
       } finally {
         rmSync(dir, { recursive: true, force: true });
@@ -548,7 +555,12 @@ export function createWranglerD1PublicationAdapter({
     async has(batchId, batch = null) {
       const checkpointId = batch ? checkpointFor(batch) : batchId;
       const rows = await select("SELECT checkpoint_id FROM d1_publication_batches WHERE checkpoint_id = ?", [checkpointId]);
-      return rows.some((row) => row.checkpoint_id === checkpointId);
+      const committed = rows.some((row) => row.checkpoint_id === checkpointId);
+      if (committed && pendingPath && pending === checkpointId) {
+        rmSync(pendingPath);
+        pending = null;
+      }
+      return committed;
     },
   };
 }
@@ -716,8 +728,19 @@ async function main(argv) {
     const fingerprint = required(args, "fingerprint");
     const holder = required(args, "holder");
     const config = args.config || "worker/wrangler.toml";
-    const adapter = createWranglerD1PublicationAdapter({ database: required(args, "database"), config, generation, fingerprint, holder });
+    // Each command has its own clock and drains its complete process group.
+    // A lost write response is resolved only by the matching durable D1 marker.
+    const run = (argv) => runWrangler(argv, {
+      wranglerVersion: args["wrangler-version"] || "4.126.0",
+      processGroup: true, signal: AbortSignal.timeout(90_000),
+    });
+    const pendingPath = join(outDir, "unconfirmed-write.json");
+    if (existsSync(pendingPath)) fail("prior recovery write requires reconciliation");
+    const adapter = createWranglerD1PublicationAdapter({
+      database: required(args, "database"), config, generation, fingerprint, holder, run, pendingPath,
+    });
     const fenceStore = createWranglerKvStore({
+      run,
       key: args.key || "d1-publication:state:v1", binding: args.binding || "ALERT_STATE",
       config, remote: args.remote !== "false", wranglerVersion: args["wrangler-version"] || "4.126.0",
     });
