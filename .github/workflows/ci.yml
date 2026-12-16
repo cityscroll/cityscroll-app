@@ -602,6 +602,15 @@ jobs:
           node tools/build_register_shards.mjs --check
           node tools/build_dos_entities_vendor_lookup.mjs --check
           node tools/build_city_record_pin_chain_lookup.mjs --check
+      - name: Bare-record scorecard
+        if: matrix.family == 'static-standards'
+        # Required on every pull request. Reads committed or CI-hydrated
+        # materializations only. Lookups that exist only in object storage stay
+        # caller-supplied and fail closed when a required family is missing.
+        # The data-health source is rebuilt from that same scorecard.
+        run: |
+          node tools/audit_bare_records.mjs --check
+          node tools/build_data_health_page.mjs --check
       - name: Committed keyword search read-model freshness
         if: matrix.family == 'static-standards'
         # This required PR gate runs for every change, before the deploy workflow. The builder

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -186,8 +187,36 @@ test("scorecard checks reject a dead Browse pill by default", () => {
     failures: ["browse.dead_pill_count=1 exceeds max=0"],
   });
   assert.equal(evaluateScorecardChecks(scorecard, { maxBrowseDeadPills: 1 }).ok, true);
+  assert.equal(scorecard.families.ontology.available, true);
+  assert.ok(!evaluateScorecardChecks(scorecard, { maxBrowseDeadPills: 1 }).failures.some((line) => line.startsWith("ontology")));
   assert.deepEqual(evaluateScorecardChecks(scorecard, { maxBrowseDeadPills: NaN }), {
     ok: false,
     failures: ["maxBrowseDeadPills must be a nonnegative integer"],
   });
+});
+
+test("scorecard checks reject one Browse self-loop and a missing required family", () => {
+  const looped = buildBareRecordScorecard({
+    root: REPO_ROOT,
+    browseGroups: [{ id: "money", children: [{ id: "vendors", label: "Vendors", route: "#vendors" }] }],
+  });
+  const loopCheck = evaluateScorecardChecks(looped);
+  assert.equal(loopCheck.ok, false);
+  assert.deepEqual(loopCheck.failures, ["browse.self_loop_count=1 exceeds max=0"]);
+  assert.equal(looped.families.vendors.available, true);
+  assert.equal(looped.families.browse.dead_pill_count, 0);
+
+  const missing = buildBareRecordScorecard({ root: REPO_ROOT });
+  missing.families.vendors = { available: false, reason: "fixture removed the vendor coverage file" };
+  const missingCheck = evaluateScorecardChecks(missing);
+  assert.equal(missingCheck.ok, false);
+  assert.match(missingCheck.failures.join("\n"), /required family 'vendors' is unavailable/);
+  assert.equal(missing.families.browse.available, true);
+  assert.ok(!missingCheck.failures.some((line) => line.startsWith("browse.")));
+});
+
+test("pull-request CI runs the bare-record scorecard check", () => {
+  const ci = readFileSync(path.join(REPO_ROOT, ".github/workflows/ci.yml"), "utf8");
+  assert.match(ci, /node tools\/audit_bare_records\.mjs --check/);
+  assert.match(ci, /node tools\/build_data_health_page\.mjs --check/);
 });

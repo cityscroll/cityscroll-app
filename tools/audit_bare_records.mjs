@@ -11,6 +11,7 @@
  *   node tools/audit_bare_records.mjs --check [--max-browse-dead-pills 0]
  * The default Browse limit is zero.
  */
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,15 +27,42 @@ function readJsonIfExists(filePath) {
   return JSON.parse(readFileSync(filePath, "utf8"));
 }
 
+// Release hydration restores gitignored lookups before required checks. The
+// scorecard gate reads those bytes. The committed data-health page cannot,
+// because its check compares the page to a clean tree.
+function gitIgnored(root, filePath) {
+  const relative = path.relative(root, filePath);
+  if (!relative || relative.startsWith("..") || path.isAbsolute(relative)) return false;
+  const result = spawnSync("git", ["check-ignore", "-q", "--", relative], { cwd: root });
+  if (result.error) throw new Error(`git check-ignore failed for ${relative}: ${result.error.message}`);
+  if (result.status === 0) return true;
+  if (result.status === 1) return false;
+  throw new Error(`git check-ignore failed for ${relative} (status ${result.status})`);
+}
+
+function readScorecardInput(root, filePath, committedOnly) {
+  if (committedOnly && gitIgnored(root, filePath)) return null;
+  return readJsonIfExists(filePath);
+}
+
 function roundRate(numerator, denominator) {
   if (!denominator || denominator <= 0) return 0;
   return Number((numerator / denominator).toFixed(4));
+}
+
+function browseSelfLoop(child) {
+  const route = typeof child?.route === "string" ? child.route.trim() : "";
+  if (!route || route.includes("/")) return false;
+  if (route === "#" || route === "#/") return true;
+  const id = String(child?.id || "").trim();
+  return Boolean(id) && route === `#${id}`;
 }
 
 export function auditBrowseGroups(groups = BROWSE_GROUPS) {
   const list = Array.isArray(groups) ? groups : [];
   let totalPills = 0;
   const deadPills = [];
+  const selfLoops = [];
   for (const group of list) {
     const children = Array.isArray(group?.children) ? group.children : [];
     for (const child of children) {
@@ -43,13 +71,13 @@ export function auditBrowseGroups(groups = BROWSE_GROUPS) {
         (typeof child?.route === "string" && child.route.trim()) ||
           (typeof child?.facet === "string" && child.facet.trim()),
       );
-      if (!hasDestination) {
-        deadPills.push({
-          group_id: String(group?.id || ""),
-          child_id: String(child?.id || ""),
-          label: String(child?.label || ""),
-        });
-      }
+      const pill = {
+        group_id: String(group?.id || ""),
+        child_id: String(child?.id || ""),
+        label: String(child?.label || ""),
+      };
+      if (!hasDestination) deadPills.push(pill);
+      else if (browseSelfLoop(child)) selfLoops.push(pill);
     }
   }
   return {
@@ -59,6 +87,8 @@ export function auditBrowseGroups(groups = BROWSE_GROUPS) {
     dead_pill_count: deadPills.length,
     dead_pill_rate: roundRate(deadPills.length, totalPills),
     dead_pills: deadPills,
+    self_loop_count: selfLoops.length,
+    self_loops: selfLoops,
   };
 }
 
@@ -318,18 +348,22 @@ export function auditMandateWorthiness(obligationsDoc, backlinksDoc) {
   };
 }
 
-export function buildBareRecordScorecard({ root = REPO_ROOT, browseGroups = BROWSE_GROUPS, agencyObligations = null } = {}) {
+export function buildBareRecordScorecard({
+  root = REPO_ROOT,
+  browseGroups = BROWSE_GROUPS,
+  agencyObligations = null,
+  committedOnly = false,
+} = {}) {
   const dataDir = path.join(root, "site", "data");
-  const propertyCrossDomain = readJsonIfExists(path.join(dataDir, "property_cross_domain_lookup.json"));
-  const vendorFootprint = readJsonIfExists(path.join(dataDir, "vendor_footprint_coverage.json"));
-  const dosLookup = readJsonIfExists(path.join(dataDir, "dos_entities_vendor_lookup.json"));
-  const cbCensus = readJsonIfExists(
-    path.join(dataDir, "non_council_outcome_sources", "community_board_graph_census.json"),
-  );
-  const mandateBacklinks = readJsonIfExists(path.join(dataDir, "notice_mandate_backlinks_lookup.json"));
-  const rulesDomain = readJsonIfExists(path.join(dataDir, "rules_domain_observations.json"));
-  const councilLandMatters = readJsonIfExists(path.join(dataDir, "council_land_matter_links.json"));
-  const ontology = readJsonIfExists(path.join(root, "ontology", "registry.v0.json"));
+  const read = (filePath) => readScorecardInput(root, filePath, committedOnly);
+  const propertyCrossDomain = read(path.join(dataDir, "property_cross_domain_lookup.json"));
+  const vendorFootprint = read(path.join(dataDir, "vendor_footprint_coverage.json"));
+  const dosLookup = read(path.join(dataDir, "dos_entities_vendor_lookup.json"));
+  const cbCensus = read(path.join(dataDir, "non_council_outcome_sources", "community_board_graph_census.json"));
+  const mandateBacklinks = read(path.join(dataDir, "notice_mandate_backlinks_lookup.json"));
+  const rulesDomain = read(path.join(dataDir, "rules_domain_observations.json"));
+  const councilLandMatters = read(path.join(dataDir, "council_land_matter_links.json"));
+  const ontology = read(path.join(root, "ontology", "registry.v0.json"));
 
   return {
     schema: SCORECARD_SCHEMA,
@@ -368,6 +402,9 @@ export function evaluateScorecardChecks(scorecard, thresholds = {}) {
     failures.push(
       `browse.dead_pill_count=${f.browse.dead_pill_count} exceeds max=${maxBrowseDeadPills}`,
     );
+  }
+  if (f.browse?.available && Number(f.browse.self_loop_count) > 0) {
+    failures.push(`browse.self_loop_count=${f.browse.self_loop_count} exceeds max=0`);
   }
 
   if (f.community_boards?.available && Number.isFinite(thresholds.maxCbDiscardedSlots)) {

@@ -702,6 +702,11 @@
       "reason": "Compares the hosted and local required-check lists and writes no read model, so the refresh has no artifact to regenerate."
     },
     {
+      "builder": "tools/audit_bare_records.mjs",
+      "disposition": "validator",
+      "reason": "Judges committed and release-hydrated materializations and writes nothing. The data-health page rebuild already records the committed-tree scorecard."
+    },
+    {
       "builder": "tools/build_ocp_warehouse_lookup.mjs",
       "disposition": "warehouse-backed",
       "reason": "Materialized from the retained analytical catalog, which a hosted runner does not have. The warehouse-held half of the refresh runs it; see the dataset table in this directory's README."
