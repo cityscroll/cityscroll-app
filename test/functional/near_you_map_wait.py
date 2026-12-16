@@ -62,7 +62,19 @@ def install_layer_route(page, *, delay_ms: int = 0, hang: bool = False) -> None:
                 pass
             return
         if delay_ms > 0:
-            time.sleep(delay_ms / 1000)
+            # Yield so the enhanced wait can return while this body is still held.
+            # time.sleep stalls Playwright's dispatcher: the delay then finishes
+            # inside that earlier wait, and the settle clock only sees the short
+            # parse tail after the body is released. Style-ready map init starts
+            # the layer fetch immediately, so that nesting is the common path.
+            try:
+                page.wait_for_timeout(delay_ms)
+            except Exception:
+                try:
+                    route.abort("timedout")
+                except Exception:
+                    pass
+                return
         route.continue_()
 
     page.route(LAYER_GLOB, handler)
