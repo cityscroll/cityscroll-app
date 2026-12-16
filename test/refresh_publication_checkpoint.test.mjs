@@ -6,7 +6,7 @@ import { join } from "node:path";
 import test from "node:test";
 
 import { derivedReleaseOutputs } from "../ops/first-class-refresh/rebuild-committed-read-models.mjs";
-import { withPublicationCheckpoint } from "../tools/lib/refresh_publication.mjs";
+import { resealAdvancedReleasePins, verifyReleasePins, withPublicationCheckpoint } from "../tools/lib/refresh_publication.mjs";
 
 function sha(text) {
   return createHash("sha256").update(text).digest("hex");
@@ -74,6 +74,15 @@ test("a rebuilt meeting catalog keeps its shard directory with the index", () =>
     assert.equal(readFileSync(join(root, index), "utf8"), "{\"rows\":2}\n");
     assert.match(readFileSync(join(root, shard), "utf8"), /bsa-2026-12-14/);
     assert.equal(readFileSync(join(root, pinned), "utf8"), "{\"v\":1}\n");
+    assert.throws(() => verifyReleasePins(root, pins), /missing or mismatched pinned release input: site\/data\/shared_meeting_read_model\.json/);
+    const advanceable = [index, "site/data/shared_meeting_read_model"];
+    assert.equal(resealAdvancedReleasePins(root, pins, advanceable), 2);
+    verifyReleasePins(root, pins);
+    assert.equal(pins.get(pinned), sha("{\"v\":1}\n"));
+    writeFileSync(join(root, pinned), "{\"v\":2}\n");
+    assert.equal(resealAdvancedReleasePins(root, pins, advanceable), 0);
+    assert.equal(pins.get(pinned), sha("{\"v\":1}\n"));
+    assert.throws(() => verifyReleasePins(root, pins), /district_boundaries/);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

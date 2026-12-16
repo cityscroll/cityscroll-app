@@ -29,7 +29,7 @@
 //   node ops/first-class-refresh/rebuild-committed-read-models.mjs --check-registry
 //   node ops/first-class-refresh/rebuild-committed-read-models.mjs --published-paths
 
-import { hostedReleasePins, verifyReleasePins, withPublicationCheckpoint } from "../../tools/lib/refresh_publication.mjs";
+import { hostedReleasePins, resealAdvancedReleasePins, verifyReleasePins, withPublicationCheckpoint } from "../../tools/lib/refresh_publication.mjs";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { spawn, spawnSync } from "node:child_process";
@@ -828,6 +828,9 @@ async function main(argv) {
     }
   }
   if (isolatePublication && verifiedPublication(registry, receipt)) {
+    // The checkpoint keeps rebuilt derived outputs. Their pin was taken before
+    // that rebuild, so authenticate the bytes this run actually produced.
+    resealAdvancedReleasePins(ROOT, releasePins, derivedReleaseOutputs(ROOT));
     verifyReleasePins(ROOT, releasePins);
     appendFileSync(env.GITHUB_OUTPUT, "publishable=true\n");
   }
