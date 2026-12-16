@@ -502,6 +502,7 @@ jobs:
             --database crol-notices \
             --config wrangler.toml \
             --ledger ../.artifacts/d1-generation-ledger.json \
+            --progress-out ../.artifacts/d1-publication-progress.json \
             --out-dir ../.artifacts/d1-production-delta
           node ../tools/d1_canary.mjs check --evidence ../.artifacts/d1-production-delta/canary-evidence.json
           node ../tools/d1_reconcile.mjs check --report ../.artifacts/d1-production-delta/reconcile-report.json
@@ -542,6 +543,7 @@ jobs:
             --database crol-notices \
             --config wrangler.toml \
             --ledger ../.artifacts/d1-generation-ledger.json \
+            --progress-out ../.artifacts/d1-publication-progress.json \
             --out-dir ../.artifacts/d1-missing-snapshot-recovery
           node ../tools/d1_reconcile.mjs check --report ../.artifacts/d1-missing-snapshot-recovery/reconcile-report.json
           trap - ERR

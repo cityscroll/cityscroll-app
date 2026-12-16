@@ -70,6 +70,104 @@ import { createWranglerInvoker } from "./lib/wrangler_exec.mjs";
 export const D1_BOUNDED_PUBLISH_PLAN_SCHEMA = "cityscroll.d1-bounded-publish-plan.v1";
 export const D1_BOUNDED_PUBLISH_DRYRUN_SCHEMA = "cityscroll.d1-bounded-publish-dry-run.v1";
 export const D1_BOUNDED_PUBLISH_RECEIPT_SCHEMA = "cityscroll.d1-bounded-publish-receipt.v1";
+export const D1_PUBLICATION_PROGRESS_SCHEMA = "cityscroll.d1-publication-progress.v1";
+
+const PROGRESS_NEXT_ACTION = {
+  in_progress: "continue the same generation; elapsed time alone is not a failure",
+  recover_missing_snapshot: "continue the explicit rebuild for this generation; elapsed time alone is not a failure",
+  complete: "record the snapshot and complete the same generation fence",
+  refused_pre_write: "stop before any write and leave the live claim untouched",
+  stale_holder: "stop this attempt; do not reset the fence or cancel the current holder",
+  failed_write: "resume the same generation at the unfinished batch; do not mark that batch complete",
+  duplicate_checkpoint: "keep the existing checkpoint; do not apply or count that batch again",
+  missing_baseline: "rebuild only through the missing-snapshot recovery for this generation",
+};
+
+function cleanProgressToken(value) {
+  if (value == null || value === "") return null;
+  const text = String(value);
+  if (!/^[A-Za-z0-9._:-]{1,128}$/.test(text)) return null;
+  return text;
+}
+
+/**
+ * One redacted observation of publication progress. The view lists only run
+ * identity, batch counts, durations, a failure class, and a safe next action.
+ * Statement text and row payloads are not fields on this object.
+ */
+export function publicationProgressView({
+  runId = null,
+  runAttempt = null,
+  revision = null,
+  stage = "publish",
+  generation = null,
+  completed = 0,
+  total = 0,
+  elapsedMs = 0,
+  sinceCommittedMs = 0,
+  failureClass = null,
+  remoteCommandCount = null,
+  receiptStatus = null,
+} = {}) {
+  const allowedFailure = [
+    null,
+    "refused_pre_write",
+    "stale_holder",
+    "failed_write",
+    "duplicate_checkpoint",
+    "missing_baseline",
+  ];
+  const failure_class = allowedFailure.includes(failureClass) ? failureClass : null;
+  const terminalFailure = failure_class && failure_class !== "duplicate_checkpoint" && failure_class !== "missing_baseline";
+  const status = terminalFailure
+    ? "failed"
+    : (receiptStatus === "complete" ? "complete" : "in_progress");
+  let safe_next_action = PROGRESS_NEXT_ACTION.in_progress;
+  if (failure_class) safe_next_action = PROGRESS_NEXT_ACTION[failure_class];
+  else if (status === "complete") safe_next_action = PROGRESS_NEXT_ACTION.complete;
+  else if (stage === "recover_missing_snapshot") safe_next_action = PROGRESS_NEXT_ACTION.recover_missing_snapshot;
+  const view = {
+    schema: D1_PUBLICATION_PROGRESS_SCHEMA,
+    run_id: cleanProgressToken(runId),
+    run_attempt: cleanProgressToken(runAttempt),
+    revision: cleanProgressToken(revision),
+    stage: cleanProgressToken(stage) || "publish",
+    generation: Number.isInteger(generation) ? generation : null,
+    completed_batches: completed,
+    total_batches: total,
+    ms_since_last_committed_progress: Math.max(0, Math.round(sinceCommittedMs)),
+    elapsed_ms: Math.max(0, Math.round(elapsedMs)),
+    failure_class,
+    safe_next_action,
+    status,
+  };
+  if (Number.isInteger(remoteCommandCount) && remoteCommandCount >= 0) {
+    view.remote_command_count = remoteCommandCount;
+  }
+  return view;
+}
+
+/** Classify a fence rejection without copying holder ids or statement text. */
+export function classifyFenceStop({ reason, completedBatches, currentHolder, holder } = {}) {
+  if (reason === "stale_generation" || (currentHolder && holder && currentHolder !== holder)) {
+    return "stale_holder";
+  }
+  if ((completedBatches || 0) === 0) return "refused_pre_write";
+  return "stale_holder";
+}
+
+/**
+ * Record one committed batch. A batch id already present is a duplicate
+ * checkpoint and does not increase the completed count. Callers must not call
+ * this after a write that failed to commit.
+ */
+export function commitProgressBatch(receipt, entry) {
+  if (receipt.completed_batches.some((batch) => batch.batch_id === entry.batch_id)) {
+    return { advanced: false, failure_class: "duplicate_checkpoint" };
+  }
+  receipt.completed_batches.push(entry);
+  return { advanced: true, failure_class: null };
+}
 
 export const DEFAULT_MAX_OPS_PER_BATCH = 500;
 export const DEFAULT_MAX_ATTEMPTS = 4;
@@ -423,6 +521,8 @@ export async function publishBounded({
   backoffMs = DEFAULT_BACKOFF_MS,
   now = () => Date.now(),
   wait = sleep,
+  monotonicNow = () => performance.now(),
+  progressContext = null,
 }) {
   if (!Number.isInteger(maxAttempts) || maxAttempts < 1) fail("maxAttempts must be a positive integer");
   if (!Number.isInteger(backoffMs) || backoffMs < 0) fail("backoffMs must be a non-negative integer");
@@ -441,7 +541,36 @@ export async function publishBounded({
       manifestFingerprint: batchPlan.manifest_fingerprint, totalBatches: batchPlan.batches.length,
     });
   }
-  if (receipt.status === "complete") return receipt;
+  const startedMono = monotonicNow();
+  let lastCommitMono = startedMono;
+  const emitProgress = (failureClass = null) => {
+    if (!progressContext) return null;
+    const at = monotonicNow();
+    const remoteCommandCount = typeof progressContext.remoteCommandCount === "function"
+      ? progressContext.remoteCommandCount()
+      : null;
+    const view = publicationProgressView({
+      runId: progressContext.runId,
+      runAttempt: progressContext.runAttempt,
+      revision: progressContext.revision,
+      stage: progressContext.stage || "publish",
+      generation: batchPlan.generation,
+      completed: receipt.completed_batches.length,
+      total: batchPlan.batches.length,
+      elapsedMs: at - startedMono,
+      sinceCommittedMs: at - lastCommitMono,
+      failureClass,
+      remoteCommandCount: Number.isInteger(remoteCommandCount) ? remoteCommandCount : null,
+      receiptStatus: receipt.status,
+    });
+    progressContext.onProgress?.(view);
+    return view;
+  };
+
+  if (receipt.status === "complete") {
+    emitProgress(null);
+    return receipt;
+  }
 
   // The fence is settled once before any batch is rendered or executed, so a
   // stale generation is rejected without a single visible mutation — including
@@ -450,9 +579,16 @@ export async function publishBounded({
   if (gate.fenced) {
     recordFenceRejection(receipt, gate, batchPlan.batches[resumeIndex(batchPlan.batches, receipt)] || null);
     writeCheckpoint(checkpointPath, receipt);
+    emitProgress(classifyFenceStop({
+      reason: gate.outcome?.reason,
+      completedBatches: receipt.completed_batches.length,
+      currentHolder: gate.outcome?.current_holder,
+      holder,
+    }));
     return receipt;
   }
   receipt.fence = gate.outcome || null;
+  emitProgress(receipt.completed_batches.length === 0 ? (progressContext?.openingClass || null) : null);
 
   const entryCache = new Map();
   const startIndex = resumeIndex(batchPlan.batches, receipt);
@@ -466,12 +602,18 @@ export async function publishBounded({
     // file. Markers from an abandoned prior generation must not match.
     if (appliedBatchStore && await appliedBatchStore.has(batch.batch_id, batch)) {
       const recoveredAt = new Date(now()).toISOString();
-      receipt.completed_batches.push({
+      const committed = commitProgressBatch(receipt, {
         batch_id: batch.batch_id, model_id: batch.model_id, partition: batch.partition, ordinal: batch.ordinal,
         ops_applied: batch.op_count, attempt: 0, recovered: true, started_at: recoveredAt, finished_at: recoveredAt,
       });
+      if (!committed.advanced) {
+        emitProgress("duplicate_checkpoint");
+        continue;
+      }
+      lastCommitMono = monotonicNow();
       receipt.next_batch_id = index + 1 < batchPlan.batches.length ? batchPlan.batches[index + 1].batch_id : null;
       writeCheckpoint(checkpointPath, receipt);
+      emitProgress(null);
       await renewBeforeNextBatch({ batchPlan, index, fenceStore, fenceLedger, holder, fingerprint, now });
       continue;
     }
@@ -482,6 +624,12 @@ export async function publishBounded({
     if (boundary.fenced) {
       recordFenceRejection(receipt, boundary, batch);
       writeCheckpoint(checkpointPath, receipt);
+      emitProgress(classifyFenceStop({
+        reason: boundary.outcome?.reason,
+        completedBatches: receipt.completed_batches.length,
+        currentHolder: boundary.outcome?.current_holder,
+        holder,
+      }));
       return receipt;
     }
 
@@ -512,6 +660,7 @@ export async function publishBounded({
           receipt.stopped_reason = `${classification} error on attempt ${attempt} of batch ${batch.batch_id}: ${error?.message || error}`;
           receipt.next_batch_id = batch.batch_id;
           writeCheckpoint(checkpointPath, receipt);
+          emitProgress("failed_write");
           return receipt;
         }
         await wait(backoffMs * 2 ** (attempt - 1));
@@ -523,21 +672,29 @@ export async function publishBounded({
       receipt.stopped_reason = `permanent error on attempt ${attempt} of batch ${batch.batch_id}: atomic D1 checkpoint marker missing after execution`;
       receipt.next_batch_id = batch.batch_id;
       writeCheckpoint(checkpointPath, receipt);
+      emitProgress("failed_write");
       return receipt;
     }
 
-    receipt.completed_batches.push({
+    const committed = commitProgressBatch(receipt, {
       batch_id: batch.batch_id, model_id: batch.model_id, partition: batch.partition, ordinal: batch.ordinal,
       ops_applied: batch.op_count, attempt, recovered, started_at: startedAt, finished_at: new Date(now()).toISOString(),
     });
+    if (!committed.advanced) {
+      emitProgress("duplicate_checkpoint");
+      continue;
+    }
+    lastCommitMono = monotonicNow();
     receipt.next_batch_id = index + 1 < batchPlan.batches.length ? batchPlan.batches[index + 1].batch_id : null;
     writeCheckpoint(checkpointPath, receipt);
+    emitProgress(null);
     await renewBeforeNextBatch({ batchPlan, index, fenceStore, fenceLedger, holder, fingerprint, now });
   }
 
   receipt.status = "complete";
   receipt.next_batch_id = null;
   writeCheckpoint(checkpointPath, receipt);
+  emitProgress(null);
   return receipt;
 }
 

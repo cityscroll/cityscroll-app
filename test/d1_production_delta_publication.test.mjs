@@ -1045,6 +1045,7 @@ test("missing-snapshot recovery honors the incremental kill switch wiring", () =
     workflow.indexOf("- name: Record published D1 fingerprint"),
   );
   assert.match(recovery, /d1_production_delta\.mjs recover-missing-snapshot/);
+  assert.match(recovery, /--progress-out \.\.\/\.artifacts\/d1-publication-progress\.json/);
   assert.match(recovery, /incremental-enabled == 'true'/);
   assert.match(recovery, /status == 'missing'/);
   assert.match(workflow, /reason="incremental-publication-disabled"/);
