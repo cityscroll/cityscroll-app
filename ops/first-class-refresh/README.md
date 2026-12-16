@@ -180,6 +180,28 @@ node tools/refresh_owner_epoch.mjs --entry hosted-all-tier --phase acquire --sco
 Reversal is reverting the commit that added the manifest check. The revert
 does not change producers, credentials, schedules, or incidents.
 
+## Schedule retirement
+
+`tools/schedule_retirement.mjs` reads a verified retirement decision. It
+removes the hosted all-tier trigger and the warehouse data pull-request
+trigger only when that decision is resumed, every applicable clock and group
+has one installed scheduled execution, and the deployed production receipt
+shows a single fire. A manual chain, a pending first tick, a missed interval,
+or a stale authorization leaves the schedules unchanged even if delivery is
+healthy. Hooks and generated data pull-request paths are recorded only for
+proven cohorts. Other jobs and the operational readback stay. The rollback
+entry is version 1 and inert until a deployed writer holds the fence.
+
+```sh
+node --test test/schedule_retirement.test.mjs
+node tools/schedule_retirement.mjs --verify
+node tools/schedule_retirement.mjs reversal
+git revert HEAD
+```
+
+The reversal prints those commands. It does not change producers, credentials,
+schedules, or incidents. A pull-request checkout never deactivates a trigger.
+
 ## Installing the scheduled job
 
 `com.cityscroll.first-class-refresh.plist` and `run-warehouse-refresh.sh` are a

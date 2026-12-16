@@ -57,6 +57,13 @@ due_count="$("$node" -p 'JSON.parse(require("node:fs").readFileSync(0)).due_coun
 mkdir -p .artifacts
 owner_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 "$node" "$owner_root/tools/refresh_owner_epoch.mjs" --entry warehouse-job --phase acquire --scope owned --write-ticket .artifacts/refresh-owner-epoch-ticket.json
+retirement="$("$node" "$owner_root/tools/schedule_retirement.mjs" --workflow-gate --surface warehouse)"
+case "$retirement" in
+  deactivate=true*)
+    echo "warehouse data PR trigger retired for proven cohorts"
+    exit 0
+    ;;
+esac
 receipt_args=()
 failed=0
 
