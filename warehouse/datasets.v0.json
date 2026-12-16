@@ -37,6 +37,19 @@
       "default_limit": 50,
       "wh02_full_export": true,
       "soda_order": "start_date DESC, request_id DESC",
+      "bulk_export": {
+        "strategy": "soda_verified_pages",
+        "key": "request_id",
+        "key_type": "number",
+        "vintage_field": "start_date",
+        "page_size": 10000,
+        "min_row_count": 40000,
+        "max_rows": 250000,
+        "max_bytes": 1073741824,
+        "total_timeout_s": 1800,
+        "request_timeout_s": 120,
+        "polite_delay_s": 0.5
+      },
       "required_fields": [
         "request_id",
         "start_date",
@@ -46,7 +59,7 @@
         "contract_amount",
         "vendor_name"
       ],
-      "notes": "WH-02 first bulk pick. Full rows.csv under --bulk --ack-large."
+      "notes": "WH-02 first bulk pick. The legacy rows.csv export answers HTTP 410, so --bulk --ack-large acquires the complete set through verified resource-API pages (bulk_export)."
     },
     "city-record": {
       "id": "city-record",

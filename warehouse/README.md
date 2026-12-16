@@ -12,7 +12,7 @@ Design authority: estate vision report
    a time (never parallel City Record + payroll + ZAP).
 3. **CPU-disciplined** — never repeat the OpenL3 full-blast CPU hog. Ingest is
    single-job, headroom-gated, `taskpolicy -b` / `nice` wrapped. Tiny `$limit`
-   by default; full `rows.csv` only via `--bulk --ack-large`.
+   by default; a complete export only via `--bulk --ack-large`.
 
 ## Layout
 
@@ -172,7 +172,7 @@ requires at least three completed historical cycles before the held-out cycle.
 | **Single-job lock** | `warehouse/.ingest.lock` — second concurrent ingest exits |
 | **Headroom gate** | Calls estate `headroom.py --json`; CONSTRAINED refuses (override only with `--force-headroom` for tiny proof) |
 | **Row caps** | Default ≤50; soft ack above 1000 (`--ack-large`); hard cap 10k on SODA `$limit` without ack |
-| **Bulk export** | `--bulk --ack-large` → full `rows.csv?accessType=DOWNLOAD` (still one job + headroom + wrap) |
+| **Bulk export** | `--bulk --ack-large` → complete export (still one job + headroom + wrap). A dataset declaring `bulk_export` uses verified resource-API pages; the rest still name `rows.csv?accessType=DOWNLOAD` |
 | **taskpolicy / nice** | Live/bulk convert path runs under `headroom.py wrap` → `taskpolicy -b` |
 | **DuckDB threads** | `PRAGMA threads=1` on convert + catalog |
 | **One dataset per invocation** | No fan-out multi-source bulk download in this CLI |
@@ -337,7 +337,28 @@ conditioning belongs in a separate model.
 - Receipts record sha256, row counts, source mode (`fixture` | `soda_limit` |
   `soda_bulk`), headroom snapshots, and catalog registration.
 - `--resume` skips stages whose outputs already exist for that snapshot.
-- Full `rows.csv?accessType=DOWNLOAD` is the WH-02 path (`--bulk --ack-large`).
+- Full `rows.csv?accessType=DOWNLOAD` was the WH-02 path (`--bulk --ack-large`).
+  The publisher now answers that export with HTTP 410, and the runner reports
+  it as a failure rather than keeping an older snapshot quietly.
+- A dataset that declares `bulk_export` in `datasets.v0.json` (Recent Contract
+  Awards) acquires the complete set from the supported resource API instead,
+  in key-ordered pages (`scripts/soda_verified_export.py`). The export is
+  accepted only when the publisher's schema lists every required field and
+  every page carries that header; the rows acquired equal the publisher's
+  count and sit inside the declared floor and ceiling; the key is present,
+  unique and ascending across pages; the newest record is the publisher's
+  newest and not older than the last accepted export; and the publisher's
+  census and update stamp are the same before and after paging. Row, byte and
+  wall-clock bounds apply to the whole run. Pages are staged privately and the
+  snapshot file is replaced by one rename after every check passes, so a
+  refused or interrupted run leaves the last accepted raw file, parquet and
+  catalog as they were. The receipt records the SHA-256 and whether it equals
+  the last accepted export. The contract runs against a loopback fake
+  publisher:
+
+  ```bash
+  node --test test/warehouse_verified_export.test.mjs
+  ```
 - The one-source delta proof is City Record only. It uses the source-specific
   exclusive `(start_date, request_id)` cursor and writes deterministic UTF-8 CSV
   under `raw/city-record/delta_date=YYYY-MM-DD/`, with a

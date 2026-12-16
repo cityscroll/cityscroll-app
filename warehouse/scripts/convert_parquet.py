@@ -73,8 +73,12 @@ def csv_to_parquet(
 ) -> dict:
     duckdb = _duckdb()
     parquet_path.parent.mkdir(parents=True, exist_ok=True)
-    if parquet_path.exists():
-        parquet_path.unlink()
+    # Convert beside the target and rename only after the row count is read
+    # back, so a failed conversion never removes or truncates the parquet the
+    # catalog already serves. The staging name stays outside the *.parquet glob.
+    final_path = parquet_path
+    parquet_path = final_path.with_name(final_path.name + ".converting")
+    parquet_path.unlink(missing_ok=True)
 
     csv_lit = _sql_str(csv_path)
     pq_lit = _sql_str(parquet_path)
@@ -103,8 +107,13 @@ def csv_to_parquet(
                 f"DESCRIBE SELECT * FROM read_parquet({pq_lit})"
             ).fetchall()
         ]
-    finally:
+    except BaseException:
         con.close()
+        parquet_path.unlink(missing_ok=True)
+        raise
+    con.close()
+    parquet_path.replace(final_path)
+    parquet_path = final_path
 
     return {
         "parquet_path": str(parquet_path),

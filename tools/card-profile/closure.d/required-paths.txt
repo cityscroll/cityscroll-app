@@ -1884,6 +1884,7 @@ tools/read_rum_drift.mjs
 tools/rebuild_flywheel_ledger.mjs
 tools/reconcile-money-ledger.mjs
 tools/reconcile_architecture.mjs
+tools/reconcile_recipient_suppressions.mjs
 tools/refresh_land_zap_freshness.mjs
 tools/release_surface_reconciliation.mjs
 tools/render_alert_temporal_email.mjs
