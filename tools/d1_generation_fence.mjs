@@ -344,6 +344,15 @@ async function conditionalClaim({ store, ledger, prior, holder, fingerprint, wat
   return { result: reclaim ? "reclaimed" : "claimed", claimed: true, retry: false, generation, state: next, audit };
 }
 
+// The recovery runner may disappear before it can check a D1 transaction
+// marker. Elapsed time cannot prove that the write never reached D1. Only
+// completion or explicit abandonment after reconciliation releases this hold.
+function refuseUnresolvedRecovery(prior, atMs) {
+  if (prior?.status === "accepted" && prior.recovery === true && !active(prior, atMs)) {
+    fail("recovery reconciliation required before reclaiming this generation");
+  }
+}
+
 /** Claim the next generation, or return a safe busy/lost-race result. */
 export async function claimGeneration({ store, ledger = null, holder, fingerprint, watermarks, now = Date.now(), leaseMs = DEFAULT_LEASE_MS }) {
   requireStore(store);
@@ -353,6 +362,7 @@ export async function claimGeneration({ store, ledger = null, holder, fingerprin
   validateWatermarks(watermarks);
   const atMs = nowMs(now);
   const prior = await readState(store);
+  refuseUnresolvedRecovery(prior, atMs);
   if (active(prior, atMs)) {
     return { result: "busy", claimed: false, retry: true, generation: prior.generation, state: prior };
   }
@@ -368,6 +378,7 @@ export async function reclaimGeneration({ store, ledger = null, holder, fingerpr
   validateWatermarks(watermarks);
   const atMs = nowMs(now);
   const prior = await readState(store);
+  refuseUnresolvedRecovery(prior, atMs);
   if (!prior || !(prior.status === "claimed" || prior.status === "accepted") || active(prior, atMs)) {
     return { result: "not-reclaimable", claimed: false, retry: Boolean(active(prior, atMs)), generation: prior?.generation ?? null, state: prior };
   }
@@ -466,6 +477,7 @@ export function fenceOutcome({ result, reason, generation = null, holder = null,
  * caller's receipt.
  */
 export async function checkGenerationCommit({
+  recovery = false,
   store, ledger = null, generation, holder, fingerprint, now = Date.now(),
   staleReadWaitMs = DEFAULT_STALE_READ_WAIT_MS, staleReadPollMs = DEFAULT_STALE_READ_POLL_MS, sleep = defaultSleep,
 }) {
@@ -504,11 +516,11 @@ export async function checkGenerationCommit({
     outcome: fenceOutcome({ result: "accepted", reason: "generation_held", generation, holder, state, observedAt: atMs }),
     state,
   });
-  if (prior.status === "accepted") {
+  if (prior.status === "accepted" && (!recovery || prior.recovery === true)) {
     await writeLedger(ledger, prior);
     return accept(prior);
   }
-  const next = { ...prior, status: "accepted", accepted_at: isoTimestamp(atMs) };
+  const next = { ...prior, status: "accepted", accepted_at: isoTimestamp(atMs), ...(recovery ? { recovery: true } : {}) };
   const accepted = await store.compareAndSet(prior.generation, next);
   if (!accepted) return reject("lost_race", await readState(store));
   await writeLedger(ledger, next);

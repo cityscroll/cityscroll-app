@@ -15,7 +15,7 @@ import {
   publishBounded,
 } from "../tools/d1_bounded_publisher.mjs";
 import { planDelta, snapshotFor, watermarksFromSnapshot } from "../tools/d1_delta_plan.mjs";
-import { claimGeneration, createMemoryStateStore } from "../tools/d1_generation_fence.mjs";
+import { abandonGeneration, checkGenerationCommit, claimGeneration, createMemoryStateStore, reclaimGeneration, renewGeneration } from "../tools/d1_generation_fence.mjs";
 import { loadManifest } from "../tools/d1_manifest.mjs";
 import {
   createWranglerD1PublicationAdapter,
@@ -384,7 +384,7 @@ test("both recovery cleanup contexts preserve an unresolved write marker", () =>
   const dir = mkdtempSync(join(tmpdir(), "recovery-cleanup-"));
   const markerDir = join(dir, ".artifacts", "d1-missing-snapshot-recovery");
   const markerPath = join(markerDir, "unconfirmed-write.json");
-  const guard = join(ROOT, "tools", "d1_recovery_cleanup_guard.mjs");
+  const guard = join(ROOT, "tools", "guard_recovery_cleanup.mjs");
   mkdirSync(join(dir, "worker"), { recursive: true });
   mkdirSync(markerDir, { recursive: true });
   try {
@@ -417,4 +417,20 @@ test("both recovery cleanup contexts preserve an unresolved write marker", () =>
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("an interrupted recovery stays fenced on another runner after lease expiry until reconciled", async () => {
+  const store = createMemoryStateStore();
+  const claim = { store, holder: "first", fingerprint, watermarks: {}, now: 1000, leaseMs: 1000 };
+  const { generation } = await claimGeneration(claim);
+  const first = { ...claim, generation, recovery: true };
+  assert.equal((await checkGenerationCommit(first)).committable, true);
+  assert.equal((await renewGeneration({ ...first, now: 1500 })).renewed, true);
+  const next = { ...claim, now: 3000, holder: "second" };
+  for (const attempt of [claimGeneration, reclaimGeneration]) {
+    await assert.rejects(attempt(next), /reconciliation required/);
+  }
+  assert.equal((await checkGenerationCommit({ ...first, now: 3000 })).committable, false);
+  assert.equal((await abandonGeneration({ ...first, now: 3100 })).abandoned, true);
+  assert.equal((await claimGeneration({ ...next, now: 3200 })).generation, generation + 1);
 });
