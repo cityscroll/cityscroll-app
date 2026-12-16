@@ -739,7 +739,7 @@
     {
       "builder": "tools/build_dos_entities_vendor_lookup.mjs",
       "disposition": "acquired-by-first-class-refresh",
-      "reason": "Its batch rebuild is the declared acquisition and builder of the dos-entities first-class artifact; CI --check verifies the committed vendor lookup."
+      "reason": "Its --from-soda --exact-only rebuild is the declared acquisition and builder of the dos-entities first-class artifact. CI --check verifies the committed active-vendor lookup and does not query the publisher."
     },
     {
       "builder": "tools/build_doing_business_warehouse_lookup.mjs",

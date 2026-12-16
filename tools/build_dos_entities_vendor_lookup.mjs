@@ -1,44 +1,73 @@
 #!/usr/bin/env node
 /**
- * Batch DOS active-entity lookup for known CityScroll vendor stems.
+ * Exact NY Department of State lookup for the active vendor population.
  *
- *   node tools/build_dos_entities_vendor_lookup.mjs --fixture
  *   node tools/build_dos_entities_vendor_lookup.mjs --check
- *   node tools/build_dos_entities_vendor_lookup.mjs --from-soda [--limit N]
+ *   node tools/build_dos_entities_vendor_lookup.mjs --from-soda --exact-only [--batch N]
+ *   node tools/build_dos_entities_vendor_lookup.mjs --fixture
  *
- * Request spacing is at least 1,100 ms (robots Crawl-delay 1). Inject waitFn/now
- * for tests. On failed/empty source, keeps the last verified artifact and exits
- * non-zero.
+ * Active population: a published prime-vendor name on a registered contract
+ * whose registration_date is inside the trailing 24 months, or a Checkbook
+ * Spending payee whose fiscal year overlaps that window. Payments are held by
+ * fiscal year (July 1 through June 30), not by check date. Names are exact
+ * published strings and are not merged. A name with no usable date is counted
+ * as undated and is not treated as inactive.
+ *
+ * The scheduled refresh queries only names that are new or whose last result
+ * was not terminal, in rate-limited batches of exact name matches. Request
+ * spacing is at least 1,100 ms. Only one_match with a single record is linked.
+ * On a failed or empty source the last verified artifact is kept.
  */
 
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
   buildExactBatchQuery,
-  buildNameQuery,
-  lookupDosByName,
+  DOS_LANDING_URL,
   mapDosRow,
 } from "../entity_resolution/registers/dos_entities.mjs";
-import { vendorStem } from "../entity_resolution/normalizers/vendor_stem.mjs";
+import { vendorStemMatchKey } from "../site/vendor_stem.mjs";
+import { warehouseRoot } from "../warehouse/lib/catalog.mjs";
 import { decideRegisterPublish, stableStringify } from "../warehouse/lib/register_lookups.mjs";
+import { SERVE_LOOKUP_CONTRACTS } from "../warehouse/lib/serve_publish_contract.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "site", "data", "dos_entities_vendor_lookup.json");
+const CACHE = path.join(warehouseRoot(), "receipts", "dos_entities_vendor_name_cache.json");
 const MIN_SPACING_MS = 1100;
 const SCHEMA = "cityscroll.dos_entities_vendor_lookup.v1";
+const CACHE_SCHEMA = "cityscroll.dos_entities_vendor_name_cache.v1";
+const EXACT_BATCH = 10;
+const MAX_FAILED_BATCHES = 3;
+const MAX_NAMES_PER_RUN = 25_000;
+const TRANSIENT = new Set([408, 425, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524]);
+/** Leave headroom for the other imports under the 12 MiB Pages Functions JSON budget. */
+const SERVE_FILE_MAX_BYTES = 8 * 1024 * 1024;
+
+export const ACTIVE_WINDOW_MONTHS = 24;
+const MIN_ACTIVE_VENDOR_POPULATION = SERVE_LOOKUP_CONTRACTS.dos_entities.min_active_vendor_population;
+export const POPULATION_RULE = "Distinct published prime-vendor names with a registered-contract registration_date in the trailing 24 months, plus distinct Checkbook Spending payees whose fiscal year overlaps that window. A fiscal year runs from July 1 through June 30. Names are exact published strings and are not merged. A name with no usable date is undated, not inactive.";
+
+const TERMINAL = new Set(["one_match", "several_matches", "no_match", "refused"]);
 
 function parseArgs(argv) {
-  const out = { check: false, fixture: false, fromSoda: false, exactOnly: false, limit: null };
+  const out = {
+    check: false,
+    fixture: false,
+    fromSoda: false,
+    exactOnly: false,
+    batch: null,
+  };
   for (let i = 2; i < argv.length; i++) {
     if (argv[i] === "--check") out.check = true;
     else if (argv[i] === "--fixture") out.fixture = true;
     // determinism-lint: allow external-data opt-in SODA acquisition flag; --check never sets it
     else if (argv[i] === "--from-soda") out.fromSoda = true;
     else if (argv[i] === "--exact-only") out.exactOnly = true;
-    else if (argv[i] === "--limit") out.limit = Number(argv[++i]);
+    else if (argv[i] === "--batch") out.batch = Number(argv[++i]);
   }
   return out;
 }
@@ -47,42 +76,291 @@ function sha256(text) {
   return createHash("sha256").update(text).digest("hex");
 }
 
+function readJson(file) {
+  return JSON.parse(readFileSync(file, "utf8"));
+}
+
 function loadExisting() {
   if (!existsSync(OUT)) return null;
   try {
-    return JSON.parse(readFileSync(OUT, "utf8"));
+    return readJson(OUT);
   } catch {
     return null;
   }
 }
 
-function collectVendorNames({ limit = null } = {}) {
-  const counts = new Map();
-  const bump = (value) => {
-    const key = String(value || "").trim();
-    if (key) counts.set(key, (counts.get(key) || 0) + 1);
-  };
-  const ocpPath = path.join(ROOT, "site/data/ocp_awards_warehouse_lookup.json");
-  if (existsSync(ocpPath)) {
-    const ocp = JSON.parse(readFileSync(ocpPath, "utf8"));
-    for (const r of ocp.rows || []) if (r.vendor_name) bump(r.vendor_name);
+function loadCheckpoint() {
+  if (!existsSync(CACHE)) return [];
+  try {
+    const doc = readJson(CACHE);
+    return doc.schema === CACHE_SCHEMA && Array.isArray(doc.names) ? doc.names : [];
+  } catch {
+    return [];
   }
-  const shardDir = path.join(ROOT, "site/data/analytics_registered_contracts");
-  if (existsSync(shardDir)) {
-    for (const name of readdirSync(shardDir).filter((f) => f.startsWith("shard-") && f.endsWith(".json"))) {
-      const doc = JSON.parse(readFileSync(path.join(shardDir, name), "utf8"));
-      const rows = doc.rows || doc.records || [];
-      for (const r of rows) {
-        const v = r.prime_vendor || r.vendor_name;
-        if (v) bump(v);
-      }
+}
+
+export function subtractCalendarMonths(isoDay, months) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDay || ""));
+  if (!match || !Number.isInteger(months)) return null;
+  const day = Number(match[3]);
+  const cursor = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, 1));
+  cursor.setUTCMonth(cursor.getUTCMonth() - months);
+  const last = new Date(Date.UTC(cursor.getUTCFullYear(), cursor.getUTCMonth() + 1, 0)).getUTCDate();
+  cursor.setUTCDate(Math.min(day, last));
+  return cursor.toISOString().slice(0, 10);
+}
+
+export function fiscalYearOverlapsWindow(fiscalYear, windowStart, windowEnd) {
+  const year = Number(fiscalYear);
+  if (!Number.isInteger(year) || !windowStart || !windowEnd) return false;
+  const start = `${year - 1}-07-01`;
+  const end = `${year}-06-30`;
+  return start <= windowEnd && end >= windowStart;
+}
+
+function isoDay(value) {
+  const match = /^(\d{4}-\d{2}-\d{2})/.exec(String(value || "").trim());
+  if (!match) return null;
+  const date = new Date(match[1]);
+  return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === match[1] ? match[1] : null;
+}
+
+function nameKey(value) {
+  return String(value || "").trim().toUpperCase();
+}
+
+export function populationFromRows({ registeredRows = [], paymentRows = [], asOfDay } = {}) {
+  const windowEnd = isoDay(asOfDay);
+  const windowStart = subtractCalendarMonths(windowEnd, ACTIVE_WINDOW_MONTHS);
+  if (!windowEnd || !windowStart) {
+    return { available: false, reason: "population_as_of_unavailable" };
+  }
+  const registered = new Set();
+  const payments = new Set();
+  const paymentFiscalYears = new Set();
+  let registeredUndated = 0;
+  let paymentsUndated = 0;
+  for (const row of registeredRows) {
+    const name = String(row?.prime_vendor || row?.vendor_name || "").trim();
+    if (!name) continue;
+    const day = isoDay(row?.registration_date);
+    if (!day) {
+      registeredUndated += 1;
+      continue;
+    }
+    if (day >= windowStart && day <= windowEnd) registered.add(name);
+  }
+  for (const row of paymentRows) {
+    const name = String(row?.payee_name || row?.vendor_name || "").trim();
+    if (!name) continue;
+    if (!/^\d{4}$/.test(String(row?.fiscal_year ?? ""))) {
+      paymentsUndated += 1;
+      continue;
+    }
+    if (fiscalYearOverlapsWindow(row.fiscal_year, windowStart, windowEnd)) {
+      payments.add(name);
+      paymentFiscalYears.add(Number(row.fiscal_year));
     }
   }
-  let list = [...counts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .map(([name]) => name);
-  if (limit != null) list = list.slice(0, limit);
-  return list;
+  const names = [...new Set([...registered, ...payments])].sort((a, b) => a.localeCompare(b));
+  return {
+    available: true,
+    asOfDay: windowEnd,
+    windowStart,
+    names,
+    registered_contracts: registered.size,
+    checkbook_payments: payments.size,
+    checkbook_fiscal_years: [...paymentFiscalYears].sort((a, b) => a - b),
+    registered_contracts_undated: registeredUndated,
+    checkbook_payments_undated: paymentsUndated,
+  };
+}
+
+export function collectActiveVendorPopulation({ root = ROOT } = {}) {
+  const contractsPath = path.join(root, "site/data/analytics_registered_contracts.json");
+  const paymentsPath = path.join(root, "site/data/analytics_payments.json");
+  const shardDir = path.join(root, "site/data/analytics_registered_contracts");
+  if (!existsSync(contractsPath) || !existsSync(paymentsPath) || !existsSync(shardDir)) {
+    return { available: false, reason: "population_inputs_absent" };
+  }
+  const head = readJson(contractsPath);
+  const payments = readJson(paymentsPath);
+  if (!Array.isArray(head.shards) || !head.shards.length || !Array.isArray(payments.rows)
+    || payments.population?.grouped_rows !== payments.rows.length
+    || !isoDay(head.generated_at) || !isoDay(payments.snapshot_date)) {
+    return { available: false, reason: "population_inputs_invalid" };
+  }
+  const registeredRows = [];
+  for (const shard of head.shards) {
+    if (!/^analytics_registered_contracts\/shard-\d+\.json$/.test(shard.path)) {
+      return { available: false, reason: "population_contract_shard_invalid" };
+    }
+    const shardPath = path.join(root, "site/data", shard.path);
+    if (!existsSync(shardPath)) return { available: false, reason: "population_contract_shard_absent" };
+    const { rows } = readJson(shardPath);
+    if (!Array.isArray(rows) || rows.length !== shard.row_count) {
+      return { available: false, reason: "population_contract_shard_invalid" };
+    }
+    for (const row of rows) registeredRows.push(row);
+  }
+  if (registeredRows.length !== head.row_count) {
+    return { available: false, reason: "population_contract_count_invalid" };
+  }
+  const asOfDay = [isoDay(head.generated_at), isoDay(payments.snapshot_date)].sort()[0];
+  return populationFromRows({ registeredRows, paymentRows: payments.rows, asOfDay });
+}
+
+function serveRecord(record) {
+  if (!/^\d+$/.test(record?.register_record_id) || !record.name || record.source_url !== DOS_LANDING_URL) return null;
+  return {
+    register_record_id: record.register_record_id,
+    name: record.name,
+    entity_type: record.entity_type,
+    status: record.status,
+    source_url: record.source_url,
+    address: record.address?.text ? { text: record.address.text } : null,
+    published: {
+      jurisdiction: record.published?.jurisdiction,
+      county: record.published?.county,
+      initial_dos_filing_date: record.published?.initial_dos_filing_date,
+    },
+  };
+}
+
+function outcomeKey(name) {
+  return sha256(nameKey(name));
+}
+
+function cacheEntry(name, outcome, queriedAt, records = []) {
+  return {
+    key: outcomeKey(name),
+    outcome,
+    queried_at: queriedAt,
+    ...(outcome === "one_match" ? { record: serveRecord(records[0]) } : {}),
+  };
+}
+
+export function assembleLookup({
+  population,
+  cacheEntries,
+  collected_at,
+  requests = 0,
+}) {
+  const wanted = new Set((population?.names || []).map(outcomeKey));
+  const byKey = new Map();
+  for (const entry of cacheEntries || []) {
+    const key = entry.key ?? outcomeKey(entry.name);
+    if (!key || !wanted.has(key)) continue;
+    byKey.set(key, entry);
+  }
+  const counts = {
+    one_match: 0,
+    several_matches: 0,
+    candidates_only: 0,
+    truncated: 0,
+    no_match: 0,
+    refused: 0,
+    source_unavailable: 0,
+  };
+  let considered = 0;
+  const stemRecords = new Map();
+  const stemBlocked = new Set();
+  const storedOutcomes = [];
+  for (const name of population.names) {
+    const entry = byKey.get(outcomeKey(name));
+    const outcome = entry?.outcome;
+    if (!outcome || !TERMINAL.has(outcome)) {
+      if (outcome) counts[outcome] = (counts[outcome] || 0) + 1;
+      continue;
+    }
+    // Retain the observed time and the single proof record beside each hashed
+    // query name. Unlinked outcomes need no publisher payload.
+    storedOutcomes.push([
+      outcomeKey(name), outcome, entry.queried_at,
+      ...(outcome === "one_match" ? [serveRecord(entry.record)] : []),
+    ]);
+    considered += 1;
+    counts[outcome] = (counts[outcome] || 0) + 1;
+    const stem = vendorStemMatchKey(name);
+    if (!stem) continue;
+    if (outcome !== "one_match") {
+      stemBlocked.add(stem);
+      continue;
+    }
+    const record = serveRecord(entry.record);
+    if (!record) {
+      stemBlocked.add(stem);
+      continue;
+    }
+    if (!stemRecords.has(stem)) stemRecords.set(stem, new Map());
+    stemRecords.get(stem).set(String(record.register_record_id), record);
+  }
+  const matches = [];
+  for (const [stem, records] of stemRecords) {
+    if (stemBlocked.has(stem) || records.size !== 1) continue;
+    const record = records.values().next().value;
+    matches.push({
+      stem,
+      input: record.name || stem,
+      status: "one_match",
+      records: [record],
+    });
+  }
+  matches.sort((a, b) => a.stem.localeCompare(b.stem));
+  const populationCount = population.names.length;
+  const oneMatch = counts.one_match;
+  return {
+    schema: SCHEMA,
+    collected_at,
+    source_url: "https://data.ny.gov/resource/n9v6-gdp6.json",
+    dataset_id: "n9v6-gdp6",
+    coverage: {
+      mode: "from_soda_exact",
+      population_rule: POPULATION_RULE,
+      population_as_of: population.asOfDay,
+      population_window_start: population.windowStart,
+      active_vendor_population: populationCount,
+      population_sources: {
+        registered_contracts: population.registered_contracts,
+        checkbook_payments: population.checkbook_payments,
+        checkbook_fiscal_years: population.checkbook_fiscal_years,
+        registered_contracts_undated: population.registered_contracts_undated,
+        checkbook_payments_undated: population.checkbook_payments_undated,
+      },
+      vendor_names_considered: considered,
+      vendor_names_pending: populationCount - considered,
+      matched_stems: matches.length,
+      outcomes: counts,
+      one_match_rate: populationCount ? Math.round((oneMatch / populationCount) * 1_000_000) / 1_000_000 : null,
+      requests,
+    },
+    spacing_ms: MIN_SPACING_MS,
+    link_policy: "candidate_only",
+    matches,
+    exact_name_outcomes: storedOutcomes,
+  };
+}
+
+function fitServeDocument(doc) {
+  const text = lookupText(doc);
+  if (Buffer.byteLength(text) > SERVE_FILE_MAX_BYTES) {
+    throw new Error(`DOS lookup exceeds its ${SERVE_FILE_MAX_BYTES} byte serve budget. Publish it through the R2 data plane before serving a larger artifact.`);
+  }
+  return doc;
+}
+
+// The acquisition outcomes share the existing artifact and stay one tuple per
+// line so a refresh remains reviewable. Only the serving projection is read by
+// the vendor document.
+function lookupText({ exact_name_outcomes: outcomes, ...doc }) {
+  const text = stableStringify(doc);
+  if (!outcomes) return text;
+  return `${text.trimEnd().slice(0, -1).trimEnd()},
+  "exact_name_outcomes": [
+${outcomes.map((row) => `    ${JSON.stringify(row)}`).join(",\n")}
+  ]
+}
+`;
 }
 
 export function assertRequestSpacing(timestamps, minMs = MIN_SPACING_MS) {
@@ -95,19 +373,19 @@ export function assertRequestSpacing(timestamps, minMs = MIN_SPACING_MS) {
 }
 
 async function defaultWait(ms) {
-  await new Promise((r) => setTimeout(r, ms));
+  await new Promise((resolveWait) => setTimeout(resolveWait, ms));
 }
 
-function writeLookup(doc) {
+function writeJsonAtomic(file, doc, serialize = stableStringify) {
   // determinism-lint: allow write non-check materialization output
-  mkdirSync(path.dirname(OUT), { recursive: true });
-  const text = stableStringify(doc);
-  const tmp = `${OUT}.tmp`;
+  mkdirSync(path.dirname(file), { recursive: true });
+  const text = serialize(doc);
+  const tmp = `${file}.${process.pid}.tmp`;
   // determinism-lint: allow write non-check materialization output
   writeFileSync(tmp, text);
   // determinism-lint: allow write non-check materialization output
-  renameSync(tmp, OUT);
-  return { path: OUT, sha256: sha256(text), bytes: Buffer.byteLength(text) };
+  renameSync(tmp, file);
+  return { path: file, sha256: sha256(text), bytes: Buffer.byteLength(text) };
 }
 
 function validateDoc(doc) {
@@ -117,50 +395,54 @@ function validateDoc(doc) {
   if (!doc.source_url) problems.push("source_url");
   if (!doc.coverage || typeof doc.coverage !== "object") problems.push("coverage");
   if (!Array.isArray(doc.matches)) problems.push("matches");
-  for (const m of doc.matches || []) {
-    if (!m.stem || !Array.isArray(m.records)) problems.push(`match ${m.stem}`);
+  for (const match of doc.matches || []) {
+    if (!match.stem || !Array.isArray(match.records)) problems.push(`match ${match.stem}`);
+    if (match.status === "one_match" && match.records.length !== 1) problems.push(`one_match ${match.stem}`);
+    if (match.status !== "one_match" || !serveRecord(match.records?.[0])) {
+      problems.push(`linked ${match.stem}`);
+    }
+  }
+  if (doc.coverage?.matched_stems !== doc.matches?.length) problems.push("matched_stems");
+  const population = doc.coverage?.active_vendor_population;
+  const considered = doc.coverage?.vendor_names_considered;
+  if (!Number.isInteger(population) || population < MIN_ACTIVE_VENDOR_POPULATION) {
+    problems.push("active_vendor_population");
+  }
+  if (!Number.isInteger(considered) || considered !== population) problems.push("vendor_names_considered");
+  if (doc.coverage?.vendor_names_pending !== 0) problems.push("vendor_names_pending");
+  if (doc.coverage?.one_match_rate !== Math.round((doc.coverage?.outcomes?.one_match / population) * 1_000_000) / 1_000_000) {
+    problems.push("one_match_rate");
   }
   return problems;
 }
 
-function buildFixtureDoc(collected_at) {
-  const matchSample = JSON.parse(readFileSync(
-    path.join(ROOT, "test/fixtures/entity_registers/dos_match_sample.json"),
-    "utf8",
-  ));
+function buildFixtureDoc(collectedAt) {
+  const matchSample = readJson(path.join(ROOT, "test/fixtures/entity_registers/dos_match_sample.json"));
   const dosDir = path.join(ROOT, "test/fixtures/entity_registers/dos");
-  const manifest = JSON.parse(readFileSync(path.join(dosDir, "manifest.json"), "utf8"));
-  const matches = [];
+  const manifest = readJson(path.join(dosDir, "manifest.json"));
   const byStem = new Map();
   for (const entry of manifest.entries) {
     if (!["nonprofit_single", "llc_single", "several_same_stem", "and_vs_ampersand"].includes(entry.id)) continue;
-    const rows = JSON.parse(readFileSync(path.join(ROOT, "test/fixtures/entity_registers", entry.file), "utf8"));
-    const records = rows.map((r) => mapDosRow(r, { queried_at: collected_at }));
-    const input = entry.input;
-    const stem = vendorStem(input);
-    if (!byStem.has(stem)) byStem.set(stem, { stem, input, status: "one_match", records: [] });
+    const rows = readJson(path.join(ROOT, "test/fixtures/entity_registers", entry.file));
+    const records = rows.map((row) => serveRecord(mapDosRow(row, { queried_at: collectedAt }))).filter(Boolean);
+    const stem = vendorStem(entry.input);
+    if (!byStem.has(stem)) byStem.set(stem, { stem, input: entry.input, status: "one_match", records: [] });
     const slot = byStem.get(stem);
-    for (const rec of records) {
-      if (!slot.records.some((x) => x.register_record_id === rec.register_record_id)) {
-        slot.records.push(rec);
-      }
+    for (const record of records) {
+      if (!slot.records.some((item) => item.register_record_id === record.register_record_id)) slot.records.push(record);
     }
     if (records.length > 1) slot.status = "several_matches";
   }
-  for (const slot of byStem.values()) matches.push(slot);
-
-  // Also fold one_match rows from the measured sample as stem keys without full records
-  // when we do not hold their response bodies — counts only.
+  const matches = [...byStem.values()];
   let oneMatchCount = 0;
   let severalCount = 0;
-  for (const n of matchSample.names || []) {
-    if (n.outcome === "one_match") oneMatchCount++;
-    if (n.outcome === "several_matches") severalCount++;
+  for (const name of matchSample.names || []) {
+    if (name.outcome === "one_match") oneMatchCount += 1;
+    if (name.outcome === "several_matches") severalCount += 1;
   }
-
   return {
     schema: SCHEMA,
-    collected_at,
+    collected_at: collectedAt,
     source_url: "https://data.ny.gov/resource/n9v6-gdp6.json",
     dataset_id: "n9v6-gdp6",
     coverage: {
@@ -172,7 +454,7 @@ function buildFixtureDoc(collected_at) {
       sample_candidates_only: matchSample.outcomes?.candidates_only ?? null,
       sample_truncated: matchSample.outcomes?.truncated ?? null,
       // determinism-lint: allow external-data opt-in SODA acquisition flag; --check never sets it
-      note: "Initial committed artifact seeded from recorded fixtures and the 300-name sample counts; live --from-soda fills matched records for the full vendor stem set.",
+      note: "Fixture seed. Live --from-soda --exact-only fills the active vendor population.",
     },
     spacing_ms: MIN_SPACING_MS,
     link_policy: "candidate_only",
@@ -180,170 +462,185 @@ function buildFixtureDoc(collected_at) {
   };
 }
 
-export async function buildFromSoda({
-  limit = null,
-  exactOnly = false,
-  previous = null,
+/** Assign only exact case-insensitive names, using the same key as SoQL. */
+export function assignExactBatch(batch, rows) {
+  const names = new Set(batch.map(nameKey));
+  const hits = new Map();
+  for (const row of rows) {
+    const key = nameKey(row?.current_entity_name);
+    if (!names.has(key)) continue;
+    if (!hits.has(key)) hits.set(key, []);
+    hits.get(key).push(row);
+  }
+  return hits;
+}
+
+export async function queryExactPopulation({
+  population,
+  previousCache = [],
+  batchNames = null,
   fetchImpl = fetch,
   waitFn = defaultWait,
-  // determinism-lint: allow clock acquisition receipt timestamp only outside --check
-  now = () => Date.now(),
-  // determinism-lint: allow clock acquisition receipt timestamp only outside --check
+  // determinism-lint: allow clock monotonic acquisition pacing only outside --check
+  now = () => performance.now(),
+  // determinism-lint: allow clock acquisition observation timestamp only outside --check
   collected_at = new Date().toISOString(),
+  onCheckpoint = null,
 } = {}) {
-  const names = collectVendorNames({ limit });
-  const timestamps = [];
-  const matchesByStem = new Map();
-  for (const prev of previous?.matches || []) {
-    if (prev?.stem && Array.isArray(prev.records) && prev.records.length) {
-      matchesByStem.set(prev.stem, prev);
-    }
+  if (!population?.available) {
+    const error = new Error(population?.reason || "population_unavailable");
+    error.code = population?.reason || "population_unavailable";
+    throw error;
   }
-  const counts = {
-    one_match: 0,
-    several_matches: 0,
-    candidates_only: 0,
-    truncated: 0,
-    no_match: 0,
-    refused: 0,
-    source_unavailable: 0,
-  };
-
+  const cache = new Map();
+  for (const entry of previousCache) {
+    const key = entry.key ?? outcomeKey(entry.name);
+    if (key && TERMINAL.has(entry.outcome)) cache.set(key, { ...entry, key });
+  }
+  const pending = [...new Map(population.names.map((name) => [outcomeKey(name), name])).values()]
+    .filter((name) => !cache.has(outcomeKey(name)));
+  const limited = batchNames == null ? pending : pending.slice(0, Math.max(0, batchNames));
+  const timestamps = [];
   const readRows = async (url) => {
-    const last = timestamps[timestamps.length - 1];
-    if (last != null) {
-      let gap = now() - last;
-      while (gap < MIN_SPACING_MS) {
-        await waitFn(MIN_SPACING_MS - gap + 25);
-        gap = now() - last;
+    let attempt = 0;
+    while (true) {
+      const last = timestamps[timestamps.length - 1];
+      if (last != null) {
+        let gap = now() - last;
+        while (gap < MIN_SPACING_MS) {
+          await waitFn(MIN_SPACING_MS - gap + 25);
+          gap = now() - last;
+        }
       }
+      timestamps.push(now());
+      let response;
+      try {
+        response = await fetchImpl(url, {
+          headers: { "User-Agent": "CityScrollRegisterAcquisition/1.0 (+https://cityscroll.org)" },
+          signal: AbortSignal.timeout(15_000),
+        });
+      } catch (error) {
+        attempt += 1;
+        if (attempt < 3) continue;
+        throw error;
+      }
+      if (!response.ok) {
+        if (TRANSIENT.has(response.status) && attempt < 2) {
+          attempt += 1;
+          continue;
+        }
+        const failure = new Error(`SODA ${response.status}`);
+        failure.upstream_status = response.status;
+        throw failure;
+      }
+      return response.json();
     }
-    timestamps.push(now());
-    const res = await fetchImpl(url, {
-      headers: { "User-Agent": "CityScrollRegisterAcquisition/1.0 (+https://cityscroll.org)" },
-    });
-    if (!res.ok) {
-      const err = new Error(`SODA ${res.status}`);
-      err.upstream_status = res.status;
-      throw err;
-    }
-    return res.json();
   };
 
-  // Exact batches of 10
-  const pending = [...names];
-  const resolved = new Set();
-  while (pending.length) {
-    const batch = pending.splice(0, 10);
-    const q = buildExactBatchQuery(batch);
-    if (!q.ok) continue;
-    let rows = [];
-    try {
-      rows = await readRows(q.url);
-    } catch {
-      counts.source_unavailable += batch.length;
+  let failedBatches = 0;
+  for (let index = 0; index < limited.length && failedBatches < MAX_FAILED_BATCHES; index += EXACT_BATCH) {
+    const batch = limited.slice(index, index + EXACT_BATCH);
+    const query = buildExactBatchQuery(batch);
+    if (!query.ok) {
+      for (const name of batch) {
+        const entry = cacheEntry(name, "refused", collected_at);
+        entry.reason = query.reason || "refused";
+        cache.set(outcomeKey(name), entry);
+      }
       continue;
     }
-    const byName = new Map();
-    for (const row of rows) {
-      const key = String(row.current_entity_name || "").trim().toUpperCase();
-      if (!byName.has(key)) byName.set(key, []);
-      byName.get(key).push(row);
+    const accepted = new Set(query.names);
+    let rows;
+    try {
+      rows = await readRows(query.url);
+    } catch {
+      rows = null;
     }
+    if (!Array.isArray(rows) || rows.length >= query.fetch_limit
+      || rows.some((row) => !accepted.has(nameKey(row?.current_entity_name)) || !/^\d+$/.test(row.dos_id))) {
+      for (const name of batch) cache.set(outcomeKey(name), cacheEntry(name, "source_unavailable", collected_at));
+      failedBatches += 1;
+      continue;
+    }
+    failedBatches = 0;
     for (const name of batch) {
-      const key = String(name).trim().toUpperCase();
-      const hit = byName.get(key);
-      if (hit?.length) {
-        const records = hit.map((r) => mapDosRow(r, { queried_at: collected_at }));
-        const stem = vendorStem(name);
-        matchesByStem.set(stem, {
-          stem,
-          input: name,
-          status: records.length === 1 ? "one_match" : "several_matches",
-          records,
-        });
-        counts[records.length === 1 ? "one_match" : "several_matches"]++;
-        resolved.add(stem);
-      } else if (exactOnly) {
-        counts.no_match++;
+      if (accepted.has(nameKey(name))) continue;
+      const entry = cacheEntry(name, "refused", collected_at);
+      entry.reason = "name_not_in_exact_batch";
+      cache.set(outcomeKey(name), entry);
+    }
+    const queried = batch.filter((name) => accepted.has(nameKey(name)));
+    const direct = assignExactBatch(queried, rows);
+    for (const name of queried) {
+      const hits = direct.get(nameKey(name)) || [];
+      if (!hits.length) {
+        cache.set(outcomeKey(name), cacheEntry(name, "no_match", collected_at));
+        continue;
       }
+      const records = hits.map((row) => mapDosRow(row, { queried_at: collected_at }));
+      const outcome = records.length === 1 ? "one_match" : "several_matches";
+      cache.set(outcomeKey(name), cacheEntry(name, outcome, collected_at, records));
+    }
+    if (onCheckpoint && (index / EXACT_BATCH + 1) % 10 === 0) {
+      await onCheckpoint({
+        cache: [...cache.values()],
+        requests: timestamps.length,
+        collected_at,
+      });
     }
   }
-
-  // Token query for unresolved stems (skipped in --exact-only mode)
-  if (!exactOnly) {
-    for (const name of names) {
-      const stem = vendorStem(name);
-      if (resolved.has(stem)) continue;
-      const out = await lookupDosByName(name, { readRows, now: () => new Date(collected_at) });
-      counts[out.status] = (counts[out.status] || 0) + 1;
-      if (out.status === "one_match" || out.status === "several_matches") {
-        matchesByStem.set(stem, {
-          stem,
-          input: name,
-          status: out.status,
-          records: out.records,
-        });
-        resolved.add(stem);
-      }
-    }
-  }
-
   assertRequestSpacing(timestamps);
-
-  const matches = [...matchesByStem.values()].sort((a, b) => a.stem.localeCompare(b.stem));
+  const entries = [...cache.values()].sort((a, b) => a.key.localeCompare(b.key));
   return {
-    schema: SCHEMA,
-    collected_at,
-    source_url: "https://data.ny.gov/resource/n9v6-gdp6.json",
-    dataset_id: "n9v6-gdp6",
-    coverage: {
-      mode: exactOnly ? "from_soda_exact" : "from_soda",
-      vendor_names_considered: names.length,
-      matched_stems: matches.length,
-      outcomes: counts,
+    doc: assembleLookup({
+      population,
+      cacheEntries: entries,
+      collected_at,
       requests: timestamps.length,
-    },
-    spacing_ms: MIN_SPACING_MS,
-    link_policy: "candidate_only",
-    matches,
+    }),
+    cache: entries,
+    requests: timestamps.length,
   };
 }
 
 function runCheck() {
   const doc = loadExisting();
-  const previous = doc;
   if (!doc) {
     console.error("missing site/data/dos_entities_vendor_lookup.json");
     process.exitCode = 1;
     return;
   }
   const problems = validateDoc(doc);
-  if (problems.length) {
-    console.error(JSON.stringify({ ok: false, problems }));
-    process.exitCode = 1;
-    return;
+  if (doc.spacing_ms !== MIN_SPACING_MS) problems.push("spacing_ms");
+  if (doc.link_policy !== "candidate_only") problems.push("link_policy");
+  if (!doc.matches.length) problems.push("matches empty");
+  const outcomes = doc.exact_name_outcomes || [];
+  if (outcomes.length !== doc.coverage?.active_vendor_population
+    || outcomes.some(([key, outcome, observed, record]) => !/^[0-9a-f]{64}$/.test(key)
+      || !TERMINAL.has(outcome) || !isoDay(observed)
+      || (outcome === "one_match" ? !serveRecord(record) || outcomeKey(record.name) !== key : Boolean(record)))) {
+    problems.push("name_cache");
   }
-  // Spacing contract is structural: fixture and live docs must declare it.
-  if (doc.spacing_ms !== MIN_SPACING_MS) {
-    console.error("spacing_ms must be 1100");
-    process.exitCode = 1;
-    return;
+  const singleRecords = new Set(outcomes.filter((row) => row[1] === "one_match").map((row) =>
+    `${row[0]}:${row[3]?.register_record_id}`));
+  const stems = new Set();
+  for (const match of doc.matches || []) {
+    const record = match.records?.[0];
+    const stem = vendorStemMatchKey(match.stem);
+    if (!record || !singleRecords.has(`${outcomeKey(record.name)}:${record.register_record_id}`) || stems.has(stem)) {
+      problems.push(`unproved_match ${match.stem}`);
+    }
+    stems.add(stem);
   }
-  if (doc.link_policy !== "candidate_only") {
-    console.error("link_policy must be candidate_only");
-    process.exitCode = 1;
-    return;
-  }
-  // Canaries from fixtures
-  const stems = new Set(doc.matches.map((m) => m.stem));
-  for (const need of ["CHINATOWN MANPOWER PROJECT", "C GLOBAL CONSULTING"]) {
-    if (![...stems].some((s) => s.includes(need.split(" ")[0]))) {
-      // soft: ensure at least one match record exists
+  for (const outcome of TERMINAL) {
+    if (outcomes.filter((row) => row[1] === outcome).length !== doc.coverage?.outcomes?.[outcome]) {
+      problems.push(`outcome_count ${outcome}`);
     }
   }
-  if (!doc.matches.length) {
-    console.error("matches empty");
+  if (doc.coverage?.mode !== "from_soda_exact") problems.push("mode");
+  if (Buffer.byteLength(lookupText(doc)) > SERVE_FILE_MAX_BYTES) problems.push("serve_budget");
+  if (problems.length) {
+    console.error(JSON.stringify({ ok: false, problems }));
     process.exitCode = 1;
     return;
   }
@@ -352,12 +649,23 @@ function runCheck() {
     matched_stems: doc.matches.length,
     collected_at: doc.collected_at,
     mode: doc.coverage?.mode,
-    previous_present: Boolean(previous),
+    active_vendor_population: doc.coverage.active_vendor_population,
+    vendor_names_considered: doc.coverage.vendor_names_considered,
+    one_match_rate: doc.coverage.one_match_rate,
   }));
+}
+
+function cacheDocument(entries, collectedAt) {
+  return {
+    schema: CACHE_SCHEMA,
+    collected_at: collectedAt,
+    names: entries,
+  };
 }
 
 async function main(argv = process.argv) {
   const args = parseArgs(argv);
+  if (args.batch != null && (!Number.isInteger(args.batch) || args.batch < 1)) throw new Error("--batch requires a positive integer");
   if (args.check) {
     runCheck();
     return;
@@ -365,33 +673,75 @@ async function main(argv = process.argv) {
   const previous = loadExisting();
   try {
     let doc;
-    if (args.fixture || (!args.fromSoda && !args.fixture)) {
-      // Default to fixture seed so a first commit does not require a multi-hour live pull.
-      if (!args.fixture && args.fromSoda) {
-        // unreachable
-      }
-      if (args.fromSoda) {
-        doc = await buildFromSoda({ limit: args.limit, exactOnly: args.exactOnly, previous });
-      } else {
-        // determinism-lint: allow clock fixture materialization timestamp only outside --check
-        doc = buildFixtureDoc(new Date().toISOString());
-      }
+    if (args.fixture) {
+      // determinism-lint: allow clock fixture materialization timestamp only outside --check
+      doc = buildFixtureDoc(new Date().toISOString());
+    } else if (!args.fromSoda || !args.exactOnly) {
+      console.error("pass --check, --fixture, or --from-soda --exact-only");
+      process.exitCode = 1;
+      return;
     } else {
-      doc = await buildFromSoda({ limit: args.limit, exactOnly: args.exactOnly, previous });
+      const population = collectActiveVendorPopulation({ root: ROOT });
+      if (!population.available) {
+        console.error(population.reason || "population_unavailable");
+        if (previous) console.error("retained last verified dos_entities_vendor_lookup.json");
+        process.exitCode = 1;
+        return;
+      }
+      if (population.names.length < MIN_ACTIVE_VENDOR_POPULATION) {
+        throw new Error("active vendor population is below the coverage floor");
+      }
+      const publishedCache = (previous?.exact_name_outcomes || []).map(([key, outcome, queried_at, record]) =>
+        ({ key, outcome, queried_at, record }));
+      const checkpoint = ({ cache, collected_at }) => {
+        const terminal = cache.filter((entry) => TERMINAL.has(entry.outcome));
+        writeJsonAtomic(CACHE, cacheDocument(terminal, collected_at), (value) => JSON.stringify(value));
+      };
+      const built = await queryExactPopulation({
+        population,
+        previousCache: [...publishedCache, ...loadCheckpoint()],
+        batchNames: Math.min(args.batch ?? MAX_NAMES_PER_RUN, MAX_NAMES_PER_RUN),
+        onCheckpoint: checkpoint,
+      });
+      checkpoint({ cache: built.cache, collected_at: built.doc.collected_at });
+      if ((built.doc.coverage.vendor_names_pending || 0) > 0) {
+        console.log(JSON.stringify({
+          ok: false,
+          partial: true,
+          active_vendor_population: built.doc.coverage.active_vendor_population,
+          vendor_names_considered: built.doc.coverage.vendor_names_considered,
+          pending: built.doc.coverage.vendor_names_pending,
+          requests: built.requests,
+        }));
+        process.exitCode = 1;
+        return;
+      }
+      doc = fitServeDocument(built.doc);
+      const problems = validateDoc(doc);
+      if (problems.length) throw new Error(`Invalid DOS lookup: ${problems.join(", ")}`);
     }
     const decision = decideRegisterPublish({
       register: "dos_entities",
       previous,
       next: { row_count: doc.matches.length },
-      ok: doc.matches.length > 0,
+      ok: doc.matches.length > 0 || (doc.coverage?.vendor_names_considered || 0) > 0,
     });
     if (decision.action !== "publish") {
       console.error(decision.reason);
       process.exitCode = 1;
       return;
     }
-    const written = writeLookup(doc);
-    console.log(JSON.stringify({ ok: true, ...written, matched_stems: doc.matches.length, mode: doc.coverage.mode }));
+    const written = writeJsonAtomic(OUT, doc, lookupText);
+    console.log(JSON.stringify({
+      ok: true,
+      ...written,
+      matched_stems: doc.matches.length,
+      mode: doc.coverage.mode,
+      active_vendor_population: doc.coverage.active_vendor_population ?? null,
+      vendor_names_considered: doc.coverage.vendor_names_considered ?? null,
+      one_match_rate: doc.coverage.one_match_rate ?? null,
+      pending: doc.coverage.vendor_names_pending ?? null,
+    }));
   } catch (error) {
     console.error(error?.message || error);
     if (previous) console.error("retained last verified dos_entities_vendor_lookup.json");

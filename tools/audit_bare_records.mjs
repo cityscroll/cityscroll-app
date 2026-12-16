@@ -135,10 +135,8 @@ export function auditVendors(footprintDoc, dosDoc) {
     if (linked <= 0) unlinkedCount += 1;
   }
 
-  const dosMatches =
-    dosDoc && dosDoc.matches && typeof dosDoc.matches === "object"
-      ? Object.values(dosDoc.matches)
-      : [];
+  const dosAvailable = Boolean(dosDoc?.matches && typeof dosDoc.matches === "object");
+  const dosMatches = dosAvailable ? Object.values(dosDoc.matches) : [];
   let dosOneMatchCount = 0;
   let dosSeveralMatchesCount = 0;
   let dosNoMatchCount = 0;
@@ -147,11 +145,14 @@ export function auditVendors(footprintDoc, dosDoc) {
       dosOneMatchCount += 1;
     } else if (m?.status === "several_matches") {
       dosSeveralMatchesCount += 1;
-    } else {
+    } else if (m?.status === "no_match") {
       dosNoMatchCount += 1;
     }
   }
 
+  // The serving projection contains linkable stems. The acquisition counts
+  // describe names and include outcomes that never appear in that projection.
+  const coverage = dosDoc?.coverage;
   return {
     available: true,
     generated_at: footprintDoc.generated_at || null,
@@ -160,11 +161,14 @@ export function auditVendors(footprintDoc, dosDoc) {
     single_eligible_contract_rate: roundRate(singleEligibleCount, rows.length),
     multi_eligible_contract_count: multiEligibleCount,
     unlinked_award_vendor_count: unlinkedCount,
-    dos_lookup_available: Boolean(dosDoc && dosDoc.matches),
-    dos_entry_count: dosMatches.length,
-    dos_one_match_count: dosOneMatchCount,
-    dos_several_matches_count: dosSeveralMatchesCount,
-    dos_no_match_count: dosNoMatchCount,
+    dos_lookup_available: dosAvailable,
+    dos_entry_count: dosAvailable ? dosMatches.length : null,
+    dos_one_match_count: dosAvailable ? dosOneMatchCount : null,
+    dos_name_population: coverage?.active_vendor_population ?? null,
+    dos_names_considered: coverage?.vendor_names_considered ?? null,
+    dos_name_one_match_count: coverage?.outcomes?.one_match ?? null,
+    dos_several_matches_count: coverage?.outcomes?.several_matches ?? (dosSeveralMatchesCount || null),
+    dos_no_match_count: coverage?.outcomes?.no_match ?? (dosNoMatchCount || null),
   };
 }
 
@@ -405,7 +409,7 @@ export function formatScorecardText(scorecard) {
   }
   if (f.vendors.available) {
     lines.push(
-      `- Vendors: ${f.vendors.vendor_count} indexed, ${f.vendors.single_eligible_contract_count} single-contract (${(f.vendors.single_eligible_contract_rate * 100).toFixed(1)}%), DOS one_match=${f.vendors.dos_one_match_count} several_matches=${f.vendors.dos_several_matches_count}`,
+      `- Vendors: ${f.vendors.vendor_count} indexed, ${f.vendors.single_eligible_contract_count} single-contract (${(f.vendors.single_eligible_contract_rate * 100).toFixed(1)}%), DOS linked stems=${f.vendors.dos_one_match_count ?? "unavailable"} several matches=${f.vendors.dos_several_matches_count ?? "unavailable"}`,
     );
   }
   if (f.community_boards.available) {

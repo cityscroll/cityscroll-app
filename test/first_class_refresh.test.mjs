@@ -447,6 +447,43 @@ for (const all of [false, true]) test(`warehouse cold ${all ? "all" : "due"} run
   });
 });
 
+test("the warehouse DOS refresh prepares both retained inputs and the hosted rail skips acquisition", () => {
+  withTempDirSync("warehouse-dos-refresh", (root) => {
+    const registry = canonical();
+    const datasets = {
+      "analytics-registered-contracts": {
+        [REGISTERED_INPUT]: { shards: [{ path: "analytics_registered_contracts/shard-000.json" }] },
+        [REGISTERED_SHARD]: { rows: [] },
+      },
+      "analytics-payments": { [PAYMENTS_INPUT]: { rows: [] } },
+    };
+    const dos = "tools/build_dos_entities_vendor_lookup.mjs";
+    const run = (rail, mode = "verified") => {
+      const hydrate = pinnedInputs(root, datasets, mode);
+      const calls = [];
+      const receipt = runRefreshCommands(registry, {
+        root, rail, now: WAREHOUSE_RUN_AT, artifactIds: ["dos-entities"], dependentMaterializers: false,
+        spawn(executable, [file, ...args]) {
+          const tool = file.slice(root.length + 1);
+          calls.push(tool);
+          if (tool === HYDRATE) return hydrate(executable, [file, ...args]);
+          assert.equal(tool, dos);
+          assert.deepEqual(args, ["--from-soda", "--exact-only"]);
+          for (const path of [REGISTERED_INPUT, REGISTERED_SHARD, PAYMENTS_INPUT]) assert.ok(existsSync(join(root, path)));
+          return { status: 0 };
+        },
+      });
+      return { calls, receipt };
+    };
+    assert.deepEqual(run("hosted").calls, []);
+    assert.deepEqual(run("all").calls, [HYDRATE, HYDRATE, dos]);
+    for (const path of [REGISTERED_INPUT, REGISTERED_SHARD, PAYMENTS_INPUT]) assert.ok(!existsSync(join(root, path)));
+    const failed = run("all", "unavailable");
+    assert.deepEqual(failed.calls, [HYDRATE]);
+    assert.ok(failed.receipt.commands.some((row) => row.command[1] === dos && row.blocked_by === "contracts-registered"));
+  });
+});
+
 test("cold registered projection derives exact PINs without publishing a provisional Browse population", () => {
   withTempDirSync("cold-registered", (root) => {
     const index = "site/data/procurement_browse_rows.json";

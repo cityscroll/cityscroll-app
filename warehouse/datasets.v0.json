@@ -392,7 +392,7 @@
         "dos_process_name",
         "initial_dos_filing_date"
       ],
-      "notes": "On-demand entity lookup plus a committed vendor-stem batch; not a full warehouse bulk copy of the 4.3M-row table."
+      "notes": "On-demand entity lookup plus a committed exact-name lookup for the active vendor population; not a full warehouse bulk copy of the 4.3M-row table."
     },
     "irs-eo-bmf-ny": {
       "id": "irs-eo-bmf-ny",

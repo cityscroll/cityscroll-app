@@ -55,6 +55,10 @@ function canaryDoc(contract, stamped) {
     row_count: contract.canaries.length,
     project_count: contract.canaries.length,
     rows: contract.canaries.map((canary) => ({ [canary.field]: canary.value })),
+    ...(contract.min_active_vendor_population ? { coverage: {
+      active_vendor_population: contract.min_active_vendor_population,
+      vendor_names_considered: contract.min_active_vendor_population,
+    } } : {}),
   };
 }
 
@@ -75,6 +79,10 @@ describe("warehouse serve lookup scheduled refresh", () => {
       "zap_projects",
     ]);
     assert.equal(REFRESH_FRACTION, 0.5);
+    assert.deepEqual(
+      WAREHOUSE_SERVE_LOOKUPS.find((row) => row.id === "dos_entities").builder_args,
+      ["--from-soda", "--exact-only"],
+    );
   });
 
   it("marks a serve lookup due once its stamp ages past half its max age", () => {

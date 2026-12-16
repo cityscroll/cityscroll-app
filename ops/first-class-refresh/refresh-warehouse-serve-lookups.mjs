@@ -111,6 +111,7 @@ export const WAREHOUSE_SERVE_LOOKUPS = Object.freeze([
     kind: "serve",
     contract_id: "dos_entities",
     builder: "tools/build_dos_entities_vendor_lookup.mjs",
+    builder_args: Object.freeze(["--from-soda", "--exact-only"]),
     site_path: "site/data/dos_entities_vendor_lookup.json",
     worker_path: null,
   }),

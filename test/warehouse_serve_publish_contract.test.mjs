@@ -34,6 +34,10 @@ function canaryDoc(contract, stamped = "2026-08-18T00:00:00.000Z") {
     materialized_at: stamped,
     [timestampField]: stamped,
     rows: contract.canaries.map((canary) => ({ [canary.field]: canary.value })),
+    ...(contract.min_active_vendor_population ? { coverage: {
+      active_vendor_population: contract.min_active_vendor_population,
+      vendor_names_considered: contract.min_active_vendor_population,
+    } } : {}),
   };
 }
 
@@ -56,7 +60,7 @@ function referenceNowFromTwins(siteDoc, workerDoc, timestampField = "materialize
 }
 
 describe("warehouse serve publish contract", () => {
-  it("declares an age window and named canaries for every committed serve", () => {
+  it("declares an age window and an evidence floor for every committed serve", () => {
     assert.deepEqual(
       Object.keys(SERVE_LOOKUP_CONTRACTS).sort(),
       [...Object.keys(COMMITTED_SERVES), ...Object.keys(COMMITTED_CANONICAL_SERVES)].sort(),
@@ -64,7 +68,11 @@ describe("warehouse serve publish contract", () => {
     for (const contract of Object.values(SERVE_LOOKUP_CONTRACTS)) {
       assert.ok(Number.isFinite(contract.max_age_days));
       assert.ok(contract.max_age_days > 0);
-      assert.ok(contract.canaries.length > 0);
+      if (contract.id === "dos_entities") {
+        assert.equal(contract.min_active_vendor_population, 1000);
+      } else {
+        assert.ok(contract.canaries.length > 0);
+      }
       assert.ok(contract.canaries.every((canary) => canary.field && canary.value));
     }
   });
@@ -86,9 +94,17 @@ describe("warehouse serve publish contract", () => {
     }
   });
 
-  it("fails each serve when a named canary is missing", () => {
+  it("fails each serve when its evidence floor is missing", () => {
     for (const contract of Object.values(SERVE_LOOKUP_CONTRACTS)) {
       const doc = canaryDoc(contract);
+      if (contract.id === "dos_entities") {
+        doc.coverage.vendor_names_considered -= 1;
+        assert.throws(
+          () => assertServePublishLookup(doc, contract, { now: doc.materialized_at }),
+          /below complete active-vendor coverage/,
+        );
+        continue;
+      }
       doc.rows.shift();
       assert.throws(
         () => assertServePublishLookup(doc, contract, { now: doc.materialized_at }),
