@@ -1,0 +1,57 @@
+{
+  "data": {
+    "type": "projects",
+    "id": "2024M0108",
+    "attributes": {
+      "dcp-name": "2024M0108",
+      "dcp-projectname": "249 West 14th Street",
+      "dcp-publicstatus": "In Public Review"
+    }
+  },
+  "included": [
+    {
+      "type": "dispositions",
+      "id": "bp-zr",
+      "attributes": {
+        "dcp-representing": "Borough President",
+        "dcp-communityboardrecommendation": null,
+        "dcp-boroughpresidentrecommendation": "Unfavorable",
+        "dcp-recommendationsubmittedby-value": "MN BP",
+        "dcp-name": "2024M0108_ZR_MN BP",
+        "dcp-dateofvote": null,
+        "statuscode": "Submitted"
+      }
+    },
+    {
+      "type": "dispositions",
+      "id": "cb-zr",
+      "attributes": {
+        "dcp-representing": "Community Board",
+        "dcp-communityboardrecommendation": "Unfavorable",
+        "dcp-recommendationsubmittedby-value": "MN CB4",
+        "dcp-name": "2024M0108_ZR_MN CB4",
+        "dcp-dateofvote": "2025-01-06",
+        "dcp-datereceived": "2025-01-13",
+        "statuscode": "Submitted",
+        "dcp-votinginfavorrecommendation": 39,
+        "dcp-votingagainstrecommendation": 0,
+        "dcp-votingabstainingonrecommendation": 0
+      }
+    },
+    {
+      "type": "dispositions",
+      "id": "cb-zs",
+      "attributes": {
+        "dcp-representing": "Community Board",
+        "dcp-communityboardrecommendation": "Unfavorable",
+        "dcp-recommendationsubmittedby-value": "MN CB4",
+        "dcp-name": "2024M0108_ZS_MN CB4",
+        "dcp-dateofvote": "2025-01-06",
+        "statuscode": "Submitted",
+        "dcp-votinginfavorrecommendation": 39,
+        "dcp-votingagainstrecommendation": 0,
+        "dcp-votingabstainingonrecommendation": 0
+      }
+    }
+  ]
+}

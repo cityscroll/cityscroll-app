@@ -19,6 +19,7 @@ import { buildCommunityBoardLandPositions } from "../warehouse/lib/community_boa
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const AUTHORITY = join(ROOT, "site/data/land_authority_summary.json");
 const PROJECTS = join(ROOT, "site/data/land_default_ulurp.json");
+const OBSERVATIONS = join(ROOT, "site/data/zap_board_disposition_observations.json");
 const OUT = join(ROOT, "site/data/community_board_land_positions.json");
 
 function readJson(path) {
@@ -28,12 +29,14 @@ function readJson(path) {
 export function buildArtifact() {
   const authority = readJson(AUTHORITY);
   const projects = readJson(PROJECTS);
+  const dispositionObservations = existsSync(OBSERVATIONS) ? readJson(OBSERVATIONS) : null;
   return buildCommunityBoardLandPositions({
     authority,
     projects,
+    dispositionObservations,
     // The retained inputs' own vintage is the only clock here. A wall clock
     // would make the artifact differ on every rebuild and defeat `--check`.
-    generatedAt: authority.generated_at || projects.generated_at || null,
+    generatedAt: dispositionObservations?.observed_at || authority.generated_at || projects.generated_at || null,
   });
 }
 

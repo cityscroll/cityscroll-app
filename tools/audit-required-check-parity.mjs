@@ -83,6 +83,9 @@ function isValidationCommand(command) {
   if (/^(?:python3|python)\s+-m\s+(?:pip|playwright)\b/.test(command)) return false;
   if (/^python3\s+tools\/local_site_server\.py\b/.test(command)) return false;
   if (/^node tools\/check_temp_leaks\.mjs\b/.test(command)) return false;
+  // Each job that restores lookup-tail and meetings regenerates this lookup
+  // before its own tests. It is per-job workspace setup, not a shared validation.
+  if (/^node tools\/build_community_board_activity_lookup\.mjs$/.test(command)) return false;
   return /^(?:python3\s+test\/|node\s+(?:--test|tools\/)|npm\s+ci\b)/.test(command);
 }
 

@@ -24,6 +24,7 @@ import {
   buildNearYouViewModel,
   renderNearYouDocument,
 } from "../site/near_you_view.mjs";
+import { landProjectPath } from "../site/land_project_route.mjs";
 import { scopeFromLensState } from "../site/scope_v0.mjs";
 import { scopeFromNearYouUrl, scopeWithPlace } from "../site/near_you_scope_runtime.mjs";
 import { broaderDistrictsFromCommittedArtifacts } from "../tools/build_worker_route_read_models.mjs";
@@ -110,7 +111,11 @@ test("A1: BK1503 covering-board overview previews typed CB15 records with distri
     for (const record of section.records) {
       assert.ok(record.title && record.date && record.type && record.route && record.source_url);
       assert.match(record.basis, /full community district/i);
-      assert.match(record.route, /^\/(community-boards|meetings)\//);
+      if (record.action_type === "land_position") {
+        assert.equal(record.route, landProjectPath(record.id));
+      } else {
+        assert.match(record.route, /^\/(community-boards|meetings)\//);
+      }
       assert.doesNotMatch(record.basis, /exact neighborhood|BK1503|nta2020/i);
     }
     const html = renderNearYouDocument(view);

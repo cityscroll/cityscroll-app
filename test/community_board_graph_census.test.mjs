@@ -100,3 +100,37 @@ test("fixtures cover materially different source structures, including CB6", () 
   assert.equal(qn07.expected_census_measurements.explicit_public_hearing_records, 1);
   assert.notEqual(cb6.source_structure.upcoming_meetings.adapter, bx10.source_structure.upcoming_meetings.adapter);
 });
+
+test("a measured roster, an unavailable page, and a board with no roster stay distinct", () => {
+  const [measuredId, unavailableId, untouchedId] = inventory.boards.slice(0, 3).map((board) => board.id);
+  const people = {
+    boards: {
+      [measuredId]: {
+        coverage_state: "measured",
+        relationships: [
+          { relation: "member_of", role: "board_chair", person_name: "Ada Chair" },
+          { relation: "chairs", role: "board_chair", person_name: "Ada Chair" },
+          { relation: "member_of", role: "appointed_member", person_name: "Bea Member" },
+          { relation: "staffed_by", role: "district_manager", person_name: "Cam Manager" },
+        ],
+      },
+      [unavailableId]: {
+        coverage_state: "unavailable",
+        unavailable_reason: "tls_failure",
+        relationships: [],
+      },
+    },
+  };
+  const rebuilt = buildCommunityBoardGraphCensus({ registry, inventory, meetingIndex, people });
+  const byId = Object.fromEntries(rebuilt.boards.map((row) => [row.board_id, row]));
+  assert.equal(byId[measuredId].dimensions.board_roster.status, "already modeled");
+  assert.equal(byId[measuredId].dimensions.board_roster.evidence_count, 2);
+  assert.equal(byId[measuredId].dimensions.officers.status, "already modeled");
+  assert.equal(byId[measuredId].dimensions.district_manager_staff.status, "already modeled");
+  assert.equal(byId[measuredId].dimensions.bylaws.status, "requires another official source");
+  assert.equal(byId[unavailableId].dimensions.board_roster.status, "not reliably available");
+  assert.equal(byId[unavailableId].dimensions.officers.evidence_count, 0);
+  assert.match(byId[unavailableId].dimensions.board_roster.note, /tls_failure/);
+  assert.equal(byId[untouchedId].dimensions.board_roster.status, "requires another official source");
+  assert.equal(byId[untouchedId].dimensions.district_manager_staff.status, "requires another official source");
+});

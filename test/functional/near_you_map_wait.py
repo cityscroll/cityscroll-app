@@ -55,14 +55,32 @@ def install_layer_route(page, *, delay_ms: int = 0, hang: bool = False) -> None:
         if hang:
             # Hold past the never-ready wait, then abort so Playwright does not
             # cancel an unresolved route handler when the page closes.
-            time.sleep((NEVER_READY_TIMEOUT_MS + 1_500) / 1000)
+            # page.wait_for_timeout yields the dispatcher. time.sleep would
+            # finish this abort inside the earlier enhanced wait, and the
+            # settle check would then treat the already-failed map as success.
+            try:
+                page.wait_for_timeout(NEVER_READY_TIMEOUT_MS + 1_500)
+            except Exception:
+                pass
             try:
                 route.abort("timedout")
             except Exception:
                 pass
             return
         if delay_ms > 0:
-            time.sleep(delay_ms / 1000)
+            # Yield so the enhanced wait can return while this body is still held.
+            # time.sleep stalls Playwright's dispatcher: the delay then finishes
+            # inside that earlier wait, and the settle clock only sees the short
+            # parse tail after the body is released. Style-ready map init starts
+            # the layer fetch immediately, so that nesting is the common path.
+            try:
+                page.wait_for_timeout(delay_ms)
+            except Exception:
+                try:
+                    route.abort("timedout")
+                except Exception:
+                    pass
+                return
         route.continue_()
 
     page.route(LAYER_GLOB, handler)

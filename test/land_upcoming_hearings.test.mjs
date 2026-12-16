@@ -88,8 +88,17 @@ test("a publisher 404 stays unavailable through acquisition, summary, and panel"
     writeImpl: (path, value) => writes.push(value),
   });
   assert.equal(missingCalls, 1, "permanent absence is not retried");
-  assert.equal(writes.length, 2);
-  const [snapshot, receipt] = writes;
+  assert.equal(writes.length, 3);
+  const snapshot = writes.find((value) => Array.isArray(value?.hearings));
+  const receipt = writes.find((value) => Array.isArray(value?.unavailable_project_ids) && !value.hearings);
+  const dispositions = writes.find((value) => value?.schema === "cityscroll.zap_board_disposition_observations.v1");
+  assert.ok(dispositions, "the live sweep publishes disposition observations with the hearings");
+  const missingDisposition = dispositions.projects.find((row) => row.project_id === "2026X0464");
+  assert.equal(missingDisposition.status, "unavailable");
+  assert.equal(missingDisposition.reason, "page_missing");
+  assert.deepEqual(missingDisposition.dispositions, []);
+  const kept = dispositions.projects.find((row) => row.project_id === "2025K0305");
+  assert.equal(kept.status, "observed");
   assert.deepEqual(snapshot.materialization.unavailable_project_ids, ["2026X0464"]);
   assert.deepEqual(receipt.unavailable_project_ids, ["2026X0464"]);
   assert.equal(snapshot.materialization.projects_failed, 1);

@@ -1,0 +1,19 @@
+{
+  "data": {
+    "type": "projects",
+    "id": "2020Q0001",
+    "attributes": {
+      "dcp-projectname": "Drifted project"
+    }
+  },
+  "included": [
+    {
+      "type": "dispositions",
+      "id": "drift-1",
+      "attributes": {
+        "statuscode": "Submitted",
+        "dcp-communityboardrecommendation": "Favorable"
+      }
+    }
+  ]
+}

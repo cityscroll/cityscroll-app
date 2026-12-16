@@ -175,6 +175,7 @@ site/data/ulurp_recommendation_sources/verification_receipts/ulurp_recommendatio
 site/data/ulurp_recommendation_sources/verification_receipts/ulurp_recommendations_2026-08-11.json
 site/data/ulurp_recommendation_sources/verification_receipts/ulurp_recommendations_source_records_2026-08-12.json
 site/data/watch_templates.json
+site/data/zap_board_disposition_observations.json
 site/data/zap_outcome_sources/verification_receipts/zap_hearing_logistics_2026-08-04.json
 site/data/zap_project_sources/verification_receipts/zap_projects_source_records_2026-08-16.json
 site/data/zoning_statistics.json
@@ -223,6 +224,7 @@ warehouse/lib/navigator_rfx_documents.mjs
 warehouse/lib/ocp_catalog_freshness.mjs
 warehouse/lib/procurement_parcel_relations.mjs
 warehouse/lib/sbs_certified_business_directory.mjs
+warehouse/lib/zap_board_dispositions.mjs
 warehouse/receipts/proof/analytics_registered_contracts_population_latest.json
 warehouse/receipts/proof/att01_attachment_metadata_latest.json
 warehouse/receipts/proof/att_t1_attachment_text_latest.json

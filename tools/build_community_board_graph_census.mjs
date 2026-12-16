@@ -122,7 +122,60 @@ function titleSignalOrUnknown(count, basis, note) {
   return slot("not reliably available", `${basis}_not_observed`, 0, "The current committed source data does not establish this fact.");
 }
 
-function buildBoardRow(board, registryRow, meetingIndex, receipts) {
+function unchangedPersonSlots() {
+  return {
+    board_roster: slot(
+      "requires another official source",
+      "no_roster_source_role_or_current_cb_person_model",
+      0,
+      "Names in unretained document text are not used as roster evidence.",
+    ),
+    officers: slot(
+      "requires another official source",
+      "no_officer_source_role_or_current_cb_person_model",
+      0,
+      "The current source inventory does not retain an officer directory.",
+    ),
+    district_manager_staff: slot(
+      "requires another official source",
+      "no_staff_source_role_or_current_cb_person_model",
+      0,
+      "The current source inventory does not retain a staff or district-manager directory.",
+    ),
+  };
+}
+
+function personSlots(boardId, people) {
+  if (!people) return unchangedPersonSlots();
+  const board = people.boards?.[boardId];
+  if (!board || board.coverage_state === "not_yet_joined") return unchangedPersonSlots();
+  if (board.coverage_state === "unavailable") {
+    const reason = board.unavailable_reason || "unavailable";
+    const note = `The board members page was ${reason}. That is missing source evidence, not a count of zero people.`;
+    return {
+      board_roster: slot("not reliably available", "roster_page_unavailable", 0, note),
+      officers: slot("not reliably available", "officer_page_unavailable", 0, note),
+      district_manager_staff: slot("not reliably available", "staff_page_unavailable", 0, note),
+    };
+  }
+  const rows = Array.isArray(board.relationships) ? board.relationships : [];
+  const members = rows.filter((row) => row.relation === "member_of" && ["appointed_member", "board_chair", "board_officer"].includes(row.role));
+  const officers = rows.filter((row) => ["board_chair", "board_officer"].includes(row.role));
+  const staff = rows.filter((row) => ["district_manager", "staff"].includes(row.role));
+  return {
+    board_roster: members.length
+      ? slot("already modeled", "board_scoped_roster_relationships", members.length, "Roster relationships are dated facts from the board's own members page.")
+      : slot("not reliably available", "roster_page_without_members", 0, "The members page was read and did not establish appointed members. This is not a count of zero."),
+    officers: officers.length
+      ? slot("already modeled", "board_scoped_officer_relationships", officers.length, "Officer relationships are dated facts from the board's own members page.")
+      : slot("not reliably available", "officers_not_recorded_on_roster_page", 0, "The roster page did not record an officer. This is not evidence that the board has no officers."),
+    district_manager_staff: staff.length
+      ? slot("already modeled", "board_scoped_staff_relationships", staff.length, "Staff relationships are dated facts from the board's own members page.")
+      : slot("not reliably available", "staff_not_recorded_on_roster_page", 0, "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."),
+  };
+}
+
+function buildBoardRow(board, registryRow, meetingIndex, receipts, people = null) {
   const meetingRows = (meetingIndex.rows || []).filter((row) => row.board_id === board.id);
   const sourceRows = meetingIndex.source_records_by_board?.[board.id] || [];
   const minutesRows = sourceRows.filter((row) => row.source_role === "minutes");
@@ -170,24 +223,7 @@ function buildBoardRow(board, registryRow, meetingIndex, receipts) {
         "meeting_title_explicit_committee_signal",
         "The publisher title names a committee, but the current materialized row has no typed committee identity.",
       ),
-    board_roster: slot(
-      "requires another official source",
-      "no_roster_source_role_or_current_cb_person_model",
-      0,
-      "Names in unretained document text are not used as roster evidence.",
-    ),
-    officers: slot(
-      "requires another official source",
-      "no_officer_source_role_or_current_cb_person_model",
-      0,
-      "The current source inventory does not retain an officer directory.",
-    ),
-    district_manager_staff: slot(
-      "requires another official source",
-      "no_staff_source_role_or_current_cb_person_model",
-      0,
-      "The current source inventory does not retain a staff or district-manager directory.",
-    ),
+    ...personSlots(board.id, people),
     bylaws: slot(
       "requires another official source",
       "no_bylaw_source_role_or_current_bylaw_model",
@@ -264,11 +300,11 @@ function buildBoardRow(board, registryRow, meetingIndex, receipts) {
   };
 }
 
-export function buildCommunityBoardGraphCensus({ registry, inventory, meetingIndex }) {
+export function buildCommunityBoardGraphCensus({ registry, inventory, meetingIndex, people = null }) {
   const boards = inventory.boards || [];
   const registryById = new Map((registry.sources || []).map((row) => [row.body_id, row]));
   const receipts = meetingIndex.receipts || [];
-  const boardRows = boards.map((board) => buildBoardRow(board, registryById.get(board.id), meetingIndex, receipts));
+  const boardRows = boards.map((board) => buildBoardRow(board, registryById.get(board.id), meetingIndex, receipts, people));
   const dimensionSummary = Object.fromEntries(DIMENSIONS.map((dimension) => {
     const counts = Object.fromEntries(CENSUS_STATUSES.map((status) => [status, 0]));
     for (const board of boardRows) counts[board.dimensions[dimension].status] += 1;
@@ -348,10 +384,12 @@ export function buildCommunityBoardGraphCensus({ registry, inventory, meetingInd
 }
 
 export function buildAndWriteCommunityBoardGraphCensus({ outputPath = OUTPUT_PATH } = {}) {
+  const peoplePath = resolve(ROOT, "site/data/community_board_people.json");
   const census = buildCommunityBoardGraphCensus({
     registry: readJson(REGISTRY_PATH),
     inventory: readJson(INVENTORY_PATH),
     meetingIndex: readCommunityBoardMeetingIndex(resolve(ROOT, MEETING_INDEX_PATH)),
+    people: readJson(peoplePath),
   });
   writeFileSync(resolve(ROOT, outputPath), `${JSON.stringify(census, null, 2)}\n`);
   return census;

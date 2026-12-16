@@ -1,15 +1,15 @@
 {
   "schema": "cityscroll.keyword_search_index.v1",
   "version": 1,
-  "generated_at": "2026-12-10T23:27:18.786Z",
+  "generated_at": "2026-12-16",
   "match_mode": "keyword",
   "representation": "family-sharded-compressed",
   "shard_schema": "cityscroll.keyword_search_index_shard.v1",
   "logical_index": {
-    "sha256": "6c30a9f4b14fcd73a8e297937a338144b72109c7d6762c8605094d3ad8df30a6",
-    "bytes": 85185255,
+    "sha256": "476526bc2858087a6f799d2517433c1b4ec5a5bae9d1bdac4d74aefa4801e60b",
+    "bytes": 87170460,
     "family_count": 12,
-    "document_count": 23413
+    "document_count": 24237
   },
   "build_receipt": {
     "source_artifacts": {
@@ -56,14 +56,14 @@
       "family": "people",
       "path": "people.json.br",
       "gzip_path": "people.json.gz",
-      "document_count": 219,
-      "uncompressed_bytes": 277844,
-      "gzip_bytes": 13794,
-      "brotli_bytes": 11353,
-      "sha256": "3430fd55f916d955acb9f4bbc5cf68fe43caa72f94438fc3bf3dacf88d68458e",
-      "gzip_sha256": "d13d711b6a11490624ce2ebc24c84f57757c5994a551a66aec6aa4ed1e244e64",
-      "brotli_sha256": "36ca06f7bf90311119e4210864d4d94cc9b3c68291c757bfce61e93efca1f1e9",
-      "receipt_sha256": "6b97d8a1aebb40b6e71067edc80171b2d7847f6ccf8ca4ec17852c6f0753250f"
+      "document_count": 1043,
+      "uncompressed_bytes": 2093777,
+      "gzip_bytes": 60415,
+      "brotli_bytes": 46035,
+      "sha256": "e0b60b3817da10748d4ca123f23a3b06cd832a5c5da9d7a7b1655451d0c92517",
+      "gzip_sha256": "73405ea0c28f1c05460751a2d4002ff1a80b0895ab7d5438187b80f667ae5524",
+      "brotli_sha256": "9eca69de9aed7b1c9cc0eb5fc5ba07fd20bc93d35b7d801b2591273f10b18409",
+      "receipt_sha256": "c13a559a24861e4ee2885c00b4300fad668515ec292b04b7671750dd7ae38bbf"
     },
     {
       "family": "agencies",

@@ -328,8 +328,10 @@ test("People uses its complete production provider for worker recall and coverag
   }, {
     participated: true,
     state: "matched",
-    indexed_count: 219,
+    indexed_count: KEYWORD_INDEX.families.people.indexed_count,
   });
+  assert.equal(KEYWORD_INDEX.families.people.documents.length, KEYWORD_INDEX.families.people.indexed_count);
+  assert.equal(KEYWORD_INDEX.families.people.indexed_count, 1043);
 
   const peopleCoverage = buildUniversalSearchCoverageView(body.coverage).lenses
     .find((lens) => lens.lens === "people");

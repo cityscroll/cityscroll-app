@@ -533,6 +533,9 @@ jobs:
         if: matrix.family != 'contract'
       - uses: ./.github/actions/ensure-meetings-release
         if: matrix.family != 'contract'
+      - name: Derive Near You board activity with current land positions
+        if: matrix.family != 'contract'
+        run: node tools/build_community_board_activity_lookup.mjs
       - name: Snapshot temp-dir state before this family's tests
         run: node tools/check_temp_leaks.mjs snapshot --out "$RUNNER_TEMP/temp-leak-${{ matrix.timing_id }}.json"
       - name: Preflight unit-family parity
@@ -1241,6 +1244,8 @@ jobs:
       - uses: ./.github/actions/ensure-lookup-tail-release
       - uses: ./.github/actions/ensure-procurement-read-model
       - uses: ./.github/actions/ensure-meetings-release
+      - name: Derive Near You board activity with current land positions
+        run: node tools/build_community_board_activity_lookup.mjs
       - name: Run retained browser journeys
         env:
           NODE_OPTIONS: --require=${{ github.workspace }}/tools/test_network.cjs
