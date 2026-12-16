@@ -123,6 +123,13 @@ export function validateFenceState(state) {
   validateWatermarks(state.watermarks);
   if (state.lease_until !== null) timestampMs(state.lease_until, "state.lease_until");
   if (state.accepted_at !== null) timestampMs(state.accepted_at, "state.accepted_at");
+  // Present only when this claim superseded a published baseline and has not
+  // itself been accepted. Absent on older fence rows.
+  if (Object.hasOwn(state, "baseline_generation") && state.baseline_generation != null) {
+    if (!Number.isInteger(state.baseline_generation) || state.baseline_generation < 1 || state.baseline_generation >= state.generation) {
+      fail("state.baseline_generation must be a positive integer below state.generation");
+    }
+  }
   return state;
 }
 
@@ -268,7 +275,22 @@ async function readStateForConfirmedHolder({
   return remote;
 }
 
-function claimState({ generation, holder, fingerprint, watermarks, now, leaseMs }) {
+/**
+ * The published generation a not-yet-accepted claim must fall back to.
+ * An accepted claim may already have written, so it is not a safe baseline.
+ */
+function publishedBaselineGeneration(prior) {
+  if (!prior) return null;
+  if (prior.status === "published" && Number.isInteger(prior.generation) && prior.generation >= 1) {
+    return prior.generation;
+  }
+  if (prior.accepted_at == null && Number.isInteger(prior.baseline_generation) && prior.baseline_generation >= 1) {
+    return prior.baseline_generation;
+  }
+  return null;
+}
+
+function claimState({ generation, holder, fingerprint, watermarks, now, leaseMs, baselineGeneration = null }) {
   return {
     schema: D1_GENERATION_FENCE_SCHEMA,
     status: "claimed",
@@ -278,12 +300,16 @@ function claimState({ generation, holder, fingerprint, watermarks, now, leaseMs 
     fingerprint,
     watermarks: clone(watermarks),
     accepted_at: null,
+    ...(Number.isInteger(baselineGeneration) ? { baseline_generation: baselineGeneration } : {}),
   };
 }
 
 async function conditionalClaim({ store, ledger, prior, holder, fingerprint, watermarks, now, leaseMs, reclaim }) {
   const generation = (prior?.generation ?? 0) + 1;
-  const next = claimState({ generation, holder, fingerprint, watermarks, now, leaseMs });
+  const next = claimState({
+    generation, holder, fingerprint, watermarks, now, leaseMs,
+    baselineGeneration: publishedBaselineGeneration(prior),
+  });
   const won = await store.compareAndSet(expectedGeneration(prior), next);
   if (!won) {
     const observed = await readState(store);

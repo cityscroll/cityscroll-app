@@ -60,7 +60,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { deleteOrder, deleteStatement, insertStatement, readSourceDocument, upsertStatements } from "./build_worker_d1_read_models.mjs";
+import { deleteOrder, deleteStatement, insertStatement, readSourceDocument, sqlLiteral, upsertStatements } from "./build_worker_d1_read_models.mjs";
 import { PLAN_SCHEMA } from "./d1_delta_plan.mjs";
 import { checkGenerationCommit, createWranglerKvStore, fileStore, renewGeneration } from "./d1_generation_fence.mjs";
 import { loadManifest, modelEntry } from "./d1_manifest.mjs";
@@ -129,6 +129,47 @@ function estimatedWritesFor(op) {
   return op.kind === "upsert" && VIRTUAL_TABLES.has(op.table) ? 2 : 1;
 }
 
+const KEYWORD_REBUILD_IDS = "keyword_search_rebuild_ids";
+
+/**
+ * Keyword search is the store behind exact contract and PIN queries. A rebuild
+ * that commits `DELETE FROM keyword_search_*` before the replacement rows
+ * leaves those queries empty for the rest of the rebuild. Upsert the serving
+ * rows first, record their ids, and delete only identifiers absent from the
+ * new baseline after every replacement row is in place.
+ *
+ * Id inserts are conflict-tolerant so a retried batch is a no-op. The opening
+ * `DELETE` of the id table sits in the first batch; a committed first batch is
+ * not replayed, and a failed one rolls back with its transaction.
+ */
+function keywordSearchRebuildOps(currentRows) {
+  const ops = [
+    { kind: "sql", sql: `CREATE TABLE IF NOT EXISTS ${KEYWORD_REBUILD_IDS} (document_id TEXT PRIMARY KEY);` },
+    { kind: "sql", sql: `DELETE FROM ${KEYWORD_REBUILD_IDS};` },
+  ];
+  const familyIds = [];
+  for (const row of currentRows) {
+    if (row.table === "keyword_search_families") familyIds.push(row.key_values[0]);
+    ops.push({ kind: "upsert", table: row.table, key_values: row.key_values, columns: row.columns });
+    if (row.table === "keyword_search_documents") {
+      ops.push({
+        kind: "sql",
+        sql: `INSERT INTO ${KEYWORD_REBUILD_IDS} (document_id) VALUES (${sqlLiteral(row.columns.document_id)}) ON CONFLICT(document_id) DO NOTHING;`,
+      });
+    }
+  }
+  const familySql = familyIds.length
+    ? `DELETE FROM keyword_search_families WHERE family_id NOT IN (${familyIds.map((id) => sqlLiteral(id)).join(", ")});`
+    : "DELETE FROM keyword_search_families;";
+  ops.push(
+    { kind: "sql", sql: `DELETE FROM keyword_search_fts WHERE document_id NOT IN (SELECT document_id FROM ${KEYWORD_REBUILD_IDS});` },
+    { kind: "sql", sql: `DELETE FROM keyword_search_documents WHERE document_id NOT IN (SELECT document_id FROM ${KEYWORD_REBUILD_IDS});` },
+    { kind: "sql", sql: familySql },
+    { kind: "sql", sql: `DROP TABLE IF EXISTS ${KEYWORD_REBUILD_IDS};` },
+  );
+  return ops;
+}
+
 /**
  * A delta plan plus the current keyed rows becomes a flat, deterministic list
  * of bounded batches (one D1 transaction each), with per-model summaries for
@@ -154,10 +195,12 @@ export function planBatches({ plan, manifest, sourceDocuments, generation, maxOp
     const partitions = plan.operation === "rebuild"
       ? [{
           partition: "__model__",
-          ops: [
-            ...deleteOrder(entry).map((table) => ({ kind: "truncate", table })),
-            ...currentRows.map((row) => ({ kind: "insert", table: row.table, key_values: row.key_values, columns: row.columns })),
-          ],
+          ops: entry.model_id === "keyword_search"
+            ? keywordSearchRebuildOps(currentRows)
+            : [
+                ...deleteOrder(entry).map((table) => ({ kind: "truncate", table })),
+                ...currentRows.map((row) => ({ kind: "insert", table: row.table, key_values: row.key_values, columns: row.columns })),
+              ],
         }]
       : resolvePartitionOps(entry, planModel, currentRowsByKey);
 
@@ -207,6 +250,8 @@ export function renderBatch(entry, ops) {
   for (const op of ops) {
     if (op.kind === "truncate") {
       lines.push(`DELETE FROM ${op.table};`);
+    } else if (op.kind === "sql") {
+      lines.push(op.sql.endsWith(";") ? op.sql : `${op.sql};`);
     } else if (op.kind === "delete") {
       lines.push(deleteStatement(entry, op.table, op.key_values));
     } else if (op.kind === "insert") {
