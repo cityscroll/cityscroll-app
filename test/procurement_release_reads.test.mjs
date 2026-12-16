@@ -695,3 +695,38 @@ test("the channel document and group pointer stay what the publisher wrote", asy
     assert.equal(channel.groups.procurement.group_id, stagedB.group_id);
   } finally { s.done(); }
 });
+
+test("modeled traces: a missing member falls back to the whole predecessor, and a valid no-record does not", async () => {
+  const s = scratch();
+  try {
+    const { storeDir, stagedA, stagedB } = await twoCohortStore(s.dir);
+    const inner = createStoreTransport(storeDir, { channel: CHANNEL });
+    const requested = [];
+    const transport = async (requestPath, options) => {
+      requested.push(requestPath);
+      return inner(requestPath, options);
+    };
+
+    // trace:no-record-final — the active group can answer, so an unknown id is final.
+    const absent = await withProcurementGroup({ transport, now: nowAt }, (group) => readProcurementObject(group, "procurement:contract:CTNOPE"));
+    assert.equal(absent.value, null);
+    assert.equal(absent.group_id, stagedB.group_id);
+    assert.equal(requested.some((entry) => entry.includes(stagedA.group_id)), false);
+
+    // trace:missing-member-predecessor — one broken member moves the request to the whole previous group.
+    requested.length = 0;
+    const view = await (await inner(GROUP_PATH(stagedB.group_id, "descriptor.json"))).json();
+    const shard = view.members.flatMap((member) => member.files).find((file) => file.path.endsWith("shard-000.json"));
+    rmSync(path.join(storeDir, `objects/${shard.sha256}`));
+    const fallback = await withProcurementGroup({ transport, now: nowAt }, (group) => readProcurementObject(group, PROCUREMENT_ID));
+    assert.equal(fallback.group_id, stagedA.group_id);
+    assert.match(JSON.stringify(fallback.value.observations), /Fixture A specimen/);
+    assert.doesNotMatch(JSON.stringify(fallback.value), /Fixture B specimen/);
+    const memberReads = requested.filter((entry) => entry.includes("/shared_procurement") || entry.endsWith("descriptor.json"));
+    const serving = memberReads.filter((entry) => entry.includes(stagedA.group_id) || entry.includes(stagedB.group_id));
+    assert.ok(serving.some((entry) => entry.includes(stagedB.group_id)), "the broken group is tried");
+    assert.ok(serving.some((entry) => entry.includes(stagedA.group_id)), "the predecessor is read as a group");
+    const afterSwitch = serving.slice(serving.findIndex((entry) => entry.includes(stagedA.group_id)));
+    assert.ok(afterSwitch.every((entry) => entry.includes(stagedA.group_id)), "later reads stay on the predecessor");
+  } finally { s.done(); }
+});
