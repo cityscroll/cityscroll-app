@@ -35,6 +35,8 @@
  * than being rendered as a dateless position or silently dropped.
  */
 
+import { boardPositionsFromObservation } from "./zap_board_dispositions.mjs";
+
 export const COMMUNITY_BOARD_LAND_POSITIONS_SCHEMA = "cityscroll.community_board_land_positions.v1";
 export const COMMUNITY_BOARD_LAND_POSITIONS_METHOD = "retained_board_identity_reverse_index_v1";
 export const COMMUNITY_BOARD_LAND_POSITIONS_NEGATIVE_RULE =
@@ -156,10 +158,113 @@ function comparePositions(a, b) {
  * repeat; a project the summary knows and the project list does not keeps its
  * identifier and reports no name rather than acquiring one.
  */
+function companionFromDisposition(row) {
+  const value = clean(row?.recommendation, 120);
+  if (!value) return null;
+  return {
+    representing: clean(row?.representing, 80) || null,
+    body_ref: row?.board_id ? `community-board:${row.board_id}` : null,
+    position: value,
+    position_class: positionClass(value),
+    status: clean(row?.status, 40) || null,
+    recorded_on: isoDay(row?.recorded_on),
+    recorded_tally: recordedTally(row),
+    source_record_id: clean(row?.source_record_id, 80) || null,
+  };
+}
+
+/**
+ * Replace authority rows for projects the ZAP adapter actually read.
+ * An unavailable project or a schema-drift refusal keeps any retained
+ * authority row and is counted on its own. It is not published as zero
+ * positions.
+ */
+function applyDispositionObservations(byBoard, counts, observations) {
+  const projects = Array.isArray(observations?.projects) ? observations.projects : [];
+  const observed = new Map();
+  counts.disposition_projects_observed = 0;
+  counts.projects_schema_drift = 0;
+  counts.projects_unavailable = 0;
+  for (const observation of projects) {
+    if (observation?.status === "schema_drift") {
+      counts.projects_schema_drift += 1;
+      continue;
+    }
+    if (observation?.status === "unavailable") {
+      counts.projects_unavailable += 1;
+      continue;
+    }
+    if (observation?.status !== "observed" || !clean(observation.project_id, 40)) continue;
+    counts.disposition_projects_observed += 1;
+    observed.set(clean(observation.project_id, 40), observation);
+    for (const row of observation.dispositions || []) {
+      if (clean(row?.representing, 80) !== COMMUNITY_BOARD_REPRESENTING) continue;
+      if (!row.board_id) counts.unresolved_board_recommendations += 1;
+      else if (clean(row.status, 40) === SUBMITTED_STATUS && row.recommendation && !isoDay(row.recorded_on)) {
+        counts.undated_board_recommendations += 1;
+      }
+    }
+  }
+  if (!observed.size) return;
+
+  for (const [boardId, positions] of [...byBoard.entries()]) {
+    const kept = [];
+    for (const row of positions) {
+      if (!observed.has(row.project_id)) {
+        kept.push(row);
+        continue;
+      }
+      counts.board_positions -= 1;
+      if (row.position_class === "waiver") counts.waivers -= 1;
+      if (!row.recorded_tally?.recorded) counts.positions_without_recorded_tally -= 1;
+    }
+    if (kept.length) byBoard.set(boardId, kept);
+    else byBoard.delete(boardId);
+  }
+
+  const projectsWithPositions = new Set();
+  for (const positions of byBoard.values()) {
+    for (const row of positions) projectsWithPositions.add(row.project_id);
+  }
+
+  for (const observation of observed.values()) {
+    const published = boardPositionsFromObservation(observation);
+    for (const position of published) {
+      const others = (observation.dispositions || [])
+        .filter((row) => row.source_record_id !== position.source_record_id
+          && !(row.board_id && row.board_id === position.board_id && row.recommendation === position.position && row.recorded_on === position.recorded_on))
+        .map(companionFromDisposition)
+        .filter(Boolean);
+      const klass = positionClass(position.position);
+      if (klass === "waiver") counts.waivers += 1;
+      const tally = recordedTally(position);
+      if (!tally.recorded) counts.positions_without_recorded_tally += 1;
+      if (!byBoard.has(position.board_id)) byBoard.set(position.board_id, []);
+      byBoard.get(position.board_id).push({
+        project_id: position.project_id,
+        project_name: position.project_name,
+        project_public_status: position.project_public_status,
+        project_portal_url: position.project_portal_url,
+        position: position.position,
+        position_class: klass,
+        status: position.status,
+        recorded_on: position.recorded_on,
+        recorded_tally: tally,
+        source_record_id: position.source_record_id,
+        other_positions: others,
+      });
+      counts.board_positions += 1;
+      projectsWithPositions.add(position.project_id);
+    }
+  }
+  counts.projects_with_board_positions = projectsWithPositions.size;
+}
+
 export function buildCommunityBoardLandPositions({
   authority,
   projects,
   generatedAt = null,
+  dispositionObservations = null,
 } = {}) {
   const projectRows = Array.isArray(projects?.projects) ? projects.projects : [];
   const projectById = new Map();
@@ -262,6 +367,9 @@ export function buildCommunityBoardLandPositions({
     }
   }
 
+  counts.projects_with_board_positions = projectsWithPositions.size;
+  if (dispositionObservations) applyDispositionObservations(byBoard, counts, dispositionObservations);
+
   const boards = {};
   for (const [boardId, positions] of [...byBoard.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
     positions.sort(comparePositions);
@@ -276,7 +384,7 @@ export function buildCommunityBoardLandPositions({
     };
   }
   counts.boards_with_positions = Object.keys(boards).length;
-  counts.projects_with_board_positions = projectsWithPositions.size;
+  if (!dispositionObservations) counts.projects_with_board_positions = projectsWithPositions.size;
 
   const datasetId = clean(projects?.source?.dataset, 40) || null;
   return {

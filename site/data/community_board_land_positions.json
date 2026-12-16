@@ -2,7 +2,7 @@
   "schema": "cityscroll.community_board_land_positions.v1",
   "method": "retained_board_identity_reverse_index_v1",
   "negative_rule": "A recorded position is one board's advisory recommendation on one application, read back from the identity the retained record already carries. It is never a decision on the project, never a count of meetings, and a recorded tally is the vote on the recommendation motion rather than a count of support for the development.",
-  "generated_at": "2026-12-10T22:46:39.021Z",
+  "generated_at": "2026-12-16T16:00:00.000Z",
   "source": {
     "publisher": "NYC Department of City Planning, Zoning Application Portal",
     "dataset_id": "hgx4-8ukb",
@@ -13,21 +13,24 @@
     "retained_projects": 40,
     "projects_with_observed_recommendations": 12,
     "board_recommendations": 10,
-    "board_positions": 10,
-    "boards_with_positions": 9,
-    "projects_with_board_positions": 10,
-    "undated_board_recommendations": 0,
+    "board_positions": 64,
+    "boards_with_positions": 31,
+    "projects_with_board_positions": 63,
+    "undated_board_recommendations": 1,
     "unsubmitted_board_recommendations": 0,
     "unresolved_board_recommendations": 0,
     "waivers": 0,
-    "positions_without_recorded_tally": 0
+    "positions_without_recorded_tally": 0,
+    "disposition_projects_observed": 236,
+    "projects_schema_drift": 0,
+    "projects_unavailable": 0
   },
   "boards": {
     "bronx-cb-01": {
       "body_id": "bronx-cb-01",
-      "position_count": 1,
-      "project_count": 1,
-      "recorded_date_count": 1,
+      "position_count": 2,
+      "project_count": 2,
+      "recorded_date_count": 2,
       "positions": [
         {
           "project_id": "2022X0393",
@@ -60,6 +63,100 @@
                 "votes_abstain": null
               },
               "source_record_id": "e786c5d0-efca-f011-bbd3-001dd8070e6e"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "1d87c5d0-efca-f011-bbd3-001dd8070e6e"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "2687c5d0-efca-f011-bbd3-001dd8070e6e"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "4387c5d0-efca-f011-bbd3-001dd8070e6e"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "e7abdbe7-c718-f111-8342-001dd80822c1"
+            }
+          ]
+        },
+        {
+          "project_id": "2026X0362",
+          "project_name": "351 Powers Avenue (HPD ELURP)",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2026X0362",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-02-26",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 11,
+            "votes_against": 8,
+            "votes_abstain": 1
+          },
+          "source_record_id": "1c87dc5a-670e-f111-8406-001dd80dc452",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "3f14de30-670e-f111-8406-001dd80dc452"
             }
           ]
         }
@@ -91,16 +188,210 @@
         }
       ]
     },
-    "brooklyn-cb-01": {
-      "body_id": "brooklyn-cb-01",
+    "bronx-cb-06": {
+      "body_id": "bronx-cb-06",
+      "position_count": 2,
+      "project_count": 2,
+      "recorded_date_count": 2,
+      "positions": [
+        {
+          "project_id": "2023X0146",
+          "project_name": "4506 Park Avenue Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2023X0146",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-28",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 18,
+            "votes_against": 5,
+            "votes_abstain": 2
+          },
+          "source_record_id": "d41df882-b6a5-ee11-be37-001dd804e9c0",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "18fd5c8a-b6a5-ee11-be37-001dd804e66d"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "b6fd5c8a-b6a5-ee11-be37-001dd804e66d"
+            }
+          ]
+        },
+        {
+          "project_id": "2023X0149",
+          "project_name": "Sojourner Truth - Mapes Rezoning",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2023X0149",
+          "position": "Unfavorable",
+          "position_class": "unfavorable",
+          "status": "Submitted",
+          "recorded_on": "2026-05-27",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 0,
+            "votes_against": 18,
+            "votes_abstain": 0
+          },
+          "source_record_id": "5f9edb00-e161-f011-bec1-001dd80c031f",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "5d71dd06-e161-f011-bec1-001dd80c031f"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "6b71dd06-e161-f011-bec1-001dd80c031f"
+            }
+          ]
+        }
+      ]
+    },
+    "bronx-cb-07": {
+      "body_id": "bronx-cb-07",
       "position_count": 1,
       "project_count": 1,
       "recorded_date_count": 1,
       "positions": [
         {
+          "project_id": "2025X0283",
+          "project_name": "Fordham Landing South Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025X0283",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-11-17",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 24,
+            "votes_against": 0,
+            "votes_abstain": 2
+          },
+          "source_record_id": "e9c51aea-49c9-f011-bbd3-001dd80822c1",
+          "other_positions": []
+        }
+      ]
+    },
+    "bronx-cb-08": {
+      "body_id": "bronx-cb-08",
+      "position_count": 2,
+      "project_count": 2,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2025X0462",
+          "project_name": "5423 Palisade Avenue - SNAD",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025X0462",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-13",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 33,
+            "votes_against": 0,
+            "votes_abstain": 0
+          },
+          "source_record_id": "67e8bfd7-2f81-f111-ab0f-001dd8086f37",
+          "other_positions": []
+        },
+        {
+          "project_id": "2026X0282",
+          "project_name": "4675 Dodgewood Road - SNAD",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2026X0282",
+          "position": "Conditional Unfavorable",
+          "position_class": "conditional_unfavorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-13",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 33,
+            "votes_against": 0,
+            "votes_abstain": 0
+          },
+          "source_record_id": "a1bca9bb-4f6b-f111-a824-001dd80390e4",
+          "other_positions": []
+        }
+      ]
+    },
+    "brooklyn-cb-01": {
+      "body_id": "brooklyn-cb-01",
+      "position_count": 2,
+      "project_count": 2,
+      "recorded_date_count": 2,
+      "positions": [
+        {
+          "project_id": "2025K0356",
+          "project_name": "197 Berry St Parking Authorization",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025K0356",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-13",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 30,
+            "votes_against": 1,
+            "votes_abstain": 0
+          },
+          "source_record_id": "6192492e-1b98-f111-ab0f-001dd8070e6e",
+          "other_positions": []
+        },
+        {
           "project_id": "2024K0240",
           "project_name": "289 Kent Avenue Rezoning",
-          "project_public_status": "In Public Review",
+          "project_public_status": "Completed",
           "project_portal_url": "https://zap.planning.nyc.gov/projects/2024K0240",
           "position": "Unfavorable",
           "position_class": "unfavorable",
@@ -116,7 +407,7 @@
           "other_positions": [
             {
               "representing": "Borough President",
-              "body_ref": "borough-president:brooklyn",
+              "body_ref": null,
               "position": "Conditional Favorable",
               "position_class": "conditional_favorable",
               "status": "Submitted",
@@ -128,6 +419,21 @@
                 "votes_abstain": null
               },
               "source_record_id": "c4dde49b-e1d5-f011-8543-001dd8014bdf"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "1bb8dda1-e1d5-f011-8543-001dd8014bdf"
             }
           ]
         }
@@ -135,10 +441,44 @@
     },
     "brooklyn-cb-02": {
       "body_id": "brooklyn-cb-02",
-      "position_count": 1,
-      "project_count": 1,
-      "recorded_date_count": 1,
+      "position_count": 3,
+      "project_count": 3,
+      "recorded_date_count": 3,
       "positions": [
+        {
+          "project_id": "2027K0210",
+          "project_name": "Proposed Extension of the Downtown Brooklyn BID",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2027K0210",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-11-18",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 27,
+            "votes_against": 0,
+            "votes_abstain": 1
+          },
+          "source_record_id": "a569c893-1dc3-f111-aaae-001dd80bd539",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "aad1429a-1dc3-f111-aaae-001dd80ed938"
+            }
+          ]
+        },
         {
           "project_id": "2026K0233",
           "project_name": "240 Nassau Street",
@@ -155,20 +495,168 @@
             "votes_abstain": 0
           },
           "source_record_id": "1b8edea0-4f85-f111-ab0e-001dd80eb6be",
-          "other_positions": []
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "b7c2fbe7-a07b-f111-ab0f-001dd803b4d1"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "ccc2fbe7-a07b-f111-ab0f-001dd803b4d1"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "dbc2fbe7-a07b-f111-ab0f-001dd803b4d1"
+            }
+          ]
+        },
+        {
+          "project_id": "2025K0497",
+          "project_name": "Con Edison Permanent Easement Gateway Microtunnel",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025K0497",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-06-17",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 28,
+            "votes_against": 0,
+            "votes_abstain": 1
+          },
+          "source_record_id": "e92f08f5-a42e-f111-8342-001dd80ed938",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "a3ed0102-a52e-f111-8342-001dd80d9613"
+            }
+          ]
         }
       ]
     },
     "brooklyn-cb-04": {
       "body_id": "brooklyn-cb-04",
-      "position_count": 1,
-      "project_count": 1,
-      "recorded_date_count": 1,
+      "position_count": 3,
+      "project_count": 3,
+      "recorded_date_count": 3,
       "positions": [
+        {
+          "project_id": "2023K0148",
+          "project_name": "460 Troutman Street",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2023K0148",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-21",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 36,
+            "votes_against": 2,
+            "votes_abstain": 0
+          },
+          "source_record_id": "72e61ad0-90ca-ee11-907a-001dd804eab2",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "3453a7da-90ca-ee11-907a-001dd804e2db"
+            }
+          ]
+        },
+        {
+          "project_id": "2023K0231",
+          "project_name": "150 Noll Street",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2023K0231",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-09-16",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 30,
+            "votes_against": 0,
+            "votes_abstain": 0
+          },
+          "source_record_id": "32262793-0b9e-f011-b4cc-001dd8006bc2",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "6e748c9a-0b9e-f011-b4cb-001dd80f20e8"
+            }
+          ]
+        },
         {
           "project_id": "2024K0196",
           "project_name": "132 Melrose Street Rezoning",
-          "project_public_status": "In Public Review",
+          "project_public_status": "Completed",
           "project_portal_url": "https://zap.planning.nyc.gov/projects/2024K0196",
           "position": "Conditional Favorable",
           "position_class": "conditional_favorable",
@@ -184,7 +672,7 @@
           "other_positions": [
             {
               "representing": "Borough President",
-              "body_ref": "borough-president:brooklyn",
+              "body_ref": null,
               "position": "Conditional Favorable",
               "position_class": "conditional_favorable",
               "status": "Submitted",
@@ -196,6 +684,267 @@
                 "votes_abstain": null
               },
               "source_record_id": "d5244a53-43bb-f011-bbd2-001dd8089923"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "4f254a53-43bb-f011-bbd2-001dd8089923"
+            }
+          ]
+        }
+      ]
+    },
+    "brooklyn-cb-05": {
+      "body_id": "brooklyn-cb-05",
+      "position_count": 1,
+      "project_count": 1,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2024K0233",
+          "project_name": "17-21 Wharton Place Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2024K0233",
+          "position": "Conditional Unfavorable",
+          "position_class": "conditional_unfavorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-28",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 0,
+            "votes_against": 31,
+            "votes_abstain": 1
+          },
+          "source_record_id": "1aee668e-f96e-f011-bec2-001dd80d9613",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "5b7571a6-f96e-f011-bec2-001dd80d9613"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "6d7571a6-f96e-f011-bec2-001dd80d9613"
+            }
+          ]
+        }
+      ]
+    },
+    "brooklyn-cb-06": {
+      "body_id": "brooklyn-cb-06",
+      "position_count": 1,
+      "project_count": 1,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2025K0417",
+          "project_name": "GSD - 424 Hoyt Street Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025K0417",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-12-09",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 37,
+            "votes_against": 1,
+            "votes_abstain": 0
+          },
+          "source_record_id": "ed2920e7-cca7-f111-b8de-001dd8011a01",
+          "other_positions": []
+        }
+      ]
+    },
+    "brooklyn-cb-07": {
+      "body_id": "brooklyn-cb-07",
+      "position_count": 2,
+      "project_count": 2,
+      "recorded_date_count": 2,
+      "positions": [
+        {
+          "project_id": "2023K0368",
+          "project_name": "783 Fourth Avenue Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2023K0368",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-21",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 17,
+            "votes_against": 12,
+            "votes_abstain": 1
+          },
+          "source_record_id": "a5cb44d1-d25b-ef11-bfe3-001dd804e2db",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "cc5d89d7-d25b-ef11-bfe3-001dd804e2db"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "025e89d7-d25b-ef11-bfe3-001dd804e2db"
+            }
+          ]
+        },
+        {
+          "project_id": "2024K0369",
+          "project_name": "364 Coney Island Avenue Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2024K0369",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-09-16",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 27,
+            "votes_against": 9,
+            "votes_abstain": 0
+          },
+          "source_record_id": "ed5b82aa-86ba-f011-bbd2-001dd800cbe7",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "858b06b3-86ba-f011-bbd3-001dd80821af"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "2bfffeb8-86ba-f011-bbd3-001dd80821af"
+            }
+          ]
+        }
+      ]
+    },
+    "brooklyn-cb-09": {
+      "body_id": "brooklyn-cb-09",
+      "position_count": 1,
+      "project_count": 1,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2026K0123",
+          "project_name": "1550 Bedford Avenue Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2026K0123",
+          "position": "Unfavorable",
+          "position_class": "unfavorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-20",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 32,
+            "votes_against": 1,
+            "votes_abstain": 0
+          },
+          "source_record_id": "58d956e6-2176-f111-ab0d-001dd806079d",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "48ef35ee-2176-f111-ab0d-001dd80d9e2a"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "267a2ef4-2176-f111-ab0d-001dd80d9e2a"
             }
           ]
         }
@@ -203,14 +952,63 @@
     },
     "brooklyn-cb-10": {
       "body_id": "brooklyn-cb-10",
-      "position_count": 1,
-      "project_count": 1,
-      "recorded_date_count": 1,
+      "position_count": 2,
+      "project_count": 2,
+      "recorded_date_count": 2,
       "positions": [
+        {
+          "project_id": "2024K0274",
+          "project_name": "9818 Fort Hamilton Parkway Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2024K0274",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-09-18",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 25,
+            "votes_against": 1,
+            "votes_abstain": 1
+          },
+          "source_record_id": "b7fc231a-8e98-f011-b4cc-001dd803b4d1",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "ed341c20-8e98-f011-b4cc-001dd803b4d1"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "1d351c20-8e98-f011-b4cc-001dd803b4d1"
+            }
+          ]
+        },
         {
           "project_id": "2025K0284",
           "project_name": "FORT HAMILTON MEWS REZONING",
-          "project_public_status": "In Public Review",
+          "project_public_status": "Completed",
           "project_portal_url": "https://zap.planning.nyc.gov/projects/2025K0284",
           "position": "Unfavorable",
           "position_class": "unfavorable",
@@ -226,7 +1024,7 @@
           "other_positions": [
             {
               "representing": "Borough President",
-              "body_ref": "borough-president:brooklyn",
+              "body_ref": null,
               "position": "Favorable",
               "position_class": "favorable",
               "status": "Submitted",
@@ -238,6 +1036,350 @@
                 "votes_abstain": null
               },
               "source_record_id": "f3d9b274-c6f7-f011-8407-001dd803b4d1"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "fbd9b274-c6f7-f011-8407-001dd803b4d1"
+            }
+          ]
+        }
+      ]
+    },
+    "brooklyn-cb-13": {
+      "body_id": "brooklyn-cb-13",
+      "position_count": 2,
+      "project_count": 2,
+      "recorded_date_count": 2,
+      "positions": [
+        {
+          "project_id": "2021K0261",
+          "project_name": "Phoenix Roller Coaster East Walk Demapping",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2021K0261",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-28",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 28,
+            "votes_against": 0,
+            "votes_abstain": 2
+          },
+          "source_record_id": "8c828f51-0714-ed11-82e3-001dd8069c1b",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "45529263-0714-ed11-82e3-001dd8069d6b"
+            }
+          ]
+        },
+        {
+          "project_id": "2023K0126",
+          "project_name": "773 Neptune Avenue Certification",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2023K0126",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2024-06-26",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 39,
+            "votes_against": 2,
+            "votes_abstain": 0
+          },
+          "source_record_id": "a6e5dc6e-4828-ef11-840a-001dd804e781",
+          "other_positions": []
+        }
+      ]
+    },
+    "brooklyn-cb-14": {
+      "body_id": "brooklyn-cb-14",
+      "position_count": 3,
+      "project_count": 3,
+      "recorded_date_count": 3,
+      "positions": [
+        {
+          "project_id": "2019K0383",
+          "project_name": "East 14th Street and Locust Avenue Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2019K0383",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-19",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 35,
+            "votes_against": 1,
+            "votes_abstain": 0
+          },
+          "source_record_id": "b93887a2-84a5-f111-b8de-001dd80b0750",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "c3eb0aa9-84a5-f111-b8de-001dd80d9613"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "feeb0aa9-84a5-f111-b8de-001dd80d9613"
+            }
+          ]
+        },
+        {
+          "project_id": "2022K0416",
+          "project_name": "1584 Flatbush Avenue Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2022K0416",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-09-14",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 35,
+            "votes_against": 1,
+            "votes_abstain": 0
+          },
+          "source_record_id": "a291dd8d-73c1-f011-bbd3-001dd80821af",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "5b5cce99-73c1-f011-bbd3-001dd80821af"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "7c5cce99-73c1-f011-bbd3-001dd80821af"
+            }
+          ]
+        },
+        {
+          "project_id": "2020K0276",
+          "project_name": "1455 Coney Island Avenue Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2020K0276",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-06-08",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 25,
+            "votes_against": 4,
+            "votes_abstain": 3
+          },
+          "source_record_id": "60a647e3-13e8-ec11-bb3c-001dd804ecbd",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "553138ef-13e8-ec11-bb3c-001dd804ecbd"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "9b3138ef-13e8-ec11-bb3c-001dd804ecbd"
+            }
+          ]
+        }
+      ]
+    },
+    "brooklyn-cb-15": {
+      "body_id": "brooklyn-cb-15",
+      "position_count": 1,
+      "project_count": 1,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2019K0147",
+          "project_name": "2959 Avenue Y Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2019K0147",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-27",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 35,
+            "votes_against": 1,
+            "votes_abstain": 0
+          },
+          "source_record_id": "97fa21fd-6aff-eb11-94ee-001dd8309613",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "cd4ab0ff-6aff-eb11-94ee-001dd83097a4"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "3f4bb0ff-6aff-eb11-94ee-001dd83097a4"
+            }
+          ]
+        }
+      ]
+    },
+    "manhattan-cb-04": {
+      "body_id": "manhattan-cb-04",
+      "position_count": 1,
+      "project_count": 1,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2025M0360",
+          "project_name": "515 West 57th Street Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025M0360",
+          "position": "Conditional Unfavorable",
+          "position_class": "conditional_unfavorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-07",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 36,
+            "votes_against": 4,
+            "votes_abstain": 0
+          },
+          "source_record_id": "9af00a6b-3f42-f111-88b4-001dd80eb6be",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "03f30a73-3f42-f111-88b4-001dd8006bc2"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "d27f0379-3f42-f111-88b4-001dd8006bc2"
             }
           ]
         }
@@ -245,14 +1387,185 @@
     },
     "manhattan-cb-05": {
       "body_id": "manhattan-cb-05",
-      "position_count": 1,
-      "project_count": 1,
-      "recorded_date_count": 1,
+      "position_count": 7,
+      "project_count": 6,
+      "recorded_date_count": 4,
       "positions": [
+        {
+          "project_id": "2025M0338",
+          "project_name": "Imperial Theatre Text Amendment",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025M0338",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-11-13",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 38,
+            "votes_against": 1,
+            "votes_abstain": 1
+          },
+          "source_record_id": "bf0b09c5-bbe2-f111-84ea-001dd805face",
+          "other_positions": []
+        },
+        {
+          "project_id": "2026M0382",
+          "project_name": "1700 Broadway OAC Certification",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2026M0382",
+          "position": "Conditional Unfavorable",
+          "position_class": "conditional_unfavorable",
+          "status": "Submitted",
+          "recorded_on": "2026-11-13",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 22,
+            "votes_against": 17,
+            "votes_abstain": 1
+          },
+          "source_record_id": "7f26e0f1-1b81-f111-ab0f-001dd8006beb",
+          "other_positions": []
+        },
+        {
+          "project_id": "2024M0267",
+          "project_name": "625 Madison Avenue",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2024M0267",
+          "position": "Unfavorable",
+          "position_class": "unfavorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-08",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 38,
+            "votes_against": 2,
+            "votes_abstain": 1
+          },
+          "source_record_id": "26ceb27f-3e55-f111-bec6-001dd80ba017",
+          "other_positions": [
+            {
+              "representing": "Community Board",
+              "body_ref": "community-board:manhattan-cb-05",
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": "2026-10-08",
+              "recorded_tally": {
+                "recorded": true,
+                "votes_for": 38,
+                "votes_against": 2,
+                "votes_abstain": 1
+              },
+              "source_record_id": "5bceb27f-3e55-f111-bec6-001dd80ba017"
+            }
+          ]
+        },
+        {
+          "project_id": "2024M0267",
+          "project_name": "625 Madison Avenue",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2024M0267",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-08",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 38,
+            "votes_against": 2,
+            "votes_abstain": 1
+          },
+          "source_record_id": "5bceb27f-3e55-f111-bec6-001dd80ba017",
+          "other_positions": [
+            {
+              "representing": "Community Board",
+              "body_ref": "community-board:manhattan-cb-05",
+              "position": "Unfavorable",
+              "position_class": "unfavorable",
+              "status": "Submitted",
+              "recorded_on": "2026-10-08",
+              "recorded_tally": {
+                "recorded": true,
+                "votes_for": 38,
+                "votes_against": 2,
+                "votes_abstain": 1
+              },
+              "source_record_id": "26ceb27f-3e55-f111-bec6-001dd80ba017"
+            }
+          ]
+        },
+        {
+          "project_id": "2025M0441",
+          "project_name": "1 Penn Plaza - East Plaza Cafe",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025M0441",
+          "position": "Conditional Unfavorable",
+          "position_class": "conditional_unfavorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-08",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 32,
+            "votes_against": 8,
+            "votes_abstain": 1
+          },
+          "source_record_id": "eafc7b29-9d9d-f111-8077-001dd803ffab",
+          "other_positions": []
+        },
+        {
+          "project_id": "2025M0395",
+          "project_name": "Herald Center Signage Text Amendment and SP",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025M0395",
+          "position": "Unfavorable",
+          "position_class": "unfavorable",
+          "status": "Submitted",
+          "recorded_on": "2026-09-10",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 35,
+            "votes_against": 5,
+            "votes_abstain": 1
+          },
+          "source_record_id": "d927de35-c61b-f111-8343-001dd8006bc2",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Unfavorable",
+              "position_class": "conditional_unfavorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "2a8dec42-c61b-f111-8342-001dd80055e6"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Unfavorable",
+              "position_class": "conditional_unfavorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "448dec42-c61b-f111-8342-001dd80055e6"
+            }
+          ]
+        },
         {
           "project_id": "2024M0193",
           "project_name": "Studio 54 Rehabilitation and Text Amendment",
-          "project_public_status": "In Public Review",
+          "project_public_status": "Completed",
           "project_portal_url": "https://zap.planning.nyc.gov/projects/2024M0193",
           "position": "Favorable",
           "position_class": "favorable",
@@ -280,15 +1593,157 @@
                 "votes_abstain": null
               },
               "source_record_id": "9abd083b-d6da-f011-8544-001dd8070e6e"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "b4bd083b-d6da-f011-8544-001dd8070e6e"
             }
           ]
         }
       ]
     },
-    "queens-cb-02": {
-      "body_id": "queens-cb-02",
+    "manhattan-cb-08": {
+      "body_id": "manhattan-cb-08",
       "position_count": 2,
       "project_count": 2,
+      "recorded_date_count": 2,
+      "positions": [
+        {
+          "project_id": "2026M0164",
+          "project_name": "3 East 89th Street Special Permit Renewal",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2026M0164",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-21",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 34,
+            "votes_against": 2,
+            "votes_abstain": 2
+          },
+          "source_record_id": "3276b105-7154-f111-bec6-001dd80f20e8",
+          "other_positions": []
+        },
+        {
+          "project_id": "2026M0136",
+          "project_name": "800 Fifth Avenue Non-ULURP Mod",
+          "project_public_status": "Filed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2026M0136",
+          "position": "Unfavorable",
+          "position_class": "unfavorable",
+          "status": "Submitted",
+          "recorded_on": "2026-07-15",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 33,
+            "votes_against": 5,
+            "votes_abstain": 1
+          },
+          "source_record_id": "ef33dad7-3964-f111-a824-001dd80d9613",
+          "other_positions": []
+        }
+      ]
+    },
+    "manhattan-cb-11": {
+      "body_id": "manhattan-cb-11",
+      "position_count": 1,
+      "project_count": 1,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2022M0258",
+          "project_name": "Timbale Terrace",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2022M0258",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2023-10-24",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 28,
+            "votes_against": 2,
+            "votes_abstain": 2
+          },
+          "source_record_id": "b8550318-9a2c-ee11-9965-001dd8305eae",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "30071106-9a2c-ee11-9965-001dd8305eae"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "7b071106-9a2c-ee11-9965-001dd8305eae"
+            }
+          ]
+        }
+      ]
+    },
+    "queens-cb-01": {
+      "body_id": "queens-cb-01",
+      "position_count": 1,
+      "project_count": 1,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2026Q0460",
+          "project_name": "Halletts North Special Permit Renewal",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2026Q0460",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-20",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 25,
+            "votes_against": 5,
+            "votes_abstain": 0
+          },
+          "source_record_id": "4d64e712-6de7-f111-84e9-001dd8006beb",
+          "other_positions": []
+        }
+      ]
+    },
+    "queens-cb-02": {
+      "body_id": "queens-cb-02",
+      "position_count": 4,
+      "project_count": 4,
       "recorded_date_count": 2,
       "positions": [
         {
@@ -322,13 +1777,64 @@
                 "votes_abstain": null
               },
               "source_record_id": "3ccc29da-e91d-ef11-9f8a-001dd804e106"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "8acc29da-e91d-ef11-9f8a-001dd804e106"
             }
           ]
         },
         {
+          "project_id": "2025Q0304",
+          "project_name": "50-01 Queens Boulevard Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025Q0304",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-09-10",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 33,
+            "votes_against": 5,
+            "votes_abstain": 0
+          },
+          "source_record_id": "d1e9a6c2-6312-f111-8407-001dd80c0373",
+          "other_positions": []
+        },
+        {
+          "project_id": "2025Q0331",
+          "project_name": "44-17 Greenpoint Avenue Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025Q0331",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-09-10",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 32,
+            "votes_against": 7,
+            "votes_abstain": 0
+          },
+          "source_record_id": "bb2ba7db-b448-f111-88b4-001dd803b4d1",
+          "other_positions": []
+        },
+        {
           "project_id": "2023Q0125",
           "project_name": "21-31 46th Ave Rezoning",
-          "project_public_status": "In Public Review",
+          "project_public_status": "Completed",
           "project_portal_url": "https://zap.planning.nyc.gov/projects/2023Q0125",
           "position": "Conditional Favorable",
           "position_class": "conditional_favorable",
@@ -356,6 +1862,81 @@
                 "votes_abstain": null
               },
               "source_record_id": "7bba5060-6a77-ef11-a670-001dd804e2db"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "83ba5060-6a77-ef11-a670-001dd804e2db"
+            }
+          ]
+        }
+      ]
+    },
+    "queens-cb-05": {
+      "body_id": "queens-cb-05",
+      "position_count": 2,
+      "project_count": 2,
+      "recorded_date_count": 2,
+      "positions": [
+        {
+          "project_id": "2022Q0160",
+          "project_name": "10-86 Cypress Avenue Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2022Q0160",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-11-18",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 33,
+            "votes_against": 1,
+            "votes_abstain": 1
+          },
+          "source_record_id": "aff636d6-c1f0-f011-8407-001dd80d9613",
+          "other_positions": []
+        },
+        {
+          "project_id": "2023Q0424",
+          "project_name": "57th Drive Demapping",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2023Q0424",
+          "position": "No Objection",
+          "position_class": "unreviewed",
+          "status": "Submitted",
+          "recorded_on": "2026-10-14",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 36,
+            "votes_against": 0,
+            "votes_abstain": 0
+          },
+          "source_record_id": "5bcea2c0-e1d5-f011-8544-001dd80821af",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "154bf6c7-e1d5-f011-8544-001dd8006beb"
             }
           ]
         }
@@ -363,14 +1944,161 @@
     },
     "queens-cb-06": {
       "body_id": "queens-cb-06",
-      "position_count": 1,
-      "project_count": 1,
-      "recorded_date_count": 1,
+      "position_count": 4,
+      "project_count": 4,
+      "recorded_date_count": 3,
       "positions": [
+        {
+          "project_id": "2023Q0211",
+          "project_name": "Yellowstone Boulevard Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2023Q0211",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-09-17",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 40,
+            "votes_against": 1,
+            "votes_abstain": 0
+          },
+          "source_record_id": "02c95f24-5a07-f111-8407-001dd80ba017",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "a1c38134-5a07-f111-8406-001dd80eb6be"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "d4c38134-5a07-f111-8406-001dd80eb6be"
+            }
+          ]
+        },
+        {
+          "project_id": "2023Q0450",
+          "project_name": "100-12 Queens Boulevard Rezoning",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2023Q0450",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-06-25",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 22,
+            "votes_against": 16,
+            "votes_abstain": 2
+          },
+          "source_record_id": "ebd1fe01-27c6-f011-bbd3-001dd8006beb",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "600a6b12-27c6-f011-bbd3-001dd806079d"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "990a6b12-27c6-f011-bbd3-001dd806079d"
+            }
+          ]
+        },
+        {
+          "project_id": "2024Q0292",
+          "project_name": "108-05 68th Road Rezoning",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2024Q0292",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-06-25",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 35,
+            "votes_against": 4,
+            "votes_abstain": 0
+          },
+          "source_record_id": "c4da3c97-66fc-f011-8407-001dd8070e6e",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "83bc49a7-66fc-f011-8407-001dd80d9613"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "babc49a7-66fc-f011-8407-001dd80d9613"
+            }
+          ]
+        },
         {
           "project_id": "2025Q0247",
           "project_name": "69-67 108th Street Rezoning",
-          "project_public_status": "In Public Review",
+          "project_public_status": "Completed",
           "project_portal_url": "https://zap.planning.nyc.gov/projects/2025Q0247",
           "position": "Conditional Favorable",
           "position_class": "conditional_favorable",
@@ -386,7 +2114,7 @@
           "other_positions": [
             {
               "representing": "Borough President",
-              "body_ref": "borough-president:queens",
+              "body_ref": null,
               "position": "Conditional Favorable",
               "position_class": "conditional_favorable",
               "status": "Submitted",
@@ -398,6 +2126,421 @@
                 "votes_abstain": null
               },
               "source_record_id": "336208d7-14ca-f011-bbd3-001dd80f20e8"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "3e6208d7-14ca-f011-bbd3-001dd80f20e8"
+            }
+          ]
+        }
+      ]
+    },
+    "queens-cb-07": {
+      "body_id": "queens-cb-07",
+      "position_count": 3,
+      "project_count": 3,
+      "recorded_date_count": 2,
+      "positions": [
+        {
+          "project_id": "2023Q0328",
+          "project_name": "35-20 College Point Blvd SFWD Expansion",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2023Q0328",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-11-16",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 34,
+            "votes_against": 4,
+            "votes_abstain": 1
+          },
+          "source_record_id": "45fabbc6-250f-f011-bae2-001dd80822c1",
+          "other_positions": []
+        },
+        {
+          "project_id": "2024Q0324",
+          "project_name": "32-02 Linden Place Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2024Q0324",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-11-16",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 22,
+            "votes_against": 15,
+            "votes_abstain": 2
+          },
+          "source_record_id": "75d60cc5-0c6f-f111-ab0d-001dd80eb6be",
+          "other_positions": []
+        },
+        {
+          "project_id": "2025Q0155",
+          "project_name": "158-06 Northern Boulevard Rezoning",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025Q0155",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-05-04",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 10,
+            "votes_against": 26,
+            "votes_abstain": 2
+          },
+          "source_record_id": "fb31ae21-16ca-f011-bbd2-001dd80f931d",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "baa9a32f-16ca-f011-bbd3-001dd80abd97"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "1faaa32f-16ca-f011-bbd3-001dd80abd97"
+            }
+          ]
+        }
+      ]
+    },
+    "queens-cb-08": {
+      "body_id": "queens-cb-08",
+      "position_count": 2,
+      "project_count": 2,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2022Q0248",
+          "project_name": "138-23 Queens Boulevard Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2022Q0248",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-14",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 23,
+            "votes_against": 8,
+            "votes_abstain": 0
+          },
+          "source_record_id": "7962de45-6706-f011-bae4-001dd80822c1",
+          "other_positions": []
+        },
+        {
+          "project_id": "2023Q0303",
+          "project_name": "165-25 Union Turnpike Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2023Q0303",
+          "position": "Unfavorable",
+          "position_class": "unfavorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-14",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 1,
+            "votes_against": 27,
+            "votes_abstain": 1
+          },
+          "source_record_id": "9bbb6e47-6dab-f011-bbd3-001dd8006beb",
+          "other_positions": []
+        }
+      ]
+    },
+    "queens-cb-10": {
+      "body_id": "queens-cb-10",
+      "position_count": 1,
+      "project_count": 1,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2024Q0219",
+          "project_name": "135-27 Sapphire Street Rezoning",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2024Q0219",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-06-04",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 29,
+            "votes_against": 1,
+            "votes_abstain": 1
+          },
+          "source_record_id": "a20c65ff-6950-f011-8779-001dd80822d8",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "4598550b-6a50-f011-8779-001dd80822d8"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "8498550b-6a50-f011-8779-001dd80822d8"
+            }
+          ]
+        }
+      ]
+    },
+    "queens-cb-11": {
+      "body_id": "queens-cb-11",
+      "position_count": 1,
+      "project_count": 1,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2021Q0168",
+          "project_name": "189-10 Northern Boulevard Commercial Overlay",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2021Q0168",
+          "position": "Unfavorable",
+          "position_class": "unfavorable",
+          "status": "Submitted",
+          "recorded_on": "2023-03-06",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 10,
+            "votes_against": 27,
+            "votes_abstain": 0
+          },
+          "source_record_id": "c8590d77-4159-ec11-8f8e-001dd80506e4",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "6396997d-4159-ec11-8f8e-001dd80506e4"
+            }
+          ]
+        }
+      ]
+    },
+    "queens-cb-14": {
+      "body_id": "queens-cb-14",
+      "position_count": 1,
+      "project_count": 1,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2024Q0325",
+          "project_name": "2-28 Beach 87th Street Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2024Q0325",
+          "position": "Unfavorable",
+          "position_class": "unfavorable",
+          "status": "Submitted",
+          "recorded_on": "2026-11-10",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 22,
+            "votes_against": 2,
+            "votes_abstain": 5
+          },
+          "source_record_id": "a6a5da0f-e510-f111-8407-001dd80d6397",
+          "other_positions": []
+        }
+      ]
+    },
+    "staten-island-cb-02": {
+      "body_id": "staten-island-cb-02",
+      "position_count": 2,
+      "project_count": 2,
+      "recorded_date_count": 2,
+      "positions": [
+        {
+          "project_id": "2025R0312",
+          "project_name": "39 The Oval",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025R0312",
+          "position": "No Objection",
+          "position_class": "unreviewed",
+          "status": "Submitted",
+          "recorded_on": "2026-10-20",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 13,
+            "votes_against": 0,
+            "votes_abstain": 0
+          },
+          "source_record_id": "52204d5d-a8c1-f111-aaae-001dd80c4b81",
+          "other_positions": []
+        },
+        {
+          "project_id": "2023R0153",
+          "project_name": "Staten Island Mall Outparcels",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2023R0153",
+          "position": "No Objection",
+          "position_class": "unreviewed",
+          "status": "Submitted",
+          "recorded_on": "2026-03-16",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 8,
+            "votes_against": 0,
+            "votes_abstain": 0
+          },
+          "source_record_id": "48a7d977-ccd1-ef11-8eea-001dd804e2db",
+          "other_positions": []
+        }
+      ]
+    },
+    "staten-island-cb-03": {
+      "body_id": "staten-island-cb-03",
+      "position_count": 3,
+      "project_count": 3,
+      "recorded_date_count": 3,
+      "positions": [
+        {
+          "project_id": "2025R0222",
+          "project_name": "St. Joseph by the Sea Ballfield",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025R0222",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-10-27",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 23,
+            "votes_against": 0,
+            "votes_abstain": 0
+          },
+          "source_record_id": "5d89de28-7154-f111-bec6-001dd805face",
+          "other_positions": []
+        },
+        {
+          "project_id": "2024R0332",
+          "project_name": "5801 Amboy Road Commercial Overlay",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2024R0332",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-09-22",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 21,
+            "votes_against": 0,
+            "votes_abstain": 0
+          },
+          "source_record_id": "4884b386-35e0-f011-8544-001dd8089923",
+          "other_positions": [
+            {
+              "representing": "Borough Board",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": "2026-10-29",
+              "recorded_tally": {
+                "recorded": true,
+                "votes_for": 1,
+                "votes_against": 0,
+                "votes_abstain": 0
+              },
+              "source_record_id": "a96a60a3-35e0-f011-8544-001dd80abd97"
+            }
+          ]
+        },
+        {
+          "project_id": "2026R0319",
+          "project_name": "South Richmond Designated Open Space Amendment",
+          "project_public_status": "Completed",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2026R0319",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-06-23",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 18,
+            "votes_against": 1,
+            "votes_abstain": 0
+          },
+          "source_record_id": "1500d16d-5563-f111-a824-001dd80c0373",
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "0001d16d-5563-f111-a824-001dd80c0373"
             }
           ]
         }

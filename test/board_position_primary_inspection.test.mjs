@@ -126,7 +126,10 @@ test("the primary board's records remain distinct and recommendation tallies nev
   const positions = view().positions;
   assert.deepEqual(positions.map((row) => row.project_id), expected.map((row) => row.project_id));
   assert.deepEqual(positions.map((row) => row.title), expected.map((row) => row.project_name));
-  assert.equal(new Set(positions.map((row) => row.href)).size, positions.length);
+  // One application can carry two recorded positions. They stay separate
+  // records and open the same project route.
+  assert.equal(new Set(positions.map((row) => `${row.source_record_id}|${row.project_id}`)).size, positions.length);
+  assert.ok(positions.every((row) => row.href.endsWith(`/${row.project_id}`)));
   assert.equal(new Set(positions.map((row) => row.source_record_id)).size, positions.length);
   assert.deepEqual(positions.map((row) => [
     row.recorded_on,

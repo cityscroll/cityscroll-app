@@ -31,9 +31,12 @@ import {
   ZAP_SODA_PROJECTS,
   parseZapApiProject,
 } from "../worker/src/lib/zap_outcomes.mjs";
+import { dispositionObservationsDocument, readZapBoardDispositions } from "../warehouse/lib/zap_board_dispositions.mjs";
+import { writeCommunityBoardLandPositions } from "./build_community_board_land_positions.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "site/data/land_upcoming_hearings.json");
+const DISPOSITIONS = join(ROOT, "site/data/zap_board_disposition_observations.json");
 const RECEIPT = join(
   ROOT,
   "warehouse/receipts/proof/land_upcoming_hearings_latest.json",
@@ -197,6 +200,7 @@ export async function sweepHearingLogistics(projects, {
   sleep = wait,
 } = {}) {
   const all = [];
+  const dispositionProjects = [];
   const milestoneReview = emptyMilestoneReview();
   let fetched = 0;
   let failed = 0;
@@ -212,6 +216,7 @@ export async function sweepHearingLogistics(projects, {
       }
       const result = materializationRowsFromZapApiPayload(payload, meta);
       all.push(...result.hearings);
+      dispositionProjects.push(readZapBoardDispositions(payload, { projectId: meta.project_id }));
       mergeMilestoneReview(milestoneReview, result.milestone_review);
       fetched += 1;
     } catch (e) {
@@ -221,6 +226,10 @@ export async function sweepHearingLogistics(projects, {
       // calendar. Other failures leave the last verified snapshot untouched.
       if (e.status !== 404 && e.status !== 410) throw e;
       unavailableProjectIds.push(meta.project_id);
+      dispositionProjects.push(readZapBoardDispositions(null, {
+        projectId: meta.project_id,
+        unavailableReason: "page_missing",
+      }));
     }
     if (typeof onProgress === "function" && ((i + 1) % 20 === 0 || i + 1 === projects.length)) {
       onProgress({ index: i + 1, total: projects.length, fetched, failed, hearings: all.length });
@@ -233,6 +242,7 @@ export async function sweepHearingLogistics(projects, {
     projects_failed: failed,
     unavailable_project_ids: unavailableProjectIds.sort(),
     milestone_review: milestoneReview,
+    disposition_projects: dispositionProjects,
   };
 }
 
@@ -347,6 +357,7 @@ export async function main(argv = process.argv.slice(2), { fetchImpl = fetchJson
   let projectsFailed = 0;
   let unavailableProjectIds = [];
   let milestoneReview = emptyMilestoneReview();
+  let dispositionProjects = [];
   let mode = args.live ? "live" : "fixture";
 
   if (args.fixture) {
@@ -378,6 +389,7 @@ export async function main(argv = process.argv.slice(2), { fetchImpl = fetchJson
     projectsFailed = sweep.projects_failed;
     unavailableProjectIds = sweep.unavailable_project_ids;
     milestoneReview = sweep.milestone_review;
+    dispositionProjects = sweep.disposition_projects;
   }
 
   const snap = buildUpcomingHearingsSnapshot(allHearings, {
@@ -412,6 +424,14 @@ export async function main(argv = process.argv.slice(2), { fetchImpl = fetchJson
 
   writeImpl(OUT, snap);
   writeImpl(RECEIPT, receipt);
+  if (args.live) {
+    // The same sweep that reads each retained project also records board
+    // dispositions. A failed sweep throws before this write, so a transport
+    // failure cannot replace the last verified observations with an empty file.
+    const observedAt = `${today}T00:00:00.000Z`;
+    writeImpl(DISPOSITIONS, dispositionObservationsDocument(dispositionProjects, observedAt));
+    if (writeImpl === writeJson) writeCommunityBoardLandPositions();
+  }
   console.log(
     "wrote",
     OUT,
