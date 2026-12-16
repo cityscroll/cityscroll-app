@@ -801,3 +801,36 @@ test("providerSuppressionAuthority strips milliseconds", () => {
     "2026-02-10T12:34:56Z",
   );
 });
+
+test("daily provider refresh advances only complete, non-lifting exports", async () => {
+  const { refreshProviderSuppressions } = await import("../src/lib/recipient_suppression.mjs");
+  const { DB, sqlite } = d1();
+  const env = { DB, RESEND_API_KEY: "fixture", ANALYTICS_ENVIRONMENT: "production" };
+  const row = { id: "1", email: fixtureRecipient("held"), origin: "bounce", created_at: "2026-02-01T00:00:00Z" };
+  seedOperatorHold(sqlite, await recipientHash(row.email));
+  const refresh = (body, day = 10) => refreshProviderSuppressions(env, {
+    now: new Date("2026-02-" + day + "T08:00:00Z"),
+    fetchImpl: async () => Response.json(body),
+  });
+  await assert.rejects(refresh({ data: [row], has_more: false }), /authority-unavailable/);
+  await reconcileRecipientSuppressions(DB, [{entries:[]}], {
+    authority: "2026-02-01T08:00:00Z", mode: "apply", now: new Date("2026-02-01T08:00:00Z"),
+  });
+  assert.equal((await refresh({ data: [row], has_more: false })).added, 1);
+  const at = () => sqlite.prepare("SELECT applied_at FROM recipient_suppression_state").get().applied_at;
+  const initial = at();
+  for (const body of [
+    {}, {data:[row]}, {data:[],has_more:true}, {data:[],has_more:false},
+    {data:[row,{}],has_more:false}, {data:[row,row],has_more:false},
+    {data:[{...row,email:fixtureRecipient("other")}],has_more:false},
+    {data:[row],has_more:true},
+  ]) {
+    await assert.rejects(refresh(body, 11), /provider refresh refused/);
+    assert.equal(at(), initial);
+    assert.equal((await deliveryHoldForRecipient(DB, row.email, true)).holds.length, 2);
+  }
+  assert.equal((await refresh({data:[row],has_more:false},12)).unchanged,1);
+  assert.notEqual(at(),initial);
+  assert.equal((await refreshProviderSuppressions({...env, ANALYTICS_ENVIRONMENT:"preview"})).status,"disabled");
+  sqlite.close();
+});

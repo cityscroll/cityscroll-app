@@ -320,6 +320,7 @@ async function digestHex(value) {
 export async function reconcileRecipientSuppressions(db, providerPages, {
   mode = "dry-run",
   authority = null,
+  automatic = false,
   provenance = SUPPRESSION_PROVENANCE_PROVIDER,
   now = new Date(),
 } = {}) {
@@ -362,11 +363,15 @@ export async function reconcileRecipientSuppressions(db, providerPages, {
     return { ...receipt, status: "provider-error", error: String(error?.message || error).slice(0, 200) };
   }
 
+  if (automatic && (receipt.invalid || !normalized.size || normalized.size !== receipt.fetched)) {
+    return { ...receipt, status: "invalid-export" };
+  }
   const contentHash = await digestHex([...normalized.keys()].sort().join("\n"));
   receipt.reconciliation_id = `recon:${(await digestHex(`${receipt.authority}\n${contentHash}`)).slice(0, 16)}`;
 
   // 2. Authority ordering: refuse to regress or to reinterpret a seen epoch.
   const state = await readAuthorityState(db);
+  if (automatic && !state?.last_authority) return { ...receipt, status: "authority-unavailable" };
   if (state?.last_authority) {
     if (receipt.authority < state.last_authority) {
       return { ...receipt, status: "stale-authority", last_authority: state.last_authority };
@@ -381,6 +386,7 @@ export async function reconcileRecipientSuppressions(db, providerPages, {
   let existingRows = [];
   try {
     const result = await db.prepare(SELECT_ALL_BY_PROVENANCE).bind(provenance).all();
+    if (automatic && !Array.isArray(result?.results)) return { ...receipt, status: "db-read-failed" };
     existingRows = Array.isArray(result?.results) ? result.results : [];
   } catch (error) {
     return { ...receipt, status: "db-read-failed", error: String(error?.message || error).slice(0, 200) };
@@ -390,7 +396,10 @@ export async function reconcileRecipientSuppressions(db, providerPages, {
     const preservedRow = await db.prepare(`SELECT COUNT(*) AS n FROM recipient_suppressions
       WHERE provenance != ? AND lifted_at IS NULL`).bind(provenance).first();
     receipt.preserved = Number(preservedRow?.n) || 0;
-  } catch { receipt.preserved = 0; }
+  } catch {
+    if (automatic) return { ...receipt, status: "db-read-failed" };
+    receipt.preserved = 0;
+  }
 
   const added = [];
   const updated = [];
@@ -418,11 +427,26 @@ export async function reconcileRecipientSuppressions(db, providerPages, {
     && receipt.added === 0 && receipt.updated === 0 && receipt.reinstated === 0 && receipt.lifted === 0;
   receipt.idempotent_replay = idempotentReplay;
 
+  // A scheduled read never authorizes a removal. Keep the old cursor
+  // until an operator has reviewed any disappearance or change of authority.
+  if (automatic && (lifted.length || receipt.preserved || receipt.reinstated)) {
+    return { ...receipt, status: "review-required" };
+  }
   if (receipt.mode !== "apply") return receipt;
 
   // 4. Apply: targeted upserts and lifts, then advance the authority cursor.
   try {
     for (const [hash, entry] of [...added, ...reinstated]) {
+      if (automatic) {
+        // A conflicting row might be a concurrent write or a different authority.
+        // Never replace it on the automatic path.
+        await db.prepare(`INSERT INTO recipient_suppressions
+          (recipient_hash, reason, provenance, suppressed_at, first_seen_at, lifted_at, reconciliation_id)
+          VALUES (?, ?, ?, ?, ?, NULL, ?)`)
+          .bind(hash, entry.reason, provenance, entry.suppressed_at, at, receipt.reconciliation_id)
+          .run();
+        continue;
+      }
       await db.prepare(`INSERT INTO recipient_suppressions
           (recipient_hash, reason, provenance, suppressed_at, first_seen_at, lifted_at, reconciliation_id)
         VALUES (?, ?, ?, ?, ?, NULL, ?)
@@ -447,15 +471,19 @@ export async function reconcileRecipientSuppressions(db, providerPages, {
         .bind(at, receipt.reconciliation_id, row.recipient_hash)
         .run();
     }
-    await db.prepare(`INSERT INTO recipient_suppression_state
+    const advanced = await db.prepare(`INSERT INTO recipient_suppression_state
         (id, last_authority, last_reconciliation_id, applied_at)
       VALUES (1, ?, ?, ?)
       ON CONFLICT(id) DO UPDATE SET
         last_authority = excluded.last_authority,
         last_reconciliation_id = excluded.last_reconciliation_id,
-        applied_at = excluded.applied_at`)
+        applied_at = excluded.applied_at
+      WHERE excluded.last_authority > recipient_suppression_state.last_authority
+        OR (excluded.last_authority = recipient_suppression_state.last_authority
+          AND excluded.last_reconciliation_id = recipient_suppression_state.last_reconciliation_id)`)
       .bind(receipt.authority, receipt.reconciliation_id, at)
       .run();
+    if (advanced?.meta?.changes === 0) return { ...receipt, status: "authority-conflict" };
   } catch (error) {
     return { ...receipt, status: "db-apply-failed", error: String(error?.message || error).slice(0, 200) };
   }
@@ -476,6 +504,7 @@ export async function* fetchProviderSuppressionPages(env, {
   now = new Date(),
 } = {}) {
   if (!env?.RESEND_API_KEY) throw new Error("resend-not-configured");
+  const cursors = new Set();
   let after = null;
   for (;;) {
     const url = new URL(RESEND_SUPPRESSIONS_URL);
@@ -492,7 +521,11 @@ export async function* fetchProviderSuppressionPages(env, {
       throw new Error(`provider-suppressions-http-${response.status}`);
     }
     const body = await response.json();
-    const rows = Array.isArray(body?.data) ? body.data : [];
+    if (!Array.isArray(body?.data) || typeof body.has_more !== "boolean" ||
+        (body.has_more && !body.data.length)) {
+      throw new Error("provider-suppressions-invalid-page");
+    }
+    const rows = body.data;
     const entries = rows.map((row) => ({
       email: row?.email,
       reason: row?.origin || row?.reason || "provider-suppressed",
@@ -501,9 +534,10 @@ export async function* fetchProviderSuppressionPages(env, {
     yield { entries };
     if (!body?.has_more || rows.length === 0) return;
     const lastId = rows[rows.length - 1]?.id;
-    if (!lastId || lastId === after) {
+    if (!lastId || cursors.has(lastId) || cursors.size >= 99) {
       throw new Error("provider-suppressions-pagination-stuck");
     }
+    cursors.add(lastId);
     after = lastId;
   }
 }
@@ -551,4 +585,17 @@ export async function runProviderSuppressionReconcile(env, {
     fetchProviderSuppressionPages(env, { fetchImpl, now }),
     { mode: mode === "apply" ? "apply" : "dry-run", authority: resolvedAuthority, now },
   );
+}
+
+/** Production maintenance. Deliberately separate from operator-authorized lifts. */
+export async function refreshProviderSuppressions(env, {
+  fetchImpl = globalThis.fetch, now = new Date(),
+} = {}) {
+  if (env.ANALYTICS_ENVIRONMENT !== "production") return { status: "disabled" };
+  const receipt = await reconcileRecipientSuppressions(
+    env.DB, fetchProviderSuppressionPages(env, { fetchImpl, now }),
+    { mode: "apply", automatic: true, authority: providerSuppressionAuthority(now), now },
+  );
+  if (!receipt.applied) throw new Error("provider refresh refused: " + receipt.status);
+  return { added: receipt.added, updated: receipt.updated, unchanged: receipt.unchanged };
 }

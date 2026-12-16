@@ -31,7 +31,16 @@ write side; this repository formalizes the schema (`CREATE TABLE IF NOT EXISTS`,
 so applying it over an existing production table is a no-op) and the read boundary.
 No backfill or apply is performed by application code.
 
-## Provider-suppression reconciliation (operator command)
+## Provider suppression refresh
+
+The existing 08:00 UTC production event reads the complete provider export each day.
+A valid unchanged export refreshes the check time. Missing pages, invalid entries,
+duplicates, an empty list, possible lifts and reactivations leave the old timestamp
+in place. Review those cases through the operator command. Failure is visible in
+the scheduled event and the independent freshness check. No new timer or key is
+needed. Preview and cost probes skip this work.
+
+### Operator command
 
 Reconciliation folds the provider's complete current suppression export into
 `recipient_suppressions` with an idempotent dry-run/apply receipt that carries
