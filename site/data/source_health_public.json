@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.public_source_health.v1",
-  "generated_at": "2026-12-10T23:16:39.443Z",
+  "generated_at": "2026-12-16T03:19:40.725Z",
   "available": true,
   "source_count": 71,
   "sources": [
@@ -476,12 +476,12 @@
             "basis": null
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-12-10T22:24:26.058Z",
+            "at": "2026-12-16T03:19:40.725Z",
             "state": "KNOWN",
             "basis": "cityscroll_acquisition"
           },
           "cityscroll_serving": {
-            "at": "2026-12-10T22:24:26.058Z",
+            "at": "2026-12-16T03:19:40.725Z",
             "state": "KNOWN",
             "basis": "cityscroll_materialization"
           }
@@ -498,7 +498,7 @@
           "max_date": null
         },
         "publisher_vintage": null,
-        "retrieved_at": "2026-12-10T22:24:26.058Z",
+        "retrieved_at": "2026-12-16T03:19:40.725Z",
         "expected_lag_tolerance_days": 45,
         "current_lag": {
           "value": null,
@@ -583,7 +583,7 @@
             "basis": "cityscroll_acquisition"
           },
           "cityscroll_serving": {
-            "at": "2026-12-10T22:24:37.197Z",
+            "at": "2026-12-10T11:18:47.150Z",
             "state": "KNOWN",
             "basis": "cityscroll_materialization"
           }
@@ -3541,7 +3541,7 @@
             "basis": "cityscroll_acquisition"
           },
           "cityscroll_serving": {
-            "at": "2026-12-10T23:16:33.373Z",
+            "at": "2026-12-10T11:49:41.031Z",
             "state": "KNOWN",
             "basis": "cityscroll_materialization"
           }
