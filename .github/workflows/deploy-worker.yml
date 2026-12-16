@@ -523,6 +523,10 @@ jobs:
           set -euo pipefail
           node ../tools/worker_deploy_fence.mjs live-assert
           abandon_fence() {
+            if [ -f ../.artifacts/d1-missing-snapshot-recovery/unconfirmed-write.json ]; then
+              echo "::error::Unconfirmed D1 write. Keep the generation fenced for reconciliation."
+              return 0
+            fi
             node ../tools/d1_generation_fence.mjs abandon \
               --generation "$D1_FENCE_GENERATION" \
               --holder "$D1_FENCE_HOLDER" \
@@ -616,6 +620,10 @@ jobs:
         run: |
           set -euo pipefail
           node tools/worker_deploy_fence.mjs live-assert
+          if [ -f .artifacts/d1-missing-snapshot-recovery/unconfirmed-write.json ]; then
+            echo "::error::D1 write outcome unknown. Reconcile the durable marker before release."
+            exit 1
+          fi
           node tools/d1_generation_fence.mjs abandon \
             --generation "$D1_FENCE_GENERATION" \
             --holder "$D1_FENCE_HOLDER" \

@@ -73,6 +73,8 @@ export const D1_BOUNDED_PUBLISH_RECEIPT_SCHEMA = "cityscroll.d1-bounded-publish-
 export const D1_PUBLICATION_PROGRESS_SCHEMA = "cityscroll.d1-publication-progress.v1";
 
 const PROGRESS_NEXT_ACTION = {
+  stalled: "stop admission at the batch boundary and reconcile durable markers before resuming",
+  uncertain: "retain the generation fence and reconcile the in-flight marker before another write",
   in_progress: "continue the same generation; elapsed time alone is not a failure",
   recover_missing_snapshot: "continue the explicit rebuild for this generation; elapsed time alone is not a failure",
   complete: "record the snapshot and complete the same generation fence",
@@ -111,6 +113,7 @@ export function publicationProgressView({
 } = {}) {
   const allowedFailure = [
     null,
+    "stalled", "uncertain",
     "refused_pre_write",
     "stale_holder",
     "failed_write",
@@ -523,6 +526,7 @@ export async function publishBounded({
   wait = sleep,
   monotonicNow = () => performance.now(),
   progressContext = null,
+  recovery = false,
 }) {
   if (!Number.isInteger(maxAttempts) || maxAttempts < 1) fail("maxAttempts must be a positive integer");
   if (!Number.isInteger(backoffMs) || backoffMs < 0) fail("backoffMs must be a non-negative integer");
@@ -590,11 +594,27 @@ export async function publishBounded({
   receipt.fence = gate.outcome || null;
   emitProgress(receipt.completed_batches.length === 0 ? (progressContext?.openingClass || null) : null);
 
+  // Recovery has a ten-minute lease. Reserve four minutes for a bounded
+  // write, marker verification and readback. Never skip a pre-write fence
+  // check. Renew only when its returned lease is approaching that margin.
+  const stopRecovery = (batch, failureClass, reason) => {
+    receipt.status = "stopped_permanent_error";
+    receipt.stopped_reason = reason;
+    receipt.next_batch_id = batch.batch_id;
+    writeCheckpoint(checkpointPath, receipt);
+    emitProgress(failureClass);
+    return receipt;
+  };
+  const expired = () => {
+    const at = monotonicNow();
+    return at - lastCommitMono >= 300_000 || at - startedMono >= 75 * 60_000;
+  };
   const entryCache = new Map();
   const startIndex = resumeIndex(batchPlan.batches, receipt);
   for (let index = startIndex; index < batchPlan.batches.length; index += 1) {
     const batch = batchPlan.batches[index];
 
+    if (recovery && expired()) return stopRecovery(batch, "stalled", "recovery admission budget exhausted");
     // Production executors persist a generation+holder scoped checkpoint id in
     // the same D1 transaction as the application mutations (see
     // applicationCheckpointId). It is therefore authoritative after a lost
@@ -614,7 +634,7 @@ export async function publishBounded({
       receipt.next_batch_id = index + 1 < batchPlan.batches.length ? batchPlan.batches[index + 1].batch_id : null;
       writeCheckpoint(checkpointPath, receipt);
       emitProgress(null);
-      await renewBeforeNextBatch({ batchPlan, index, fenceStore, fenceLedger, holder, fingerprint, now });
+      if (!recovery) await renewBeforeNextBatch({ batchPlan, index, fenceStore, fenceLedger, holder, fingerprint, now });
       continue;
     }
 
@@ -633,6 +653,21 @@ export async function publishBounded({
       return receipt;
     }
 
+    if (recovery) {
+      if (expired()) return stopRecovery(batch, "stalled", "recovery stalled before admission");
+      let lease = Date.parse(boundary.state?.lease_until);
+      if (!(lease > now())) return stopRecovery(batch, "stalled", "expired recovery lease");
+      if (lease - now() <= 240_000) {
+        const renewed = await renewGeneration({
+          store: fenceStore, ledger: fenceLedger, generation: batchPlan.generation, holder, fingerprint, now: now(),
+        });
+        if (!renewed.renewed) return stopRecovery(batch, "stalled", "recovery lease renewal refused");
+        lease = Date.parse(renewed.state.lease_until);
+      }
+      if (expired() || !(lease - now() > 240_000)) {
+        return stopRecovery(batch, "stalled", "insufficient verified recovery lease");
+      }
+    }
     if (!entryCache.has(batch.model_id)) entryCache.set(batch.model_id, modelEntry(manifest, batch.model_id));
     const entry = entryCache.get(batch.model_id);
     const sql = renderBatch(entry, batch.ops);
@@ -654,6 +689,9 @@ export async function publishBounded({
           recovered = true;
           break;
         }
+        if (recovery) {
+          return stopRecovery(batch, "uncertain", "recovery write unconfirmed by durable marker");
+        }
         const classification = classifyFailure(error);
         if (classification === "permanent" || attempt >= maxAttempts) {
           receipt.status = "stopped_permanent_error";
@@ -668,6 +706,7 @@ export async function publishBounded({
     }
 
     if (appliedBatchStore && !await appliedBatchStore.has(batch.batch_id, batch)) {
+      if (recovery) return stopRecovery(batch, "uncertain", "recovery write missing durable marker");
       receipt.status = "stopped_permanent_error";
       receipt.stopped_reason = `permanent error on attempt ${attempt} of batch ${batch.batch_id}: atomic D1 checkpoint marker missing after execution`;
       receipt.next_batch_id = batch.batch_id;
@@ -688,7 +727,7 @@ export async function publishBounded({
     receipt.next_batch_id = index + 1 < batchPlan.batches.length ? batchPlan.batches[index + 1].batch_id : null;
     writeCheckpoint(checkpointPath, receipt);
     emitProgress(null);
-    await renewBeforeNextBatch({ batchPlan, index, fenceStore, fenceLedger, holder, fingerprint, now });
+    if (!recovery) await renewBeforeNextBatch({ batchPlan, index, fenceStore, fenceLedger, holder, fingerprint, now });
   }
 
   receipt.status = "complete";
