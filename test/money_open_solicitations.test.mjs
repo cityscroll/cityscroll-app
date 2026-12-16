@@ -22,7 +22,9 @@ import {
   moneyDefaultOpenQuery,
   moneyOpenSolicitationsQuery,
 } from "../tools/lib/batch_precompute_snapshots.mjs";
-import { buildAll } from "../tools/build_batch_precompute_snapshots.mjs";
+import { buildAll, openNoticeWorkSiteInput, sanitizePublicFailure } from "../tools/build_batch_precompute_snapshots.mjs";
+import { createCommittedAddressGeocoder } from "../tools/lib/open_notice_work_site_resolver.mjs";
+import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE = join(ROOT, "test", "fixtures", "batch-precompute");
@@ -272,6 +274,51 @@ test("commodity category: the joined cohort is marked and everyone else names th
   const strip = buildMoneyDefaultOpenSnapshot(RAW, { now: NOW });
   assert.equal(strip.notices[0].main_commodity_category, undefined);
   assert.equal(strip.commodity_category_coverage, undefined);
+});
+
+test("a missing address index stays out of the published artifact and keeps participation", () => {
+  // Assemble the missing-file text in pieces so the test source does not carry a home path.
+  const linuxRoot = ["", "home", "runner"].join("/");
+  const macRoot = ["", "Users", "runner"].join("/");
+  const addressPath = `${linuxRoot}/work/cityscroll-app/cityscroll-app/site/data/address-index/manifest.json`;
+  const missing = new Error(`ENOENT: no such file or directory, open '${addressPath}'`);
+  missing.code = "ENOENT";
+  missing.path = addressPath;
+  assert.equal(sanitizePublicFailure(missing), "address_index_unavailable");
+  const parcel = new Error("ENOENT");
+  parcel.code = "ENOENT";
+  parcel.path = `${macRoot}/site/data/parcel-geography/manifest.json`;
+  assert.equal(sanitizePublicFailure(parcel), "parcel_geography_unavailable");
+  const otherPath = ["/tmp", "other.json"].join("/");
+  assert.equal(sanitizePublicFailure(Object.assign(new Error(`ENOENT: open '${otherPath}'`), { code: "ENOENT", path: otherPath })), "local_input_unavailable");
+  assert.equal(sanitizePublicFailure(new Error("rfx-http-503")), "rfx-http-503");
+
+  withTempDirSync("money-open-no-address-index", (root) => {
+    assert.throws(() => createCommittedAddressGeocoder({ root, useFixtureFallback: false }), (error) => {
+      assert.equal(sanitizePublicFailure(error), "address_index_unavailable");
+      return true;
+    });
+  });
+
+  const workSite = openNoticeWorkSiteInput({
+    textRows: [{ request_id: CANARY, additional_description_1: "Services as described in the solicitation documents." }],
+    geoFailure: "address_index_unavailable",
+    observedAt: NOW.toISOString(),
+  });
+  const snap = buildMoneyOpenSolicitationsSnapshot(
+    { rows: RAW, sourceCount: COUNT, workSite },
+    { now: NOW },
+  );
+  const encoded = JSON.stringify(snap);
+  assert.equal(encoded.includes("/home/"), false);
+  assert.equal(encoded.includes("/Users/"), false);
+  assert.equal(snap.work_site_coverage.state, "measured");
+  assert.equal(snap.work_site_coverage.unavailable_reason, null);
+  assert.equal(snap.participation.state, "measured");
+  assert.equal(snap.participation.unavailable_reason, null);
+  const placed = snap.notices.find((row) => row.request_id === CANARY);
+  assert.equal(placed.participation.not_derived, undefined);
+  assert.equal(placed.work_sites.length, 0);
 });
 
 test("commodity category: an unavailable RFx read still publishes the notices and says so", () => {

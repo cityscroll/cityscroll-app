@@ -38,6 +38,20 @@ export function loadFullBoundaryLayers({ root = ROOT } = {}) {
   });
 }
 
+// Committed artifacts are public. Node's ENOENT text includes the runner's
+// absolute path, which the home-path gate rejects, so a missing local snapshot
+// becomes a stable reason instead of that text.
+export function sanitizePublicFailure(error) {
+  const located = `${error?.path || ""}\n${error?.message || error || ""}`;
+  const missingFile = error?.code === "ENOENT" || error?.code === "EACCES" || located.includes("ENOENT");
+  if (missingFile || /\/(?:Users|home)\//.test(located)) {
+    if (located.includes("address-index")) return "address_index_unavailable";
+    if (located.includes("parcel-geography")) return "parcel_geography_unavailable";
+    return "local_input_unavailable";
+  }
+  return String(error?.message || error || "unavailable").replace(/\s+/g, " ").slice(0, 180);
+}
+
 /**
  * Synchronous committed-snapshot geocoder with the contract the work-site reader injects:
  * `{ status: "matched", bbl, zip, borough, lon, lat, ... }`, `{ status: "ambiguous" }` or

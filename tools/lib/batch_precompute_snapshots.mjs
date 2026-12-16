@@ -439,10 +439,11 @@ export function buildMoneyOpenSolicitationsSnapshot(
     commodityCategoryCoverage = attached.coverage;
   }
   let workSiteCoverage = null;
+  const textUnavailable = workSite?.textUnavailable || workSite?.unavailable || null;
   if (workSite) {
     const attached = attachOpenNoticeWorkSites(published, {
       textRows: workSite.textRows,
-      unavailableReason: workSite.unavailable || null,
+      unavailableReason: textUnavailable,
       asOf: calendarDayISO(now),
       observedAt: workSite.observedAt || null,
       geocode: workSite.geocode,
@@ -460,7 +461,7 @@ export function buildMoneyOpenSolicitationsSnapshot(
   if (workSite) {
     const attached = attachOpenNoticeParticipation(published, {
       textRows: workSite.textRows,
-      unavailableReason: workSite.unavailable || null,
+      unavailableReason: textUnavailable,
       asOf: calendarDayISO(now),
       observedAt: workSite.observedAt || null,
       sourceUrl: workSite.sourceUrl || `https://data.cityofnewyork.us/d/${CITY_RECORD_DATASET}`,
