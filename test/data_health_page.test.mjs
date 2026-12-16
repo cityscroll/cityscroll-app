@@ -125,7 +125,8 @@ test("data health page materializes the committed public artifact without reques
 
 test("the committed data-health page ignores a gitignored parcel release overlay", () => {
   const overlay = path.join(REPO_ROOT, "site/data/property_cross_domain_lookup.json");
-  assert.equal(existsSync(overlay), false);
+  const hadOverlay = existsSync(overlay);
+  const previous = hadOverlay ? readFileSync(overlay) : null;
   const before = dataHealthPageHtml();
   writeFileSync(overlay, JSON.stringify({
     by_bbl: { "1": { property_notices: [{ agency_name: "Fixture" }], land_projects: [], ll48: [] } },
@@ -136,7 +137,8 @@ test("the committed data-health page ignores a gitignored parcel release overlay
     assert.equal(buildBareRecordScorecard().families.parcels.available, true);
     assert.equal(buildBareRecordScorecard({ committedOnly: true }).families.parcels.available, false);
   } finally {
-    rmSync(overlay, { force: true });
+    if (hadOverlay) writeFileSync(overlay, previous);
+    else rmSync(overlay, { force: true });
   }
 });
 
