@@ -25,6 +25,7 @@ import {
   fetchMoneyAwardLinksInputs,
   realignNychaLinksToSnapshot,
 } from "./lib/money_award_links.mjs";
+import { resealHydratedInputDigest } from "./lib/procurement_release_input.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const MONEY_AWARD_LINKS_OUT = path.join(ROOT, "site", "data", "money_award_links.json");
@@ -58,6 +59,9 @@ export function realignHydratedNychaAwardLinks(root) {
   console.log(`realigned ${changed} NYCHA award links to the snapshot in this tree`);
   // determinism-lint: allow write hosted refresh keeps NYCHA links on the snapshot this tree publishes
   writeFileSync(linksPath, `${JSON.stringify(artifact, null, 2)}\n`);
+  // The award-link file is a member of the hydrated procurement group. The
+  // receipt was sealed before this join, so reseal it to the realigned bytes.
+  resealHydratedInputDigest(root, { reason: "nycha_award_links" });
   return changed;
 }
 

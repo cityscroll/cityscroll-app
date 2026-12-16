@@ -289,7 +289,8 @@
       ],
       "output_paths": [
         "site/data/people_organizations_read_model.json",
-        "site/data/shared_meeting_read_model.json"
+        "site/data/shared_meeting_read_model.json",
+        "site/data/shared_meeting_read_model"
       ]
     },
     {

@@ -43,7 +43,38 @@ test("derived release outputs include the lookups the refresh rebuilds", () => {
     "site/data/process_conformance_lookup.json",
     "site/data/community_board_activity_lookup.json",
     "site/data/district_activity.json",
+    "site/data/shared_meeting_read_model.json",
+    "site/data/shared_meeting_read_model",
   ]) {
     assert.ok(outputs.includes(path), path);
+  }
+});
+
+test("a rebuilt meeting catalog keeps its shard directory with the index", () => {
+  const root = mkdtempSync(join(tmpdir(), "refresh-checkpoint-meetings-"));
+  try {
+    const index = "site/data/shared_meeting_read_model.json";
+    const shard = "site/data/shared_meeting_read_model/shard-000.json";
+    const pinned = "site/data/district_boundaries.json";
+    mkdirSync(join(root, "site/data/shared_meeting_read_model"), { recursive: true });
+    writeFileSync(join(root, index), "{\"rows\":1}\n");
+    writeFileSync(join(root, shard), "{\"rows\":[]}\n");
+    writeFileSync(join(root, pinned), "{\"v\":1}\n");
+    const pins = new Map([
+      [index, sha("{\"rows\":1}\n")],
+      [shard, sha("{\"rows\":[]}\n")],
+      [pinned, sha("{\"v\":1}\n")],
+    ]);
+    withPublicationCheckpoint(root, ["site"], (checkpoint) => {
+      writeFileSync(join(root, index), "{\"rows\":2}\n");
+      writeFileSync(join(root, shard), "{\"rows\":[\"meeting:bsa_calendar:bsa-2026-12-14\"]}\n");
+      writeFileSync(join(root, pinned), "{\"v\":2}\n");
+      checkpoint({ status: 0 });
+    }, pins, [index, "site/data/shared_meeting_read_model"]);
+    assert.equal(readFileSync(join(root, index), "utf8"), "{\"rows\":2}\n");
+    assert.match(readFileSync(join(root, shard), "utf8"), /bsa-2026-12-14/);
+    assert.equal(readFileSync(join(root, pinned), "utf8"), "{\"v\":1}\n");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
 });
