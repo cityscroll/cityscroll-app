@@ -13,8 +13,10 @@
  *
  * A bare invocation checks the published tree. HPD violations and ACRIS
  * master time out on unbounded reads, so those queries are batched by BBL
- * and document id. Shards and the manifest replace the published directory
- * only after the check passes, and only together.
+ * and document id. A full ordered page is not treated as every lot's page:
+ * each lot that received fewer than its own cap is read again. Shards and
+ * the manifest replace the published directory only after the check passes,
+ * and only together.
  */
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
@@ -44,12 +46,20 @@ const OUT_DIR = join(ROOT, "site/data/parcel-spines");
 const DOMAIN = "https://data.cityofnewyork.us";
 const LL48_DATASET_ID = "4e2n-s75z";
 const PAGE_LIMIT = 50000;
-const ACRIS_DOCUMENTS_PER_LOT = 25;
+/**
+ * Newest ACRIS legals read per lot before the deed filter. A window of 25
+ * kept only the newest instruments, so a later deed on an active lot was
+ * dropped. 120 covers deeds observed behind the first 60 newer documents.
+ */
+export const ACRIS_DOCUMENT_SCAN = 120;
 const ACRIS_LEGALS_BATCH = 8;
 const ACRIS_MASTER_BATCH = 40;
 const BBL_BATCH_SIZE = Object.freeze({ hpd_violations: 10 });
 const DEFAULT_BBL_BATCH = 120;
 const PARTS_BATCH_SIZE = 30;
+/** Direct read size when one lot's rows filled the shared ordered page. */
+const DIRECT_LOT_ROW_LIMIT = 24;
+const ACRIS_DOCUMENT_ID = /^[A-Za-z0-9_]{6,40}$/;
 const ACRIS_DEED_TYPES = Object.freeze(["DEED", "DEEDO", "DEED, TS", "DEED, LE", "DEED, RC", "DEEDP"]);
 const BOROUGH_NAME = Object.freeze({ 1: "MANHATTAN", 2: "BRONX", 3: "BROOKLYN", 4: "QUEENS", 5: "STATEN ISLAND" });
 
@@ -185,6 +195,39 @@ function rowBbl(config, row) {
   return bblFromParts(row[config.key.boro], row[config.key.block], row[config.key.lot]);
 }
 
+function countMatchingRows(config, rows, requested) {
+  const counts = new Map(requested.map((bbl) => [bbl, 0]));
+  for (const row of rows) {
+    const bbl = rowBbl(config, row);
+    if (counts.has(bbl)) counts.set(bbl, counts.get(bbl) + 1);
+  }
+  return counts;
+}
+
+/**
+ * Lots that may have lost rows on a shared ordered page.
+ * A short page is complete. A full page only proves the lots that already
+ * received `cap` rows; every other requested lot needs its own read.
+ */
+export function bblsShortedByFullPage(bbls, rowCounts, { pageIsFull, cap }) {
+  if (!pageIsFull) return [];
+  return bbls.filter((bbl) => (Number(rowCounts?.get(bbl)) || 0) < cap);
+}
+
+/** Keep up to `cap` newest document ids per requested lot, in page order. */
+export function collectAcrisDocumentIds(rows, requested, cap = ACRIS_DOCUMENT_SCAN) {
+  const wanted = new Set(requested);
+  const out = new Map(requested.map((bbl) => [bbl, []]));
+  for (const row of rows || []) {
+    const bbl = bblFromParts(row?.borough, row?.block, row?.lot);
+    const list = bbl && wanted.has(bbl) ? out.get(bbl) : null;
+    const id = clean(row?.document_id, 40);
+    if (!list || !ACRIS_DOCUMENT_ID.test(id) || list.includes(id) || list.length >= cap) continue;
+    list.push(id);
+  }
+  return out;
+}
+
 /** Exact-key SoQL predicate for a batch of BBLs. */
 export function spineWhereClause(key, bbls) {
   if (key.kind === "bbl") {
@@ -259,9 +302,10 @@ async function inBatches(items, size, concurrency, worker) {
   }));
 }
 
-async function fetchSpine(sourceId, bbls, options) {
+async function fetchSpine(sourceId, bbls, options = {}) {
   const config = SPINE_FETCH_CONFIG[sourceId];
   const datasetId = PARCEL_SPINE_SOURCES[sourceId].dataset_id;
+  const pageLimit = options.pageLimit || PAGE_LIMIT;
   const out = new Map();
   const size = config.key.kind === "bbl" ? (BBL_BATCH_SIZE[sourceId] || DEFAULT_BBL_BATCH) : PARTS_BATCH_SIZE;
   await inBatches(bbls, size, 4, async (batch) => {
@@ -269,12 +313,15 @@ async function fetchSpine(sourceId, bbls, options) {
     const rows = await soda(datasetId, {
       $select: config.select.join(","),
       $where: where,
-      $limit: PAGE_LIMIT,
+      $limit: pageLimit,
       ...(config.order ? { $order: `${config.order} DESC` } : {}),
     }, options);
+    const seen = countMatchingRows(config, rows, batch);
     let counts = null;
-    if (rows.length >= PAGE_LIMIT) {
-      // The ordered page is full: keep its most recent rows and take exact totals separately.
+    const pageIsFull = rows.length >= pageLimit;
+    if (pageIsFull) {
+      // The ordered page is full: one busy lot can crowd the others off it.
+      // Keep exact totals, then read each short lot on its own.
       const fields = config.key.kind === "bbl" ? [config.key.field] : [config.key.boro, config.key.block, config.key.lot];
       const grouped = await soda(datasetId, {
         $select: `${fields.join(",")},count(*) as n`,
@@ -288,7 +335,20 @@ async function fetchSpine(sourceId, bbls, options) {
         if (bbl) counts.set(bbl, (counts.get(bbl) || 0) + Number(row.n || 0));
       }
     }
-    for (const [bbl, slice] of sliceSpineRows(config, rows, batch, counts)) out.set(bbl, slice);
+    const slices = sliceSpineRows(config, rows, batch, counts);
+    const short = bblsShortedByFullPage(batch, seen, { pageIsFull, cap: PARCEL_SPINE_ROW_CAP });
+    await inBatches(short, 1, 4, async (one) => {
+      const directRows = await soda(datasetId, {
+        $select: config.select.join(","),
+        $where: spineWhereClause(config.key, one),
+        $limit: DIRECT_LOT_ROW_LIMIT,
+        ...(config.order ? { $order: `${config.order} DESC` } : {}),
+      }, options);
+      const direct = sliceSpineRows(config, directRows, one, counts);
+      const slice = direct.get(one[0]);
+      if (slice) slices.set(one[0], slice);
+    });
+    for (const [bbl, slice] of slices) out.set(bbl, slice);
   });
   return out;
 }
@@ -321,21 +381,30 @@ export function sliceAcrisDeeds(documentsByBbl, masterRows) {
   return out;
 }
 
-async function fetchAcris(bbls, options) {
+export async function fetchAcris(bbls, options = {}) {
+  const scan = options.documentScan || ACRIS_DOCUMENT_SCAN;
   const documentsByBbl = new Map(bbls.map((bbl) => [bbl, []]));
   await inBatches(bbls, ACRIS_LEGALS_BATCH, 4, async (batch) => {
+    const pageLimit = options.pageLimit || batch.length * scan;
     const rows = await soda(PARCEL_SPINE_SOURCES.acris_legals.dataset_id, {
       $select: "document_id,borough,block,lot",
       $where: spineWhereClause(ACRIS_LEGALS_CONFIG.key, batch),
       $order: "document_id DESC",
-      $limit: batch.length * ACRIS_DOCUMENTS_PER_LOT,
+      $limit: pageLimit,
     }, options);
-    for (const row of rows) {
-      const bbl = bblFromParts(row.borough, row.block, row.lot);
-      const id = clean(row.document_id, 40);
-      const list = bbl ? documentsByBbl.get(bbl) : null;
-      if (list && /^[A-Za-z0-9_]{6,40}$/.test(id) && !list.includes(id) && list.length < ACRIS_DOCUMENTS_PER_LOT) list.push(id);
-    }
+    const collected = collectAcrisDocumentIds(rows, batch, scan);
+    const seen = new Map([...collected].map(([bbl, ids]) => [bbl, ids.length]));
+    const short = bblsShortedByFullPage(batch, seen, { pageIsFull: rows.length >= pageLimit, cap: scan });
+    await inBatches(short, 1, 4, async (one) => {
+      const directRows = await soda(PARCEL_SPINE_SOURCES.acris_legals.dataset_id, {
+        $select: "document_id,borough,block,lot",
+        $where: spineWhereClause(ACRIS_LEGALS_CONFIG.key, one),
+        $order: "document_id DESC",
+        $limit: scan,
+      }, options);
+      collected.set(one[0], collectAcrisDocumentIds(directRows, one, scan).get(one[0]) || []);
+    });
+    for (const [bbl, ids] of collected) documentsByBbl.set(bbl, ids);
   });
   const ids = [...new Set([...documentsByBbl.values()].flat())].sort();
   const masterRows = [];
@@ -362,6 +431,36 @@ export function recentBsaBbls(rows) {
     .filter(Boolean))].sort();
 }
 
+function ll48Item(bbl, row, observedDay) {
+  return {
+    bbl,
+    id: `${LL48_DATASET_ID}:${bbl}`,
+    parcel_name: clean(row.parcel_name, 200) || null,
+    address: clean(row.address, 200) || null,
+    agency: clean(row.agency, 200) || null,
+    current_uses: clean(row.current_uses, 300) || null,
+    potential_urban_ag: clean(row.potential_urban_ag, 120) || null,
+    observed_at: observedDay,
+  };
+}
+
+function mergeLandProjects(existing, incoming) {
+  const prior = Array.isArray(existing) ? existing : [];
+  const seen = new Set(prior.map((project) => clean(project?.project_id, 80)).filter(Boolean));
+  const merged = [...prior];
+  for (const project of incoming || []) {
+    const id = clean(project?.project_id, 80);
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    merged.push(project);
+  }
+  return merged.sort((a, b) => clean(a.project_id, 80).localeCompare(clean(b.project_id, 80)));
+}
+
+function mergeLl48Items(existing, incoming) {
+  return Array.isArray(existing) && existing.length ? existing : (incoming || []);
+}
+
 /** Cross-domain parcel buckets for the whole universe, existing buckets first. */
 export function expandCrossDomain(crossDomain, universe, { activeZap, ll48ByBbl, observedDay }) {
   const projectsByBbl = new Map();
@@ -378,34 +477,49 @@ export function expandCrossDomain(crossDomain, universe, { activeZap, ll48ByBbl,
       });
     }
   }
+  const demos = crossDomain?.demos && typeof crossDomain.demos === "object" ? { ...crossDomain.demos } : null;
   const byBbl = {};
   for (const bbl of universe.keys()) {
+    const projects = projectsByBbl.get(bbl) || [];
+    const ll48 = ll48ByBbl.get(bbl);
+    const ll48Items = ll48 ? [ll48Item(bbl, ll48, observedDay)] : [];
     const existing = crossDomain?.by_bbl?.[bbl];
     if (existing) {
-      byBbl[bbl] = existing;
-      continue;
+      // A disposition bucket already measured for this lot keeps its own rows
+      // and gains any ZAP project or LL48 row that names the same BBL.
+      byBbl[bbl] = {
+        ...existing,
+        land_projects: mergeLandProjects(existing.land_projects, projects),
+        ll48: {
+          ...(existing.ll48 && typeof existing.ll48 === "object" ? existing.ll48 : {}),
+          items: mergeLl48Items(existing.ll48?.items, ll48Items),
+        },
+      };
+    } else {
+      byBbl[bbl] = {
+        bbl,
+        parcel_ref: `bbl:${bbl}`,
+        property_notices: [],
+        land_projects: mergeLandProjects([], projects),
+        ll48: { items: ll48Items },
+      };
     }
-    const ll48 = ll48ByBbl.get(bbl);
-    byBbl[bbl] = {
-      bbl,
-      parcel_ref: `bbl:${bbl}`,
-      property_notices: [],
-      land_projects: (projectsByBbl.get(bbl) || []).sort((a, b) => a.project_id.localeCompare(b.project_id)),
-      ll48: {
-        items: ll48 ? [{
-          bbl,
-          id: `${LL48_DATASET_ID}:${bbl}`,
-          parcel_name: clean(ll48.parcel_name, 200) || null,
-          address: clean(ll48.address, 200) || null,
-          agency: clean(ll48.agency, 200) || null,
-          current_uses: clean(ll48.current_uses, 300) || null,
-          potential_urban_ag: clean(ll48.potential_urban_ag, 120) || null,
-          observed_at: observedDay,
-        }] : [],
-      },
-    };
+    const demo = demos?.[bbl];
+    if (demo?.ok) {
+      demos[bbl] = {
+        ...demo,
+        land: {
+          ...(demo.land && typeof demo.land === "object" ? demo.land : {}),
+          projects: mergeLandProjects(demo.land?.projects, projects),
+        },
+        ll48: {
+          ...(demo.ll48 && typeof demo.ll48 === "object" ? demo.ll48 : {}),
+          items: mergeLl48Items(demo.ll48?.items, ll48Items),
+        },
+      };
+    }
   }
-  return { ...crossDomain, by_bbl: byBbl };
+  return { ...crossDomain, ...(demos ? { demos } : {}), by_bbl: byBbl };
 }
 
 const NOT_JOINED_SECTION = Object.freeze({
