@@ -17,7 +17,7 @@
  */
 
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -259,6 +259,8 @@ export async function runProductionDelta({
   maxOpsPerBatch = DEFAULT_MAX_OPS_PER_BATCH,
   recordedAt = new Date().toISOString(),
   now = () => Date.now(),
+  monotonicNow = () => performance.now(),
+  progressContext = null,
 }) {
   const plan = planDelta({ prior: priorSnapshot, current: currentSnapshot });
   if (plan.operation !== "delta") fail("ordinary publication accepted a non-delta plan");
@@ -273,7 +275,8 @@ export async function runProductionDelta({
     const canaryBatchPlan = planBatches({ plan: canaryPlan, manifest, sourceDocuments, generation, maxOpsPerBatch: batchOps });
     canaryPublishReceipt = await publishBounded({
       batchPlan: canaryBatchPlan, manifest, fenceStore, fenceLedger, holder, fingerprint,
-      executor: adapter, appliedBatchStore, now,
+      executor: adapter, appliedBatchStore, now, monotonicNow,
+      progressContext: progressContext ? { ...progressContext, stage: "bounded_canary" } : null,
     });
     if (canaryPublishReceipt.status === "complete") {
       verification = scope.sliced
@@ -293,7 +296,8 @@ export async function runProductionDelta({
 
   const publishReceipt = await publishBounded({
     batchPlan, manifest, fenceStore, fenceLedger, holder, fingerprint,
-    executor: adapter, appliedBatchStore, now,
+    executor: adapter, appliedBatchStore, now, monotonicNow,
+    progressContext: progressContext ? { ...progressContext, stage: progressContext.stage || "bounded_delta" } : null,
   });
   if (publishReceipt.status !== "complete") {
     return terminalResult({
@@ -369,6 +373,8 @@ export async function runMissingSnapshotRecovery({
   maxOpsPerBatch = DEFAULT_MAX_OPS_PER_BATCH,
   recordedAt = new Date().toISOString(),
   now = () => Date.now(),
+  monotonicNow = () => performance.now(),
+  progressContext = null,
   reason = null,
 }) {
   if (!recovery || recovery.schema !== D1_PUBLICATION_RECOVERY_SCHEMA || !RECOVERY_BOOTSTRAP_REASONS.has(recovery.reason)) {
@@ -386,7 +392,12 @@ export async function runMissingSnapshotRecovery({
 
   const publishReceipt = await publishBounded({
     batchPlan, manifest, fenceStore, fenceLedger, holder, fingerprint,
-    executor: adapter, appliedBatchStore, now,
+    executor: adapter, appliedBatchStore, now, monotonicNow,
+    progressContext: progressContext ? {
+      ...progressContext,
+      stage: "recover_missing_snapshot",
+      openingClass: recovery.baseline?.status === "unavailable" ? "missing_baseline" : null,
+    } : null,
   });
   if (publishReceipt.status !== "complete") {
     return {
@@ -507,12 +518,19 @@ export function createWranglerD1PublicationAdapter({
   const invoke = run || createWranglerInvoker({ wranglerVersion });
   const location = remote ? ["--remote"] : ["--local"];
   const base = ["d1", "execute", database, ...location, "--yes", "--config", config];
+  const commands = { total: 0, query: 0, execute: 0 };
+  const invokeTracked = async (args, kind) => {
+    commands.total += 1;
+    commands[kind] += 1;
+    return invoke(args);
+  };
   const select = async (sql, params = []) => {
-    const { stdout } = await invoke([...base, "--command", bindSql(sql, params), "--json"]);
+    const { stdout } = await invokeTracked([...base, "--command", bindSql(sql, params), "--json"], "query");
     return parseWranglerRows(stdout);
   };
   const checkpointFor = (batch) => applicationCheckpointId(fingerprint, batch, { generation, holder });
   return {
+    commands,
     async execute(sql, batch) {
       const marker = `INSERT INTO d1_publication_batches (batch_id, checkpoint_id, generation, fingerprint, model_id, partition_id, ordinal, op_count, estimated_application_writes) VALUES (${[
         batch.batch_id, checkpointFor(batch), generation, fingerprint, batch.model_id, batch.partition, batch.ordinal, batch.op_count, batch.estimated_writes,
@@ -521,7 +539,7 @@ export function createWranglerD1PublicationAdapter({
       const file = join(dir, "batch.sql");
       writeFileSync(file, `${sql.trim()}\n${marker}\n`);
       try {
-        await invoke([...base, "--file", file]);
+        await invokeTracked([...base, "--file", file], "execute");
       } finally {
         rmSync(dir, { recursive: true, force: true });
       }
@@ -554,7 +572,40 @@ function required(args, name) {
 
 function writeJson(path, value) {
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
+  const temporary = `${path}.${process.pid}.tmp`;
+  writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`);
+  renameSync(temporary, path);
+}
+
+function progressContextFromArgs(args, adapter) {
+  const progressOut = args["progress-out"] || null;
+  if (!progressOut && !process.env.GITHUB_RUN_ID) return null;
+  let logged = -1;
+  const onProgress = (view) => {
+    if (progressOut) writeJson(progressOut, view);
+    const boundary = view.completed_batches === 0
+      || view.completed_batches % 25 === 0
+      || view.status !== "in_progress"
+      || view.failure_class;
+    const signature = `${view.completed_batches}:${view.status}:${view.failure_class || ""}`;
+    if (!boundary || signature === logged) return;
+    logged = signature;
+    process.stderr.write(
+      `d1 publication progress stage=${view.stage} generation=${view.generation ?? ""}`
+      + ` completed=${view.completed_batches}/${view.total_batches}`
+      + ` elapsed_ms=${view.elapsed_ms} since_commit_ms=${view.ms_since_last_committed_progress}`
+      + ` failure_class=${view.failure_class || "none"}`
+      + `${view.remote_command_count != null ? ` remote_commands=${view.remote_command_count}` : ""}\n`,
+    );
+  };
+  return {
+    runId: args["run-id"] || process.env.GITHUB_RUN_ID || null,
+    runAttempt: args["run-attempt"] || process.env.GITHUB_RUN_ATTEMPT || null,
+    revision: args.revision || process.env.GITHUB_SHA || null,
+    stage: args.command === "recover-missing-snapshot" ? "recover_missing_snapshot" : "bounded_delta",
+    remoteCommandCount: () => adapter?.commands?.total ?? null,
+    onProgress,
+  };
 }
 
 function sourceDocumentsFor(manifest) {
@@ -676,6 +727,7 @@ async function main(argv) {
       generation, fingerprint, holder, fenceStore, fenceLedger, adapter, appliedBatchStore: adapter,
       policy: loadReleasePolicy(args.policy),
       maxOpsPerBatch: args["max-ops"] ? Number(args["max-ops"]) : DEFAULT_MAX_OPS_PER_BATCH,
+      progressContext: progressContextFromArgs(args, adapter),
     });
     writePublicationArtifacts(outDir, result, { generation, fingerprint });
     if (result.recovery) writeJson(required(args, "recovery"), result.recovery);
@@ -705,6 +757,7 @@ async function main(argv) {
     generation, fingerprint, holder, fenceStore, fenceLedger, adapter, appliedBatchStore: adapter,
     policy: loadReleasePolicy(args.policy),
     maxOpsPerBatch: args["max-ops"] ? Number(args["max-ops"]) : DEFAULT_MAX_OPS_PER_BATCH,
+    progressContext: progressContextFromArgs(args, adapter),
   });
   writePublicationArtifacts(outDir, result, { generation, fingerprint });
   return exitPublicationCommand("execute", result, { generation });
