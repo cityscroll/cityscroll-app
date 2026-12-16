@@ -121,6 +121,140 @@ export async function deliveryHoldForRecipient(db, email, required = false) {
   };
 }
 
+/**
+ * Desk classification of the same two facts deliveryHoldForRecipient reads.
+ * Unknown, failed, and stale authority are never eligible. A provider row whose
+ * reconciliation is stale is ambiguous: the row is not a current authority.
+ * An operator hold does not depend on that reconciliation.
+ */
+export function classifyDeskHoldFact({
+  hold = null,
+  lookupFailed = false,
+  freshness = null,
+  now = new Date(),
+} = {}) {
+  const authority = {
+    status: freshness?.status || "unknown",
+    fresh: freshness?.fresh === true,
+    age_ms: Number.isFinite(freshness?.age_ms) ? freshness.age_ms : null,
+    applied_at: freshness?.applied_at || null,
+    last_reconciliation_id: freshness?.last_reconciliation_id || null,
+  };
+  const operator = hold?.quarantine || null;
+  const provider = hold?.provider || null;
+  const inception = operator?.held_at || operator?.first_seen_at || provider?.suppressed_at || provider?.first_seen_at || null;
+  const parsed = Date.parse(inception || "");
+  const ageMs = Number.isFinite(parsed) ? Math.max(0, now.getTime() - parsed) : null;
+  if (lookupFailed || authority.status === "unknown") {
+    return deskHoldShape({
+      classification: "unavailable",
+      holds: Array.isArray(hold?.holds) ? hold.holds : [],
+      reason: hold?.reason || null,
+      provenance: hold?.provenance || null,
+      inception,
+      ageMs,
+      authority,
+    });
+  }
+  if (operator && provider && !authority.fresh) {
+    return deskHoldShape({
+      classification: "ambiguous",
+      holds: hold.holds,
+      reason: hold.reason,
+      provenance: hold.provenance,
+      inception,
+      ageMs,
+      authority,
+    });
+  }
+  if (operator && provider) {
+    return deskHoldShape({
+      classification: "combined",
+      holds: hold.holds,
+      reason: hold.reason,
+      provenance: hold.provenance,
+      inception,
+      ageMs,
+      authority,
+    });
+  }
+  if (operator) {
+    return deskHoldShape({
+      classification: "operator-hold",
+      holds: hold.holds,
+      reason: operator.reason,
+      provenance: operator.provenance,
+      inception,
+      ageMs,
+      authority,
+    });
+  }
+  if (provider && !authority.fresh) {
+    return deskHoldShape({
+      classification: "ambiguous",
+      holds: hold?.holds || ["provider-suppression"],
+      reason: provider.reason,
+      provenance: provider.provenance,
+      inception,
+      ageMs,
+      authority,
+    });
+  }
+  if (provider) {
+    return deskHoldShape({
+      classification: "provider-suppression",
+      holds: hold.holds,
+      reason: provider.reason,
+      provenance: provider.provenance,
+      inception,
+      ageMs,
+      authority,
+    });
+  }
+  if (!authority.fresh) {
+    return deskHoldShape({
+      classification: "stale",
+      holds: [],
+      reason: null,
+      provenance: null,
+      inception: null,
+      ageMs: null,
+      authority,
+    });
+  }
+  return deskHoldShape({
+    classification: "eligible",
+    holds: [],
+    reason: null,
+    provenance: null,
+    inception: null,
+    ageMs: null,
+    authority,
+  });
+}
+
+function deskHoldShape({ classification, holds, reason, provenance, inception, ageMs, authority }) {
+  const holdSource = classification === "combined" || classification === "ambiguous" && holds.length > 1
+    ? "operator-quarantine+provider-suppression"
+    : classification === "operator-hold"
+      ? "operator-quarantine"
+      : classification === "provider-suppression" || (classification === "ambiguous" && holds.includes("provider-suppression") && !holds.includes("operator-quarantine"))
+        ? "provider-suppression"
+        : null;
+  return {
+    classification,
+    eligible: classification === "eligible",
+    holds,
+    hold_source: holdSource,
+    reason,
+    provenance,
+    held_at: inception,
+    age_ms: ageMs,
+    last_reconciliation_id: authority.last_reconciliation_id,
+    authority,
+  };
+}
+
 /** The effective declared maximum reconciliation age, with an env override. */
 export function suppressionReconcileMaxAgeMs(env) {
   const override = Number(env?.SUPPRESSION_RECONCILE_MAX_AGE_MS);

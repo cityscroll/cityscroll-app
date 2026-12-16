@@ -21,6 +21,10 @@ reads both facts and returns a hold when either is active. Every send boundary â
 the single-watch signup, the pack signup, the account sign-in, the digest and
 rollup sends, and any product-intake consumer â€” calls this one boundary. The
 private Desk read model unions the same two authorities.
+Authenticated `GET /admin/delivery-holds` reads those facts for the live subscription
+roster. It does not write a second roster, release a hold, or send mail. A missing
+read, a stale reconciliation, or an ambiguous provider row is not eligible.
+`view=summary` returns counts only. Addresses are omitted from query strings.
 
 `operator_recipient_holds` is **read-only** from the worker. The operator owns the
 write side; this repository formalizes the schema (`CREATE TABLE IF NOT EXISTS`,
