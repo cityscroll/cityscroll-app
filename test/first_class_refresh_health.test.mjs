@@ -300,6 +300,25 @@ test("an acquisition failure names its owners and separates blocked work from ex
   assert.doesNotMatch(report, /private|warehouse|geography/);
 });
 
+test("a non-required direct failure emits a warning annotation", async () => {
+  const { refreshDiagnostics } = await import("../tools/first_class_refresh_health.mjs");
+  const annotations = [];
+  refreshDiagnostics({
+    schema: "cityscroll.first_class_refresh_receipt.v1",
+    status: "partial",
+    commands: [{
+      kind: "dependent-materializer",
+      command: ["node", "tools/build_optional.mjs", "--private"],
+      status: "failed",
+      source_contract_ids: ["optional-source"],
+      artifact_paths: ["site/data/optional.json"],
+    }],
+  }, null, null, line => annotations.push(line));
+  assert.deepEqual(annotations, [
+    "::warning file=tools/build_optional.mjs,title=dependent-materializer failed::optional.json",
+  ]);
+});
+
 test("a failed manual attempt supplies diagnostics without changing the scheduled streak", async () => {
   const { checkFirstClassRefreshHealth } = await import("../tools/first_class_refresh_health.mjs");
   const { zipJsonFiles } = await import("../tools/lib/zip_json.mjs");

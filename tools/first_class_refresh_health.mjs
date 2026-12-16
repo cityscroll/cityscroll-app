@@ -85,18 +85,29 @@ export function refreshDiagnostics(receipt, rebuild, previous, annotate) {
     ? rebuild.steps : [];
   const failures = [];
   const blocked = new Set();
+  const annotateFailure = (level, file, stage, output) => {
+    if (typeof annotate === "function") annotate(`::${level} file=${file},title=${stage} failed::${output}`);
+  };
   for (const row of commands) {
     const tool = identifier(row.command?.[1]);
     if (row.status === "failed") {
       const sources = (row.source_contract_ids || []).map(identifier).join(", ");
       const datasets = (row.artifact_paths || []).map(path => identifier(path).split("/").pop()).join(", ");
-      failures.push(`| ${datasets || "unknown"} | ${sources || "unknown"} | ${identifier(row.kind)} | \`${tool}\` |`);
+      const stage = identifier(row.kind);
+      const output = datasets || "unknown";
+      failures.push(`| ${output} | ${sources || "unknown"} | ${stage} | \`${tool}\` |`);
+      annotateFailure(receipt.status === "partial" ? "warning" : "error", tool, stage, output);
     } else if (row.status === "skipped" && row.blocked_by) {
       blocked.add(tool);
     }
   }
   for (const row of steps) {
-    if (row.status === "failed") failures.push(`| ${identifier(row.id)} | — | rebuild | \`${identifier(row.tool)}\` |`);
+    if (row.status === "failed") {
+      const output = identifier(row.id);
+      const tool = identifier(row.tool);
+      failures.push(`| ${output} | — | rebuild | \`${tool}\` |`);
+      annotateFailure("error", tool, "rebuild", output);
+    }
     if (row.status === "skipped" && row.skip_reason !== "visual_captures_skipped") blocked.add(identifier(row.id));
   }
   const lines = [];

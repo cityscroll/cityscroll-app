@@ -34,6 +34,7 @@ import {
 import { meetingPublicationFindings, missingAttachmentProof, unboundRollCalls } from "../ops/first-class-refresh/guard-publication.mjs";
 
 import { warehouseRebuildBlockers } from "../tools/first_class_refresh.mjs";
+import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WORKFLOW = path.join(REPO_ROOT, ".github/workflows/first-class-refresh.yml");
@@ -189,6 +190,13 @@ test("the private story-signal route is rebuilt after the comparative evaluation
 
 test("a failing rebuild step still reaches the summary and pull-request steps, and the run stays visibly red", () => {
   const workflow = readFileSync(WORKFLOW, "utf8");
+  const [workflowModel] = parseWorkflowText(workflow, { filename: WORKFLOW });
+  const workflowSteps = workflowModel.jobs.refresh.steps;
+  const semanticStep = (title) => {
+    const step = workflowSteps.find(({ name }) => name === title);
+    assert.ok(step, `workflow has no parsed step named "${title}"`);
+    return step;
+  };
   const steps = workflow.split(/^ {6}- name:/m).slice(1).map((body) => `- name:${body}`);
   const named = (title) => {
     const step = steps.find((body) => body.startsWith(`- name: ${title}`));
@@ -200,13 +208,41 @@ test("a failing rebuild step still reaches the summary and pull-request steps, a
     /timeout-minutes:\s*120/,
     "job wall must cover measured acquisition+rebuild+check-wait (up to ~102m)",
   );
-  const acquire = named("Run the declared acquisition and builder for every due dataset");
-  assert.match(acquire, /id: acquire/);
-  assert.doesNotMatch(acquire, /continue-on-error/);
-  const report = named("Identify failed datasets and blocked work");
-  assert.match(report, /failure\(\) && steps\.acquire\.outcome == 'failure'/);
-  assert.match(report, /refreshDiagnostics/);
-  assert.match(report, /GITHUB_STEP_SUMMARY/);
+  const acquire = semanticStep("Run the declared acquisition and builder for every due dataset");
+  assert.equal(acquire.id, "acquire");
+  assert.equal(acquire["continue-on-error"], undefined);
+  const report = semanticStep("Identify failed datasets and blocked work");
+  assert.equal(report.if, "failure() && steps.acquire.outcome == 'failure'");
+  const directory = mkdtempSync(path.join(tmpdir(), "first-class-refresh-diagnostic-"));
+  try {
+    mkdirSync(path.join(directory, ".artifacts"));
+    symlinkSync(path.join(REPO_ROOT, "tools"), path.join(directory, "tools"), "dir");
+    writeFileSync(path.join(directory, ".artifacts/first-class-refresh-receipt.json"), JSON.stringify({
+      schema: "cityscroll.first_class_refresh_receipt.v1",
+      status: "failed",
+      commands: [{
+        kind: "acquisition",
+        command: ["node", "tools/payments.mjs", "--secret=private"],
+        status: "failed",
+        source_contract_ids: ["checkbook-spending"],
+        artifact_paths: ["site/data/analytics_payments.json"],
+      }],
+    }));
+    const summary = path.join(directory, "summary.md");
+    const result = spawnSync("bash", ["-c", report.run], {
+      cwd: directory,
+      encoding: "utf8",
+      env: { ...process.env, GITHUB_STEP_SUMMARY: summary },
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /^::error file=tools\/payments\.mjs,title=acquisition failed::analytics_payments\.json$/m);
+    assert.doesNotMatch(result.stdout, /private/);
+    const summaryText = readFileSync(summary, "utf8");
+    assert.match(summaryText, /analytics_payments\.json/);
+    assert.match(summaryText, /checkbook-spending/);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
   const rebuild = named("Rebuild the committed read models the refreshed datasets feed");
   assert.match(rebuild, /id:\s*rebuild/);
   assert.match(rebuild, /continue-on-error:\s*true/, "a failed rebuild step must not fail the job or skip the steps after it");
