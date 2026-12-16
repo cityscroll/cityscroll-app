@@ -374,6 +374,8 @@ test("parcel spines are published for the whole universe and the directory count
   assert.ok(dataset, "site/data/parcel-spines is an R2 data-plane dataset");
   assert.equal(dataset.git_commit, false);
   assert.ok(dataset.owner_files.includes("tools/build_parcel_open_data_spines.mjs"));
+  assert.ok(dataset.owner_files.includes("ops/dagster/cityscroll_dagster/assets.py"));
+  assert.ok(dataset.owner_files.includes("ops/dagster/tests/test_procurement_producer.py"));
   assert.ok(dataset.served_reader_files.includes("site/parcel_open_data_spines.mjs"));
   assert.ok(dataset.served_reader_files.includes("site/property_capability_page.mjs"));
   const contracts = JSON.parse(readFileSync(new URL("../site/data/source_contracts.json", import.meta.url), "utf8"));

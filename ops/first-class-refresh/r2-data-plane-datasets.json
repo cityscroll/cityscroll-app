@@ -1786,6 +1786,8 @@
         "site/data/parcel-spines"
       ],
       "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py",
+        "ops/dagster/tests/test_procurement_producer.py",
         "tools/build_parcel_open_data_spines.mjs"
       ],
       "served_reader_files": [
