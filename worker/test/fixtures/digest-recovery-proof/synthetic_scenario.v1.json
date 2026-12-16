@@ -1,0 +1,11 @@
+{
+  "schema": "digest-recovery-proof-fixture.v1",
+  "note": "Synthetic agencies' notices and accounts. No record here was read from a publisher or a subscriber store.",
+  "agencies": ["Department of Transportation", "Department of Parks and Recreation", "Department of Sanitation"],
+  "notices": [
+    { "request_id": "20260804001", "start_date": "2026-08-04T00:00:00.000", "agency_name": "Department of Transportation", "short_title": "Curb-use rule", "section_name": "Agency Rules", "additional_description_1": "Synthetic proposed rule." },
+    { "request_id": "20260804002", "start_date": "2026-08-04T00:00:00.000", "agency_name": "Department of Sanitation", "short_title": "Collection-route rule", "section_name": "Agency Rules", "additional_description_1": "Synthetic proposed rule." },
+    { "request_id": "20260805001", "start_date": "2026-08-05T00:00:00.000", "agency_name": "Department of Transportation", "short_title": "Loading-zone rule", "section_name": "Agency Rules", "additional_description_1": "Synthetic proposed rule." },
+    { "request_id": "20260806001", "start_date": "2026-08-06T00:00:00.000", "agency_name": "Department of Parks and Recreation", "short_title": "Park-hours rule", "section_name": "Agency Rules", "additional_description_1": "Synthetic proposed rule." }
+  ]
+}
