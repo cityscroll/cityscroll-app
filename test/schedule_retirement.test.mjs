@@ -193,9 +193,61 @@ test("the hosted workflow and the warehouse tail consult the gate and keep the s
   assert.match(workflow, /cron: "40 6 \* \* \*"/);
   assert.match(workflow, /schedule_retirement\.mjs --workflow-gate --surface hosted/);
   assert.match(workflow, /needs: retirement-gate/);
-  assert.match(workflow, /needs\.retirement-gate\.outputs\.deactivate != 'true'/);
+  assert.match(workflow, /!cancelled\(\) && needs\.retirement-gate\.outputs\.deactivate != 'true'/);
   const daily = readFileSync(path.join(REPO, "ops/dagster/warehouse-data-pr.sh"), "utf8");
   assert.match(daily, /schedule_retirement\.mjs" --workflow-gate --surface warehouse/);
+});
+
+function hostedRefreshRuns({ cancelled = false, deactivate = "" } = {}) {
+  return !cancelled && String(deactivate) !== "true";
+}
+
+test("a missing or malformed decision keeps the hosted refresh running", () => {
+  const tool = path.join(REPO, "tools/schedule_retirement.mjs");
+  const absent = spawnSync(process.execPath, [tool, "--workflow-gate", "--surface", "hosted"], { encoding: "utf8" });
+  assert.equal(absent.status, 0, absent.stderr);
+  const absentLine = absent.stdout.match(/^deactivate=(true|false)$/m);
+  assert.ok(absentLine);
+  assert.equal(hostedRefreshRuns({ deactivate: absentLine[1] }), true);
+
+  const root = mkdtempSync(path.join(tmpdir(), "schedule-retirement-malformed-"));
+  const summary = path.join(root, "summary.md");
+  try {
+    const file = path.join(root, "decision.json");
+    writeFileSync(file, "{not json");
+    const broken = spawnSync(process.execPath, [tool, "--workflow-gate", "--decision", file], {
+      encoding: "utf8",
+      env: { ...process.env, GITHUB_STEP_SUMMARY: summary },
+    });
+    assert.equal(broken.status, 0, broken.stderr);
+    const brokenLine = broken.stdout.match(/^deactivate=(true|false)$/m);
+    assert.ok(brokenLine);
+    assert.equal(brokenLine[1], "false");
+    assert.equal(hostedRefreshRuns({ deactivate: brokenLine[1] }), true);
+    assert.equal(hostedRefreshRuns({ cancelled: true, deactivate: brokenLine[1] }), false);
+    assert.match(broken.stderr, /::warning title=Schedule retirement gate::/);
+    assert.match(readFileSync(summary, "utf8"), /evaluation failed/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a verified deployed decision deactivates the hosted refresh", () => {
+  const tool = path.join(REPO, "tools/schedule_retirement.mjs");
+  const root = mkdtempSync(path.join(tmpdir(), "schedule-retirement-verified-"));
+  try {
+    const file = path.join(root, "decision.json");
+    writeFileSync(file, JSON.stringify(ready()));
+    const retired = spawnSync(process.execPath, [tool, "--workflow-gate", "--decision", file], { encoding: "utf8" });
+    assert.equal(retired.status, 0, retired.stderr);
+    const line = retired.stdout.match(/^deactivate=(true|false)$/m);
+    assert.ok(line);
+    assert.equal(line[1], "true");
+    assert.equal(hostedRefreshRuns({ deactivate: line[1] }), false);
+    assert.match(retired.stderr, /deactivation authorized/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test("the command keeps defaults when no decision is installed and prints reversal", () => {

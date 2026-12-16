@@ -201,6 +201,8 @@ git revert HEAD
 
 The reversal prints those commands. It does not change producers, credentials,
 schedules, or incidents. A pull-request checkout never deactivates a trigger.
+A missing or unreadable decision keeps the hosted refresh scheduled and records
+a warning. Only a verified decision sets deactivate to true.
 
 ## Installing the scheduled job
 
