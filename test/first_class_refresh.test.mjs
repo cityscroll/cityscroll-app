@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, unlinkSync, writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { performance } from "node:perf_hooks";
 import test from "node:test";
@@ -309,6 +311,38 @@ function fixtureJson(root, file, payload) {
   const path = join(root, file);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, JSON.stringify(payload));
+}
+
+function withHostedReleaseFixture(run) {
+  withTempDirSync("hosted-release", root => {
+    const expected = new Map();
+    const directory = join(ROOT, "ops/first-class-refresh");
+    const defaultsPath = "site/data/land_default_ulurp.json";
+    const defaultsBody = readFileSync(join(ROOT, defaultsPath));
+    const defaultsDigest = createHash("sha256").update(defaultsBody).digest("hex");
+    const catalogPath = "site/data/land_project_catalog.json";
+    const catalogBody = JSON.stringify({
+      sources: { defaults: { path: defaultsPath, sha256: defaultsDigest } },
+    });
+    const catalogDigest = createHash("sha256").update(catalogBody).digest("hex");
+    for (const filename of readdirSync(directory).filter(name => name.endsWith("-release-pin.json")).sort()) {
+      const pin = JSON.parse(readFileSync(join(directory, filename), "utf8"));
+      for (const dataset of pin.datasets) {
+        for (const file of dataset.files) {
+          if (file.path === catalogPath) {
+            file.sha256 = catalogDigest;
+            file.bytes = Buffer.byteLength(catalogBody);
+          }
+          expected.set(file.path, file.sha256);
+        }
+      }
+      fixtureJson(root, join("ops/first-class-refresh", filename), pin);
+    }
+    fixtureJson(root, catalogPath, JSON.parse(catalogBody));
+    mkdirSync(dirname(join(root, defaultsPath)), { recursive: true });
+    writeFileSync(join(root, defaultsPath), defaultsBody);
+    run({ root, expected, catalogPath, catalogBody, defaultsPath, defaultsDigest });
+  });
 }
 
 // Run the real dataset selector and digest verifier with no network access.
@@ -1691,43 +1725,36 @@ test("hosted Git refresh keeps release inputs immutable across successful writer
 });
 
 test("the hosted publication boundary covers every hydrated cohort and rejects drift", () => {
-  const pins = hostedReleasePins(ROOT);
-  const expected = new Map();
-  const directory = join(ROOT, "ops/first-class-refresh");
-  for (const filename of readdirSync(directory).filter(name => name.endsWith("-release-pin.json")).sort()) {
-    const pin = join(directory, filename);
-    for (const dataset of JSON.parse(readFileSync(pin, "utf8")).datasets) {
-      for (const { path, sha256 } of dataset.files) expected.set(path, sha256);
-    }
-  }
-  const direct = new Map(pins);
-  direct.delete("site/data/land_default_ulurp.json");
-  assert.deepEqual(direct, expected);
-  withTempDirSync("hosted-check", root => {
-    const [path, digest] = pins.entries().next().value;
-    const one = new Map([[path, digest]]);
-    assert.throws(() => verifyReleasePins(root, one), /missing or mismatched/);
-    mkdirSync(dirname(join(root, path)), { recursive: true });
-    writeFileSync(join(root, path), "mutated by verification");
-    assert.throws(() => verifyReleasePins(root, one), /missing or mismatched/);
+  withHostedReleaseFixture(({ root, expected, catalogPath, catalogBody, defaultsPath, defaultsDigest }) => {
+    const pins = hostedReleasePins(root);
+    const direct = new Map(pins);
+    direct.delete(defaultsPath);
+    assert.deepEqual(direct, expected);
+
+    writeFileSync(join(root, catalogPath), "mutated by verification");
+    assert.throws(() => hostedReleasePins(root), /missing or mismatched/);
+    unlinkSync(join(root, catalogPath));
+    assert.throws(() => hostedReleasePins(root), /missing or mismatched/);
+    writeFileSync(join(root, catalogPath), catalogBody);
+
+    unlinkSync(join(root, defaultsPath));
+    assert.throws(() => verifyReleasePins(root, new Map([[defaultsPath, defaultsDigest]])), /missing or mismatched/);
+    writeFileSync(join(root, defaultsPath), "mutated by verification");
+    assert.throws(() => verifyReleasePins(root, new Map([[defaultsPath, defaultsDigest]])), /missing or mismatched/);
   });
 });
 
 test("a pinned Land catalog binds the tracked defaults CI uses to reproduce it", () => {
-  const catalog = [...hostedReleasePins(ROOT).keys()].find(name => name.endsWith("/land_project_catalog.json"));
-  const source = JSON.parse(readFileSync(join(ROOT, catalog), "utf8")).sources.defaults;
-  const item = canonical().first_class_artifacts.find(a => a.id === "land-default");
-  assert.equal(source.path, item.public_artifact_path);
-  const pins = hostedReleasePins(ROOT);
-  assert.equal(pins.get(source.path), source.sha256);
-  verifyReleasePins(ROOT, new Map([[source.path, source.sha256]]));
-  withTempDirSync("land-input", root => {
-    const file = join(root, source.path);
-    mkdirSync(dirname(file), { recursive: true });
-    copyFileSync(join(ROOT, source.path), file);
+  withHostedReleaseFixture(({ root, catalogPath, defaultsPath, defaultsDigest }) => {
+    const source = JSON.parse(readFileSync(join(root, catalogPath), "utf8")).sources.defaults;
+    const item = canonical().first_class_artifacts.find(a => a.id === "land-default");
+    assert.equal(source.path, item.public_artifact_path);
+    const pins = hostedReleasePins(root);
+    assert.equal(pins.get(defaultsPath), defaultsDigest);
+    verifyReleasePins(root, new Map([[defaultsPath, defaultsDigest]]));
     const receipt = runRefreshCommands({ first_class_artifacts: [item] }, {
       root, now: WAREHOUSE_RUN_AT, all: true, rail: "hosted", isolatePaths: ["site"],
-      releasePins: new Map([[source.path, source.sha256]]),
+      releasePins: new Map([[defaultsPath, defaultsDigest]]),
       spawn() { throw new Error("defaults cannot advance independently of the catalog"); },
     });
     assert.equal(receipt.commands[0].retained_generation, true);
