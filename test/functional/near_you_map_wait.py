@@ -55,7 +55,13 @@ def install_layer_route(page, *, delay_ms: int = 0, hang: bool = False) -> None:
         if hang:
             # Hold past the never-ready wait, then abort so Playwright does not
             # cancel an unresolved route handler when the page closes.
-            time.sleep((NEVER_READY_TIMEOUT_MS + 1_500) / 1000)
+            # page.wait_for_timeout yields the dispatcher. time.sleep would
+            # finish this abort inside the earlier enhanced wait, and the
+            # settle check would then treat the already-failed map as success.
+            try:
+                page.wait_for_timeout(NEVER_READY_TIMEOUT_MS + 1_500)
+            except Exception:
+                pass
             try:
                 route.abort("timedout")
             except Exception:
