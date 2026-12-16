@@ -91,3 +91,13 @@ Four changes, approved by the site owner, address this:
 - **Home path leak guard pushes are main-only.** Its `push` trigger is scoped
   to `main`, so branch churn from automation and merge-queue bookkeeping
   branches no longer spawns single-job runs.
+
+## Invariant-driven verification
+
+For changes that introduce or affect universal correctness rules, see
+[`docs/invariant-verification.md`](invariant-verification.md) for the pre-edit
+eligibility rule, method ladder, disposable-worktree mutation control, and
+independent reviewer rubric. Validate `cityscroll.invariant_check.v1` receipts
+offline with `node tools/validate_invariant_check.mjs <receipt.json>` (covered
+by `test/invariant_check_receipt.test.mjs` inside the `site-node` unit family).
+Do not commit a growing per-PR receipt log into public Git.
