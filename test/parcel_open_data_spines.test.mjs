@@ -27,8 +27,12 @@ import {
 } from "../site/parcel_open_data_spines.mjs";
 import {
   activeZapBblsByProject,
+  ACRIS_DOCUMENT_SCAN,
+  bblsShortedByFullPage,
   checkMaterialization,
+  collectAcrisDocumentIds,
   expandCrossDomain,
+  fetchAcris,
   isoDay,
   recentBsaBbls,
   sampleUniverse,
@@ -191,6 +195,47 @@ test("the parcel universe is a union of exact civic BBLs with typed memberships"
   assert.equal(expanded.by_bbl["3030310015"].land_projects[0].project_id, "P1");
   assert.equal(expanded.by_bbl["4000010001"].ll48.items[0].bbl, "4000010001");
   assert.deepEqual(expanded.by_bbl["5072060165"].land_projects, []);
+
+  const overlap = buildParcelUniverse({
+    dispositionBbls: ["1000730008"],
+    zapActiveBbls: ["1000730008"],
+    ll48Bbls: ["1000730008"],
+    bsaBbls: [],
+  });
+  const retained = expandCrossDomain({
+    provenance: { methods: ["exact_bbl_v1"] },
+    by_bbl: {
+      "1000730008": {
+        bbl: "1000730008",
+        parcel_ref: "bbl:1000730008",
+        kept: true,
+        property_notices: [{ request_id: "N1" }],
+        land_projects: [],
+        ll48: { items: [] },
+      },
+    },
+    demos: {
+      "1000730008": {
+        ok: true,
+        bbl: "1000730008",
+        parcel_ref: "bbl:1000730008",
+        property: { notices: [{ request_id: "N1" }] },
+        land: { projects: [] },
+        ll48: { items: [] },
+      },
+    },
+  }, overlap, {
+    activeZap: new Map([["P9", { project: { project_id: "P9", project_name: "Overlap rezoning", public_status: "Filed" }, bbls: ["1000730008"] }]]),
+    ll48ByBbl: new Map([["1000730008", { parcel_name: "OVERLAP LOT", agency: "DCAS", potential_urban_ag: "Suitable" }]]),
+    observedDay: "2026-12-16",
+  });
+  assert.equal(retained.by_bbl["1000730008"].kept, true);
+  assert.equal(retained.by_bbl["1000730008"].property_notices[0].request_id, "N1");
+  assert.equal(retained.by_bbl["1000730008"].land_projects[0].project_id, "P9");
+  assert.equal(retained.by_bbl["1000730008"].ll48.items[0].bbl, "1000730008");
+  assert.equal(retained.demos["1000730008"].property.notices[0].request_id, "N1");
+  assert.equal(retained.demos["1000730008"].land.projects[0].project_id, "P9");
+  assert.equal(retained.demos["1000730008"].ll48.items[0].parcel_name, "OVERLAP LOT");
 });
 
 test("producer joins publisher rows by exact key and keeps a bounded recent slice", () => {
@@ -232,6 +277,64 @@ test("producer joins publisher rows by exact key and keeps a bounded recent slic
   assert.deepEqual(deeds.get("1000730008").rows.map((row) => row.id), ["D2", "D1"]);
   assert.match(deeds.get("1000730008").rows[1].detail, /Recorded amount \$1,250,000/);
   assert.equal(deeds.get("1000730010").status, "not_observed", "a mortgage is not a deed");
+
+  assert.ok(ACRIS_DOCUMENT_SCAN >= 80);
+  const scanRows = [
+    ...Array.from({ length: 60 }, (_, index) => ({
+      borough: "1", block: "74", lot: "20", document_id: `202600000000${String(index).padStart(4, "0")}`,
+    })),
+    { borough: "1", block: "74", lot: "20", document_id: "1999010100001001" },
+    { borough: "1", block: "16", lot: "3", document_id: "2026121600001001" },
+  ];
+  const kept = collectAcrisDocumentIds(scanRows, ["1000740020", "1000160003"]);
+  assert.equal(kept.get("1000740020").length, 61);
+  assert.equal(kept.get("1000740020").at(-1), "1999010100001001");
+  assert.deepEqual(kept.get("1000160003"), ["2026121600001001"]);
+  const scanned = sliceAcrisDeeds(kept, [
+    { document_id: "1999010100001001", doc_type: "DEED", document_date: "1999-01-01T00:00:00.000", document_amt: "10" },
+    { document_id: "2026121600001001", doc_type: "MTGE", recorded_datetime: "2026-12-16T00:00:00.000" },
+  ]);
+  assert.deepEqual(scanned.get("1000740020").rows.map((row) => row.id), ["1999010100001001"]);
+  assert.equal(scanned.get("1000160003").status, "not_observed");
+
+  const heavyCounts = new Map([["1000160003", 120], ["1003440158", 0]]);
+  assert.deepEqual(bblsShortedByFullPage(["1000160003", "1003440158"], heavyCounts, { pageIsFull: true, cap: 120 }), ["1003440158"]);
+  assert.deepEqual(bblsShortedByFullPage(["1000160003", "1003440158"], heavyCounts, { pageIsFull: false, cap: 120 }), []);
+});
+
+test("a lot that fills the shared ACRIS page does not hide another lot's deed", async () => {
+  const heavy = "1000160003";
+  const quiet = "1003440158";
+  const quietDeed = "2000010100001001";
+  const legals = [];
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url);
+    const dataset = parsed.pathname.split("/").at(-1).replace(".json", "");
+    const where = parsed.searchParams.get("$where") || "";
+    if (dataset === "8h5j-fqxa") {
+      legals.push(where);
+      if (where.includes(" OR ")) {
+        return Response.json(Array.from({ length: 4 }, (_, index) => ({
+          document_id: `202600000000${String(index).padStart(4, "0")}`,
+          borough: "1",
+          block: "16",
+          lot: "3",
+        })));
+      }
+      return Response.json([{ document_id: quietDeed, borough: "1", block: "344", lot: "158" }]);
+    }
+    return Response.json([{
+      document_id: quietDeed,
+      doc_type: "DEED",
+      document_date: "2000-01-01T00:00:00.000",
+      document_amt: "1",
+    }]);
+  };
+  const slices = await fetchAcris([heavy, quiet], { fetchImpl, documentScan: 4, pageLimit: 4 });
+  assert.equal(legals.length, 2, "the lot missing from the full page is read on its own");
+  assert.equal(slices.get(quiet).status, "observed");
+  assert.equal(slices.get(quiet).rows[0].id, quietDeed);
+  assert.equal(slices.get(heavy).status, "not_observed");
 });
 
 test("the parcel document renders provenance-stamped spine sections", () => {
