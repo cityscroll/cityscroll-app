@@ -1,6 +1,8 @@
 import { fixtureRecipient } from "./helpers/mail_recipient.mjs";
 // Recipient-level delivery trust: provider suppression reconciliation (dry-run/apply,
 // idempotent, all-or-nothing) and the one-welcome-per-recipient D1 claim ledger.
+// The exhaustive authority matrix and bounded event-order replay live in
+// recipient_trust_invariants.test.mjs.
 //
 //   node --test test/subscription_trust.test.mjs   (from worker/)
 //
