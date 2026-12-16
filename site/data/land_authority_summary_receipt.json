@@ -329,7 +329,7 @@
       "procedure_resolution": "uniform",
       "current_stage_id": "ulurp_197c.application_certification",
       "observed_status": "draft_only",
-      "published_next_status": "published"
+      "published_next_status": "none"
     },
     {
       "project_id": "2026K0322",
@@ -356,7 +356,7 @@
       "procedure_resolution": "mixed",
       "current_stage_id": null,
       "observed_status": "draft_only",
-      "published_next_status": "published"
+      "published_next_status": "none"
     },
     {
       "project_id": "2025M0338",
@@ -374,7 +374,7 @@
       "procedure_resolution": "uniform",
       "current_stage_id": "ulurp_197c.community_board_review",
       "observed_status": "draft_only",
-      "published_next_status": "none"
+      "published_next_status": "published"
     },
     {
       "project_id": "2024Q0325",
@@ -439,11 +439,11 @@
     },
     "upcoming_hearings": {
       "path": "site/data/land_upcoming_hearings.json",
-      "count": 106,
+      "count": 10,
       "vintage": {
-        "generated_at": "2026-12-10T22:52:05.145Z"
+        "generated_at": "2026-12-16T03:16:49.872Z"
       },
-      "sha256": "b44fb55af2d9da0cdf4629113da5e086843977f0be4be722a5353cfd64d971a6"
+      "sha256": "62d9ee65bb53f52ce6b092cd3bbf261ac8b1f5796e70bc910eec50fbba574733"
     },
     "join_keys": [
       "project_id"
@@ -452,7 +452,7 @@
   "generation": {
     "derivation": "node tools/build_land_authority_summary.mjs",
     "payload_path": "site/data/land_authority_summary.json",
-    "payload_bytes": 85357,
-    "payload_sha256": "8027929c58ecb2a1f1a6946f5f119be8b795dd5a359ce4842255cca2ea81a0a3"
+    "payload_bytes": 84752,
+    "payload_sha256": "4af17c2d2ffa14000d6114ff7276e5a9b7e6d6ebee4aa2a9b527e6192bf00111"
   }
 }

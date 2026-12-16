@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.consultation_materialization.v1",
-  "observed_at": "2026-12-10T22:46:16.797Z",
+  "observed_at": "2026-12-16T03:11:18.213Z",
   "source_policy": "fixed-organizer-seeds-only",
   "consultations": [
     {
