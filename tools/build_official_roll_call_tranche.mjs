@@ -18,6 +18,9 @@
  * and every person-level row those items publish. It promotes only when every
  * sitting member in the member list has at least one exact-id row and at least
  * 80% of the session's held meetings were acquired without a failed request.
+ * Publication also requires the session population floor. A rejected or
+ * missing credential records that credential unavailable and leaves the
+ * previous tranche in place.
  */
 
 import {
@@ -32,9 +35,11 @@ import {
   boundedMap,
   fetchLegistarEventItems,
   fetchLegistarEvents,
+  fetchLegistarEventsWindow,
   fetchLegistarItemVoteRows,
   summarizeLegistarVotes,
 } from "../worker/src/lib/legistar_client.mjs";
+import { readLegistarToken } from "./build_upcoming_council_meetings_snapshot.mjs";
 import {
   buildMeetingDateIndex,
   joinNoticeToCouncilMeeting,
@@ -70,7 +75,13 @@ export const SESSION_GATE = Object.freeze({
   minimum_sitting_member_coverage: 1,
   minimum_hearing_coverage: 0.8,
 });
+/** Full current session. Bound person ids and retained events, not a sample. */
+export const SESSION_POPULATION = Object.freeze({
+  minimum_person_count: 51,
+  minimum_event_count: HOLDOUT_EVENT_TARGET,
+});
 const SESSION_EVENT_MAX_PAGES = 30;
+const SESSION_HEALTH_NAME = "official_roll_call_session_source_health.json";
 
 const NOTICE_SELECT = [
   "request_id", "event_date", "short_title", "agency_name", "start_date",
@@ -541,10 +552,26 @@ export function measureSessionCoverage({ events = [], eventResults = [], voteRes
   const retainedRows = answered.reduce((sum, result) => sum + result.retained.length, 0);
   const sitting = sittingMemberIds(personHub, measuredAt);
   const voted = new Set(answered.flatMap((result) => result.retained.map((person) => CLEAN(person.person_id))));
+  const boundPersonIds = new Set(answered.flatMap((result) => (result.bound || [])
+    .map((person) => CLEAN(person.person_id))
+    .filter((id) => NUMERIC_ID(id))));
   const covered = sitting.filter((id) => voted.has(id));
   const hearingCoverage = RATE(acquiredEventIds.length, heldEventIds.length);
   const memberCoverage = RATE(covered.length, sitting.length);
   const retentionRate = RATE(retainedRows, eligibleRows);
+  const acquisitionComplete = heldEventIds.length > 0 && failedEvents.size === 0;
+  const sittingMemberStates = sitting.map((id) => ({
+    person_id: id,
+    state: voted.has(id) ? "recorded" : acquisitionComplete ? "no_recorded_vote" : "not_yet_joined",
+  }));
+  const population = {
+    minimum_person_count: SESSION_POPULATION.minimum_person_count,
+    minimum_event_count: SESSION_POPULATION.minimum_event_count,
+    person_count: boundPersonIds.size,
+    event_count: retainedEventIds.length,
+  };
+  population.pass = population.person_count >= population.minimum_person_count
+    && population.event_count >= population.minimum_event_count;
   const gate = {
     minimum_retention_rate: SESSION_GATE.minimum_retention_rate,
     minimum_sitting_member_coverage: SESSION_GATE.minimum_sitting_member_coverage,
@@ -574,8 +601,42 @@ export function measureSessionCoverage({ events = [], eventResults = [], voteRes
     // Named so a reader of the receipt can see who has no row; the gate itself
     // is the share above, not any one member.
     sitting_members_without_votes: sitting.filter((id) => !voted.has(id)),
+    sitting_member_states: sittingMemberStates,
+    population,
     gate,
   };
+}
+
+function outputPathsFor(outputPaths = {}) {
+  return {
+    people: outputPaths.people || OUT_PEOPLE,
+    votes: outputPaths.votes || OUT_PERSON_VOTES,
+    health: outputPaths.health || path.join(RECEIPT_DIR, SESSION_HEALTH_NAME),
+    receiptDir: outputPaths.receiptDir || RECEIPT_DIR,
+  };
+}
+
+function sessionSourceHealth({ measuredAt, reason }) {
+  return {
+    schema: "cityscroll.official_roll_call_session_source_health.v1",
+    source_contract_id: "nyc-council-legistar",
+    status: "unavailable",
+    credential: "LEGISTAR_API_TOKEN",
+    reason,
+    tranche_retained: true,
+    observed_at: dateDay(measuredAt),
+  };
+}
+
+function writeJson(file, value) {
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+function credentialRejectionReason(window) {
+  if (window?.kind === "forbidden" || window?.status === 403) return "credential-rejected";
+  if (window?.kind === "token-absent") return "credential-absent";
+  return "";
 }
 
 function sessionPeopleRow(result, person) {
@@ -610,13 +671,15 @@ export async function runCouncilSessionAcquisition({
   measuredAt = DATE_STAMP(),
   personHub = null,
   write = true,
+  outputPaths = null,
 } = {}) {
   if (!token) throw new Error("LEGISTAR_API_TOKEN is required for live session acquisition");
   const day = dateDay(measuredAt);
   if (!day) throw new Error("measuredAt must be a YYYY-MM-DD day");
+  const paths = outputPathsFor(outputPaths || {});
   const hub = personHub || loadPersonHub();
   const windowEnd = nextDay(day);
-  const events = await fetchLegistarEvents({
+  const eventsWindow = await fetchLegistarEventsWindow({
     token,
     fetchImpl,
     startDate: `${COUNCIL_SESSION.start}T00:00:00Z`,
@@ -624,6 +687,24 @@ export async function runCouncilSessionAcquisition({
     pageSize: EVENT_PAGE_SIZE,
     maxPages: SESSION_EVENT_MAX_PAGES,
   });
+  const rejection = credentialRejectionReason(eventsWindow);
+  if (rejection) {
+    const sourceHealth = sessionSourceHealth({ measuredAt: day, reason: rejection });
+    if (write) writeJson(paths.health, sourceHealth);
+    return {
+      receipt: null,
+      receiptPath: null,
+      peopleDoc: null,
+      materialized: false,
+      publishable: false,
+      sourceHealth,
+    };
+  }
+  if (!eventsWindow.ok) {
+    const suffix = eventsWindow.status ? `-${eventsWindow.kind}-${eventsWindow.status}` : `-${eventsWindow.kind}`;
+    throw new Error(`legistar-events${suffix}`);
+  }
+  const events = eventsWindow.rows;
   if (events.length >= EVENT_PAGE_SIZE * SESSION_EVENT_MAX_PAGES) {
     throw new Error("session event window filled every page; raise the page bound before trusting coverage");
   }
@@ -687,6 +768,11 @@ export async function runCouncilSessionAcquisition({
   }, VOTE_CONCURRENCY);
 
   const coverage = measureSessionCoverage({ events, eventResults, voteResults, personHub: hub, measuredAt: day });
+  const publishable = Boolean(coverage.gate.promoted && coverage.population.pass);
+  const memberVoteStates = Object.fromEntries(
+    (coverage.sitting_member_states || []).map((row) => [row.person_id, row.state]),
+  );
+  const receiptPath = path.join(paths.receiptDir, `official_roll_call_session_${day}.json`);
   const receipt = {
     schema: "cityscroll.metric_receipt.v1",
     metric: "official_roll_call_session_coverage",
@@ -707,12 +793,12 @@ export async function runCouncilSessionAcquisition({
     },
     session_coverage: coverage,
     promotion_gate: coverage.gate,
+    population: coverage.population,
     entity_family: "official",
     primary_key_pattern: "official:{person_id}",
     link_type: "votes_on",
     verified_at: new Date().toISOString(),
   };
-  const receiptPath = path.join(RECEIPT_DIR, `official_roll_call_session_${day}.json`);
   let peopleDoc = null;
   if (coverage.gate.promoted) {
     const rows = voteResults.flatMap((result) => (result.bound || []).map((person) => sessionPeopleRow(result, person)));
@@ -739,19 +825,31 @@ export async function runCouncilSessionAcquisition({
       notice_count: new Set(rows.map((row) => row.request_id).filter(Boolean)).size,
       event_count: coverage.retained_event_ids.length,
       event_item_count: new Set(rows.map((row) => row.event_item_id)).size,
+      member_vote_states: memberVoteStates,
       rows,
       materialization_receipt: path.relative(ROOT, receiptPath),
     };
   }
   if (write) {
-    mkdirSync(RECEIPT_DIR, { recursive: true });
-    writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`);
-    if (peopleDoc) {
-      writeFileSync(OUT_PEOPLE, `${JSON.stringify(peopleDoc, null, 2)}\n`);
-      writeFileSync(OUT_PERSON_VOTES, `${JSON.stringify(buildPersonVotesLookup(peopleDoc, { retentionReceipt: receipt }), null, 2)}\n`);
+    writeJson(receiptPath, receipt);
+    if (publishable && peopleDoc) {
+      const lookup = buildPersonVotesLookup(peopleDoc, {
+        retentionReceipt: receipt,
+        limitPerPerson: 40,
+        totalLimit: Math.max(peopleDoc.rows.length, 40 * SESSION_POPULATION.minimum_person_count),
+      });
+      lookup.member_vote_states = memberVoteStates;
+      writeJson(paths.people, peopleDoc);
+      writeJson(paths.votes, lookup);
     }
   }
-  return { receipt, receiptPath, peopleDoc, materialized: Boolean(peopleDoc) && write };
+  return {
+    receipt,
+    receiptPath,
+    peopleDoc,
+    publishable,
+    materialized: Boolean(peopleDoc) && publishable && write,
+  };
 }
 
 export async function runRollCallTranche({ token, fetchImpl = fetch, measuredAt = DATE_STAMP() } = {}) {
@@ -788,13 +886,26 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.exit(1);
   };
   if (process.argv.includes("--session")) {
-    runCouncilSessionAcquisition({ token: process.env.LEGISTAR_API_TOKEN })
-      .then(({ receipt, receiptPath, materialized }) => {
+    const token = readLegistarToken(process.env);
+    runCouncilSessionAcquisition({ token })
+      .then(({ receipt, receiptPath, materialized, sourceHealth }) => {
+        if (sourceHealth) {
+          console.log(`session roll calls: source ${sourceHealth.status} credential ${sourceHealth.credential} reason ${sourceHealth.reason}; previous tranche retained`);
+          return;
+        }
         const c = receipt.session_coverage;
-        console.log(`session roll calls: events=${c.acquired_event_count}/${c.held_event_count} hearing_coverage=${c.hearing_coverage_rate} sitting_members=${c.sitting_members_with_votes}/${c.sitting_member_count} retention=${c.person_vote_retention_rate} promoted=${c.gate.promoted}`);
+        console.log(`session roll calls: events=${c.acquired_event_count}/${c.held_event_count} hearing_coverage=${c.hearing_coverage_rate} sitting_members=${c.sitting_members_with_votes}/${c.sitting_member_count} retention=${c.person_vote_retention_rate} promoted=${c.gate.promoted} publishable=${Boolean(c.population?.pass) && c.gate.promoted}`);
         console.log(`${materialized ? "materialized" : "gated"} receipt ${path.relative(ROOT, receiptPath)}`);
       })
-      .catch(fail);
+      .catch((error) => {
+        if (/LEGISTAR_API_TOKEN is required/.test(String(error?.message || error))) {
+          const health = sessionSourceHealth({ measuredAt: DATE_STAMP(), reason: "credential-absent" });
+          writeJson(path.join(RECEIPT_DIR, SESSION_HEALTH_NAME), health);
+          console.log(`session roll calls: source ${health.status} credential ${health.credential} reason ${health.reason}; previous tranche retained`);
+          return;
+        }
+        fail(error);
+      });
   } else {
     runRollCallTranche({ token: process.env.LEGISTAR_API_TOKEN })
       .then(({ receipt, receiptPath, materialized }) => {

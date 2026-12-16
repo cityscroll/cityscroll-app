@@ -141,6 +141,75 @@ test("roll-call votes are bounded, exact-id only and honestly unstated when abse
   assert.doesNotMatch(unstated, /\b0 (?:recorded|roll-call) votes\b/);
 });
 
+test("session vote states keep recorded members, an unaffected member, and a completed collection with no roll call", () => {
+  const canary = sitting[0];
+  const second = sitting[1];
+  const negative = sitting.find((id) => id !== canary && id !== second && !personVotes.by_person_id[id]);
+  assert.ok(canary && second && negative);
+  const vote = {
+    vote: "Affirmative",
+    matter_id: "77",
+    matter_file: "Int 0001-2026",
+    matter_title: "A fixture bill",
+    event_id: "5000",
+    event_item_id: "50001",
+    event_date: "2026-03-01",
+    agency_name: "City Council",
+    action: "Approved",
+  };
+  const synthetic = {
+    ...personVotes,
+    by_person_id: {
+      ...personVotes.by_person_id,
+      [canary]: {
+        person_id: canary,
+        person_name: people.by_person_id[canary].person_name,
+        vote_count: 1,
+        votes: [vote],
+      },
+      [second]: {
+        person_id: second,
+        person_name: people.by_person_id[second].person_name,
+        vote_count: 1,
+        votes: [{ ...vote, event_id: "5001", event_item_id: "50011", matter_id: "78", matter_file: "Int 0002-2026" }],
+      },
+    },
+    member_vote_states: {
+      [canary]: "recorded",
+      [second]: "recorded",
+      [negative]: "no_recorded_vote",
+    },
+  };
+  const withStates = { ...lookups, personVotes: synthetic };
+  const canaryHtml = renderOfficialDocument(buildOfficialDocumentView(canary, withStates));
+  const secondHtml = renderOfficialDocument(buildOfficialDocumentView(second, withStates));
+  const negativeHtml = renderOfficialDocument(buildOfficialDocumentView(negative, withStates));
+  assert.match(canaryHtml, /data-official-votes-state="recorded"/);
+  assert.match(canaryHtml, /Int 0001-2026/);
+  assert.match(secondHtml, /data-official-votes-state="recorded"/);
+  assert.match(secondHtml, /Int 0002-2026/);
+  assert.match(negativeHtml, /data-official-votes-state="no_recorded_vote"/);
+  assert.doesNotMatch(negativeHtml, /\b0 (?:recorded|roll-call) votes\b/);
+
+  const untouched = sitting.find((id) => id !== canary && id !== second && id !== negative && !synthetic.by_person_id[id]);
+  assert.ok(untouched, "expected a sitting member outside this fixture");
+  const untouchedHtml = renderOfficialDocument(buildOfficialDocumentView(untouched, withStates));
+  assert.match(untouchedHtml, /data-official-votes-state="unstated"/);
+
+  const failed = {
+    ...synthetic,
+    by_person_id: { ...synthetic.by_person_id },
+    member_vote_states: {},
+    source_health: { status: "unavailable", credential: "LEGISTAR_API_TOKEN" },
+  };
+  delete failed.by_person_id[negative];
+  const failedHtml = renderOfficialDocument(buildOfficialDocumentView(negative, { ...lookups, personVotes: failed }));
+  assert.match(failedHtml, /data-official-votes-state="unavailable"/);
+  assert.match(failedHtml, /LEGISTAR_API_TOKEN/);
+  assert.doesNotMatch(failedHtml, /\b0 (?:recorded|roll-call) votes\b/);
+  assert.equal(JSON.stringify(failed.source_health).includes("fixture-token"), false);
+});
+
 test("a member outside the sitting cohort gets no district card", () => {
   const former = Object.keys(people.by_person_id).find((id) => !sitting.includes(id));
   const view = buildOfficialDocumentView(former, lookups);

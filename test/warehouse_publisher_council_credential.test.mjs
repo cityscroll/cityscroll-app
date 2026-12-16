@@ -165,6 +165,39 @@ test("explicit credentials, hosted runs, and unusable estate files do not replac
       base,
       true,
     ), undefined);
+    const sessionReads = [];
+    const sessionEnv = councilAcquisitionChildEnv(
+      ["node", "tools/build_official_roll_call_tranche.mjs", "--session"],
+      base,
+      true,
+      {
+        readTextFile: () => { sessionReads.push("read"); return TOKEN; },
+        statFile: () => { sessionReads.push("stat"); return { isFile: () => true, mode: 0o100600 }; },
+      },
+    );
+    assert.equal(sessionEnv.LEGISTAR_API_TOKEN_FILE.endsWith("/.config/estate/legistar-api.token"), true);
+    assert.equal(sessionEnv.LEGISTAR_API_TOKEN, undefined);
+    assert.equal(sessionEnv.CITYSCROLL_USE_ESTATE_LEGISTAR_TOKEN, undefined);
+    assert.equal(JSON.stringify(sessionEnv).includes(TOKEN), false);
+    assert.deepEqual(sessionReads, ["stat", "read"]);
+    assert.equal(councilAcquisitionChildEnv(
+      ["node", "tools/build_official_roll_call_tranche.mjs"],
+      base,
+      true,
+      {
+        readTextFile: () => { throw new Error("a tranche without --session must not read the estate file"); },
+        statFile: () => { throw new Error("a tranche without --session must not stat the estate file"); },
+      },
+    ), undefined);
+    assert.equal(councilAcquisitionChildEnv(
+      ["node", "tools/build_official_roll_call_tranche.mjs", "--session"],
+      { ...base, GITHUB_ACTIONS: "true" },
+      true,
+      {
+        readTextFile: () => { throw new Error("hosted CI must not read the estate file"); },
+        statFile: () => { throw new Error("hosted CI must not stat the estate file"); },
+      },
+    ), undefined);
   } finally {
     chmodSync(join(home, ".config", "estate"), 0o700);
     rmSync(root, { recursive: true, force: true });
@@ -244,7 +277,8 @@ test("the scheduled publisher enables the estate file for the Council refresh on
     assert.equal(enabled.status, 0, enabled.stderr);
     const rows = readLog();
     assert.equal(rows.find((row) => row.datasets === "upcoming-council-meetings").estate, "1");
-    assert.ok(rows.filter((row) => row.datasets !== "upcoming-council-meetings").every((row) => row.estate === ""));
+    assert.equal(rows.find((row) => row.datasets === "official-roll-call-session").estate, "1");
+    assert.ok(rows.filter((row) => row.datasets !== "upcoming-council-meetings" && row.datasets !== "official-roll-call-session").every((row) => row.estate === ""));
     assert.ok(rows.every((row) => row.file === "" && row.inline === ""));
     assert.equal(`${enabled.stdout}\n${enabled.stderr}`.includes(TOKEN), false);
 

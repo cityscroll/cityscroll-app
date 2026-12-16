@@ -1,8 +1,9 @@
 name: Live civic-data source contracts (manual tranche only)
 
 # The scheduled source-contract check and its issue loop are owned by the
-# independent external-schedule runner. The authenticated roll-call tranche is
-# a separate, explicitly manual acquisition path and remains here.
+# independent external-schedule runner. The scheduled warehouse refresh runs
+# this same full-session tranche with the configured credential. This workflow
+# remains the manual fallback.
 on:
   workflow_dispatch:
 

@@ -27,6 +27,7 @@ ref="refs/heads/${prefix}${date_id}"
 node="${CITYSCROLL_NODE_BIN:-node}"
 history=site/data/warehouse_refresh_run_history.json
 council=upcoming-council-meetings
+roll=official-roll-call-session
 codes=procurement-codes-naics-2022,procurement-codes-nyc-commodity-directory
 pin=city-record-pin-chain
 agency="agency-procurement-history"
@@ -49,7 +50,7 @@ for directory in node_modules worker/node_modules warehouse/.venv; do
   fi
 done
 
-selection="$council,$codes,$pin,$agency"
+selection="$council,$roll,$codes,$pin,$agency"
 due="$("$node" tools/first_class_refresh.mjs --list-due --datasets "$selection" --now "$FIRST_CLASS_REFRESH_STARTED_AT")"
 due_count="$("$node" -p 'JSON.parse(require("node:fs").readFileSync(0)).due_count' <<< "$due")"
 
@@ -67,7 +68,44 @@ refresh() {
   fi
 }
 
+# The estate file is consulted only by these Legistar children, and only when
+# the caller has not already named a file or an inline credential.
+refresh_legistar() {
+  local datasets="$1" receipt="$2"
+  shift 2
+  if [ -z "${LEGISTAR_API_TOKEN_FILE:-}" ] && [ -z "${LEGISTAR_API_TOKEN:-}" ] && [ "${GITHUB_ACTIONS:-}" != "true" ]; then
+    CITYSCROLL_USE_ESTATE_LEGISTAR_TOKEN=1 \
+      refresh "$datasets" "$receipt" "$@"
+  else
+    refresh "$datasets" "$receipt" "$@"
+  fi
+}
+
+stage_roll_receipts() {
+  if [ "${stage_verdict:-}" != "complete" ]; then
+    return 0
+  fi
+  local health="site/data/legistar_sources/verification_receipts/official_roll_call_session_source_health.json"
+  if [ -f "$health" ]; then
+    git add -- "$health"
+  fi
+  local file
+  for file in site/data/legistar_sources/verification_receipts/official_roll_call_session_2*.json; do
+    [ -f "$file" ] || continue
+    git add -- "$file"
+  done
+}
+
+run_roll_call() {
+  local roll_receipt=.artifacts/warehouse-roll-call-session-refresh.json
+  refresh_legistar "$roll" "$roll_receipt" --preserve-tracked-primary-documents
+  stage_complete "$roll_receipt" "$roll" \
+    site/data/people_domain_observations.json
+  stage_roll_receipts
+}
+
 # Only complete outputs may be staged. The two code catalogs share a manifest.
+stage_verdict=""
 stage_complete() {
   local receipt="$1" datasets="$2" verdict
   shift 2
@@ -83,6 +121,7 @@ const relevant = commands.filter(({ artifact_paths }) => artifact_paths.some((pa
 console.log(relevant.some(({ status }) => status !== "succeeded") ? "incomplete" : relevant.length ? "complete" : "not_due");
 NODE
 )"
+  stage_verdict="$verdict"
   case "$verdict" in
     complete)
       # Agency history runs last. Its collector can replace the ignored
@@ -110,24 +149,28 @@ if [ "$due_count" != 0 ]; then
 # Match the required search freshness gate's pinned inputs. Run Council's
 # dependents before the warehouse history acquisition can replace the spine
 # inside this worktree. The procurement release itself is published elsewhere.
-if "$node" -e 'process.exit(JSON.parse(require("node:fs").readFileSync(0)).due.some(({ id }) => id === process.argv[1]) ? 0 : 1)' "$council" <<< "$due"; then
+due_id() {
+  "$node" -e 'process.exit(JSON.parse(require("node:fs").readFileSync(0)).due.some(({ id }) => id === process.argv[1]) ? 0 : 1)' "$1"
+}
+roll_ran=0
+if due_id "$council" <<< "$due"; then
   "$node" tools/hydrate_r2_inputs.mjs --disposable-tree
   "$node" tools/build_shared_procurement_read_model.mjs
   council_receipt=.artifacts/warehouse-council-refresh.json
   # A Git-only refresh must leave the pinned shared meeting model in place for
   # keyword search, which required CI rebuilds against the same model.
-  # The estate file is consulted only by this acquisition child, and only when
-  # the caller has not already named a file or an inline credential.
-  if [ -z "${LEGISTAR_API_TOKEN_FILE:-}" ] && [ -z "${LEGISTAR_API_TOKEN:-}" ] && [ "${GITHUB_ACTIONS:-}" != "true" ]; then
-    CITYSCROLL_USE_ESTATE_LEGISTAR_TOKEN=1 \
-      refresh "$council" "$council_receipt" --preserve-tracked-primary-documents
-  else
-    refresh "$council" "$council_receipt" --preserve-tracked-primary-documents
-  fi
+  refresh_legistar "$council" "$council_receipt" --preserve-tracked-primary-documents
   stage_complete "$council_receipt" "$council" \
     site/data/upcoming_council_meetings.json \
     site/data/legistar_sources/verification_receipts/upcoming_council_meetings_latest.json \
     worker/src/data/keyword_search_index_shards
+  # The session tranche uses the same credential. A rejected credential keeps
+  # the previous people file; this call does not share Council's receipt.
+  run_roll_call
+  roll_ran=1
+fi
+if [ "$roll_ran" = 0 ] && due_id "$roll" <<< "$due"; then
+  run_roll_call
 fi
 
 catalogs_receipt=.artifacts/warehouse-catalogs-refresh.json

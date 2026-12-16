@@ -706,6 +706,7 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     const hostedHistory = "site/data/first_class_refresh_run_history.json";
     const artifacts = [
       ["upcoming-council-meetings", "site/data/upcoming_council_meetings.json"],
+      ["official-roll-call-session", "site/data/person_votes_lookup.json"],
       ["procurement-codes-naics-2022", "site/data/procurement_codes/naics-2022.json"],
       ["procurement-codes-nyc-commodity-directory", "site/data/procurement_codes/nyc-commodity-status.json"],
       ["city-record-pin-chain", "site/data/city_record_pin_chain_warehouse_lookup.json"],
@@ -746,7 +747,7 @@ test("the daily tail commits only scoped complete outputs and retains the replac
         ? first_class_artifacts.filter(({ id }) => ["city-record-pin-chain", "agency-procurement-history"].includes(id))
         : [];
       if (args.includes("--list-due")) {
-        if (selected.length !== 5 || first_class_artifacts.some(({ id }) => !selected.includes(id))) process.exit(2);
+        if (selected.length !== 6 || first_class_artifacts.some(({ id }) => !selected.includes(id))) process.exit(2);
         console.log(JSON.stringify({ due, due_count: due.length }));
       } else {
         if (selected.includes("agency-procurement-history") ? selected.length !== 1 : selected.length !== 3) process.exit(2);
@@ -797,11 +798,11 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     assert.match(first.stderr, /incomplete for agency-procurement-history/);
     const dataCommit = `origin/${branch}`;
     assert.deepEqual(git(f.work, "diff", "--name-only", "origin/main", dataCommit).split("\n"), [
-      artifacts[3][1], history, pinWorker,
+      artifacts[4][1], history, pinWorker,
     ]);
     const firstReceipt = JSON.parse(git(f.work, "show", `${dataCommit}:${history}`));
     assert.equal(firstReceipt.run.trigger, "schedule");
-    assert.equal(firstReceipt.total, 5);
+    assert.equal(firstReceipt.total, 6);
     assert.equal(firstReceipt.published_count, 1);
     assert.match(ghCalls(f), /pr create --head data\/warehouse-refresh-20260907 --base main/);
     assert.doesNotMatch(ghCalls(f), /pr close|Co-authored-by|Generated with/i);
@@ -810,7 +811,7 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     assert.equal(second.status, 1, second.stderr);
     assert.match(second.stdout, /hydrated for Git verification/);
     assert.match(second.stderr, /graph mismatch on pinned input/);
-    assert.equal(git(f.work, "show", `${dataCommit}:${artifacts[4][1]}`), '{"vintage":"same"}');
+    assert.equal(git(f.work, "show", `${dataCommit}:${artifacts[5][1]}`), '{"vintage":"same"}');
     const secondReceipt = JSON.parse(git(f.work, "show", `${dataCommit}:${history}`));
     assert.equal(secondReceipt.published_count, 1);
     assert.deepEqual(secondReceipt.prior_runs.map(({ run_id }) => run_id), [firstReceipt.run.run_id]);
@@ -840,6 +841,7 @@ test("a partial warehouse refresh stages generated source-health dependents and 
     const agency = "site/data/agency_procurement_history.json";
     const artifacts = [
       ["upcoming-council-meetings", "site/data/upcoming_council_meetings.json"],
+      ["official-roll-call-session", "site/data/person_votes_lookup.json"],
       ["procurement-codes-naics-2022", "site/data/procurement_codes/naics-2022.json"],
       ["procurement-codes-nyc-commodity-directory", "site/data/procurement_codes/nyc-commodity-status.json"],
       ["city-record-pin-chain", pin],

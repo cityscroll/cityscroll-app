@@ -1734,7 +1734,8 @@
         "tools/build_official_roll_call_tranche.mjs",
         "tools/build_person_hub.mjs",
         "tools/build_person_votes_lookup.mjs",
-        "tools/build_rules_meetings_domain_observations.mjs"
+        "tools/build_rules_meetings_domain_observations.mjs",
+        "tools/lib/linked_release_generation.mjs"
       ],
       "served_reader_files": [
         "site/app/entities.mjs",

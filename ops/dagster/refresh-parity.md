@@ -1,7 +1,7 @@
 # Warehouse refresh parity
 
 The former [daily runner](../first-class-refresh/run-warehouse-refresh.sh) used
-both tiers and no rail filter. All 58 [first-class artifacts](../../site/data/source_contracts.json)
+both tiers and no rail filter. All 60 [first-class artifacts](../../site/data/source_contracts.json)
 were eligible. [Selection](../../tools/first_class_refresh.mjs) uses the artifact's
 vintage, with slack of the smaller of two hours and 10% of its cadence. Missing
 vintages are due. A shared command runs once in the registry graph.
@@ -115,6 +115,7 @@ Schedule frequency is the opportunity to run, not a replacement for cadence.
 | `ocp-awards` | P, S | 24 / 720 | R2 |
 | `people-organizations` | H | 24 / 2160 | R2 |
 | `person-hub` | H | 24 / 2160 | R2 |
+| `official-roll-call-session` | G | 24 / 168 | R2 + Git |
 | `property-domain` | H | 24 / 168 | Git |
 | `property-resident` | H | 24 / 168 | R2 |
 | `rules-domain` | H | 24 / 168 | Git |
@@ -335,6 +336,8 @@ uses the existing run-history format and retains earlier dated branch receipts
 separately from the hosted refresh's ledger.
 
 The hosted rail also retains every artifact whose bytes are in a release pin, plus any artifact that shares that command. `oath-trial-calendar` and `sbs-certified-businesses` are acquired by the published-source command the catalog step already runs. The evening warehouse step publishes the other retained generations from the checkout, and it does not add a network read: `address-geography-refresh`, `agency-constellation`, `community-board-budget-register`, `community-board-geography`, `meeting-notices`, `official-cfb-influence`, `people-organizations`, `person-hub`, `property-domain`, `property-resident`, `shared-meetings`, and `staffing-exams`. Staffing exams, the property pair, and meeting notices are the 168-hour cases. A moved dependency, an upload failure, or a mismatched digest keeps that dataset's prior generation and leaves every other pin row in place. The release age is the vintage already stored on the artifact. Land defaults are not in that list.
+
+`official-roll-call-session` is acquired earlier on the warehouse credential path. A rejected `LEGISTAR_API_TOKEN` records that credential unavailable and leaves the previous tranche in place. The pin step publishes the person-votes lookup that acquisition wrote and does not open its own network read. A missing lookup keeps the prior release.
 
 The same step proposes the Land generation. The cohort builds tracked defaults
 with `--land-only` before either ZAP input and the catalog. The catalog pass
