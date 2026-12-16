@@ -499,9 +499,11 @@
         "tools/council_native_launch_resident_readback.mjs",
         "tools/deployed_capture_ancestor.py",
         "tools/first_class_refresh.mjs",
+        "tools/lib/linked_release_generation.mjs",
         "tools/lib/shared_meeting_publish_slim.mjs",
         "tools/live_url_smoke.mjs",
         "tools/prepare_functional_site.sh",
+        "tools/refresh_retained_pin_generations.mjs",
         "tools/render_civic_action_paths_after.mjs",
         "warehouse/lib/board_bp_land_bridge.mjs",
         "warehouse/lib/procurement_intent_corpus.mjs",
@@ -631,6 +633,8 @@
         "tools/build_community_board_request_project_links.mjs",
         "tools/build_procurement_evidence.mjs",
         "tools/capture_board_budget_requests_same_referral_production_read.py",
+        "tools/lib/linked_release_generation.mjs",
+        "tools/refresh_retained_pin_generations.mjs",
         "tools/render_board_budget_request_fixtures.mjs",
         "tools/render_board_request_project_fixtures.mjs",
         "tools/render_hearing_context_fixtures.mjs",
@@ -672,7 +676,9 @@
         "tools/build_district_activity.mjs",
         "tools/build_meeting_geography_backfill.mjs",
         "tools/build_worker_route_read_models.mjs",
-        "tools/lib/shared_meeting_publish_slim.mjs"
+        "tools/lib/linked_release_generation.mjs",
+        "tools/lib/shared_meeting_publish_slim.mjs",
+        "tools/refresh_retained_pin_generations.mjs"
       ]
     },
     {
@@ -1150,7 +1156,9 @@
         "tools/build_primary_documents.mjs",
         "tools/capture_exact_institution_follow_evidence.py",
         "tools/capture_related_public_bodies_evidence.py",
-        "tools/capture_reviewed_institution_identity_evidence.py"
+        "tools/capture_reviewed_institution_identity_evidence.py",
+        "tools/lib/linked_release_generation.mjs",
+        "tools/refresh_retained_pin_generations.mjs"
       ],
       "served_reader_files": [
         "site/agency_directory.mjs",
@@ -1300,6 +1308,8 @@
         "tools/build_primary_documents.mjs",
         "tools/build_worker_route_read_models.mjs",
         "tools/capture_phc06_land_hearing_authority_copy.mjs",
+        "tools/lib/linked_release_generation.mjs",
+        "tools/refresh_retained_pin_generations.mjs",
         "tools/render_board_budget_request_fixtures.mjs",
         "tools/render_board_district_project_fixtures.mjs",
         "tools/render_board_land_position_fixtures.mjs",
@@ -1603,7 +1613,9 @@
       "owner_files": [
         "ontology/dimensions/civic_graph_capability.mjs",
         "tools/acquire_official_cfb_influence.mjs",
-        "tools/build_official_influence.mjs"
+        "tools/build_official_influence.mjs",
+        "tools/lib/linked_release_generation.mjs",
+        "tools/refresh_retained_pin_generations.mjs"
       ],
       "served_reader_files": [
         "site/app/entities.mjs",
@@ -1666,7 +1678,9 @@
       "owner_files": [
         "capabilities/people_organizations.mjs",
         "tools/build_primary_documents.mjs",
-        "tools/first_class_refresh.mjs"
+        "tools/first_class_refresh.mjs",
+        "tools/lib/linked_release_generation.mjs",
+        "tools/refresh_retained_pin_generations.mjs"
       ],
       "served_reader_files": [
         "site/agency_constellation.mjs",
@@ -1697,6 +1711,8 @@
         "tools/build_public_site.mjs",
         "tools/capture_committee_shared_members_evidence.py",
         "tools/capture_official_colleagues.py",
+        "tools/lib/linked_release_generation.mjs",
+        "tools/refresh_retained_pin_generations.mjs",
         "tools/render_committee_shared_members_fixtures.mjs",
         "tools/retain_person_hub_source_records.mjs"
       ],
@@ -1799,7 +1815,9 @@
         "tools/build_keyword_search_index.mjs",
         "tools/build_project_agency_vendor_evidence.mjs",
         "tools/build_property_resident_snapshot.mjs",
-        "tools/first_class_refresh.mjs"
+        "tools/first_class_refresh.mjs",
+        "tools/lib/linked_release_generation.mjs",
+        "tools/refresh_retained_pin_generations.mjs"
       ],
       "served_reader_files": [
         "site/app/feed-actions.mjs"
@@ -1824,6 +1842,8 @@
         "tools/build_staffing_exams.mjs",
         "tools/capture_now_surface.py",
         "tools/depot.mjs",
+        "tools/lib/linked_release_generation.mjs",
+        "tools/refresh_retained_pin_generations.mjs",
         "tools/worker_startup_budget.mjs"
       ],
       "served_reader_files": [
