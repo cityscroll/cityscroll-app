@@ -1,0 +1,1297 @@
+{
+  "schema": "cityscroll.invariant_check_cohort.v1",
+  "cohort_id": "fixture-attribution-cohort",
+  "changes": [
+    {
+      "change_key": "chg-clean-new",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-clean-new",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-clean-new",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.clean-new",
+              "statement": "A normalized identifier matches only the same record.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "synthetic fixture domain"
+              ],
+              "method": "bounded_check",
+              "method_reason": "Finite public fixture classes are enumerated against real code.",
+              "tool": {
+                "name": "node:test",
+                "version": "22.23.3"
+              },
+              "coverage": {
+                "domain": "finite fixture classes",
+                "enumerated_cases": 8
+              },
+              "status": "passed",
+              "positive_controls": [
+                {
+                  "name": "reachable-match",
+                  "outcome": "passed",
+                  "trace": "Exact fixture record returned."
+                }
+              ],
+              "break_controls": [
+                {
+                  "name": "drop-equality",
+                  "mutation": "Removed the equality guard in a disposable worktree.",
+                  "outcome": "failed_as_expected",
+                  "exit_code": 1,
+                  "restored_rerun": "passed",
+                  "worktree_clean": true
+                }
+              ],
+              "unknowns": [
+                "Synthetic fixtures do not establish publisher completeness."
+              ],
+              "test_locator": {
+                "path": "test/invariant_check_rollup.test.mjs",
+                "assertion": "rule.clean-new"
+              },
+              "found_first": [
+                {
+                  "defect_id": "defect-new",
+                  "root_cause_id": "root-new",
+                  "summary": "Confirmed fixture defect defect-new.",
+                  "unmutated_repro": true
+                }
+              ],
+              "also_covers": []
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-fixed",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-fixed",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-fixed",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.fixed",
+              "statement": "A normalized identifier matches only the same record.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "synthetic fixture domain"
+              ],
+              "method": "property_test",
+              "method_reason": "Finite public fixture classes are enumerated against real code.",
+              "tool": {
+                "name": "node:test",
+                "version": "22.23.3"
+              },
+              "coverage": {
+                "cases": 24,
+                "seed": "fixture-seed-1",
+                "dimensions": [
+                  "identifier"
+                ]
+              },
+              "status": "passed",
+              "positive_controls": [
+                {
+                  "name": "reachable-match",
+                  "outcome": "passed",
+                  "trace": "Exact fixture record returned."
+                }
+              ],
+              "break_controls": [
+                {
+                  "name": "drop-equality",
+                  "mutation": "Removed the equality guard in a disposable worktree.",
+                  "outcome": "failed_as_expected",
+                  "exit_code": 1,
+                  "restored_rerun": "passed",
+                  "worktree_clean": true
+                }
+              ],
+              "unknowns": [
+                "Synthetic fixtures do not establish publisher completeness."
+              ],
+              "test_locator": {
+                "path": "test/invariant_check_rollup.test.mjs",
+                "assertion": "rule.fixed"
+              },
+              "found_first": [
+                {
+                  "defect_id": "defect-fixed",
+                  "root_cause_id": "root-fixed",
+                  "summary": "Confirmed fixture defect defect-fixed.",
+                  "unmutated_repro": true,
+                  "fixed": true
+                }
+              ],
+              "also_covers": []
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-shared-b",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-shared-b",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-shared-b",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.shared-b",
+              "statement": "A normalized identifier matches only the same record.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "synthetic fixture domain"
+              ],
+              "method": "bounded_check",
+              "method_reason": "Finite public fixture classes are enumerated against real code.",
+              "tool": {
+                "name": "node:test",
+                "version": "22.23.3"
+              },
+              "coverage": {
+                "domain": "finite fixture classes",
+                "enumerated_cases": 8
+              },
+              "status": "passed",
+              "positive_controls": [
+                {
+                  "name": "reachable-match",
+                  "outcome": "passed",
+                  "trace": "Exact fixture record returned."
+                }
+              ],
+              "break_controls": [
+                {
+                  "name": "drop-equality",
+                  "mutation": "Removed the equality guard in a disposable worktree.",
+                  "outcome": "failed_as_expected",
+                  "exit_code": 1,
+                  "restored_rerun": "passed",
+                  "worktree_clean": true
+                }
+              ],
+              "unknowns": [
+                "Synthetic fixtures do not establish publisher completeness."
+              ],
+              "test_locator": {
+                "path": "test/invariant_check_rollup.test.mjs",
+                "assertion": "rule.shared-b"
+              },
+              "found_first": [
+                {
+                  "defect_id": "defect-shared-b",
+                  "root_cause_id": "root-shared",
+                  "summary": "Confirmed fixture defect defect-shared-b.",
+                  "unmutated_repro": true
+                }
+              ],
+              "also_covers": []
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-shared-a",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-shared-a",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-shared-a",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.shared-a",
+              "statement": "A normalized identifier matches only the same record.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "synthetic fixture domain"
+              ],
+              "method": "bounded_check",
+              "method_reason": "Finite public fixture classes are enumerated against real code.",
+              "tool": {
+                "name": "node:test",
+                "version": "22.23.3"
+              },
+              "coverage": {
+                "domain": "finite fixture classes",
+                "enumerated_cases": 8
+              },
+              "status": "passed",
+              "positive_controls": [
+                {
+                  "name": "reachable-match",
+                  "outcome": "passed",
+                  "trace": "Exact fixture record returned."
+                }
+              ],
+              "break_controls": [
+                {
+                  "name": "drop-equality",
+                  "mutation": "Removed the equality guard in a disposable worktree.",
+                  "outcome": "failed_as_expected",
+                  "exit_code": 1,
+                  "restored_rerun": "passed",
+                  "worktree_clean": true
+                }
+              ],
+              "unknowns": [
+                "Synthetic fixtures do not establish publisher completeness."
+              ],
+              "test_locator": {
+                "path": "test/invariant_check_rollup.test.mjs",
+                "assertion": "rule.shared-a"
+              },
+              "found_first": [
+                {
+                  "defect_id": "defect-shared-a",
+                  "root_cause_id": "root-shared",
+                  "summary": "Confirmed fixture defect defect-shared-a.",
+                  "unmutated_repro": true
+                }
+              ],
+              "also_covers": []
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-baseline-b",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-baseline-b",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-baseline-b",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.baseline-b",
+              "statement": "A normalized identifier matches only the same record.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "synthetic fixture domain"
+              ],
+              "method": "bounded_check",
+              "method_reason": "Finite public fixture classes are enumerated against real code.",
+              "tool": {
+                "name": "node:test",
+                "version": "22.23.3"
+              },
+              "coverage": {
+                "domain": "finite fixture classes",
+                "enumerated_cases": 8
+              },
+              "status": "passed",
+              "positive_controls": [
+                {
+                  "name": "reachable-match",
+                  "outcome": "passed",
+                  "trace": "Exact fixture record returned."
+                }
+              ],
+              "break_controls": [
+                {
+                  "name": "drop-equality",
+                  "mutation": "Removed the equality guard in a disposable worktree.",
+                  "outcome": "failed_as_expected",
+                  "exit_code": 1,
+                  "restored_rerun": "passed",
+                  "worktree_clean": true
+                }
+              ],
+              "unknowns": [
+                "Synthetic fixtures do not establish publisher completeness."
+              ],
+              "test_locator": {
+                "path": "test/invariant_check_rollup.test.mjs",
+                "assertion": "rule.baseline-b"
+              },
+              "found_first": [],
+              "also_covers": [
+                {
+                  "defect_id": "defect-baseline",
+                  "root_cause_id": "root-baseline",
+                  "summary": "Known fixture coverage defect-baseline.",
+                  "source_kind": "ordinary_test_named",
+                  "baseline_caught": true
+                }
+              ]
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-baseline-a",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-baseline-a",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-baseline-a",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.baseline-a",
+              "statement": "A normalized identifier matches only the same record.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "synthetic fixture domain"
+              ],
+              "method": "bounded_check",
+              "method_reason": "Finite public fixture classes are enumerated against real code.",
+              "tool": {
+                "name": "node:test",
+                "version": "22.23.3"
+              },
+              "coverage": {
+                "domain": "finite fixture classes",
+                "enumerated_cases": 8
+              },
+              "status": "passed",
+              "positive_controls": [
+                {
+                  "name": "reachable-match",
+                  "outcome": "passed",
+                  "trace": "Exact fixture record returned."
+                }
+              ],
+              "break_controls": [
+                {
+                  "name": "drop-equality",
+                  "mutation": "Removed the equality guard in a disposable worktree.",
+                  "outcome": "failed_as_expected",
+                  "exit_code": 1,
+                  "restored_rerun": "passed",
+                  "worktree_clean": true
+                }
+              ],
+              "unknowns": [
+                "Synthetic fixtures do not establish publisher completeness."
+              ],
+              "test_locator": {
+                "path": "test/invariant_check_rollup.test.mjs",
+                "assertion": "rule.baseline-a"
+              },
+              "found_first": [
+                {
+                  "defect_id": "defect-baseline",
+                  "root_cause_id": "root-baseline",
+                  "summary": "Confirmed fixture defect defect-baseline.",
+                  "unmutated_repro": true
+                }
+              ],
+              "also_covers": []
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-preknown",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-preknown",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-preknown",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.preknown",
+              "statement": "A normalized identifier matches only the same record.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "synthetic fixture domain"
+              ],
+              "method": "bounded_check",
+              "method_reason": "Finite public fixture classes are enumerated against real code.",
+              "tool": {
+                "name": "node:test",
+                "version": "22.23.3"
+              },
+              "coverage": {
+                "domain": "finite fixture classes",
+                "enumerated_cases": 8
+              },
+              "status": "passed",
+              "positive_controls": [
+                {
+                  "name": "reachable-match",
+                  "outcome": "passed",
+                  "trace": "Exact fixture record returned."
+                }
+              ],
+              "break_controls": [
+                {
+                  "name": "drop-equality",
+                  "mutation": "Removed the equality guard in a disposable worktree.",
+                  "outcome": "failed_as_expected",
+                  "exit_code": 1,
+                  "restored_rerun": "passed",
+                  "worktree_clean": true
+                }
+              ],
+              "unknowns": [
+                "Synthetic fixtures do not establish publisher completeness."
+              ],
+              "test_locator": {
+                "path": "test/invariant_check_rollup.test.mjs",
+                "assertion": "rule.preknown"
+              },
+              "found_first": [],
+              "also_covers": [
+                {
+                  "defect_id": "defect-preknown",
+                  "root_cause_id": "root-preknown",
+                  "summary": "Known fixture coverage defect-preknown.",
+                  "source_kind": "pre_known"
+                }
+              ]
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-historical",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-historical",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-historical",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.historical",
+              "statement": "A normalized identifier matches only the same record.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "synthetic fixture domain"
+              ],
+              "method": "bounded_check",
+              "method_reason": "Finite public fixture classes are enumerated against real code.",
+              "tool": {
+                "name": "node:test",
+                "version": "22.23.3"
+              },
+              "coverage": {
+                "domain": "finite fixture classes",
+                "enumerated_cases": 8
+              },
+              "status": "passed",
+              "positive_controls": [
+                {
+                  "name": "reachable-match",
+                  "outcome": "passed",
+                  "trace": "Exact fixture record returned."
+                }
+              ],
+              "break_controls": [
+                {
+                  "name": "drop-equality",
+                  "mutation": "Removed the equality guard in a disposable worktree.",
+                  "outcome": "failed_as_expected",
+                  "exit_code": 1,
+                  "restored_rerun": "passed",
+                  "worktree_clean": true
+                }
+              ],
+              "unknowns": [
+                "Synthetic fixtures do not establish publisher completeness."
+              ],
+              "test_locator": {
+                "path": "test/invariant_check_rollup.test.mjs",
+                "assertion": "rule.historical"
+              },
+              "found_first": [],
+              "also_covers": [
+                {
+                  "defect_id": "defect-historical",
+                  "root_cause_id": "root-historical",
+                  "summary": "Known fixture coverage defect-historical.",
+                  "source_kind": "historical_replay"
+                }
+              ]
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-retry",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-retry-late",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "cccccccccccccccccccccccccccccccccccccccc",
+          "change_key": "chg-retry",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.retry",
+              "statement": "A normalized identifier matches only the same record.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "synthetic fixture domain"
+              ],
+              "method": "bounded_check",
+              "method_reason": "Finite public fixture classes are enumerated against real code.",
+              "tool": {
+                "name": "node:test",
+                "version": "22.23.3"
+              },
+              "coverage": {
+                "domain": "finite fixture classes",
+                "enumerated_cases": 8
+              },
+              "status": "passed",
+              "positive_controls": [
+                {
+                  "name": "reachable-match",
+                  "outcome": "passed",
+                  "trace": "Exact fixture record returned."
+                }
+              ],
+              "break_controls": [
+                {
+                  "name": "drop-equality",
+                  "mutation": "Removed the equality guard in a disposable worktree.",
+                  "outcome": "failed_as_expected",
+                  "exit_code": 1,
+                  "restored_rerun": "passed",
+                  "worktree_clean": true
+                }
+              ],
+              "unknowns": [
+                "Synthetic fixtures do not establish publisher completeness."
+              ],
+              "test_locator": {
+                "path": "test/invariant_check_rollup.test.mjs",
+                "assertion": "rule.retry"
+              },
+              "found_first": [
+                {
+                  "defect_id": "defect-retry",
+                  "root_cause_id": "root-retry",
+                  "summary": "Confirmed fixture defect defect-retry.",
+                  "unmutated_repro": true
+                }
+              ],
+              "also_covers": []
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        },
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-retry-early",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-retry",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.retry",
+              "statement": "A normalized identifier matches only the same record.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "synthetic fixture domain"
+              ],
+              "method": "bounded_check",
+              "method_reason": "Finite public fixture classes are enumerated against real code.",
+              "tool": {
+                "name": "node:test",
+                "version": "22.23.3"
+              },
+              "coverage": {
+                "domain": "finite fixture classes",
+                "enumerated_cases": 8
+              },
+              "status": "passed",
+              "positive_controls": [
+                {
+                  "name": "reachable-match",
+                  "outcome": "passed",
+                  "trace": "Exact fixture record returned."
+                }
+              ],
+              "break_controls": [
+                {
+                  "name": "drop-equality",
+                  "mutation": "Removed the equality guard in a disposable worktree.",
+                  "outcome": "failed_as_expected",
+                  "exit_code": 1,
+                  "restored_rerun": "passed",
+                  "worktree_clean": true
+                }
+              ],
+              "unknowns": [
+                "Synthetic fixtures do not establish publisher completeness."
+              ],
+              "test_locator": {
+                "path": "test/invariant_check_rollup.test.mjs",
+                "assertion": "rule.retry"
+              },
+              "found_first": [
+                {
+                  "defect_id": "defect-stale",
+                  "root_cause_id": "root-stale",
+                  "summary": "Confirmed fixture defect defect-stale.",
+                  "unmutated_repro": true
+                }
+              ],
+              "also_covers": []
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-false-alarm",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-false-alarm",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-false-alarm",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.false-alarm",
+              "statement": "A normalized identifier matches only the same record.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "synthetic fixture domain"
+              ],
+              "method": "bounded_check",
+              "method_reason": "Finite public fixture classes are enumerated against real code.",
+              "tool": {
+                "name": "node:test",
+                "version": "22.23.3"
+              },
+              "coverage": {
+                "domain": "finite fixture classes",
+                "enumerated_cases": 8
+              },
+              "status": "counterexample",
+              "positive_controls": [
+                {
+                  "name": "reachable-match",
+                  "outcome": "passed",
+                  "trace": "Exact fixture record returned."
+                }
+              ],
+              "break_controls": [],
+              "unknowns": [
+                "Synthetic fixtures do not establish publisher completeness."
+              ],
+              "test_locator": {
+                "path": "test/invariant_check_rollup.test.mjs",
+                "assertion": "rule.false-alarm"
+              },
+              "found_first": [],
+              "also_covers": [
+                {
+                  "defect_id": "defect-false",
+                  "root_cause_id": "root-false",
+                  "summary": "Known fixture coverage defect-false.",
+                  "source_kind": "false_alarm",
+                  "false_alarm": true
+                }
+              ]
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-model-only",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-model-only",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-model-only",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.model-only",
+              "statement": "A model-only counterexample is not a real-code confirmation.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "model explored, real code not replayed"
+              ],
+              "method": "spec_check",
+              "method_reason": "The state model found a lead that was not replayed on real code.",
+              "tool": {
+                "name": "node-bfs-explorer",
+                "version": "1.0.0"
+              },
+              "coverage": {
+                "state_bounds": {
+                  "writers": 1,
+                  "readers": 1
+                },
+                "explored_states": 8,
+                "complete": true,
+                "trace_corpus": 0
+              },
+              "status": "counterexample",
+              "unknowns": [
+                "Unreplayed model leads are not product defects."
+              ],
+              "test_locator": {
+                "scratch_only": true,
+                "reason": "Model lead kept outside the retained suite."
+              },
+              "found_first": [],
+              "also_covers": [
+                {
+                  "defect_id": "defect-model",
+                  "root_cause_id": "root-model",
+                  "summary": "Known fixture coverage defect-model.",
+                  "source_kind": "model_only_unreplayed"
+                }
+              ]
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-counterexample",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-counterexample",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-counterexample",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.counterexample",
+              "statement": "A normalized identifier matches only the same record.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "synthetic fixture domain"
+              ],
+              "method": "bounded_check",
+              "method_reason": "Finite public fixture classes are enumerated against real code.",
+              "tool": {
+                "name": "node:test",
+                "version": "22.23.3"
+              },
+              "coverage": {
+                "domain": "finite fixture classes",
+                "enumerated_cases": 8
+              },
+              "status": "counterexample",
+              "positive_controls": [
+                {
+                  "name": "reachable-match",
+                  "outcome": "passed",
+                  "trace": "Exact fixture record returned."
+                }
+              ],
+              "break_controls": [],
+              "unknowns": [
+                "Synthetic fixtures do not establish publisher completeness."
+              ],
+              "test_locator": {
+                "path": "test/invariant_check_rollup.test.mjs",
+                "assertion": "rule.counterexample"
+              },
+              "found_first": [
+                {
+                  "defect_id": "defect-counter",
+                  "root_cause_id": "root-counter",
+                  "summary": "Confirmed fixture defect defect-counter.",
+                  "unmutated_repro": true
+                }
+              ],
+              "also_covers": []
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-inconclusive",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-inconclusive",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-inconclusive",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.inconclusive",
+              "statement": "An unsettled policy stays inconclusive.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "policy unresolved"
+              ],
+              "method": "spec_check",
+              "method_reason": "Exploration stopped before a settled rule could be claimed.",
+              "tool": {
+                "name": "node-bfs-explorer",
+                "version": "1.0.0"
+              },
+              "coverage": {
+                "state_bounds": "single host",
+                "explored_states": 4,
+                "complete": false,
+                "truncation_reason": "policy_unresolved",
+                "trace_corpus": 1
+              },
+              "status": "inconclusive",
+              "unknowns": [
+                "policy_unresolved: the contract does not yet say which writer wins."
+              ],
+              "test_locator": {
+                "scratch_only": true,
+                "reason": "No retained assertion while policy is unsettled."
+              },
+              "found_first": [],
+              "also_covers": []
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-blocked",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-blocked",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-blocked",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.blocked",
+              "statement": "The check cannot run without its oracle input.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "oracle input absent"
+              ],
+              "method": "blocked",
+              "method_reason": "The required fixture input is not available.",
+              "coverage": {
+                "blocker": "Oracle input is not in the public fixture set."
+              },
+              "status": "blocked",
+              "unknowns": [
+                "No result is claimed while the oracle input is absent."
+              ],
+              "test_locator": {
+                "scratch_only": true,
+                "reason": "Blocked before a retained check could run."
+              },
+              "found_first": [],
+              "also_covers": []
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-excluded",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-excluded",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-excluded",
+          "eligible": false,
+          "no_rule_reason": "Cosmetic copy edit with no correctness rule.",
+          "rules": [
+            {
+              "rule_id": "rule.excluded",
+              "statement": "This change does not affect a correctness rule.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "cosmetic copy only"
+              ],
+              "method": "no_rule",
+              "method_reason": "Cosmetic copy edit with no correctness rule.",
+              "status": "not_applicable",
+              "unknowns": [
+                "Ineligible changes are outside verification yield."
+              ],
+              "found_first": [],
+              "also_covers": []
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-missing"
+    },
+    {
+      "change_key": "chg-duplicate-ids",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-duplicate-ids",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-duplicate-ids",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.duplicate-ids",
+              "statement": "A normalized identifier matches only the same record.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "synthetic fixture domain"
+              ],
+              "method": "bounded_check",
+              "method_reason": "Finite public fixture classes are enumerated against real code.",
+              "tool": {
+                "name": "node:test",
+                "version": "22.23.3"
+              },
+              "coverage": {
+                "domain": "finite fixture classes",
+                "enumerated_cases": 8
+              },
+              "status": "passed",
+              "positive_controls": [
+                {
+                  "name": "reachable-match",
+                  "outcome": "passed",
+                  "trace": "Exact fixture record returned."
+                }
+              ],
+              "break_controls": [
+                {
+                  "name": "drop-equality",
+                  "mutation": "Removed the equality guard in a disposable worktree.",
+                  "outcome": "failed_as_expected",
+                  "exit_code": 1,
+                  "restored_rerun": "passed",
+                  "worktree_clean": true
+                }
+              ],
+              "unknowns": [
+                "Synthetic fixtures do not establish publisher completeness."
+              ],
+              "test_locator": {
+                "path": "test/invariant_check_rollup.test.mjs",
+                "assertion": "rule.duplicate-ids"
+              },
+              "found_first": [
+                {
+                  "defect_id": "defect-dup",
+                  "root_cause_id": "root-dup-a",
+                  "summary": "Confirmed fixture defect defect-dup.",
+                  "unmutated_repro": true
+                },
+                {
+                  "defect_id": "defect-dup",
+                  "root_cause_id": "root-dup-b",
+                  "summary": "Confirmed fixture defect defect-dup.",
+                  "unmutated_repro": true
+                }
+              ],
+              "also_covers": []
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "change_key": "chg-evidence-class",
+      "receipts": [
+        {
+          "schema": "cityscroll.invariant_check.v1",
+          "run_id": "run-chg-evidence-class",
+          "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "tested_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "change_key": "chg-evidence-class",
+          "eligible": true,
+          "no_rule_reason": null,
+          "rules": [
+            {
+              "rule_id": "rule.evidence-class",
+              "statement": "A normalized identifier matches only the same record.",
+              "source_locator": "docs/invariant-verification.md",
+              "conditions": [
+                "synthetic fixture domain"
+              ],
+              "method": "deployed_live",
+              "method_reason": "Finite public fixture classes are enumerated against real code.",
+              "tool": {
+                "name": "node:test",
+                "version": "22.23.3"
+              },
+              "coverage": {
+                "domain": "finite fixture classes",
+                "enumerated_cases": 8
+              },
+              "status": "passed",
+              "positive_controls": [
+                {
+                  "name": "reachable-match",
+                  "outcome": "passed",
+                  "trace": "Exact fixture record returned."
+                }
+              ],
+              "break_controls": [
+                {
+                  "name": "drop-equality",
+                  "mutation": "Removed the equality guard in a disposable worktree.",
+                  "outcome": "failed_as_expected",
+                  "exit_code": 1,
+                  "restored_rerun": "passed",
+                  "worktree_clean": true
+                }
+              ],
+              "unknowns": [
+                "Synthetic fixtures do not establish publisher completeness."
+              ],
+              "test_locator": {
+                "path": "test/invariant_check_rollup.test.mjs",
+                "assertion": "rule.evidence-class"
+              },
+              "found_first": [],
+              "also_covers": []
+            }
+          ],
+          "timings": {
+            "elapsed_ms": 100,
+            "cpu_ms": null,
+            "ci_incremental_ms": 10,
+            "exploration_ms": 0,
+            "agent_usage": null
+          },
+          "reviewer": {
+            "status": "pending"
+          }
+        }
+      ]
+    }
+  ]
+}
