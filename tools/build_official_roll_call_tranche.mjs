@@ -82,6 +82,7 @@ export const SESSION_POPULATION = Object.freeze({
 });
 const SESSION_EVENT_MAX_PAGES = 30;
 const SESSION_HEALTH_NAME = "official_roll_call_session_source_health.json";
+const LEGISTAR_REQUEST_INTERVAL_MS = 500;
 
 const NOTICE_SELECT = [
   "request_id", "event_date", "short_title", "agency_name", "start_date",
@@ -669,7 +670,8 @@ function sessionPeopleRow(result, person) {
 export async function runCouncilSessionAcquisition({
   token,
   fetchImpl = fetch,
-  minIntervalMs = 500,
+  pacingNow = () => performance.now(),
+  pacingSleep = (delayMs) => new Promise((resolve) => setTimeout(resolve, delayMs)),
   measuredAt = DATE_STAMP(),
   personHub = null,
   write = true,
@@ -690,9 +692,9 @@ export async function runCouncilSessionAcquisition({
   let stage = "events";
   const councilFetch = async (url, init) => {
     if (stop) throw new Error("session stopped");
-    const wait = nextStart - performance.now();
-    if (wait > 0) await new Promise((resolve) => setTimeout(resolve, Math.ceil(wait)));
-    nextStart = performance.now() + minIntervalMs;
+    const wait = nextStart - pacingNow();
+    if (wait > 0) await pacingSleep(Math.ceil(wait));
+    nextStart = pacingNow() + LEGISTAR_REQUEST_INTERVAL_MS;
     attempts++;
     const response = await fetchImpl(url, init);
     const reason = sessionStopReason(response.status, stage);
