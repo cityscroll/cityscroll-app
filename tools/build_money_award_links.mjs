@@ -15,6 +15,7 @@
 // is written, so the last good file stays. A short or partly invalid pull is published marked
 // incomplete with its reasons.
 
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,6 +23,7 @@ import { fileURLToPath } from "node:url";
 import {
   buildMoneyAwardLinksSnapshot,
   fetchMoneyAwardLinksInputs,
+  realignNychaLinksToSnapshot,
 } from "./lib/money_award_links.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -41,6 +43,22 @@ export async function readNychaSnapshot(file = NYCHA_SNAPSHOT_PATH) {
 
 async function loadFixture(name) {
   return JSON.parse(await readFile(path.join(FIXTURE_DIR, name), "utf8"));
+}
+
+// Re-join Housing Authority rows that already used that agency's award list to the
+// snapshot in this tree. City Record joins are left as published.
+export function realignHydratedNychaAwardLinks(root) {
+  const linksPath = path.join(root, "site/data/money_award_links.json");
+  const snapPath = path.join(root, "site/data/nycha_awarded_contracts_snapshot.json");
+  if (!existsSync(linksPath) || !existsSync(snapPath)) return 0;
+  const links = JSON.parse(readFileSync(linksPath, "utf8"));
+  const snapshot = JSON.parse(readFileSync(snapPath, "utf8"));
+  const { artifact, changed } = realignNychaLinksToSnapshot(links, snapshot);
+  if (!changed) return 0;
+  console.log(`realigned ${changed} NYCHA award links to the snapshot in this tree`);
+  // determinism-lint: allow write hosted refresh keeps NYCHA links on the snapshot this tree publishes
+  writeFileSync(linksPath, `${JSON.stringify(artifact, null, 2)}\n`);
+  return changed;
 }
 
 export async function buildMoneyAwardLinks({ fetchImpl = fetch, now = new Date(), fixture = false, nychaSnapshot } = {}) {

@@ -437,10 +437,30 @@ function takeRetainedRelease(step, { releasePins, root, env }) {
  * throws or exits for an individual step failure, so a caller always gets a
  * complete accounting of what ran, what failed, and what was blocked.
  */
+// Release pins the derived-JSON boundary is allowed to replace. The checkpoint
+// otherwise restores every pin after a successful command, which puts the
+// previous lookup back beside the inputs the boundary just read.
+// Award links can arrive from a newer procurement release than the Housing
+// Authority list this run pins. The consistency gate reads both files, so the
+// links that already used that list are joined again before the gate runs.
+// The file names stay in the snapshot's owner, which already publishes the links.
+
+export function derivedReleaseOutputs(root = ROOT) {
+  const manifestPath = join(root, "warehouse/derived_json_build_manifest.json");
+  // Scratch rebuild fixtures have no warehouse manifest and no derived pins to keep.
+  if (!existsSync(manifestPath)) return [];
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  const outputs = [];
+  for (const family of manifest.generated_families || []) {
+    for (const path of family.output_paths || []) outputs.push(path);
+  }
+  return outputs;
+}
+
 export function runRebuildSequence(registry, root, env, { inputBlockers = new Map(), isolatePublication, checkpoint, releasePins } = {}) {
   if (isolatePublication) {
     return withPublicationCheckpoint(root, publishedPaths(registry), finish =>
-      runRebuildSequence(registry, root, env, { inputBlockers, checkpoint: finish, releasePins }), releasePins);
+      runRebuildSequence(registry, root, env, { inputBlockers, checkpoint: finish, releasePins }), releasePins, derivedReleaseOutputs(root));
   }
   assertExecutables(registry, root);
   const before = dirtyPaths(root);
@@ -791,6 +811,8 @@ async function main(argv) {
     receipt = await rebuild(new Map());
   }
   if (!argv.includes("--rebuild-only")) {
+    const { realignHydratedNychaAwardLinks } = await import("../../tools/build_money_award_links.mjs");
+    await realignHydratedNychaAwardLinks(ROOT);
     const verification = verifyFreshnessTests(registry, ROOT, env);
     // Re-write the receipt so a verification-only failure is named beside the
     // per-step accounting. Without this, exit status 1 with failed=0 looks like
