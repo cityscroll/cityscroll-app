@@ -1,0 +1,29 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/integration-evidence-claim-strength",
+  "status": "implemented",
+  "fingerprint": "integration-evidence-claim-strength.v1",
+  "updated_at": "2026-12-16T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "evidence-classification",
+      "path": "capabilities/evidence_classification.mjs"
+    },
+    {
+      "id": "os-deployment-receipt-contract",
+      "path": "capabilities/os_deployment_receipt.mjs"
+    },
+    {
+      "id": "evidence-classification-gate",
+      "path": "test/os_evidence_classification.test.mjs"
+    },
+    {
+      "id": "os-deployment-receipt-gate",
+      "path": "test/os_deployment_receipt.test.mjs"
+    },
+    {
+      "id": "evidence-claim-strength-invariants",
+      "path": "test/os_evidence_classification_invariants.test.mjs"
+    }
+  ]
+}
