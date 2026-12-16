@@ -7,6 +7,7 @@ import test from "node:test";
 
 import {
   projectNavigatorDocumentFacts,
+  extractExplicitCostEstimate,
   readNavigatorDocumentFacts,
   summarizeNavigatorDocumentFacts,
 } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
@@ -119,6 +120,52 @@ test("A2: applicability boundaries refuse keyword-only requirements and preserve
   });
   assert.equal(scannedPage.ocr_required, true);
   assert.equal(scanned.facts.length, 0);
+});
+
+test("explicit dollar estimates cite one page and ignore insurance, bonds, and damages", () => {
+  const source = "https://example.test/packet.pdf";
+  const estimate = extractExplicitCostEstimate([
+    { page: 3, source_ref: source, text: "Engineer’s Estimate: $23,456.78" },
+  ]);
+  assert.deepEqual(estimate, {
+    min_usd: 23456.78,
+    max_usd: 23456.78,
+    page: 3,
+    source_ref: "https://example.test/packet.pdf#page=3",
+    excerpt: "Engineer’s Estimate: $23,456.78",
+  });
+  const range = extractExplicitCostEstimate([
+    { page_number: 3, source_ref: source, text: "Estimated Cost Range: $350,000 – $500,000" },
+  ]);
+  assert.equal(range.min_usd, 350000);
+  assert.equal(range.max_usd, 500000);
+  for (const text of [
+    "Insurance: $1,000",
+    "Bid bond: $5,000",
+    "Liquidated damages: $250",
+    "Estimated cost: $25 per day",
+    "Estimated cost: $2 million",
+    "Estimated cost: $50 - $15",
+    "Estimated cost: $5 or $10",
+    "Estimated cost: $0",
+    "Estimated cost: $10 for insurance",
+  ]) {
+    assert.equal(extractExplicitCostEstimate([{ page: 3, source_ref: source, text }]), null, text);
+  }
+  assert.equal(extractExplicitCostEstimate([
+    { page: 1, source_ref: source, text: "Estimated cost: $45" },
+    { page: 2, source_ref: source, text: "Estimated value: $46" },
+  ]), null);
+
+  const reading = readNavigatorDocumentFacts({
+    document: { document_id: "estimate-1", label: "Bid book", official_url: source, page_count: 1 },
+    pages: [{ page_number: 1, text: "Estimated Construction Cost: $1,200,000.00\nCommercial General Liability $1,000,000.00 per occurrence", ocr_required: false }],
+    pageCount: 1,
+  });
+  const fact = reading.facts.find((row) => row.id === "explicit-cost-estimate");
+  assert.equal(fact.pdf_page, 1);
+  assert.deepEqual(fact.value, { min_usd: 1200000, max_usd: 1200000 });
+  assert.equal(fact.source_ref, "https://example.test/packet.pdf#page=1");
 });
 
 test("A2: all twelve synthetic packet controls stay explicit at their owning boundaries", async () => {

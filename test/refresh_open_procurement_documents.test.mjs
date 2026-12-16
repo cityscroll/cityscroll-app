@@ -13,8 +13,10 @@ import {
   hydrateActiveProcurementDocuments,
   refreshOpenProcurementDocuments,
   selectCorroboratedOpenTargets,
+  buildSubjectDigest,
   stageMergedProcurementPublication,
 } from "../tools/refresh_open_procurement_documents.mjs";
+import { buildOpenNoticeDocumentListings } from "../tools/lib/open_notice_document_listing.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_DATA = path.join(ROOT, "test/fixtures/procurement_documents_publication");
@@ -179,6 +181,8 @@ test("merged publication emits digests for a PASSPort budget and a City Record s
     assert.equal(staged.manifest.subjects["notice:20261299001"].rfp_id, "cr-20261299001");
     assert.equal(staged.manifest.subject_digests["notice:20261299001"].rfp_id, "cr-20261299001");
     assert.equal(staged.manifest.subject_digests["notice:20261299001"].estimated_value_usd, null);
+    assert.equal(staged.manifest.subject_digests["notice:20261238001"].estimated_value_source_ref, passportShard.subject.fields.budget.source_ref);
+    assert.equal(staged.manifest.subject_digests["notice:20261299001"].packet_estimate, null);
     assert.equal(staged.manifest.subject_digests["notice:20261299001"].documents_read, 1);
   } finally {
     rmSync(root, { recursive: true, force: true });
@@ -679,6 +683,110 @@ test("refresh publishes an approved scope extract and records an HTML 200 docume
     assert.equal(carried.generated_at, "2026-12-12T16:00:00.000Z");
     assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-51001.json")).equals(approvedShardBytes));
     assert.ok(readFileSync(path.join(siteDataDir, "procurement_documents/rfx-37728.json")).equals(originalParksBytes));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a cited PDF estimate stays beside a published budget, and two notices share one capture", () => {
+  const source = "https://example.test/scope.pdf";
+  const passport = buildSubjectDigest({
+    subject: {
+      rfp_id: "38283",
+      fields: {
+        budget: {
+          meaning: "solicitation_budget",
+          origin: "published",
+          raw: "2,000,000.00",
+          amount_usd: 2000000,
+          currency: "USD",
+          source_ref: "https://example.org/38283#epv",
+        },
+      },
+    },
+    rows: [{
+      document_id: "1",
+      official_url: source,
+      page_count: 1,
+      facts: [],
+      events: [],
+      sections: [],
+    }],
+  });
+  assert.equal(passport.estimated_value_usd, 2000000);
+  assert.equal(passport.estimated_value_source_ref, "https://example.org/38283#epv");
+  assert.equal(passport.packet_estimate, null);
+
+  const city = buildSubjectDigest({
+    subject: { rfp_id: "cr-20261299001" },
+    rows: [{
+      document_id: "2",
+      page_count: 3,
+      facts: [{
+        id: "explicit-cost-estimate",
+        pdf_page: 3,
+        source_ref: `${source}#page=3`,
+        value: { min_usd: 350000, max_usd: 500000 },
+      }],
+      events: [],
+      sections: [],
+    }],
+  });
+  assert.equal(city.estimated_value_usd, null);
+  assert.equal(city.estimated_value_source_ref, null);
+  assert.deepEqual(city.packet_estimate, {
+    min_usd: 350000,
+    max_usd: 500000,
+    page: 3,
+    source_ref: `${source}#page=3`,
+  });
+
+  const html = `<!doctype html><title>Example (0389120) - Lot : / Round : 1: PASSPort</title><table><tr><td><a href="https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=100">Scope</a></td><td>RFx Document</td></tr></table>`;
+  const notice = {
+    pin: "85826X3891",
+    short_title: "Shared construction package",
+    start_date: "2026-11-27T00:00:00.000",
+    due_date: "2026-12-20T14:00:00.000",
+  };
+  const row = {
+    rfp_id: "38912",
+    bpm_id: "389120",
+    epin: notice.pin,
+    procurement_name: notice.short_title,
+    release_date: "11/27/2026",
+    due_date: "12/20/2026 2:00:00 PM",
+    status: "Released",
+  };
+  const listings = buildOpenNoticeDocumentListings({
+    notices: [
+      { ...notice, request_id: "20261127008" },
+      { ...notice, request_id: "20261127011" },
+    ],
+    rfxRows: [row, { ...row, rfp_id: "38913", bpm_id: "389130", status: "Canceled" }],
+    navigatorByRfpId: { 38912: html, 38913: html },
+    asOf: "2026-12-16",
+  });
+  const selected = selectCorroboratedOpenTargets(listings);
+  assert.deepEqual(selected.rfpIds, ["38912"]);
+  assert.equal(selected.subjectsByNoticeId.size, 2);
+  const root = mkdtempSync(path.join(tmpdir(), "shared-packet-"));
+  try {
+    const shard = {
+      subject: { rfp_id: "38912" },
+      rows: [{ document_id: "100", label: "Scope", facts: [], events: [], sections: [], page_count: 4 }],
+    };
+    const staged = stageMergedProcurementPublication({
+      observedShards: new Map([["38912", shard]]),
+      observedSubjects: selected.subjectsByNoticeId,
+      publicationDir: path.join(root, "publication"),
+      generatedAt: "2026-12-16T12:00:00.000Z",
+    });
+    assert.equal(staged.manifest.shards.length, 1);
+    assert.equal(staged.manifest.shards[0].rfp_id, "38912");
+    assert.equal(staged.manifest.subject_digests["notice:20261127008"].rfp_id, "38912");
+    assert.equal(staged.manifest.subject_digests["notice:20261127011"].rfp_id, "38912");
+    assert.equal(staged.manifest.subject_digests["notice:20261127008"].documents_read, 1);
+    assert.equal(staged.manifest.subject_digests["notice:20261127011"].pages_read, 4);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

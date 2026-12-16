@@ -569,3 +569,70 @@ test("City Record RequestDetail attachments corroborate notices not joined to PA
   assert.equal(rec.data.files[0].document_id, "44825");
   assert.equal(rec.data.files[0].file_kind, "pdf");
 });
+
+test("multi-round EPINs bind only a unique Released round, including one matching due date", () => {
+  const html = (displayed) => page({
+    displayed,
+    files: [{ id: "100", name: "Scope", type: "RFx Document" }],
+  });
+  const pages = {
+    38224: html("0382240"),
+    38225: html("0382250"),
+    38226: html("0382260"),
+  };
+  const released = round({ status: "Released" });
+  const canceled = round({
+    rfp_id: "38225",
+    bpm_id: "382250",
+    status: "Canceled",
+    due_date: "11/01/2026 2:00:00 PM",
+  });
+  const bound = buildOpenNoticeDocumentListings({
+    notices: [notice()],
+    rfxRows: [canceled, released],
+    navigatorByRfpId: pages,
+    asOf: AS_OF,
+  });
+  const boundRecord = recordFor(bound, "20260901018");
+  assert.equal(boundRecord.state, "available");
+  assert.equal(boundRecord.data.rfp_id, "38224");
+  assert.equal(boundRecord.data.binding, "corroborated");
+  assert.ok(boundRecord.data.basis.includes("epin_round_unique_released"));
+
+  const later = round({
+    rfp_id: "38226",
+    bpm_id: "382260",
+    status: "Released",
+    due_date: "12/01/2026 2:00:00 PM",
+  });
+  const byDue = buildOpenNoticeDocumentListings({
+    notices: [notice()],
+    rfxRows: [later, released],
+    navigatorByRfpId: pages,
+    asOf: AS_OF,
+  });
+  const dueRecord = recordFor(byDue, "20260901018");
+  assert.equal(dueRecord.state, "available");
+  assert.equal(dueRecord.data.rfp_id, "38224");
+  assert.ok(dueRecord.data.basis.includes("epin_round_unique_released_due_date"));
+
+  const sameDue = buildOpenNoticeDocumentListings({
+    notices: [notice()],
+    rfxRows: [released, round({ rfp_id: "38225", bpm_id: "382250", status: "Released" })],
+    navigatorByRfpId: pages,
+    asOf: AS_OF,
+  });
+  const ambiguous = recordFor(sameDue, "20260901018");
+  assert.equal(ambiguous.state, "missing");
+  assert.equal(ambiguous.data.reason_code, "ambiguous_epin");
+  assert.equal(ambiguous.data.binding, "ambiguous");
+  assert.equal(ambiguous.data.files.length, 0);
+
+  const mismatchedTitle = buildOpenNoticeDocumentListings({
+    notices: [notice({ short_title: "A different title" })],
+    rfxRows: [canceled, released],
+    navigatorByRfpId: pages,
+    asOf: AS_OF,
+  });
+  assert.equal(recordFor(mismatchedTitle, "20260901018").data.reason_code, "title_mismatch");
+});
