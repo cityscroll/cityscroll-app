@@ -52,8 +52,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  retirement-gate:
+    name: Check schedule retirement
+    runs-on: ubuntu-24.04
+    outputs:
+      deactivate: ${{ steps.gate.outputs.deactivate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: gate
+        run: node tools/schedule_retirement.mjs --workflow-gate --surface hosted
+
   refresh:
     name: Refresh due first-class datasets
+    needs: retirement-gate
+    if: needs.retirement-gate.outputs.deactivate != 'true'
     runs-on: ubuntu-24.04
     # Measured wall times on recent scheduled runs (2026-11-03..11-06):
     #   acquisition 21–61 minutes, rebuild 17–23 minutes, open-PR + required-check
