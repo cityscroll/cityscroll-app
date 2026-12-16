@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
@@ -374,9 +375,46 @@ test("a lost write response keeps the stop record until the exact marker is prov
     marker=JSON.parse(readFileSync(pendingPath,"utf8")).checkpoint_id;
     assert.equal(await adapter.has(batch.batch_id,batch),true);
     assert.throws(()=>readFileSync(pendingPath),{code:"ENOENT"});
-    const workflow=readFileSync(join(ROOT,".github/workflows/deploy-worker.yml"),"utf8");
-    assert.equal(workflow.split("d1-missing-snapshot-recovery/unconfirmed-write.json").length,3);
   } finally {
     rmSync(dir,{recursive:true,force:true});
+  }
+});
+
+test("both recovery cleanup contexts preserve an unresolved write marker", () => {
+  const dir = mkdtempSync(join(tmpdir(), "recovery-cleanup-"));
+  const markerDir = join(dir, ".artifacts", "d1-missing-snapshot-recovery");
+  const markerPath = join(markerDir, "unconfirmed-write.json");
+  const guard = join(ROOT, "tools", "d1_recovery_cleanup_guard.mjs");
+  mkdirSync(join(dir, "worker"), { recursive: true });
+  mkdirSync(markerDir, { recursive: true });
+  try {
+    for (const { label, cwd, marker } of [
+      { label: "recovery-trap", cwd: join(dir, "worker"), marker: "../.artifacts/d1-missing-snapshot-recovery/unconfirmed-write.json" },
+      { label: "final-cleanup", cwd: dir, marker: ".artifacts/d1-missing-snapshot-recovery/unconfirmed-write.json" },
+    ]) {
+      const abandoned = join(dir, `${label}.txt`);
+      const command = [
+        guard,
+        "--marker", marker,
+        "--ignore-command-failure",
+        "--",
+        process.execPath,
+        "-e",
+        "require('node:fs').writeFileSync(process.argv[1], 'abandoned')",
+        abandoned,
+      ];
+      writeFileSync(markerPath, JSON.stringify({ checkpoint_id: label }));
+      const blocked = spawnSync(process.execPath, command, { cwd, encoding: "utf8" });
+      assert.equal(blocked.status, 1, `${label} must remain fenced while the marker exists`);
+      assert.equal(existsSync(markerPath), true);
+      assert.equal(existsSync(abandoned), false);
+
+      rmSync(markerPath);
+      const cleared = spawnSync(process.execPath, command, { cwd, encoding: "utf8" });
+      assert.equal(cleared.status, 0, cleared.stderr);
+      assert.equal(readFileSync(abandoned, "utf8"), "abandoned");
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });
