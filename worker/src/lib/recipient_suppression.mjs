@@ -546,11 +546,15 @@ export async function* fetchProviderSuppressionPages(env, {
     const rows = body.data;
     const entries = rows.map((row) => {
       const id = typeof row?.id === "string" ? row.id.trim() : "";
-      const reason = typeof (row?.origin || row?.reason) === "string"
-        ? (row.origin || row.reason).trim()
-        : "";
-      const createdAt = typeof row?.created_at === "string" ? row.created_at.trim() : "";
-      if (!id || recordIds.has(id) || !reason || !createdAt || !Number.isFinite(Date.parse(createdAt))) {
+      const reason = row?.origin;
+      const createdAt = row?.created_at;
+      // Accept the provider's UTC database representation and ISO UTC.
+      // Date.parse alone normalizes impossible days and accepts dates without times.
+      const clock = typeof createdAt === "string" &&
+        /^(\d{4}-\d{2}-\d{2})[ T]([01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|\+00(?::?00)?)$/.exec(createdAt);
+      const millis = clock && Date.parse(createdAt.replace(" ", "T").replace(/\+00$/, "Z"));
+      if (!id || recordIds.has(id) || !["bounce", "complaint", "manual"].includes(reason) ||
+          !clock || !Number.isFinite(millis) || new Date(millis).toISOString().slice(0, 10) !== clock[1]) {
         throw new Error("provider-suppressions-invalid-entry");
       }
       recordIds.add(id);

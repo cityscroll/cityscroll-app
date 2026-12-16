@@ -946,6 +946,10 @@ test("daily provider refresh advances only complete, non-lifting exports", async
     {data:[row,{}],has_more:false}, {data:[row,row],has_more:false},
     {data:[{...row,id:undefined}],has_more:false},
     {data:[{...row,origin:undefined}],has_more:false},
+    {data:[{...row,origin:undefined,reason:"bounce"}],has_more:false},
+    {data:[{...row,origin:"other"}],has_more:false},
+    {data:[{...row,created_at:"2026-02-01"}],has_more:false},
+    {data:[{...row,created_at:"2026-02-31T00:00:00Z"}],has_more:false},
     {data:[{...row,created_at:undefined}],has_more:false},
     {data:[{...row,created_at:"not-a-date"}],has_more:false},
     {data:[{...row,email:fixtureRecipient("other")}],has_more:false},
@@ -957,6 +961,8 @@ test("daily provider refresh advances only complete, non-lifting exports", async
   }
   assert.equal((await refresh({data:[row],has_more:false},12)).unchanged,1);
   assert.notEqual(at(),initial);
+  const providerClock = { ...row, created_at: "2026-02-01 15:12:31.723+00" };
+  assert.equal((await refresh({data:[providerClock],has_more:false},13)).updated,1);
   assert.equal((await refreshProviderSuppressions({...env, ANALYTICS_ENVIRONMENT:"preview"})).status,"disabled");
   sqlite.close();
 });
@@ -1030,4 +1036,43 @@ test("automatic refresh loses a same-authority metadata race", async () => {
   }), /authority-conflict/);
   assert.equal((await suppressionForRecipient(DB, email))?.reason, "complaint");
   sqlite.close();
+});
+
+test("only the production morning dispatch reads the complete suppression export", async (t) => {
+  const { default: worker } = await import("../src/worker.mjs");
+  const { DB, sqlite } = d1();
+  t.after(() => sqlite.close());
+  const env = { DB, RESEND_API_KEY: "test", ANALYTICS_ENVIRONMENT: "production" };
+  const seed = await reconcileRecipientSuppressions(DB, [{ entries: [] }], {
+    authority: "2026-02-01T00:00:00Z", mode: "apply", now: new Date("2026-02-01T00:00:00Z"),
+  });
+  assert.equal(seed.applied, true);
+  const rows = Array.from({ length: 410 }, (_, i) => ({
+    id: String(i), email: fixtureRecipient("suppression-" + i),
+    origin: "bounce", created_at: "2026-02-01 00:00:00.123+00",
+  }));
+  let consumed = 0;
+  t.mock.method(worker, "runScheduled", async () => {});
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    const request = new URL(url);
+    assert.equal(request.pathname, "/suppressions");
+    assert.equal(options.method || "GET", "GET");
+    assert.equal(request.searchParams.get("after"), consumed ? String(consumed - 1) : null);
+    const data = rows.slice(consumed, consumed + Number(request.searchParams.get("limit")));
+    consumed += data.length;
+    return Response.json({ data, has_more: consumed < rows.length });
+  });
+  async function tick(event, bindings = env) {
+    const pending = [];
+    await worker.scheduled({ cron: "0 8 * * *", scheduledTime: Date.now(), ...event }, bindings,
+      { waitUntil(p) { pending.push(p); } });
+    await Promise.all(pending);
+  }
+  await tick({ costProbe: true });
+  await tick({ cron: "0 10 * * *" });
+  await tick({}, { ...env, ANALYTICS_ENVIRONMENT: "preview" });
+  assert.equal(consumed, 0);
+  await tick({});
+  assert.equal(consumed, rows.length);
+  assert.equal(sqlite.prepare("SELECT count(*) AS n FROM recipient_suppressions").get().n, rows.length);
 });
