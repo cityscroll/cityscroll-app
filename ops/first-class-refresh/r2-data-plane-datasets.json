@@ -1479,6 +1479,7 @@
         "site/pages_edge.mjs",
         "site/property_capability_page.mjs",
         "site/resident_snapshot_queries.mjs",
+        "tools/lib/public_release_manifest.mjs",
         "worker/src/lib/compile.mjs"
       ]
     },
