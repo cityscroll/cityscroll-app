@@ -579,7 +579,7 @@ export async function publishBounded({
   // The fence is settled once before any batch is rendered or executed, so a
   // stale generation is rejected without a single visible mutation — including
   // when its plan is empty or its checkpoint would otherwise resume mid-way.
-  const gate = await checkGenerationCommit({ store: fenceStore, ledger: fenceLedger, generation: batchPlan.generation, holder, fingerprint, now: now() });
+  const gate = await checkGenerationCommit({ recovery, store: fenceStore, ledger: fenceLedger, generation: batchPlan.generation, holder, fingerprint, now: now() });
   if (gate.fenced) {
     recordFenceRejection(receipt, gate, batchPlan.batches[resumeIndex(batchPlan.batches, receipt)] || null);
     writeCheckpoint(checkpointPath, receipt);
