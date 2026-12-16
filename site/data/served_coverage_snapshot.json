@@ -69,15 +69,15 @@
           "source_id": null,
           "source_name": null,
           "state": "measured",
-          "value": 20579,
-          "evidence_vintage": "2026-12-16T12:38:32.330Z",
+          "value": 20657,
+          "evidence_vintage": "2026-12-10T22:24:26.058Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
           "sources": [
             {
               "source_id": "checkbook-contracts",
               "source_name": "Checkbook NYC registered contracts",
-              "served_records": 9390,
+              "served_records": 9489,
               "state": "measured"
             },
             {
@@ -95,7 +95,7 @@
             {
               "source_id": "city-record",
               "source_name": "City Record Online",
-              "served_records": 12686,
+              "served_records": 12705,
               "state": "measured"
             },
             {
