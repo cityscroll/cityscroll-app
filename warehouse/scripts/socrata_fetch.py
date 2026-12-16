@@ -2,12 +2,15 @@
 
 Full bulk export (rows.csv?accessType=DOWNLOAD) stays behind the same ingest lock,
 headroom gate, and --ack-large confirmation as the rest of the warehouse runner.
+The publisher now answers that legacy export with HTTP 410; datasets that declare
+``bulk_export`` acquire through ``soda_verified_export`` instead.
 """
 
 from __future__ import annotations
 
 import hashlib
 import csv
+import http.client
 import json
 import shutil
 import sys
@@ -318,16 +321,38 @@ def fetch_to_file(
                             )
                             last_hb = now
                 status = getattr(resp, "status", 200)
+            # A sized body that closes early reads as a clean end of stream.
+            declared = headers.get("content-length")
+            if (
+                declared
+                and declared.isdigit()
+                and not headers.get("content-encoding")
+                and int(declared) != written
+            ):
+                raise urllib.error.URLError(
+                    f"body ended at {written} of {declared} declared bytes"
+                )
             break
-        except (urllib.error.HTTPError, urllib.error.URLError) as e:
+        except (urllib.error.URLError, http.client.HTTPException, OSError) as e:
+            # A body cut short mid-stream surfaces as IncompleteRead or a socket
+            # error rather than URLError; it is the same interrupted transfer and
+            # must never leave a partial file behind.
             partial.unlink(missing_ok=True)
             retryable = not isinstance(e, urllib.error.HTTPError) or e.code == 429 or e.code >= 500
             if not retryable or attempt >= max_attempts:
                 if isinstance(e, urllib.error.HTTPError):
+                    hint = ""
+                    if e.code == 410:
+                        hint = (
+                            " — the publisher has retired this endpoint; acquire through the "
+                            "supported resource API (bulk_export in warehouse/datasets.v0.json)"
+                        )
                     raise SystemExit(
-                        f"Socrata fetch HTTP {e.code} for {url}: {e.reason}"
+                        f"Socrata fetch HTTP {e.code} for {url}: {e.reason}{hint}"
                     ) from e
-                raise SystemExit(f"Socrata fetch failed for {url}: {e.reason}") from e
+                raise SystemExit(
+                    f"Socrata fetch failed for {url}: {getattr(e, 'reason', None) or e!r}"
+                ) from e
             if total_timeout_s is not None and time.time() - started > total_timeout_s:
                 raise SystemExit(
                     f"Socrata fetch exceeded total {total_timeout_s:g}s budget for {url}"

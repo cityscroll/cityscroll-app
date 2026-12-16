@@ -10,7 +10,7 @@ Examples:
   warehouse/.venv/bin/python warehouse/scripts/ingest.py \\
     --dataset ocp-recent-contract-awards --limit 50
 
-  # WH-02 full bulk export (one dataset; requires --ack-large)
+  # WH-02 complete bulk acquisition (one dataset; requires --ack-large)
   warehouse/.venv/bin/python warehouse/scripts/ingest.py \\
     --dataset ocp-recent-contract-awards --bulk --ack-large
 """
@@ -40,6 +40,7 @@ from paths import (
     warehouse_root,
 )
 from register_duckdb import register_table
+from soda_verified_export import STRATEGY as VERIFIED_EXPORT_STRATEGY, fetch_verified_export
 from socrata_fetch import (
     bulk_csv_url,
     fetch_column_map,
@@ -186,8 +187,76 @@ def stage_raw_from_csv_download(ds: dict, snap: str) -> dict:
     return meta
 
 
+def last_accepted_bulk(dataset_id: str) -> dict | None:
+    """Newest accepted bulk receipt for a dataset, or None when there is none."""
+    newest = None
+    for path in sorted(receipts_dir().glob(f"{dataset_id}_*.json")):
+        try:
+            receipt = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(receipt, dict):
+            continue
+        raw = receipt.get("raw") if isinstance(receipt.get("raw"), dict) else {}
+        if receipt.get("bulk") is not True and raw.get("mode") != "soda_bulk":
+            continue
+        stamp = str(receipt.get("observed_at") or "")
+        if newest is None or stamp >= newest[0]:
+            newest = (stamp, receipt)
+    return newest[1] if newest else None
+
+
+def _stage_verified_export(ds: dict, dest: Path, reg_defaults: dict, column_map: dict) -> dict:
+    """Supported complete export; refuses rather than writing an unproved file."""
+    cfg = ds["bulk_export"]
+    if cfg.get("strategy") != VERIFIED_EXPORT_STRATEGY:
+        raise SystemExit(f"Unknown bulk_export strategy {cfg.get('strategy')!r} for {ds['id']!r}")
+    for bound in ("key", "vintage_field", "max_rows", "max_bytes", "total_timeout_s"):
+        if not cfg.get(bound):
+            raise SystemExit(f"bulk_export for {ds['id']!r} must declare {bound}")
+    previous = last_accepted_bulk(ds["id"]) or {}
+    previous_raw = previous.get("raw") or {}
+    previous_census = (previous_raw.get("export") or {}).get("census") or {}
+    print(f"raw: verified export for {ds['dataset_id']}", flush=True)
+    meta = fetch_verified_export(
+        ds["domain"],
+        ds["dataset_id"],
+        dest,
+        key=str(cfg["key"]),
+        key_type=str(cfg.get("key_type") or "number"),
+        vintage_field=str(cfg["vintage_field"]),
+        required_fields=list(ds.get("required_fields") or []),
+        page_size=int(cfg.get("page_size") or 10000),
+        max_rows=int(cfg["max_rows"]),
+        max_bytes=int(cfg["max_bytes"]),
+        total_timeout_s=float(cfg["total_timeout_s"]),
+        min_row_count=int(cfg.get("min_row_count") or 1),
+        min_vintage=previous_census.get("max_vintage"),
+        timeout=int(cfg.get("request_timeout_s") or 120),
+        heartbeat_every_s=int(reg_defaults.get("bulk_heartbeat_s") or 180),
+        polite_delay_s=float(cfg.get("polite_delay_s") or 0),
+        backoff_s=float(cfg.get("backoff_s") or 2.0),
+    )
+    unmapped = [name for name in meta["export"]["columns"] if column_map.get(name) != name]
+    if unmapped:
+        raise SystemExit(
+            f"Verified export for {ds['id']!r} has columns outside the column map: "
+            + ", ".join(unmapped[:5])
+        )
+    meta["export"]["previous_sha256"] = previous_raw.get("sha256")
+    meta["export"]["unchanged"] = bool(
+        previous_raw.get("sha256") and previous_raw.get("sha256") == meta["sha256"]
+    )
+    return meta
+
+
 def stage_raw_from_bulk(ds: dict, snap: str, reg_defaults: dict, *, resume: bool = False) -> dict:
-    """Full rows.csv?accessType=DOWNLOAD — WH-02 path only."""
+    """Complete bulk acquisition — WH-02 path only.
+
+    A dataset that declares ``bulk_export`` uses the verified SODA resource
+    export. The rest still name the legacy rows.csv route, which the publisher
+    now refuses with HTTP 410; that refusal stays loud.
+    """
     if ds.get("kind") != "socrata":
         raise SystemExit(f"Bulk export only for socrata datasets; got {ds.get('kind')!r}")
     if not ds.get("wh02_full_export"):
@@ -201,13 +270,17 @@ def stage_raw_from_bulk(ds: dict, snap: str, reg_defaults: dict, *, resume: bool
     col_map_path = dest_dir / "column_map.json"
     print(f"raw: fetch column map for {ds['dataset_id']}", flush=True)
     column_map = fetch_column_map(ds["domain"], ds["dataset_id"])
-    write_json(col_map_path, column_map)
 
     dest = dest_dir / f"{ds['dataset_id']}_bulk.csv"
     timeout = int(reg_defaults.get("bulk_fetch_timeout_s") or 3600)
     heartbeat = int(reg_defaults.get("bulk_heartbeat_s") or 180)
     paging = ds.get("bulk_paging") or None
-    if paging:
+    if ds.get("bulk_export"):
+        # Nothing in the snapshot directory is written until the export is accepted.
+        meta = _stage_verified_export(ds, dest, reg_defaults, column_map)
+        write_json(col_map_path, column_map)
+    elif paging:
+        write_json(col_map_path, column_map)
         print(f"raw: paged bulk download for {ds['dataset_id']}", flush=True)
         meta = fetch_paged_csv_to_file(
             ds["domain"],
@@ -221,6 +294,7 @@ def stage_raw_from_bulk(ds: dict, snap: str, reg_defaults: dict, *, resume: bool
             resume=resume,
         )
     else:
+        write_json(col_map_path, column_map)
         url = bulk_csv_url(ds["domain"], ds["dataset_id"])
         print(f"raw: bulk download {url}", flush=True)
         meta = fetch_to_file(
@@ -288,7 +362,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument(
         "--bulk",
         action="store_true",
-        help="Full Socrata rows.csv export (WH-02). Requires --ack-large. Ignores --limit.",
+        help="Complete Socrata export (WH-02). Requires --ack-large. Ignores --limit.",
     )
     p.add_argument("--from-fixture", action="store_true", help="Use committed fixture (offline proof)")
     p.add_argument("--resume", action="store_true", help="Skip stages whose outputs already exist")
@@ -398,7 +472,10 @@ def main(argv: list[str] | None = None) -> int:
         pq_path = pq_dir / "part-000.parquet"
         pq_meta_path = pq_dir / "parquet_meta.json"
         column_map = _load_column_map(raw_meta)
-        if args.resume and pq_path.is_file() and pq_meta_path.is_file():
+        # An export whose digest equals the last accepted one is unchanged: an
+        # existing parquet proved against that same digest is kept as it is.
+        unchanged = bool((raw_meta.get("export") or {}).get("unchanged"))
+        if (args.resume or unchanged) and pq_path.is_file() and pq_meta_path.is_file():
             try:
                 saved_pq_meta = json.loads(pq_meta_path.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):

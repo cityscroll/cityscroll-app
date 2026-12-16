@@ -15,7 +15,9 @@
  * The default path requires a retained WH-02 catalog. Before a full write it
  * compares that catalog with the publisher. When the publisher is ahead, it
  * runs the existing bulk ingest (`--bulk --ack-large`, still headroom-gated)
- * and refuses to replace a committed snapshot with an older one. `--check`
+ * and refuses to replace a committed snapshot with an older one. That ingest
+ * acquires through verified resource-API pages; when it refuses, this builder
+ * exits non-zero and writes nothing, so the committed lookup stays. `--check`
  * and `--fixture` do not download. Use --fixture explicitly for the offline
  * fixture proof.
  */
