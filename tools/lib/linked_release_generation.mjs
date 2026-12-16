@@ -4,12 +4,48 @@
 // which prior generation to keep when it must not.
 import { createHash } from "node:crypto";
 
+import { PUBLISHED_ACQUISITION_SOURCES } from "./published_source_acquisition.mjs";
+
 export const LAND_DEFAULT_PATH = "site/data/land_default_ulurp.json";
 export const LAND_CATALOG_PATH = "site/data/land_project_catalog.json";
 export const ZAP_PROJECTS_PATH = "site/data/zap_projects_warehouse_lookup.json";
 export const ZAP_BBL_PATH = "site/data/zap_bbl_warehouse_lookup.json";
 export const LOOKUP_TAIL_PIN = "ops/first-class-refresh/lookup-tail-release-pin.json";
 export const ORG_ENTITY_GEO_PIN = "ops/first-class-refresh/org-entity-geo-release-pin.json";
+export const MEETINGS_PIN = "ops/first-class-refresh/meetings-release-pin.json";
+
+// The catalog step already runs this command. It acquires the published-source
+// artifacts, so those ids are scheduled without a second fetch.
+export const PUBLISHED_SOURCE_OWNER = "tools/refresh_published_source_acquisitions.mjs";
+export const PUBLISHED_SOURCE_ARTIFACT_IDS = Object.freeze(
+  Object.values(PUBLISHED_ACQUISITION_SOURCES).map((row) => row.artifactId),
+);
+
+// Evening publication of retained pin generations. The command reads the
+// checkout and the existing publisher. It does not open a new network read.
+export const RETAINED_PIN_OWNER = "tools/refresh_retained_pin_generations.mjs";
+export const RETAINED_PIN_DATASETS = Object.freeze([
+  Object.freeze({ artifact_id: "address-geography-refresh", dataset_id: "meeting-geography-backfill", pin: MEETINGS_PIN, path: "site/data/meeting-geography-backfill/manifest.json" }),
+  Object.freeze({ artifact_id: "agency-constellation", dataset_id: "agency-constellation-lookup", pin: LOOKUP_TAIL_PIN, path: "site/data/agency_constellation_lookup.json" }),
+  Object.freeze({ artifact_id: "community-board-budget-register", dataset_id: "community-board-budget-register", pin: MEETINGS_PIN, path: "site/data/community_board_budget_register.json" }),
+  Object.freeze({ artifact_id: "community-board-geography", dataset_id: "community-board-geography-lookup", pin: LOOKUP_TAIL_PIN, path: "site/data/community_board_geography_lookup.json" }),
+  Object.freeze({ artifact_id: "official-cfb-influence", dataset_id: "official-cfb-influence-lookup", pin: LOOKUP_TAIL_PIN, path: "site/data/official_cfb_influence_lookup.json" }),
+  Object.freeze({ artifact_id: "people-organizations", dataset_id: "people-organizations-read-model", pin: LOOKUP_TAIL_PIN, path: "site/data/people_organizations_read_model.json" }),
+  Object.freeze({ artifact_id: "person-hub", dataset_id: "person-hub-lookup", pin: LOOKUP_TAIL_PIN, path: "site/data/person_hub_lookup.json" }),
+  Object.freeze({ artifact_id: "property-resident", dataset_id: "property-resident-snapshot", pin: LOOKUP_TAIL_PIN, path: "site/data/property_resident_snapshot.json" }),
+  Object.freeze({ artifact_id: "shared-meetings", dataset_id: "shared-meeting-read-model", pin: MEETINGS_PIN, path: "site/data/shared_meeting_read_model.json" }),
+  Object.freeze({ artifact_id: "staffing-exams", dataset_id: "staffing-exams", pin: LOOKUP_TAIL_PIN, path: "site/data/staffing_exams.json" }),
+]);
+// Git artifacts that share an acquisition with a pinned dataset. The same
+// evening command owns them. A failure of either side does not rewrite the other.
+export const RETAINED_PIN_GIT_COMPANIONS = Object.freeze([
+  Object.freeze({ artifact_id: "meeting-notices", path: "site/data/meeting_notice_materialization.json", dataset_id: "shared-meeting-read-model" }),
+  Object.freeze({ artifact_id: "property-domain", path: "site/data/property_domain_observations.json", dataset_id: "property-resident-snapshot" }),
+]);
+export const RETAINED_PIN_ARTIFACT_IDS = Object.freeze([
+  ...RETAINED_PIN_DATASETS.map((row) => row.artifact_id),
+  ...RETAINED_PIN_GIT_COMPANIONS.map((row) => row.artifact_id),
+]);
 
 // Defaults are built before either ZAP input and before the catalog. Consumers
 // are separate commands so a catalog failure cannot be described as a map or
@@ -91,6 +127,44 @@ export function updatePinText(text, datasetId, { release_id: releaseId, sha256, 
     .replace(/"sha256": "[a-f0-9]{64}"/, `"sha256": ${JSON.stringify(sha256)}`)
     .replace(/"bytes": \d+/, `"bytes": ${bytes}`);
   return text.slice(0, start) + next + text.slice(sliceEnd);
+}
+
+// Replace one dataset object and leave every other byte of the pin document.
+export function splicePinDataset(text, datasetId, dataset) {
+  const marker = `"dataset_id": ${JSON.stringify(datasetId)}`;
+  const idAt = text.indexOf(marker);
+  if (idAt < 0) return null;
+  const objStart = text.lastIndexOf("{", idAt);
+  if (objStart < 0) return null;
+  let depth = 0;
+  let objEnd = -1;
+  for (let i = objStart; i < text.length; i += 1) {
+    const ch = text[i];
+    if (ch === '"') {
+      i += 1;
+      while (i < text.length) {
+        if (text[i] === "\\") {
+          i += 2;
+          continue;
+        }
+        if (text[i] === '"') break;
+        i += 1;
+      }
+      continue;
+    }
+    if (ch === "{") depth += 1;
+    else if (ch === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        objEnd = i + 1;
+        break;
+      }
+    }
+  }
+  if (objEnd < 0) return null;
+  const slice = text.slice(objStart, objEnd);
+  if (slice.includes(marker) === false || slice.indexOf('"dataset_id":') !== slice.lastIndexOf('"dataset_id":')) return null;
+  return text.slice(0, objStart) + JSON.stringify(dataset) + text.slice(objEnd);
 }
 
 function gap(datasetId, reason) {
@@ -279,6 +353,79 @@ export function proposeLandLinkedGeneration({ bindingResult, publications = {}, 
   };
 }
 
+function sameFiles(left = [], right = []) {
+  if (left.length !== right.length) return false;
+  return left.every((file, index) => {
+    const other = right[index];
+    return other && file.path === other.path && file.sha256 === other.sha256 && file.bytes === other.bytes;
+  });
+}
+
+/**
+ * Advance each retained pin dataset on its own. A moved dependency, missing
+ * source age, upload failure, or mismatched digest keeps that dataset's prior
+ * release and does not rewrite any other row.
+ */
+export function proposeRetainedPinGenerations({ pins, attempts = [] }) {
+  const original = clonePins(pins);
+  const next = clonePins(pins);
+  const gaps = [];
+  const rollbacks = [];
+  const stage = new Set();
+  for (const attempt of attempts) {
+    const datasetId = attempt.dataset_id;
+    const pin = next[attempt.pin];
+    const row = pin?.datasets?.find((entry) => entry.dataset_id === datasetId);
+    const prior = original[attempt.pin]?.datasets?.find((entry) => entry.dataset_id === datasetId);
+    if (!row?.files?.length || !prior) {
+      gaps.push(gap(datasetId, "moved_dependency"));
+      continue;
+    }
+    if (attempt.missing) {
+      gaps.push(gap(datasetId, "moved_dependency"));
+      continue;
+    }
+    const localFiles = attempt.files || [];
+    if (!localFiles.length) {
+      gaps.push(gap(datasetId, "moved_dependency"));
+      continue;
+    }
+    if (sameFiles(prior.files, localFiles)) continue;
+    const publication = attempt.publication;
+    const uploaded = Boolean(publication?.changed && publication.previous_release_id);
+    const remember = () => {
+      if (uploaded) rollbacks.push({ dataset_id: datasetId, release_id: publication.previous_release_id });
+    };
+    if (!attempt.observed_at) {
+      gaps.push(gap(datasetId, "missing_vintage"));
+      remember();
+      continue;
+    }
+    if (!publication || publication.ok === false) {
+      gaps.push(gap(datasetId, publication?.reason || "upload_failure"));
+      remember();
+      continue;
+    }
+    if (!publication.release_id || !sameFiles(publication.files, localFiles)) {
+      gaps.push(gap(datasetId, "mismatched_digest"));
+      remember();
+      continue;
+    }
+    row.release_id = publication.release_id;
+    row.files = localFiles.map((file) => ({ path: file.path, sha256: file.sha256, bytes: file.bytes }));
+    stage.add(attempt.pin);
+  }
+  const status = gaps.length ? (stage.size ? "partial" : "gap") : (stage.size ? "proposed" : "unchanged");
+  return {
+    propose: stage.size > 0,
+    status,
+    gaps,
+    pins: stage.size ? next : original,
+    rollbacks,
+    stage_paths: [...stage],
+  };
+}
+
 export function expandRetainedGenerations(artifacts, pinPaths) {
   const retained = new Map();
   for (const artifact of artifacts) {
@@ -319,20 +466,33 @@ function scheduledCommandKeys(artifacts, scheduledText) {
   return keys;
 }
 
+function scheduledOwnerIds(scheduledText) {
+  const ids = new Set();
+  if (scheduledText.includes(PUBLISHED_SOURCE_OWNER)) {
+    for (const id of PUBLISHED_SOURCE_ARTIFACT_IDS) ids.add(id);
+  }
+  if (scheduledText.includes(RETAINED_PIN_OWNER)) {
+    for (const id of RETAINED_PIN_ARTIFACT_IDS) ids.add(id);
+  }
+  return ids;
+}
+
 /**
  * Compare every hosted retained generation with the commands the installed
  * warehouse schedules actually run. An id is scheduled when its acquisition
- * command is named by those schedules, or when the procurement producer owns it.
+ * command is named by those schedules, when the procurement producer owns it,
+ * or when a retained-pin owner command those schedules run names the id.
  */
 export function classifyRetainedGenerations({ artifacts, pinPaths, scheduledText, producerIds = [] }) {
   const retained = expandRetainedGenerations(artifacts, pinPaths);
   const scheduled = scheduledCommandKeys(artifacts, scheduledText);
+  const owners = scheduledOwnerIds(scheduledText);
   const produced = new Set(producerIds);
   const rows = [];
   for (const artifact of artifacts) {
     if (!retained.has(artifact.id)) continue;
     const key = commandKey(artifact.acquisition_command);
-    const owned = produced.has(artifact.id) || scheduled.has(key);
+    const owned = produced.has(artifact.id) || scheduled.has(key) || owners.has(artifact.id);
     rows.push({
       id: artifact.id,
       path: artifact.public_artifact_path,

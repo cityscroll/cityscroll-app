@@ -19,10 +19,17 @@ import {
   classifyRetainedGenerations,
   observedAtFor,
   proposeLandLinkedGeneration,
+  proposeRetainedPinGenerations,
+  PUBLISHED_SOURCE_ARTIFACT_IDS,
+  PUBLISHED_SOURCE_OWNER,
+  RETAINED_PIN_ARTIFACT_IDS,
+  RETAINED_PIN_OWNER,
   sha256Hex,
+  splicePinDataset,
   updatePinText,
 } from "../tools/lib/linked_release_generation.mjs";
 import { runLandLinkedBuild, runLandLinkedPropose } from "../tools/refresh_linked_land_generation.mjs";
+import { runRetainedPinPropose } from "../tools/refresh_retained_pin_generations.mjs";
 import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -392,7 +399,7 @@ test("land linked scratch is removed when a fixture assertion fails", () => {
   }
 });
 
-test("retained generations match the installed schedules, and known orphans stay visible", () => {
+test("retained generations match the installed schedules, and removing an owner orphans that id", () => {
   const contracts = JSON.parse(readFileSync(join(ROOT, "site/data/source_contracts.json"), "utf8"));
   const registry = JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
   const pinPaths = new Set();
@@ -406,27 +413,216 @@ test("retained generations match the installed schedules, and known orphans stay
     readFileSync(join(ROOT, "ops/dagster/cityscroll_dagster/definitions.py"), "utf8"),
   ].join("\n");
   const producerIds = releaseGroupProducerArtifactIds(contracts, registry, "procurement");
-  const rows = classifyRetainedGenerations({
+  const classify = (text) => classifyRetainedGenerations({
     artifacts: contracts.first_class_artifacts,
     pinPaths,
-    scheduledText,
+    scheduledText: text,
     producerIds,
   });
+  const rows = classify(scheduledText);
   const orphans = rows.filter((row) => row.owner === "orphaned").map((row) => row.id);
   const scheduled = new Set(rows.filter((row) => row.owner === "scheduled").map((row) => row.id));
   assert.ok(scheduled.has("land-default"));
   assert.ok(scheduled.has("zap-projects"));
   assert.ok(scheduled.has("zap-bbl"));
-  for (const id of ["staffing-exams", "property-domain", "property-resident", "meeting-notices"]) {
-    assert.ok(orphans.includes(id), `${id} must stay visible until a schedule owns it`);
-    assert.equal(scheduled.has(id), false);
-  }
+  assert.deepEqual(orphans, []);
   assert.equal(rows.some((row) => row.id === "staffing-hires"), false);
+  for (const id of RETAINED_PIN_ARTIFACT_IDS) assert.equal(scheduled.has(id), true, id);
+  for (const id of PUBLISHED_SOURCE_ARTIFACT_IDS) assert.equal(scheduled.has(id), true, id);
+  for (const id of ["staffing-exams", "property-domain", "property-resident", "meeting-notices"]) {
+    assert.equal(rows.find((row) => row.id === id).hard_maximum_age_hours, 168);
+  }
+  const withoutPinOwner = scheduledText.replaceAll(RETAINED_PIN_OWNER, "tools/absent_retained_pin_owner.mjs");
+  const pinOrphans = new Set(classify(withoutPinOwner).filter((row) => row.owner === "orphaned").map((row) => row.id));
+  for (const id of RETAINED_PIN_ARTIFACT_IDS) assert.equal(pinOrphans.has(id), true, id);
+  for (const id of ["oath-trial-calendar", "sbs-certified-businesses", "land-default"]) {
+    assert.equal(pinOrphans.has(id), false, id);
+  }
+  const withoutSourceOwner = scheduledText.replaceAll(PUBLISHED_SOURCE_OWNER, "tools/absent_published_source_owner.mjs");
+  const sourceOrphans = new Set(classify(withoutSourceOwner).filter((row) => row.owner === "orphaned").map((row) => row.id));
+  for (const id of ["oath-trial-calendar", "sbs-certified-businesses"]) assert.equal(sourceOrphans.has(id), true, id);
+  assert.equal(sourceOrphans.has("contracts-nycha-awarded-contracts"), false);
+  assert.equal(sourceOrphans.has("staffing-exams"), false);
   const parity = readFileSync(join(ROOT, "ops/dagster/refresh-parity.md"), "utf8");
   assert.match(parity, /`land-default` \| L, G \|/);
-  for (const id of orphans) assert.match(parity, new RegExp(`\`${id}\``));
+  for (const id of [...RETAINED_PIN_ARTIFACT_IDS, "oath-trial-calendar", "sbs-certified-businesses"]) {
+    assert.match(parity, new RegExp(`\`${id}\``));
+  }
   const daily = readFileSync(join(ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8");
   const landAt = daily.indexOf("refresh_linked_land_generation.mjs");
+  const retainedAt = daily.indexOf(RETAINED_PIN_OWNER);
   const quietAt = daily.indexOf("No warehouse Git outputs are due.");
-  assert.ok(landAt > 0 && quietAt > landAt, "land publication runs before a quiet selection exits");
+  assert.ok(landAt > 0 && retainedAt > landAt && quietAt > retainedAt, "retained pin publication runs after land and before a quiet selection exits");
+  assert.equal(daily.includes("git checkout"), true);
+  const retainedBlock = daily.slice(retainedAt, quietAt);
+  assert.equal(retainedBlock.includes("git checkout"), false);
+});
+
+test("one retained pin failure leaves the sibling row unchanged", () => {
+  const pin = "ops/first-class-refresh/lookup-tail-release-pin.json";
+  const priorStaffing = { path: "site/data/staffing_exams.json", sha256: "a".repeat(64), bytes: 4 };
+  const priorSibling = { path: "site/data/property_resident_snapshot.json", sha256: "b".repeat(64), bytes: 5 };
+  const nextStaffing = { path: priorStaffing.path, sha256: "c".repeat(64), bytes: 6 };
+  const pins = {
+    [pin]: {
+      datasets: [
+        { dataset_id: "staffing-exams", release_id: "prior-staffing", files: [priorStaffing] },
+        { dataset_id: "property-resident-snapshot", release_id: "prior-property", files: [priorSibling] },
+      ],
+    },
+  };
+  const failed = proposeRetainedPinGenerations({
+    pins,
+    attempts: [
+      {
+        dataset_id: "staffing-exams",
+        pin,
+        observed_at: "2026-12-10T00:00:00.000Z",
+        files: [nextStaffing],
+        publication: { ok: false, reason: "upload_failure", changed: true, previous_release_id: "prior-staffing" },
+      },
+      {
+        dataset_id: "property-resident-snapshot",
+        pin,
+        observed_at: "2026-12-10T00:00:00.000Z",
+        files: [priorSibling],
+      },
+    ],
+  });
+  assert.equal(failed.status, "gap");
+  assert.deepEqual(failed.gaps, [{ dataset_id: "staffing-exams", reason: "upload_failure" }]);
+  assert.equal(failed.pins[pin].datasets.find((row) => row.dataset_id === "staffing-exams").release_id, "prior-staffing");
+  assert.equal(failed.pins[pin].datasets.find((row) => row.dataset_id === "property-resident-snapshot").release_id, "prior-property");
+  assert.deepEqual(failed.rollbacks, [{ dataset_id: "staffing-exams", release_id: "prior-staffing" }]);
+
+  const mismatched = proposeRetainedPinGenerations({
+    pins,
+    attempts: [{
+      dataset_id: "staffing-exams",
+      pin,
+      observed_at: "2026-12-10T00:00:00.000Z",
+      files: [nextStaffing],
+      publication: {
+        ok: true,
+        changed: true,
+        release_id: "next-staffing",
+        previous_release_id: "prior-staffing",
+        files: [{ ...nextStaffing, sha256: "d".repeat(64) }],
+      },
+    }],
+  });
+  assert.equal(mismatched.status, "gap");
+  assert.equal(mismatched.gaps[0].reason, "mismatched_digest");
+  assert.equal(mismatched.pins[pin].datasets[1].release_id, "prior-property");
+
+  const moved = proposeRetainedPinGenerations({
+    pins,
+    attempts: [{ dataset_id: "staffing-exams", pin, missing: true, files: [] }],
+  });
+  assert.equal(moved.gaps[0].reason, "moved_dependency");
+  assert.equal(moved.pins[pin].datasets[0].release_id, "prior-staffing");
+  assert.equal(moved.pins[pin].datasets[1].release_id, "prior-property");
+
+  const undated = proposeRetainedPinGenerations({
+    pins,
+    attempts: [{
+      dataset_id: "staffing-exams",
+      pin,
+      observed_at: null,
+      files: [nextStaffing],
+    }],
+  });
+  assert.equal(undated.gaps[0].reason, "missing_vintage");
+  assert.equal(undated.pins[pin].datasets[0].release_id, "prior-staffing");
+});
+
+test("a retained pin upload failure does not call the network for an unchanged sibling", () => {
+  withTempDirSync("retained-pin", (root) => {
+    const source = join(root, "source");
+    const work = join(root, "work");
+    const pin = "ops/first-class-refresh/lookup-tail-release-pin.json";
+    const staffing = { path: "site/data/staffing_exams.json", sha256: null, bytes: null };
+    const sibling = { path: "site/data/property_resident_snapshot.json", sha256: null, bytes: null };
+    mkdirSync(join(source, "site/data"), { recursive: true });
+    mkdirSync(join(work, "ops/first-class-refresh"), { recursive: true });
+    writeFileSync(join(source, staffing.path), "next-exams");
+    writeFileSync(join(source, sibling.path), "same-property");
+    staffing.bytes = Buffer.byteLength("next-exams");
+    sibling.bytes = Buffer.byteLength("same-property");
+    staffing.sha256 = sha256Hex("next-exams");
+    sibling.sha256 = sha256Hex("same-property");
+    const priorStaffingSha = "a".repeat(64);
+    const document = {
+      datasets: [
+        { dataset_id: "staffing-exams", release_id: "prior-staffing", files: [{ ...staffing, sha256: priorStaffingSha }] },
+        { dataset_id: "property-resident-snapshot", release_id: "prior-property", files: [{ ...sibling }] },
+        { dataset_id: "ulurp-recommendations-lookup", release_id: "keep-ulurp", files: [{ path: "site/data/ulurp.json", sha256: "e".repeat(64), bytes: 1 }] },
+      ],
+    };
+    const original = `${JSON.stringify(document, null, 2)}\n`;
+    writeFileSync(join(work, pin), original);
+    const calls = [];
+    const decision = runRetainedPinPropose({
+      sourceRoot: source,
+      worktree: work,
+      datasets: [
+        { artifact_id: "staffing-exams", dataset_id: "staffing-exams", pin },
+        { artifact_id: "property-resident", dataset_id: "property-resident-snapshot", pin },
+      ],
+      companions: [],
+      vintages: { "staffing-exams": "2026-12-10T00:00:00.000Z", "property-resident": "2026-12-10T00:00:00.000Z" },
+      env: { CITYSCROLL_R2_PUBLISH_BUCKET: "fixture-bucket" },
+      spawn(_executable, args) {
+        calls.push(args);
+        if (args.includes("--rollback")) return { status: 0 };
+        const datasetId = args[args.indexOf("--dataset") + 1];
+        assert.equal(datasetId, "staffing-exams");
+        assert.equal(args[args.indexOf("--observed-at") + 1], "2026-12-10T00:00:00.000Z");
+        return { status: 1 };
+      },
+    });
+    assert.equal(decision.status, "gap");
+    assert.deepEqual(calls.map((args) => args[args.indexOf("--dataset") + 1]), ["staffing-exams"]);
+    const written = readFileSync(join(work, pin), "utf8");
+    assert.equal(written, original);
+    const parsed = JSON.parse(written);
+    assert.equal(parsed.datasets.find((row) => row.dataset_id === "property-resident-snapshot").release_id, "prior-property");
+    assert.equal(parsed.datasets.find((row) => row.dataset_id === "ulurp-recommendations-lookup").release_id, "keep-ulurp");
+    const absentCalls = [];
+    const withHistory = {
+      datasets: [
+        {
+          dataset_id: "staffing-exams",
+          release_id: "prior-staffing",
+          files: [
+            { ...staffing, sha256: priorStaffingSha },
+            { path: "site/data/staffing_exams_history.json", sha256: "f".repeat(64), bytes: 2 },
+          ],
+        },
+      ],
+    };
+    writeFileSync(join(work, pin), `${JSON.stringify(withHistory, null, 2)}\n`);
+    const kept = runRetainedPinPropose({
+      sourceRoot: source,
+      worktree: work,
+      datasets: [{ artifact_id: "staffing-exams", dataset_id: "staffing-exams", pin, path: staffing.path }],
+      companions: [],
+      vintages: { "staffing-exams": "2026-12-10T00:00:00.000Z" },
+      env: { CITYSCROLL_R2_PUBLISH_BUCKET: "fixture-bucket" },
+      spawn(_executable, args) {
+        absentCalls.push(args);
+        return { status: 0 };
+      },
+    });
+    assert.equal(kept.status, "unchanged");
+    assert.deepEqual(absentCalls, []);
+    const spliced = splicePinDataset(original, "staffing-exams", {
+      dataset_id: "staffing-exams",
+      release_id: "next-staffing",
+      files: [staffing],
+    });
+    assert.match(spliced, /"release_id":"next-staffing"/);
+    assert.match(spliced, /"release_id": "prior-property"/);
+    assert.match(spliced, /"release_id": "keep-ulurp"/);
+  });
 });

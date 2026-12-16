@@ -1,0 +1,249 @@
+#!/usr/bin/env node
+// Publish retained pin generations from the checkout. Each dataset advances on
+// its own. A moved dependency, a missing recorded source age, an upload
+// failure, or a mismatched digest keeps that dataset's prior release and
+// leaves every other pin row in place. This command does not contact a source.
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { vintageFrom } from "./first_class_refresh.mjs";
+import {
+  RETAINED_PIN_DATASETS,
+  RETAINED_PIN_GIT_COMPANIONS,
+  proposeRetainedPinGenerations,
+  sha256Hex,
+  splicePinDataset,
+} from "./lib/linked_release_generation.mjs";
+import { r2ArgsFromEnv } from "./refresh_linked_land_generation.mjs";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+function defaultSpawn(executable, args, options) {
+  const timeout = Number(options.env?.FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS);
+  return spawnSync(executable, args, {
+    cwd: options.cwd,
+    env: options.env,
+    encoding: "utf8",
+    timeout: Number.isFinite(timeout) && timeout > 0 ? timeout : undefined,
+    killSignal: "SIGKILL",
+  });
+}
+
+function readJson(path) {
+  return JSON.parse(readFileSync(path, "utf8"));
+}
+
+function hashFile(root, rel) {
+  const file = join(root, rel);
+  if (!existsSync(file)) return null;
+  const bytes = readFileSync(file);
+  return { path: rel, sha256: sha256Hex(bytes), bytes: bytes.length };
+}
+
+function loadPins(worktree, datasets) {
+  const pins = {};
+  const texts = {};
+  for (const dataset of datasets) {
+    if (texts[dataset.pin]) continue;
+    const text = readFileSync(join(worktree, dataset.pin), "utf8");
+    texts[dataset.pin] = text;
+    pins[dataset.pin] = JSON.parse(text);
+  }
+  return { pins, texts };
+}
+
+function vintageFor(sourceRoot, artifactId, registry) {
+  const artifact = registry.first_class_artifacts.find((row) => row.id === artifactId);
+  if (!artifact) return null;
+  const file = join(sourceRoot, artifact.public_artifact_path);
+  if (!existsSync(file)) return null;
+  try {
+    return vintageFrom(JSON.parse(readFileSync(file, "utf8")), artifact.vintage_fields);
+  } catch {
+    return null;
+  }
+}
+
+function writeReceipt(path, decision) {
+  if (!path) return;
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, `${JSON.stringify(decision, null, 2)}\n`);
+}
+
+export function runRetainedPinPropose({
+  sourceRoot,
+  worktree,
+  spawn = defaultSpawn,
+  env = process.env,
+  receiptPath = null,
+  datasets = RETAINED_PIN_DATASETS,
+  companions = RETAINED_PIN_GIT_COMPANIONS,
+  vintages = null,
+}) {
+  const { pins, texts } = loadPins(worktree, datasets);
+  const registry = vintages ? null : readJson(join(sourceRoot, "site/data/source_contracts.json"));
+  const attempts = [];
+  for (const dataset of datasets) {
+    const row = pins[dataset.pin]?.datasets?.find((entry) => entry.dataset_id === dataset.dataset_id);
+    const observedAt = vintages
+      ? vintages[dataset.artifact_id] ?? null
+      : vintageFor(sourceRoot, dataset.artifact_id, registry);
+    if (!row?.files?.length) {
+      attempts.push({ dataset_id: dataset.dataset_id, pin: dataset.pin, missing: true, files: [], observed_at: observedAt });
+      continue;
+    }
+    const present = [];
+    let absent = 0;
+    let drifted = false;
+    let primaryMissing = false;
+    for (const entry of row.files) {
+      const hashed = hashFile(sourceRoot, entry.path);
+      if (!hashed) {
+        absent += 1;
+        if (dataset.path && entry.path === dataset.path) primaryMissing = true;
+        continue;
+      }
+      present.push(hashed);
+      if (hashed.sha256 !== entry.sha256 || hashed.bytes !== entry.bytes) drifted = true;
+    }
+    // A partial tree must not be published over a release that still lists the
+    // absent files. When every file that is present still matches, keep the
+    // prior generation instead of calling that absence a new upload.
+    const keepPrior = !drifted || (absent > 0 && !primaryMissing);
+    const missing = primaryMissing || !present.length || (Boolean(dataset.path) && !existsSync(join(sourceRoot, dataset.path)) && !present.some((file) => file.path === dataset.path));
+    attempts.push({
+      dataset_id: dataset.dataset_id,
+      artifact_id: dataset.artifact_id,
+      pin: dataset.pin,
+      missing,
+      files: missing || keepPrior ? row.files : present,
+      observed_at: observedAt,
+    });
+  }
+  for (const companion of companions) {
+    const file = join(sourceRoot, companion.path);
+    if (!existsSync(file)) {
+      attempts.push({
+        dataset_id: companion.artifact_id,
+        pin: datasets.find((row) => row.dataset_id === companion.dataset_id)?.pin,
+        missing: true,
+        files: [],
+      });
+    }
+  }
+
+  const r2 = r2ArgsFromEnv(env);
+  for (const attempt of attempts) {
+    if (attempt.missing || !attempt.files?.length) continue;
+    const prior = pins[attempt.pin]?.datasets?.find((entry) => entry.dataset_id === attempt.dataset_id);
+    const unchanged = prior && prior.files.length === attempt.files.length && prior.files.every((file, index) => {
+      const local = attempt.files[index];
+      return local.path === file.path && local.sha256 === file.sha256 && local.bytes === file.bytes;
+    });
+    if (unchanged) continue;
+    if (!attempt.observed_at) continue;
+    if (!r2) {
+      attempt.publication = { ok: false, reason: "upload_failure", changed: false };
+      continue;
+    }
+    const receiptFile = join(worktree, ".artifacts", `retained-pin-${attempt.dataset_id}.json`);
+    mkdirSync(dirname(receiptFile), { recursive: true });
+    const args = [
+      join(worktree, "tools/publish_data_release.mjs"),
+      ...r2,
+      "--dataset", attempt.dataset_id,
+      ...attempt.files.flatMap((file) => ["--path", file.path]),
+      "--root-dir", sourceRoot,
+      "--observed-at", attempt.observed_at,
+      "--receipt-out", receiptFile,
+    ];
+    if (prior?.release_id) args.push("--expected-previous-release", prior.release_id);
+    const result = spawn(process.execPath, args, { cwd: worktree, env });
+    if ((result.status ?? 1) !== 0) {
+      attempt.publication = { ok: false, reason: "upload_failure", changed: false };
+      continue;
+    }
+    let body;
+    try {
+      body = JSON.parse(readFileSync(receiptFile, "utf8"));
+    } catch {
+      attempt.publication = { ok: false, reason: "upload_failure", changed: false };
+      continue;
+    }
+    attempt.publication = {
+      ok: body.dataset_id === attempt.dataset_id && Boolean(body.release_id),
+      changed: body.changed !== false && body.release_id !== prior?.release_id,
+      release_id: body.release_id,
+      previous_release_id: body.previous_release_id || prior?.release_id,
+      files: attempt.files,
+      reason: body.dataset_id === attempt.dataset_id && body.release_id ? null : "mismatched_digest",
+    };
+    if (!attempt.publication.ok) attempt.publication.reason = "mismatched_digest";
+  }
+
+  const decision = proposeRetainedPinGenerations({ pins, attempts });
+  if (decision.rollbacks.length && r2) {
+    for (const item of decision.rollbacks) {
+      spawn(process.execPath, [
+        join(worktree, "tools/publish_data_release.mjs"),
+        ...r2,
+        "--rollback", item.dataset_id,
+        "--to-release", item.release_id,
+      ], { cwd: worktree, env });
+    }
+  }
+  let pinText = { ...texts };
+  for (const rel of decision.stage_paths) {
+    const pin = decision.pins[rel];
+    let text = pinText[rel];
+    for (const row of pin.datasets) {
+      const prior = pins[rel].datasets.find((entry) => entry.dataset_id === row.dataset_id);
+      if (!prior || prior.release_id === row.release_id) continue;
+      const updated = splicePinDataset(text, row.dataset_id, row);
+      if (updated == null) {
+        decision.gaps.push({ dataset_id: row.dataset_id, reason: "moved_dependency" });
+        decision.status = "gap";
+        decision.propose = false;
+        continue;
+      }
+      text = updated;
+    }
+    pinText[rel] = text;
+    writeFileSync(join(worktree, rel), text);
+  }
+  writeReceipt(receiptPath, decision);
+  return decision;
+}
+
+function parseArgs(argv) {
+  const out = { propose: false, sourceRoot: ROOT, worktree: ROOT, receiptPath: null };
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--propose") out.propose = true;
+    else if (arg === "--source-root") out.sourceRoot = resolve(argv[++i]);
+    else if (arg === "--worktree") out.worktree = resolve(argv[++i]);
+    else if (arg === "--receipt-out") out.receiptPath = resolve(argv[++i]);
+    else throw new Error(`unexpected argument: ${arg}`);
+  }
+  if (!out.propose) throw new Error("specify --propose");
+  return out;
+}
+
+const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  try {
+    const args = parseArgs(process.argv.slice(2));
+    const decision = runRetainedPinPropose({
+      sourceRoot: args.sourceRoot,
+      worktree: args.worktree,
+      receiptPath: args.receiptPath || join(args.worktree, ".artifacts/retained-pin-generations.json"),
+    });
+    process.stdout.write(`${JSON.stringify({ status: decision.status, gaps: decision.gaps })}\n`);
+    if (decision.status === "gap" || decision.status === "partial") process.exitCode = 1;
+  } catch (error) {
+    console.error(error?.stack || error);
+    process.exitCode = 1;
+  }
+}
