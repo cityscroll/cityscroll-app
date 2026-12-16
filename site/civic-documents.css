@@ -1479,6 +1479,7 @@ select {
 /* A role-edge record's metadata line carries source receipts and vintages:
    long, colon-joined tokens with no natural break opportunity, which pushed the
    whole document sideways at narrow widths. */
+.committee-document [data-role-relation] .node-muted,
 .agency-role-edge-record,
 .agency-role-edge-record .node-record-main,
 .agency-role-edge-record .node-muted {
