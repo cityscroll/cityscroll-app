@@ -102,7 +102,18 @@ function copy(from, to, name) {
 
 // Only enabled in the single-writer hosted job. Snapshot errors must escape the
 // command loop: no receipt can certify a partially restored checkout.
-export function withPublicationCheckpoint(root, paths, run, pins = new Map()) {
+function mayAdvance(advanceable, name) {
+  for (const entry of advanceable || []) {
+    if (name === entry || name.startsWith(entry.endsWith("/") ? entry : `${entry}/`)) return true;
+  }
+  return false;
+}
+
+// `advanceable` lists release pins this command is the owner of. A successful
+// rebuild must keep those bytes: restoring them after the command leaves the
+// derived artifacts behind the inputs the next gate reads. Every other pin is
+// still restored, so a builder cannot advance a warehouse input as a side effect.
+export function withPublicationCheckpoint(root, paths, run, pins = new Map(), advanceable = []) {
   if (!paths?.length) throw new Error("missing hosted publication paths");
   return withTempDirSync("refresh-checkpoint", backup => {
     if (resolve(backup).startsWith(resolve(root) + "/")) throw new Error("checkpoint must be outside the checkout");
@@ -126,11 +137,17 @@ export function withPublicationCheckpoint(root, paths, run, pins = new Map()) {
         // Some builders also write retired files as a side effect. Keep their
         // Git outputs, but never advance those inputs between hosted commands.
         let restored = 0;
+        let advanced = 0;
         for (const name of pins.keys()) {
           if (current.get(name) === saved.get(name)) continue;
+          if (mayAdvance(advanceable, name)) {
+            advanced++;
+            continue;
+          }
           copy(backup, root, name);
           restored++;
         }
+        if (advanced) console.error(`Kept ${advanced} rebuilt release outputs`);
         if (restored) console.error(`Restored ${restored} pinned release inputs after a successful command`);
         save(restored ? inventory(root, paths) : current);
         return result;

@@ -636,6 +636,77 @@ export function calendarDay(now) {
   return new Date(now).toISOString().slice(0, 10);
 }
 
+const NYCHA_PATH_REASONS = new Set([
+  "linked_nycha_rfq",
+  "nycha_rfq_not_on_list_yet",
+  "nycha_rfq_not_on_list",
+  "nycha_award_before_notice",
+  "nycha_pin_has_no_rfq_number",
+  "nycha_award_list_unavailable",
+]);
+
+/**
+ * The hosted refresh can hydrate award links from a newer procurement release than the
+ * NYCHA snapshot pinned beside them. Re-join only the rows that already used NYCHA's list,
+ * against the snapshot this tree will publish. City Record joins are left as published.
+ */
+export function realignNychaLinksToSnapshot(artifact, snapshot) {
+  if (artifact?.schema !== MONEY_AWARD_LINKS_SCHEMA || !Array.isArray(artifact.solicitations)) {
+    throw new Error("money award links: unexpected artifact");
+  }
+  const asOf = artifact.as_of;
+  const use = nychaSnapshotUse(snapshot, asOf);
+  const nychaRows = artifact.solicitations.filter((row) => row.agency_id === NYCHA_AGENCY_ID);
+  const solicitations = nychaRows.map((row) => ({
+    request_id: row.request_id,
+    pin: row.pin,
+    agency_name: row.agency_name,
+    start_date: row.solicitation_date,
+    due_date: row.response_due_date,
+  }));
+  const joined = linkSolicitationsToAwards(solicitations, [], {
+    nycha: { usable: use.usable, rows: use.usable ? snapshot.rows : [] },
+    asOf,
+  });
+  const byId = new Map(joined.rows.map((row) => [row.request_id, row]));
+  let changed = 0;
+  const solicitationsOut = artifact.solicitations.map((row) => {
+    if (row.agency_id !== NYCHA_AGENCY_ID || !NYCHA_PATH_REASONS.has(row.reason)) return row;
+    const next = byId.get(row.request_id);
+    if (!next || JSON.stringify(next) === JSON.stringify(row)) return row;
+    changed += 1;
+    return next;
+  });
+  if (!changed) return { artifact, changed: 0 };
+  const coverage = measureAwardLinkCoverage(solicitationsOut, { asOf });
+  coverage.nycha = measureNychaCoverage(solicitationsOut, { asOf });
+  return {
+    changed,
+    artifact: {
+      ...artifact,
+      nycha_feed: {
+        state: use.state,
+        usable: use.usable,
+        unusable_reason: use.reason,
+        snapshot_age_days: use.age_days,
+        fetched_at: snapshot?.feed?.fetched_at ?? null,
+        checked_at: snapshot?.feed?.checked_at ?? null,
+        fallback_reason: snapshot?.feed?.fallback_reason ?? null,
+        fallback_text: snapshot?.feed?.fallback_text ?? null,
+        max_fallback_age_days: 30,
+        contracts_read: Array.isArray(snapshot?.rows) ? snapshot.rows.length : 0,
+        contracts_with_rfq_number: snapshot?.rfq_numbered_count ?? 0,
+      },
+      population: {
+        ...artifact.population,
+        nycha_feed_state: use.state,
+      },
+      coverage,
+      solicitations: solicitationsOut,
+    },
+  };
+}
+
 /**
  * Build the published artifact from the two pulls.
  *

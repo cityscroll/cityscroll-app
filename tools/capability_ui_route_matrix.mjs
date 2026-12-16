@@ -223,12 +223,20 @@ export async function verifyAllCapabilityRoutes(checks = null) {
     {
       route: "/browse/meetings/",
       capability: "meetings.browse@1",
-      payload: async () => meetings.meetingsViewPayload(meetings.buildMeetingsResult(await meetingsModel(), meetings.parseMeetingsQuery("")).result),
+      payload: async () => {
+        const model = await meetingsModel();
+        const today = meetings.meetingsCurrentNycDay(new Date());
+        return meetings.meetingsViewPayload(meetings.buildMeetingsResult(model, meetings.parseMeetingsQuery(""), { today }).result);
+      },
     },
     {
       route: "/browse/meetings/?when=past",
       capability: "meetings.browse@1",
-      payload: async () => meetings.meetingsViewPayload(meetings.buildMeetingsResult(await meetingsModel(), meetings.parseMeetingsQuery("when=past")).result),
+      payload: async () => {
+        const model = await meetingsModel();
+        const today = meetings.meetingsCurrentNycDay(new Date());
+        return meetings.meetingsViewPayload(meetings.buildMeetingsResult(model, meetings.parseMeetingsQuery("when=past"), { today }).result);
+      },
     },
     { route: "/browse/property/", capability: "property.browse@1", env: propertyEnv, payload: () => propertyPayload("") },
     {
