@@ -1,0 +1,12 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/digest-recovery-checkpoint",
+  "status": "implemented",
+  "fingerprint": "digest-recovery-checkpoint.v1",
+  "updated_at": "2026-12-16T00:00:00.000Z",
+  "projections": [
+    { "id": "digest-recovery-checkpoint", "path": "worker/src/lib/digest_recovery_checkpoint.mjs" },
+    { "id": "digest-recovery-checkpoint-ledger", "path": "worker/migrations/0044_digest_recovery_checkpoint.sql" },
+    { "id": "digest-recovery-checkpoint-replay", "path": "worker/test/digest_recovery_checkpoint.test.mjs" }
+  ]
+}
