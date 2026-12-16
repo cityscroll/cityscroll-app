@@ -2026,6 +2026,7 @@ worker/migrations/0041_passport_stage.sql
 worker/migrations/0042_mail_sink.sql
 worker/migrations/0043_mail_probes.sql
 worker/migrations/0044_digest_recovery_checkpoint.sql
+worker/migrations/0045_desk_release_authorization.sql
 worker/ops-contract.v1.json
 worker/scripts/analytics-dev-token.mjs
 worker/scripts/backfill-history.mjs
@@ -2159,6 +2160,7 @@ worker/src/lib/declared_interest_routing.mjs
 worker/src/lib/delivery_events.mjs
 worker/src/lib/delivery_reconciliation.mjs
 worker/src/lib/deprecated_opt_in_recovery_manifest.mjs
+worker/src/lib/desk_release_authorization.mjs
 worker/src/lib/digest.mjs
 worker/src/lib/digest_funnel.mjs
 worker/src/lib/digest_item_awareness.mjs

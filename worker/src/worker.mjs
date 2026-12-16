@@ -42,6 +42,7 @@ import {
   handleAdminDigestRollup,
   handleAdminDigestShadow,
   handleAdminDigestSendTest,
+  handleAdminDeskReleaseSummary,
   handleAdminDigestCatchUp,
   handleAdminPassportIngest,
   handleAdminPassportIngestMeta,
@@ -75,6 +76,9 @@ import { snapshotHistDay, ensureHistEra } from "./lib/stats.mjs";
 import { handleRedirect } from "./redirect.mjs";
 import { enqueueDigestJobs, runAlerts, consumeDigestJob } from "./alerts.mjs";
 import { consumeRecoveryJob, isDigestRecoveryJob } from "./lib/digest_recovery_checkpoint.mjs";
+import {
+  DESK_RELEASE_ROUTES, DESK_RELEASE_SUMMARY_ROUTE, handleDeskReleaseOwnerRoute,
+} from "./lib/desk_release_authorization.mjs";
 import { readPendingDarkHold } from "./digest_shadow_hold.mjs";
 import { recordDigestDeliveryReceipt, recordDigestDeliveryStarted, recordDigestQueueFailure, recordDigestShadowReceipt, recordInboundEmailReceipt } from "./reliability_watchdogs.mjs";
 import { redactEmail } from "./lib/subscriptions.mjs";
@@ -649,6 +653,10 @@ const worker = {
     if (pathname === "/api") return Response.redirect("https://cityscroll.org/api.html", 302);
     if (pathname === "/admin/subs") return handleAdminSubs(request, env);
     if (pathname === "/admin/delivery-holds") return handleAdminDeliveryHolds(request, env);
+    // Owner decisions. No edition reader, transport or release operation is passed, so a
+    // verified owner request is still refused as not activated.
+    if (pathname === DESK_RELEASE_SUMMARY_ROUTE) return handleAdminDeskReleaseSummary(request, env);
+    if (Object.hasOwn(DESK_RELEASE_ROUTES, pathname)) return handleDeskReleaseOwnerRoute(request, env);
     if (pathname === "/admin/recipient-suppressions/reconcile") return handleAdminRecipientSuppressionsReconcile(request, env);
     if (pathname === "/admin/watch-seen-membership") return handleAdminWatchSeenMembership(request, env);
     if (pathname === "/admin/watch-log") return handleAdminWatchLog(request, env);

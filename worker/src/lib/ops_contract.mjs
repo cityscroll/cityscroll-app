@@ -613,7 +613,37 @@ export const ADMIN_ROUTES = Object.freeze([
     path: "/admin/digest-send-test",
     methods: ["POST"],
     auth: "OPERATOR_PROBE",
-    description: "Evaluate or live-send one allowlisted address; advanceState opt-in.",
+    description: "Evaluate one allowlisted address without delivering; advanceState opt-in. live:true is refused: an operator key cannot authorize an inbox test.",
+  },
+  {
+    path: "/admin/desk/release/review",
+    methods: ["POST"],
+    auth: "DESK_OWNER_ASSERTION",
+    description: "Owner only. Opens one short-lived single-use review bound to the exact sender, subject, bodies, item ids, audience, consent and hold reading, cadence and edition time. Refused as not activated: the deployed Worker wires no edition reader.",
+  },
+  {
+    path: "/admin/desk/release/test",
+    methods: ["POST"],
+    auth: "DESK_OWNER_ASSERTION",
+    description: "Owner only. Consumes the review token for one test to the configured owner inbox; the request cannot name a recipient and a test never authorizes release. Refused as not activated: the deployed Worker wires no transport.",
+  },
+  {
+    path: "/admin/desk/release/confirm",
+    methods: ["POST"],
+    auth: "DESK_OWNER_ASSERTION",
+    description: "Owner only. Needs a fresh signed confirmation naming the version digest, audience count and successful test receipt, with message, audience and holds unchanged. Refused as not activated: the deployed Worker wires no release operation.",
+  },
+  {
+    path: "/admin/desk/release/audit",
+    methods: ["GET"],
+    auth: "DESK_OWNER_ASSERTION",
+    description: "Owner only. Private hash-chained decision log with chain verification. Carries digests, counts, the verified actor subject and request ids; never an address, subject, body or credential.",
+  },
+  {
+    path: "/admin/desk/release/summary",
+    methods: ["GET"],
+    auth: "ADMIN_KEY",
+    description: "Read-only team view of owner decisions: counts by action and outcome, review states and chain integrity. No actor, request id, receipt, version or review id.",
   },
   {
     path: "/admin/digest-catchup",
@@ -689,6 +719,12 @@ export const AUTH_CLASSES = Object.freeze([
     presentation: ["Authorization: Bearer"],
     fail_closed: "404 when ADMIN_KEY is absent or credentials are invalid",
     description: "ADMIN_KEY bearer authentication for the private production-cost rehearsal.",
+  },
+  {
+    id: "DESK_OWNER_ASSERTION",
+    presentation: ["Authorization: DeskAssertion"],
+    fail_closed: "404 and no store access until DESK_OWNER_POLICY is set; 401 on an unverified assertion; 403 for any subject other than the single configured owner",
+    description: "Short-lived single-use ES256 assertion signed by the Desk service and bound to the method, path, body digest and request id. Verified against public keys in the injected owner policy. No operator key, identity header or cookie is accepted.",
   },
   {
     id: "OPERATOR_PROBE",

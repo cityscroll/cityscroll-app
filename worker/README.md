@@ -187,7 +187,10 @@ Reader-facing HTML uses canonical `cityscroll.org` paths. Existing API-host link
 | `/admin/reliability/scheduler` | POST/GET | Records an external scheduler heartbeat or checks heartbeat age, pending outbox items, and mail-leg receipts; returns 503 when unhealthy | `ADMIN_KEY` → 404 if unset; `ALERT_STATE` |
 | `/admin/reliability/mail` | GET | Mail-leg receipt health. Inbound subscriptions and their canary retired on 2026-09-08; residual deliveries are receipt-only. Rejected operations sends and [delivery probe](../docs/mail-leg-health.md#delivery-probes) findings return 503. Gmail forwarding remains `unprobed` | `ADMIN_KEY` → 404 if unset, `ALERT_STATE`, D1 |
 | `/admin/mail-probe` | GET | Newest 30 received probes, including subject, HTML, transit time and sender checks, as private JSON | `ADMIN_KEY` → 404 if unset, D1 |
-| `/admin/digest-send-test` | POST | Evaluate or send one allowlisted address through the normal digest path; `live` is opt-in and `advanceState` defaults false | operator probe key (`ADMIN_KEY` or `ANALYTICS_DEV_KEY`) → 404 if neither is set; recipient allowlist |
+| `/admin/digest-send-test` | POST | Evaluate one allowlisted address through the normal digest path without delivering; `advanceState` defaults false. `live: true` is refused with `owner-authorization-required` | operator probe key (`ADMIN_KEY` or `ANALYTICS_DEV_KEY`) → 404 if neither is set; recipient allowlist |
+| `/admin/desk/release/review`, `/test`, `/confirm` | POST | Owner-only review, owner-inbox test and confirmed release of one edition. Refused as `not-activated`: the Worker wires no edition reader, transport or release operation. See [owner decisions](../docs/recipient-delivery-trust.md#owner-decisions-for-a-reviewed-edition) | signed Desk owner assertion; 404 until `DESK_OWNER_POLICY` is set; `DB` |
+| `/admin/desk/release/audit` | GET | Owner-only private decision log with hash-chain verification | signed Desk owner assertion; `DB` |
+| `/admin/desk/release/summary` | GET | Team read-only counts of owner decisions, review states and chain integrity; no actor, request id or receipt | `ADMIN_KEY` → 404 if unset; `DB` |
 | `/admin/suggest-refresh` | POST | Runs the suggestion-chip validation (`/suggestions`' cron pipeline) on demand instead of waiting for the 13:00 UTC cron; returns the same summary JSON, fail-soft identical to the cron path | `ADMIN_KEY` → 404 if unset |
 | `/usage` | GET | Read-only Haiku spend report | `USAGE_KEY` → 404 if unset |
 | `/` `/health` | GET | liveness JSON (`status` remains `cityscroll-worker ok`) plus deploy `commit` SHA and wrangler `environment` | none |
@@ -336,7 +339,7 @@ Design notes: [`docs/digest-rollup-prefs.md`](../docs/digest-rollup-prefs.md). O
 dry-run: `GET /admin/digest-rollup?key=…&email=…`.
 Test-send evaluation (no Resend):
 `curl -X POST 'https://api.cityscroll.org/admin/digest-send-test?key=…' -H 'content-type: application/json' --data '{"email":"allowlisted-address@example.com"}'`.
-Add `"live":true` to send once. `"advanceState":true` is required to update seen/last-sent watermarks.
+`"live":true` is refused: an operator key cannot authorize an inbox test. `"advanceState":true` is required to update seen/last-sent watermarks.
 The route accepts an **operator probe key** from either `ADMIN_KEY` or `ANALYTICS_DEV_KEY` via
 `?key=` or `Authorization: Bearer`. `ANALYTICS_DEV_KEY` is the same developer-exclusion class
 used for analytics testing, not a Cloudflare product credential; configure it with

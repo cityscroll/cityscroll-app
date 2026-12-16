@@ -122,3 +122,83 @@ Supply an empty JSON object for a quota-only drill. An optional `recipient`
 on the reserved `.invalid` domain also exercises the sender’s live hold lookup. The drill never sends mail, changes budgets,
 or arms enrollment containment. A required D1 lookup that fails in production
 stops delivery and can be retried.
+
+## Owner decisions for a reviewed edition
+
+Testing a reviewed edition and releasing it are two separate decisions, and only the
+owner can make either. The Worker's contract lives in
+[`desk_release_authorization.mjs`](../worker/src/lib/desk_release_authorization.mjs) and its
+[ledger](../worker/migrations/0045_desk_release_authorization.sql).
+
+**Nothing here can send as merged.** The deployed routes pass no edition reader, no mail
+transport and no release operation, so a verified owner request is refused as
+`not-activated`. With no owner policy the routes answer 404 and read no store. Wiring any
+of the three is a separate reviewed change.
+
+### Desk service contract
+
+The Desk service signs one assertion per owner action and calls the Worker server to
+server. The Worker holds only public keys.
+
+| Part | Requirement |
+|---|---|
+| Transport | `Authorization: DeskAssertion <compact JWS>` and `X-Desk-Request-Id` (8 to 64 characters of `A-Z a-z 0-9 . _ -`). `POST` bodies are `application/json`. |
+| Signature | ES256, header `typ` `desk-owner-assertion+jws`, `kid` naming a policy key. |
+| Identity claims | `iss`, `aud` and `sub`. `sub` is the signed-in person's unique subject as verified by Desk, never an address typed or forwarded by a client. |
+| Lifetime | `iat` and `exp`, at most 120 seconds apart. `jti` is accepted once. |
+| Request binding | `act` (`review`, `test`, `release` or `audit-read`), `htm`, `htu` (the path), `bod` (SHA-256 hex of the exact body bytes) and `rid` (the request id header). |
+| Release only | `confirm`: `{ version, receipt, audience_count }` copied from the test result the owner is looking at, in an assertion issued after that test finished. |
+
+| Route | Body | Result |
+|---|---|---|
+| `POST /admin/desk/release/review` | `{ edition_ref }` | `review_id`, a single-use `review_token`, `version_digest`, `audience_count`, `expires_at` (15 minutes). |
+| `POST /admin/desk/release/test` | `{ review_id, review_token }` | One message to the configured owner inbox. Returns `test_receipt` and `authorizes_release: false`. |
+| `POST /admin/desk/release/confirm` | `{ review_id }` | Releases the reviewed version once. |
+| `GET /admin/desk/release/audit` | none | The private decision log and its chain check. Owner only. |
+| `GET /admin/desk/release/summary` | none | Counts by action and outcome, review states and chain integrity. Operator key; no actor, request id, receipt or digest. |
+
+The version digest covers the sender, subject, both bodies, item ids, cadence, edition
+time, the audience, and the consent and hold reading. The Worker recomputes it from its
+own reading before a test and before a release; Desk never supplies the content or the
+audience. A changed message, audience or hold, an outstanding delivery, a held or
+unconfirmed audience member, a used or expired review, a replayed assertion and a second
+claim are each refused. A delivery with no clear answer is recorded as uncertain and is
+not retried. An operator key, a forwarded identity header, a cookie or a browser origin
+never authorizes anything, and the older `/admin/digest-send-test` route no longer
+delivers.
+
+Every decision appends an event before the action and another on its result, refusals
+included: the verified actor subject when there is one, UTC time, action, version digest,
+audience count, request id, outcome and receipt. Events are hash-chained and the table
+refuses updates and deletes. If an event cannot be written the action does not run. No
+address, subject, body, token or assertion is stored.
+
+### Owner policy
+
+`DESK_OWNER_POLICY` is a Worker secret holding one JSON document: `schema`
+(`desk-owner-policy.v1`), `issuer`, `audience`, exactly one `owner_subject`, one
+`owner_inbox`, and one to four `keys` (`kid` plus a public P-256 `jwk`). A document with
+more than one owner, a private key, or any missing part is treated as no policy. Its
+values are operational and never belong in this repository, an issue or a pull request.
+
+### Deployment verification
+
+All checks are read-only or are refusals. None sends mail or needs a real approval.
+
+1. Before the migration, record that the three routes above answer 404.
+2. Apply migration `0045` and confirm the three tables exist and are empty.
+3. With no policy set, confirm the owner routes still answer 404 and the audit table is
+   still empty.
+4. Confirm `POST /admin/digest-send-test` with `"live": true` answers 403
+   `owner-authorization-required`.
+5. Confirm `GET /admin/desk/release/summary` answers with `chain_intact: true`.
+6. Once a policy is set: an unsigned request answers 401, a signed teammate 403, and a
+   signed owner review 409 `not-activated`. Each leaves one denial event.
+
+### Rollback
+
+Remove the `DESK_OWNER_POLICY` secret. The owner routes return to 404 immediately and
+nothing else changes, because no delivery path depends on them. To remove the code,
+revert the change; the tables can stay, since nothing else reads them. Keep the audit
+table rather than dropping it: it is the record. Restoring live delivery on the legacy
+test route is a behavior change that needs its own review, not a rollback step.
