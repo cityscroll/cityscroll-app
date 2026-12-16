@@ -312,3 +312,5 @@ site/data/zap_projects_warehouse_lookup.json
 # Exact-BBL parcel spine shards are materialized for the Cloudflare R2 data
 # plane by tools/build_parcel_open_data_spines.mjs; never commit them to Git.
 site/data/parcel-spines/
+site/data/parcel-spines.staging/
+site/data/parcel-spines.previous/

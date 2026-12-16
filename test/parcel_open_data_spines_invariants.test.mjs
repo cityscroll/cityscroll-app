@@ -62,7 +62,7 @@ const SECTION_CASES = SECTION_SPEC.reduce(
 );
 
 const PARCEL_REF_GUARD = "if (!record || record.bbl !== normalized || record.parcel_ref !== `bbl:${normalized}`) return null;";
-const UNJOINED_TOTAL = "row_count: joined.length ? total : null,";
+const UNJOINED_TOTAL = "row_count: unavailable || !joined.length ? null : total,";
 
 function canonicalBbl(borough, block, lot) {
   return `${borough}${String(block).padStart(5, "0")}${String(lot).padStart(4, "0")}`;
@@ -541,7 +541,7 @@ test("disposable worktree mutations fail closed and restore clean", async () => 
   });
   const absence = await mutationControl({
     tag: "unjoined-total",
-    mutate: (source) => replaceOnce(source, UNJOINED_TOTAL, "row_count: joined.length ? total : 0,", "unjoined total"),
+    mutate: (source) => replaceOnce(source, UNJOINED_TOTAL, "row_count: unavailable || !joined.length ? 0 : total,", "unjoined total"),
     probe: unjoinedProbe,
   });
 

@@ -154,6 +154,12 @@ rebuilds the E-Designation and later-housing digests when their ZAP inputs
 moved. The half-age threshold keeps the wall-clock serve-publish gates green
 between warehouse refreshes without raising those limits.
 
+The same warehouse rail builds the exact-BBL parcel spines at
+`site/data/parcel-spines/manifest.json`. The data-plane publisher ships that
+directory, the manifest and its shards, in one release. A manifest that is
+missing or not JSON fails the builder check, so a release never advertises
+shards it does not contain. Resident pages read only the published files.
+
 ## Installing the scheduled job
 
 `com.cityscroll.first-class-refresh.plist` and `run-warehouse-refresh.sh` are a

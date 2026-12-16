@@ -8,7 +8,7 @@ import {
 } from "../capabilities/property.mjs";
 import { serializeCapabilityXml } from "../capabilities/semantic_view_projection.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
-import { activeZapBblsByProject } from "./parcel_open_data_spines.mjs";
+import { activeZapBblsByProject, PARCEL_SPINE_DATA_ROOT, PARCEL_SPINE_MANIFEST_SCHEMA } from "./parcel_open_data_spines.mjs";
 import { BBL_BOROUGH_BY_DIGIT, EXACT_BBL_METHOD } from "./parcel_scope.mjs";
 
 const BOROUGHS = Object.values(BBL_BOROUGH_BY_DIGIT).sort();
@@ -61,10 +61,11 @@ function exactBblQuery(q) {
 }
 
 /**
- * Project only published relations. Dispositions and active ZAP admit lots;
- * other layers attach by exact BBL. A notice outside the graph stays a notice.
+ * Project only published relations. Dispositions, active ZAP, and exact BBLs
+ * named by the parcel-spine manifest admit lots; other layers attach by exact
+ * BBL. A notice outside the graph stays a notice.
  */
-function buildPropertyBrowseResult({ propertyRows, graphIndex, activeZap, cofoBbls, lienBbls }, state) {
+function buildPropertyBrowseResult({ propertyRows, graphIndex, activeZap, spineBbls, cofoBbls, lienBbls }, state) {
   const missingLayers = [
     ...(!propertyRows || !graphIndex ? ["disposition"] : []),
     ...(!activeZap ? ["zap"] : []),
@@ -114,6 +115,10 @@ function buildPropertyBrowseResult({ propertyRows, graphIndex, activeZap, cofoBb
   for (const bbl of activeZap || []) {
     if (!queryBbl || bbl === queryBbl) admit(bbl).layers.add("zap");
   }
+  for (const bbl of spineBbls || []) {
+    if (!BBL.test(bbl) || (queryBbl && bbl !== queryBbl)) continue;
+    admit(bbl);
+  }
 
   const rows = [];
   for (const [bbl, parcel] of parcels) {
@@ -157,7 +162,7 @@ function buildPropertyBrowseResult({ propertyRows, graphIndex, activeZap, cofoBb
 
   const page = Math.min(state.page, Math.max(1, Math.ceil(rows.length / PROPERTY_PAGE_SIZE)));
   const offset = (page - 1) * PROPERTY_PAGE_SIZE;
-  const available = Boolean(propertyRows || graphIndex || activeZap);
+  const available = Boolean(propertyRows || graphIndex || activeZap || spineBbls?.length);
   return {
     schema: PROPERTY_BROWSE_SCHEMA,
     availability: !available ? "unavailable" : missingLayers.length ? "partial" : rows.length ? "complete" : "empty",
@@ -185,14 +190,32 @@ export async function loadPropertyPage(state, { readAsset }) {
     if (!Array.isArray(catalog?.projects) || !Array.isArray(zap?.rows)) return null;
     return new Set([...activeZapBblsByProject(catalog, zap).values()].flatMap(({ bbls }) => bbls));
   }
-  const [propertyRows, graphIndex, activeZap] = await Promise.all([
+  async function readSpineBbls() {
+    try {
+      const response = await readAsset(`${PARCEL_SPINE_DATA_ROOT}/manifest.json`);
+      if (!response?.ok) return null;
+      const type = String(response.headers?.get?.("content-type") || "");
+      if (/text\/html/i.test(type)) return null;
+      const data = await response.json();
+      if (data?.schema !== PARCEL_SPINE_MANIFEST_SCHEMA || !Array.isArray(data.bbls)) return null;
+      const bbls = [];
+      for (const value of data.bbls) {
+        if (typeof value === "string" && BBL.test(value) && !bbls.includes(value)) bbls.push(value);
+      }
+      return bbls;
+    } catch {
+      return null;
+    }
+  }
+  const [propertyRows, graphIndex, activeZap, spineBbls] = await Promise.all([
     read("property_domain_observations", (data) => Array.isArray(data?.property_rows) ? data.property_rows : null),
     read("property_cross_domain_lookup", (data) =>
       list(data?.provenance?.methods).includes(EXACT_BBL_METHOD) && isIndex(data.by_bbl) ? data.by_bbl : null),
     readActiveZap(),
+    readSpineBbls(),
   ]);
   const queryBbl = exactBblQuery(state.q);
-  const candidates = queryBbl ? [queryBbl] : [...new Set([...Object.keys(graphIndex || {}), ...(activeZap || [])])];
+  const candidates = queryBbl ? [queryBbl] : [...new Set([...Object.keys(graphIndex || {}), ...(activeZap || []), ...(spineBbls || [])])];
   // These citywide files are larger than the directory. Retain only membership
   // for candidate lots and release one decoded file before reading the next.
   const cofoBbls = await read("dob_cofo_lookup", (data) =>
@@ -203,7 +226,7 @@ export async function loadPropertyPage(state, { readAsset }) {
     isIndex(data?.rows) && Array.isArray(data.field_order)
       ? new Set(candidates.filter((bbl) => Array.isArray(data.rows[bbl])))
       : null);
-  const result = buildPropertyBrowseResult({ propertyRows, graphIndex, activeZap, cofoBbls, lienBbls }, state);
+  const result = buildPropertyBrowseResult({ propertyRows, graphIndex, activeZap, spineBbls, cofoBbls, lienBbls }, state);
   return { result, state: { ...state, page: result.pagination.page } };
 }
 

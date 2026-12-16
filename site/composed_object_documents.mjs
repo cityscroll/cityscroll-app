@@ -423,7 +423,17 @@ function parcelMembersMarkup(view) {
   const governance = parcelGovernanceMarkup(view);
   const sections = orderedParcelSections(view.sections || {}).map(([kind, section]) => {
     const label = parcelSectionLabel(kind);
-    if (!label || !section.items?.length) return "";
+    if (!label) return "";
+    if (section.status === "unavailable") {
+      return renderNodeSection({
+        heading: label,
+        exportClass: "object_members",
+        extraClass: "node-card civic-object-section",
+        attrs: { "data-parcel-biography-domain": kind, "data-parcel-section-unavailable": "1", id: `parcel-biography-${kind}` },
+        body: `<p class="muted node-muted">This source is unavailable for this parcel.</p>`,
+      });
+    }
+    if (!section.items?.length) return "";
     return renderNodeSection({
       heading: label,
       exportClass: "object_members",

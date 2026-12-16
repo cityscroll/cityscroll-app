@@ -359,8 +359,12 @@ month calendar and place-scoped filtering) and the interactive vendor profile be
 The Property directory at `/browse/property/` projects a single bounded
 [`property.browse@1`](capabilities/property.mjs) result into HTML and semantic XML. The
 [Pages read](site/property_capability_page.mjs) admits tax lots from the materialized disposition
-graph and active ZAP project lots. LL48, certificates of occupancy, and published tax liens attach
-by exact BBL. Each parcel reports how many of those process layers have evidence. Disposition
+graph, active ZAP project lots, and every exact ten-digit BBL named by the published parcel-spine
+manifest. The disposition graph alone left lots that appear only in the spine universe out of the
+directory. LL48, certificates of occupancy, and published tax liens still attach by exact BBL from
+their own materialized files. Each parcel reports how many of those process layers have evidence.
+The directory admission is checked by [`test/parcel_open_data_spines.test.mjs`](test/parcel_open_data_spines.test.mjs)
+together with the property fixture tests. Disposition
 notices without a parcel link remain searchable as separate notice records. Saved URLs with filters
 owned by the disposition explorer still serve that explorer. Pages serves a listed
 lot's directory evidence if its fuller parcel biography is unavailable. The

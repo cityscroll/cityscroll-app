@@ -1777,6 +1777,22 @@
       ]
     },
     {
+      "dataset_id": "parcel-open-data-spines",
+      "tier": "wave3",
+      "git_commit": false,
+      "paths": [
+        "site/data/parcel-spines"
+      ],
+      "owner_files": [
+        "tools/build_parcel_open_data_spines.mjs"
+      ],
+      "served_reader_files": [
+        "site/pages_edge.mjs",
+        "site/parcel_open_data_spines.mjs",
+        "site/property_capability_page.mjs"
+      ]
+    },
+    {
       "dataset_id": "property-cross-domain-lookup",
       "tier": "wave4",
       "git_commit": false,
