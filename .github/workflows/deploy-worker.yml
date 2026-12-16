@@ -96,6 +96,8 @@ jobs:
       - uses: ./.github/actions/ensure-lookup-tail-release
       - uses: ./.github/actions/ensure-procurement-read-model
       - uses: ./.github/actions/ensure-meetings-release
+      - name: Derive Near You board activity with current land positions
+        run: node tools/build_community_board_activity_lookup.mjs
       - name: Inspect bounded canary state
         id: stage_plan
         env:
@@ -211,6 +213,8 @@ jobs:
       - uses: ./.github/actions/ensure-lookup-tail-release
       - uses: ./.github/actions/ensure-procurement-read-model
       - uses: ./.github/actions/ensure-meetings-release
+      - name: Derive Near You board activity with current land positions
+        run: node tools/build_community_board_activity_lookup.mjs
       - name: Resolve Worker cost-control enforcement
         id: cost_enforcement
         env:

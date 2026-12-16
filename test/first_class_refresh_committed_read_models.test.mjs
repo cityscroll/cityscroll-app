@@ -114,6 +114,25 @@ test("community board activity lookup rebuilds with the derived JSON boundary", 
   assert.ok(constellation >= 0 && activity === constellation + 1, "activity lookup follows constellation in the derived order");
 });
 
+test("Near You CI and Worker builds derive board activity after restoring both source releases", () => {
+  for (const [file, jobs] of [
+    ["ci.yml", ["unit-family", "browser-journeys-pr"]],
+    ["deploy-worker.yml", ["stage", "deploy"]],
+  ]) {
+    const filename = path.join(REPO_ROOT, ".github/workflows", file);
+    const [workflow] = parseWorkflowText(readFileSync(filename, "utf8"), { filename });
+    for (const job of jobs) {
+      const { steps } = workflow.jobs[job];
+      const build = steps.findIndex((step) => step.run?.trim() === "node tools/build_community_board_activity_lookup.mjs");
+      for (const release of ["lookup-tail", "meetings"]) {
+        const restore = steps.findIndex((step) => step.uses === `./.github/actions/ensure-${release}-release`);
+        assert.ok(restore >= 0 && build > restore, `${file} ${job} needs ${release} before board activity`);
+      }
+      if (job === "unit-family") assert.equal(steps[build].if, "matrix.family != 'contract'");
+    }
+  }
+});
+
 test("both halves of the refresh run the rebuild", () => {
   // The hosted workflow refreshes everything a runner can reach; the
   // warehouse-held script refreshes the rest. Neither may commit inputs without

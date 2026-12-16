@@ -6,12 +6,9 @@ import {
 import {
   buildPeopleOrganizationsReadModel,
 } from "./people_organizations_read_model.mjs";
-import {
-  browseListState,
-  PEOPLE_ORGANIZATIONS_BROWSE_CONFIG,
-} from "./browse_list_contract.mjs";
+import { PEOPLE_ORGANIZATIONS_BROWSE_CONFIG } from "./browse_list_contract.mjs";
 import { renderBrowseView } from "./browse_view.mjs";
-import { buildPeopleListBrowseView } from "./people_organizations_surface.mjs";
+import { buildPeopleListBrowseView, buildPeopleListCapabilityPage } from "./people_organizations_surface.mjs";
 import { PEOPLE_ORGANIZATIONS_SURFACE } from "./browse_surface_contracts.mjs";
 
 export const BROWSE_CONCEPTS = Object.freeze({
@@ -218,7 +215,11 @@ function renderPeopleOrganizationsList(model) {
   const rows = Array.isArray(model?.rows) ? model.rows : [];
   if (!rows.length) return "";
   const config = PEOPLE_ORGANIZATIONS_BROWSE_CONFIG;
-  const state = browseListState(model, new URLSearchParams(), config);
+  // Render the same first page as the interactive list. The embedded model
+  // retains every row for filtering without walking every cursor at build time.
+  const params = new URLSearchParams();
+  const capabilityResult = buildPeopleListCapabilityPage(model, params);
+  const view = buildPeopleListBrowseView(model, params, { capabilityResult });
   const countSummary = Object.entries(model?.counts || {})
     .filter(([, count]) => Number(count) > 0)
     .map(([kind, count]) => rowKindCountLabel(kind, count))
@@ -245,7 +246,7 @@ function renderPeopleOrganizationsList(model) {
     <p class="browse-concept-count">${esc(rows.length.toLocaleString("en-US"))} typed rows</p>
     <h2 id="people-organizations-list-heading">People and organizations</h2>
     <p class="browse-concept-description">Search the current list. Every row names its record type; person links use exact identifiers, while notice-only hires remain separate.</p>
-    ${state.generatedAt ? `<p class="people-org-freshness" data-people-organizations-freshness>Updated ${esc(state.generatedAt)}</p>` : ""}
+    ${capabilityResult.generatedAt ? `<p class="people-org-freshness" data-people-organizations-freshness>Updated ${esc(capabilityResult.generatedAt)}</p>` : ""}
     <form class="people-org-search" role="search" data-people-organizations-search-form>
       <label for="people-organizations-search">Search people and organizations</label>
       <input id="people-organizations-search" type="search" autocomplete="off" placeholder="Search a name, agency, board, committee, or notice" data-people-organizations-search>
@@ -267,7 +268,7 @@ function renderPeopleOrganizationsList(model) {
       </select>
       <p class="people-org-search-summary" aria-live="polite" data-people-organizations-search-summary>${esc(countSummary)}</p>
     </form>
-    <div class="people-org-row-list" aria-live="polite" data-people-organizations-list data-browse-list-status="${esc(state.status)}">${renderBrowseView(buildPeopleListBrowseView(model, new URLSearchParams(), { limit: config.initialPageSize }))}</div>
+    <div class="people-org-row-list" aria-live="polite" data-people-organizations-list data-browse-list-status="published">${renderBrowseView(view)}</div>
     <p class="empty people-org-no-results" data-people-organizations-no-results hidden>No matching people or organizations in this published snapshot.</p>
     <button type="button" class="people-org-more" id="people-organizations-more" data-people-organizations-more${rows.length > config.initialPageSize ? "" : " hidden"}>Show more</button>
     <script type="application/json" data-people-organizations-model>${modelJson}</script>
