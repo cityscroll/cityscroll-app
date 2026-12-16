@@ -41,8 +41,9 @@ import {
   verifySlicedCanary,
 } from "./d1_canary.mjs";
 import { PLAN_SCHEMA, SNAPSHOT_SCHEMA, planDelta } from "./d1_delta_plan.mjs";
-import { D1_GENERATION_FENCE_SCHEMA, createFileLedger, createWranglerKvStore } from "./d1_generation_fence.mjs";
-import { loadManifest } from "./d1_manifest.mjs";
+import { D1_GENERATION_FENCE_SCHEMA, clearRecoveryPending, createFileLedger, createWranglerKvStore, noteRecoveryPending } from "./d1_generation_fence.mjs";
+import { assessRecoveryGuard, snapshotInputRevision } from "./guard_recovery_cleanup.mjs";
+import { loadManifest, manifestFingerprint } from "./d1_manifest.mjs";
 import { buildReconcileReport, selectReconcileScope } from "./d1_reconcile.mjs";
 import { createWranglerInvoker, runWrangler } from "./lib/wrangler_exec.mjs";
 
@@ -178,6 +179,60 @@ export function selectRecoveryVerifyScope({ manifest, sourceDocuments, policy })
   };
 }
 
+export function recoveryScopeForSnapshot({ snapshot, manifest = null, preservedSnapshotKey } = {}) {
+  if (typeof preservedSnapshotKey !== "string" || preservedSnapshotKey.length === 0) fail("missing preserved snapshot");
+  const source = manifest || loadManifest();
+  return {
+    manifest_fingerprint: manifestFingerprint(source),
+    input_revision: snapshotInputRevision(snapshot),
+    preserved_snapshot_key: preservedSnapshotKey,
+  };
+}
+
+async function assertProductionRecoveryGuard({ markerPath = null, fenceStore = null, snapshot = null, entry = "recovery" } = {}) {
+  const state = fenceStore ? await fenceStore.read() : null;
+  const decision = assessRecoveryGuard({
+    markerExists: Boolean(markerPath && existsSync(markerPath)),
+    state,
+    snapshot,
+    entry,
+  });
+  if (!decision.ok) fail(decision.reason);
+  return decision;
+}
+
+function bindRecoveryTransactions({ fenceStore, fenceLedger, generation, holder, fingerprint, adapter, appliedBatchStore, now }) {
+  const store = appliedBatchStore || adapter;
+  return {
+    commands: adapter.commands,
+    async execute(sql, batch) {
+      const checkpoint_id = applicationCheckpointId(fingerprint, batch, { generation, holder });
+      const noted = await noteRecoveryPending({
+        store: fenceStore, ledger: fenceLedger, generation, holder, fingerprint,
+        batch: { ...batch, checkpoint_id }, now: now(),
+      });
+      if (!noted.noted) fail(noted.reason || "recovery lease is not held");
+      return adapter.execute(sql, batch);
+    },
+    async has(batchId, batch) {
+      const committed = await store.has(batchId, batch);
+      if (committed && batch) {
+        const checkpoint_id = applicationCheckpointId(fingerprint, batch, { generation, holder });
+        await clearRecoveryPending({
+          store: fenceStore, ledger: fenceLedger, generation, holder, fingerprint,
+          batch: { batch_id: batchId, checkpoint_id },
+        });
+      }
+      return committed;
+    },
+    async listCommitted() {
+      if (typeof store.listCommitted !== "function") return [];
+      return store.listCommitted();
+    },
+    select: (...args) => store.select(...args),
+  };
+}
+
 export function snapshotKeyForGeneration(generation) {
   if (!Number.isInteger(generation) || generation < 1) fail("generation must be a positive integer");
   return `${D1_PUBLICATION_SNAPSHOT_KEY_PREFIX}${generation}`;
@@ -262,6 +317,7 @@ export async function runProductionDelta({
   monotonicNow = () => performance.now(),
   progressContext = null,
 }) {
+  await assertProductionRecoveryGuard({ fenceStore, snapshot: currentSnapshot, entry: "delta" });
   const plan = planDelta({ prior: priorSnapshot, current: currentSnapshot });
   if (plan.operation !== "delta") fail("ordinary publication accepted a non-delta plan");
   const batchOps = canaryBatchOpCap({ maxOpsPerBatch, policy });
@@ -381,6 +437,14 @@ export async function runMissingSnapshotRecovery({
     fail("missing-snapshot recovery requires a bootstrap recovery record");
   }
   if (currentSnapshot?.schema !== SNAPSHOT_SCHEMA) fail("current snapshot has the wrong schema");
+  await assertProductionRecoveryGuard({ fenceStore, snapshot: currentSnapshot });
+  const recoveryScope = recoveryScopeForSnapshot({
+    snapshot: currentSnapshot, manifest, preservedSnapshotKey: recovery.snapshot_key,
+  });
+  const bound = bindRecoveryTransactions({
+    fenceStore, fenceLedger, generation, holder, fingerprint, adapter, appliedBatchStore, now,
+  });
+  const knownCommittedBatchIds = new Set(await bound.listCommitted());
 
   const rebuildReason = reason
     ?? (recovery.reason === NO_DELTA_SNAPSHOT_BASELINE_REASON
@@ -392,7 +456,8 @@ export async function runMissingSnapshotRecovery({
 
   const publishReceipt = await publishBounded({
     batchPlan, manifest, fenceStore, fenceLedger, holder, fingerprint,
-    executor: adapter, appliedBatchStore, now, monotonicNow, recovery: true,
+    executor: bound, appliedBatchStore: bound, now, monotonicNow, recovery: true,
+    recoveryScope, knownCommittedBatchIds,
     progressContext: progressContext ? {
       ...progressContext,
       stage: "recover_missing_snapshot",
@@ -552,6 +617,13 @@ export function createWranglerD1PublicationAdapter({
       }
     },
     select,
+    async listCommitted() {
+      const rows = await select(
+        "SELECT batch_id FROM d1_publication_batches WHERE generation = ? AND fingerprint = ?",
+        [generation, fingerprint],
+      );
+      return rows.map((row) => row.batch_id).filter((batchId) => typeof batchId === "string");
+    },
     async has(batchId, batch = null) {
       const checkpointId = batch ? checkpointFor(batch) : batchId;
       const rows = await select("SELECT checkpoint_id FROM d1_publication_batches WHERE checkpoint_id = ?", [checkpointId]);

@@ -130,6 +130,21 @@ export function validateFenceState(state) {
       fail("state.baseline_generation must be a positive integer below state.generation");
     }
   }
+  if (Object.hasOwn(state, "recovery_scope") && state.recovery_scope != null) {
+    const scope = state.recovery_scope;
+    if (!scope || typeof scope !== "object") fail("state.recovery_scope must be an object");
+    if (!/^[a-f0-9]{64}$/.test(scope.manifest_fingerprint || "")) fail("state.recovery_scope.manifest_fingerprint must be a sha256");
+    if (!/^[a-f0-9]{64}$/.test(scope.input_revision || "")) fail("state.recovery_scope.input_revision must be a sha256");
+    if (typeof scope.preserved_snapshot_key !== "string" || scope.preserved_snapshot_key.length === 0) {
+      fail("state.recovery_scope.preserved_snapshot_key is required");
+    }
+  }
+  if (Object.hasOwn(state, "pending_transaction") && state.pending_transaction != null) {
+    const pending = state.pending_transaction;
+    if (typeof pending.batch_id !== "string" || typeof pending.checkpoint_id !== "string") {
+      fail("state.pending_transaction needs batch_id and checkpoint_id");
+    }
+  }
   return state;
 }
 
@@ -353,8 +368,130 @@ function refuseUnresolvedRecovery(prior, atMs) {
   }
 }
 
+function sameRecoveryScope(left, right) {
+  return left?.manifest_fingerprint === right?.manifest_fingerprint
+    && left?.input_revision === right?.input_revision
+    && left?.preserved_snapshot_key === right?.preserved_snapshot_key;
+}
+
+function pendingIdentity(batch) {
+  if (!batch?.batch_id || !batch?.checkpoint_id) fail("pending transaction needs batch_id and checkpoint_id");
+  return {
+    batch_id: batch.batch_id,
+    checkpoint_id: batch.checkpoint_id,
+    model_id: batch.model_id,
+    partition: batch.partition,
+    ordinal: batch.ordinal,
+  };
+}
+
+/**
+ * Record the single in-flight recovery transaction on the fence before its
+ * remote command starts. Lease expiry alone cannot prove the command finished.
+ */
+export async function noteRecoveryPending({
+  store, ledger = null, generation, holder, fingerprint, batch, now = Date.now(),
+}) {
+  requireStore(store);
+  const atMs = nowMs(now);
+  const identity = { generation, holder, fingerprint };
+  const prior = await readState(store);
+  if (!identityMatches(prior, identity) || prior.recovery !== true || !active(prior, atMs)) {
+    return { noted: false, reason: "recovery lease is not held", state: prior };
+  }
+  const next = { ...prior, pending_transaction: pendingIdentity(batch) };
+  const noted = await store.compareAndSet(prior.generation, next);
+  if (!noted) return { noted: false, reason: "concurrent recovery claim", state: await readState(store) };
+  await writeLedger(ledger, next);
+  return { noted: true, state: next };
+}
+
+/** Clear the in-flight marker only after the matching durable checkpoint is proved. */
+export async function clearRecoveryPending({
+  store, ledger = null, generation, holder, fingerprint, batch, now = Date.now(),
+}) {
+  requireStore(store);
+  const identity = { generation, holder, fingerprint };
+  const prior = await readState(store);
+  if (!identityMatches(prior, identity)) return { cleared: false, reason: "generation not held", state: prior };
+  if (!prior.pending_transaction) return { cleared: true, state: prior };
+  if (prior.pending_transaction.checkpoint_id !== batch?.checkpoint_id) {
+    return { cleared: false, reason: "pending transaction does not match the proved marker", state: prior };
+  }
+  const next = { ...prior, pending_transaction: null };
+  const cleared = await store.compareAndSet(prior.generation, next);
+  if (!cleared) return { cleared: false, reason: "concurrent recovery claim", state: await readState(store) };
+  await writeLedger(ledger, next);
+  return { cleared: true, state: next };
+}
+
+/**
+ * One serialized successor may continue an expired accepted recovery when the
+ * manifest, input revision, and preserved snapshot all match and any in-flight
+ * transaction is positively proved. Unknown outcomes stay fenced.
+ */
+export async function convergeRecoverySuccessor({
+  store, ledger = null, holder, fingerprint, recoveryScope, now = Date.now(), leaseMs = DEFAULT_LEASE_MS,
+  pendingResolved = false, disposition = null, requestedGeneration = null,
+}) {
+  requireStore(store);
+  requireString(holder, "holder");
+  if (!/^[a-f0-9]{64}$/.test(fingerprint || "")) fail("fingerprint must be a sha256 fingerprint");
+  if (!recoveryScope || !sameRecoveryScope(recoveryScope, recoveryScope)) fail("missing recovery proof");
+  if (!/^[a-f0-9]{64}$/.test(recoveryScope.manifest_fingerprint || "") || !/^[a-f0-9]{64}$/.test(recoveryScope.input_revision || "")) {
+    fail("missing recovery proof");
+  }
+  if (typeof recoveryScope.preserved_snapshot_key !== "string" || recoveryScope.preserved_snapshot_key.length === 0) {
+    fail("missing preserved snapshot");
+  }
+  const atMs = nowMs(now);
+  const prior = await readState(store);
+  if (!prior || prior.recovery !== true || prior.status !== "accepted") {
+    fail("missing recovery proof");
+  }
+  if (Number.isInteger(requestedGeneration) && prior.generation !== requestedGeneration) {
+    fail("stale generation");
+  }
+  if (prior.generation && Number.isInteger(requestedGeneration) && requestedGeneration > prior.generation) {
+    fail("stale generation");
+  }
+  if (active(prior, atMs)) {
+    if (prior.holder === holder) return { result: "held", claimed: true, resumed: false, generation: prior.generation, state: prior };
+    fail("concurrent recovery claim");
+  }
+  if (prior.fingerprint !== fingerprint) fail("changed input revision");
+  if (!prior.recovery_scope) fail("missing recovery proof");
+  if (!sameRecoveryScope(prior.recovery_scope, recoveryScope)) fail("changed input revision");
+  if (disposition === "killed" && !pendingResolved) fail("killed runner without proof of the in-flight transaction");
+  if (prior.pending_transaction && !pendingResolved) fail("pending remote transaction");
+  const next = {
+    ...prior,
+    holder,
+    lease_until: isoTimestamp(atMs + leaseMs),
+    pending_transaction: null,
+    recovery_scope: prior.recovery_scope,
+    successor_of: prior.holder,
+  };
+  const resumed = await store.compareAndSet(prior.generation, next);
+  if (!resumed) fail("concurrent recovery claim");
+  await writeLedger(ledger, next);
+  await store.appendAudit({
+    schema: D1_GENERATION_FENCE_AUDIT_SCHEMA,
+    event: "recovery_successor",
+    observed_at: isoTimestamp(atMs),
+    generation: prior.generation,
+    previous_holder: prior.holder,
+    holder,
+    preserved_snapshot_key: prior.recovery_scope.preserved_snapshot_key,
+  });
+  return { result: "resumed", claimed: true, resumed: true, generation: prior.generation, state: next };
+}
+
 /** Claim the next generation, or return a safe busy/lost-race result. */
-export async function claimGeneration({ store, ledger = null, holder, fingerprint, watermarks, now = Date.now(), leaseMs = DEFAULT_LEASE_MS }) {
+export async function claimGeneration({
+  store, ledger = null, holder, fingerprint, watermarks, now = Date.now(), leaseMs = DEFAULT_LEASE_MS,
+  recoveryResume = false, recoveryScope = null, pendingResolved = false, disposition = null,
+}) {
   requireStore(store);
   requireString(holder, "holder");
   if (!/^[a-f0-9]{64}$/.test(fingerprint || "")) fail("fingerprint must be a sha256 fingerprint");
@@ -362,6 +499,12 @@ export async function claimGeneration({ store, ledger = null, holder, fingerprin
   validateWatermarks(watermarks);
   const atMs = nowMs(now);
   const prior = await readState(store);
+  if (recoveryResume && prior?.status === "accepted" && prior.recovery === true && !active(prior, atMs)) {
+    return convergeRecoverySuccessor({
+      store, ledger, holder, fingerprint, recoveryScope, now: atMs, leaseMs,
+      pendingResolved, disposition, requestedGeneration: prior.generation,
+    });
+  }
   refuseUnresolvedRecovery(prior, atMs);
   if (active(prior, atMs)) {
     return { result: "busy", claimed: false, retry: true, generation: prior.generation, state: prior };
@@ -478,6 +621,7 @@ export function fenceOutcome({ result, reason, generation = null, holder = null,
  */
 export async function checkGenerationCommit({
   recovery = false,
+  recoveryScope = null,
   store, ledger = null, generation, holder, fingerprint, now = Date.now(),
   staleReadWaitMs = DEFAULT_STALE_READ_WAIT_MS, staleReadPollMs = DEFAULT_STALE_READ_POLL_MS, sleep = defaultSleep,
 }) {
@@ -516,11 +660,22 @@ export async function checkGenerationCommit({
     outcome: fenceOutcome({ result: "accepted", reason: "generation_held", generation, holder, state, observedAt: atMs }),
     state,
   });
+  if (recovery && recoveryScope && prior.recovery_scope && !sameRecoveryScope(prior.recovery_scope, recoveryScope)) {
+    return reject("recovery_input_changed", prior);
+  }
   if (prior.status === "accepted" && (!recovery || prior.recovery === true)) {
     await writeLedger(ledger, prior);
     return accept(prior);
   }
-  const next = { ...prior, status: "accepted", accepted_at: isoTimestamp(atMs), ...(recovery ? { recovery: true } : {}) };
+  const next = {
+    ...prior,
+    status: "accepted",
+    accepted_at: isoTimestamp(atMs),
+    ...(recovery ? {
+      recovery: true,
+      ...(recoveryScope || prior.recovery_scope ? { recovery_scope: prior.recovery_scope || recoveryScope } : {}),
+    } : {}),
+  };
   const accepted = await store.compareAndSet(prior.generation, next);
   if (!accepted) return reject("lost_race", await readState(store));
   await writeLedger(ledger, next);
@@ -721,9 +876,42 @@ async function main(argv) {
   if (args.command === "claim") {
     const snapshot = JSON.parse(readFileSync(required(args, "snapshot"), "utf8"));
     if (snapshot.schema !== SNAPSHOT_SCHEMA) fail("snapshot has the wrong schema");
+    let recoveryScope = null;
+    let pendingResolved = false;
+    if (args["resume-successor"] === true || args["resume-successor"] === "true") {
+      const prior = await store.read();
+      if (prior?.recovery === true) {
+        if (!prior.recovery_scope?.preserved_snapshot_key) fail("missing recovery proof");
+        const { recoveryScopeForSnapshot } = await import("./d1_production_delta.mjs");
+        recoveryScope = recoveryScopeForSnapshot({
+          snapshot,
+          preservedSnapshotKey: prior.recovery_scope.preserved_snapshot_key,
+        });
+      }
+      if (prior?.pending_transaction) {
+        if (!args.database) fail("pending remote transaction");
+        const { createWranglerD1PublicationAdapter } = await import("./d1_production_delta.mjs");
+        const adapter = createWranglerD1PublicationAdapter({
+          database: args.database,
+          config: args.config || "worker/wrangler.toml",
+          remote: args.remote !== "false",
+          generation: prior.generation,
+          holder: prior.holder,
+          fingerprint: prior.fingerprint,
+        });
+        pendingResolved = await adapter.has(prior.pending_transaction.batch_id, {
+          model_id: prior.pending_transaction.model_id,
+          partition: prior.pending_transaction.partition,
+          ordinal: prior.pending_transaction.ordinal,
+        });
+        if (!pendingResolved) fail("pending remote transaction");
+      }
+    }
     result = await claimGeneration({
       store, ledger, holder: required(args, "holder"), fingerprint: required(args, "fingerprint"),
       watermarks: watermarksFromSnapshot(snapshot), leaseMs: Number(args["lease-ms"] || DEFAULT_LEASE_MS),
+      recoveryResume: args["resume-successor"] === true || args["resume-successor"] === "true",
+      recoveryScope, pendingResolved,
     });
     writeGithubOutput(args["github-output"], { claimed: String(result.claimed), generation: result.generation ?? "" });
   } else if (args.command === "renew") {

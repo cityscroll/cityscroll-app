@@ -527,6 +527,8 @@ export async function publishBounded({
   monotonicNow = () => performance.now(),
   progressContext = null,
   recovery = false,
+  recoveryScope = null,
+  knownCommittedBatchIds = null,
 }) {
   if (!Number.isInteger(maxAttempts) || maxAttempts < 1) fail("maxAttempts must be a positive integer");
   if (!Number.isInteger(backoffMs) || backoffMs < 0) fail("backoffMs must be a non-negative integer");
@@ -579,7 +581,10 @@ export async function publishBounded({
   // The fence is settled once before any batch is rendered or executed, so a
   // stale generation is rejected without a single visible mutation — including
   // when its plan is empty or its checkpoint would otherwise resume mid-way.
-  const gate = await checkGenerationCommit({ recovery, store: fenceStore, ledger: fenceLedger, generation: batchPlan.generation, holder, fingerprint, now: now() });
+  const gate = await checkGenerationCommit({
+    recovery, recoveryScope, store: fenceStore, ledger: fenceLedger,
+    generation: batchPlan.generation, holder, fingerprint, now: now(),
+  });
   if (gate.fenced) {
     recordFenceRejection(receipt, gate, batchPlan.batches[resumeIndex(batchPlan.batches, receipt)] || null);
     writeCheckpoint(checkpointPath, receipt);
@@ -620,7 +625,11 @@ export async function publishBounded({
     // applicationCheckpointId). It is therefore authoritative after a lost
     // response or a same-generation retry, unlike a runner-local checkpoint
     // file. Markers from an abandoned prior generation must not match.
-    if (appliedBatchStore && await appliedBatchStore.has(batch.batch_id, batch)) {
+    // A successor may also pass batch ids already proved for this generation
+    // and fingerprint, and those skip the per-batch marker read.
+    const provedCommitted = knownCommittedBatchIds?.has(batch.batch_id) === true
+      || Boolean(appliedBatchStore && await appliedBatchStore.has(batch.batch_id, batch));
+    if (provedCommitted) {
       const recoveredAt = new Date(now()).toISOString();
       const committed = commitProgressBatch(receipt, {
         batch_id: batch.batch_id, model_id: batch.model_id, partition: batch.partition, ordinal: batch.ordinal,
@@ -640,7 +649,10 @@ export async function publishBounded({
 
     // A long publication re-checks the fence between batches: a generation that
     // is superseded partway through stops here rather than continuing to write.
-    const boundary = await checkGenerationCommit({ store: fenceStore, ledger: fenceLedger, generation: batchPlan.generation, holder, fingerprint, now: now() });
+    const boundary = await checkGenerationCommit({
+      store: fenceStore, ledger: fenceLedger, generation: batchPlan.generation, holder, fingerprint, now: now(),
+      recovery, recoveryScope,
+    });
     if (boundary.fenced) {
       recordFenceRejection(receipt, boundary, batch);
       writeCheckpoint(checkpointPath, receipt);

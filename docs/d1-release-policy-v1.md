@@ -112,6 +112,13 @@ outstanding transaction and reconcile the published data and snapshot before
 explicitly abandoning that generation or completing it with verification
 evidence. Preserve the last good snapshot throughout recovery.
 
+A later runner may continue that same generation only at a proved boundary.
+The manifest fingerprint, the input revision, and the preserved snapshot key
+must all match. Batches whose durable transaction marker is already committed
+are not written again. A killed runner, a missing proof, a changed input, a
+pending remote transaction, or a second live claim stops the resume. Nothing
+in that refusal abandons the generation or replaces the preserved snapshot.
+
 ## Watermark provenance in a receipt
 
 Each model in a publication receipt carries the lexicographic extremes of its
