@@ -160,6 +160,26 @@ directory, the manifest and its shards, in one release. A manifest that is
 missing or not JSON fails the builder check, so a release never advertises
 shards it does not contain. Resident pages read only the published files.
 
+## Owner epoch
+
+`owner-manifest.v1.json` names the current writer for each refresh member and
+the schedules those writers already use. The hosted all-tier workflow, a
+manual Actions dispatch, the warehouse job, and this legacy hook each ask
+`tools/refresh_owner_epoch.mjs` before acquisition and again before the final
+publication. A ticket is only an epoch and a digest. A credential does not
+renew it. A job that is already running cannot publish after the epoch of one
+of its members moves. Transferring one member of a shared builder leaves the
+other members with the writer they already have. The manifest keeps today's
+writers, leaves every schedule unchanged, and does not turn a switch on.
+
+```sh
+node --test test/refresh_owner_epoch.test.mjs
+node tools/refresh_owner_epoch.mjs --entry hosted-all-tier --phase acquire --scope owned
+```
+
+Reversal is reverting the commit that added the manifest check. The revert
+does not change producers, credentials, schedules, or incidents.
+
 ## Installing the scheduled job
 
 `com.cityscroll.first-class-refresh.plist` and `run-warehouse-refresh.sh` are a
