@@ -240,10 +240,11 @@ export function withBsaSessions(model, bsaIndex) {
   const held = new Set(model.rows.map((row) => row.meeting_id));
   const rows = extra.rows.filter((row) => row.source_system === "bsa_calendar" && !held.has(row.meeting_id));
   if (!rows.length) return model;
+  const existingBsa = model.rows.filter(row => row.source_system === "bsa_calendar").length;
   return {
     ...model,
     rows: [...model.rows, ...rows],
-    counts: { ...model.counts, total: model.rows.length + rows.length, bsa_calendar: rows.length },
+    counts: { ...model.counts, total: model.rows.length + rows.length, bsa_calendar: existingBsa + rows.length },
     sources: { ...model.sources, bsa_calendar: extra.sources.bsa_calendar },
   };
 }

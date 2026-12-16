@@ -371,3 +371,17 @@ test("only a matching successful output proves recovery, even when a different t
   assert.match(report, /Succeeded on retry.*a.json/);
   assert.doesNotMatch(report, /b\.json|c\.json/);
 });
+
+test("rebuild diagnostics include verification failures even when every writer succeeded", async () => {
+  const { refreshDiagnostics } = await import("../tools/first_class_refresh_health.mjs");
+  const report = refreshDiagnostics({ schema: "cityscroll.first_class_refresh_receipt.v1", commands: [] }, {
+    schema: "cityscroll.first_class_rebuild_receipt.v1",
+    steps: [{ id: "writer", status: "succeeded" }],
+    verification: { families: [
+      { family: "site-node", status: "failed", reason: "private path" },
+      { family: "worker", status: "succeeded" },
+    ] },
+  });
+  assert.match(report, /site-node.*verification/);
+  assert.doesNotMatch(report, /worker|private path/);
+});

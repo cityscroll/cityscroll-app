@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { withBsaSessions } from "../site/meetings_capability_page.mjs";
 import { createRequire } from "node:module";
 import test from "node:test";
 
@@ -113,4 +115,16 @@ test("published shared meeting rows never yield bare RequestDetail handoffs or m
 
   assert.ok(oathCount > 0, "fixture shared model should include OATH trial rows");
   assert.ok(pdcCount > 0, "fixture shared model should include PDC rows");
+});
+
+test("a BSA session in the shared model keeps its canonical route and publisher", () => {
+  const calendar = JSON.parse(readFileSync(new URL("../site/data/bsa_calendar.json", import.meta.url)));
+  const { rows } = withBsaSessions({ rows: [], generated_at: calendar.generated_at }, calendar);
+  assert.ok(rows.length > 0);
+  for (const row of rows) {
+    const { normalized, projection } = cardProjection(row);
+    assert.equal(normalized.meeting_id, row.meeting_id);
+    assert.equal(normalized.source_url, row.source_url);
+    assert.equal(projection.target?.href, meetingCanonicalHref(row.meeting_id));
+  }
 });

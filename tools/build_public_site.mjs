@@ -15,7 +15,7 @@ import { publicSiteSourceRoot, walkPublicSitePayload } from "./lib/public_site_p
 const scriptRoot = dirname(fileURLToPath(import.meta.url));
 
 function usage() {
-  console.error("Usage: node tools/build_public_site.mjs [--source-dir DIR] [--site-dir DIR]");
+  console.error("Usage: node tools/build_public_site.mjs [--source-dir DIR] [--site-dir DIR] [--capture-data officials]");
   process.exit(2);
 }
 
@@ -95,6 +95,16 @@ if (siteDir === sourceDir || siteDir === siteSource || siteDir.startsWith(`${sou
 }
 
 copyTree(siteSource, siteDir);
+// The refresh capture server has no Worker. Mirror only the two Worker data
+// routes the official and committee pages read, using the same inputs the
+// capture scripts use to select examples. Pages continues to exclude them.
+if (args["capture-data"]) {
+  if (args["capture-data"] !== "officials") usage();
+  mkdirSync(join(siteDir, "data"), { recursive: true });
+  for (const file of ["committee_graph_lookup.json", "person_hub_lookup.json"]) {
+    cpSync(join(siteSource, "data", file), join(siteDir, "data", file));
+  }
+}
 // Cloudflare Pages canonicalizes /index.html back to /. Publish the topic SPA
 // as a directory document so root hash ingress has a stable destination that
 // cannot collapse back onto the Near You home document.
