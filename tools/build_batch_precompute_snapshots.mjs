@@ -51,8 +51,13 @@ import {
 import {
   createCommittedAddressGeocoder,
   loadFullBoundaryLayers,
+  sanitizePublicFailure,
   workSiteResolverSources,
 } from "./lib/open_notice_work_site_resolver.mjs";
+
+// The snapshot reader classifies a missing local file. This builder publishes
+// that stable reason and does not keep the runner path.
+export { sanitizePublicFailure };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_DIR = path.join(ROOT, "site", "data");
@@ -310,20 +315,6 @@ async function main() {
         : `wrote ${path.relative(ROOT, row.path)} (${row.bytes} bytes)`,
     );
   }
-}
-
-// Committed artifacts are public. Node's ENOENT text includes the runner's
-// absolute path, which the home-path gate rejects, so a missing local snapshot
-// becomes a stable reason instead of that text.
-export function sanitizePublicFailure(error) {
-  const located = `${error?.path || ""}\n${error?.message || error || ""}`;
-  const missingFile = error?.code === "ENOENT" || error?.code === "EACCES" || located.includes("ENOENT");
-  if (missingFile || /\/(?:Users|home)\//.test(located)) {
-    if (located.includes("address-index")) return "address_index_unavailable";
-    if (located.includes("parcel-geography")) return "parcel_geography_unavailable";
-    return "local_input_unavailable";
-  }
-  return String(error?.message || error || "unavailable").replace(/\s+/g, " ").slice(0, 180);
 }
 
 // Text failure withholds both work-site placement and participation. A geocoder

@@ -5,8 +5,7 @@
 // 194 open solicitations, the same predicate and fields as money_default_open.
 
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
@@ -25,6 +24,7 @@ import {
 } from "../tools/lib/batch_precompute_snapshots.mjs";
 import { buildAll, openNoticeWorkSiteInput, sanitizePublicFailure } from "../tools/build_batch_precompute_snapshots.mjs";
 import { createCommittedAddressGeocoder } from "../tools/lib/open_notice_work_site_resolver.mjs";
+import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE = join(ROOT, "test", "fixtures", "batch-precompute");
@@ -293,10 +293,11 @@ test("a missing address index stays out of the published artifact and keeps part
   assert.equal(sanitizePublicFailure(Object.assign(new Error(`ENOENT: open '${otherPath}'`), { code: "ENOENT", path: otherPath })), "local_input_unavailable");
   assert.equal(sanitizePublicFailure(new Error("rfx-http-503")), "rfx-http-503");
 
-  const root = mkdtempSync(join(tmpdir(), "money-open-no-address-index-"));
-  assert.throws(() => createCommittedAddressGeocoder({ root, useFixtureFallback: false }), (error) => {
-    assert.equal(sanitizePublicFailure(error), "address_index_unavailable");
-    return true;
+  withTempDirSync("money-open-no-address-index", (root) => {
+    assert.throws(() => createCommittedAddressGeocoder({ root, useFixtureFallback: false }), (error) => {
+      assert.equal(sanitizePublicFailure(error), "address_index_unavailable");
+      return true;
+    });
   });
 
   const workSite = openNoticeWorkSiteInput({
