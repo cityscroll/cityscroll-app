@@ -18,6 +18,7 @@ import {
   registryDrift,
   describeDrift,
   rebuildProcessExitCode,
+  retainedReleaseDecision,
   runRebuildSequence,
   runRebuildSequenceAsync,
   unpublishedRebuildOutputs,
@@ -161,6 +162,89 @@ test("the staffing-exams first-class artifact's rebuild steps are registered and
     (staffing.step.after || []).includes("list-depth-closed-exams"),
     "staffing-exams must declare list-depth-closed-exams as a dependency, not just happen to run after it",
   );
+  const contracts = JSON.parse(readFileSync(path.join(REPO_ROOT, "site/data/source_contracts.json"), "utf8"));
+  const artifact = contracts.first_class_artifacts.find((row) => row.id === "staffing-exams");
+  assert.equal(staffing.step.retained_release_output, artifact.public_artifact_path);
+  assert.equal(staffing.step.retained_release_max_age_hours, artifact.hard_maximum_age_hours);
+});
+
+test("hosted publication retains a pinned staffing generation inside its hard maximum and fails closed after it", async () => {
+  const output = "site/data/staffing_exams.json";
+  const step = {
+    id: "staffing-exams",
+    command: ["tools/build_staffing_exams.mjs"],
+    retained_release_output: output,
+    retained_release_max_age_hours: 168,
+  };
+  const root = mkdtempSync(path.join(tmpdir(), "retained-staffing-release-"));
+  const artifactPath = path.join(root, output);
+  mkdirSync(path.dirname(artifactPath), { recursive: true });
+  writeFileSync(artifactPath, `${JSON.stringify({ open_window_as_of: "2026-12-10" })}\n`);
+  const releasePins = new Map([[output, "pinned-digest"]]);
+  try {
+    assert.deepEqual(
+      retainedReleaseDecision(step, { releasePins, root, buildDay: "2026-12-16" }),
+      { status: "skipped", skip_reason: "retained_release_pin", retained_clock: "2026-12-10", age_days: 6 },
+    );
+    const expired = retainedReleaseDecision(step, { releasePins, root, buildDay: "2026-12-18" });
+    assert.equal(expired.status, "failed");
+    assert.match(expired.reason, /168h hard maximum/);
+    assert.equal(retainedReleaseDecision(step, { root, buildDay: "2026-12-16" }), null);
+    assert.equal(
+      retainedReleaseDecision(step, { releasePins, root, buildDay: "" }).status,
+      "failed",
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+
+  for (const execute of [runRebuildSequence, runRebuildSequenceAsync]) {
+    const fixture = isolationFixture();
+    try {
+      fixture.registry.rebuild_sequence = [
+        { id: "root", command: ["tool.mjs", "root"], after: [] },
+        {
+          id: "staffing-exams",
+          command: ["tool.mjs", "staffing-exams"],
+          retained_release_output: output,
+          retained_release_max_age_hours: 168,
+          after: ["root"],
+        },
+        { id: "dependent", command: ["tool.mjs", "dependent"], after: ["staffing-exams"] },
+      ];
+      const kept = path.join(fixture.root, output);
+      mkdirSync(path.dirname(kept), { recursive: true });
+      writeFileSync(kept, `${JSON.stringify({ open_window_as_of: "2026-12-10" })}\n`);
+      const env = { ...process.env, CROL_BUILD_DAY: "2026-12-16" };
+      const { results } = await execute(fixture.registry, fixture.root, env, { releasePins });
+      const byId = Object.fromEntries(results.map((row) => [row.id, row]));
+      assert.equal(byId.root.status, "succeeded");
+      assert.equal(byId["staffing-exams"].status, "skipped");
+      assert.equal(byId["staffing-exams"].skip_reason, "retained_release_pin");
+      assert.equal(byId["staffing-exams"].retained_clock, "2026-12-10");
+      assert.equal(existsSync(fixture.marker("staffing-exams")), false);
+      assert.equal(byId.dependent.status, "succeeded");
+      assert.ok(existsSync(fixture.marker("dependent")));
+      const receipt = writeRebuildReceipt(fixture.root, results, { now: "2026-12-16T09:22:20.000Z" });
+      assert.equal(rebuildProcessExitCode(receipt), 0);
+
+      writeFileSync(kept, `${JSON.stringify({ open_window_as_of: "2026-12-10" })}\n`);
+      const expiredRun = await execute(fixture.registry, fixture.root, {
+        ...process.env,
+        CROL_BUILD_DAY: "2026-12-18",
+      }, { releasePins });
+      const expiredById = Object.fromEntries(expiredRun.results.map((row) => [row.id, row]));
+      assert.equal(expiredById["staffing-exams"].status, "failed");
+      assert.match(expiredById["staffing-exams"].reason, /hard maximum/);
+      assert.equal(expiredById.dependent.status, "skipped");
+      assert.equal(expiredById.dependent.blocked_by, "staffing-exams");
+      assert.equal(rebuildProcessExitCode(writeRebuildReceipt(fixture.root, expiredRun.results, {
+        now: "2026-12-18T00:00:00.000Z",
+      })), 1);
+    } finally {
+      rmSync(fixture.root, { recursive: true, force: true });
+    }
+  }
 });
 
 test("the private story-signal route is rebuilt after the comparative evaluation", () => {
