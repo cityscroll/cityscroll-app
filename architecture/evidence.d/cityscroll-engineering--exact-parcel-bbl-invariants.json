@@ -1,0 +1,21 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/exact-parcel-bbl-invariants",
+  "status": "implemented",
+  "fingerprint": "exact-parcel-bbl-invariants.v1",
+  "updated_at": "2026-12-16T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "exact-parcel-spine-resolver",
+      "path": "site/parcel_open_data_spines.mjs"
+    },
+    {
+      "id": "exact-parcel-spine-builder",
+      "path": "tools/build_parcel_open_data_spines.mjs"
+    },
+    {
+      "id": "exact-parcel-spine-invariant-checks",
+      "path": "test/parcel_open_data_spines_invariants.test.mjs"
+    }
+  ]
+}

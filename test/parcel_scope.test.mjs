@@ -33,6 +33,17 @@ const ll48Lookup = JSON.parse(readFileSync(
   "utf8",
 ));
 
+test("parcel refs stay distinct for neighboring lots and reject a trailing zero suffix", () => {
+  assert.equal(parcelRef("1000730008"), "bbl:1000730008");
+  assert.equal(parcelRef("1000730009"), "bbl:1000730009");
+  assert.equal(parcelRef("3000730008"), "bbl:3000730008");
+  assert.notEqual(parcelRef("1000730008"), parcelRef("1000730009"));
+  assert.notEqual(parcelRef("1000730008"), parcelRef("3000730008"));
+  assert.equal(parcelRef("1000730008.0"), "");
+  assert.equal(parcelRef("1000730008.00000000"), "");
+  assert.equal(parcelRef("1-00073-0008"), "");
+});
+
 test("parcel refs and scopes accept only exact ten-digit BBLs", () => {
   assert.equal(parcelRef("1020260015"), "bbl:1020260015");
   assert.equal(parcelRef("1-02026-0015"), "");
