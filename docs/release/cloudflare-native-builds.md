@@ -63,6 +63,17 @@ Each production pipeline writes its own deployment-health receipt
 when both independently verifiable receipts match the merged source SHA; runtime
 digest or scheduler receipts are not substitutes.
 
+`deploy-worker` uses the `worker-deploy` concurrency group with
+`cancel-in-progress: false`. A newer push cancels a still-pending run in that
+group. That cancellation, a still-queued job, a failing canary, a partial
+publication, a stale receipt, or an unchanged older healthy commit is not a new
+live release. `tools/release_catchup_proof.mjs` records the terminal state as
+stopped, superseded, incomplete, or recovered. Recovery requires a descendant
+proven by ancestry, successful worker deploy, Pages deploy, and live smoke, and
+live health — including the exact identifier probes named by the public
+Checkbook anchor — correlated to that same production commit. The standing
+deploy workflows remain the production checks.
+
 ## Configured Worker cron triggers
 
 Wrangler rewrites cron configuration on every deploy, so these four schedules
