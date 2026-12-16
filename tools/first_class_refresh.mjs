@@ -20,6 +20,10 @@ import {
   LOOKUP_TAIL_RECEIPT,
 } from "./lib/release_input_paths.mjs";
 import { SPINE_SOURCE_PATH, sha256Bytes } from "./lib/procurement_index_coherence.mjs";
+import {
+  councilAcquisitionChildEnv,
+  ESTATE_LEGISTAR_TOKEN_FLAG,
+} from "./lib/council_acquisition_child_env.mjs";
 import { hostedReleasePins, withPublicationCheckpoint } from "./lib/refresh_publication.mjs";
 import { withTempDirSync } from "./lib/with_temp_dir.mjs";
 
@@ -967,6 +971,9 @@ export function runRefreshCommands(registry, options = {}) {
       runRefreshCommands(registry, { ...options, isolatePaths: null, deliveryOwners: owners, checkpoint }), options.releasePins);
   }
   const stepTimeoutMs = resolveStepTimeoutMs(options);
+  const baseEnv = options.env || process.env;
+  const estateLegistarToken = baseEnv[ESTATE_LEGISTAR_TOKEN_FLAG] === "1" && baseEnv.GITHUB_ACTIONS !== "true";
+  delete baseEnv[ESTATE_LEGISTAR_TOKEN_FLAG];
   const now = validInstant(options.now || new Date().toISOString());
   const rail = options.rail || "all";
   if (!FIRST_CLASS_REFRESH_RAILS.includes(rail)) {
@@ -1037,16 +1044,19 @@ export function runRefreshCommands(registry, options = {}) {
     const tool = command[1];
     const log = /^[a-zA-Z0-9_./-]+$/.test(tool) ? options.actionsLog : null;
     log?.(`::group::${tool}`);
+    const spawnOptions = {
+      cwd: root,
+      stdio: options.stdio || "inherit",
+      timeout: stepTimeoutMs,
+      killSignal: "SIGKILL",
+      maxBuffer: 1024 * 1024,
+    };
+    const childEnv = councilAcquisitionChildEnv(command, baseEnv, estateLegistarToken);
+    if (childEnv) spawnOptions.env = childEnv;
     const result = (options.spawn || spawnSync)(
       command[0] === "node" ? process.execPath : command[0],
       [join(root, command[1]), ...command.slice(2)],
-      {
-        cwd: root,
-        stdio: options.stdio || "inherit",
-        timeout: stepTimeoutMs,
-        killSignal: "SIGKILL",
-        maxBuffer: 1024 * 1024,
-      },
+      spawnOptions,
     );
     log?.("::endgroup::");
     options.checkpoint?.(result);
