@@ -1,0 +1,29 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/recipient-trust-invariants",
+  "status": "implemented",
+  "fingerprint": "recipient-trust-invariants.v1",
+  "updated_at": "2026-12-16T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "recipient-suppression-authority",
+      "path": "worker/src/lib/recipient_suppression.mjs"
+    },
+    {
+      "id": "operator-quarantine-authority",
+      "path": "worker/src/lib/operator_quarantine.mjs"
+    },
+    {
+      "id": "welcome-claim-ledger",
+      "path": "worker/src/lib/welcome_outbox.mjs"
+    },
+    {
+      "id": "recipient-delivery-trust-note",
+      "path": "docs/recipient-delivery-trust.md"
+    },
+    {
+      "id": "recipient-trust-invariant-checks",
+      "path": "worker/test/recipient_trust_invariants.test.mjs"
+    }
+  ]
+}

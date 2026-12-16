@@ -1,4 +1,6 @@
 import { fixtureRecipient } from "./helpers/mail_recipient.mjs";
+// Route, pack, and sign-in enrollment cases. The exhaustive hold matrix and
+// welcome event-order replay live in recipient_trust_invariants.test.mjs.
 // Enrollment abuse instrumentation (Item 2): bounded pseudonymous signup-decision
 // receipts, per-route accepted-volume ceiling, transactional-mail budget, and
 // per-route temporary containment, verified across every enrollment pathway —
