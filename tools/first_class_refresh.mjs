@@ -1012,7 +1012,10 @@ export function runRefreshCommands(registry, options = {}) {
       status: "skipped",
       exit_code: null,
       ...(deliveryOwner ? { delivery_owner: deliveryOwner } : {}),
-      reason: deliveryOwner
+      ...(deliveryOwner === "r2-release-pin" ? { retained_generation: true } : {}),
+      reason: deliveryOwner === "r2-release-pin"
+        ? "retained the verified generation because this producer is coupled to a pinned release"
+        : deliveryOwner
         ? `delivered by ${deliveryOwner}: the warehouse publisher stages and activates this cohort and builds read it as a pinned group; the hosted rail neither acquires nor commits it`
         : "not hosted-required (hosted_refresh_required: false); the warehouse-backed refresh rail owns this acquisition",
     });

@@ -14,6 +14,7 @@ import { withTempDirSync } from "./with_temp_dir.mjs";
 export function hostedReleasePins(root) {
   const pins = new Map();
   const directory = join(root, "ops/first-class-refresh");
+  let landCatalog;
   for (const { id } of PINNED_R2_COHORTS) {
     const filename = id.replaceAll("_", "-") + "-release-pin.json";
     const pin = JSON.parse(readFileSync(join(directory, filename), "utf8"));
@@ -25,8 +26,18 @@ export function hostedReleasePins(root) {
           throw new Error(`invalid or duplicate release input: ${path}`);
         }
         pins.set(path, sha256);
+        if (dataset.dataset_id === "land-project-catalog") landCatalog = path;
       }
     }
+  }
+  // CI rebuilds the pinned catalog from both its pinned warehouse input
+  // and a tracked defaults document. The catalog authenticates the latter.
+  if (landCatalog) {
+    verifyReleasePins(root, new Map([[landCatalog, pins.get(landCatalog)]]));
+    const { path, sha256 } = JSON.parse(readFileSync(join(root, landCatalog), "utf8")).sources.defaults;
+    if (path !== "site/data/land_default_ulurp.json" || !/^[a-f0-9]{64}$/.test(sha256) ||
+        (pins.has(path) && pins.get(path) !== sha256)) throw new Error("invalid Land defaults binding");
+    pins.set(path, sha256);
   }
   return pins;
 }

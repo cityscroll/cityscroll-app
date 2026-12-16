@@ -1683,7 +1683,7 @@ test("hosted Git refresh keeps release inputs immutable across successful writer
     assert.ok(!ran.some(tool => tool.endsWith("/acquire.mjs")));
     assert.deepEqual(receipt.commands.find(row => row.delivery_owner === "r2-release-pin")?.artifact_paths,
       [rel, "site/sibling.json"]);
-    assert.equal(receipt.status, "succeeded");
+    assert.equal(receipt.status, "partial");
     const warehouse = runRefreshCommands(registry, { root, now: WAREHOUSE_RUN_AT, all: true,
       spawn() { return { status: 0 }; } });
     assert.ok(warehouse.commands.some(row => row.command[1] === "tools/acquire.mjs" && row.status === "succeeded"));
@@ -1700,7 +1700,9 @@ test("the hosted publication boundary covers every hydrated cohort and rejects d
       for (const { path, sha256 } of dataset.files) expected.set(path, sha256);
     }
   }
-  assert.deepEqual(pins, expected);
+  const direct = new Map(pins);
+  direct.delete("site/data/land_default_ulurp.json");
+  assert.deepEqual(direct, expected);
   withTempDirSync("hosted-check", root => {
     const [path, digest] = pins.entries().next().value;
     const one = new Map([[path, digest]]);
@@ -1708,5 +1710,27 @@ test("the hosted publication boundary covers every hydrated cohort and rejects d
     mkdirSync(dirname(join(root, path)), { recursive: true });
     writeFileSync(join(root, path), "mutated by verification");
     assert.throws(() => verifyReleasePins(root, one), /missing or mismatched/);
+  });
+});
+
+test("a pinned Land catalog binds the tracked defaults CI uses to reproduce it", () => {
+  const catalog = [...hostedReleasePins(ROOT).keys()].find(name => name.endsWith("/land_project_catalog.json"));
+  const source = JSON.parse(readFileSync(join(ROOT, catalog), "utf8")).sources.defaults;
+  const item = canonical().first_class_artifacts.find(a => a.id === "land-default");
+  assert.equal(source.path, item.public_artifact_path);
+  const pins = hostedReleasePins(ROOT);
+  assert.equal(pins.get(source.path), source.sha256);
+  verifyReleasePins(ROOT, new Map([[source.path, source.sha256]]));
+  withTempDirSync("land-input", root => {
+    const file = join(root, source.path);
+    mkdirSync(dirname(file), { recursive: true });
+    copyFileSync(join(ROOT, source.path), file);
+    const receipt = runRefreshCommands({ first_class_artifacts: [item] }, {
+      root, now: WAREHOUSE_RUN_AT, all: true, rail: "hosted", isolatePaths: ["site"],
+      releasePins: new Map([[source.path, source.sha256]]),
+      spawn() { throw new Error("defaults cannot advance independently of the catalog"); },
+    });
+    assert.equal(receipt.commands[0].retained_generation, true);
+    assert.equal(receipt.status, "partial");
   });
 });

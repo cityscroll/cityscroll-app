@@ -419,7 +419,10 @@ script publishes evidence pages whenever their source families refresh.
 The hosted Git refresh consumes pinned releases. It checks the input digests
 before acquisition, before rebuild and after verification. A producer shared
 with a pinned dataset belongs to the warehouse, even when only its tracked
-sibling is due. The acquisition receipt records that ownership. After each
+sibling is due. The acquisition receipt records retained generations as
+partial. The Land catalog also binds its Git defaults by digest. Updating
+those defaults requires a matching catalog release. A retained generation
+keeps its old vintage and remains subject to its hard maximum age. After each
 successful command, the publication checkpoint restores incidental writes
 to the pinned inputs before dependent commands run. Failed commands still
 roll back their whole publication footprint.
