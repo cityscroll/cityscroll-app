@@ -338,12 +338,33 @@ export function buildSubjectDigest(shard) {
     && Number.isFinite(budget.amount_usd)
     && budget.amount_usd > 0
     && budget.raw
+    && budget.meaning === "solicitation_budget"
+    && budget.currency === "USD"
+    && typeof budget.source_ref === "string"
+    && budget.source_ref.length > 0
     ? budget.amount_usd
     : null;
+
+  const estimates = [];
+  for (const row of rows) {
+    for (const fact of row?.facts || []) {
+      if (fact?.id !== "explicit-cost-estimate") continue;
+      const minUsd = fact.value?.min_usd;
+      const maxUsd = fact.value?.max_usd;
+      const page = fact.pdf_page;
+      const sourceRef = typeof fact.source_ref === "string" ? fact.source_ref : "";
+      if (!(typeof minUsd === "number" && minUsd > 0 && typeof maxUsd === "number" && maxUsd >= minUsd)) continue;
+      if (!Number.isSafeInteger(page) || page < 1 || !sourceRef) continue;
+      estimates.push({ min_usd: minUsd, max_usd: maxUsd, page, source_ref: sourceRef });
+    }
+  }
+  const packetEstimate = estimates.length === 1 ? estimates[0] : null;
 
   return {
     rfp_id: String(shard?.subject?.rfp_id || ""),
     estimated_value_usd: estimatedValueUsd,
+    estimated_value_source_ref: estimatedValueUsd != null ? budget.source_ref : null,
+    packet_estimate: packetEstimate,
     documents_read: rows.length,
     pages_read: pagesRead,
     facts_count: allFacts.length,

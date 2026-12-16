@@ -999,6 +999,78 @@ function genericSolicitationProjection({ document = {}, index, pageCount }) {
   };
 }
 
+const ESTIMATE_HEADING = /^(?:engineer['’]s estimate|estimated (?:construction cost|cost(?: range)?|value))\b/i;
+const ESTIMATE_PRICE = /^\s*[:–-]?\s*\$([\d,.]+)(?:\s*(?:-|–|—|to)\s*\$([\d,.]+))?\s*$/i;
+const POSITIVE_USD = /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?$/;
+
+function positiveUsd(raw) {
+  const digits = String(raw ?? "").replace(/^\$/, "");
+  if (!POSITIVE_USD.test(digits)) return null;
+  const amount = Number(digits.replaceAll(",", ""));
+  if (!Number.isFinite(amount) || amount <= 0 || amount > Number.MAX_SAFE_INTEGER / 100) return null;
+  return amount;
+}
+
+/**
+ * One explicit dollar estimate or ordered range on its own line.
+ * Insurance limits, bonds, damages, unit prices, and a second estimate abstain.
+ */
+export function extractExplicitCostEstimate(pages = []) {
+  let found = null;
+  for (const page of Array.isArray(pages) ? pages : []) {
+    const pageNumber = Number.isInteger(page?.page_number) ? page.page_number : page?.page;
+    const body = page?.text ?? page?.normalized_text ?? "";
+    for (const line of String(body).split(/[\r\n]+/)) {
+      const trimmed = line.trim();
+      const label = trimmed.match(ESTIMATE_HEADING);
+      if (!label) continue;
+      const pair = trimmed.slice(label[0].length).match(ESTIMATE_PRICE);
+      if (!pair || !Number.isSafeInteger(pageNumber) || pageNumber < 1 || found) return null;
+      const minUsd = positiveUsd(pair[1]);
+      const maxUsd = positiveUsd(pair[2] ?? pair[1]);
+      if (minUsd == null || maxUsd == null || maxUsd < minUsd) return null;
+      const base = String(page?.source_ref || "").split("#")[0];
+      found = {
+        min_usd: minUsd,
+        max_usd: maxUsd,
+        page: pageNumber,
+        source_ref: base ? `${base}#page=${pageNumber}` : null,
+        excerpt: trimmed,
+      };
+    }
+  }
+  return found;
+}
+
+function attachExplicitCostEstimate(projection, document, pages) {
+  const stamped = (Array.isArray(pages) ? pages : []).map((page) => ({
+    ...page,
+    source_ref: page?.source_ref || document?.official_url || document?.source_ref || null,
+  }));
+  const found = extractExplicitCostEstimate(stamped);
+  if (!found?.source_ref) return projection;
+  if ((projection.facts || []).some((fact) => fact?.id === "explicit-cost-estimate")) return projection;
+  const fact = Object.freeze({
+    id: "explicit-cost-estimate",
+    role: "solicitation_instructions",
+    subject: "Explicit cost estimate",
+    applicability: "informational",
+    value: Object.freeze({ min_usd: found.min_usd, max_usd: found.max_usd }),
+    basis: "verbatim explicit dollar estimate",
+    condition: null,
+    pdf_page: found.page,
+    locator: "explicit_cost_estimate",
+    source_ref: found.source_ref,
+    ...citation(found.excerpt),
+  });
+  const roles = new Set([...(projection.roles || []), fact.role]);
+  return Object.freeze({
+    ...projection,
+    roles: Object.freeze([...roles].sort()),
+    facts: Object.freeze([...(projection.facts || []), fact]),
+  });
+}
+
 /** Read one extracted document without OCR, models, or publisher requests. */
 export function readNavigatorDocumentFacts({ document = {}, pages = [], pageCount = document.page_count ?? null, sha256 = document.sha256 } = {}) {
   const index = pageIndex(pages);
@@ -1029,7 +1101,7 @@ export function readNavigatorDocumentFacts({ document = {}, pages = [], pageCoun
             ...citation(null),
           })]),
         };
-  return Object.freeze(projection);
+  return Object.freeze(attachExplicitCostEstimate(projection, document, pages));
 }
 
 function projectionCacheKey(extractionKey = {}) {

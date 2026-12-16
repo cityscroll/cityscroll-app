@@ -30,6 +30,8 @@ export const RELEASE_DATE_EXTENSION_TOKEN = "release_date_extension_after_notice
 export const RELEASE_DATE_REISSUED_TOKEN = "release_date_reissued_after_notice";
 export const DUE_DATETIME_EXTENDED_TOKEN = "due_datetime_extended_in_passport";
 export const EPIN_ROUND_DISAMBIGUATED_TOKEN = "epin_round_disambiguated_by_due_date";
+export const EPIN_ROUND_UNIQUE_RELEASED_TOKEN = "epin_round_unique_released";
+export const EPIN_ROUND_UNIQUE_RELEASED_DUE_TOKEN = "epin_round_unique_released_due_date";
 export const CITY_RECORD_BASIS = Object.freeze([
   "city_record_request_page_observed",
   "city_record_attachment_request_id_matches",
@@ -54,6 +56,8 @@ const BASIS_ORDER = Object.freeze([
   "due_datetime_equal",
   DUE_DATETIME_EXTENDED_TOKEN,
   "single_feed_row_for_epin",
+  EPIN_ROUND_UNIQUE_RELEASED_TOKEN,
+  EPIN_ROUND_UNIQUE_RELEASED_DUE_TOKEN,
   EPIN_ROUND_DISAMBIGUATED_TOKEN,
   "navigator_round_observed",
   "navigator_displayed_id_equals_bpm_id_numeric",
@@ -104,6 +108,8 @@ const BASIS_PHRASE = Object.freeze({
   due_datetime_equal: "the due dates and times match",
   due_datetime_extended_in_passport: "PASSPort carries a later extended due date for this solicitation",
   single_feed_row_for_epin: "the EPIN has a single round",
+  epin_round_unique_released: "exactly one PASSPort round for this EPIN is Released",
+  epin_round_unique_released_due_date: "exactly one Released round matches this notice's due date",
   epin_round_disambiguated_by_due_date: "the extension round was uniquely selected by matching due date and latest release within one BPM id",
   navigator_round_observed: "the public file page for that round was read",
   navigator_displayed_id_equals_bpm_id_numeric: "the page's displayed id equals the round's id",
@@ -507,6 +513,29 @@ function cityRecordListingEntry(notice, attachments, observations, asOf) {
   }, CITY_RECORD_SOURCE_NAME), asOf);
 }
 
+function dueStamp(value) {
+  return parsePublisherClock(value)?.stamp || null;
+}
+
+/**
+ * Multi-round EPINs bind only when status and due date leave one candidate.
+ * Several Released rounds that share a due date stay ambiguous.
+ */
+function selectUniqueReleasedRound(notice, rounds) {
+  const released = rounds.filter((row) => row?.status === "Released");
+  if (released.length === 1) {
+    return { row: released[0], token: EPIN_ROUND_UNIQUE_RELEASED_TOKEN };
+  }
+  if (released.length <= 1) return null;
+  const noticeDue = dueStamp(notice?.due_date);
+  if (!noticeDue) return { row: null, token: null };
+  const matchingDue = released.filter((row) => dueStamp(row?.due_date) === noticeDue);
+  if (matchingDue.length === 1) {
+    return { row: matchingDue[0], token: EPIN_ROUND_UNIQUE_RELEASED_DUE_TOKEN };
+  }
+  return { row: null, token: null };
+}
+
 function disambiguateExtensionRound(notice, rounds, epin) {
   if (rounds.length <= 1) return null;
   if (!BID_EXTENSION_PREFIX.test(cleanText(notice?.short_title))) return null;
@@ -547,8 +576,14 @@ function bindPassportNotice(notice, rows, pages, observations, asOf) {
   if (rounds.length === 1) {
     row = rounds[0];
   } else {
-    row = disambiguateExtensionRound(notice, rounds, join.epin);
-    roundToken = EPIN_ROUND_DISAMBIGUATED_TOKEN;
+    const released = selectUniqueReleasedRound(notice, rounds);
+    if (released) {
+      row = released.row;
+      roundToken = released.token;
+    } else {
+      row = disambiguateExtensionRound(notice, rounds, join.epin);
+      roundToken = EPIN_ROUND_DISAMBIGUATED_TOKEN;
+    }
   }
   if (!row) {
     return missing(notice, asOf, "ambiguous_epin", {
