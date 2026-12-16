@@ -416,3 +416,66 @@ test("A1–A4: retained families travel incomplete spine → merge → builder �
     },
   });
 });
+
+test("a published PASSPort estimated procurement value is a solicitation budget and a blank control stays missing", async () => {
+  const { procurementSourceRecordsFromMaterializations } = await import("../tools/build_shared_procurement_read_model.mjs");
+  const generatedAt = "2026-12-16T00:00:00.000Z";
+  const sourceRef = "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/38283#body_x_tabc_rfp_ext_prxrfp_ext_x_txtRfpEpv";
+  const spine = {
+    generated_at: generatedAt,
+    rows: {
+      passport_rfx: [
+        {
+          rfp_id: "38283",
+          bpm_id: "38283",
+          epin: "84627B3828",
+          procurement_name: "Anonymized public solicitation",
+          estimated_procurement_value: { raw: "2,000,000.00", amount_usd: 2000000, source_ref: sourceRef },
+        },
+        {
+          rfp_id: "37467",
+          bpm_id: "37467",
+          epin: "84627B3746",
+          procurement_name: "Blank estimated value",
+          estimated_procurement_value: { raw: null, amount_usd: null, source_ref: sourceRef.replace("38283", "37467") },
+        },
+        {
+          rfp_id: "30002",
+          bpm_id: "30002",
+          epin: "84627B3000",
+          procurement_name: "No estimated value published",
+        },
+      ],
+    },
+  };
+  const records = procurementSourceRecordsFromMaterializations(
+    spine,
+    { rows: [] },
+    { fixtures: [] },
+    null,
+    { retainedFamilies: null },
+  ).filter((row) => row.source_system === "passport_public_rfx");
+  const model = buildSharedProcurementReadModel({
+    sourceRecords: records,
+    generatedAt,
+    now: generatedAt,
+  });
+  const snapshotFor = (rfpId) => model.observations.find((row) => row.snapshot.rfp_id === rfpId).snapshot;
+  const published = snapshotFor("38283").fields.budget;
+  assert.equal(published.meaning, "solicitation_budget");
+  assert.equal(published.origin, "published");
+  assert.equal(published.raw, "2,000,000.00");
+  assert.equal(published.amount_usd, 2000000);
+  assert.equal(published.currency, "USD");
+  assert.equal(published.source_ref, sourceRef);
+  const served = model.rows.find((row) => (row.source_observation_refs || []).some((ref) => ref.endsWith(":38283")));
+  assert.equal(served.fields.budget.amount_usd, 2000000);
+  assert.equal(served.fields.budget.origin, "published");
+  const blank = snapshotFor("37467").fields.budget;
+  assert.equal(blank.origin, "missing");
+  assert.equal(blank.amount_usd, null);
+  assert.equal(blank.raw, null);
+  assert.equal(snapshotFor("30002").fields, undefined);
+  const untouched = model.rows.find((row) => (row.source_observation_refs || []).some((ref) => ref.endsWith(":30002")));
+  assert.equal(Object.hasOwn(untouched, "fields"), false);
+});

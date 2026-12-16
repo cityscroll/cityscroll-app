@@ -71,6 +71,60 @@ function normalizedNumericId(value) {
   return /^\d+$/.test(text) ? String(Number.parseInt(text, 10)) : null;
 }
 
+const ESTIMATED_PROCUREMENT_VALUE_LABEL = "Estimated Procurement Value";
+const POSITIVE_USD_TEXT = /^(?:\$)?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?$/;
+
+function attributeValue(tag, name) {
+  const match = String(tag || "").match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i"));
+  return match ? (match[1] ?? match[2] ?? match[3] ?? "") : null;
+}
+
+/**
+ * Read the public Estimated Procurement Value control. The amount is published
+ * only when the labeled input is a positive USD figure. A blank, zero, or
+ * non-numeric control stays explicit and is never coerced into a budget.
+ */
+export function parseEstimatedProcurementValue(html, { navigatorUrl = null } = {}) {
+  const source = String(html || "");
+  let controlId = null;
+  for (const match of source.matchAll(/<label\b([^>]*)>([\s\S]*?)<\/label>/gi)) {
+    if (cleanText(match[2]) !== ESTIMATED_PROCUREMENT_VALUE_LABEL) continue;
+    controlId = attributeValue(match[1], "for");
+    break;
+  }
+  if (!controlId) return null;
+  const input = source.match(new RegExp(`<input\\b([^>]*\\bid\\s*=\\s*(?:"${controlId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"|'${controlId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}')[^>]*)>`, "i"));
+  const rawText = cleanText(attributeValue(input?.[1] || "", "value") || "");
+  const page = navigatorUrl ? String(navigatorUrl).split("#")[0] : "";
+  let amountUsd = null;
+  if (rawText && POSITIVE_USD_TEXT.test(rawText)) {
+    const numeric = Number(rawText.replace(/[$,]/g, ""));
+    if (Number.isFinite(numeric) && numeric > 0) amountUsd = numeric;
+  }
+  return Object.freeze({
+    raw: rawText || null,
+    amount_usd: amountUsd,
+    source_ref: page ? `${page}#${controlId}` : controlId,
+  });
+}
+
+export function solicitationBudgetFact(estimated) {
+  const amount = estimated?.amount_usd;
+  const published = typeof amount === "number"
+    && Number.isFinite(amount)
+    && amount > 0
+    && typeof estimated?.raw === "string"
+    && estimated.raw.length > 0;
+  return Object.freeze({
+    meaning: "solicitation_budget",
+    origin: published ? "published" : "missing",
+    raw: published ? estimated.raw : (estimated?.raw || null),
+    amount_usd: published ? amount : null,
+    currency: "USD",
+    source_ref: estimated?.source_ref || null,
+  });
+}
+
 export function navigatorUrlForRfpId(rfpId) {
   const id = String(rfpId ?? "").trim();
   if (!/^\d{3,}$/.test(id)) throw new Error(`invalid rfp_id ${JSON.stringify(rfpId)}`);
@@ -170,6 +224,7 @@ export function parseNavigatorRfxHtml(html, { navigatorUrl = NAVIGATOR_BASE_URL 
     lot_label: cleanText(identity[2]) || null,
     round_label: cleanText(identity[3]),
     documents: Object.freeze([...documentsById.values()]),
+    estimated_procurement_value: parseEstimatedProcurementValue(source, { navigatorUrl }),
   };
 }
 
@@ -734,6 +789,9 @@ export async function observeNavigatorRfxDocuments({
       agency: target.row.agency || null,
       navigator_url: navigatorUrl,
       observed_at: retrievedAt,
+      fields: {
+        budget: solicitationBudgetFact(parsed.estimated_procurement_value),
+      },
     };
     const observation = {
       access_mode: "anonymous-direct-http",

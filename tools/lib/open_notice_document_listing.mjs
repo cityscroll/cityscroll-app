@@ -277,6 +277,7 @@ export function listNavigatorDocuments(html) {
     failure: null,
     displayed_id: parsed.displayed_id,
     round_label: parsed.round_label,
+    estimated_procurement_value: parsed.estimated_procurement_value,
     documents: parsed.documents.map((document) => ({
       document_id: document.document_id,
       name: document.label.replace(/&lt;/gi, "<").replace(/&gt;/gi, ">"),
@@ -643,6 +644,9 @@ function bindPassportNotice(notice, rows, pages, observations, asOf) {
     round_label: navigator.list.round_label,
     displayed_id: navigator.list.displayed_id,
     navigator_url: navigatorUrlForRfpId(rfpId),
+    ...(navigator.list.estimated_procurement_value
+      ? { estimated_procurement_value: navigator.list.estimated_procurement_value }
+      : {}),
     file_count: files.length,
     page_count_total: pageTotal(files),
     page_unit: "pages",

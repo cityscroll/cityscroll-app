@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
+import { listNavigatorDocuments } from "../tools/lib/open_notice_document_listing.mjs";
 import {
   MAX_DOCUMENT_BYTES,
   boundedHttpGet,
@@ -14,12 +15,16 @@ import {
   observeCityRecordNoticeDocuments,
   observeNavigatorRfxDocuments,
   parseNavigatorRfxHtml,
+  solicitationBudgetFact,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
 import { buildRfxPackageDocumentSurface } from "../worker/src/lib/rfx_documents_join.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE_DIR = path.join(ROOT, "test/fixtures/navigator_rfx_documents");
 const ANONYMOUS_HTML = readFileSync(path.join(FIXTURE_DIR, "anonymous-rfx.html"), "utf8");
+const ESTIMATED_VALUE_HTML = readFileSync(path.join(FIXTURE_DIR, "estimated-procurement-value.html"), "utf8");
+const BLANK_ESTIMATED_VALUE_HTML = readFileSync(path.join(FIXTURE_DIR, "estimated-procurement-value-blank.html"), "utf8");
+const ESTIMATED_VALUE_CONTROL = "body_x_tabc_rfp_ext_prxrfp_ext_x_txtRfpEpv";
 const EXPECTED = JSON.parse(readFileSync(path.join(FIXTURE_DIR, "expected-shard.json"), "utf8"));
 const PDF_A = Buffer.from("%PDF-1.7\npublic fixture a");
 const PDF_B = Buffer.from("%PDF-1.7\npublic fixture b");
@@ -128,6 +133,57 @@ function publicRowFields(row) {
     "ocr_required_pages",
   ].map((key) => [key, row[key]]));
 }
+
+test("Estimated Procurement Value is kept when the public control is numeric and omitted when blank", () => {
+  const pageUrl = "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/38283";
+  const parsed = parseNavigatorRfxHtml(ESTIMATED_VALUE_HTML, { navigatorUrl: pageUrl });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.estimated_procurement_value.raw, "2,000,000.00");
+  assert.equal(parsed.estimated_procurement_value.amount_usd, 2000000);
+  assert.equal(parsed.estimated_procurement_value.source_ref, `${pageUrl}#${ESTIMATED_VALUE_CONTROL}`);
+  const published = solicitationBudgetFact(parsed.estimated_procurement_value);
+  assert.deepEqual(published, {
+    meaning: "solicitation_budget",
+    origin: "published",
+    raw: "2,000,000.00",
+    amount_usd: 2000000,
+    currency: "USD",
+    source_ref: `${pageUrl}#${ESTIMATED_VALUE_CONTROL}`,
+  });
+
+  const blank = parseNavigatorRfxHtml(BLANK_ESTIMATED_VALUE_HTML, {
+    navigatorUrl: "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/37467",
+  });
+  assert.equal(blank.ok, true);
+  assert.equal(blank.estimated_procurement_value.raw, null);
+  assert.equal(blank.estimated_procurement_value.amount_usd, null);
+  assert.equal(solicitationBudgetFact(blank.estimated_procurement_value).origin, "missing");
+  assert.equal(solicitationBudgetFact(blank.estimated_procurement_value).amount_usd, null);
+
+  const absent = parseNavigatorRfxHtml(ANONYMOUS_HTML);
+  assert.equal(absent.estimated_procurement_value, null);
+  assert.equal(solicitationBudgetFact(null).origin, "missing");
+  assert.equal(solicitationBudgetFact(null).amount_usd, null);
+  assert.equal(solicitationBudgetFact(null).raw, null);
+
+  const listed = listNavigatorDocuments(ESTIMATED_VALUE_HTML);
+  assert.equal(listed.estimated_procurement_value.amount_usd, 2000000);
+  assert.equal(listNavigatorDocuments(BLANK_ESTIMATED_VALUE_HTML).estimated_procurement_value.amount_usd, null);
+
+  const rejected = (value) => parseNavigatorRfxHtml(
+    ESTIMATED_VALUE_HTML.replace('value="2,000,000.00"', `value="${value}"`),
+    { navigatorUrl: pageUrl },
+  );
+  for (const value of ["0", "0.00", "-5", "1e6", "$", "2,000,000.000"]) {
+    const result = rejected(value);
+    assert.equal(result.estimated_procurement_value.amount_usd, null, value);
+    assert.equal(solicitationBudgetFact(result.estimated_procurement_value).origin, "missing", value);
+    assert.equal(solicitationBudgetFact(result.estimated_procurement_value).amount_usd, null, value);
+  }
+  const withDollar = rejected("$2,000,000.00");
+  assert.equal(withDollar.estimated_procurement_value.raw, "$2,000,000.00");
+  assert.equal(withDollar.estimated_procurement_value.amount_usd, 2000000);
+});
 
 test("saved anonymous HTML preserves round identity and the two official document links", () => {
   const parsed = parseNavigatorRfxHtml(ANONYMOUS_HTML, { navigatorUrl: EXPECTED.source.navigator_url });
