@@ -24,9 +24,13 @@ import {
   ensureSubscriptionIdentity,
 } from "./lib/subscriptions.mjs";
 import {
+  classifyDeskHoldFact,
+  deliveryHoldForRecipient,
+  evaluateSuppressionFreshness,
   providerSuppressionAuthority,
   runProviderSuppressionReconcile,
 } from "./lib/recipient_suppression.mjs";
+import { correctnessCheck, digestDayLogKey } from "./lib/digest_ops.mjs";
 import { RECOVERY_EXPLANATION, recoverDeprecatedDoubleOptIn } from "./recovered_signups.mjs";
 import {
   WATCHLOG_LATEST_KEY,
@@ -665,6 +669,146 @@ export async function handleAdminSubs(req, env) {
     });
   }
   return json(body, 200);
+}
+
+const DESK_HOLD_QUERY = new Set(["key", "cursor", "limit", "day", "view"]);
+const DESK_HOLD_SCHEMA = "cityscroll.desk-delivery-holds.v1";
+
+/**
+ * GET /admin/delivery-holds — authenticated read of the same hold facts the send
+ * boundary uses. Roster addresses stay in this private no-store response.
+ * The handler never writes SUBS or D1 and never sends mail.
+ */
+export async function handleAdminDeliveryHolds(req, env, { now = new Date() } = {}) {
+  const auth = checkAdminKey(req, env);
+  if (!auth.ok) return auth.res;
+  if (req.method !== "GET") return privateJson({ error: "method not allowed" }, 405);
+  const url = new URL(req.url);
+  for (const name of url.searchParams.keys()) {
+    if (!DESK_HOLD_QUERY.has(name)) return privateJson({ error: "unsupported-query" }, 400);
+  }
+  if (!env.SUBS?.list || !env.DB?.prepare) return privateJson({ error: "no-store" }, 503);
+
+  const view = url.searchParams.get("view") || "roster";
+  if (view !== "roster" && view !== "summary") return privateJson({ error: "invalid-view" }, 400);
+  const day = url.searchParams.get("day");
+  if (day && !/^\d{4}-\d{2}-\d{2}$/.test(day)) return privateJson({ error: "invalid-day" }, 400);
+  const requested = Number(url.searchParams.get("limit") || "25");
+  const limit = Number.isFinite(requested) ? Math.max(1, Math.min(100, Math.floor(requested))) : 25;
+  const cursor = url.searchParams.get("cursor") || undefined;
+
+  let page;
+  try {
+    page = await env.SUBS.list({ prefix: "sub:", cursor, limit });
+  } catch {
+    return privateJson({ error: "no-store" }, 503);
+  }
+
+  const freshness = await evaluateSuppressionFreshness(env.DB, { now });
+  const byEmail = new Map();
+  for (const key of page.keys || []) {
+    let record = null;
+    try { record = JSON.parse(await env.SUBS.get(key.name)); } catch { record = null; }
+    if (!record) continue;
+    const { record: resolved } = await ensureSubscriptionIdentity(record, key.name);
+    const email = resolved.email || record.email || "";
+    if (!email) continue;
+    const groupKey = String(email).trim().toLowerCase();
+    let lastSent = null;
+    if (env.ALERT_STATE?.get) {
+      try { lastSent = await env.ALERT_STATE.get(`lastsent:${key.name}`); } catch { lastSent = null; }
+    }
+    const lifecycle = signupLifecycleFromRecord(resolved, { lastSent }) || {
+      signup_lifecycle: SIGNUP_LIFECYCLE.ENROLLED,
+      status: SIGNUP_LIFECYCLE.ENROLLED,
+    };
+    const subscription = {
+      key: key.name,
+      lens: record.lens || null,
+      paused: !!record.paused,
+      last_sent: lastSent || null,
+      signup_lifecycle: lifecycle.signup_lifecycle,
+      status: lifecycle.status,
+    };
+    const group = byEmail.get(groupKey) || { email, subscriptions: [] };
+    group.subscriptions.push(subscription);
+    byEmail.set(groupKey, group);
+  }
+
+  const recipients = [];
+  for (const group of byEmail.values()) {
+    let hold = null;
+    let lookupFailed = false;
+    try {
+      hold = await deliveryHoldForRecipient(env.DB, group.email, true);
+    } catch {
+      lookupFailed = true;
+    }
+    const fact = classifyDeskHoldFact({ hold, lookupFailed, freshness, now });
+    recipients.push({
+      ...(view === "roster" ? { email: group.email, subscriptions: group.subscriptions } : {
+        subscription_count: group.subscriptions.length,
+      }),
+      ...fact,
+    });
+  }
+
+  const counts = {};
+  const lifecycle = {};
+  for (const row of recipients) {
+    counts[row.classification] = (counts[row.classification] || 0) + 1;
+    if (view === "roster") {
+      for (const sub of row.subscriptions) {
+        lifecycle[sub.signup_lifecycle] = (lifecycle[sub.signup_lifecycle] || 0) + 1;
+      }
+    }
+  }
+
+  let correctness = null;
+  let sendHistory = [];
+  if (day && env.ALERT_STATE?.get) {
+    let dayLog = null;
+    try {
+      const raw = await env.ALERT_STATE.get(digestDayLogKey(day));
+      dayLog = raw ? JSON.parse(raw) : null;
+    } catch {
+      dayLog = null;
+    }
+    correctness = correctnessCheck({ day, dayLog, recounts: {} });
+    const keys = new Set(recipients.flatMap((row) => (row.subscriptions || []).map((sub) => sub.key)));
+    sendHistory = (Array.isArray(dayLog?.entries) ? dayLog.entries : [])
+      .filter((entry) => entry && keys.has(entry.id))
+      .map((entry) => ({
+        id: entry.id,
+        action: entry.action || null,
+        sent: entry.sent === true,
+        notice_count: entry.noticeCount ?? null,
+        found: entry.found ?? null,
+      }));
+  }
+
+  const nextCursor = page.list_complete ? null : (page.cursor || null);
+  return privateJson({
+    schema: DESK_HOLD_SCHEMA,
+    generated_at: now.toISOString(),
+    view,
+    eligible_rule: "eligible only when both authorities were read, neither hold is active, and provider reconciliation is fresh",
+    authority: {
+      status: freshness.status,
+      fresh: freshness.fresh === true,
+      age_ms: Number.isFinite(freshness.age_ms) ? freshness.age_ms : null,
+      applied_at: freshness.applied_at || null,
+      last_reconciliation_id: freshness.last_reconciliation_id || null,
+    },
+    pagination: {
+      limit,
+      next_cursor: nextCursor,
+      complete: !!page.list_complete,
+    },
+    counts,
+    ...(view === "roster" ? { lifecycle, recipients, send_history: sendHistory } : {}),
+    ...(correctness ? { correctness } : {}),
+  }, 200);
 }
 
 /**

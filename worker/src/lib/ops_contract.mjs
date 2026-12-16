@@ -508,6 +508,12 @@ export const ADMIN_ROUTES = Object.freeze([
     description: "Signup roster with full address and sub key; recovered / pending-enrollment / enrolled / confirmed / test lifecycle (JSON or ?view=html).",
   },
   {
+    path: "/admin/delivery-holds",
+    methods: ["GET"],
+    auth: "ADMIN_KEY",
+    description: "Read-only Desk view of the send-boundary hold facts. Distinguishes provider suppression, operator hold, combined, unavailable, stale, and ambiguous. Unknown or stale authority is not eligible. Roster detail is private no-store; summary view and this contract omit addresses. Does not write, release holds, or send mail.",
+  },
+  {
     path: "/admin/watch-seen-membership",
     methods: ["GET", "POST"],
     auth: "ADMIN_KEY",
