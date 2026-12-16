@@ -688,6 +688,7 @@ const PROCUREMENT_INPUTS = ["contracts-registered", SPINE, "ocp-awards", "contra
 // particular, Checkbook and Doing Business import the Worker compiler, which
 // imports the staffing exams floor even when the command never queries exams.
 const WAREHOUSE_COMMAND_INPUTS = new Map([
+  ["tools/build_dos_entities_vendor_lookup.mjs", ["contracts-registered", "contracts-payments"]],
   [CHECKBOOK, ["staffing-exams", "ocp-awards", SPINE]],
   ["tools/build_analytical_registered_contracts.mjs", ["staffing-exams", "ocp-awards", SPINE]],
   ["tools/build_doing_business_warehouse_lookup.mjs", ["staffing-exams"]],

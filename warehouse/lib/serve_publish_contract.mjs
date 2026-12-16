@@ -101,9 +101,8 @@ export const SERVE_LOOKUP_CONTRACTS = Object.freeze({
     label: "NYS DOS active entities vendor lookup",
     timestamp_field: "collected_at",
     max_age_days: 180,
-    canaries: Object.freeze([
-      Object.freeze({ field: "name", value: "CHINATOWN MANPOWER PROJECT, INC." }),
-    ]),
+    canaries: Object.freeze([]),
+    min_active_vendor_population: 1000,
   }),
 });
 
@@ -141,7 +140,13 @@ export function servePublishFindings(doc, contract, opts = {}) {
   if (!contract || !Number.isFinite(Number(contract.max_age_days))) {
     findings.push(`${label} has no finite max_age_days contract`);
   }
-  if (!Array.isArray(contract?.canaries) || contract.canaries.length === 0) {
+  if (contract?.min_active_vendor_population) {
+    const { active_vendor_population: active, vendor_names_considered: considered } = doc?.coverage || {};
+    if (!Number.isInteger(active) || active < contract.min_active_vendor_population
+      || !Number.isInteger(considered) || considered < active) {
+      findings.push(`${label} serve is below complete active-vendor coverage of at least ${contract.min_active_vendor_population} names`);
+    }
+  } else if (!Array.isArray(contract?.canaries) || contract.canaries.length === 0) {
     findings.push(`${label} has no named canaries`);
   }
 

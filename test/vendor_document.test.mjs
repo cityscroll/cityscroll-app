@@ -286,6 +286,22 @@ test("Checkbook-only top registered vendors fall back to contracts.analysis when
 });
 
 test("vendor documents render NY DOS corporate registry only for exact one_match stems and preserve fallback details", () => {
+  // The named canary is fixed evidence for the renderer. The live vendor population
+  // rolls and may hold this organization's name with different punctuation.
+  const dosLookup = { matches: [{
+    stem: "CHINATOWN MANPOWER PROJECT",
+    status: "one_match",
+    records: [{
+      register_record_id: "268736",
+      name: "CHINATOWN MANPOWER PROJECT, INC.",
+      entity_type: "DOMESTIC NOT-FOR-PROFIT CORPORATION",
+      source_url: "https://data.ny.gov/d/n9v6-gdp6",
+    }],
+  }, {
+    stem: "C GLOBAL CONSULTING",
+    status: "several_matches",
+    records: [{ register_record_id: "2", name: "C GLOBAL CONSULTING LLC" }],
+  }] };
   const oneMatchBrowse = {
     ...browse,
     results: [{
@@ -299,7 +315,7 @@ test("vendor documents render NY DOS corporate registry only for exact one_match
       lifecycle_stages: [{ stage: "award", status: "observed", amount: 250000, date: "2026-11-10" }],
     }],
   };
-  const matched = buildVendorDocumentView("CHINATOWN MANPOWER PROJECT", oneMatchBrowse);
+  const matched = buildVendorDocumentView("CHINATOWN MANPOWER PROJECT", oneMatchBrowse, { dosLookup });
   assert.equal(matched.corporate_entity?.dos_id, "268736");
   assert.equal(matched.corporate_entity?.legal_name, "CHINATOWN MANPOWER PROJECT, INC.");
   const matchedHtml = renderVendorCapabilityPage(matched);
@@ -321,7 +337,7 @@ test("vendor documents render NY DOS corporate registry only for exact one_match
       lifecycle_stages: [{ stage: "award", status: "observed", amount: 50000, date: "2026-11-10" }],
     }],
   };
-  const ambiguous = buildVendorDocumentView("C GLOBAL CONSULTING", ambiguousBrowse);
+  const ambiguous = buildVendorDocumentView("C GLOBAL CONSULTING", ambiguousBrowse, { dosLookup });
   assert.equal(ambiguous.corporate_entity, null, "several_matches must never auto-link a corporate entity");
   assert.doesNotMatch(renderVendorCapabilityPage(ambiguous), /data-vendor-dos-entity="1"/);
 

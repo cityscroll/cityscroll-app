@@ -4756,7 +4756,7 @@
       ],
       "max_stale_days": 14,
       "publisher_cadence": "Frequent OPEN-NY updates of the active-corporations extract",
-      "product_freshness": "On-demand Worker lookups use a five-minute Cache API entry keyed by the exact request URL; a committed vendor-stem batch refreshes weekly and retains the last verified artifact on failure.",
+      "product_freshness": "The scheduled refresh covers every active vendor already held by CityScroll: a published prime vendor with a registered contract in the trailing 24 months, or a Checkbook Spending payee whose fiscal year overlaps that window. It asks the Department of State for an exact name match, at least 1.1 seconds apart, and keeps each name's last terminal answer so a later refresh asks again only for a new or changed name. A vendor page shows a corporation only when that query returns one record. Several matches and candidates stay unlinked. A failed query keeps the last verified lookup. On-demand organization lookups still use a five-minute cache keyed by the exact request URL.",
       "used_for": "Organization entity-class and officer/agent evidence for supplier directories; answers are candidate_only and never assert identity.",
       "join_keys": [
         "current_entity_name",
@@ -7342,20 +7342,25 @@
         "/browse/"
       ],
       "source_contract_id": "dos-active-entities",
+      "hosted_refresh_required": false,
       "acquisition_command": [
         "node",
-        "tools/build_dos_entities_vendor_lookup.mjs"
+        "tools/build_dos_entities_vendor_lookup.mjs",
+        "--from-soda",
+        "--exact-only"
       ],
       "owning_builder": "tools/build_dos_entities_vendor_lookup.mjs",
       "builder_command": [
         "node",
-        "tools/build_dos_entities_vendor_lookup.mjs"
+        "tools/build_dos_entities_vendor_lookup.mjs",
+        "--from-soda",
+        "--exact-only"
       ],
       "dependent_materializers": [
         "tools/build_primary_documents.mjs"
       ],
       "normal_refresh_cadence_hours": 168,
-      "cadence_justification": "DOS active entities change continuously; the committed vendor-stem batch refreshes weekly while on-demand lookups stay live.",
+      "cadence_justification": "The active-vendor exact lookup refreshes weekly. Each run continues the saved per-name answers and asks again only for names that are new or whose last result was not terminal.",
       "warning_age_hours": 2160,
       "hard_maximum_age_hours": 4320,
       "vintage_fields": [

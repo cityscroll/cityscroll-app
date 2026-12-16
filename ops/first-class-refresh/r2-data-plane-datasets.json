@@ -578,7 +578,6 @@
         "tools/build_comparative_award_rank.mjs",
         "tools/build_cross_spine_shadow_census.mjs",
         "tools/build_district_activity.mjs",
-        "tools/build_dos_entities_vendor_lookup.mjs",
         "tools/build_keyword_search_index.mjs",
         "tools/build_money_domain_observations.mjs",
         "tools/build_money_resident_snapshot.mjs",
@@ -856,6 +855,7 @@
         "site/procurement_source_lookup_receipt.mjs",
         "tools/build_agency_fiscal_context.mjs",
         "tools/build_analytical_payments.mjs",
+        "tools/build_dos_entities_vendor_lookup.mjs",
         "tools/build_shared_procurement_read_model.mjs",
         "tools/source_health_observations.mjs"
       ],

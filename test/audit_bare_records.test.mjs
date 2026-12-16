@@ -92,6 +92,26 @@ test("auditVendors counts single-eligible vendors and strict DOS one_match entri
   assert.equal(res.dos_no_match_count, 1);
 });
 
+test("vendor audit preserves measured negatives outside the serving projection", () => {
+  const footprint = { rows: ["a|1|1|1"] };
+  const matches = [{ status: "one_match", records: [{ register_record_id: "1" }] }];
+  const measured = auditVendors(footprint, {
+    matches,
+    coverage: {
+      active_vendor_population: 1000,
+      vendor_names_considered: 1000,
+      outcomes: { one_match: 2, several_matches: 1, no_match: 997 },
+    },
+  });
+  assert.equal(measured.dos_one_match_count, 1);
+  assert.equal(measured.dos_name_one_match_count, 2);
+  assert.equal(measured.dos_several_matches_count, 1);
+  assert.equal(measured.dos_no_match_count, 997);
+  const unmeasured = auditVendors(footprint, { matches });
+  assert.equal(unmeasured.dos_several_matches_count, null);
+  assert.equal(unmeasured.dos_no_match_count, null);
+});
+
 test("auditCommunityBoardCensus, mandate backlinks, land matters, and ontology", () => {
   const cb = auditCommunityBoardCensus({
     observed_on: "2026-12-15",
