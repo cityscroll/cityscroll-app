@@ -313,3 +313,70 @@ test("a second observation of a finished checkpoint does not add batches", { ski
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("recovery checks every write but does not rewrite a healthy lease per batch", {skip: !DatabaseSync}, async () => {
+  const current = sources();
+  const snapshot = snapshotFor(manifest, current);
+  const plan = planDelta({ prior: null, current: snapshot, rebuild: "fixture rebuild" });
+  const holder = "recovery-test";
+  const trial = async (recovery, advanceMs = 1000) => {
+    const fenceStore = createMemoryStateStore();
+    let wall = FIXED_NOW, changes = 0, checks = 0;
+    const {generation} = await claimGeneration({
+      store:fenceStore, holder, fingerprint, watermarks:watermarksFromSnapshot(snapshot), now:wall,
+    });
+    const batchPlan = planBatches({ plan, manifest, sourceDocuments:current, generation, maxOpsPerBatch:1 });
+    batchPlan.batches = batchPlan.batches.slice(0, 8);
+    const db = openDatabase();
+    const adapter = createWranglerD1PublicationAdapter({
+      database:"fixture", generation, fingerprint, holder,
+      run:sqliteRun(db,{advance:()=>{wall+=advanceMs;}}),
+    });
+    const counted = {
+      ...fenceStore,
+      read: async (...args) => { checks++; return fenceStore.read(...args); },
+      compareAndSet: async (...args) => { changes++; return fenceStore.compareAndSet(...args); },
+    };
+    const receipt = await publishBounded({
+      batchPlan, manifest, fenceStore:counted, holder, fingerprint, recovery,
+      executor:adapter, appliedBatchStore:adapter, now:()=>wall, monotonicNow:()=>wall,
+    });
+    db.close();
+    return { status:receipt.status, changes, checks, writes:adapter.commands.execute };
+  };
+  const before = await trial(false);
+  const after = await trial(true);
+  assert.equal(after.status,"complete");
+  assert.equal(after.writes,before.writes);
+  assert.ok(after.checks >= after.writes);
+  assert.equal(after.changes,1);
+  assert.equal(before.changes,before.writes);
+  const stale = await trial(true,310_000);
+  assert.equal(stale.status,"stopped_permanent_error");
+  assert.equal(stale.writes,0);
+});
+
+test("a lost write response keeps the stop record until the exact marker is proved", async () => {
+  const dir = mkdtempSync(join(tmpdir(),"recovery-proof-"));
+  const pendingPath = join(dir,"unconfirmed-write.json");
+  let marker = null;
+  const adapter = createWranglerD1PublicationAdapter({
+    database:"fixture", generation:3, holder:"proof", fingerprint, pendingPath,
+    run: async (argv) => {
+      if (argv.includes("--file")) throw new Error("lost response");
+      return {stdout:JSON.stringify([{results:[{checkpoint_id:marker}]}])};
+    },
+  });
+  try {
+    const batch = {batch_id:"3:m:p:0",model_id:"m",partition:"p",ordinal:0,op_count:1,estimated_writes:1};
+    await assert.rejects(adapter.execute("SELECT 1;", batch), /lost response/);
+    assert.equal(await adapter.has(batch.batch_id, batch), false);
+    marker=JSON.parse(readFileSync(pendingPath,"utf8")).checkpoint_id;
+    assert.equal(await adapter.has(batch.batch_id,batch),true);
+    assert.throws(()=>readFileSync(pendingPath),{code:"ENOENT"});
+    const workflow=readFileSync(join(ROOT,".github/workflows/deploy-worker.yml"),"utf8");
+    assert.equal(workflow.split("d1-missing-snapshot-recovery/unconfirmed-write.json").length,3);
+  } finally {
+    rmSync(dir,{recursive:true,force:true});
+  }
+});
