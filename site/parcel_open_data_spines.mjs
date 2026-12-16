@@ -192,13 +192,21 @@ export function buildParcelOpenDataSections(record, receipts = null) {
       }
     });
     items.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || a.id.localeCompare(b.id));
-    const status = !joined.length ? "not_joined" : items.length ? "observed" : "not_observed";
+    const unavailable = slices.some((slice) => slice?.status === "unavailable")
+      || provenance.some((entry) => entry.status === "unavailable");
+    // A failed fetch is unavailable. It is not an observed zero and not a
+    // source that was never joined.
+    const status = unavailable ? "unavailable" : !joined.length ? "not_joined" : items.length ? "observed" : "not_observed";
     sections[section.id] = {
       status,
-      items,
-      row_count: joined.length ? total : null,
-      truncated: joined.length ? total > items.length : false,
-      note: status === "not_joined" ? "This source is not joined to parcels in the current materialization." : null,
+      items: unavailable ? [] : items,
+      row_count: unavailable || !joined.length ? null : total,
+      truncated: unavailable || !joined.length ? false : total > items.length,
+      note: status === "not_joined"
+        ? "This source is not joined to parcels in the current materialization."
+        : status === "unavailable"
+          ? "This source is unavailable for this parcel."
+          : null,
       provenance,
       coverage: {
         eligible: provenance[0].eligible,
@@ -318,7 +326,16 @@ export function shardParcelSpineRecords(records, { generatedAt = null } = {}) {
         records: {},
       });
     }
-    shards.get(shard).records[record.bbl] = record;
+    const bucket = shards.get(shard).records;
+    const prior = bucket[record.bbl];
+    if (!prior) {
+      bucket[record.bbl] = record;
+      continue;
+    }
+    // One exact lot is one record. A second emission adds memberships and
+    // leaves the first record's measured slices in place.
+    const merged = new Set([...(prior.memberships || []), ...(record.memberships || [])]);
+    prior.memberships = PARCEL_UNIVERSE_MEMBERSHIPS.filter((id) => merged.has(id));
   }
   return new Map([...shards.entries()].sort(([a], [b]) => a.localeCompare(b)));
 }

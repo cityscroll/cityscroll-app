@@ -10,9 +10,14 @@
  *
  *   node tools/build_parcel_open_data_spines.mjs --from-live [--sample N]
  *   node tools/build_parcel_open_data_spines.mjs --check
+ *
+ * A bare invocation checks the published tree. HPD violations and ACRIS
+ * master time out on unbounded reads, so those queries are batched by BBL
+ * and document id. Shards and the manifest replace the published directory
+ * only after the check passes, and only together.
  */
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -40,6 +45,11 @@ const DOMAIN = "https://data.cityofnewyork.us";
 const LL48_DATASET_ID = "4e2n-s75z";
 const PAGE_LIMIT = 50000;
 const ACRIS_DOCUMENTS_PER_LOT = 25;
+const ACRIS_LEGALS_BATCH = 8;
+const ACRIS_MASTER_BATCH = 40;
+const BBL_BATCH_SIZE = Object.freeze({ hpd_violations: 10 });
+const DEFAULT_BBL_BATCH = 120;
+const PARTS_BATCH_SIZE = 30;
 const ACRIS_DEED_TYPES = Object.freeze(["DEED", "DEEDO", "DEED, TS", "DEED, LE", "DEED, RC", "DEEDP"]);
 const BOROUGH_NAME = Object.freeze({ 1: "MANHATTAN", 2: "BRONX", 3: "BROOKLYN", 4: "QUEENS", 5: "STATEN ISLAND" });
 
@@ -253,7 +263,7 @@ async function fetchSpine(sourceId, bbls, options) {
   const config = SPINE_FETCH_CONFIG[sourceId];
   const datasetId = PARCEL_SPINE_SOURCES[sourceId].dataset_id;
   const out = new Map();
-  const size = config.key.kind === "bbl" ? 120 : 30;
+  const size = config.key.kind === "bbl" ? (BBL_BATCH_SIZE[sourceId] || DEFAULT_BBL_BATCH) : PARTS_BATCH_SIZE;
   await inBatches(bbls, size, 4, async (batch) => {
     const where = spineWhereClause(config.key, batch);
     const rows = await soda(datasetId, {
@@ -313,12 +323,12 @@ export function sliceAcrisDeeds(documentsByBbl, masterRows) {
 
 async function fetchAcris(bbls, options) {
   const documentsByBbl = new Map(bbls.map((bbl) => [bbl, []]));
-  await inBatches(bbls, 30, 4, async (batch) => {
+  await inBatches(bbls, ACRIS_LEGALS_BATCH, 4, async (batch) => {
     const rows = await soda(PARCEL_SPINE_SOURCES.acris_legals.dataset_id, {
       $select: "document_id,borough,block,lot",
       $where: spineWhereClause(ACRIS_LEGALS_CONFIG.key, batch),
       $order: "document_id DESC",
-      $limit: PAGE_LIMIT,
+      $limit: batch.length * ACRIS_DOCUMENTS_PER_LOT,
     }, options);
     for (const row of rows) {
       const bbl = bblFromParts(row.borough, row.block, row.lot);
@@ -329,7 +339,7 @@ async function fetchAcris(bbls, options) {
   });
   const ids = [...new Set([...documentsByBbl.values()].flat())].sort();
   const masterRows = [];
-  await inBatches(ids, 150, 4, async (batch) => {
+  await inBatches(ids, ACRIS_MASTER_BATCH, 4, async (batch) => {
     masterRows.push(...await soda(PARCEL_SPINE_SOURCES.acris_master.dataset_id, {
       $select: "document_id,doc_type,document_date,recorded_datetime,document_amt",
       $where: `document_id in(${batch.map(quote).join(",")}) AND doc_type in(${ACRIS_DEED_TYPES.map(quote).join(",")})`,
@@ -467,7 +477,7 @@ async function buildFromLive({ sample = 0, generatedAt = new Date().toISOString(
     receipts[sourceId] = {
       ...PARCEL_SPINE_SOURCES[sourceId],
       method: PARCEL_SPINE_METHOD,
-      status: slices ? "joined" : "not_joined",
+      status: error ? "unavailable" : slices ? "joined" : "not_joined",
       observed_at: slices ? generatedAt : null,
       eligible: slices ? bbls.length : null,
       linked,
@@ -504,10 +514,17 @@ async function buildFromLive({ sample = 0, generatedAt = new Date().toISOString(
     const recordSpines = {};
     for (const sourceId of Object.keys(PARCEL_SPINE_SOURCES)) {
       if (sourceId === "acris_master") continue;
-      recordSpines[sourceId] = spines[sourceId]?.get(bbl) || { status: "not_joined", row_count: null, rows: [] };
+      const failed = receipts[sourceId]?.status === "unavailable";
+      recordSpines[sourceId] = spines[sourceId]?.get(bbl)
+        || (failed
+          ? { status: "unavailable", row_count: null, rows: [] }
+          : { status: "not_joined", row_count: null, rows: [] });
     }
     // ACRIS master rows ride with their legals; the section reads one joined slice.
-    recordSpines.acris_master = { status: recordSpines.acris_legals.status === "not_joined" ? "not_joined" : "not_observed", row_count: 0, rows: [] };
+    const legalsStatus = recordSpines.acris_legals.status;
+    recordSpines.acris_master = legalsStatus === "unavailable" || receipts.acris_master?.status === "unavailable"
+      ? { status: "unavailable", row_count: null, rows: [] }
+      : { status: legalsStatus === "not_joined" ? "not_joined" : "not_observed", row_count: 0, rows: [] };
     records.push({
       bbl,
       parcel_ref: `bbl:${bbl}`,
@@ -525,31 +542,79 @@ async function buildFromLive({ sample = 0, generatedAt = new Date().toISOString(
     generated_at: generatedAt,
     mode: sample ? "rehearsal_sample" : "full",
     universe_count: fullUniverse.size,
+    bbls,
     floors: PARCEL_SPINE_POPULATION_FLOORS,
     population,
     shard_count: shards.size,
     shards: [...shards.entries()].map(([shard, doc]) => ({ shard, path: `shards/${shard}.json`, parcel_count: Object.keys(doc.records).length })),
     receipts,
   };
-  rmSync(OUT_DIR, { recursive: true, force: true });
-  mkdirSync(join(OUT_DIR, "shards"), { recursive: true });
-  for (const [shard, doc] of shards) writeFileSync(join(OUT_DIR, "shards", `${shard}.json`), `${JSON.stringify(doc)}\n`);
-  writeFileSync(join(OUT_DIR, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+  publishParcelSpineTree(shards, manifest);
   return manifest;
+}
+
+/** Replace the published directory only when the staged tree passes the check. */
+function publishParcelSpineTree(shards, manifest) {
+  const staging = `${OUT_DIR}.staging`;
+  const backup = `${OUT_DIR}.previous`;
+  rmSync(staging, { recursive: true, force: true });
+  try {
+    mkdirSync(join(staging, "shards"), { recursive: true });
+    for (const [shard, doc] of shards) writeFileSync(join(staging, "shards", `${shard}.json`), `${JSON.stringify(doc)}\n`);
+    writeFileSync(join(staging, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+    const checked = checkMaterialization(staging);
+    if (!checked.ok) {
+      throw new Error(`parcel spine materialization failed: ${checked.failures.join("; ")}`);
+    }
+    rmSync(backup, { recursive: true, force: true });
+    const hadPrevious = existsSync(OUT_DIR);
+    if (hadPrevious) renameSync(OUT_DIR, backup);
+    try {
+      renameSync(staging, OUT_DIR);
+    } catch (error) {
+      if (hadPrevious && existsSync(backup) && !existsSync(OUT_DIR)) renameSync(backup, OUT_DIR);
+      throw error;
+    }
+    rmSync(backup, { recursive: true, force: true });
+    return checked;
+  } catch (error) {
+    rmSync(staging, { recursive: true, force: true });
+    throw error;
+  }
 }
 
 /** Verify a materialization on disk: shard integrity, receipts, and floors. */
 export function checkMaterialization(dir = OUT_DIR) {
   const failures = [];
-  if (!existsSync(join(dir, "manifest.json"))) return { ok: false, failures: ["parcel spine manifest is absent"], manifest: null };
-  const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
+  const manifestPath = join(dir, "manifest.json");
+  if (!existsSync(manifestPath)) return { ok: false, failures: ["parcel spine manifest is absent"], manifest: null };
+  let manifest;
+  try {
+    manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  } catch {
+    return { ok: false, failures: ["parcel spine manifest is not JSON"], manifest: null };
+  }
+  if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) {
+    return { ok: false, failures: ["parcel spine manifest is not JSON"], manifest: null };
+  }
   if (manifest.schema !== PARCEL_SPINE_MANIFEST_SCHEMA) failures.push("unexpected manifest schema");
   const records = [];
-  const onDisk = readdirSync(join(dir, "shards")).filter((name) => name.endsWith(".json")).sort();
+  let onDisk = [];
+  try {
+    onDisk = readdirSync(join(dir, "shards")).filter((name) => name.endsWith(".json")).sort();
+  } catch {
+    failures.push("parcel spine shards are absent");
+  }
   const listed = (manifest.shards || []).map((entry) => `${entry.shard}.json`).sort();
   if (JSON.stringify(onDisk) !== JSON.stringify(listed)) failures.push("manifest shard list does not match the shard files");
   for (const name of onDisk) {
-    const doc = JSON.parse(readFileSync(join(dir, "shards", name), "utf8"));
+    let doc;
+    try {
+      doc = JSON.parse(readFileSync(join(dir, "shards", name), "utf8"));
+    } catch {
+      failures.push(`${name}: shard is not JSON`);
+      continue;
+    }
     if (doc.schema !== PARCEL_SPINE_SHARD_SCHEMA) failures.push(`${name}: unexpected shard schema`);
     for (const bbl of Object.keys(doc.records || {})) {
       const resolved = resolveParcelSpineRecord(doc, bbl);
@@ -557,9 +622,16 @@ export function checkMaterialization(dir = OUT_DIR) {
       else records.push(resolved);
     }
   }
+  if (Array.isArray(manifest.bbls)) {
+    const resolvedBbls = new Set(records.map((record) => record.bbl));
+    for (const bbl of manifest.bbls) {
+      if (!resolvedBbls.has(bbl)) failures.push(`universe BBL ${bbl} has no shard record`);
+    }
+  }
   for (const sourceId of Object.keys(PARCEL_SPINE_SOURCES)) {
     const receipt = manifest.receipts?.[sourceId];
     if (!receipt || receipt.dataset_id !== PARCEL_SPINE_SOURCES[sourceId].dataset_id) failures.push(`missing provenance receipt for ${sourceId}`);
+    else if (receipt.status === "unavailable") failures.push(`${sourceId} is unavailable`);
     else if (receipt.status !== "joined") failures.push(`${sourceId} is not joined`);
   }
   const population = summarizeParcelSpinePopulation(records, { receipts: manifest.receipts });
@@ -569,23 +641,19 @@ export function checkMaterialization(dir = OUT_DIR) {
 }
 
 async function main(argv) {
-  if (argv.includes("--check")) {
-    const result = checkMaterialization();
-    if (!result.ok) {
-      for (const failure of result.failures) console.error(`parcel spines: ${failure}`);
-      process.exit(1);
-    }
-    console.log(`Parcel spines are current (${result.population.parcel_count} parcels, median ${result.population.median_populated_sections} populated sections)`);
+  if (argv.includes("--from-live")) {
+    const sampleIndex = argv.indexOf("--sample");
+    const sample = sampleIndex >= 0 ? Number.parseInt(argv[sampleIndex + 1], 10) || 0 : 0;
+    const manifest = await buildFromLive({ sample });
+    console.log(`Parcel spines built: ${manifest.population.parcel_count} parcels in ${manifest.shard_count} shards; median populated sections ${manifest.population.median_populated_sections}`);
     return;
   }
-  if (!argv.includes("--from-live")) {
-    console.error("usage: build_parcel_open_data_spines.mjs --from-live [--sample N] | --check");
-    process.exit(2);
+  const result = checkMaterialization();
+  if (!result.ok) {
+    for (const failure of result.failures) console.error(`parcel spines: ${failure}`);
+    process.exit(1);
   }
-  const sampleIndex = argv.indexOf("--sample");
-  const sample = sampleIndex >= 0 ? Number.parseInt(argv[sampleIndex + 1], 10) || 0 : 0;
-  const manifest = await buildFromLive({ sample });
-  console.log(`Parcel spines built: ${manifest.population.parcel_count} parcels in ${manifest.shard_count} shards; median populated sections ${manifest.population.median_populated_sections}`);
+  console.log(`Parcel spines are current (${result.population.parcel_count} parcels, median ${result.population.median_populated_sections} populated sections)`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

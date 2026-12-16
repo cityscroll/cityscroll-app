@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { loadPropertyPage, parsePropertyQuery } from "../site/property_capability_page.mjs";
 
 import { renderComposedObjectDocument } from "../site/composed_object_documents.mjs";
 import edgeWorker from "../site/pages_edge.mjs";
@@ -317,7 +318,86 @@ test("the materialization check enforces receipts, shard integrity, and floors",
     assert.equal(bad.ok, false);
     assert.ok(bad.failures.includes("hpd_violations is not joined"));
     assert.ok(bad.failures.some((failure) => /rehearsal_sample/.test(failure)));
+
+    writeFileSync(join(dir, "manifest.json"), "<!doctype html><html><title>CityScroll</title></html>\n");
+    const shell = checkMaterialization(dir);
+    assert.equal(shell.ok, false);
+    assert.match(shell.failures.join("\n"), /not JSON/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("a failed source renders unavailable while the other sections still render", () => {
+  const record = fixtureRecord("1000730008");
+  record.spines.hpd_violations = { status: "unavailable", row_count: null, rows: [] };
+  record.spines.hpd_registrations = { status: "unavailable", row_count: null, rows: [] };
+  const receipts = fixtureReceipts({
+    hpd_violations: { status: "unavailable", observed_at: null, eligible: null, linked: null },
+    hpd_registrations: { status: "unavailable", observed_at: null, eligible: null, linked: null },
+  });
+  const sections = buildParcelOpenDataSections(record, receipts);
+  assert.equal(sections.hpd.status, "unavailable");
+  assert.equal(sections.hpd.row_count, null);
+  assert.equal(sections.pluto.status, "observed");
+  assert.equal(sections.dob_permits.status, "observed");
+  assert.equal(sections.acris.status, "observed");
+  const html = renderComposedObjectDocument(buildParcelSpineView(record, { receipts }));
+  assert.match(html, /data-parcel-biography-domain="hpd"/);
+  assert.match(html, /data-parcel-section-unavailable="1"/);
+  assert.match(html, /Tax lot facts/);
+  assert.match(html, /Building permits/);
+  assert.match(html, /Recorded deeds/);
+  assert.doesNotMatch(html, /Housing registration and violations<\/h2><ul/);
+});
+
+test("a BBL in two universes is one shard record", () => {
+  const universe = buildParcelUniverse({
+    dispositionBbls: ["1000730008"],
+    zapActiveBbls: ["1000730008"],
+    ll48Bbls: [],
+    bsaBbls: [],
+  });
+  assert.deepEqual(universe.get("1000730008"), ["property_disposition", "zap_active"]);
+  const record = fixtureRecord("1000730008");
+  record.memberships = universe.get("1000730008");
+  const shards = shardParcelSpineRecords([record, fixtureRecord("1000730008")], { generatedAt: FIXTURE_DAY });
+  assert.equal(shards.size, 1);
+  const stored = shards.get("100").records["1000730008"];
+  assert.equal(stored.bbl, "1000730008");
+  assert.deepEqual(stored.memberships, ["property_disposition", "zap_active"]);
+});
+
+test("parcel spines are published for the whole universe and the directory counts them", async () => {
+  const registry = JSON.parse(readFileSync(new URL("../ops/first-class-refresh/r2-data-plane-datasets.json", import.meta.url), "utf8"));
+  const dataset = registry.datasets.find((entry) => entry.paths?.includes("site/data/parcel-spines"));
+  assert.ok(dataset, "site/data/parcel-spines is an R2 data-plane dataset");
+  assert.equal(dataset.git_commit, false);
+  assert.ok(dataset.owner_files.includes("tools/build_parcel_open_data_spines.mjs"));
+  assert.ok(dataset.served_reader_files.includes("site/parcel_open_data_spines.mjs"));
+  assert.ok(dataset.served_reader_files.includes("site/property_capability_page.mjs"));
+  const contracts = JSON.parse(readFileSync(new URL("../site/data/source_contracts.json", import.meta.url), "utf8"));
+  const artifact = contracts.first_class_artifacts.find((entry) => entry.public_artifact_path === "site/data/parcel-spines/manifest.json");
+  assert.ok(artifact, "the warehouse refresh schedule builds the parcel spine manifest");
+  assert.equal(artifact.hosted_refresh_required, false);
+  assert.deepEqual(artifact.builder_command, ["node", "tools/build_parcel_open_data_spines.mjs", "--from-live"]);
+  assert.equal(PARCEL_SPINE_POPULATION_FLOORS.universe_min, 2500);
+  assert.equal(PARCEL_SPINE_POPULATION_FLOORS.median_populated_sections_min, 4);
+
+  const bbls = Array.from({ length: 2500 }, (_, index) => `4${String(index + 1).padStart(5, "0")}0001`);
+  const assets = {
+    async fetch(request) {
+      const { pathname } = new URL(request.url);
+      if (pathname === "/data/parcel-spines/manifest.json") {
+        return Response.json({ schema: PARCEL_SPINE_MANIFEST_SCHEMA, bbls });
+      }
+      return new Response(null, { status: 404 });
+    },
+  };
+  const { result } = await loadPropertyPage(parsePropertyQuery(new URLSearchParams("")), {
+    readAsset: (path) => assets.fetch(new Request(`https://cityscroll.org${path}`)),
+  });
+  assert.ok(result.total_matches >= 2500, `directory total_matches ${result.total_matches} is below 2500`);
+  assert.ok(result.results.some((row) => row.id === bbls[0]));
+  assert.ok(result.results.every((row) => row.kind === "parcel" || row.kind === "notice"));
 });

@@ -7368,6 +7368,45 @@
       "resident_stale_behavior": "Do not describe DOS entity coverage as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show DOS entity coverage as unavailable; never infer that no entity exists.",
       "production_evidence_field": "first_class.dos_entities"
+    },
+    {
+      "id": "parcel-open-data-spines",
+      "public_artifact_path": "site/data/parcel-spines/manifest.json",
+      "primary_routes": [
+        "/parcels/",
+        "/browse/property/"
+      ],
+      "source_contract_id": "mappluto",
+      "acquisition_command": [
+        "node",
+        "tools/build_parcel_open_data_spines.mjs",
+        "--from-live"
+      ],
+      "owning_builder": "tools/build_parcel_open_data_spines.mjs",
+      "builder_command": [
+        "node",
+        "tools/build_parcel_open_data_spines.mjs",
+        "--from-live"
+      ],
+      "dependent_materializers": [
+        "tools/build_parcel_open_data_spines.mjs"
+      ],
+      "normal_refresh_cadence_hours": 24,
+      "warning_age_hours": 48,
+      "hard_maximum_age_hours": 168,
+      "vintage_fields": [
+        "generated_at"
+      ],
+      "population_fields": [
+        "universe_count",
+        "bbls"
+      ],
+      "last_known_good_behavior": "Retain the last verified parcel-spine shards within their hard age and disclose degraded freshness.",
+      "resident_stale_behavior": "Do not describe parcel open-data sections as current after the hard maximum age.",
+      "resident_unavailable_behavior": "Show a failed source as unavailable and keep the sections whose sources joined; never infer zero rows from a missing spine.",
+      "production_evidence_field": "first_class.parcel_open_data_spines",
+      "hosted_refresh_required": false,
+      "production_freshness_gate": "report_only"
     }
   ]
 }
