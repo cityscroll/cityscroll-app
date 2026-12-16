@@ -440,26 +440,16 @@ function takeRetainedRelease(step, { releasePins, root, env }) {
 // Release pins the derived-JSON boundary is allowed to replace. The checkpoint
 // otherwise restores every pin after a successful command, which puts the
 // previous lookup back beside the inputs the boundary just read.
-// Award links can arrive from a newer procurement release than the NYCHA snapshot
-// this run pins. The consistency gate reads both files, so the links that already
-// used NYCHA's list are joined again to the snapshot before that gate runs.
-export async function realignHydratedNychaLinks(root) {
-  const linksPath = join(root, "site/data/money_award_links.json");
-  const snapPath = join(root, "site/data/nycha_awarded_contracts_snapshot.json");
-  if (!existsSync(linksPath) || !existsSync(snapPath)) return 0;
-  const { realignNychaLinksToSnapshot } = await import("../../tools/lib/money_award_links.mjs");
-  const links = JSON.parse(readFileSync(linksPath, "utf8"));
-  const snapshot = JSON.parse(readFileSync(snapPath, "utf8"));
-  const { artifact, changed } = realignNychaLinksToSnapshot(links, snapshot);
-  if (!changed) return 0;
-  console.log(`realigned ${changed} NYCHA award links to the snapshot in this tree`);
-  // determinism-lint: allow write hosted refresh keeps NYCHA links on the snapshot this tree publishes
-  writeFileSync(linksPath, `${JSON.stringify(artifact, null, 2)}\n`);
-  return changed;
-}
+// Award links can arrive from a newer procurement release than the Housing
+// Authority list this run pins. The consistency gate reads both files, so the
+// links that already used that list are joined again before the gate runs.
+// The file names stay in the snapshot's owner, which already publishes the links.
 
 export function derivedReleaseOutputs(root = ROOT) {
-  const manifest = JSON.parse(readFileSync(join(root, "warehouse/derived_json_build_manifest.json"), "utf8"));
+  const manifestPath = join(root, "warehouse/derived_json_build_manifest.json");
+  // Scratch rebuild fixtures have no warehouse manifest and no derived pins to keep.
+  if (!existsSync(manifestPath)) return [];
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   const outputs = [];
   for (const family of manifest.generated_families || []) {
     for (const path of family.output_paths || []) outputs.push(path);
@@ -821,7 +811,8 @@ async function main(argv) {
     receipt = await rebuild(new Map());
   }
   if (!argv.includes("--rebuild-only")) {
-    await realignHydratedNychaLinks(ROOT);
+    const { realignHydratedNychaAwardLinks } = await import("../../tools/build_money_award_links.mjs");
+    await realignHydratedNychaAwardLinks(ROOT);
     const verification = verifyFreshnessTests(registry, ROOT, env);
     // Re-write the receipt so a verification-only failure is named beside the
     // per-step accounting. Without this, exit status 1 with failed=0 looks like
