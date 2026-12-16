@@ -23,6 +23,8 @@ import {
   withWarehouseRebuildInputs,
 } from "../tools/first_class_refresh.mjs";
 import { collectServedVintages, servedVintageOverrides } from "../tools/procurement_group_vintage.mjs";
+import { hostedReleasePins, verifyReleasePins } from "../tools/lib/refresh_publication.mjs";
+import { PINNED_R2_COHORTS } from "../tools/hydrate_r2_inputs.mjs";
 import { withTempDir, withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
 import { stepsInvoking, workflowSteps } from "../tools/service_tiers_guard.mjs";
@@ -1649,5 +1651,62 @@ test("a required producer that writes before failing cannot contaminate its succ
     assert.deepEqual(receipt.required_failure_paths, ["site/bad.json"]);
     assert.equal(receipt.status, "failed");
     assert.throws(() => assertFirstClassRefreshSucceeded(receipt), /required hosted/);
+  });
+});
+
+test("hosted Git refresh keeps release inputs immutable across successful writers and shared producers", () => {
+  withTempDirSync("hosted-pin", (root) => {
+    const rel = "site/data/input.json";
+    const file = join(root, rel);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, "pinned");
+    const pinned = artifact("input", rel);
+    const sibling = artifact("sibling", "site/sibling.json");
+    const reader = { ...artifact("reader", "site/reader.json"),
+      acquisition_command: ["node", "tools/other.mjs"], builder_command: ["node", "tools/read.mjs"] };
+    const registry = { first_class_artifacts: [sibling, reader, pinned] };
+    const ran = [];
+    const receipt = runRefreshCommands(registry, {
+      root, now: WAREHOUSE_RUN_AT, all: true, rail: "hosted", isolatePaths: ["site"],
+      releasePins: new Map([[rel, createHash("sha256").update("pinned").digest("hex")]]),
+      spawn(_exe, [tool]) {
+        ran.push(tool);
+        if (tool.endsWith("/other.mjs")) {
+          writeFileSync(file, "producer-only");
+          writeFileSync(join(root, "site/keep"), "current");
+        }
+        if (tool.endsWith("/read.mjs")) writeFileSync(join(root, "site/result"), readFileSync(file));
+        return { status: 0 };
+      },
+    });
+    assert.equal(readFileSync(join(root, "site/result"), "utf8"), "pinned");
+    assert.equal(readFileSync(join(root, "site/keep"), "utf8"), "current");
+    assert.ok(!ran.some(tool => tool.endsWith("/acquire.mjs")));
+    assert.deepEqual(receipt.commands.find(row => row.delivery_owner === "r2-release-pin")?.artifact_paths,
+      [rel, "site/sibling.json"]);
+    assert.equal(receipt.status, "succeeded");
+    const warehouse = runRefreshCommands(registry, { root, now: WAREHOUSE_RUN_AT, all: true,
+      spawn() { return { status: 0 }; } });
+    assert.ok(warehouse.commands.some(row => row.command[1] === "tools/acquire.mjs" && row.status === "succeeded"));
+  });
+});
+
+test("the hosted publication boundary covers every hydrated cohort and rejects drift", () => {
+  const pins = hostedReleasePins(ROOT);
+  const expected = new Map();
+  for (const { id } of PINNED_R2_COHORTS) {
+    const pin = join(ROOT, "ops/first-class-refresh", id.replaceAll("_", "-") + "-release-pin.json");
+    for (const dataset of JSON.parse(readFileSync(pin, "utf8")).datasets) {
+      for (const { path, sha256 } of dataset.files) expected.set(path, sha256);
+    }
+  }
+  assert.deepEqual(pins, expected);
+  withTempDirSync("hosted-check", root => {
+    const [path, digest] = pins.entries().next().value;
+    const one = new Map([[path, digest]]);
+    assert.throws(() => verifyReleasePins(root, one), /missing or mismatched/);
+    mkdirSync(dirname(join(root, path)), { recursive: true });
+    writeFileSync(join(root, path), "mutated by verification");
+    assert.throws(() => verifyReleasePins(root, one), /missing or mismatched/);
   });
 });

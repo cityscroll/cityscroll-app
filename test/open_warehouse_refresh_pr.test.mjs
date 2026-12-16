@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, chmodSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, chmodSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -337,6 +337,11 @@ test("the warehouse runner replays its data commit when main moves after the fir
       [
         "#!/usr/bin/env bash",
         readFixtureReceipt,
+        'if [ "$2" = "--warehouse-refresh-receipt" ]; then',
+        '  if [ "$REJECT_TREE" = 1 ]; then exit 1; fi',
+        '  if [ -n "$WAREHOUSE_REFRESH_PROOF" ]; then echo verified > "$WAREHOUSE_REFRESH_PROOF"; fi',
+        '  exit 0',
+        'fi',
         'if [[ " $* " == *" --published-paths "* ]]; then printf "site/data/dataset.json\\n"; exit 0; fi',
         'if [ "$2" = "--run-due" ]; then',
         ...writeFixtureReceipt,
@@ -497,7 +502,11 @@ test("a later data branch failure prevents a census-only failure claim", () => {
   runWarehouseCensusFailure({ openerExit: 9 });
 });
 
-function runWarehouseCensusFailure({ activation = 1, promotionExit = 0, catalogExit = 0, openerExit = 0 }) {
+test("failed warehouse verification cannot publish to either destination", () => {
+  runWarehouseCensusFailure({ rejectTree: true });
+});
+
+function runWarehouseCensusFailure({ rejectTree = false, activation = 1, promotionExit = 0, catalogExit = 0, openerExit = 0 }) {
   const root = mkdtempSync(join(tmpdir(), "warehouse-refresh-ignored-"));
   try {
     const remote = join(root, "remote.git");
@@ -545,6 +554,11 @@ function runWarehouseCensusFailure({ activation = 1, promotionExit = 0, catalogE
       [
         "#!/usr/bin/env bash",
         readFixtureReceipt,
+        'if [ "$2" = "--warehouse-refresh-receipt" ]; then',
+        '  if [ "$REJECT_TREE" = 1 ]; then exit 1; fi',
+        '  if [ -n "$WAREHOUSE_REFRESH_PROOF" ]; then echo verified > "$WAREHOUSE_REFRESH_PROOF"; fi',
+        '  exit 0',
+        'fi',
         'if [ "$1" = "-e" ]; then exec "$REAL_NODE" "$@"; fi',
         'if [ "$1" = "tools/release_group_switches.mjs" ]; then printf "stage=1 activate=%s\\n" "$ACTIVATE"; exit 0; fi',
         'if [ "$1" = "tools/publish_data_release.mjs" ]; then',
@@ -613,6 +627,7 @@ function runWarehouseCensusFailure({ activation = 1, promotionExit = 0, catalogE
       HYDRATION_ARGS: join(root, "hydration-args"),
       PUBLISH_STEPS: join(root, "publish-steps"),
       STAGE_RECEIPT_JSON: JSON.stringify({ group_id: groupId }),
+      REJECT_TREE: rejectTree ? "1" : "0",
       ACTIVATE: String(activation),
       PROMOTION_EXIT: String(promotionExit),
       CATALOG_EXIT: String(catalogExit),
@@ -624,6 +639,13 @@ function runWarehouseCensusFailure({ activation = 1, promotionExit = 0, catalogE
       CITYSCROLL_WAREHOUSE_ROOT: warehouse,
     });
     assert.equal(result.status, openerExit || promotionExit || catalogExit || 1, `${result.stderr}\n${result.stdout}`);
+    if (rejectTree) {
+      assert.equal(existsSync(join(root, "publish-steps")), false, "no staging or activation");
+      assert.equal(existsSync(openerCalled), false, "no data PR");
+      assert.equal(git(work, "rev-parse", "origin/main"), git(work, "rev-parse", "origin/data/warehouse-refresh-" + day));
+      assert.match(result.stderr, /No verified warehouse tree/);
+      return;
+    }
     assert.match(result.stderr, /unexplained fixture contract/);
     const summaries = result.stderr.split("\n").filter((text) => text.startsWith("DOE census acceptance step failed"));
     assert.equal(summaries.length, 1, result.stderr);
@@ -704,6 +726,17 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     put("tools/check_refresh_mergeability.sh", "exit 0\n");
     put("tools/check_unmerged_refresh_pr.mjs", "");
     put("tools/check_retired_refresh_paths.mjs", "");
+    for (const file of ["warehouse/receipts/proof/checkbook_contracts_population_latest.json",
+      "site/data/procurement_evidence_capabilities.json", "site/data/source_health_observations.json"]) put(file, "{}");
+    put("tools/hydrate_r2_inputs.mjs", `
+      if (!process.argv.includes("--disposable-tree")) process.exit(1);
+      console.log("hydrated for Git verification");
+    `);
+    put("warehouse/scripts/checkbook_contracts.mjs", `
+      if (process.argv.includes("--check")) console.error("graph mismatch on pinned input");
+      process.exit(1);
+    `);
+    put("tools/build_procurement_evidence.mjs", "");
     put("tools/first_class_refresh.mjs", `
       import { readFileSync, writeFileSync } from "node:fs";
       const { first_class_artifacts } = JSON.parse(readFileSync("site/data/source_contracts.json"));
@@ -720,7 +753,7 @@ test("the daily tail commits only scoped complete outputs and retains the replac
         const commands = due.filter(({ id }) => selected.includes(id)).map(({ id, public_artifact_path }) => {
           writeFileSync(public_artifact_path, JSON.stringify({ vintage: process.env.FIXTURE_VINTAGE }));
           return {
-            kind: "owning-builder", status: id === "city-record-pin-chain" ? "succeeded" : "failed",
+            kind: "owning-builder", status: id === "city-record-pin-chain" || process.env.FIXTURE_VINTAGE === "second" ? "succeeded" : "failed",
             artifact_paths: [public_artifact_path],
           };
         });
@@ -775,7 +808,11 @@ test("the daily tail commits only scoped complete outputs and retains the replac
 
     const second = invokeDaily("second");
     assert.equal(second.status, 1, second.stderr);
+    assert.match(second.stdout, /hydrated for Git verification/);
+    assert.match(second.stderr, /graph mismatch on pinned input/);
+    assert.equal(git(f.work, "show", `${dataCommit}:${artifacts[4][1]}`), '{"vintage":"same"}');
     const secondReceipt = JSON.parse(git(f.work, "show", `${dataCommit}:${history}`));
+    assert.equal(secondReceipt.published_count, 1);
     assert.deepEqual(secondReceipt.prior_runs.map(({ run_id }) => run_id), [firstReceipt.run.run_id]);
     assert.equal(JSON.parse(git(f.work, "show", `${dataCommit}:${pinWorker}`)).vintage, "second");
   } finally {

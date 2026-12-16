@@ -1,11 +1,42 @@
 // Hosted refresh commands are serial writers in a disposable checkout. Keep one
 // independent copy of the last successful bytes, including hydrated, ignored
 // inputs. A git checkout would discard successful work and miss those inputs.
+import { createHash } from "node:crypto";
 import {
-  constants, copyFileSync, lstatSync, mkdirSync, readdirSync, unlinkSync,
+  constants, copyFileSync, lstatSync, mkdirSync, readdirSync, readFileSync, unlinkSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { withTempDirSync } from "./with_temp_dir.mjs";
+
+// A Git-only publication must be reproducible after CI rehydrates these same
+// releases. The warehouse producer owns changing the releases themselves.
+export function hostedReleasePins(root) {
+  const pins = new Map();
+  const directory = join(root, "ops/first-class-refresh");
+  for (const cohort of ["meetings", "contracts-awards", "org-entity-geo", "lookup-tail"]) {
+    const pin = JSON.parse(readFileSync(join(directory, cohort + "-release-pin.json"), "utf8"));
+    if (!pin.datasets?.length) throw new Error(`empty release pin: ${cohort}`);
+    for (const dataset of pin.datasets) {
+      if (!dataset.files?.length) throw new Error(`empty release dataset: ${dataset.dataset_id}`);
+      for (const { path, sha256 } of dataset.files) {
+        if (!path.startsWith("site/data/") || !/^[a-f0-9]{64}$/.test(sha256) || pins.has(path)) {
+          throw new Error(`invalid or duplicate release input: ${path}`);
+        }
+        pins.set(path, sha256);
+      }
+    }
+  }
+  return pins;
+}
+
+export function verifyReleasePins(root, pins) {
+  const files = inventory(root, pins.keys());
+  for (const [name, sha256] of pins) {
+    if (!files.has(name) || createHash("sha256").update(readFileSync(join(root, name))).digest("hex") !== sha256) {
+      throw new Error(`missing or mismatched pinned release input: ${name}`);
+    }
+  }
+}
 
 function inventory(root, paths) {
   const files = new Map();
@@ -47,7 +78,7 @@ function copy(from, to, name) {
 
 // Only enabled in the single-writer hosted job. Snapshot errors must escape the
 // command loop: no receipt can certify a partially restored checkout.
-export function withPublicationCheckpoint(root, paths, run) {
+export function withPublicationCheckpoint(root, paths, run, pins = new Map()) {
   if (!paths?.length) throw new Error("missing hosted publication paths");
   return withTempDirSync("refresh-checkpoint", backup => {
     if (resolve(backup).startsWith(resolve(root) + "/")) throw new Error("checkpoint must be outside the checkout");
@@ -60,11 +91,24 @@ export function withPublicationCheckpoint(root, paths, run) {
       }
       saved = next;
     }
+    verifyReleasePins(root, pins);
     save(inventory(root, paths));
+    for (const name of pins.keys()) {
+      if (!saved.has(name)) throw new Error(`unchecked release input: ${name}`);
+    }
     return run(result => {
       const current = inventory(root, paths);
       if (!result?.error && result?.status === 0) {
-        save(current);
+        // Some builders also write retired files as a side effect. Keep their
+        // Git outputs, but never advance those inputs between hosted commands.
+        let restored = 0;
+        for (const name of pins.keys()) {
+          if (current.get(name) === saved.get(name)) continue;
+          copy(backup, root, name);
+          restored++;
+        }
+        if (restored) console.error(`Restored ${restored} pinned release inputs after a successful command`);
+        save(restored ? inventory(root, paths) : current);
         return result;
       }
       let restored = 0;

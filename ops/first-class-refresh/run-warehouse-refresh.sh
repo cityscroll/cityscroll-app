@@ -175,14 +175,9 @@ node "$SCRIPT_DIR/refresh-warehouse-serve-lookups.mjs"
 # served keyword index. The registry beside this script is the single list both
 # halves of the refresh share, and it is checked against the freshness gates.
 #
-# The rebuild itself never aborts partway through: one failed or blocked step
-# is recorded in .artifacts/first-class-rebuild-receipt.json and every step
-# that does not depend on it still runs, so this call's own exit status can
-# report a real problem even though the working tree still holds everything
-# that did rebuild cleanly. Capturing that status without tripping this
-# script's own errexit is what lets the commit and pull request below still
-# carry that partial success instead of discarding it — the same defect this
-# script's sibling workflow had for the hosted half of the refresh.
+# The process exit status reports individual step failures. Only the current
+# rebuild can certify the combined tree for R2 and the data branch. A crash
+# or failed global check must never reuse an earlier run's proof.
 # Keep the shared host out of swap pressure during heavy rebuilds and full
 # site-node verification (defaulting to bounded test workers and V8 heap
 # unless the operator explicitly overrides them).
@@ -191,13 +186,20 @@ if [[ "${NODE_OPTIONS:-}" != *"--max-old-space-size"* ]]; then
   export NODE_OPTIONS="${NODE_OPTIONS:+${NODE_OPTIONS} }--max-old-space-size=${CITYSCROLL_REFRESH_MAX_OLD_SPACE_MB:-1536}"
 fi
 
+proof="$(mktemp .artifacts/warehouse-refresh-proof.XXXXXXXX)"
 set +e
-tools/with_local_a11y_python.sh node "$SCRIPT_DIR/rebuild-committed-read-models.mjs" \
+WAREHOUSE_REFRESH_PROOF="$proof" tools/with_local_a11y_python.sh node "$SCRIPT_DIR/rebuild-committed-read-models.mjs" \
   --warehouse-refresh-receipt "$refresh_receipt"
 rebuild_status=$?
 set -e
+verification="$(cat "$proof")"
+rm -f "$proof"
+if [ "$verification" != verified ]; then
+  echo "No verified warehouse tree for publication. See .artifacts/first-class-rebuild-receipt.json." >&2
+  exit 1
+fi
 if [ "$rebuild_status" -ne 0 ]; then
-  echo "the rebuild reported one or more problems; see .artifacts/first-class-rebuild-receipt.json. Publishing whatever it did rebuild cleanly." >&2
+  echo "the rebuild reported one or more problems; see .artifacts/first-class-rebuild-receipt.json. Publishing verified outputs only." >&2
 fi
 
 if [ "$refresh_status" != "succeeded" ] && [ "$rebuild_status" -eq 0 ]; then

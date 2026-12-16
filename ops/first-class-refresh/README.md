@@ -414,6 +414,23 @@ covers (`procurement-evidence`). It runs after the derived JSON boundary and
 before source-health observations, so a repaired runner that uses the current
 script publishes evidence pages whenever their source families refresh.
 
+## Verifying a proposed generation
+
+The hosted Git refresh consumes pinned releases. It checks the input digests
+before acquisition, before rebuild and after verification. A producer shared
+with a pinned dataset belongs to the warehouse, even when only its tracked
+sibling is due. The acquisition receipt records that ownership. After each
+successful command, the publication checkpoint restores incidental writes
+to the pinned inputs before dependent commands run. Failed commands still
+roll back their whole publication footprint.
+
+The warehouse producer retains its acquisition role. Its full rebuild must
+supply a fresh verification receipt before either release publication or a
+data pull request. The daily Git job separately checks the agency receipt
+and capabilities after hydrating the pinned releases again. A mismatch
+retains the previous agency output, records a failure and leaves independent
+successful datasets eligible for publication.
+
 ## Running a builder is not publishing it
 
 Both halves of the refresh commit a fixed list of pathspecs rather than the

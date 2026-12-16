@@ -29,7 +29,7 @@
 //   node ops/first-class-refresh/rebuild-committed-read-models.mjs --check-registry
 //   node ops/first-class-refresh/rebuild-committed-read-models.mjs --published-paths
 
-import { withPublicationCheckpoint } from "../../tools/lib/refresh_publication.mjs";
+import { hostedReleasePins, verifyReleasePins, withPublicationCheckpoint } from "../../tools/lib/refresh_publication.mjs";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { spawn, spawnSync } from "node:child_process";
@@ -362,10 +362,10 @@ export const REBUILD_RECEIPT_PATH = ".artifacts/first-class-rebuild-receipt.json
  * throws or exits for an individual step failure, so a caller always gets a
  * complete accounting of what ran, what failed, and what was blocked.
  */
-export function runRebuildSequence(registry, root, env, { inputBlockers = new Map(), isolatePublication, checkpoint } = {}) {
+export function runRebuildSequence(registry, root, env, { inputBlockers = new Map(), isolatePublication, checkpoint, releasePins } = {}) {
   if (isolatePublication) {
     return withPublicationCheckpoint(root, publishedPaths(registry), finish =>
-      runRebuildSequence(registry, root, env, { inputBlockers, checkpoint: finish }));
+      runRebuildSequence(registry, root, env, { inputBlockers, checkpoint: finish }), releasePins);
   }
   assertExecutables(registry, root);
   const before = dirtyPaths(root);
@@ -687,7 +687,8 @@ async function main(argv) {
       argv.includes("--verify-only") || argv.includes("--rebuild-only") || !env.GITHUB_OUTPUT)) {
     throw new Error("isolated publication requires a serial, complete hosted rebuild");
   }
-  const rebuild = (inputBlockers) => runSequence(registry, ROOT, env, { concurrency, skipCaptures, inputBlockers, isolatePublication });
+  const releasePins = isolatePublication ? hostedReleasePins(ROOT) : undefined;
+  const rebuild = (inputBlockers) => runSequence(registry, ROOT, env, { concurrency, skipCaptures, inputBlockers, isolatePublication, releasePins });
   let receipt = null;
   if (!argv.includes("--verify-only") && refreshReceiptIndex >= 0) {
     // The sparse R2 audit imports registry helpers from this file without any
@@ -714,7 +715,12 @@ async function main(argv) {
     }
   }
   if (isolatePublication && verifiedPublication(registry, receipt)) {
+    verifyReleasePins(ROOT, releasePins);
     appendFileSync(env.GITHUB_OUTPUT, "publishable=true\n");
+  }
+  if (refreshReceiptIndex >= 0 && env.WAREHOUSE_REFRESH_PROOF && verifiedPublication(registry, receipt)) {
+    // determinism-lint: allow write one-shot warehouse publication proof outside check mode
+    writeFileSync(env.WAREHOUSE_REFRESH_PROOF, "verified\n");
   }
   if (rebuildProcessExitCode(receipt) !== 0) process.exitCode = 1;
 }

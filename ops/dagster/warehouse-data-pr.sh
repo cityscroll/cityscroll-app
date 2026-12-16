@@ -87,7 +87,20 @@ console.log(relevant.some(({ status }) => status !== "succeeded") ? "incomplete"
 NODE
 )"
   case "$verdict" in
-    complete) git add -u -- "$@" ;;
+    complete)
+      # Agency history runs last. Its collector can replace the ignored
+      # contract graph and the tracked receipt together. Only the latter
+      # reaches Git, so check the pair again with the inputs CI will see.
+      if [ "$datasets" = "$agency" ]; then
+        if ! "$node" tools/hydrate_r2_inputs.mjs --disposable-tree ||
+           ! "$node" warehouse/scripts/checkbook_contracts.mjs --check ||
+           ! "$node" tools/build_procurement_evidence.mjs --check; then
+          echo "Warehouse verification failed for $agency against pinned releases. Retaining the prior generation." >&2
+          failed=1
+          return 0
+        fi
+      fi
+      git add -u -- "$@" ;;
     incomplete)
       failed=1
       echo "Warehouse refresh incomplete for $datasets. Retaining the prior generation." >&2 ;;

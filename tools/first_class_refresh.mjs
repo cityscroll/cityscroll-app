@@ -20,7 +20,7 @@ import {
   LOOKUP_TAIL_RECEIPT,
 } from "./lib/release_input_paths.mjs";
 import { SPINE_SOURCE_PATH, sha256Bytes } from "./lib/procurement_index_coherence.mjs";
-import { withPublicationCheckpoint } from "./lib/refresh_publication.mjs";
+import { hostedReleasePins, withPublicationCheckpoint } from "./lib/refresh_publication.mjs";
 import { withTempDirSync } from "./lib/with_temp_dir.mjs";
 
 export const FIRST_CLASS_REPORT_SCHEMA = "cityscroll.first_class_freshness_report.v1";
@@ -947,8 +947,24 @@ export function runRefreshCommands(registry, options = {}) {
   const root = options.root || ROOT;
   if (options.isolatePaths) {
     if (options.rail !== "hosted") throw new Error("publication checkpoints require the hosted rail");
+    const owners = new Map(options.deliveryOwners || loadDeliveryOwners(registry, root));
+    // Include aliases and shared commands even if only one output is due.
+    // A single producer must not run merely because a sibling is tracked.
+    const artifacts = registry.first_class_artifacts || [];
+    for (const item of artifacts) {
+      if (options.releasePins?.has(item.public_artifact_path)) owners.set(item.id, "r2-release-pin");
+    }
+    for (;;) {
+      const keys = ownedCommandKeys(registry, owners);
+      const prior = owners.size;
+      for (const item of artifacts) {
+        const owner = keys.get(commandKey(item.acquisition_command)) || keys.get(commandKey(item.builder_command));
+        if (owner && !owners.has(item.id)) owners.set(item.id, owner);
+      }
+      if (owners.size === prior) break;
+    }
     return withPublicationCheckpoint(root, options.isolatePaths, checkpoint =>
-      runRefreshCommands(registry, { ...options, isolatePaths: null, checkpoint }));
+      runRefreshCommands(registry, { ...options, isolatePaths: null, deliveryOwners: owners, checkpoint }), options.releasePins);
   }
   const stepTimeoutMs = resolveStepTimeoutMs(options);
   const now = validInstant(options.now || new Date().toISOString());
@@ -1287,6 +1303,7 @@ function main(argv = process.argv.slice(2)) {
       : null;
     refreshReceipt = runRefreshCommands(registry, {
       isolatePaths,
+      releasePins: isolated ? hostedReleasePins(root) : undefined,
       root,
       // determinism-lint: allow clock scheduled acquisition receipts record the production run instant outside check-only mode
       now: option(argv, "--now", new Date().toISOString()),
