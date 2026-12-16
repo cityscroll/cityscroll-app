@@ -443,6 +443,15 @@ test("A11: the receipt is classified as a deployment and nothing higher", () => 
   assertRejects(withAgentSession, /prove "cloudflare_os_agent_exercised" rather than exactly "cloudflare_os_deployed"/);
 });
 
+test("a shaped workers.dev URL cannot stand in for the provider-issued identifier", () => {
+  const shaped = baseReceipt();
+  delete shaped.provider_issued_identifier;
+  shaped.workers.router.public_route = "https://os-eval-router.workers.dev/";
+  shaped.url = "https://os-eval-router.workers.dev/";
+  assert.equal(deriveMaximumProvableClass(shaped).maxClass, "local_protocol_interop");
+  assertRejects(shaped, /only prove "local_protocol_interop"/);
+});
+
 test("A11: a receipt without control-plane attestation cannot claim a deployment", () => {
   const noAttestation = baseReceipt();
   delete noAttestation.cloudflare_os_deployment;
