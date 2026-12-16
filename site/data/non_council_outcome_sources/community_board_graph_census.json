@@ -30,15 +30,15 @@
     "dimension_count": 11,
     "board_dimension_slots": 649,
     "status_counts": {
-      "already modeled": 70,
+      "already modeled": 108,
       "already present in source but discarded": 38,
-      "requires another official source": 369,
-      "not reliably available": 172
+      "requires another official source": 192,
+      "not reliably available": 311
     },
-    "grounded_slots_already_modeled": 70,
+    "grounded_slots_already_modeled": 108,
     "source_present_but_discarded_slots": 38,
-    "unresolved_slots": 541,
-    "headline": "70 of 649 board-dimension slots are already modeled; 38 have explicit source signals that are not typed; 541 remain unresolved or require another official source."
+    "unresolved_slots": 503,
+    "headline": "108 of 649 board-dimension slots are already modeled; 38 have explicit source signals that are not typed; 503 remain unresolved or require another official source."
   },
   "dimension_summary": {
     "official_committee_directory": {
@@ -62,28 +62,28 @@
     "board_roster": {
       "board_count": 59,
       "counts": {
-        "already modeled": 0,
+        "already modeled": 21,
         "already present in source but discarded": 0,
-        "requires another official source": 59,
-        "not reliably available": 0
+        "requires another official source": 0,
+        "not reliably available": 38
       }
     },
     "officers": {
       "board_count": 59,
       "counts": {
-        "already modeled": 0,
+        "already modeled": 14,
         "already present in source but discarded": 0,
-        "requires another official source": 59,
-        "not reliably available": 0
+        "requires another official source": 0,
+        "not reliably available": 45
       }
     },
     "district_manager_staff": {
       "board_count": 59,
       "counts": {
-        "already modeled": 0,
+        "already modeled": 3,
         "already present in source but discarded": 0,
-        "requires another official source": 59,
-        "not reliably available": 0
+        "requires another official source": 0,
+        "not reliably available": 56
       }
     },
     "bylaws": {
@@ -204,22 +204,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -318,22 +318,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -430,22 +430,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 37,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "status": "already modeled",
+          "basis": "board_scoped_officer_relationships",
+          "evidence_count": 7,
+          "note": "Officer relationships are dated facts from the board's own members page."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -542,22 +542,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -654,22 +654,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -766,22 +766,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -883,22 +883,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 38,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officers_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The roster page did not record an officer. This is not evidence that the board has no officers."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -995,22 +995,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -1109,22 +1109,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -1221,22 +1221,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 43,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "status": "already modeled",
+          "basis": "board_scoped_officer_relationships",
+          "evidence_count": 4,
+          "note": "Officer relationships are dated facts from the board's own members page."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -1333,22 +1333,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 43,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "status": "already modeled",
+          "basis": "board_scoped_officer_relationships",
+          "evidence_count": 6,
+          "note": "Officer relationships are dated facts from the board's own members page."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -1445,22 +1445,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 48,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "status": "already modeled",
+          "basis": "board_scoped_officer_relationships",
+          "evidence_count": 7,
+          "note": "Officer relationships are dated facts from the board's own members page."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -1557,22 +1557,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -1669,22 +1669,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -1781,22 +1781,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 49,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "status": "already modeled",
+          "basis": "board_scoped_officer_relationships",
+          "evidence_count": 6,
+          "note": "Officer relationships are dated facts from the board's own members page."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -1893,22 +1893,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -2005,22 +2005,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -2129,22 +2129,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -2241,22 +2241,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -2362,22 +2362,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -2474,22 +2474,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 47,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "status": "already modeled",
+          "basis": "board_scoped_officer_relationships",
+          "evidence_count": 5,
+          "note": "Officer relationships are dated facts from the board's own members page."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -2586,22 +2586,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 47,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officers_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The roster page did not record an officer. This is not evidence that the board has no officers."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -2706,22 +2706,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -2823,22 +2823,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was fetch_failed. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was fetch_failed. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was fetch_failed. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -2935,22 +2935,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -3047,22 +3047,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 46,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officers_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The roster page did not record an officer. This is not evidence that the board has no officers."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -3168,22 +3168,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -3280,22 +3280,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -3392,22 +3392,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 5,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "status": "already modeled",
+          "basis": "board_scoped_officer_relationships",
+          "evidence_count": 6,
+          "note": "Officer relationships are dated facts from the board's own members page."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -3517,22 +3517,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 50,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officers_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The roster page did not record an officer. This is not evidence that the board has no officers."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -3629,22 +3629,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -3754,22 +3754,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 50,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "status": "already modeled",
+          "basis": "board_scoped_officer_relationships",
+          "evidence_count": 7,
+          "note": "Officer relationships are dated facts from the board's own members page."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -3866,22 +3866,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -3985,22 +3985,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -4110,22 +4110,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was fetch_failed. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was fetch_failed. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was fetch_failed. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -4229,22 +4229,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 1,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "status": "already modeled",
+          "basis": "board_scoped_officer_relationships",
+          "evidence_count": 2,
+          "note": "Officer relationships are dated facts from the board's own members page."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "status": "already modeled",
+          "basis": "board_scoped_staff_relationships",
+          "evidence_count": 1,
+          "note": "Staff relationships are dated facts from the board's own members page."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -4351,22 +4351,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -4476,22 +4476,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -4588,22 +4588,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 7,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "status": "already modeled",
+          "basis": "board_scoped_officer_relationships",
+          "evidence_count": 6,
+          "note": "Officer relationships are dated facts from the board's own members page."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "status": "already modeled",
+          "basis": "board_scoped_staff_relationships",
+          "evidence_count": 1,
+          "note": "Staff relationships are dated facts from the board's own members page."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -4700,22 +4700,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 48,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "status": "already modeled",
+          "basis": "board_scoped_officer_relationships",
+          "evidence_count": 6,
+          "note": "Officer relationships are dated facts from the board's own members page."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -4822,22 +4822,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 8,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officers_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The roster page did not record an officer. This is not evidence that the board has no officers."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -4934,22 +4934,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was different_layout. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -5046,22 +5046,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 49,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officers_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The roster page did not record an officer. This is not evidence that the board has no officers."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -5158,22 +5158,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 47,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "status": "already modeled",
+          "basis": "board_scoped_officer_relationships",
+          "evidence_count": 14,
+          "note": "Officer relationships are dated facts from the board's own members page."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -5283,22 +5283,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 50,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "status": "already modeled",
+          "basis": "board_scoped_officer_relationships",
+          "evidence_count": 9,
+          "note": "Officer relationships are dated facts from the board's own members page."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -5395,22 +5395,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -5507,22 +5507,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 48,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "status": "already modeled",
+          "basis": "board_scoped_officer_relationships",
+          "evidence_count": 10,
+          "note": "Officer relationships are dated facts from the board's own members page."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "status": "already modeled",
+          "basis": "board_scoped_staff_relationships",
+          "evidence_count": 1,
+          "note": "Staff relationships are dated facts from the board's own members page."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -5619,22 +5619,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -5744,22 +5744,22 @@
           "note": "The publisher title names a committee, but the current materialized row has no typed committee identity."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -5859,22 +5859,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -5971,22 +5971,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -6083,22 +6083,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -6195,22 +6195,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -6307,22 +6307,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -6419,22 +6419,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -6531,22 +6531,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
-          "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "status": "already modeled",
+          "basis": "board_scoped_roster_relationships",
+          "evidence_count": 46,
+          "note": "Roster relationships are dated facts from the board's own members page."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officers_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The roster page did not record an officer. This is not evidence that the board has no officers."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_not_recorded_on_roster_page",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The roster page did not record a district manager or staff member. This is not evidence that the role is vacant."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -6643,22 +6643,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -6755,22 +6755,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",
@@ -6867,22 +6867,22 @@
           "note": "The current committed source data does not establish this fact."
         },
         "board_roster": {
-          "status": "requires another official source",
-          "basis": "no_roster_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "roster_page_unavailable",
           "evidence_count": 0,
-          "note": "Names in unretained document text are not used as roster evidence."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "officers": {
-          "status": "requires another official source",
-          "basis": "no_officer_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "officer_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain an officer directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "district_manager_staff": {
-          "status": "requires another official source",
-          "basis": "no_staff_source_role_or_current_cb_person_model",
+          "status": "not reliably available",
+          "basis": "staff_page_unavailable",
           "evidence_count": 0,
-          "note": "The current source inventory does not retain a staff or district-manager directory."
+          "note": "The board members page was page_missing. That is missing source evidence, not a count of zero people."
         },
         "bylaws": {
           "status": "requires another official source",

@@ -1,18 +1,18 @@
 {
   "schema": "cityscroll.first_class_refresh_run_history.v1",
-  "generated_at": "2026-12-16T03:34:08.376Z",
+  "generated_at": "2026-12-16T21:38:10.045Z",
   "run": {
-    "run_id": "github-actions:49702898529:1",
-    "github_run_id": 49702898529,
-    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/49702898529",
-    "trigger": "schedule",
-    "started_at": "2026-12-16T02:53:36Z",
-    "finished_at": "2026-12-16T03:34:08.376Z",
-    "code_revision": "612508af192579a24b6a6ab0bd0bf1a5f6561709"
+    "run_id": "github-actions:49907301686:1",
+    "github_run_id": 49907301686,
+    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/49907301686",
+    "trigger": "workflow_dispatch",
+    "started_at": "2026-12-16T21:19:25Z",
+    "finished_at": "2026-12-16T21:38:10.045Z",
+    "code_revision": "208389baf32ab262e68744093fe0eea7a66e0d9a"
   },
-  "total": 58,
-  "due_count": 47,
-  "published_count": 7,
+  "total": 60,
+  "due_count": 41,
+  "published_count": 11,
   "datasets": [
     {
       "id": "agency-constellation",
@@ -35,18 +35,18 @@
     {
       "id": "agency-procurement-history-by-agency",
       "public_artifact_path": "site/data/agency_procurement_history_by_agency.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "agency-procurement-history",
       "public_artifact_path": "site/data/agency_procurement_history.json",
       "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -63,8 +63,8 @@
       "id": "contracts-payments",
       "public_artifact_path": "site/data/analytics_payments.json",
       "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -81,28 +81,28 @@
       "id": "contracts-registered",
       "public_artifact_path": "site/data/analytics_registered_contracts.json",
       "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
     {
       "id": "bsa-calendar",
       "public_artifact_path": "site/data/bsa_calendar.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "city-record-pin-chain",
       "public_artifact_path": "site/data/city_record_pin_chain_warehouse_lookup.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "committee-graph",
@@ -126,8 +126,8 @@
       "id": "community-board-geography",
       "public_artifact_path": "site/data/community_board_geography_lookup.json",
       "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -135,7 +135,7 @@
       "id": "community-board-meetings",
       "public_artifact_path": "site/data/community_board_meeting_index.json",
       "due": true,
-      "acquisition_status": "succeeded",
+      "acquisition_status": "skipped",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
@@ -143,20 +143,20 @@
     {
       "id": "community-board-people",
       "public_artifact_path": "site/data/community_board_people.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
       "published": false
     },
     {
       "id": "public-consultations",
       "public_artifact_path": "site/data/consultations.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "doing-business",
@@ -189,7 +189,7 @@
       "id": "land-default",
       "public_artifact_path": "site/data/land_default_ulurp.json",
       "due": true,
-      "acquisition_status": "succeeded",
+      "acquisition_status": "skipped",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
@@ -197,17 +197,17 @@
     {
       "id": "land-upcoming-hearings",
       "public_artifact_path": "site/data/land_upcoming_hearings.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "meeting-notices",
       "public_artifact_path": "site/data/meeting_notice_materialization.json",
       "due": true,
-      "acquisition_status": "succeeded",
+      "acquisition_status": "skipped",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
@@ -219,13 +219,13 @@
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "address-geography-refresh",
       "public_artifact_path": "site/data/meeting-geography-backfill/manifest.json",
       "due": true,
-      "acquisition_status": "succeeded",
+      "acquisition_status": "skipped",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
@@ -237,7 +237,7 @@
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "contracts-award-links",
@@ -246,7 +246,7 @@
       "acquisition_status": "not_due",
       "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "contracts-open",
@@ -255,7 +255,7 @@
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "contracts-open-population",
@@ -264,7 +264,7 @@
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "contracts-agency-filter",
@@ -273,7 +273,7 @@
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "contracts-resident-snapshot",
@@ -282,7 +282,7 @@
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "community-board-committees",
@@ -291,7 +291,7 @@
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "nyc-sca-prequalified-firms",
@@ -306,7 +306,7 @@
       "id": "contracts-nycha-awarded-contracts",
       "public_artifact_path": "site/data/nycha_awarded_contracts_snapshot.json",
       "due": true,
-      "acquisition_status": "succeeded",
+      "acquisition_status": "skipped",
       "builder_status": "not_applicable",
       "rebuild_status": "not_applicable",
       "published": false
@@ -324,8 +324,8 @@
       "id": "oath-trial-calendar",
       "public_artifact_path": "site/data/oath_trial_calendar.json",
       "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -357,20 +357,29 @@
       "published": false
     },
     {
+      "id": "parcel-open-data-spines",
+      "public_artifact_path": "site/data/parcel-spines/manifest.json",
+      "due": true,
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
+      "rebuild_status": "not_applicable",
+      "published": false
+    },
+    {
       "id": "pdc-calendar",
       "public_artifact_path": "site/data/pdc_calendar.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "people-organizations",
       "public_artifact_path": "site/data/people_organizations_read_model.json",
       "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -378,9 +387,18 @@
       "id": "person-hub",
       "public_artifact_path": "site/data/person_hub_lookup.json",
       "due": true,
-      "acquisition_status": "succeeded",
+      "acquisition_status": "skipped",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
+      "published": false
+    },
+    {
+      "id": "official-roll-call-session",
+      "public_artifact_path": "site/data/person_votes_lookup.json",
+      "due": true,
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
+      "rebuild_status": "not_applicable",
       "published": false
     },
     {
@@ -399,7 +417,7 @@
       "acquisition_status": "not_due",
       "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "procurement-codes-naics-2022",
@@ -441,7 +459,7 @@
       "id": "property-domain",
       "public_artifact_path": "site/data/property_domain_observations.json",
       "due": true,
-      "acquisition_status": "succeeded",
+      "acquisition_status": "skipped",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
@@ -450,8 +468,8 @@
       "id": "property-resident",
       "public_artifact_path": "site/data/property_resident_snapshot.json",
       "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
@@ -462,7 +480,7 @@
       "acquisition_status": "succeeded",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "rules-semantic-lane",
@@ -471,13 +489,13 @@
       "acquisition_status": "succeeded",
       "builder_status": "succeeded",
       "rebuild_status": "succeeded",
-      "published": false
+      "published": true
     },
     {
       "id": "sbs-certified-businesses",
       "public_artifact_path": "site/data/sbs_certified_businesses.json",
       "due": true,
-      "acquisition_status": "succeeded",
+      "acquisition_status": "skipped",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
@@ -486,27 +504,27 @@
       "id": "shared-meetings",
       "public_artifact_path": "site/data/shared_meeting_read_model.json",
       "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     },
     {
       "id": "staffing-hires",
       "public_artifact_path": "site/data/staffing_default_hires.json",
-      "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "not_applicable",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
       "rebuild_status": "succeeded",
-      "published": true
+      "published": false
     },
     {
       "id": "staffing-exams",
       "public_artifact_path": "site/data/staffing_exams.json",
       "due": true,
-      "acquisition_status": "succeeded",
-      "builder_status": "succeeded",
-      "rebuild_status": "succeeded",
+      "acquisition_status": "skipped",
+      "builder_status": "not_applicable",
+      "rebuild_status": "skipped",
       "published": false
     },
     {
@@ -522,7 +540,7 @@
       "id": "zap-bbl",
       "public_artifact_path": "site/data/zap_bbl_warehouse_lookup.json",
       "due": true,
-      "acquisition_status": "succeeded",
+      "acquisition_status": "skipped",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
@@ -531,13 +549,22 @@
       "id": "zap-projects",
       "public_artifact_path": "site/data/zap_projects_warehouse_lookup.json",
       "due": true,
-      "acquisition_status": "succeeded",
+      "acquisition_status": "skipped",
       "builder_status": "not_applicable",
       "rebuild_status": "succeeded",
       "published": false
     }
   ],
   "prior_runs": [
+    {
+      "run_id": "github-actions:49702898529:1",
+      "trigger": "schedule",
+      "started_at": "2026-12-16T02:53:36Z",
+      "finished_at": "2026-12-16T03:34:08.376Z",
+      "due_count": 47,
+      "published_count": 7,
+      "receipt_sha256": "sha256:93c145713350fc62d964833c74d564da13524a65bf4c4202cfc28ce84c0a25df"
+    },
     {
       "run_id": "github-actions:49699351773:1",
       "trigger": "workflow_dispatch",
@@ -1068,15 +1095,6 @@
       "due_count": 40,
       "published_count": 36,
       "receipt_sha256": "sha256:64911feceaf53ba7411802f50e1185a87bd5de71dc9a5776037dbdfe3c5e5f5d"
-    },
-    {
-      "run_id": "github-actions:38731474982:1",
-      "trigger": "schedule",
-      "started_at": "2026-10-15T12:02:29Z",
-      "finished_at": "2026-10-15T12:59:59.780Z",
-      "due_count": 37,
-      "published_count": 32,
-      "receipt_sha256": "sha256:9499cd75fd83cf33a5d3db2f9be19eb491d1f0688f79b7df945be6348a66fe97"
     }
   ]
 }

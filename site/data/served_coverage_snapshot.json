@@ -41,19 +41,19 @@
       "state": "measured",
       "value": 19,
       "counting_rule_key": "coverage_rule_source_represented",
-      "evidence_vintage": "2026-05-26T00:00:00.000Z"
+      "evidence_vintage": "2026-08-06T00:00:00.000Z"
     },
     {
       "metric_id": "served_record_sets",
       "state": "measured",
       "value": 20,
       "counting_rule_key": "coverage_rule_unit_published",
-      "evidence_vintage": "2026-05-26T00:00:00.000Z"
+      "evidence_vintage": "2026-08-06T00:00:00.000Z"
     }
   ],
   "evidence_vintage": {
-    "oldest": "2026-05-26T00:00:00.000Z",
-    "newest": "2026-12-16T03:17:18.051Z"
+    "oldest": "2026-08-06T00:00:00.000Z",
+    "newest": "2026-12-16T21:22:06.498Z"
   },
   "domains": [
     {
@@ -69,15 +69,15 @@
           "source_id": null,
           "source_name": null,
           "state": "measured",
-          "value": 20657,
-          "evidence_vintage": "2026-12-10T22:24:26.058Z",
+          "value": 20579,
+          "evidence_vintage": "2026-12-16T12:38:32.330Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
           "sources": [
             {
               "source_id": "checkbook-contracts",
               "source_name": "Checkbook NYC registered contracts",
-              "served_records": 9489,
+              "served_records": 9390,
               "state": "measured"
             },
             {
@@ -95,7 +95,7 @@
             {
               "source_id": "city-record",
               "source_name": "City Record Online",
-              "served_records": 12705,
+              "served_records": 12686,
               "state": "measured"
             },
             {
@@ -187,7 +187,7 @@
           "source_id": "city-record",
           "source_name": "City Record Online",
           "state": "measured",
-          "value": 1241,
+          "value": 1243,
           "evidence_vintage": "2026-12-10T22:52:06.314Z",
           "vintage_field": "sources.city_record.generated_at",
           "vintage_basis": "single"
@@ -264,7 +264,7 @@
           "source_id": "nyc-council-members",
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
-          "value": 1374,
+          "value": 2198,
           "evidence_vintage": "2026-12-10T22:55:11.776Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
@@ -366,8 +366,8 @@
           "source_id": "city-record",
           "source_name": "City Record Online",
           "state": "measured",
-          "value": 88,
-          "evidence_vintage": "2026-12-10T23:26:40.241Z",
+          "value": 93,
+          "evidence_vintage": "2026-12-16T21:22:06.498Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         }
@@ -441,7 +441,7 @@
           "source_name": "Community Districts",
           "state": "measured",
           "value": 59,
-          "evidence_vintage": "2026-05-26T00:00:00.000Z",
+          "evidence_vintage": "2026-11-02T00:00:00.000Z",
           "vintage_field": "boundary_vintage",
           "vintage_basis": "single"
         }
