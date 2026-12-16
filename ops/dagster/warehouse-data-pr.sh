@@ -116,7 +116,14 @@ if "$node" -e 'process.exit(JSON.parse(require("node:fs").readFileSync(0)).due.s
   council_receipt=.artifacts/warehouse-council-refresh.json
   # A Git-only refresh must leave the pinned shared meeting model in place for
   # keyword search, which required CI rebuilds against the same model.
-  refresh "$council" "$council_receipt" --preserve-tracked-primary-documents
+  # The estate file is consulted only by this acquisition child, and only when
+  # the caller has not already named a file or an inline credential.
+  if [ -z "${LEGISTAR_API_TOKEN_FILE:-}" ] && [ -z "${LEGISTAR_API_TOKEN:-}" ] && [ "${GITHUB_ACTIONS:-}" != "true" ]; then
+    CITYSCROLL_USE_ESTATE_LEGISTAR_TOKEN=1 \
+      refresh "$council" "$council_receipt" --preserve-tracked-primary-documents
+  else
+    refresh "$council" "$council_receipt" --preserve-tracked-primary-documents
+  fi
   stage_complete "$council_receipt" "$council" \
     site/data/upcoming_council_meetings.json \
     site/data/legistar_sources/verification_receipts/upcoming_council_meetings_latest.json \
@@ -141,6 +148,30 @@ stage_complete "$agency_receipt" "$agency" \
   warehouse/receipts/proof/checkbook_contracts_population_latest.json \
   site/data/procurement_evidence_capabilities.json \
   site/data/source_health_observations.json
+
+# Observations can move while another acquisition stays on last-known-good.
+# The vintage, public projection, and data-health page are generated from the
+# staged observations and must travel with them. A generator or check failure
+# stops the publish before any commit.
+source_health_dependents() {
+  "$node" tools/build_source_vintage_observations.mjs || return 1
+  "$node" tools/build_source_vintage_observations.mjs --check || return 1
+  "$node" tools/build_source_health_public_projection.mjs || return 1
+  "$node" tools/build_source_health_public_projection.mjs --check || return 1
+  "$node" tools/build_data_health_page.mjs || return 1
+  "$node" tools/build_data_health_page.mjs --check || return 1
+  git add -- \
+    site/data/source_vintage_observations.json \
+    site/data/source_health_public.json \
+    site/data-health/index.html || return 1
+}
+
+if git diff --cached --name-only -- site/data/source_health_observations.json | grep -q .; then
+  if ! source_health_dependents; then
+    echo "Source health dependents failed validation. Refusing to publish." >&2
+    exit 1
+  fi
+fi
 
 if git diff --cached --quiet; then
   echo "No warehouse-backed dataset changes."

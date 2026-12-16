@@ -819,3 +819,131 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     rmSync(f.root, { recursive: true, force: true });
   }
 });
+
+test("a partial warehouse refresh stages generated source-health dependents and refuses a failed generator", () => {
+  const f = fixture();
+  try {
+    git(f.work, "checkout", "main");
+    const daily = fileURLToPath(new URL("../ops/dagster/warehouse-data-pr.sh", import.meta.url));
+    const put = (path, text) => {
+      const parts = path.split("/");
+      const file = join(f.work, ...parts);
+      mkdirSync(join(f.work, ...parts.slice(0, -1)), { recursive: true });
+      writeFileSync(file, text);
+    };
+    const observations = "site/data/source_health_observations.json";
+    const vintage = "site/data/source_vintage_observations.json";
+    const projection = "site/data/source_health_public.json";
+    const page = "site/data-health/index.html";
+    const history = "site/data/warehouse_refresh_run_history.json";
+    const pin = "site/data/city_record_pin_chain_warehouse_lookup.json";
+    const agency = "site/data/agency_procurement_history.json";
+    const artifacts = [
+      ["upcoming-council-meetings", "site/data/upcoming_council_meetings.json"],
+      ["procurement-codes-naics-2022", "site/data/procurement_codes/naics-2022.json"],
+      ["procurement-codes-nyc-commodity-directory", "site/data/procurement_codes/nyc-commodity-status.json"],
+      ["city-record-pin-chain", pin],
+      ["agency-procurement-history", agency],
+    ];
+    put("site/data/source_contracts.json", JSON.stringify({
+      first_class_artifacts: artifacts.map(([id, public_artifact_path]) => ({ id, public_artifact_path })),
+    }));
+    for (const path of [
+      observations, vintage, projection, page,
+      "warehouse/receipts/proof/checkbook_contracts_population_latest.json",
+      "site/data/procurement_evidence_capabilities.json",
+      ...artifacts.map(([, path]) => path),
+    ]) {
+      put(path, "stale-dependent\n");
+    }
+    put("tools/hydrate_r2_inputs.mjs", "");
+    put("tools/build_shared_procurement_read_model.mjs", "");
+    // The agency cohort is accepted only after the pinned-release checks. This
+    // fixture's partial gap is in source health, so those checks stay healthy.
+    put("warehouse/scripts/checkbook_contracts.mjs", "process.exit(0);\n");
+    put("tools/build_procurement_evidence.mjs", "process.exit(0);\n");
+    const generator = (output, kind) => `
+      import { readFileSync, writeFileSync } from "node:fs";
+      if (process.env.FIXTURE_GENERATOR_FAIL === ${JSON.stringify(kind)} && !process.argv.includes("--check")) process.exit(1);
+      const observations = readFileSync(${JSON.stringify(observations)}, "utf8");
+      const body = JSON.stringify({ generated_from: "observations", kind: ${JSON.stringify(kind)}, partial: observations.includes("partial-gap") }) + "\\n";
+      if (process.argv.includes("--check")) process.exit(readFileSync(${JSON.stringify(output)}, "utf8") === body ? 0 : 1);
+      writeFileSync(${JSON.stringify(output)}, body);
+    `;
+    put("tools/build_source_vintage_observations.mjs", generator(vintage, "vintage"));
+    put("tools/build_source_health_public_projection.mjs", generator(projection, "public"));
+    put("tools/build_data_health_page.mjs", generator(page, "page"));
+    for (const [name, path] of Object.entries({
+      "open_warehouse_refresh_pr.sh": scriptPath,
+      "publish_refresh_data_commit.sh": publishPath,
+      "queue_automation_pr_after_checks.sh": new URL("../tools/queue_automation_pr_after_checks.sh", import.meta.url),
+      "first_class_refresh_run_receipt.mjs": new URL("../tools/first_class_refresh_run_receipt.mjs", import.meta.url),
+    })) put(`tools/${name}`, readFileSync(path, "utf8"));
+    put("ops/first-class-refresh/rebuild-committed-read-models.mjs", "export function readRegistry() {}\n");
+    put("tools/check_refresh_mergeability.sh", "exit 0\n");
+    put("tools/check_unmerged_refresh_pr.mjs", "");
+    put("tools/check_retired_refresh_paths.mjs", "");
+    put("tools/first_class_refresh.mjs", `
+      import { readFileSync, writeFileSync } from "node:fs";
+      const { first_class_artifacts } = JSON.parse(readFileSync("site/data/source_contracts.json"));
+      const args = process.argv.slice(2);
+      const selected = args[args.indexOf("--datasets") + 1].split(",");
+      const due = first_class_artifacts.filter(({ id }) => ["upcoming-council-meetings", "city-record-pin-chain", "agency-procurement-history"].includes(id));
+      if (args.includes("--list-due")) {
+        console.log(JSON.stringify({ due, due_count: due.length }));
+      } else {
+        const commands = due.filter(({ id }) => selected.includes(id)).map(({ id, public_artifact_path }) => {
+          if (id === "agency-procurement-history") {
+            writeFileSync(${JSON.stringify(observations)}, JSON.stringify({ marker: "partial-gap" }));
+            writeFileSync(public_artifact_path, JSON.stringify({ vintage: "refreshed" }));
+          }
+          return {
+            kind: "owning-builder",
+            status: id === "agency-procurement-history" ? "succeeded" : "failed",
+            artifact_paths: [public_artifact_path],
+          };
+        });
+        writeFileSync(args[args.indexOf("--receipt-out") + 1], JSON.stringify({ status: "partial", commands }));
+      }
+    `);
+    git(f.work, "add", ".");
+    git(f.work, "commit", "-m", "Seed partial health fixtures");
+    git(f.work, "push", "origin", "main");
+    const warehouse = join(f.root, "retained-warehouse");
+    mkdirSync(join(warehouse, "duckdb"), { recursive: true });
+    writeFileSync(join(warehouse, "duckdb", "cityscroll.duckdb"), "");
+    const branch = "data/warehouse-refresh-20261215";
+    const invoke = (env) => run("bash", [daily, "20261215", join(f.root, "daily")], f.work, {
+      PATH: `${f.binDir}:${process.env.PATH}`,
+      CITYSCROLL_REPO: f.work,
+      CITYSCROLL_WAREHOUSE_ROOT: warehouse,
+      CITYSCROLL_NODE_BIN: process.execPath,
+      GH_TOKEN: "fixture-credential",
+      ...env,
+    });
+
+    const refused = invoke({ FIXTURE_GENERATOR_FAIL: "vintage" });
+    assert.equal(refused.status, 1, refused.stderr);
+    assert.match(refused.stderr, /Source health dependents failed validation/);
+    assert.match(refused.stderr, /incomplete for city-record-pin-chain/);
+    assert.match(refused.stderr, /incomplete for upcoming-council-meetings/);
+    assert.equal(git(f.work, "ls-remote", "origin", branch), "");
+    assert.equal(ghCalls(f), "");
+
+    const published = invoke({});
+    assert.equal(published.status, 1, published.stderr);
+    assert.match(published.stderr, /incomplete for city-record-pin-chain/);
+    const committed = git(f.work, "diff", "--name-only", "origin/main", `origin/${branch}`).split("\n");
+    for (const path of [observations, vintage, projection, page, agency, history]) {
+      assert.ok(committed.includes(path), path);
+    }
+    assert.ok(!committed.includes(pin));
+    assert.ok(!committed.includes("site/data/upcoming_council_meetings.json"));
+    const generated = JSON.parse(git(f.work, "show", `origin/${branch}:${projection}`));
+    assert.equal(generated.generated_from, "observations");
+    assert.equal(generated.partial, true);
+    assert.equal(`${published.stdout}\n${published.stderr}`.includes("fixture-legistar-token"), false);
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
