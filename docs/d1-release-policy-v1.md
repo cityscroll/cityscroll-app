@@ -30,11 +30,16 @@ The ordinary path is the fenced, idempotent delta path:
    stale generation and the current one; the current generation stays
    publishable. Each batch commits a deterministic checkpoint row in the same
    D1 import transaction as its application mutations. A retry or later run
-   recovers that marker and does not replay the completed batch. Canary batches
-   use their full-plan identities, so the wide phase does not reapply the
-   canary slice.
+   recovers that marker and does not replay the completed batch. Batches are
+   capped at the canary row bound. Canary batches use their full-plan
+   identities, so the wide phase does not reapply the canary slice.
 4. Run the bounded canary and stop on any finding, watermark mismatch, or
-   failed representative query.
+   failed representative query. A changed partition that fits the row bound is
+   proved whole. When every changed partition is larger than that bound, the
+   canary proves a prefix of the first partition's batches, at most
+   `canary.max_rows` operations, including a parent row and its companion rows
+   when those rows lead the batch. The row bound stays in place. Reconciliation
+   still covers every changed row after the wide publish.
 5. Reconcile every partition changed by the accepted generation before it can
    serve. The reconcile bounds apply to each finite verification unit, not to
    the generation's cumulative size: partitions are grouped into windows of at

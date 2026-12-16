@@ -32,10 +32,13 @@ import {
 import {
   buildCanaryEvidence,
   loadReleasePolicy,
+  alignCanarySlice,
+  canaryBatchOpCap,
   scopedDeltaPlan,
   selectCanaryScope,
   verifyPartitionScope,
   verifyPartitionScopeCompletely,
+  verifySlicedCanary,
 } from "./d1_canary.mjs";
 import { PLAN_SCHEMA, SNAPSHOT_SCHEMA, planDelta } from "./d1_delta_plan.mjs";
 import { D1_GENERATION_FENCE_SCHEMA, createFileLedger, createWranglerKvStore } from "./d1_generation_fence.mjs";
@@ -211,9 +214,10 @@ function publicationOutcome(receipt) {
 }
 
 /**
- * Compose one full ordinary run. Canary batches retain their full-plan batch
- * ids; the wide publisher therefore recovers them through appliedBatchStore
- * instead of replaying the canary slice.
+ * Compose one full ordinary run. Publication batches are capped at the canary
+ * row bound so a row-capped slice is a prefix of those batches. Canary batches
+ * retain their full-plan batch ids; the wide publisher therefore recovers them
+ * through appliedBatchStore instead of replaying the canary slice.
  */
 export async function runProductionDelta({
   priorSnapshot,
@@ -234,20 +238,23 @@ export async function runProductionDelta({
 }) {
   const plan = planDelta({ prior: priorSnapshot, current: currentSnapshot });
   if (plan.operation !== "delta") fail("ordinary publication accepted a non-delta plan");
-  const batchPlan = planBatches({ plan, manifest, sourceDocuments, generation, maxOpsPerBatch });
+  const batchOps = canaryBatchOpCap({ maxOpsPerBatch, policy });
+  const batchPlan = planBatches({ plan, manifest, sourceDocuments, generation, maxOpsPerBatch: batchOps });
 
-  const scope = selectCanaryScope({ plan, policy });
+  const scope = alignCanarySlice(selectCanaryScope({ plan, policy }), batchOps);
   let canaryPublishReceipt = null;
   let verification = null;
   if (scope.selected.length > 0) {
-    const canaryPlan = scopedDeltaPlan(plan, scope.selected);
-    const canaryBatchPlan = planBatches({ plan: canaryPlan, manifest, sourceDocuments, generation, maxOpsPerBatch });
+    const canaryPlan = scopedDeltaPlan(plan, scope.selected, { manifest, sourceDocuments });
+    const canaryBatchPlan = planBatches({ plan: canaryPlan, manifest, sourceDocuments, generation, maxOpsPerBatch: batchOps });
     canaryPublishReceipt = await publishBounded({
       batchPlan: canaryBatchPlan, manifest, fenceStore, fenceLedger, holder, fingerprint,
       executor: adapter, appliedBatchStore, now,
     });
     if (canaryPublishReceipt.status === "complete") {
-      verification = await verifyPartitionScope({ manifest, sourceDocuments, adapter, selection: scope.selected });
+      verification = scope.sliced
+        ? await verifySlicedCanary({ manifest, sourceDocuments, adapter, plan: canaryPlan })
+        : await verifyPartitionScope({ manifest, sourceDocuments, adapter, selection: scope.selected });
     }
   }
   const canaryEvidence = buildCanaryEvidence({

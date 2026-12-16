@@ -93,11 +93,45 @@ export function batchId({ generation, modelId, partition, ordinal }) {
   return `${generation}:${modelId}:${partition}:${ordinal}`;
 }
 
+function companionParentTable(entry, table) {
+  const identity = entry.tables.find((candidate) => candidate.name === table)?.identity;
+  return identity?.strategy === "companion" && identity.of ? identity.of : null;
+}
+
+/**
+ * Inserts and updates with each companion row (FTS) placed immediately after
+ * its parent so a prefix of the list still contains a provable document.
+ * Parent tables stay ahead of the groups that reference them.
+ */
+function orderedUpserts(entry, upserts, rank) {
+  const groups = new Map();
+  for (const op of upserts) {
+    const parentTable = companionParentTable(entry, op.table) || op.table;
+    const groupKey = `${parentTable}|${op.key}`;
+    if (!groups.has(groupKey)) groups.set(groupKey, []);
+    groups.get(groupKey).push(op);
+  }
+  const orderedKeys = [...groups.keys()].sort((left, right) => {
+    const leftSplit = left.indexOf("|");
+    const rightSplit = right.indexOf("|");
+    const tableCompare = (rank.get(left.slice(0, leftSplit)) ?? 0) - (rank.get(right.slice(0, rightSplit)) ?? 0);
+    if (tableCompare !== 0) return tableCompare;
+    return compareText(left.slice(leftSplit + 1), right.slice(rightSplit + 1));
+  });
+  const ops = [];
+  for (const groupKey of orderedKeys) {
+    const group = groups.get(groupKey);
+    group.sort((left, right) => (rank.get(left.table) ?? 0) - (rank.get(right.table) ?? 0) || compareText(left.key, right.key));
+    ops.push(...group);
+  }
+  return ops;
+}
+
 /**
  * One partition's changed rows as an ordered, keyed operation list: deletes
  * first (children before the parents they reference, matching the builder's
- * delete order), then inserts/updates (parents before children). Unchanged
- * partitions are omitted entirely.
+ * delete order), then inserts/updates (parents before children, companions
+ * kept with the parent they describe). Unchanged partitions are omitted.
  */
 export function resolvePartitionOps(entry, planModel, currentRowsByKey) {
   const order = deleteOrder(entry);
@@ -107,8 +141,11 @@ export function resolvePartitionOps(entry, planModel, currentRowsByKey) {
     if (!partitionPlan.counts || partitionPlan.counts.total_ops === 0) continue;
     const deletes = [...(partitionPlan.ops?.delete || [])]
       .sort((left, right) => order.indexOf(left.table) - order.indexOf(right.table) || compareText(left.key, right.key));
-    const upserts = [...(partitionPlan.ops?.insert || []), ...(partitionPlan.ops?.update || [])]
-      .sort((left, right) => (rank.get(left.table) ?? 0) - (rank.get(right.table) ?? 0) || compareText(left.key, right.key));
+    const upserts = orderedUpserts(
+      entry,
+      [...(partitionPlan.ops?.insert || []), ...(partitionPlan.ops?.update || [])],
+      rank,
+    );
 
     const ops = [];
     for (const op of deletes) {
