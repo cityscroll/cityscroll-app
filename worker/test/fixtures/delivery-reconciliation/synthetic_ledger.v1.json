@@ -1,0 +1,52 @@
+{
+  "schema": "delivery-reconciliation-fixture.v1",
+  "note": "Synthetic. Every subscriber, delivery and provider identifier here is invented for the test and matches no real account, message or provider record.",
+  "days": ["2026-03-02", "2026-03-03", "2026-03-04"],
+  "deliveries": [
+    { "subscriber_id": "synthetic-subscriber-a", "scheduled_day": "2026-03-02", "delivery_id": "synthetic-delivery-a1", "status": "sent", "reserved_at": "2026-03-02T13:00:00.000Z", "sent_at": "2026-03-02T13:00:05.000Z", "provider_message_id": "synthetic-provider-a1", "eligible_count": 2, "delivered_count": 2, "error_json": null },
+    { "subscriber_id": "synthetic-subscriber-a", "scheduled_day": "2026-03-03", "delivery_id": "synthetic-delivery-a2", "status": "reserved", "reserved_at": "2026-03-03T13:00:00.000Z", "sent_at": null, "provider_message_id": null, "eligible_count": 1, "delivered_count": 0, "error_json": null },
+    { "subscriber_id": "synthetic-subscriber-a", "scheduled_day": "2026-03-04", "delivery_id": "synthetic-delivery-a3", "status": "failed", "reserved_at": "2026-03-04T13:00:00.000Z", "sent_at": null, "provider_message_id": null, "eligible_count": 1, "delivered_count": 0, "error_json": "{\"message\":\"Resend 422: synthetic validation failure\"}" },
+
+    { "subscriber_id": "synthetic-subscriber-b", "scheduled_day": "2026-03-02", "delivery_id": "synthetic-delivery-b1", "status": "sent", "reserved_at": "2026-03-02T13:00:00.000Z", "sent_at": "2026-03-02T13:00:06.000Z", "provider_message_id": null, "eligible_count": 1, "delivered_count": 1, "error_json": null },
+    { "subscriber_id": "synthetic-subscriber-b", "scheduled_day": "2026-03-03", "delivery_id": "synthetic-delivery-b2", "status": "sent", "reserved_at": "2026-03-03T13:00:00.000Z", "sent_at": "2026-03-03T13:00:06.000Z", "provider_message_id": "synthetic-provider-b2", "eligible_count": 1, "delivered_count": 1, "error_json": null },
+    { "subscriber_id": "synthetic-subscriber-b", "scheduled_day": "2026-03-04", "delivery_id": "synthetic-delivery-b3", "status": "failed", "reserved_at": "2026-03-04T13:00:00.000Z", "sent_at": null, "provider_message_id": null, "eligible_count": 1, "delivered_count": 0, "error_json": "{\"message\":\"Resend request timed out\"}" },
+
+    { "subscriber_id": "synthetic-subscriber-e", "scheduled_day": "2026-03-02", "delivery_id": "synthetic-delivery-e1", "status": "reserved", "reserved_at": "2026-03-02T13:00:00.000Z", "sent_at": null, "provider_message_id": null, "eligible_count": 1, "delivered_count": 0, "error_json": null },
+    { "subscriber_id": "synthetic-subscriber-e", "scheduled_day": "2026-03-03", "delivery_id": "synthetic-delivery-e2", "status": "reserved", "reserved_at": "2026-03-03T13:00:00.000Z", "sent_at": null, "provider_message_id": null, "eligible_count": 1, "delivered_count": 0, "error_json": null },
+    { "subscriber_id": "synthetic-subscriber-e", "scheduled_day": "2026-03-04", "delivery_id": "synthetic-delivery-e3", "status": "partial_error", "reserved_at": "2026-03-04T13:00:00.000Z", "sent_at": "2026-03-04T13:00:07.000Z", "provider_message_id": "synthetic-provider-e3", "eligible_count": 3, "delivered_count": 2, "error_json": "{\"message\":\"synthetic section error\"}" }
+  ],
+  "accounts": [
+    { "subscriber_id": "synthetic-subscriber-a", "watermark_day": "2026-03-04", "observations": {} },
+    { "subscriber_id": "synthetic-subscriber-b", "watermark_day": "2026-03-04", "observations": {} },
+    {
+      "subscriber_id": "synthetic-subscriber-c",
+      "watermark_day": null,
+      "observations": {
+        "2026-03-02": { "paused": true },
+        "2026-03-03": { "evaluation": "quiet" },
+        "2026-03-04": { "evaluation": "eligible" }
+      }
+    },
+    {
+      "subscriber_id": "synthetic-subscriber-d",
+      "watermark_day": "2026-03-03",
+      "observations": {
+        "2026-03-02": { "holds": ["operator-quarantine"] },
+        "2026-03-03": { "holds": ["provider-suppression"] },
+        "2026-03-04": { "holds": ["operator-quarantine", "provider-suppression"] }
+      }
+    },
+    { "subscriber_id": "synthetic-subscriber-e", "watermark_day": null, "observations": {} },
+    { "subscriber_id": "synthetic-subscriber-f", "watermark_day": "2026-03-03", "observations": {} }
+  ],
+  "provider_evidence": {
+    "status": "available",
+    "events": [
+      { "provider_message_id": "synthetic-provider-a1", "idempotency_key": "synthetic-delivery-a1", "outcome": "delivered" },
+      { "provider_message_id": "synthetic-provider-b2", "idempotency_key": "synthetic-delivery-b2", "outcome": "accepted" },
+      { "provider_message_id": "synthetic-provider-b2", "idempotency_key": "synthetic-delivery-b2", "outcome": "bounced" },
+      { "provider_message_id": "synthetic-provider-e1", "idempotency_key": "synthetic-delivery-e1", "outcome": "accepted" },
+      { "provider_message_id": "synthetic-provider-e3", "idempotency_key": "synthetic-delivery-e3", "outcome": "accepted" }
+    ]
+  }
+}
