@@ -224,12 +224,27 @@ class ProcurementProducerChainTest(unittest.TestCase):
         self.assertNotIn("publish-catalog", chain.steps())
 
     def test_full_job_shares_the_same_producer_chain(self) -> None:
+        for rel in (
+            "tools/refresh_linked_land_generation.mjs",
+            "tools/build_land_project_map_points.mjs",
+            "tools/build_land_authority_summary.mjs",
+        ):
+            path = self.workspace / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("", encoding="utf-8")
         chain = RecordedChain()
         result = self._run(full_civic_refresh_job, chain)
         self.assertTrue(result.success)
         self.assert_producer_chain(chain)
         steps = chain.steps()
         self.assertGreater(steps.index("publish-catalog"), steps.index("promote"))
+        joined = [" ".join(command) for command in chain.commands]
+        land = next(index for index, row in enumerate(joined) if "refresh_linked_land_generation.mjs --build" in row)
+        points = next(index for index, row in enumerate(joined) if "build_land_project_map_points.mjs" in row)
+        self.assertLess(land, points)
+        catalog = next(command for command in chain.commands if "--skip-group-members" in command)
+        for dataset_id in assets.LAND_LINKED_DATASET_IDS:
+            self.assertIn(dataset_id, catalog)
 
     def test_failed_census_check_allows_full_catalog_publication(self) -> None:
         os.environ["CITYSCROLL_R2_PUBLISH_CHANNEL"] = "production"
