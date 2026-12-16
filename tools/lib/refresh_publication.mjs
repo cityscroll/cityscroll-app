@@ -6,6 +6,7 @@ import {
   constants, copyFileSync, lstatSync, mkdirSync, readdirSync, readFileSync, unlinkSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { PINNED_R2_COHORTS } from "../hydrate_r2_inputs.mjs";
 import { withTempDirSync } from "./with_temp_dir.mjs";
 
 // A Git-only publication must be reproducible after CI rehydrates these same
@@ -13,9 +14,10 @@ import { withTempDirSync } from "./with_temp_dir.mjs";
 export function hostedReleasePins(root) {
   const pins = new Map();
   const directory = join(root, "ops/first-class-refresh");
-  for (const cohort of ["meetings", "contracts-awards", "org-entity-geo", "lookup-tail"]) {
-    const pin = JSON.parse(readFileSync(join(directory, cohort + "-release-pin.json"), "utf8"));
-    if (!pin.datasets?.length) throw new Error(`empty release pin: ${cohort}`);
+  for (const { id } of PINNED_R2_COHORTS) {
+    const filename = id.replaceAll("_", "-") + "-release-pin.json";
+    const pin = JSON.parse(readFileSync(join(directory, filename), "utf8"));
+    if (!pin.datasets?.length) throw new Error(`empty release pin: ${id}`);
     for (const dataset of pin.datasets) {
       if (!dataset.files?.length) throw new Error(`empty release dataset: ${dataset.dataset_id}`);
       for (const { path, sha256 } of dataset.files) {

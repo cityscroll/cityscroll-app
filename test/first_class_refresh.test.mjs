@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { performance } from "node:perf_hooks";
 import test from "node:test";
@@ -24,7 +24,6 @@ import {
 } from "../tools/first_class_refresh.mjs";
 import { collectServedVintages, servedVintageOverrides } from "../tools/procurement_group_vintage.mjs";
 import { hostedReleasePins, verifyReleasePins } from "../tools/lib/refresh_publication.mjs";
-import { PINNED_R2_COHORTS } from "../tools/hydrate_r2_inputs.mjs";
 import { withTempDir, withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
 import { stepsInvoking, workflowSteps } from "../tools/service_tiers_guard.mjs";
@@ -1694,8 +1693,9 @@ test("hosted Git refresh keeps release inputs immutable across successful writer
 test("the hosted publication boundary covers every hydrated cohort and rejects drift", () => {
   const pins = hostedReleasePins(ROOT);
   const expected = new Map();
-  for (const { id } of PINNED_R2_COHORTS) {
-    const pin = join(ROOT, "ops/first-class-refresh", id.replaceAll("_", "-") + "-release-pin.json");
+  const directory = join(ROOT, "ops/first-class-refresh");
+  for (const filename of readdirSync(directory).filter(name => name.endsWith("-release-pin.json")).sort()) {
+    const pin = join(directory, filename);
     for (const dataset of JSON.parse(readFileSync(pin, "utf8")).datasets) {
       for (const { path, sha256 } of dataset.files) expected.set(path, sha256);
     }
