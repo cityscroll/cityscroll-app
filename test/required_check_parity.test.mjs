@@ -46,6 +46,51 @@ test("required-check parity reports a local functional command missing from host
   ]);
 });
 
+test("board-activity lookup rebuild is per-job setup, not a duplicated validation", () => {
+  const command = "node tools/build_community_board_activity_lookup.mjs";
+  const result = compareRequiredCheckParity({
+    ciSource: [
+      "  unit-family:",
+      "    steps:",
+      `        run: ${command}`,
+      "  a11y-pr-shard:",
+      "    steps:",
+      "  required-functional-shard:",
+      "    steps:",
+      "  browser-journeys-pr:",
+      "    steps:",
+      `        run: ${command}`,
+      "  reading-level:",
+      "    steps:",
+    ].join("\n"),
+    preflightSource: "",
+  });
+  assert.deepEqual(result.duplicateHosted, []);
+  assert.deepEqual(result.missing, []);
+});
+
+test("required-check parity still rejects a validation command repeated across jobs", () => {
+  const command = "node tools/example_check.mjs --check";
+  const result = compareRequiredCheckParity({
+    ciSource: [
+      "  unit-family:",
+      "    steps:",
+      `        run: ${command}`,
+      "  a11y-pr-shard:",
+      "    steps:",
+      "  required-functional-shard:",
+      "    steps:",
+      "  browser-journeys-pr:",
+      "    steps:",
+      `        run: ${command}`,
+      "  reading-level:",
+      "    steps:",
+    ].join("\n"),
+    preflightSource: `run_and_fail ${command}\n`,
+  });
+  assert.deepEqual(result.duplicateHosted, [command]);
+});
+
 test("required-check parity recognizes functional checks behind the retry wrapper", () => {
   const result = compareRequiredCheckParity({
     ciSource: ciWith("node --test test/example.test.mjs"),
