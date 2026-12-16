@@ -109,6 +109,26 @@ function mayAdvance(advanceable, name) {
   return false;
 }
 
+// Derived outputs are allowed to replace their release bytes during the
+// rebuild. The pin captured before that rebuild still names the previous
+// bytes. Reseal only those advanced paths from the files now on disk so the
+// publication check authenticates the rebuilt artifact. Every other pin keeps
+// the digest it was hydrated with.
+export function resealAdvancedReleasePins(root, pins, advanceable) {
+  let resealed = 0;
+  for (const name of pins.keys()) {
+    if (!mayAdvance(advanceable, name)) continue;
+    const file = join(root, name);
+    const info = lstatSync(file, { throwIfNoEntry: false });
+    if (!info?.isFile()) continue;
+    const digest = createHash("sha256").update(readFileSync(file)).digest("hex");
+    if (pins.get(name) === digest) continue;
+    pins.set(name, digest);
+    resealed++;
+  }
+  return resealed;
+}
+
 // `advanceable` lists release pins this command is the owner of. A successful
 // rebuild must keep those bytes: restoring them after the command leaves the
 // derived artifacts behind the inputs the next gate reads. Every other pin is
