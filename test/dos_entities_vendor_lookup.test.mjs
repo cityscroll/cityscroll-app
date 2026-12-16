@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
 import test from "node:test";
+
+import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 
 import {
   assignExactBatch,
@@ -74,11 +74,12 @@ test("population window keeps a recent contract and an overlapping fiscal year",
 });
 
 test("missing population inputs are not a zero population", () => {
-  const root = mkdtempSync(join(tmpdir(), "dos-pop-"));
-  const population = collectActiveVendorPopulation({ root });
-  assert.equal(population.available, false);
-  assert.equal(population.reason, "population_inputs_absent");
-  assert.equal(population.names, undefined);
+  withTempDirSync("dos-pop-", (root) => {
+    const population = collectActiveVendorPopulation({ root });
+    assert.equal(population.available, false);
+    assert.equal(population.reason, "population_inputs_absent");
+    assert.equal(population.names, undefined);
+  });
 });
 
 function row(dosId, name) {
