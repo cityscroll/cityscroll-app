@@ -211,10 +211,27 @@ if [ -f "$source_checkout/tools/refresh_linked_land_generation.mjs" ]; then
   fi
 fi
 
+# Retained pin generations. Each dataset publishes from the checkout on its
+# own. A moved dependency, upload failure, or mismatched digest keeps that
+# dataset's prior release. This step does not contact a source, and it does
+# not check out a pin file, so a healthy sibling row stays staged.
+if [ -f "$source_checkout/tools/refresh_retained_pin_generations.mjs" ]; then
+  retained_receipt=.artifacts/warehouse-retained-pin-generations.json
+  if ! "$node" "$source_checkout/tools/refresh_retained_pin_generations.mjs" --propose \
+      --source-root "$source_checkout" --worktree "$PWD" --receipt-out "$retained_receipt"; then
+    failed=1
+    echo "A retained pin generation kept its prior release. Other pin rows were left in place." >&2
+  fi
+  git add -u -- \
+    ops/first-class-refresh/lookup-tail-release-pin.json \
+    ops/first-class-refresh/org-entity-geo-release-pin.json \
+    ops/first-class-refresh/meetings-release-pin.json
+fi
+
 if git diff --cached --quiet; then
   if [ "$due_count" = 0 ]; then
     echo "No warehouse Git outputs are due."
-    exit 0
+    exit "$failed"
   fi
   echo "No warehouse-backed dataset changes."
   exit "$failed"
