@@ -366,7 +366,12 @@ export async function reconcileRecipientSuppressions(db, providerPages, {
   if (automatic && (receipt.invalid || !normalized.size || normalized.size !== receipt.fetched)) {
     return { ...receipt, status: "invalid-export" };
   }
-  const contentHash = await digestHex([...normalized.keys()].sort().join("\n"));
+  const contentHash = await digestHex(JSON.stringify({
+    provenance,
+    entries: [...normalized.entries()]
+      .sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)
+      .map(([hash, entry]) => [hash, entry.reason, entry.suppressed_at]),
+  }));
   receipt.reconciliation_id = `recon:${(await digestHex(`${receipt.authority}\n${contentHash}`)).slice(0, 16)}`;
 
   // 2. Authority ordering: refuse to regress or to reinterpret a seen epoch.

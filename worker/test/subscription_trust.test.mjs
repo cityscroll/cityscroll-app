@@ -11,7 +11,11 @@ import { fixtureRecipient } from "./helpers/mail_recipient.mjs";
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 
 import { handleSubscribe as realHandleSubscribe } from "../src/subscribe.mjs";
@@ -248,6 +252,20 @@ test("stale authority is refused and the same authority cannot carry different c
   assert.equal(conflict.status, "authority-conflict",
     "the same epoch carrying different content is a provider bug, not a lift");
   assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM recipient_suppressions WHERE lifted_at IS NULL").get().n, 1);
+
+  for (const changed of [
+    { email: "reader@example.com", reason: "complaint" },
+    { email: "reader@example.com", reason: "bounce", suppressed_at: "2026-02-02T00:00:00Z" },
+  ]) {
+    const metadataConflict = await reconcileRecipientSuppressions(DB, pageSource([{ entries: [changed] }]), {
+      authority: "2026-02-10T00:00:00Z", mode: "apply",
+    });
+    assert.equal(metadataConflict.status, "authority-conflict");
+  }
+  const unchanged = sqlite.prepare(`SELECT reason, suppressed_at FROM recipient_suppressions
+    WHERE recipient_hash = ?`).get(await recipientHash("reader@example.com"));
+  assert.equal(unchanged.reason, "bounce");
+  assert.equal(unchanged.suppressed_at, null);
 });
 
 test("repeated reconciliation is an idempotent replay; a later snapshot lifts and reinstates", async () => {
@@ -827,6 +845,36 @@ test("runProviderSuppressionReconcile reports missing Resend configuration", asy
   assert.equal(receipt.applied, false);
 });
 
+test("local reconciliation command applies through its SQLite D1 adapter", () => {
+  const directory = mkdtempSync(join(tmpdir(), "recipient-suppression-cli-"));
+  const input = join(directory, "export.json");
+  const database = join(directory, "local.sqlite");
+  writeFileSync(input, JSON.stringify({
+    authority: "2026-02-10T12:00:00Z",
+    entries: [{
+      email: "cli-reader@example.com",
+      reason: "bounce",
+      suppressed_at: "2026-02-01T00:00:00Z",
+    }],
+  }));
+  try {
+    const command = spawnSync(process.execPath, [
+      fileURLToPath(new URL("../../tools/reconcile_recipient_suppressions.mjs", import.meta.url)),
+      "--input", input, "--db", database, "--apply",
+    ], { encoding: "utf8" });
+    assert.equal(command.status, 0, command.stderr || command.stdout);
+    const receipt = JSON.parse(command.stdout);
+    assert.equal(receipt.applied, true);
+    const sqlite = new DatabaseSync(database);
+    assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM recipient_suppressions").get().n, 1);
+    assert.equal(sqlite.prepare("SELECT last_authority FROM recipient_suppression_state").get().last_authority,
+      "2026-02-10T12:00:00Z");
+    sqlite.close();
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test("providerSuppressionAuthority strips milliseconds", () => {
   assert.equal(
     providerSuppressionAuthority(new Date("2026-02-10T12:34:56.789Z")),
@@ -912,5 +960,38 @@ test("automatic refresh loses an authority race without leaving row writes", asy
   assert.equal((await suppressionForRecipient(DB, operatorRow.email))?.reason, "complaint");
   assert.equal(sqlite.prepare("SELECT last_authority FROM recipient_suppression_state").get().last_authority,
     "2026-02-11T08:00:00Z");
+  sqlite.close();
+});
+
+test("automatic refresh loses a same-authority metadata race", async () => {
+  const { refreshProviderSuppressions } = await import("../src/lib/recipient_suppression.mjs");
+  const { DB, sqlite } = d1();
+  await reconcileRecipientSuppressions(DB, [{ entries: [] }], {
+    authority: "2026-02-01T08:00:00Z", mode: "apply", now: new Date("2026-02-01T08:00:00Z"),
+  });
+  const email = fixtureRecipient("metadata-race");
+  const originalBatch = DB.batch.bind(DB);
+  let raced = false;
+  DB.batch = async (statements) => {
+    if (!raced) {
+      raced = true;
+      const operator = await reconcileRecipientSuppressions(DB, [{ entries: [{
+        email, reason: "complaint", suppressed_at: "2026-02-02T00:00:00Z",
+      }] }], {
+        authority: "2026-02-10T08:00:00Z", mode: "apply", now: new Date("2026-02-10T08:00:00Z"),
+      });
+      assert.equal(operator.applied, true);
+    }
+    return originalBatch(statements);
+  };
+  await assert.rejects(refreshProviderSuppressions({
+    DB, RESEND_API_KEY: "fixture", ANALYTICS_ENVIRONMENT: "production",
+  }, {
+    now: new Date("2026-02-10T08:00:00Z"),
+    fetchImpl: async () => Response.json({ data: [{
+      id: "automatic", email, origin: "bounce", created_at: "2026-02-02T00:00:00Z",
+    }], has_more: false }),
+  }), /authority-conflict/);
+  assert.equal((await suppressionForRecipient(DB, email))?.reason, "complaint");
   sqlite.close();
 });
