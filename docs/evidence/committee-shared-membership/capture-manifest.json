@@ -16,11 +16,11 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
+      "repository_revision": "208389baf32ab262e68744093fe0eea7a66e0d9a",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
-        "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
+        "site/committee_document.mjs": "3b33faed4d4588188afc9491125001e6bb0c9e71",
+        "site/civic-documents.css": "9077e4a7e362687c1b3f41edb36268b372fce737"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
@@ -190,8 +190,8 @@
           "new_tab": 0
         },
         "outline": {
-          "headings": 3,
-          "unique_headings": 3,
+          "headings": 5,
+          "unique_headings": 5,
           "h1": 1,
           "main": 1
         },
@@ -212,11 +212,11 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
+      "repository_revision": "208389baf32ab262e68744093fe0eea7a66e0d9a",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
-        "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
+        "site/committee_document.mjs": "3b33faed4d4588188afc9491125001e6bb0c9e71",
+        "site/civic-documents.css": "9077e4a7e362687c1b3f41edb36268b372fce737"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
@@ -386,8 +386,8 @@
           "new_tab": 0
         },
         "outline": {
-          "headings": 3,
-          "unique_headings": 3,
+          "headings": 5,
+          "unique_headings": 5,
           "h1": 1,
           "main": 1
         },
@@ -408,11 +408,11 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
+      "repository_revision": "208389baf32ab262e68744093fe0eea7a66e0d9a",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
-        "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
+        "site/committee_document.mjs": "3b33faed4d4588188afc9491125001e6bb0c9e71",
+        "site/civic-documents.css": "9077e4a7e362687c1b3f41edb36268b372fce737"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
@@ -520,11 +520,11 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
+      "repository_revision": "208389baf32ab262e68744093fe0eea7a66e0d9a",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
-        "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
+        "site/committee_document.mjs": "3b33faed4d4588188afc9491125001e6bb0c9e71",
+        "site/civic-documents.css": "9077e4a7e362687c1b3f41edb36268b372fce737"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
@@ -751,11 +751,11 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
+      "repository_revision": "208389baf32ab262e68744093fe0eea7a66e0d9a",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
-        "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
+        "site/committee_document.mjs": "3b33faed4d4588188afc9491125001e6bb0c9e71",
+        "site/civic-documents.css": "9077e4a7e362687c1b3f41edb36268b372fce737"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
@@ -802,11 +802,11 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
+      "repository_revision": "208389baf32ab262e68744093fe0eea7a66e0d9a",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
-        "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
+        "site/committee_document.mjs": "3b33faed4d4588188afc9491125001e6bb0c9e71",
+        "site/civic-documents.css": "9077e4a7e362687c1b3f41edb36268b372fce737"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
@@ -991,11 +991,11 @@
       },
       "javascript": "disabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
+      "repository_revision": "208389baf32ab262e68744093fe0eea7a66e0d9a",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
-        "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
+        "site/committee_document.mjs": "3b33faed4d4588188afc9491125001e6bb0c9e71",
+        "site/civic-documents.css": "9077e4a7e362687c1b3f41edb36268b372fce737"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
@@ -1023,11 +1023,11 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
+      "repository_revision": "208389baf32ab262e68744093fe0eea7a66e0d9a",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
-        "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
+        "site/committee_document.mjs": "3b33faed4d4588188afc9491125001e6bb0c9e71",
+        "site/civic-documents.css": "9077e4a7e362687c1b3f41edb36268b372fce737"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
@@ -1037,7 +1037,7 @@
       "assertion": "Its recorded roster is entirely historical at this vintage, so the record keeps every recorded membership period and renders no connections section at all — not an empty one, and not a zero.",
       "assertion_holds": true,
       "render_scope": "outerHTML of main.committee-document",
-      "render_sha256": "6ee695eb9bf4a672323050f523ff2deb18b379ae599f5ffdb640aaff1221609c",
+      "render_sha256": "b48f5f2d515735bcdec5effc4dcd8ce47c7e6160b84f200e832911dacc83bafa",
       "observed": {
         "connections_section": 0,
         "roster_members": 14,
@@ -1058,11 +1058,11 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
+      "repository_revision": "208389baf32ab262e68744093fe0eea7a66e0d9a",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
-        "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
+        "site/committee_document.mjs": "3b33faed4d4588188afc9491125001e6bb0c9e71",
+        "site/civic-documents.css": "9077e4a7e362687c1b3f41edb36268b372fce737"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
@@ -1093,11 +1093,11 @@
       },
       "javascript": "enabled",
       "served_by": "site/pages_edge.mjs responses rendered by tools/render_committee_shared_members_fixtures.mjs, answered over the built site",
-      "repository_revision": "0f2d31a577c12c1411049efacb909f0d0a69f21c",
+      "repository_revision": "208389baf32ab262e68744093fe0eea7a66e0d9a",
       "source_blob": {
         "site/committee_coservice.mjs": "d541d353333741cb66773928a4afcb2a73f75e5c",
-        "site/committee_document.mjs": "d78e61e28b748ccf0bccf656984029d40a2dd0e2",
-        "site/civic-documents.css": "a63a761a3f03959a29b7ab676cd9e9688cd0ce4b"
+        "site/committee_document.mjs": "3b33faed4d4588188afc9491125001e6bb0c9e71",
+        "site/civic-documents.css": "9077e4a7e362687c1b3f41edb36268b372fce737"
       },
       "data_vintage": {
         "committee_graph_generated_at": "2026-12-04T15:20:09Z",
