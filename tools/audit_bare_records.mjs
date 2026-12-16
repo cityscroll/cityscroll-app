@@ -11,6 +11,7 @@
  *   node tools/audit_bare_records.mjs --check [--max-browse-dead-pills 0]
  * The default Browse limit is zero.
  */
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,6 +25,24 @@ export const SCORECARD_SCHEMA = "cityscroll.bare_record_scorecard.v1";
 function readJsonIfExists(filePath) {
   if (!existsSync(filePath)) return null;
   return JSON.parse(readFileSync(filePath, "utf8"));
+}
+
+// Release hydration restores gitignored lookups before required checks. The
+// scorecard gate reads those bytes. The committed data-health page cannot,
+// because its check compares the page to a clean tree.
+function gitIgnored(root, filePath) {
+  const relative = path.relative(root, filePath);
+  if (!relative || relative.startsWith("..") || path.isAbsolute(relative)) return false;
+  const result = spawnSync("git", ["check-ignore", "-q", "--", relative], { cwd: root });
+  if (result.error) throw new Error(`git check-ignore failed for ${relative}: ${result.error.message}`);
+  if (result.status === 0) return true;
+  if (result.status === 1) return false;
+  throw new Error(`git check-ignore failed for ${relative} (status ${result.status})`);
+}
+
+function readScorecardInput(root, filePath, committedOnly) {
+  if (committedOnly && gitIgnored(root, filePath)) return null;
+  return readJsonIfExists(filePath);
 }
 
 function roundRate(numerator, denominator) {
@@ -329,18 +348,22 @@ export function auditMandateWorthiness(obligationsDoc, backlinksDoc) {
   };
 }
 
-export function buildBareRecordScorecard({ root = REPO_ROOT, browseGroups = BROWSE_GROUPS, agencyObligations = null } = {}) {
+export function buildBareRecordScorecard({
+  root = REPO_ROOT,
+  browseGroups = BROWSE_GROUPS,
+  agencyObligations = null,
+  committedOnly = false,
+} = {}) {
   const dataDir = path.join(root, "site", "data");
-  const propertyCrossDomain = readJsonIfExists(path.join(dataDir, "property_cross_domain_lookup.json"));
-  const vendorFootprint = readJsonIfExists(path.join(dataDir, "vendor_footprint_coverage.json"));
-  const dosLookup = readJsonIfExists(path.join(dataDir, "dos_entities_vendor_lookup.json"));
-  const cbCensus = readJsonIfExists(
-    path.join(dataDir, "non_council_outcome_sources", "community_board_graph_census.json"),
-  );
-  const mandateBacklinks = readJsonIfExists(path.join(dataDir, "notice_mandate_backlinks_lookup.json"));
-  const rulesDomain = readJsonIfExists(path.join(dataDir, "rules_domain_observations.json"));
-  const councilLandMatters = readJsonIfExists(path.join(dataDir, "council_land_matter_links.json"));
-  const ontology = readJsonIfExists(path.join(root, "ontology", "registry.v0.json"));
+  const read = (filePath) => readScorecardInput(root, filePath, committedOnly);
+  const propertyCrossDomain = read(path.join(dataDir, "property_cross_domain_lookup.json"));
+  const vendorFootprint = read(path.join(dataDir, "vendor_footprint_coverage.json"));
+  const dosLookup = read(path.join(dataDir, "dos_entities_vendor_lookup.json"));
+  const cbCensus = read(path.join(dataDir, "non_council_outcome_sources", "community_board_graph_census.json"));
+  const mandateBacklinks = read(path.join(dataDir, "notice_mandate_backlinks_lookup.json"));
+  const rulesDomain = read(path.join(dataDir, "rules_domain_observations.json"));
+  const councilLandMatters = read(path.join(dataDir, "council_land_matter_links.json"));
+  const ontology = read(path.join(root, "ontology", "registry.v0.json"));
 
   return {
     schema: SCORECARD_SCHEMA,

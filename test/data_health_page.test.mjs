@@ -1,6 +1,8 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
 
 import {
   buildPublicSourceHealthProjection,
@@ -19,6 +21,7 @@ import { BARE_RECORD_SCORECARD_FAMILIES, BARE_RECORD_SCORECARD_METRICS } from ".
 import { detectNodePageCruft } from "../site/civic_document_chrome.mjs";
 
 const GENERATED_AT = "2026-08-18T12:00:00.000Z";
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function contract(id, overrides = {}) {
   return {
@@ -70,7 +73,7 @@ test("data health page materializes the committed public artifact without reques
   const committed = JSON.parse(readFileSync(new URL("../site/data/source_health_public.json", import.meta.url)));
   const firstClassPath = new URL("../site/data/first_class_freshness_report.json", import.meta.url);
   const firstClassReport = existsSync(firstClassPath) ? JSON.parse(readFileSync(firstClassPath)) : null;
-  const bareRecordScorecard = buildBareRecordScorecard();
+  const bareRecordScorecard = buildBareRecordScorecard({ committedOnly: true });
   const html = renderDataHealthPage(committed, { firstClassReport, bareRecordScorecard });
   const built = readFileSync(new URL("../site/data-health/index.html", import.meta.url), "utf8");
 
@@ -118,6 +121,23 @@ test("data health page materializes the committed public artifact without reques
   });
   assert.match(measuredParcel, /data-scorecard-family="parcels"[\s\S]*data-metric="single_section_rate" data-metric-state="measured" data-metric-value="0.5"/);
   assert.match(measuredParcel, /data-scorecard-family="ontology"[\s\S]*data-metric="single_section_rate" data-metric-state="not-yet-joined"/);
+});
+
+test("the committed data-health page ignores a gitignored parcel release overlay", () => {
+  const overlay = path.join(REPO_ROOT, "site/data/property_cross_domain_lookup.json");
+  assert.equal(existsSync(overlay), false);
+  const before = dataHealthPageHtml();
+  writeFileSync(overlay, JSON.stringify({
+    by_bbl: { "1": { property_notices: [{ agency_name: "Fixture" }], land_projects: [], ll48: [] } },
+  }));
+  try {
+    assert.equal(dataHealthPageHtml(), before);
+    assert.match(before, /data-scorecard-family="parcels" data-scorecard-state="unavailable"/);
+    assert.equal(buildBareRecordScorecard().families.parcels.available, true);
+    assert.equal(buildBareRecordScorecard({ committedOnly: true }).families.parcels.available, false);
+  } finally {
+    rmSync(overlay, { force: true });
+  }
 });
 
 test("first-class freshness remains distinct from an empty population on Data health", () => {

@@ -17,7 +17,9 @@ export function dataHealthPageHtml(root = ROOT) {
     : null;
   return renderDataHealthPage(projection, {
     firstClassReport,
-    bareRecordScorecard: buildBareRecordScorecard({ root }),
+    // The page is a committed artifact. Skip gitignored release overlays so
+    // the check still matches after CI hydrates them.
+    bareRecordScorecard: buildBareRecordScorecard({ root, committedOnly: true }),
   });
 }
 
