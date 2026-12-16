@@ -196,7 +196,7 @@ test("incomplete, narrow, stale, off-main and superseded dispatches cannot recov
 
 test("the watchdog verifies scope for a repair dispatched before tiered run titles", async () => {
   const { checkFirstClassRefreshHealth } = await import("../tools/first_class_refresh_health.mjs");
-  for (const tier of ["all", "tier2", null]) {
+  for (const [tier, suffix] of [["all", ""], ["all", " --isolate-publication"], ["tier2", " --isolate-publication"], ["tier2", ""], [null, ""]]) {
     const changes = [];
     const fetchImpl = async (url, { method, body }) => {
       const { pathname, searchParams } = new URL(url);
@@ -217,7 +217,7 @@ test("the watchdog verifies scope for a repair dispatched before tiered run titl
         : new Response([
           '2026-09-22T10:00:00Z ##[group]Run set -o pipefail',
           `2026-09-22T10:00:00Z \x1b[36;1mtier="${tier}"\x1b[0m`,
-          '2026-09-22T10:00:00Z node tools/first_class_refresh.mjs "$mode" --rail hosted --tier "$tier"',
+          '2026-09-22T10:00:00Z node tools/first_class_refresh.mjs "$mode" --rail hosted --tier "$tier"' + suffix,
           '2026-09-22T10:00:00Z ##[endgroup]',
         ].join("\n"));
       assert.ok(pathname.endsWith("/issues"));
