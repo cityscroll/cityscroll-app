@@ -184,7 +184,7 @@ jobs:
           mode="--run-due"
           if [ "${{ inputs.run_all }}" = "true" ]; then mode="--run-all"; fi
           tier="${{ inputs.tier || 'all' }}"
-          node tools/first_class_refresh.mjs "$mode" --rail hosted --tier "$tier"
+          node tools/first_class_refresh.mjs "$mode" --rail hosted --tier "$tier" --isolate-publication
 
       - name: Rebuild the committed read models the refreshed datasets feed
         # --run-due stops after each dataset's owning builder. The keyword search
@@ -206,7 +206,7 @@ jobs:
         # step in this file.
         id: rebuild
         continue-on-error: true
-        run: node ops/first-class-refresh/rebuild-committed-read-models.mjs
+        run: node ops/first-class-refresh/rebuild-committed-read-models.mjs --isolate-publication
 
       # No `if:` here, deliberately: a step with continue-on-error: true does
       # not fail the job, so the default success() condition on every step
@@ -345,6 +345,19 @@ jobs:
           }
           NODE
 
+      # The runner rolls failed commands back before the next writer runs.
+      # A crashed checkpoint or failed whole-tree verification cannot authorize
+      # publication, even with continue-on-error on the rebuild step.
+      - name: Require a verified publication tree
+        env:
+          VERIFIED: ${{ steps.rebuild.outputs.publishable }}
+          REQUIRED_FAILED: ${{ steps.acquire.outputs.required_failed }}
+        run: |
+          test "$VERIFIED" = true && [[ "$REQUIRED_FAILED" =~ ^(true|false)$ ]] || {
+            echo "No verified refresh tree available for publication" >&2
+            exit 1
+          }
+
       # GitHub deliberately does not start workflows for pushes or pull
       # requests made with a job's own GITHUB_TOKEN, so a pull request opened
       # that way reported no checks at all and the merge queue could never
@@ -385,3 +398,12 @@ jobs:
             echo "the rebuild step reported one or more problems; see the run summary and .artifacts/first-class-rebuild-receipt.json" >&2
             exit 1
           fi
+
+
+      # Let independent outputs reach the normal PR checks, while preserving
+      # the required acquisition failure for the scheduled health watchdog.
+      - name: Report required dataset failures after publication
+        if: always() && steps.acquire.outputs.required_failed == 'true'
+        run: |
+          echo "Required dataset refresh failed. See the dataset summary for retained outputs." >&2
+          exit 1

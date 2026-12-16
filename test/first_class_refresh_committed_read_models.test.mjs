@@ -23,6 +23,7 @@ import {
   unpublishedRebuildOutputs,
   workflowGateBuilders,
   writeRebuildReceipt,
+  verifiedPublication,
   verificationCommands,
   verificationSpawnArgs,
   describeRetirementViolations,
@@ -264,6 +265,19 @@ test("a failing rebuild step still reaches the summary and pull-request steps, a
     /steps\.rebuild\.outcome != 'success'/,
     "skip-queue-wait must key off the rebuild step outcome",
   );
+  const verify = semanticStep("Require a verified publication tree");
+  assert.ok(workflowSteps.indexOf(verify) < workflowSteps.indexOf(semanticStep("Open a pull request with the refreshed datasets")));
+  assert.equal(verify.env.VERIFIED, "${{ steps.rebuild.outputs.publishable }}");
+  assert.equal(verify.env.REQUIRED_FAILED, "${{ steps.acquire.outputs.required_failed }}");
+  for (const [VERIFIED, REQUIRED_FAILED, allowed] of [
+    ["true", "true", true], ["true", "false", true], ["true", "", false], ["", "true", false], ["false", "false", false],
+  ]) {
+    assert.equal(spawnSync("bash", ["-c", verify.run], { env: { VERIFIED, REQUIRED_FAILED } }).status === 0, allowed);
+  }
+  const required = semanticStep("Report required dataset failures after publication");
+  assert.ok(workflowSteps.indexOf(required) > workflowSteps.indexOf(semanticStep("Open a pull request with the refreshed datasets")));
+  assert.equal(required.if, "always() && steps.acquire.outputs.required_failed == 'true'");
+  assert.equal(spawnSync("bash", ["-c", required.run]).status, 1);
   const failClosed = semanticStep("Fail the run if the rebuild reported a problem");
   assert.equal(failClosed.if, "always()", "the final visibility check must run even if a later step also failed");
   for (const [outcome, expectedStatus] of [["failure", 1], ["skipped", 0], ["success", 0]]) {
@@ -956,4 +970,47 @@ test("the retirement guard names a reader, exempts only listed owner files, and 
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }
+});
+
+test("hosted rebuild restores deleted files and removes partial output before the next independent step", () => {
+  const { root, registry } = isolationFixture();
+  try {
+    mkdirSync(path.join(root, "site"));
+    writeFileSync(path.join(root, "tool.mjs"), `
+      import { readFileSync, writeFileSync, unlinkSync } from "node:fs";
+      const id = process.argv[2];
+      if (id === "root") writeFileSync("site/input", "new");
+      if (id === "leaf-a") {
+        unlinkSync("site/input");
+        writeFileSync("site/partial", "incomplete");
+        process.exit(1);
+      }
+      if (id === "leaf-b") writeFileSync("site/result", readFileSync("site/input"));
+    `);
+    const { results } = runRebuildSequence(registry, root, process.env, { isolatePublication: true });
+    assert.deepEqual(results.map(row => row.status), ["succeeded", "failed", "succeeded", "skipped"]);
+    assert.equal(existsSync(path.join(root, "site/partial")), false);
+    assert.equal(readFileSync(path.join(root, "site/result"), "utf8"), "new");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a failed leaf may retain verified bytes but global checks must pass on the combined tree", () => {
+  const registry = { rebuild_sequence: [{ id: "publication-guard" }, { id: "leaf" }],
+    verification: [{ family: "site-node" }, { family: "worker" }] };
+  const receipt = {
+    schema: "cityscroll.first_class_rebuild_receipt.v1",
+    steps: [{ id: "publication-guard", status: "succeeded" }, { id: "leaf", status: "failed" }],
+    verification: { families: [{ family: "site-node", status: "succeeded" }, { family: "worker", status: "succeeded" }] },
+  };
+  assert.equal(verifiedPublication(registry, receipt), true);
+  assert.equal(verifiedPublication(registry, { ...receipt, stranded: ["unexpected.json"] }), false);
+  assert.equal(verifiedPublication(registry, { ...receipt, verification: null }), false);
+  assert.equal(verifiedPublication(registry, { ...receipt, steps: [] }), false);
+  receipt.verification.families[0].status = "failed";
+  assert.equal(verifiedPublication(registry, receipt), false);
+  receipt.verification.families[0].status = "succeeded";
+  receipt.steps[0].status = "failed";
+  assert.equal(verifiedPublication(registry, receipt), false);
 });

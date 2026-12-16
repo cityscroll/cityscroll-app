@@ -29,6 +29,7 @@
 //   node ops/first-class-refresh/rebuild-committed-read-models.mjs --check-registry
 //   node ops/first-class-refresh/rebuild-committed-read-models.mjs --published-paths
 
+import { withPublicationCheckpoint } from "../../tools/lib/refresh_publication.mjs";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { spawn, spawnSync } from "node:child_process";
@@ -361,7 +362,11 @@ export const REBUILD_RECEIPT_PATH = ".artifacts/first-class-rebuild-receipt.json
  * throws or exits for an individual step failure, so a caller always gets a
  * complete accounting of what ran, what failed, and what was blocked.
  */
-export function runRebuildSequence(registry, root, env, { inputBlockers = new Map() } = {}) {
+export function runRebuildSequence(registry, root, env, { inputBlockers = new Map(), isolatePublication, checkpoint } = {}) {
+  if (isolatePublication) {
+    return withPublicationCheckpoint(root, publishedPaths(registry), finish =>
+      runRebuildSequence(registry, root, env, { inputBlockers, checkpoint: finish }));
+  }
   assertExecutables(registry, root);
   const before = dirtyPaths(root);
   const gaps = `\n### Read-model rebuild boundaries\n\n${registry.not_rebuilt.map((entry) => `- ${entry.builder} (${entry.disposition}): ${entry.reason}`).join("\n")}\n`;
@@ -384,6 +389,7 @@ export function runRebuildSequence(registry, root, env, { inputBlockers = new Ma
     // budget; running them side by side would make that measurement meaningless.
     const executable = step.runtime === "python3" ? "python3" : process.execPath;
     const result = spawnSync(executable, [join(root, tool), ...args], { cwd: root, stdio: "inherit", env });
+    checkpoint?.(result);
     if (result.error) {
       console.error(`rebuild step ${step.id} failed (${tool}): ${result.error.message}`);
       results.push({ id: step.id, tool, status: "failed", reason: result.error.message });
@@ -676,7 +682,12 @@ async function main(argv) {
   const concurrency = parseConcurrency(argv, env);
   const skipCaptures = argv.includes("--skip-captures") || env.CITYSCROLL_SKIP_VISUAL_CAPTURES === "1";
   const refreshReceiptIndex = argv.indexOf("--warehouse-refresh-receipt");
-  const rebuild = (inputBlockers) => runSequence(registry, ROOT, env, { concurrency, skipCaptures, inputBlockers });
+  const isolatePublication = argv.includes("--isolate-publication");
+  if (isolatePublication && (concurrency !== 1 || skipCaptures || refreshReceiptIndex >= 0 ||
+      argv.includes("--verify-only") || argv.includes("--rebuild-only") || !env.GITHUB_OUTPUT)) {
+    throw new Error("isolated publication requires a serial, complete hosted rebuild");
+  }
+  const rebuild = (inputBlockers) => runSequence(registry, ROOT, env, { concurrency, skipCaptures, inputBlockers, isolatePublication });
   let receipt = null;
   if (!argv.includes("--verify-only") && refreshReceiptIndex >= 0) {
     // The sparse R2 audit imports registry helpers from this file without any
@@ -702,7 +713,23 @@ async function main(argv) {
       console.error(`${failedFamilies.join(", ")} gates failed; refreshed data must not be published`);
     }
   }
+  if (isolatePublication && verifiedPublication(registry, receipt)) {
+    appendFileSync(env.GITHUB_OUTPUT, "publishable=true\n");
+  }
   if (rebuildProcessExitCode(receipt) !== 0) process.exitCode = 1;
+}
+
+// A failed leaf can retain its previous bytes. Global checks and the population
+// guard must still pass on the exact combined tree before it can be proposed.
+export function verifiedPublication(registry, receipt) {
+  return receipt?.schema === REBUILD_RECEIPT_SCHEMA && !receipt.stranded?.length
+    && receipt.steps?.length === registry.rebuild_sequence.length
+    && registry.rebuild_sequence.every(({ id }, index) => receipt.steps[index]?.id === id)
+    && receipt.steps.some(step => step.id === "publication-guard" && step.status === "succeeded")
+    && registry.verification.length > 0
+    && receipt.verification?.families?.length === registry.verification.length
+    && registry.verification.every(({ family }) => receipt.verification?.families.some(
+      row => row.family === family && row.status === "succeeded"));
 }
 
 function isMainEntry(argv1, metaUrl) {

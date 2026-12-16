@@ -1620,3 +1620,34 @@ test("rejecting thin meeting notices at acquisition isolates the failure from re
   assert.equal(corrupt.status, "failed");
   assert.deepEqual(corrupt.required_failure_paths, calendars);
 });
+
+test("a required producer that writes before failing cannot contaminate its successful sibling", () => {
+  withTempDirSync("hosted-publication", (root) => {
+    const bad = { ...artifact("bad", "site/bad.json"), hosted_refresh_required: true };
+    const good = { ...artifact("good", "site/good.json", "source-b"),
+      acquisition_command: ["node", "tools/good.mjs"], builder_command: ["node", "tools/build-good.mjs"] };
+    const read = name => readFileSync(join(root, "site", name), "utf8");
+    const write = (name, text) => writeFileSync(join(root, "site", name), text);
+    mkdirSync(join(root, "site"));
+    write("bad.json", "verified");
+    const receipt = runRefreshCommands({ first_class_artifacts: [good, bad] }, {
+      root, now: WAREHOUSE_RUN_AT, all: true, rail: "hosted", isolatePaths: ["site"],
+      spawn(_exe, [tool]) {
+        if (tool.endsWith("/good.mjs")) write("good.json", "new");
+        if (tool.endsWith("/acquire.mjs")) {
+          write("bad.json", "poisoned");
+          write("good.json", "bad");
+          write("abandoned.json", "partial");
+          return { status: 1 };
+        }
+        if (tool.endsWith("/materialize.mjs")) write("joined", read("bad.json") + "/" + read("good.json"));
+        return { status: 0 };
+      },
+    });
+    assert.equal(read("joined"), "verified/new");
+    assert.equal(existsSync(join(root, "site/abandoned.json")), false);
+    assert.deepEqual(receipt.required_failure_paths, ["site/bad.json"]);
+    assert.equal(receipt.status, "failed");
+    assert.throws(() => assertFirstClassRefreshSucceeded(receipt), /required hosted/);
+  });
+});

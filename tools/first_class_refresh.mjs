@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,6 +20,7 @@ import {
   LOOKUP_TAIL_RECEIPT,
 } from "./lib/release_input_paths.mjs";
 import { SPINE_SOURCE_PATH, sha256Bytes } from "./lib/procurement_index_coherence.mjs";
+import { withPublicationCheckpoint } from "./lib/refresh_publication.mjs";
 import { withTempDirSync } from "./lib/with_temp_dir.mjs";
 
 export const FIRST_CLASS_REPORT_SCHEMA = "cityscroll.first_class_freshness_report.v1";
@@ -944,6 +945,11 @@ export async function withWarehouseRebuildInputs(root, registry, receipt, steps,
 
 export function runRefreshCommands(registry, options = {}) {
   const root = options.root || ROOT;
+  if (options.isolatePaths) {
+    if (options.rail !== "hosted") throw new Error("publication checkpoints require the hosted rail");
+    return withPublicationCheckpoint(root, options.isolatePaths, checkpoint =>
+      runRefreshCommands(registry, { ...options, isolatePaths: null, checkpoint }));
+  }
   const stepTimeoutMs = resolveStepTimeoutMs(options);
   const now = validInstant(options.now || new Date().toISOString());
   const rail = options.rail || "all";
@@ -1024,6 +1030,7 @@ export function runRefreshCommands(registry, options = {}) {
       },
     );
     log?.("::endgroup::");
+    options.checkpoint?.(result);
     if (result?.error?.code === "ETIMEDOUT") {
       return { ...result, reason: `step exceeded the ${stepTimeoutMs} ms deadline and was stopped` };
     }
@@ -1271,7 +1278,15 @@ function main(argv = process.argv.slice(2)) {
   }
   let refreshReceipt = null;
   if (argv.includes("--run-due") || argv.includes("--run-all")) {
+    const isolated = argv.includes("--isolate-publication");
+    if (isolated && (!process.env.GITHUB_OUTPUT || process.env.GITHUB_ACTIONS !== "true")) {
+      throw new Error("isolated publication requires the hosted workflow failure gate");
+    }
+    const isolatePaths = isolated
+      ? readJson(join(root, "ops/first-class-refresh/committed-read-models.json")).published_paths.map(entry => entry.path)
+      : null;
     refreshReceipt = runRefreshCommands(registry, {
+      isolatePaths,
       root,
       // determinism-lint: allow clock scheduled acquisition receipts record the production run instant outside check-only mode
       now: option(argv, "--now", new Date().toISOString()),
@@ -1289,7 +1304,14 @@ function main(argv = process.argv.slice(2)) {
     const output = resolve(root, option(argv, "--receipt-out", relative(root, RECEIPT_PATH)));
     writeJson(output, refreshReceipt);
     console.log(`wrote ${relative(root, output)} status=${refreshReceipt.status}`);
-    assertFirstClassRefreshSucceeded(refreshReceipt);
+    if (isolated) {
+      // The hosted workflow reports required failures *after* rebuilding and
+      // proposing healthy siblings. All other callers keep the strict exit.
+      // determinism-lint: allow write hosted --run-due/--run-all sends the required failure to the final job gate
+      appendFileSync(process.env.GITHUB_OUTPUT, `required_failed=${refreshReceipt.status === "failed"}\n`);
+    } else {
+      assertFirstClassRefreshSucceeded(refreshReceipt);
+    }
   }
   if (argv.includes("--write-report") || argv.includes("--check-production")) {
     const observations = existsSync(join(root, "site/data/source_health_observations.json"))

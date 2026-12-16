@@ -272,7 +272,7 @@ async function legacyAllTierRun(run, request) {
   const step = lines.split("##[group]Run set -o pipefail").slice(1)
     .map((group) => group.split("##[endgroup]")[0])
     .find((group) => group.includes("node tools/first_class_refresh.mjs"));
-  return /^tier="all"\r?\nnode tools\/first_class_refresh\.mjs "\$mode" --rail hosted --tier "\$tier"\r?$/m.test(step || "");
+  return /^tier="all"\r?\nnode tools\/first_class_refresh\.mjs "\$mode" --rail hosted --tier "\$tier"(?: --isolate-publication)?\r?$/m.test(step || "");
 }
 
 export async function checkFirstClassRefreshHealth({
