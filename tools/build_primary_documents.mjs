@@ -21,6 +21,7 @@ import { readCommunityBoardMeetingIndex } from "./lib/community_board_meeting_in
 import { readUpcomingCouncilMeetingsIndex } from "./lib/upcoming_council_meetings_io.mjs";
 import { slimSharedMeetingReadModel } from "./lib/shared_meeting_publish_slim.mjs";
 import { sharedMeetingReadModelOutputPairs } from "./lib/shared_meeting_read_model_io.mjs";
+import { assertNoticeRichness, isRichMeetingNotice } from "./lib/meeting_notice_coverage.mjs";
 import { eligibleCityRecordMeetings } from "../site/city_record_meeting.mjs";
 import { normalizeHearing } from "../worker/src/lib/hearings.mjs";
 import { EXAMS_SURFACE, PEOPLE_ORGANIZATIONS_SURFACE, STAFFING_SURFACE } from "../site/browse_surface_contracts.mjs";
@@ -81,30 +82,10 @@ function cityRecordMeetingRows() {
   return { materialization, rows };
 }
 
-// Regression floors for build-time City Record notice richness. The City Record
-// acquisition serves a rolling forward window, so which individual meetings are
-// materialized changes every day; only the population is stable enough to gate a
-// deploy on. Both numbers sit well under the observed population -- on
-// 2026-09-05 the live window materialized 39 eligible notices of which 29
-// carried both a notice body and a rich signal, and the 2026-08-14 snapshot
-// carried 16 of 20 -- because they are a regression floor that catches a silent
-// collapse of the notice enrichment seam, not a target to grow toward.
-const MIN_RICH_CITY_RECORD_MEETINGS = 10;
-const MIN_RICH_CITY_RECORD_SHARE = 0.5;
 // The two notices the original richness check pinned by request id. Their event
 // dates have passed, so the forward-looking acquisition no longer serves them.
 // They stay here as an observable soft signal and never fail a deploy.
 const LEGACY_RICH_MEETING_SENTINELS = ["20260810053", "20260713006"];
-
-function hasNoticeBody(row) {
-  return [row.additional_description_1, row.additional_description_2, row.other_info_1, row.other_info_2, row.other_info_3]
-    .some((value) => String(value || "").trim());
-}
-
-function hasRichSignal(row) {
-  return [row.street_address_1, row.building_name, row.contact_name, row.contact_phone, row.email, row.document_links, row.source_links]
-    .some((value) => Array.isArray(value) ? value.length > 0 : String(value || "").trim());
-}
 
 function meetingId(row) {
   return `meeting:city_record:${row.request_id}`;
@@ -117,26 +98,16 @@ export function assertMeetingCoverage(readModel, cityRows, materializedRows, log
   }
   const materializedIds = new Set((materializedRows || []).map(meetingId).filter((id) => !id.endsWith(":undefined")));
   const materialized = readModel.rows.filter((row) => materializedIds.has(row.meeting_id));
-  const rich = materialized.filter((row) => hasNoticeBody(row) && hasRichSignal(row));
-  if (rich.length < MIN_RICH_CITY_RECORD_MEETINGS) {
-    throw new Error(
-      `shared meeting model carries notice richness for only ${rich.length} of ${materialized.length} materialized City Record meetings (floor ${MIN_RICH_CITY_RECORD_MEETINGS})`,
-    );
-  }
-  if (rich.length / materialized.length < MIN_RICH_CITY_RECORD_SHARE) {
-    throw new Error(
-      `only ${rich.length} of ${materialized.length} materialized City Record meetings carry notice richness (floor ${Math.round(MIN_RICH_CITY_RECORD_SHARE * 100)}%)`,
-    );
-  }
+  const coverage = assertNoticeRichness(materialized);
   for (const requestId of LEGACY_RICH_MEETING_SENTINELS) {
     const row = readModel.rows.find((candidate) => candidate.meeting_id === `meeting:city_record:${requestId}`);
     if (!row) {
       log.warn(`City Record meeting ${requestId} is outside the current notice window`);
-    } else if (!hasNoticeBody(row) || !hasRichSignal(row)) {
+    } else if (!isRichMeetingNotice(row)) {
       log.warn(`City Record meeting ${requestId} is retained without materialized notice richness`);
     }
   }
-  return { materialized: materialized.length, rich: rich.length };
+  return coverage;
 }
 
 function buildSharedMeetingCatalog(meetingPayload) {

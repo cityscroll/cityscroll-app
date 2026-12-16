@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
+import { writeMeetingNotices } from "../tools/build_meeting_notice_materialization.mjs";
 
 import { assertMeetingCoverage } from "../tools/build_primary_documents.mjs";
 
@@ -92,4 +96,27 @@ test("meeting coverage reports the retired request-id sentinels instead of faili
     "City Record meeting 20260810053 is outside the current notice window",
     "City Record meeting 20260713006 is retained without materialized notice richness",
   ]);
+});
+
+test("a thin City Record acquisition leaves the last verified meeting input and vintage intact", () => {
+  withTempDirSync("notice-coverage", (root) => {
+    const path = join(root, "notices.json");
+    const candidate = (rich) => ({
+      as_of: "2026-12-15",
+      row_count: 25,
+      rows: Array.from({ length: 25 }, (_, index) => ({
+        ...materializedRow(index, { body: index < rich }),
+        section_name: "Public Hearings and Meetings",
+        event_date: "2026-12-16T12:00:00",
+      })),
+    });
+    const previous = JSON.stringify({ ...candidate(17), as_of: "2026-12-10" });
+    writeFileSync(path, previous);
+    for (const rich of [4, 12]) {
+      assert.throws(() => writeMeetingNotices(candidate(rich), path), /notice richness/);
+      assert.equal(readFileSync(path, "utf8"), previous);
+    }
+    writeMeetingNotices(candidate(13), path);
+    assert.deepEqual(JSON.parse(readFileSync(path, "utf8")), candidate(13));
+  });
 });

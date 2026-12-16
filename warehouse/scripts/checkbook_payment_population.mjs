@@ -171,7 +171,9 @@ function liveFetcher(args) {
       });
       lastRequestAt = Date.now();
       const xml = await response.text();
-      if (!response.ok) throw new Error(`Checkbook HTTP ${response.status} for FY${year} offset ${offset}`);
+      if (!response.ok) {
+        throw Object.assign(new Error(`Checkbook HTTP ${response.status} for FY${year} offset ${offset}`), { httpStatus: response.status });
+      }
       return { xml, fetchedAt: new Date().toISOString(), httpStatus: response.status };
     } finally {
       clearTimeout(timeout);
@@ -234,7 +236,7 @@ async function collectPartitions(args) {
     let reversalRowsForPartition = 0;
     const partitionAgencies = new Map();
     // Fixture and reuse-pages paths are deterministic: one attempt. Live fetches
-    // retry a short page a bounded number of times, then fail closed without
+    // share one retry budget for short pages and transient HTTP errors, then fail closed without
     // advancing the offset (so a one-page miss cannot silently drop MAX_PAGE_SIZE rows).
     const maxAttempts = (args.fromFixture || args.reusePages) ? 1 : (args.pageRetries ?? SHORT_PAGE_ATTEMPTS);
     while (expectedCount == null || offset <= expectedCount) {
@@ -246,9 +248,16 @@ async function collectPartitions(args) {
       let parsed = null;
       let shortPageError = null;
       for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-        page = args.reusePages && existsSync(pagePath) && attempt === 1
-          ? { xml: readFileSync(pagePath, "utf8"), fetchedAt: null, httpStatus: null }
-          : await fetchPage({ year, offset });
+        try {
+          page = args.reusePages && existsSync(pagePath) && attempt === 1
+            ? { xml: readFileSync(pagePath, "utf8"), fetchedAt: null, httpStatus: null }
+            : await fetchPage({ year, offset });
+        } catch (error) {
+          if (attempt >= maxAttempts || ![500, 502, 503, 504].includes(error.httpStatus)) throw error;
+          console.warn(`${error.message} (attempt ${attempt}/${maxAttempts}); retrying the same page`);
+          await wait(args.delayMs * attempt);
+          continue;
+        }
         xml = page.xml;
         if (!checkbookSuccess(xml)) throw new Error(`Checkbook returned failure for FY${year} offset ${offset}`);
         count = responseRecordCount(xml);

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { extractNamedJsonFromZip } from "./lib/zip_json.mjs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -70,9 +71,106 @@ function firstFailingStep(jobs) {
   return "Unavailable from the run jobs API";
 }
 
+// The structured receipt survives a failed acquisition even when the combined
+// run history and publication steps never run. Publish identifiers only. CLI
+// arguments, diagnostics and publisher payloads are not issue-safe.
+function identifier(value) {
+  return typeof value === "string" && /^[a-zA-Z0-9][a-zA-Z0-9_./-]{0,159}$/.test(value) ? value : "unknown";
+}
+
+export function refreshDiagnostics(receipt, rebuild, previous, annotate) {
+  const valid = receipt?.schema === "cityscroll.first_class_refresh_receipt.v1" && Array.isArray(receipt.commands);
+  const commands = valid ? receipt.commands : [];
+  const steps = rebuild?.schema === "cityscroll.first_class_rebuild_receipt.v1" && Array.isArray(rebuild.steps)
+    ? rebuild.steps : [];
+  const failures = [];
+  const blocked = new Set();
+  const annotateFailure = (level, file, stage, output) => {
+    if (typeof annotate === "function") annotate(`::${level} file=${file},title=${stage} failed::${output}`);
+  };
+  for (const row of commands) {
+    const tool = identifier(row.command?.[1]);
+    if (row.status === "failed") {
+      const sources = (row.source_contract_ids || []).map(identifier).join(", ");
+      const datasets = (row.artifact_paths || []).map(path => identifier(path).split("/").pop()).join(", ");
+      const stage = identifier(row.kind);
+      const output = datasets || "unknown";
+      failures.push(`| ${output} | ${sources || "unknown"} | ${stage} | \`${tool}\` |`);
+      annotateFailure(receipt.status === "partial" ? "warning" : "error", tool, stage, output);
+    } else if (row.status === "skipped" && row.blocked_by) {
+      blocked.add(tool);
+    }
+  }
+  for (const row of steps) {
+    if (row.status === "failed") {
+      const output = identifier(row.id);
+      const tool = identifier(row.tool);
+      failures.push(`| ${output} | — | rebuild | \`${tool}\` |`);
+      annotateFailure("error", tool, "rebuild", output);
+    }
+    if (row.status === "skipped" && row.skip_reason !== "visual_captures_skipped") blocked.add(identifier(row.id));
+  }
+  const lines = [];
+  if (!valid) lines.push("Refresh receipt unavailable. Check the failed job before assigning a dataset.");
+  if (failures.length) {
+    lines.push(`${failures.length} direct failure${failures.length === 1 ? "" : "s"}`, "",
+      "| Affected output | Source | Stage | Failing command |", "| --- | --- | --- | --- |", ...failures);
+  }
+  if (valid && receipt.required_failure_paths?.length) {
+    lines.push("", "Required outputs affected — " + receipt.required_failure_paths.map(identifier).join(", "));
+  }
+  if (valid && previous?.schema === receipt.schema && Array.isArray(previous.commands)) {
+    const recovered = new Set();
+    for (const old of previous.commands.filter(row => row.status === "failed")) {
+      for (const path of old.artifact_paths || []) {
+        const matching = commands.filter(row => row.kind === old.kind && row.command?.[1] === old.command?.[1]
+          && row.artifact_paths?.includes(path));
+        if (matching.length && matching.every(row => row.status === "succeeded")) {
+          recovered.add(`${identifier(old.kind)} ${identifier(path)}`);
+        }
+      }
+    }
+    if (recovered.size) lines.push("", "Succeeded on retry — " + [...recovered].join(", "));
+  }
+  if (blocked.size) lines.push("", `Blocked downstream (${blocked.size}) — ${[...blocked].map(name => "\`" + name + "\`").join(", ")}`);
+  return lines.join("\n");
+}
+
+async function loadReceipts(run, request) {
+  try {
+    const { artifacts } = await request("GET", `/actions/runs/${run.id}/artifacts?per_page=100`);
+    const item = artifacts.find((a) => a.name === `first-class-refresh-receipts-${run.id}` && !a.expired);
+    if (!item || !Number.isSafeInteger(item.id)) return {};
+    const bytes = await request("GET", `/actions/artifacts/${item.id}/zip`);
+    return {
+      receipt: extractNamedJsonFromZip(bytes, ".artifacts/first-class-refresh-receipt.json"),
+      rebuild: extractNamedJsonFromZip(bytes, ".artifacts/first-class-rebuild-receipt.json"),
+    };
+  } catch {
+    // Expiry or a partial archive cannot prevent the health alert itself.
+    return {};
+  }
+}
+
+async function runDiagnostics([latest, previous], request) {
+  const { receipt, rebuild } = await loadReceipts(latest, request);
+  const prior = receipt && previous ? await loadReceipts(previous, request) : {};
+  try {
+    return refreshDiagnostics(receipt, rebuild, prior.receipt);
+  } catch {
+    return refreshDiagnostics(null);
+  }
+}
+
 export function renderFirstClassRefreshIssue(evaluation, failures = []) {
-  const rows = failures.length
-    ? failures.map(({ run, failingStep }) => `| [${run.run_number}](${run.html_url}) | ${run.conclusion} | ${failingStep} |`).join("\n")
+  const latest = failures.find((item) => item.diagnostics);
+  const detail = latest ? [
+    `### Latest failed ${latest.run.event === "workflow_dispatch" ? "manual" : "scheduled"} [run ${latest.run.run_number}](${latest.run.html_url})`,
+    latest.failingStep, latest.diagnostics,
+  ].join("\n\n") : "";
+  const scheduled = failures.filter(({ run }) => run.event === "schedule");
+  const rows = scheduled.length
+    ? scheduled.map(({ run, failingStep }) => `| [${run.run_number}](${run.html_url}) | ${run.conclusion} | ${failingStep} |`).join("\n")
     : "| — | — | No failed run is currently visible |";
   return `${FIRST_CLASS_REFRESH_ISSUE_MARKER}
 The scheduled First-class dataset refresh is unhealthy.
@@ -80,7 +178,7 @@ The scheduled First-class dataset refresh is unhealthy.
 - ${evaluation.reasons.join("\n- ")}
 - Last successful scheduled run: ${evaluation.last_success?.html_url ? `[${evaluation.last_success.run_number}](${evaluation.last_success.html_url})` : "none visible"}
 
-| Scheduled run | Conclusion | First failing step |
+${detail ? detail + "\n\n" : ""}| Scheduled run | Conclusion | First failing step |
 | --- | --- | --- |
 ${rows}
 
@@ -199,14 +297,20 @@ export async function checkFirstClassRefreshHealth({
     });
     if (path.endsWith("/logs")) return response.ok ? response.text() : null;
     if (!response.ok) throw new Error(`GitHub API ${method} ${path} failed: HTTP ${response.status}`);
+    if (path.endsWith("/zip")) return response.arrayBuffer();
     return response.status === 204 ? null : response.json();
   };
   const runPayload = await request("GET", "/actions/workflows/first-class-refresh.yml/runs?event=schedule&per_page=50");
   const runs = runPayload.workflow_runs;
   let evaluation = evaluateFirstClassRefreshHealth(runs, { asOf });
+  let manualFailures = [];
   if (!evaluation.healthy) {
-    const dispatches = await request("GET", "/actions/workflows/first-class-refresh.yml/runs?event=workflow_dispatch&branch=main&status=success&per_page=50");
+    const dispatches = await request("GET", "/actions/workflows/first-class-refresh.yml/runs?event=workflow_dispatch&branch=main&per_page=50");
     const manual = dispatches.workflow_runs;
+    manualFailures = manual.filter((run) => run.event === "workflow_dispatch" && run.head_branch === "main"
+      && completed(run) && run.conclusion === "failure"
+      && Date.parse(run.created_at) > Date.parse(evaluation.recent_failures[0]?.created_at || evaluation.last_success_at || "1970-01-01"))
+      .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
     evaluation = evaluateFirstClassRefreshHealth([...runs, ...manual], { asOf });
     if (!evaluation.healthy) {
       const legacyCandidates = manual.filter((run) => run.display_title === "First-class dataset refresh"
@@ -226,9 +330,12 @@ export async function checkFirstClassRefreshHealth({
     }
   }
   const failures = [];
-  for (const run of evaluation.recent_failures.slice(0, 5)) {
+  const recent = evaluation.recent_failures.slice(0, 5);
+  if (!evaluation.healthy && manualFailures.length) recent.unshift(manualFailures[0]);
+  for (const run of recent) {
     const jobs = await request("GET", `/actions/runs/${run.id}/jobs?per_page=100`);
-    failures.push({ run, failingStep: firstFailingStep(jobs.jobs) });
+    const diagnostics = run === recent[0] ? await runDiagnostics([run, manualFailures[1] || recent[1]], request) : null;
+    failures.push({ run, failingStep: firstFailingStep(jobs.jobs), diagnostics });
   }
   const openIssues = await loadManagedFirstClassRefreshIssues(request);
   return reconcileFirstClassRefreshIssue({

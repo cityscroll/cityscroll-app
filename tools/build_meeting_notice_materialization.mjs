@@ -7,9 +7,10 @@
  */
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { assertNoticeRichness } from "./lib/meeting_notice_coverage.mjs";
 import { sourceSignalsFromHtml } from "../site/hearing_logistics.mjs";
 import { CITY_RECORD_MEETING_PREDICATE, eligibleCityRecordMeetings } from "../site/city_record_meeting.mjs";
 import { stripControlCharacters } from "../site/meeting_object_contract.mjs";
@@ -115,16 +116,28 @@ async function refresh(date) {
   };
 }
 
-const check = process.argv.includes("--check");
-const date = asOf(process.argv.slice(2));
-if (check) {
-  if (!existsSync(OUT)) throw new Error(`missing ${OUT}`);
-  const artifact = JSON.parse(readFileSync(OUT, "utf8"));
+function validateMeetingNotices(artifact) {
   const rows = eligibleCityRecordMeetings(outputRows(artifact));
   if (!rows.length || rows.length !== artifact.row_count) throw new Error("meeting notice materialization is empty or predicate coverage drifted");
-  console.log(`Meeting notice materialization is current rows=${rows.length} as_of=${artifact.as_of}`);
-} else {
-  const artifact = await refresh(date);
-  writeFileSync(OUT, `${JSON.stringify(artifact, null, 2)}\n`);
-  console.log(`wrote ${OUT} rows=${artifact.row_count} as_of=${artifact.as_of}`);
+  assertNoticeRichness(rows);
+}
+
+export function writeMeetingNotices(artifact, path) {
+  validateMeetingNotices(artifact);
+  writeFileSync(path, `${JSON.stringify(artifact, null, 2)}\n`);
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const check = process.argv.includes("--check");
+  const date = asOf(process.argv.slice(2));
+  if (check) {
+    if (!existsSync(OUT)) throw new Error(`missing ${OUT}`);
+    const artifact = JSON.parse(readFileSync(OUT, "utf8"));
+    validateMeetingNotices(artifact);
+    console.log(`Meeting notice materialization is current rows=${artifact.row_count} as_of=${artifact.as_of}`);
+  } else {
+    const artifact = await refresh(date);
+    writeMeetingNotices(artifact, OUT);
+    console.log(`wrote ${OUT} rows=${artifact.row_count} as_of=${artifact.as_of}`);
+  }
 }
