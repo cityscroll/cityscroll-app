@@ -11,7 +11,11 @@ import { fixtureRecipient } from "./helpers/mail_recipient.mjs";
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 
 import { handleSubscribe as realHandleSubscribe } from "../src/subscribe.mjs";
@@ -59,23 +63,36 @@ function seedOperatorHold(sqlite, hash, { heldAt = "2026-03-01T00:00:00Z", prove
 function d1() {
   const sqlite = new DatabaseSync(":memory:");
   sqlite.exec(MIGRATION);
+  const prepare = (sql) => {
+    const statement = sqlite.prepare(sql);
+    return {
+      bind(...params) {
+        return {
+          async run() {
+            const result = statement.run(...params);
+            return { meta: { changes: Number(result.changes || 0) } };
+          },
+          async first() { return statement.get(...params) || null; },
+          async all() { return { results: statement.all(...params) }; },
+        };
+      },
+    };
+  };
   return {
     sqlite,
     DB: {
-      prepare(sql) {
-        const statement = sqlite.prepare(sql);
-        return {
-          bind(...params) {
-            return {
-              async run() {
-                const result = statement.run(...params);
-                return { meta: { changes: Number(result.changes || 0) } };
-              },
-              async first() { return statement.get(...params) || null; },
-              async all() { return { results: statement.all(...params) }; },
-            };
-          },
-        };
+      prepare,
+      async batch(statements) {
+        sqlite.exec("BEGIN");
+        try {
+          const results = [];
+          for (const statement of statements) results.push(await statement.run());
+          sqlite.exec("COMMIT");
+          return results;
+        } catch (error) {
+          sqlite.exec("ROLLBACK");
+          throw error;
+        }
       },
     },
   };
@@ -196,6 +213,42 @@ test("reconciliation folds a complete multi-page export, normalizes, and preserv
   assert.equal(operatorRow.lifted_at, null);
 });
 
+test("active and lifted provenance collisions require review without writes", async () => {
+  for (const liftedAt of [null, "2026-01-15T00:00:00Z"]) {
+    const { sqlite, DB } = d1();
+    const email = "operator-flagged@example.com";
+    const hash = await recipientHash(email);
+    sqlite.prepare(`INSERT INTO recipient_suppressions
+      (recipient_hash, reason, provenance, suppressed_at, first_seen_at, lifted_at, reconciliation_id)
+      VALUES (?, 'desk review', 'operator-desk', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z', ?, 'recon:manual')`)
+      .run(hash, liftedAt);
+    await reconcileRecipientSuppressions(DB, [{ entries: [] }], {
+      authority: "2026-02-01T00:00:00Z", mode: "apply",
+    });
+    const pages = [{ entries: [{
+      email, reason: "bounce", suppressed_at: "2026-02-02T00:00:00Z",
+    }] }];
+    for (const options of [
+      { authority: "2026-02-10T00:00:00Z" },
+      { authority: "2026-02-10T00:00:00Z", mode: "apply" },
+      { authority: "2026-02-10T00:00:00Z", mode: "apply", automatic: true },
+    ]) {
+      const receipt = await reconcileRecipientSuppressions(DB, pageSource(pages), options);
+      assert.equal(receipt.status, "review-required");
+      assert.equal(receipt.applied, false);
+    }
+    const row = sqlite.prepare(`SELECT reason, provenance, lifted_at, reconciliation_id
+      FROM recipient_suppressions WHERE recipient_hash = ?`).get(hash);
+    assert.equal(row.reason, "desk review");
+    assert.equal(row.provenance, "operator-desk");
+    assert.equal(row.lifted_at, liftedAt);
+    assert.equal(row.reconciliation_id, "recon:manual");
+    assert.equal(sqlite.prepare("SELECT last_authority FROM recipient_suppression_state").get().last_authority,
+      "2026-02-01T00:00:00Z");
+    sqlite.close();
+  }
+});
+
 test("a partial provider failure applies nothing and reports the failure", async () => {
   const { sqlite, DB } = d1();
   const pages = [
@@ -235,6 +288,20 @@ test("stale authority is refused and the same authority cannot carry different c
   assert.equal(conflict.status, "authority-conflict",
     "the same epoch carrying different content is a provider bug, not a lift");
   assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM recipient_suppressions WHERE lifted_at IS NULL").get().n, 1);
+
+  for (const changed of [
+    { email: "reader@example.com", reason: "complaint" },
+    { email: "reader@example.com", reason: "bounce", suppressed_at: "2026-02-02T00:00:00Z" },
+  ]) {
+    const metadataConflict = await reconcileRecipientSuppressions(DB, pageSource([{ entries: [changed] }]), {
+      authority: "2026-02-10T00:00:00Z", mode: "apply",
+    });
+    assert.equal(metadataConflict.status, "authority-conflict");
+  }
+  const unchanged = sqlite.prepare(`SELECT reason, suppressed_at FROM recipient_suppressions
+    WHERE recipient_hash = ?`).get(await recipientHash("reader@example.com"));
+  assert.equal(unchanged.reason, "bounce");
+  assert.equal(unchanged.suppressed_at, null);
 });
 
 test("repeated reconciliation is an idempotent replay; a later snapshot lifts and reinstates", async () => {
@@ -743,6 +810,25 @@ test("fetchProviderSuppressionPages pages the Resend export and maps origin to r
   assert.match(calls[1], /after=page1-last/);
 });
 
+test("fetchProviderSuppressionPages accepts complete exports over one hundred pages", async () => {
+  let page = 0;
+  const fetchImpl = async () => {
+    page += 1;
+    return resendListResponse([{
+      id: `page-${page}`,
+      email: `reader-${page}@example.com`,
+      origin: "bounce",
+      created_at: "2026-02-01T00:00:00Z",
+    }], { has_more: page < 101 });
+  };
+  let entries = 0;
+  for await (const batch of fetchProviderSuppressionPages({ RESEND_API_KEY: "rk_test" }, { fetchImpl })) {
+    entries += batch.entries.length;
+  }
+  assert.equal(page, 101);
+  assert.equal(entries, 101);
+});
+
 test("runProviderSuppressionReconcile dry-run then apply is idempotent", async () => {
   const { DB, sqlite } = d1();
   const rows = [
@@ -795,9 +881,198 @@ test("runProviderSuppressionReconcile reports missing Resend configuration", asy
   assert.equal(receipt.applied, false);
 });
 
+test("local reconciliation command applies through its SQLite D1 adapter", () => {
+  const directory = mkdtempSync(join(tmpdir(), "recipient-suppression-cli-"));
+  const input = join(directory, "export.json");
+  const database = join(directory, "local.sqlite");
+  writeFileSync(input, JSON.stringify({
+    authority: "2026-02-10T12:00:00Z",
+    entries: [{
+      email: "cli-reader@example.com",
+      reason: "bounce",
+      suppressed_at: "2026-02-01T00:00:00Z",
+    }],
+  }));
+  try {
+    const command = spawnSync(process.execPath, [
+      fileURLToPath(new URL("../../tools/reconcile_recipient_suppressions.mjs", import.meta.url)),
+      "--input", input, "--db", database, "--apply",
+    ], { encoding: "utf8" });
+    assert.equal(command.status, 0, command.stderr || command.stdout);
+    const receipt = JSON.parse(command.stdout);
+    assert.equal(receipt.applied, true);
+    const sqlite = new DatabaseSync(database);
+    assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM recipient_suppressions").get().n, 1);
+    assert.equal(sqlite.prepare("SELECT last_authority FROM recipient_suppression_state").get().last_authority,
+      "2026-02-10T12:00:00Z");
+    sqlite.close();
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test("providerSuppressionAuthority strips milliseconds", () => {
   assert.equal(
     providerSuppressionAuthority(new Date("2026-02-10T12:34:56.789Z")),
     "2026-02-10T12:34:56Z",
   );
+});
+
+test("daily provider refresh advances only complete, non-lifting exports", async () => {
+  const { refreshProviderSuppressions } = await import("../src/lib/recipient_suppression.mjs");
+  const { DB, sqlite } = d1();
+  const env = { DB, RESEND_API_KEY: "fixture", ANALYTICS_ENVIRONMENT: "production" };
+  const row = { id: "1", email: fixtureRecipient("held"), origin: "bounce", created_at: "2026-02-01T00:00:00Z" };
+  seedOperatorHold(sqlite, await recipientHash(row.email));
+  const legacyHash = await recipientHash(fixtureRecipient("legacy-hold"));
+  sqlite.prepare(`INSERT INTO recipient_suppressions
+    (recipient_hash, reason, provenance, suppressed_at, first_seen_at, reconciliation_id)
+    VALUES (?, 'desk review', 'operator-desk', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z', 'recon:manual')`)
+    .run(legacyHash);
+  const refresh = (body, day = 10) => refreshProviderSuppressions(env, {
+    now: new Date("2026-02-" + day + "T08:00:00Z"),
+    fetchImpl: async () => Response.json(body),
+  });
+  await assert.rejects(refresh({ data: [row], has_more: false }), /authority-unavailable/);
+  await reconcileRecipientSuppressions(DB, [{entries:[]}], {
+    authority: "2026-02-01T08:00:00Z", mode: "apply", now: new Date("2026-02-01T08:00:00Z"),
+  });
+  assert.equal((await refresh({ data: [row], has_more: false })).added, 1);
+  assert.equal(sqlite.prepare("SELECT lifted_at FROM recipient_suppressions WHERE recipient_hash = ?").get(legacyHash).lifted_at, null);
+  const at = () => sqlite.prepare("SELECT applied_at FROM recipient_suppression_state").get().applied_at;
+  const initial = at();
+  for (const body of [
+    {}, {data:[row]}, {data:[],has_more:true}, {data:[],has_more:false},
+    {data:[row,{}],has_more:false}, {data:[row,row],has_more:false},
+    {data:[{...row,id:undefined}],has_more:false},
+    {data:[{...row,origin:undefined}],has_more:false},
+    {data:[{...row,origin:undefined,reason:"bounce"}],has_more:false},
+    {data:[{...row,origin:"other"}],has_more:false},
+    {data:[{...row,created_at:"2026-02-01"}],has_more:false},
+    {data:[{...row,created_at:"2026-02-31T00:00:00Z"}],has_more:false},
+    {data:[{...row,created_at:undefined}],has_more:false},
+    {data:[{...row,created_at:"not-a-date"}],has_more:false},
+    {data:[{...row,email:fixtureRecipient("other")}],has_more:false},
+    {data:[row],has_more:true},
+  ]) {
+    await assert.rejects(refresh(body, 11), /provider refresh refused/);
+    assert.equal(at(), initial);
+    assert.equal((await deliveryHoldForRecipient(DB, row.email, true)).holds.length, 2);
+  }
+  assert.equal((await refresh({data:[row],has_more:false},12)).unchanged,1);
+  assert.notEqual(at(),initial);
+  const providerClock = { ...row, created_at: "2026-02-01 15:12:31.723+00" };
+  assert.equal((await refresh({data:[providerClock],has_more:false},13)).updated,1);
+  assert.equal((await refreshProviderSuppressions({...env, ANALYTICS_ENVIRONMENT:"preview"})).status,"disabled");
+  sqlite.close();
+});
+
+test("automatic refresh loses an authority race without leaving row writes", async () => {
+  const { refreshProviderSuppressions } = await import("../src/lib/recipient_suppression.mjs");
+  const { DB, sqlite } = d1();
+  await reconcileRecipientSuppressions(DB, [{ entries: [] }], {
+    authority: "2026-02-01T08:00:00Z", mode: "apply", now: new Date("2026-02-01T08:00:00Z"),
+  });
+  const automaticRow = {
+    id: "automatic", email: fixtureRecipient("automatic"), origin: "bounce",
+    created_at: "2026-02-01T00:00:00Z",
+  };
+  const operatorRow = {
+    email: fixtureRecipient("operator"), reason: "complaint", suppressed_at: "2026-02-02T00:00:00Z",
+  };
+  const originalBatch = DB.batch.bind(DB);
+  let raced = false;
+  DB.batch = async (statements) => {
+    if (!raced) {
+      raced = true;
+      const operator = await reconcileRecipientSuppressions(DB, [{ entries: [operatorRow] }], {
+        authority: "2026-02-11T08:00:00Z", mode: "apply", now: new Date("2026-02-11T08:00:00Z"),
+      });
+      assert.equal(operator.applied, true);
+    }
+    return originalBatch(statements);
+  };
+  await assert.rejects(refreshProviderSuppressions({
+    DB, RESEND_API_KEY: "fixture", ANALYTICS_ENVIRONMENT: "production",
+  }, {
+    now: new Date("2026-02-10T08:00:00Z"),
+    fetchImpl: async () => Response.json({ data: [automaticRow], has_more: false }),
+  }), /authority-conflict/);
+  assert.equal(await suppressionForRecipient(DB, automaticRow.email), null);
+  assert.equal((await suppressionForRecipient(DB, operatorRow.email))?.reason, "complaint");
+  assert.equal(sqlite.prepare("SELECT last_authority FROM recipient_suppression_state").get().last_authority,
+    "2026-02-11T08:00:00Z");
+  sqlite.close();
+});
+
+test("automatic refresh loses a same-authority metadata race", async () => {
+  const { refreshProviderSuppressions } = await import("../src/lib/recipient_suppression.mjs");
+  const { DB, sqlite } = d1();
+  await reconcileRecipientSuppressions(DB, [{ entries: [] }], {
+    authority: "2026-02-01T08:00:00Z", mode: "apply", now: new Date("2026-02-01T08:00:00Z"),
+  });
+  const email = fixtureRecipient("metadata-race");
+  const originalBatch = DB.batch.bind(DB);
+  let raced = false;
+  DB.batch = async (statements) => {
+    if (!raced) {
+      raced = true;
+      const operator = await reconcileRecipientSuppressions(DB, [{ entries: [{
+        email, reason: "complaint", suppressed_at: "2026-02-02T00:00:00Z",
+      }] }], {
+        authority: "2026-02-10T08:00:00Z", mode: "apply", now: new Date("2026-02-10T08:00:00Z"),
+      });
+      assert.equal(operator.applied, true);
+    }
+    return originalBatch(statements);
+  };
+  await assert.rejects(refreshProviderSuppressions({
+    DB, RESEND_API_KEY: "fixture", ANALYTICS_ENVIRONMENT: "production",
+  }, {
+    now: new Date("2026-02-10T08:00:00Z"),
+    fetchImpl: async () => Response.json({ data: [{
+      id: "automatic", email, origin: "bounce", created_at: "2026-02-02T00:00:00Z",
+    }], has_more: false }),
+  }), /authority-conflict/);
+  assert.equal((await suppressionForRecipient(DB, email))?.reason, "complaint");
+  sqlite.close();
+});
+
+test("only the production morning dispatch reads the complete suppression export", async (t) => {
+  const { default: worker } = await import("../src/worker.mjs");
+  const { DB, sqlite } = d1();
+  t.after(() => sqlite.close());
+  const env = { DB, RESEND_API_KEY: "test", ANALYTICS_ENVIRONMENT: "production" };
+  const seed = await reconcileRecipientSuppressions(DB, [{ entries: [] }], {
+    authority: "2026-02-01T00:00:00Z", mode: "apply", now: new Date("2026-02-01T00:00:00Z"),
+  });
+  assert.equal(seed.applied, true);
+  const rows = Array.from({ length: 410 }, (_, i) => ({
+    id: String(i), email: fixtureRecipient("suppression-" + i),
+    origin: "bounce", created_at: "2026-02-01 00:00:00.123+00",
+  }));
+  let consumed = 0;
+  t.mock.method(worker, "runScheduled", async () => {});
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    const request = new URL(url);
+    assert.equal(request.pathname, "/suppressions");
+    assert.equal(options.method || "GET", "GET");
+    assert.equal(request.searchParams.get("after"), consumed ? String(consumed - 1) : null);
+    const data = rows.slice(consumed, consumed + Number(request.searchParams.get("limit")));
+    consumed += data.length;
+    return Response.json({ data, has_more: consumed < rows.length });
+  });
+  async function tick(event, bindings = env) {
+    const pending = [];
+    await worker.scheduled({ cron: "0 8 * * *", scheduledTime: Date.now(), ...event }, bindings,
+      { waitUntil(p) { pending.push(p); } });
+    await Promise.all(pending);
+  }
+  await tick({ costProbe: true });
+  await tick({ cron: "0 10 * * *" });
+  await tick({}, { ...env, ANALYTICS_ENVIRONMENT: "preview" });
+  assert.equal(consumed, 0);
+  await tick({});
+  assert.equal(consumed, rows.length);
+  assert.equal(sqlite.prepare("SELECT count(*) AS n FROM recipient_suppressions").get().n, rows.length);
 });

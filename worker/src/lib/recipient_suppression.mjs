@@ -320,6 +320,7 @@ async function digestHex(value) {
 export async function reconcileRecipientSuppressions(db, providerPages, {
   mode = "dry-run",
   authority = null,
+  automatic = false,
   provenance = SUPPRESSION_PROVENANCE_PROVIDER,
   now = new Date(),
 } = {}) {
@@ -362,11 +363,20 @@ export async function reconcileRecipientSuppressions(db, providerPages, {
     return { ...receipt, status: "provider-error", error: String(error?.message || error).slice(0, 200) };
   }
 
-  const contentHash = await digestHex([...normalized.keys()].sort().join("\n"));
+  if (automatic && (receipt.invalid || !normalized.size || normalized.size !== receipt.fetched)) {
+    return { ...receipt, status: "invalid-export" };
+  }
+  const contentHash = await digestHex(JSON.stringify({
+    provenance,
+    entries: [...normalized.entries()]
+      .sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)
+      .map(([hash, entry]) => [hash, entry.reason, entry.suppressed_at]),
+  }));
   receipt.reconciliation_id = `recon:${(await digestHex(`${receipt.authority}\n${contentHash}`)).slice(0, 16)}`;
 
   // 2. Authority ordering: refuse to regress or to reinterpret a seen epoch.
   const state = await readAuthorityState(db);
+  if (automatic && !state?.last_authority) return { ...receipt, status: "authority-unavailable" };
   if (state?.last_authority) {
     if (receipt.authority < state.last_authority) {
       return { ...receipt, status: "stale-authority", last_authority: state.last_authority };
@@ -381,16 +391,22 @@ export async function reconcileRecipientSuppressions(db, providerPages, {
   let existingRows = [];
   try {
     const result = await db.prepare(SELECT_ALL_BY_PROVENANCE).bind(provenance).all();
+    if (automatic && !Array.isArray(result?.results)) return { ...receipt, status: "db-read-failed" };
     existingRows = Array.isArray(result?.results) ? result.results : [];
   } catch (error) {
     return { ...receipt, status: "db-read-failed", error: String(error?.message || error).slice(0, 200) };
   }
   const existingByHash = new Map(existingRows.map((row) => [row.recipient_hash, row]));
+  let preservedRows = [];
   try {
-    const preservedRow = await db.prepare(`SELECT COUNT(*) AS n FROM recipient_suppressions
-      WHERE provenance != ? AND lifted_at IS NULL`).bind(provenance).first();
-    receipt.preserved = Number(preservedRow?.n) || 0;
-  } catch { receipt.preserved = 0; }
+    const result = await db.prepare(`SELECT recipient_hash, lifted_at FROM recipient_suppressions
+      WHERE provenance != ?`).bind(provenance).all();
+    if (!Array.isArray(result?.results)) return { ...receipt, status: "db-read-failed" };
+    preservedRows = result.results;
+    receipt.preserved = preservedRows.filter((row) => !row.lifted_at).length;
+  } catch (error) {
+    return { ...receipt, status: "db-read-failed", error: String(error?.message || error).slice(0, 200) };
+  }
 
   const added = [];
   const updated = [];
@@ -418,44 +434,74 @@ export async function reconcileRecipientSuppressions(db, providerPages, {
     && receipt.added === 0 && receipt.updated === 0 && receipt.reinstated === 0 && receipt.lifted === 0;
   receipt.idempotent_replay = idempotentReplay;
 
+  if (preservedRows.some((row) => normalized.has(row.recipient_hash))) {
+    return { ...receipt, status: "review-required" };
+  }
+  // A scheduled read never authorizes a removal. Keep the old cursor
+  // until an operator has reviewed any disappearance or change of authority.
+  if (automatic && (lifted.length || receipt.reinstated)) {
+    return { ...receipt, status: "review-required" };
+  }
   if (receipt.mode !== "apply") return receipt;
 
   // 4. Apply: targeted upserts and lifts, then advance the authority cursor.
   try {
+    const expectedState = state?.last_authority
+      ? {
+          clause: `EXISTS (SELECT 1 FROM recipient_suppression_state
+            WHERE id = 1 AND last_authority = ? AND last_reconciliation_id = ?)`,
+          bindings: [state.last_authority, state.last_reconciliation_id],
+        }
+      : {
+          clause: "NOT EXISTS (SELECT 1 FROM recipient_suppression_state WHERE id = 1)",
+          bindings: [],
+        };
+    const statements = [];
     for (const [hash, entry] of [...added, ...reinstated]) {
-      await db.prepare(`INSERT INTO recipient_suppressions
+      if (automatic) {
+        statements.push(db.prepare(`INSERT INTO recipient_suppressions
           (recipient_hash, reason, provenance, suppressed_at, first_seen_at, lifted_at, reconciliation_id)
-        VALUES (?, ?, ?, ?, ?, NULL, ?)
+          SELECT ?, ?, ?, ?, ?, NULL, ? WHERE ${expectedState.clause}`)
+          .bind(hash, entry.reason, provenance, entry.suppressed_at, at, receipt.reconciliation_id,
+            ...expectedState.bindings));
+        continue;
+      }
+      statements.push(db.prepare(`INSERT INTO recipient_suppressions
+          (recipient_hash, reason, provenance, suppressed_at, first_seen_at, lifted_at, reconciliation_id)
+        SELECT ?, ?, ?, ?, ?, NULL, ? WHERE ${expectedState.clause}
         ON CONFLICT(recipient_hash) DO UPDATE SET
           reason = excluded.reason, provenance = excluded.provenance,
           suppressed_at = excluded.suppressed_at, lifted_at = NULL,
           reconciliation_id = excluded.reconciliation_id`)
-        .bind(hash, entry.reason, provenance, entry.suppressed_at, at, receipt.reconciliation_id)
-        .run();
+        .bind(hash, entry.reason, provenance, entry.suppressed_at, at, receipt.reconciliation_id,
+          ...expectedState.bindings));
     }
     for (const [hash, entry] of updated) {
-      await db.prepare(`UPDATE recipient_suppressions
+      statements.push(db.prepare(`UPDATE recipient_suppressions
           SET reason = ?, suppressed_at = ?, reconciliation_id = ?
-        WHERE recipient_hash = ? AND lifted_at IS NULL`)
-        .bind(entry.reason, entry.suppressed_at, receipt.reconciliation_id, hash)
-        .run();
+        WHERE recipient_hash = ? AND lifted_at IS NULL AND ${expectedState.clause}`)
+        .bind(entry.reason, entry.suppressed_at, receipt.reconciliation_id, hash,
+          ...expectedState.bindings));
     }
     for (const row of lifted) {
-      await db.prepare(`UPDATE recipient_suppressions
+      statements.push(db.prepare(`UPDATE recipient_suppressions
           SET lifted_at = ?, reconciliation_id = ?
-        WHERE recipient_hash = ? AND lifted_at IS NULL`)
-        .bind(at, receipt.reconciliation_id, row.recipient_hash)
-        .run();
+        WHERE recipient_hash = ? AND lifted_at IS NULL AND ${expectedState.clause}`)
+        .bind(at, receipt.reconciliation_id, row.recipient_hash, ...expectedState.bindings));
     }
-    await db.prepare(`INSERT INTO recipient_suppression_state
-        (id, last_authority, last_reconciliation_id, applied_at)
-      VALUES (1, ?, ?, ?)
-      ON CONFLICT(id) DO UPDATE SET
-        last_authority = excluded.last_authority,
-        last_reconciliation_id = excluded.last_reconciliation_id,
-        applied_at = excluded.applied_at`)
-      .bind(receipt.authority, receipt.reconciliation_id, at)
-      .run();
+    const advance = state?.last_authority
+      ? db.prepare(`UPDATE recipient_suppression_state
+          SET last_authority = ?, last_reconciliation_id = ?, applied_at = ?
+          WHERE id = 1 AND last_authority = ? AND last_reconciliation_id = ?`)
+        .bind(receipt.authority, receipt.reconciliation_id, at,
+          state.last_authority, state.last_reconciliation_id)
+      : db.prepare(`INSERT INTO recipient_suppression_state
+          (id, last_authority, last_reconciliation_id, applied_at)
+          VALUES (1, ?, ?, ?)`)
+        .bind(receipt.authority, receipt.reconciliation_id, at);
+    const results = await db.batch([...statements, advance]);
+    const advanced = results.at(-1);
+    if (advanced?.meta?.changes === 0) return { ...receipt, status: "authority-conflict" };
   } catch (error) {
     return { ...receipt, status: "db-apply-failed", error: String(error?.message || error).slice(0, 200) };
   }
@@ -473,9 +519,10 @@ const RESEND_PAGE_LIMIT = 100;
  */
 export async function* fetchProviderSuppressionPages(env, {
   fetchImpl = globalThis.fetch,
-  now = new Date(),
 } = {}) {
   if (!env?.RESEND_API_KEY) throw new Error("resend-not-configured");
+  const cursors = new Set();
+  const recordIds = new Set();
   let after = null;
   for (;;) {
     const url = new URL(RESEND_SUPPRESSIONS_URL);
@@ -492,18 +539,34 @@ export async function* fetchProviderSuppressionPages(env, {
       throw new Error(`provider-suppressions-http-${response.status}`);
     }
     const body = await response.json();
-    const rows = Array.isArray(body?.data) ? body.data : [];
-    const entries = rows.map((row) => ({
-      email: row?.email,
-      reason: row?.origin || row?.reason || "provider-suppressed",
-      suppressed_at: row?.created_at || now.toISOString(),
-    }));
+    if (!Array.isArray(body?.data) || typeof body.has_more !== "boolean" ||
+        (body.has_more && !body.data.length)) {
+      throw new Error("provider-suppressions-invalid-page");
+    }
+    const rows = body.data;
+    const entries = rows.map((row) => {
+      const id = typeof row?.id === "string" ? row.id.trim() : "";
+      const reason = row?.origin;
+      const createdAt = row?.created_at;
+      // Accept the provider's UTC database representation and ISO UTC.
+      // Date.parse alone normalizes impossible days and accepts dates without times.
+      const clock = typeof createdAt === "string" &&
+        /^(\d{4}-\d{2}-\d{2})[ T]([01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|\+00(?::?00)?)$/.exec(createdAt);
+      const millis = clock && Date.parse(createdAt.replace(" ", "T").replace(/\+00$/, "Z"));
+      if (!id || recordIds.has(id) || !["bounce", "complaint", "manual"].includes(reason) ||
+          !clock || !Number.isFinite(millis) || new Date(millis).toISOString().slice(0, 10) !== clock[1]) {
+        throw new Error("provider-suppressions-invalid-entry");
+      }
+      recordIds.add(id);
+      return { email: row?.email, reason, suppressed_at: createdAt };
+    });
     yield { entries };
     if (!body?.has_more || rows.length === 0) return;
     const lastId = rows[rows.length - 1]?.id;
-    if (!lastId || lastId === after) {
+    if (!lastId || cursors.has(lastId)) {
       throw new Error("provider-suppressions-pagination-stuck");
     }
+    cursors.add(lastId);
     after = lastId;
   }
 }
@@ -548,7 +611,20 @@ export async function runProviderSuppressionReconcile(env, {
   const resolvedAuthority = authority || providerSuppressionAuthority(now);
   return reconcileRecipientSuppressions(
     env.DB,
-    fetchProviderSuppressionPages(env, { fetchImpl, now }),
+    fetchProviderSuppressionPages(env, { fetchImpl }),
     { mode: mode === "apply" ? "apply" : "dry-run", authority: resolvedAuthority, now },
   );
+}
+
+/** Production maintenance. Deliberately separate from operator-authorized lifts. */
+export async function refreshProviderSuppressions(env, {
+  fetchImpl = globalThis.fetch, now = new Date(),
+} = {}) {
+  if (env.ANALYTICS_ENVIRONMENT !== "production") return { status: "disabled" };
+  const receipt = await reconcileRecipientSuppressions(
+    env.DB, fetchProviderSuppressionPages(env, { fetchImpl }),
+    { mode: "apply", automatic: true, authority: providerSuppressionAuthority(now), now },
+  );
+  if (!receipt.applied) throw new Error("provider refresh refused: " + receipt.status);
+  return { added: receipt.added, updated: receipt.updated, unchanged: receipt.unchanged };
 }

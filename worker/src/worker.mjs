@@ -1,3 +1,4 @@
+import { refreshProviderSuppressions } from "./lib/recipient_suppression.mjs";
 // cityscroll-worker — single Cloudflare Worker.
 //   fetch:     routes  POST /nl  and  POST /checkbook
 //   scheduled: runs the daily alerts digest (cron in wrangler.toml)
@@ -695,6 +696,15 @@ const worker = {
       trigger: event.cron,
       scheduledTime: event.scheduledTime,
     }, (measuredEnv, measuredCtx) => {
+      if (event.cron === "0 8 * * *" && event.costProbe !== true && measuredEnv.ANALYTICS_ENVIRONMENT === "production") {
+        measuredCtx.waitUntil(refreshProviderSuppressions(measuredEnv).then(
+          counts => console.log("provider refresh completed", JSON.stringify(counts)),
+          error => {
+            console.error("provider refresh failed", error.message);
+            throw error;
+          },
+        ));
+      }
       if (event.cron === "0 13 * * *" && event.costProbe !== true) {
         measuredCtx.waitUntil(runAdvisoryStep(measuredEnv, "mail probe", (signal) =>
           sendDailyMailProbes(measuredEnv, event.scheduledTime, signal)));
