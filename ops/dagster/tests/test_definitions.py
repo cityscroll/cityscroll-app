@@ -38,6 +38,7 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
             "cohort_entity_geo_lookup",
             "r2_full_catalog_publish",
             "r2_gap_refresh",
+            "r2_parcel_spines",
             "warehouse_data_pr",
         }
         self.assertEqual(keys, expected)
@@ -54,7 +55,7 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
         for asset_def in ALL_ASSETS:
             op_def = asset_def.op
             self.assertIsNotNone(op_def.retry_policy, f"{asset_def.key} missing retry policy")
-            if asset_def.key.to_user_string() in {"r2_gap_refresh", "warehouse_data_pr"}:
+            if asset_def.key.to_user_string() in {"r2_gap_refresh", "warehouse_data_pr", "r2_parcel_spines"}:
                 self.assertEqual(op_def.retry_policy.max_retries, 0)
             else:
                 self.assertGreaterEqual(op_def.retry_policy.max_retries, 2)

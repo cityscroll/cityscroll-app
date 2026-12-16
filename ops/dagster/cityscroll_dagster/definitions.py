@@ -28,6 +28,7 @@ from cityscroll_dagster.assets import (
     cohort_procurement,
     r2_full_catalog_publish,
     r2_gap_refresh,
+    r2_parcel_spines,
     r2_pinned_inputs,
     warehouse_data_pr,
     warehouse_priority_acquire,
@@ -43,6 +44,7 @@ ALL_ASSETS = [
     cohort_entity_geo_lookup,
     r2_full_catalog_publish,
     r2_gap_refresh,
+    r2_parcel_spines,
     warehouse_data_pr,
 ]
 
