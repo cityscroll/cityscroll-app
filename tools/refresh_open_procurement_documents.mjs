@@ -71,7 +71,7 @@ const DEFAULT_SUMMARY_OUT = path.join(ROOT, ".artifacts/open-procurement-documen
 const DEFAULT_EXTRACTOR_VERSION = "seqra_document_page_extract.py.v1";
 const DEFAULT_ONTOLOGY_VERSION = "procurement-documents.v1";
 const DEFAULT_RULES_VERSION = NAVIGATOR_DOCUMENT_FACTS_VERSION;
-const DEFAULT_MAX_TARGETS = 100;
+const DEFAULT_MAX_TARGETS = 1000;
 const DEFAULT_PAUSE_MS = 400;
 export const DEFAULT_OFFLINE_MAX_DOCUMENT_BYTES = 150 * 1024 * 1024;
 
@@ -175,12 +175,46 @@ function parseArgs(argv) {
  * Select corroborated open RFx targets and their notice->subject bindings from
  * an open_notice_document_listings.json payload.
  */
+function chooseWithinCap(passportOrder, cityOrder, maxTargets) {
+  const chosenPassport = new Set();
+  const chosenCity = new Set();
+  const limit = Number.isInteger(maxTargets) && maxTargets > 0 ? maxTargets : 0;
+  if (passportOrder.length + cityOrder.length <= limit) {
+    for (const id of passportOrder) chosenPassport.add(id);
+    for (const item of cityOrder) chosenCity.add(item.requestId);
+    return { chosenPassport, chosenCity };
+  }
+  let passportIndex = 0;
+  let cityIndex = 0;
+  let count = 0;
+  let preferPassport = true;
+  while (count < limit && (passportIndex < passportOrder.length || cityIndex < cityOrder.length)) {
+    const passportRemains = passportIndex < passportOrder.length;
+    const cityRemains = cityIndex < cityOrder.length;
+    const takePassport = preferPassport ? passportRemains : !cityRemains;
+    if (takePassport && passportRemains) {
+      chosenPassport.add(passportOrder[passportIndex]);
+      passportIndex += 1;
+      count += 1;
+    } else if (cityRemains) {
+      chosenCity.add(cityOrder[cityIndex].requestId);
+      cityIndex += 1;
+      count += 1;
+    } else {
+      break;
+    }
+    preferPassport = !preferPassport;
+  }
+  return { chosenPassport, chosenCity };
+}
+
 export function selectCorroboratedOpenTargets(listingsArtifact, { maxTargets = DEFAULT_MAX_TARGETS } = {}) {
   const notices = Array.isArray(listingsArtifact?.notices) ? listingsArtifact.notices : [];
-  const rfpIdSet = new Set();
-  const cityRecordMap = new Map();
-  const subjectsByNoticeId = new Map();
-  let selectedCount = 0;
+  const passportOrder = [];
+  const cityOrder = [];
+  const seenPassport = new Set();
+  const seenCity = new Set();
+  const pending = [];
 
   for (const entry of notices) {
     const listed = entry?.coverage?.documents_listed;
@@ -189,47 +223,59 @@ export function selectCorroboratedOpenTargets(listingsArtifact, { maxTargets = D
     const sourceName = listed.source?.name || "passport_navigator_rfx";
     const noticeId = String(entry.notice_id || (entry.request_id ? `notice:${entry.request_id}` : "")).trim();
     if (!/^notice:\d{11}$/.test(noticeId)) continue;
+    const basis = Array.isArray(data.basis) ? [...data.basis] : [];
 
     if (sourceName === "city_record_online") {
       const requestId = noticeId.slice("notice:".length);
-      const shardId = `cr-${requestId}`;
       const files = Array.isArray(data.files) ? data.files : [];
       if (!files.length) continue;
-      if (!cityRecordMap.has(requestId)) {
-        if (selectedCount >= maxTargets) continue;
-        cityRecordMap.set(requestId, {
+      if (!seenCity.has(requestId)) {
+        seenCity.add(requestId);
+        cityOrder.push({
           requestId,
-          shardId,
+          shardId: `cr-${requestId}`,
           officialNoticeUrl: data.official_notice_url || `https://a856-cityrecord.nyc.gov/RequestDetail/${requestId}`,
           files,
         });
-        selectedCount += 1;
       }
-      subjectsByNoticeId.set(noticeId, {
-        rfp_id: shardId,
-        binding: "corroborated",
-        basis: Array.isArray(data.basis) ? [...data.basis] : [],
-      });
+      pending.push({ noticeId, kind: "city", id: requestId, basis });
       continue;
     }
 
     const rfpId = String(data.rfp_id || "").trim();
     if (!/^\d{3,}$/.test(rfpId)) continue;
-    if (!rfpIdSet.has(rfpId)) {
-      if (selectedCount >= maxTargets) continue;
-      rfpIdSet.add(rfpId);
-      selectedCount += 1;
+    if (!seenPassport.has(rfpId)) {
+      seenPassport.add(rfpId);
+      passportOrder.push(rfpId);
     }
-    subjectsByNoticeId.set(noticeId, {
-      rfp_id: rfpId,
+    pending.push({ noticeId, kind: "passport", id: rfpId, basis });
+  }
+
+  const { chosenPassport, chosenCity } = chooseWithinCap(passportOrder, cityOrder, maxTargets);
+  const subjectsByNoticeId = new Map();
+  for (const item of pending) {
+    if (item.kind === "city") {
+      if (!chosenCity.has(item.id)) continue;
+      subjectsByNoticeId.set(item.noticeId, {
+        rfp_id: `cr-${item.id}`,
+        binding: "corroborated",
+        basis: item.basis,
+      });
+      continue;
+    }
+    if (!chosenPassport.has(item.id)) continue;
+    subjectsByNoticeId.set(item.noticeId, {
+      rfp_id: item.id,
       binding: "corroborated",
-      basis: Array.isArray(data.basis) ? [...data.basis] : [],
+      basis: item.basis,
     });
   }
 
   return Object.freeze({
-    rfpIds: Object.freeze([...rfpIdSet].sort((a, b) => Number(a) - Number(b))),
-    cityRecordTargets: Object.freeze([...cityRecordMap.values()].sort((a, b) => a.requestId.localeCompare(b.requestId))),
+    rfpIds: Object.freeze([...chosenPassport].sort((a, b) => Number(a) - Number(b))),
+    cityRecordTargets: Object.freeze(
+      cityOrder.filter((item) => chosenCity.has(item.requestId)).sort((a, b) => a.requestId.localeCompare(b.requestId)),
+    ),
     subjectsByNoticeId,
   });
 }
@@ -286,9 +332,18 @@ export function buildSubjectDigest(shard) {
   const siteVisit = firstEvent("site_visit");
   const questionsDue = firstEvent("questions_deadline");
   const bidOpening = firstEvent("bid_opening");
+  const budget = shard?.subject?.fields?.budget;
+  const estimatedValueUsd = budget?.origin === "published"
+    && typeof budget.amount_usd === "number"
+    && Number.isFinite(budget.amount_usd)
+    && budget.amount_usd > 0
+    && budget.raw
+    ? budget.amount_usd
+    : null;
 
   return {
     rfp_id: String(shard?.subject?.rfp_id || ""),
+    estimated_value_usd: estimatedValueUsd,
     documents_read: rows.length,
     pages_read: pagesRead,
     facts_count: allFacts.length,
@@ -400,6 +455,9 @@ function unchangedVerifiedShard(existingItem, replacement, retainedIds) {
     if (left == null && right == null) continue;
     if (String(left ?? "") !== String(right ?? "")) return false;
   }
+  if (JSON.stringify(prior.subject?.fields?.budget ?? null) !== JSON.stringify(replacement.subject?.fields?.budget ?? null)) {
+    return false;
+  }
   for (let index = 0; index < priorRows.length; index += 1) {
     const priorRow = priorRows[index];
     const nextRow = nextRows[index];
@@ -508,18 +566,26 @@ export function stageMergedProcurementPublication({
     addedIds.push(rfpId);
   }
 
+  const bindingForMergedShard = (noticeId, binding) => {
+    if (!binding || typeof binding !== "object") return null;
+    const direct = String(binding.rfp_id || "");
+    if (direct && mergedRfpIds.has(direct)) return binding;
+    const requestId = /^notice:(\d{11})$/.exec(String(noticeId || ""))?.[1] || "";
+    const cityId = requestId ? `cr-${requestId}` : "";
+    if (cityId && mergedRfpIds.has(cityId)) return { ...binding, rfp_id: cityId };
+    return null;
+  };
+
   const subjects = {};
   if (existing?.manifest?.subjects && typeof existing.manifest.subjects === "object") {
     for (const [noticeId, binding] of Object.entries(existing.manifest.subjects)) {
-      if (mergedRfpIds.has(String(binding?.rfp_id || ""))) {
-        subjects[noticeId] = binding;
-      }
+      const kept = bindingForMergedShard(noticeId, binding);
+      if (kept) subjects[noticeId] = kept;
     }
   }
   for (const [noticeId, binding] of [...observedSubjects.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-    if (mergedRfpIds.has(String(binding.rfp_id))) {
-      subjects[noticeId] = binding;
-    }
+    const kept = bindingForMergedShard(noticeId, binding);
+    if (kept) subjects[noticeId] = kept;
   }
 
   const coverage = {

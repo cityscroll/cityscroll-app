@@ -41,6 +41,41 @@ function text(value) {
   return result || null;
 }
 
+function solicitationBudgetFromObservations(observations) {
+  let missing = null;
+  for (const observation of observations) {
+    const budget = observation?.snapshot?.fields?.budget;
+    if (!budget || budget.meaning !== "solicitation_budget") continue;
+    const published = budget.origin === "published"
+      && typeof budget.amount_usd === "number"
+      && Number.isFinite(budget.amount_usd)
+      && budget.amount_usd > 0
+      && typeof budget.raw === "string"
+      && budget.raw;
+    if (published) {
+      return {
+        meaning: "solicitation_budget",
+        origin: "published",
+        raw: budget.raw,
+        amount_usd: budget.amount_usd,
+        currency: budget.currency || "USD",
+        source_ref: budget.source_ref || null,
+      };
+    }
+    if (!missing && budget.origin === "missing") {
+      missing = {
+        meaning: "solicitation_budget",
+        origin: "missing",
+        raw: budget.raw || null,
+        amount_usd: null,
+        currency: "USD",
+        source_ref: budget.source_ref || null,
+      };
+    }
+  }
+  return missing;
+}
+
 function normalizedSourceStatus(value) {
   const status = text(typeof value === "object" ? value?.status : value)?.toLowerCase();
   return SOURCE_STATUSES.has(status) ? status : "available";
@@ -158,6 +193,8 @@ export function buildSharedProcurementReadModel({
       (observationIndex.get(ref) || []).map((entry) => entry.observation)
     ));
     attachProcurementObjectDisplay(object, objectObservations);
+    const solicitationBudget = solicitationBudgetFromObservations(objectObservations);
+    if (solicitationBudget) object.fields = { ...(object.fields || {}), budget: solicitationBudget };
     spineInputs.push([object, objectObservations]);
   }
   // The lifecycle spine reads the process events and lookup receipt attached

@@ -13,6 +13,7 @@ import {
   hydrateActiveProcurementDocuments,
   refreshOpenProcurementDocuments,
   selectCorroboratedOpenTargets,
+  stageMergedProcurementPublication,
 } from "../tools/refresh_open_procurement_documents.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -76,6 +77,198 @@ test("selectCorroboratedOpenTargets extracts distinct numeric rfp_ids and notice
   assert.equal(limited.subjectsByNoticeId.get("notice:20261201001")?.rfp_id, "39100");
   assert.equal(limited.subjectsByNoticeId.get("notice:20261201003")?.rfp_id, "38500");
   assert.equal(limited.subjectsByNoticeId.has("notice:20261201004"), false);
+});
+
+function availableNotice(requestId, data, sourceName = null) {
+  return {
+    request_id: requestId,
+    notice_id: `notice:${requestId}`,
+    coverage: {
+      documents_listed: {
+        state: "available",
+        ...(sourceName ? { source: { name: sourceName } } : {}),
+        data,
+      },
+    },
+  };
+}
+
+test("default target selection keeps every available PASSPort and City Record listing in the open population", () => {
+  const notices = [];
+  for (let index = 0; index < 80; index += 1) {
+    const requestId = String(20261000001 + index);
+    notices.push(availableNotice(requestId, { rfp_id: String(38000 + index), basis: ["pin_equals_epin"] }));
+  }
+  for (let index = 0; index < 40; index += 1) {
+    const requestId = String(20262000001 + index);
+    notices.push(availableNotice(requestId, {
+      rfp_id: null,
+      official_notice_url: `https://a856-cityrecord.nyc.gov/RequestDetail/${requestId}`,
+      files: [{ document_id: String(700000 + index), official_url: `https://a856-cityrecord.nyc.gov/Search/GetFile?documentId=${700000 + index}` }],
+    }, "city_record_online"));
+  }
+  const selected = selectCorroboratedOpenTargets({ notices });
+  assert.equal(selected.rfpIds.length, 80);
+  assert.equal(selected.cityRecordTargets.length, 40);
+  assert.equal(selected.subjectsByNoticeId.size, 120);
+});
+
+test("a tight cap still admits City Record listings when PASSPort notices are listed first", () => {
+  const notices = ["39100", "38500", "39200"].map((rfpId, index) => availableNotice(
+    String(20261201001 + index),
+    { rfp_id: rfpId, basis: ["pin_equals_epin"] },
+  ));
+  notices.push(availableNotice("20261202001", {
+    rfp_id: null,
+    files: [{ document_id: "1", official_url: "https://a856-cityrecord.nyc.gov/Search/GetFile?documentId=1" }],
+  }, "city_record_online"));
+  notices.push(availableNotice("20261202002", {
+    rfp_id: null,
+    files: [{ document_id: "2", official_url: "https://a856-cityrecord.nyc.gov/Search/GetFile?documentId=2" }],
+  }, "city_record_online"));
+  const selected = selectCorroboratedOpenTargets({ notices }, { maxTargets: 3 });
+  assert.equal(selected.rfpIds.length, 2);
+  assert.equal(selected.cityRecordTargets.length, 1);
+  assert.equal(selected.cityRecordTargets[0].requestId, "20261202001");
+  assert.equal(selected.subjectsByNoticeId.has("notice:20261201003"), false);
+  assert.equal(selected.subjectsByNoticeId.get("notice:20261202001")?.rfp_id, "cr-20261202001");
+});
+
+test("merged publication emits digests for a PASSPort budget and a City Record shard bound without an rfp id", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-digest-bind-"));
+  try {
+    const passportShard = {
+      subject: {
+        rfp_id: "38283",
+        fields: {
+          budget: {
+            meaning: "solicitation_budget",
+            origin: "published",
+            raw: "2,000,000.00",
+            amount_usd: 2000000,
+            currency: "USD",
+            source_ref: "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/38283#body_x_tabc_rfp_ext_prxrfp_ext_x_txtRfpEpv",
+          },
+        },
+      },
+      observation: { verified_fetches: 1 },
+      rows: [{ document_id: "90038283", label: "Solicitation document", facts: [], events: [], sections: [] }],
+    };
+    const cityShard = {
+      subject: {
+        rfp_id: "cr-20261299001",
+        request_id: "20261299001",
+        source_publisher: "city_record_online",
+      },
+      observation: { verified_fetches: 1 },
+      rows: [{ document_id: "9944001", label: "City Record package", facts: [], events: [], sections: [] }],
+    };
+    const staged = stageMergedProcurementPublication({
+      observedShards: new Map([
+        ["38283", passportShard],
+        ["cr-20261299001", cityShard],
+      ]),
+      observedSubjects: new Map([
+        ["notice:20261238001", { rfp_id: "38283", binding: "corroborated", basis: ["pin_equals_epin"] }],
+        ["notice:20261299001", { rfp_id: null, binding: "corroborated", basis: ["city_record_request_page_observed"] }],
+      ]),
+      publicationDir: path.join(root, "publication"),
+      generatedAt: "2026-12-16T12:00:00.000Z",
+    });
+    assert.equal(staged.manifest.subject_digests["notice:20261238001"].estimated_value_usd, 2000000);
+    assert.equal(staged.manifest.subjects["notice:20261299001"].rfp_id, "cr-20261299001");
+    assert.equal(staged.manifest.subject_digests["notice:20261299001"].rfp_id, "cr-20261299001");
+    assert.equal(staged.manifest.subject_digests["notice:20261299001"].estimated_value_usd, null);
+    assert.equal(staged.manifest.subject_digests["notice:20261299001"].documents_read, 1);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("refresh publishes a PASSPort estimated value and a City Record digest from available listings", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-epv-crol-"));
+  try {
+    const siteDataDir = path.join(root, "site-data");
+    const stagingDir = path.join(root, "staging");
+    const listingsPath = path.join(root, "listings.json");
+    const rfxDumpPath = path.join(root, "rfxData.js");
+    const summaryOut = path.join(root, "summary.json");
+    const docUrl = "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261299001&documentId=9944001";
+    writeFileSync(listingsPath, JSON.stringify({
+      notices: [
+        availableNotice("20261238001", {
+          rfp_id: "38283",
+          basis: ["pin_equals_epin"],
+        }),
+        availableNotice("20261299001", {
+          rfp_id: null,
+          official_notice_url: "https://a856-cityrecord.nyc.gov/RequestDetail/20261299001",
+          files: [{
+            document_id: "9944001",
+            name: "Synthetic City Record Package",
+            official_url: docUrl,
+          }],
+        }, "city_record_online"),
+      ],
+    }));
+    writeFileSync(rfxDumpPath, `var public_rfx_data = ${JSON.stringify([[
+      "38283",
+      "038283",
+      "Goods",
+      "Request for Proposals",
+      "84627B3828",
+      "Anonymized public solicitation",
+      "Department of Citywide Administrative Services",
+      "Released",
+      "12/01/2026",
+      "01/15/2027 2:00:00 PM",
+    ]])};\n`);
+    const navigatorHtml = readFileSync(path.join(ROOT, "test/fixtures/navigator_rfx_documents/estimated-procurement-value.html"));
+    const pdfBytes = Buffer.from("%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF\n");
+    const summary = await refreshOpenProcurementDocuments({
+      listingsPath,
+      siteDataDir,
+      stagingDir,
+      summaryOut,
+      rfxDumpPath,
+      pauseMs: 0,
+      httpGet: async (url, request) => {
+        if (request?.kind === "navigator") {
+          return { ok: true, status: 200, finalUrl: url, headers: { get: () => "text/html" }, bytes: navigatorHtml };
+        }
+        if (request?.kind === "document" || url === docUrl) {
+          return { ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: pdfBytes };
+        }
+        return { ok: false, failure: { type: "http_error", status: 404, request_url: url } };
+      },
+      extractor: async () => ({
+        status: "ok",
+        reason: null,
+        method: "pdf_text_layer_per_page",
+        pdf_library: "test-pdf 1.0",
+        pages: [{ page_number: 1, text: "Public solicitation text.", ocr_required: false, ocr_attempted: false }],
+      }),
+      pdfLibraryVersion: "test-pdf 1.0",
+      nowIso: () => "2026-12-16T15:00:00.000Z",
+    });
+    assert.equal(summary.passport_targets_selected, 1);
+    assert.equal(summary.city_record_targets_selected, 1);
+    const publication = readProcurementDocumentPublication(siteDataDir);
+    const passport = publication.manifest.subject_digests["notice:20261238001"];
+    const city = publication.manifest.subject_digests["notice:20261299001"];
+    assert.equal(passport.estimated_value_usd, 2000000);
+    assert.equal(passport.documents_read, 1);
+    assert.equal(city.rfp_id, "cr-20261299001");
+    assert.equal(city.documents_read, 1);
+    assert.equal(city.estimated_value_usd, null);
+    const passportShard = publication.shards.find((item) => item.entry.rfp_id === "38283").shard;
+    assert.equal(passportShard.subject.fields.budget.origin, "published");
+    assert.equal(passportShard.subject.fields.budget.meaning, "solicitation_budget");
+    assert.equal(passportShard.subject.fields.budget.amount_usd, 2000000);
+    assert.equal(passportShard.subject.fields.budget.raw, "2,000,000.00");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test("refreshOpenProcurementDocuments preserves pinned shards and section text while adding newly observed open notices", async () => {

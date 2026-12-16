@@ -28,6 +28,7 @@ import {
   serializedProcurementBrowseCapabilityShard,
 } from "../site/procurement_browse_capability_index.mjs";
 import { recordsFromMtaOpportunityFixtures } from "../warehouse/lib/mta_opportunities.mjs";
+import { solicitationBudgetFact } from "../warehouse/lib/navigator_rfx_documents.mjs";
 import {
   mtaAnnualContractSourceSystemId,
   mtaCdAwardSourceSystemId,
@@ -230,13 +231,34 @@ function passportRecord(row, generatedAt) {
   );
 }
 
-function passportRfxRecord(row, generatedAt, sourceReceiptRef = null) {
+function withSolicitationBudget(row, rfpId, options) {
+  const existing = row?.fields?.budget;
+  if (existing && existing.meaning === "solicitation_budget") return row;
+  let estimated;
+  if (Object.hasOwn(row, "estimated_procurement_value")) {
+    estimated = row.estimated_procurement_value;
+  } else if (options?.solicitationBudgetsByRfpId && Object.hasOwn(options.solicitationBudgetsByRfpId, rfpId)) {
+    estimated = options.solicitationBudgetsByRfpId[rfpId];
+  } else {
+    return row;
+  }
+  const fields = row.fields && typeof row.fields === "object" ? row.fields : {};
+  return {
+    ...row,
+    fields: {
+      ...fields,
+      budget: solicitationBudgetFact(estimated),
+    },
+  };
+}
+
+function passportRfxRecord(row, generatedAt, sourceReceiptRef = null, options = {}) {
   const epin = norm(row.epin_norm || row.epin);
   const rfpId = String(row.rfp_id || epin || "no-publisher-id").trim();
   return record(
     "passport_public_rfx",
     `rfx:${epin || "no-epin"}:${rfpId}`,
-    { ...row, epin_norm: epin },
+    { ...withSolicitationBudget(row, rfpId, options), epin_norm: epin },
     generatedAt,
     sourceReceiptRef,
   );
@@ -292,6 +314,7 @@ export function procurementSourceRecordsFromMaterializations(spine, awards, nati
       row,
       generatedAt,
       spine?.receipts?.passport_join || spine?.receipts?.population_pull || null,
+      options,
     )),
     ...awardRows.map((row) => cityRecord(row, awards?.materialized_at || generatedAt)),
     ...nativeRecords,
