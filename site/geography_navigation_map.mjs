@@ -377,6 +377,9 @@ function ensureStyleLink(documentRef, href) {
 function waitForMapReady(map) {
   if (map?.loaded?.() || typeof map?.once !== "function") return Promise.resolve();
   return new Promise((resolve, reject) => {
+    // The style registers the local GeoJSON sources before decorative
+    // tiles finish. Failed tiles can prevent the full map load event.
+    map.once("style.load", resolve);
     map.once("load", resolve);
     map.once("error", (event) => {
       const message = String(event?.error?.message || event?.error || "");

@@ -453,6 +453,34 @@ test("A1: click selection and hover highlight operate through the renderer seam"
   controller.destroy();
 });
 
+test("A5: local boundaries can mount once the style loads even if basemap tiles never finish", async () => {
+  const { root, host } = fakeRoot();
+  const fake = createFakeMap();
+  fake.map.once = (type, handler) => {
+    const once = (event) => {
+      fake.map.off(type, once);
+      handler(event);
+    };
+    fake.map.on(type, once);
+  };
+  const controller = await createGeographyNavigationMap({
+    container: host,
+    root,
+    importMapLibre: async () => ({ Map: function Map() {} }),
+    createMap(...args) {
+      const map = fake.createMap(...args);
+      queueMicrotask(() => {
+        map.emit("style.load");
+        map.emit("error", { sourceId: GEOGRAPHY_MAP_SOURCE_IDS.basemap, error: new Error("tile unavailable") });
+      });
+      return map;
+    },
+  });
+  controller.setActiveLayer("nta2020", NTA_LAYER);
+  assert.ok(fake.map.getSource(GEOGRAPHY_MAP_SOURCE_IDS.active).data.features.length > 0);
+  controller.destroy();
+});
+
 test("A5: basemap attribution is present; tile failure does not destroy local layers", async () => {
   const { root, host } = fakeRoot();
   const fake = createFakeMap();
