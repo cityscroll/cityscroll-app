@@ -397,13 +397,15 @@ export async function reconcileRecipientSuppressions(db, providerPages, {
     return { ...receipt, status: "db-read-failed", error: String(error?.message || error).slice(0, 200) };
   }
   const existingByHash = new Map(existingRows.map((row) => [row.recipient_hash, row]));
+  let preservedRows = [];
   try {
-    const preservedRow = await db.prepare(`SELECT COUNT(*) AS n FROM recipient_suppressions
-      WHERE provenance != ? AND lifted_at IS NULL`).bind(provenance).first();
-    receipt.preserved = Number(preservedRow?.n) || 0;
-  } catch {
-    if (automatic) return { ...receipt, status: "db-read-failed" };
-    receipt.preserved = 0;
+    const result = await db.prepare(`SELECT recipient_hash FROM recipient_suppressions
+      WHERE provenance != ? AND lifted_at IS NULL`).bind(provenance).all();
+    if (!Array.isArray(result?.results)) return { ...receipt, status: "db-read-failed" };
+    preservedRows = result.results;
+    receipt.preserved = preservedRows.length;
+  } catch (error) {
+    return { ...receipt, status: "db-read-failed", error: String(error?.message || error).slice(0, 200) };
   }
 
   const added = [];
@@ -432,6 +434,9 @@ export async function reconcileRecipientSuppressions(db, providerPages, {
     && receipt.added === 0 && receipt.updated === 0 && receipt.reinstated === 0 && receipt.lifted === 0;
   receipt.idempotent_replay = idempotentReplay;
 
+  if (preservedRows.some((row) => normalized.has(row.recipient_hash))) {
+    return { ...receipt, status: "review-required" };
+  }
   // A scheduled read never authorizes a removal. Keep the old cursor
   // until an operator has reviewed any disappearance or change of authority.
   if (automatic && (lifted.length || receipt.reinstated)) {
