@@ -123,17 +123,11 @@ function legalTrace(trace) {
   return prev === "signup-a" || prev === "signup-b";
 }
 
-function snapshotDb() {
+function openDb() {
+  // Node 22's DatabaseSync has no serialize/deserialize. Apply the same
+  // migration text on each fresh connection so every cell starts empty.
   const sqlite = new DatabaseSync(":memory:");
   sqlite.exec(MIGRATION);
-  const snapshot = Buffer.from(sqlite.serialize());
-  sqlite.close();
-  return snapshot;
-}
-
-function openDb(snapshot) {
-  const sqlite = new DatabaseSync(":memory:");
-  sqlite.deserialize(Buffer.from(snapshot));
   const DB = {
     prepare(sql) {
       const statement = sqlite.prepare(sql);
@@ -276,7 +270,6 @@ describe("recipient trust invariants", { concurrency: false }, () => {
   });
 
   test("independent-authority truth table and production fail-closed reads", async () => {
-    const snapshot = snapshotDb();
     const email = fixtureRecipient("table");
     const hash = await recipientHash(email);
     const net = installFetch();
@@ -291,7 +284,7 @@ describe("recipient trust invariants", { concurrency: false }, () => {
           for (const fault of faults) {
             for (const required of [false, true]) {
               cells += 1;
-              const { sqlite, DB } = openDb(snapshot);
+              const { sqlite, DB } = openDb();
               try {
                 if (operatorKind !== "none") {
                   seedOperator(sqlite, hash, operatorKind === "lifted" ? "2026-05-01T00:00:00Z" : null);
@@ -426,7 +419,6 @@ describe("recipient trust invariants", { concurrency: false }, () => {
     assert.equal(legalTrace(positive), true);
     assert.ok(traces.some((trace) => trace.join(",") === positive.join(",")));
 
-    const snapshot = snapshotDb();
     const email = fixtureRecipient("replay");
     assert.match(email, /\.invalid$/);
     const hash = await recipientHash(email);
@@ -439,7 +431,7 @@ describe("recipient trust invariants", { concurrency: false }, () => {
       for (const operatorOn of [false, true]) {
         for (const trace of traces) {
           replayed += 1;
-          const { sqlite, DB } = openDb(snapshot);
+          const { sqlite, DB } = openDb();
           const env = mailEnv(DB, { production: true });
           let provider = "absent";
           let loseArmed = false;
@@ -558,13 +550,12 @@ describe("recipient trust invariants", { concurrency: false }, () => {
   });
 
   test("uncertain acknowledgement stays distinct from a confirmed unsent and reuses one key", async () => {
-    const snapshot = snapshotDb();
     const net = installFetch();
     try {
       for (const [label, flag] of [["lost", "lose"], ["rejected", "reject"]]) {
         const email = fixtureRecipient(label);
         const key = await welcomeIdempotencyKey(email);
-        const { sqlite, DB } = openDb(snapshot);
+        const { sqlite, DB } = openDb();
         const env = mailEnv(DB);
         try {
           net.mode[flag] = true;
@@ -594,9 +585,8 @@ describe("recipient trust invariants", { concurrency: false }, () => {
   });
 
   test("two request actors in parallel send one welcome", async () => {
-    const snapshot = snapshotDb();
     const email = fixtureRecipient("parallel");
-    const { sqlite, DB } = openDb(snapshot);
+    const { sqlite, DB } = openDb();
     const env = mailEnv(DB);
     const net = installFetch();
     try {
