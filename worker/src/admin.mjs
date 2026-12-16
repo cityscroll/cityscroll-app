@@ -120,6 +120,7 @@ import {
   persistReportAdjudication,
 } from "./lib/report_adjudication_store.mjs";
 import { timingSafeEqualString } from "./lib/secret_compare.mjs";
+import { readDeskReleaseTeamSummary, recordLegacyTestDenial } from "./lib/desk_release_authorization.mjs";
 import { ingestPassportPublic, readPassportIngestMeta } from "./passport.mjs";
 import {
   listSourceAcquisitionReceipts,
@@ -2206,8 +2207,8 @@ export async function handleAdminDigestShadow(req, env, {
 
 /**
  * POST /admin/digest-send-test?key=…
- * Evaluate, or send once through, the normal digest path for one email.
- * State advancement is opt-in; test sends do not consume watermarks by default.
+ * Evaluate the normal digest path for one email without delivering. `live: true` is refused:
+ * a shared operator key cannot authorize an inbox test.
  */
 export async function handleAdminDigestSendTest(req, env) {
   const auth = checkOperatorProbeKey(req, env);
@@ -2221,6 +2222,12 @@ export async function handleAdminDigestSendTest(req, env) {
   } catch {
     return json({ error: "invalid-json" }, 400);
   }
+  // An operator key is a shared team credential and cannot authorize delivery. A live inbox
+  // test is an owner decision made through the Desk release routes; this route only evaluates.
+  if (body.live === true) {
+    await recordLegacyTestDenial(env.DB);
+    return json({ error: "owner-authorization-required" }, 403);
+  }
   const email = typeof body.email === "string" ? body.email : "";
   if (!email) return json({ error: "email-required" }, 400);
   if (!await isAllowedDigestTestRecipient(email)) return json({ error: "recipient-not-allowed" }, 403);
@@ -2228,12 +2235,27 @@ export async function handleAdminDigestSendTest(req, env) {
   if (body.advanceState !== undefined && typeof body.advanceState !== "boolean") return json({ error: "advanceState-must-be-boolean" }, 400);
   try {
     const out = await digestSendTestForEmail(env, email, {
-      live: body.live === true,
+      live: false,
       advanceState: body.advanceState === true,
     });
     return json(out, 200);
   } catch (e) {
     return json({ error: String(e?.message || e) }, 500);
+  }
+}
+
+// GET /admin/desk/release/summary — the team's read-only view of owner decisions: counts by
+// action and outcome, review states and whether the audit chain is intact. The private log
+// is a separate owner-only route.
+export async function handleAdminDeskReleaseSummary(req, env) {
+  const auth = checkAdminKey(req, env);
+  if (!auth.ok) return auth.res;
+  if (req.method !== "GET") return privateJson({ error: "method not allowed" }, 405);
+  if (!env.DB?.prepare) return privateJson({ error: "no-store" }, 503);
+  try {
+    return privateJson(await readDeskReleaseTeamSummary(env.DB), 200);
+  } catch {
+    return privateJson({ error: "no-store" }, 503);
   }
 }
 

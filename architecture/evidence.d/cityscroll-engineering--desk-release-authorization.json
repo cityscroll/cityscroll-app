@@ -1,0 +1,12 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/desk-release-authorization",
+  "status": "implemented",
+  "fingerprint": "desk-release-authorization.v1",
+  "updated_at": "2026-12-16T00:00:00.000Z",
+  "projections": [
+    { "id": "desk-release-authorization", "path": "worker/src/lib/desk_release_authorization.mjs" },
+    { "id": "desk-release-authorization-ledger", "path": "worker/migrations/0045_desk_release_authorization.sql" },
+    { "id": "desk-release-authorization-proof", "path": "worker/test/desk_release_authorization.test.mjs" }
+  ]
+}
