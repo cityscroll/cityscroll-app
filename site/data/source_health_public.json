@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.public_source_health.v1",
-  "generated_at": "2026-12-10T23:16:39.443Z",
+  "generated_at": "2026-12-16T03:18:05.698Z",
   "available": true,
   "source_count": 71,
   "sources": [
@@ -583,7 +583,7 @@
             "basis": "cityscroll_acquisition"
           },
           "cityscroll_serving": {
-            "at": "2026-12-10T22:24:37.197Z",
+            "at": "2026-12-10T11:18:47.150Z",
             "state": "KNOWN",
             "basis": "cityscroll_materialization"
           }
@@ -838,7 +838,7 @@
             "basis": "cityscroll_acquisition"
           },
           "cityscroll_serving": {
-            "at": "2026-12-04T15:50:19.652Z",
+            "at": "2026-12-16T03:17:54.142Z",
             "state": "KNOWN",
             "basis": "cityscroll_materialization"
           }
@@ -3541,7 +3541,7 @@
             "basis": "cityscroll_acquisition"
           },
           "cityscroll_serving": {
-            "at": "2026-12-10T23:16:33.373Z",
+            "at": "2026-12-10T11:49:41.031Z",
             "state": "KNOWN",
             "basis": "cityscroll_materialization"
           }

@@ -170,7 +170,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 106,
+      "value": 10,
       "reason": null
     },
     {
@@ -652,7 +652,7 @@
             "unit_id": "staffing-notices",
             "route": "/browse/staffing/",
             "served_records": 80,
-            "evidence_vintage": "2026-12-10T23:16:03.970Z"
+            "evidence_vintage": "2026-12-16T03:17:18.051Z"
           }
         ]
       }
@@ -1438,8 +1438,8 @@
           {
             "unit_id": "land-hearings",
             "route": "/browse/zoning/",
-            "served_records": 106,
-            "evidence_vintage": "2026-12-10T22:52:05.145Z"
+            "served_records": 10,
+            "evidence_vintage": "2026-12-16T03:16:49.872Z"
           }
         ]
       }

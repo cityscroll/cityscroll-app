@@ -1,26 +1,25 @@
 {
   "schema_version": 2,
   "kind": "land_upcoming_hearings_materialization",
-  "observed_at": "2026-12-10T22:52:05.145Z",
+  "observed_at": "2026-12-16T03:16:49.872Z",
   "method": "zap_published_hearing_sweep_v2",
   "mode": "live",
   "projects_listed": 234,
   "projects_fetched": 234,
   "projects_failed": 0,
   "unavailable_project_ids": [],
-  "hearings_extracted": 401,
+  "hearings_extracted": 400,
   "disposition_hearings_extracted": 91,
-  "milestone_hearings_extracted": 310,
-  "before_upcoming_count": 5,
-  "milestone_upcoming_count": 101,
-  "incremental_milestone_count": 101,
+  "milestone_hearings_extracted": 309,
+  "before_upcoming_count": 4,
+  "milestone_upcoming_count": 6,
+  "incremental_milestone_count": 6,
   "accepted_milestone_classes": {
-    "cpc_pre_hearing_review_session": 50,
-    "cpc_public_hearing": 51
+    "cpc_pre_hearing_review_session": 6
   },
-  "published_meeting_dates_evaluated": 818,
-  "hearing_shaped_candidates_reviewed": 792,
-  "upcoming_count": 106,
+  "published_meeting_dates_evaluated": 813,
+  "hearing_shaped_candidates_reviewed": 787,
+  "upcoming_count": 10,
   "statuses": [
     "In Public Review",
     "Noticed",
@@ -30,18 +29,16 @@
   "detector_ok": true,
   "detector_findings": [],
   "sample_project_ids": [
-    "2025K0306",
-    "2019K0147",
-    "2019K0383",
+    "2023K0400",
+    "2024X0217",
+    "2024M0148",
+    "2025M0338",
+    "2025X0283",
+    "2026M0208",
+    "2025Q0494",
+    "2025M0265",
     "2020M0474",
-    "2020R0264",
-    "2021K0261",
-    "2021K0420",
-    "2022K0121",
-    "2022K0252",
-    "2022K0366",
-    "2022K0419",
-    "2022Q0248"
+    "2025K0306"
   ],
   "reviewed_false_positive_sample": [
     {
@@ -77,7 +74,7 @@
       "source_title": "Review Session - Post Hearing Follow-Up / Future Votes",
       "display_title": "Post Hearing Follow-Up / Future Votes",
       "meeting_date": "2026-11-30",
-      "status": "In Progress",
+      "status": "Completed",
       "review_result": "outside_exact_title_contract"
     },
     {
@@ -85,8 +82,8 @@
       "milestone_id": "2cc10c39-0c77-ed11-81ab-001dd806a702",
       "source_title": "CPC Public Meeting - Vote",
       "display_title": "City Planning Commission Vote",
-      "meeting_date": "2026-12-12",
-      "status": "Not Started",
+      "meeting_date": "2026-12-02",
+      "status": "Completed",
       "review_result": "outside_exact_title_contract"
     },
     {
