@@ -1,0 +1,348 @@
+{
+  "schema": "cityscroll.invariant_calibration.v1",
+  "attribution": "also_covers",
+  "found_first": [],
+  "alternates_not_substituted": [
+    "pr-3610",
+    "pr-3205",
+    "pr-3549"
+  ],
+  "alternate_note": "Pull requests 3579, 3458, and 3461 exposed comparable interfaces, so no synthetic mutant replaced an older API.",
+  "controls": [
+    {
+      "control_id": "pr-3579-preview-no-acquisition",
+      "defect_id": "pr-3579-preview-side-effect",
+      "summary": "Pull request 3579: a refresh preview must not fall through into acquisition or writes.",
+      "attribution": "also_covers",
+      "source_kind": "historical_replay",
+      "layer": "tools/first_class_refresh.mjs",
+      "comparable": true,
+      "command": [
+        "node",
+        "tools/first_class_refresh.mjs",
+        "--list-due",
+        "--run-all",
+        "--now",
+        "2026-01-15T00:00:00.000Z"
+      ],
+      "before": {
+        "sha": "7642b23f04851c94ab00568eab8e4279eb7273de",
+        "exit_code": 86,
+        "worktree_clean": true,
+        "oracle_pass": false,
+        "counterexample": {
+          "reason": "preview spawned a producer",
+          "spawn": [
+            "node",
+            "warehouse/scripts/checkbook_payment_population.mjs",
+            "--refresh"
+          ],
+          "exit_code": 86
+        },
+        "stdout_schema": "cityscroll.first_class_due_list.v1",
+        "due_count": 58,
+        "spawns": [
+          [
+            "node",
+            "warehouse/scripts/checkbook_payment_population.mjs",
+            "--refresh"
+          ]
+        ]
+      },
+      "after": {
+        "sha": "88e4e26140c0542c9509ee90731a6c378d079ab5",
+        "exit_code": 0,
+        "worktree_clean": true,
+        "oracle_pass": true,
+        "counterexample": null,
+        "stdout_schema": "cityscroll.first_class_due_list.v1",
+        "due_count": 58,
+        "spawns": []
+      }
+    },
+    {
+      "control_id": "pr-3458-tracking-query-homepage",
+      "defect_id": "pr-3458-tracking-query-homepage",
+      "summary": "Pull request 3458: a tracking-only root query stays on the homepage instead of the legacy Near You document.",
+      "attribution": "also_covers",
+      "source_kind": "historical_replay",
+      "layer": "worker/src/worker.mjs",
+      "comparable": true,
+      "command": [
+        "node",
+        "tools/calibrate_invariant_replay.mjs",
+        "--write-fixtures"
+      ],
+      "requests": [
+        "https://cityscroll.org/",
+        "https://cityscroll.org/?referrer=luma",
+        "https://cityscroll.org/?utm_source=demo",
+        "https://cityscroll.org/?foo=bar",
+        "https://cityscroll.org/?lens=money",
+        "https://cityscroll.org/?utm_source=demo&boro=Queens"
+      ],
+      "before": {
+        "sha": "82d5de6cb912dcfe69bd4dd36e6c160631524df8",
+        "exit_code": 0,
+        "worktree_clean": true,
+        "oracle_pass": false,
+        "counterexample": {
+          "name": "tracking",
+          "reason": "tracking or unrecognized query left the homepage",
+          "status": 200,
+          "location": null,
+          "near_you_root": true
+        },
+        "rows": [
+          {
+            "name": "bare",
+            "status": 200,
+            "location": null,
+            "bytes": 3634,
+            "near_you_root": false,
+            "promoted_marker": true
+          },
+          {
+            "name": "tracking",
+            "status": 200,
+            "location": null,
+            "bytes": 92427,
+            "near_you_root": true,
+            "promoted_marker": false
+          },
+          {
+            "name": "utm",
+            "status": 200,
+            "location": null,
+            "bytes": 92429,
+            "near_you_root": true,
+            "promoted_marker": false
+          },
+          {
+            "name": "unknown",
+            "status": 200,
+            "location": null,
+            "bytes": 92421,
+            "near_you_root": true,
+            "promoted_marker": false
+          },
+          {
+            "name": "legacy",
+            "status": 200,
+            "location": null,
+            "bytes": 97974,
+            "near_you_root": true,
+            "promoted_marker": false
+          },
+          {
+            "name": "mixed",
+            "status": 200,
+            "location": null,
+            "bytes": 95010,
+            "near_you_root": true,
+            "promoted_marker": false
+          }
+        ]
+      },
+      "after": {
+        "sha": "194099ab872e45e9ffa8791dfd141870578aa4b0",
+        "exit_code": 0,
+        "worktree_clean": true,
+        "oracle_pass": true,
+        "counterexample": null,
+        "rows": [
+          {
+            "name": "bare",
+            "status": 200,
+            "location": null,
+            "bytes": 3634,
+            "near_you_root": false,
+            "promoted_marker": true
+          },
+          {
+            "name": "tracking",
+            "status": 200,
+            "location": null,
+            "bytes": 3634,
+            "near_you_root": false,
+            "promoted_marker": true
+          },
+          {
+            "name": "utm",
+            "status": 200,
+            "location": null,
+            "bytes": 3634,
+            "near_you_root": false,
+            "promoted_marker": true
+          },
+          {
+            "name": "unknown",
+            "status": 200,
+            "location": null,
+            "bytes": 3634,
+            "near_you_root": false,
+            "promoted_marker": true
+          },
+          {
+            "name": "legacy",
+            "status": 200,
+            "location": null,
+            "bytes": 97974,
+            "near_you_root": true,
+            "promoted_marker": false
+          },
+          {
+            "name": "mixed",
+            "status": 200,
+            "location": null,
+            "bytes": 95010,
+            "near_you_root": true,
+            "promoted_marker": false
+          }
+        ]
+      }
+    },
+    {
+      "control_id": "pr-3461-pages-tracking-query",
+      "defect_id": "pr-3461-pages-tracking-query",
+      "summary": "Pull request 3461: the Pages edge keeps a tracking-only root query off the legacy Near You redirect.",
+      "attribution": "also_covers",
+      "source_kind": "historical_replay",
+      "layer": "site/_worker.js",
+      "comparable": true,
+      "command": [
+        "node",
+        "tools/calibrate_invariant_replay.mjs",
+        "--write-fixtures"
+      ],
+      "requests": [
+        "https://cityscroll.org/",
+        "https://cityscroll.org/?referrer=luma",
+        "https://cityscroll.org/?utm_source=demo",
+        "https://cityscroll.org/?foo=bar",
+        "https://cityscroll.org/?lens=money",
+        "https://cityscroll.org/?utm_source=demo&boro=Queens"
+      ],
+      "before": {
+        "sha": "e8f492bec674df5398d6c9424cbe6deb916fb5f5",
+        "exit_code": 0,
+        "worktree_clean": true,
+        "oracle_pass": false,
+        "counterexample": {
+          "name": "tracking",
+          "reason": "tracking or unrecognized query left the homepage",
+          "status": 302,
+          "location": "https://cityscroll.org/near-you/?referrer=luma",
+          "near_you_root": false
+        },
+        "rows": [
+          {
+            "name": "bare",
+            "status": 200,
+            "location": null,
+            "bytes": 85,
+            "near_you_root": false,
+            "promoted_marker": false
+          },
+          {
+            "name": "tracking",
+            "status": 302,
+            "location": "https://cityscroll.org/near-you/?referrer=luma",
+            "bytes": 0,
+            "near_you_root": false,
+            "promoted_marker": false
+          },
+          {
+            "name": "utm",
+            "status": 302,
+            "location": "https://cityscroll.org/near-you/?utm_source=demo",
+            "bytes": 0,
+            "near_you_root": false,
+            "promoted_marker": false
+          },
+          {
+            "name": "unknown",
+            "status": 302,
+            "location": "https://cityscroll.org/near-you/?foo=bar",
+            "bytes": 0,
+            "near_you_root": false,
+            "promoted_marker": false
+          },
+          {
+            "name": "legacy",
+            "status": 302,
+            "location": "https://cityscroll.org/near-you/?lens=money",
+            "bytes": 0,
+            "near_you_root": false,
+            "promoted_marker": false
+          },
+          {
+            "name": "mixed",
+            "status": 302,
+            "location": "https://cityscroll.org/near-you/?utm_source=demo&boro=Queens",
+            "bytes": 0,
+            "near_you_root": false,
+            "promoted_marker": false
+          }
+        ]
+      },
+      "after": {
+        "sha": "8646b0403b3d1e856129c20783959679731e34c7",
+        "exit_code": 0,
+        "worktree_clean": true,
+        "oracle_pass": true,
+        "counterexample": null,
+        "rows": [
+          {
+            "name": "bare",
+            "status": 200,
+            "location": null,
+            "bytes": 85,
+            "near_you_root": false,
+            "promoted_marker": false
+          },
+          {
+            "name": "tracking",
+            "status": 200,
+            "location": null,
+            "bytes": 3634,
+            "near_you_root": false,
+            "promoted_marker": true
+          },
+          {
+            "name": "utm",
+            "status": 200,
+            "location": null,
+            "bytes": 3634,
+            "near_you_root": false,
+            "promoted_marker": true
+          },
+          {
+            "name": "unknown",
+            "status": 200,
+            "location": null,
+            "bytes": 3634,
+            "near_you_root": false,
+            "promoted_marker": true
+          },
+          {
+            "name": "legacy",
+            "status": 302,
+            "location": "https://cityscroll.org/near-you/?lens=money",
+            "bytes": 0,
+            "near_you_root": false,
+            "promoted_marker": false
+          },
+          {
+            "name": "mixed",
+            "status": 302,
+            "location": "https://cityscroll.org/near-you/?utm_source=demo&boro=Queens",
+            "bytes": 0,
+            "near_you_root": false,
+            "promoted_marker": false
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/invariant-historical-calibration",
+  "status": "implemented",
+  "fingerprint": "invariant-historical-calibration.v1",
+  "updated_at": "2026-12-16T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "historical-calibration-runner",
+      "path": "tools/calibrate_invariant_replay.mjs"
+    },
+    {
+      "id": "historical-calibration-test",
+      "path": "test/invariant_historical_calibration.test.mjs"
+    },
+    {
+      "id": "historical-calibration-cases",
+      "path": "test/fixtures/invariant-calibration/cases.v1.json"
+    },
+    {
+      "id": "historical-calibration-replay",
+      "path": "test/fixtures/invariant-calibration/replay.v1.json"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "cityscroll.invariant_calibration_cases.v1",
+  "preview": {
+    "argv": ["--list-due", "--run-all", "--now", "2026-01-15T00:00:00.000Z"],
+    "expected_schema": "cityscroll.first_class_due_list.v1"
+  },
+  "homepage_requests": [
+    { "name": "bare", "url": "https://cityscroll.org/" },
+    { "name": "tracking", "url": "https://cityscroll.org/?referrer=luma" },
+    { "name": "utm", "url": "https://cityscroll.org/?utm_source=demo" },
+    { "name": "unknown", "url": "https://cityscroll.org/?foo=bar" },
+    { "name": "legacy", "url": "https://cityscroll.org/?lens=money" },
+    { "name": "mixed", "url": "https://cityscroll.org/?utm_source=demo&boro=Queens" }
+  ]
+}
