@@ -835,6 +835,7 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "open-procurement-documents",
       "organization-index",
       "parcel-geography",
+      "parcel-open-data-spines",
       "passport-checkbook-crosswalk",
       "payroll-title-warehouse-lookup",
       "people-organizations-read-model",
