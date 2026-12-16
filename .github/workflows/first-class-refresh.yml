@@ -73,7 +73,10 @@ jobs:
   refresh:
     name: Refresh due first-class datasets
     needs: retirement-gate
-    if: needs.retirement-gate.outputs.deactivate != 'true'
+    # A bare success() condition would skip the only hosted publisher when the
+    # gate itself fails. Run unless this workflow was cancelled or the gate
+    # explicitly verified a retirement.
+    if: ${{ !cancelled() && needs.retirement-gate.outputs.deactivate != 'true' }}
     runs-on: ubuntu-24.04
     # Measured wall times on recent scheduled runs (2026-11-03..11-06):
     #   acquisition 21–61 minutes, rebuild 17–23 minutes, open-PR + required-check

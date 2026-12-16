@@ -215,6 +215,14 @@ function emitDeactivate(value) {
   process.stdout.write(`${line}\n`);
 }
 
+function warnEvaluation(message) {
+  const text = String(message).replace(/[\r\n]+/g, " ");
+  process.stderr.write(`::warning title=Schedule retirement gate::${text}\n`);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Schedule retirement gate: ${text}\n`);
+  }
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   if (args.includes("--apply") && !args.includes("--decision")) {
@@ -237,8 +245,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         const plan = planRetirement(input);
         console.error(JSON.stringify(journal(plan)));
         emitDeactivate(plan.deactivate === true);
-      } catch {
+      } catch (error) {
+        const detail = error instanceof Error && error.message ? error.message : "invalid decision";
+        warnEvaluation(`evaluation failed; hosted refresh stays scheduled (${detail})`);
         emitDeactivate(false);
+        process.exitCode = 0;
       }
     }
   } else {
