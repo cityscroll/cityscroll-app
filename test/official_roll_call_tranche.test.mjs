@@ -136,6 +136,7 @@ test("session gate declares full sitting-member coverage and an 80% hearing floo
 test("session acquisition promotes exact-id rows for every sitting member", async () => {
   const { fetchImpl, calls } = sessionPublisher();
   const { receipt, peopleDoc, materialized } = await runCouncilSessionAcquisition({
+    minIntervalMs: 0,
     token: "fixture-token", fetchImpl, measuredAt: MEASURED, personHub: HUB, write: false,
   });
   assert.equal(materialized, false, "write:false never touches a file");
@@ -165,6 +166,7 @@ test("session acquisition promotes exact-id rows for every sitting member", asyn
 test("session acquisition stays gated when a sitting member has no row or meetings fail", async () => {
   const missing = sessionPublisher({ voters: ["101", "102"] });
   const gated = await runCouncilSessionAcquisition({
+    minIntervalMs: 0,
     token: "fixture-token", fetchImpl: missing.fetchImpl, measuredAt: MEASURED, personHub: HUB, write: false,
   });
   assert.equal(gated.receipt.session_coverage.sitting_member_coverage_rate, 0.6667);
@@ -176,6 +178,7 @@ test("session acquisition stays gated when a sitting member has no row or meetin
   // a failed request is counted as a gap rather than as an empty roll call.
   const failing = sessionPublisher({ failEvents: new Set(["5000", "5001"]) });
   const degraded = await runCouncilSessionAcquisition({
+    minIntervalMs: 0,
     token: "fixture-token", fetchImpl: failing.fetchImpl, measuredAt: MEASURED, personHub: HUB, write: false,
   });
   assert.equal(degraded.receipt.session_coverage.hearing_coverage_rate, 0.6);
@@ -213,6 +216,7 @@ test("session publication requires 51 people and 30 events and keeps the previou
 
   try {
     const published = await runCouncilSessionAcquisition({
+      minIntervalMs: 0,
       token: "fixture-token",
       fetchImpl: sessionPublisher({ voters: sittingIds, eventCount: 30 }).fetchImpl,
       measuredAt: MEASURED,
@@ -238,6 +242,7 @@ test("session publication requires 51 people and 30 events and keeps the previou
     writeFileSync(peoplePath, previous);
     unlinkSync(votesPath);
     const coveredButSmall = await runCouncilSessionAcquisition({
+      minIntervalMs: 0,
       token: "fixture-token",
       fetchImpl: sessionPublisher().fetchImpl,
       measuredAt: MEASURED,
@@ -251,6 +256,7 @@ test("session publication requires 51 people and 30 events and keeps the previou
     assert.equal(readFileSync(peoplePath, "utf8"), previous, "coverage without the population floor does not publish");
 
     const short = await runCouncilSessionAcquisition({
+      minIntervalMs: 0,
       token: "fixture-token",
       fetchImpl: sessionPublisher({ voters: sittingIds.slice(0, 19), eventCount: 7 }).fetchImpl,
       measuredAt: MEASURED,
@@ -264,6 +270,7 @@ test("session publication requires 51 people and 30 events and keeps the previou
     assert.equal(existsSync(votesPath), false);
 
     const rejected = await runCouncilSessionAcquisition({
+      minIntervalMs: 0,
       token: "rejected-token",
       fetchImpl: sessionPublisher({
         voters: sittingIds,
@@ -288,5 +295,47 @@ test("session publication requires 51 people and 30 events and keeps the previou
     assert.equal(JSON.stringify(health).includes("rejected-token"), false);
   } finally {
     rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("session stops at a provider refusal and never replaces data from a partial read", async () => {
+  for (const [stage, status, suffix] of [
+    ["events", 429, "/Events"],
+    ["event_items", 403, "/EventItems"],
+    ["votes", 401, "/Votes"],
+    ["votes", 429, "/Votes"],
+  ]) {
+    const dir = mkdtempSync(join(tmpdir(), "session-stop-"));
+    try {
+      const paths = { people: join(dir, "people"), votes: join(dir, "votes"), receiptDir: dir, health: join(dir, "health") };
+      for (const path of [paths.people, paths.votes]) writeFileSync(path, "previous");
+      const publisher = sessionPublisher({ eventCount: 20 });
+      let denied = 0;
+      let afterDenial = 0;
+      const result = await runCouncilSessionAcquisition({
+        minIntervalMs: 0,
+        personHub: HUB, measuredAt: MEASURED, outputPaths: paths, token: "private-fixture",
+        fetchImpl: async (input, init) => {
+          if (denied) afterDenial++;
+          if (new URL(input).pathname.endsWith(suffix)) {
+            denied++;
+            return new Response("private-fixture", { status });
+          }
+          return publisher.fetchImpl(input, init);
+        },
+      });
+      assert.equal(denied, 1);
+      assert.equal(afterDenial, 0);
+      assert.equal(result.materialized, false);
+      const health = JSON.parse(readFileSync(paths.health));
+      assert.equal(health.stage, stage);
+      assert.equal(health.http_status, status);
+      assert.equal(health.reason, status === 429 ? "rate-limited" : status === 403 ? "access-denied" : "credential-rejected");
+      assert.equal(health.tranche_retained, true);
+      assert.ok(!JSON.stringify(result).includes("private-fixture"));
+      for (const path of [paths.people, paths.votes]) assert.equal(readFileSync(path, "utf8"), "previous");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   }
 });
