@@ -18,6 +18,8 @@ import {
   registryDrift,
   describeDrift,
   rebuildProcessExitCode,
+  refreshedInputPaths,
+  reproducibilityTestBuilders,
   retainedReleaseDecision,
   runRebuildSequence,
   runRebuildSequenceAsync,
@@ -70,6 +72,30 @@ test("the workflow reader finds the check-mode gates it is pointed at", () => {
   // Gates that belong to other unit families must not leak into the comparison.
   assert.ok(!gates.includes("tools/build_geocoder_address_index.mjs"));
   assert.ok(!gates.includes("tools/no_live_external_reads.mjs"));
+});
+
+test("the rebuild set covers every reproducibility test that reads refreshed inputs", () => {
+  const registry = readRegistry(REPO_ROOT);
+  const rebuilt = new Set(registry.rebuild_sequence.flatMap((step) => step.covers ?? []));
+  const required = reproducibilityTestBuilders(REPO_ROOT);
+  const refreshed = refreshedInputPaths(REPO_ROOT);
+  assert.ok(refreshed.includes("site/data/upcoming_council_meetings.json"), "the refreshed dataset set includes Council meetings");
+  assert.ok(refreshed.includes("site/data/people_domain_observations.json"), "the refreshed dataset set includes the roll-call people snapshot");
+  assert.ok(required.includes("tools/build_council_committee_proceedings.mjs"), "the Council proceedings reproducibility test is discovered");
+  assert.ok(required.includes("tools/build_land_authority_summary.mjs"), "the Land authority-summary reproducibility test is discovered");
+  assert.ok(required.includes("tools/build_project_agency_vendor_evidence.mjs"), "the project-agency-vendor reproducibility test is discovered");
+  const missing = required.filter((builder) => !rebuilt.has(builder));
+  assert.deepEqual(missing, [], "a reproducibility test reads refreshed inputs but its builder is absent from the refresh rebuild set");
+
+  // Positive control: dropping a discovered builder from the registry must be reported.
+  const stripped = {
+    ...registry,
+    rebuild_sequence: registry.rebuild_sequence.filter((step) => step.id !== "council-committee-proceedings"),
+  };
+  assert.ok(
+    registryDrift(REPO_ROOT, stripped).unaccountedGates.includes("tools/build_council_committee_proceedings.mjs"),
+    "removing the Council proceedings step must surface as drift",
+  );
 });
 
 test("every committed-freshness gate is accounted for by the refresh", () => {
@@ -151,6 +177,18 @@ test("both halves of the refresh run the rebuild", () => {
     warehouseRebuildAt > 0 && warehouseCommitAt > warehouseRebuildAt,
     "the warehouse-held refresh must rebuild before it commits",
   );
+
+  const daily = readFileSync(path.join(REPO_ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8");
+  const dailyRebuildAt = daily.indexOf("rebuild-committed-read-models.mjs");
+  const dailyCommitAt = daily.indexOf("git commit");
+  const dailyOpenAt = daily.indexOf("bash tools/open_warehouse_refresh_pr.sh");
+  const dailyProofAt = daily.indexOf('WAREHOUSE_REFRESH_PROOF="$proof"');
+  assert.ok(
+    dailyRebuildAt > 0 && dailyProofAt > 0 && dailyProofAt < dailyCommitAt
+      && dailyCommitAt > dailyRebuildAt && dailyOpenAt > dailyCommitAt,
+    "the warehouse data pull request must rebuild and prove publication before commit and PR",
+  );
+  assert.match(daily, /did not verify; refusing to publish/, "a failed rebuild must withhold the pull request");
 });
 
 test("the staffing-exams first-class artifact's rebuild steps are registered and ordered", () => {
@@ -1100,15 +1138,19 @@ test("hosted rebuild restores deleted files and removes partial output before th
   }
 });
 
-test("a failed leaf may retain verified bytes but global checks must pass on the combined tree", () => {
+test("a failed or blocked builder withholds publication even when global checks pass", () => {
   const registry = { rebuild_sequence: [{ id: "publication-guard" }, { id: "leaf" }],
     verification: [{ family: "site-node" }, { family: "worker" }] };
   const receipt = {
     schema: "cityscroll.first_class_rebuild_receipt.v1",
-    steps: [{ id: "publication-guard", status: "succeeded" }, { id: "leaf", status: "failed" }],
+    steps: [{ id: "publication-guard", status: "succeeded" }, { id: "leaf", status: "succeeded" }],
     verification: { families: [{ family: "site-node", status: "succeeded" }, { family: "worker", status: "succeeded" }] },
   };
   assert.equal(verifiedPublication(registry, receipt), true);
+  const failedLeaf = { ...receipt, steps: [{ id: "publication-guard", status: "succeeded" }, { id: "leaf", status: "failed" }] };
+  assert.equal(verifiedPublication(registry, failedLeaf), false);
+  const blockedLeaf = { ...receipt, steps: [{ id: "publication-guard", status: "succeeded" }, { id: "leaf", status: "skipped", blocked_by: "input" }] };
+  assert.equal(verifiedPublication(registry, blockedLeaf), false);
   assert.equal(verifiedPublication(registry, { ...receipt, stranded: ["unexpected.json"] }), false);
   assert.equal(verifiedPublication(registry, { ...receipt, verification: null }), false);
   assert.equal(verifiedPublication(registry, { ...receipt, steps: [] }), false);

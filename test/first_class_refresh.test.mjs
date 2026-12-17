@@ -1467,10 +1467,16 @@ const COMMITTED_DERIVED_ARTIFACTS_WITH_FRESHNESS_ASSERTIONS = [
     artifact: "site/data/entity_intelligence_lookup.json (project_agency_vendor bundle) and site/data/property_domain_observations.json (entity_refs_all)",
     generator: "tools/build_project_agency_vendor_evidence.mjs",
   },
+  {
+    artifact: "site/data/person_votes_lookup.json",
+    generator: "tools/build_person_votes_lookup.mjs",
+  },
 ];
 
 test("the declared materializer graph regenerates every committed derived artifact with a freshness assertion", () => {
   const registry = canonical();
+  const rebuildRegistry = JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh/committed-read-models.json"), "utf8"));
+  const rebuiltBuilders = new Set(rebuildRegistry.rebuild_sequence.flatMap((step) => step.covers ?? []));
   const declaredCommands = new Set(registry.first_class_artifacts.flatMap((row) => [
     ...row.dependent_materializers,
     row.builder_command.join(" "),
@@ -1480,6 +1486,10 @@ test("the declared materializer graph regenerates every committed derived artifa
     assert.ok(
       declaredCommands.has(generator) || [...declaredCommands].some((command) => command.startsWith(`node ${generator}`)),
       `${derivedArtifact} has a freshness assertion but ${generator} is not run by the first-class refresh (add it to a dependent_materializers list in site/data/source_contracts.json)`,
+    );
+    assert.ok(
+      rebuiltBuilders.has(generator),
+      `${derivedArtifact} has a freshness assertion but ${generator} is not in the committed read-model rebuild set`,
     );
   }
 });

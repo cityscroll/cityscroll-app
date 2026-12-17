@@ -65,6 +65,7 @@ case "$retirement" in
     ;;
 esac
 receipt_args=()
+incomplete_paths=()
 failed=0
 
 refresh() {
@@ -148,6 +149,19 @@ NODE
       git add -u -- "$@" ;;
     incomplete)
       failed=1
+      while IFS= read -r path; do
+        [ -n "$path" ] || continue
+        incomplete_paths+=("$path")
+      done < <("$node" --input-type=module - "$datasets" <<'NODE'
+import { readFileSync } from "node:fs";
+
+const { first_class_artifacts: artifacts } = JSON.parse(readFileSync("site/data/source_contracts.json", "utf8"));
+const ids = new Set(process.argv[2].split(","));
+for (const artifact of artifacts) {
+  if (ids.has(artifact.id) && artifact.public_artifact_path) console.log(artifact.public_artifact_path);
+}
+NODE
+)
       echo "Warehouse refresh incomplete for $datasets. Retaining the prior generation." >&2 ;;
   esac
 }
@@ -278,6 +292,46 @@ if [ -f "$source_checkout/tools/refresh_retained_pin_generations.mjs" ]; then
     ops/first-class-refresh/lookup-tail-release-pin.json \
     ops/first-class-refresh/org-entity-geo-release-pin.json \
     ops/first-class-refresh/meetings-release-pin.json
+fi
+
+# Every committed read model derived from the refreshed datasets is rebuilt by
+# the shared registry before any publication decision. The same sequence and
+# verification families CI runs decide whether this tree is publishable: a
+# builder that fails, is skipped, or leaves a stale artifact withholds the pull
+# request instead of opening one that fails its own required checks.
+if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
+  export CITYSCROLL_VERIFY_TEST_CONCURRENCY="${CITYSCROLL_VERIFY_TEST_CONCURRENCY:-2}"
+  proof="$(mktemp .artifacts/warehouse-refresh-proof.XXXXXXXX)"
+  set +e
+  WAREHOUSE_REFRESH_PROOF="$proof" "$node" ops/first-class-refresh/rebuild-committed-read-models.mjs \
+    ${receipt_args[@]+"${receipt_args[@]}"}
+  rebuild_status=$?
+  set -e
+  verification="$(cat "$proof" 2>/dev/null || true)"
+  rm -f "$proof"
+  if [ "$rebuild_status" -ne 0 ] || [ "$verification" != "verified" ]; then
+    echo "The committed read-model rebuild did not verify; refusing to publish this refresh." >&2
+    exit 1
+  fi
+  published_specs=()
+  while IFS= read -r spec; do
+    [ -n "$spec" ] || continue
+    published_specs+=("$spec")
+  done < <("$node" ops/first-class-refresh/rebuild-committed-read-models.mjs --published-paths --exclude-r2-retired)
+  if [ "${#published_specs[@]}" -gt 0 ]; then
+    exclude_specs=()
+    if [ "${#incomplete_paths[@]}" -gt 0 ]; then
+      for path in "${incomplete_paths[@]}"; do
+        [ -n "$path" ] || continue
+        exclude_specs+=(":(exclude)$path")
+      done
+    fi
+    if [ -f tools/stage_declared_refresh_paths.sh ]; then
+      if ! bash tools/stage_declared_refresh_paths.sh "${published_specs[@]}" ${exclude_specs[@]+"${exclude_specs[@]}"}; then
+        failed=1
+      fi
+    fi
+  fi
 fi
 
 if git diff --cached --quiet; then

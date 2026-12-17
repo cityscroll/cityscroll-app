@@ -242,6 +242,11 @@ test("the scheduled publisher enables the estate file for the Council refresh on
     }));
     put("tools/hydrate_r2_inputs.mjs", "");
     put("tools/build_shared_procurement_read_model.mjs", "");
+    put("ops/first-class-refresh/rebuild-committed-read-models.mjs", `
+      import { writeFileSync } from "node:fs";
+      export function readRegistry() { return { rebuild_sequence: [] }; }
+      if (process.env.WAREHOUSE_REFRESH_PROOF) writeFileSync(process.env.WAREHOUSE_REFRESH_PROOF, "verified\\n");
+    `);
     const log = join(root, "invocations.log");
     put("tools/first_class_refresh.mjs", `
       import { appendFileSync, writeFileSync } from "node:fs";
