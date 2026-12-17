@@ -128,6 +128,80 @@ def _r2_common_args(env: dict[str, str], registry: str = R2_CATALOG) -> list[str
     return args
 
 
+def _maybe_publish_checkbook_head(
+    context: AssetExecutionContext,
+    workspace: Path,
+    env: dict[str, str],
+    node: str,
+) -> dict[str, Any] | None:
+    script = env.get("CITYSCROLL_CHECKBOOK_PUBLISHER_SCRIPT", "").strip()
+    state_dir = env.get("CITYSCROLL_DATA_STATE_DIR", "").strip()
+    revision = env.get("CITYSCROLL_DATA_REVISION", "").strip()
+    if not script or not state_dir or not revision:
+        context.log.info("Checkbook fenced publisher not configured; skipping.")
+        return None
+    if not Path(script).is_file() or not (Path(state_dir) / "ledger.sqlite").is_file():
+        context.log.info("Checkbook fenced publisher script or ledger absent; skipping.")
+        return None
+
+    try:
+        tags = context.run.tags or {}
+    except Exception:
+        tags = getattr(context, "run_tags", None) or {}
+    admission = tags.get("cityscroll/admission") or (
+        "scheduled" if tags.get("dagster/schedule_name") else "manual"
+    )
+    run_key = tags.get("cityscroll/checkbook_run_key") or f"manual-dagster-{context.run_id[:16]}"
+    origin = env.get("CITYSCROLL_PUBLIC_ORIGIN", "https://cityscroll.org").strip() or "https://cityscroll.org"
+    receipt_path = Path(state_dir) / "last-checkbook-delivery.json"
+
+    run_step(
+        [
+            node,
+            script,
+            "--installed",
+            "--service-id",
+            "cityscroll-dagster",
+            "--revision",
+            revision,
+            "--state-dir",
+            state_dir,
+            "--input",
+            str(workspace / "site/data/analytics_payments.json"),
+            "--run-id",
+            context.run_id,
+            "--run-key",
+            run_key,
+            "--admission",
+            admission,
+            "--origin",
+            origin,
+            "--receipt-out",
+            str(receipt_path),
+        ],
+        cwd=workspace,
+        env=env,
+        timeout_s=300,
+    )
+    receipt = read_json_if_exists(receipt_path) or {}
+    if not receipt.get("ok"):
+        raise RuntimeError(f"Checkbook fenced publication failed: {receipt.get('code') or receipt}")
+    context.log.info(
+        f"Published Checkbook fenced release group {receipt.get('group_id')} "
+        f"(gen={receipt.get('generation')}, epoch={receipt.get('epoch')})"
+    )
+    return {
+        "group_id": receipt.get("group_id"),
+        "generation": receipt.get("generation"),
+        "epoch": receipt.get("epoch"),
+        "published_sha256": receipt.get("published_sha256"),
+        "rows": receipt.get("rows"),
+        "vintage": receipt.get("vintage"),
+        "run_key": receipt.get("run_key"),
+        "admission": receipt.get("admission"),
+    }
+
+
 def _run_cohort_builders(
     context: AssetExecutionContext,
     workspace: Path,
@@ -363,6 +437,8 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
     else:
         context.log.info("CITYSCROLL_R2_PUBLISH_BUCKET unset; skipping live R2 promotion.")
 
+    checkbook_delivery = _maybe_publish_checkbook_head(context, workspace, env, node)
+
     census_status = "not_applicable"
     passed = True
     message = "No production procurement group was staged"
@@ -406,6 +482,7 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
             "rebuilt_members": MetadataValue.json(rebuilt.get("members") or []),
             "replaced_consumer_input": MetadataValue.json(rebuilt.get("consumer_handoff") or {}),
             "promoted_group_id": MetadataValue.text(promoted_group_id or "dry-run"),
+            "checkbook_delivery": MetadataValue.json(checkbook_delivery or {}),
         }
     )
 
