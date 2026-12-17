@@ -851,6 +851,8 @@
         "site/data/analytics_payments.json"
       ],
       "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py",
+        "ops/dagster/tests/test_procurement_producer.py",
         "site/analytical_payment_projection.mjs",
         "site/procurement_source_lookup_receipt.mjs",
         "tools/build_agency_fiscal_context.mjs",
