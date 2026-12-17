@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from functools import partial
 from pathlib import Path
 from unittest.mock import patch
@@ -339,6 +340,62 @@ class FolioReviewTest(unittest.TestCase):
         output = self.check("Folio review: We checked.", expected=1)
         self.assertIn("storage.json", output)
         self.assertIn("routes.js", output)
+
+    def test_rerun_reads_live_pr_body_when_webhook_payload_is_stale(self):
+        (self.root / "storage.json").write_text('{"v": 2}')
+        self.commit()
+        calls = []
+
+        class _Resp:
+            def __init__(self, body):
+                self._raw = json.dumps({"body": body}).encode()
+            def read(self):
+                return self._raw
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+
+        def fake_urlopen(req, timeout=10):
+            calls.append(req.full_url)
+            return _Resp("Summary\n\nFolio review: Storage decision still holds.\n")
+
+        old_cwd = os.getcwd()
+        os.chdir(self.root)
+        self.addCleanup(os.chdir, old_cwd)
+        with patch.dict(os.environ, {"GH_TOKEN": "test-token"}), \
+                patch.object(review, "urlopen", side_effect=fake_urlopen):
+            event = {"pull_request": {"number": 478, "body": "Stale body at open time"}}
+            out = io.StringIO()
+            with redirect_stdout(out):
+                status = review.review(event, "cityscroll/cityscroll-product")
+            self.assertEqual(status, 0, out.getvalue())
+            self.assertIn("current decision still holds", out.getvalue())
+            self.assertEqual(len(calls), 1)
+            self.assertTrue(calls[0].endswith("/repos/cityscroll/cityscroll-product/pulls/478"))
+
+    def test_rerun_still_fails_when_live_pr_body_also_lacks_folio_review(self):
+        (self.root / "storage.json").write_text('{"v": 2}')
+        self.commit()
+
+        class _Resp:
+            def read(self):
+                return json.dumps({"body": "Still missing folio line"}).encode()
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+
+        old_cwd = os.getcwd()
+        os.chdir(self.root)
+        self.addCleanup(os.chdir, old_cwd)
+        with patch.dict(os.environ, {"GH_TOKEN": "test-token"}), \
+                patch.object(review, "urlopen", return_value=_Resp()):
+            event = {"pull_request": {"number": 479, "body": "Stale body"}}
+            out = io.StringIO()
+            with redirect_stdout(out):
+                status = review.review(event, "cityscroll/cityscroll-product")
+            self.assertEqual(status, 1)
 
 
 if __name__ == "__main__":
