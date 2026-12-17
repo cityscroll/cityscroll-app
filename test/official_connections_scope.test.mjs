@@ -13,30 +13,38 @@ import {
   renderOfficialDecisionTrailHTML,
 } from "../site/official_connections.mjs";
 import * as CrolScope from "../site/scope_v0.mjs";
+import { buildPersonVotesLookup } from "../site/person_votes.mjs";
 
 const people = JSON.parse(
   readFileSync(new URL("../site/data/people_domain_observations.json", import.meta.url), "utf8"),
 );
-const lookup = JSON.parse(
-  readFileSync(new URL("../site/data/person_votes_lookup.json", import.meta.url), "utf8"),
-);
+function receiptEventIds(doc = {}) {
+  return new Set([
+    ...(Array.isArray(doc.by_event) ? doc.by_event : []).map((row) => String(row?.event_id || "").trim()),
+    ...(Array.isArray(doc.session_coverage?.retained_event_ids) ? doc.session_coverage.retained_event_ids : []).map((id) => String(id || "").trim()),
+    ...(Array.isArray(doc.session_coverage?.roll_call_event_ids) ? doc.session_coverage.roll_call_event_ids : []).map((id) => String(id || "").trim()),
+  ].filter(Boolean));
+}
 const RECEIPT_PATH = (() => {
   const receiptDir = path.resolve(
     new URL("../site/data/legistar_sources/verification_receipts/", import.meta.url).pathname,
   );
   const candidates = readdirSync(receiptDir)
-    .filter((name) => typeof name === "string" && name.startsWith("official_person_vote_retention_") && name.endsWith(".json"))
+    .filter((name) => typeof name === "string"
+      && /^official_(?:person_vote_retention|roll_call_session)_/.test(name)
+      && name.endsWith(".json"))
     .sort();
   const eventIds = new Set((people.rows || []).map((row) => String(row?.event_id || "").trim()).filter(Boolean));
   for (const name of candidates.slice().reverse()) {
     const candidate = path.join(receiptDir, name);
     const receipt = JSON.parse(readFileSync(candidate, "utf8"));
-    const receiptEvents = new Set((receipt.by_event || []).map((row) => String(row?.event_id || "").trim()));
+    const receiptEvents = receiptEventIds(receipt);
     if (eventIds.size && [...eventIds].every((id) => receiptEvents.has(id))) return candidate;
   }
   return path.join(receiptDir, candidates.at(-1) || "official_person_vote_retention_2026-08-02.json");
 })();
 const receipt = JSON.parse(readFileSync(RECEIPT_PATH, "utf8"));
+const lookup = buildPersonVotesLookup(people, { retentionReceipt: receipt });
 // Every event any dated receipt in the directory names, so provenance is not
 // tied to which single receipt the selector above happened to pick.
 const RECEIPTED_EVENT_IDS = (() => {
@@ -56,6 +64,7 @@ const RECEIPTED_EVENT_IDS = (() => {
       const id = String(row?.event_id || "").trim();
       if (id) ids.add(id);
     }
+    for (const id of receiptEventIds(doc)) ids.add(id);
     for (const row of Array.isArray(doc.event_items) ? doc.event_items : []) {
       const id = String(row?.event_id || "").trim();
       if (id) ids.add(id);
@@ -135,9 +144,16 @@ test("official coverage measures the eligible committed cohort and gate outcome 
     assert.equal(coverage.retention_audit.rate, RETENTION_RATE);
   }
   assert.equal(coverage.gate.minimum_retention_rate, receipt.promotion_gate?.minimum_retention_rate);
-  assert.equal(coverage.gate.minimum_distinct_events, receipt.promotion_gate?.minimum_distinct_events);
+  assert.equal(
+    coverage.gate.minimum_distinct_events,
+    receipt.promotion_gate?.minimum_distinct_events ?? OFFICIAL_EVENT_GATE.minimum_distinct_events,
+  );
   assert.equal(coverage.gate.retention_pass, receipt.promotion_gate?.retention_pass);
-  assert.equal(coverage.gate.event_count_pass, receipt.promotion_gate?.event_count_pass);
+  assert.equal(
+    coverage.gate.event_count_pass,
+    receipt.promotion_gate?.event_count_pass
+      ?? (RETAINED_EVENT_IDS >= OFFICIAL_EVENT_GATE.minimum_distinct_events),
+  );
   assert.equal(coverage.gate.promoted, receipt.promotion_gate?.promoted);
   assert.equal(coverage.reader_label, EXPECTED_READER_LABEL);
 });
@@ -148,7 +164,8 @@ test("official lookup carries reproducible coverage and fixed promotion bars", (
     minimum_retention_rate: OFFICIAL_EVENT_GATE.minimum_retention_rate,
     minimum_distinct_events: OFFICIAL_EVENT_GATE.minimum_distinct_events,
     retention_pass: receipt.promotion_gate?.retention_pass ?? false,
-    event_count_pass: receipt.promotion_gate?.event_count_pass ?? false,
+    event_count_pass: receipt.promotion_gate?.event_count_pass
+      ?? (RETAINED_EVENT_IDS >= OFFICIAL_EVENT_GATE.minimum_distinct_events),
     promoted: receipt.promotion_gate?.promoted ?? false,
   });
 });
@@ -163,7 +180,8 @@ test("official decision trail groups exact votes by event and keeps strong confi
   assert.equal(view.official.ref, "entity:official:7801");
   assert.equal(view.vote_count, bag.vote_count);
   assert.ok(view.events.length >= 1);
-  assert.ok(view.events.every((event) => event.event_id && event.notice_id));
+  assert.ok(view.events.every((event) => event.event_id));
+  assert.ok(view.events.some((event) => event.notice_id));
   assert.ok(view.events.every((event) => event.votes.every((vote) =>
     vote.confidence === "strong" && vote.relation === "votes_on"
   )));

@@ -524,8 +524,11 @@ describe("entity intelligence view — Parks multi-domain", () => {
     assert.ok(peopleObs.length >= 1, `expected people observations, got ${peopleObs.length}`);
     assert.ok(peopleObs.every((o) => o.person_id && o.person_name && o.subject_ref));
     assert.ok(peopleObs.some((o) => o.person_id === "7801" || /Marte/i.test(o.person_name || "")));
+    const peopleSnapshot = JSON.parse(
+      readFileSync(join(ROOT, "site/data/people_domain_observations.json"), "utf8"),
+    );
     const peopleNotices = new Set(
-      peopleObs.map((o) => String(o.request_id || "")).filter(Boolean),
+      (peopleSnapshot.rows || []).map((o) => String(o.request_id || "")).filter(Boolean),
     );
     const peopleEvents = new Set(
       peopleObs.map((o) => String(o.event_id || "")).filter(Boolean),

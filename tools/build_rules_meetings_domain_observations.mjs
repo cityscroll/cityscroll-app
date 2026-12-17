@@ -61,21 +61,27 @@ const OFFICIAL_RETENTION_RECEIPTS = path.join(
   ROOT,
   "site/data/legistar_sources/verification_receipts",
 );
+function receiptEventIds(receipt) {
+  return new Set([
+    ...(receipt?.by_event || []).map((row) => String(row?.event_id || "").trim()),
+    ...(receipt?.session_coverage?.retained_event_ids || []).map((id) => String(id || "").trim()),
+    ...(receipt?.session_coverage?.roll_call_event_ids || []).map((id) => String(id || "").trim()),
+  ].filter(Boolean));
+}
 function loadLatestOfficialRetentionReceipt(preferredEventIds = []) {
-  const base = "official_person_vote_retention_";
   const fallback = path.join(
     OFFICIAL_RETENTION_RECEIPTS,
     "official_person_vote_retention_2026-08-02.json",
   );
   try {
     const candidates = readdirSync(OFFICIAL_RETENTION_RECEIPTS)
-      .filter((name) => name.startsWith(base) && name.endsWith(".json"))
+      .filter((name) => /^official_(?:person_vote_retention|roll_call_session)_/.test(name) && name.endsWith(".json"))
       .sort();
     const wanted = new Set((preferredEventIds || []).map((id) => String(id).trim()).filter(Boolean));
     for (const name of candidates.slice().reverse()) {
       const candidate = path.join(OFFICIAL_RETENTION_RECEIPTS, name);
       const receipt = JSON.parse(readFileSync(candidate, "utf8"));
-      const receiptEvents = new Set((receipt.by_event || []).map((row) => String(row?.event_id || "").trim()));
+      const receiptEvents = receiptEventIds(receipt);
       if (wanted.size && [...wanted].every((id) => receiptEvents.has(id))) return receipt;
     }
     const latest = candidates.length ? path.join(OFFICIAL_RETENTION_RECEIPTS, candidates.at(-1)) : fallback;
@@ -201,9 +207,7 @@ function writePeopleDoc(peopleRows, seedNotices, retrievedAt, eligibleEventIds =
   // population stands rather than being replaced by one nothing attests. This
   // is the same rule the roll-call tranche states for its own writes.
   const retentionReceipt = loadLatestOfficialRetentionReceipt(peopleDoc.source.eligible_event_ids);
-  const attested = new Set((retentionReceipt?.by_event || [])
-    .map((row) => String(row?.event_id || "").trim())
-    .filter(Boolean));
+  const attested = receiptEventIds(retentionReceipt);
   const unattested = peopleDoc.source.eligible_event_ids.filter((id) => !attested.has(String(id)));
   if (unattested.length && existsSync(OUT_PEOPLE)) {
     console.log(
