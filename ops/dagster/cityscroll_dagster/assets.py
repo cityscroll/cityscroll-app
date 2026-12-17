@@ -24,6 +24,7 @@ from dagster import (
     AssetCheckSpec,
     AssetExecutionContext,
     Backoff,
+    Failure,
     Jitter,
     MaterializeResult,
     MetadataValue,
@@ -33,6 +34,7 @@ from dagster import (
 )
 
 from cityscroll_dagster.runner import (
+    assert_loaded_code_current,
     build_refresh_env,
     read_json_if_exists,
     resolve_base_repo,
@@ -270,6 +272,13 @@ def r2_pinned_inputs(context: AssetExecutionContext) -> MaterializeResult:
     workspace = resolve_staging_workspace()
     sha = sync_staging_worktree(base_repo, workspace, env=env)
     context.log.info(f"Synced staging worktree {workspace} to {sha}")
+    # Every cohort depends on this step. A daemon still holding code from before a
+    # merge would skip the steps that merge added, so stop before any writer runs.
+    # A retry cannot reload the code, so the failure is not retried.
+    try:
+        assert_loaded_code_current(workspace)
+    except RuntimeError as error:
+        raise Failure(description=str(error), allow_retries=False) from error
 
     if (workspace / "tools/install_worker_dependencies.sh").is_file():
         run_step(["bash", "tools/install_worker_dependencies.sh"], cwd=workspace, env=env, timeout_s=600)

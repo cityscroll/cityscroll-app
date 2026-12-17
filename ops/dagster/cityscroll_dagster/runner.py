@@ -1,6 +1,7 @@
 """Bounded subprocess, environment, and ephemeral worktree helpers for CityScroll Dagster assets."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
@@ -11,6 +12,9 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping, Sequence
+
+PACKAGE_DIR = Path(__file__).resolve().parent
+PACKAGE_RELATIVE_PATH = Path("ops/dagster/cityscroll_dagster")
 
 
 DEFAULT_NODE_HEAP_MB = 1536
@@ -142,6 +146,55 @@ def sync_staging_worktree(
     return sha
 
 
+def package_digests(package_dir: Path) -> dict[str, str]:
+    """Map each Python source in a package tree to the SHA-256 of its bytes."""
+    return {
+        str(path.relative_to(package_dir)): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted(package_dir.rglob("*.py"))
+        if "__pycache__" not in path.parts
+    }
+
+
+def code_drift(workspace: Path, loaded_dir: Path | None = None) -> list[str]:
+    """List how the loaded orchestration code differs from the synced checkout.
+
+    The code location runs an installed copy of `ops/dagster`, so a merge to the
+    default branch changes nothing in a long-lived daemon until the copy is
+    re-synced and the code location reloaded. Empty means the loaded code is the
+    code the checkout in `workspace` carries.
+    """
+    reference_dir = workspace / PACKAGE_RELATIVE_PATH
+    if not reference_dir.is_dir():
+        return [f"the checkout has no {PACKAGE_RELATIVE_PATH}"]
+    loaded = package_digests(loaded_dir or PACKAGE_DIR)
+    reference = package_digests(reference_dir)
+    drift = []
+    for name in sorted(loaded.keys() | reference.keys()):
+        if name not in loaded:
+            drift.append(f"{name}: in the checkout, missing from the loaded code")
+        elif name not in reference:
+            drift.append(f"{name}: in the loaded code, missing from the checkout")
+        elif loaded[name] != reference[name]:
+            drift.append(f"{name}: differs from the checkout")
+    return drift
+
+
+def assert_loaded_code_current(workspace: Path, loaded_dir: Path | None = None) -> None:
+    """Refuse to run a refresh with orchestration code older than the checkout.
+
+    Steps added to the default branch (for example a promotion gate) would
+    otherwise be skipped silently while the run still reports success.
+    """
+    drift = code_drift(workspace, loaded_dir)
+    if drift:
+        raise RuntimeError(
+            "The loaded Dagster code does not match the synced checkout's "
+            f"{PACKAGE_RELATIVE_PATH}:\n  " + "\n  ".join(drift)
+            + "\nRe-sync the installed copy from the checkout and reload the code location "
+            "(restart the daemon and webserver), then run again."
+        )
+
+
 def run_step(
     command: Sequence[str],
     *,
@@ -197,3 +250,15 @@ def read_json_if_exists(path: Path) -> dict | None:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+
+
+if __name__ == "__main__":
+    import sys
+
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else resolve_staging_workspace()
+    try:
+        assert_loaded_code_current(target)
+    except RuntimeError as error:
+        print(error, file=sys.stderr)
+        raise SystemExit(1)
+    print("The loaded Dagster code matches the checkout.")

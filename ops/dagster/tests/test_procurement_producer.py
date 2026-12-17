@@ -193,6 +193,8 @@ class ProcurementProducerChainTest(unittest.TestCase):
         with (
             mock.patch.object(assets, "run_step", chain),
             mock.patch.object(assets, "sync_staging_worktree", return_value="c" * 40),
+            # The miniature tree is not a checkout; the comparison has its own tests.
+            mock.patch.object(assets, "assert_loaded_code_current"),
             mock.patch.object(assets.urllib.request, "urlopen", side_effect=responses),
             mock.patch.object(assets, "_dt", wraps=dt) as clock,
         ):
