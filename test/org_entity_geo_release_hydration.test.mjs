@@ -204,13 +204,13 @@ test("the committed pin records the verified organization, entity, and geography
   const file = (datasetId, path) => pin.datasets.find((dataset) => dataset.dataset_id === datasetId).files.find((entry) => entry.path === path);
   assert.deepEqual(file("district-activity", SAMPLE_PATH), {
     path: SAMPLE_PATH,
-    sha256: "ccdf4705bde49d8aa2b180bff2be6d4ce80ccf5b0eb049750a9327e1ffb46f91",
-    bytes: 11587927,
+    sha256: "17b10a9af69cc7e6a1b2d2a0f7d523e7c0745362623871b8c6392ad96ad7cf10",
+    bytes: 11590971,
   });
   assert.equal(file("zap-bbl-warehouse-lookup", "site/data/zap_bbl_warehouse_lookup.json").sha256, "3ef48f06c0e9c1fbcd21f5ac1f96ebac353dcc688418b42dffbed0dba9400356");
   assert.equal(file("entity-intelligence-lookup", "site/data/entity_intelligence_lookup.json").sha256, "287a333df5b9f360c7040951ba52c7e96bc3eb3346336379ec6bc8390d8ff818");
   const release = Object.fromEntries(pin.datasets.map((dataset) => [dataset.dataset_id, dataset.release_id]));
-  assert.equal(release["district-activity"], "20261211T153353Z-4d2ce00ae9ff");
+  assert.equal(release["district-activity"], "20261217T010138Z-17b10a9af69c");
   assert.equal(release["committee-graph-lookup"], "20261205T125924Z-201bf196f1a5");
   assert.equal(release["agency-obligations-lookup"], "20261205T125934Z-7867d4ab3777");
   assert.equal(release["zap-bbl-warehouse-lookup"], "20261210T122219Z-a5da46201315");
