@@ -436,6 +436,20 @@ condition before acquisition. `test/first_class_refresh_group_reproducibility.te
 and `test/procurement_release_reads.test.mjs` cover the gate, the selection, and
 the rebuild set it protects.
 
+A matching group exists only if the pin advances with the groups. The producer
+seals every group from a newly observed spine and awards lookup, so a pin that
+stands still matches no promoted group. `tools/refresh_procurement_input_pins.mjs`
+owns the spine and awards rows of `contracts-awards-release-pin.json`. Both
+producer rails run it between staging and promotion: `--propose` publishes the
+sealed bytes as immutable releases and writes their rows, then `--check` refuses
+the promotion unless the pin rows and the committed MTA file name exactly the
+sealed cohort. The failure is reported where the group is made, not at the next
+hosted refresh. The warehouse pull request carries the advanced rows together
+with the read models rebuilt from the same inputs (`--adopt` in the dated
+delivery tail), and until it merges the previous pin still names an earlier
+promoted group that the selection above finds. `test/procurement_input_pins.test.mjs`
+covers the builder, the gate and the wiring.
+
 ### Warning before the hard maximum, not after
 
 A healthy refresh loop can still leave one artifact aging past its warning

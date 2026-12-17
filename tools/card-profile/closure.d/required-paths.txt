@@ -2156,6 +2156,7 @@ worker/src/lib/current_solicitations.mjs
 worker/src/lib/data_plane_groups.mjs
 worker/src/lib/data_plane_manifest.mjs
 worker/src/lib/data_plane_origin.mjs
+worker/src/lib/data_plane_production_head.mjs
 worker/src/lib/declared_interest_routing.mjs
 worker/src/lib/delivery_events.mjs
 worker/src/lib/delivery_reconciliation.mjs

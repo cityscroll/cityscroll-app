@@ -58,6 +58,7 @@ PROCUREMENT_ORIGIN = os.environ.get(
 )
 
 PROCUREMENT_REBUILD_TOOL = "tools/rebuild_procurement_release_group.mjs"
+PROCUREMENT_INPUT_PIN_TOOL = "tools/refresh_procurement_input_pins.mjs"
 DOE_CENSUS_TOOL = "ops/first-class-refresh/rebuild-institution-census.mjs"
 DOE_CENSUS_CHECK = "doe_census_acceptance"
 # The rebuild bounds each of its commands itself (90 minutes by default). This
@@ -419,6 +420,13 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
             raise RuntimeError(f"Staging receipt missing group_id: {stage_receipt}")
 
         if switches == "stage=1 activate=1":
+            # A group is activated only with a pin set that reproduces it. The
+            # owning builder publishes the sealed spine and awards bytes and
+            # advances their pin rows in this tree; the check then refuses the
+            # promotion when the pin set does not name the sealed cohort. The
+            # Git delivery tail carries the advanced rows to the default branch.
+            run_step([node, PROCUREMENT_INPUT_PIN_TOOL, "--propose"], cwd=workspace, env=env, timeout_s=900)
+            run_step([node, PROCUREMENT_INPUT_PIN_TOOL, "--check"], cwd=workspace, env=env, timeout_s=300)
             run_step(
                 [
                     node,

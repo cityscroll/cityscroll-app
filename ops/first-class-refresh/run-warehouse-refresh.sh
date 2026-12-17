@@ -265,8 +265,14 @@ if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
     fi
     if [ "$group_status" -eq 0 ] && [[ "$group_switches" == *"activate=1" ]]; then
       staged_group_id="$(read_staged_group_id "$stage_receipt")"
+      # A group is activated only with a pin set that reproduces it. The owning
+      # builder publishes the sealed spine and awards bytes and advances their
+      # pin rows; the check refuses the promotion when the pin set does not
+      # name the sealed cohort. The advanced pin is committed below.
       set +e
-      node tools/publish_data_release.mjs "${r2_args[@]}" --promote-group procurement \
+      node tools/refresh_procurement_input_pins.mjs --propose \
+        && node tools/refresh_procurement_input_pins.mjs --check \
+        && node tools/publish_data_release.mjs "${r2_args[@]}" --promote-group procurement \
         --group-id "$staged_group_id" --app-commit "$(git rev-parse HEAD)" \
         --receipt-out .artifacts/r2-group-promotion-receipt.json
       group_status=$?
@@ -316,6 +322,13 @@ done < <(node "$SCRIPT_DIR/rebuild-committed-read-models.mjs" --published-paths 
 if [ "${#commit_paths[@]}" -eq 0 ]; then
   echo "none of the paths the refresh publishes exist in this checkout." >&2
   exit 1
+fi
+
+# The pin rows the promotion gate advanced travel with the read models that
+# were rebuilt from the same inputs.
+procurement_input_pin=ops/first-class-refresh/contracts-awards-release-pin.json
+if ! git diff --quiet -- "$procurement_input_pin"; then
+  commit_paths+=("$procurement_input_pin")
 fi
 
 if [ -z "$(git status --porcelain -- "${commit_paths[@]}")" ]; then
