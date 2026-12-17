@@ -185,6 +185,43 @@ test("Pages deploy retains and binds release-surface evidence", () => {
   assert.match(workflow, /if-no-files-found: warn/);
 });
 
+test("Pages release evidence resolves to the current workflow attempt on re-runs", () => {
+  const [workflow] = parseWorkflowText(read(".github/workflows/deploy-cloudflare-pages.yml"));
+  const deploySteps = workflow.jobs.deploy.steps;
+  const retain = deploySteps.find(
+    (step) => step.name === "Retain generation and release-surface receipts",
+  );
+  assert.equal(retain?.uses, "actions/upload-artifact@v4");
+  assert.equal(retain.with.name, "cloudflare-pages-release-evidence-${{ github.run_id }}");
+  assert.equal(retain.with.overwrite, true, "a re-run must replace the prior attempt's artifact");
+  assert.equal(
+    retain.with["include-hidden-files"],
+    true,
+    ".artifacts/ is hidden, so the receipt is omitted unless hidden files are included",
+  );
+  assert.match(retain.with.path, /^\s*\.artifacts\/release-surface-receipt\.json\s*$/m);
+
+  const smokeSteps = workflow.jobs.smoke.steps;
+  const download = smokeSteps.find(
+    (step) => step.name === "Download release-surface receipt from deploy job",
+  );
+  assert.equal(download?.uses, "actions/download-artifact@v4");
+  assert.equal(
+    download.with.name,
+    "cloudflare-pages-release-evidence-${{ github.run_id }}",
+    "the smoke job must download only the current run's release evidence",
+  );
+  assert.equal(download.with.pattern, undefined, "no all-artifacts fallback download");
+
+  const retainFinal = smokeSteps.find(
+    (step) => step.name === "Retain final Pages release-surface receipt",
+  );
+  assert.equal(retainFinal?.uses, "actions/upload-artifact@v4");
+  assert.equal(retainFinal.with.overwrite, true);
+  assert.equal(retainFinal.with["include-hidden-files"], true);
+  assert.match(retainFinal.with.path, /^\s*\.artifacts\/release-surface-receipt\.json\s*$/m);
+});
+
 test("production Pages deploys automatically for every main push without blocking on unrelated live refreshes", () => {
   const workflow = read(".github/workflows/deploy-cloudflare-pages.yml");
   assert.match(workflow, /workflow_dispatch:/);
