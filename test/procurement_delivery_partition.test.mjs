@@ -128,6 +128,7 @@ test("the scheduled refresh hydrates the activated group before any hosted reade
   const stepEnd = workflow.indexOf("- name:", hydrateAt);
   const step = workflow.slice(stepStart, stepEnd);
   assert.match(step, /Hydrate the activated procurement release group/);
+  assert.match(step, /--match-checkout-inputs/, "hydration selects a group whose sealed inputs match the checkout");
   assert.doesNotMatch(step, /secrets\.|--store-dir|--origin/);
 });
 

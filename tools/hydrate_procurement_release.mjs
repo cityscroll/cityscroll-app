@@ -37,19 +37,26 @@ import { fileURLToPath } from "node:url";
 
 import { handleDataPlaneRequest } from "../worker/src/lib/data_plane_origin.mjs";
 import {
+  PROCUREMENT_GROUP_HISTORY_PATH,
+  PROCUREMENT_GROUP_HISTORY_SCHEMA,
   PROCUREMENT_GROUP_ORIGIN,
+  PROCUREMENT_MANIFEST_MEMBER_PATH,
   ProcurementGroupError,
   SUPPORTED_GROUP_SCHEMA_MAJORS,
   createHttpGroupTransport,
   resolveGroupCandidates,
 } from "../site/procurement_release_reader.mjs";
+import { PUBLIC_GROUP_ID_RE } from "../worker/src/lib/data_plane_manifest.mjs";
 import { readSourcePolicy, resolveGroupDefinition, validateMemberInputs } from "./lib/data_release_group.mjs";
 import {
   GROUP_NAME,
   INPUT_RECEIPT_PATH,
   INPUT_RECEIPT_SCHEMA,
   R2_REGISTRY_PATH,
+  checkoutProcurementSourceCohort,
+  describeGroupReproducibility,
   inputDigest,
+  sealedCohortMatchesCheckout,
 } from "./lib/procurement_release_input.mjs";
 
 export { INPUT_RECEIPT_SCHEMA };
@@ -153,6 +160,32 @@ function appCommitOf(sourceDir, explicit) {
  * `head`; otherwise reads exactly the named group. Never falls back to another
  * group: an ineligible group is a data condition for the caller to see.
  */
+function parseJsonResponse(response, what) {
+  return response.json().catch(() => {
+    throw new ProcurementGroupError("descriptor_unavailable", `${what} is not valid JSON`);
+  });
+}
+
+async function promotedGroupIds(transport) {
+  const response = await transport(PROCUREMENT_GROUP_HISTORY_PATH, { immutable: false });
+  if (!response?.ok) throw new Error(`answered ${response?.status ?? "no-status"}`);
+  const history = await parseJsonResponse(response, "procurement group history");
+  if (history?.schema !== PROCUREMENT_GROUP_HISTORY_SCHEMA || !Array.isArray(history.group_ids)) {
+    throw new Error("is not a valid procurement group history");
+  }
+  return [...new Set(history.group_ids
+    .map((id) => String(id || ""))
+    .filter((id) => PUBLIC_GROUP_ID_RE.test(id)))]
+    .sort((left, right) => right.localeCompare(left));
+}
+
+/**
+ * Hydrate one group into `sourceDir`. Resolves the head once when `groupId` is
+ * `head`; otherwise reads exactly the named group. With `matchCheckoutInputs`
+ * the hydrator selects the newest promoted group whose sealed source cohort is
+ * the checkout's pinned spine, awards, and MTA bytes, and reports a data
+ * condition when none of the promoted groups matches. Never mixes groups.
+ */
 export async function hydrateProcurementRelease({
   sourceDir = ROOT,
   groupId = "head",
@@ -163,6 +196,7 @@ export async function hydrateProcurementRelease({
   sourceKind = "origin",
   policyFor = null,
   allowStale = false,
+  matchCheckoutInputs = false,
 }) {
   if (!transport) throw new Error("a transport is required");
   const registry = JSON.parse(readFileSync(path.resolve(sourceDir, registryPath), "utf8"));
@@ -174,20 +208,85 @@ export async function hydrateProcurementRelease({
   ]));
   const maxAgeHours = Object.fromEntries(members.map((m) => [m.dataset_id, policies.get(m.dataset_id).hard_maximum_age_hours]));
   const { transport: counted, counter } = countingTransport(transport);
+  const candidateOptions = {
+    transport: counted,
+    now,
+    requiredMembers: members.map((m) => m.dataset_id),
+    maxAgeHours,
+    supportedMajors: [definition.schema_major].filter((major) => SUPPORTED_GROUP_SCHEMA_MAJORS.includes(major)),
+    verifyBytes: true,
+    allowStale,
+  };
 
   let group;
+  let selectedByCheckoutInputs = false;
   try {
-    const [candidate] = await resolveGroupCandidates({
-      transport: counted,
-      now,
-      requiredMembers: members.map((m) => m.dataset_id),
-      maxAgeHours,
-      supportedMajors: [definition.schema_major].filter((major) => SUPPORTED_GROUP_SCHEMA_MAJORS.includes(major)),
-      verifyBytes: true,
-      pinnedGroupId: groupId === "head" ? null : groupId,
-      allowStale,
-    });
-    group = await candidate.open();
+    if (!matchCheckoutInputs) {
+      const [candidate] = await resolveGroupCandidates({
+        ...candidateOptions,
+        pinnedGroupId: groupId === "head" ? null : groupId,
+      });
+      group = await candidate.open();
+    } else {
+      const { cohort: checkoutCohort, missing } = checkoutProcurementSourceCohort(sourceDir);
+      if (!checkoutCohort) {
+        throw new DataConditionError("missing_checkout_inputs", `checkout is missing procurement inputs: ${missing.join(", ")}`);
+      }
+      let candidateIds = null;
+      let historyProblem = null;
+      if (groupId === "head") {
+        try {
+          candidateIds = await promotedGroupIds(counted);
+        } catch (error) {
+          historyProblem = `the promoted group history could not be read: ${error?.message || error}`;
+        }
+      }
+      const candidates = candidateIds
+        ? await resolveGroupCandidates({ ...candidateOptions, candidateGroupIds: candidateIds })
+        : await resolveGroupCandidates({
+          ...candidateOptions,
+          pinnedGroupId: groupId === "head" ? null : groupId,
+        });
+      const mismatches = [];
+      for (const candidate of candidates) {
+        let opened;
+        try {
+          opened = await candidate.open();
+        } catch (error) {
+          if (error instanceof ProcurementGroupError) {
+            mismatches.push({ group_id: candidate.groupId, reason: `${error.code}: ${error.message}` });
+            continue;
+          }
+          throw error;
+        }
+        let manifest;
+        try {
+          manifest = await opened.readJson(PROCUREMENT_MANIFEST_MEMBER_PATH);
+        } catch (error) {
+          if (error instanceof ProcurementGroupError) {
+            mismatches.push({ group_id: candidate.groupId, reason: `${error.code}: ${error.message}` });
+            continue;
+          }
+          throw error;
+        }
+        const comparison = sealedCohortMatchesCheckout(manifest?.source_cohort || null, checkoutCohort);
+        if (comparison.reproducible) {
+          group = opened;
+          selectedByCheckoutInputs = true;
+          break;
+        }
+        mismatches.push({ group_id: candidate.groupId, comparison });
+      }
+      if (!group) {
+        const lines = ["no promoted procurement release group matches this checkout's pinned inputs"];
+        if (historyProblem) lines.push(historyProblem);
+        for (const row of mismatches) {
+          if (row.reason) lines.push(`group ${row.group_id}: ${row.reason}`);
+          else lines.push(...describeGroupReproducibility({ group_id: row.group_id, ...row.comparison }));
+        }
+        throw new DataConditionError("no_matching_group", lines.join("; "), { candidates: candidates.map((candidate) => candidate.groupId) });
+      }
+    }
   } catch (error) {
     if (error instanceof ProcurementGroupError) {
       throw new DataConditionError(CONDITION_BY_CODE[error.code] || "unavailable", error.message, { code: error.code });
@@ -263,7 +362,11 @@ export async function hydrateProcurementRelease({
       schema_major: group.schemaMajor,
       producer_commit: group.view.producer_commit ?? null,
       app_commit: appCommitOf(sourceDir, appCommit),
-      source: { kind: sourceKind, pinned: groupId !== "head" },
+      source: {
+        kind: sourceKind,
+        pinned: groupId !== "head",
+        ...(selectedByCheckoutInputs ? { selection: "newest_group_matching_checkout_inputs" } : {}),
+      },
       input_digest: inputDigest(written),
       members: group.view.members.map((member) => ({
         dataset_id: member.dataset_id,
@@ -303,6 +406,7 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (arg === "--disposable-tree") { out.disposableTree = true; continue; }
     if (arg === "--allow-stale") { out.allowStale = true; continue; }
+    if (arg === "--match-checkout-inputs") { out.matchCheckoutInputs = true; continue; }
     if (!arg.startsWith("--")) throw new Error(`unexpected argument: ${arg}`);
     const value = argv[i + 1];
     if (!value || value.startsWith("--")) throw new Error(`missing value for ${arg}`);
@@ -339,6 +443,7 @@ async function main(argv) {
       // determinism-lint: allow clock the build's own instant bounds the age of the pinned group; the receipt records no clock, so one commit and group yield one receipt.
       now: opts.now ? () => Date.parse(opts.now) : () => Date.now(),
       allowStale: Boolean(opts.allowStale),
+      matchCheckoutInputs: Boolean(opts.matchCheckoutInputs),
     });
     writeReceipt(receipt);
     if (receipt.stale && receipt.stale_warnings?.length) {

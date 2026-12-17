@@ -427,9 +427,13 @@ passes because a hydrated group is trusted as one sealed cohort.
 `rebuild-committed-read-models.mjs --isolate-publication` therefore compares the
 group's sealed source cohort with the checkout's inputs before it rebuilds
 anything. A mismatch names each differing input, fails the rebuild step and
-leaves `publishable` unset, so no pull request is opened. Publication resumes
-once the pinned inputs and the activated group are the same vintage again.
-`test/first_class_refresh_group_reproducibility.test.mjs` covers the gate and
+leaves `publishable` unset, so no pull request is opened. The workflow's
+procurement hydration selects the newest promoted group whose sealed cohort is
+those pinned inputs (using the bounded public group history), so a group
+produced from fresher warehouse sources does not block a Git refresh; when no
+promoted group matches, hydration stops with a clean `no_matching_group` data
+condition before acquisition. `test/first_class_refresh_group_reproducibility.test.mjs`
+and `test/procurement_release_reads.test.mjs` cover the gate, the selection, and
 the rebuild set it protects.
 
 ### Warning before the hard maximum, not after
