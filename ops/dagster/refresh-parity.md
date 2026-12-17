@@ -71,10 +71,10 @@ claims about the age or success of any deployed release.
   serve-lookup pass inside E. **X** is `r2_parcel_spines`. **G** is the
   evening-only warehouse data PR.
 - **R2** means the full job's `r2_full_catalog_publish` using
-  [the catalog publisher](../../tools/publish_data_release.mjs) with group members
-  and the parcel directory excluded. X builds and verifies the parcel directory,
-  then uses the same publisher for that dataset alone; D uses it for its three
-  catalog entries. **Git**
+  [the catalog publisher](../../tools/publish_data_release.mjs) with group members,
+  the parcel directory, and the worktree-owned `person-votes-lookup` excluded.
+  X builds and verifies the parcel directory, then uses the same publisher for
+  that dataset alone; D uses it for its three catalog entries. **Git**
   means a tracked output delivered by a data PR. A hosted build cannot carry changes from a separate
   warehouse worktree. **Group** includes projections derived at build time
   from the activated procurement model.
@@ -341,7 +341,7 @@ separately from the hosted refresh's ledger.
 
 The hosted rail also retains every artifact whose bytes are in a release pin, plus any artifact that shares that command. `oath-trial-calendar` and `sbs-certified-businesses` are acquired by the published-source command the catalog step already runs. The evening warehouse step publishes the other retained generations from the checkout, and it does not add a network read: `address-geography-refresh`, `agency-constellation`, `community-board-budget-register`, `community-board-geography`, `meeting-notices`, `official-cfb-influence`, `people-organizations`, `person-hub`, `property-domain`, `property-resident`, `shared-meetings`, and `staffing-exams`. Staffing exams, the property pair, and meeting notices are the 168-hour cases. A moved dependency, an upload failure, or a mismatched digest keeps that dataset's prior generation and leaves every other pin row in place. The release age is the vintage already stored on the artifact. Land defaults are not in that list.
 
-`official-roll-call-session` is acquired earlier on the warehouse credential path. A rejected `LEGISTAR_API_TOKEN` records that credential unavailable and leaves the previous tranche in place. The pin step publishes the person-votes lookup that acquisition wrote and does not open its own network read. A missing lookup keeps the prior release.
+`official-roll-call-session` is acquired earlier on the warehouse credential path. A rejected `LEGISTAR_API_TOKEN` records that credential unavailable and leaves the previous tranche in place. The pin step runs after the committed read-model rebuild and publishes the person-votes lookup that acquisition or the rebuild wrote, preferring the refreshed worktree copy over any prior hydrated copy in the shared checkout. It does not open its own network read. A missing lookup keeps the prior release.
 
 The same step proposes the Land generation. The cohort builds tracked defaults
 with `--land-only` before either ZAP input and the catalog. The catalog pass

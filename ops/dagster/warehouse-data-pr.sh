@@ -277,23 +277,6 @@ if [ -f "$source_checkout/tools/refresh_linked_land_generation.mjs" ]; then
   fi
 fi
 
-# Retained pin generations. Each dataset publishes from the checkout on its
-# own. A moved dependency, upload failure, or mismatched digest keeps that
-# dataset's prior release. This step does not contact a source, and it does
-# not check out a pin file, so a healthy sibling row stays staged.
-if [ -f "$source_checkout/tools/refresh_retained_pin_generations.mjs" ]; then
-  retained_receipt=.artifacts/warehouse-retained-pin-generations.json
-  if ! "$node" "$source_checkout/tools/refresh_retained_pin_generations.mjs" --propose \
-      --source-root "$source_checkout" --worktree "$PWD" --receipt-out "$retained_receipt"; then
-    failed=1
-    echo "A retained pin generation kept its prior release. Other pin rows were left in place." >&2
-  fi
-  git add -u -- \
-    ops/first-class-refresh/lookup-tail-release-pin.json \
-    ops/first-class-refresh/org-entity-geo-release-pin.json \
-    ops/first-class-refresh/meetings-release-pin.json
-fi
-
 # Every committed read model derived from the refreshed datasets is rebuilt by
 # the shared registry before any publication decision. The same sequence and
 # verification families CI runs decide whether this tree is publishable: a
@@ -332,6 +315,24 @@ if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
       fi
     fi
   fi
+fi
+
+# Retained pin generations. Each dataset publishes after the read-model rebuild
+# so the bytes it uploads include every output this worktree refreshed. A moved
+# dependency, upload failure, or mismatched digest keeps that dataset's prior
+# release. This step does not contact a source, and it does not check out a pin
+# file, so a healthy sibling row stays staged.
+if [ -f "$source_checkout/tools/refresh_retained_pin_generations.mjs" ]; then
+  retained_receipt=.artifacts/warehouse-retained-pin-generations.json
+  if ! "$node" "$source_checkout/tools/refresh_retained_pin_generations.mjs" --propose \
+      --source-root "$source_checkout" --worktree "$PWD" --receipt-out "$retained_receipt"; then
+    failed=1
+    echo "A retained pin generation kept its prior release. Other pin rows were left in place." >&2
+  fi
+  git add -u -- \
+    ops/first-class-refresh/lookup-tail-release-pin.json \
+    ops/first-class-refresh/org-entity-geo-release-pin.json \
+    ops/first-class-refresh/meetings-release-pin.json
 fi
 
 if git diff --cached --quiet; then

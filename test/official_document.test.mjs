@@ -96,6 +96,34 @@ test("coverage gate: every sitting member renders a bounded static document with
   assert.ok(largest > 2_000);
 });
 
+test("every sitting member with rows in the current roll-call tranche shows recorded votes on the served lookup", () => {
+  const tranche = json("site/data/people_domain_observations.json");
+  const servedVotes = JSON.parse(readFileSync(new URL("../site/data/person_votes_lookup.json", import.meta.url), "utf8"));
+  const tranchePersonIds = new Set(
+    (tranche.rows || [])
+      .map((row) => normalizeOfficialId(row?.person_id))
+      .filter(Boolean),
+  );
+  const expected = sitting.filter((id) => tranchePersonIds.has(id));
+  assert.ok(expected.length >= 45, `sitting members with roll-call rows: ${expected.length}`);
+  const missing = [];
+  let showing = 0;
+  for (const id of expected) {
+    const view = buildOfficialDocumentView(id, { ...lookups, personVotes: servedVotes });
+    const html = renderOfficialDocument(view);
+    const showsVote = (view?.vote_count || 0) > 0
+      && /data-official-votes-state="recorded"/.test(html)
+      && /data-official-votes="[1-9]\d*"/.test(html);
+    if (showsVote) showing += 1;
+    else missing.push(id);
+  }
+  assert.equal(
+    showing,
+    expected.length,
+    `sitting members with tranche rows and a recorded vote on the served page: ${showing} of ${expected.length} (missing ${missing.join(",")})`,
+  );
+});
+
 test("district card reads the overlay edges and never guesses when the overlay is unpublished", () => {
   const index = new Map();
   let pairs = 0;
