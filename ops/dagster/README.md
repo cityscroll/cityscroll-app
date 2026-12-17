@@ -24,6 +24,12 @@ After merge, re-sync the installed orchestration copy on the warehouse machine
 and reload the code location so the full schedule picks up the Git delivery
 asset and daily date tag.
 
+The first step of every refresh (`r2_pinned_inputs`) compares the loaded
+`cityscroll_dagster` sources with the checkout it has just synced and fails the
+run before any writer starts when they differ, naming the files. A daemon that
+was not reloaded after a merge therefore cannot run with steps missing. The same
+check runs by hand with `python -m cityscroll_dagster.runner <checkout>`.
+
 ## Local / Operator Setup
 
 ```bash
