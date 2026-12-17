@@ -61,6 +61,7 @@ test("the shipped manifest keeps current writers and refuses a live switch", () 
   assert.equal(hosted.ok, true);
   assert.equal(hosted.schema, ADMISSION_SCHEMA);
   assert.ok(hosted.admitted.some((row) => row.id === "resident-datasets"));
+  assert.ok(hosted.admitted.some((row) => row.id === "contracts-payments"));
   assert.ok(hosted.refused.some((row) => row.id === "shared-procurement-read-model"));
   assert.equal(hosted.ticket.credential, undefined);
   const warehouse = admit({ manifest: shipped, entry: "warehouse-job", phase: "acquire", scope: "owned" });
@@ -223,4 +224,35 @@ test("the command refuses an outage and writes a ticket only when acquisition is
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("contracts-payments can transfer and roll back without affecting sibling members", () => {
+  const transferred = transferMember(shipped, {
+    explicit: true,
+    member: "contracts-payments",
+    to: "warehouse",
+    entries: ["warehouse-job"],
+  });
+  assert.equal(transferred.ok, true);
+  assert.equal(transferred.manifest.members.find((row) => row.id === "contracts-payments").owner, "warehouse");
+  assert.equal(transferred.manifest.members.find((row) => row.id === "contracts-payments").epoch, 2);
+  assert.equal(transferred.manifest.members.find((row) => row.id === "resident-datasets").owner, "legacy");
+  assert.equal(transferred.manifest.members.find((row) => row.id === "resident-datasets").epoch, 1);
+
+  const deniedHosted = admit({
+    manifest: transferred.manifest,
+    entry: "hosted-all-tier",
+    phase: "acquire",
+    groups: ["contracts-payments"],
+  });
+  assert.equal(deniedHosted.ok, false);
+  assert.equal(deniedHosted.refused[0].code, "not_owner");
+
+  const restored = rollbackMember(transferred.manifest, {
+    explicit: true,
+    member: "contracts-payments",
+  });
+  assert.equal(restored.ok, true);
+  assert.equal(restored.manifest.members.find((row) => row.id === "contracts-payments").owner, "legacy");
+  assert.equal(restored.manifest.members.find((row) => row.id === "contracts-payments").epoch, 3);
 });
