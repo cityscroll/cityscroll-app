@@ -50,6 +50,25 @@ for directory in node_modules worker/node_modules warehouse/.venv; do
   fi
 done
 
+# The producer advanced the spine and awards pin rows to the cohort its
+# promoted group seals. Carry those rows into this tree before anything reads
+# the pin, then restore the pinned bytes, so every read model rebuilt below is
+# derived from the inputs the pull request pins. The rows are adopted only
+# when the producer's pin reproduces its own sealed model; otherwise the prior
+# pin stays and the newest group that matches it remains the reproducible one.
+procurement_input_pin=ops/first-class-refresh/contracts-awards-release-pin.json
+if [ -f "$source_checkout/tools/refresh_procurement_input_pins.mjs" ] \
+    && [ -f "$source_checkout/site/data/shared_procurement_read_model.json" ]; then
+  if "$node" "$source_checkout/tools/refresh_procurement_input_pins.mjs" --adopt \
+      --source-root "$source_checkout" --worktree "$PWD" \
+      && "$node" tools/hydrate_contracts_awards_release.mjs --disposable-tree; then
+    git add -u -- "$procurement_input_pin"
+  else
+    echo "The procurement input pin was not advanced. Retaining the prior pin." >&2
+    git checkout --quiet -- "$procurement_input_pin"
+  fi
+fi
+
 selection="$council,$roll,$codes,$pin,$agency"
 due="$("$node" tools/first_class_refresh.mjs --list-due --datasets "$selection" --now "$FIRST_CLASS_REFRESH_STARTED_AT")"
 due_count="$("$node" -p 'JSON.parse(require("node:fs").readFileSync(0)).due_count' <<< "$due")"

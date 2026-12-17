@@ -36,6 +36,7 @@ from cityscroll_dagster.runner import StepResult, run_step
 REPO = Path(__file__).resolve().parents[3]
 FIXTURE_HELPER = REPO / "test/helpers/procurement_producer_fixture.mjs"
 REBUILD = assets.PROCUREMENT_REBUILD_TOOL
+INPUT_PINS = assets.PROCUREMENT_INPUT_PIN_TOOL
 CENSUS = assets.DOE_CENSUS_TOOL
 SWITCHES = "tools/release_group_switches.mjs"
 GATE = "tools/refresh_owner_epoch.mjs"
@@ -373,7 +374,7 @@ class ProcurementProducerChainTest(unittest.TestCase):
         for switches, expected_steps in (
             ("stage=0 activate=0", []),
             ("stage=1 activate=0", ["stage"]),
-            ("stage=1 activate=1", ["stage", "promote"]),
+            ("stage=1 activate=1", ["stage", INPUT_PINS, INPUT_PINS, "promote"]),
         ):
             with self.subTest(switches=switches):
                 chain = RecordedChain(switches=switches)
@@ -382,6 +383,18 @@ class ProcurementProducerChainTest(unittest.TestCase):
                 self.assertEqual(chain.steps(), [REBUILD, SWITCHES, *gate, *expected_steps])
                 command = next(c for c in chain.commands if _script(c) == SWITCHES)
                 self.assertEqual(_flag(command, "--group"), "procurement")
+
+    def test_a_group_the_pin_set_cannot_reproduce_is_not_promoted(self) -> None:
+        chain = RecordedChain(fail=INPUT_PINS)
+        with self.assertRaisesRegex(RuntimeError, "Command failed"):
+            self._cohort(chain)
+        self.assertIn("stage", chain.steps())
+        self.assertNotIn("promote", chain.steps())
+
+        chain = RecordedChain()
+        self._cohort(chain)
+        modes = [command[2] for command in chain.commands if _script(command) == INPUT_PINS]
+        self.assertEqual(modes, ["--propose", "--check"])
 
     def test_failed_switch_resolution_blocks_publication(self) -> None:
         chain = RecordedChain(fail=SWITCHES)
