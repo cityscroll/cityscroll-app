@@ -528,7 +528,14 @@ class ProcurementProducerRealRebuildTest(unittest.TestCase):
         patcher = mock.patch.dict(os.environ, env)
         patcher.start()
         self.addCleanup(patcher.stop)
-        for name in ("CITYSCROLL_R2_PUBLISH_BUCKET", "CITYSCROLL_REFRESH_ENV_FILE", "PRODUCER_FIXTURE_FAIL"):
+        for name in (
+            "CITYSCROLL_R2_PUBLISH_BUCKET",
+            "CITYSCROLL_REFRESH_ENV_FILE",
+            "PRODUCER_FIXTURE_FAIL",
+            "CITYSCROLL_CHECKBOOK_PUBLISHER_SCRIPT",
+            "CITYSCROLL_DATA_STATE_DIR",
+            "CITYSCROLL_DATA_REVISION",
+        ):
             os.environ.pop(name, None)
 
     def _model(self) -> dict:
@@ -576,6 +583,59 @@ class ProcurementProducerRealRebuildTest(unittest.TestCase):
         self.assertEqual([_script(c) for c in commands], [REBUILD], "nothing was staged or promoted")
         receipt = json.loads((self.workspace / ".artifacts/procurement-producer-rebuild-receipt.json").read_text())
         self.assertEqual(receipt["status"], "failed")
+
+    def test_checkbook_fenced_publisher_is_skipped_unconfigured_and_invoked_when_configured(self) -> None:
+        result = next(assets.cohort_procurement(build_asset_context()))
+        self.assertEqual(result.metadata["checkbook_delivery"].value, {})
+
+        script = self.tmp / "checkbook-publish.mjs"
+        script.write_text("#!/usr/bin/env node\n", encoding="utf-8")
+        state_dir = self.tmp / "state"
+        state_dir.mkdir()
+        (state_dir / "ledger.sqlite").write_text("", encoding="utf-8")
+        revision = "a" * 40
+        recorded: list[list[str]] = []
+        real_run_step = assets.run_step
+
+        def intercept(command, **kwargs):
+            if len(command) >= 2 and Path(command[1]) == script:
+                recorded.append(list(command))
+                idx = command.index("--receipt-out") + 1
+                Path(command[idx]).write_text(json.dumps({
+                    "ok": True,
+                    "group_id": "20261217T120000Z-fixture12345",
+                    "generation": 1,
+                    "epoch": 2,
+                    "published_sha256": "b" * 64,
+                    "rows": 12,
+                    "vintage": RUN_AT,
+                    "run_key": "manual-dagster-test001",
+                    "admission": "manual",
+                }), encoding="utf-8")
+                return StepResult(command=list(command), returncode=0, duration_s=0.1, stdout_tail="", stderr_tail="")
+            return real_run_step(command, **kwargs)
+
+        later = "2026-12-15T05:15:00.000Z"
+        with mock.patch.dict(
+            os.environ,
+            {
+                "PRODUCER_FIXTURE_RUN_AT": later,
+                "PRODUCER_FIXTURE_SERIAL": "3",
+                "CITYSCROLL_CHECKBOOK_PUBLISHER_SCRIPT": str(script),
+                "CITYSCROLL_DATA_STATE_DIR": str(state_dir),
+                "CITYSCROLL_DATA_REVISION": revision,
+            },
+        ), mock.patch.object(assets, "run_step", intercept):
+            ctx = build_asset_context(run_tags={"cityscroll/admission": "manual", "cityscroll/checkbook_run_key": "manual-dagster-test001"})
+            configured = next(assets.cohort_procurement(ctx))
+
+        self.assertEqual(len(recorded), 1)
+        cmd = recorded[0]
+        self.assertIn("--installed", cmd)
+        self.assertIn("cityscroll-dagster", cmd)
+        self.assertIn(str((self.workspace / "site/data/analytics_payments.json").resolve()), cmd)
+        self.assertEqual(configured.metadata["checkbook_delivery"].value["group_id"], "20261217T120000Z-fixture12345")
+        self.assertEqual(configured.metadata["checkbook_delivery"].value["epoch"], 2)
 
 
 if __name__ == "__main__":
