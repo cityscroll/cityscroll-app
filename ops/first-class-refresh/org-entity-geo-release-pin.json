@@ -96,12 +96,12 @@
     },
     {
       "dataset_id": "district-activity",
-      "release_id": "20261211T153353Z-4d2ce00ae9ff",
+      "release_id": "20261217T010138Z-17b10a9af69c",
       "files": [
         {
           "path": "site/data/district_activity.json",
-          "sha256": "ccdf4705bde49d8aa2b180bff2be6d4ce80ccf5b0eb049750a9327e1ffb46f91",
-          "bytes": 11587927
+          "sha256": "17b10a9af69cc7e6a1b2d2a0f7d523e7c0745362623871b8c6392ad96ad7cf10",
+          "bytes": 11590971
         }
       ]
     },

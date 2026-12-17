@@ -6,10 +6,10 @@
   "representation": "family-sharded-compressed",
   "shard_schema": "cityscroll.keyword_search_index_shard.v1",
   "logical_index": {
-    "sha256": "308c92f6325531333800b8cc94d9cb96c08bdbc9fc868239635816550466d195",
-    "bytes": 87173080,
+    "sha256": "30582e01bf20a9c53d61b06d9c5f6b5665e4afe78d20c02bc951ea2182a6c61a",
+    "bytes": 87170534,
     "family_count": 12,
-    "document_count": 24239
+    "document_count": 24237
   },
   "build_receipt": {
     "source_artifacts": {
@@ -109,13 +109,13 @@
       "path": "community_boards.json.br",
       "gzip_path": "community_boards.json.gz",
       "document_count": 62,
-      "uncompressed_bytes": 92399,
-      "gzip_bytes": 6324,
-      "brotli_bytes": 5117,
-      "sha256": "053b9bef919916f361b3f7ef22555e16bdfce1ebd27c9423888936baf6734226",
-      "gzip_sha256": "9bc068b1a8c1a2dbd340a4d67ec7cd9f53172d5d44d31b22046e3833806b07d4",
-      "brotli_sha256": "40d6e9a2f91e12b776566cb3056afcfbd4eeaae3be95bc4d999ada7a0c8bebcc",
-      "receipt_sha256": "fa6059a998558059ad78dc8e20f9000528b1c1aea4ee56807d100cef485a5855"
+      "uncompressed_bytes": 92259,
+      "gzip_bytes": 6295,
+      "brotli_bytes": 5080,
+      "sha256": "da3b1fdfa09f4a071eb139f7127dcf489085b648756e2ea614c426ec2674b23e",
+      "gzip_sha256": "4deaae002490ec20be9f9e368aa8f86ae0dbe0e61c5e3a859aa8cef53efe197a",
+      "brotli_sha256": "03595e8094b3735e8a35c68564b0cf0b613c2bcf2dfab525a90de1aed0d66d72",
+      "receipt_sha256": "6a26693b3d235214b9e758f4be5f37cb9dbe0a4e671aa09b33e78f2e67a1b5fe"
     },
     {
       "family": "land",
@@ -134,14 +134,14 @@
       "family": "meetings",
       "path": "meetings.json.br",
       "gzip_path": "meetings.json.gz",
-      "document_count": 1284,
-      "uncompressed_bytes": 2737753,
-      "gzip_bytes": 208137,
-      "brotli_bytes": 112989,
-      "sha256": "bd29f8cbae83ed4504ec6f271351c526769a483d439d25ce8f65a11dd3499746",
-      "gzip_sha256": "74204ac8c8c6a13eddc8a4d694a28897698c29d84efb700c723542c5bb02091f",
-      "brotli_sha256": "87a1eb3bbcf400602572cb16024ce30e3a0c9258ff0b465ec919be14cf96af30",
-      "receipt_sha256": "4daf57a72cdc71f682bcbd3a109f9337ae021538cdbafb3388652c4db1ee4722"
+      "document_count": 1282,
+      "uncompressed_bytes": 2735595,
+      "gzip_bytes": 208392,
+      "brotli_bytes": 113287,
+      "sha256": "0c098d671742734c9bc8739ceec92f3629dc848a25fa89ec4766fbb1c61ce860",
+      "gzip_sha256": "eb985620293fc731abc2202b9368d36b4f5d3f6c04a7e2aee39ea1bcc56b7576",
+      "brotli_sha256": "7410749306adb4f1a23e9a3ebdc3f446d804b87ca0392800d9f22da10fcedc5b",
+      "receipt_sha256": "7de1c9151f7719a270d03419f92ae28e1d771e8724a9707b48de9987e6bdd05f"
     },
     {
       "family": "exams",
