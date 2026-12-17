@@ -244,10 +244,21 @@ test("people domain densifies beyond a single seed notice from roll_call only", 
   );
   assert.ok(noticeIds.size >= 2, `expected rows from ≥2 notices, got ${noticeIds.size}`);
   assert.ok(eventIds.size >= 2, `expected rows from ≥2 events, got ${eventIds.size}`);
-  // Honest limits: every row is a real named official (never tally-only invent).
+  // Honest limits: every row is a real named official (never tally-only invent)
+  // on a specific event item. A strict City Record notice join supplies
+  // request_id when one exists; a publisher item with no matched notice keeps
+  // the row without inventing a notice id.
+  assert.ok(
+    (people.rows || []).some((row) => String(row.request_id || "").trim()),
+    "expected at least one row tied to a strict City Record notice",
+  );
   for (const row of people.rows || []) {
     assert.ok(row.person_id && row.person_name, "person_id + person_name required");
-    assert.ok(row.request_id, "request_id ties the vote to a meeting-outcomes notice");
+    assert.ok(row.event_id && row.event_item_id, "event_id + event_item_id identify the roll-call item");
+    assert.ok(
+      row.request_id == null || String(row.request_id).trim(),
+      "request_id is either a notice id or absent, never an empty placeholder",
+    );
   }
 });
 

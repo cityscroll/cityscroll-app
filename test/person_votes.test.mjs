@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -21,7 +21,7 @@ import {
 
 const root = dirname(fileURLToPath(import.meta.url));
 const peoplePath = join(root, "../site/data/people_domain_observations.json");
-const lookupPath = join(root, "../site/data/person_votes_lookup.json");
+const receiptDir = join(root, "../site/data/legistar_sources/verification_receipts");
 
 test("normalizePersonId strips official: prefix", () => {
   assert.equal(normalizePersonId("official:7801"), "7801");
@@ -115,14 +115,32 @@ test("sortPersonVotes is stable newest-first", () => {
   assert.equal(sorted[0].event_date, "2026-03-01");
 });
 
-test("committed person_votes_lookup matches people densify field case", () => {
-  assert.ok(existsSync(peoplePath), "people_domain_observations required");
-  assert.ok(existsSync(lookupPath), "person_votes_lookup required — run tools/build_person_votes_lookup.mjs");
+test("person_votes_lookup built from the people densify matches its field case", () => {
   const people = JSON.parse(readFileSync(peoplePath, "utf8"));
-  const lookup = JSON.parse(readFileSync(lookupPath, "utf8"));
+  const eventIds = new Set(
+    (people.rows || []).map((row) => String(row?.event_id || "").trim()).filter(Boolean),
+  );
+  const receiptNames = readdirSync(receiptDir)
+    .filter((name) => /^official_(?:person_vote_retention|roll_call_session)_/.test(name) && name.endsWith(".json"))
+    .sort()
+    .reverse();
+  const receiptPath = receiptNames
+    .map((name) => join(receiptDir, name))
+    .find((candidate) => {
+      const receipt = JSON.parse(readFileSync(candidate, "utf8"));
+      const covered = new Set([
+        ...(receipt.by_event || []).map((row) => String(row?.event_id || "").trim()),
+        ...(receipt.session_coverage?.retained_event_ids || []).map((id) => String(id || "").trim()),
+        ...(receipt.session_coverage?.roll_call_event_ids || []).map((id) => String(id || "").trim()),
+      ].filter(Boolean));
+      return eventIds.size > 0 && [...eventIds].every((id) => covered.has(id));
+    }) || join(receiptDir, "official_person_vote_retention_2026-08-02.json");
+  const retentionReceipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+  const lookup = buildPersonVotesLookup(people, { retentionReceipt });
   assert.ok(lookup.schema_version >= 1);
   assert.ok(lookup.person_count >= 1);
   assert.ok(lookup.by_person_id && typeof lookup.by_person_id === "object");
+  assert.equal(lookup.coverage.retained_event_count, eventIds.size);
 
   for (const id of PERSON_VOTES_DEMO_IDS) {
     const bag = personVotesForId(lookup, id);
@@ -135,12 +153,15 @@ test("committed person_votes_lookup matches people densify field case", () => {
     );
   }
 
-  // Rebuild from people domain yields same person set (not necessarily byte-identical
-  // if retrieval stamps differ — person ids must align).
-  const rebuilt = buildPersonVotesLookup(people);
-  assert.equal(rebuilt.person_count, lookup.person_count);
-  for (const id of Object.keys(lookup.by_person_id)) {
-    assert.ok(rebuilt.by_person_id[id], `rebuild retains person ${id}`);
+  // The lookup covers every named official in the people snapshot.
+  const peopleIds = new Set();
+  for (const row of people.rows || []) {
+    const id = String(row?.person_id || "").trim();
+    if (id && String(row?.person_name || "").trim()) peopleIds.add(id);
+  }
+  assert.equal(lookup.person_count, peopleIds.size);
+  for (const id of peopleIds) {
+    assert.ok(lookup.by_person_id[id], `lookup retains person ${id}`);
   }
 });
 

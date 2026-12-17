@@ -35,6 +35,11 @@
 # The organization, entity, and geography cohort is served the same way. Pages
 # does not upload the certified-business directory, entity intelligence,
 # district activity, committee graph, agency obligations, or ZAP tax-lot lookup.
+# data/people_domain_observations.json is the person-level roll-call observation
+# snapshot that the entity-intelligence and person-votes builders read from the
+# repository. No browser route or Pages handler fetches it, and a scheduled
+# Council session refresh grew it past the Pages refresh-headroom mark, so it
+# remains a repository builder input rather than a published file.
 #
 # The list below is parsed as consecutive "  - value" lines. A comment inside
 # either list ends it, so keep prose here.
@@ -52,6 +57,7 @@ exclude:
   - PAPERCUTS.md
   - backlog
   - data/ocp_awards_warehouse_lookup.json
+  - data/people_domain_observations.json
   - data/passport_checkbook_crosswalk.json
   - data/passport_sources/retained_contract_families.json
   - data/procurement_browse_rows.json

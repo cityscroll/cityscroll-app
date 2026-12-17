@@ -131,11 +131,23 @@ test("roll-call votes are bounded, exact-id only and honestly unstated when abse
   assert.match(html, new RegExp(`id="official-skim" href="/officials/${voted}/\\?tab=profile#official-skim"`));
 
   // Rows filed under another id are not this member's rows.
-  const other = sitting.find((id) => !personVotes.by_person_id[id]);
-  assert.ok(other, "expected a sitting member outside the committed roll-call rows");
+  const other = sitting.find((id) => id !== voted);
+  assert.ok(other, "expected a second sitting member for the exact-id check");
+  const withoutOther = {
+    ...personVotes,
+    by_person_id: { ...personVotes.by_person_id },
+    ...(personVotes.member_vote_states
+      ? { member_vote_states: { ...personVotes.member_vote_states } }
+      : {}),
+  };
+  delete withoutOther.by_person_id[other];
+  if (withoutOther.member_vote_states) delete withoutOther.member_vote_states[other];
   const misfiled = { ...personVotes, by_person_id: { [other]: personVotes.by_person_id[voted] } };
   assert.equal(buildOfficialDocumentView(other, { ...lookups, personVotes: misfiled }).vote_count, 0);
-  const unstated = renderOfficialDocument(buildOfficialDocumentView(other, lookups));
+  const unstated = renderOfficialDocument(buildOfficialDocumentView(other, {
+    ...lookups,
+    personVotes: withoutOther,
+  }));
   assert.match(unstated, /data-official-votes="0"/);
   assert.match(unstated, /It does not say how, or whether, this member voted\./);
   assert.doesNotMatch(unstated, /\b0 (?:recorded|roll-call) votes\b/);
@@ -144,8 +156,9 @@ test("roll-call votes are bounded, exact-id only and honestly unstated when abse
 test("session vote states keep recorded members, an unaffected member, and a completed collection with no roll call", () => {
   const canary = sitting[0];
   const second = sitting[1];
-  const negative = sitting.find((id) => id !== canary && id !== second && !personVotes.by_person_id[id]);
-  assert.ok(canary && second && negative);
+  const negative = sitting.find((id) => id !== canary && id !== second);
+  const untouched = sitting.find((id) => id !== canary && id !== second && id !== negative);
+  assert.ok(canary && second && negative && untouched);
   const vote = {
     vote: "Affirmative",
     matter_id: "77",
@@ -157,10 +170,13 @@ test("session vote states keep recorded members, an unaffected member, and a com
     agency_name: "City Council",
     action: "Approved",
   };
+  const withoutUnrecorded = { ...personVotes.by_person_id };
+  delete withoutUnrecorded[negative];
+  delete withoutUnrecorded[untouched];
   const synthetic = {
     ...personVotes,
     by_person_id: {
-      ...personVotes.by_person_id,
+      ...withoutUnrecorded,
       [canary]: {
         person_id: canary,
         person_name: people.by_person_id[canary].person_name,
@@ -191,8 +207,7 @@ test("session vote states keep recorded members, an unaffected member, and a com
   assert.match(negativeHtml, /data-official-votes-state="no_recorded_vote"/);
   assert.doesNotMatch(negativeHtml, /\b0 (?:recorded|roll-call) votes\b/);
 
-  const untouched = sitting.find((id) => id !== canary && id !== second && id !== negative && !synthetic.by_person_id[id]);
-  assert.ok(untouched, "expected a sitting member outside this fixture");
+  assert.equal(synthetic.by_person_id[untouched], undefined);
   const untouchedHtml = renderOfficialDocument(buildOfficialDocumentView(untouched, withStates));
   assert.match(untouchedHtml, /data-official-votes-state="unstated"/);
 

@@ -154,7 +154,10 @@ export function buildPersonVotesLookup(peopleDocOrRows, opts = {}) {
       };
       byId.set(v.person_id, bag);
     }
-    if (bag.votes.length >= limitPerPerson) continue;
+    // The bounded profile keeps the newest per-person rows plus every
+    // notice-matched session row, so a strict notice join is never dropped by
+    // the recency cap.
+    if (bag.votes.length >= limitPerPerson && !(sessionRollCall && v.request_id)) continue;
     // Dedupe on the exact recorded row — the agenda item, not just the matter.
     // Two notices announcing one meeting repeat one row; two agenda items at one
     // meeting are two rows and both are kept.

@@ -34,7 +34,7 @@ function retentionReceiptPathForPeople(peopleDoc = null) {
   const fallback = path.join(RECEIPT_DIR, "official_person_vote_retention_2026-08-02.json");
   try {
     const names = readdirSync(RECEIPT_DIR)
-      .filter((name) => name.startsWith("official_person_vote_retention_") && name.endsWith(".json"))
+      .filter((name) => /^official_(?:person_vote_retention|roll_call_session)_/.test(name) && name.endsWith(".json"))
       .sort()
       .reverse();
     const eventIds = new Set(
@@ -44,7 +44,11 @@ function retentionReceiptPathForPeople(peopleDoc = null) {
       const candidate = path.join(RECEIPT_DIR, name);
       try {
         const receipt = JSON.parse(readFileSync(candidate, "utf8"));
-        const receiptEvents = new Set((receipt.by_event || []).map((row) => String(row?.event_id || "").trim()));
+        const receiptEvents = new Set([
+          ...(receipt.by_event || []).map((row) => String(row?.event_id || "").trim()),
+          ...(receipt.session_coverage?.retained_event_ids || []).map((id) => String(id || "").trim()),
+          ...(receipt.session_coverage?.roll_call_event_ids || []).map((id) => String(id || "").trim()),
+        ].filter(Boolean));
         if (eventIds.size && [...eventIds].every((id) => receiptEvents.has(id))) return candidate;
       } catch {
         // Ignore an incomplete receipt and continue to the prior dated receipt.

@@ -1,0 +1,83 @@
+{
+  "schema": "cityscroll.first_class_refresh_run_history.v1",
+  "generated_at": "2026-12-17T03:33:16.897Z",
+  "run": {
+    "run_id": "local:2026-12-17T03:33:16.897Z",
+    "github_run_id": null,
+    "run_url": null,
+    "trigger": "schedule",
+    "started_at": "2026-12-17T01:56:46Z",
+    "finished_at": "2026-12-17T03:33:16.897Z",
+    "code_revision": "dbaa9661cf7f60caa45b23fcb4c7051f3282ed6c"
+  },
+  "total": 6,
+  "due_count": 3,
+  "published_count": 1,
+  "datasets": [
+    {
+      "id": "agency-procurement-history",
+      "public_artifact_path": "site/data/agency_procurement_history.json",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "succeeded",
+      "rebuild_status": "succeeded",
+      "published": false
+    },
+    {
+      "id": "city-record-pin-chain",
+      "public_artifact_path": "site/data/city_record_pin_chain_warehouse_lookup.json",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
+      "rebuild_status": "not_applicable",
+      "published": false
+    },
+    {
+      "id": "official-roll-call-session",
+      "public_artifact_path": "site/data/person_votes_lookup.json",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "not_applicable",
+      "rebuild_status": "succeeded",
+      "published": false
+    },
+    {
+      "id": "procurement-codes-naics-2022",
+      "public_artifact_path": "site/data/procurement_codes/naics-2022.json",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
+      "rebuild_status": "not_applicable",
+      "published": false
+    },
+    {
+      "id": "procurement-codes-nyc-commodity-directory",
+      "public_artifact_path": "site/data/procurement_codes/nyc-commodity-status.json",
+      "due": false,
+      "acquisition_status": "not_due",
+      "builder_status": "not_due",
+      "rebuild_status": "not_applicable",
+      "published": false
+    },
+    {
+      "id": "upcoming-council-meetings",
+      "public_artifact_path": "site/data/upcoming_council_meetings.json",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "succeeded",
+      "rebuild_status": "succeeded",
+      "published": true
+    }
+  ],
+  "prior_runs": [
+    {
+      "run_id": "local:2026-12-16T03:21:19.110Z",
+      "trigger": "schedule",
+      "started_at": "2026-12-16T02:51:27Z",
+      "finished_at": "2026-12-16T03:21:19.110Z",
+      "due_count": 3,
+      "published_count": 0,
+      "receipt_sha256": "sha256:e38bbf1164b42927a658c6e4fc25ee3f4b7e0f672c6db11b5f3471084e06d2a3"
+    }
+  ]
+}
