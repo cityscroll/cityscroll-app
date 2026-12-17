@@ -252,6 +252,8 @@ jobs:
             _site/artifact-manifest.json
             _site/data/first_class_freshness_report.json
           if-no-files-found: warn
+          overwrite: true
+          include-hidden-files: true
 
   smoke:
     name: Pages host live URL smoke
@@ -269,6 +271,7 @@ jobs:
       - name: Download release-surface receipt from deploy job
         uses: actions/download-artifact@v4
         with:
+          name: cloudflare-pages-release-evidence-${{ github.run_id }}
           path: .
           merge-multiple: true
       - name: Resolve smoke origin (preview deploy or production alias)
@@ -385,6 +388,8 @@ jobs:
             .artifacts/procurement-disclosure-production-readback.json
             .artifacts/procurement-disclosure-readiness.json
           if-no-files-found: warn
+          overwrite: true
+          include-hidden-files: true
       - name: Upload parity report
         if: always() && needs.deploy.outputs.is_preview != 'true'
         uses: actions/upload-artifact@v4
