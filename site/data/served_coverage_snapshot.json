@@ -41,18 +41,18 @@
       "state": "measured",
       "value": 19,
       "counting_rule_key": "coverage_rule_source_represented",
-      "evidence_vintage": "2026-08-06T00:00:00.000Z"
+      "evidence_vintage": "2026-05-26T00:00:00.000Z"
     },
     {
       "metric_id": "served_record_sets",
       "state": "measured",
       "value": 20,
       "counting_rule_key": "coverage_rule_unit_published",
-      "evidence_vintage": "2026-08-06T00:00:00.000Z"
+      "evidence_vintage": "2026-05-26T00:00:00.000Z"
     }
   ],
   "evidence_vintage": {
-    "oldest": "2026-08-06T00:00:00.000Z",
+    "oldest": "2026-05-26T00:00:00.000Z",
     "newest": "2026-12-16T21:22:06.498Z"
   },
   "domains": [
@@ -187,7 +187,7 @@
           "source_id": "city-record",
           "source_name": "City Record Online",
           "state": "measured",
-          "value": 1243,
+          "value": 1241,
           "evidence_vintage": "2026-12-10T22:52:06.314Z",
           "vintage_field": "sources.city_record.generated_at",
           "vintage_basis": "single"
@@ -264,7 +264,7 @@
           "source_id": "nyc-council-members",
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
-          "value": 2198,
+          "value": 1374,
           "evidence_vintage": "2026-12-10T22:55:11.776Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
@@ -441,7 +441,7 @@
           "source_name": "Community Districts",
           "state": "measured",
           "value": 59,
-          "evidence_vintage": "2026-11-02T00:00:00.000Z",
+          "evidence_vintage": "2026-05-26T00:00:00.000Z",
           "vintage_field": "boundary_vintage",
           "vintage_basis": "single"
         }
