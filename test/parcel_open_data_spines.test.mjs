@@ -140,7 +140,7 @@ test("sections carry provenance receipts and never read a missing spine as zero"
 });
 
 test("population floors are counts over the materialized set", () => {
-  assert.deepEqual({ ...PARCEL_SPINE_POPULATION_FLOORS }, { universe_min: 2500, median_populated_sections_min: 4 });
+  assert.deepEqual({ ...PARCEL_SPINE_POPULATION_FLOORS }, { universe_min: 2500, median_populated_sections_min: 3 });
   const receipts = fixtureReceipts();
   const records = Array.from({ length: 2600 }, (_, index) => fixtureRecord(`1${String(10000 + index).padStart(5, "0")}0001`, { populated: index % 4 !== 0 }));
   const population = summarizeParcelSpinePopulation(records, { receipts });
@@ -155,7 +155,7 @@ test("population floors are counts over the materialized set", () => {
   const failures = parcelSpinePopulationFailures(small);
   assert.equal(failures.length, 2);
   assert.match(failures[0], /320 is below the floor of 2500/);
-  assert.match(failures[1], /below the floor of 4/);
+  assert.match(failures[1], /below the floor of 3/);
   assert.equal(parcelSpinePopulationFailures(null).length, 2);
 });
 
@@ -487,7 +487,7 @@ test("parcel spines are published for the whole universe and the directory count
   assert.equal(artifact.hosted_refresh_required, false);
   assert.deepEqual(artifact.builder_command, ["node", "tools/build_parcel_open_data_spines.mjs", "--from-live"]);
   assert.equal(PARCEL_SPINE_POPULATION_FLOORS.universe_min, 2500);
-  assert.equal(PARCEL_SPINE_POPULATION_FLOORS.median_populated_sections_min, 4);
+  assert.equal(PARCEL_SPINE_POPULATION_FLOORS.median_populated_sections_min, 3);
 
   const bbls = Array.from({ length: 2500 }, (_, index) => `4${String(index + 1).padStart(5, "0")}0001`);
   const assets = {

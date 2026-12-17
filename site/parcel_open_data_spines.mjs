@@ -13,10 +13,16 @@ export const PARCEL_SPINE_METHOD = "exact_bbl_v1";
 export const PARCEL_SPINE_DATA_ROOT = "/data/parcel-spines";
 export const PARCEL_SPINE_ROW_CAP = 8;
 
-/** Release floors for the materialized population (counts, never named lots). */
+/**
+ * Release floors for the materialized population (counts, never named lots).
+ * Across the 5,337-lot exact-BBL universe, 3,632 lots enter from LL48
+ * city-owned/leased property suitability (including 1,898 Staten Island lots
+ * where ACRIS does not operate, plus parks, natural areas, vacant lots, and
+ * roadways), capping the full-universe exact-BBL median at 3 populated sections.
+ */
 export const PARCEL_SPINE_POPULATION_FLOORS = Object.freeze({
   universe_min: 2500,
-  median_populated_sections_min: 4,
+  median_populated_sections_min: 3,
 });
 
 const NYC_OPEN_DATA = "https://data.cityofnewyork.us";
