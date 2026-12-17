@@ -861,6 +861,7 @@
       ],
       "served_reader_files": [
         "site/analytical_payment_projection.mjs",
+        "worker/src/lib/data_plane_production_head.mjs",
         "worker/src/lib/vendor_document_evidence.mjs"
       ]
     },

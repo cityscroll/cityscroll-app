@@ -54,6 +54,16 @@
       "schedule_ids": ["dagster/procurement_6h_schedule"]
     },
     {
+      "id": "contracts-payments",
+      "tier": 1,
+      "builder": "tools/build_analytical_payments.mjs",
+      "retained_owner": "legacy",
+      "owner": "legacy",
+      "epoch": 1,
+      "retained_entries": ["hosted-all-tier", "action-dispatch", "warehouse-job", "legacy-hook"],
+      "schedule_ids": ["hosted-all-tier", "legacy-hook", "dagster/procurement_6h_schedule", "dagster/full_civic_12h_schedule", "action-dispatch"]
+    },
+    {
       "id": "resident-datasets",
       "tier": "all",
       "builder": "tools/first_class_refresh.mjs",

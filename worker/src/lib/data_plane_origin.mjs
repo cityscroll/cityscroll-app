@@ -14,6 +14,10 @@ import {
   normalizeServedDataPath,
 } from "./data_plane_manifest.mjs";
 import { handleGroupReadRequest, isGroupReadPath } from "./data_plane_groups.mjs";
+import {
+  handleCheckbookProductionHeadDataRequest,
+  handlePublicGroupReleaseRead,
+} from "./data_plane_production_head.mjs";
 
 const DEFAULT_CHANNEL_CACHE_TTL_MS = 30_000;
 
@@ -77,8 +81,13 @@ export async function handleDataPlaneRequest(request, env, {
   // The release namespace is answered here and never falls through to the
   // static mirror: a path in it is a group read or an honest 404.
   if (isGroupReadPath(servedPath)) {
+    const publicGroupRead = await handlePublicGroupReleaseRead(request, env, servedPath);
+    if (publicGroupRead) return publicGroupRead;
     return handleGroupReadRequest(request, env, servedPath, { loadChannel: groupLoadChannel });
   }
+
+  const productionHeadResponse = await handleCheckbookProductionHeadDataRequest(request, env, servedPath);
+  if (productionHeadResponse) return productionHeadResponse;
 
   const channel = env.DATA_PLANE_CHANNEL || "production";
   const manifest = await loadChannel(env.DATA_PLANE, channel);
