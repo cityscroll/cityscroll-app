@@ -1,5 +1,6 @@
 """Legacy item routes preserve viewport and focus across document forwarding."""
 import functools
+import json
 import pathlib
 import sys
 import threading
@@ -58,10 +59,31 @@ def assert_item_landing(page, selector):
     )
 
 
+def read_site_lookup(public_root, name):
+    for root in (public_root, ROOT / "site"):
+        path = root / "data" / name
+        if path.is_file():
+            return json.loads(path.read_text(encoding="utf-8"))
+    raise FileNotFoundError(f"missing {name} beside the served site")
+
+
 def main():
     # Browser checks must use the Pages-shaped artifact because the homepage
     # imports shared capability modules that are published beside site assets.
     public_root = ROOT / "_site" if (ROOT / "_site" / "index.html").is_file() else ROOT / "site"
+    votes_lookup = read_site_lookup(public_root, "person_votes_lookup.json")
+    person_hub = read_site_lookup(public_root, "person_hub_lookup.json")
+    voted_ids = {
+        str(person_id)
+        for person_id, bag in (votes_lookup.get("by_person_id") or {}).items()
+        if isinstance(bag, dict) and bag.get("votes")
+    }
+    official_ids = sorted(
+        (str(person_id) for person_id in (person_hub.get("by_person_id") or {}) if str(person_id).isdigit()),
+        key=int,
+    )
+    no_vote_id = next((person_id for person_id in official_ids if person_id not in voted_ids), "")
+    assert no_vote_id, "expected an official with no rows in the current roll-call tranche"
     handler = functools.partial(QuietHandler, directory=str(public_root))
     server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -175,9 +197,21 @@ def main():
             wait_for_locator(paladino.locator('.official-committee-memberships'), label="Paladino committee memberships")
             assert paladino.locator('.official-committee-memberships a[href^="/committees/"]').count() > 0
             assert "Provisional: destination not verified" not in paladino.locator("#entityview").inner_text()
-            assert paladino.locator('.official-walk-link[href$="#official-skim"]').count() == 0
+            assert "7811" in voted_ids, "Paladino should have rows in the current roll-call tranche"
+            assert paladino.locator('.official-walk-link[href$="#official-skim"]').count() == 1
             assert paladino.locator('.local-constellation').count() == 0
             paladino.close()
+
+            no_votes = browser.new_page(viewport={"width": 1440, "height": 900})
+            install_routes(no_votes)
+            no_votes.goto(base + f"officials/{no_vote_id}/", wait_until="load")
+            wait_for_locator(
+                no_votes.locator(f'#official-skim[data-official-id="{no_vote_id}"]'),
+                label=f"official {no_vote_id} profile without roll-call rows",
+            )
+            assert no_votes.locator("#official-skim").get_attribute("data-precompute-votes") == "0"
+            assert no_votes.locator('.official-walk-link[href$="#official-skim"]').count() == 0
+            no_votes.close()
 
             bare = browser.new_page(viewport={"width": 1440, "height": 900})
             install_routes(bare)
