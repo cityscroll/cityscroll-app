@@ -123,6 +123,35 @@ export function resealHydratedInputDigest(rootDir, { reason = null } = {}) {
  * artifact derived from the group disagrees with the model CI reconstructs.
  * An unhydrated checkout is reproducible by definition.
  */
+const SOURCE_INPUT_PATHS = [SPINE_SOURCE_PATH, AWARDS_SOURCE_PATH, MTA_SOURCE_PATH];
+
+/** The source cohort a checkout's pinned procurement inputs describe. */
+export function checkoutProcurementSourceCohort(rootDir) {
+  const missing = SOURCE_INPUT_PATHS.filter((relative) => !existsSync(path.join(rootDir, relative)));
+  if (missing.length) return { cohort: null, missing };
+  const [spineBytes, awardsBytes, mtaBytes] = SOURCE_INPUT_PATHS.map((relative) => readFileSync(path.join(rootDir, relative)));
+  return { cohort: sourceCohortFromBytes({ spineBytes, awardsBytes, mtaBytes }), missing: [] };
+}
+
+/** Compare a model's sealed source cohort with the checkout's pinned inputs. */
+export function sealedCohortMatchesCheckout(sealed, checkout) {
+  if (!fingerprintFromSourceCohort(sealed)) {
+    return { reproducible: false, mismatched: [], reason: "the procurement model has no sealed source cohort" };
+  }
+  if (!checkout) {
+    return { reproducible: false, mismatched: [], reason: "checkout procurement inputs are unavailable" };
+  }
+  const mismatched = [];
+  for (let index = 0; index < checkout.sources.length; index += 1) {
+    const mine = checkout.sources[index];
+    const theirs = sealed.sources[index];
+    if (mine.sha256 !== theirs.sha256) {
+      mismatched.push({ role: mine.role, path: mine.path, group_sha256: theirs.sha256, checkout_sha256: mine.sha256 });
+    }
+  }
+  return { reproducible: mismatched.length === 0, mismatched };
+}
+
 export function hydratedGroupReproducibility(rootDir, { hydration = inspectHydratedInput(rootDir) } = {}) {
   if (hydration.state === "absent") return { state: "not_hydrated", reproducible: true, group_id: null, mismatched: [] };
   const groupId = hydration.receipt?.group_id || null;
@@ -138,22 +167,18 @@ export function hydratedGroupReproducibility(rootDir, { hydration = inspectHydra
   if (!fingerprintFromSourceCohort(sealed)) {
     return { state: "hydrated", reproducible: false, group_id: groupId, mismatched: [], reason: "the hydrated procurement model has no sealed source cohort" };
   }
-  const paths = [SPINE_SOURCE_PATH, AWARDS_SOURCE_PATH, MTA_SOURCE_PATH];
-  const missing = paths.filter((relative) => !existsSync(path.join(rootDir, relative)));
+  const { cohort: checkout, missing } = checkoutProcurementSourceCohort(rootDir);
   if (missing.length) {
     return { state: "hydrated", reproducible: false, group_id: groupId, mismatched: [], reason: `checkout is missing procurement inputs: ${missing.join(", ")}` };
   }
-  const [spineBytes, awardsBytes, mtaBytes] = paths.map((relative) => readFileSync(path.join(rootDir, relative)));
-  const checkout = sourceCohortFromBytes({ spineBytes, awardsBytes, mtaBytes });
-  const mismatched = [];
-  for (let index = 0; index < checkout.sources.length; index += 1) {
-    const mine = checkout.sources[index];
-    const theirs = sealed.sources[index];
-    if (mine.sha256 !== theirs.sha256) {
-      mismatched.push({ role: mine.role, path: mine.path, group_sha256: theirs.sha256, checkout_sha256: mine.sha256 });
-    }
-  }
-  return { state: "hydrated", reproducible: mismatched.length === 0, group_id: groupId, mismatched };
+  const comparison = sealedCohortMatchesCheckout(sealed, checkout);
+  return {
+    state: "hydrated",
+    reproducible: comparison.reproducible,
+    group_id: groupId,
+    mismatched: comparison.mismatched,
+    ...(comparison.reason ? { reason: comparison.reason } : {}),
+  };
 }
 
 export function describeGroupReproducibility(result) {

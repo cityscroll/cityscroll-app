@@ -142,7 +142,7 @@ While no group is active, the registry pass still publishes the members one by o
 
 ## Reading a release group
 
-An active group is read through one namespace, `/data/releases/procurement/`, served by the same Worker route on the apex and API hosts (`worker/src/lib/data_plane_groups.mjs`). It is off unless `DATA_PLANE_GROUP_READS` is `"true"`, and it answers only for the procurement group.
+An active group is read through one namespace, `/data/releases/procurement/`, served by the same Worker route on the apex and API hosts (`worker/src/lib/data_plane_groups.mjs`). The namespace also serves `history.json`, a bounded newest-first list of group ids this channel promoted from its own promotion receipts; the hosted refresh uses it to select the newest group whose sealed source cohort matches the checkout's pinned inputs. The namespace is off unless `DATA_PLANE_GROUP_READS` is `"true"`, and it answers only for the procurement group.
 
 | Route | What it is |
 | --- | --- |

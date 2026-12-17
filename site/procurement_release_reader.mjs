@@ -23,6 +23,8 @@
  * Both the Pages edge (over HTTP to the fixed apex data origin) and the Worker
  * (in process, over the bucket binding) read through a `transport(path)` that
  * returns a Response, so the two surfaces share one resolver and one selector.
+ * The public group history lists promoted group ids newest-first so a checkout
+ * can select a group whose sealed source cohort matches its pinned inputs.
  */
 import { PUBLIC_GROUP_ID_RE } from "../worker/src/lib/data_plane_manifest.mjs";
 import { procurementShardPathForId } from "./procurement_read_model_shards.mjs";
@@ -30,6 +32,8 @@ import { procurementShardPathForId } from "./procurement_read_model_shards.mjs";
 export const PROCUREMENT_GROUP_ORIGIN = "https://api.cityscroll.org";
 export const PROCUREMENT_GROUP_HEAD_PATH = "/data/releases/procurement/head.json";
 export const PROCUREMENT_GROUP_HEAD_SCHEMA = "cityscroll.procurement_group_head.v1";
+export const PROCUREMENT_GROUP_HISTORY_PATH = "/data/releases/procurement/history.json";
+export const PROCUREMENT_GROUP_HISTORY_SCHEMA = "cityscroll.procurement_group_history.v1";
 export const PROCUREMENT_GROUP_VIEW_SCHEMA = "cityscroll.procurement_group_descriptor.v1";
 export const PROCUREMENT_MANIFEST_MEMBER_PATH = "shared_procurement_read_model.json";
 export const PROCUREMENT_MANIFEST_SCHEMA = "cityscroll.shared_procurement_read_model.v1";
@@ -214,10 +218,12 @@ function groupHandle({ transport, view, verifyBytes, staleMembers = [] }) {
  * fetches and checks that group's descriptor.
  */
 export async function resolveGroupCandidates({ transport, now, requiredMembers = [PROCUREMENT_MANIFEST_DATASET],
-  maxAgeHours = PROCUREMENT_GROUP_MAX_AGE_HOURS, supportedMajors = SUPPORTED_GROUP_SCHEMA_MAJORS, verifyBytes = false, pinnedGroupId = null, allowStale = false }) {
+  maxAgeHours = PROCUREMENT_GROUP_MAX_AGE_HOURS, supportedMajors = SUPPORTED_GROUP_SCHEMA_MAJORS, verifyBytes = false, pinnedGroupId = null, candidateGroupIds = null, allowStale = false }) {
   if (typeof now !== "function") throw new Error("resolveGroupCandidates requires the caller's clock as now()");
   let ids;
-  if (pinnedGroupId) {
+  if (candidateGroupIds) {
+    ids = [...new Set(candidateGroupIds)].filter((groupId) => PUBLIC_GROUP_ID_RE.test(String(groupId || "")));
+  } else if (pinnedGroupId) {
     ids = [pinnedGroupId];
   } else {
     let head;

@@ -2,8 +2,8 @@
   "schema": "cityscroll.architecture-evidence-entry.v1",
   "id": "cityscroll-engineering/procurement-group-readers-and-hydration",
   "status": "implemented",
-  "fingerprint": "procurement-group-readers-and-hydration.v1-one-group-per-request-and-build",
-  "updated_at": "2026-12-02T00:00:00.000Z",
+  "fingerprint": "procurement-group-readers-and-hydration.v2-checkout-matched-group-selection",
+  "updated_at": "2026-12-17T00:00:00.000Z",
   "projections": [
     {
       "id": "release-group-read-route",

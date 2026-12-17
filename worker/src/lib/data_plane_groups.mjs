@@ -10,6 +10,10 @@
  *       The mutable head: the active group id and its predecessor. A caller
  *       resolves it once at the start of a request or build and then names the
  *       group in every later read. Served with revalidation, never cached.
+ *   GET /data/releases/procurement/history.json
+ *       A bounded newest-first list of group ids this channel promoted, read
+ *       from its own promotion receipts. Used to choose a group whose sealed
+ *       inputs match a checkout when the active head does not.
  *   GET /data/releases/procurement/<group_id>/descriptor.json
  *       The bounded public view of one group: member releases and, for each
  *       registered member path, its digest and length.
@@ -40,12 +44,17 @@ import {
 } from "./data_plane_manifest.mjs";
 
 export const GROUP_HEAD_SCHEMA = "cityscroll.procurement_group_head.v1";
+export const GROUP_HISTORY_SCHEMA = "cityscroll.procurement_group_history.v1";
 export const GROUP_VIEW_SCHEMA = "cityscroll.procurement_group_descriptor.v1";
 export const PROCUREMENT_GROUP_NAME = "procurement";
 export const GROUP_READ_PREFIX = "data/releases/procurement/";
 export const GROUP_READ_NAMESPACE = "data/releases/";
 /** A public view lists at most this many files; a group beyond it is not served. */
 export const MAX_GROUP_VIEW_FILES = 512;
+/** Bound the history scan so one read never fans out without limit. */
+const MAX_HISTORY_GROUPS = 64;
+const MAX_HISTORY_RECEIPT_READS = 192;
+const PROMOTION_RECEIPT_KEY_RE = /^receipts\/procurement\/(\d{8}T\d{6}Z-[a-f0-9]{12})-(?:promoted|already-active)-\d{8}T\d{6}Z\.json$/;
 
 const VIEW_CACHE_LIMIT = 4;
 const IMMUTABLE_CACHE = "public, max-age=31536000, immutable";
@@ -68,6 +77,7 @@ export function parseGroupReadPath(servedPath) {
   if (!servedPath?.startsWith(GROUP_READ_PREFIX)) return null;
   const rest = servedPath.slice(GROUP_READ_PREFIX.length);
   if (rest === "head.json") return { kind: "head" };
+  if (rest === "history.json") return { kind: "history" };
   const slash = rest.indexOf("/");
   if (slash < 1) return null;
   const groupId = rest.slice(0, slash);
@@ -229,6 +239,57 @@ async function isPromotedGroup(bucket, groupId, active, channel) {
   return false;
 }
 
+async function promotionReceiptMatchesChannel(bucket, key, groupId, channel) {
+  let stored;
+  try { stored = await bucket.get(key); } catch { return false; }
+  let receipt = null;
+  try { receipt = stored ? await stored.json() : null; } catch { receipt = null; }
+  return receipt?.schema === RECEIPT_SCHEMA
+    && receipt.kind === "promote"
+    && receipt.status === "promoted"
+    && receipt.group_name === PROCUREMENT_GROUP_NAME
+    && receipt.group_id === groupId
+    && receipt.channel === channel;
+}
+
+async function promotedGroupHistory(bucket, active, channel) {
+  const keysByGroup = new Map();
+  const addCandidate = (groupId, key = null) => {
+    if (!PUBLIC_GROUP_ID_RE.test(String(groupId || ""))) return;
+    const keys = keysByGroup.get(groupId) || [];
+    if (key) keys.push(key);
+    keysByGroup.set(groupId, keys);
+  };
+  addCandidate(active?.group_id);
+  if (active?.previous_group_id !== active?.group_id) addCandidate(active?.previous_group_id);
+  let listed = null;
+  try {
+    listed = await bucket.list({ prefix: `receipts/${PROCUREMENT_GROUP_NAME}/`, limit: 1000 });
+  } catch {
+    listed = null;
+  }
+  for (const object of Array.isArray(listed?.objects) ? listed.objects : []) {
+    const key = object?.key;
+    if (typeof key !== "string") continue;
+    const match = PROMOTION_RECEIPT_KEY_RE.exec(key);
+    if (match) addCandidate(match[1], key);
+  }
+  const newestFirst = [...keysByGroup.keys()].sort((a, b) => b.localeCompare(a)).slice(0, MAX_HISTORY_GROUPS);
+  let reads = 0;
+  const promoted = [];
+  for (const groupId of newestFirst) {
+    const listedKeys = keysByGroup.get(groupId) || [];
+    let valid = groupId === active?.group_id || groupId === active?.previous_group_id;
+    for (const key of listedKeys) {
+      if (valid || reads >= MAX_HISTORY_RECEIPT_READS) break;
+      reads += 1;
+      if (await promotionReceiptMatchesChannel(bucket, key, groupId, channel)) valid = true;
+    }
+    if (valid) promoted.push(groupId);
+  }
+  return promoted.sort((a, b) => b.localeCompare(a));
+}
+
 function jsonResponse(body, status, headers) {
   return new Response(JSON.stringify(body), {
     status,
@@ -287,6 +348,25 @@ export async function handleGroupReadRequest(request, env, servedPath, { loadCha
     };
     return documentResponse(request, body, `"head-${active.group_id}-${body.previous_group_id || "none"}"`,
       "public, max-age=0, must-revalidate");
+  }
+
+  if (parsed.kind === "history") {
+    if (!active) return notFound("no_active_group");
+    const body = {
+      schema: GROUP_HISTORY_SCHEMA,
+      group_name: PROCUREMENT_GROUP_NAME,
+      channel,
+      group_ids: await promotedGroupHistory(env.DATA_PLANE, active, channel),
+    };
+    const headers = {
+      "cache-control": "no-store",
+      "access-control-allow-origin": "*",
+      "x-cityscroll-data-plane": "r2",
+    };
+    if (request.method === "HEAD") {
+      return new Response(null, { status: 200, headers: { ...headers, "content-type": "application/json; charset=utf-8" } });
+    }
+    return jsonResponse(body, 200, headers);
   }
 
   if (!await isPromotedGroup(env.DATA_PLANE, parsed.groupId, active, channel)) return notFound("group_not_promoted");

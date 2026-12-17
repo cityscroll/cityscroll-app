@@ -43,6 +43,13 @@ import {
 import { handleContractsAnalysis } from "../worker/src/contracts.mjs";
 import { createLocalObjectStore } from "../tools/publish_data_release.mjs";
 import {
+  AWARDS_SOURCE_PATH,
+  MTA_SOURCE_PATH,
+  SPINE_SOURCE_PATH,
+  sourceCohortFromBytes,
+} from "../tools/lib/procurement_index_coherence.mjs";
+import { hydratedGroupReproducibility } from "../tools/lib/procurement_release_input.mjs";
+import {
   promoteReleaseGroup,
   readSourcePolicy,
   rollbackReleaseGroup,
@@ -99,7 +106,7 @@ function scratch() {
  * 0 and carries `tag` in its notice title, so a reader's answer names the
  * cohort it came from.
  */
-function writeRun(root, { tag, vintage = isoAt(-60), linksVintage = isoAt(-30) }) {
+function writeRun(root, { tag, vintage = isoAt(-60), linksVintage = isoAt(-30), sourceCohort = null }) {
   const shardDir = path.join(root, "site/data/shared_procurement_read_model");
   rmSync(shardDir, { recursive: true, force: true });
   mkdirSync(shardDir, { recursive: true });
@@ -117,7 +124,7 @@ function writeRun(root, { tag, vintage = isoAt(-60), linksVintage = isoAt(-30) }
     writeFileSync(path.join(shardDir, `shard-00${index}.json`), text);
     return { path: `shared_procurement_read_model/shard-00${index}.json`, bytes: Buffer.byteLength(text), row_count: body.rows.length };
   });
-  writeFileSync(path.join(root, "site/data/shared_procurement_read_model.json"), JSON.stringify({
+  const model = {
     schema: "cityscroll.shared_procurement_read_model.v1",
     version: 1,
     generated_at: vintage,
@@ -125,10 +132,27 @@ function writeRun(root, { tag, vintage = isoAt(-60), linksVintage = isoAt(-30) }
     representation: "sharded",
     shards,
     procurement_shard_by_id: { [PROCUREMENT_ID]: shards[0].path },
-  }));
+  };
+  if (sourceCohort) model.source_cohort = sourceCohort;
+  writeFileSync(path.join(root, "site/data/shared_procurement_read_model.json"), JSON.stringify(model));
   writeFileSync(path.join(root, "site/data/money_award_links.json"), JSON.stringify({
     schema: "cityscroll.money_award_links.v1", generated_at: linksVintage, count: 1, solicitations: [{ request_id: `r-${tag}` }],
   }));
+}
+
+function checkoutInputs(label) {
+  return {
+    spineBytes: Buffer.from(`spine ${label}`),
+    awardsBytes: Buffer.from(`awards ${label}`),
+    mtaBytes: Buffer.from("mta"),
+  };
+}
+
+function writeCheckoutInputs(root, inputs) {
+  mkdirSync(path.join(root, "site/data"), { recursive: true });
+  writeFileSync(path.join(root, SPINE_SOURCE_PATH), inputs.spineBytes);
+  writeFileSync(path.join(root, AWARDS_SOURCE_PATH), inputs.awardsBytes);
+  writeFileSync(path.join(root, MTA_SOURCE_PATH), inputs.mtaBytes);
 }
 
 const policyFor = () => POLICY;
@@ -480,6 +504,117 @@ test("the reader's freshness limits equal the reviewed source policy the registr
     const policy = readSourcePolicy(REPO, member.source_policy_id);
     assert.equal(PROCUREMENT_GROUP_MAX_AGE_HOURS[member.dataset_id], policy.hard_maximum_age_hours, member.dataset_id);
   }
+});
+
+test("the promoted history lists this channel's groups newest first and selects a matching cohort behind the head and its predecessor", async () => {
+  const s = scratch();
+  try {
+    const storeDir = path.join(s.dir, "store");
+    const store = createLocalObjectStore(storeDir);
+    const locks = path.join(s.dir, "locks");
+    const stageAndPromote = async (name, vintage, inputs, channel = CHANNEL) => {
+      const root = path.join(s.dir, name);
+      writeRun(root, { tag: name, vintage, linksVintage: vintage, sourceCohort: sourceCohortFromBytes(inputs) });
+      const staged = await stageReleaseGroup({
+        store, rootDir: root, registry: REGISTRY, groupName: "procurement", producerCommit: APP_COMMIT,
+        runId: `fixture-${name}`, now: () => NOW, policyFor,
+      });
+      await promoteReleaseGroup({
+        store, groupName: "procurement", groupId: staged.group_id, channel, lockDir: locks,
+        now: () => NOW, appCommit: APP_COMMIT, writer: "test",
+      });
+      return { root, groupId: staged.group_id };
+    };
+    const matching = checkoutInputs("pinned");
+    const oldMatch = await stageAndPromote("old-match", isoAt(-120), matching);
+    const newMatch = await stageAndPromote("new-match", isoAt(-90), matching);
+    const olderMismatch = await stageAndPromote("older-mismatch", isoAt(-70), checkoutInputs("later-a"));
+    const headMismatch = await stageAndPromote("head-mismatch", isoAt(-50), checkoutInputs("later-b"));
+    // A group promoted only on another channel is not part of this channel's history.
+    const rehearsal = await stageAndPromote("rehearsal", isoAt(-80), matching, "staging-rehearsal");
+
+    const env = groupEnv(storeDir);
+    const historyResponse = await routeFetch(env, "/data/releases/procurement/history.json");
+    assert.equal(historyResponse.status, 200);
+    assert.match(historyResponse.headers.get("cache-control"), /no-store/);
+    const history = await historyResponse.json();
+    assert.equal(history.schema, "cityscroll.procurement_group_history.v1");
+    assert.deepEqual(history.group_ids, [
+      headMismatch.groupId, olderMismatch.groupId, newMatch.groupId, oldMatch.groupId,
+    ]);
+    assert.equal(history.group_ids.includes(rehearsal.groupId), false);
+
+    const tree = path.join(s.dir, "checkout");
+    mkdirSync(path.join(tree, "ops/first-class-refresh"), { recursive: true });
+    mkdirSync(path.join(tree, "site/data"), { recursive: true });
+    writeFileSync(path.join(tree, "ops/first-class-refresh/r2-data-plane-datasets.json"), JSON.stringify(REGISTRY));
+    writeFileSync(path.join(tree, "site/data/source_contracts.json"), JSON.stringify({ first_class_artifacts: [POLICY] }));
+    writeCheckoutInputs(tree, matching);
+    const receipt = await hydrateProcurementRelease({
+      sourceDir: tree,
+      groupId: "head",
+      transport: createStoreTransport(storeDir, { channel: CHANNEL }),
+      sourceKind: "store",
+      appCommit: APP_COMMIT,
+      now: nowAt,
+      policyFor: () => POLICY,
+      matchCheckoutInputs: true,
+    });
+    assert.equal(receipt.group_id, newMatch.groupId, "the newest matching group, not the head or its predecessor");
+    assert.equal(receipt.source.selection, "newest_group_matching_checkout_inputs");
+    assert.deepEqual(
+      readFileSync(path.join(tree, "site/data/shared_procurement_read_model.json")),
+      readFileSync(path.join(newMatch.root, "site/data/shared_procurement_read_model.json")),
+    );
+    assert.equal(hydratedGroupReproducibility(tree).reproducible, true);
+    assert.ok(oldMatch.groupId);
+  } finally { s.done(); }
+});
+
+test("with no group matching the checkout inputs hydration reports a clean data condition and writes nothing", async () => {
+  const s = scratch();
+  try {
+    const storeDir = path.join(s.dir, "store");
+    const store = createLocalObjectStore(storeDir);
+    const locks = path.join(s.dir, "locks");
+    const root = path.join(s.dir, "group");
+    writeRun(root, {
+      tag: "later", vintage: isoAt(-50), linksVintage: isoAt(-50),
+      sourceCohort: sourceCohortFromBytes(checkoutInputs("later")),
+    });
+    const staged = await stageReleaseGroup({
+      store, rootDir: root, registry: REGISTRY, groupName: "procurement", producerCommit: APP_COMMIT,
+      runId: "fixture-later", now: () => NOW, policyFor,
+    });
+    await promoteReleaseGroup({
+      store, groupName: "procurement", groupId: staged.group_id, channel: CHANNEL, lockDir: locks,
+      now: () => NOW, appCommit: APP_COMMIT, writer: "test",
+    });
+    const tree = path.join(s.dir, "checkout");
+    mkdirSync(path.join(tree, "ops/first-class-refresh"), { recursive: true });
+    mkdirSync(path.join(tree, "site/data"), { recursive: true });
+    writeFileSync(path.join(tree, "ops/first-class-refresh/r2-data-plane-datasets.json"), JSON.stringify(REGISTRY));
+    writeFileSync(path.join(tree, "site/data/source_contracts.json"), JSON.stringify({ first_class_artifacts: [POLICY] }));
+    writeCheckoutInputs(tree, checkoutInputs("pinned"));
+    const beforeSpine = readFileSync(path.join(tree, SPINE_SOURCE_PATH));
+    const receiptPath = path.join(tree, ".artifacts/no-match.json");
+    const run = spawnSync(process.execPath, [
+      "tools/hydrate_procurement_release.mjs",
+      "--source-dir", tree,
+      "--store-dir", storeDir,
+      "--channel", CHANNEL,
+      "--group-id", "head",
+      "--disposable-tree",
+      "--match-checkout-inputs",
+      "--receipt-out", receiptPath,
+    ], { cwd: REPO, encoding: "utf8" });
+    assert.equal(run.status, 3, run.stderr);
+    assert.match(run.stderr, /procurement data condition \(no_matching_group\): no promoted procurement release group matches this checkout's pinned inputs/);
+    const receipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+    assert.equal(receipt.status, "data_condition");
+    assert.equal(receipt.data_condition, "no_matching_group");
+    assert.equal(readFileSync(path.join(tree, SPINE_SOURCE_PATH)).equals(beforeSpine), true);
+  } finally { s.done(); }
 });
 
 // ── the live readers ────────────────────────────────────────────────────────
