@@ -31,7 +31,7 @@
 
 import { hostedReleasePins, resealAdvancedReleasePins, verifyReleasePins, withPublicationCheckpoint } from "../../tools/lib/refresh_publication.mjs";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -268,10 +268,169 @@ export function workflowGateBuilders(root = ROOT, { workflow, family } = {}) {
   return [...builders].sort();
 }
 
-// A drift report both the self-check and the test render.
-export function registryDrift(root = ROOT) {
+const REFRESHED_PATH_LITERAL = /^(?:site|worker|docs|artifacts|test\/fixtures|warehouse\/fixtures|entity_resolution)\//;
+
+function trackedRepositoryPaths(root = ROOT) {
+  const result = spawnSync("git", ["-C", root, "ls-files", "-z"], { encoding: "utf8", maxBuffer: 1 << 28 });
+  if (result.status !== 0) return new Set();
+  return new Set(result.stdout.split("\0").filter(Boolean));
+}
+
+function pathValueMap(text) {
+  const constants = new Map();
+  const objects = new Map();
+  const addConstant = (name, value) => {
+    if (value && REFRESHED_PATH_LITERAL.test(value)) constants.set(name, value);
+  };
+  for (const match of text.matchAll(/(?:export\s+)?const\s+([A-Za-z0-9_]+)\s*=\s*["'`]([^"'`]+)["'`]/g)) {
+    addConstant(match[1], match[2]);
+  }
+  for (const match of text.matchAll(/(?:export\s+)?const\s+([A-Za-z0-9_]+)\s*=\s*(?:path\.)?join\(\s*(?:ROOT|root)\s*,\s*["']([^"']+)["']\s*\)/g)) {
+    addConstant(match[1], match[2]);
+  }
+  for (const match of text.matchAll(/(?:export\s+)?const\s+([A-Za-z0-9_]+)\s*=\s*\{([^{}]*)\}/gs)) {
+    const props = new Map();
+    for (const prop of match[2].matchAll(/([A-Za-z0-9_]+)\s*:\s*(?:path\.)?join\(\s*(?:ROOT|root)\s*,\s*["']([^"']+)["']\s*\)/g)) {
+      if (REFRESHED_PATH_LITERAL.test(prop[2])) props.set(prop[1], prop[2]);
+    }
+    for (const prop of match[2].matchAll(/([A-Za-z0-9_]+)\s*:\s*["'`]([^"'`]+)["'`]/g)) {
+      if (REFRESHED_PATH_LITERAL.test(prop[2])) props.set(prop[1], prop[2]);
+    }
+    for (const prop of match[2].matchAll(/([A-Za-z0-9_]+)\s*:\s*([A-Za-z0-9_]+)\s*[,}]/g)) {
+      if (constants.has(prop[2])) props.set(prop[1], constants.get(prop[2]));
+    }
+    if (props.size) objects.set(match[1], props);
+  }
+  // Resolve local aliases declared from another known constant, e.g.
+  // const payloadPath = path.join(root, PAYLOAD_JSON).
+  for (let pass = 0; pass < 4; pass += 1) {
+    for (const match of text.matchAll(/(?:export\s+)?const\s+([A-Za-z0-9_]+)\s*=\s*(?:path\.)?join\(\s*(?:ROOT|root)\s*,\s*([A-Za-z0-9_]+)\s*\)/g)) {
+      if (constants.has(match[2]) && !constants.has(match[1])) constants.set(match[1], constants.get(match[2]));
+    }
+  }
+  return { constants, objects };
+}
+
+export function builderWrittenPaths(sourceRoot, builder) {
+  const file = join(sourceRoot, builder);
+  if (!existsSync(file)) return [];
+  const text = readFileSync(file, "utf8");
+  const { constants, objects } = pathValueMap(text);
+  const resolveTarget = (raw) => {
+    const target = String(raw || "").trim();
+    let match = target.match(/^(?:path\.)?join\(\s*(?:ROOT|root)\s*,\s*["']([^"']+)["']\s*\)$/);
+    if (match) return match[1];
+    match = target.match(/^(?:path\.)?join\(\s*(?:ROOT|root)\s*,\s*([A-Za-z0-9_]+)\s*\)$/);
+    if (match) return constants.get(match[1]) || null;
+    match = target.match(/^["']([^"']+)["']$/);
+    if (match) return match[1];
+    match = target.match(/^([A-Za-z0-9_]+)\.([A-Za-z0-9_]+)$/);
+    if (match) return objects.get(match[1])?.get(match[2]) || null;
+    match = target.match(/^([A-Za-z0-9_]+)$/);
+    if (match) return constants.get(match[1]) || null;
+    return null;
+  };
+  const outputs = new Set();
+  for (const match of text.matchAll(/(?:writeFileSync|writeFile|writeFileSync\.call)\(\s*([^,\n)]+(?:\)[^,\n)]*)?)/g)) {
+    const written = resolveTarget(match[1]);
+    if (written && REFRESHED_PATH_LITERAL.test(written)) outputs.add(written);
+  }
+  return [...outputs].sort();
+}
+
+// Paths whose committed contents are rewritten by the scheduled refresh: every
+// declared first-class output plus the additional committed files an owning
+// builder writes beside its declared artifact. Only tracked files can change a
+// data pull request, so untracked/ignored release inputs do not enter the set.
+export function refreshedInputPaths(root = ROOT) {
+  const tracked = trackedRepositoryPaths(root);
+  const contracts = JSON.parse(readFileSync(join(root, "site/data/source_contracts.json"), "utf8"));
+  const inputs = new Set();
+  for (const artifact of contracts.first_class_artifacts || []) {
+    const path = artifact.public_artifact_path;
+    if (path && tracked.has(path)) inputs.add(path);
+    const builder = artifact.owning_builder;
+    if (!builder) continue;
+    for (const written of builderWrittenPaths(root, builder)) {
+      if (tracked.has(written)) inputs.add(written);
+    }
+  }
+  return [...inputs].sort();
+}
+
+function importedIdentifiersFrom(text, builder) {
+  const escaped = builder.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const identifiers = new Set();
+  for (const match of text.matchAll(new RegExp(`import\\s*\\{([^}]*)\\}\\s*from\\s*["'](?:\\.\\./)+${escaped}["']`, "g"))) {
+    for (const piece of match[1].split(",")) {
+      const parts = piece.trim().split(/\s+as\s+/);
+      const name = (parts[1] || parts[0] || "").trim();
+      if (/^[A-Za-z_$][\w$]*$/.test(name)) identifiers.add(name);
+    }
+  }
+  return identifiers;
+}
+
+// Builders that a committed-artifact reproducibility test re-derives from a
+// refreshed input. The test has to both recompute (--check or an imported
+// builder function) and read the committed output; a builder only mentioned in
+// passing does not qualify.
+export function reproducibilityTestBuilders(root = ROOT) {
+  const tracked = trackedRepositoryPaths(root);
+  if (!tracked.size) return [];
+  const refreshed = refreshedInputPaths(root);
   const registry = readRegistry(root);
-  const gates = new Set([...workflowGateBuilders(root), ...(registry.additional_gate_builders || [])]);
+  const published = publishedPaths(registry);
+  const contracts = JSON.parse(readFileSync(join(root, "site/data/source_contracts.json"), "utf8"));
+  const owningBuilders = new Set((contracts.first_class_artifacts || []).map((artifact) => artifact.owning_builder).filter(Boolean));
+  const found = new Set();
+  const testDirectories = ["test", "worker/test"];
+  for (const directory of testDirectories) {
+    const absoluteDirectory = join(root, directory);
+    if (!existsSync(absoluteDirectory)) continue;
+    for (const name of readdirSync(absoluteDirectory)) {
+      if (!name.endsWith(".test.mjs")) continue;
+      const relativeTest = `${directory}/${name}`;
+      if (!tracked.has(relativeTest)) continue;
+      const text = readFileSync(join(root, relativeTest), "utf8");
+      const referencedBuilders = new Set();
+      for (const match of text.matchAll(/tools\/[A-Za-z0-9_.-]+\.(?:mjs|py)/g)) referencedBuilders.add(match[0]);
+      for (const match of text.matchAll(/from\s+["'](?:\.\.\/)+tools\/([A-Za-z0-9_.-]+\.(?:mjs|py))["']/g)) {
+        referencedBuilders.add(`tools/${match[1]}`);
+      }
+      for (const builder of referencedBuilders) {
+        if (owningBuilders.has(builder) || !existsSync(join(root, builder))) continue;
+        const builderText = readFileSync(join(root, builder), "utf8");
+        if (!refreshed.some((input) => builderText.includes(input))) continue;
+        const outputs = builderWrittenPaths(root, builder)
+          .filter((output) => tracked.has(output) && coveredByPublishedPaths(output, published));
+        if (!outputs.length) continue;
+        const readsOutput = outputs.some((output) => {
+          if (text.includes(output)) return true;
+          const name = basename(output);
+          if (name.length >= 18 && text.includes(name)) return true;
+          return false;
+        }) || [...builderText.matchAll(/export\s+const\s+([A-Za-z0-9_]+)\s*=\s*["'`]([^"'`]+)["'`]/g)]
+          .some(([, exported, value]) => outputs.includes(value) && new RegExp(`\\b${exported}\\b`).test(text));
+        if (!readsOutput) continue;
+        const identifiers = importedIdentifiersFrom(text, builder);
+        const callsImported = [...identifiers].some((identifier) => new RegExp(`\\b${identifier}\\s*\\(`).test(text));
+        const checkInvocation = text.includes("--check") && text.includes(builder);
+        if (!callsImported && !checkInvocation) continue;
+        found.add(builder);
+      }
+    }
+  }
+  return [...found].sort();
+}
+
+// A drift report both the self-check and the test render.
+export function registryDrift(root = ROOT, registry = readRegistry(root)) {
+  const gates = new Set([
+    ...workflowGateBuilders(root),
+    ...(registry.additional_gate_builders || []),
+    ...reproducibilityTestBuilders(root),
+  ]);
   const accounted = registryBuilders(registry);
   const accountedSet = new Set(accounted);
   const duplicated = accounted.filter((builder, index) => accounted.indexOf(builder) !== index);
@@ -792,9 +951,17 @@ async function main(argv) {
   const env = { ...process.env, CROL_BUILD_DAY: process.env.CROL_BUILD_DAY || new Date().toISOString().slice(0, 10) };
   const concurrency = parseConcurrency(argv, env);
   const skipCaptures = argv.includes("--skip-captures") || env.CITYSCROLL_SKIP_VISUAL_CAPTURES === "1";
-  const refreshReceiptIndex = argv.indexOf("--warehouse-refresh-receipt");
+  const refreshReceiptPaths = [];
+  for (let index = 0; index < argv.length; index += 1) {
+    if (argv[index] === "--warehouse-refresh-receipt" || argv[index] === "--refresh-receipt") {
+      const path = argv[index + 1];
+      if (!path) throw new Error(`${argv[index]} requires a receipt path`);
+      refreshReceiptPaths.push(path);
+      index += 1;
+    }
+  }
   const isolatePublication = argv.includes("--isolate-publication");
-  if (isolatePublication && (concurrency !== 1 || skipCaptures || refreshReceiptIndex >= 0 ||
+  if (isolatePublication && (concurrency !== 1 || skipCaptures || refreshReceiptPaths.length > 0 ||
       argv.includes("--verify-only") || argv.includes("--rebuild-only") || !env.GITHUB_OUTPUT)) {
     throw new Error("isolated publication requires a serial, complete hosted rebuild");
   }
@@ -818,11 +985,15 @@ async function main(argv) {
   const releasePins = isolatePublication ? hostedReleasePins(ROOT) : undefined;
   const rebuild = (inputBlockers) => runSequence(registry, ROOT, env, { concurrency, skipCaptures, inputBlockers, isolatePublication, releasePins });
   let receipt = null;
-  if (!argv.includes("--verify-only") && refreshReceiptIndex >= 0) {
+  if (!argv.includes("--verify-only") && refreshReceiptPaths.length) {
     // The sparse R2 audit imports registry helpers from this file without any
     // of the materialized site data that the refresh tool loads.
     const { withWarehouseRebuildInputs } = await import("../../tools/first_class_refresh.mjs");
-    const refreshReceipt = JSON.parse(readFileSync(resolve(ROOT, argv[refreshReceiptIndex + 1]), "utf8"));
+    const refreshReceipts = refreshReceiptPaths.map((path) => JSON.parse(readFileSync(resolve(ROOT, path), "utf8")));
+    const refreshReceipt = {
+      ...refreshReceipts[0],
+      commands: refreshReceipts.flatMap((entry) => entry.commands || []),
+    };
     receipt = await withWarehouseRebuildInputs(ROOT, sourceContracts, refreshReceipt, registry.rebuild_sequence, rebuild);
   } else if (!argv.includes("--verify-only")) {
     receipt = await rebuild(new Map());
@@ -844,14 +1015,14 @@ async function main(argv) {
       console.error(`${failedFamilies.join(", ")} gates failed; refreshed data must not be published`);
     }
   }
-  if (isolatePublication && verifiedPublication(registry, receipt)) {
+  if (isolatePublication && verifiedPublication(registry, receipt) && rebuildProcessExitCode(receipt) === 0) {
     // The checkpoint keeps rebuilt derived outputs. Their pin was taken before
     // that rebuild, so authenticate the bytes this run actually produced.
     resealAdvancedReleasePins(ROOT, releasePins, derivedReleaseOutputs(ROOT));
     verifyReleasePins(ROOT, releasePins);
     appendFileSync(env.GITHUB_OUTPUT, "publishable=true\n");
   }
-  if (refreshReceiptIndex >= 0 && env.WAREHOUSE_REFRESH_PROOF && verifiedPublication(registry, receipt)) {
+  if (env.WAREHOUSE_REFRESH_PROOF && verifiedPublication(registry, receipt) && rebuildProcessExitCode(receipt) === 0) {
     // determinism-lint: allow write one-shot warehouse publication proof outside check mode
     writeFileSync(env.WAREHOUSE_REFRESH_PROOF, "verified\n");
   }
@@ -866,8 +1037,10 @@ export async function publicationInputBlockers(root = ROOT, options = {}) {
   return describeGroupReproducibility(hydratedGroupReproducibility(root, options));
 }
 
-// A failed leaf can retain its previous bytes. Global checks and the population
-// guard must still pass on the exact combined tree before it can be proposed.
+// Every declared builder must have run and succeeded (apart from declared
+// non-blocking skips), and the global checks and population guard must pass on
+// the exact combined tree before it can be proposed. A builder that failed or
+// was blocked withholds publication instead of opening a red pull request.
 export function verifiedPublication(registry, receipt) {
   return receipt?.schema === REBUILD_RECEIPT_SCHEMA && !receipt.stranded?.length
     && receipt.steps?.length === registry.rebuild_sequence.length
@@ -876,7 +1049,10 @@ export function verifiedPublication(registry, receipt) {
     && registry.verification.length > 0
     && receipt.verification?.families?.length === registry.verification.length
     && registry.verification.every(({ family }) => receipt.verification?.families.some(
-      row => row.family === family && row.status === "succeeded"));
+      row => row.family === family && row.status === "succeeded"))
+    && receipt.steps.every((step) => step.status === "succeeded"
+      || (step.status === "skipped" && NON_BLOCKING_SKIP_REASONS.has(step.skip_reason)))
+    && rebuildProcessExitCode(receipt) === 0;
 }
 
 function isMainEntry(argv1, metaUrl) {

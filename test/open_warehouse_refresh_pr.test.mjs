@@ -723,7 +723,11 @@ test("the daily tail commits only scoped complete outputs and retains the replac
       "queue_automation_pr_after_checks.sh": new URL("../tools/queue_automation_pr_after_checks.sh", import.meta.url),
       "first_class_refresh_run_receipt.mjs": new URL("../tools/first_class_refresh_run_receipt.mjs", import.meta.url),
     })) put(`tools/${name}`, readFileSync(path, "utf8"));
-    put("ops/first-class-refresh/rebuild-committed-read-models.mjs", "export function readRegistry() {}\n");
+    put("ops/first-class-refresh/rebuild-committed-read-models.mjs", `
+      import { writeFileSync } from "node:fs";
+      export function readRegistry() { return { rebuild_sequence: [] }; }
+      if (process.env.WAREHOUSE_REFRESH_PROOF) writeFileSync(process.env.WAREHOUSE_REFRESH_PROOF, "verified\\n");
+    `);
     put("tools/check_refresh_mergeability.sh", "exit 0\n");
     put("tools/check_unmerged_refresh_pr.mjs", "");
     put("tools/check_retired_refresh_paths.mjs", "");
@@ -881,7 +885,11 @@ test("a partial warehouse refresh stages generated source-health dependents and 
       "queue_automation_pr_after_checks.sh": new URL("../tools/queue_automation_pr_after_checks.sh", import.meta.url),
       "first_class_refresh_run_receipt.mjs": new URL("../tools/first_class_refresh_run_receipt.mjs", import.meta.url),
     })) put(`tools/${name}`, readFileSync(path, "utf8"));
-    put("ops/first-class-refresh/rebuild-committed-read-models.mjs", "export function readRegistry() {}\n");
+    put("ops/first-class-refresh/rebuild-committed-read-models.mjs", `
+      import { writeFileSync } from "node:fs";
+      export function readRegistry() { return { rebuild_sequence: [] }; }
+      if (process.env.WAREHOUSE_REFRESH_PROOF) writeFileSync(process.env.WAREHOUSE_REFRESH_PROOF, "verified\\n");
+    `);
     put("tools/check_refresh_mergeability.sh", "exit 0\n");
     put("tools/check_unmerged_refresh_pr.mjs", "");
     put("tools/check_retired_refresh_paths.mjs", "");
