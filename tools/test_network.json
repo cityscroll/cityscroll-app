@@ -40,7 +40,7 @@
     "project_connections_smoke.mjs": ["project-connections", 38],
     "first_class_live_smoke.mjs": ["first-class", 100],
     "cutover_regression.mjs": ["cutover", 80],
-    "pages_route_parity.mjs": ["pages-parity", 180],
+    "pages_route_parity.mjs": ["pages-parity", 3000],
     "capture_procurement_disclosure_production_proof.mjs": ["procurement-disclosure", 64]
   }
 }

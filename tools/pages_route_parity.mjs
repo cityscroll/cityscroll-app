@@ -66,6 +66,12 @@ export const ROUTE_INVENTORY = Object.freeze([
 export const DEFAULT_REFERENCE_ORIGIN = "https://cityscroll.org";
 export const DEFAULT_CANDIDATE_ORIGIN = "https://cityscroll.pages.dev";
 
+// One full attempt probes the inventory on both origins. Deploy pipelines run a
+// 720s timeout with a 20s interval, so at most floor(720000 / 20000) + 1 = 37
+// attempts can run (t = 0s through t = 720s). 37 * 80 = 2960 external requests;
+// tools/test_network.json budgets 3000 for the retry window plus redirect headroom.
+export const REQUESTS_PER_ATTEMPT = ROUTE_INVENTORY.length * 2;
+
 export function joinOrigin(origin, path) {
   const base = String(origin || "").replace(/\/+$/, "");
   const suffix = path.startsWith("/") ? path : `/${path}`;
@@ -244,6 +250,10 @@ export function formatParityReport({
 export const DEFAULT_TIMEOUT_MS = 180_000;
 export const DEFAULT_INTERVAL_MS = 10_000;
 
+// The live-check request budget (tools/test_network.cjs) refuses every request
+// after the limit, so each later probe would only repeat this message.
+const REQUEST_BUDGET_EXHAUSTED = /exceeded its budget of \d+ external requests/;
+
 function parseArgs(argv) {
   const opts = {
     reference: DEFAULT_REFERENCE_ORIGIN,
@@ -288,6 +298,7 @@ export async function runParity({
   let referenceRows = [];
   let candidateRows = [];
   let comparison = { ok: false, rows: [], failures: ["not started"] };
+  let lastCompleteAttempt = null;
 
   while (true) {
     attempts += 1;
@@ -303,10 +314,32 @@ export async function runParity({
       fetchImpl,
       now: now(),
     });
+    const budgetRow = [...referenceRows, ...candidateRows].find((row) =>
+      REQUEST_BUDGET_EXHAUSTED.test(row.reason || ""),
+    );
+    if (budgetRow) {
+      // A spent budget refuses every later request, so waiting out the window
+      // cannot add information. Report the last attempt that actually ran in
+      // full; it holds the real mismatching paths instead of budget errors.
+      const preserved = lastCompleteAttempt ?? { referenceRows, candidateRows, comparison };
+      console.error(
+        `route parity stopped: live-check request budget spent on attempt ${attempts}`
+          + (lastCompleteAttempt ? `; reporting attempt ${attempts - 1}` : "; no attempt completed before it ran out"),
+      );
+      return {
+        ok: false,
+        attempts,
+        referenceRows: preserved.referenceRows,
+        candidateRows: preserved.candidateRows,
+        comparison: preserved.comparison,
+        budgetExhausted: true,
+      };
+    }
     comparison = compareInventories(referenceRows, candidateRows);
     if (comparison.ok) {
       return { ok: true, attempts, referenceRows, candidateRows, comparison };
     }
+    lastCompleteAttempt = { referenceRows, candidateRows, comparison };
     const remaining = deadline - now();
     if (remaining <= 0) break;
     console.error(
@@ -366,6 +399,11 @@ Retries inside the timeout window so a fresh pages.dev deploy can warm up.
   }
 
   if (!result.ok) {
+    if (result.budgetExhausted) {
+      console.error(
+        `route parity stopped after ${result.attempts} attempt(s): live-check request budget spent`,
+      );
+    }
     console.error(
       `route parity FAILED after ${result.attempts} attempt(s) (${result.comparison.failures.length} path(s))`,
     );
