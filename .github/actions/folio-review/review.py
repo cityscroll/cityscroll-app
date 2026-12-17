@@ -143,7 +143,24 @@ def merged_review(repository, revision):
     return ""
 
 
-def judge(base, head, repository, body, merged):
+def live_pr_body(repository, number):
+    """Fetch the current PR body so reruns after description edits see it."""
+    token = os.environ.get("GH_TOKEN")
+    if not token or not number:
+        return None
+    api = os.environ.get("GITHUB_API_URL", "https://api.github.com").rstrip("/")
+    request = Request(f"{api}/repos/{repository}/pulls/{int(number)}",
+                      headers={"Accept": "application/vnd.github+json"})
+    request.add_unredirected_header("Authorization", f"Bearer {token}")
+    try:
+        with urlopen(request, timeout=10) as response:
+            payload = json.load(response)
+            return payload.get("body") or ""
+    except (OSError, ValueError):
+        return None
+
+
+def judge(base, head, repository, body, merged, pr_number=None):
     old_sections, evidence, _ = inventory(base, repository)
     sections, _, broken = inventory(head, repository, evidence)
     if broken:
@@ -176,6 +193,12 @@ def judge(base, head, repository, body, merged):
     if re.search(r"^Folio review:[ \t]+\S[^\n]*", body, re.I | re.M):
         print("The PR description records why the current decision still holds.")
         return 0
+    if not merged and pr_number:
+        fresh = live_pr_body(repository, pr_number)
+        fresh = re.sub(r"<!--.*?-->", "", fresh or "", flags=re.S)
+        if re.search(r"^Folio review:[ \t]+\S[^\n]*", fresh, re.I | re.M):
+            print("The PR description records why the current decision still holds.")
+            return 0
     if merged:
         print("The merged change touched evidence for these passages without a recorded "
               "folio review. Reconcile the affected decisions against main.")
@@ -200,7 +223,7 @@ def review(event, repository):
     # Actions checks out the proposed merge. Its first parent is the exact
     # base, including any changes made since the contributor branched.
     if pr:
-        return judge("HEAD^1", "HEAD", repository, pr.get("body") or "", False)
+        return judge("HEAD^1", "HEAD", repository, pr.get("body") or "", False, pr_number=pr.get("number"))
     push = event.get("before")
     if not push or not push.strip("0"):
         return tip_only(repository)
