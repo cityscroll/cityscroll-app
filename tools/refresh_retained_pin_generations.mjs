@@ -54,10 +54,10 @@ function loadPins(worktree, datasets) {
   return { pins, texts };
 }
 
-function vintageFor(sourceRoot, artifactId, registry) {
+function vintageFor(artifactRoot, artifactId, registry) {
   const artifact = registry.first_class_artifacts.find((row) => row.id === artifactId);
   if (!artifact) return null;
-  const file = join(sourceRoot, artifact.public_artifact_path);
+  const file = join(artifactRoot, artifact.public_artifact_path);
   if (!existsSync(file)) return null;
   try {
     return vintageFrom(JSON.parse(readFileSync(file, "utf8")), artifact.vintage_fields);
@@ -85,34 +85,59 @@ export function runRetainedPinPropose({
   const { pins, texts } = loadPins(worktree, datasets);
   const registry = vintages ? null : readJson(join(sourceRoot, "site/data/source_contracts.json"));
   const attempts = [];
-  for (const dataset of datasets) {
-    const row = pins[dataset.pin]?.datasets?.find((entry) => entry.dataset_id === dataset.dataset_id);
-    const observedAt = vintages
-      ? vintages[dataset.artifact_id] ?? null
-      : vintageFor(sourceRoot, dataset.artifact_id, registry);
-    if (!row?.files?.length) {
-      attempts.push({ dataset_id: dataset.dataset_id, pin: dataset.pin, missing: true, files: [], observed_at: observedAt });
-      continue;
-    }
+  function hashDatasetFiles(root, files) {
     const present = [];
     let absent = 0;
     let drifted = false;
-    let primaryMissing = false;
-    for (const entry of row.files) {
-      const hashed = hashFile(sourceRoot, entry.path);
+    for (const entry of files) {
+      const hashed = hashFile(root, entry.path);
       if (!hashed) {
         absent += 1;
-        if (dataset.path && entry.path === dataset.path) primaryMissing = true;
         continue;
       }
       present.push(hashed);
       if (hashed.sha256 !== entry.sha256 || hashed.bytes !== entry.bytes) drifted = true;
     }
+    return { present, absent, drifted };
+  }
+
+  for (const dataset of datasets) {
+    const row = pins[dataset.pin]?.datasets?.find((entry) => entry.dataset_id === dataset.dataset_id);
+    if (!row?.files?.length) {
+      const observedAt = vintages
+        ? vintages[dataset.artifact_id] ?? null
+        : vintageFor(sourceRoot, dataset.artifact_id, registry);
+      attempts.push({ dataset_id: dataset.dataset_id, pin: dataset.pin, missing: true, files: [], observed_at: observedAt });
+      continue;
+    }
+    let selectedRoot = sourceRoot;
+    let hashed = hashDatasetFiles(sourceRoot, row.files);
+    if (sourceRoot !== worktree) {
+      const fromWorktree = hashDatasetFiles(worktree, row.files);
+      const worktreeComplete = fromWorktree.absent === 0 && fromWorktree.present.length === row.files.length;
+      const sourceComplete = hashed.absent === 0 && hashed.present.length === row.files.length;
+      // The dated data PR refreshes some artifacts in its own worktree while
+      // other cohorts write into the shared source checkout. Prefer the
+      // worktree copy when it is a complete, advanced copy; otherwise keep the
+      // source checkout and fall back to a complete worktree copy when the
+      // source has none.
+      if (worktreeComplete && (fromWorktree.drifted || !sourceComplete)) {
+        selectedRoot = worktree;
+        hashed = fromWorktree;
+      }
+    }
+    if (dataset.path) {
+      hashed.primaryMissing = !hashed.present.some((file) => file.path === dataset.path);
+    }
+    const observedAt = vintages
+      ? vintages[dataset.artifact_id] ?? null
+      : vintageFor(selectedRoot, dataset.artifact_id, registry);
+    const { present, absent, drifted, primaryMissing } = hashed;
     // A partial tree must not be published over a release that still lists the
     // absent files. When every file that is present still matches, keep the
     // prior generation instead of calling that absence a new upload.
     const keepPrior = !drifted || (absent > 0 && !primaryMissing);
-    const missing = primaryMissing || !present.length || (Boolean(dataset.path) && !existsSync(join(sourceRoot, dataset.path)) && !present.some((file) => file.path === dataset.path));
+    const missing = primaryMissing || !present.length;
     attempts.push({
       dataset_id: dataset.dataset_id,
       artifact_id: dataset.artifact_id,
@@ -120,11 +145,12 @@ export function runRetainedPinPropose({
       missing,
       files: missing || keepPrior ? row.files : present,
       observed_at: observedAt,
+      source_root: selectedRoot,
     });
   }
   for (const companion of companions) {
-    const file = join(sourceRoot, companion.path);
-    if (!existsSync(file)) {
+    const present = [sourceRoot, worktree].some((root) => existsSync(join(root, companion.path)));
+    if (!present) {
       attempts.push({
         dataset_id: companion.artifact_id,
         pin: datasets.find((row) => row.dataset_id === companion.dataset_id)?.pin,
@@ -155,7 +181,7 @@ export function runRetainedPinPropose({
       ...r2,
       "--dataset", attempt.dataset_id,
       ...attempt.files.flatMap((file) => ["--path", file.path]),
-      "--root-dir", sourceRoot,
+      "--root-dir", attempt.source_root || sourceRoot,
       "--observed-at", attempt.observed_at,
       "--receipt-out", receiptFile,
     ];

@@ -450,12 +450,84 @@ test("retained generations match the installed schedules, and removing an owner 
   }
   const daily = readFileSync(join(ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8");
   const landAt = daily.indexOf("refresh_linked_land_generation.mjs");
+  const rebuildAt = daily.indexOf("rebuild-committed-read-models.mjs");
   const retainedAt = daily.indexOf(RETAINED_PIN_OWNER);
   const quietAt = daily.indexOf("No warehouse Git outputs are due.");
-  assert.ok(landAt > 0 && retainedAt > landAt && quietAt > retainedAt, "retained pin publication runs after land and before a quiet selection exits");
+  assert.ok(
+    landAt > 0 && rebuildAt > landAt && retainedAt > rebuildAt && quietAt > retainedAt,
+    "retained pin publication runs after land and the read-model rebuild, and before a quiet selection exits",
+  );
   assert.equal(daily.includes("git checkout"), true);
   const retainedBlock = daily.slice(retainedAt, quietAt);
   assert.equal(retainedBlock.includes("git checkout"), false);
+  assert.match(retainedBlock, /--worktree "\$PWD"/);
+});
+
+test("a data-PR worktree refresh takes precedence over a stale source checkout copy", () => {
+  withTempDirSync("retained-pin-worktree", (root) => {
+    const source = join(root, "source");
+    const work = join(root, "work");
+    const pin = "ops/first-class-refresh/lookup-tail-release-pin.json";
+    const rel = "site/data/person_votes_lookup.json";
+    const stale = "stale september lookup";
+    const fresh = JSON.stringify({
+      retrieved_at: "2026-12-17T03:30:35.226Z",
+      person_count: 51,
+      rows: [],
+    });
+    mkdirSync(join(source, "site/data"), { recursive: true });
+    mkdirSync(join(work, "site/data"), { recursive: true });
+    mkdirSync(join(work, "ops/first-class-refresh"), { recursive: true });
+    writeFileSync(join(source, rel), stale);
+    writeFileSync(join(work, rel), fresh);
+    writeFileSync(join(source, "site/data/source_contracts.json"), JSON.stringify({
+      first_class_artifacts: [{
+        id: "official-roll-call-session",
+        public_artifact_path: rel,
+        vintage_fields: ["retrieved_at"],
+      }],
+    }));
+    const document = {
+      datasets: [{
+        dataset_id: "person-votes-lookup",
+        release_id: "prior-release",
+        files: [{ path: rel, sha256: sha256Hex(stale), bytes: Buffer.byteLength(stale) }],
+      }],
+    };
+    writeFileSync(join(work, pin), `${JSON.stringify(document, null, 2)}\n`);
+    const calls = [];
+    const decision = runRetainedPinPropose({
+      sourceRoot: source,
+      worktree: work,
+      datasets: [{
+        artifact_id: "official-roll-call-session",
+        dataset_id: "person-votes-lookup",
+        pin,
+        path: rel,
+      }],
+      companions: [],
+      env: { CITYSCROLL_R2_PUBLISH_BUCKET: "fixture-bucket" },
+      spawn(_executable, args) {
+        calls.push(args);
+        assert.equal(args[args.indexOf("--root-dir") + 1], work);
+        assert.equal(args[args.indexOf("--observed-at") + 1], "2026-12-17T03:30:35.226Z");
+        writeFileSync(args[args.indexOf("--receipt-out") + 1], JSON.stringify({
+          dataset_id: "person-votes-lookup",
+          release_id: "fresh-release",
+          previous_release_id: "prior-release",
+          changed: true,
+        }));
+        return { status: 0 };
+      },
+    });
+    assert.equal(decision.status, "proposed", JSON.stringify(decision.gaps));
+    assert.equal(calls.length, 1);
+    const written = JSON.parse(readFileSync(join(work, pin), "utf8"));
+    const row = written.datasets.find((entry) => entry.dataset_id === "person-votes-lookup");
+    assert.equal(row.release_id, "fresh-release");
+    assert.equal(row.files[0].sha256, sha256Hex(fresh));
+    assert.equal(row.files[0].bytes, Buffer.byteLength(fresh));
+  });
 });
 
 test("one retained pin failure leaves the sibling row unchanged", () => {

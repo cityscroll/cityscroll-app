@@ -249,8 +249,9 @@ class ProcurementProducerChainTest(unittest.TestCase):
         points = next(index for index, row in enumerate(joined) if "build_land_project_map_points.mjs" in row)
         self.assertLess(land, points)
         catalog = next(command for command in chain.commands if "--skip-group-members" in command)
-        for dataset_id in assets.LAND_LINKED_DATASET_IDS:
+        for dataset_id in (*assets.LAND_LINKED_DATASET_IDS, *assets.WORKTREE_RETAINED_DATASET_IDS):
             self.assertIn(dataset_id, catalog)
+        self.assertIn("person-votes-lookup", assets.WORKTREE_RETAINED_DATASET_IDS)
 
         self.assertIn("parcel-open-data-spines", catalog)
         build = next(c for c in chain.commands if _script(c) == "tools/build_parcel_open_data_spines.mjs")

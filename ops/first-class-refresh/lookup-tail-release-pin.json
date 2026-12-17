@@ -684,12 +684,12 @@
     },
     {
       "dataset_id": "person-votes-lookup",
-      "release_id": "20261213T152111Z-fc3aa247ac3b",
+      "release_id": "20261217T150235Z-6fe2097f85e3",
       "files": [
         {
           "path": "site/data/person_votes_lookup.json",
-          "sha256": "550be8fad99cc8de33c129d5ac5b159c7a55ebf00070d189b8df04217eb20c98",
-          "bytes": 156982
+          "sha256": "194af9c8e3cf03e3a4484cef61a8582aa2e5af18c60c81050253c61e005c64da",
+          "bytes": 1480076
         }
       ]
     },

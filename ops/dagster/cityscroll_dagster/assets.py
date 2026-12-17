@@ -85,6 +85,13 @@ LAND_COHORT_BUILDERS = [
     ["tools/build_land_authority_summary.mjs"],
 ]
 PARCEL_DATASET = "parcel-open-data-spines"
+# official-roll-call-session is acquired in the dated warehouse data PR
+# worktree and published by its retained-pin step. This staging workspace only
+# ever holds the hydrated prior pin, so publishing it here would overwrite a
+# fresher release with the previous tranche.
+WORKTREE_RETAINED_DATASET_IDS = (
+    "person-votes-lookup",
+)
 R2_CATALOG = "ops/first-class-refresh/r2-data-plane-datasets.json"
 
 
@@ -641,7 +648,8 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
                 node, "tools/publish_data_release.mjs", *r2_args,
                 "--skip-group-members",
                 "--skip-dataset", PARCEL_DATASET,
-                *[arg for dataset_id in LAND_LINKED_DATASET_IDS for arg in ("--skip-dataset", dataset_id)],
+                *[arg for dataset_id in (*LAND_LINKED_DATASET_IDS, *WORKTREE_RETAINED_DATASET_IDS)
+                  for arg in ("--skip-dataset", dataset_id)],
                 *(["--skip-published-source-acquisitions"] if production else []),
             ],
             cwd=workspace,
