@@ -56,3 +56,15 @@ test("councilCommitteeRolesForCommittee exposes hosted meetings for newly materi
     assert.ok(hosted.length >= 1, `expected >=1 hosted meeting for committee:${bodyId}, got ${hosted.length}`);
   }
 });
+
+test("buildCouncilCommitteeProceedings retains verified exact_event_body_id rows when upcoming meetings shrink", () => {
+  const existing = JSON.parse(
+    fs.readFileSync(path.join(REPO_ROOT, "site/data/council_committee_proceedings.json"), "utf8"),
+  );
+  const built = buildCouncilCommitteeProceedings({
+    existing,
+    upcomingMeetings: { generated_at: "2026-12-17T04:02:01.370Z", meetings: [] },
+  });
+  assert.ok(built.rows.length >= existing.rows.length);
+  assert.ok(built.rows.some((row) => !row.request_id && row.join_method === "exact_event_body_id"));
+});

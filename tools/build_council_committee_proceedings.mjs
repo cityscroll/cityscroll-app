@@ -34,12 +34,12 @@ export function buildCouncilCommitteeProceedings({ existing = null, upcomingMeet
 
   const byKey = new Map();
 
-  // Retain existing City-Record-backed proceeding receipts first.
+  // Retain existing City-Record and verified Legistar exact_event_body_id receipts first.
   for (const row of priorRows) {
     const bodyId = exactDigits(row?.body_id);
     const eventId = exactDigits(row?.event_id);
-    if (!bodyId || !eventId) continue;
-    if (row?.request_id) {
+    if (!bodyId || bodyId === FULL_COUNCIL_BODY_ID || !eventId) continue;
+    if (row?.request_id || (row?.join_method === "exact_event_body_id" && row?.source_system === "nyc_legistar_events")) {
       byKey.set(`${bodyId}:${eventId}`, row);
     }
   }
