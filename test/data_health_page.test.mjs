@@ -419,3 +419,36 @@ test("an unavailable or unsafe artifact stays explicit and does not fabricate a 
   assert.match(unsafe, /Source freshness is unavailable right now/);
   assert.doesNotMatch(unsafe, /secret|raw_error/);
 });
+
+test("a dataset with no verified copy reads as plain resident copy, never as an unknown source date or a display instruction", () => {
+  const committed = JSON.parse(readFileSync(new URL("../site/data/source_health_public.json", import.meta.url)));
+  const html = renderDataHealthPage(committed, { firstClassReport: {
+    schema: "cityscroll.first_class_freshness_report.v1",
+    generated_at: "2026-09-04T12:00:00.000Z",
+    surfaces: [{
+      id: "rules-domain",
+      primary_routes: ["/browse/rules/"],
+      freshness_state: "fresh",
+      source_vintage: "2026-09-04T00:00:00.000Z",
+      disclosure: null,
+    }, {
+      id: "parcel-open-data-spines",
+      primary_routes: ["/parcels/"],
+      freshness_state: "unavailable",
+      source_vintage: null,
+      disclosure: "Show a failed source as unavailable and keep the sections whose sources joined; never infer zero rows from a missing spine.",
+    }],
+  } });
+  const start = html.indexOf('data-first-class-status="unavailable"');
+  assert.ok(start > 0, "the dataset without a verified copy keeps its own card and machine-readable state");
+  const section = html.slice(html.indexOf('id="data-health-resident-surfaces"'), html.indexOf("</section>", start));
+  const text = section.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.match(text, /Parcel open data spines/);
+  assert.match(text, /Not available/);
+  assert.match(text, /no verified copy/i);
+  assert.doesNotMatch(text, /UNKNOWN/);
+  assert.doesNotMatch(text, /\bunavailable\b/i);
+  assert.doesNotMatch(text, /no (?:rows|records|parcels) exist|nothing exists/i);
+  // A dataset that does have a verified copy keeps its dated line.
+  assert.match(text, /Source copy dated September 4, 2026/);
+});

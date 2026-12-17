@@ -47,8 +47,11 @@ const FIRST_CLASS_STATUS_LABELS = Object.freeze({
   fresh_empty: "Current · no records published",
   degraded: "Using a recent verified copy",
   stale: "Out of date",
-  unavailable: "Unavailable",
+  unavailable: "Not available",
 });
+// A dataset with no verified copy gets this resident sentence. The registry's
+// own sentence for that state tells a page how to behave, so it is not shown.
+const FIRST_CLASS_NO_VERIFIED_COPY_NOTE = "CityScroll has no verified copy of this dataset to show right now. Records may still exist at the publisher.";
 
 const CLOCKS = Object.freeze([
   {
@@ -424,8 +427,10 @@ function firstClassView(report) {
       state: Object.hasOwn(FIRST_CLASS_STATUS_LABELS, surface.freshness_state)
         ? surface.freshness_state : "unavailable",
       status_label: FIRST_CLASS_STATUS_LABELS[surface.freshness_state] || FIRST_CLASS_STATUS_LABELS.unavailable,
-      vintage_label: formatPublicDate(surface.source_vintage) || "UNKNOWN",
-      disclosure: clean(surface.disclosure),
+      vintage_label: formatPublicDate(surface.source_vintage) || null,
+      disclosure: surface.freshness_state === "unavailable" || !Object.hasOwn(FIRST_CLASS_STATUS_LABELS, surface.freshness_state)
+        ? FIRST_CLASS_NO_VERIFIED_COPY_NOTE
+        : clean(surface.disclosure),
     })),
   };
 }
@@ -622,11 +627,12 @@ function renderFirstClassSurface(surface) {
     ? `<a href="${esc(surface.route)}">${esc(surface.route)}</a> · `
     : "";
   const note = surface.disclosure ? `<p class="data-health-note">${esc(surface.disclosure)}</p>` : "";
+  const copyDate = surface.vintage_label ? `Source copy dated ${esc(surface.vintage_label)}` : "No verified copy to show";
   return `<article class="data-health-card" data-first-class-status="${esc(surface.state)}">
     <header class="data-health-card-head"><h3>${esc(surface.label || "Resident dataset")}</h3></header>
     <div class="data-health-condition">
       <p class="data-health-status">${esc(surface.status_label)}</p>
-      <p class="data-health-meta">${route}Source copy dated ${esc(surface.vintage_label)}</p>
+      <p class="data-health-meta">${route}${copyDate}</p>
       ${note}
     </div>
   </article>`;

@@ -192,7 +192,7 @@
       "vintage_field": "retrieved_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 88,
+      "value": 93,
       "reason": null
     },
     {
@@ -645,8 +645,8 @@
           {
             "unit_id": "rules",
             "route": "/browse/rules/",
-            "served_records": 88,
-            "evidence_vintage": "2026-12-10T23:26:40.241Z"
+            "served_records": 93,
+            "evidence_vintage": "2026-12-16T21:22:06.498Z"
           },
           {
             "unit_id": "staffing-notices",

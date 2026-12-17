@@ -798,6 +798,23 @@ async function main(argv) {
       argv.includes("--verify-only") || argv.includes("--rebuild-only") || !env.GITHUB_OUTPUT)) {
     throw new Error("isolated publication requires a serial, complete hosted rebuild");
   }
+  if (isolatePublication) {
+    // The gate below runs the test families against this tree, and with a
+    // hydrated group those tests trust the group's own sealed inputs. Pull
+    // request checks rebuild the model from the pinned inputs instead. Stop
+    // before rebuilding when the two are different vintages: every read model
+    // derived from the group would be committed stale.
+    const blockers = await publicationInputBlockers(ROOT);
+    if (blockers.length) {
+      for (const line of blockers) console.error(line);
+      console.error("refreshed data must not be published from this procurement release group");
+      if (env.GITHUB_STEP_SUMMARY) {
+        appendFileSync(env.GITHUB_STEP_SUMMARY, `\n### Refresh publication blocked\n\n${blockers.map((line) => `- ${line}`).join("\n")}\n`);
+      }
+      process.exitCode = 1;
+      return;
+    }
+  }
   const releasePins = isolatePublication ? hostedReleasePins(ROOT) : undefined;
   const rebuild = (inputBlockers) => runSequence(registry, ROOT, env, { concurrency, skipCaptures, inputBlockers, isolatePublication, releasePins });
   let receipt = null;
@@ -839,6 +856,14 @@ async function main(argv) {
     writeFileSync(env.WAREHOUSE_REFRESH_PROOF, "verified\n");
   }
   if (rebuildProcessExitCode(receipt) !== 0) process.exitCode = 1;
+}
+
+// Reasons this tree's inputs cannot produce a publication that pull request
+// checks will reproduce. Imported on demand: registry-only readers of this
+// file run without the materialized procurement inputs.
+export async function publicationInputBlockers(root = ROOT, options = {}) {
+  const { describeGroupReproducibility, hydratedGroupReproducibility } = await import("../../tools/lib/procurement_release_input.mjs");
+  return describeGroupReproducibility(hydratedGroupReproducibility(root, options));
 }
 
 // A failed leaf can retain its previous bytes. Global checks and the population

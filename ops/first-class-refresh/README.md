@@ -415,6 +415,23 @@ instead. The workflow also mirrors the history under
 `.artifacts/first-class-refresh-run-receipt.json` and uploads the acquisition,
 rebuild, and run receipts plus the freshness report as a workflow artifact.
 
+### A release group of another input vintage blocks publication
+
+The hosted refresh derives committed read models from the activated procurement
+release group. Pull request checks do not read that group: they rebuild the
+model from the spine, awards and MTA inputs the checkout pins. When the group
+was produced from a later input vintage than those pins, every read model
+derived from it is committed stale, while the refresh's own test gate still
+passes because a hydrated group is trusted as one sealed cohort.
+
+`rebuild-committed-read-models.mjs --isolate-publication` therefore compares the
+group's sealed source cohort with the checkout's inputs before it rebuilds
+anything. A mismatch names each differing input, fails the rebuild step and
+leaves `publishable` unset, so no pull request is opened. Publication resumes
+once the pinned inputs and the activated group are the same vintage again.
+`test/first_class_refresh_group_reproducibility.test.mjs` covers the gate and
+the rebuild set it protects.
+
 ### Warning before the hard maximum, not after
 
 A healthy refresh loop can still leave one artifact aging past its warning
