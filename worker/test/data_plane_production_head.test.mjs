@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
 
-import { handleDataPlaneRequest } from "../src/lib/data_plane_origin.mjs";
+import { createChannelManifestLoader, handleDataPlaneRequest } from "../src/lib/data_plane_origin.mjs";
 import { PRODUCTION_HEAD_SCHEMA } from "../src/lib/data_plane_production_head.mjs";
 import { CHANNEL_SCHEMA } from "../src/lib/data_plane_manifest.mjs";
 
@@ -386,4 +386,297 @@ test("falls back when production/heads/land_catalog.json is absent or incomplete
   );
   assert.equal(objRes.status, 200);
   assert.deepEqual(Buffer.from(await objRes.arrayBuffer()), fx.catalog);
+});
+
+const PROCUREMENT_PATHS = Object.freeze({
+  "contracts-award-links": "data/money_award_links.json",
+  "contracts-procurement-rows": "data/shared_procurement_read_model.json",
+});
+
+function buildProcurementFixture({ extraMembers = [] } = {}) {
+  const awardLinks = Buffer.from(JSON.stringify({
+    schema: "cityscroll.money_award_links.v1",
+    generated_at: "2026-12-18T12:00:00.000Z",
+    links: [{ procurement_id: "fixture-procurement-1", contract_id: "fixture-contract-1" }],
+  }));
+  const readModel = Buffer.from(JSON.stringify({
+    schema: "cityscroll.shared_procurement_read_model.v1",
+    generated_at: "2026-12-18T12:00:00.000Z",
+    row_count: 1,
+    shards: [{ path: "shared_procurement_read_model/shard-000.json" }],
+  }));
+
+  const specs = [
+    ["contracts-award-links", "cityscroll.money_award_links.v1", awardLinks],
+    ["contracts-procurement-rows", "cityscroll.shared_procurement_read_model.v1", readModel],
+    ...extraMembers.map((datasetId) => [
+      datasetId,
+      "cityscroll.fixture_member.v1",
+      Buffer.from(JSON.stringify({ fixture_member: datasetId })),
+    ]),
+  ];
+
+  const observedAt = "2026-12-18T12:00:00.000Z";
+  const entries = {};
+  const membersList = [];
+  const membersMap = {};
+  const observedMap = {};
+  const objectsList = [];
+  const payloads = {};
+
+  for (const [datasetId, schema, payload] of specs) {
+    const payloadSha = sha256(payload);
+    const manifest = Buffer.from(JSON.stringify({
+      dataset_id: datasetId,
+      schema,
+      observed_at: observedAt,
+      inputs: [],
+      file: { sha256: payloadSha, bytes: payload.length },
+    }));
+    const manifestSha = sha256(manifest);
+    const releaseId = `20261218T120000Z-${manifestSha.slice(0, 12)}`;
+    entries[`production/objects/${payloadSha}`] = payload;
+    entries[`production/objects/${manifestSha}`] = manifest;
+    objectsList.push({ sha256: payloadSha, bytes: payload.length });
+    objectsList.push({ sha256: manifestSha, bytes: manifest.length });
+    membersMap[datasetId] = releaseId;
+    observedMap[datasetId] = observedAt;
+    membersList.push({ dataset_id: datasetId, observed_at: observedAt, release_id: releaseId, manifest_sha256: manifestSha });
+    payloads[datasetId] = payload;
+  }
+
+  const descriptor = Buffer.from(JSON.stringify({
+    group_name: "procurement",
+    group_id: "procurement-20261218T120000Z-gen3",
+    schema_major: 1,
+    producer_commit: "c".repeat(40),
+    members: membersList,
+  }));
+  const descriptorSha = sha256(descriptor);
+  entries[`production/objects/${descriptorSha}`] = descriptor;
+  objectsList.push({ sha256: descriptorSha, bytes: descriptor.length });
+
+  const headDoc = {
+    schema: PRODUCTION_HEAD_SCHEMA,
+    namespace: "production",
+    group_name: "procurement",
+    group_id: "procurement-20261218T120000Z-gen3",
+    version: 1,
+    generation: 3,
+    epoch: 2,
+    writer: "dagster/procurement",
+    holder: "data-procurement",
+    operation: "publish",
+    base_generation: 2,
+    producer_commit: "c".repeat(40),
+    descriptor_sha256: descriptorSha,
+    members: membersMap,
+    observed_at: observedMap,
+    objects: objectsList,
+    previous: null,
+  };
+  const head = Buffer.from(JSON.stringify(headDoc));
+  entries["production/heads/procurement.json"] = head;
+
+  return { payloads, head, headDoc, membersMap, descriptorSha, entries };
+}
+
+/** The incumbent channel routes for both procurement documents, as the current writer publishes them. */
+function buildProcurementIncumbent() {
+  const bytes = {
+    "data/money_award_links.json": Buffer.from('{"incumbent":"money-award-links"}\n'),
+    "data/shared_procurement_read_model.json": Buffer.from('{"incumbent":"shared-procurement-read-model"}\n'),
+  };
+  const datasetIds = {
+    "data/money_award_links.json": "money-award-links",
+    "data/shared_procurement_read_model.json": "shared-procurement-read-model",
+  };
+  const routes = {};
+  const entries = {};
+  for (const [path, payload] of Object.entries(bytes)) {
+    const digest = sha256(payload);
+    routes[path] = {
+      dataset_id: datasetIds[path],
+      release_id: "incumbent-procurement-rel",
+      object_key: `objects/${digest}`,
+      sha256: digest,
+      bytes: payload.length,
+      content_type: "application/json; charset=utf-8",
+    };
+    entries[`objects/${digest}`] = payload;
+  }
+  entries["channels/production.json"] = JSON.stringify({ schema: CHANNEL_SCHEMA, channel: "production", routes });
+  return { bytes, datasetIds, entries };
+}
+
+function procurementEnv(entries) {
+  return {
+    DATA_PLANE_ENABLED: "true",
+    DATA_PLANE_GROUP_READS: "true",
+    DATA_PLANE_CHANNEL: "production",
+    DATA_PLANE: makeBucket(entries),
+  };
+}
+
+async function assertServesProcurementIncumbent(env, incumbent, label) {
+  // The default channel loader memoizes one manifest per isolate, so each read here resolves the channel itself.
+  const loadChannel = createChannelManifestLoader({ ttlMs: 0 });
+  for (const [path, payload] of Object.entries(incumbent.bytes)) {
+    const res = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${path}`), env, { loadChannel });
+    assert.equal(res.status, 200, `${label}: ${path}`);
+    assert.equal(res.headers.get("x-cityscroll-data-plane"), "r2", `${label}: ${path}`);
+    assert.equal(
+      res.headers.get("x-cityscroll-data-release"),
+      `${incumbent.datasetIds[path]}@incumbent-procurement-rel`,
+      `${label}: ${path}`,
+    );
+    assert.equal(res.headers.get("x-cityscroll-group-generation"), null, `${label}: ${path}`);
+    assert.equal(res.headers.get("etag"), `"${sha256(payload)}"`, `${label}: ${path}`);
+    assert.deepEqual(Buffer.from(await res.arrayBuffer()), payload, `${label}: ${path}`);
+  }
+}
+
+test("procurement documents keep the incumbent channel route while production/heads/procurement.json is absent", async () => {
+  const incumbent = buildProcurementIncumbent();
+  const env = procurementEnv(incumbent.entries);
+
+  await assertServesProcurementIncumbent(env, incumbent, "no head");
+
+  const missingPublic = await handleDataPlaneRequest(
+    new Request("https://cityscroll.org/data/releases/public/procurement/head.json"),
+    env,
+  );
+  assert.equal(missingPublic.status, 404);
+  assert.equal((await missingPublic.json()).error, "no_active_group");
+});
+
+test("procurement documents serve from a verified production/heads/procurement.json and match the origin by SHA-256", async () => {
+  const incumbent = buildProcurementIncumbent();
+  // The head may carry the rest of the procurement closure; the Worker requires only the members it serves.
+  const fx = buildProcurementFixture({ extraMembers: ["contracts-procurement-query"] });
+  const env = procurementEnv({ ...incumbent.entries, ...fx.entries });
+
+  const headRes = await handleDataPlaneRequest(
+    new Request("https://cityscroll.org/data/releases/public/procurement/head.json"),
+    env,
+  );
+  assert.equal(headRes.status, 200);
+  assert.equal(headRes.headers.get("cache-control"), "no-store");
+  const originHeadBytes = Buffer.from(await headRes.arrayBuffer());
+  assert.deepEqual(originHeadBytes, fx.head);
+  const originHead = JSON.parse(originHeadBytes.toString("utf8"));
+
+  for (const [datasetId, path] of Object.entries(PROCUREMENT_PATHS)) {
+    const expected = fx.payloads[datasetId];
+    const expectedSha = sha256(expected);
+    const res = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${path}`), env);
+    assert.equal(res.status, 200, path);
+    assert.equal(res.headers.get("x-cityscroll-data-plane"), "r2-group-head", path);
+    assert.equal(res.headers.get("x-cityscroll-data-release"), `${datasetId}@${fx.membersMap[datasetId]}`, path);
+    assert.equal(res.headers.get("x-cityscroll-group-generation"), "3", path);
+    assert.equal(res.headers.get("x-cityscroll-group-epoch"), "2", path);
+    assert.equal(res.headers.get("etag"), `"${expectedSha}"`, path);
+    assert.equal(res.headers.get("content-length"), String(expected.length), path);
+    const served = Buffer.from(await res.arrayBuffer());
+    assert.equal(sha256(served), expectedSha, path);
+    assert.notDeepEqual(served, incumbent.bytes[path], path);
+
+    // Independent readback: the same digest is listed by the public head and its object matches the served bytes.
+    assert.ok(originHead.objects.some((item) => item.sha256 === expectedSha), path);
+    const objRes = await handleDataPlaneRequest(
+      new Request(`https://cityscroll.org/data/releases/public/procurement/objects/${expectedSha}`),
+      env,
+    );
+    assert.equal(objRes.status, 200, path);
+    assert.match(objRes.headers.get("cache-control"), /immutable/);
+    assert.equal(sha256(Buffer.from(await objRes.arrayBuffer())), sha256(served), path);
+
+    const headMethod = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${path}`, { method: "HEAD" }), env);
+    assert.equal(headMethod.status, 200, path);
+    assert.equal(headMethod.headers.get("x-cityscroll-data-plane"), "r2-group-head", path);
+    assert.equal(await headMethod.text(), "");
+
+    const notModified = await handleDataPlaneRequest(
+      new Request(`https://cityscroll.org/${path}`, { headers: { "if-none-match": `"${expectedSha}"` } }),
+      env,
+    );
+    assert.equal(notModified.status, 304, path);
+  }
+
+  // An incumbent object the head does not list is not readable through the procurement readback route.
+  const incumbentSha = sha256(incumbent.bytes["data/money_award_links.json"]);
+  const blocked = await handleDataPlaneRequest(
+    new Request(`https://cityscroll.org/data/releases/public/procurement/objects/${incumbentSha}`),
+    env,
+  );
+  assert.equal(blocked.status, 404);
+  assert.equal((await blocked.json()).error, "object_not_in_head");
+
+  // Shard files are outside the fenced head and keep their own route resolution.
+  const shard = await handleDataPlaneRequest(
+    new Request("https://cityscroll.org/data/shared_procurement_read_model/shard-000.json"),
+    env,
+  );
+  assert.equal(shard, null);
+});
+
+test("procurement documents fall back to the incumbent channel route when the head cannot be verified", async () => {
+  const incumbent = buildProcurementIncumbent();
+  const fx = buildProcurementFixture();
+  const withHead = (mutate) => {
+    const doc = structuredClone(fx.headDoc);
+    mutate(doc);
+    return Buffer.from(JSON.stringify(doc));
+  };
+
+  const unverifiable = {
+    "not JSON": Buffer.from("{not-json"),
+    "invalid UTF-8": Buffer.from([0x7b, 0xff, 0xfe, 0x7d]),
+    "JSON array": Buffer.from("[]"),
+    "wrong schema": withHead((doc) => { doc.schema = "cityscroll.procurement_group_head.v1"; }),
+    "wrong namespace": withHead((doc) => { doc.namespace = "staging"; }),
+    "another group's head": withHead((doc) => { doc.group_name = "checkbook"; }),
+    "missing group id": withHead((doc) => { doc.group_id = ""; }),
+    "malformed descriptor digest": withHead((doc) => { doc.descriptor_sha256 = "not-a-digest"; }),
+    "generation zero": withHead((doc) => { doc.generation = 0; }),
+    "epoch zero": withHead((doc) => { doc.epoch = 0; }),
+    "no members": withHead((doc) => { delete doc.members; }),
+    "award links member absent": withHead((doc) => { delete doc.members["contracts-award-links"]; }),
+    "read model member absent": withHead((doc) => { delete doc.members["contracts-procurement-rows"]; }),
+    "empty member release": withHead((doc) => { doc.members["contracts-procurement-rows"] = ""; }),
+  };
+
+  for (const [label, headBytes] of Object.entries(unverifiable)) {
+    const env = procurementEnv({
+      ...incumbent.entries,
+      ...fx.entries,
+      "production/heads/procurement.json": headBytes,
+    });
+    // Both documents fall back together: a head missing one member never serves the other from the head.
+    await assertServesProcurementIncumbent(env, incumbent, label);
+  }
+});
+
+test("a verified procurement head naming a missing object fails closed instead of mixing generations", async () => {
+  const incumbent = buildProcurementIncumbent();
+  const fx = buildProcurementFixture();
+  const readModelSha = sha256(fx.payloads["contracts-procurement-rows"]);
+  const entries = { ...incumbent.entries, ...fx.entries };
+  delete entries[`production/objects/${readModelSha}`];
+  const env = procurementEnv(entries);
+
+  const missing = await handleDataPlaneRequest(
+    new Request("https://cityscroll.org/data/shared_procurement_read_model.json"),
+    env,
+  );
+  assert.equal(missing.status, 503);
+  assert.equal(missing.headers.get("cache-control"), "no-store");
+  assert.equal(missing.headers.get("x-cityscroll-data-plane"), null);
+  const body = await missing.json();
+  assert.equal(body.error, "data_plane_object_missing");
+  assert.equal(body.group, "procurement");
+
+  const intact = await handleDataPlaneRequest(new Request("https://cityscroll.org/data/money_award_links.json"), env);
+  assert.equal(intact.status, 200);
+  assert.equal(intact.headers.get("x-cityscroll-data-plane"), "r2-group-head");
 });
