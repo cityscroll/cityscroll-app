@@ -33,7 +33,7 @@ const NOW = new Date("2026-12-12T17:00:00.000Z");
 const FRESH = "2026-12-12T12:00:00.000Z";
 const SOURCE_STAMP = "2026-12-12T11:00:00.000Z";
 const REQUEST_KEYS = [
-  "agency", "category", "due", "epin", "id", "method", "name",
+  "agency", "category", "due", "epin", "id", "industry", "method", "name",
   "official_handoff", "release", "rfp_id", "source", "state", "type",
 ];
 const SECRET_EMAIL = "secret-vendor@example.com";
@@ -61,7 +61,7 @@ function row(fields) {
     due_date: fields.due ?? "12/20/2026",
     procurement_method: fields.method,
     main_commodity: fields.category ?? "Educational Services",
-    industry: "do-not-publish-industry",
+    industry: fields.industry ?? "Professional Services",
     payload: JSON.stringify({
       email: SECRET_EMAIL,
       phone: SECRET_PHONE,
@@ -110,7 +110,7 @@ function discoveryDb({
             if (/COUNT\s*\(\s*\*\s*\)/i.test(q)) return { results: [{ n: stored.length }] };
             const limit = this._args.length ? Number(this._args.at(-1)) : stored.length;
             if (Number.isFinite(limit)) stored = stored.slice(0, limit);
-            const leak = /SELECT\s+\*/i.test(q) || /\bpayload\b/i.test(q) || /\bindustry\b/i.test(q);
+            const leak = /SELECT\s+\*/i.test(q) || /\bpayload\b/i.test(q);
             return {
               results: stored.map((item) => (leak ? { ...item } : {
                 epin: item.epin,
@@ -123,6 +123,7 @@ function discoveryDb({
                 due_date: item.due_date,
                 procurement_method: item.procurement_method,
                 main_commodity: item.main_commodity,
+                industry: item.industry,
               })),
             };
           }
@@ -162,7 +163,9 @@ function assertAllowlist(body, { rounds = false } = {}) {
   assert.deepEqual(Object.keys(body.page).sort(), ["limit", "next_cursor", "returned"]);
   assert.equal(body.page.returned, body.requests.length);
   for (const request of body.requests) {
-    const keys = rounds ? [...REQUEST_KEYS, "notice_pin_match"].sort() : REQUEST_KEYS;
+    const keys = rounds
+      ? [...REQUEST_KEYS, "matched_notice_request_id", "notice_pin_match"].sort()
+      : REQUEST_KEYS;
     assert.deepEqual(Object.keys(request).sort(), keys);
     if (rounds) assert.equal(typeof request.notice_pin_match, "boolean");
     assert.deepEqual(Object.keys(request.official_handoff).sort(), ["href", "label"]);
@@ -222,7 +225,7 @@ test("publisher sample round matches the parsed public dump and stays an informa
   const serialized = JSON.stringify(result.body);
   assert.equal(serialized.includes(SECRET_EMAIL), false);
   assert.equal(serialized.includes(SECRET_PHONE), false);
-  assert.equal(serialized.includes("do-not-publish-industry"), false);
+  assert.equal(published.industry, "Professional Services");
 });
 
 test("released education RFI and competitive proposal stay outside the notice list, with both rounds of one EPIN", () => {
@@ -511,8 +514,11 @@ test("GET /passport-discovery reads the materialized tables and does not call up
   assert.ok(rfxQueries.length >= 1);
   for (const sql of rfxQueries) {
     assert.equal(/\bpayload\b/i.test(sql), false);
-    assert.equal(/\bindustry\b/i.test(sql), false);
+    assert.equal(/SELECT\s+\*/i.test(sql), false);
   }
+  const listSql = rfxQueries.filter((sql) => /SELECT\s+epin\b/i.test(sql));
+  assert.ok(listSql.length >= 1);
+  for (const sql of listSql) assert.match(sql, /\bindustry\b/i);
   assert.equal(JSON.stringify(db.queries).includes(SECRET_EMAIL), false);
 });
 
@@ -612,6 +618,7 @@ test("round discovery retains individual PIN overlaps and pages by the full roun
     name: "Training services information request",
     agency: "Department of Education",
     category: "Educational Services",
+    industry: "Professional Services",
     method: "RFI",
     state: "Released",
     release: "2026-12-01",
@@ -621,6 +628,7 @@ test("round discovery retains individual PIN overlaps and pages by the full roun
       label: "PASSPort solicitation",
     },
     notice_pin_match: true,
+    matched_notice_request_id: null,
   });
   assert.deepEqual(await traverse(), rounds);
   assert.equal(db.queries.length, 10 * 4);
@@ -628,7 +636,12 @@ test("round discovery retains individual PIN overlaps and pages by the full roun
 
   const firstDefault = await get("limit=1");
   assertAllowlist(firstDefault);
-  const { notice_pin_match: overlap, ...unmatched } = rounds[2];
+  const {
+    notice_pin_match: overlap,
+    matched_notice_request_id: withheldRequestId,
+    ...unmatched
+  } = rounds[2];
+  assert.equal(withheldRequestId, null);
   assert.equal(overlap, false);
   assert.deepEqual(firstDefault.requests, [unmatched]);
   assert.equal(firstDefault.coverage.excluded.matched_notice, 6);
@@ -1029,7 +1042,7 @@ test("released rows past a low-EPIN crowd stay inside the bounded candidate wind
     const serialized = JSON.stringify(first);
     assert.equal(serialized.includes(SECRET_EMAIL), false);
     assert.equal(serialized.includes(SECRET_PHONE), false);
-    assert.equal(serialized.includes("do-not-publish-industry"), false);
+    assert.ok(requests.every((request) => request.industry === "Professional Services"));
 
     const rowReads = db.queries.filter((query) => /SELECT\s+epin\b/i.test(query.sql) && /passport_rfx/i.test(query.sql));
     assert.ok(rowReads.length >= 1);
@@ -1038,7 +1051,7 @@ test("released rows past a low-EPIN crowd stay inside the bounded candidate wind
       assert.match(query.sql, /LIMIT \?/i);
       assert.equal(query.args.at(-1), PASSPORT_DISCOVERY_ROW_BUDGET);
       assert.equal(/\bpayload\b/i.test(query.sql), false);
-      assert.equal(/\bindustry\b/i.test(query.sql), false);
+      assert.match(query.sql, /\bindustry\b/i);
       assert.equal(/SELECT\s+\*/i.test(query.sql), false);
     }
     const counts = db.queries.filter((query) => /COUNT\s*\(\s*\*\s*\)/i.test(query.sql) && /passport_rfx/i.test(query.sql));
