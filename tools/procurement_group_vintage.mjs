@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { SERVED_PATH_TARGETS } from "../worker/src/lib/data_plane_production_head.mjs";
 import { populationSize, vintageFrom } from "./first_class_refresh.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -63,6 +64,20 @@ async function readJsonUrl(url, fetchImpl) {
   return response.json();
 }
 
+// A dataset served on its own carries `r2` and its dataset id. A member of a
+// promoted release group (for example Checkbook payments) is served by the
+// Worker from the group head, so it carries `r2-group-head` and the member id
+// the Worker maps its path to. Both identities are exact; nothing else counts.
+function servedReleaseMatches(target, plane, release) {
+  if (typeof release !== "string") return false;
+  if (plane === "r2") return release.startsWith(`${target.datasetId}@`);
+  if (plane === "r2-group-head") {
+    const member = SERVED_PATH_TARGETS[target.path.replace(/^\//, "")]?.datasetId;
+    return Boolean(member) && release.startsWith(`${member}@`);
+  }
+  return false;
+}
+
 export async function collectServedVintages({ r2Registry, sourceContracts = null, origin = DEFAULT_ORIGIN, fetchImpl }) {
   const overrides = {};
   let fetched = false;
@@ -88,8 +103,7 @@ export async function collectServedVintages({ r2Registry, sourceContracts = null
         redirect: "error",
       });
       const release = response.headers.get("x-cityscroll-data-release");
-      if (!response.ok || response.headers.get("x-cityscroll-data-plane") !== "r2"
-        || !release?.startsWith(`${target.datasetId}@`)) continue;
+      if (!response.ok || !servedReleaseMatches(target, response.headers.get("x-cityscroll-data-plane"), release)) continue;
       const bytes = Buffer.from(await response.arrayBuffer());
       const digest = createHash("sha256").update(bytes).digest("hex");
       // HTTP compression may weaken the ETag in transit while JSON decoding

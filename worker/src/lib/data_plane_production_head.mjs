@@ -21,7 +21,7 @@ const GROUP_REQUIRED_MEMBERS = Object.freeze({
   land_catalog: Object.freeze(["land-project-catalog", "zap-projects", "land-default"]),
 });
 
-const SERVED_PATH_TARGETS = Object.freeze({
+export const SERVED_PATH_TARGETS = Object.freeze({
   "data/analytics_payments.json": Object.freeze({
     group: "checkbook",
     datasetId: "contracts-payments",
