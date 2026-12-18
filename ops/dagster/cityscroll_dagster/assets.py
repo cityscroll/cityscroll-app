@@ -40,6 +40,7 @@ from cityscroll_dagster.runner import (
     resolve_base_repo,
     resolve_staging_workspace,
     run_step,
+    StepResult,
     sync_staging_worktree,
 )
 
@@ -138,6 +139,32 @@ def _r2_common_args(env: dict[str, str], registry: str = R2_CATALOG) -> list[str
     return args
 
 
+def _raise_checkbook_publisher_failure(result: StepResult) -> None:
+    """Fail the step without retries when the publisher refused on purpose.
+
+    The publisher answers a ledger or fence decision with a structured
+    `status: refused` receipt and a non-zero exit. Rerunning the step minutes
+    later reads the same ledger and is refused again, while every attempt first
+    rebuilds the whole procurement cohort (about 45 minutes), so retrying a
+    refusal only delays the failure. Crashes, timeouts and unparseable output
+    keep the ordinary retry behaviour.
+    """
+    try:
+        body = json.loads(result.stdout_tail)
+    except ValueError:
+        body = None
+    if isinstance(body, dict) and body.get("status") == "refused":
+        raise Failure(
+            description=f"Checkbook fenced publication refused: {body.get('code') or 'no code given'}",
+            allow_retries=False,
+        )
+    raise RuntimeError(
+        f"Command failed (exit {result.returncode}, {result.duration_s}s): {' '.join(result.command)}\n"
+        f"stderr tail:\n{result.stderr_tail}\n"
+        f"stdout tail:\n{result.stdout_tail}"
+    )
+
+
 def _maybe_publish_checkbook_head(
     context: AssetExecutionContext,
     workspace: Path,
@@ -165,7 +192,7 @@ def _maybe_publish_checkbook_head(
     origin = env.get("CITYSCROLL_PUBLIC_ORIGIN", "https://cityscroll.org").strip() or "https://cityscroll.org"
     receipt_path = Path(state_dir) / "last-checkbook-delivery.json"
 
-    run_step(
+    published = run_step(
         [
             node,
             script,
@@ -192,7 +219,10 @@ def _maybe_publish_checkbook_head(
         cwd=workspace,
         env=env,
         timeout_s=300,
+        check=False,
     )
+    if published.returncode != 0:
+        _raise_checkbook_publisher_failure(published)
     receipt = read_json_if_exists(receipt_path) or {}
     if not receipt.get("ok"):
         raise RuntimeError(f"Checkbook fenced publication failed: {receipt.get('code') or receipt}")

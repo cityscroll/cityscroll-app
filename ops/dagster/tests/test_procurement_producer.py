@@ -23,7 +23,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from dagster import DagsterInstance, build_asset_context
+from dagster import DagsterInstance, Failure, build_asset_context
 
 from cityscroll_dagster import assets
 from cityscroll_dagster.definitions import (
@@ -652,6 +652,46 @@ class ProcurementProducerRealRebuildTest(unittest.TestCase):
         self.assertIn(str((self.workspace / "site/data/analytics_payments.json").resolve()), cmd)
         self.assertEqual(configured.metadata["checkbook_delivery"].value["group_id"], "20261217T120000Z-fixture12345")
         self.assertEqual(configured.metadata["checkbook_delivery"].value["epoch"], 2)
+
+    def _run_with_checkbook_exit(self, stdout: str) -> BaseException:
+        script = self.tmp / "checkbook-publish.mjs"
+        script.write_text("#!/usr/bin/env node\n", encoding="utf-8")
+        state_dir = self.tmp / "state"
+        state_dir.mkdir(exist_ok=True)
+        (state_dir / "ledger.sqlite").write_text("", encoding="utf-8")
+        real_run_step = assets.run_step
+
+        def intercept(command, **kwargs):
+            if len(command) >= 2 and Path(command[1]) == script:
+                self.assertIs(kwargs.get("check"), False)
+                return StepResult(command=list(command), returncode=1, duration_s=0.4, stdout_tail=stdout, stderr_tail="")
+            return real_run_step(command, **kwargs)
+
+        with mock.patch.dict(
+            os.environ,
+            {
+                "PRODUCER_FIXTURE_RUN_AT": "2026-12-15T05:15:00.000Z",
+                "PRODUCER_FIXTURE_SERIAL": "4",
+                "CITYSCROLL_CHECKBOOK_PUBLISHER_SCRIPT": str(script),
+                "CITYSCROLL_DATA_STATE_DIR": str(state_dir),
+                "CITYSCROLL_DATA_REVISION": "a" * 40,
+            },
+        ), mock.patch.object(assets, "run_step", intercept):
+            with self.assertRaises(BaseException) as raised:
+                next(assets.cohort_procurement(build_asset_context(run_tags={"cityscroll/admission": "scheduled"})))
+        return raised.exception
+
+    def test_checkbook_refusal_fails_the_step_without_retries(self) -> None:
+        refused = json.dumps({"schema": "cityscroll.checkbook_installed_publisher.v1", "ok": False, "status": "refused", "code": "stale"})
+        error = self._run_with_checkbook_exit(refused)
+        self.assertIsInstance(error, Failure)
+        self.assertFalse(error.allow_retries)
+        self.assertIn("stale", str(error.description))
+
+    def test_checkbook_crash_keeps_the_ordinary_retry_behaviour(self) -> None:
+        error = self._run_with_checkbook_exit("Segmentation fault")
+        self.assertIsInstance(error, RuntimeError)
+        self.assertNotIsInstance(error, Failure)
 
 
 if __name__ == "__main__":
