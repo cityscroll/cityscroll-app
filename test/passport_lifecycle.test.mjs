@@ -24,6 +24,7 @@ import {
 } from "../worker/src/lib/passport_parse.mjs";
 import { enrichLifecycleWithPassport, parseUsDate } from "../worker/src/lib/passport_lifecycle.mjs";
 import { assembleLifecycle } from "../worker/src/lib/checkbook_lifecycle.mjs";
+import { buildPassportDiscovery } from "../worker/src/passport_discovery.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cases = JSON.parse(
@@ -287,4 +288,48 @@ test("source contracts encode measured join rates", () => {
   assert.ok(rfx.join_measurement.rates.solicitation_to_rfx.rate >= 0.3);
   assert.ok(rfx.join_measurement.rates.either_contracts_or_rfx.rate >= 0.3);
   assert.match(ctr.join_measurement.verdict, /Above usefulness/i);
+});
+
+test("discovery keeps string notices backward compatible and withholds ambiguous request ids", () => {
+  const now = new Date("2026-12-12T17:00:00.000Z");
+  const meta = {
+    ingested_at: "2026-12-12T12:00:00.000Z",
+    last_ok: "true",
+    last_modified: JSON.stringify({ rfx: "2026-12-12T11:00:00.000Z" }),
+  };
+  const row = (epin, rfpId, method) => ({
+    epin,
+    epin_norm: epin,
+    rfp_id: rfpId,
+    procurement_name: `${epin} round`,
+    agency: "Department of Education",
+    rfx_status: "Released",
+    release_date: "12/1/2026",
+    due_date: "12/20/2026",
+    procurement_method: method,
+    main_commodity: "Educational Services",
+    industry: null,
+  });
+  const legacy = buildPassportDiscovery({
+    now,
+    meta,
+    includeRounds: true,
+    rows: [row("EDU26Y1001", "41001", "RFI")],
+    notices: ["EDU26Y1001"],
+  });
+  assert.equal(legacy.body.requests[0].notice_pin_match, true);
+  assert.equal(legacy.body.requests[0].matched_notice_request_id, null);
+
+  const ambiguous = buildPassportDiscovery({
+    now,
+    meta,
+    includeRounds: true,
+    rows: [row("EDU26Y1002", "41002", "RFI")],
+    notices: [
+      { request_id: "20261100001", pin: "EDU26Y1002", selection_method_description: "Request for Information" },
+      { request_id: "20261100002", pin: "EDU26Y1002", selection_method_description: "RFI" },
+    ],
+  });
+  assert.equal(ambiguous.body.requests[0].notice_pin_match, true);
+  assert.equal(ambiguous.body.requests[0].matched_notice_request_id, null);
 });
