@@ -139,23 +139,15 @@ def _r2_common_args(env: dict[str, str], registry: str = R2_CATALOG) -> list[str
     return args
 
 
-def _raise_checkbook_publisher_failure(result: StepResult) -> None:
-    """Fail the step without retries when the publisher refused on purpose.
-
-    The publisher answers a ledger or fence decision with a structured
-    `status: refused` receipt and a non-zero exit. Rerunning the step minutes
-    later reads the same ledger and is refused again, while every attempt first
-    rebuilds the whole procurement cohort (about 45 minutes), so retrying a
-    refusal only delays the failure. Crashes, timeouts and unparseable output
-    keep the ordinary retry behaviour.
-    """
+def _raise_fenced_publisher_failure(result: StepResult, label: str) -> None:
+    """Fail the step without retries when a fenced publisher refused on purpose."""
     try:
         body = json.loads(result.stdout_tail)
     except ValueError:
         body = None
     if isinstance(body, dict) and body.get("status") == "refused":
         raise Failure(
-            description=f"Checkbook fenced publication refused: {body.get('code') or 'no code given'}",
+            description=f"{label} fenced publication refused: {body.get('code') or 'no code given'}",
             allow_retries=False,
         )
     raise RuntimeError(
@@ -163,6 +155,11 @@ def _raise_checkbook_publisher_failure(result: StepResult) -> None:
         f"stderr tail:\n{result.stderr_tail}\n"
         f"stdout tail:\n{result.stdout_tail}"
     )
+
+
+def _raise_checkbook_publisher_failure(result: StepResult) -> None:
+    """Fail the step without retries when the Checkbook publisher refused on purpose."""
+    _raise_fenced_publisher_failure(result, "Checkbook")
 
 
 def _maybe_publish_checkbook_head(
@@ -236,6 +233,83 @@ def _maybe_publish_checkbook_head(
         "epoch": receipt.get("epoch"),
         "published_sha256": receipt.get("published_sha256"),
         "rows": receipt.get("rows"),
+        "vintage": receipt.get("vintage"),
+        "run_key": receipt.get("run_key"),
+        "admission": receipt.get("admission"),
+    }
+
+
+def _maybe_publish_land_head(
+    context: AssetExecutionContext,
+    workspace: Path,
+    env: dict[str, str],
+    node: str,
+) -> dict[str, Any] | None:
+    script = env.get("CITYSCROLL_LAND_PUBLISHER_SCRIPT", "").strip()
+    state_dir = env.get("CITYSCROLL_DATA_STATE_DIR", "").strip()
+    revision = env.get("CITYSCROLL_DATA_REVISION", "").strip()
+    if not script or not state_dir or not revision:
+        context.log.info("Land fenced publisher not configured; skipping.")
+        return None
+    if not Path(script).is_file() or not (Path(state_dir) / "ledger.sqlite").is_file():
+        context.log.info("Land fenced publisher script or ledger absent; skipping.")
+        return None
+
+    try:
+        tags = context.run.tags or {}
+    except Exception:
+        tags = getattr(context, "run_tags", None) or {}
+    schedule_name = tags.get("dagster/schedule_name")
+    admission = tags.get("cityscroll/admission") or ("scheduled" if schedule_name else "manual")
+    run_key = tags.get("cityscroll/land_run_key") or f"manual-dagster-{context.run_id[:16]}"
+    origin = env.get("CITYSCROLL_PUBLIC_ORIGIN", "https://cityscroll.org").strip() or "https://cityscroll.org"
+    receipt_path = Path(state_dir) / "last-land-delivery.json"
+
+    command = [
+        node,
+        script,
+        "--installed",
+        "--service-id",
+        "cityscroll-dagster",
+        "--revision",
+        revision,
+        "--state-dir",
+        state_dir,
+        "--catalog-input",
+        str(workspace / "site/data/land_project_catalog.json"),
+        "--warehouse-input",
+        str(workspace / "site/data/zap_projects_warehouse_lookup.json"),
+        "--defaults-input",
+        str(workspace / "site/data/land_default_ulurp.json"),
+        "--run-id",
+        context.run_id,
+        "--run-key",
+        run_key,
+        "--admission",
+        admission,
+    ]
+    if schedule_name:
+        command.extend(["--schedule", str(schedule_name)])
+    command.extend(["--origin", origin, "--receipt-out", str(receipt_path)])
+
+    published = run_step(command, cwd=workspace, env=env, timeout_s=300, check=False)
+    if published.returncode != 0:
+        _raise_fenced_publisher_failure(published, "Land")
+    receipt = read_json_if_exists(receipt_path) or {}
+    if not receipt.get("ok"):
+        raise RuntimeError(f"Land fenced publication failed: {receipt.get('code') or receipt}")
+    if receipt.get("status") == "noop":
+        context.log.info(f"Land fenced publisher no-op ({receipt.get('code')}).")
+        return {"status": "noop", "code": receipt.get("code"), "schedule": receipt.get("schedule")}
+    context.log.info(
+        f"Published Land fenced release group {receipt.get('group_id')} "
+        f"(gen={receipt.get('generation')}, epoch={receipt.get('epoch')})"
+    )
+    return {
+        "group_id": receipt.get("group_id"),
+        "generation": receipt.get("generation"),
+        "epoch": receipt.get("epoch"),
+        "content_id": receipt.get("content_id"),
         "vintage": receipt.get("vintage"),
         "run_key": receipt.get("run_key"),
         "admission": receipt.get("admission"),
@@ -625,12 +699,18 @@ def cohort_land_use(context: AssetExecutionContext) -> MaterializeResult:
         LAND_COHORT_BUILDERS,
         continue_on_optional_failure=True,
     )
+    land_delivery = None
+    if summary["failed"]:
+        context.log.warning("Skipping Land fenced publisher because cohort builders reported failures.")
+    else:
+        land_delivery = _maybe_publish_land_head(context, workspace, env, _node_bin(env))
     return MaterializeResult(
         metadata={
             "builders_succeeded": MetadataValue.int(len(summary["succeeded"])),
             "builders_failed": MetadataValue.int(len(summary["failed"])),
             "duration_s": MetadataValue.float(summary["duration_s"]),
             "failures": MetadataValue.json(summary["failed"]),
+            "land_delivery": MetadataValue.json(land_delivery or {}),
         }
     )
 

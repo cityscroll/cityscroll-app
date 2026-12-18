@@ -1,10 +1,11 @@
 /**
  * Served read path for fenced `production/heads/<group>.json` release heads.
  *
- * Keeps incumbent `channels/<channel>.json` routing untouched until a valid
- * Checkbook release head exists under `${channel}/heads/checkbook.json`, and
- * exposes bounded public readback routes under `/data/releases/public/` for
- * independent origin verification without changing the deployed Worker build.
+ * Keeps incumbent `channels/<channel>.json` routing (and Pages fallback)
+ * untouched until a valid release head exists under
+ * `${channel}/heads/<group>.json`, and exposes bounded public readback routes
+ * under `/data/releases/public/` for independent origin verification without
+ * changing the deployed Worker build.
  */
 
 export const PRODUCTION_HEAD_SCHEMA = "cityscroll.release_group_head.v1";
@@ -14,6 +15,30 @@ const NO_STORE = {
   "cache-control": "no-store",
   "access-control-allow-origin": "*",
 };
+
+const GROUP_REQUIRED_MEMBERS = Object.freeze({
+  checkbook: Object.freeze(["contracts-payments"]),
+  land_catalog: Object.freeze(["land-project-catalog", "zap-projects", "land-default"]),
+});
+
+const SERVED_PATH_TARGETS = Object.freeze({
+  "data/analytics_payments.json": Object.freeze({
+    group: "checkbook",
+    datasetId: "contracts-payments",
+  }),
+  "data/land_project_catalog.json": Object.freeze({
+    group: "land_catalog",
+    datasetId: "land-project-catalog",
+  }),
+  "data/zap_projects_warehouse_lookup.json": Object.freeze({
+    group: "land_catalog",
+    datasetId: "zap-projects",
+  }),
+  "data/land_default_ulurp.json": Object.freeze({
+    group: "land_catalog",
+    datasetId: "land-default",
+  }),
+});
 
 async function readR2Json(obj) {
   if (!obj) return null;
@@ -40,14 +65,16 @@ async function readR2Json(obj) {
   return null;
 }
 
-function isValidCheckbookHead(head, channel) {
+function isValidGroupHead(head, channel, group) {
+  const required = GROUP_REQUIRED_MEMBERS[group];
   return Boolean(
+    required &&
     head &&
     typeof head === "object" &&
     !Array.isArray(head) &&
     head.schema === PRODUCTION_HEAD_SCHEMA &&
     head.namespace === channel &&
-    head.group_name === "checkbook" &&
+    head.group_name === group &&
     typeof head.group_id === "string" &&
     head.group_id.length > 0 &&
     SHA256_RE.test(head.descriptor_sha256 || "") &&
@@ -57,7 +84,7 @@ function isValidCheckbookHead(head, channel) {
     head.epoch >= 1 &&
     head.members &&
     typeof head.members === "object" &&
-    typeof head.members["contracts-payments"] === "string",
+    required.every((memberId) => typeof head.members[memberId] === "string" && head.members[memberId].length > 0),
   );
 }
 
@@ -78,31 +105,34 @@ function notFoundResponse(error, extra = {}) {
 }
 
 /**
- * Serve `data/analytics_payments.json` from `${channel}/heads/checkbook.json`
- * when a valid promoted head exists; otherwise return `null` so the caller
- * falls back cleanly to the channel manifest.
+ * Serve fenced release-group datasets (`checkbook`, `land_catalog`) from
+ * `${channel}/heads/<group>.json` when a valid promoted head exists;
+ * otherwise return `null` so the caller falls back cleanly to the channel
+ * manifest or static Pages.
  */
-export async function handleCheckbookProductionHeadDataRequest(request, env, servedPath) {
-  if (servedPath !== "data/analytics_payments.json") return null;
+export async function handleProductionHeadDataRequest(request, env, servedPath) {
+  const target = SERVED_PATH_TARGETS[servedPath];
+  if (!target) return null;
 
+  const { group, datasetId } = target;
   const channel = env.DATA_PLANE_CHANNEL || "production";
-  const headObj = await env.DATA_PLANE.get(`${channel}/heads/checkbook.json`);
+  const headObj = await env.DATA_PLANE.get(`${channel}/heads/${group}.json`);
   if (!headObj) return null;
 
   const head = await readR2Json(headObj);
-  if (!isValidCheckbookHead(head, channel)) return null;
+  if (!isValidGroupHead(head, channel, group)) return null;
 
-  const releaseId = head.members["contracts-payments"];
+  const releaseId = head.members[datasetId];
   const descriptorObj = await env.DATA_PLANE.get(`${channel}/objects/${head.descriptor_sha256}`);
   const descriptor = await readR2Json(descriptorObj);
   const member = Array.isArray(descriptor?.members)
     ? descriptor.members.find((row) =>
-      row?.dataset_id === "contracts-payments" &&
+      row?.dataset_id === datasetId &&
       row?.release_id === releaseId &&
       SHA256_RE.test(row?.manifest_sha256 || ""))
     : null;
-  if (!descriptor || descriptor.group_name !== "checkbook" || descriptor.group_id !== head.group_id || !member) {
-    return missingObjectResponse({ served_path: servedPath, group: "checkbook", generation: head.generation });
+  if (!descriptor || descriptor.group_name !== group || descriptor.group_id !== head.group_id || !member) {
+    return missingObjectResponse({ served_path: servedPath, group, generation: head.generation });
   }
 
   const manifestObj = await env.DATA_PLANE.get(`${channel}/objects/${member.manifest_sha256}`);
@@ -110,12 +140,12 @@ export async function handleCheckbookProductionHeadDataRequest(request, env, ser
   const file = manifest?.file;
   if (
     !manifest ||
-    manifest.dataset_id !== "contracts-payments" ||
+    manifest.dataset_id !== datasetId ||
     !SHA256_RE.test(file?.sha256 || "") ||
     !Number.isInteger(file?.bytes) ||
     file.bytes < 0
   ) {
-    return missingObjectResponse({ served_path: servedPath, group: "checkbook", generation: head.generation });
+    return missingObjectResponse({ served_path: servedPath, group, generation: head.generation });
   }
 
   const etag = `"${file.sha256}"`;
@@ -126,7 +156,7 @@ export async function handleCheckbookProductionHeadDataRequest(request, env, ser
     "cache-control": "public, max-age=60, stale-while-revalidate=300",
     "access-control-allow-origin": "*",
     "x-cityscroll-data-plane": "r2-group-head",
-    "x-cityscroll-data-release": `contracts-payments@${member.release_id}`,
+    "x-cityscroll-data-release": `${datasetId}@${member.release_id}`,
     "x-cityscroll-group-generation": String(head.generation),
     "x-cityscroll-group-epoch": String(head.epoch),
   });
@@ -140,14 +170,16 @@ export async function handleCheckbookProductionHeadDataRequest(request, env, ser
 
   const blob = await env.DATA_PLANE.get(`${channel}/objects/${file.sha256}`);
   if (!blob) {
-    return missingObjectResponse({ served_path: servedPath, group: "checkbook", generation: head.generation });
+    return missingObjectResponse({ served_path: servedPath, group, generation: head.generation });
   }
   return new Response(blob.body, { status: 200, headers });
 }
 
+export const handleCheckbookProductionHeadDataRequest = handleProductionHeadDataRequest;
+
 /**
- * Serve `/data/releases/public/checkbook/head.json` and referenced immutable
- * `/data/releases/public/checkbook/objects/<sha256>` blobs for independent
+ * Serve `/data/releases/public/<group>/head.json` and referenced immutable
+ * `/data/releases/public/<group>/objects/<sha256>` blobs for independent
  * origin readback. Always returns a Response for matching paths so reads stay
  * inside the reserved release namespace and never fall through to Pages.
  */
@@ -155,7 +187,7 @@ export async function handlePublicGroupReleaseRead(request, env, servedPath) {
   if (!servedPath?.startsWith("data/releases/public/")) return null;
 
   const channel = env.DATA_PLANE_CHANNEL || "production";
-  const headMatch = /^data\/releases\/public\/(checkbook)\/head\.json$/.exec(servedPath);
+  const headMatch = /^data\/releases\/public\/(checkbook|land_catalog)\/head\.json$/.exec(servedPath);
   if (headMatch) {
     const group = headMatch[1];
     const headObj = await env.DATA_PLANE.get(`${channel}/heads/${group}.json`);
@@ -170,7 +202,7 @@ export async function handlePublicGroupReleaseRead(request, env, servedPath) {
     return new Response(headObj.body, { status: 200, headers });
   }
 
-  const objectPrefix = /^data\/releases\/public\/(checkbook)\/objects\/([^/]+)$/.exec(servedPath);
+  const objectPrefix = /^data\/releases\/public\/(checkbook|land_catalog)\/objects\/([^/]+)$/.exec(servedPath);
   if (!objectPrefix) return null;
   const [, group, sha256] = objectPrefix;
   if (!SHA256_RE.test(sha256)) {
