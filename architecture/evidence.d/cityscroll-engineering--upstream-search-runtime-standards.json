@@ -1,0 +1,13 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/upstream-search-runtime-standards",
+  "status": "implemented",
+  "fingerprint": "upstream-search-runtime-standards.v1",
+  "updated_at": "2026-12-17T00:00:00.000Z",
+  "projections": [
+    { "id": "federated-worker-route", "path": "worker/src/search.mjs" },
+    { "id": "ocp-award-lookup", "path": "worker/src/lib/ocp_warehouse_lookup.mjs" },
+    { "id": "ocp-award-fts-index", "path": "worker/migrations/0046_ocp_awards_warehouse_fts.sql" },
+    { "id": "upstream-search-performance-proof", "path": "worker/test/upstream_search_performance.test.mjs" }
+  ]
+}

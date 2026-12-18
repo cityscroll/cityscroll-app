@@ -102,20 +102,56 @@ export async function lookupOcpFromD1(db, noticeRow = {}) {
   }
 }
 
+const OCP_SELECT_COLUMNS = "request_id, start_date, agency_name, type_of_notice_description, short_title, pin, contract_amount, vendor_name";
+const OCP_FTS_TABLE_MISSING = /no such table:\s*(?:main\.)?ocp_awards_warehouse_fts/i;
+
+function ftsPhrase(value) {
+  const tokens = String(value || "").match(/[\p{L}\p{N}]+/gu) || [];
+  return tokens.length ? `"${tokens.join(" ")}"` : null;
+}
+
+function escapeLike(value) {
+  return `%${String(value).replaceAll("%", "\\%").replaceAll("_", "\\_")}%`;
+}
+
+async function searchOcpLegacyLike(db, value, like, max) {
+  const result = await db.prepare(`
+    SELECT ${OCP_SELECT_COLUMNS}
+    FROM ocp_awards_warehouse
+    WHERE request_id = ? OR pin = ? OR short_title LIKE ? ESCAPE '\\' OR vendor_name LIKE ? ESCAPE '\\' OR agency_name LIKE ? ESCAPE '\\'
+    ORDER BY start_date DESC, request_id ASC
+    LIMIT ?
+  `).bind(value, value, like, like, like, max).all();
+  return result;
+}
+
 /** Bounded OCP keyword candidates for the universal search route. */
 export async function searchOcpFromD1(db, query, { limit = 40 } = {}) {
   if (!db) throw new Error("OCP read model unavailable");
   const value = String(query || "").trim();
   if (!value) return { status: "ok", rows: [] };
   const max = Math.max(1, Math.min(160, Number(limit) || 40));
-  const like = `%${value.replaceAll("%", "\\%").replaceAll("_", "\\_")}%`;
-  const result = await db.prepare(`
-    SELECT request_id, start_date, agency_name, type_of_notice_description, short_title, pin, contract_amount, vendor_name
-    FROM ocp_awards_warehouse
-    WHERE request_id = ? OR pin = ? OR short_title LIKE ? ESCAPE '\\' OR vendor_name LIKE ? ESCAPE '\\' OR agency_name LIKE ? ESCAPE '\\'
-    ORDER BY start_date DESC, request_id ASC
-    LIMIT ?
-  `).bind(value, value, like, like, like, max).all();
+  const like = escapeLike(value);
+  const phrase = ftsPhrase(value);
+  let result;
+  if (!phrase) {
+    result = await searchOcpLegacyLike(db, value, like, max);
+  } else {
+    try {
+      result = await db.prepare(`
+        SELECT ${OCP_SELECT_COLUMNS}
+        FROM ocp_awards_warehouse
+        WHERE request_id = ? OR pin = ? OR rowid IN (
+          SELECT rowid FROM ocp_awards_warehouse_fts WHERE ocp_awards_warehouse_fts MATCH ?
+        )
+        ORDER BY start_date DESC, request_id ASC
+        LIMIT ?
+      `).bind(value, value, phrase, max).all();
+    } catch (error) {
+      if (!OCP_FTS_TABLE_MISSING.test(String(error?.message || error))) throw error;
+      result = await searchOcpLegacyLike(db, value, like, max);
+    }
+  }
   return { status: "ok", rows: (result?.results || []).map(rowShape) };
 }
 
