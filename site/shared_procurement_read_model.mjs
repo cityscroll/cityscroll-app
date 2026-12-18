@@ -118,6 +118,25 @@ function retainedObservations(records) {
     || left.source_observation_ref.localeCompare(right.source_observation_ref));
 }
 
+function objectObservationsFromIndex(object, observationIndex) {
+  return (object.source_observation_refs || []).flatMap((ref) => (
+    (observationIndex.get(ref) || []).map((entry) => entry.observation)
+  ));
+}
+
+function objectObservationsInObservationOrder(object, observationIndex) {
+  const seen = new Set();
+  const collected = [];
+  for (const ref of object.source_observation_refs || []) {
+    if (seen.has(ref)) continue;
+    seen.add(ref);
+    for (const entry of observationIndex.get(ref) || []) collected.push(entry);
+  }
+  return collected
+    .sort((left, right) => left.position - right.position)
+    .map((entry) => entry.observation);
+}
+
 /** Build one source-enveloped aggregate read model without fetching fallbacks. */
 export function buildSharedProcurementReadModel({
   sourceRecords = [],
@@ -178,10 +197,9 @@ export function buildSharedProcurementReadModel({
     if (receipt) object.cross_source_evidence_receipt = receipt;
     const lookupReceipt = lookupByObject.get(object.procurement_id);
     if (hasLookupMaterializations && lookupReceipt) object.procurement_source_lookup_receipt = lookupReceipt;
+    const objectObservations = objectObservationsFromIndex(object, observationIndex);
     if (placeFactsMaterialization) {
-      const placeObservations = observations.filter((entry) => (
-        object.source_observation_refs || []
-      ).includes(entry.source_observation_ref));
+      const placeObservations = objectObservationsInObservationOrder(object, observationIndex);
       const placeFacts = placeFactsForProcurement(
         object,
         placeObservations,
@@ -189,9 +207,6 @@ export function buildSharedProcurementReadModel({
       );
       if (placeFacts.length) object.place_facts = placeFacts;
     }
-    const objectObservations = (object.source_observation_refs || []).flatMap((ref) => (
-      (observationIndex.get(ref) || []).map((entry) => entry.observation)
-    ));
     attachProcurementObjectDisplay(object, objectObservations);
     const solicitationBudget = solicitationBudgetFromObservations(objectObservations);
     if (solicitationBudget) object.fields = { ...(object.fields || {}), budget: solicitationBudget };

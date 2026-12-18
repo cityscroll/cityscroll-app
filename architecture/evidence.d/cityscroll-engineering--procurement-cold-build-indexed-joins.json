@@ -1,0 +1,33 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/procurement-cold-build-indexed-joins",
+  "status": "implemented",
+  "fingerprint": "procurement-cold-build-indexed-joins.v1-ordered-keyed-lookups",
+  "updated_at": "2026-12-18T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "procurement-object-identity-join",
+      "path": "site/procurement_object_contract.mjs"
+    },
+    {
+      "id": "shared-procurement-read-model-projection",
+      "path": "site/shared_procurement_read_model.mjs"
+    },
+    {
+      "id": "procurement-source-lookup-index",
+      "path": "site/procurement_source_lookup_receipt.mjs"
+    },
+    {
+      "id": "shared-procurement-builder",
+      "path": "tools/build_shared_procurement_read_model.mjs"
+    },
+    {
+      "id": "procurement-cold-build-regressions",
+      "path": "test/shared_procurement_read_model.test.mjs"
+    },
+    {
+      "id": "procurement-read-model-shard-regressions",
+      "path": "test/procurement_read_model_shards.test.mjs"
+    }
+  ]
+}

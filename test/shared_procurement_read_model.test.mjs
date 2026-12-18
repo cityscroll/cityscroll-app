@@ -479,3 +479,185 @@ test("a published PASSPort estimated procurement value is a solicitation budget 
   const untouched = model.rows.find((row) => (row.source_observation_refs || []).some((ref) => ref.endsWith(":30002")));
   assert.equal(Object.hasOwn(untouched, "fields"), false);
 });
+
+test("indexed cold joins preserve candidate multiplicity, native keys, and ambiguity withholding", () => {
+  const sourceRecords = [
+    sourceRecord("passport_public_contracts", "contract:EP1:CTR1", {
+      ctr_id: "CTR1",
+      epin: "EP-1",
+      contract_id: "CT-1",
+      status: "Registered",
+    }),
+    sourceRecord("checkbook_contracts", "contract:reg:CT-1:V:prime-vendor:2026-07-20", {
+      id: "CT-1",
+      pin: "EP-1",
+      status: "registered",
+    }),
+    sourceRecord("checkbook_spending", "payment:CT-1:DOC1", {
+      contractId: "CT-1",
+      id: "DOC1",
+      amount: 50,
+    }),
+    sourceRecord("city_record", "CR-ONE", {
+      request_id: "CR-ONE",
+      pin: "EP-1",
+      type_of_notice_description: "Award",
+    }),
+    sourceRecord("city_record", "CR-TWO", {
+      request_id: "CR-TWO",
+      pin: "EP-1",
+      type_of_notice_description: "Award",
+    }),
+    sourceRecord("checkbook_contracts", "contract:reg:CT-A:V:prime-vendor:2026-07-20", {
+      id: "CT-A",
+      pin: "SHARED-EPIN",
+      status: "registered",
+    }),
+    sourceRecord("checkbook_contracts", "contract:reg:CT-B:V:prime-vendor:2026-07-20", {
+      id: "CT-B",
+      pin: "SHARED-EPIN",
+      status: "registered",
+    }),
+    sourceRecord("city_record", "CR-AMBIG", {
+      request_id: "CR-AMBIG",
+      pin: "SHARED-EPIN",
+      type_of_notice_description: "Award",
+    }),
+    sourceRecord("city_record", "CR-MISSING", {
+      request_id: "CR-MISSING",
+      type_of_notice_description: "Award",
+    }),
+    {
+      ...sourceRecord("checkbook_contracts", "dupe-id", {
+        id: "CT-DUP",
+        pin: "EP-DUP",
+        status: "registered",
+      }),
+      ingested_at: "2026-08-18T19:46:32Z",
+    },
+    {
+      ...sourceRecord("checkbook_contracts", "dupe-id", {
+        id: "CT-DUP",
+        pin: "EP-DUP",
+        status: "pending",
+      }),
+      ingested_at: "2026-08-19T00:00:00Z",
+    },
+    sourceRecord("nys_contract_reporter", "native-1", {
+      contract_reporter_number: "CRN-1",
+      solicitation_id: "SOL-1",
+      event_id: "EV-1",
+      observation_type: "award",
+    }),
+    sourceRecord("mta_bid_results", "native-2", {
+      contract_reporter_number: "CRN-1",
+      solicitation_id: "SOL-1",
+      observation_type: "bid_result",
+    }),
+  ];
+  const lifecycles = [
+    {
+      pin: "EP-1",
+      timeline: [
+        {
+          stage: "registered",
+          status: "matched",
+          source: "checkbook-contracts",
+          detail: { contract_id: "CT-1" },
+        },
+        {
+          stage: "award",
+          status: "matched",
+          source: "city-record",
+          detail: { request_id: "20260001" },
+        },
+      ],
+    },
+    { pin: "SHARED-EPIN", timeline: [] },
+    {
+      pin: "",
+      timeline: [{
+        stage: "registered",
+        status: "matched",
+        source: "checkbook-contracts",
+        detail: { contract_id: "CT-NOPE" },
+      }],
+    },
+  ];
+  const model = buildSharedProcurementReadModel({
+    sourceRecords,
+    lifecycleRows: lifecycles,
+    generatedAt: "2026-08-19T00:00:00Z",
+    now: "2026-08-19T00:00:00Z",
+  });
+
+  assert.equal(model.counts.total, 5);
+  const contract = model.rows.find((row) => row.procurement_id === "procurement:contract:CT1");
+  assert.ok(contract);
+  assert.ok(contract.source_observation_refs.includes("city_record:CR-ONE"));
+  assert.ok(contract.source_observation_refs.includes("city_record:CR-TWO"));
+  assert.ok(contract.source_observation_refs.includes("city_record:20260001"));
+  assert.deepEqual(contract.compatibility.city_record_notice_hrefs, [
+    "/notices/20260001",
+    "/notices/CR-ONE",
+    "/notices/CR-TWO",
+  ]);
+  assert.deepEqual(contract.lifecycle, lifecycles[0]);
+  assert.deepEqual(contract.stages.map((stage) => stage.stage), ["award", "registered", "payment"]);
+
+  const ambiguousA = model.rows.find((row) => row.procurement_id === "procurement:contract:CTA");
+  const ambiguousB = model.rows.find((row) => row.procurement_id === "procurement:contract:CTB");
+  assert.ok(ambiguousA && ambiguousB);
+  for (const row of [ambiguousA, ambiguousB]) {
+    assert.equal(row.lifecycle, null);
+    assert.equal(row.source_observation_refs.includes("city_record:CR-AMBIG"), false);
+    assert.deepEqual(row.compatibility.city_record_notice_hrefs, []);
+  }
+  assert.equal(model.observations.some((row) => row.source_observation_ref === "city_record:CR-MISSING"), true);
+  assert.equal(model.rows.some((row) => row.source_observation_refs.includes("city_record:CR-MISSING")), false);
+
+  const duplicate = model.rows.find((row) => row.procurement_id === "procurement:contract:CTDUP");
+  assert.deepEqual(duplicate.source_observation_refs, ["checkbook_contracts:dupe-id"]);
+  assert.deepEqual(duplicate.stages.map((stage) => stage.stage), ["pending"]);
+  const duplicateObservations = model.observations.filter((row) => row.source_system_id === "dupe-id");
+  assert.equal(duplicateObservations.length, 1);
+  assert.equal(duplicateObservations[0].snapshot.status, "pending");
+
+  const native = model.rows.find((row) => row.procurement_id === "procurement:solicitation:SOL1");
+  assert.ok(native);
+  assert.deepEqual(native.source_observation_refs, [
+    "mta_bid_results:native-2",
+    "nys_contract_reporter:native-1",
+  ]);
+  assert.deepEqual(native.stages.map((stage) => stage.stage), ["bid_opening_result", "award"]);
+  assert.ok(model.cross_source_identity_joins.some((join) => (
+    join.procurement_id === native.procurement_id
+    && join.basis === "exact_contract_reporter_number"
+    && join.matched_value === "CRN1"
+  )));
+});
+
+test("fault injection: unreadable snapshots and unresolved notice relations withhold facts", () => {
+  const malformed = {
+    ...sourceRecord("city_record", "BAD-1", {
+      request_id: "BAD-1",
+      pin: "EP-1",
+      type_of_notice_description: "Award",
+    }),
+    normalized_snapshot: "{",
+    raw_snapshot: "{",
+  };
+  const model = buildSharedProcurementReadModel({
+    sourceRecords: [...records.slice(0, 2), malformed],
+    lifecycleRows: [],
+    placeFactsMaterialization,
+    generatedAt: "2026-09-14T13:10:41.533Z",
+  });
+  assert.equal(model.rows.length, 1);
+  assert.equal(model.rows[0].procurement_id, "procurement:contract:CT1841260001");
+  assert.equal(model.rows[0].place_facts, undefined);
+  assert.equal(model.rows[0].source_observation_refs.includes("city_record:BAD-1"), false);
+  const observation = model.observations.find((row) => row.source_observation_ref === "city_record:BAD-1");
+  assert.ok(observation);
+  assert.deepEqual(observation.snapshot, {});
+});
