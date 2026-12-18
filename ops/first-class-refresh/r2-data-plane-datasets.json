@@ -144,6 +144,8 @@
         "site/data/open_notice_document_listings.json"
       ],
       "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py",
+        "ops/dagster/tests/test_procurement_publisher.py",
         "tools/classify_procurement_docs.py",
         "tools/lib/open_notice_document_listing.mjs",
         "tools/measure_open_notice_document_listings.mjs",
@@ -161,6 +163,8 @@
         "site/data/procurement_documents"
       ],
       "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py",
+        "ops/dagster/tests/test_procurement_publisher.py",
         "site/notice_edge_response.mjs",
         "tools/build_procurement_document_section_text.py",
         "tools/classify_procurement_docs.py",

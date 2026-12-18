@@ -549,6 +549,7 @@ class ProcurementProducerRealRebuildTest(unittest.TestCase):
             "CITYSCROLL_REFRESH_ENV_FILE",
             "PRODUCER_FIXTURE_FAIL",
             "CITYSCROLL_CHECKBOOK_PUBLISHER_SCRIPT",
+            "CITYSCROLL_PROCUREMENT_PUBLISHER_SCRIPT",
             "CITYSCROLL_DATA_STATE_DIR",
             "CITYSCROLL_DATA_REVISION",
         ):

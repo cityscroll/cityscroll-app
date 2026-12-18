@@ -97,6 +97,15 @@ WORKTREE_RETAINED_DATASET_IDS = (
     "person-votes-lookup",
 )
 R2_CATALOG = "ops/first-class-refresh/r2-data-plane-datasets.json"
+# The optional refresh builds beside the staging worktree. Its `active` link
+# names the last generation whose publication was verified.
+OPTIONAL_REFRESH_SCRATCH_SUFFIX = "-optional-refresh"
+PROCUREMENT_NOTICE_LISTINGS = "site/data/open_notice_document_listings.json"
+PROCUREMENT_DOCUMENTS = "site/data/procurement_documents.json"
+
+
+def _optional_refresh_scratch(workspace: Path) -> Path:
+    return workspace.with_name(workspace.name + OPTIONAL_REFRESH_SCRATCH_SUFFIX)
 
 
 def _node_bin(env: dict[str, str]) -> str:
@@ -311,6 +320,119 @@ def _maybe_publish_land_head(
         "epoch": receipt.get("epoch"),
         "content_id": receipt.get("content_id"),
         "vintage": receipt.get("vintage"),
+        "run_key": receipt.get("run_key"),
+        "admission": receipt.get("admission"),
+    }
+
+
+def _maybe_publish_procurement_head(
+    context: AssetExecutionContext,
+    workspace: Path,
+    env: dict[str, str],
+    node: str,
+) -> dict[str, Any] | None:
+    """Offer this run's procurement closure to the installed fenced publisher.
+
+    The publisher writes its own group head and objects only. The group this
+    asset staged and promoted above is never rewritten here, so it stays served
+    whether the publisher is absent, has nothing due, or refuses.
+    """
+    script = env.get("CITYSCROLL_PROCUREMENT_PUBLISHER_SCRIPT", "").strip()
+    state_dir = env.get("CITYSCROLL_DATA_STATE_DIR", "").strip()
+    revision = env.get("CITYSCROLL_DATA_REVISION", "").strip()
+    if not script or not state_dir or not revision:
+        context.log.info("Procurement fenced publisher not configured; skipping.")
+        return None
+    if not Path(script).is_file() or not (Path(state_dir) / "ledger.sqlite").is_file():
+        context.log.info("Procurement fenced publisher script or ledger absent; skipping.")
+        return None
+
+    # The rebuild above wrote the award links, the read model and the Browse
+    # query into this tree. The notice listings and the documents are never
+    # written here: the optional refresh builds them beside the worktree and
+    # keeps the last generation whose publication was verified. Until that
+    # refresh has published once on this host there is nothing to offer, and
+    # failing here would stop the run before the refresh that produces them.
+    # The link is resolved once so both files come from one generation.
+    published_documents = (_optional_refresh_scratch(workspace) / "active").resolve()
+    listings_input = published_documents / PROCUREMENT_NOTICE_LISTINGS
+    documents_input = published_documents / PROCUREMENT_DOCUMENTS
+    if not listings_input.is_file() or not documents_input.is_file():
+        context.log.warning(
+            "Procurement fenced publisher skipped: no verified notice listings and documents "
+            "generation on this host yet. The promoted procurement group keeps serving."
+        )
+        return {"status": "skipped", "code": "documents_generation_absent"}
+
+    try:
+        tags = context.run.tags or {}
+    except Exception:
+        tags = getattr(context, "run_tags", None) or {}
+    schedule_name = tags.get("dagster/schedule_name")
+    admission = tags.get("cityscroll/admission") or ("scheduled" if schedule_name else "manual")
+    run_key = tags.get("cityscroll/procurement_run_key") or f"manual-dagster-{context.run_id[:16]}"
+    origin = env.get("CITYSCROLL_PUBLIC_ORIGIN", "https://cityscroll.org").strip() or "https://cityscroll.org"
+    receipt_path = Path(state_dir) / "last-procurement-delivery.json"
+    # The App revision that built the inputs is passed beside the producer
+    # revision so the publisher can refuse a call that confuses the two.
+    app_revision = run_step(["git", "rev-parse", "HEAD"], cwd=workspace, env=env, timeout_s=30).stdout_tail.strip()
+
+    command = [
+        node,
+        script,
+        "--installed",
+        "--service-id",
+        "cityscroll-dagster",
+        "--revision",
+        revision,
+        "--app-revision",
+        app_revision,
+        "--state-dir",
+        state_dir,
+        "--awards-input",
+        str(workspace / "site/data/money_award_links.json"),
+        "--model-input",
+        str(workspace / "site/data/shared_procurement_read_model.json"),
+        "--query-input",
+        str(workspace / "site/data/procurement_browse_query.json"),
+        "--listings-input",
+        str(listings_input),
+        "--documents-input",
+        str(documents_input),
+        "--run-id",
+        context.run_id,
+        "--run-key",
+        run_key,
+        "--admission",
+        admission,
+    ]
+    # Each clock keeps its own due slots, so a scheduled run names its clock.
+    if schedule_name:
+        command.extend(["--schedule", str(schedule_name)])
+    command.extend(["--origin", origin, "--receipt-out", str(receipt_path)])
+
+    published = run_step(command, cwd=workspace, env=env, timeout_s=900, check=False)
+    if published.returncode != 0:
+        _raise_fenced_publisher_failure(published, "Procurement")
+    receipt = read_json_if_exists(receipt_path) or {}
+    if not receipt.get("ok"):
+        raise RuntimeError(f"Procurement fenced publication failed: {receipt.get('code') or receipt}")
+    if receipt.get("status") == "noop":
+        context.log.info(f"Procurement fenced publisher no-op ({receipt.get('code')}).")
+        return {"status": "noop", "code": receipt.get("code"), "schedule": receipt.get("schedule")}
+    context.log.info(
+        f"Published procurement fenced release group {receipt.get('group_id')} "
+        f"(gen={receipt.get('generation')}, epoch={receipt.get('epoch')}, schedule={receipt.get('schedule')})"
+    )
+    return {
+        "group_id": receipt.get("group_id"),
+        "generation": receipt.get("generation"),
+        "epoch": receipt.get("epoch"),
+        "descriptor_sha256": receipt.get("descriptor_sha256"),
+        "producer_commit": receipt.get("producer_commit"),
+        "vintage": receipt.get("vintage"),
+        "schedule": receipt.get("schedule"),
+        "tick": receipt.get("tick"),
         "run_key": receipt.get("run_key"),
         "admission": receipt.get("admission"),
     }
@@ -566,6 +688,7 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
         context.log.info("CITYSCROLL_R2_PUBLISH_BUCKET unset; skipping live R2 promotion.")
 
     checkbook_delivery = _maybe_publish_checkbook_head(context, workspace, env, node)
+    procurement_delivery = _maybe_publish_procurement_head(context, workspace, env, node)
 
     census_status = "not_applicable"
     passed = True
@@ -611,6 +734,7 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
             "replaced_consumer_input": MetadataValue.json(rebuilt.get("consumer_handoff") or {}),
             "promoted_group_id": MetadataValue.text(promoted_group_id or "dry-run"),
             "checkbook_delivery": MetadataValue.json(checkbook_delivery or {}),
+            "procurement_delivery": MetadataValue.json(procurement_delivery or {}),
         }
     )
 
@@ -916,7 +1040,7 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
         # The graph can write a candidate before exiting nonzero and also runs
         # its usual dependent materializers. Keep all of those writes out of the
         # shared worktree. Only a published generation supplies later due checks.
-        scratch = workspace.with_name(workspace.name + "-optional-refresh")
+        scratch = _optional_refresh_scratch(workspace)
         active = scratch / "active"
         prior = active.readlink() if active.is_symlink() else None
         slot = Path("b" if prior == Path("a") else "a")

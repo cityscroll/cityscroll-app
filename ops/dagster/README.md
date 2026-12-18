@@ -30,6 +30,41 @@ run before any writer starts when they differ, naming the files. A daemon that
 was not reloaded after a merge therefore cannot run with steps missing. The same
 check runs by hand with `python -m cityscroll_dagster.runner <checkout>`.
 
+## Fenced procurement publisher (opt-in)
+
+`cohort_procurement` runs on both clocks. After it has rebuilt, staged and
+promoted the procurement group as before, it can offer the same run to an
+installed fenced publisher that keeps its own group head. That call never
+writes the promoted group or its keys, so the promoted group keeps serving in
+every state below.
+
+The call is made only when all three settings are present:
+
+| Setting | Meaning |
+| --- | --- |
+| `CITYSCROLL_PROCUREMENT_PUBLISHER_SCRIPT` | Path of the installed publisher entry point |
+| `CITYSCROLL_DATA_STATE_DIR` | Directory outside any checkout that holds `ledger.sqlite` |
+| `CITYSCROLL_DATA_REVISION` | Full commit of the publisher's own repository |
+
+| State | What the step does |
+| --- | --- |
+| A setting is unset | Logs `not configured` and makes no call |
+| The script or the ledger file is absent | Logs it and makes no call |
+| No verified notice listings and documents generation exists yet | Logs a warning, records `documents_generation_absent`, makes no call |
+| Scheduled run | Calls the publisher with `--admission scheduled` and `--schedule` set to the run's own schedule name |
+| Manual run | Calls it with `--admission manual` and no schedule |
+| Publisher reports nothing due | Records the no-op; the step succeeds |
+| Publisher refuses | The step fails and is not retried |
+| Publisher exits non-zero without a refusal | The step fails with the ordinary retries |
+
+The award links, read model and Browse query come from the staging worktree
+this run rebuilt. The notice listings and procurement documents come from the
+optional refresh's last verified generation beside the worktree, because that
+refresh never writes them into the worktree. The App revision that built the
+inputs is passed as `--app-revision`, separately from the publisher's revision.
+[The hook tests](tests/test_procurement_publisher.py) cover each state on both
+schedules.
+
 ## Local / Operator Setup
 
 ```bash
