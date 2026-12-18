@@ -60,6 +60,21 @@ test("filter covers site search, constellation, and materialization canaries", (
   }
 });
 
+test("filter covers the compute language policy tool, test, and exception registry", () => {
+  for (const path of [
+    "tools/compute-policy.mjs",
+    "test/compute-policy.test.mjs",
+    "architecture/compute-policy-exceptions.json",
+  ]) {
+    assert.ok(pathMatchesTriggerFilter(path, patterns), path);
+  }
+  const workflow = readFileSync(
+    new URL("../.github/workflows/architecture-reconciliation.yml", import.meta.url),
+    "utf8",
+  );
+  assert.match(workflow, /node tools\/compute-policy\.mjs --check/);
+});
+
 test("filter covers the canonical performance registry and its projection builder", () => {
   for (const path of [
     "architecture/performance-observability.v1.json",

@@ -22,6 +22,8 @@ on:
       - "tools/architecture_*.mjs"
       - "tools/backtest_architecture_canaries.mjs"
       - "tools/reconcile_architecture.mjs"
+      - "tools/compute-policy.mjs"
+      - "test/compute-policy.test.mjs"
       - "tools/documentation_claim_observer.mjs"
       - "tools/documentation_drift_review.mjs"
       - "docs/release/cloudflare-native-builds.md"
@@ -50,6 +52,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Check compute language policy
+        env:
+          COMPUTE_POLICY_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || 'origin/main' }}
+        run: node tools/compute-policy.mjs --check
       - name: Check architecture reconciliation
         run: |
           node tools/architecture_evidence_shards.mjs --check

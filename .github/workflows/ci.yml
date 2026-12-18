@@ -841,6 +841,11 @@ jobs:
       - name: Tiered monorepo service contract gate
         if: matrix.family == 'site-node' && matrix.shard == 1
         run: node tools/service_tiers_guard.mjs --check
+      - name: Compute language policy gate
+        if: matrix.family == 'site-node' && matrix.shard == 1
+        env:
+          COMPUTE_POLICY_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || (github.event_name == 'merge_group' && github.event.merge_group.base_sha || 'origin/main') }}
+        run: node tools/compute-policy.mjs --check
       - name: Pages Function Node built-in import gate
         if: matrix.family == 'site-node' && matrix.shard == 1
         run: node tools/check_pages_bundle_node_builtins.mjs
