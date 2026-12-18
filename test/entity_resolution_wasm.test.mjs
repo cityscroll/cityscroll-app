@@ -104,6 +104,57 @@ test("cityscroll-er-wasm matches JS vendorStem, sha256Hex, and token_v0 candidat
   }
 });
 
+test("blockAndScore preserves token_v0 order, shared keys and PIN scoring parity", async () => {
+  const adapter = await loadDefaultErWasm();
+  const records = [
+    {
+      source_record_id: "ocp-recent-contract-awards:R1",
+      display_name: "ACME WIDGETS INC",
+      vendor_name: "ACME WIDGETS INC",
+      entity_type: "vendor",
+      pin: "85624B0001",
+    },
+    {
+      source_record_id: "ocp-recent-contract-awards:R2",
+      display_name: "ACME WIDGETS INCORPORATED",
+      vendor_name: "ACME WIDGETS INCORPORATED",
+      entity_type: "vendor",
+      pin: "85624B0002",
+    },
+    {
+      source_record_id: "ocp-recent-contract-awards:R3",
+      display_name: "NORTH STAR ANALYTICS LLC",
+      vendor_name: "NORTH STAR ANALYTICS LLC",
+      entity_type: "vendor",
+      pin: "85624B0001",
+    },
+  ];
+  const jsCandidates = generateCandidates(records, {
+    blocker: "token_v0",
+    entityType: "vendor",
+  });
+  const jsRows = jsCandidates.map((candidate) => ({
+    left_index: records.indexOf(candidate.left),
+    right_index: records.indexOf(candidate.right),
+    shared_keys: candidate.shared_keys,
+    score: scorePair(candidate.left, candidate.right),
+  }));
+  const wasmRows = adapter.blockAndScore(records, { entityType: "vendor" });
+  assert.equal(wasmRows.length, jsRows.length);
+  for (let i = 0; i < jsRows.length; i++) {
+    assert.equal(wasmRows[i].left_index, jsRows[i].left_index);
+    assert.equal(wasmRows[i].right_index, jsRows[i].right_index);
+    assert.deepEqual(wasmRows[i].shared_keys, jsRows[i].shared_keys);
+    assert.deepEqual(wasmRows[i].score, jsRows[i].score);
+  }
+  assert.ok(
+    wasmRows.some(
+      (row) => row.score.method === "scoped_authority_key_equal_v1"
+    ),
+    "shared PIN attribute should produce an authority-key match"
+  );
+});
+
 test("runErEngine supports js, shadow, wasm modes and falls back safely to JS on WASM error", async () => {
   assert.equal(normalizeErEngine("WASM"), "wasm");
   assert.equal(normalizeErEngine("shadow"), "shadow");

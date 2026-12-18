@@ -1,0 +1,14 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/warehouse-vendor-rust-scoring",
+  "status": "implemented",
+  "fingerprint": "warehouse-vendor-rust-scoring.v1",
+  "updated_at": "2026-12-18T00:00:00.000Z",
+  "projections": [
+    { "id": "er-batch-wasm-engine", "path": "warehouse/lib/er_batch.mjs" },
+    { "id": "er-batch-cli-init", "path": "warehouse/scripts/er_batch.mjs" },
+    { "id": "er-wasm-adapter", "path": "entity_resolution/er_wasm.mjs" },
+    { "id": "warehouse-er-batch-test", "path": "test/warehouse_er_batch.test.mjs" },
+    { "id": "entity-resolution-wasm-test", "path": "test/entity_resolution_wasm.test.mjs" }
+  ]
+}
