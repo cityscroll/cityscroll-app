@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 import {
   keywordTextMatches,
@@ -10,11 +11,14 @@ import {
   searchKeywordDocuments,
 } from "../site/keyword_matcher.mjs";
 import {
-  createSiteKeywordSearch,
-  loadSiteKeywordMatcherWasm,
-  resolveSiteKeywordEngine,
-  shouldUseNodeFsSiteWasmLoader,
-} from "../site/keyword_matcher_wasm.mjs";
+  PREFERENCE_PROVENANCE_LABEL,
+  explainMatch,
+  normalizePreferenceSet,
+} from "../site/procurement_preference_set.mjs";
+import { publicSitePayloadFiles } from "../tools/lib/public_site_payload.mjs";
+
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const SITE = path.join(ROOT, "site");
 
 const CORPUS = Object.freeze([
   {
@@ -47,110 +51,161 @@ const CORPUS = Object.freeze([
   },
 ]);
 
-test("site/keyword_matcher_wasm.wasm stays byte-identical to worker/src/lib/keyword_matcher_wasm.wasm", () => {
-  const siteBytes = readFileSync(new URL("../site/keyword_matcher_wasm.wasm", import.meta.url));
-  const workerBytes = readFileSync(new URL("../worker/src/lib/keyword_matcher_wasm.wasm", import.meta.url));
-  const siteSha = createHash("sha256").update(siteBytes).digest("hex");
-  const workerSha = createHash("sha256").update(workerBytes).digest("hex");
-  assert.equal(siteSha, workerSha, "site and worker WASM binaries must remain identical");
-});
+const RETIRED_REFERENCE = /keyword_matcher_wasm|kw_engine|__CITYSCROLL_KW_ENGINE__|SITE_KEYWORD_MATCHER_ENGINE/;
 
-test("resolveSiteKeywordEngine defaults to js and honors query, global, and env opt-ins", () => {
-  assert.equal(resolveSiteKeywordEngine({ search: "", globalObj: {}, env: {} }), "js");
-  assert.equal(resolveSiteKeywordEngine({ search: "?kw_engine=wasm", globalObj: {}, env: {} }), "wasm");
-  assert.equal(resolveSiteKeywordEngine({ search: "?kw_engine=shadow", globalObj: {}, env: {} }), "shadow");
-  assert.equal(resolveSiteKeywordEngine({ search: "?kw_engine=bogus", globalObj: {}, env: {} }), "js");
-  assert.equal(
-    resolveSiteKeywordEngine({ search: "", globalObj: { __CITYSCROLL_KW_ENGINE__: "wasm" }, env: {} }),
-    "wasm",
-  );
-  assert.equal(
-    resolveSiteKeywordEngine({ search: "", globalObj: {}, env: { SITE_KEYWORD_MATCHER_ENGINE: "shadow" } }),
-    "shadow",
-  );
-  assert.equal(shouldUseNodeFsSiteWasmLoader({ metaUrl: "https://cityscroll.org/keyword_matcher_wasm.mjs", proc: { versions: { node: "24.0.0" } } }), false);
-  assert.equal(shouldUseNodeFsSiteWasmLoader({ metaUrl: "file:///tmp/x.mjs", proc: { versions: { node: "24.0.0" } } }), true);
-});
-
-test("default js mode never loads WASM and matches site/keyword_matcher.mjs", async () => {
-  let fetches = 0;
-  const search = createSiteKeywordSearch({
-    engine: "js",
-    fetchImpl: async () => {
-      fetches += 1;
-      throw new Error("should not fetch in js mode");
-    },
-  });
-  const resolved = resolveKeywordQuery("school");
-  const hits = await search.searchKeywordDocuments(CORPUS, resolved, { limit: 8 });
-  assert.equal(fetches, 0);
-  assert.deepEqual(hits, searchKeywordDocuments(CORPUS, resolved, { limit: 8 }));
-});
-
-test("opt-in wasm mode matches site/keyword_matcher.mjs across search, match, and text queries", async () => {
-  const search = createSiteKeywordSearch({ engine: "wasm" });
-  for (const query of ["mosquitos", "school", "rat", "rats", "rate", "classroom technology", "nonexistent"]) {
-    const resolved = resolveKeywordQuery(query);
-    const oracleHits = searchKeywordDocuments(CORPUS, resolved, { limit: 8 });
-    const wasmHits = await search.searchKeywordDocuments(CORPUS, resolved, { limit: 8 });
-    assert.deepEqual(wasmHits, oracleHits, `searchKeywordDocuments parity failed for "${query}"`);
-
-    for (const doc of CORPUS) {
-      assert.deepEqual(
-        await search.matchKeywordDocument(doc, resolved),
-        matchKeywordDocument(doc, resolved),
-        `matchKeywordDocument parity failed for "${query}" on ${doc.object_ref}`,
-      );
-      assert.equal(
-        await search.keywordTextMatches(doc.title, resolved),
-        keywordTextMatches(doc.title, resolved),
-        `keywordTextMatches parity failed for "${query}" on ${doc.object_ref}`,
-      );
+function siteSourceFiles(directory = SITE) {
+  const files = [];
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const absolute = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === "data") continue;
+      files.push(...siteSourceFiles(absolute));
+    } else if (entry.isFile() && /\.(?:html|js|mjs)$/.test(entry.name)) {
+      files.push(absolute);
     }
   }
-});
+  return files;
+}
 
-test("opt-in shadow mode reports match:true and returns the authoritative JS oracle result", async () => {
-  const reports = [];
-  const search = createSiteKeywordSearch({
-    engine: "shadow",
-    onShadow(report) { reports.push(report); },
-  });
-  const resolved = resolveKeywordQuery("school");
-  const hits = await search.searchKeywordDocuments(CORPUS, resolved, { limit: 8 });
-  assert.deepEqual(hits, searchKeywordDocuments(CORPUS, resolved, { limit: 8 }));
-  assert.equal(reports.length, 1);
-  assert.equal(reports[0].match, true);
-  assert.equal(reports[0].oracle_hits, 1);
-  assert.equal(reports[0].wasm_hits, 1);
-});
-
-test("browser fetch path instantiates WASM and broken fetch transparently falls back to JS", async () => {
-  const rawBytes = readFileSync(new URL("../site/keyword_matcher_wasm.wasm", import.meta.url));
-  let fetchCalls = 0;
-  const wasm = await loadSiteKeywordMatcherWasm({
-    wasmUrl: "https://cityscroll.org/keyword_matcher_wasm.wasm",
-    fetchImpl: async () => {
-      fetchCalls += 1;
-      return new Response(rawBytes, {
-        status: 200,
-        headers: { "content-type": "application/wasm" },
-      });
-    },
-  });
-  assert.equal(fetchCalls, 1);
-  const resolved = resolveKeywordQuery("mosquitos");
+test("unconsumed browser WASM adapter and duplicate binary stay out of site and the published payload", () => {
+  assert.equal(existsSync(path.join(SITE, "keyword_matcher_wasm.mjs")), false);
+  assert.equal(existsSync(path.join(SITE, "keyword_matcher_wasm.wasm")), false);
+  const payload = publicSitePayloadFiles(SITE);
   assert.deepEqual(
-    wasm.searchKeywordDocuments(CORPUS, resolved, { limit: 8 }),
-    searchKeywordDocuments(CORPUS, resolved, { limit: 8 }),
+    payload.filter((file) => /keyword_matcher_wasm/.test(file.relativePath)),
+    [],
+    "the site build must not publish the retired adapter or duplicate binary",
+  );
+  assert.ok(payload.some((file) => file.relativePath === "keyword_matcher.mjs"));
+});
+
+test("shipped site source contains no reference to the retired browser adapter or its opt-ins", () => {
+  const references = siteSourceFiles().flatMap((file) => {
+    const source = readFileSync(file, "utf8");
+    return RETIRED_REFERENCE.test(source)
+      ? [path.relative(ROOT, file).split(path.sep).join("/")]
+      : [];
+  });
+  assert.deepEqual(references, []);
+});
+
+test("worker keyword matcher keeps its own adapter and binary alongside the shared JS oracle", () => {
+  const workerModule = readFileSync(
+    new URL("../worker/src/lib/keyword_matcher_wasm.mjs", import.meta.url),
+    "utf8",
+  );
+  assert.match(workerModule, /new URL\("\.\/keyword_matcher_wasm\.wasm", import\.meta\.url\)/);
+  const workerBinary = readFileSync(
+    new URL("../worker/src/lib/keyword_matcher_wasm.wasm", import.meta.url),
+  );
+  assert.ok(workerBinary.byteLength > 0);
+  const oracleSource = readFileSync(new URL("../site/keyword_matcher.mjs", import.meta.url), "utf8");
+  assert.match(oracleSource, /export function resolveKeywordQuery/);
+  assert.match(oracleSource, /export function keywordTextMatches/);
+  assert.match(oracleSource, /export function matchKeywordDocument/);
+  assert.match(oracleSource, /export function searchKeywordDocuments/);
+});
+
+test("shared JS oracle preserves aliases, synonym expansion, exclusions, and offset evidence", () => {
+  const mosquito = resolveKeywordQuery("mosquitos");
+  assert.deepEqual(mosquito.canonical_tokens, ["mosquito"]);
+  const evidence = matchKeywordDocument(CORPUS[0], mosquito);
+  assert.ok(evidence);
+  assert.equal(evidence.field, "title");
+  assert.equal(evidence.source_identifier, "notice:20260710020");
+  assert.equal(
+    evidence.snippet.text.slice(evidence.snippet.mark_start, evidence.snippet.mark_end),
+    "Mosquito",
   );
 
-  // Broken fetch transparently falls back to JS oracle
-  const fallbackSearch = createSiteKeywordSearch({
-    engine: "wasm",
-    wasmUrl: "https://cityscroll.org/missing.wasm",
-    fetchImpl: async () => new Response("not found", { status: 404 }),
+  const school = resolveKeywordQuery("school");
+  assert.deepEqual(school.canonical_tokens, ["school"]);
+  assert.deepEqual(school.expansion_tokens, ["education"]);
+  assert.deepEqual(
+    searchKeywordDocuments(CORPUS, school).map((row) => row.object_ref),
+    ["procurement:2026-edu-01"],
+  );
+
+  const alias = resolveKeywordQuery("ida");
+  assert.deepEqual(alias.structured_filters, {
+    agency: "Industrial Development Agency",
+    agency_id: "industrial-development-agency",
   });
-  const fallbackHits = await fallbackSearch.searchKeywordDocuments(CORPUS, resolved, { limit: 8 });
-  assert.deepEqual(fallbackHits, searchKeywordDocuments(CORPUS, resolved, { limit: 8 }));
+  assert.equal(alias.alias?.receipt, "reviewed_agency_alias_v1");
+  assert.equal(keywordTextMatches("IDA public hearing", resolveKeywordQuery("tidal")), false);
+
+  const preferences = normalizePreferenceSet({
+    capabilityKeywords: ["mosquitos"],
+    exclusions: { keywords: ["asbestos"], agencies: ["Department of Transportation"] },
+  });
+  const matched = explainMatch({
+    record: {
+      short_title: "Mosquito control supplies",
+      agency_name: "Department of Health and Mental Hygiene",
+    },
+    preferences,
+  });
+  const keywordReason = matched.reasons.find((reason) => reason.field === "capability_keywords");
+  assert.equal(keywordReason.satisfied, true);
+  assert.equal(keywordReason.provenance, PREFERENCE_PROVENANCE_LABEL);
+  assert.match(keywordReason.wording, /mosquitos/);
+
+  const excluded = explainMatch({
+    record: {
+      short_title: "Asbestos abatement services",
+      agency_name: "Department of Transportation",
+    },
+    preferences,
+  });
+  assert.equal(excluded.eligible, false);
+  assert.equal(excluded.excluded_by?.field, "exclusions.agencies");
+  assert.deepEqual(
+    excluded.reasons.filter((reason) => reason.field.startsWith("exclusions.")).map((reason) => reason.field),
+    ["exclusions.agencies", "exclusions.keywords"],
+  );
+});
+
+test("fault injection: offline fetch and blocked WASM leave explainMatch and JS matching identical", () => {
+  const preferences = normalizePreferenceSet({
+    capabilityKeywords: ["school"],
+    exclusions: { keywords: ["asbestos"] },
+  });
+  const record = {
+    short_title: "School construction bid",
+    additional_description_1: "Education services award",
+    agency_name: "Department of Education",
+  };
+  const baselineExplanation = explainMatch({ record, preferences });
+  const baselineSearch = searchKeywordDocuments(CORPUS, resolveKeywordQuery("school"));
+  const baselineText = keywordTextMatches(record.short_title, resolveKeywordQuery("schools"));
+
+  const originalFetch = globalThis.fetch;
+  const originalWebAssembly = Object.getOwnPropertyDescriptor(globalThis, "WebAssembly");
+  const originalEngineEnv = process.env.SITE_KEYWORD_MATCHER_ENGINE;
+  let fetchAttempts = 0;
+  try {
+    globalThis.fetch = async () => {
+      fetchAttempts += 1;
+      throw new Error("offline fault injection");
+    };
+    Object.defineProperty(globalThis, "WebAssembly", {
+      configurable: true,
+      writable: true,
+      value: undefined,
+    });
+    process.env.SITE_KEYWORD_MATCHER_ENGINE = "wasm";
+
+    const explanation = explainMatch({ record, preferences });
+    assert.equal(explanation instanceof Promise, false, "the browser consumer remains synchronous");
+    assert.deepEqual(explanation, baselineExplanation);
+    assert.deepEqual(searchKeywordDocuments(CORPUS, resolveKeywordQuery("school")), baselineSearch);
+    assert.equal(keywordTextMatches(record.short_title, resolveKeywordQuery("schools")), baselineText);
+    assert.equal(fetchAttempts, 0, "local preference matching must not issue a network request");
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalWebAssembly) Object.defineProperty(globalThis, "WebAssembly", originalWebAssembly);
+    else delete globalThis.WebAssembly;
+    if (originalEngineEnv === undefined) delete process.env.SITE_KEYWORD_MATCHER_ENGINE;
+    else process.env.SITE_KEYWORD_MATCHER_ENGINE = originalEngineEnv;
+  }
 });
