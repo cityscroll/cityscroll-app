@@ -45,7 +45,7 @@ const EXCLUDED_KEYS = [
 const RELEASED_STATUS_TRIM = "char(9)||char(10)||char(11)||char(12)||char(13)||char(32)||char(160)";
 const RELEASED_STATUS_PREDICATE = `LOWER(TRIM(rfx_status, ${RELEASED_STATUS_TRIM})) = 'released'`;
 const RFX_LIST_SQL = `SELECT epin, epin_norm, rfp_id, procurement_name, agency, rfx_status,
-       release_date, due_date, procurement_method, main_commodity
+       release_date, due_date, procurement_method, main_commodity, industry
   FROM passport_rfx
  WHERE ${RELEASED_STATUS_PREDICATE}
  ORDER BY epin_norm, rfp_id
@@ -53,6 +53,9 @@ const RFX_LIST_SQL = `SELECT epin, epin_norm, rfp_id, procurement_name, agency, 
 const RFX_RELEASED_COUNT_SQL = `SELECT COUNT(*) AS n
   FROM passport_rfx
  WHERE ${RELEASED_STATUS_PREDICATE}`;
+const NOTICE_LIST_SQL = "SELECT request_id, pin, selection_method_description FROM notices";
+const NOTICE_LIST_COMPAT_SQL = "SELECT request_id, pin, selection_method AS selection_method_description FROM notices";
+const NOTICE_PIN_SQL = "SELECT pin FROM notices";
 
 function emptyExcluded() {
   return Object.fromEntries(EXCLUDED_KEYS.map((key) => [key, 0]));
@@ -272,32 +275,89 @@ function projectRequest(item, includeRounds) {
     state: item.state,
     release: item.release,
     due: item.due,
+    industry: item.industry,
     official_handoff: {
       href: official.href,
       label: official.label,
     },
-    ...(includeRounds ? { notice_pin_match: item.noticePinMatch } : {}),
+    ...(includeRounds ? {
+      notice_pin_match: item.noticePinMatch,
+      matched_notice_request_id: item.matchedNoticeRequestId,
+    } : {}),
   };
 }
 
-function matchedEpins(rows, notices) {
-  const index = buildEpinIndex(rows.map((row) => row.epin || row.epin_norm));
-  const matched = new Set();
-  for (const pin of notices || []) {
-    const hit = joinPinToEpin(pin, index);
-    if (hit?.epin) matched.add(hit.epin);
-  }
-  return matched;
+// City Record selection labels and PASSPort RFx method labels name the same
+// procurement methods with different punctuation and plurality. Link a notice
+// request id only when both sides resolve to one compatible class.
+function compatibleMethodClass(value) {
+  const text = String(value ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+  if (!text) return null;
+  if (/\brfi\b/.test(text) || /request\s+for\s+information/.test(text)) return "information_request";
+  if (/\brfq\b/.test(text) || /request\s+for\s+qualifications?/.test(text)) return "qualification";
+  if (/competitive\s+sealed\s+bids?/.test(text) || /\binvitation\s+for\s+bids?/.test(text) || /\bifb\b/.test(text) || /^public\s+bids?\b/.test(text)) return "competitive_bid";
+  if (/competitive\s+sealed\s+proposals?/.test(text) || /^rfp\b/.test(text) || /request\s+for\s+proposals?/.test(text)) return "competitive_proposal";
+  if (/noncompetitive\s+small\s+purchase/.test(text)) return "mwbe_small_purchase";
+  if (/accelerated\s+procurement/.test(text)) return "accelerated";
+  if (/negotiated\s+acquisition|\bnegotiation\b/.test(text)) return "negotiated";
+  if (/\brenewal\b/.test(text)) return "renewal";
+  if (/sole\s+source/.test(text)) return "sole_source";
+  return null;
 }
 
-function classifyRow(row, matched, nowMs, includeRounds) {
+function normalizeNotice(entry) {
+  if (typeof entry === "string" || typeof entry === "number") {
+    const pin = String(entry).trim();
+    return pin ? { pin, requestId: null, methodClass: null } : null;
+  }
+  if (!entry || typeof entry !== "object") return null;
+  const pin = String(entry.pin ?? "").trim();
+  if (!pin) return null;
+  const rawId = entry.request_id ?? entry.requestId;
+  const requestId = rawId == null ? null : String(rawId).trim() || null;
+  const method = entry.selection_method_description
+    ?? entry.selection_method
+    ?? entry.selectionMethodDescription
+    ?? null;
+  return { pin, requestId, methodClass: compatibleMethodClass(method) };
+}
+
+function indexNoticeMatches(rows, notices) {
+  const index = buildEpinIndex(rows.map((row) => row.epin || row.epin_norm));
+  const matched = new Set();
+  const linked = new Map();
+  for (const raw of notices || []) {
+    const notice = normalizeNotice(raw);
+    if (!notice) continue;
+    const hit = joinPinToEpin(notice.pin, index);
+    if (!hit?.epin) continue;
+    matched.add(hit.epin);
+    if (!notice.requestId || !notice.methodClass) continue;
+    if (!linked.has(hit.epin)) linked.set(hit.epin, []);
+    linked.get(hit.epin).push(notice);
+  }
+  return { matched, linked };
+}
+
+function matchedNoticeRequestId(row, linked) {
+  const epin = normId(row.epin);
+  const rowClass = compatibleMethodClass(row.procurement_method);
+  if (!epin || !rowClass) return null;
+  const ids = new Set();
+  for (const notice of linked.get(epin) || []) {
+    if (notice.methodClass === rowClass && notice.requestId) ids.add(notice.requestId);
+  }
+  return ids.size === 1 ? [...ids][0] : null;
+}
+
+function classifyRow(row, noticeMatches, nowMs, includeRounds) {
   const epin = String(row.epin || "").trim();
   const rfpId = String(row.rfp_id || "").trim();
   const method = String(row.procurement_method || "").trim();
   const status = String(row.rfx_status || "").trim();
   const statusKey = status.toLowerCase();
   if (!epin || !rfpId || !method) return "partial";
-  const noticePinMatch = matched.has(normId(epin));
+  const noticePinMatch = noticeMatches.matched.has(normId(epin));
   if (noticePinMatch && !includeRounds) return "matched_notice";
   if (/restricted/i.test(status) || /restricted/i.test(method)) return "restricted";
   const releaseMs = instantFor(row.release_date, "release");
@@ -312,6 +372,7 @@ function classifyRow(row, matched, nowMs, includeRounds) {
   return {
     kind,
     noticePinMatch,
+    matchedNoticeRequestId: noticePinMatch ? matchedNoticeRequestId(row, noticeMatches.linked) : null,
     dueMs,
     releaseMs,
     epin,
@@ -320,6 +381,7 @@ function classifyRow(row, matched, nowMs, includeRounds) {
     name: String(row.procurement_name || "").trim() || null,
     agency: String(row.agency || "").trim() || null,
     category: String(row.main_commodity || "").trim() || null,
+    industry: String(row.industry ?? "").trim() || null,
     method,
     state: status,
     release: parseUsDate(row.release_date),
@@ -384,10 +446,10 @@ export function buildPassportDiscovery(input = {}) {
   } else {
     excluded.budget = dropped;
   }
-  const matched = matchedEpins(scan, input.notices || []);
+  const noticeMatches = indexNoticeMatches(scan, input.notices || []);
   const confirmed = [];
   for (const row of scan) {
-    const outcome = classifyRow(row, matched, now.getTime(), includeRounds);
+    const outcome = classifyRow(row, noticeMatches, now.getTime(), includeRounds);
     if (typeof outcome === "string") excluded[outcome] += 1;
     else confirmed.push(outcome);
   }
@@ -456,10 +518,17 @@ export async function readPassportDiscovery(env, opts = {}) {
   if (gate) {
     return { ok: true, body: responseBody({ now, meta, limit, ...gate }) };
   }
-  let noticeRows;
-  try {
-    noticeRows = await env.DB.prepare("SELECT pin FROM notices").all();
-  } catch {
+  let noticeRows = null;
+  for (const sql of [NOTICE_LIST_SQL, NOTICE_LIST_COMPAT_SQL, NOTICE_PIN_SQL]) {
+    try {
+      const result = await env.DB.prepare(sql).all();
+      noticeRows = result?.results || [];
+      break;
+    } catch {
+      // Older schemas may name the method column selection_method or retain PINs only.
+    }
+  }
+  if (noticeRows == null) {
     return {
       ok: true,
       body: responseBody({ now, meta, status: "unavailable", completed: false, limit }),
@@ -485,7 +554,7 @@ export async function readPassportDiscovery(env, opts = {}) {
   const scanned = fetched.length > rowBudget ? fetched.slice(0, rowBudget) : fetched;
   return buildPassportDiscovery({
     rows: scanned,
-    notices: (noticeRows?.results || []).map((row) => row.pin).filter(Boolean),
+    notices: noticeRows,
     meta,
     now,
     limit,

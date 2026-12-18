@@ -16,6 +16,7 @@ import {
   searchKeywordDocuments,
 } from "../site/keyword_matcher.mjs";
 import { procurementSourceRecordsFromMaterializations } from "../tools/build_shared_procurement_read_model.mjs";
+import { buildPassportDiscovery } from "../worker/src/passport_discovery.mjs";
 
 const identity = {
   ctr_id: "9000001",
@@ -173,4 +174,49 @@ test("shared-read-model builder keeps restored fields on PASSPort snapshots", ()
   const snapshot = JSON.parse(passport.normalized_snapshot);
   assert.equal(snapshot.title, "Furnish and install pre-cut vinyl Sign");
   assert.equal(snapshot.procurement_method, "Micropurchase");
+});
+
+test("PASSPort discovery keeps publisher industry on confirmed open requests", () => {
+  const result = buildPassportDiscovery({
+    now: new Date("2026-12-12T17:00:00.000Z"),
+    meta: {
+      ingested_at: "2026-12-12T12:00:00.000Z",
+      last_ok: "true",
+      last_modified: JSON.stringify({ rfx: "2026-12-12T11:00:00.000Z" }),
+    },
+    rows: [
+      {
+        epin: "EDU26Y1001",
+        epin_norm: "EDU26Y1001",
+        rfp_id: "41001",
+        procurement_name: "Instruction services",
+        agency: "Department of Education",
+        rfx_status: "Released",
+        release_date: "12/1/2026",
+        due_date: "12/20/2026",
+        procurement_method: "RFI",
+        main_commodity: "Educational Services",
+        industry: "Professional Services",
+      },
+      {
+        epin: "EDU26Y1002",
+        epin_norm: "EDU26Y1002",
+        rfp_id: "41002",
+        procurement_name: "Unspecified industry round",
+        agency: "Department of Education",
+        rfx_status: "Released",
+        release_date: "12/1/2026",
+        due_date: "12/20/2026",
+        procurement_method: "RFI",
+        main_commodity: "Educational Services",
+        industry: "   ",
+      },
+    ],
+    notices: [],
+  });
+  assert.equal(result.ok, true);
+  const byEpin = Object.fromEntries(result.body.requests.map((request) => [request.epin, request]));
+  assert.equal(byEpin.EDU26Y1001.industry, "Professional Services");
+  assert.equal(Object.hasOwn(byEpin.EDU26Y1002, "industry"), true);
+  assert.equal(byEpin.EDU26Y1002.industry, null);
 });
