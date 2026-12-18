@@ -1,11 +1,12 @@
 // Portable Rust/WASM adapter for Pilot D (`cityscroll.search_index.v1`):
 // compact delta-varint binary inverted index supporting CNF retrieval groups
-// (AND across groups, OR across plural/synonym variants) and per-family filtering.
+// (AND across groups, OR across plural/synonym variants), BM25 ranking, and per-family filtering.
+// The legacy shadow engine token is retired: unknown tokens normalize to the d1_fts5 fallback.
 //
 // Zero top-level Node builtins so this module stays Cloudflare Worker bundle safe.
 
 export const SEARCH_INDEX_WASM_VERSION = "cityscroll_search_index_wasm_v1";
-export const VALID_SEARCH_INDEX_ENGINES = Object.freeze(["d1_fts5", "shadow_wasm_idx", "wasm_idx"]);
+export const VALID_SEARCH_INDEX_ENGINES = Object.freeze(["d1_fts5", "wasm_idx"]);
 
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder("utf-8");

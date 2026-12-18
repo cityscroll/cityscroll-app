@@ -1,7 +1,11 @@
 import { matchKeywordDocument, searchKeywordDocuments } from "../../../site/keyword_matcher.mjs";
 import { runKeywordMatcherStrangler } from "./keyword_matcher_wasm.mjs";
 import { normalizeSearchIndexEngine } from "./search_index_wasm.mjs";
-import { searchKeywordFamilyFromWasmR2 } from "./search_index_r2.mjs";
+import {
+  searchKeywordFamilyFromWasmR2,
+  normalizeSearchDocument,
+} from "./search_index_r2.mjs";
+export { formatSearchSummaryCurrency } from "./search_index_r2.mjs";
 import { emitEngineTelemetry } from "./engine_telemetry.mjs";
 
 // Keep the D1 payload bounded even when callers ask for a larger family
@@ -34,40 +38,12 @@ function ftsQuery(resolved) {
   return clauses.join(" AND ");
 }
 
-export function formatSearchSummaryCurrency(summary, { object_type: objectType, domain } = {}) {
-  if (typeof summary !== "string" || !summary) return summary ?? null;
-  if (objectType !== "procurement" && objectType !== "contract_award" && domain !== "contracts") {
-    return summary;
-  }
-  const parts = summary.split(" · ");
-  if (parts.length < 2) return summary;
-  const last = parts[parts.length - 1].trim();
-  if (/^\d{3,}(?:\.\d{1,2})?$/.test(last)) {
-    const num = Number(last);
-    if (Number.isFinite(num) && num >= 100) {
-      const hasCents = last.includes(".") && !/\.00?$/.test(last);
-      parts[parts.length - 1] = `$${num.toLocaleString("en-US", hasCents ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 })}`;
-      return parts.join(" · ");
-    }
-  }
-  return summary;
-}
-
 function parseDocument(row) {
   try {
-    const doc = JSON.parse(row.document_json);
-    if (doc && typeof doc.summary === "string") {
-      doc.summary = formatSearchSummaryCurrency(doc.summary, doc);
-    }
-    return doc;
+    return normalizeSearchDocument(JSON.parse(row.document_json));
   } catch {
     return null;
   }
-}
-
-function matchIdentityKey(match) {
-  const doc = match?.document || match;
-  return String(doc?.object_ref || doc?.id || doc?.title || "");
 }
 
 async function familyMeta(db, familyId) {
@@ -115,11 +91,14 @@ async function searchKeywordFamilyViaD1Only(db, familyId, resolved, { candidateL
 
 /**
  * Query FTS candidates, then run the canonical exact-token matcher over only
- * those rows. Supports Pilot D (`SEARCH_INDEX_ENGINE=d1_fts5|shadow_wasm_idx|wasm_idx`)
- * using the R2-backed compact WASM inverted index (`env.DATA_PLANE`) with automatic
- * D1 fallback and Pilot E (`ENGINE_TELEMETRY_ENABLED=true`) Analytics Engine telemetry.
- * A D1 error is intentionally thrown when D1 is the active or fallback path so callers
- * publish the existing unknown state instead of falling back to a corpus import.
+ * those rows. Supports Pilot D (`SEARCH_INDEX_ENGINE=d1_fts5|wasm_idx`) using
+ * the R2-backed compact WASM inverted index (`env.DATA_PLANE`) with automatic
+ * D1 fallback and Pilot E (`ENGINE_TELEMETRY_ENABLED=true`) Analytics Engine
+ * telemetry. The default is the bounded D1 FTS5 path; the retired shadow mode
+ * token normalizes to D1 and no longer performs duplicate R2/WASM work. A D1
+ * error is intentionally thrown when D1 is the active or fallback path so
+ * callers publish the existing unknown state instead of falling back to a
+ * corpus import.
  */
 export async function searchKeywordFamilyFromD1(
   db,
@@ -130,43 +109,42 @@ export async function searchKeywordFamilyFromD1(
   const candidateLimit = Math.min(FAMILY_LIMIT, Math.max(Number(limit) || FAMILY_LIMIT, 1));
   const indexMode = normalizeSearchIndexEngine(env, "d1_fts5");
 
-  // Authoritative Pilot D path (`wasm_idx`) with automatic try/catch fallback to D1
+  // Opt-in equivalent replacement (`wasm_idx`) with automatic try/catch fallback to D1.
   if (indexMode === "wasm_idx" && env?.DATA_PLANE) {
     const t0 = performance.now();
     try {
       const wasmRes = await searchKeywordFamilyFromWasmR2(env, familyId, resolved, { limit: candidateLimit });
-      if (wasmRes) {
-        if (!wasmRes.family) return { family: null, matches: [] };
-        const matches = await runKeywordMatcherStrangler({
-          documents: wasmRes.documents,
-          resolved,
-          limit: candidateLimit,
-          familyId,
-          env,
-          ctx,
-          jsSearch: searchKeywordDocuments,
-        });
-        const durationMs = Number((performance.now() - t0).toFixed(2));
-        console.log("search_index_wasm:", JSON.stringify({
-          family: familyId,
-          hits: matches.length,
-          wasm_ms: wasmRes.stats.wasmMs,
-          total_ms: durationMs,
-          rangeCalls: wasmRes.stats.rangeCalls,
-          bytes: wasmRes.stats.bytesRead,
-        }));
-        emitEngineTelemetry(env, {
-          engine: "search_index_wasm",
-          surface: "worker",
-          family: familyId,
-          mode: "wasm",
-          outcome: "ok",
-          durationMs,
-          rows: matches.length,
-          bytes: wasmRes.stats.bytesRead,
-        });
-        return { family: wasmRes.family, matches };
-      }
+      if (!wasmRes) throw new Error("search index bundle unavailable");
+      if (!wasmRes.family) return { family: null, matches: [] };
+      const matches = await runKeywordMatcherStrangler({
+        documents: wasmRes.documents.map(normalizeSearchDocument),
+        resolved,
+        limit: candidateLimit,
+        familyId,
+        env,
+        ctx,
+        jsSearch: searchKeywordDocuments,
+      });
+      const durationMs = Number((performance.now() - t0).toFixed(2));
+      console.log("search_index_wasm:", JSON.stringify({
+        family: familyId,
+        hits: matches.length,
+        wasm_ms: wasmRes.stats.wasmMs,
+        total_ms: durationMs,
+        rangeCalls: wasmRes.stats.rangeCalls,
+        bytes: wasmRes.stats.bytesRead,
+      }));
+      emitEngineTelemetry(env, {
+        engine: "search_index_wasm",
+        surface: "worker",
+        family: familyId,
+        mode: "wasm",
+        outcome: "ok",
+        durationMs,
+        rows: matches.length,
+        bytes: wasmRes.stats.bytesRead,
+      });
+      return { family: wasmRes.family, matches };
     } catch (err) {
       const durationMs = Number((performance.now() - t0).toFixed(2));
       console.warn("search_index_wasm_fallback:", JSON.stringify({
@@ -191,86 +169,16 @@ export async function searchKeywordFamilyFromD1(
   const d1Out = await searchKeywordFamilyViaD1Only(db, familyId, resolved, { candidateLimit, env, ctx });
   const d1Ms = Number((performance.now() - tD1).toFixed(2));
 
-  if (indexMode === "shadow_wasm_idx" && env?.DATA_PLANE && d1Out.family) {
-    const shadowJob = (async () => {
-      const tW = performance.now();
-      try {
-        const wasmRes = await searchKeywordFamilyFromWasmR2(env, familyId, resolved, { limit: candidateLimit });
-        if (!wasmRes?.family) return;
-        const wasmMatches = await runKeywordMatcherStrangler({
-          documents: wasmRes.documents,
-          resolved,
-          limit: candidateLimit,
-          familyId,
-          env,
-          ctx: null,
-          jsSearch: searchKeywordDocuments,
-        });
-        const d1Keys = new Set(d1Out.matches.map(matchIdentityKey));
-        const wasmKeys = new Set(wasmMatches.map(matchIdentityKey));
-        let overlap = 0;
-        for (const k of d1Keys) {
-          if (wasmKeys.has(k)) overlap += 1;
-        }
-        const recall = d1Keys.size === 0 ? 1 : Number((overlap / d1Keys.size).toFixed(4));
-        const match = d1Keys.size === wasmKeys.size && overlap === d1Keys.size;
-        const totalMs = Number((performance.now() - tW).toFixed(2));
-        console.log("search_index_shadow:", JSON.stringify({
-          family: familyId,
-          match,
-          recall,
-          d1Hits: d1Keys.size,
-          wasmHits: wasmKeys.size,
-          d1_ms: d1Ms,
-          wasm_ms: wasmRes.stats.wasmMs,
-          total_ms: totalMs,
-          rangeCalls: wasmRes.stats.rangeCalls,
-          bytes: wasmRes.stats.bytesRead,
-        }));
-        emitEngineTelemetry(env, {
-          engine: "search_index_wasm",
-          surface: "worker",
-          family: familyId,
-          mode: "shadow",
-          outcome: match ? "match" : (recall >= 0.99 ? "superset" : "mismatch"),
-          durationMs: totalMs,
-          rows: wasmKeys.size,
-          bytes: wasmRes.stats.bytesRead,
-        });
-      } catch (err) {
-        console.warn("search_index_shadow_error:", JSON.stringify({
-          family: familyId,
-          error: String(err?.message || err),
-        }));
-        emitEngineTelemetry(env, {
-          engine: "search_index_wasm",
-          surface: "worker",
-          family: familyId,
-          mode: "shadow",
-          outcome: "error",
-          durationMs: Number((performance.now() - tW).toFixed(2)),
-          rows: 0,
-          bytes: 0,
-        });
-      }
-    })();
-    if (ctx && typeof ctx.waitUntil === "function") {
-      ctx.waitUntil(shadowJob);
-    } else {
-      await shadowJob;
-    }
-  } else {
-    emitEngineTelemetry(env, {
-      engine: "search_index_d1",
-      surface: "worker",
-      family: familyId,
-      mode: "d1_fts5",
-      outcome: "ok",
-      durationMs: d1Ms,
-      rows: d1Out.matches.length,
-      bytes: 0,
-    });
-  }
+  emitEngineTelemetry(env, {
+    engine: "search_index_d1",
+    surface: "worker",
+    family: familyId,
+    mode: "d1_fts5",
+    outcome: "ok",
+    durationMs: d1Ms,
+    rows: d1Out.matches.length,
+    bytes: 0,
+  });
 
   return d1Out;
 }

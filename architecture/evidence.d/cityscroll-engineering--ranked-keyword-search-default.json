@@ -1,0 +1,41 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/ranked-keyword-search-default",
+  "status": "implemented",
+  "fingerprint": "ranked-keyword-search-default.v1",
+  "updated_at": "2026-12-18T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "worker-search-read-model",
+      "path": "worker/src/lib/search_read_model.mjs"
+    },
+    {
+      "id": "worker-search-index-r2-reader",
+      "path": "worker/src/lib/search_index_r2.mjs"
+    },
+    {
+      "id": "worker-search-index-wasm-adapter",
+      "path": "worker/src/lib/search_index_wasm.mjs"
+    },
+    {
+      "id": "worker-search-index-wasm-binary",
+      "path": "worker/src/lib/search_index_wasm.wasm"
+    },
+    {
+      "id": "rust-search-index-wasm-source",
+      "path": "rust/cityscroll-search-index-wasm/src/lib.rs"
+    },
+    {
+      "id": "r2-search-index-publisher",
+      "path": "tools/publish_r2_search_index.mjs"
+    },
+    {
+      "id": "worker-search-index-telemetry-tests",
+      "path": "worker/test/pilot_de_search_idx_telemetry.test.mjs"
+    },
+    {
+      "id": "worker-keyword-matcher-wasm-tests",
+      "path": "worker/test/keyword_matcher_wasm.test.mjs"
+    }
+  ]
+}
