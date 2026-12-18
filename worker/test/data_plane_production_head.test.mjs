@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import test from "node:test";
 
 import { createChannelManifestLoader, handleDataPlaneRequest } from "../src/lib/data_plane_origin.mjs";
-import { PRODUCTION_HEAD_SCHEMA } from "../src/lib/data_plane_production_head.mjs";
+import { PRODUCTION_HEAD_SCHEMA, SERVED_PART_TARGETS, SERVED_PATH_TARGETS } from "../src/lib/data_plane_production_head.mjs";
 import { CHANNEL_SCHEMA } from "../src/lib/data_plane_manifest.mjs";
 
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
@@ -879,4 +879,157 @@ test("a verified procurement head whose shard binding cannot be read answers 503
     assert.equal(res.headers.get("x-cityscroll-data-plane"), null, label);
     assert.equal((await res.json()).error, "data_plane_object_missing", label);
   }
+});
+
+const COHORT_GROUPS = ["meetings", "entity_geo", "land_use", "civic", "procurement_catalog"];
+
+function buildCohortFixture(group, { dropMember = null, mutateManifestParts = null } = {}) {
+  const paths = Object.entries(SERVED_PATH_TARGETS).filter(([, t]) => t.group === group);
+  const partPrefixes = SERVED_PART_TARGETS.filter((p) => p.group === group);
+  const entries = {};
+  const payloads = {};
+  const partPayloads = {};
+  const objectsList = [];
+  const membersList = [];
+  const membersMap = {};
+  const observedMap = {};
+
+  for (const [servedPath, { datasetId }] of paths) {
+    const payload = Buffer.from(JSON.stringify({ dataset: datasetId, group }));
+    const payloadSha = sha256(payload);
+    payloads[servedPath] = payload;
+    entries[`production/objects/${payloadSha}`] = payload;
+    objectsList.push({ sha256: payloadSha, bytes: payload.length });
+
+    const manifestDoc = {
+      dataset_id: datasetId,
+      schema: `cityscroll.${datasetId.replace(/-/g, "_")}.v1`,
+      observed_at: "2026-12-18T12:00:00.000Z",
+      inputs: [],
+      file: { sha256: payloadSha, bytes: payload.length },
+    };
+    const partTarget = partPrefixes.find((p) => p.datasetId === datasetId);
+    if (partTarget) {
+      const partRel = `${partTarget.prefix.slice("data/".length)}shard-000.json`;
+      const partBytes = Buffer.from(JSON.stringify({ shard: "000", dataset: datasetId }));
+      const partSha = sha256(partBytes);
+      partPayloads[`data/${partRel}`] = partBytes;
+      entries[`production/objects/${partSha}`] = partBytes;
+      objectsList.push({ sha256: partSha, bytes: partBytes.length });
+      manifestDoc.parts = [{ path: partRel, sha256: partSha, bytes: partBytes.length }];
+      mutateManifestParts?.(manifestDoc, datasetId);
+    }
+
+    const manifest = Buffer.from(JSON.stringify(manifestDoc));
+    const manifestSha = sha256(manifest);
+    const releaseId = `20261218T120000Z-${manifestSha.slice(0, 12)}`;
+    entries[`production/objects/${manifestSha}`] = manifest;
+    objectsList.push({ sha256: manifestSha, bytes: manifest.length });
+
+    if (datasetId !== dropMember) {
+      membersList.push({ dataset_id: datasetId, release_id: releaseId, manifest_sha256: manifestSha, observed_at: manifestDoc.observed_at });
+      membersMap[datasetId] = releaseId;
+      observedMap[datasetId] = manifestDoc.observed_at;
+    }
+  }
+
+  const descriptor = Buffer.from(JSON.stringify({
+    group_name: group,
+    group_id: `20261218T120000Z-${group}`,
+    schema_major: 1,
+    producer_commit: "a".repeat(40),
+    members: membersList,
+  }));
+  const descriptorSha = sha256(descriptor);
+  entries[`production/objects/${descriptorSha}`] = descriptor;
+
+  const headDoc = {
+    schema: PRODUCTION_HEAD_SCHEMA,
+    namespace: "production",
+    group_name: group,
+    group_id: `20261218T120000Z-${group}`,
+    generation: 1,
+    epoch: 2,
+    descriptor_sha256: descriptorSha,
+    members: membersMap,
+    observed_at: observedMap,
+    objects: objectsList,
+  };
+  const head = Buffer.from(JSON.stringify(headDoc));
+  entries[`production/heads/${group}.json`] = head;
+
+  return { entries, payloads, partPayloads, head, membersMap, paths, partPrefixes };
+}
+
+test("all five remaining cohort groups serve top-level documents, bound companion parts, and public readback routes", async () => {
+  let totalPaths = 0;
+  let totalParts = 0;
+  for (const group of COHORT_GROUPS) {
+    const fx = buildCohortFixture(group);
+    totalPaths += fx.paths.length;
+    totalParts += fx.partPrefixes.length;
+
+    const routes = {};
+    const incumbentEntries = {};
+    for (const [servedPath] of fx.paths) {
+      const inc = Buffer.from(JSON.stringify({ incumbent: servedPath }));
+      const digest = sha256(inc);
+      incumbentEntries[`objects/${digest}`] = inc;
+      routes[servedPath] = { dataset_id: "incumbent", release_id: "inc", object_key: `objects/${digest}`, sha256: digest, bytes: inc.length, content_type: "application/json; charset=utf-8" };
+    }
+    incumbentEntries["channels/production.json"] = JSON.stringify({ schema: CHANNEL_SCHEMA, channel: "production", routes });
+
+    // 1. Absent head falls back to incumbent channel.
+    const absentEnv = procurementEnv(incumbentEntries);
+    const loadChannel = createChannelManifestLoader({ ttlMs: 0 });
+    const firstPath = fx.paths[0][0];
+    const fallbackRes = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${firstPath}`), absentEnv, { loadChannel });
+    assert.equal(fallbackRes.headers.get("x-cityscroll-data-plane"), "r2", group);
+    const absentPublic = await handleDataPlaneRequest(new Request(`https://cityscroll.org/data/releases/public/${group}/head.json`), absentEnv);
+    assert.equal(absentPublic.status, 404, group);
+
+    // 2. Partial head missing one required member falls back to incumbent.
+    const partialFx = buildCohortFixture(group, { dropMember: fx.paths[0][1].datasetId });
+    const partialRes = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${firstPath}`), procurementEnv({ ...incumbentEntries, ...partialFx.entries }), { loadChannel });
+    assert.equal(partialRes.headers.get("x-cityscroll-data-plane"), "r2", `partial ${group}`);
+
+    // 3. Verified head serves every primary file, companion part, and public readback object.
+    const env = procurementEnv({ ...incumbentEntries, ...fx.entries });
+    const pubHead = await handleDataPlaneRequest(new Request(`https://cityscroll.org/data/releases/public/${group}/head.json`), env);
+    assert.equal(pubHead.status, 200, group);
+    assert.deepEqual(Buffer.from(await pubHead.arrayBuffer()), fx.head, group);
+
+    for (const [servedPath, expected] of Object.entries(fx.payloads)) {
+      const res = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${servedPath}`), env);
+      assert.equal(res.status, 200, `${group}:${servedPath}`);
+      assert.equal(res.headers.get("x-cityscroll-data-plane"), "r2-group-head", `${group}:${servedPath}`);
+      assert.deepEqual(Buffer.from(await res.arrayBuffer()), expected, `${group}:${servedPath}`);
+      const objRes = await handleDataPlaneRequest(new Request(`https://cityscroll.org/data/releases/public/${group}/objects/${sha256(expected)}`), env);
+      assert.equal(objRes.status, 200, `${group}:obj:${servedPath}`);
+    }
+
+    for (const [partUrlPath, expectedPart] of Object.entries(fx.partPayloads)) {
+      const res = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${partUrlPath}`), env);
+      assert.equal(res.status, 200, `${group}:${partUrlPath}`);
+      assert.equal(res.headers.get("x-cityscroll-data-plane"), "r2-group-head", `${group}:${partUrlPath}`);
+      assert.deepEqual(Buffer.from(await res.arrayBuffer()), expectedPart, `${group}:${partUrlPath}`);
+    }
+
+    // 4. Unlisted part returns 404 data_plane_part_not_in_head.
+    const partPrefix = fx.partPrefixes[0].prefix;
+    const missingPart = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${partPrefix}missing.json`), env);
+    assert.equal(missingPart.status, 404, `${group}:missingPart`);
+    assert.equal((await missingPart.json()).error, "data_plane_part_not_in_head");
+
+    // 5. Corrupt manifest.parts returns 503 data_plane_object_missing.
+    const corruptFx = buildCohortFixture(group, { mutateManifestParts: (doc) => { doc.parts = "bad"; } });
+    const corruptRes = await handleDataPlaneRequest(
+      new Request(`https://cityscroll.org/${partPrefix}shard-000.json`),
+      procurementEnv({ ...incumbentEntries, ...corruptFx.entries }),
+    );
+    assert.equal(corruptRes.status, 503, `${group}:corruptPart`);
+    assert.equal((await corruptRes.json()).error, "data_plane_object_missing");
+  }
+  assert.equal(totalPaths, 52);
+  assert.equal(totalParts, 10);
 });
