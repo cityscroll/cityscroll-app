@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Short-interval job definition for the installed Dagster code sync.
+  It refreshes the staging checkout and copies ops/dagster into the installed
+  location only when no refresh run is queued or in flight. Not installed by
+  this repository; see README.md in this directory. Replace every REPLACE-ME
+  value before installing.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.cityscroll.dagster-installed-code-sync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>REPLACE-ME/sync-installed-code.sh</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>CITYSCROLL_REPO</key>
+    <string>REPLACE-ME</string>
+    <key>CITYSCROLL_DAGSTER_WORKSPACE</key>
+    <string>REPLACE-ME</string>
+    <key>CITYSCROLL_DAGSTER_INSTALL_DIR</key>
+    <string>REPLACE-ME</string>
+    <key>CITYSCROLL_DAGSTER_PYTHON</key>
+    <string>REPLACE-ME</string>
+    <key>CITYSCROLL_DAGSTER_GRAPHQL_URL</key>
+    <string>http://127.0.0.1:3170/graphql</string>
+    <key>DAGSTER_HOME</key>
+    <string>REPLACE-ME</string>
+    <key>PATH</key>
+    <string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>StartInterval</key>
+  <integer>300</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>REPLACE-ME/dagster-installed-code-sync.log</string>
+  <key>StandardErrorPath</key>
+  <string>REPLACE-ME/dagster-installed-code-sync.err.log</string>
+</dict>
+</plist>

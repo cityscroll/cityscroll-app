@@ -20,9 +20,38 @@ publication. The evening run then checks five Git-tracked datasets for a dated
 data pull request. Git delivery uses the installed warehouse refresh automation
 token for both the branch push and pull request.
 
-After merge, re-sync the installed orchestration copy on the warehouse machine
-and reload the code location so the full schedule picks up the Git delivery
-asset and daily date tag.
+## Installed code sync
+
+The code location runs an installed copy of `ops/dagster` (by default
+`$DAGSTER_HOME/../ops/dagster`, editable-installed into the Dagster venv), not
+the disposable checkout a refresh run syncs. A short-interval job
+(`sync-installed-code.sh`, with the launchd template
+`com.cityscroll.dagster-installed-code-sync.plist.template`) refreshes the
+staging checkout and compares it with the installed copy every five minutes.
+It does nothing while `code_drift` and the dependency metadata match.
+
+When the trees differ and no refresh run is in flight or queued, the job backs
+up the installed copy with a timestamp, copies `ops/dagster` into place
+(excluding caches and egg-info), and reinstalls the package only when its
+dependency metadata changed. It then restarts the Dagster daemon and webserver,
+waits for every configured code location to report `LOADED`, and confirms
+`code_drift` is empty. Any failure restores the backup and reloads it before
+exiting non-zero. Backups beyond the last three are pruned. Because the job
+defers while a run is active or queued, it never changes code in the middle of
+a refresh.
+
+The manual fallback is the same command against the synced checkout:
+
+```bash
+"$DAGSTER_HOME/../venv/bin/python" -m cityscroll_dagster.installed_sync \
+  --workspace "${CITYSCROLL_DAGSTER_WORKSPACE:-${TMPDIR:-/tmp}/cityscroll-dagster-workspace}"
+```
+
+Set `CITYSCROLL_DAGSTER_INSTALL_DIR` when the installed copy lives elsewhere,
+`CITYSCROLL_DAGSTER_GRAPHQL_URL` when the webserver is not at
+`http://127.0.0.1:3170`, and `CITYSCROLL_DAGSTER_RELOAD_COMMAND` or
+`CITYSCROLL_DAGSTER_REINSTALL_COMMAND` to use a service manager or package
+manager wrapper.
 
 The first step of every refresh (`r2_pinned_inputs`) compares the loaded
 `cityscroll_dagster` sources with the checkout it has just synced and fails the
@@ -94,8 +123,11 @@ export DAGSTER_STORAGE_DIR="${DAGSTER_STORAGE_DIR:-/var/lib/cityscroll-dagster/s
 mkdir -p "$DAGSTER_HOME" "$DAGSTER_STORAGE_DIR"
 cp ops/dagster/dagster.yaml "$DAGSTER_HOME/dagster.yaml"
 
+export CITYSCROLL_DAGSTER_INSTALL_DIR="${CITYSCROLL_DAGSTER_INSTALL_DIR:-$DAGSTER_HOME/../ops/dagster}"
+mkdir -p "$CITYSCROLL_DAGSTER_INSTALL_DIR"
+cp -R ops/dagster/. "$CITYSCROLL_DAGSTER_INSTALL_DIR/"
 uv venv "$DAGSTER_HOME/../venv" --python 3.12
-uv pip install --python "$DAGSTER_HOME/../venv/bin/python" -e ops/dagster
+uv pip install --python "$DAGSTER_HOME/../venv/bin/python" -e "$CITYSCROLL_DAGSTER_INSTALL_DIR"
 
 # Run tests
 "$DAGSTER_HOME/../venv/bin/python" -m unittest discover -s ops/dagster/tests
