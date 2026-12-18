@@ -67,18 +67,29 @@ function exactKey(value) {
   return procurementContractIdentityKey(value);
 }
 
+const snapshotCache = new WeakMap();
+
 export function procurementObservationSnapshot(record) {
+  const cacheable = record && typeof record === "object";
+  if (cacheable && snapshotCache.has(record)) return snapshotCache.get(record);
   for (const value of [record?.normalized_snapshot, record?.raw_snapshot, record?.snapshot]) {
-    if (value && typeof value === "object") return value;
+    if (value && typeof value === "object") {
+      if (cacheable) snapshotCache.set(record, value);
+      return value;
+    }
     if (typeof value !== "string" || !value.trim()) continue;
     try {
       const parsed = JSON.parse(value);
-      if (parsed && typeof parsed === "object") return parsed;
+      if (parsed && typeof parsed === "object") {
+        if (cacheable) snapshotCache.set(record, parsed);
+        return parsed;
+      }
     } catch {
       // An unreadable payload cannot contribute derived identity keys. Its
       // exact publisher source id may still be audited independently.
     }
   }
+  if (cacheable) snapshotCache.set(record, {});
   return {};
 }
 
@@ -97,10 +108,16 @@ function sourceId(record) {
   return text(record?.source_system_id || record?.source_id);
 }
 
+const observationRefCache = new WeakMap();
+
 export function procurementObservationRef(record) {
+  const cacheable = record && typeof record === "object";
+  if (cacheable && observationRefCache.has(record)) return observationRefCache.get(record);
   const system = sourceSystem(record);
   const id = sourceId(record);
-  return system && id ? `${system}:${id}` : null;
+  const result = system && id ? `${system}:${id}` : null;
+  if (cacheable) observationRefCache.set(record, result);
+  return result;
 }
 
 const observationRef = procurementObservationRef;
@@ -112,7 +129,12 @@ function hasStableSourceId(record) {
     && !/(?:^|:)unknown(?:$|:)/i.test(id);
 }
 
-function identityKeys(record, row = snapshot(record)) {
+const identityKeysCache = new WeakMap();
+
+function identityKeys(record, row = null) {
+  const cacheable = !row && record && typeof record === "object";
+  if (cacheable && identityKeysCache.has(record)) return identityKeysCache.get(record);
+  const snapshotRow = row || snapshot(record);
   const system = sourceSystem(record);
   let contractId = null;
   let epin = null;
@@ -122,40 +144,40 @@ function identityKeys(record, row = snapshot(record)) {
   let eventId = null;
 
   if (system === "passport_public_contracts") {
-    contractId = exactKey(row.contract_id || row.contractId);
-    epin = exactKey(row.epin_norm || row.epin || row.pin);
-    publisherId = exactKey(row.ctr_id || row.contract_id || row.epin);
+    contractId = exactKey(snapshotRow.contract_id || snapshotRow.contractId);
+    epin = exactKey(snapshotRow.epin_norm || snapshotRow.epin || snapshotRow.pin);
+    publisherId = exactKey(snapshotRow.ctr_id || snapshotRow.contract_id || snapshotRow.epin);
   } else if (system === "passport_public_rfx") {
-    epin = exactKey(row.epin_norm || row.epin || row.pin);
-    publisherId = exactKey(row.rfp_id || row.rfx_id || row.epin);
+    epin = exactKey(snapshotRow.epin_norm || snapshotRow.epin || snapshotRow.pin);
+    publisherId = exactKey(snapshotRow.rfp_id || snapshotRow.rfx_id || snapshotRow.epin);
   } else if (system === "checkbook_contracts") {
-    contractId = exactKey(row.id || row.contract_id || row.contractId || row.prime_contract_id);
-    epin = exactKey(row.pin || row.epin);
+    contractId = exactKey(snapshotRow.id || snapshotRow.contract_id || snapshotRow.contractId || snapshotRow.prime_contract_id);
+    epin = exactKey(snapshotRow.pin || snapshotRow.epin);
     publisherId = contractId;
   } else if (system === "checkbook_nycha_contracts") {
-    contractId = exactKey(row.id || row.contract_id || row.contractId);
-    epin = exactKey(row.pin || row.epin);
+    contractId = exactKey(snapshotRow.id || snapshotRow.contract_id || snapshotRow.contractId);
+    epin = exactKey(snapshotRow.pin || snapshotRow.epin);
     publisherId = contractId;
   } else if (system === "checkbook_spending") {
-    contractId = exactKey(row.contractId || row.contract_id || row.prime_contract_id);
-    publisherId = exactKey(row.documentId || row.document_id || row.id || row.spendingId || row.transactionId);
+    contractId = exactKey(snapshotRow.contractId || snapshotRow.contract_id || snapshotRow.prime_contract_id);
+    publisherId = exactKey(snapshotRow.documentId || snapshotRow.document_id || snapshotRow.id || snapshotRow.spendingId || snapshotRow.transactionId);
   } else if (system === "mta_annual_contracts") {
-    contractId = exactKey(row.transaction_number || row.contract_id || row.contract_number);
+    contractId = exactKey(snapshotRow.transaction_number || snapshotRow.contract_id || snapshotRow.contract_number);
     publisherId = contractId;
   } else if (system === "mta_cd_awards") {
-    contractId = exactKey(row.contract_number || row.contract_id || row.transaction_number);
+    contractId = exactKey(snapshotRow.contract_number || snapshotRow.contract_id || snapshotRow.transaction_number);
     publisherId = contractId;
   } else if (CITY_RECORD_SOURCES.has(system)) {
-    epin = exactKey(row.pin || row.epin);
-    publisherId = exactKey(row.request_id || sourceId(record));
+    epin = exactKey(snapshotRow.pin || snapshotRow.epin);
+    publisherId = exactKey(snapshotRow.request_id || sourceId(record));
   } else if (["nys_contract_reporter", "mta_current_opportunities", "mta_bid_results"].includes(system)) {
-    contractReporterNumber = exactKey(row.contract_reporter_number || row.cr_number || row.cr_number_norm);
-    solicitationId = exactKey(row.solicitation_id || row.solicitation_number || row.auction_id || row.auc_id);
-    eventId = exactKey(row.event_id || row.event_number || row.event || row.solicitation_id || row.solicitation_number || row.auction_id || row.auc_id);
-    publisherId = exactKey(row.source_record_id || sourceId(record));
+    contractReporterNumber = exactKey(snapshotRow.contract_reporter_number || snapshotRow.cr_number || snapshotRow.cr_number_norm);
+    solicitationId = exactKey(snapshotRow.solicitation_id || snapshotRow.solicitation_number || snapshotRow.auction_id || snapshotRow.auc_id);
+    eventId = exactKey(snapshotRow.event_id || snapshotRow.event_number || snapshotRow.event || snapshotRow.solicitation_id || snapshotRow.solicitation_number || snapshotRow.auction_id || snapshotRow.auc_id);
+    publisherId = exactKey(snapshotRow.source_record_id || sourceId(record));
   }
 
-  return {
+  const result = {
     contract_id: contractId,
     epin,
     publisher_id: publisherId,
@@ -168,35 +190,45 @@ function identityKeys(record, row = snapshot(record)) {
       ["event_id", eventId],
     ].filter(([, value]) => value).map(([field, value]) => ({ field, value })),
   };
+  if (cacheable) identityKeysCache.set(record, result);
+  return result;
 }
 
-function stageFor(record, row = snapshot(record)) {
+const stageCache = new WeakMap();
+
+function stageFor(record, row = null) {
+  const cacheable = !row && record && typeof record === "object";
+  if (cacheable && stageCache.has(record)) return stageCache.get(record);
+  const snapshotRow = row || snapshot(record);
   const system = sourceSystem(record);
+  let result = "unknown";
   if (["nys_contract_reporter", "mta_current_opportunities", "mta_bid_results"].includes(system)) {
-    const observationType = text(row.observation_type || row.publication_stage)?.toLowerCase();
-    if (observationType === "bid_opening_result" || observationType === "bid_result") return "bid_opening_result";
-    if (observationType === "award") return "award";
-    if (observationType === "opportunity" || observationType === "solicitation") return "solicitation";
+    const observationType = text(snapshotRow.observation_type || snapshotRow.publication_stage)?.toLowerCase();
+    if (observationType === "bid_opening_result" || observationType === "bid_result") result = "bid_opening_result";
+    else if (observationType === "award") result = "award";
+    else if (observationType === "opportunity" || observationType === "solicitation") result = "solicitation";
   }
-  if (system === "passport_public_rfx") return "solicitation";
-  if (system === "checkbook_spending") return "payment";
-  if (system === "passport_public_contracts" || system === "checkbook_contracts" || system === "checkbook_nycha_contracts") {
-    const status = text(row.status)?.toLowerCase();
-    if (status?.includes("pending")) return "pending";
-    if (status?.includes("register") || row.registration_date || row.registered) return "registered";
-    return "contract";
+  if (result === "unknown") {
+    if (system === "passport_public_rfx") result = "solicitation";
+    else if (system === "checkbook_spending") result = "payment";
+    else if (system === "passport_public_contracts" || system === "checkbook_contracts" || system === "checkbook_nycha_contracts") {
+      const status = text(snapshotRow.status)?.toLowerCase();
+      if (status?.includes("pending")) result = "pending";
+      else if (status?.includes("register") || snapshotRow.registration_date || snapshotRow.registered) result = "registered";
+      else result = "contract";
+    } else if (system === "mta_cd_awards") result = "award";
+    else if (system === "mta_annual_contracts") result = "contract";
+    else if (CITY_RECORD_SOURCES.has(system)) {
+      const type = text(snapshotRow.type_of_notice_description || snapshotRow.type_of_notice || snapshotRow.stage)?.toLowerCase() || "";
+      if (type.includes("intent to negotiate")) result = "intent_to_negotiate";
+      else if (type.includes("vendor list")) result = "vendor_list";
+      else if (type.includes("intent to award")) result = "intent_to_award";
+      else if (type.includes("solicitation")) result = "solicitation";
+      else if (type.includes("award")) result = "award";
+    }
   }
-  if (system === "mta_cd_awards") return "award";
-  if (system === "mta_annual_contracts") return "contract";
-  if (CITY_RECORD_SOURCES.has(system)) {
-    const type = text(row.type_of_notice_description || row.type_of_notice || row.stage)?.toLowerCase() || "";
-    if (type.includes("intent to negotiate")) return "intent_to_negotiate";
-    if (type.includes("vendor list")) return "vendor_list";
-    if (type.includes("intent to award")) return "intent_to_award";
-    if (type.includes("solicitation")) return "solicitation";
-    if (type.includes("award")) return "award";
-  }
-  return "unknown";
+  if (cacheable) stageCache.set(record, result);
+  return result;
 }
 
 function latestSourceRecords(records) {
@@ -288,24 +320,41 @@ function mergeComponents(target, source, components) {
   if (index >= 0) components.splice(index, 1);
 }
 
+const procurementIdCache = new WeakMap();
+
 function procurementId(component) {
+  if (component && typeof component === "object" && procurementIdCache.has(component)) {
+    return procurementIdCache.get(component);
+  }
   const nativeFields = ["solicitation_id", "event_id", "contract_reporter_number"];
+  let result = null;
   for (const field of nativeFields) {
     const values = [...(component.native_keys.get(field) || [])].sort();
-    if (values.length === 1) return `procurement:${field.replaceAll("_id", "")}:${values[0]}`;
+    if (values.length === 1) {
+      result = `procurement:${field.replaceAll("_id", "")}:${values[0]}`;
+      break;
+    }
   }
-  if (component.basis === "exact_publisher_source_id") {
+  if (!result && component.basis === "exact_publisher_source_id") {
     const first = component.records.slice().sort((a, b) =>
       String(observationRef(a)).localeCompare(String(observationRef(b))))[0];
-    return `procurement:source:${sourceSystem(first)}:${sourceId(first)}`;
+    result = `procurement:source:${sourceSystem(first)}:${sourceId(first)}`;
   }
-  const contracts = [...component.contract_ids].sort();
-  if (contracts.length === 1) return `procurement:contract:${contracts[0]}`;
-  const epins = [...component.epins].sort();
-  if (!contracts.length && epins.length === 1) return `procurement:epin:${epins[0]}`;
-  const first = component.records.slice().sort((a, b) =>
-    String(observationRef(a)).localeCompare(String(observationRef(b))))[0];
-  return `procurement:source:${sourceSystem(first)}:${sourceId(first)}`;
+  if (!result) {
+    const contracts = [...component.contract_ids].sort();
+    if (contracts.length === 1) result = `procurement:contract:${contracts[0]}`;
+    else {
+      const epins = [...component.epins].sort();
+      if (!contracts.length && epins.length === 1) result = `procurement:epin:${epins[0]}`;
+      else {
+        const first = component.records.slice().sort((a, b) =>
+          String(observationRef(a)).localeCompare(String(observationRef(b))))[0];
+        result = `procurement:source:${sourceSystem(first)}:${sourceId(first)}`;
+      }
+    }
+  }
+  if (component && typeof component === "object") procurementIdCache.set(component, result);
+  return result;
 }
 
 function exactComponents(records) {
@@ -387,7 +436,7 @@ function identityEdge(record, component, id) {
   const keys = identityKeys(record);
   let basis = component.basis;
   let matchedValue = component.matched_value;
-  const native = identityKeys(record).native.find(({ field, value }) => (
+  const native = keys.native.find(({ field, value }) => (
     component.native_keys.get(field)?.has(value)
   ));
   if (native) {
@@ -416,41 +465,85 @@ function identityEdge(record, component, id) {
   };
 }
 
-function intersect(left, right) {
-  const rightSet = new Set(right.filter(Boolean));
-  return left.filter((value) => value && rightSet.has(value));
-}
-
 function crossSourceJoins(components) {
   const joins = [];
   for (const component of components) {
     const id = procurementId(component);
-    for (let leftIndex = 0; leftIndex < component.records.length; leftIndex += 1) {
-      const left = component.records[leftIndex];
-      for (let rightIndex = leftIndex + 1; rightIndex < component.records.length; rightIndex += 1) {
-        const right = component.records[rightIndex];
-        if (sourceSystem(left) === sourceSystem(right)) continue;
-        const leftKeys = identityKeys(left);
-        const rightKeys = identityKeys(right);
-        const contractIds = intersect([leftKeys.contract_id], [rightKeys.contract_id]);
-        const epins = intersect([leftKeys.epin], [rightKeys.epin]);
-        const native = leftKeys.native.find(({ field, value }) => rightKeys.native.some((right) => (
-          right.field === field && right.value === value
-        )));
-        const basis = native ? nativeBasis(native.field)
-          : contractIds.length ? "exact_contract_id" : epins.length ? "exact_epin" : null;
-        const matchedValue = native?.value || contractIds[0] || epins[0] || null;
-        if (!basis || !matchedValue) continue;
-        joins.push({
-          schema: PROCUREMENT_CROSS_SOURCE_JOIN_SCHEMA,
-          status: "accepted",
-          left_source_observation_ref: observationRef(left),
-          right_source_observation_ref: observationRef(right),
-          procurement_id: id,
-          basis,
-          matched_value: matchedValue,
-        });
+    const records = component.records;
+    const count = records.length;
+    if (count < 2) continue;
+    const entries = records.map((record) => ({
+      record,
+      keys: identityKeys(record),
+      system: sourceSystem(record),
+      ref: observationRef(record),
+    }));
+    const pairKeys = new Set();
+    const collectPairs = (groups) => {
+      const lists = [...groups.values()];
+      for (let leftList = 0; leftList < lists.length; leftList += 1) {
+        for (let rightList = leftList + 1; rightList < lists.length; rightList += 1) {
+          for (const first of lists[leftList]) {
+            for (const second of lists[rightList]) {
+              const leftIndex = first < second ? first : second;
+              const rightIndex = first < second ? second : first;
+              pairKeys.add(leftIndex * count + rightIndex);
+            }
+          }
+        }
       }
+    };
+    const addBucket = (map, key, system, index) => {
+      if (!key) return;
+      let groups = map.get(key);
+      if (!groups) {
+        groups = new Map();
+        map.set(key, groups);
+      }
+      const list = groups.get(system);
+      if (list) list.push(index);
+      else groups.set(system, [index]);
+    };
+    const contractBuckets = new Map();
+    const epinBuckets = new Map();
+    const nativeBuckets = new Map();
+    entries.forEach((entry, index) => {
+      addBucket(contractBuckets, entry.keys.contract_id, entry.system, index);
+      addBucket(epinBuckets, entry.keys.epin, entry.system, index);
+      for (const { field, value } of entry.keys.native) {
+        addBucket(nativeBuckets, `${field}\u0000${value}`, entry.system, index);
+      }
+    });
+    for (const groups of contractBuckets.values()) collectPairs(groups);
+    for (const groups of epinBuckets.values()) collectPairs(groups);
+    for (const groups of nativeBuckets.values()) collectPairs(groups);
+    for (const code of pairKeys) {
+      const leftIndex = Math.floor(code / count);
+      const rightIndex = code % count;
+      const left = entries[leftIndex];
+      const right = entries[rightIndex];
+      if (left.system === right.system) continue;
+      const leftKeys = left.keys;
+      const rightKeys = right.keys;
+      const native = leftKeys.native.find(({ field, value }) => rightKeys.native.some((candidate) => (
+        candidate.field === field && candidate.value === value
+      )));
+      const contractIds = leftKeys.contract_id && rightKeys.contract_id === leftKeys.contract_id
+        ? [leftKeys.contract_id] : [];
+      const epins = leftKeys.epin && rightKeys.epin === leftKeys.epin ? [leftKeys.epin] : [];
+      const basis = native ? nativeBasis(native.field)
+        : contractIds.length ? "exact_contract_id" : epins.length ? "exact_epin" : null;
+      const matchedValue = native?.value || contractIds[0] || epins[0] || null;
+      if (!basis || !matchedValue) continue;
+      joins.push({
+        schema: PROCUREMENT_CROSS_SOURCE_JOIN_SCHEMA,
+        status: "accepted",
+        left_source_observation_ref: left.ref,
+        right_source_observation_ref: right.ref,
+        procurement_id: id,
+        basis,
+        matched_value: matchedValue,
+      });
     }
   }
   return joins.sort((left, right) =>
@@ -479,7 +572,7 @@ function createObject(component, edges) {
     if (!stageRefs.has(stage)) stageRefs.set(stage, new Set());
     stageRefs.get(stage).add(observationRef(record));
   }
-  const objectEdges = edges.filter((edge) => edge.procurement_id === id);
+  const objectEdges = Array.isArray(edges) ? edges : [];
   const identity = {
     contract_ids: [...component.contract_ids].sort(),
     epins: [...component.epins].sort(),
@@ -534,16 +627,61 @@ function createObject(component, edges) {
   };
 }
 
-function objectCandidatesForKeys(objects, keys) {
-  const byContract = keys.contract_id
-    ? objects.filter((object) => object.identity_keys.contract_ids.includes(keys.contract_id)) : [];
+const NATIVE_OBJECT_KEY_FIELDS = Object.freeze([
+  ["contract_reporter_number", "contract_reporter_numbers"],
+  ["solicitation_id", "solicitation_ids"],
+  ["event_id", "event_ids"],
+]);
+
+function pushObjectKey(map, key, object) {
+  if (!key) return;
+  const bucket = map.get(key);
+  if (bucket) bucket.push(object);
+  else map.set(key, [object]);
+}
+
+/** Build ordered multimap lookups once for objects, never filtering per query. */
+function buildObjectLookupIndex(objects) {
+  const list = Array.isArray(objects) ? objects : [];
+  const byContract = new Map();
+  const byNative = new Map();
+  const byEpin = new Map();
+  const order = new Map();
+  list.forEach((object, position) => {
+    if (!object) return;
+    order.set(object, position);
+    const keys = object.identity_keys || {};
+    for (const id of Array.isArray(keys.contract_ids) ? keys.contract_ids : []) {
+      pushObjectKey(byContract, id, object);
+    }
+    for (const id of Array.isArray(keys.epins) ? keys.epins : []) {
+      pushObjectKey(byEpin, id, object);
+    }
+    for (const [field, objectField] of NATIVE_OBJECT_KEY_FIELDS) {
+      for (const value of Array.isArray(keys[objectField]) ? keys[objectField] : []) {
+        pushObjectKey(byNative, `${field}\u0000${value}`, object);
+      }
+    }
+  });
+  return { list, byContract, byNative, byEpin, order };
+}
+
+function objectCandidatesForKeys(index, keys) {
+  const byContract = keys.contract_id ? (index.byContract.get(keys.contract_id) || []) : [];
   if (byContract.length) return byContract;
-  const native = keys.native.flatMap(({ field, value }) => objects.filter((object) => (
-    object.identity_keys[`${field.replace("_number", "_numbers").replace(/_id$/, "_ids")}`]?.includes(value)
-  )));
-  if (native.length) return [...new Set(native)];
-  return keys.epin
-    ? objects.filter((object) => object.identity_keys.epins.includes(keys.epin)) : [];
+  if (keys.native.length) {
+    const matched = [];
+    const seen = new Set();
+    for (const { field, value } of keys.native) {
+      for (const object of index.byNative.get(`${field}\u0000${value}`) || []) {
+        if (seen.has(object)) continue;
+        seen.add(object);
+        matched.push(object);
+      }
+    }
+    if (matched.length) return matched;
+  }
+  return keys.epin ? (index.byEpin.get(keys.epin) || []) : [];
 }
 
 function addStageRef(object, stage, ref) {
@@ -564,10 +702,11 @@ function addStageRef(object, stage, ref) {
   }
 }
 
-function attachCityRecordObservations(objects, cityRecords) {
+function attachCityRecordObservations(objects, cityRecords, objectIndex = null) {
+  const index = objectIndex || buildObjectLookupIndex(objects);
   for (const record of cityRecords) {
     if (!hasStableSourceId(record)) continue;
-    const candidates = objectCandidatesForKeys(objects, identityKeys(record));
+    const candidates = objectCandidatesForKeys(index, identityKeys(record));
     if (candidates.length !== 1) continue;
     const object = candidates[0];
     addStageRef(object, stageFor(record), observationRef(record));
@@ -592,19 +731,27 @@ function lifecycleIdentity(lifecycle) {
   };
 }
 
-function lifecycleCandidates(objects, lifecycle) {
+function lifecycleCandidates(index, lifecycle) {
   const identity = lifecycleIdentity(lifecycle);
-  const byContract = objects.filter((object) =>
-    identity.contract_ids.some((id) => object.identity_keys.contract_ids.includes(id)));
-  if (byContract.length) return byContract;
-  return identity.epin
-    ? objects.filter((object) => object.identity_keys.epins.includes(identity.epin)) : [];
+  if (identity.contract_ids.length) {
+    const matched = new Set();
+    for (const id of identity.contract_ids) {
+      for (const object of index.byContract.get(id) || []) matched.add(object);
+    }
+    if (matched.size) {
+      return [...matched].sort((left, right) => (
+        (index.order.get(left) ?? 0) - (index.order.get(right) ?? 0)
+      ));
+    }
+  }
+  return identity.epin ? (index.byEpin.get(identity.epin) || []) : [];
 }
 
-function attachLifecycles(objects, lifecycles) {
+function attachLifecycles(objects, lifecycles, objectIndex = null) {
+  const index = objectIndex || buildObjectLookupIndex(objects);
   for (const lifecycle of Array.isArray(lifecycles) ? lifecycles : []) {
     if (!lifecycle || typeof lifecycle !== "object") continue;
-    const candidates = lifecycleCandidates(objects, lifecycle);
+    const candidates = lifecycleCandidates(index, lifecycle);
     if (candidates.length !== 1) continue;
     const object = candidates[0];
     if (object.lifecycle) {
@@ -645,9 +792,19 @@ export function buildProcurementObjects({
   const constructors = constructorRows(latest).filter(hasStableSourceId);
   const components = exactComponents(constructors);
   const edges = [];
+  const edgesByProcurementId = new Map();
   for (const component of components) {
     const id = procurementId(component);
-    for (const record of component.records) edges.push(identityEdge(record, component, id));
+    let objectEdges = edgesByProcurementId.get(id);
+    if (!objectEdges) {
+      objectEdges = [];
+      edgesByProcurementId.set(id, objectEdges);
+    }
+    for (const record of component.records) {
+      const edge = identityEdge(record, component, id);
+      edges.push(edge);
+      objectEdges.push(edge);
+    }
   }
   const crossSourceIdentityJoins = crossSourceJoins(components);
   const exactGate = auditProcurementIdentityGate(sourceRecords, {
@@ -655,12 +812,16 @@ export function buildProcurementObjects({
   });
   if (!exactGate.ok) throw new Error("procurement identity audit gate failed: non-exact accepted join");
 
-  const objects = components.map((component) => createObject(component, edges));
+  const objects = components.map((component) => (
+    createObject(component, edgesByProcurementId.get(procurementId(component)) || [])
+  ));
+  const objectIndex = buildObjectLookupIndex(objects);
   attachCityRecordObservations(
     objects,
     latest.filter((record) => CITY_RECORD_SOURCES.has(sourceSystem(record))),
+    objectIndex,
   );
-  attachLifecycles(objects, lifecycleRows);
+  attachLifecycles(objects, lifecycleRows, objectIndex);
   attachCheckbookPassportCorroboration(objects, {
     sourceRecords: latest,
     checkbookLookupRows,

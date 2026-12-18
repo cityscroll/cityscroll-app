@@ -57,8 +57,8 @@ function keysForObject(object, observations, index = null) {
   const epin = new Set((object?.identity_keys?.epins || []).map(lookupKey).filter(Boolean));
   const rfx = new Set((object?.identity_keys?.solicitation_ids || []).map(lookupKey).filter(Boolean));
   const refs = new Set(object?.source_observation_refs || []);
-  const tiedRows = refs.length && index?.byRef
-    ? refs.map((ref) => index.byRef.get(ref)).filter(Boolean)
+  const tiedRows = index?.byRef
+    ? [...refs].map((ref) => index.byRef.get(ref)).filter(Boolean)
     : observations;
   for (const row of tiedRows) {
     if (!refs.has(sourceRef(row))) continue;
@@ -76,12 +76,14 @@ function keysForObject(object, observations, index = null) {
   return { contract: [...contract].sort(), epin: [...epin].sort(), rfx: [...rfx].sort() };
 }
 
-function materializationStatus(materializations, system, observations = []) {
+function materializationStatus(materializations, system, observations = [], observationSystems = null) {
   const alias = system === "checkbook_contracts" ? "analytics_registered_contracts"
     : system === "checkbook_spending" ? "analytics_payments" : system;
   const value = materializations?.[system] || materializations?.[alias];
   if (!value) return {
-    status: observations.some((row) => sourceSystem(row) === system) ? "available" : "unavailable",
+    status: (observationSystems
+      ? observationSystems.has(system)
+      : observations.some((row) => sourceSystem(row) === system)) ? "available" : "unavailable",
     vintage: null,
     asOf: null,
     acquiredAt: null,
@@ -127,6 +129,7 @@ function buildLookupIndex(observations, materializations) {
   const byRef = new Map();
   const bySystemKey = new Map();
   const analyticalBySystemKey = new Map();
+  const observationSystems = new Set();
   const add = (map, system, key, row) => {
     if (!key) return;
     const bucketKey = `${system}:${key}`;
@@ -137,6 +140,7 @@ function buildLookupIndex(observations, materializations) {
     const ref = sourceRef(row);
     if (ref) byRef.set(ref, row);
     const system = sourceSystem(row);
+    if (system) observationSystems.add(system);
     const keys = rowKeys(row, system);
     add(bySystemKey, system, keys.contract, row);
     add(bySystemKey, system, keys.epin, row);
@@ -149,7 +153,20 @@ function buildLookupIndex(observations, materializations) {
       add(analyticalBySystemKey, system, keys.epin, row);
     }
   }
-  return { byRef, bySystemKey, analyticalBySystemKey };
+  const materializationStatusBySystem = new Map();
+  for (const system of PROCUREMENT_LOOKUP_SOURCES) {
+    materializationStatusBySystem.set(
+      system,
+      materializationStatus(materializations, system, observations, observationSystems),
+    );
+  }
+  return {
+    byRef,
+    bySystemKey,
+    analyticalBySystemKey,
+    observationSystems,
+    materializationStatusBySystem,
+  };
 }
 
 function rowKeys(row, system) {
@@ -161,9 +178,13 @@ function rowKeys(row, system) {
   return { contract, epin, rfx, document, system };
 }
 
-function isAboApplicable(object, observations) {
+function isAboApplicable(object, observations, index = null) {
   const refs = Array.isArray(object?.source_observation_refs) ? object.source_observation_refs : [];
-  const tied = refs.length ? observations.filter((row) => refs.includes(sourceRef(row))) : observations;
+  const tied = refs.length
+    ? (index?.byRef
+      ? [...new Set(refs)].map((ref) => index.byRef.get(ref)).filter(Boolean)
+      : observations.filter((row) => refs.includes(sourceRef(row))))
+    : observations;
   const systems = new Set(tied.map(sourceSystem));
   if (systems.has("nys_abo_awards")) return true;
   const scope = `${object?.authority_scope || ""} ${object?.typed_authority || ""} ${object?.source_scope || ""} ${tied.map((row) => {
@@ -178,10 +199,11 @@ function isAboApplicable(object, observations) {
   return true;
 }
 
-function receiptForSource({ system, object, observations, materializations, lookupAsOf, index }) {
-  const keys = keysForObject(object, observations, index);
-  const materialized = materializationStatus(materializations, system, observations);
-  const applicable = system !== "nys_abo_awards" || isAboApplicable(object, observations);
+function receiptForSource({ system, object, keys: precomputedKeys = null, observations, materializations, lookupAsOf, index }) {
+  const keys = precomputedKeys || keysForObject(object, observations, index);
+  const materialized = index?.materializationStatusBySystem?.get(system)
+    || materializationStatus(materializations, system, observations, index?.observationSystems || null);
+  const applicable = system !== "nys_abo_awards" || isAboApplicable(object, observations, index);
   const queriedKeys = system === "passport_public_rfx"
     ? [...new Set([...keys.epin, ...keys.rfx])].sort()
     : system === "checkbook_spending" ? [...keys.contract].sort() : [...new Set([...keys.contract, ...keys.epin])].sort();
@@ -258,13 +280,21 @@ function receiptForSource({ system, object, observations, materializations, look
   return result;
 }
 
-export function buildProcurementSourceLookupReceipt({
-  object = {}, observations = [], materializations = {}, generatedAt = null, lookupAsOf = generatedAt, index = null,
+function buildLookupReceipt({
+  object = {}, observations = [], materializations = {}, generatedAt = null, lookupAsOf = generatedAt,
+  index = null, keys = null,
 } = {}) {
   const safeObservations = Array.isArray(observations) ? observations : [];
   const lookupIndex = index || buildLookupIndex(safeObservations, materializations);
+  const objectKeys = keys || keysForObject(object, safeObservations, lookupIndex);
   const sources = PROCUREMENT_LOOKUP_SOURCES.map((system) => receiptForSource({
-    system, object, observations: safeObservations, materializations, lookupAsOf, index: lookupIndex,
+    system,
+    object,
+    keys: objectKeys,
+    observations: safeObservations,
+    materializations,
+    lookupAsOf,
+    index: lookupIndex,
   }));
   return Object.freeze({
     schema: PROCUREMENT_SOURCE_LOOKUP_RECEIPT_SCHEMA,
@@ -275,10 +305,27 @@ export function buildProcurementSourceLookupReceipt({
   });
 }
 
+export function buildProcurementSourceLookupReceipt({
+  object = {}, observations = [], materializations = {}, generatedAt = null, lookupAsOf = generatedAt, index = null,
+} = {}) {
+  return buildLookupReceipt({ object, observations, materializations, generatedAt, lookupAsOf, index });
+}
+
 export function buildProcurementSourceLookupProjection({ objects = [], observations = [], materializations = {}, generatedAt = null, lookupAsOf = generatedAt } = {}) {
   const safeObservations = Array.isArray(observations) ? observations : [];
   const index = buildLookupIndex(safeObservations, materializations);
-  const rows = (Array.isArray(objects) ? objects : []).map((object) => buildProcurementSourceLookupReceipt({ object, observations: safeObservations, materializations, generatedAt, lookupAsOf, index }));
+  const rows = (Array.isArray(objects) ? objects : []).map((object) => {
+    const keys = keysForObject(object, safeObservations, index);
+    return buildLookupReceipt({
+      object,
+      observations: safeObservations,
+      materializations,
+      generatedAt,
+      lookupAsOf,
+      index,
+      keys,
+    });
+  });
   const counts = Object.fromEntries([...STATES, "not-applicable"].map((state) => [state, 0]));
   let duplicateKeyCount = 0;
   let missingKeyCount = 0;
