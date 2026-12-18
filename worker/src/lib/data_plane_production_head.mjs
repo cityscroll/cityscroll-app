@@ -20,6 +20,68 @@ const GROUP_REQUIRED_MEMBERS = Object.freeze({
   checkbook: Object.freeze(["contracts-payments"]),
   land_catalog: Object.freeze(["land-project-catalog", "zap-projects", "land-default"]),
   procurement: Object.freeze(["contracts-award-links", "contracts-procurement-rows"]),
+  meetings: Object.freeze([
+    "committee-graph",
+    "community-board-committees",
+    "community-board-meetings",
+    "community-board-people",
+    "meeting-notices",
+    "meeting-outcomes",
+    "meetings-domain",
+    "oath-trial-calendar",
+    "pdc-calendar",
+    "public-consultations",
+    "shared-meetings",
+    "upcoming-council-meetings",
+  ]),
+  entity_geo: Object.freeze([
+    "doing-business",
+    "dos-entities",
+    "irs-eo-bmf-ny",
+    "nyc-sca-prequalified-firms",
+    "nys-dol-contractor-registry",
+    "sbs-certified-businesses",
+  ]),
+  land_use: Object.freeze([
+    "bsa-calendar",
+    "land-upcoming-hearings",
+    "parcel-open-data-spines",
+    "property-domain",
+    "property-resident",
+    "zap-bbl",
+  ]),
+  civic: Object.freeze([
+    "address-geography-refresh",
+    "agency-constellation",
+    "agency-program-sites",
+    "community-board-budget-register",
+    "community-board-geography",
+    "official-cfb-influence",
+    "official-roll-call-session",
+    "people-organizations",
+    "person-hub",
+    "rules-domain",
+    "rules-semantic-lane",
+    "staffing-exams",
+    "staffing-hires",
+  ]),
+  procurement_catalog: Object.freeze([
+    "agency-obligations",
+    "agency-procurement-history",
+    "agency-procurement-history-by-agency",
+    "city-record-pin-chain",
+    "contracts-agency-filter",
+    "contracts-nycha-awarded-contracts",
+    "contracts-open",
+    "contracts-open-population",
+    "contracts-performance-evidence",
+    "contracts-registered",
+    "contracts-resident-snapshot",
+    "ocp-awards",
+    "procurement-codes-naics-2022",
+    "procurement-codes-nyc-commodity-directory",
+    "procurement-evidence-capabilities",
+  ]),
 });
 
 export const SERVED_PATH_TARGETS = Object.freeze({
@@ -47,19 +109,276 @@ export const SERVED_PATH_TARGETS = Object.freeze({
     group: "procurement",
     datasetId: "contracts-procurement-rows",
   }),
+  "data/committee_graph_lookup.json": Object.freeze({
+    group: "meetings",
+    datasetId: "committee-graph",
+  }),
+  "data/non_council_outcome_sources/community_board_committees.json": Object.freeze({
+    group: "meetings",
+    datasetId: "community-board-committees",
+  }),
+  "data/community_board_meeting_index.json": Object.freeze({
+    group: "meetings",
+    datasetId: "community-board-meetings",
+  }),
+  "data/community_board_people.json": Object.freeze({
+    group: "meetings",
+    datasetId: "community-board-people",
+  }),
+  "data/meeting_notice_materialization.json": Object.freeze({
+    group: "meetings",
+    datasetId: "meeting-notices",
+  }),
+  "data/meeting_outcomes_snapshot.json": Object.freeze({
+    group: "meetings",
+    datasetId: "meeting-outcomes",
+  }),
+  "data/meetings_domain_observations.json": Object.freeze({
+    group: "meetings",
+    datasetId: "meetings-domain",
+  }),
+  "data/oath_trial_calendar.json": Object.freeze({
+    group: "meetings",
+    datasetId: "oath-trial-calendar",
+  }),
+  "data/pdc_calendar.json": Object.freeze({
+    group: "meetings",
+    datasetId: "pdc-calendar",
+  }),
+  "data/consultations.json": Object.freeze({
+    group: "meetings",
+    datasetId: "public-consultations",
+  }),
+  "data/shared_meeting_read_model.json": Object.freeze({
+    group: "meetings",
+    datasetId: "shared-meetings",
+  }),
+  "data/upcoming_council_meetings.json": Object.freeze({
+    group: "meetings",
+    datasetId: "upcoming-council-meetings",
+  }),
+  "data/doing_business_warehouse_lookup.json": Object.freeze({
+    group: "entity_geo",
+    datasetId: "doing-business",
+  }),
+  "data/dos_entities_vendor_lookup.json": Object.freeze({
+    group: "entity_geo",
+    datasetId: "dos-entities",
+  }),
+  "data/irs_eo_bmf_ny/manifest.json": Object.freeze({
+    group: "entity_geo",
+    datasetId: "irs-eo-bmf-ny",
+  }),
+  "data/nyc_sca_prequalified_firms/manifest.json": Object.freeze({
+    group: "entity_geo",
+    datasetId: "nyc-sca-prequalified-firms",
+  }),
+  "data/nys_dol_contractor_registry/manifest.json": Object.freeze({
+    group: "entity_geo",
+    datasetId: "nys-dol-contractor-registry",
+  }),
+  "data/sbs_certified_businesses.json": Object.freeze({
+    group: "entity_geo",
+    datasetId: "sbs-certified-businesses",
+  }),
+  "data/bsa_calendar.json": Object.freeze({
+    group: "land_use",
+    datasetId: "bsa-calendar",
+  }),
+  "data/land_upcoming_hearings.json": Object.freeze({
+    group: "land_use",
+    datasetId: "land-upcoming-hearings",
+  }),
+  "data/parcel-spines/manifest.json": Object.freeze({
+    group: "land_use",
+    datasetId: "parcel-open-data-spines",
+  }),
+  "data/property_domain_observations.json": Object.freeze({
+    group: "land_use",
+    datasetId: "property-domain",
+  }),
+  "data/property_resident_snapshot.json": Object.freeze({
+    group: "land_use",
+    datasetId: "property-resident",
+  }),
+  "data/zap_bbl_warehouse_lookup.json": Object.freeze({
+    group: "land_use",
+    datasetId: "zap-bbl",
+  }),
+  "data/meeting-geography-backfill/manifest.json": Object.freeze({
+    group: "civic",
+    datasetId: "address-geography-refresh",
+  }),
+  "data/agency_constellation_lookup.json": Object.freeze({
+    group: "civic",
+    datasetId: "agency-constellation",
+  }),
+  "data/agency_program_sites.json": Object.freeze({
+    group: "civic",
+    datasetId: "agency-program-sites",
+  }),
+  "data/community_board_budget_register.json": Object.freeze({
+    group: "civic",
+    datasetId: "community-board-budget-register",
+  }),
+  "data/community_board_geography_lookup.json": Object.freeze({
+    group: "civic",
+    datasetId: "community-board-geography",
+  }),
+  "data/official_cfb_influence_lookup.json": Object.freeze({
+    group: "civic",
+    datasetId: "official-cfb-influence",
+  }),
+  "data/person_votes_lookup.json": Object.freeze({
+    group: "civic",
+    datasetId: "official-roll-call-session",
+  }),
+  "data/people_organizations_read_model.json": Object.freeze({
+    group: "civic",
+    datasetId: "people-organizations",
+  }),
+  "data/person_hub_lookup.json": Object.freeze({
+    group: "civic",
+    datasetId: "person-hub",
+  }),
+  "data/rules_domain_observations.json": Object.freeze({
+    group: "civic",
+    datasetId: "rules-domain",
+  }),
+  "data/rules_semantic_lane.json": Object.freeze({
+    group: "civic",
+    datasetId: "rules-semantic-lane",
+  }),
+  "data/staffing_exams.json": Object.freeze({
+    group: "civic",
+    datasetId: "staffing-exams",
+  }),
+  "data/staffing_default_hires.json": Object.freeze({
+    group: "civic",
+    datasetId: "staffing-hires",
+  }),
+  "data/agency_obligations_lookup.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "agency-obligations",
+  }),
+  "data/agency_procurement_history.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "agency-procurement-history",
+  }),
+  "data/agency_procurement_history_by_agency.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "agency-procurement-history-by-agency",
+  }),
+  "data/city_record_pin_chain_warehouse_lookup.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "city-record-pin-chain",
+  }),
+  "data/money_procurement_agencies.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "contracts-agency-filter",
+  }),
+  "data/nycha_awarded_contracts_snapshot.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "contracts-nycha-awarded-contracts",
+  }),
+  "data/money_default_open.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "contracts-open",
+  }),
+  "data/money_open_solicitations.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "contracts-open-population",
+  }),
+  "data/analytics_performance_evidence.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "contracts-performance-evidence",
+  }),
+  "data/analytics_registered_contracts.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "contracts-registered",
+  }),
+  "data/money_resident_snapshot.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "contracts-resident-snapshot",
+  }),
+  "data/ocp_awards_warehouse_lookup.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "ocp-awards",
+  }),
+  "data/procurement_codes/naics-2022.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "procurement-codes-naics-2022",
+  }),
+  "data/procurement_codes/nyc-commodity-status.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "procurement-codes-nyc-commodity-directory",
+  }),
+  "data/procurement_evidence_capabilities.json": Object.freeze({
+    group: "procurement_catalog",
+    datasetId: "procurement-evidence-capabilities",
+  }),
 });
 
 /**
- * Directories whose files are the extra parts of one group member. A member
+ * Directories whose files are extra parts of one group member. A member
  * manifest binds each part as `{ path, sha256, bytes }`, with `path` relative
- * to the member document's directory, so the part for a served path is the
- * path after `data/`.
+ * to `data/`.
  */
 export const SERVED_PART_TARGETS = Object.freeze([
   Object.freeze({
     prefix: "data/shared_procurement_read_model/",
     group: "procurement",
     datasetId: "contracts-procurement-rows",
+  }),
+  Object.freeze({
+    prefix: "data/community_board_meeting_index/",
+    group: "meetings",
+    datasetId: "community-board-meetings",
+  }),
+  Object.freeze({
+    prefix: "data/shared_meeting_read_model/",
+    group: "meetings",
+    datasetId: "shared-meetings",
+  }),
+  Object.freeze({
+    prefix: "data/irs_eo_bmf_ny/",
+    group: "entity_geo",
+    datasetId: "irs-eo-bmf-ny",
+  }),
+  Object.freeze({
+    prefix: "data/nyc_sca_prequalified_firms/",
+    group: "entity_geo",
+    datasetId: "nyc-sca-prequalified-firms",
+  }),
+  Object.freeze({
+    prefix: "data/nys_dol_contractor_registry/",
+    group: "entity_geo",
+    datasetId: "nys-dol-contractor-registry",
+  }),
+  Object.freeze({
+    prefix: "data/sbs_certified_businesses/",
+    group: "entity_geo",
+    datasetId: "sbs-certified-businesses",
+  }),
+  Object.freeze({
+    prefix: "data/parcel-spines/",
+    group: "land_use",
+    datasetId: "parcel-open-data-spines",
+  }),
+  Object.freeze({
+    prefix: "data/meeting-geography-backfill/",
+    group: "civic",
+    datasetId: "address-geography-refresh",
+  }),
+  Object.freeze({
+    prefix: "data/community_board_budget_register/",
+    group: "civic",
+    datasetId: "community-board-budget-register",
+  }),
+  Object.freeze({
+    prefix: "data/analytics_registered_contracts/",
+    group: "procurement_catalog",
+    datasetId: "contracts-registered",
   }),
 ]);
 
@@ -144,17 +463,16 @@ function notFoundResponse(error, extra = {}) {
 }
 
 /**
- * Serve fenced release-group datasets (`checkbook`, `land_catalog`,
- * `procurement`) from `${channel}/heads/<group>.json` when a valid promoted
- * head exists; otherwise return `null` so the caller falls back cleanly to the
- * channel manifest or static Pages. A head is used only when it names every
- * required member of its group, so a group's files move together.
+ * Serve fenced release-group datasets and their bound companion part files from
+ * `${channel}/heads/<group>.json` when a valid promoted head exists; otherwise
+ * return `null` so the caller falls back cleanly to the channel manifest or
+ * static Pages. A head is used only when it names every required member of its
+ * group, so a group's files move together.
  *
- * The procurement head covers the two top-level documents and the read
- * model's shard files. A shard is a part bound in the read model member's
- * manifest, so the index and its shards are one generation: with a verified
- * head, a shard path is answered from that head or not at all, and never from
- * the channel route an earlier generation left behind.
+ * A part is a file bound in its member manifest's `parts` list, so a member
+ * and its parts are one generation: with a verified head, a part path is
+ * answered from that head or not at all, and never from the channel route an
+ * earlier generation left behind.
  */
 export async function handleProductionHeadDataRequest(request, env, servedPath) {
   const target = resolveServedTarget(servedPath);
@@ -246,8 +564,8 @@ export async function handlePublicGroupReleaseRead(request, env, servedPath) {
   if (!servedPath?.startsWith("data/releases/public/")) return null;
 
   const channel = env.DATA_PLANE_CHANNEL || "production";
-  const headMatch = /^data\/releases\/public\/(checkbook|land_catalog|procurement)\/head\.json$/.exec(servedPath);
-  if (headMatch) {
+  const headMatch = /^data\/releases\/public\/([a-z][a-z0-9_-]*)\/head\.json$/.exec(servedPath);
+  if (headMatch && Object.hasOwn(GROUP_REQUIRED_MEMBERS, headMatch[1])) {
     const group = headMatch[1];
     const headObj = await env.DATA_PLANE.get(`${channel}/heads/${group}.json`);
     if (!headObj) return notFoundResponse("no_active_group", { group });
@@ -261,8 +579,8 @@ export async function handlePublicGroupReleaseRead(request, env, servedPath) {
     return new Response(headObj.body, { status: 200, headers });
   }
 
-  const objectPrefix = /^data\/releases\/public\/(checkbook|land_catalog|procurement)\/objects\/([^/]+)$/.exec(servedPath);
-  if (!objectPrefix) return null;
+  const objectPrefix = /^data\/releases\/public\/([a-z][a-z0-9_-]*)\/objects\/([^/]+)$/.exec(servedPath);
+  if (!objectPrefix || !Object.hasOwn(GROUP_REQUIRED_MEMBERS, objectPrefix[1])) return null;
   const [, group, sha256] = objectPrefix;
   if (!SHA256_RE.test(sha256)) {
     return new Response("Invalid object digest", { status: 400 });

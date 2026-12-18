@@ -65,6 +65,27 @@ inputs is passed as `--app-revision`, separately from the publisher's revision.
 [The hook tests](tests/test_procurement_publisher.py) cover each state on both
 schedules.
 
+## Fenced cohort publisher (opt-in)
+
+The remaining five cohort release groups (`meetings`, `entity_geo`, `land_use`,
+`civic`, and `procurement_catalog`) share one opt-in hook
+(`_maybe_publish_cohort_head`) invoked from `cohort_meetings`,
+`cohort_entity_geo_lookup`, `r2_parcel_spines`, `r2_full_catalog_publish`, and
+`cohort_procurement` respectively.
+
+| Setting | Meaning |
+| --- | --- |
+| `CITYSCROLL_COHORT_PUBLISHER_SCRIPT` | Path of the installed `cohort-publish.mjs` entry point |
+| `CITYSCROLL_COHORT_PUBLISHER_GROUPS` | Comma-separated allowlist of enabled groups (default empty) |
+| `CITYSCROLL_DATA_STATE_DIR` | Directory outside any checkout that holds `ledger.sqlite` |
+| `CITYSCROLL_DATA_REVISION` | Full commit of the publisher's own repository |
+
+When unset, absent, or when the group is not listed in
+`CITYSCROLL_COHORT_PUBLISHER_GROUPS`, the asset skips without invoking the
+publisher and leaves the incumbent untouched. Refusals raise a non-retryable
+`Failure`; `no_due_slot` no-ops succeed cleanly. [The cohort hook tests](tests/test_cohort_publisher.py)
+cover every group and refusal path.
+
 ## Local / Operator Setup
 
 ```bash

@@ -220,7 +220,8 @@
         "tools/measure_card_profile_evidence.sh",
         "tools/rehearse_procurement_release.mjs",
         "tools/render_buyer_history_fixture_projection.mjs",
-        "warehouse/scripts/materialize_analytics_registered_contracts.py"
+        "warehouse/scripts/materialize_analytics_registered_contracts.py",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "capabilities/analytical_projection.mjs",
@@ -366,7 +367,8 @@
         "tools/lib/public_payload_integrity.mjs",
         "warehouse/lib/register_lookups.mjs",
         "warehouse/lib/serve_publish_contract.mjs",
-        "worker/src/organization_search_route.mjs"
+        "worker/src/organization_search_route.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ]
     },
     {
@@ -387,7 +389,8 @@
         "tools/lib/public_payload_integrity.mjs",
         "warehouse/lib/register_lookups.mjs",
         "warehouse/lib/serve_publish_contract.mjs",
-        "worker/src/organization_search_route.mjs"
+        "worker/src/organization_search_route.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ]
     },
     {
@@ -431,7 +434,8 @@
         "tools/capture_community_board_meeting_retention_production_read.py",
         "tools/capture_desk_repair_queue_evidence.py",
         "tools/data_source_graph.mjs",
-        "tools/repair_observations.mjs"
+        "tools/repair_observations.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ]
     },
     {
@@ -453,7 +457,8 @@
         "tools/lib/public_payload_integrity.mjs",
         "tools/private_identifier_scan.mjs",
         "warehouse/lib/sbs_certified_business_directory.mjs",
-        "worker/src/organization_search_route.mjs"
+        "worker/src/organization_search_route.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/organization_index_contract.mjs",
@@ -512,7 +517,8 @@
         "warehouse/lib/board_bp_land_bridge.mjs",
         "warehouse/lib/procurement_intent_corpus.mjs",
         "worker/src/hearings.mjs",
-        "worker/src/lib/council_discovery_cycle.mjs"
+        "worker/src/lib/council_discovery_cycle.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/app/alerts.mjs",
@@ -600,7 +606,8 @@
         "tools/source_health_observations.mjs",
         "tools/warehouse_snapshot_observation.mjs",
         "warehouse/lib/ocp_lookup.mjs",
-        "warehouse/scripts/checkbook_contracts.mjs"
+        "warehouse/scripts/checkbook_contracts.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ]
     },
     {
@@ -641,7 +648,8 @@
         "tools/render_board_budget_request_fixtures.mjs",
         "tools/render_board_request_project_fixtures.mjs",
         "tools/render_hearing_context_fixtures.mjs",
-        "warehouse/lib/community_board_budget_register.mjs"
+        "warehouse/lib/community_board_budget_register.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ]
     },
     {
@@ -662,7 +670,8 @@
         "tools/lib/public_payload_integrity.mjs",
         "warehouse/lib/register_lookups.mjs",
         "warehouse/lib/serve_publish_contract.mjs",
-        "worker/src/organization_search_route.mjs"
+        "worker/src/organization_search_route.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ]
     },
     {
@@ -681,7 +690,8 @@
         "tools/build_worker_route_read_models.mjs",
         "tools/lib/linked_release_generation.mjs",
         "tools/lib/shared_meeting_publish_slim.mjs",
-        "tools/refresh_retained_pin_generations.mjs"
+        "tools/refresh_retained_pin_generations.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ]
     },
     {
@@ -769,7 +779,8 @@
       ],
       "owner_files": [
         "tools/build_analytical_performance_evidence.mjs",
-        "tools/build_procurement_disclosure_production_proof.mjs"
+        "tools/build_procurement_disclosure_production_proof.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/analytical_performance_evidence.mjs",
@@ -840,7 +851,8 @@
         "tools/build_public_site.mjs",
         "tools/capture_committee_shared_members_evidence.py",
         "tools/capture_official_colleagues.py",
-        "tools/render_committee_shared_members_fixtures.mjs"
+        "tools/render_committee_shared_members_fixtures.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/app/entities.mjs",
@@ -907,7 +919,8 @@
         "tools/lib/entity_intelligence_build.mjs",
         "tools/prepare_guide_preview.mjs",
         "worker/src/lib/compile.mjs",
-        "worker/src/lib/filter.mjs"
+        "worker/src/lib/filter.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/mandate_prediction_alerts.mjs",
@@ -1095,7 +1108,8 @@
         "warehouse/scripts/refresh_housing_project_activity.mjs",
         "worker/src/lib/zap_bbl_warehouse_lookup.mjs",
         "worker/src/project_connections.mjs",
-        "worker/src/zap_outcomes.mjs"
+        "worker/src/zap_outcomes.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/app/land.mjs",
@@ -1165,7 +1179,8 @@
         "tools/capture_related_public_bodies_evidence.py",
         "tools/capture_reviewed_institution_identity_evidence.py",
         "tools/lib/linked_release_generation.mjs",
-        "tools/refresh_retained_pin_generations.mjs"
+        "tools/refresh_retained_pin_generations.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/agency_directory.mjs",
@@ -1328,7 +1343,8 @@
         "tools/serve_near_you_capture.mjs",
         "tools/worker_startup_budget.mjs",
         "warehouse/lib/community_board_district_projects.mjs",
-        "warehouse/lib/zap_lookup.mjs"
+        "warehouse/lib/zap_lookup.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/app/community-board-scorecard.mjs",
@@ -1397,7 +1413,8 @@
         "tools/lib/warehouse_route_scoped_publication.mjs",
         "tools/source_health_observations.mjs",
         "tools/worker_startup_budget.mjs",
-        "warehouse/scripts/write_load_manifest.py"
+        "warehouse/scripts/write_load_manifest.py",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/organization_index_contract.mjs",
@@ -1571,7 +1588,8 @@
       "owner_files": [
         "tools/acquire_nycha_awarded_contracts.mjs",
         "tools/build_money_award_links.mjs",
-        "tools/lib/nycha_awarded_contracts.mjs"
+        "tools/lib/nycha_awarded_contracts.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "tools/lib/published_source_acquisition.mjs"
@@ -1589,7 +1607,8 @@
         "tools/build_meeting_geography_backfill.mjs",
         "tools/build_oath_trial_calendar.mjs",
         "tools/build_primary_documents.mjs",
-        "tools/lib/district_activity.mjs"
+        "tools/lib/district_activity.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/deeplink_filter.mjs",
@@ -1626,7 +1645,8 @@
         "tools/acquire_official_cfb_influence.mjs",
         "tools/build_official_influence.mjs",
         "tools/lib/linked_release_generation.mjs",
-        "tools/refresh_retained_pin_generations.mjs"
+        "tools/refresh_retained_pin_generations.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/app/entities.mjs",
@@ -1691,7 +1711,8 @@
         "tools/build_primary_documents.mjs",
         "tools/first_class_refresh.mjs",
         "tools/lib/linked_release_generation.mjs",
-        "tools/refresh_retained_pin_generations.mjs"
+        "tools/refresh_retained_pin_generations.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/agency_constellation.mjs",
@@ -1725,7 +1746,8 @@
         "tools/lib/linked_release_generation.mjs",
         "tools/refresh_retained_pin_generations.mjs",
         "tools/render_committee_shared_members_fixtures.mjs",
-        "tools/retain_person_hub_source_records.mjs"
+        "tools/retain_person_hub_source_records.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/app/entities.mjs",
@@ -1746,7 +1768,8 @@
         "tools/build_person_hub.mjs",
         "tools/build_person_votes_lookup.mjs",
         "tools/build_rules_meetings_domain_observations.mjs",
-        "tools/lib/linked_release_generation.mjs"
+        "tools/lib/linked_release_generation.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/app/entities.mjs",
@@ -1798,7 +1821,8 @@
       "owner_files": [
         "ops/dagster/cityscroll_dagster/assets.py",
         "ops/dagster/tests/test_procurement_producer.py",
-        "tools/build_parcel_open_data_spines.mjs"
+        "tools/build_parcel_open_data_spines.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/pages_edge.mjs",
@@ -1847,7 +1871,8 @@
         "tools/build_property_resident_snapshot.mjs",
         "tools/first_class_refresh.mjs",
         "tools/lib/linked_release_generation.mjs",
-        "tools/refresh_retained_pin_generations.mjs"
+        "tools/refresh_retained_pin_generations.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/app/feed-actions.mjs"
@@ -1874,7 +1899,8 @@
         "tools/depot.mjs",
         "tools/lib/linked_release_generation.mjs",
         "tools/refresh_retained_pin_generations.mjs",
-        "tools/worker_startup_budget.mjs"
+        "tools/worker_startup_budget.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/agency_constellation_model.mjs",

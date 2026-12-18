@@ -438,6 +438,94 @@ def _maybe_publish_procurement_head(
     }
 
 
+def _maybe_publish_cohort_head(
+    context: AssetExecutionContext,
+    workspace: Path,
+    env: dict[str, str],
+    node: str,
+    group: str,
+) -> dict[str, Any] | None:
+    """Offer a cohort group to the installed fenced publisher when enabled.
+
+    Gated on CITYSCROLL_COHORT_PUBLISHER_SCRIPT, CITYSCROLL_DATA_STATE_DIR,
+    CITYSCROLL_DATA_REVISION, and membership in the comma-separated allowlist
+    CITYSCROLL_COHORT_PUBLISHER_GROUPS. Leaves the incumbent untouched when
+    unconfigured, absent, or reporting a no-op.
+    """
+    script = env.get("CITYSCROLL_COHORT_PUBLISHER_SCRIPT", "").strip()
+    state_dir = env.get("CITYSCROLL_DATA_STATE_DIR", "").strip()
+    revision = env.get("CITYSCROLL_DATA_REVISION", "").strip()
+    allowlist_raw = env.get("CITYSCROLL_COHORT_PUBLISHER_GROUPS", "").strip()
+    allowed = {item.strip() for item in allowlist_raw.split(",") if item.strip()}
+    if not script or not state_dir or not revision or group not in allowed:
+        context.log.info(f"{group} fenced publisher not configured; skipping.")
+        return None
+    if not Path(script).is_file() or not (Path(state_dir) / "ledger.sqlite").is_file():
+        context.log.info(f"{group} fenced publisher script or ledger absent; skipping.")
+        return None
+
+    try:
+        tags = context.run.tags or {}
+    except Exception:
+        tags = getattr(context, "run_tags", None) or {}
+    schedule_name = tags.get("dagster/schedule_name")
+    admission = tags.get("cityscroll/admission") or ("scheduled" if schedule_name else "manual")
+    run_key = tags.get(f"cityscroll/{group}_run_key") or f"manual-{group.replace('_', '-')}-{context.run_id[:16]}"
+    origin = env.get("CITYSCROLL_PUBLIC_ORIGIN", "https://cityscroll.org").strip() or "https://cityscroll.org"
+    receipt_path = Path(state_dir) / f"last-{group}-delivery.json"
+
+    command = [
+        node,
+        script,
+        "--group",
+        group,
+        "--installed",
+        "--service-id",
+        "cityscroll-dagster",
+        "--revision",
+        revision,
+        "--state-dir",
+        state_dir,
+        "--workspace",
+        str(workspace),
+        "--run-id",
+        context.run_id,
+        "--run-key",
+        run_key,
+        "--admission",
+        admission,
+    ]
+    if schedule_name:
+        command.extend(["--schedule", str(schedule_name)])
+    command.extend(["--origin", origin, "--receipt-out", str(receipt_path)])
+
+    published = run_step(command, cwd=workspace, env=env, timeout_s=300, check=False)
+    if published.returncode != 0:
+        _raise_fenced_publisher_failure(published, group)
+    receipt = read_json_if_exists(receipt_path) or {}
+    if not receipt.get("ok"):
+        raise RuntimeError(f"{group} fenced publication failed: {receipt.get('code') or receipt}")
+    if receipt.get("status") == "noop":
+        context.log.info(f"{group} fenced publisher no-op ({receipt.get('code')}).")
+        return {"status": "noop", "code": receipt.get("code"), "schedule": receipt.get("schedule")}
+    context.log.info(
+        f"Published {group} fenced release group {receipt.get('group_id')} "
+        f"(gen={receipt.get('generation')}, epoch={receipt.get('epoch')})"
+    )
+    return {
+        "group_id": receipt.get("group_id"),
+        "generation": receipt.get("generation"),
+        "epoch": receipt.get("epoch"),
+        "descriptor_sha256": receipt.get("descriptor_sha256"),
+        "producer_commit": receipt.get("producer_commit"),
+        "vintage": receipt.get("vintage"),
+        "schedule": receipt.get("schedule"),
+        "tick": receipt.get("tick"),
+        "run_key": receipt.get("run_key"),
+        "admission": receipt.get("admission"),
+    }
+
+
 def _run_cohort_builders(
     context: AssetExecutionContext,
     workspace: Path,
@@ -689,6 +777,11 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
 
     checkbook_delivery = _maybe_publish_checkbook_head(context, workspace, env, node)
     procurement_delivery = _maybe_publish_procurement_head(context, workspace, env, node)
+    procurement_catalog_delivery = None
+    if summary["failed"]:
+        context.log.warning("Skipping procurement_catalog fenced publisher because cohort builders reported failures.")
+    else:
+        procurement_catalog_delivery = _maybe_publish_cohort_head(context, workspace, env, node, "procurement_catalog")
 
     census_status = "not_applicable"
     passed = True
@@ -735,6 +828,7 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
             "promoted_group_id": MetadataValue.text(promoted_group_id or "dry-run"),
             "checkbook_delivery": MetadataValue.json(checkbook_delivery or {}),
             "procurement_delivery": MetadataValue.json(procurement_delivery or {}),
+            "procurement_catalog_delivery": MetadataValue.json(procurement_catalog_delivery or {}),
         }
     )
 
@@ -794,12 +888,18 @@ def cohort_meetings(context: AssetExecutionContext) -> MaterializeResult:
         ],
         continue_on_optional_failure=True,
     )
+    meetings_delivery = None
+    if summary["failed"]:
+        context.log.warning("Skipping meetings fenced publisher because cohort builders reported failures.")
+    else:
+        meetings_delivery = _maybe_publish_cohort_head(context, workspace, env, _node_bin(env), "meetings")
     return MaterializeResult(
         metadata={
             "builders_succeeded": MetadataValue.int(len(summary["succeeded"])),
             "builders_failed": MetadataValue.int(len(summary["failed"])),
             "duration_s": MetadataValue.float(summary["duration_s"]),
             "failures": MetadataValue.json(summary["failed"]),
+            "meetings_delivery": MetadataValue.json(meetings_delivery or {}),
         }
     )
 
@@ -861,12 +961,18 @@ def cohort_entity_geo_lookup(context: AssetExecutionContext) -> MaterializeResul
         ],
         continue_on_optional_failure=True,
     )
+    entity_geo_delivery = None
+    if summary["failed"]:
+        context.log.warning("Skipping entity_geo fenced publisher because cohort builders reported failures.")
+    else:
+        entity_geo_delivery = _maybe_publish_cohort_head(context, workspace, env, _node_bin(env), "entity_geo")
     return MaterializeResult(
         metadata={
             "builders_succeeded": MetadataValue.int(len(summary["succeeded"])),
             "builders_failed": MetadataValue.int(len(summary["failed"])),
             "duration_s": MetadataValue.float(summary["duration_s"]),
             "failures": MetadataValue.json(summary["failed"]),
+            "entity_geo_delivery": MetadataValue.json(entity_geo_delivery or {}),
         }
     )
 
@@ -955,11 +1061,13 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
                 if release and release.get("dataset_id") == dataset and release.get("release_id"):
                     source["status"] = "published"
                     source["published_release"] = release["release_id"]
+    civic_delivery = _maybe_publish_cohort_head(context, workspace, env, node, "civic")
     return MaterializeResult(
         metadata={
             "r2_published": MetadataValue.bool(published),
             "duration_s": MetadataValue.float(duration_s),
             "source_acquisition_results": MetadataValue.json(acquisition_results),
+            "civic_delivery": MetadataValue.json(civic_delivery or {}),
         }
     )
 
@@ -998,7 +1106,11 @@ def r2_parcel_spines(context: AssetExecutionContext) -> MaterializeResult:
          "--path", "site/data/parcel-spines", *args[args.index("--r2-api-bucket"):]],
         cwd=workspace, env=env, timeout_s=budget(900),
     )
-    return MaterializeResult(metadata={"status": "published"})
+    land_use_delivery = _maybe_publish_cohort_head(context, workspace, env, node, "land_use")
+    return MaterializeResult(metadata={
+        "status": "published",
+        "land_use_delivery": MetadataValue.json(land_use_delivery or {}),
+    })
 
 
 @asset(
