@@ -114,28 +114,38 @@ export function commandKey(command) {
   return JSON.stringify(command || []);
 }
 
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function findDatasetMarker(text, datasetId, fromIndex = 0) {
+  const pattern = new RegExp(`"dataset_id"\\s*:\\s*${escapeRegExp(JSON.stringify(datasetId))}`, "g");
+  pattern.lastIndex = fromIndex;
+  return pattern.exec(text);
+}
+
 // Replace one dataset's release id and file digest without rewriting the other
 // rows of a pin document.
 export function updatePinText(text, datasetId, { release_id: releaseId, sha256, bytes }) {
-  const marker = `"dataset_id": ${JSON.stringify(datasetId)}`;
-  const start = text.indexOf(marker);
-  if (start < 0) return null;
-  const nextMarker = text.indexOf('"dataset_id":', start + marker.length);
-  const sliceEnd = nextMarker === -1 ? text.length : nextMarker;
+  const match = findDatasetMarker(text, datasetId);
+  if (!match) return null;
+  const start = match.index;
+  const rest = text.slice(start + match[0].length);
+  const nextRel = rest.search(/"dataset_id"\s*:/);
+  const sliceEnd = nextRel === -1 ? text.length : start + match[0].length + nextRel;
   const slice = text.slice(start, sliceEnd);
   const next = slice
-    .replace(/"release_id": "[^"]+"/, `"release_id": ${JSON.stringify(releaseId)}`)
-    .replace(/"sha256": "[a-f0-9]{64}"/, `"sha256": ${JSON.stringify(sha256)}`)
-    .replace(/"bytes": \d+/, `"bytes": ${bytes}`);
+    .replace(/"release_id"\s*:\s*"[^"]+"/, `"release_id": ${JSON.stringify(releaseId)}`)
+    .replace(/"sha256"\s*:\s*"[a-f0-9]{64}"/, `"sha256": ${JSON.stringify(sha256)}`)
+    .replace(/"bytes"\s*:\s*\d+/, `"bytes": ${bytes}`);
   return text.slice(0, start) + next + text.slice(sliceEnd);
 }
 
 // Replace one dataset object and leave every other byte of the pin document.
 export function splicePinDataset(text, datasetId, dataset) {
-  const marker = `"dataset_id": ${JSON.stringify(datasetId)}`;
-  const idAt = text.indexOf(marker);
-  if (idAt < 0) return null;
-  const objStart = text.lastIndexOf("{", idAt);
+  const match = findDatasetMarker(text, datasetId);
+  if (!match) return null;
+  const objStart = text.lastIndexOf("{", match.index);
   if (objStart < 0) return null;
   let depth = 0;
   let objEnd = -1;
@@ -164,7 +174,8 @@ export function splicePinDataset(text, datasetId, dataset) {
   }
   if (objEnd < 0) return null;
   const slice = text.slice(objStart, objEnd);
-  if (slice.includes(marker) === false || slice.indexOf('"dataset_id":') !== slice.lastIndexOf('"dataset_id":')) return null;
+  const keyMatches = slice.match(/"dataset_id"\s*:/g) || [];
+  if (!findDatasetMarker(slice, datasetId) || keyMatches.length !== 1) return null;
   return text.slice(0, objStart) + JSON.stringify(dataset) + text.slice(objEnd);
 }
 

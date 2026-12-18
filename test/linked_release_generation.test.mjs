@@ -696,5 +696,25 @@ test("a retained pin upload failure does not call the network for an unchanged s
     assert.match(spliced, /"release_id":"next-staffing"/);
     assert.match(spliced, /"release_id": "prior-property"/);
     assert.match(spliced, /"release_id": "keep-ulurp"/);
+    // Repeated splice and updatePinText on a compact row left by splicePinDataset must still match.
+    const splicedAgain = splicePinDataset(spliced, "staffing-exams", {
+      dataset_id: "staffing-exams",
+      release_id: "retry-staffing",
+      files: [{ ...staffing, sha256: "e".repeat(64), bytes: 42 }],
+    });
+    assert.ok(splicedAgain, "splicePinDataset must locate a previously spliced compact row");
+    assert.match(splicedAgain, /"release_id":"retry-staffing"/);
+    assert.match(splicedAgain, /"release_id": "prior-property"/);
+    assert.match(splicedAgain, /"release_id": "keep-ulurp"/);
+    const updatedCompact = updatePinText(splicedAgain, "staffing-exams", {
+      release_id: "updated-staffing",
+      sha256: "d".repeat(64),
+      bytes: 99,
+    });
+    assert.ok(updatedCompact, "updatePinText must locate and update a compact row");
+    const parsedCompact = JSON.parse(updatedCompact).datasets.find((row) => row.dataset_id === "staffing-exams");
+    assert.equal(parsedCompact.release_id, "updated-staffing");
+    assert.equal(parsedCompact.files[0].sha256, "d".repeat(64));
+    assert.equal(parsedCompact.files[0].bytes, 99);
   });
 });
