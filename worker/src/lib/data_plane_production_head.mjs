@@ -19,6 +19,7 @@ const NO_STORE = {
 const GROUP_REQUIRED_MEMBERS = Object.freeze({
   checkbook: Object.freeze(["contracts-payments"]),
   land_catalog: Object.freeze(["land-project-catalog", "zap-projects", "land-default"]),
+  procurement: Object.freeze(["contracts-award-links", "contracts-procurement-rows"]),
 });
 
 const SERVED_PATH_TARGETS = Object.freeze({
@@ -37,6 +38,14 @@ const SERVED_PATH_TARGETS = Object.freeze({
   "data/land_default_ulurp.json": Object.freeze({
     group: "land_catalog",
     datasetId: "land-default",
+  }),
+  "data/money_award_links.json": Object.freeze({
+    group: "procurement",
+    datasetId: "contracts-award-links",
+  }),
+  "data/shared_procurement_read_model.json": Object.freeze({
+    group: "procurement",
+    datasetId: "contracts-procurement-rows",
   }),
 });
 
@@ -105,10 +114,14 @@ function notFoundResponse(error, extra = {}) {
 }
 
 /**
- * Serve fenced release-group datasets (`checkbook`, `land_catalog`) from
- * `${channel}/heads/<group>.json` when a valid promoted head exists;
- * otherwise return `null` so the caller falls back cleanly to the channel
- * manifest or static Pages.
+ * Serve fenced release-group datasets (`checkbook`, `land_catalog`,
+ * `procurement`) from `${channel}/heads/<group>.json` when a valid promoted
+ * head exists; otherwise return `null` so the caller falls back cleanly to the
+ * channel manifest or static Pages. A head is used only when it names every
+ * required member of its group, so a group's files move together.
+ *
+ * The procurement head covers the two top-level documents only. The read
+ * model's shard files keep their channel routes.
  */
 export async function handleProductionHeadDataRequest(request, env, servedPath) {
   const target = SERVED_PATH_TARGETS[servedPath];
@@ -187,7 +200,7 @@ export async function handlePublicGroupReleaseRead(request, env, servedPath) {
   if (!servedPath?.startsWith("data/releases/public/")) return null;
 
   const channel = env.DATA_PLANE_CHANNEL || "production";
-  const headMatch = /^data\/releases\/public\/(checkbook|land_catalog)\/head\.json$/.exec(servedPath);
+  const headMatch = /^data\/releases\/public\/(checkbook|land_catalog|procurement)\/head\.json$/.exec(servedPath);
   if (headMatch) {
     const group = headMatch[1];
     const headObj = await env.DATA_PLANE.get(`${channel}/heads/${group}.json`);
@@ -202,7 +215,7 @@ export async function handlePublicGroupReleaseRead(request, env, servedPath) {
     return new Response(headObj.body, { status: 200, headers });
   }
 
-  const objectPrefix = /^data\/releases\/public\/(checkbook|land_catalog)\/objects\/([^/]+)$/.exec(servedPath);
+  const objectPrefix = /^data\/releases\/public\/(checkbook|land_catalog|procurement)\/objects\/([^/]+)$/.exec(servedPath);
   if (!objectPrefix) return null;
   const [, group, sha256] = objectPrefix;
   if (!SHA256_RE.test(sha256)) {
