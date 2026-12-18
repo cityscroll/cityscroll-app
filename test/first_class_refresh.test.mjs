@@ -1808,3 +1808,56 @@ test("a pinned Land catalog binds the tracked defaults CI uses to reproduce it",
     assert.equal(receipt.status, "partial");
   });
 });
+
+test("payment evidence served from the Checkbook release group is judged by its served vintage", async () => {
+  const registry = canonical();
+  const payments = registry.first_class_artifacts.find((row) => row.id === "contracts-payments");
+  assert.equal(payments.public_artifact_path, "site/data/analytics_payments.json");
+  assert.equal(payments.freshness_source, "served_release");
+  const r2Registry = JSON.parse(readFileSync(new URL("../ops/first-class-refresh/r2-data-plane-datasets.json", import.meta.url), "utf8"));
+
+  const body = JSON.stringify({
+    schema: "cityscroll.analytics_payments.v1",
+    snapshot_date: "2026-12-18T12:28:26.491Z",
+    generated_at: "2026-12-18T12:28:26.491Z",
+    rows: [{}, {}, {}],
+  });
+  const digest = createHash("sha256").update(body).digest("hex");
+  const served = (headers) => async () => new Response(body, { headers: { etag: `"${digest}"`, ...headers } });
+  // Headers as the Worker sends them for a member of a promoted release group.
+  const groupHeaders = {
+    "x-cityscroll-data-plane": "r2-group-head",
+    "x-cityscroll-data-release": "contracts-payments@20261218T122826Z-4d9b11eda50e",
+    "x-cityscroll-group-generation": "9",
+    "x-cityscroll-group-epoch": "13",
+  };
+  const now = "2026-12-18T16:33:44.000Z";
+  const judge = async (fetchImpl) => {
+    const { overrides } = await collectServedVintages({ r2Registry, sourceContracts: registry, fetchImpl });
+    const report = buildFirstClassFreshnessReport({ first_class_artifacts: [payments] }, {
+      root: "/nonexistent-checkout", now, servedVintages: overrides,
+    });
+    return { overrides, surface: report.surfaces[0], report };
+  };
+
+  const grouped = await judge(served(groupHeaders));
+  assert.equal(grouped.overrides["contracts-payments"]?.vintage, "2026-12-18T12:28:26.491Z");
+  assert.equal(grouped.overrides["contracts-payments"]?.population, 3);
+  assert.equal(grouped.surface.source_vintage, "2026-12-18T12:28:26.491Z");
+  assert.equal(grouped.surface.freshness_state, "fresh");
+  assert.deepEqual(productionFreshnessFindings(grouped.report), []);
+
+  // The gate stays closed for anything that is not the group's own member.
+  for (const headers of [
+    { ...groupHeaders, "x-cityscroll-data-release": "contracts-awards@20261218T122826Z-4d9b11eda50e" },
+    { ...groupHeaders, "x-cityscroll-data-plane": "pages" },
+    { ...groupHeaders, "x-cityscroll-data-plane": "r2-group-head", "x-cityscroll-data-release": "" },
+  ]) {
+    const refused = await judge(served(headers));
+    assert.equal(refused.overrides["contracts-payments"], undefined);
+    assert.equal(refused.surface.freshness_state, "unavailable");
+    assert.match(productionFreshnessFindings(refused.report)[0], /unavailable first-class artifact/);
+  }
+  const tampered = await judge(async () => new Response(body, { headers: { ...groupHeaders, etag: `"${"0".repeat(64)}"` } }));
+  assert.equal(tampered.overrides["contracts-payments"], undefined);
+});

@@ -22,7 +22,7 @@ const GROUP_REQUIRED_MEMBERS = Object.freeze({
   procurement: Object.freeze(["contracts-award-links", "contracts-procurement-rows"]),
 });
 
-const SERVED_PATH_TARGETS = Object.freeze({
+export const SERVED_PATH_TARGETS = Object.freeze({
   "data/analytics_payments.json": Object.freeze({
     group: "checkbook",
     datasetId: "contracts-payments",
