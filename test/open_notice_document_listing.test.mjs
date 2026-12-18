@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
-import { MAX_DOCUMENT_BYTES } from "../warehouse/lib/navigator_rfx_documents.mjs";
+import { MAX_DOCUMENT_BYTES, OFFLINE_MAX_DOCUMENT_BYTES } from "../warehouse/lib/navigator_rfx_documents.mjs";
 import {
   BASIS,
   LISTING_COVERAGE_SCHEMA,
@@ -121,7 +121,7 @@ test("an observation fills size and pages, an oversize file is listed and not re
     fileObservations: {
       100: { size_bytes: 304598, content_type: "application/pdf", filename: "Scope.pdf", page_count: 8 },
       150: { content_type: "application/pdf", oversize: true, page_count: 10 },
-      200: { size_bytes: MAX_DOCUMENT_BYTES + 1, content_type: "application/pdf", page_count: 3784 },
+      200: { size_bytes: OFFLINE_MAX_DOCUMENT_BYTES + 1, content_type: "application/pdf", page_count: 3784 },
       300: { size_bytes: 14000, content_type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", filename: "prices.xlsx", page_count: 3 },
     },
     asOf: AS_OF,
@@ -135,7 +135,7 @@ test("an observation fills size and pages, an oversize file is listed and not re
   assert.equal(files[1].size_bytes, null);
   assert.equal(files[1].page_count, null);
   assert.equal(files[1].page_state, "oversize");
-  assert.equal(files[2].size_bytes, MAX_DOCUMENT_BYTES + 1);
+  assert.equal(files[2].size_bytes, OFFLINE_MAX_DOCUMENT_BYTES + 1);
   assert.equal(files[2].page_count, null);
   assert.equal(files[2].page_state, "oversize");
   assert.equal(files[3].file_kind, "spreadsheet");
@@ -144,6 +144,28 @@ test("an observation fills size and pages, an oversize file is listed and not re
   assert.equal(recordFor(artifact, "20260901018").data.page_count_total, null);
   assert.equal(artifact.documents_listed_coverage.files_oversize, 2);
   assert.equal(artifact.documents_listed_coverage.files_pages_measured, 1);
+});
+
+test("a 50 MiB PDF is measured (not oversize) under the aligned 300 MiB offline cap", () => {
+  const html = page({
+    files: [{ id: "400", name: "Spec Book", type: "RFx Document" }],
+  });
+  const size50MiB = 50 * 1024 * 1024;
+  assert.ok(size50MiB > MAX_DOCUMENT_BYTES && size50MiB < OFFLINE_MAX_DOCUMENT_BYTES);
+  const artifact = buildOpenNoticeDocumentListings({
+    notices: [notice()],
+    rfxRows: [round()],
+    navigatorByRfpId: { 38224: html },
+    fileObservations: {
+      400: { size_bytes: size50MiB, content_type: "application/pdf", page_count: 1040 },
+    },
+    asOf: AS_OF,
+  });
+  const [file] = recordFor(artifact, "20260901018").data.files;
+  assert.equal(file.size_bytes, size50MiB);
+  assert.equal(file.page_count, 1040);
+  assert.equal(file.page_state, "measured");
+  assert.equal(artifact.documents_listed_coverage.files_oversize, 0);
 });
 
 test("page total is the sum only when every file is measured or not a page-bearing file", () => {

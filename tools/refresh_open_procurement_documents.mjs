@@ -28,6 +28,7 @@ import { fileURLToPath } from "node:url";
 import {
   MAX_DOCUMENT_BYTES,
   MAX_TARGET_RFX_IDS,
+  OFFLINE_MAX_DOCUMENT_BYTES,
   NAVIGATOR_DOCUMENT_SCHEMA,
   NAVIGATOR_MANIFEST_SCHEMA,
   boundedHttpGet,
@@ -73,7 +74,7 @@ const DEFAULT_ONTOLOGY_VERSION = "procurement-documents.v1";
 const DEFAULT_RULES_VERSION = NAVIGATOR_DOCUMENT_FACTS_VERSION;
 const DEFAULT_MAX_TARGETS = 1000;
 const DEFAULT_PAUSE_MS = 400;
-export const DEFAULT_OFFLINE_MAX_DOCUMENT_BYTES = 150 * 1024 * 1024;
+export const DEFAULT_OFFLINE_MAX_DOCUMENT_BYTES = OFFLINE_MAX_DOCUMENT_BYTES;
 
 function stableJson(value) {
   return `${JSON.stringify(value, null, 2)}\n`;

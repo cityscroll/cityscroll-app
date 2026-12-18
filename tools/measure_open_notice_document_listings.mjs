@@ -24,13 +24,26 @@
  * instead of the served tree.
  */
 import { spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  closeSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  openSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+  writeSync,
+} from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { PASSPORT_FETCH_HEADERS } from "../worker/src/passport.mjs";
 import { RFX_DATA_URL, parseRfxDump } from "../worker/src/lib/passport_parse.mjs";
-import { MAX_DOCUMENT_BYTES, navigatorUrlForRfpId } from "../warehouse/lib/navigator_rfx_documents.mjs";
+import { OFFLINE_MAX_DOCUMENT_BYTES, navigatorUrlForRfpId } from "../warehouse/lib/navigator_rfx_documents.mjs";
 import {
   buildOpenNoticeDocumentListings,
   cityRecordNoticeUrl,
@@ -40,7 +53,7 @@ const OPEN_LIST_URL = "https://cityscroll.org/data/money_open_solicitations.json
 const PAUSE_MS = 1200;
 const CITY_RECORD_PAUSE_MS = 250;
 const DEFAULT_MAX_CACHE_AGE_DAYS = 30;
-const DEFAULT_REQUEST_TIMEOUT_MS = 120_000;
+const DEFAULT_REQUEST_TIMEOUT_MS = 240_000;
 const CANCEL_GRACE_MS = 5_000;
 const DEFAULT_PDF_PAGE_COUNT_TIMEOUT_MS = 20_000;
 const PDF_PAGE_COUNT_TIMEOUT_ENV = "OPEN_NOTICE_PDFINFO_TIMEOUT_MS";
@@ -92,10 +105,12 @@ function isNonPdfWithKnownSize(observation, fileName) {
   );
 }
 
-export function isCompleteObservation(entry) {
+export function isCompleteObservation(entry, { maxDocumentBytes = OFFLINE_MAX_DOCUMENT_BYTES } = {}) {
   if (!entry || typeof entry !== "object") return false;
   if (entry.access_required === true) return true;
-  if (entry.oversize === true) return true;
+  if (entry.oversize === true) {
+    return Number.isInteger(entry.max_document_bytes) && entry.max_document_bytes >= maxDocumentBytes;
+  }
   if (!Number.isInteger(entry.size_bytes) || entry.size_bytes < 0) return false;
   if (isNonPdfWithKnownSize(entry, entry.filename)) return true;
   const type = String(entry.content_type || "").toLowerCase();
@@ -363,14 +378,15 @@ function resolvePdfPageCountTimeoutMs() {
   return raw ? parsePdfPageCountTimeoutMs(raw, PDF_PAGE_COUNT_TIMEOUT_ENV) : DEFAULT_PDF_PAGE_COUNT_TIMEOUT_MS;
 }
 
-function pdfPageCount(bytes, { timeoutMs, onAbandoned }) {
-  const result = spawnSync("pdfinfo", ["-"], {
-    input: bytes,
+function pdfPageCount(input, { timeoutMs, onAbandoned }) {
+  const isFilePath = typeof input === "string";
+  const result = spawnSync("pdfinfo", [isFilePath ? input : "-"], {
+    ...(isFilePath ? {} : { input }),
     encoding: "utf8",
     timeout: timeoutMs,
     killSignal: "SIGKILL",
     maxBuffer: PDF_PAGE_COUNT_MAX_BUFFER_BYTES,
-    stdio: ["pipe", "pipe", "ignore"],
+    stdio: [isFilePath ? "ignore" : "pipe", "pipe", "ignore"],
   });
   let reason;
   if (result.error?.code === "ETIMEDOUT") reason = "timeout";
@@ -390,28 +406,61 @@ function filenameFromDisposition(value) {
   return match ? decodeURIComponent(match[1].replace(/"/g, "")) : null;
 }
 
-async function readBounded(response, deadline) {
+export async function readBoundedToFile(response, deadline, { maxDocumentBytes = OFFLINE_MAX_DOCUMENT_BYTES, tmpDir } = {}) {
+  const filePath = path.join(tmpDir, "document.bin");
   const reader = response.body?.getReader();
+  const sigChunks = [];
+  let sigLen = 0;
+  const recordSig = (buf) => {
+    if (sigLen >= 5 || buf.length === 0) return;
+    const take = Math.min(5 - sigLen, buf.length);
+    sigChunks.push(buf.subarray(0, take));
+    sigLen += take;
+  };
   if (!reader) {
     const bytes = Buffer.from(await deadline.race(response.arrayBuffer(), "body"));
-    return { bytes, oversize: bytes.length > MAX_DOCUMENT_BYTES };
+    if (bytes.length > maxDocumentBytes) {
+      return { filePath: null, length: bytes.length, isPdf: false, oversize: true };
+    }
+    writeFileSync(filePath, bytes);
+    return {
+      filePath,
+      length: bytes.length,
+      isPdf: bytes.subarray(0, 5).toString() === "%PDF-",
+      oversize: false,
+    };
   }
-  const chunks = [];
+  const fd = openSync(filePath, "w");
   let length = 0;
+  let closed = false;
+  const closeFd = () => {
+    if (!closed) {
+      closed = true;
+      closeSync(fd);
+    }
+  };
   try {
     while (true) {
       const { done, value } = await deadline.race(reader.read(), "body");
       if (done) break;
       const chunk = Buffer.from(value);
       length += chunk.length;
-      if (length > MAX_DOCUMENT_BYTES) {
+      if (length > maxDocumentBytes) {
+        closeFd();
         await cancelBounded(reader);
-        return { bytes: null, oversize: true };
+        return { filePath: null, length, isPdf: false, oversize: true };
       }
-      chunks.push(chunk);
+      recordSig(chunk);
+      let written = 0;
+      while (written < chunk.length) {
+        written += writeSync(fd, chunk, written, chunk.length - written);
+      }
     }
-    return { bytes: Buffer.concat(chunks, length), oversize: false };
+    closeFd();
+    const sig = sigLen > 0 ? Buffer.concat(sigChunks, sigLen).toString() : "";
+    return { filePath, length, isPdf: sig === "%PDF-", oversize: false };
   } catch (error) {
+    closeFd();
     await cancelBounded(reader);
     throw error;
   }
@@ -429,6 +478,7 @@ export async function observeListedFiles(artifact, log, {
   stats = null,
   requestTimeoutMs = DEFAULT_REQUEST_TIMEOUT_MS,
   pdfPageCountTimeoutMs = resolvePdfPageCountTimeoutMs(),
+  maxDocumentBytes = OFFLINE_MAX_DOCUMENT_BYTES,
 } = {}) {
   const pageCountTimeoutMs = parsePdfPageCountTimeoutMs(pdfPageCountTimeoutMs, "pdfPageCountTimeoutMs");
   const observations = {};
@@ -452,7 +502,7 @@ export async function observeListedFiles(artifact, log, {
     if (
       cached
       && cached.official_url === file.official_url
-      && isCompleteObservation(cached)
+      && isCompleteObservation(cached, { maxDocumentBytes })
       && isFreshObservation(cached, { nowMs, maxAgeDays: maxCacheAgeDays })
     ) {
       observations[file.document_id] = {
@@ -460,7 +510,7 @@ export async function observeListedFiles(artifact, log, {
         content_type: cached.content_type ?? null,
         filename: cached.filename ?? null,
         ...(Number.isInteger(cached.page_count) ? { page_count: cached.page_count } : {}),
-        ...(cached.oversize === true ? { oversize: true } : {}),
+        ...(cached.oversize === true ? { oversize: true, max_document_bytes: cached.max_document_bytes } : {}),
         ...(cached.access_required === true ? { access_required: true } : {}),
       };
       reused += 1;
@@ -507,80 +557,90 @@ export async function observeListedFiles(artifact, log, {
       bytes: observation.size_bytes,
       ...(loginRequired ? { access_required: true, location: redirectLocation } : {}),
     });
-    const declaredOversize = head.status === 200 && Number.isInteger(declared) && declared > MAX_DOCUMENT_BYTES;
+    const declaredOversize = head.status === 200 && Number.isInteger(declared) && declared > maxDocumentBytes;
     if (head.status === 200 && !declaredOversize) {
       if (isNonPdfWithKnownSize(observation, file.name)) {
         skippedBodyNonPdf += 1;
       } else {
-        let bodyResult;
+        const tmpDir = mkdtempSync(path.join(os.tmpdir(), "open-notice-pdf-"));
         try {
-          bodyResult = await withRequestDeadline(
-            { timeoutMs: requestTimeoutMs, phase: "get", url: file.official_url },
-            async (deadline) => {
-              const body = await deadline.race(fetchImpl(file.official_url, {
-                redirect: "manual",
-                headers: reqHeaders,
-                signal: deadline.signal,
-              }), "get");
-              if (body.status !== 200) return { body, read: null };
-              return { body, read: await readBounded(body, deadline) };
-            },
-          );
-        } catch (error) {
-          if (!isDeadlineFailure(error)) throw error;
-          // Fail closed: discard the HEAD-declared fields and any partial body;
-          // the timed-out acquisition is unmeasured and never cached.
-          deadlineFailures += 1;
-          observations[file.document_id] = deadlineObservation(error);
-          log.push(deadlineLogEntry(now, file.official_url, "GET", error));
-          continue;
-        }
-        const { body, read } = bodyResult;
-        if (body.status === 200) {
-          log.push({
-            at: now().toISOString(), url: file.official_url, method: "GET", status: body.status,
-            bytes: read.bytes?.length ?? null, oversize: read.oversize,
-          });
-          if (read.oversize) {
-            observation.oversize = true;
-            observation.size_bytes = Number.isInteger(declared) ? declared : null;
-          } else if (read.bytes) {
-            observation.size_bytes = read.bytes.length;
-            if (read.bytes.subarray(0, 5).toString() === "%PDF-") {
-              observation.page_count = pdfPageCountImpl(read.bytes, {
-                timeoutMs: pageCountTimeoutMs,
-                // The file stays listed with its measured bytes and an unknown
-                // page count; it is not cached, so a later run counts it again.
-                onAbandoned: (reason) => {
-                  pageCountAbandoned += 1;
-                  log.push({
-                    at: now().toISOString(),
-                    url: file.official_url,
-                    method: "LOCAL",
-                    status: 0,
-                    error: "page_count_abandoned",
-                    phase: "page_count",
-                    reason,
-                    timeout_ms: pageCountTimeoutMs,
-                  });
-                },
-              });
+          let bodyResult;
+          try {
+            bodyResult = await withRequestDeadline(
+              { timeoutMs: requestTimeoutMs, phase: "get", url: file.official_url },
+              async (deadline) => {
+                const body = await deadline.race(fetchImpl(file.official_url, {
+                  redirect: "manual",
+                  headers: reqHeaders,
+                  signal: deadline.signal,
+                }), "get");
+                if (body.status !== 200) return { body, read: null };
+                return { body, read: await readBoundedToFile(body, deadline, { maxDocumentBytes, tmpDir }) };
+              },
+            );
+          } catch (error) {
+            if (!isDeadlineFailure(error)) throw error;
+            // Fail closed: discard the HEAD-declared fields and any partial body;
+            // the timed-out acquisition is unmeasured and never cached.
+            deadlineFailures += 1;
+            observations[file.document_id] = deadlineObservation(error);
+            log.push(deadlineLogEntry(now, file.official_url, "GET", error));
+            continue;
+          }
+          const { body, read } = bodyResult;
+          if (body.status === 200) {
+            log.push({
+              at: now().toISOString(), url: file.official_url, method: "GET", status: body.status,
+              bytes: read.oversize ? null : read.length, oversize: read.oversize,
+            });
+            if (read.oversize) {
+              observation.oversize = true;
+              observation.max_document_bytes = maxDocumentBytes;
+              observation.size_bytes = Number.isInteger(declared) ? declared : null;
+            } else if (read.filePath) {
+              observation.size_bytes = read.length;
+              if (read.isPdf) {
+                const pageInput = pdfPageCountImpl === pdfPageCount
+                  ? read.filePath
+                  : readFileSync(read.filePath);
+                observation.page_count = pdfPageCountImpl(pageInput, {
+                  timeoutMs: pageCountTimeoutMs,
+                  // The file stays listed with its measured bytes and an unknown
+                  // page count; it is not cached, so a later run counts it again.
+                  onAbandoned: (reason) => {
+                    pageCountAbandoned += 1;
+                    log.push({
+                      at: now().toISOString(),
+                      url: file.official_url,
+                      method: "LOCAL",
+                      status: 0,
+                      error: "page_count_abandoned",
+                      phase: "page_count",
+                      reason,
+                      timeout_ms: pageCountTimeoutMs,
+                    });
+                  },
+                });
+              }
             }
+          } else {
+            if (body.status >= 300 && body.status < 400 && isLikelyLoginRedirectLocation(body.headers.get("location") || "")) {
+              observation.size_bytes = null;
+              observation.content_type = null;
+              observation.access_required = true;
+            }
+            log.push({ at: now().toISOString(), url: file.official_url, method: "GET", status: body.status, bytes: null });
           }
-        } else {
-          if (body.status >= 300 && body.status < 400 && isLikelyLoginRedirectLocation(body.headers.get("location") || "")) {
-            observation.size_bytes = null;
-            observation.content_type = null;
-            observation.access_required = true;
-          }
-          log.push({ at: now().toISOString(), url: file.official_url, method: "GET", status: body.status, bytes: null });
+        } finally {
+          rmSync(tmpDir, { recursive: true, force: true });
         }
       }
     } else if (declaredOversize) {
       observation.oversize = true;
+      observation.max_document_bytes = maxDocumentBytes;
     }
     observations[file.document_id] = observation;
-    if ((head.status === 200 || loginRequired) && isCompleteObservation(observation)) {
+    if ((head.status === 200 || loginRequired) && isCompleteObservation(observation, { maxDocumentBytes })) {
       appendObservationRecord(cachePath, {
         document_id: String(file.document_id),
         official_url: file.official_url,
@@ -649,6 +709,12 @@ async function main() {
   const forceReobserve = hasFlag("--force-reobserve");
   const maxCacheAgeArg = arg("--max-cache-age-days");
   const maxCacheAgeDays = maxCacheAgeArg != null ? Number(maxCacheAgeArg) : DEFAULT_MAX_CACHE_AGE_DAYS;
+  const maxDocumentBytesArg = arg("--max-document-bytes");
+  const maxDocumentBytes = maxDocumentBytesArg != null ? Number.parseInt(maxDocumentBytesArg, 10) : OFFLINE_MAX_DOCUMENT_BYTES;
+  if (maxDocumentBytesArg != null && (!Number.isInteger(maxDocumentBytes) || maxDocumentBytes < 1024 * 1024)) {
+    process.stderr.write(`--max-document-bytes must be an integer >= 1048576, got ${JSON.stringify(maxDocumentBytesArg)}\n`);
+    process.exit(1);
+  }
   const log = [];
   const observationCacheStats = {};
   let cityRecordDeadlineFailures = 0;
@@ -753,6 +819,7 @@ async function main() {
       stats: observationCacheStats,
       requestTimeoutMs,
       pdfPageCountTimeoutMs,
+      maxDocumentBytes,
     });
   const artifact = buildOpenNoticeDocumentListings({
     notices,
@@ -763,6 +830,7 @@ async function main() {
     asOf,
     observedAt: listed.observed_at,
     rfxFailure,
+    maxDocumentBytes,
   });
   const summary = {
     schema: artifact.schema,
