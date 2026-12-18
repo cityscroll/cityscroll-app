@@ -23,6 +23,7 @@ import { extractPdfPagesViaPython } from "./seqra_document_extraction.mjs";
 
 export const NAVIGATOR_DOCUMENT_SCHEMA = "cityscroll.procurement_document_read_model_shard.v1";
 export const NAVIGATOR_MANIFEST_SCHEMA = "cityscroll.procurement_document_read_model.v1";
+export const NAVIGATOR_RFX_OBSERVATION_SCHEMA = "cityscroll.open_rfx_navigator_observations.v1";
 export const NAVIGATOR_OBSERVER_VERSION = "navigator_rfx_documents.v1";
 export const NAVIGATOR_STORAGE_NAMESPACE = "passport-navigator";
 export const NAVIGATOR_SOURCE_ID = "passport_navigator_rfx";
@@ -62,8 +63,69 @@ function cleanText(value) {
     .replace(/&amp;/gi, "&")
     .replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function cleanRichText(value) {
+  const decoded = String(value ?? "")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">");
+  return cleanText(decoded);
+}
+
+const DETAIL_CONTROL_PREFIX = "body_x_tabc_rfp_ext_prxrfp_ext_x_";
+const DETAIL_TAG = "(?:[^>\"']|\"[^\"]*\"|'[^']*')*";
+
+function readDetailInputValue(html, control) {
+  const idPattern = `${DETAIL_CONTROL_PREFIX}${control}(?:_[0-9A-F]{8})?`;
+  const tagRe = new RegExp(`<input\\b${DETAIL_TAG}\\bid=["']${idPattern}["']${DETAIL_TAG}>`, "i");
+  const tagMatch = tagRe.exec(html);
+  if (!tagMatch) return null;
+  const valMatch = /\bvalue=(?:"([^"]*)"|'([^']*)')/i.exec(tagMatch[0]);
+  if (!valMatch) return null;
+  const cleaned = cleanText(valMatch[1] ?? valMatch[2] ?? "");
+  if (!cleaned || /^(?:h:mm:ss tt|delete all values)/i.test(cleaned)) return null;
+  return cleaned;
+}
+
+function readDetailElementText(html, control, { richHtml = false } = {}) {
+  const idPattern = `${DETAIL_CONTROL_PREFIX}${control}(?:_[0-9A-F]{8})?`;
+  const elemRe = new RegExp(
+    `<(textarea|span|div|td)\\b${DETAIL_TAG}\\bid=["']${idPattern}["']${DETAIL_TAG}>([\\s\\S]*?)<\\/\\1>`,
+    "i",
+  );
+  const match = elemRe.exec(html);
+  if (!match) return readDetailInputValue(html, control);
+  const cleaned = (richHtml ? cleanRichText : cleanText)(match[2] ?? "");
+  if (!cleaned || /^(?:h:mm:ss tt|delete all values)/i.test(cleaned)) return null;
+  return cleaned;
+}
+
+/**
+ * Extract structured summary fields (description, buyer contact, key dates)
+ * from a PASSPort public RFx detail page without executing page scripts.
+ */
+export function parseNavigatorRfxDetailFields(html) {
+  const source = String(html || "");
+  const description = readDetailElementText(source, "txtRfpProcess", { richHtml: true });
+  const firstName = readDetailInputValue(source, "txtRfpVendorContact") || readDetailElementText(source, "txtRfpVendorContact");
+  const lastName = readDetailInputValue(source, "txtRfpContactLstName") || readDetailElementText(source, "txtRfpContactLstName");
+  const email = readDetailInputValue(source, "txtRfpEmail") || readDetailElementText(source, "txtRfpEmail");
+  const name = [firstName, lastName].filter(Boolean).join(" ") || null;
+  const contact = (name || email || firstName || lastName)
+    ? Object.freeze({ name, first_name: firstName, last_name: lastName, email })
+    : null;
+  const dates = Object.freeze({
+    release_label: readDetailElementText(source, "lblBeginDate"),
+    release: readDetailInputValue(source, "txtRfpBeginDate") || readDetailElementText(source, "txtRfpBeginDate"),
+    due: readDetailInputValue(source, "txtRfpEndDate") || readDetailElementText(source, "txtRfpEndDate"),
+    questions_due: readDetailInputValue(source, "txtRfpQuestion") || readDetailElementText(source, "txtRfpQuestion"),
+    bid_opening: readDetailInputValue(source, "txtRfpBidOpening") || readDetailElementText(source, "txtRfpBidOpening"),
+  });
+  return Object.freeze({ description, contact, dates });
 }
 
 function normalizedNumericId(value) {
@@ -183,7 +245,7 @@ export function looksLikeLoginHtml(html) {
 export function parseNavigatorRfxHtml(html, { navigatorUrl = NAVIGATOR_BASE_URL } = {}) {
   const source = String(html || "");
   if (looksLikeLoginHtml(source)) {
-    return { ok: false, failure: failure("access_required") };
+    return { ok: false, access_state: "access_required", failure: failure("access_required") };
   }
 
   const title = cleanText(source.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "");
@@ -219,10 +281,12 @@ export function parseNavigatorRfxHtml(html, { navigatorUrl = NAVIGATOR_BASE_URL 
 
   return {
     ok: true,
+    access_state: "public_viewable",
     title,
     displayed_id: identity[1],
     lot_label: cleanText(identity[2]) || null,
     round_label: cleanText(identity[3]),
+    detail: parseNavigatorRfxDetailFields(source),
     documents: Object.freeze([...documentsById.values()]),
     estimated_procurement_value: parseEstimatedProcurementValue(source, { navigatorUrl }),
   };
@@ -1069,4 +1133,192 @@ export async function observeCityRecordNoticeDocuments({
   }
 
   return { shards, failures: Object.freeze(failures), state, retained: Object.freeze(retained) };
+}
+
+function isLoginRedirectLocation(value) {
+  return /\/usr\/login|login\.aspx/i.test(String(value || ""));
+}
+
+/**
+ * Bounded stateless observation of open PASSPort RFx detail pages (including
+ * PASSPort-native rounds with no City Record notice join). Extracts scope
+ * description, buyer contact, key dates, allowed public document links, and
+ * observed access_state (`public_viewable` vs `access_required`), without
+ * downloading PDF bytes or following login redirects.
+ */
+export async function observeOpenPassportRfxDetails({
+  rfxRows = [],
+  httpGet,
+  now = () => new Date().toISOString(),
+  maxRounds = 50,
+  maxBytes = MAX_DOCUMENT_BYTES,
+} = {}) {
+  if (typeof httpGet !== "function") throw new Error("httpGet is required");
+  if (!Number.isInteger(maxRounds) || maxRounds < 1 || maxRounds > 100) {
+    throw new Error(`maxRounds must be an integer between 1 and 100, got ${String(maxRounds)}`);
+  }
+
+  const byRfpId = new Map();
+  for (const row of rfxRows || []) {
+    const rfpId = String(row?.rfp_id || "").trim();
+    const epin = String(row?.epin || "").trim();
+    const epinNorm = String(row?.epin_norm || epin).replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+    if (!/^\d{3,}$/.test(rfpId) || !epinNorm) continue;
+    if (!byRfpId.has(rfpId)) {
+      byRfpId.set(rfpId, {
+        rfp_id: rfpId,
+        epin: epin || epinNorm,
+        epin_norm: epinNorm,
+        bpm_id: row?.bpm_id != null && String(row.bpm_id).trim() ? String(row.bpm_id).trim() : null,
+      });
+    }
+  }
+
+  const ordered = [...byRfpId.values()].sort((left, right) => (
+    left.epin_norm.localeCompare(right.epin_norm) || left.rfp_id.localeCompare(right.rfp_id)
+  ));
+  const selected = ordered.slice(0, maxRounds);
+  const truncatedCount = Math.max(0, ordered.length - selected.length);
+  const records = [];
+  const failures = [];
+  let observedCount = 0;
+  let accessRequiredCount = 0;
+  let failedCount = 0;
+
+  for (const candidate of selected) {
+    const rfxId = `rfx:${candidate.epin_norm}:${candidate.rfp_id}`;
+    const navigatorUrl = navigatorUrlForRfpId(candidate.rfp_id);
+    const result = await httpGet(navigatorUrl, {
+      kind: "navigator",
+      maxBytes,
+      allowedUrl: isAllowedNavigatorUrl,
+    });
+    const observedAt = now();
+    const locationHeader = headerValue(result?.headers, "location") || "";
+    const transportFailure = validateTransport(result, { requestUrl: navigatorUrl, maxBytes });
+    if (transportFailure) {
+      const loginRedirect = transportFailure.type === "redirect_rejected"
+        && (isLoginRedirectLocation(transportFailure.final_url) || isLoginRedirectLocation(locationHeader));
+      if (loginRedirect) {
+        accessRequiredCount += 1;
+        records.push(Object.freeze({
+          rfx_id: rfxId,
+          rfp_id: candidate.rfp_id,
+          bpm_id: candidate.bpm_id,
+          epin: candidate.epin,
+          displayed_id: null,
+          lot_label: null,
+          round_label: null,
+          navigator_url: navigatorUrl,
+          observed_at: observedAt,
+          status: "access_required",
+          access_state: "access_required",
+          description: null,
+          contact: null,
+          dates: Object.freeze({
+            release_label: null,
+            release: null,
+            due: null,
+            questions_due: null,
+            bid_opening: null,
+          }),
+          document_state: "access_required",
+          documents: Object.freeze([]),
+        }));
+      } else {
+        failedCount += 1;
+        failures.push(failure(transportFailure.type, {
+          rfx_id: rfxId,
+          rfp_id: candidate.rfp_id,
+          ...transportFailure,
+        }));
+      }
+      continue;
+    }
+
+    const html = result.bytes.toString("utf8");
+    const parsed = parseNavigatorRfxHtml(html, { navigatorUrl });
+    if (!parsed.ok) {
+      if (parsed.failure?.type === "access_required") {
+        accessRequiredCount += 1;
+        records.push(Object.freeze({
+          rfx_id: rfxId,
+          rfp_id: candidate.rfp_id,
+          bpm_id: candidate.bpm_id,
+          epin: candidate.epin,
+          displayed_id: null,
+          lot_label: null,
+          round_label: null,
+          navigator_url: navigatorUrl,
+          observed_at: observedAt,
+          status: "access_required",
+          access_state: "access_required",
+          description: null,
+          contact: null,
+          dates: Object.freeze({
+            release_label: null,
+            release: null,
+            due: null,
+            questions_due: null,
+            bid_opening: null,
+          }),
+          document_state: "access_required",
+          documents: Object.freeze([]),
+        }));
+      } else {
+        failedCount += 1;
+        failures.push(failure(parsed.failure.type, { rfx_id: rfxId, rfp_id: candidate.rfp_id }));
+      }
+      continue;
+    }
+
+    if (
+      candidate.bpm_id
+      && normalizedNumericId(parsed.displayed_id) !== normalizedNumericId(candidate.bpm_id)
+    ) {
+      failedCount += 1;
+      failures.push(failure("displayed_id_mismatch", {
+        rfx_id: rfxId,
+        rfp_id: candidate.rfp_id,
+        expected_bpm_id: candidate.bpm_id,
+        displayed_id: parsed.displayed_id,
+      }));
+      continue;
+    }
+
+    const documents = Object.freeze(
+      parsed.documents.filter((doc) => isAllowedNavigatorDocumentUrl(doc.official_url)),
+    );
+    observedCount += 1;
+    records.push(Object.freeze({
+      rfx_id: rfxId,
+      rfp_id: candidate.rfp_id,
+      bpm_id: candidate.bpm_id,
+      epin: candidate.epin,
+      displayed_id: parsed.displayed_id,
+      lot_label: parsed.lot_label,
+      round_label: parsed.round_label,
+      navigator_url: navigatorUrl,
+      observed_at: observedAt,
+      status: "observed",
+      access_state: "public_viewable",
+      description: parsed.detail.description,
+      contact: parsed.detail.contact,
+      dates: parsed.detail.dates,
+      document_state: documents.length ? "listed" : "none_listed",
+      documents,
+    }));
+  }
+
+  return Object.freeze({
+    schema: NAVIGATOR_RFX_OBSERVATION_SCHEMA,
+    observed_at: now(),
+    total_candidates: ordered.length,
+    observed_count: observedCount,
+    access_required_count: accessRequiredCount,
+    failed_count: failedCount,
+    truncated_count: truncatedCount,
+    records: Object.freeze(records),
+    failures: Object.freeze(failures),
+  });
 }

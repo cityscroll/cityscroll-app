@@ -8,12 +8,15 @@ import { test } from "node:test";
 import { listNavigatorDocuments } from "../tools/lib/open_notice_document_listing.mjs";
 import {
   MAX_DOCUMENT_BYTES,
+  NAVIGATOR_RFX_OBSERVATION_SCHEMA,
   boundedHttpGet,
   buildProcurementDocumentShard,
   carryVerifiedSolicitationReading,
   createNavigatorObservationState,
   observeCityRecordNoticeDocuments,
   observeNavigatorRfxDocuments,
+  observeOpenPassportRfxDetails,
+  parseNavigatorRfxDetailFields,
   parseNavigatorRfxHtml,
   solicitationBudgetFact,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
@@ -771,4 +774,132 @@ test("Navigator observation does not change the public RFx-dump document verdict
     city_record_getfile: "https://a856-cityrecord.nyc.gov/Search/GetFile",
     request_id: null,
   });
+});
+
+function openRfxDetailHtml() {
+  return `<!doctype html>
+<html>
+<head><title>85027Y0193-PV143INFR - Elaine Kaufman Cultural Center Special Inspection (039527) - Lot :  / Round : 1: PASSPort</title></head>
+<body>
+  <span id="body_x_tabc_rfp_ext_prxrfp_ext_x_lblBeginDate">12/11/2026 2:00:00 PM (Your Local Time)</span>
+  <input id="body_x_tabc_rfp_ext_prxrfp_ext_x_txtRfpVendorContact" value="Ashton">
+  <input id="body_x_tabc_rfp_ext_prxrfp_ext_x_txtRfpContactLstName" value="Summors">
+  <input id="body_x_tabc_rfp_ext_prxrfp_ext_x_txtRfpEmail" value="summorsas@ddc.nyc.gov">
+  <input id="body_x_tabc_rfp_ext_prxrfp_ext_x_txtRfpBeginDate" value="12/11/2026">
+  <input id="body_x_tabc_rfp_ext_prxrfp_ext_x_txtRfpEndDate" value="12/18/2026">
+  <input id="body_x_tabc_rfp_ext_prxrfp_ext_x_txtRfpQuestion" value="">
+  <input id="body_x_tabc_rfp_ext_prxrfp_ext_x_txtRfpBidOpening" value="h:mm:ss tt (Your Local Time)">
+  <textarea id="body_x_tabc_rfp_ext_prxrfp_ext_x_txtRfpProcess">&lt;p&gt;Greetings,&lt;/p&gt;&lt;p&gt;Special inspection services for PV143INFR.&lt;/p&gt;</textarea>
+  <a href="https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=260441787">PV143INFR - Special Inspections Memo</a>
+  <a href="https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=260441795">RFI Response Form-PV143INFR</a>
+  <a href="https://passport.cityofnewyork.us/page.aspx/en/bpm/other?documentId=999999">Ignored internal link</a>
+</body>
+</html>`;
+}
+
+test("parseNavigatorRfxDetailFields and parseNavigatorRfxHtml extract contact, description, dates, and public_viewable state", () => {
+  const html = openRfxDetailHtml();
+  const detail = parseNavigatorRfxDetailFields(html);
+  assert.equal(detail.description, "Greetings, Special inspection services for PV143INFR.");
+  assert.deepEqual(detail.contact, {
+    name: "Ashton Summors",
+    first_name: "Ashton",
+    last_name: "Summors",
+    email: "summorsas@ddc.nyc.gov",
+  });
+  assert.deepEqual(detail.dates, {
+    release_label: "12/11/2026 2:00:00 PM (Your Local Time)",
+    release: "12/11/2026",
+    due: "12/18/2026",
+    questions_due: null,
+    bid_opening: null,
+  });
+
+  const parsed = parseNavigatorRfxHtml(html, {
+    navigatorUrl: "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/39910",
+  });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.access_state, "public_viewable");
+  assert.equal(parsed.displayed_id, "039527");
+  assert.equal(parsed.round_label, "1");
+  assert.deepEqual(parsed.detail, detail);
+  assert.equal(parsed.documents.length, 3);
+});
+
+test("observeOpenPassportRfxDetails observes unjoined open RFx rounds and filters allowed MOCS downloads", async () => {
+  const result = await observeOpenPassportRfxDetails({
+    rfxRows: [{ epin: "85027Y0193", rfp_id: "39910", bpm_id: "39527" }],
+    now: () => "2026-12-18T12:00:00.000Z",
+    httpGet: async () => response(Buffer.from(openRfxDetailHtml()), { contentType: "text/html" }),
+  });
+  assert.equal(result.schema, NAVIGATOR_RFX_OBSERVATION_SCHEMA);
+  assert.equal(result.total_candidates, 1);
+  assert.equal(result.observed_count, 1);
+  assert.equal(result.access_required_count, 0);
+  assert.equal(result.failed_count, 0);
+  assert.equal(result.truncated_count, 0);
+  const rec = result.records[0];
+  assert.equal(rec.rfx_id, "rfx:85027Y0193:39910");
+  assert.equal(rec.status, "observed");
+  assert.equal(rec.access_state, "public_viewable");
+  assert.equal(rec.document_state, "listed");
+  assert.equal(rec.contact.email, "summorsas@ddc.nyc.gov");
+  assert.equal(rec.description, "Greetings, Special inspection services for PV143INFR.");
+  assert.deepEqual(
+    rec.documents.map((doc) => doc.document_id),
+    ["260441787", "260441795"],
+  );
+});
+
+test("observeOpenPassportRfxDetails classifies login redirects and password forms as access_required", async () => {
+  const result = await observeOpenPassportRfxDetails({
+    rfxRows: [
+      { epin: "85027Y0101", rfp_id: "39101", bpm_id: "39001" },
+      { epin: "85027Y0102", rfp_id: "39102", bpm_id: "39002" },
+    ],
+    now: () => "2026-12-18T12:00:00.000Z",
+    httpGet: async (url) => {
+      if (url.endsWith("/39101")) {
+        return {
+          ok: false,
+          failure: {
+            type: "redirect_rejected",
+            request_url: url,
+            final_url: "https://passport.cityofnewyork.us/page.aspx/en/usr/login",
+            status: 302,
+          },
+        };
+      }
+      return response(Buffer.from('<!doctype html><form action="/page.aspx/en/usr/login"><input type="password"></form>'), {
+        contentType: "text/html",
+      });
+    },
+  });
+  assert.equal(result.observed_count, 0);
+  assert.equal(result.access_required_count, 2);
+  assert.equal(result.failed_count, 0);
+  for (const rec of result.records) {
+    assert.equal(rec.status, "access_required");
+    assert.equal(rec.access_state, "access_required");
+    assert.equal(rec.document_state, "access_required");
+    assert.deepEqual(rec.documents, []);
+  }
+});
+
+test("observeOpenPassportRfxDetails fails closed on displayed_id_mismatch and enforces maxRounds bound", async () => {
+  const result = await observeOpenPassportRfxDetails({
+    rfxRows: [
+      { epin: "85027Y0201", rfp_id: "39201", bpm_id: "99999" },
+      { epin: "85027Y0202", rfp_id: "39202", bpm_id: "39527" },
+    ],
+    maxRounds: 1,
+    now: () => "2026-12-18T12:00:00.000Z",
+    httpGet: async () => response(Buffer.from(openRfxDetailHtml()), { contentType: "text/html" }),
+  });
+  assert.equal(result.total_candidates, 2);
+  assert.equal(result.truncated_count, 1);
+  assert.equal(result.observed_count, 0);
+  assert.equal(result.failed_count, 1);
+  assert.equal(result.failures[0].type, "displayed_id_mismatch");
+  assert.equal(result.failures[0].rfx_id, "rfx:85027Y0201:39201");
 });

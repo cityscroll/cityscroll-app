@@ -25,6 +25,7 @@ import {
   isAllowedNavigatorUrl,
   MAX_DOCUMENT_BYTES,
   observeNavigatorRfxDocuments,
+  observeOpenPassportRfxDetails,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
 import { NAVIGATOR_DOCUMENT_FACTS_VERSION } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
 import { detectPdfLibraryVersionViaPython } from "../warehouse/lib/seqra_document_extraction.mjs";
@@ -40,18 +41,28 @@ function usage(message = null) {
   console.error(
     "usage: node tools/observe_navigator_rfx_documents.mjs "
     + "--rfp-id <id> [--rfp-id <id> ...] --output-dir <staging-dir> "
-    + "[--rfx-dump <rfxData.js>] [--extractor-version <version>] "
+    + "[--rfx-dump <rfxData.js>] [--open-rfx-details] [--max-rounds <n>] "
+    + "[--extractor-version <version>] "
     + "[--pdf-library-version <version>] [--ontology-version <version>] [--rules-version <version>]",
   );
   process.exit(2);
 }
 
 function parseArgs(argv) {
-  const options = { rfpIds: [] };
+  const options = { rfpIds: [], openRfxDetails: false, maxRounds: 50 };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     const value = argv[index + 1];
-    if (arg === "--rfp-id" && value) {
+    if (arg === "--open-rfx-details") {
+      options.openRfxDetails = true;
+    } else if (arg === "--max-rounds" && value) {
+      const parsed = Number.parseInt(value, 10);
+      if (!Number.isInteger(parsed) || parsed < 1 || parsed > 100) {
+        usage(`--max-rounds must be an integer between 1 and 100, got ${JSON.stringify(value)}`);
+      }
+      options.maxRounds = parsed;
+      index += 1;
+    } else if (arg === "--rfp-id" && value) {
       options.rfpIds.push(value);
       index += 1;
     } else if (arg === "--output-dir" && value) {
@@ -76,7 +87,7 @@ function parseArgs(argv) {
       usage(`unknown or incomplete argument: ${arg}`);
     }
   }
-  if (!options.rfpIds.length) usage("at least one --rfp-id is required");
+  if (!options.openRfxDetails && !options.rfpIds.length) usage("at least one --rfp-id is required");
   if (!options.outputDir) usage("--output-dir is required");
   return options;
 }
@@ -113,17 +124,41 @@ async function main() {
   const options = parseArgs(process.argv.slice(2));
   const outputDir = path.resolve(options.outputDir);
   assertStagingBoundary(outputDir);
+  const rfxRows = await rfxRowsFrom(options);
+  const httpGet = (url, request) => boundedHttpGet(url, {
+    maxBytes: request.maxBytes,
+    allowedUrl: request.kind === "navigator" ? isAllowedNavigatorUrl : isAllowedNavigatorDocumentUrl,
+  });
+
+  if (options.openRfxDetails) {
+    const selected = options.rfpIds.length
+      ? rfxRows.filter((row) => options.rfpIds.includes(String(row?.rfp_id || "").trim()))
+      : rfxRows.filter((row) => String(row?.rfx_status || "").trim().toLowerCase() === "released");
+    const observed = await observeOpenPassportRfxDetails({
+      rfxRows: selected,
+      httpGet,
+      maxRounds: options.maxRounds,
+    });
+    mkdirSync(outputDir, { recursive: true });
+    writeFileSync(
+      path.join(outputDir, "open_rfx_navigator_observations.json"),
+      stableJson(observed),
+    );
+    console.log(
+      `open RFx navigator details: candidates=${observed.total_candidates} `
+      + `observed=${observed.observed_count} access_required=${observed.access_required_count} `
+      + `failed=${observed.failed_count} truncated=${observed.truncated_count}`,
+    );
+    if (observed.failed_count) process.exitCode = 1;
+    return;
+  }
+
   const extractionDir = path.join(outputDir, "extractions");
   const readingDir = path.join(outputDir, "readings");
   const existingExtractions = readExistingExtractions(extractionDir);
   const existingFactProjections = readExistingExtractions(readingDir);
   const state = createNavigatorObservationState(existingExtractions, existingFactProjections);
-  const rfxRows = await rfxRowsFrom(options);
   const pdfLibraryVersion = options.pdfLibraryVersion || detectPdfLibraryVersionViaPython();
-  const httpGet = (url, request) => boundedHttpGet(url, {
-    maxBytes: request.maxBytes,
-    allowedUrl: request.kind === "navigator" ? isAllowedNavigatorUrl : isAllowedNavigatorDocumentUrl,
-  });
 
   const result = await observeNavigatorRfxDocuments({
     targetRfpIds: options.rfpIds,
