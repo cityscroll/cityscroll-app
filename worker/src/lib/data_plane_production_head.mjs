@@ -49,6 +49,36 @@ export const SERVED_PATH_TARGETS = Object.freeze({
   }),
 });
 
+/**
+ * Directories whose files are the extra parts of one group member. A member
+ * manifest binds each part as `{ path, sha256, bytes }`, with `path` relative
+ * to the member document's directory, so the part for a served path is the
+ * path after `data/`.
+ */
+export const SERVED_PART_TARGETS = Object.freeze([
+  Object.freeze({
+    prefix: "data/shared_procurement_read_model/",
+    group: "procurement",
+    datasetId: "contracts-procurement-rows",
+  }),
+]);
+
+const PART_ROOT = "data/";
+
+function resolveServedTarget(servedPath) {
+  const document = SERVED_PATH_TARGETS[servedPath];
+  if (document) return { ...document, partPath: null };
+  if (typeof servedPath !== "string") return null;
+  const part = SERVED_PART_TARGETS.find((row) => servedPath.startsWith(row.prefix));
+  return part
+    ? { group: part.group, datasetId: part.datasetId, partPath: servedPath.slice(PART_ROOT.length) }
+    : null;
+}
+
+function isBoundFile(file) {
+  return Boolean(file) && SHA256_RE.test(file.sha256 || "") && Number.isInteger(file.bytes) && file.bytes >= 0;
+}
+
 async function readR2Json(obj) {
   if (!obj) return null;
   try {
@@ -120,14 +150,17 @@ function notFoundResponse(error, extra = {}) {
  * channel manifest or static Pages. A head is used only when it names every
  * required member of its group, so a group's files move together.
  *
- * The procurement head covers the two top-level documents only. The read
- * model's shard files keep their channel routes.
+ * The procurement head covers the two top-level documents and the read
+ * model's shard files. A shard is a part bound in the read model member's
+ * manifest, so the index and its shards are one generation: with a verified
+ * head, a shard path is answered from that head or not at all, and never from
+ * the channel route an earlier generation left behind.
  */
 export async function handleProductionHeadDataRequest(request, env, servedPath) {
-  const target = SERVED_PATH_TARGETS[servedPath];
+  const target = resolveServedTarget(servedPath);
   if (!target) return null;
 
-  const { group, datasetId } = target;
+  const { group, datasetId, partPath } = target;
   const channel = env.DATA_PLANE_CHANNEL || "production";
   const headObj = await env.DATA_PLANE.get(`${channel}/heads/${group}.json`);
   if (!headObj) return null;
@@ -150,15 +183,28 @@ export async function handleProductionHeadDataRequest(request, env, servedPath) 
 
   const manifestObj = await env.DATA_PLANE.get(`${channel}/objects/${member.manifest_sha256}`);
   const manifest = await readR2Json(manifestObj);
-  const file = manifest?.file;
-  if (
-    !manifest ||
-    manifest.dataset_id !== datasetId ||
-    !SHA256_RE.test(file?.sha256 || "") ||
-    !Number.isInteger(file?.bytes) ||
-    file.bytes < 0
-  ) {
+  if (!manifest || manifest.dataset_id !== datasetId || !isBoundFile(manifest.file)) {
     return missingObjectResponse({ served_path: servedPath, group, generation: head.generation });
+  }
+
+  let file = manifest.file;
+  if (partPath !== null) {
+    // A manifest without `parts` binds none; any other non-list is unreadable.
+    if (manifest.parts !== undefined && !Array.isArray(manifest.parts)) {
+      return missingObjectResponse({ served_path: servedPath, group, generation: head.generation });
+    }
+    const named = (manifest.parts || []).filter((part) => part?.path === partPath);
+    if (named.length === 0) {
+      return notFoundResponse("data_plane_part_not_in_head", {
+        served_path: servedPath,
+        group,
+        generation: head.generation,
+      });
+    }
+    if (named.length !== 1 || !isBoundFile(named[0])) {
+      return missingObjectResponse({ served_path: servedPath, group, generation: head.generation });
+    }
+    file = named[0];
   }
 
   const etag = `"${file.sha256}"`;
