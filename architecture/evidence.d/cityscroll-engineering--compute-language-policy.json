@@ -1,0 +1,21 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/compute-language-policy",
+  "status": "implemented",
+  "fingerprint": "compute-language-policy.v1",
+  "updated_at": "2026-12-18T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "compute-policy-gate",
+      "path": "tools/compute-policy.mjs"
+    },
+    {
+      "id": "compute-policy-exceptions",
+      "path": "architecture/compute-policy-exceptions.json"
+    },
+    {
+      "id": "compute-policy-tests",
+      "path": "test/compute-policy.test.mjs"
+    }
+  ]
+}
