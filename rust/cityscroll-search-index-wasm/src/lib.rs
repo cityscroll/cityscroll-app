@@ -1,19 +1,115 @@
 //! Compact delta-varint binary inverted index in Rust/WASM (`cityscroll.search_index.v1`, Pilot D).
 //!
-//! Binary layout (`CSIX` v1):
-//!   Header (16 bytes): [magic "CSIX" u32 LE, version u32 LE = 1, doc_count u32 LE, term_count u32 LE]
+//! Binary layout (`CSIX` v2):
+//!   Header (16 bytes): [magic "CSIX" u32 LE, version u32 LE = 2, doc_count u32 LE, term_count u32 LE]
 //!   Family table (`doc_count` bytes): u8 family_id per doc_id
+//!   Ordinal table: varint family-local ordinal per doc_id
+//!   Length table: varint token count per doc_id
 //!   Term directory (`term_count` entries, sorted lexicographically by UTF-8 term):
 //!     [term_len u16 LE, term_bytes, postings_offset u32 LE, postings_len u32 LE]
-//!   Postings blob: delta-varint encoded sorted doc_id lists
+//!   Postings blob: per term, sorted postings of
+//!     [doc_id delta varint, tf varint, tf position deltas (varint each)]
+//!
+//! Ranking matches SQLite FTS5 `bm25()` over the same corpus (single indexed
+//! column, k1=1.2, b=0.75, non-positive IDF clamped to 1e-6) and truncates only
+//! after ordering by score, family-local ordinal, then document id.
 
 use serde::{Deserialize, Serialize};
 use std::cell::RefCell;
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::slice;
 
 const MAGIC: u32 = 0x58495343; // "CSIX"
-const VERSION: u32 = 1;
+const VERSION: u32 = 2;
+const BM25_K1: f64 = 1.2;
+const BM25_B: f64 = 0.75;
+
+// Canonical NFD diacritic fold for Latin letters whose decomposition is one
+// ASCII base letter plus combining marks, matching unicode61 remove_diacritics 2.
+const DIACRITIC_FOLD: &[(u32, u32)] = &[
+    (0xc0, 0x61), (0xc1, 0x61), (0xc2, 0x61), (0xc3, 0x61), (0xc4, 0x61), (0xc5, 0x61), (0xc7, 0x63), (0xc8, 0x65),
+    (0xc9, 0x65), (0xca, 0x65), (0xcb, 0x65), (0xcc, 0x69), (0xcd, 0x69), (0xce, 0x69), (0xcf, 0x69), (0xd1, 0x6e),
+    (0xd2, 0x6f), (0xd3, 0x6f), (0xd4, 0x6f), (0xd5, 0x6f), (0xd6, 0x6f), (0xd9, 0x75), (0xda, 0x75), (0xdb, 0x75),
+    (0xdc, 0x75), (0xdd, 0x79), (0xe0, 0x61), (0xe1, 0x61), (0xe2, 0x61), (0xe3, 0x61), (0xe4, 0x61), (0xe5, 0x61),
+    (0xe7, 0x63), (0xe8, 0x65), (0xe9, 0x65), (0xea, 0x65), (0xeb, 0x65), (0xec, 0x69), (0xed, 0x69), (0xee, 0x69),
+    (0xef, 0x69), (0xf1, 0x6e), (0xf2, 0x6f), (0xf3, 0x6f), (0xf4, 0x6f), (0xf5, 0x6f), (0xf6, 0x6f), (0xf9, 0x75),
+    (0xfa, 0x75), (0xfb, 0x75), (0xfc, 0x75), (0xfd, 0x79), (0xff, 0x79), (0x100, 0x61), (0x101, 0x61), (0x102, 0x61),
+    (0x103, 0x61), (0x104, 0x61), (0x105, 0x61), (0x106, 0x63), (0x107, 0x63), (0x108, 0x63), (0x109, 0x63), (0x10a, 0x63),
+    (0x10b, 0x63), (0x10c, 0x63), (0x10d, 0x63), (0x10e, 0x64), (0x10f, 0x64), (0x112, 0x65), (0x113, 0x65), (0x114, 0x65),
+    (0x115, 0x65), (0x116, 0x65), (0x117, 0x65), (0x118, 0x65), (0x119, 0x65), (0x11a, 0x65), (0x11b, 0x65), (0x11c, 0x67),
+    (0x11d, 0x67), (0x11e, 0x67), (0x11f, 0x67), (0x120, 0x67), (0x121, 0x67), (0x122, 0x67), (0x123, 0x67), (0x124, 0x68),
+    (0x125, 0x68), (0x128, 0x69), (0x129, 0x69), (0x12a, 0x69), (0x12b, 0x69), (0x12c, 0x69), (0x12d, 0x69), (0x12e, 0x69),
+    (0x12f, 0x69), (0x130, 0x69), (0x134, 0x6a), (0x135, 0x6a), (0x136, 0x6b), (0x137, 0x6b), (0x139, 0x6c), (0x13a, 0x6c),
+    (0x13b, 0x6c), (0x13c, 0x6c), (0x13d, 0x6c), (0x13e, 0x6c), (0x143, 0x6e), (0x144, 0x6e), (0x145, 0x6e), (0x146, 0x6e),
+    (0x147, 0x6e), (0x148, 0x6e), (0x14c, 0x6f), (0x14d, 0x6f), (0x14e, 0x6f), (0x14f, 0x6f), (0x150, 0x6f), (0x151, 0x6f),
+    (0x154, 0x72), (0x155, 0x72), (0x156, 0x72), (0x157, 0x72), (0x158, 0x72), (0x159, 0x72), (0x15a, 0x73), (0x15b, 0x73),
+    (0x15c, 0x73), (0x15d, 0x73), (0x15e, 0x73), (0x15f, 0x73), (0x160, 0x73), (0x161, 0x73), (0x162, 0x74), (0x163, 0x74),
+    (0x164, 0x74), (0x165, 0x74), (0x168, 0x75), (0x169, 0x75), (0x16a, 0x75), (0x16b, 0x75), (0x16c, 0x75), (0x16d, 0x75),
+    (0x16e, 0x75), (0x16f, 0x75), (0x170, 0x75), (0x171, 0x75), (0x172, 0x75), (0x173, 0x75), (0x174, 0x77), (0x175, 0x77),
+    (0x176, 0x79), (0x177, 0x79), (0x178, 0x79), (0x179, 0x7a), (0x17a, 0x7a), (0x17b, 0x7a), (0x17c, 0x7a), (0x17d, 0x7a),
+    (0x17e, 0x7a), (0x1a0, 0x6f), (0x1a1, 0x6f), (0x1af, 0x75), (0x1b0, 0x75), (0x1cd, 0x61), (0x1ce, 0x61), (0x1cf, 0x69),
+    (0x1d0, 0x69), (0x1d1, 0x6f), (0x1d2, 0x6f), (0x1d3, 0x75), (0x1d4, 0x75), (0x1d5, 0x75), (0x1d6, 0x75), (0x1d7, 0x75),
+    (0x1d8, 0x75), (0x1d9, 0x75), (0x1da, 0x75), (0x1db, 0x75), (0x1dc, 0x75), (0x1de, 0x61), (0x1df, 0x61), (0x1e0, 0x61),
+    (0x1e1, 0x61), (0x1e6, 0x67), (0x1e7, 0x67), (0x1e8, 0x6b), (0x1e9, 0x6b), (0x1ea, 0x6f), (0x1eb, 0x6f), (0x1ec, 0x6f),
+    (0x1ed, 0x6f), (0x1f0, 0x6a), (0x1f4, 0x67), (0x1f5, 0x67), (0x1f8, 0x6e), (0x1f9, 0x6e), (0x1fa, 0x61), (0x1fb, 0x61),
+    (0x200, 0x61), (0x201, 0x61), (0x202, 0x61), (0x203, 0x61), (0x204, 0x65), (0x205, 0x65), (0x206, 0x65), (0x207, 0x65),
+    (0x208, 0x69), (0x209, 0x69), (0x20a, 0x69), (0x20b, 0x69), (0x20c, 0x6f), (0x20d, 0x6f), (0x20e, 0x6f), (0x20f, 0x6f),
+    (0x210, 0x72), (0x211, 0x72), (0x212, 0x72), (0x213, 0x72), (0x214, 0x75), (0x215, 0x75), (0x216, 0x75), (0x217, 0x75),
+    (0x218, 0x73), (0x219, 0x73), (0x21a, 0x74), (0x21b, 0x74), (0x21e, 0x68), (0x21f, 0x68), (0x226, 0x61), (0x227, 0x61),
+    (0x228, 0x65), (0x229, 0x65), (0x22a, 0x6f), (0x22b, 0x6f), (0x22c, 0x6f), (0x22d, 0x6f), (0x22e, 0x6f), (0x22f, 0x6f),
+    (0x230, 0x6f), (0x231, 0x6f), (0x232, 0x79), (0x233, 0x79), (0x1e00, 0x61), (0x1e01, 0x61), (0x1e02, 0x62), (0x1e03, 0x62),
+    (0x1e04, 0x62), (0x1e05, 0x62), (0x1e06, 0x62), (0x1e07, 0x62), (0x1e08, 0x63), (0x1e09, 0x63), (0x1e0a, 0x64), (0x1e0b, 0x64),
+    (0x1e0c, 0x64), (0x1e0d, 0x64), (0x1e0e, 0x64), (0x1e0f, 0x64), (0x1e10, 0x64), (0x1e11, 0x64), (0x1e12, 0x64), (0x1e13, 0x64),
+    (0x1e14, 0x65), (0x1e15, 0x65), (0x1e16, 0x65), (0x1e17, 0x65), (0x1e18, 0x65), (0x1e19, 0x65), (0x1e1a, 0x65), (0x1e1b, 0x65),
+    (0x1e1c, 0x65), (0x1e1d, 0x65), (0x1e1e, 0x66), (0x1e1f, 0x66), (0x1e20, 0x67), (0x1e21, 0x67), (0x1e22, 0x68), (0x1e23, 0x68),
+    (0x1e24, 0x68), (0x1e25, 0x68), (0x1e26, 0x68), (0x1e27, 0x68), (0x1e28, 0x68), (0x1e29, 0x68), (0x1e2a, 0x68), (0x1e2b, 0x68),
+    (0x1e2c, 0x69), (0x1e2d, 0x69), (0x1e2e, 0x69), (0x1e2f, 0x69), (0x1e30, 0x6b), (0x1e31, 0x6b), (0x1e32, 0x6b), (0x1e33, 0x6b),
+    (0x1e34, 0x6b), (0x1e35, 0x6b), (0x1e36, 0x6c), (0x1e37, 0x6c), (0x1e38, 0x6c), (0x1e39, 0x6c), (0x1e3a, 0x6c), (0x1e3b, 0x6c),
+    (0x1e3c, 0x6c), (0x1e3d, 0x6c), (0x1e3e, 0x6d), (0x1e3f, 0x6d), (0x1e40, 0x6d), (0x1e41, 0x6d), (0x1e42, 0x6d), (0x1e43, 0x6d),
+    (0x1e44, 0x6e), (0x1e45, 0x6e), (0x1e46, 0x6e), (0x1e47, 0x6e), (0x1e48, 0x6e), (0x1e49, 0x6e), (0x1e4a, 0x6e), (0x1e4b, 0x6e),
+    (0x1e4c, 0x6f), (0x1e4d, 0x6f), (0x1e4e, 0x6f), (0x1e4f, 0x6f), (0x1e50, 0x6f), (0x1e51, 0x6f), (0x1e52, 0x6f), (0x1e53, 0x6f),
+    (0x1e54, 0x70), (0x1e55, 0x70), (0x1e56, 0x70), (0x1e57, 0x70), (0x1e58, 0x72), (0x1e59, 0x72), (0x1e5a, 0x72), (0x1e5b, 0x72),
+    (0x1e5c, 0x72), (0x1e5d, 0x72), (0x1e5e, 0x72), (0x1e5f, 0x72), (0x1e60, 0x73), (0x1e61, 0x73), (0x1e62, 0x73), (0x1e63, 0x73),
+    (0x1e64, 0x73), (0x1e65, 0x73), (0x1e66, 0x73), (0x1e67, 0x73), (0x1e68, 0x73), (0x1e69, 0x73), (0x1e6a, 0x74), (0x1e6b, 0x74),
+    (0x1e6c, 0x74), (0x1e6d, 0x74), (0x1e6e, 0x74), (0x1e6f, 0x74), (0x1e70, 0x74), (0x1e71, 0x74), (0x1e72, 0x75), (0x1e73, 0x75),
+    (0x1e74, 0x75), (0x1e75, 0x75), (0x1e76, 0x75), (0x1e77, 0x75), (0x1e78, 0x75), (0x1e79, 0x75), (0x1e7a, 0x75), (0x1e7b, 0x75),
+    (0x1e7c, 0x76), (0x1e7d, 0x76), (0x1e7e, 0x76), (0x1e7f, 0x76), (0x1e80, 0x77), (0x1e81, 0x77), (0x1e82, 0x77), (0x1e83, 0x77),
+    (0x1e84, 0x77), (0x1e85, 0x77), (0x1e86, 0x77), (0x1e87, 0x77), (0x1e88, 0x77), (0x1e89, 0x77), (0x1e8a, 0x78), (0x1e8b, 0x78),
+    (0x1e8c, 0x78), (0x1e8d, 0x78), (0x1e8e, 0x79), (0x1e8f, 0x79), (0x1e90, 0x7a), (0x1e91, 0x7a), (0x1e92, 0x7a), (0x1e93, 0x7a),
+    (0x1e94, 0x7a), (0x1e95, 0x7a), (0x1e96, 0x68), (0x1e97, 0x74), (0x1e98, 0x77), (0x1e99, 0x79), (0x1ea0, 0x61), (0x1ea1, 0x61),
+    (0x1ea2, 0x61), (0x1ea3, 0x61), (0x1ea4, 0x61), (0x1ea5, 0x61), (0x1ea6, 0x61), (0x1ea7, 0x61), (0x1ea8, 0x61), (0x1ea9, 0x61),
+    (0x1eaa, 0x61), (0x1eab, 0x61), (0x1eac, 0x61), (0x1ead, 0x61), (0x1eae, 0x61), (0x1eaf, 0x61), (0x1eb0, 0x61), (0x1eb1, 0x61),
+    (0x1eb2, 0x61), (0x1eb3, 0x61), (0x1eb4, 0x61), (0x1eb5, 0x61), (0x1eb6, 0x61), (0x1eb7, 0x61), (0x1eb8, 0x65), (0x1eb9, 0x65),
+    (0x1eba, 0x65), (0x1ebb, 0x65), (0x1ebc, 0x65), (0x1ebd, 0x65), (0x1ebe, 0x65), (0x1ebf, 0x65), (0x1ec0, 0x65), (0x1ec1, 0x65),
+    (0x1ec2, 0x65), (0x1ec3, 0x65), (0x1ec4, 0x65), (0x1ec5, 0x65), (0x1ec6, 0x65), (0x1ec7, 0x65), (0x1ec8, 0x69), (0x1ec9, 0x69),
+    (0x1eca, 0x69), (0x1ecb, 0x69), (0x1ecc, 0x6f), (0x1ecd, 0x6f), (0x1ece, 0x6f), (0x1ecf, 0x6f), (0x1ed0, 0x6f), (0x1ed1, 0x6f),
+    (0x1ed2, 0x6f), (0x1ed3, 0x6f), (0x1ed4, 0x6f), (0x1ed5, 0x6f), (0x1ed6, 0x6f), (0x1ed7, 0x6f), (0x1ed8, 0x6f), (0x1ed9, 0x6f),
+    (0x1eda, 0x6f), (0x1edb, 0x6f), (0x1edc, 0x6f), (0x1edd, 0x6f), (0x1ede, 0x6f), (0x1edf, 0x6f), (0x1ee0, 0x6f), (0x1ee1, 0x6f),
+    (0x1ee2, 0x6f), (0x1ee3, 0x6f), (0x1ee4, 0x75), (0x1ee5, 0x75), (0x1ee6, 0x75), (0x1ee7, 0x75), (0x1ee8, 0x75), (0x1ee9, 0x75),
+    (0x1eea, 0x75), (0x1eeb, 0x75), (0x1eec, 0x75), (0x1eed, 0x75), (0x1eee, 0x75), (0x1eef, 0x75), (0x1ef0, 0x75), (0x1ef1, 0x75),
+    (0x1ef2, 0x79), (0x1ef3, 0x79), (0x1ef4, 0x79), (0x1ef5, 0x79), (0x1ef6, 0x79), (0x1ef7, 0x79), (0x1ef8, 0x79), (0x1ef9, 0x79),
+    (0x212b, 0x61),
+];
+
+fn fold_diacritic(c: char) -> Option<char> {
+    let cp = c as u32;
+    if cp < 0x80 {
+        return None;
+    }
+    DIACRITIC_FOLD
+        .binary_search_by_key(&cp, |&(from, _)| from)
+        .ok()
+        .and_then(|idx| char::from_u32(DIACRITIC_FOLD[idx].1))
+}
+
+fn is_combining_mark(c: char) -> bool {
+    let cp = c as u32;
+    (0x0300..=0x036f).contains(&cp)
+        || (0x1ab0..=0x1aff).contains(&cp)
+        || (0x1dc0..=0x1dff).contains(&cp)
+        || (0x20d0..=0x20ff).contains(&cp)
+        || (0xfe20..=0xfe2f).contains(&cp)
+}
 
 #[no_mangle]
 pub extern "C" fn alloc(len: usize) -> *mut u8 {
@@ -41,23 +137,33 @@ fn pack_bytes(mut bytes: Vec<u8>) -> u64 {
     (ptr << 32) | len
 }
 
+fn push_folded(out: &mut String, c: char) {
+    if is_combining_mark(c) {
+        return;
+    }
+    if let Some(mapped) = fold_diacritic(c) {
+        out.push(mapped);
+    } else {
+        out.push(c);
+    }
+}
+
 fn tokenize(text: &str) -> Vec<String> {
     let mut toks = Vec::new();
     let mut cur = String::new();
     for ch in text.chars() {
+        if is_combining_mark(ch) {
+            continue;
+        }
         if ch.is_alphanumeric() {
             for lc in ch.to_lowercase() {
-                cur.push(lc);
+                push_folded(&mut cur, lc);
             }
         } else if !cur.is_empty() {
-            if cur.len() >= 2 {
-                toks.push(std::mem::take(&mut cur));
-            } else {
-                cur.clear();
-            }
+            toks.push(std::mem::take(&mut cur));
         }
     }
-    if cur.len() >= 2 {
+    if !cur.is_empty() {
         toks.push(cur);
     }
     toks
@@ -71,34 +177,84 @@ fn encode_varint(mut v: u32, out: &mut Vec<u8>) {
     out.push(v as u8);
 }
 
-fn decode_postings(bytes: &[u8]) -> Vec<u32> {
-    let mut out = Vec::new();
-    let mut prev = 0u32;
-    let mut i = 0;
-    while i < bytes.len() {
-        let mut shift = 0u32;
-        let mut delta = 0u32;
-        loop {
-            if i >= bytes.len() {
-                return out;
-            }
-            let b = bytes[i];
-            i += 1;
-            delta |= ((b & 0x7f) as u32) << shift;
-            if (b & 0x80) == 0 {
-                break;
-            }
-            shift += 7;
+fn decode_varint(bytes: &[u8], i: &mut usize) -> Result<u32, ()> {
+    let mut shift = 0u32;
+    let mut value = 0u32;
+    loop {
+        if *i >= bytes.len() {
+            return Err(());
         }
-        prev = prev.saturating_add(delta);
-        out.push(prev);
+        let b = bytes[*i];
+        *i += 1;
+        let part = (b & 0x7f) as u32;
+        if shift == 28 {
+            if part > 0x0f {
+                return Err(());
+            }
+            value |= part << shift;
+        } else {
+            value |= part << shift;
+        }
+        if (b & 0x80) == 0 {
+            return Ok(value);
+        }
+        shift += 7;
+        if shift > 28 {
+            return Err(());
+        }
     }
-    out
+}
+
+#[derive(Clone)]
+struct Posting {
+    doc_id: u32,
+    tf: u32,
+    positions: Vec<u32>,
+}
+
+fn decode_postings(bytes: &[u8], doc_count: u32) -> Result<Vec<Posting>, ()> {
+    let mut out = Vec::new();
+    let mut prev_doc = 0u32;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        let delta = decode_varint(bytes, &mut i)?;
+        let doc_id = prev_doc.checked_add(delta).ok_or(())?;
+        if doc_id >= doc_count {
+            return Err(());
+        }
+        if !out.is_empty() && doc_id <= prev_doc {
+            return Err(());
+        }
+        let tf = decode_varint(bytes, &mut i)?;
+        if tf == 0 {
+            return Err(());
+        }
+        if tf as usize > bytes.len().saturating_sub(i) {
+            return Err(());
+        }
+        let mut positions = Vec::with_capacity(tf as usize);
+        let mut prev_pos = 0u32;
+        for slot in 0..tf {
+            let delta_pos = decode_varint(bytes, &mut i)?;
+            let pos = prev_pos.checked_add(delta_pos).ok_or(())?;
+            if slot > 0 && pos <= prev_pos {
+                return Err(());
+            }
+            positions.push(pos);
+            prev_pos = pos;
+        }
+        out.push(Posting { doc_id, tf, positions });
+        prev_doc = doc_id;
+    }
+    Ok(out)
 }
 
 struct LoadedIndex {
     doc_count: u32,
     families: Vec<u8>,
+    ordinals: Vec<u32>,
+    doc_lengths: Vec<u32>,
+    total_tokens: u64,
     terms: Vec<(String, u32, u32)>, // sorted by term
     postings: Vec<u8>,
 }
@@ -121,16 +277,41 @@ pub extern "C" fn build_index_bin(ptr: *const u8, len: usize) -> u64 {
     };
     let doc_count = docs.len() as u32;
     let mut families: Vec<u8> = Vec::with_capacity(docs.len());
-    let mut postings_map: BTreeMap<String, Vec<u32>> = BTreeMap::new();
+    let mut ordinals: Vec<u32> = Vec::with_capacity(docs.len());
+    let mut doc_lengths: Vec<u32> = Vec::with_capacity(docs.len());
+    let mut next_ordinal: HashMap<u8, u32> = HashMap::new();
+    let mut postings_map: BTreeMap<String, Vec<Posting>> = BTreeMap::new();
 
     for (doc_id, d) in docs.iter().enumerate() {
         families.push(d.family);
-        let mut seen: HashSet<String> = HashSet::new();
-        for tok in tokenize(&d.text) {
-            if seen.insert(tok.clone()) {
-                postings_map.entry(tok).or_default().push(doc_id as u32);
-            }
+        let ordinal = next_ordinal.entry(d.family).or_insert(0);
+        ordinals.push(*ordinal);
+        *ordinal = ordinal.saturating_add(1);
+
+        let toks = tokenize(&d.text);
+        doc_lengths.push(toks.len() as u32);
+        let mut positions_by_term: BTreeMap<String, Vec<u32>> = BTreeMap::new();
+        for (pos, tok) in toks.into_iter().enumerate() {
+            positions_by_term
+                .entry(tok)
+                .or_default()
+                .push(pos as u32);
         }
+        for (term, positions) in positions_by_term {
+            postings_map.entry(term).or_default().push(Posting {
+                doc_id: doc_id as u32,
+                tf: positions.len() as u32,
+                positions,
+            });
+        }
+    }
+
+    let mut meta_blob: Vec<u8> = Vec::new();
+    for &ordinal in &ordinals {
+        encode_varint(ordinal, &mut meta_blob);
+    }
+    for &dl in &doc_lengths {
+        encode_varint(dl, &mut meta_blob);
     }
 
     let mut postings_blob: Vec<u8> = Vec::new();
@@ -139,10 +320,16 @@ pub extern "C" fn build_index_bin(ptr: *const u8, len: usize) -> u64 {
 
     for (term, list) in &postings_map {
         let start = postings_blob.len() as u32;
-        let mut prev = 0u32;
-        for &id in list {
-            encode_varint(id - prev, &mut postings_blob);
-            prev = id;
+        let mut prev_doc = 0u32;
+        for posting in list {
+            encode_varint(posting.doc_id - prev_doc, &mut postings_blob);
+            prev_doc = posting.doc_id;
+            encode_varint(posting.tf, &mut postings_blob);
+            let mut prev_pos = 0u32;
+            for &pos in &posting.positions {
+                encode_varint(pos - prev_pos, &mut postings_blob);
+                prev_pos = pos;
+            }
         }
         let plen = (postings_blob.len() as u32) - start;
         let tb = term.as_bytes();
@@ -153,12 +340,15 @@ pub extern "C" fn build_index_bin(ptr: *const u8, len: usize) -> u64 {
         dir_bytes.extend_from_slice(&plen.to_le_bytes());
     }
 
-    let mut out = Vec::with_capacity(16 + families.len() + dir_bytes.len() + postings_blob.len());
+    let mut out = Vec::with_capacity(
+        16 + families.len() + meta_blob.len() + dir_bytes.len() + postings_blob.len(),
+    );
     out.extend_from_slice(&MAGIC.to_le_bytes());
     out.extend_from_slice(&VERSION.to_le_bytes());
     out.extend_from_slice(&doc_count.to_le_bytes());
     out.extend_from_slice(&term_count.to_le_bytes());
     out.extend_from_slice(&families);
+    out.extend_from_slice(&meta_blob);
     out.extend_from_slice(&dir_bytes);
     out.extend_from_slice(&postings_blob);
     pack_bytes(out)
@@ -178,21 +368,43 @@ pub extern "C" fn load_index_bin(ptr: *const u8, len: usize) -> i32 {
         return 2;
     }
     let mut pos = 16usize;
-    let fam_end = pos + doc_count as usize;
-    if fam_end > bytes.len() {
-        return 3;
-    }
+    let fam_end = match pos.checked_add(doc_count as usize) {
+        Some(v) if v <= bytes.len() => v,
+        _ => return 3,
+    };
     let families = bytes[pos..fam_end].to_vec();
     pos = fam_end;
 
-    let mut terms = Vec::with_capacity(term_count as usize);
+    let mut ordinals = Vec::with_capacity(doc_count as usize);
+    for _ in 0..doc_count {
+        match decode_varint(bytes, &mut pos) {
+            Ok(v) => ordinals.push(v),
+            Err(_) => return 6,
+        }
+    }
+    let mut doc_lengths = Vec::with_capacity(doc_count as usize);
+    let mut total_tokens = 0u64;
+    for _ in 0..doc_count {
+        match decode_varint(bytes, &mut pos) {
+            Ok(v) => {
+                doc_lengths.push(v);
+                total_tokens = total_tokens.saturating_add(v as u64);
+            }
+            Err(_) => return 6,
+        }
+    }
+
+    if term_count as usize > bytes.len().saturating_sub(pos) / 10 {
+        return 4;
+    }
+    let mut terms: Vec<(String, u32, u32)> = Vec::with_capacity(term_count as usize);
     for _ in 0..term_count {
         if pos + 2 > bytes.len() {
             return 4;
         }
         let tlen = u16::from_le_bytes([bytes[pos], bytes[pos + 1]]) as usize;
         pos += 2;
-        if pos + tlen + 8 > bytes.len() {
+        if pos.checked_add(tlen).map(|v| v + 8).map(|v| v > bytes.len()).unwrap_or(true) {
             return 4;
         }
         let Ok(term) = std::str::from_utf8(&bytes[pos..pos + tlen]) else {
@@ -202,14 +414,32 @@ pub extern "C" fn load_index_bin(ptr: *const u8, len: usize) -> i32 {
         let p_off = u32::from_le_bytes([bytes[pos], bytes[pos + 1], bytes[pos + 2], bytes[pos + 3]]);
         let p_len = u32::from_le_bytes([bytes[pos + 4], bytes[pos + 5], bytes[pos + 6], bytes[pos + 7]]);
         pos += 8;
-        terms.push((term.to_string(), p_off, p_len));
+        let term_str = term.to_string();
+        if let Some((last, _, _)) = terms.last() {
+            if term_str.as_str() <= last.as_str() {
+                return 7;
+            }
+        }
+        terms.push((term_str, p_off, p_len));
     }
     let postings = bytes[pos..].to_vec();
+    for (_, p_off, p_len) in &terms {
+        let end = match (*p_off as usize).checked_add(*p_len as usize) {
+            Some(v) => v,
+            None => return 8,
+        };
+        if end > postings.len() {
+            return 8;
+        }
+    }
 
     LOADED_INDEX.with(|cell| {
         *cell.borrow_mut() = Some(LoadedIndex {
             doc_count,
             families,
+            ordinals,
+            doc_lengths,
+            total_tokens,
             terms,
             postings,
         });
@@ -234,47 +464,202 @@ struct QueryResp {
     doc_count: u32,
 }
 
-fn lookup_term_postings(idx: &LoadedIndex, term: &str) -> Vec<u32> {
-    let lc = term.to_lowercase();
-    if let Ok(pos) = idx.terms.binary_search_by(|(t, _, _)| t.as_str().cmp(lc.as_str())) {
+fn lookup_term_postings(idx: &LoadedIndex, term: &str) -> Result<Vec<Posting>, ()> {
+    let folded: String = {
+        let mut out = String::new();
+        for ch in term.chars() {
+            if is_combining_mark(ch) {
+                continue;
+            }
+            for lc in ch.to_lowercase() {
+                push_folded(&mut out, lc);
+            }
+        }
+        out
+    };
+    if let Ok(pos) = idx
+        .terms
+        .binary_search_by(|(t, _, _)| t.as_str().cmp(folded.as_str()))
+    {
         let (_, off, len) = &idx.terms[pos];
         let s = *off as usize;
-        let e = s + *len as usize;
-        if e <= idx.postings.len() {
-            return decode_postings(&idx.postings[s..e]);
+        let e = s.checked_add(*len as usize).ok_or(())?;
+        if e > idx.postings.len() {
+            return Err(());
         }
+        return decode_postings(&idx.postings[s..e], idx.doc_count);
     }
-    Vec::new()
+    Ok(Vec::new())
 }
 
-fn union_sorted(lists: Vec<Vec<u32>>) -> Vec<u32> {
-    if lists.is_empty() {
-        return Vec::new();
+fn phrase_matches(idx: &LoadedIndex, phrase: &[String]) -> Result<Vec<(u32, u32)>, ()> {
+    if phrase.is_empty() {
+        return Ok(Vec::new());
     }
-    if lists.len() == 1 {
-        return lists.into_iter().next().unwrap();
+    if phrase.len() == 1 {
+        let postings = lookup_term_postings(idx, &phrase[0])?;
+        return Ok(postings.into_iter().map(|p| (p.doc_id, p.tf)).collect());
     }
-    let mut merged: Vec<u32> = lists.into_iter().flatten().collect();
-    merged.sort_unstable();
-    merged.dedup();
-    merged
-}
-
-fn intersect_sorted(a: &[u32], b: &[u32]) -> Vec<u32> {
-    let mut out = Vec::with_capacity(a.len().min(b.len()));
-    let (mut i, mut j) = (0, 0);
-    while i < a.len() && j < b.len() {
-        if a[i] == b[j] {
-            out.push(a[i]);
-            i += 1;
-            j += 1;
-        } else if a[i] < b[j] {
-            i += 1;
-        } else {
-            j += 1;
+    let mut lists: Vec<Vec<Posting>> = Vec::with_capacity(phrase.len());
+    for token in phrase {
+        let postings = lookup_term_postings(idx, token)?;
+        if postings.is_empty() {
+            return Ok(Vec::new());
+        }
+        lists.push(postings);
+    }
+    let mut cursor = vec![0usize; lists.len()];
+    let mut out: Vec<(u32, u32)> = Vec::new();
+    loop {
+        let mut max_doc: Option<u32> = None;
+        for (k, list) in lists.iter().enumerate() {
+            if cursor[k] >= list.len() {
+                return Ok(out);
+            }
+            let doc = list[cursor[k]].doc_id;
+            max_doc = Some(match max_doc {
+                Some(prev) if prev >= doc => prev,
+                _ => doc,
+            });
+        }
+        let target = match max_doc {
+            Some(v) => v,
+            None => return Ok(out),
+        };
+        let mut equal = true;
+        for (k, list) in lists.iter().enumerate() {
+            while cursor[k] < list.len() && list[cursor[k]].doc_id < target {
+                cursor[k] += 1;
+            }
+            if cursor[k] >= list.len() {
+                return Ok(out);
+            }
+            if list[cursor[k]].doc_id != target {
+                equal = false;
+            }
+        }
+        if !equal {
+            continue;
+        }
+        let first_positions = &lists[0][cursor[0]].positions;
+        let mut tf = 0u32;
+        'positions: for &p in first_positions {
+            for (k, list) in lists.iter().enumerate().skip(1) {
+                let target_pos = match p.checked_add(k as u32) {
+                    Some(v) => v,
+                    None => continue 'positions,
+                };
+                if list[cursor[k]].positions.binary_search(&target_pos).is_err() {
+                    continue 'positions;
+                }
+            }
+            tf += 1;
+        }
+        if tf > 0 {
+            out.push((target, tf));
+        }
+        for k in 0..lists.len() {
+            cursor[k] += 1;
         }
     }
-    out
+}
+
+fn bm25_contribution(idx: &LoadedIndex, tf: u32, dl: u32, df: u32) -> f64 {
+    let n = idx.doc_count as f64;
+    if n <= 0.0 || idx.total_tokens == 0 {
+        return 0.0;
+    }
+    let avgdl = idx.total_tokens as f64 / n;
+    let idf_raw = ((n - df as f64 + 0.5) / (df as f64 + 0.5)).ln();
+    let idf = if idf_raw <= 0.0 { 1e-6 } else { idf_raw };
+    let tf_f = tf as f64;
+    let dl_f = dl as f64;
+    -idf * (tf_f * (BM25_K1 + 1.0)) / (tf_f + BM25_K1 * (1.0 - BM25_B + BM25_B * dl_f / avgdl))
+}
+
+fn empty_response(idx: &LoadedIndex) -> Vec<u8> {
+    serde_json::to_vec(&QueryResp {
+        doc_ids: Vec::new(),
+        total_hits: 0,
+        doc_count: idx.doc_count,
+    })
+    .unwrap_or_default()
+}
+
+fn run_query(idx: &LoadedIndex, req: &QueryReq) -> Result<Vec<u8>, ()> {
+    if req.groups.is_empty() {
+        return Ok(empty_response(idx));
+    }
+    let mut matched: Option<HashSet<u32>> = None;
+    let mut scores: HashMap<u32, f64> = HashMap::new();
+    for group in &req.groups {
+        if group.is_empty() {
+            return Ok(empty_response(idx));
+        }
+        let mut group_docs: HashSet<u32> = HashSet::new();
+        for variant in group {
+            let tokens = tokenize(variant);
+            if tokens.is_empty() {
+                continue;
+            }
+            let hits = phrase_matches(idx, &tokens)?;
+            let df = hits.len() as u32;
+            for (doc_id, tf) in hits {
+                group_docs.insert(doc_id);
+                let dl = idx
+                    .doc_lengths
+                    .get(doc_id as usize)
+                    .copied()
+                    .unwrap_or(0);
+                let contribution = bm25_contribution(idx, tf, dl, df);
+                *scores.entry(doc_id).or_insert(0.0) += contribution;
+            }
+        }
+        if group_docs.is_empty() {
+            return Ok(empty_response(idx));
+        }
+        matched = Some(match matched {
+            None => group_docs,
+            Some(prev) => prev.intersection(&group_docs).copied().collect(),
+        });
+        if matched.as_ref().map(|set| set.is_empty()).unwrap_or(false) {
+            return Ok(empty_response(idx));
+        }
+    }
+    let mut results: Vec<(u32, f64)> = matched
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|&doc_id| {
+            if let Some(fam) = req.family {
+                idx.families.get(doc_id as usize).copied() == Some(fam)
+            } else {
+                true
+            }
+        })
+        .map(|doc_id| (doc_id, *scores.get(&doc_id).unwrap_or(&0.0)))
+        .collect();
+    results.sort_by(|a, b| {
+        a.1.total_cmp(&b.1)
+            .then_with(|| {
+                let ord_a = idx.ordinals.get(a.0 as usize).copied().unwrap_or(u32::MAX);
+                let ord_b = idx.ordinals.get(b.0 as usize).copied().unwrap_or(u32::MAX);
+                ord_a.cmp(&ord_b)
+            })
+            .then_with(|| a.0.cmp(&b.0))
+    });
+    let total_hits = results.len();
+    if let Some(limit) = req.limit {
+        if results.len() > limit {
+            results.truncate(limit);
+        }
+    }
+    let doc_ids: Vec<u32> = results.into_iter().map(|(doc_id, _)| doc_id).collect();
+    Ok(serde_json::to_vec(&QueryResp {
+        doc_ids,
+        total_hits,
+        doc_count: idx.doc_count,
+    })
+    .unwrap_or_default())
 }
 
 #[no_mangle]
@@ -288,59 +673,10 @@ pub extern "C" fn query_index_json(ptr: *const u8, len: usize) -> u64 {
         let Some(idx) = borrow.as_ref() else {
             return b"{\"error\":\"index_not_loaded\"}".to_vec();
         };
-        if req.groups.is_empty() {
-            return serde_json::to_vec(&QueryResp {
-                doc_ids: Vec::new(),
-                total_hits: 0,
-                doc_count: idx.doc_count,
-            })
-            .unwrap_or_default();
+        match run_query(idx, &req) {
+            Ok(v) => v,
+            Err(_) => b"{\"error\":\"corrupt_index\"}".to_vec(),
         }
-        let mut group_lists: Vec<Vec<u32>> = Vec::with_capacity(req.groups.len());
-        for group in &req.groups {
-            let mut variant_lists: Vec<Vec<u32>> = Vec::with_capacity(group.len());
-            for variant in group {
-                for tok in tokenize(variant) {
-                    let list = lookup_term_postings(idx, &tok);
-                    if !list.is_empty() {
-                        variant_lists.push(list);
-                    }
-                }
-            }
-            let u = union_sorted(variant_lists);
-            if u.is_empty() {
-                return serde_json::to_vec(&QueryResp {
-                    doc_ids: Vec::new(),
-                    total_hits: 0,
-                    doc_count: idx.doc_count,
-                })
-                .unwrap_or_default();
-            }
-            group_lists.push(u);
-        }
-        group_lists.sort_by_key(|l| l.len());
-        let mut acc = group_lists.remove(0);
-        for next in &group_lists {
-            acc = intersect_sorted(&acc, next);
-            if acc.is_empty() {
-                break;
-            }
-        }
-        if let Some(fam) = req.family {
-            acc.retain(|&id| idx.families.get(id as usize).copied() == Some(fam));
-        }
-        let total_hits = acc.len();
-        if let Some(lim) = req.limit {
-            if acc.len() > lim {
-                acc.truncate(lim);
-            }
-        }
-        serde_json::to_vec(&QueryResp {
-            doc_ids: acc,
-            total_hits,
-            doc_count: idx.doc_count,
-        })
-        .unwrap_or_default()
     });
     pack_bytes(out)
 }
