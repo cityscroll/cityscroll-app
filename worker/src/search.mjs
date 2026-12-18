@@ -358,10 +358,23 @@ function publicCard(document, evidence) {
   });
 }
 
-async function noticeMirrorAsOf(db) {
+const NOTICE_MIRROR_AS_OF_TTL_MS = 60_000;
+let noticeMirrorAsOfCache = new WeakMap();
+
+export function resetNoticeMirrorAsOfCacheForTests() {
+  noticeMirrorAsOfCache = new WeakMap();
+}
+
+export async function noticeMirrorAsOf(db) {
+  if (!db || (typeof db !== "object" && typeof db !== "function")) return null;
+  const now = Date.now();
+  const cached = noticeMirrorAsOfCache.get(db);
+  if (cached && now < cached.expiresAt) return cached.value;
   try {
     const row = await db.prepare("SELECT MAX(ingested_at) AS as_of FROM notices").first();
-    return row?.as_of || null;
+    const value = row?.as_of || null;
+    noticeMirrorAsOfCache.set(db, { value, expiresAt: now + NOTICE_MIRROR_AS_OF_TTL_MS });
+    return value;
   } catch {
     return null;
   }
@@ -375,7 +388,39 @@ export function noticeSearchInputFromKeywordResolution(resolved) {
   };
 }
 
-async function noticeSearchLanes(env, resolved, ctx = null) {
+async function noticeSearchOcpAwardsFromD1(db, resolved) {
+  try {
+    const awardLookup = await searchOcpFromD1(db, resolved.raw_query, { limit: RESULT_LIMIT });
+    return searchContractAwardDocuments({
+      schema_version: 1,
+      source: "ocp-recent-contract-awards",
+      dataset_id: "qyyg-4tf5",
+      table_name: "ocp_recent_contract_awards",
+      rows: awardLookup.rows,
+    }, resolved.raw_query, { limit: RESULT_LIMIT }).documents;
+  } catch (error) {
+    console.error("notice-search OCP read model unavailable:", String(error?.message || error));
+    return [];
+  }
+}
+
+async function noticeSearchProcurementsFromD1(env, resolved, ctx = null) {
+  try {
+    const procurementResult = await searchKeywordFamilyFromD1(
+      env.DB,
+      "procurements",
+      resolved,
+      { limit: RESULT_LIMIT * 20, env, ctx },
+    );
+    return procurementResult.matches
+      .map(({ match_evidence: _evidence, ...document }) => document);
+  } catch (error) {
+    console.error("notice-search procurement read model unavailable:", String(error?.message || error));
+    return [];
+  }
+}
+
+export async function noticeSearchLanes(env, resolved, ctx = null) {
   if (!env?.DB) {
     return {
       results: [],
@@ -387,48 +432,32 @@ async function noticeSearchLanes(env, resolved, ctx = null) {
   }
 
   try {
-    const result = await executeNoticeSearch(
+    const noticePromise = executeNoticeSearch(
       workerD1NoticeSearch(env.DB),
       noticeSearchInputFromKeywordResolution(resolved),
-    );
-    console.log("notice-search:", JSON.stringify({ route: "search", ...result.retrieval }));
-    const asOf = await noticeMirrorAsOf(env.DB);
+    ).then((result) => {
+      console.log("notice-search:", JSON.stringify({ route: "search", ...result.retrieval }));
+      return result;
+    });
+    const asOfPromise = noticeMirrorAsOf(env.DB);
+    const awardPromise = resolved.alias
+      ? Promise.resolve([])
+      : noticeSearchOcpAwardsFromD1(env.DB, resolved);
+    const procurementPromise = resolved.alias
+      ? Promise.resolve([])
+      : noticeSearchProcurementsFromD1(env, resolved, ctx);
+    const [result, asOf, awardDocuments, procurementDocuments] = await Promise.all([
+      noticePromise,
+      asOfPromise,
+      awardPromise,
+      procurementPromise,
+    ]);
     const nowMs = Date.now();
     const projected = result.results.map((record) => publicSearchResult(record, { nowMs })).filter(Boolean);
     const cityMatches = projected.map((document) => ({
       document,
       evidence: matchKeywordDocument(document, resolved),
     })).filter(({ evidence }) => evidence || resolved.alias);
-    let awardDocuments = [];
-    if (!resolved.alias) {
-      try {
-        const awardLookup = await searchOcpFromD1(env.DB, resolved.raw_query, { limit: RESULT_LIMIT });
-        awardDocuments = searchContractAwardDocuments({
-          schema_version: 1,
-          source: "ocp-recent-contract-awards",
-          dataset_id: "qyyg-4tf5",
-          table_name: "ocp_recent_contract_awards",
-          rows: awardLookup.rows,
-        }, resolved.raw_query, { limit: RESULT_LIMIT }).documents;
-      } catch (error) {
-        console.error("notice-search OCP read model unavailable:", String(error?.message || error));
-      }
-    }
-    let procurementDocuments = [];
-    if (!resolved.alias) {
-      try {
-        const procurementResult = await searchKeywordFamilyFromD1(
-          env.DB,
-          "procurements",
-          resolved,
-          { limit: RESULT_LIMIT * 20, env, ctx },
-        );
-        procurementDocuments = procurementResult.matches
-          .map(({ match_evidence: _evidence, ...document }) => document);
-      } catch (error) {
-        console.error("notice-search procurement read model unavailable:", String(error?.message || error));
-      }
-    }
     const noticeMerged = mergeUniversalSearchCandidates({
       cityRecordDocuments: cityMatches.map(({ document }) => document),
       contractAwardDocuments: awardDocuments,
