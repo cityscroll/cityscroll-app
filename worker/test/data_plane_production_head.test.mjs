@@ -393,7 +393,25 @@ const PROCUREMENT_PATHS = Object.freeze({
   "contracts-procurement-rows": "data/shared_procurement_read_model.json",
 });
 
-function buildProcurementFixture({ extraMembers = [] } = {}) {
+const PROCUREMENT_MODEL_ID = "contracts-procurement-rows";
+const PROCUREMENT_SHARD_DIR = "data/shared_procurement_read_model/";
+
+/**
+ * A procurement group as the fenced writer stages it: the read model's shards are
+ * extra parts bound in that member's manifest, each stored once by digest.
+ * `mutateModelManifest` rewrites the read model manifest before it is hashed.
+ */
+function buildProcurementFixture({ extraMembers = [], mutateModelManifest = null } = {}) {
+  const shards = Object.fromEntries(["000", "001"].map((shardId) => [
+    `shared_procurement_read_model/shard-${shardId}.json`,
+    Buffer.from(JSON.stringify({
+      schema: "cityscroll.shared_procurement_read_model_shard.v1",
+      version: 1,
+      shard_id: shardId,
+      rows: [{ procurement_id: `fixture-procurement-${shardId}` }],
+      observations: [],
+    })),
+  ]));
   const awardLinks = Buffer.from(JSON.stringify({
     schema: "cityscroll.money_award_links.v1",
     generated_at: "2026-12-18T12:00:00.000Z",
@@ -402,8 +420,8 @@ function buildProcurementFixture({ extraMembers = [] } = {}) {
   const readModel = Buffer.from(JSON.stringify({
     schema: "cityscroll.shared_procurement_read_model.v1",
     generated_at: "2026-12-18T12:00:00.000Z",
-    row_count: 1,
-    shards: [{ path: "shared_procurement_read_model/shard-000.json" }],
+    row_count: 2,
+    shards: Object.entries(shards).map(([path, bytes]) => ({ path, bytes: bytes.length, sha256: sha256(bytes) })),
   }));
 
   const specs = [
@@ -426,13 +444,23 @@ function buildProcurementFixture({ extraMembers = [] } = {}) {
 
   for (const [datasetId, schema, payload] of specs) {
     const payloadSha = sha256(payload);
-    const manifest = Buffer.from(JSON.stringify({
+    const manifestDoc = {
       dataset_id: datasetId,
       schema,
       observed_at: observedAt,
       inputs: [],
       file: { sha256: payloadSha, bytes: payload.length },
-    }));
+    };
+    if (datasetId === PROCUREMENT_MODEL_ID) {
+      manifestDoc.parts = Object.entries(shards).map(([path, bytes]) => {
+        const digest = sha256(bytes);
+        entries[`production/objects/${digest}`] = bytes;
+        objectsList.push({ sha256: digest, bytes: bytes.length });
+        return { path, sha256: digest, bytes: bytes.length };
+      });
+      mutateModelManifest?.(manifestDoc);
+    }
+    const manifest = Buffer.from(JSON.stringify(manifestDoc));
     const manifestSha = sha256(manifest);
     const releaseId = `20261218T120000Z-${manifestSha.slice(0, 12)}`;
     entries[`production/objects/${payloadSha}`] = payload;
@@ -478,10 +506,13 @@ function buildProcurementFixture({ extraMembers = [] } = {}) {
   const head = Buffer.from(JSON.stringify(headDoc));
   entries["production/heads/procurement.json"] = head;
 
-  return { payloads, head, headDoc, membersMap, descriptorSha, entries };
+  return { payloads, shards, head, headDoc, membersMap, descriptorSha, entries };
 }
 
-/** The incumbent channel routes for both procurement documents, as the current writer publishes them. */
+/**
+ * The incumbent channel routes for both procurement documents and the read model's shards, as the
+ * current writer publishes them. It carries one shard more than the fenced fixture binds.
+ */
 function buildProcurementIncumbent() {
   const bytes = {
     "data/money_award_links.json": Buffer.from('{"incumbent":"money-award-links"}\n'),
@@ -491,6 +522,11 @@ function buildProcurementIncumbent() {
     "data/money_award_links.json": "money-award-links",
     "data/shared_procurement_read_model.json": "shared-procurement-read-model",
   };
+  for (const shardId of ["000", "001", "002"]) {
+    const path = `${PROCUREMENT_SHARD_DIR}shard-${shardId}.json`;
+    bytes[path] = Buffer.from(`{"incumbent":"shard-${shardId}"}\n`);
+    datasetIds[path] = "shared-procurement-read-model";
+  }
   const routes = {};
   const entries = {};
   for (const [path, payload] of Object.entries(bytes)) {
@@ -536,10 +572,12 @@ async function assertServesProcurementIncumbent(env, incumbent, label) {
   }
 }
 
-test("procurement documents keep the incumbent channel route while production/heads/procurement.json is absent", async () => {
+test("procurement documents and shards keep the incumbent channel route while production/heads/procurement.json is absent", async () => {
   const incumbent = buildProcurementIncumbent();
   const env = procurementEnv(incumbent.entries);
 
+  const shardPaths = Object.keys(incumbent.bytes).filter((path) => path.startsWith(PROCUREMENT_SHARD_DIR));
+  assert.equal(shardPaths.length, 3);
   await assertServesProcurementIncumbent(env, incumbent, "no head");
 
   const missingPublic = await handleDataPlaneRequest(
@@ -612,15 +650,110 @@ test("procurement documents serve from a verified production/heads/procurement.j
   assert.equal(blocked.status, 404);
   assert.equal((await blocked.json()).error, "object_not_in_head");
 
-  // Shard files are outside the fenced head and keep their own route resolution.
-  const shard = await handleDataPlaneRequest(
-    new Request("https://cityscroll.org/data/shared_procurement_read_model/shard-000.json"),
-    env,
-  );
-  assert.equal(shard, null);
 });
 
-test("procurement documents fall back to the incumbent channel route when the head cannot be verified", async () => {
+test("every read-model shard serves from a verified procurement head and matches the member's parts by SHA-256", async () => {
+  const incumbent = buildProcurementIncumbent();
+  const fx = buildProcurementFixture({ extraMembers: ["contracts-procurement-query"] });
+  const env = procurementEnv({ ...incumbent.entries, ...fx.entries });
+  const readback = async (digest) => {
+    const res = await handleDataPlaneRequest(
+      new Request(`https://cityscroll.org/data/releases/public/procurement/objects/${digest}`),
+      env,
+    );
+    assert.equal(res.status, 200, digest);
+    const bytes = Buffer.from(await res.arrayBuffer());
+    assert.equal(sha256(bytes), digest);
+    return bytes;
+  };
+
+  // Walk the origin the way an independent reader does: head, descriptor, then the read model's manifest.
+  const originHead = JSON.parse(Buffer.from(await (await handleDataPlaneRequest(
+    new Request("https://cityscroll.org/data/releases/public/procurement/head.json"),
+    env,
+  )).arrayBuffer()).toString("utf8"));
+  const descriptor = JSON.parse((await readback(originHead.descriptor_sha256)).toString("utf8"));
+  const member = descriptor.members.find((row) => row.dataset_id === PROCUREMENT_MODEL_ID);
+  assert.equal(member.release_id, originHead.members[PROCUREMENT_MODEL_ID]);
+  const manifest = JSON.parse((await readback(member.manifest_sha256)).toString("utf8"));
+
+  // The index the head serves and the parts its manifest binds name the same shards.
+  const index = JSON.parse(await (await handleDataPlaneRequest(
+    new Request("https://cityscroll.org/data/shared_procurement_read_model.json"),
+    env,
+  )).text());
+  assert.deepEqual(index.shards.map((shard) => shard.path).sort(), manifest.parts.map((part) => part.path).sort());
+  assert.equal(manifest.parts.length, Object.keys(fx.shards).length);
+  assert.ok(manifest.parts.length >= 2);
+
+  for (const part of manifest.parts) {
+    const path = `data/${part.path}`;
+    assert.ok(path.startsWith(PROCUREMENT_SHARD_DIR), path);
+    const res = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${path}`), env);
+    assert.equal(res.status, 200, path);
+    assert.equal(res.headers.get("x-cityscroll-data-plane"), "r2-group-head", path);
+    assert.equal(
+      res.headers.get("x-cityscroll-data-release"),
+      `${PROCUREMENT_MODEL_ID}@${fx.membersMap[PROCUREMENT_MODEL_ID]}`,
+      path,
+    );
+    assert.equal(res.headers.get("x-cityscroll-group-generation"), "3", path);
+    assert.equal(res.headers.get("x-cityscroll-group-epoch"), "2", path);
+    assert.equal(res.headers.get("etag"), `"${part.sha256}"`, path);
+    assert.equal(res.headers.get("content-length"), String(part.bytes), path);
+    const served = Buffer.from(await res.arrayBuffer());
+    assert.equal(sha256(served), part.sha256, path);
+    assert.deepEqual(served, fx.shards[part.path], path);
+    assert.notDeepEqual(served, incumbent.bytes[path], path);
+
+    // The same digest is listed by the public head and its object matches the served bytes.
+    assert.ok(originHead.objects.some((item) => item.sha256 === part.sha256), path);
+    assert.deepEqual(await readback(part.sha256), served, path);
+
+    const headMethod = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${path}`, { method: "HEAD" }), env);
+    assert.equal(headMethod.status, 200, path);
+    assert.equal(headMethod.headers.get("x-cityscroll-data-plane"), "r2-group-head", path);
+    assert.equal(headMethod.headers.get("etag"), `"${part.sha256}"`, path);
+    assert.equal(await headMethod.text(), "");
+
+    const notModified = await handleDataPlaneRequest(
+      new Request(`https://cityscroll.org/${path}`, { headers: { "if-none-match": `"${part.sha256}"` } }),
+      env,
+    );
+    assert.equal(notModified.status, 304, path);
+  }
+});
+
+test("a shard path the verified procurement head does not bind is not answered from the channel", async () => {
+  const incumbent = buildProcurementIncumbent();
+  const stalePath = `${PROCUREMENT_SHARD_DIR}shard-002.json`;
+  assert.ok(incumbent.bytes[stalePath], "the incumbent channel still routes the shard the head dropped");
+
+  const unbound = {
+    "the head binds fewer shards": buildProcurementFixture(),
+    "the manifest binds no parts": buildProcurementFixture({ mutateModelManifest: (doc) => { delete doc.parts; } }),
+    "the manifest binds an empty list": buildProcurementFixture({ mutateModelManifest: (doc) => { doc.parts = []; } }),
+  };
+  for (const [label, fx] of Object.entries(unbound)) {
+    const env = procurementEnv({ ...incumbent.entries, ...fx.entries });
+    const res = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${stalePath}`), env);
+    assert.equal(res.status, 404, label);
+    assert.equal(res.headers.get("cache-control"), "no-store", label);
+    assert.equal(res.headers.get("x-cityscroll-data-plane"), null, label);
+    const body = await res.json();
+    assert.equal(body.error, "data_plane_part_not_in_head", label);
+    assert.equal(body.group, "procurement", label);
+    assert.equal(body.generation, 3, label);
+  }
+
+  // Only the shard directory is claimed: a sibling path keeps its own route resolution.
+  const env = procurementEnv({ ...incumbent.entries, ...unbound["the head binds fewer shards"].entries });
+  for (const sibling of ["data/shared_procurement_read_model_other.json", "data/shared_procurement_read_modelx/shard-000.json"]) {
+    assert.equal(await handleDataPlaneRequest(new Request(`https://cityscroll.org/${sibling}`), env), null, sibling);
+  }
+});
+
+test("procurement documents and shards fall back to the incumbent channel route when the head cannot be verified", async () => {
   const incumbent = buildProcurementIncumbent();
   const fx = buildProcurementFixture();
   const withHead = (mutate) => {
@@ -652,7 +785,8 @@ test("procurement documents fall back to the incumbent channel route when the he
       ...fx.entries,
       "production/heads/procurement.json": headBytes,
     });
-    // Both documents fall back together: a head missing one member never serves the other from the head.
+    // Both documents and every shard fall back together: a head missing one member never serves the
+    // other, or a shard, from the head.
     await assertServesProcurementIncumbent(env, incumbent, label);
   }
 });
@@ -679,4 +813,70 @@ test("a verified procurement head naming a missing object fails closed instead o
   const intact = await handleDataPlaneRequest(new Request("https://cityscroll.org/data/money_award_links.json"), env);
   assert.equal(intact.status, 200);
   assert.equal(intact.headers.get("x-cityscroll-data-plane"), "r2-group-head");
+});
+
+test("a verified procurement head naming a missing shard part answers 503 no-store instead of the channel shard", async () => {
+  const incumbent = buildProcurementIncumbent();
+  const fx = buildProcurementFixture();
+  const [missingPart, intactPart] = Object.keys(fx.shards);
+  const entries = { ...incumbent.entries, ...fx.entries };
+  delete entries[`production/objects/${sha256(fx.shards[missingPart])}`];
+  const env = procurementEnv(entries);
+
+  const missing = await handleDataPlaneRequest(new Request(`https://cityscroll.org/data/${missingPart}`), env);
+  assert.equal(missing.status, 503);
+  assert.equal(missing.headers.get("cache-control"), "no-store");
+  assert.equal(missing.headers.get("x-cityscroll-data-plane"), null);
+  const body = await missing.json();
+  assert.equal(body.error, "data_plane_object_missing");
+  assert.equal(body.group, "procurement");
+  assert.equal(body.served_path, `data/${missingPart}`);
+  assert.notEqual(JSON.stringify(body), incumbent.bytes[`data/${missingPart}`].toString("utf8"));
+
+  // The rest of the generation is still served from the head.
+  for (const path of [`data/${intactPart}`, "data/shared_procurement_read_model.json"]) {
+    const intact = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${path}`), env);
+    assert.equal(intact.status, 200, path);
+    assert.equal(intact.headers.get("x-cityscroll-data-plane"), "r2-group-head", path);
+  }
+});
+
+test("a verified procurement head whose shard binding cannot be read answers 503 no-store", async () => {
+  const incumbent = buildProcurementIncumbent();
+  const shardPath = "shared_procurement_read_model/shard-000.json";
+  const withManifest = (mutateModelManifest) => ({
+    ...incumbent.entries,
+    ...buildProcurementFixture({ mutateModelManifest }).entries,
+  });
+  const intact = buildProcurementFixture();
+  const withoutObject = (digest) => {
+    const entries = { ...incumbent.entries, ...intact.entries };
+    assert.ok(entries[`production/objects/${digest}`]);
+    delete entries[`production/objects/${digest}`];
+    return entries;
+  };
+  const intactDescriptor = JSON.parse(intact.entries[`production/objects/${intact.descriptorSha}`].toString("utf8"));
+  const modelManifestSha = intactDescriptor.members.find((row) => row.dataset_id === PROCUREMENT_MODEL_ID).manifest_sha256;
+
+  const broken = {
+    "parts is not a list": withManifest((doc) => { doc.parts = { [shardPath]: doc.parts[0] }; }),
+    "part digest is malformed": withManifest((doc) => { doc.parts[0].sha256 = "not-a-digest"; }),
+    "part size is missing": withManifest((doc) => { delete doc.parts[0].bytes; }),
+    "part size is negative": withManifest((doc) => { doc.parts[0].bytes = -1; }),
+    "one path is bound twice": withManifest((doc) => { doc.parts.push({ ...doc.parts[1], path: shardPath }); }),
+    "manifest names another dataset": withManifest((doc) => { doc.dataset_id = "contracts-award-links"; }),
+    "descriptor object is absent": withoutObject(intact.descriptorSha),
+    "member manifest object is absent": withoutObject(modelManifestSha),
+  };
+
+  for (const [label, entries] of Object.entries(broken)) {
+    const res = await handleDataPlaneRequest(
+      new Request(`https://cityscroll.org/data/${shardPath}`),
+      procurementEnv(entries),
+    );
+    assert.equal(res.status, 503, label);
+    assert.equal(res.headers.get("cache-control"), "no-store", label);
+    assert.equal(res.headers.get("x-cityscroll-data-plane"), null, label);
+    assert.equal((await res.json()).error, "data_plane_object_missing", label);
+  }
 });
