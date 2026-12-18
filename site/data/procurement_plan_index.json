@@ -3,9 +3,9 @@
   "fiscal_year": 2027,
   "source_manifest": {
     "path": "site/data/procurement_planning_payload.json",
-    "sha256": "c7d4c90063c54e9a8174492ca5087090b4b7f073463a484851a7196f997ce736",
-    "generated_at": "2026-12-15T16:20:16Z",
-    "plans_rows": 11834
+    "sha256": "fe1a6a79c20ccb676331a178e1e628a6b4f82a9c561d4f454c6df154c947033b",
+    "generated_at": "2026-12-18T13:13:24Z",
+    "plans_rows": 11867
   },
   "rule": {
     "agency_code": "publisher workbook file-name prefix, upper-cased (ACS_LL1_FY27.xlsx -> ACS)",
@@ -13,8 +13,8 @@
     "agency_id": "exactAgency() over worker/src/data/agency_crosswalk.json, by code then by Local Law 1 workbook label; ambiguous or absent stays null"
   },
   "totals": {
-    "rows_held": 11834,
-    "rows_listable": 11834,
+    "rows_held": 11867,
+    "rows_listable": 11867,
     "withheld": {
       "workbook_list_row": 0
     },
@@ -25,9 +25,9 @@
         "workbooks": 32
       },
       "ll63": {
-        "rows_held": 9002,
-        "rows_listable": 9002,
-        "workbooks": 102
+        "rows_held": 9035,
+        "rows_listable": 9035,
+        "workbooks": 103
       }
     }
   },
@@ -37,7 +37,7 @@
   "shards": [
     {
       "path": "site/data/procurement_planning_payload/plans-000.json",
-      "sha256": "5a9634761ec45a94848f751296b019d0a194bd7324a7d75be7eab5b0d7f6b906",
+      "sha256": "082fa63b2b352a3ef400ba4677a93a193d6ad9e1df731df80bd4bf778e4390d7",
       "rows": 10000,
       "agency_codes": [
         "ACS",
@@ -86,8 +86,8 @@
     },
     {
       "path": "site/data/procurement_planning_payload/plans-001.json",
-      "sha256": "598832db60f7eac57f32c3d56d6fe17228b500970f753eafb76ef3a3b73b394e",
-      "rows": 1834,
+      "sha256": "cefa2330355562558f0d46bc1764e40ec5794ba4486a80a7295ed72aae83f936",
+      "rows": 1867,
       "agency_codes": [
         "DPR",
         "DSNY",
@@ -587,8 +587,8 @@
         "DDC",
         "DEPARTMENT OF DESIGN AND CONSTRUCTION"
       ],
-      "rows_held": 1126,
-      "rows_listable": 1126,
+      "rows_held": 1148,
+      "rows_listable": 1148,
       "withheld": {
         "workbook_list_row": 0
       },
@@ -600,7 +600,7 @@
           ]
         },
         "ll63": {
-          "rows_listable": 976,
+          "rows_listable": 998,
           "workbooks": [
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DDC_FY27LL63_NP_ADFY.xlsx",
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DDC_FY27LL63_RE_ADFY.xlsx",
@@ -614,16 +614,16 @@
         "2": 327,
         "3": 130,
         "4": 260,
-        "not_published": 188
+        "not_published": 210
       },
       "industries": {
         "Construction Services": 120,
         "Professional Services": 30,
-        "not_published": 976
+        "not_published": 998
       },
       "estimated_amount": {
         "published": 59,
-        "not_published": 1067
+        "not_published": 1089
       },
       "quality_flags": {
         "published_term_end_before_start": 1
@@ -1104,8 +1104,8 @@
         "DEPARTMENT OF TRANSPORTATION",
         "DOT"
       ],
-      "rows_held": 2743,
-      "rows_listable": 2743,
+      "rows_held": 2746,
+      "rows_listable": 2746,
       "withheld": {
         "workbook_list_row": 0
       },
@@ -1117,7 +1117,7 @@
           ]
         },
         "ll63": {
-          "rows_listable": 2655,
+          "rows_listable": 2658,
           "workbooks": [
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DOT_FY27LL63_NP_ADFY.xlsx",
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DOT_FY27LL63_RE_ADFY.xlsx",
@@ -1131,18 +1131,18 @@
         "2": 945,
         "3": 341,
         "4": 377,
-        "not_published": 124
+        "not_published": 127
       },
       "industries": {
         "Construction Services": 7,
         "Goods <$1 million": 1,
         "Professional Services": 53,
         "Standard Services": 27,
-        "not_published": 2655
+        "not_published": 2658
       },
       "estimated_amount": {
         "published": 85,
-        "not_published": 2658
+        "not_published": 2661
       },
       "quality_flags": {},
       "shards": [
@@ -1205,14 +1205,14 @@
         "DPR C",
         "DPR CAPITAL"
       ],
-      "rows_held": 1597,
-      "rows_listable": 1597,
+      "rows_held": 1602,
+      "rows_listable": 1602,
       "withheld": {
         "workbook_list_row": 0
       },
       "by_source": {
         "ll63": {
-          "rows_listable": 1597,
+          "rows_listable": 1602,
           "workbooks": [
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DPRC_FY27LL63_NP_ADFY.xlsx",
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DPRC_FY27LL63_RE_ADFY.xlsx",
@@ -1226,14 +1226,14 @@
         "2": 30,
         "3": 93,
         "4": 76,
-        "not_published": 89
+        "not_published": 94
       },
       "industries": {
-        "not_published": 1597
+        "not_published": 1602
       },
       "estimated_amount": {
         "published": 0,
-        "not_published": 1597
+        "not_published": 1602
       },
       "quality_flags": {
         "published_term_end_before_start": 6
@@ -1298,8 +1298,8 @@
         "DEPARTMENT OF SANITATION",
         "DSNY"
       ],
-      "rows_held": 94,
-      "rows_listable": 94,
+      "rows_held": 95,
+      "rows_listable": 95,
       "withheld": {
         "workbook_list_row": 0
       },
@@ -1311,7 +1311,7 @@
           ]
         },
         "ll63": {
-          "rows_listable": 57,
+          "rows_listable": 58,
           "workbooks": [
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DSNY_FY27LL63_NP_ADFY.xlsx",
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/DSNY_FY27LL63_RE_ADFY.xlsx",
@@ -1325,18 +1325,18 @@
         "2": 12,
         "3": 7,
         "4": 8,
-        "not_published": 33
+        "not_published": 34
       },
       "industries": {
         "Construction Services": 6,
         "Goods <$1 million": 2,
         "Professional Services": 22,
         "Standard Services": 7,
-        "not_published": 57
+        "not_published": 58
       },
       "estimated_amount": {
         "published": 37,
-        "not_published": 57
+        "not_published": 58
       },
       "quality_flags": {},
       "shards": [
@@ -1510,8 +1510,8 @@
         "HOUSING PRESERVATION AND DEVELOPMENT",
         "HPD"
       ],
-      "rows_held": 67,
-      "rows_listable": 67,
+      "rows_held": 69,
+      "rows_listable": 69,
       "withheld": {
         "workbook_list_row": 0
       },
@@ -1523,8 +1523,9 @@
           ]
         },
         "ll63": {
-          "rows_listable": 33,
+          "rows_listable": 35,
           "workbooks": [
+            "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/HPD_FY27LL63_RE_ADFY.xlsx",
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/HPD_LL63_FY27_New.xlsx",
             "https://www.nyc.gov/assets/mocs/downloads/Resources/ll63/2027fy/HPD_LL63_FY27_RE.xlsx"
           ]
@@ -1535,18 +1536,18 @@
         "2": 6,
         "3": 25,
         "4": 18,
-        "not_published": 8
+        "not_published": 10
       },
       "industries": {
         "Construction Services": 2,
         "Goods <$1 million": 12,
         "Professional Services": 19,
         "Standard Services": 1,
-        "not_published": 33
+        "not_published": 35
       },
       "estimated_amount": {
         "published": 33,
-        "not_published": 34
+        "not_published": 36
       },
       "quality_flags": {},
       "shards": [

@@ -38,7 +38,7 @@ test("(viii) unchanged link set is unchanged when recorded notes match the page"
   assert.equal(r.indexes[0].notes_not_recorded, 0);
   assert.equal(r.indexes[1].notes_not_recorded, 0);
   assert.equal(r.indexes[0].recorded_workbooks, 32);
-  assert.equal(r.indexes[1].recorded_workbooks, 102);
+  assert.equal(r.indexes[1].recorded_workbooks, 103);
   assert.equal(exitCodeFor(r), EXIT.clean);
 });
 
@@ -78,8 +78,8 @@ test("(viii) the retained index pages match the refreshed FY2027 collection", ()
   assert.equal(r.indexes[1].status, "unchanged");
   assert.equal(r.indexes[1].added.length, 0);
   assert.equal(r.indexes[1].removed.length, 0);
-  assert.equal(r.indexes[1].recorded_workbooks, 102);
-  assert.equal(r.indexes[1].observed_workbooks, 102);
+  assert.equal(r.indexes[1].recorded_workbooks, 103);
+  assert.equal(r.indexes[1].observed_workbooks, 103);
   const links = extractIndexLinks(ll1, "https://www.nyc.gov/site/mocs/resources/m-wbe-ll1.page");
   assert.equal(links.find((l) => l.url.endsWith("/HPD_LL1_FY27.xlsx")).note, "(updated 7/20/2026)");
   assert.ok(extractIndexLinks(ll63, "https://www.nyc.gov/site/mocs/resources/standard-prof-services-ll63.page")
