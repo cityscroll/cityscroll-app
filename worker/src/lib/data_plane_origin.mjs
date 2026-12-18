@@ -15,7 +15,7 @@ import {
 } from "./data_plane_manifest.mjs";
 import { handleGroupReadRequest, isGroupReadPath } from "./data_plane_groups.mjs";
 import {
-  handleCheckbookProductionHeadDataRequest,
+  handleProductionHeadDataRequest,
   handlePublicGroupReleaseRead,
 } from "./data_plane_production_head.mjs";
 
@@ -86,7 +86,7 @@ export async function handleDataPlaneRequest(request, env, {
     return handleGroupReadRequest(request, env, servedPath, { loadChannel: groupLoadChannel });
   }
 
-  const productionHeadResponse = await handleCheckbookProductionHeadDataRequest(request, env, servedPath);
+  const productionHeadResponse = await handleProductionHeadDataRequest(request, env, servedPath);
   if (productionHeadResponse) return productionHeadResponse;
 
   const channel = env.DATA_PLANE_CHANNEL || "production";

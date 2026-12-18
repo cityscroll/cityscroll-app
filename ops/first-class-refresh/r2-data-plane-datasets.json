@@ -1457,6 +1457,8 @@
         "site/data/land_project_catalog.json"
       ],
       "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py",
+        "ops/dagster/tests/test_land_publisher.py",
         "tools/build_district_activity.mjs",
         "tools/build_land_place_membership.mjs",
         "tools/build_land_project_catalog.mjs",
@@ -1483,7 +1485,8 @@
         "site/property_capability_page.mjs",
         "site/resident_snapshot_queries.mjs",
         "tools/lib/public_release_manifest.mjs",
-        "worker/src/lib/compile.mjs"
+        "worker/src/lib/compile.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ]
     },
     {
@@ -1905,6 +1908,8 @@
         "site/data/zap_projects_warehouse_lookup.json"
       ],
       "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py",
+        "ops/dagster/tests/test_land_publisher.py",
         "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
         "tools/build_agency_constellation_documents.mjs",
         "tools/build_bbl_mappluto_centroids.mjs",
@@ -1949,6 +1954,7 @@
         "site/app/land.mjs",
         "site/land_project_catalog.mjs",
         "site/notice_land_spine.mjs",
+        "worker/src/lib/data_plane_production_head.mjs",
         "worker/src/lib/zap_projects_lookup_kv.mjs",
         "worker/src/lib/zap_warehouse_lookup.mjs",
         "worker/src/project_connections.mjs"
