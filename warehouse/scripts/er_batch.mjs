@@ -28,6 +28,11 @@ import {
 } from "../lib/catalog.mjs";
 import { queryWarehouse } from "../lib/query.mjs";
 import {
+  loadDefaultErWasm,
+  normalizeErEngine,
+  resolveErEngine,
+} from "../../entity_resolution/index.mjs";
+import {
   runErBatch,
   OCP_SOURCE_SYSTEM,
   DOING_BUSINESS_SOURCE_SYSTEM,
@@ -47,6 +52,7 @@ import {
 
 const ROOT = REPO_ROOT;
 export { MAX_LIVE_OCP_ROWS };
+export const DEFAULT_ER_ENGINE = "wasm";
 const OCP_SAMPLE = path.join(
   WAREHOUSE_DIR,
   "fixtures",
@@ -75,6 +81,7 @@ function parseArgs(argv) {
     snapshotDate: null,
     reviewReceipt: null,
     resume: false,
+    engine: null,
   };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
@@ -85,6 +92,7 @@ function parseArgs(argv) {
     else if (a === "--limit") out.limit = Number(argv[++i]);
     else if (a === "--snapshot-date") out.snapshotDate = String(argv[++i]);
     else if (a === "--review-receipt") out.reviewReceipt = String(argv[++i]);
+    else if (a === "--engine") out.engine = String(argv[++i]);
     else if (a === "--help" || a === "-h") out.help = true;
   }
   if (!Number.isFinite(out.limit) || out.limit < 1) {
@@ -370,7 +378,7 @@ function loadQualityReview(reviewPath, { metrics, sourceFetch }) {
   };
 }
 
-function main(argv = process.argv) {
+async function main(argv = process.argv) {
   const startedNs = process.hrtime.bigint();
   const args = parseArgs(argv);
   if (args.help) {
@@ -380,12 +388,28 @@ Usage:
   node warehouse/scripts/er_batch.mjs --from-fixture --limit 25
   node warehouse/scripts/er_batch.mjs --limit 200
   node warehouse/scripts/er_batch.mjs --limit 200 --resume
+  node warehouse/scripts/er_batch.mjs --limit 200 --engine js
 
 Prefer the capped runner:
   warehouse/.venv/bin/python warehouse/scripts/er_batch_run.py --from-fixture --limit 25
 `);
     return 0;
   }
+
+  const requestedEngine =
+    args.engine != null
+      ? normalizeErEngine(args.engine, DEFAULT_ER_ENGINE)
+      : resolveErEngine(process.env, DEFAULT_ER_ENGINE);
+  let adapter = null;
+  let engineLoadError = null;
+  if (requestedEngine !== "js") {
+    try {
+      adapter = await loadDefaultErWasm();
+    } catch (err) {
+      engineLoadError = err?.message || String(err);
+    }
+  }
+  const engineEvents = [];
 
   const mode = args.fromFixture ? "fixture" : "warehouse";
   const sourceSnapshot = args.fromFixture
@@ -482,6 +506,10 @@ Prefer the capped runner:
           : `WH-04 warehouse slice limit=${args.limit} snapshot=${pinnedSnapshot.source_snapshot_hash}`,
       priorEntityLinks: args.fromFixture ? [] : loadWarehousePriorLinks(),
       watermarks,
+      engine: requestedEngine,
+      adapter,
+      engineLoadError,
+      onTelemetry: (event) => engineEvents.push(event),
     });
     writeJsonl(path.join(stageDir, "entity_link.jsonl"), batch.entity_links);
     writeJsonl(
@@ -549,6 +577,27 @@ Prefer the capped runner:
 
   const runtimeMs = Number(process.hrtime.bigint() - startedNs) / 1_000_000;
   const promotion = promotionDecision({ limit: args.limit });
+  const scoringEngine =
+    batch.scoring_engine ||
+    {
+      requested: batch.metrics.engine_requested ?? requestedEngine,
+      used: batch.metrics.engine_used ?? (resumed ? null : requestedEngine),
+      fallback: batch.metrics.engine_fallback ?? false,
+      fallback_count: batch.metrics.engine_fallback_count ?? 0,
+      fallback_stage: batch.metrics.engine_fallback_stage ?? null,
+      fallback_reason:
+        batch.metrics.engine_fallback_reason ??
+        (engineLoadError ? `load: ${engineLoadError}` : null),
+      pairs: batch.metrics.engine_pairs ?? batch.metrics.pair_candidates ?? null,
+      js_pairs: batch.metrics.engine_js_pairs ?? null,
+      wasm_pairs: batch.metrics.engine_wasm_pairs ?? 0,
+      oracle_checked_pairs: batch.metrics.engine_oracle_checked_pairs ?? 0,
+      shadow_mismatches: batch.metrics.engine_shadow_mismatches ?? 0,
+      adapter_version: batch.metrics.engine_adapter_version ?? adapter?.version ?? null,
+    };
+  scoringEngine.telemetry_events = engineEvents
+    .map((event) => event?.event)
+    .filter(Boolean);
   const receipt = {
     schema_version: 1,
     phase: "WH-04",
@@ -567,6 +616,8 @@ Prefer the capped runner:
     promotion,
     source_fetch: sourceFetch,
     metrics: batch.metrics,
+    engine: scoringEngine.used,
+    scoring_engine: scoringEngine,
     provenance: batch.provenance,
     link_supersessions: batch.entity_link_supersessions,
     resolution_run_id: batch.resolution_run?.id || null,
@@ -590,6 +641,7 @@ Prefer the capped runner:
         "vendorStem / VENDOR_STEM_METHOD",
         "generateCandidates (token_v0)",
         "scorePair (conventional_v2)",
+        "blockAndScore Rust/WASM batch + JS oracle check",
         "canonicalAgency",
       ],
       worker_entity_link: ["buildExactStemAutoCase", "canonicalVendorIdForStem"],
@@ -636,12 +688,14 @@ const isMain =
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (isMain) {
-  try {
-    process.exitCode = main();
-  } catch (err) {
-    console.error(err?.stack || String(err));
-    process.exitCode = 1;
-  }
+  main()
+    .then((code) => {
+      process.exitCode = code;
+    })
+    .catch((err) => {
+      console.error(err?.stack || String(err));
+      process.exitCode = 1;
+    });
 }
 
 export {

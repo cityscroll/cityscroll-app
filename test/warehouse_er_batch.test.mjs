@@ -17,6 +17,8 @@ import {
   observationFromOcpRow,
   buildVendorStemLinks,
   scoreObservationPairs,
+  scoreObservationPairsWithEngine,
+  scoreObservationPairsWithJs,
   vendorStem,
   canonicalVendorIdForStem,
   ER_BATCH_VERSION,
@@ -40,6 +42,8 @@ import {
   vendorStem as erVendorStem,
   generateCandidates,
   scorePair,
+  loadDefaultErWasm,
+  createErWasmAdapter,
 } from "../entity_resolution/index.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -327,6 +331,190 @@ describe("WH-04 pure ER batch (reuse entity_resolution)", () => {
   });
 });
 
+describe("WH-04 Rust/WASM vendor scoring with JS oracle", () => {
+  const vendorRows = () => [
+    {
+      request_id: "PIN1",
+      vendor_name: "ACME WIDGETS INC",
+      agency_name: "Department of Citywide Administrative Services",
+      pin: "85624B0001",
+    },
+    {
+      request_id: "PIN2",
+      vendor_name: "NORTH STAR ANALYTICS LLC",
+      agency_name: "DCAS",
+      pin: "85624B0001",
+    },
+    {
+      request_id: "PIN3",
+      vendor_name: "ACME WIDGETS INCORPORATED",
+      agency_name: "DCAS",
+      pin: "85624B0002",
+    },
+    {
+      request_id: "PIN4",
+      vendor_name: "UNRELATED HOLDINGS LLC",
+      agency_name: "DOT",
+      pin: "85624B0009",
+    },
+  ];
+
+  it("scores eligible vendor batches through WASM with ordered receipt parity", async () => {
+    const adapter = await loadDefaultErWasm();
+    const rows = vendorRows();
+    const doingBusinessRows = [
+      { organization_name: "ACME WIDGETS INC", ownership_structure_code: "COR" },
+    ];
+    const fixedNow = "2026-08-02T00:00:00.000Z";
+    const jsBatch = runErBatch({
+      ocpRows: rows,
+      doingBusinessRows,
+      now: fixedNow,
+    });
+    const wasmBatch = runErBatch({
+      ocpRows: rows,
+      doingBusinessRows,
+      engine: "wasm",
+      adapter,
+      now: fixedNow,
+    });
+
+    assert.equal(wasmBatch.metrics.engine_requested, "wasm");
+    assert.equal(wasmBatch.metrics.engine_used, "wasm");
+    assert.equal(wasmBatch.metrics.engine_fallback, false);
+    assert.equal(wasmBatch.metrics.engine_fallback_count, 0);
+    assert.equal(wasmBatch.metrics.engine_fallback_stage, null);
+    assert.equal(wasmBatch.metrics.engine_pairs, wasmBatch.metrics.pair_candidates);
+    assert.equal(wasmBatch.metrics.engine_wasm_pairs, wasmBatch.metrics.pair_candidates);
+    assert.equal(
+      wasmBatch.metrics.engine_oracle_checked_pairs,
+      wasmBatch.metrics.pair_candidates
+    );
+    assert.equal(wasmBatch.scoring_engine.adapter_version, adapter.version);
+
+    assert.deepEqual(wasmBatch.pair_receipts, jsBatch.pair_receipts);
+    assert.deepEqual(wasmBatch.entity_links, jsBatch.entity_links);
+    assert.deepEqual(wasmBatch.canonical_entities, jsBatch.canonical_entities);
+    assert.deepEqual(
+      wasmBatch.entity_link_supersessions,
+      jsBatch.entity_link_supersessions
+    );
+    assert.equal(identityPublicationFindings(wasmBatch).length, 0);
+
+    const pinPair = wasmBatch.pair_receipts.find(
+      (pair) => pair.method === "scoped_authority_key_equal_v1"
+    );
+    assert.ok(pinPair, "shared PIN attribute must drive the authority-key decision");
+    assert.equal(pinPair.decision, "same");
+  });
+
+  it("falls back deterministically to JS on corrupt module, unsupported entity and discrepant pair", async () => {
+    const rows = vendorRows();
+    const fixedNow = "2026-08-02T00:00:00.000Z";
+    const oracle = runErBatch({ ocpRows: rows, now: fixedNow });
+
+    await assert.rejects(() =>
+      createErWasmAdapter(new Uint8Array([0, 1, 2, 3, 4]))
+    );
+
+    const loadFallback = runErBatch({
+      ocpRows: rows,
+      engine: "wasm",
+      adapter: null,
+      engineLoadError: "corrupt wasm module",
+      now: fixedNow,
+    });
+    assert.equal(loadFallback.metrics.engine_used, "js");
+    assert.equal(loadFallback.metrics.engine_fallback, true);
+    assert.equal(loadFallback.metrics.engine_fallback_count, 1);
+    assert.equal(loadFallback.metrics.engine_fallback_stage, "load");
+    assert.match(loadFallback.metrics.engine_fallback_reason, /corrupt wasm module/);
+    assert.deepEqual(loadFallback.pair_receipts, oracle.pair_receipts);
+    assert.equal(identityPublicationFindings(loadFallback).length, 0);
+
+    const trapEvents = [];
+    const trapFallback = runErBatch({
+      ocpRows: rows,
+      engine: "wasm",
+      adapter: {
+        version: "stub",
+        blockAndScore() {
+          throw new Error("simulated wasm trap");
+        },
+      },
+      onTelemetry: (event) => trapEvents.push(event),
+      now: fixedNow,
+    });
+    assert.equal(trapFallback.metrics.engine_used, "js");
+    assert.equal(trapFallback.metrics.engine_fallback, true);
+    assert.equal(trapFallback.metrics.engine_fallback_count, 1);
+    assert.equal(trapFallback.metrics.engine_fallback_stage, "exec");
+    assert.ok(
+      trapEvents.some(
+        (event) => event.event === "er_wasm_fallback" && event.stage === "exec"
+      )
+    );
+    assert.deepEqual(trapFallback.pair_receipts, oracle.pair_receipts);
+
+    const adapter = await loadDefaultErWasm();
+    const observations = rows.map(observationFromOcpRow);
+    const unsupported = scoreObservationPairsWithEngine(observations, {
+      engine: "wasm",
+      adapter,
+      entityType: "agency",
+    });
+    assert.equal(unsupported.engine.used, "js");
+    assert.equal(unsupported.engine.fallback, true);
+    assert.equal(unsupported.engine.fallback_stage, "eligibility");
+    assert.match(unsupported.engine.fallback_reason, /unsupported entity type/);
+    assert.deepEqual(
+      unsupported.pairs,
+      scoreObservationPairsWithJs(observations, { entityType: "agency" })
+    );
+
+    const discrepantEvents = [];
+    const discrepantAdapter = {
+      version: adapter.version,
+      blockAndScore(records, opts) {
+        const out = adapter.blockAndScore(records, opts);
+        if (out.length) {
+          const first = out[0];
+          out[0] = {
+            ...first,
+            score: {
+              ...first.score,
+              decision: first.score.decision === "same" ? "different" : "same",
+            },
+          };
+        }
+        return out;
+      },
+    };
+    const discrepantFallback = runErBatch({
+      ocpRows: rows,
+      engine: "wasm",
+      adapter: discrepantAdapter,
+      onTelemetry: (event) => discrepantEvents.push(event),
+      now: fixedNow,
+    });
+    assert.equal(discrepantFallback.metrics.engine_used, "js");
+    assert.equal(discrepantFallback.metrics.engine_fallback, true);
+    assert.equal(discrepantFallback.metrics.engine_fallback_count, 1);
+    assert.equal(discrepantFallback.metrics.engine_fallback_stage, "exec");
+    assert.match(
+      discrepantFallback.metrics.engine_fallback_reason,
+      /differs from the JS oracle/
+    );
+    assert.deepEqual(discrepantFallback.pair_receipts, oracle.pair_receipts);
+    assert.equal(identityPublicationFindings(discrepantFallback).length, 0);
+    assert.ok(
+      discrepantEvents.some(
+        (event) => event.event === "er_wasm_fallback" && event.stage === "exec"
+      )
+    );
+  });
+});
+
 describe("WH-04 fixtures + capped runner layout", () => {
   it("enforces the 200-row live OCP cap even with a headroom override", () => {
     assert.equal(
@@ -371,6 +559,63 @@ describe("WH-04 fixtures + capped runner layout", () => {
       existsSync(join(WAREHOUSE_DIR, "scripts", "verify_er_batch_receipt.py"))
     );
     assert.equal(ER_BATCH_VERSION, "wh04_er_batch_v1");
+  });
+
+  it("regular CLI defaults to WASM and keeps an explicit JS rollback", () => {
+    const script = join(WAREHOUSE_DIR, "scripts", "er_batch.mjs");
+    withScratchWarehouseRoot(() => {
+      const env = { ...process.env };
+      delete env.ER_ENGINE;
+      delete env.CITYSCROLL_ER_ENGINE;
+      const args = [
+        script,
+        "--from-fixture",
+        "--limit",
+        "25",
+        "--skip-materialize",
+        "--snapshot-date",
+        "fixture",
+      ];
+      const wasmRun = spawnSync("node", args, {
+        cwd: ROOT,
+        encoding: "utf8",
+        env,
+      });
+      assert.equal(wasmRun.status, 0, wasmRun.stderr || wasmRun.stdout);
+      const wasmReceipt = JSON.parse(
+        readFileSync(
+          join(WAREHOUSE_DIR, "receipts", "wh04_er_batch_fixture.json"),
+          "utf8"
+        )
+      );
+      assert.equal(wasmReceipt.engine, "wasm");
+      assert.equal(wasmReceipt.metrics.engine_requested, "wasm");
+      assert.equal(wasmReceipt.metrics.engine_used, "wasm");
+      assert.equal(wasmReceipt.metrics.engine_fallback, false);
+      assert.equal(wasmReceipt.metrics.engine_fallback_count, 0);
+      assert.equal(
+        wasmReceipt.metrics.engine_oracle_checked_pairs,
+        wasmReceipt.metrics.pair_candidates
+      );
+
+      const rollbackRun = spawnSync("node", [...args, "--engine", "js"], {
+        cwd: ROOT,
+        encoding: "utf8",
+        env,
+      });
+      assert.equal(rollbackRun.status, 0, rollbackRun.stderr || rollbackRun.stdout);
+      const rollbackReceipt = JSON.parse(
+        readFileSync(
+          join(WAREHOUSE_DIR, "receipts", "wh04_er_batch_fixture.json"),
+          "utf8"
+        )
+      );
+      assert.equal(rollbackReceipt.engine, "js");
+      assert.equal(rollbackReceipt.metrics.engine_requested, "js");
+      assert.equal(rollbackReceipt.metrics.engine_used, "js");
+      assert.equal(rollbackReceipt.metrics.engine_fallback, false);
+      assert.equal(rollbackReceipt.metrics.engine_fallback_count, 0);
+    });
   });
 
   it("verifies the committed 200-row receipt without requiring local parquet", () => {

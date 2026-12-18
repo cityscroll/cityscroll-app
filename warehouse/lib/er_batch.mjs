@@ -34,7 +34,9 @@ import {
   FEATURES_VERSION,
   POLICIES_VERSION,
   conventionalV2Scorer,
+  normalizeErEngine,
 } from "../../entity_resolution/index.mjs";
+import { sharedBlockKeys } from "../../entity_resolution/eval/blockers/token_v0.mjs";
 import {
   buildLinkSupersessions,
   annotateLinkSupersession,
@@ -431,13 +433,43 @@ export function buildAgencyLinks(observations) {
   return links;
 }
 
-/**
- * Run token_v0 candidates + conventional scorePair over observations.
- * Emits pair receipts (not all become entity_link rows).
- * @param {Array<object>} observations
- * @param {{ entityType?: string }} [opts]
- */
-export function scoreObservationPairs(observations, opts = {}) {
+/** Exact scoring inputs used by the original JS pair oracle. */
+function scoringInputs(left, right) {
+  return {
+    left: {
+      display_name: left.display_name || left.vendor_name,
+      vendor_name: left.vendor_name,
+      entity_type: left.entity_type || "vendor",
+      attrs: { pin: left.pin },
+    },
+    right: {
+      display_name: right.display_name || right.vendor_name,
+      vendor_name: right.vendor_name,
+      entity_type: right.entity_type || "vendor",
+      attrs: { pin: right.pin },
+    },
+  };
+}
+
+function pairReceiptFromScore({ left, right, shared_keys, blocker, score }) {
+  return {
+    left_source_record_id: left.source_record_id || null,
+    right_source_record_id: right.source_record_id || null,
+    left_vendor_name: left.vendor_name || left.display_name || null,
+    right_vendor_name: right.vendor_name || right.display_name || null,
+    left_stem: vendorStem(left.vendor_name || left.display_name),
+    right_stem: vendorStem(right.vendor_name || right.display_name),
+    shared_keys: shared_keys || [],
+    blocker: blocker || "token_v0",
+    decision: score.decision,
+    confidence: score.confidence,
+    method: score.method,
+    matcher_version: score.matcher_version || MATCHERS_VERSION,
+  };
+}
+
+/** Synchronous JS oracle retained for rollback and WASM score verification. */
+function legacyScoreObservationPairs(observations, opts = {}) {
   const list = Array.isArray(observations) ? observations : [];
   const candidates = generateCandidates(list, {
     blocker: "token_v0",
@@ -447,36 +479,357 @@ export function scoreObservationPairs(observations, opts = {}) {
   for (const cand of candidates) {
     const left = cand.left || {};
     const right = cand.right || {};
-    const scored = scorePair(
-      {
-        display_name: left.display_name || left.vendor_name,
-        vendor_name: left.vendor_name,
-        entity_type: left.entity_type || "vendor",
-        attrs: { pin: left.pin },
-      },
-      {
-        display_name: right.display_name || right.vendor_name,
-        vendor_name: right.vendor_name,
-        entity_type: right.entity_type || "vendor",
-        attrs: { pin: right.pin },
-      }
+    const inputs = scoringInputs(left, right);
+    const scored = scorePair(inputs.left, inputs.right);
+    pairs.push(
+      pairReceiptFromScore({
+        left,
+        right,
+        shared_keys: cand.shared_keys,
+        blocker: cand.blocker,
+        score: scored,
+      })
     );
-    pairs.push({
-      left_source_record_id: left.source_record_id || null,
-      right_source_record_id: right.source_record_id || null,
-      left_vendor_name: left.vendor_name || left.display_name || null,
-      right_vendor_name: right.vendor_name || right.display_name || null,
-      left_stem: vendorStem(left.vendor_name || left.display_name),
-      right_stem: vendorStem(right.vendor_name || right.display_name),
-      shared_keys: cand.shared_keys || [],
-      blocker: cand.blocker || "token_v0",
-      decision: scored.decision,
-      confidence: scored.confidence,
-      method: scored.method,
-      matcher_version: scored.matcher_version || MATCHERS_VERSION,
-    });
   }
   return pairs;
+}
+
+/** Synchronous JS pair scorer (explicit rollback surface). */
+export function scoreObservationPairsWithJs(observations, opts = {}) {
+  return legacyScoreObservationPairs(observations, opts);
+}
+
+function wasmEligible(observations, entityType) {
+  if (entityType !== "vendor") return false;
+  for (const obs of observations) {
+    const et = obs && typeof obs === "object" ? obs.entity_type : null;
+    if (et != null && String(et) !== "" && String(et) !== "vendor") {
+      return false;
+    }
+  }
+  return true;
+}
+
+function resolveObservationAt(list, row, side) {
+  const sideObject = row ? row[side] : null;
+  const index = row ? row[`${side}_index`] : undefined;
+  if (Number.isInteger(index) && index >= 0 && index < list.length) {
+    const obs = list[index];
+    if (sideObject != null && sideObject !== obs) {
+      const expectedId = obs?.source_record_id || "";
+      const gotId = sideObject?.source_record_id || "";
+      if (!expectedId || gotId !== expectedId) {
+        throw new Error(`wasm pair ${side} source id does not match index ${index}`);
+      }
+    }
+    return index;
+  }
+  if (!sideObject || typeof sideObject !== "object") {
+    throw new Error(`wasm pair is missing its ${side} record`);
+  }
+  const byRef = list.indexOf(sideObject);
+  if (byRef >= 0) return byRef;
+  const sourceId = sideObject.source_record_id;
+  if (sourceId) {
+    const byId = list.findIndex((obs) => obs?.source_record_id === sourceId);
+    if (byId >= 0) return byId;
+  }
+  throw new Error(`wasm pair ${side} record is not part of the batch`);
+}
+
+/**
+ * Cross-check every WASM pair against the synchronous JS scorer oracle.
+ * Any shape, ordering, blocking-key or score discrepancy rejects the WASM
+ * result so the caller falls back to the deterministic JS batch.
+ */
+function validateWasmPairs(rows, observations, entityType) {
+  if (!Array.isArray(rows)) {
+    throw new Error("wasm blocker returned a non-array result");
+  }
+  const validated = [];
+  let oracleChecked = 0;
+  let previousLeft = -1;
+  let previousRight = -1;
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    if (!row || typeof row !== "object") {
+      throw new Error(`wasm pair ${i} is not an object`);
+    }
+    const leftIndex = resolveObservationAt(observations, row, "left");
+    const rightIndex = resolveObservationAt(observations, row, "right");
+    if (leftIndex >= rightIndex) {
+      throw new Error(`wasm pair ${i} is not ordered left < right`);
+    }
+    if (
+      leftIndex < previousLeft ||
+      (leftIndex === previousLeft && rightIndex <= previousRight)
+    ) {
+      throw new Error(`wasm pair ${i} is out of deterministic order`);
+    }
+    previousLeft = leftIndex;
+    previousRight = rightIndex;
+
+    const left = observations[leftIndex];
+    const right = observations[rightIndex];
+    if (!Array.isArray(row.shared_keys)) {
+      throw new Error(`wasm pair ${i} is missing blocked shared keys`);
+    }
+    const keys = row.shared_keys;
+    for (let k = 0; k < keys.length; k++) {
+      if (typeof keys[k] !== "string" || !keys[k]) {
+        throw new Error(`wasm pair ${i} has an invalid shared key`);
+      }
+      if (k > 0 && keys[k - 1] >= keys[k]) {
+        throw new Error(`wasm pair ${i} shared keys are not sorted and unique`);
+      }
+    }
+    const expectedKeys = sharedBlockKeys(left, right, entityType);
+    if (
+      keys.length !== expectedKeys.length ||
+      keys.some((key, idx) => key !== expectedKeys[idx])
+    ) {
+      throw new Error(`wasm pair ${i} shared keys differ from token_v0`);
+    }
+
+    const score = row.score;
+    if (!score || typeof score !== "object") {
+      throw new Error(`wasm pair ${i} is missing its score`);
+    }
+    if (!["same", "unresolved", "different"].includes(score.decision)) {
+      throw new Error(`wasm pair ${i} score has an invalid decision`);
+    }
+    if (
+      typeof score.confidence !== "number" ||
+      !Number.isFinite(score.confidence) ||
+      score.confidence < 0 ||
+      score.confidence > 1
+    ) {
+      throw new Error(`wasm pair ${i} score has an invalid confidence`);
+    }
+    if (typeof score.method !== "string" || !score.method) {
+      throw new Error(`wasm pair ${i} score has an invalid method`);
+    }
+    if (score.matcher_version !== MATCHERS_VERSION) {
+      throw new Error(`wasm pair ${i} score has an unexpected matcher version`);
+    }
+
+    const decisionBearing =
+      score.decision !== "unresolved" ||
+      keys.some((key) => key.startsWith("stem:") || key.startsWith("pin:"));
+    if (!decisionBearing) {
+      if (!/_similarity_v0$/.test(score.method)) {
+        throw new Error(`wasm pair ${i} unresolved score has an invalid method`);
+      }
+    } else {
+      const inputs = scoringInputs(left, right);
+      const expected = scorePair(inputs.left, inputs.right);
+      if (
+        expected.decision !== score.decision ||
+        expected.confidence !== score.confidence ||
+        expected.method !== score.method ||
+        (expected.matcher_version || MATCHERS_VERSION) !==
+          (score.matcher_version || MATCHERS_VERSION)
+      ) {
+        throw new Error(
+          `wasm pair ${i} differs from the JS oracle: ` +
+            `expected ${expected.decision}/${expected.confidence}/${expected.method}, ` +
+            `got ${score.decision}/${score.confidence}/${score.method}`
+        );
+      }
+      oracleChecked += 1;
+    }
+
+    validated.push(
+      pairReceiptFromScore({
+        left,
+        right,
+        shared_keys: keys,
+        blocker: row.blocker || "token_v0",
+        score,
+      })
+    );
+  }
+  return { pairs: validated, oracleChecked };
+}
+
+function emptyEngineReport(requested, adapter) {
+  return {
+    requested,
+    used: "js",
+    fallback: false,
+    fallback_count: 0,
+    fallback_stage: null,
+    fallback_reason: null,
+    pairs: 0,
+    js_pairs: 0,
+    wasm_pairs: 0,
+    oracle_checked_pairs: 0,
+    shadow_mismatches: 0,
+    adapter_version: adapter?.version || null,
+  };
+}
+
+/**
+ * Score observation pairs through the injected Rust/WASM adapter when the
+ * workload is an eligible vendor batch. Every returned WASM score is verified
+ * against the synchronous JS oracle; any load, eligibility, shape or parity
+ * problem deterministically falls back to the legacy JS batch.
+ */
+export function scoreObservationPairsWithEngine(observations, opts = {}) {
+  const list = Array.isArray(observations) ? observations : [];
+  const entityType = opts.entityType || "vendor";
+  const onTelemetry =
+    typeof opts.onTelemetry === "function" ? opts.onTelemetry : null;
+  const adapter = opts.adapter || null;
+  const requested =
+    opts.engine != null
+      ? normalizeErEngine(opts.engine, "js")
+      : adapter
+        ? "wasm"
+        : "js";
+  const report = emptyEngineReport(requested, adapter);
+
+  const finishWithJs = ({
+    fallback = false,
+    stage = null,
+    reason = null,
+  } = {}) => {
+    const pairs = legacyScoreObservationPairs(list, { entityType });
+    report.used = "js";
+    report.fallback = fallback;
+    report.fallback_count = fallback ? 1 : 0;
+    report.fallback_stage = stage;
+    report.fallback_reason = reason;
+    report.pairs = pairs.length;
+    report.js_pairs = pairs.length;
+    return { pairs, engine: { ...report } };
+  };
+
+  if (requested === "js") {
+    return finishWithJs();
+  }
+
+  if (requested === "shadow") {
+    const jsPairs = legacyScoreObservationPairs(list, { entityType });
+    report.used = "js";
+    report.pairs = jsPairs.length;
+    report.js_pairs = jsPairs.length;
+    if (adapter) {
+      try {
+        const rows = adapter.blockAndScore(list, { entityType });
+        const checked = validateWasmPairs(rows, list, entityType);
+        const wasmPairs = checked.pairs;
+        report.oracle_checked_pairs = checked.oracleChecked;
+        let mismatches = wasmPairs.length === jsPairs.length ? 0 : 1;
+        if (mismatches === 0) {
+          for (let i = 0; i < jsPairs.length; i++) {
+            const a = jsPairs[i];
+            const b = wasmPairs[i];
+            if (
+              a.left_source_record_id !== b.left_source_record_id ||
+              a.right_source_record_id !== b.right_source_record_id ||
+              a.decision !== b.decision ||
+              a.confidence !== b.confidence ||
+              a.method !== b.method ||
+              a.matcher_version !== b.matcher_version
+            ) {
+              mismatches += 1;
+            }
+          }
+        }
+        report.shadow_mismatches = mismatches;
+        onTelemetry?.({
+          event: "er_shadow",
+          engine: "shadow",
+          match: mismatches === 0,
+          js_pairs: jsPairs.length,
+          wasm_pairs: wasmPairs.length,
+          mismatches,
+        });
+      } catch (err) {
+        onTelemetry?.({
+          event: "er_shadow_error",
+          engine: "shadow",
+          error: err?.message || String(err),
+        });
+      }
+    }
+    return { pairs: jsPairs, engine: { ...report } };
+  }
+
+  // requested === "wasm"
+  if (!adapter) {
+    const reason = opts.engineLoadError
+      ? `load: ${opts.engineLoadError}`
+      : "adapter unavailable";
+    onTelemetry?.({
+      event: "er_wasm_fallback",
+      engine: "wasm",
+      stage: "load",
+      error: reason,
+    });
+    return finishWithJs({ fallback: true, stage: "load", reason });
+  }
+
+  if (!wasmEligible(list, entityType)) {
+    const reason = `unsupported entity type for WASM batch: ${entityType}`;
+    onTelemetry?.({
+      event: "er_wasm_fallback",
+      engine: "wasm",
+      stage: "eligibility",
+      error: reason,
+    });
+    return finishWithJs({ fallback: true, stage: "eligibility", reason });
+  }
+
+  if (typeof adapter.blockAndScore !== "function") {
+    const reason = "adapter does not expose blockAndScore";
+    onTelemetry?.({
+      event: "er_wasm_fallback",
+      engine: "wasm",
+      stage: "load",
+      error: reason,
+    });
+    return finishWithJs({ fallback: true, stage: "load", reason });
+  }
+
+  try {
+    const rows = adapter.blockAndScore(list, { entityType });
+    const checked = validateWasmPairs(rows, list, entityType);
+    const pairs = checked.pairs;
+    report.used = "wasm";
+    report.pairs = pairs.length;
+    report.wasm_pairs = pairs.length;
+    report.oracle_checked_pairs = checked.oracleChecked;
+    onTelemetry?.({
+      event: "er_wasm",
+      engine: "wasm",
+      records: list.length,
+      pairs: pairs.length,
+      oracle_checked_pairs: checked.oracleChecked,
+      adapter_version: report.adapter_version,
+    });
+    return { pairs, engine: { ...report } };
+  } catch (err) {
+    const reason = err?.message || String(err);
+    onTelemetry?.({
+      event: "er_wasm_fallback",
+      engine: "wasm",
+      stage: "exec",
+      error: reason,
+    });
+    return finishWithJs({ fallback: true, stage: "exec", reason });
+  }
+}
+
+/**
+ * Run token_v0 candidates + conventional scorePair over observations.
+ * Emits pair receipts (not all become entity_link rows).
+ * @param {Array<object>} observations
+ * @param {{ entityType?: string, adapter?: object, engine?: string }} [opts]
+ */
+export function scoreObservationPairs(observations, opts = {}) {
+  return scoreObservationPairsWithEngine(observations, opts).pairs;
 }
 
 /**
@@ -635,7 +988,14 @@ export function runErBatch(input = {}) {
   const vendorObs = [...ocpObs, ...dbObs];
   const vendorStemCases = buildVendorStemLinks(vendorObs);
   const agencyCases = buildAgencyLinks(ocpObs);
-  const pairs = scoreObservationPairs(vendorObs, { entityType: "vendor" });
+  const scoring = scoreObservationPairsWithEngine(vendorObs, {
+    entityType: "vendor",
+    adapter: input.adapter,
+    engine: input.engine,
+    engineLoadError: input.engineLoadError,
+    onTelemetry: input.onTelemetry,
+  });
+  const pairs = scoring.pairs;
 
   const stemBySource = new Map();
   for (const c of vendorStemCases) {
@@ -713,6 +1073,19 @@ export function runErBatch(input = {}) {
     vendor_matcher_version: VENDOR_STEM_VERSION,
     agency_method: AGENCY_METHOD,
     matchers_version: MATCHERS_VERSION,
+    engine: scoring.engine.used,
+    engine_requested: scoring.engine.requested,
+    engine_used: scoring.engine.used,
+    engine_fallback: scoring.engine.fallback,
+    engine_fallback_count: scoring.engine.fallback_count,
+    engine_fallback_stage: scoring.engine.fallback_stage,
+    engine_fallback_reason: scoring.engine.fallback_reason,
+    engine_pairs: scoring.engine.pairs,
+    engine_js_pairs: scoring.engine.js_pairs,
+    engine_wasm_pairs: scoring.engine.wasm_pairs,
+    engine_oracle_checked_pairs: scoring.engine.oracle_checked_pairs,
+    engine_shadow_mismatches: scoring.engine.shadow_mismatches,
+    engine_adapter_version: scoring.engine.adapter_version,
   };
 
   const entityLinkRows = allCases.map((c) => {
@@ -836,6 +1209,7 @@ export function runErBatch(input = {}) {
     entity_link_supersessions: supersessionRows,
     provenance,
     metrics,
+    scoring_engine: scoring.engine,
     observations: vendorObs,
   };
   const publicationFindings = identityPublicationFindings(published);
