@@ -19,7 +19,7 @@ import {
   loadPriorObservations,
   observeListedFiles,
 } from "../tools/measure_open_notice_document_listings.mjs";
-import { MAX_DOCUMENT_BYTES } from "../warehouse/lib/navigator_rfx_documents.mjs";
+import { OFFLINE_MAX_DOCUMENT_BYTES } from "../warehouse/lib/navigator_rfx_documents.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -599,7 +599,7 @@ test("normal oversize and login-redirect controls are unchanged under a deadline
       if (url.endsWith("/big")) {
         return Promise.resolve(new Response(null, {
           status: 200,
-          headers: { "content-length": String(MAX_DOCUMENT_BYTES + 1), "content-type": "application/pdf" },
+          headers: { "content-length": String(OFFLINE_MAX_DOCUMENT_BYTES + 1), "content-type": "application/pdf" },
         }));
       }
       return Promise.resolve(new Response(null, {
@@ -617,7 +617,11 @@ test("normal oversize and login-redirect controls are unchanged under a deadline
       stats,
     });
     assert.equal(obs.big.oversize, true);
+    assert.equal(obs.big.max_document_bytes, OFFLINE_MAX_DOCUMENT_BYTES);
     assert.equal(isCompleteObservation(obs.big), true);
+    assert.equal(isCompleteObservation({ oversize: true }), false);
+    assert.equal(isCompleteObservation({ oversize: true, max_document_bytes: 20 * 1024 * 1024 }), false);
+    assert.equal(isCompleteObservation({ oversize: true, max_document_bytes: OFFLINE_MAX_DOCUMENT_BYTES }), true);
     assert.equal(obs.auth.access_required, true);
     assert.equal(isCompleteObservation(obs.auth), true);
     assert.equal(stats.deadline_failures, 0);
@@ -836,7 +840,7 @@ function writeFakePdfinfo(root) {
   const script = path.join(bin, "pdfinfo");
   writeFileSync(script, [
     "#!/bin/sh",
-    "input=$(head -c 32)",
+    'if [ "$1" = "-" ] || [ -z "$1" ]; then input=$(head -c 32); else input=$(head -c 32 "$1"); fi',
     'case "$input" in',
     "  *stall*) trap '' TERM; exec sleep 7 ;;",
     "  *broken*) echo 'Syntax Error: no page tree' >&2; exit 3 ;;",
@@ -994,5 +998,31 @@ test("CLI counts an abandoned page count in the summary beside --out, keeps the 
     assert.equal(abandoned[0].phase, "page_count");
     assert.equal(abandoned[0].reason, "timeout");
     assert.equal(abandoned[0].timeout_ms, 400);
+  });
+});
+
+test("streamed body exceeding maxDocumentBytes marks oversize with the cap and removes temp files", { timeout: 20000 }, async () => {
+  await withTempDir("open-notice-stream-oversize", async (root) => {
+    const cachePath = path.join(root, "cache", "observations.jsonl");
+    const artifact = artifactForFiles([
+      { document_id: "stream-big", name: "big.pdf", official_url: "https://example.nyc/doc/stream-big" },
+    ]);
+    const cap = 16;
+    const obs = await observeListedFiles(artifact, [], {
+      cachePath,
+      pauseMs: 0,
+      maxDocumentBytes: cap,
+      fetchImpl: (url, init = {}) => {
+        if (init.method === "HEAD") {
+          return Promise.resolve(new Response(null, { status: 200, headers: { "content-type": "application/pdf" } }));
+        }
+        return Promise.resolve(new Response(new Uint8Array(cap + 8).fill(0x41), { status: 200, headers: { "content-type": "application/pdf" } }));
+      },
+      requestTimeoutMs: 5000,
+    });
+    assert.equal(obs["stream-big"].oversize, true);
+    assert.equal(obs["stream-big"].max_document_bytes, cap);
+    assert.equal(isCompleteObservation(obs["stream-big"], { maxDocumentBytes: cap }), true);
+    assert.equal(isCompleteObservation(obs["stream-big"], { maxDocumentBytes: cap + 1 }), false);
   });
 });

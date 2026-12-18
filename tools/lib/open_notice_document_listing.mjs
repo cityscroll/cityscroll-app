@@ -12,6 +12,7 @@ import {
   MAX_DOCUMENT_BYTES,
   NAVIGATOR_BASE_URL,
   NAVIGATOR_SOURCE_ID,
+  OFFLINE_MAX_DOCUMENT_BYTES,
   looksLikeLoginHtml,
   navigatorUrlForRfpId,
   parseNavigatorRfxHtml,
@@ -23,7 +24,7 @@ export const LISTING_SCHEMA = "cityscroll.open_notice_document_listings.v1";
 export const LISTING_COVERAGE_SCHEMA = "cityscroll.open_notice_document_listing_coverage.v1";
 export const LISTING_SOURCE_NAME = NAVIGATOR_SOURCE_ID;
 export const CITY_RECORD_SOURCE_NAME = "city_record_online";
-export { MAX_DOCUMENT_BYTES };
+export { MAX_DOCUMENT_BYTES, OFFLINE_MAX_DOCUMENT_BYTES };
 export const MAX_LISTING_BYTES = 2 * 1024 * 1024;
 
 export const RELEASE_DATE_EXTENSION_TOKEN = "release_date_extension_after_notice";
@@ -305,13 +306,13 @@ function fileKind(observation, name) {
   return "unknown";
 }
 
-function publishedFile(document, observation) {
+function publishedFile(document, observation, { maxDocumentBytes = OFFLINE_MAX_DOCUMENT_BYTES } = {}) {
   const accessRequired = observation?.access_required === true;
   const kind = accessRequired ? "unknown" : fileKind(observation, document.name);
   const size = !accessRequired && Number.isInteger(observation?.size_bytes) && observation.size_bytes >= 0
     ? observation.size_bytes
     : null;
-  const oversize = !accessRequired && (observation?.oversize === true || (size != null && size > MAX_DOCUMENT_BYTES));
+  const oversize = !accessRequired && (observation?.oversize === true || (size != null && size > maxDocumentBytes));
   let pageCount = !accessRequired && Number.isInteger(observation?.page_count) && observation.page_count >= 0
     ? observation.page_count
     : null;
@@ -485,7 +486,7 @@ function readCityRecordAttachments(cityRecordByRequestId, requestId) {
   return [];
 }
 
-function cityRecordListingEntry(notice, attachments, observations, asOf) {
+function cityRecordListingEntry(notice, attachments, observations, asOf, { maxDocumentBytes = OFFLINE_MAX_DOCUMENT_BYTES } = {}) {
   const requestId = String(notice?.request_id || "");
   const files = attachments.map((attachment) => publishedFile(
     {
@@ -495,6 +496,7 @@ function cityRecordListingEntry(notice, attachments, observations, asOf) {
       official_url: attachment.official_url,
     },
     observations?.[attachment.document_id],
+    { maxDocumentBytes },
   ));
   return noticeEntry(notice, coverageRecord("available", null, asOf, {
     binding: "corroborated",
@@ -562,7 +564,7 @@ function disambiguateExtensionRound(notice, rounds, epin) {
   return null;
 }
 
-function bindPassportNotice(notice, rows, pages, observations, asOf) {
+function bindPassportNotice(notice, rows, pages, observations, asOf, { maxDocumentBytes = OFFLINE_MAX_DOCUMENT_BYTES } = {}) {
   const pin = normId(notice?.pin);
   if (!pin) return missing(notice, asOf, "no_pin", { basis: [], basis_failed: ["pin_equals_epin"] });
   const index = buildEpinIndex(rows.map((row) => row?.epin));
@@ -666,7 +668,7 @@ function bindPassportNotice(notice, rows, pages, observations, asOf) {
   if (!documents.length) {
     return missing(notice, asOf, "no_public_files", { ...shared, basis, basis_failed: ["public_files"] });
   }
-  const files = documents.map((document) => publishedFile(document, observations?.[document.document_id]));
+  const files = documents.map((document) => publishedFile(document, observations?.[document.document_id], { maxDocumentBytes }));
   return noticeEntry(notice, coverageRecord("available", null, asOf, {
     binding: "corroborated",
     reason_code: null,
@@ -689,13 +691,13 @@ function bindPassportNotice(notice, rows, pages, observations, asOf) {
   }), asOf);
 }
 
-function bindNotice(notice, rows, pages, observations, asOf, cityRecordByRequestId) {
-  const passportEntry = bindPassportNotice(notice, rows, pages, observations, asOf);
+function bindNotice(notice, rows, pages, observations, asOf, cityRecordByRequestId, { maxDocumentBytes = OFFLINE_MAX_DOCUMENT_BYTES } = {}) {
+  const passportEntry = bindPassportNotice(notice, rows, pages, observations, asOf, { maxDocumentBytes });
   if (passportEntry.coverage.documents_listed.state === "available") return passportEntry;
   const requestId = String(notice?.request_id || "");
   const attachments = readCityRecordAttachments(cityRecordByRequestId, requestId);
   if (attachments.length > 0) {
-    return cityRecordListingEntry(notice, attachments, observations, asOf);
+    return cityRecordListingEntry(notice, attachments, observations, asOf, { maxDocumentBytes });
   }
   return passportEntry;
 }
@@ -717,6 +719,7 @@ export function buildOpenNoticeDocumentListings({
   asOf,
   observedAt = null,
   rfxFailure = null,
+  maxDocumentBytes = OFFLINE_MAX_DOCUMENT_BYTES,
 } = {}) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(asOf || ""))) {
     throw new Error("asOf must be a calendar day YYYY-MM-DD");
@@ -736,7 +739,7 @@ export function buildOpenNoticeDocumentListings({
     unavailable = "rfx_empty";
     entries = list.map((notice) => missing(notice, asOf, "rfx_empty", { basis: [], basis_failed: ["rfx_read"] }));
   } else {
-    entries = list.map((notice) => bindNotice(notice, rows, navigatorByRfpId, fileObservations, asOf, cityRecordByRequestId));
+    entries = list.map((notice) => bindNotice(notice, rows, navigatorByRfpId, fileObservations, asOf, cityRecordByRequestId, { maxDocumentBytes }));
   }
   entries.sort((a, b) => String(a.request_id).localeCompare(String(b.request_id)));
   const byReason = emptyReasons();

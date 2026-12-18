@@ -36,6 +36,7 @@ export const NAVIGATOR_BASE_URL =
   `https://${NAVIGATOR_HOST}/page.aspx/en/bpm/process_manage_extranet`;
 export const MAX_TARGET_RFX_IDS = 10;
 export const MAX_DOCUMENT_BYTES = 20 * 1024 * 1024;
+export const OFFLINE_MAX_DOCUMENT_BYTES = 300 * 1024 * 1024;
 
 const PDF_SIGNATURE = Buffer.from("%PDF-");
 
