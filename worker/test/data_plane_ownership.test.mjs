@@ -82,7 +82,7 @@ test("the deployed configuration keeps all four cron triggers and every unit wit
   const toml = read("../wrangler.toml");
   assert.deepEqual(tomlCrons(toml), ["0 8 * * *", "0 10 * * *", "0 12 * * *", "0 13 * * *"]);
   assert.equal(tomlVar(toml, "DATA_PLANE_ACQUIRERS"), "");
-  assert.equal(tomlVar(toml, "DATA_PLANE_RESIDUAL_FAMILIES"), "attachments-history");
+  assert.equal(tomlVar(toml, "DATA_PLANE_RESIDUAL_FAMILIES"), "");
   for (const cron of new Set(Object.values(ACQUIRER_SOURCE_CRONS))) assert.ok(tomlCrons(toml).includes(cron), cron);
   // Shadow source-record capture stays on while the Worker is the acquirer.
   for (const flag of [
