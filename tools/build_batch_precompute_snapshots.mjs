@@ -72,8 +72,8 @@ const MONEY_AGENCIES_OUT = path.join(DATA_DIR, "money_procurement_agencies.json"
 const STAFFING_HIRES_OUT = path.join(DATA_DIR, "staffing_default_hires.json");
 const RFX_COMMODITY_SLICE_OUT = path.join(ROOT, PASSPORT_RFX_COMMODITY_SLICE_PATH);
 const FIXTURE_DIR = path.join(ROOT, "test", "fixtures", "batch-precompute");
-// The release build hydrates the procurement document read model into site/data before
-// the resident refresh runs; the fixture is a small manifest bound to captured notice ids.
+// The committed procurement document read model carries subject digests for the resident refresh;
+// the fixture is a small manifest bound to captured notice ids.
 const PROCUREMENT_DOCUMENTS_MANIFEST = path.join(DATA_DIR, "procurement_documents.json");
 const PROCUREMENT_DOCUMENTS_FIXTURE = path.join(FIXTURE_DIR, "procurement_documents_subject_digests.json");
 

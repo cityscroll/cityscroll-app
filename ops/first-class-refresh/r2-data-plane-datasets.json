@@ -157,7 +157,7 @@
     {
       "dataset_id": "open-procurement-documents",
       "tier": "wave2",
-      "git_commit": false,
+      "git_commit": true,
       "paths": [
         "site/data/procurement_documents.json",
         "site/data/procurement_documents"
