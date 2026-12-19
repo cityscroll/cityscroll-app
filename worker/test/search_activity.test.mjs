@@ -18,6 +18,7 @@ import {
   SEARCH_ACTIVITY_FAMILIES,
   SEARCH_ACTIVITY_MAX_REQUEST_BYTES,
   SEARCH_EXECUTION_RECEIPT_SCHEMA,
+  SEARCH_EXECUTION_V2_SCHEMA,
 } from "../../capabilities/search_activity.mjs";
 import { handleAdminSearchActivity } from "../src/admin.mjs";
 import { handleEvent } from "../src/events.mjs";
@@ -37,6 +38,7 @@ import {
 } from "../src/lib/search_activity.mjs";
 import { deriveSubscriberId } from "../src/lib/subscriptions.mjs";
 import { sessionPayload } from "../src/lib/session.mjs";
+import { withPinnedClock } from "../../test/helpers/test_clock.mjs";
 
 const INTAKE_URL = "https://api.cityscroll.org/search-activity";
 const ORIGIN = "https://cityscroll.org";
@@ -117,7 +119,12 @@ function intake(body = submission(), headers = {}, url = INTAKE_URL) {
   });
 }
 
-function devToken(secret = DEV_SECRET, nowMs = Date.now()) {
+// Developer tokens are checked against the Worker's clock, so every test that mints
+// one pins that clock to this instant and mints the token from the same value.
+const PINNED_NOW = "2026-09-01T12:00:05.000Z";
+const PINNED_NOW_MS = Date.parse(PINNED_NOW);
+
+function devToken(secret = DEV_SECRET, nowMs = PINNED_NOW_MS) {
   const timestamp = Math.floor(nowMs / 1000);
   const signature = createHmac("sha256", secret)
     .update(`crol-analytics-dev-exclusion\n${timestamp}`)
@@ -406,7 +413,7 @@ test("a malformed body never mints a visitor cookie", async () => {
   assert.equal(visitorCookieFrom(response), null, "identity is resolved only after validation");
 });
 
-test("developer activity is classified and kept out of the production cut", async () => {
+test("developer activity is classified and kept out of the production cut", () => withPinnedClock(PINNED_NOW, async () => {
   const env = productionEnv();
   await handleSearchActivity(intake(), env);
   await handleSearchActivity(intake(submission(), { "X-CROL-Analytics-Dev": devToken() }), env);
@@ -428,14 +435,14 @@ test("developer activity is classified and kept out of the production cut", asyn
     new Request(`https://api.cityscroll.org/admin/search-activity?key=${ADMIN_KEY}&traffic_class=developer`), env,
   )).json();
   assert.equal(developerRead.count, 1);
-});
+}));
 
-test("an invalid developer token counts as ordinary production traffic", async () => {
+test("an invalid developer token counts as ordinary production traffic", () => withPinnedClock(PINNED_NOW, async () => {
   const env = productionEnv();
   await handleSearchActivity(intake(submission(), { "X-CROL-Analytics-Dev": devToken("wrong-secret-but-long-enough-here") }), env);
   assert.equal(storedReceipts(env, SEARCH_ACTIVITY_KEY_PREFIX).length, 1);
   assert.equal(storedReceipts(env, SEARCH_ACTIVITY_DEVELOPER_KEY_PREFIX).length, 0);
-});
+}));
 
 test("a non-production runtime never writes into the production cut", async () => {
   const env = productionEnv({ ANALYTICS_ENVIRONMENT: undefined });
@@ -573,4 +580,52 @@ test("user-agent classification is coarse and bounded", () => {
   assert.equal(empty.device_class, null);
 
   assert.ok(classifyUserAgent("x".repeat(5_000)).user_agent.length <= 300);
+});
+
+test("v2 telemetry leaves the v1 receipt path exactly as it was", async () => {
+  const writes = [];
+  const db = {
+    prepare(sql) {
+      return { bind: (...args) => ({ run: async () => { writes.push({ sql, args }); return {}; } }) };
+    },
+  };
+  const env = productionEnv({ DB: db });
+  const email = "resident@example.org";
+  const sessionToken = await signToken(TOKEN_SECRET, sessionPayload(email), { ttlSeconds: 3600 });
+
+  // A v1 `/search/` receipt still lands in KV with its redacted label and TTL, and
+  // never in the durable D1 tables.
+  const v1 = await handleSearchActivity(intake(submission(), { Cookie: `cs_session=${sessionToken}` }), env);
+  assert.equal(v1.status, 202);
+  const [receipt] = storedReceipts(env);
+  assert.equal(receipt.schema, SEARCH_EXECUTION_RECEIPT_SCHEMA);
+  assert.equal(receipt.account_label, "r…@example.org");
+  assert.equal(writes.length, 0, "a v1 receipt never writes durable telemetry");
+  assert.ok([...env.ALERT_STATE.ttls.values()].every((ttl) => ttl === SEARCH_ACTIVITY_RETENTION_SECONDS));
+
+  // A v2 execution goes to D1 only, never into the v1 KV namespace consumers read.
+  const v2 = await handleSearchActivity(intake({
+    schema: SEARCH_EXECUTION_V2_SCHEMA,
+    surface: "wincitywork_live",
+    execution_id: "exec_backcompat_000000",
+    occurred_at: "2026-09-01T12:00:00.000Z",
+    search_session_id: "sess_backcompat_000000",
+    seq_index: 0,
+    query: { raw: "rats", normalized: "rats" },
+    outcome: "empty",
+    total_count: 0,
+  }, { Cookie: `cs_session=${sessionToken}` }), env);
+  assert.equal(v2.status, 202);
+  assert.deepEqual(await v2.json(), { ok: true });
+  assert.equal(storedReceipts(env).length, 1, "the v1 KV store is unchanged by a v2 body");
+  assert.equal(writes.length, 1);
+  assert.match(writes[0].sql, /^INSERT OR IGNORE INTO wcw_search_executions /);
+  assert.ok(writes[0].args.includes(email), "the durable row carries the full server-verified label");
+});
+
+test("a v1 body that names a v2 field is still judged by the v1 contract", async () => {
+  const env = productionEnv();
+  const response = await handleSearchActivity(intake(submission({ surface: "wincitywork_live" })), env);
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { ok: false, reason: "unknown_field" });
 });
