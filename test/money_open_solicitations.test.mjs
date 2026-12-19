@@ -313,11 +313,38 @@ test("a missing address index stays out of the published artifact and keeps part
   assert.equal(encoded.includes("/home/"), false);
   assert.equal(encoded.includes("/Users/"), false);
   assert.equal(snap.work_site_coverage.state, "measured");
-  assert.equal(snap.work_site_coverage.unavailable_reason, null);
+  assert.equal(snap.work_site_coverage.unavailable_reason, "address_index_unavailable");
+  assert.deepEqual(snap.work_site_coverage.resolver, { state: "unavailable", reason: "address_index_unavailable" });
   assert.equal(snap.participation.state, "measured");
   assert.equal(snap.participation.unavailable_reason, null);
   const placed = snap.notices.find((row) => row.request_id === CANARY);
   assert.equal(placed.participation.not_derived, undefined);
+  assert.equal(placed.work_sites.length, 0);
+});
+
+test("a geocoder that cannot start is logged and published with its stable unavailable reason", async () => {
+  const messages = [];
+  const missing = Object.assign(new Error("ENOENT: missing address index"), {
+    code: "ENOENT",
+    path: "/srv/cityscroll/address-index/manifest.json",
+  });
+  const built = await buildAll({
+    fixture: true,
+    now: NOW,
+    moneyOpenSolicitationsOnly: true,
+    log: (line) => messages.push(line),
+    createGeocoder: () => { throw missing; },
+  });
+  assert.deepEqual(messages, [
+    "[batch-precompute] open-notice work-site resolver unavailable reason=address_index_unavailable",
+  ]);
+  const coverage = built.money_open_solicitations.work_site_coverage;
+  assert.equal(coverage.state, "measured");
+  assert.equal(coverage.unavailable_reason, "address_index_unavailable");
+  assert.deepEqual(coverage.resolver, { state: "unavailable", reason: "address_index_unavailable" });
+  assert.equal(JSON.stringify(built.money_open_solicitations).includes("/srv/cityscroll"), false);
+  const placed = built.money_open_solicitations.notices.find((row) => row.request_id === CANARY);
+  assert.equal(placed.coverage.work_site.state, "missing");
   assert.equal(placed.work_sites.length, 0);
 });
 

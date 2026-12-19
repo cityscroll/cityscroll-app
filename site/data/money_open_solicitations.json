@@ -102,6 +102,14 @@
         "sites_named": 1,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Paerdegat Pumping Station"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -174,6 +182,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Flushing Creek / Flushing"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -233,6 +249,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -294,6 +316,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Metropolitan Hospital"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -353,6 +383,14 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Coney Island / Haber Houses"
       },
       "participation": {
         "state": "no_goal_published",
@@ -428,6 +466,15 @@
         ],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Manhattan, Queens"
       },
       "participation": {
         "state": "no_goal_published",
@@ -505,6 +552,16 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Bronx",
+          "Brooklyn",
+          "Staten Island"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Brooklyn, Bronx, Staten Island"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -567,6 +624,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Bronx"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names BRONX"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -626,6 +691,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -693,6 +764,14 @@
         "boroughs_named": [],
         "sites_named": 1,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Bronx"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "North Central Bronx Hospital"
       },
       "participation": {
         "state": "no_goal_published",
@@ -763,6 +842,14 @@
         "sites_named": 1,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "South Brooklyn Health"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -823,6 +910,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -882,6 +975,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -957,6 +1056,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Queens"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -1017,6 +1124,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -1076,6 +1189,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -1138,6 +1257,14 @@
         ],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Staten Island"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Staten Island"
       },
       "participation": {
         "state": "no_goal_published",
@@ -1211,6 +1338,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -1283,6 +1416,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -1341,6 +1480,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Title: CITYWIDE"
       },
       "participation": {
         "state": "no_goal_published",
@@ -1401,6 +1552,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -1466,6 +1623,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -1539,6 +1702,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "North River WRRF"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -1598,6 +1769,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -1659,6 +1836,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -1718,6 +1901,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -1779,6 +1968,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Title: CITYWIDE"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -1837,6 +2038,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Title: Citywide"
       },
       "participation": {
         "state": "no_goal_published",
@@ -1909,6 +2122,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -1983,6 +2202,14 @@
         ],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Queens"
       },
       "participation": {
         "state": "goal_published",
@@ -2064,6 +2291,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Queens"
+      },
       "participation": {
         "state": "goal_published",
         "published": {
@@ -2143,6 +2378,14 @@
         ],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Queens"
       },
       "participation": {
         "state": "goal_published",
@@ -2224,6 +2467,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Queens"
+      },
       "participation": {
         "state": "goal_published",
         "published": {
@@ -2290,6 +2541,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -2350,6 +2607,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -2409,6 +2672,14 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "CUNY Graduate Center"
       },
       "participation": {
         "state": "no_goal_published",
@@ -2483,6 +2754,14 @@
         ],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Bronx"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Bronx"
       },
       "participation": {
         "state": "goal_published",
@@ -2564,6 +2843,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Brooklyn"
+      },
       "participation": {
         "state": "goal_published",
         "published": {
@@ -2644,6 +2931,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Brooklyn"
+      },
       "participation": {
         "state": "goal_published",
         "published": {
@@ -2722,6 +3017,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -2794,6 +3095,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -2855,6 +3162,15 @@
         ],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Queensboro Bridge"
       },
       "participation": {
         "state": "no_goal_published",
@@ -2925,6 +3241,14 @@
         "sites_named": 1,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Queens"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -2992,6 +3316,14 @@
         "sites_named": 1,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Gotham Health East New York / East New York"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -3051,6 +3383,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -3112,6 +3450,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Hunter College"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -3171,6 +3517,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -3247,6 +3599,15 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn",
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Queens, Brooklyn"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -3319,6 +3680,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -3390,6 +3757,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Title: Citywide"
       },
       "participation": {
         "state": "no_goal_published",
@@ -3464,6 +3843,14 @@
         ],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names QUEENS"
       },
       "participation": {
         "state": "goal_published",
@@ -3550,6 +3937,12 @@
         "sites_named": 1,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -3609,6 +4002,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Title: Citywide"
       },
       "participation": {
         "state": "no_goal_published",
@@ -3677,6 +4082,14 @@
         "sites_named": 1,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Bronx"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Jacobi Medical Center"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -3743,6 +4156,14 @@
         "boroughs_named": [],
         "sites_named": 1,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Bronx"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Jacobi Medical Center"
       },
       "participation": {
         "state": "no_goal_published",
@@ -3816,6 +4237,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -3875,6 +4302,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -3948,6 +4381,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -4020,6 +4459,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -4082,6 +4527,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names New York County"
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -4142,6 +4595,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -4201,6 +4660,14 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Hunter College"
       },
       "participation": {
         "state": "no_goal_published",
@@ -4276,6 +4743,15 @@
         ],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn",
+          "Staten Island"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Brooklyn, Staten Island"
       },
       "participation": {
         "state": "no_goal_published",
@@ -4356,6 +4832,14 @@
         "sites_named": 1,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Jamaica"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -4427,6 +4911,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -4500,6 +4990,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -4559,6 +5055,14 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Harlem Hospital / Harlem"
       },
       "participation": {
         "state": "no_goal_published",
@@ -4633,6 +5137,14 @@
         ],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Manhattan"
       },
       "participation": {
         "state": "goal_published",
@@ -4719,6 +5231,12 @@
         "sites_named": 1,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -4777,6 +5295,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Title: Citywide"
       },
       "participation": {
         "state": "no_goal_published",
@@ -4841,6 +5371,15 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Queens, Staten Island"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -4900,6 +5439,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -4973,6 +5518,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -5032,6 +5583,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -5105,6 +5662,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -5164,6 +5727,14 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "agency_or_code",
+        "evidence": "Parks prefix B (B32-MK-2026, pin)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -5227,6 +5798,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Brooklyn"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -5289,6 +5868,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Brooklyn"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -5349,6 +5936,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -5408,6 +6001,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -5483,6 +6082,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Bronx"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Bronx"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -5542,6 +6149,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -5622,6 +6235,12 @@
         "sites_named": 1,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -5682,6 +6301,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -5741,6 +6366,14 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Marlboro Houses"
       },
       "participation": {
         "state": "no_goal_published",
@@ -5813,6 +6446,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -5889,6 +6528,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Bronx"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Bronx"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -5948,6 +6595,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Title: Citywide"
       },
       "participation": {
         "state": "no_goal_published",
@@ -6009,6 +6668,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "York College"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -6069,6 +6736,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -6128,6 +6801,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -6203,6 +6882,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Queens"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -6275,6 +6962,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -6334,6 +7027,14 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "E. 91st Street Marine Transfer Station"
       },
       "participation": {
         "state": "no_goal_published",
@@ -6395,6 +7096,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -6455,6 +7162,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan"
+        ],
+        "is_citywide": false,
+        "basis": "agency_or_code",
+        "evidence": "Agency: Trust for Governors Island"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -6514,6 +7229,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -6587,6 +7308,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -6646,6 +7373,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -6709,6 +7442,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Brooklyn"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -6768,6 +7509,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -6829,6 +7576,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan"
+        ],
+        "is_citywide": false,
+        "basis": "agency_or_code",
+        "evidence": "Agency: Trust for Governors Island"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -6888,6 +7643,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -6973,6 +7734,12 @@
         "sites_named": 2,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -7032,6 +7799,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000154)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -7093,6 +7872,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000158)"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -7153,6 +7944,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000152)"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -7212,6 +8015,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000136)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -7274,6 +8089,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Brooklyn"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -7333,6 +8156,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "requirement_not_applicable",
@@ -7394,6 +8223,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Bergen Basin / 150th Street Trunk Sewer / Guy R. Brewer Boulevard"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -7454,6 +8291,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Queens"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Bergen Basin / 150th Street Trunk Sewer / Guy R. Brewer Boulevard"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -7513,6 +8358,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -7586,6 +8437,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -7657,6 +8514,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "requirement_not_applicable",
@@ -7730,6 +8593,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -7802,6 +8671,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -7861,6 +8736,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -7922,6 +8803,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -7982,6 +8869,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -8041,6 +8934,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -8114,6 +9013,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -8186,6 +9091,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -8245,6 +9156,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000102)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -8306,6 +9229,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000121)"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -8365,6 +9300,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000120)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -8426,6 +9373,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000125)"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -8485,6 +9444,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000123)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -8546,6 +9517,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000124)"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -8605,6 +9588,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000126)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -8666,6 +9661,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000127)"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -8725,6 +9732,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -8786,6 +9799,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -8845,6 +9864,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -8906,6 +9931,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -8965,6 +9996,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -9026,6 +10063,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -9085,6 +10128,14 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "East Side Coastal Resiliency"
       },
       "participation": {
         "state": "needs_checking",
@@ -9146,6 +10197,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -9205,6 +10262,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "needs_checking",
@@ -9266,6 +10329,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -9325,6 +10394,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000102)"
       },
       "participation": {
         "state": "needs_checking",
@@ -9386,6 +10467,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000102)"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -9445,6 +10538,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000121)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -9506,6 +10611,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000120)"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -9565,6 +10682,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "needs_checking",
@@ -9626,6 +10749,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -9686,6 +10815,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -9744,6 +10879,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "needs_checking",
@@ -9804,6 +10945,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "needs_checking",
@@ -9877,6 +11024,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -9948,6 +11101,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "needs_checking",
@@ -10021,6 +11180,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -10092,6 +11257,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "needs_checking",
@@ -10165,6 +11336,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -10236,6 +11413,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "requirement_not_applicable",
@@ -10309,6 +11492,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -10380,6 +11569,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "requirement_not_applicable",
@@ -10453,6 +11648,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -10524,6 +11725,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "requirement_not_applicable",
@@ -10597,6 +11804,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -10668,6 +11881,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "requirement_not_applicable",
@@ -10741,6 +11960,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -10800,6 +12025,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "needs_checking",
@@ -10873,6 +12104,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -10944,6 +12181,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "requirement_not_applicable",
@@ -11017,6 +12260,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -11088,6 +12337,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "requirement_not_applicable",
@@ -11161,6 +12416,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -11220,6 +12481,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "needs_checking",
@@ -11281,6 +12548,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -11340,6 +12613,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000136)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -11401,6 +12686,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000152)"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -11460,6 +12757,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000154)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -11521,6 +12830,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000154)"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -11580,6 +12901,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000158)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -11641,6 +12974,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000102)"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -11700,6 +13045,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000121)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -11761,6 +13118,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000120)"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -11820,6 +13189,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000125)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -11881,6 +13262,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000123)"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -11940,6 +13333,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000124)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -12001,6 +13406,18 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000126)"
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -12060,6 +13477,18 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Citywide prequalified list (PQL000127)"
       },
       "participation": {
         "state": "no_goal_published",
@@ -12121,6 +13550,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -12180,6 +13615,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "needs_checking",
@@ -12253,6 +13694,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -12324,6 +13771,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "requirement_not_applicable",
@@ -12397,6 +13850,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -12469,6 +13928,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "requirement_not_applicable",
         "published": {
@@ -12530,6 +13995,14 @@
         ],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "facility_gazetteer",
+        "evidence": "Jesse Owens Playground"
       },
       "participation": {
         "state": "needs_checking",
@@ -12593,6 +14066,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -12652,6 +14131,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -12713,6 +14198,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -12772,6 +14263,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -12833,6 +14330,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -12892,6 +14395,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "no_goal_published",
@@ -12953,6 +14462,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -13012,6 +14527,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "needs_checking",
@@ -13073,6 +14594,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -13133,6 +14660,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -13192,6 +14725,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "needs_checking",
@@ -13255,6 +14794,14 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names Kings County"
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -13316,6 +14863,14 @@
         ],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Title names BROOKLYN"
       },
       "participation": {
         "state": "goal_published",
@@ -13384,6 +14939,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -13443,6 +15004,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "needs_checking",
@@ -13504,6 +15071,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "needs_checking",
         "published": {
@@ -13564,6 +15137,12 @@
         "sites_named": 0,
         "sites_placed": 0
       },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
       "participation": {
         "state": "no_goal_published",
         "published": {
@@ -13623,6 +15202,12 @@
         "boroughs_named": [],
         "sites_named": 0,
         "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
       },
       "participation": {
         "state": "needs_checking",
@@ -13707,6 +15292,28 @@
     "sites_published": 0,
     "notices_with_several_sites": 0,
     "resolver": null
+  },
+  "bidder_geography_coverage": {
+    "schema": "cityscroll.open_notice_bidder_geography_coverage.v1",
+    "state": "measured",
+    "rule_version": "bidder-geography-v1",
+    "rule": "Bidder service geography is derived in precedence order: exact_site from resolved work_sites; named_borough from the notice title and boilerplate-stripped description after removing agency HQ and bid-drop addresses; agency_or_code from single-borough agencies, DDC borough prefixes and Parks borough prefixes; facility_gazetteer from a curated NYC facility map; citywide_scope from explicit citywide, five boroughs, all boroughs, various locations, When & Where phrasing without a borough list, and citywide prequalified-list codes (PQL); otherwise unspecified. Nothing is guessed from a bare agency name, a vendor field, or an address where bids are delivered or opened.",
+    "source": "city_record_notice_title_description_agency_code",
+    "source_url": "https://data.cityofnewyork.us/d/dg92-zbpx",
+    "as_of": "2026-12-16",
+    "observed_at": "2026-12-16T21:21:46.327Z",
+    "open_notices": 209,
+    "available": 90,
+    "missing": 119,
+    "by_basis": {
+      "exact_site": 0,
+      "named_borough": 28,
+      "agency_or_code": 3,
+      "facility_gazetteer": 23,
+      "citywide_scope": 36,
+      "packet_pdf_site": 0,
+      "unspecified": 119
+    }
   },
   "participation": {
     "schema": "cityscroll.open_notice_participation.v1",

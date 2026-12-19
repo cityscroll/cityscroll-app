@@ -51,6 +51,7 @@ import {
 import {
   createCommittedAddressGeocoder,
   loadFullBoundaryLayers,
+  resolveOfflineGeographyDirs,
   sanitizePublicFailure,
   workSiteResolverSources,
 } from "./lib/open_notice_work_site_resolver.mjs";
@@ -133,6 +134,8 @@ export async function buildAll({
   moneyOnly = false,
   staffingOnly = false,
   moneyOpenSolicitationsOnly = false,
+  log = null,
+  createGeocoder = createCommittedAddressGeocoder,
 } = {}) {
   const args = { dataOnly, landOnly, moneyOnly, staffingOnly, moneyOpenSolicitationsOnly };
   const results = {};
@@ -234,7 +237,12 @@ export async function buildAll({
       workSite = openNoticeWorkSiteInput({ textFailure, observedAt });
     } else {
       try {
-        const geocode = createCommittedAddressGeocoder({ useFixtureFallback: Boolean(fixture) });
+        const geographyDirs = resolveOfflineGeographyDirs({ root: ROOT });
+        const geocode = createGeocoder({
+          root: ROOT,
+          ...geographyDirs,
+          useFixtureFallback: Boolean(fixture),
+        });
         const layerData = loadFullBoundaryLayers();
         workSite = openNoticeWorkSiteInput({
           textRows,
@@ -244,10 +252,13 @@ export async function buildAll({
           resolverSources: workSiteResolverSources({ geocode, layerData }),
         });
       } catch (error) {
+        const geoFailure = sanitizePublicFailure(error);
+        const emit = log || ((line) => console.error(line));
+        emit(`[batch-precompute] open-notice work-site resolver unavailable reason=${geoFailure}`);
         workSite = openNoticeWorkSiteInput({
           textRows,
           observedAt,
-          geoFailure: sanitizePublicFailure(error),
+          geoFailure,
         });
       }
     }
@@ -335,7 +346,8 @@ export function openNoticeWorkSiteInput({
       observedAt,
       geocode: () => ({ status: "unknown", reason: geoFailure }),
       layerData: [],
-      resolverSources: null,
+      geocodeUnavailableReason: geoFailure,
+      resolverSources: { state: "unavailable", reason: geoFailure },
     };
   }
   return { textRows, observedAt, geocode, layerData, resolverSources };

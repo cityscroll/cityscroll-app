@@ -1847,6 +1847,7 @@ tools/lib/geocoder_address_index.mjs
 tools/lib/geography_layer_builder.mjs
 tools/lib/land_mapability_census.mjs
 tools/lib/land_upcoming_hearings.mjs
+tools/lib/money_open_solicitations_contract.mjs
 tools/lib/notice_mandate_backlinks_index.mjs
 tools/lib/oasys_exam_map.mjs
 tools/lib/organization_index_build.mjs

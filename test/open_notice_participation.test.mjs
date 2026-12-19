@@ -307,7 +307,7 @@ test("snapshot: the v1 envelope is unchanged and the participation block is sepa
   snap.notices.forEach((row, index) => {
     for (const [key, value] of Object.entries(before.notices[index])) assert.deepEqual(row[key], value, key);
     assert.ok(row.participation, row.request_id);
-    assert.deepEqual(Object.keys(row).filter((key) => !(key in before.notices[index])).sort(), ["coverage", "participation", "work_site_scan", "work_sites"]);
+    assert.deepEqual(Object.keys(row).filter((key) => !(key in before.notices[index])).sort(), ["bidder_geography", "coverage", "participation", "work_site_scan", "work_sites"]);
     assert.ok(row.coverage.work_site, "work-site coverage is still attached");
   });
   assert.equal(before.participation, undefined, "a build without notice text adds no participation block");
