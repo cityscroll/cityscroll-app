@@ -99,7 +99,7 @@ comma-separated list of the sources the data plane has taken over:
 `council-calendar`, `zap-lookup`, `land-upcoming-hearings`, `staffing-exams`
 (08:00) and `passport-public` (12:00). The Worker skips a named source and runs
 every other step of the window as before, so each source has one acquirer. The
-list is empty by default. Name a source only after its data-plane schedule is
+checked-in list names `council-calendar`, `land-upcoming-hearings` and `passport-public`; `zap-lookup` and `staffing-exams` stay with the Worker. Name a source only after its data-plane schedule is
 running; clear the name and redeploy to return it to the Worker. A name the
 Worker does not know is ignored and logged. The shared hearings view, the Land
 outcomes prewarm, and the `0 10 * * *` and `0 13 * * *` digest windows are not
