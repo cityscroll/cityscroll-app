@@ -67,6 +67,10 @@ function browseRecord(row, pin) {
     pin,
     contract_amount: cleanSearchText(row?.contract_amount, 80) || null,
     vendor_name: cleanSearchText(row?.vendor_name, 240) || null,
+    selection_method_description: cleanSearchText(
+      row?.selection_method_description || row?.award_method || row?.procurement_method,
+      240,
+    ) || null,
     source_system: OCP_SOURCE,
   });
 }

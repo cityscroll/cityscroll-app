@@ -42,6 +42,7 @@ import {
   connectionBadgesFromRecord,
   normalizeProcurementTitle,
 } from "../../site/procurement_title_normalizer.mjs";
+import { projectContractSizeSignals } from "../../site/contract_size_signals.mjs";
 
 const MAX_QUERY_LENGTH = 240;
 const RESULT_LIMIT = 100;
@@ -338,10 +339,12 @@ function contractDisplayFields(document) {
   };
 }
 
-function publicCard(document, evidence) {
+function publicCard(document, evidence, options = {}) {
+  const lookups = options?.lookups ?? options ?? null;
   return Object.freeze({
     ...document,
     ...contractDisplayFields(document),
+    ...projectContractSizeSignals(document, lookups),
     match_fields: evidence ? Object.freeze([Object.freeze({
       field: evidence.field,
       matched_term: evidence.matched_normalized_term,
@@ -356,6 +359,78 @@ function publicCard(document, evidence) {
       message: "Keyword evidence unavailable for this source",
     }),
   });
+}
+
+export function resetContractSizeSignalLookupCacheForTests() {}
+
+async function readSearchDataJson(env, path) {
+  try {
+    const dataPlaneResponse = await handleDataPlaneRequest(
+      new Request(`https://cityscroll.org${path}`),
+      env,
+    );
+    if (dataPlaneResponse?.ok) return await dataPlaneResponse.json();
+  } catch {
+    // Fall through to the static asset when the data plane is disabled or unavailable.
+  }
+  if (typeof env?.ASSETS?.fetch !== "function") return null;
+  try {
+    const response = await env.ASSETS.fetch(new Request(`https://cityscroll-assets.invalid${path}`));
+    if (!response?.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
+/** Build request-id keyed lookup maps from the served procurement manifests. */
+export function contractSizeSignalLookupsFromArtifacts({
+  procurementDocuments = null,
+  openSolicitations = null,
+} = {}) {
+  const subjectDigests = {};
+  const digestsByRfpId = {};
+  const digestSource = procurementDocuments?.subject_digests
+    && typeof procurementDocuments.subject_digests === "object"
+    ? procurementDocuments.subject_digests
+    : {};
+  for (const [noticeId, digest] of Object.entries(digestSource)) {
+    if (!digest || typeof digest !== "object" || Array.isArray(digest)) continue;
+    const key = String(noticeId || "").trim();
+    if (!key) continue;
+    subjectDigests[key] = digest;
+    const requestId = /^notice:(\d{6,})$/.exec(key)?.[1] || (/^\d{6,}$/.test(key) ? key : null);
+    if (requestId) subjectDigests[requestId] = digest;
+    const rfpId = String(digest.rfp_id || "").trim();
+    if (rfpId) digestsByRfpId[rfpId] = digest;
+  }
+  const openNotices = {};
+  const openRows = Array.isArray(openSolicitations?.notices)
+    ? openSolicitations.notices
+    : (Array.isArray(openSolicitations) ? openSolicitations : []);
+  for (const row of openRows) {
+    const id = String(row?.request_id || "").trim();
+    if (id && row && typeof row === "object") openNotices[id] = row;
+  }
+  if (!Object.keys(subjectDigests).length && !Object.keys(openNotices).length) return null;
+  return Object.freeze({
+    subjectDigests: Object.freeze(subjectDigests),
+    digestsByRfpId: Object.freeze(digestsByRfpId),
+    openNotices: Object.freeze(openNotices),
+  });
+}
+
+export async function loadContractSizeSignalLookups(env) {
+  if (!env || typeof env !== "object") return null;
+  try {
+    const [procurementDocuments, openSolicitations] = await Promise.all([
+      readSearchDataJson(env, "/data/procurement_documents.json"),
+      readSearchDataJson(env, "/data/money_open_solicitations.json"),
+    ]);
+    return contractSizeSignalLookupsFromArtifacts({ procurementDocuments, openSolicitations });
+  } catch {
+    return null;
+  }
 }
 
 const NOTICE_MIRROR_AS_OF_TTL_MS = 60_000;
@@ -420,7 +495,7 @@ async function noticeSearchProcurementsFromD1(env, resolved, ctx = null) {
   }
 }
 
-export async function noticeSearchLanes(env, resolved, ctx = null) {
+export async function noticeSearchLanes(env, resolved, ctx = null, options = {}) {
   if (!env?.DB) {
     return {
       results: [],
@@ -487,7 +562,7 @@ export async function noticeSearchLanes(env, resolved, ctx = null) {
     for (const [id, config] of Object.entries(D1_LANES)) {
       const familyMatches = noticeMatched.filter(({ document }) => document.domain === config.domain);
       const cards = familyMatches.slice(0, CARD_LIMIT).map(({ document, evidence }) => (
-        publicCard(document, evidence)
+        publicCard(document, evidence, options)
       ));
       lanes[id] = laneEnvelope(id, {
         status: familyMatches.length ? "matched" : "empty",
@@ -507,7 +582,7 @@ export async function noticeSearchLanes(env, resolved, ctx = null) {
       });
     }
     return {
-      results: matched.map(({ document, evidence }) => publicCard(document, evidence)),
+      results: matched.map(({ document, evidence }) => publicCard(document, evidence, options)),
       lanes,
       candidate_counts: merged.candidate_counts,
     };
@@ -791,7 +866,7 @@ function landFederatedProvider(env, ctx = null) {
   });
 }
 
-function federatedCollectionLane(lens, federation, resolved) {
+function federatedCollectionLane(lens, federation, resolved, options = {}) {
   const coverage = federation.coverage.by_lens[lens];
   const matched = federation.results.filter((result) => result.matched_lenses.includes(lens));
   const available = coverage.state === "matched" || coverage.state === "empty";
@@ -802,7 +877,7 @@ function federatedCollectionLane(lens, federation, resolved) {
     count: available ? matched.length : null,
     asOf: coverage.as_of,
     source: coverage.source || "No bounded source configured",
-    cards: matched.slice(0, CARD_LIMIT).map((document) => federatedPublicCard(document)),
+    cards: matched.slice(0, CARD_LIMIT).map((document) => federatedPublicCard(document, options)),
     coverage: Object.freeze({
       bounded: true,
       source_row_count: coverage.indexed_count,
@@ -814,22 +889,22 @@ function federatedCollectionLane(lens, federation, resolved) {
   });
 }
 
-function federatedPublicCard(document) {
-  if (document.match_evidence) return publicCard(document, document.match_evidence);
+function federatedPublicCard(document, options = {}) {
+  if (document.match_evidence) return publicCard(document, document.match_evidence, options);
   const evidence = document.match_fields?.[0];
   return publicCard(document, evidence ? {
     field: evidence.field,
     matched_normalized_term: evidence.matched_term,
     source_identifier: evidence.source_observation_ref,
     status: "matched",
-  } : null);
+  } : null, options);
 }
 
 function federatedPresentationLane(id, federation, {
   lenses,
   domains,
   source,
-}) {
+}, options = {}) {
   const coverageRows = lenses.map((lens) => federation.coverage.by_lens[lens]);
   const available = coverageRows.every((row) => ["matched", "empty"].includes(row.state));
   const matched = federation.results.filter((result) => (
@@ -843,7 +918,7 @@ function federatedPresentationLane(id, federation, {
     count: available ? matched.length : null,
     asOf: coverageRows.map((row) => row.as_of).filter(Boolean).sort().at(-1),
     source,
-    cards: matched.slice(0, CARD_LIMIT).map(federatedPublicCard),
+    cards: matched.slice(0, CARD_LIMIT).map((document) => federatedPublicCard(document, options)),
     coverage: Object.freeze({
       bounded: true,
       indexed_count: coverageRows.every((row) => row.indexed_count !== null)
@@ -975,6 +1050,7 @@ export async function handleSearch(request, env, {
       return new Response(cached.body, { status: cached.status, headers });
     }
   }
+  const lookupsPromise = loadContractSizeSignalLookups(env);
   let federation;
   try {
     federation = await executeFederatedSearch(
@@ -991,19 +1067,21 @@ export async function handleSearch(request, env, {
     }
     throw error;
   }
-  const peopleLane = federatedCollectionLane("people", federation, resolved);
-  const vendorLane = federatedCollectionLane("vendors", federation, resolved);
-  const parcelsLane = federatedCollectionLane("parcels", federation, resolved);
-  const communityBoardsLane = federatedCollectionLane("community_boards", federation, resolved);
-  const agencyLane = federatedCollectionLane("agencies", federation, resolved);
-  const committeesLane = federatedCollectionLane("committees", federation, resolved);
+  const lookups = await lookupsPromise;
+  const cardOptions = { lookups };
+  const peopleLane = federatedCollectionLane("people", federation, resolved, cardOptions);
+  const vendorLane = federatedCollectionLane("vendors", federation, resolved, cardOptions);
+  const parcelsLane = federatedCollectionLane("parcels", federation, resolved, cardOptions);
+  const communityBoardsLane = federatedCollectionLane("community_boards", federation, resolved, cardOptions);
+  const agencyLane = federatedCollectionLane("agencies", federation, resolved, cardOptions);
+  const committeesLane = federatedCollectionLane("committees", federation, resolved, cardOptions);
   // The Contracts lane and Contracts Browse read the same registered scope, so the
   // front door and the source Browse cannot ask the capability different questions.
   const contractsLane = federatedPresentationLane("contracts", federation, {
     lenses: [...FEDERATED_SEARCH_PRESENTATION_SCOPES.contracts.lenses],
     domains: [...FEDERATED_SEARCH_PRESENTATION_SCOPES.contracts.domains],
     source: FEDERATED_SEARCH_PRESENTATION_SCOPES.contracts.source,
-  });
+  }, cardOptions);
   const peopleOrganizationsLane = combinedStaticLane(
     "people-organizations",
     "NYC Council people and CityScroll agency profiles",
@@ -1014,7 +1092,7 @@ export async function handleSearch(request, env, {
       lenses: [...FEDERATED_SEARCH_PRESENTATION_SCOPES.rules.lenses],
       domains: [...FEDERATED_SEARCH_PRESENTATION_SCOPES.rules.domains],
       source: FEDERATED_SEARCH_PRESENTATION_SCOPES.rules.source,
-    }),
+    }, cardOptions),
     people: peopleLane,
     vendors: vendorLane,
     community_boards: communityBoardsLane,
@@ -1038,24 +1116,26 @@ export async function handleSearch(request, env, {
         ...FEDERATED_SEARCH_PRESENTATION_SCOPES.property.domains,
       ],
       source: `${FEDERATED_SEARCH_PRESENTATION_SCOPES.land.source}; ${FEDERATED_SEARCH_PRESENTATION_SCOPES.property.source}`,
-    }),
+    }, cardOptions),
     meetings: federatedPresentationLane("meetings", federation, {
       lenses: [...FEDERATED_SEARCH_PRESENTATION_SCOPES.meetings.lenses],
       domains: [...FEDERATED_SEARCH_PRESENTATION_SCOPES.meetings.domains],
       source: FEDERATED_SEARCH_PRESENTATION_SCOPES.meetings.source,
-    }),
+    }, cardOptions),
     exams: federatedPresentationLane("exams", federation, {
       lenses: [...FEDERATED_SEARCH_PRESENTATION_SCOPES.exams.lenses],
       domains: [...FEDERATED_SEARCH_PRESENTATION_SCOPES.exams.domains],
       source: FEDERATED_SEARCH_PRESENTATION_SCOPES.exams.source,
-    }),
+    }, cardOptions),
     consultations: federatedPresentationLane("consultations", federation, {
       lenses: [...FEDERATED_SEARCH_PRESENTATION_SCOPES.consultations.lenses],
       domains: [...FEDERATED_SEARCH_PRESENTATION_SCOPES.consultations.domains],
       source: FEDERATED_SEARCH_PRESENTATION_SCOPES.consultations.source,
-    }),
+    }, cardOptions),
   };
-  const results = federation.results.map(federatedPublicCard).slice(0, RESULT_LIMIT);
+  const results = federation.results
+    .map((document) => federatedPublicCard(document, cardOptions))
+    .slice(0, RESULT_LIMIT);
   const response = json({
     schema: RESPONSE_SCHEMA,
     capability_reference: FEDERATED_SEARCH_CAPABILITY_REFERENCE,

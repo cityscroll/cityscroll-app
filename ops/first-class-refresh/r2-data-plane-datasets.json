@@ -176,7 +176,8 @@
         "warehouse/lib/navigator_rfx_work_index.mjs"
       ],
       "served_reader_files": [
-        "site/pages_edge.mjs"
+        "site/pages_edge.mjs",
+        "worker/src/search.mjs"
       ]
     },
     {

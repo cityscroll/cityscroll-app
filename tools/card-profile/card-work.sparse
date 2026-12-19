@@ -413,6 +413,7 @@
 /site/contract_award_search_producer.mjs
 /site/contract_result_inspection.mjs
 /site/contract_search_bridge.mjs
+/site/contract_size_signals.mjs
 /site/contracts-capability-compare.html
 /site/contracts-capability.css
 /site/contracts-program-history.html

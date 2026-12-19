@@ -207,6 +207,9 @@ function procurementBrowseRecord(observation, produced, id, title) {
     pin,
     contract_amount: compactText([observation.contract_amount], 80) || null,
     vendor_name: compactText([observation.vendor_name || observation.vendor], 240) || null,
+    selection_method_description: compactText([
+      observation.selection_method_description || observation.selection_method,
+    ], 240) || null,
     source_system: "city_record",
   };
 }
@@ -285,6 +288,14 @@ export function materializeCityRecordSearchDocument(observation = {}, options = 
       : "canonical_procurement_projection";
 
   const lifecycle = cityRecordLifecycle(observation, { nowMs: options?.nowMs });
+  const noticeFields = {
+    ...(compactText([observation.selection_method_description || observation.selection_method], 240)
+      ? { selection_method: compactText([observation.selection_method_description || observation.selection_method], 240) }
+      : {}),
+    ...(compactText([observation.contract_amount], 80)
+      ? { contract_amount: compactText([observation.contract_amount], 80) }
+      : {}),
+  };
   const admitted = admitSearchDocument({
     schema: SEARCH_DOCUMENT_SCHEMA,
     ...object,
@@ -307,6 +318,7 @@ export function materializeCityRecordSearchDocument(observation = {}, options = 
       search_text_sources: searchTextSources,
       attachment_evidence_refs: attachmentRefs,
       ...(lifecycle ? { lifecycle } : {}),
+      ...(Object.keys(noticeFields).length ? { notice_fields: noticeFields } : {}),
       browse_record: evidenceOnly
         ? null
         : procurementBrowseRecord(observation, produced, id, title),
