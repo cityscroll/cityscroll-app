@@ -75,12 +75,11 @@ export function isForbiddenTelemetryKey(key) {
 export function sanitizeTelemetryRow(value) {
   if (Array.isArray(value)) return value.map(sanitizeTelemetryRow);
   if (value && typeof value === "object") {
-    const sanitized = {};
-    for (const [key, item] of Object.entries(value)) {
-      if (isForbiddenTelemetryKey(key)) continue;
-      sanitized[key] = sanitizeTelemetryRow(item);
-    }
-    return sanitized;
+    return Object.fromEntries(
+      Object.entries(value)
+        .filter(([key]) => !isForbiddenTelemetryKey(key))
+        .map(([key, item]) => [key, sanitizeTelemetryRow(item)]),
+    );
   }
   return value;
 }
@@ -107,23 +106,29 @@ export function readState(statePath) {
   return normalizeState(parsed);
 }
 
+function parseExistingRow(line) {
+  let row;
+  try {
+    row = JSON.parse(line);
+  } catch {
+    throw new SyncError("output file contains a line that is not valid JSON");
+  }
+  if (!row || typeof row !== "object" || typeof row.execution_id !== "string" || !row.execution_id) {
+    throw new SyncError("output file contains a row without an execution_id");
+  }
+  return row;
+}
+
 export function readExistingOutput(outPath) {
   if (!existsSync(outPath)) return { text: "", ids: new Set() };
   const text = readFileSync(outPath, "utf8");
-  const ids = new Set();
-  for (const line of text.split(/\r?\n/)) {
-    if (!line.trim()) continue;
-    let row;
-    try {
-      row = JSON.parse(line);
-    } catch {
-      throw new SyncError("output file contains a line that is not valid JSON");
-    }
-    if (!row || typeof row !== "object" || typeof row.execution_id !== "string" || !row.execution_id) {
-      throw new SyncError("output file contains a row without an execution_id");
-    }
-    ids.add(row.execution_id);
-  }
+  const ids = new Set(
+    text
+      .split(/\r?\n/)
+      .filter((line) => line.trim())
+      .map(parseExistingRow)
+      .map((row) => row.execution_id),
+  );
   return { text, ids };
 }
 
@@ -307,6 +312,12 @@ export function parseCliArgs(argv = []) {
     if (!Number.isSafeInteger(value) || value < 1) throw new SyncError(`${name} must be a positive integer`);
     return value;
   };
+  const nonNegativeInt = (name, raw) => {
+    if (!/^\d+$/.test(String(raw))) throw new SyncError(`${name} must be a non-negative integer`);
+    const value = Number(raw);
+    if (!Number.isSafeInteger(value) || value < 0) throw new SyncError(`${name} must be a non-negative integer`);
+    return value;
+  };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     if (arg === "--help" || arg === "-h") return { help: true };
@@ -328,12 +339,7 @@ export function parseCliArgs(argv = []) {
       case "--limit": options.limit = positiveInt(flag, takeValue()); break;
       case "--timeout-ms": options.timeoutMs = positiveInt(flag, takeValue()); break;
       case "--retries": options.retries = positiveInt(flag, takeValue()); break;
-      case "--retry-delay-ms": {
-        const raw = takeValue();
-        if (!/^\d+$/.test(String(raw))) throw new SyncError("--retry-delay-ms must be a non-negative integer");
-        options.retryDelayMs = Number(raw);
-        break;
-      }
+      case "--retry-delay-ms": options.retryDelayMs = nonNegativeInt(flag, takeValue()); break;
       default: throw new SyncError(`unknown option: ${flag}`);
     }
   }
