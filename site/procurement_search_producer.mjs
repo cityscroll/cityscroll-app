@@ -204,6 +204,7 @@ function browseRecord(object, observations, stages, evidence, facts, processStat
     vendor_name: facts.vendor,
     official_url: first(snapshots, ["official_url", "official_source_url", "source_url"], 600),
     selection_method_description: facts.method,
+    ...(object.fields?.budget ? { solicitation_budget: object.fields.budget } : {}),
     notice_evidence: Object.freeze(evidence),
     source_systems: Object.freeze([...new Set(observations.map((entry) => entry.source_system))]),
     ...(entityRefs.size ? { entity_refs_all: Object.freeze([...entityRefs].sort()) } : {}),

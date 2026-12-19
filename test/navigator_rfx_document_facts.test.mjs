@@ -168,6 +168,42 @@ test("explicit dollar estimates cite one page and ignore insurance, bonds, and d
   assert.equal(fact.source_ref, "https://example.test/packet.pdf#page=1");
 });
 
+test("engineer estimate tables, budget rows, and ordered ranges stay page-cited; ambiguous rows abstain", () => {
+  const source = "https://example.test/packet.pdf";
+  const cases = [
+    ["Engineer's Estimate\t$1,200,000.00", 1200000, 1200000],
+    ["Engineer's Cost Estimate | $350,000 – $500,000", 350000, 500000],
+    ["Budget: $2,500,000", 2500000, 2500000],
+    ["Estimated Contract Value: between $1,000,000 and $1,500,000", 1000000, 1500000],
+  ];
+  for (const [text, minUsd, maxUsd] of cases) {
+    const estimate = extractExplicitCostEstimate([{ page_number: 4, source_ref: source, text }]);
+    assert.equal(estimate?.min_usd, minUsd, text);
+    assert.equal(estimate?.max_usd, maxUsd, text);
+    assert.equal(estimate?.page, 4, text);
+    assert.equal(estimate?.source_ref, `${source}#page=4`, text);
+  }
+
+  const nextLine = extractExplicitCostEstimate([{
+    page: 2,
+    source_ref: source,
+    text: "Project Budget\n\n$2,500,000",
+  }]);
+  assert.equal(nextLine?.min_usd, 2500000);
+  assert.equal(nextLine?.max_usd, 2500000);
+  assert.equal(nextLine?.source_ref, `${source}#page=2`);
+  assert.equal(nextLine?.excerpt, "Project Budget $2,500,000");
+
+  for (const text of [
+    "Budget Summary\nEstimated cost: $5 per day",
+    "Budget: $2 million",
+    "Budget table: $500,000 for construction",
+    "Engineer's Estimate\n$500,000\nEngineer's Estimate\n$700,000",
+  ]) {
+    assert.equal(extractExplicitCostEstimate([{ page: 1, source_ref: source, text }]), null, text);
+  }
+});
+
 test("A2: all twelve synthetic packet controls stay explicit at their owning boundaries", async () => {
   assert.deepEqual(CONTROLS.cases.map((entry) => entry.id), [
     "login-html",

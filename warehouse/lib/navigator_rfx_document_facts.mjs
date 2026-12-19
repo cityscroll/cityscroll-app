@@ -999,8 +999,8 @@ function genericSolicitationProjection({ document = {}, index, pageCount }) {
   };
 }
 
-const ESTIMATE_HEADING = /^(?:engineer['’]s estimate|estimated (?:construction cost|cost(?: range)?|value))\b/i;
-const ESTIMATE_PRICE = /^\s*[:–-]?\s*\$([\d,.]+)(?:\s*(?:-|–|—|to)\s*\$([\d,.]+))?\s*$/i;
+const ESTIMATE_HEADING = /^(?:engineer(?:['’]s|s)?\s+(?:estimate|cost\s+estimate|estimated\s+cost|cost)|estimated\s+(?:construction\s+cost|cost(?:\s+range|\s+estimate)?|value|procurement\s+value|contract\s+value)|project\s+(?:construction\s+)?budget|construction\s+budget|capital\s+budget|budget)\b/i;
+const ESTIMATE_PRICE = /^(?:[\s:–—|.\-]+)?(?:between\s+)?(?:\$|USD\s*\$?)\s*([\d,.]+)(?:\s*(?:(?:-|–|—|to|through|and)\s*(?:\$|USD\s*\$?)?|\|\s*(?:\$|USD\s*\$?)?|\s+)([\d,.]+))?\s*(?:USD)?[\s.;|]*$/i;
 const POSITIVE_USD = /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?$/;
 
 function positiveUsd(raw) {
@@ -1011,31 +1011,63 @@ function positiveUsd(raw) {
   return amount;
 }
 
+function estimatePair(text) {
+  const parsed = String(text ?? "").trim().match(ESTIMATE_PRICE);
+  if (!parsed) return null;
+  const minUsd = positiveUsd(parsed[1]);
+  const maxUsd = positiveUsd(parsed[2] ?? parsed[1]);
+  if (minUsd == null || maxUsd == null || maxUsd < minUsd) return null;
+  return { minUsd, maxUsd };
+}
+
+function looksLikeEstimateValue(text) {
+  return /\$|\d|\bbetween\b/i.test(String(text ?? ""));
+}
+
 /**
- * One explicit dollar estimate or ordered range on its own line.
- * Insurance limits, bonds, damages, unit prices, and a second estimate abstain.
+ * One explicit dollar estimate or ordered range on its own line (or in the
+ * next table row after its heading). Insurance limits, bonds, damages, unit
+ * prices, and a second estimate abstain.
  */
 export function extractExplicitCostEstimate(pages = []) {
   let found = null;
   for (const page of Array.isArray(pages) ? pages : []) {
     const pageNumber = Number.isInteger(page?.page_number) ? page.page_number : page?.page;
     const body = page?.text ?? page?.normalized_text ?? "";
-    for (const line of String(body).split(/[\r\n]+/)) {
-      const trimmed = line.trim();
-      const label = trimmed.match(ESTIMATE_HEADING);
+    const lines = String(body).split(/[\r\n]+/);
+    for (let lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
+      const trimmed = lines[lineIndex].trim();
+      if (!trimmed) continue;
+      const headingText = trimmed.replace(/^\|\s*/, "");
+      const label = headingText.match(ESTIMATE_HEADING);
       if (!label) continue;
-      const pair = trimmed.slice(label[0].length).match(ESTIMATE_PRICE);
-      if (!pair || !Number.isSafeInteger(pageNumber) || pageNumber < 1 || found) return null;
-      const minUsd = positiveUsd(pair[1]);
-      const maxUsd = positiveUsd(pair[2] ?? pair[1]);
-      if (minUsd == null || maxUsd == null || maxUsd < minUsd) return null;
+      const rest = headingText.slice(label[0].length).replace(/^[\s:–—|.\-]+/, "").trim();
+      if (rest && !/^(?:between\b|\$|USD\b)/i.test(rest)) {
+        // A heading-like phrase that continues with prose is not a value row.
+        if (looksLikeEstimateValue(rest)) return null;
+        continue;
+      }
+      let priceText = rest;
+      let excerpt = trimmed;
+      if (!priceText) {
+        let nextIndex = lineIndex + 1;
+        while (nextIndex < lines.length && !lines[nextIndex].trim()) nextIndex += 1;
+        const nextLine = nextIndex < lines.length ? lines[nextIndex].trim() : "";
+        if (!nextLine || !looksLikeEstimateValue(nextLine)) continue;
+        priceText = nextLine;
+        excerpt = `${trimmed} ${nextLine}`;
+        lineIndex = nextIndex;
+      }
+      if (found) return null;
+      const pair = estimatePair(priceText);
+      if (!pair || !Number.isSafeInteger(pageNumber) || pageNumber < 1) return null;
       const base = String(page?.source_ref || "").split("#")[0];
       found = {
-        min_usd: minUsd,
-        max_usd: maxUsd,
+        min_usd: pair.minUsd,
+        max_usd: pair.maxUsd,
         page: pageNumber,
         source_ref: base ? `${base}#page=${pageNumber}` : null,
-        excerpt: trimmed,
+        excerpt,
       };
     }
   }

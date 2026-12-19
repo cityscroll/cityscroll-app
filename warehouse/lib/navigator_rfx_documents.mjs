@@ -142,33 +142,92 @@ function attributeValue(tag, name) {
   return match ? (match[1] ?? match[2] ?? match[3] ?? "") : null;
 }
 
+function isEstimatedProcurementValueLabel(text) {
+  const normalized = cleanText(text).replace(/\s+/g, " ").replace(/:+$/, "").trim();
+  return /^estimated\s+procurement\s+value(?:\s*\([^)]*\))?$/i.test(normalized);
+}
+
+function inputControlValue(tag) {
+  const raw = attributeValue(tag, "value");
+  if (raw != null) return { raw, anchor: attributeValue(tag, "id") || attributeValue(tag, "name") || null };
+  const dataValue = attributeValue(tag, "data-value");
+  return { raw: dataValue, anchor: attributeValue(tag, "id") || attributeValue(tag, "name") || null };
+}
+
+function scanControls(markup, predicate = () => true, { requireControlRole = false } = {}) {
+  const source = String(markup || "");
+  for (const match of source.matchAll(/<input\b([^>]*)>?/gi)) {
+    const tag = `<input ${match[1]}>`;
+    if (!predicate(tag)) continue;
+    const value = inputControlValue(tag);
+    return { raw: value.raw, anchor: value.anchor };
+  }
+  for (const match of source.matchAll(/<textarea\b([^>]*)>([\s\S]*?)<\/textarea>/gi)) {
+    const tag = `<textarea ${match[1]}>`;
+    if (!predicate(tag)) continue;
+    return { raw: cleanText(match[2]), anchor: attributeValue(tag, "id") || attributeValue(tag, "name") || null };
+  }
+  for (const match of source.matchAll(/<(span|div|td)\b([^>]*)>([\s\S]*?)<\/\1>/gi)) {
+    const tag = `<${match[1]} ${match[2]}>`;
+    if (requireControlRole && !/\bdata-iv-role\s*=\s*["']?control/i.test(tag)) continue;
+    if (!predicate(tag)) continue;
+    return { raw: cleanText(match[3]), anchor: attributeValue(tag, "id") || attributeValue(tag, "name") || null };
+  }
+  return null;
+}
+
+function controlForLabel(source, attrs, inner, labelId) {
+  const direct = scanControls(inner, () => true, { requireControlRole: true });
+  if (direct) return direct;
+  const controlId = cleanText(attributeValue(attrs, "for") || "");
+  if (controlId) {
+    const byId = scanControls(source, (tag) => attributeValue(tag, "id") === controlId);
+    if (byId) return byId;
+    const byName = scanControls(source, (tag) => attributeValue(tag, "name") === controlId);
+    if (byName) return byName;
+  }
+  if (labelId) {
+    const labelled = scanControls(source, (tag) => (
+      String(attributeValue(tag, "aria-labelledby") || "").split(/\s+/).includes(labelId)
+    ));
+    if (labelled) return labelled;
+  }
+  return null;
+}
+
 /**
  * Read the public Estimated Procurement Value control. The amount is published
- * only when the labeled input is a positive USD figure. A blank, zero, or
+ * only when the labeled control is a positive USD figure. A blank, zero, or
  * non-numeric control stays explicit and is never coerced into a budget.
+ * Accepts direct `for` labels, wrapping labels, and ARIA-labelled controls.
  */
 export function parseEstimatedProcurementValue(html, { navigatorUrl = null } = {}) {
   const source = String(html || "");
-  let controlId = null;
   for (const match of source.matchAll(/<label\b([^>]*)>([\s\S]*?)<\/label>/gi)) {
-    if (cleanText(match[2]) !== ESTIMATED_PROCUREMENT_VALUE_LABEL) continue;
-    controlId = attributeValue(match[1], "for");
-    break;
+    if (!isEstimatedProcurementValueLabel(match[2])) continue;
+    const attrs = match[1];
+    const labelId = cleanText(attributeValue(attrs, "id") || "");
+    const control = controlForLabel(source, attrs, match[2], labelId || null);
+    const controlId = cleanText(
+      control?.anchor
+      || attributeValue(attrs, "for")
+      || labelId
+      || ESTIMATED_PROCUREMENT_VALUE_LABEL.toLowerCase().replace(/\s+/g, "-"),
+    );
+    const rawText = cleanText(control?.raw || "");
+    const page = navigatorUrl ? String(navigatorUrl).split("#")[0] : "";
+    let amountUsd = null;
+    if (rawText && POSITIVE_USD_TEXT.test(rawText)) {
+      const numeric = Number(rawText.replace(/[$,]/g, ""));
+      if (Number.isFinite(numeric) && numeric > 0) amountUsd = numeric;
+    }
+    return Object.freeze({
+      raw: rawText || null,
+      amount_usd: amountUsd,
+      source_ref: page ? `${page}#${controlId}` : controlId,
+    });
   }
-  if (!controlId) return null;
-  const input = source.match(new RegExp(`<input\\b([^>]*\\bid\\s*=\\s*(?:"${controlId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"|'${controlId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}')[^>]*)>`, "i"));
-  const rawText = cleanText(attributeValue(input?.[1] || "", "value") || "");
-  const page = navigatorUrl ? String(navigatorUrl).split("#")[0] : "";
-  let amountUsd = null;
-  if (rawText && POSITIVE_USD_TEXT.test(rawText)) {
-    const numeric = Number(rawText.replace(/[$,]/g, ""));
-    if (Number.isFinite(numeric) && numeric > 0) amountUsd = numeric;
-  }
-  return Object.freeze({
-    raw: rawText || null,
-    amount_usd: amountUsd,
-    source_ref: page ? `${page}#${controlId}` : controlId,
-  });
+  return null;
 }
 
 export function solicitationBudgetFact(estimated) {
@@ -1223,6 +1282,7 @@ export async function observeOpenPassportRfxDetails({
             questions_due: null,
             bid_opening: null,
           }),
+          estimated_procurement_value: null,
           document_state: "access_required",
           documents: Object.freeze([]),
         }));
@@ -1263,6 +1323,7 @@ export async function observeOpenPassportRfxDetails({
             questions_due: null,
             bid_opening: null,
           }),
+          estimated_procurement_value: null,
           document_state: "access_required",
           documents: Object.freeze([]),
         }));
@@ -1306,6 +1367,7 @@ export async function observeOpenPassportRfxDetails({
       description: parsed.detail.description,
       contact: parsed.detail.contact,
       dates: parsed.detail.dates,
+      estimated_procurement_value: parsed.estimated_procurement_value,
       document_state: documents.length ? "listed" : "none_listed",
       documents,
     }));

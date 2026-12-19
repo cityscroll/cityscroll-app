@@ -17,6 +17,7 @@ import {
   observeNavigatorRfxDocuments,
   observeOpenPassportRfxDetails,
   parseNavigatorRfxDetailFields,
+  parseEstimatedProcurementValue,
   parseNavigatorRfxHtml,
   solicitationBudgetFact,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
@@ -186,6 +187,33 @@ test("Estimated Procurement Value is kept when the public control is numeric and
   const withDollar = rejected("$2,000,000.00");
   assert.equal(withDollar.estimated_procurement_value.raw, "$2,000,000.00");
   assert.equal(withDollar.estimated_procurement_value.amount_usd, 2000000);
+});
+
+test("Estimated Procurement Value accepts colon labels, wrapping controls, and ARIA-labelled controls", () => {
+  const pageUrl = "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/38912";
+  const variants = [
+    `<label for="epv">Estimated Procurement Value:</label><input id="epv" value="1,500,000.00" />`,
+    `<label for="epv"><span>Estimated Procurement Value (USD)</span></label><input id="epv" value="$1,500,000.00" />`,
+    `<label>Estimated Procurement Value <input id="epv" value="1,500,000.00" /></label>`,
+    `<label id="epvLabel">Estimated Procurement Value</label><textarea id="epv" aria-labelledby="epvLabel">1,500,000.00</textarea>`,
+    `<span id="epv" data-iv-role="control">1,500,000.00</span><label for="epv">Estimated Procurement Value</label>`,
+  ];
+  for (const markup of variants) {
+    const parsed = parseEstimatedProcurementValue(markup, { navigatorUrl: pageUrl });
+    assert.ok(parsed, markup);
+    assert.equal(parsed.amount_usd, 1_500_000, markup);
+    assert.equal(parsed.source_ref, `${pageUrl}#epv`, markup);
+  }
+  const blankWrapping = parseEstimatedProcurementValue(
+    `<label>Estimated Procurement Value <input id="epv" value="" /></label>`,
+    { navigatorUrl: pageUrl },
+  );
+  assert.equal(blankWrapping.amount_usd, null);
+  assert.equal(blankWrapping.source_ref, `${pageUrl}#epv`);
+  assert.equal(parseEstimatedProcurementValue(
+    `<label for="other">Contract count</label><input id="other" value="1.00" />`,
+    { navigatorUrl: pageUrl },
+  ), null);
 });
 
 test("saved anonymous HTML preserves round identity and the two official document links", () => {
@@ -848,6 +876,18 @@ test("observeOpenPassportRfxDetails observes unjoined open RFx rounds and filter
   assert.deepEqual(
     rec.documents.map((doc) => doc.document_id),
     ["260441787", "260441795"],
+  );
+  assert.equal(rec.estimated_procurement_value, null);
+
+  const valued = await observeOpenPassportRfxDetails({
+    rfxRows: [{ epin: "85826X3891", rfp_id: "38283", bpm_id: "38283" }],
+    now: () => "2026-12-18T12:00:00.000Z",
+    httpGet: async () => response(Buffer.from(ESTIMATED_VALUE_HTML), { contentType: "text/html" }),
+  });
+  assert.equal(valued.records[0].estimated_procurement_value.amount_usd, 2000000);
+  assert.equal(
+    valued.records[0].estimated_procurement_value.source_ref,
+    `https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/38283#${ESTIMATED_VALUE_CONTROL}`,
   );
 });
 
