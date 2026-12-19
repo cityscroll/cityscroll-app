@@ -31,7 +31,10 @@ import { fileURLToPath } from "node:url";
 
 import { splicePinDataset } from "./lib/linked_release_generation.mjs";
 import { MTA_SOURCE_PATH, READ_MODEL_PATH, sha256Bytes } from "./lib/procurement_index_coherence.mjs";
-import { assertProcurementSourceCohort } from "./lib/procurement_release_input.mjs";
+import {
+  assertProcurementSourceCohort,
+  sealedProcurementSourceCohort,
+} from "./lib/procurement_release_input.mjs";
 import { CONTRACTS_AWARDS_PIN } from "./lib/release_input_paths.mjs";
 import { r2ArgsFromEnv } from "./refresh_linked_land_generation.mjs";
 
@@ -102,14 +105,7 @@ export function describePinSetCoverage(coverage) {
   return lines;
 }
 
-/** Check the pin of `worktree` against the cohort the model in `sourceRoot` seals. */
-export function checkProcurementInputPins({ sourceRoot = ROOT, worktree = sourceRoot, spawn = gitShowBytes } = {}) {
-  let sealed;
-  try {
-    sealed = assertProcurementSourceCohort(sourceRoot);
-  } catch (error) {
-    return { reproducible: false, mismatched: [], reason: error.message };
-  }
+function checkSealedCohortAgainstPin(sealed, { worktree, spawn }) {
   let pin;
   try {
     ({ pin } = readPin(worktree));
@@ -117,6 +113,39 @@ export function checkProcurementInputPins({ sourceRoot = ROOT, worktree = source
     return { reproducible: false, mismatched: [], reason: `the contracts and awards pin is unreadable: ${error.message}` };
   }
   return { ...pinSetCoverage(sealed, { pin, mtaSha256: committedMtaDigest(worktree, spawn) }), source_cohort: sealed };
+}
+
+/**
+ * Check the pin of `worktree` against the cohort the model in `sourceRoot`
+ * seals, and require the source tree's spine, awards, and MTA bytes to still
+ * be that cohort. This is the promotion gate.
+ */
+export function checkProcurementInputPins({ sourceRoot = ROOT, worktree = sourceRoot, spawn = gitShowBytes } = {}) {
+  let sealed;
+  try {
+    sealed = assertProcurementSourceCohort(sourceRoot);
+  } catch (error) {
+    return { reproducible: false, mismatched: [], reason: error.message };
+  }
+  return checkSealedCohortAgainstPin(sealed, { worktree, spawn });
+}
+
+/**
+ * Check the pin of `worktree` against the cohort the model in `sourceRoot`
+ * seals, without requiring the source tree's input files on disk to still be
+ * that cohort. A producer run shares its worktree with later cohorts, whose
+ * builders advance the spine and awards lookup after this group is promoted.
+ * The sealed model and the pin rows it wrote still describe the promoted
+ * cohort, and adopting those rows restores its bytes in the delivery tree.
+ */
+export function checkProcurementModelPins({ sourceRoot = ROOT, worktree = sourceRoot, spawn = gitShowBytes } = {}) {
+  let sealed;
+  try {
+    sealed = sealedProcurementSourceCohort(sourceRoot);
+  } catch (error) {
+    return { reproducible: false, mismatched: [], reason: error.message };
+  }
+  return checkSealedCohortAgainstPin(sealed, { worktree, spawn });
 }
 
 /**
@@ -211,7 +240,7 @@ export function proposeProcurementInputPins({
  * Nothing is copied unless the producer's pin reproduces its own sealed model.
  */
 export function adoptProcurementInputPins({ sourceRoot, worktree, spawn = gitShowBytes, receiptPath = null } = {}) {
-  const coverage = checkProcurementInputPins({ sourceRoot, worktree: sourceRoot, spawn });
+  const coverage = checkProcurementModelPins({ sourceRoot, worktree: sourceRoot, spawn });
   if (!coverage.reproducible) {
     const receipt = { schema: PROCUREMENT_INPUT_PIN_RECEIPT_SCHEMA, status: "kept", reason: describePinSetCoverage(coverage).join("; "), datasets: [] };
     writeReceipt(receiptPath, receipt);

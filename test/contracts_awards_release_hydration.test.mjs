@@ -224,8 +224,8 @@ test("the committed pin records the verified contracts and awards releases", () 
   assert.equal(file("analytics-registered-contracts", "site/data/analytics_registered_contracts/shard-000.json").sha256, "f66b63c708291cd92e15521ad91bde060060faa6265bed2114b7551c8c7b6e35");
   assert.equal(file("analytics-registered-contracts", "site/data/analytics_registered_contracts/shard-001.json").sha256, "c6ea6f776cf2152a0ebb3c5528d877a806baee7d11fe264b00ec237b06f0a43f");
   assert.equal(file("analytics-registered-contracts", "site/data/analytics_registered_contracts/shard-002.json").sha256, "39e281edc18ab4ceba32c9eccd42ad6f24b889524f5d2d131a86e8da8f3d45b4");
-  assert.equal(file("procurement-spine-sources", "site/data/procurement_spine_sources.json").sha256, "b835f77dad8102f6ef6f2790f19fe0e02bbce0032d6407a5239c98725621f48d");
-  assert.equal(file("ocp-awards-warehouse-lookup", "site/data/ocp_awards_warehouse_lookup.json").sha256, "8aaefcd81fd62841b8b414762a42db446447c3fd9eeeca4de82b38b541d28501");
+  assert.equal(file("procurement-spine-sources", "site/data/procurement_spine_sources.json").sha256, "d642fa20d9d27eb186a75e4c7968cac5d3d242b537651dde81992584a75e1f55");
+  assert.equal(file("ocp-awards-warehouse-lookup", "site/data/ocp_awards_warehouse_lookup.json").sha256, "dfd84da7f3a55ff24394b6852ceef5cfec31e446a21fe254b928ecceb8a51cb1");
   assert.deepEqual(file("analytics-payments", "site/data/analytics_payments.json"), {
     path: "site/data/analytics_payments.json",
     sha256: "fa5e0c26ffbc64076dbe69128f09bd69aec91b3e0241bd3b225c6feff9445e28",
@@ -234,8 +234,10 @@ test("the committed pin records the verified contracts and awards releases", () 
   const payments = pin.datasets.find((dataset) => dataset.dataset_id === "analytics-payments");
   assert.equal(payments.release_id, "20261210T122154Z-663fd5caaa0f");
   for (const dataset of pin.datasets) {
-    if (dataset.dataset_id === "analytics-payments") continue;
-    assert.match(dataset.release_id, /^objects-[a-f0-9]{12}$/);
+    const pattern = ["procurement-spine-sources", "ocp-awards-warehouse-lookup", "analytics-payments"].includes(dataset.dataset_id)
+      ? /^\d{8}T\d{6}Z-[a-f0-9]{12}$/
+      : /^objects-[a-f0-9]{12}$/;
+    assert.match(dataset.release_id, pattern);
   }
   const registry = JSON.parse(readFileSync(join(REPO, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
   assert.deepEqual(Object.keys(registry.release_groups), ["procurement"]);

@@ -27,7 +27,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 20657,
+      "value": 20491,
       "reason": null
     },
     {
@@ -60,7 +60,7 @@
       "vintage_field": "source_snapshot.snapshot_date",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 54187,
+      "value": 54236,
       "reason": null
     },
     {
@@ -245,8 +245,8 @@
       "source_system": "checkbook_contracts",
       "source_contract_id": "checkbook-contracts",
       "registered": true,
-      "served_observations": 9489,
-      "declared_input_rows": 9489,
+      "served_observations": 9299,
+      "declared_input_rows": 9299,
       "specimen": {
         "source_observation_ref": "checkbook_contracts:contract:registered:CT100220261406692:NEW YORK STATE ASSOCIATION OF COUNTIES:prime-vendor:2025-12-03",
         "procurement_id": "procurement:contract:CT100220261406692",
@@ -277,8 +277,8 @@
       "source_system": "city_record",
       "source_contract_id": "city-record",
       "registered": true,
-      "served_observations": 12705,
-      "declared_input_rows": 13009,
+      "served_observations": 12686,
+      "declared_input_rows": 12989,
       "specimen": {
         "source_observation_ref": "city_record:20210621107",
         "procurement_id": "procurement:contract:20211201861",
@@ -1274,8 +1274,8 @@
           {
             "unit_id": "contract-awards",
             "route": "/browse/contracts/",
-            "served_records": 54187,
-            "evidence_vintage": "2026-12-10T00:00:00.000Z"
+            "served_records": 54236,
+            "evidence_vintage": "2026-12-18T00:00:00.000Z"
           }
         ]
       }

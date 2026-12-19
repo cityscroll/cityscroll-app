@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "delivery_tier": "resident-snapshot",
-  "generated_at": "2026-12-16T21:21:44.574Z",
+  "generated_at": "2026-12-19T11:57:10.800Z",
   "source_vintages": {
     "default_open": "2026-12-16T21:21:44.574Z",
     "domain_observations": "2026-08-03T22:31:10.617Z",
-    "award_warehouse": "2026-12-10T22:52:47.379Z"
+    "award_warehouse": "2026-12-19T11:57:10.800Z"
   },
   "count": 380,
   "rows": [
@@ -4344,7 +4344,7 @@
       "short_title": "BLOOD CHEMISTRY SERVICES/BLOOD ANALYSES TESTING",
       "pin": "82726W0032001",
       "contract_amount": "800000",
-      "vendor_name": "Partners In Safety Inc",
+      "vendor_name": "Partners in Safety Inc.",
       "source_system": "ocp-recent-contract-awards",
       "place": {
         "scope": "unlocated",

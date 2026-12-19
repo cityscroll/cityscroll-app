@@ -1,6 +1,6 @@
 {
   "phase": "WH-03",
-  "measured_at": "2026-12-10T22:52:48.961Z",
+  "measured_at": "2026-12-19T13:46:48.619Z",
   "replaced_fetch": {
     "function": "fetchOcpAwardRows",
     "file": "worker/src/checkbook_lifecycle.mjs",
@@ -8,44 +8,44 @@
     "product": "OCP award side-car on GET /contract-lifecycle"
   },
   "query": "SELECT request_id, start_date, agency_name, type_of_notice_description, short_title, pin, contract_amount, vendor_name FROM ocp_recent_contract_awards WHERE CAST(request_id AS VARCHAR) = '20260723031' LIMIT 5",
-  "source_snapshot_hash": "5a0ccfd46bb925b4d960219dbae59f02d76b31df62dbcd18d60404c2b71c1248",
-  "source_row_count": 54193,
-  "row_count": 54187,
+  "source_snapshot_hash": "87bee3aa171e6078754710b31f970ea3b7fce13c21e5d55c8ebe642aef6beff0",
+  "source_row_count": 54242,
+  "row_count": 54236,
   "excluded_row_count": 6,
   "excluded_reason": "public payload integrity filter rejected test-only rows",
-  "p50_ms": 113.53,
-  "p95_ms": 146.21,
+  "p50_ms": 131.87,
+  "p95_ms": 167.26,
   "warehouse_duckdb_build_path": {
     "samples_ms": [
-      112.98,
-      146.21,
-      113.53,
-      111.86,
-      139.89
+      167.26,
+      131.87,
+      131.11,
+      132.9,
+      113.52
     ],
-    "p50_ms": 113.53,
-    "p95_ms": 146.21,
-    "mean_ms": 124.9,
+    "p50_ms": 131.87,
+    "p95_ms": 167.26,
+    "mean_ms": 135.33,
     "n": 5,
     "path": "warehouse",
     "rows": 1,
     "query": "SELECT request_id, start_date, agency_name, type_of_notice_description, short_title, pin, contract_amount, vendor_name FROM ocp_recent_contract_awards WHERE CAST(request_id AS VARCHAR) = '20260723031' LIMIT 5",
-    "source_snapshot_hash": "5a0ccfd46bb925b4d960219dbae59f02d76b31df62dbcd18d60404c2b71c1248",
-    "source_row_count": 54193,
+    "source_snapshot_hash": "87bee3aa171e6078754710b31f970ea3b7fce13c21e5d55c8ebe642aef6beff0",
+    "source_row_count": 54242,
     "notice_request_id": "20260723031",
     "note": "Python DuckDB CLI spawn per query — build/ops only, not Worker request path"
   },
   "materialized_index_edge_path": {
     "samples_ms": [
-      0.0017,
-      0.0006,
+      0.0016,
+      0.0007,
       0.0005,
-      0.0004,
-      0.0005
+      0.0005,
+      0.0004
     ],
     "p50_ms": 0.0002,
     "p95_ms": 0.0005,
-    "mean_ms": 0.0003,
+    "mean_ms": 0.0002,
     "n": 200,
     "path": "materialized_index",
     "rows": 1,
@@ -54,13 +54,13 @@
   },
   "soda_live_previous_path": {
     "samples_ms": [
-      238.25,
-      151.33,
-      152.14
+      462.02,
+      156.18,
+      262.47
     ],
-    "p50_ms": 152.14,
-    "p95_ms": 238.25,
-    "mean_ms": 180.57,
+    "p50_ms": 262.47,
+    "p95_ms": 462.02,
+    "mean_ms": 293.56,
     "n": 3,
     "path": "soda_live",
     "rows": 1,
@@ -69,10 +69,10 @@
     "note": "Previous live path in fetchOcpAwardRows"
   },
   "speedup": {
-    "soda_p50_ms": 152.14,
+    "soda_p50_ms": 262.47,
     "warehouse_materialized_p50_ms": 0.0002,
-    "ratio_vs_0_01ms_floor": 15214,
-    "summary": "OCP side-car lookup p50: live SODA 152.14ms → warehouse materialization 0.0002ms (sub-ms; removes a SODA RTT)",
+    "ratio_vs_0_01ms_floor": 26247,
+    "summary": "OCP side-car lookup p50: live SODA 262.47ms → warehouse materialization 0.0002ms (sub-ms; removes a SODA RTT)",
     "note": "Edge path is the materialized index; DuckDB spawn is build-time only"
   }
 }

@@ -214,10 +214,12 @@ export function expectedHydratedGroupId(actualGroupId) {
 }
 
 /**
- * Refuse to stage a procurement group unless the model seals the spine, awards,
- * and MTA digests and those files are still the bytes that were sealed.
+ * The sealed source cohort of the procurement model in `rootDir`, verified
+ * against its own digest and coherence receipt. This does not read the input
+ * files on disk: another cohort's builders may have advanced them after this
+ * model was sealed, and its cohort still describes the group the model made.
  */
-export function assertProcurementSourceCohort(rootDir) {
+export function sealedProcurementSourceCohort(rootDir) {
   const manifest = JSON.parse(readFileSync(path.join(rootDir, READ_MODEL_PATH), "utf8"));
   const sealed = fingerprintFromSourceCohort(manifest.source_cohort);
   if (!sealed) {
@@ -229,6 +231,16 @@ export function assertProcurementSourceCohort(rootDir) {
   if (manifest.coherence_receipt?.source_model_fingerprint !== sealed) {
     throw new Error("procurement coherence receipt does not match the sealed source cohort; refusing to stage");
   }
+  return manifest.source_cohort;
+}
+
+/**
+ * Refuse to stage a procurement group unless the model seals the spine, awards,
+ * and MTA digests and those files are still the bytes that were sealed.
+ */
+export function assertProcurementSourceCohort(rootDir) {
+  const manifest = { source_cohort: sealedProcurementSourceCohort(rootDir) };
+  const sealed = manifest.source_cohort.source_model_fingerprint;
   const paths = [SPINE_SOURCE_PATH, AWARDS_SOURCE_PATH, MTA_SOURCE_PATH];
   const missing = paths.filter((relative) => !existsSync(path.join(rootDir, relative)));
   if (missing.length) {
