@@ -969,6 +969,7 @@
         "tools/publish_data_release.mjs"
       ],
       "served_reader_files": [
+        "site/agency_demand_hierarchy.mjs",
         "site/procurement_evidence.mjs",
         "tools/first_class_live_smoke.mjs"
       ]
@@ -1053,7 +1054,11 @@
         "site/data/analytics_first_payment_timing"
       ],
       "owner_files": [
+        "tools/build_agency_demand_hierarchy.mjs",
         "warehouse/lib/first_payment_timing.mjs"
+      ],
+      "served_reader_files": [
+        "site/agency_demand_hierarchy.mjs"
       ]
     },
     {
