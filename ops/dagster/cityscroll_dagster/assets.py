@@ -89,12 +89,14 @@ LAND_COHORT_BUILDERS = [
     ["tools/build_land_authority_summary.mjs"],
 ]
 PARCEL_DATASET = "parcel-open-data-spines"
-# official-roll-call-session is acquired in the dated warehouse data PR
-# worktree and published by its retained-pin step. This staging workspace only
-# ever holds the hydrated prior pin, so publishing it here would overwrite a
-# fresher release with the previous tranche.
+# official-roll-call-session and staffing exams are acquired in the dated
+# warehouse data PR worktree and published by its retained-pin step. This
+# staging workspace only ever holds the hydrated prior pin, so publishing them
+# here would overwrite a fresher release with the previous generation.
 WORKTREE_RETAINED_DATASET_IDS = (
     "person-votes-lookup",
+    "staffing-exams",
+    "exam-sources",
 )
 R2_CATALOG = "ops/first-class-refresh/r2-data-plane-datasets.json"
 # The optional refresh builds beside the staging worktree. Its `active` link

@@ -1,0 +1,16 @@
+{
+  "schema": "cityscroll.data_plane_dataset_release.v1",
+  "dataset_id": "staffing-exams",
+  "release_id": "20261213T152134Z-4857eac71ff3",
+  "observed_at": "2026-12-13T15:21:34.033Z",
+  "manifest_sha256": "4857eac71ff3931cf83bba48e31fa0b8393f76965fd857dea2883104cd219cb0",
+  "files": [
+    {
+      "served_path": "data/staffing_exams.json",
+      "object_key": "objects/b1cbd1381e0faa84f6da9220695ba86f14696ef82def1fdcbcca2e453affe07f",
+      "sha256": "b1cbd1381e0faa84f6da9220695ba86f14696ef82def1fdcbcca2e453affe07f",
+      "bytes": 1283565,
+      "content_type": "application/json; charset=utf-8"
+    }
+  ]
+}

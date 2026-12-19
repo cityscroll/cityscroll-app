@@ -23,6 +23,7 @@ import {
   PUBLISHED_SOURCE_ARTIFACT_IDS,
   PUBLISHED_SOURCE_OWNER,
   RETAINED_PIN_ARTIFACT_IDS,
+  RETAINED_PIN_DATASETS,
   RETAINED_PIN_OWNER,
   sha256Hex,
   splicePinDataset,
@@ -717,4 +718,78 @@ test("a retained pin upload failure does not call the network for an unchanged s
     assert.equal(parsedCompact.files[0].sha256, "d".repeat(64));
     assert.equal(parsedCompact.files[0].bytes, 99);
   });
+});
+
+test("the real lookup-tail pin advances staffing exams and its source snapshots together", () => {
+  const pin = LOOKUP_TAIL_PIN;
+  const rows = RETAINED_PIN_DATASETS.filter((row) => row.artifact_id === "staffing-exams");
+  assert.deepEqual(rows.map((row) => row.dataset_id).sort(), ["exam-sources", "staffing-exams"]);
+  withTempDirSync("staffing-pin-advance", (root) => {
+    const source = join(root, "source");
+    const work = join(root, "work");
+    const pinDir = join(work, "ops/first-class-refresh");
+    mkdirSync(pinDir, { recursive: true });
+    const realPinText = readFileSync(join(ROOT, pin), "utf8");
+    const realPin = JSON.parse(realPinText);
+    writeFileSync(join(work, pin), realPinText);
+    const touched = realPin.datasets.filter((row) => ["staffing-exams", "exam-sources"].includes(row.dataset_id));
+    assert.deepEqual(touched.map((row) => row.dataset_id).sort(), ["exam-sources", "staffing-exams"]);
+    const expectedFiles = new Map();
+    for (const dataset of touched) {
+      for (const file of dataset.files) {
+        const fresh = `${dataset.dataset_id}:${file.path}:2026-12-19\n`;
+        mkdirSync(dirname(join(work, file.path)), { recursive: true });
+        mkdirSync(dirname(join(source, file.path)), { recursive: true });
+        writeFileSync(join(work, file.path), fresh);
+        writeFileSync(join(source, file.path), "stale retained bytes\n");
+        expectedFiles.set(`${dataset.dataset_id}:${file.path}`, sha256Hex(fresh));
+      }
+    }
+    const calls = [];
+    const decision = runRetainedPinPropose({
+      sourceRoot: source,
+      worktree: work,
+      datasets: rows,
+      companions: [],
+      vintages: { "staffing-exams": "2026-12-19T00:00:00.000Z" },
+      env: { CITYSCROLL_R2_PUBLISH_BUCKET: "fixture-bucket" },
+      spawn(_executable, args) {
+        calls.push(args);
+        const datasetId = args[args.indexOf("--dataset") + 1];
+        assert.equal(args[args.indexOf("--observed-at") + 1], "2026-12-19T00:00:00.000Z");
+        writeFileSync(args[args.indexOf("--receipt-out") + 1], JSON.stringify({
+          dataset_id: datasetId,
+          release_id: `20261219T000000Z-${datasetId}`,
+          previous_release_id: "prior-release",
+          changed: true,
+        }));
+        return { status: 0 };
+      },
+    });
+    assert.equal(decision.status, "proposed", JSON.stringify(decision.gaps));
+    assert.deepEqual(calls.map((args) => args[args.indexOf("--dataset") + 1]).sort(), ["exam-sources", "staffing-exams"]);
+    const updated = JSON.parse(readFileSync(join(work, pin), "utf8"));
+    for (const dataset of touched) {
+      const row = updated.datasets.find((entry) => entry.dataset_id === dataset.dataset_id);
+      assert.equal(row.release_id, `20261219T000000Z-${dataset.dataset_id}`);
+      for (const file of row.files) {
+        assert.equal(file.sha256, expectedFiles.get(`${dataset.dataset_id}:${file.path}`));
+        assert.equal(file.bytes, Buffer.byteLength(`${dataset.dataset_id}:${file.path}:2026-12-19\n`));
+      }
+    }
+  });
+});
+
+test("the warehouse data pull request acquires staffing exams before it advances the retained pin", () => {
+  const script = readFileSync(join(ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8");
+  const refreshAt = script.indexOf('refresh "$staffing" "$staffing_receipt"');
+  const stageAt = script.indexOf('stage_complete "$staffing_receipt" "$staffing" site/data/exam_sources');
+  const publishAt = script.indexOf(RETAINED_PIN_OWNER);
+  assert.ok(refreshAt > 0 && stageAt > refreshAt && publishAt > stageAt, "staffing acquisition stages before retained pin publication");
+  assert.match(script, /staffing="staffing-exams"/);
+  assert.match(script, /selection="[^"]*\$staffing/);
+  const assets = readFileSync(join(ROOT, "ops/dagster/cityscroll_dagster/assets.py"), "utf8");
+  const retained = /WORKTREE_RETAINED_DATASET_IDS = \(([^)]*)\)/.exec(assets);
+  assert.ok(retained && retained[1].includes('"staffing-exams"') && retained[1].includes('"exam-sources"'),
+    "the catalog pass leaves both retained staffing datasets to the retained-pin publisher");
 });
