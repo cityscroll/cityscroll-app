@@ -28,6 +28,7 @@ import {
   workSiteResolverSources,
 } from "../tools/lib/open_notice_work_site_resolver.mjs";
 import { buildAll, openNoticeWorkSiteInput } from "../tools/build_batch_precompute_snapshots.mjs";
+import { BIDDER_GEOGRAPHY_PRECEDENCE } from "../tools/lib/open_notice_packet_pdf_site.mjs";
 import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 import { resolveGeographyRelDir } from "./helpers/geography_fixture_dir.mjs";
 
@@ -412,18 +413,20 @@ test("batch fixture snapshot publishes bidder_geography_coverage beside work_sit
   assert.equal(coverage.state, "measured");
   assert.equal(coverage.open_notices, 194);
   assert.equal(coverage.available + coverage.missing, coverage.open_notices);
-  assert.deepEqual(Object.keys(coverage.by_basis), [...BIDDER_GEOGRAPHY_BASES]);
+  assert.deepEqual(Object.keys(coverage.by_basis), [...BIDDER_GEOGRAPHY_PRECEDENCE]);
   assert.equal(Object.values(coverage.by_basis).reduce((sum, value) => sum + value, 0), coverage.open_notices);
   assert.equal(coverage.available / coverage.open_notices >= 0.4, true, `${coverage.available}/${coverage.open_notices}`);
   assert.equal(snap.work_site_coverage.available, 6);
   assert.equal(snap.work_site_coverage.by_reason.address_not_resolved, 1);
 
   for (const notice of snap.notices) {
+    // Only a bid-packet work site adds its PDF page reference.
     assert.deepEqual(Object.keys(notice.bidder_geography), [
       "service_boroughs",
       "is_citywide",
       "basis",
       "evidence",
+      ...(notice.bidder_geography.basis === "packet_pdf_site" ? ["source_ref"] : []),
     ]);
     assert.ok(BIDDER_GEOGRAPHY_BASES.includes(notice.bidder_geography.basis));
     assert.ok(notice.bidder_geography.evidence.length <= 180);
