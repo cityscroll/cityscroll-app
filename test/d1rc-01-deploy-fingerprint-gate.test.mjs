@@ -58,6 +58,8 @@ test("unchanged published fingerprint emits an explicit zero-write skip receipt"
     const state = join(root, "published.json");
     const receipt = join(root, "receipt.json");
     const output = join(root, "github-output.txt");
+    const policy = join(root, "policy.json");
+    writeFileSync(policy, JSON.stringify({ publisher: { owner: "app" } }));
     writeFileSync(state, `${JSON.stringify({
       schema: D1_PUBLICATION_STATE_SCHEMA,
       status: "published",
@@ -66,6 +68,7 @@ test("unchanged published fingerprint emits an explicit zero-write skip receipt"
     const result = spawnSync(process.execPath, [
       "tools/d1_deploy_fingerprint.mjs",
       "decide",
+      "--policy", policy,
       "--fingerprint", fingerprint,
       "--state", state,
       "--force", "false",
@@ -120,8 +123,8 @@ test("a deploy writes no read-model rows once the data plane is the publisher", 
   assert.throws(() => decidePublication({ fingerprint, priorState: changed, owner: "both" }), /invalid D1 publisher owner/);
 });
 
-test("the checked-in release policy keeps this repository as the read-model publisher", () => {
-  assert.equal(publisherOwner(), "app");
+test("the checked-in release policy names the data plane as the read-model publisher", () => {
+  assert.equal(publisherOwner(), "data");
   const root = mkdtempSync(join(tmpdir(), "cityscroll-d1rc-01-owner-"));
   try {
     const path = join(root, "policy.json");
