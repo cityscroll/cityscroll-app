@@ -12,7 +12,9 @@
 
 import {
   SEARCH_ACTIVITY_MAX_REQUEST_BYTES,
+  isSearchTelemetryV2Submission,
   normalizeSearchExecutionSubmission,
+  normalizeSearchTelemetryV2Submission,
 } from "../../capabilities/search_activity.mjs";
 import { ANALYTICS_DEV_HEADER, hasValidDeveloperExclusion } from "./events.mjs";
 import { corsHeaders, isAllowedRequestOrigin } from "./lib/cors.mjs";
@@ -20,7 +22,13 @@ import { deriveSubscriberId } from "./lib/subscriptions.mjs";
 import {
   SEARCH_ACTIVITY_RETENTION_SECONDS,
   buildSearchExecutionReceipt,
+  buildWcwSearchExecutionRow,
+  buildWcwSearchInteractionRow,
+  classifySearchTelemetryTraffic,
   classifyUserAgent,
+  fullAccountLabel,
+  insertWcwSearchExecution,
+  insertWcwSearchInteraction,
   networkObservation,
   newExecutionId,
   newReceiptId,
@@ -29,6 +37,7 @@ import {
   searchActivityKey,
   searchExecutionDimensions,
   searchExecutionFingerprint,
+  testOperatorSet,
 } from "./lib/search_activity.mjs";
 import { emailFromRequest } from "./session.mjs";
 
@@ -76,6 +85,74 @@ async function recognizedAccount(req, env) {
   }
 }
 
+/**
+ * Server-verified identity for durable v2 telemetry. The full account label is the
+ * session email itself: it is resolved here from the reader's own `cs_session`
+ * cookie and nowhere else, so a body can never name (or impersonate) an account.
+ */
+async function verifiedTelemetryAccount(req, env) {
+  try {
+    const email = await emailFromRequest(req, env);
+    const accountLabel = email ? fullAccountLabel(email) : null;
+    if (!accountLabel) return { subscriberId: null, accountLabel: null };
+    return { subscriberId: await deriveSubscriberId(email), accountLabel };
+  } catch {
+    return { subscriberId: null, accountLabel: null };
+  }
+}
+
+/**
+ * v2 intake: a WCW (or Search) execution, or one interaction on its results, into
+ * private D1. Fail-soft like v1: a missing database or a failed write answers 202
+ * and never reaches the search the reader is using.
+ */
+async function handleSearchTelemetryV2(req, env, input, cors) {
+  const normalized = normalizeSearchTelemetryV2Submission(input);
+  if (!normalized.ok) {
+    return receiptResponse({ ok: false, reason: normalized.reason }, 400, cors);
+  }
+  const submission = normalized.value;
+
+  // Identity is resolved AFTER validation so a malformed body cannot mint a cookie.
+  const visitor = resolveVisitor(req);
+  const nowMs = Date.now();
+  const [developerTokenValid, account] = await Promise.all([
+    hasValidDeveloperExclusion(req, env, nowMs).catch(() => false),
+    verifiedTelemetryAccount(req, env),
+  ]);
+  const trafficClass = classifySearchTelemetryTraffic({
+    environment: env?.ANALYTICS_ENVIRONMENT,
+    developerTokenValid,
+    testOperator: Boolean(account.accountLabel)
+      && testOperatorSet(env?.ANALYTICS_TEST_OPERATOR_EMAILS).has(account.accountLabel),
+    clientFlags: submission.client_flags,
+    userAgent: req.headers.get("User-Agent"),
+  });
+  const receivedAt = new Date(nowMs).toISOString();
+
+  if (!env?.DB?.prepare) {
+    return receiptResponse({ ok: false, reason: "not-configured" }, 202, cors, visitor.setCookie);
+  }
+
+  try {
+    if (submission.kind === "interaction") {
+      await insertWcwSearchInteraction(env.DB, buildWcwSearchInteractionRow(submission, { receivedAt, trafficClass }));
+    } else {
+      await insertWcwSearchExecution(env.DB, buildWcwSearchExecutionRow(submission, {
+        receivedAt,
+        visitorId: visitor.visitorId,
+        subscriberId: account.subscriberId,
+        accountLabel: account.accountLabel,
+        trafficClass,
+      }));
+    }
+  } catch {
+    return receiptResponse({ ok: false, reason: "store-failed" }, 202, cors, visitor.setCookie);
+  }
+
+  return receiptResponse({ ok: true }, 202, cors, visitor.setCookie);
+}
+
 export async function handleSearchActivity(req, env) {
   const origin = req.headers.get("Origin") || req.headers.get("origin") || "";
   const cors = corsHeaders(origin, env, CORS_OPTS);
@@ -107,6 +184,10 @@ export async function handleSearchActivity(req, env) {
   } catch {
     return receiptResponse({ ok: false, reason: "bad-json" }, 400, cors);
   }
+
+  // v2 durable telemetry takes its own path; the v1 `/search/` receipt below is
+  // unchanged in shape, storage, key layout, retention and response.
+  if (isSearchTelemetryV2Submission(input)) return handleSearchTelemetryV2(req, env, input, cors);
 
   const normalized = normalizeSearchExecutionSubmission(input);
   if (!normalized.ok) {

@@ -377,3 +377,406 @@ export function normalizeSearchExecutionSubmission(input) {
     },
   };
 }
+
+/* ------------------------------------------------------------------------- *
+ * v2: durable search telemetry (executions + interactions).
+ *
+ * The v1 receipt above is untouched and keeps its own schema, shape and store.
+ * v2 is a second, additive contract on the same intake route: one execution
+ * receipt per completed search on a named surface, and one interaction receipt
+ * per reader action taken on that execution's results. Both are private
+ * operational evidence persisted to the Worker's private D1 database.
+ *
+ * Ownership is the same as v1: the browser supplies what it observed; the Worker
+ * supplies (and always owns) received time, browser identity, account identity,
+ * account label, and traffic class. A submitted value for any Worker-owned field
+ * is rejected, never stored and never trusted.
+ * ------------------------------------------------------------------------- */
+
+export const SEARCH_EXECUTION_V2_SCHEMA = "cityscroll.search_execution.v2";
+export const SEARCH_INTERACTION_V2_SCHEMA = "cityscroll.search_interaction.v2";
+
+export const SEARCH_TELEMETRY_SURFACES = Object.freeze(["wincitywork_live", "cityscroll_search"]);
+
+export const SEARCH_TELEMETRY_TRAFFIC_CLASSES = Object.freeze(["production", "developer", "synthetic"]);
+
+export const SEARCH_INTERACTION_ACTIONS = Object.freeze([
+  "click_notice",
+  "pogo_back",
+  "open_plain",
+  "pursue_bid",
+  "save_shortlist",
+  "alert_subscribe",
+  "zero_result_recovery_click",
+  "adjacent_explore",
+  "adjacent_dismiss",
+]);
+
+/** Top results kept per execution: enough to read ranking, bounded by design. */
+export const SEARCH_TELEMETRY_MAX_TOP_RESULTS = 15;
+export const SEARCH_TELEMETRY_MAX_EXPANDED_TERMS = 40;
+export const SEARCH_TELEMETRY_MAX_FILTERS_BYTES = 4_096;
+export const SEARCH_TELEMETRY_MAX_TARGET_META_BYTES = 2_048;
+export const SEARCH_TELEMETRY_MAX_SEQ_INDEX = 100_000;
+export const SEARCH_TELEMETRY_MAX_COUNT = 10_000_000;
+export const SEARCH_TELEMETRY_MAX_LATENCY_MS = 10 * 60 * 1000;
+export const SEARCH_TELEMETRY_MAX_GAP_MS = 400 * 24 * 3600 * 1000;
+export const SEARCH_TELEMETRY_MAX_DWELL_MS = 24 * 3600 * 1000;
+export const SEARCH_TELEMETRY_MAX_RANK = 1_000;
+
+/**
+ * Fields only the Worker may set. Naming one in a submission is a spoof attempt
+ * (or a confused client), so the whole submission is refused rather than trimmed.
+ */
+export const SEARCH_TELEMETRY_WORKER_OWNED_FIELDS = Object.freeze([
+  "account_label",
+  "subscriber_id",
+  "visitor_id",
+  "traffic_class",
+  "received_at",
+  "email",
+]);
+
+/** Client-reported automation hints. Tagged as synthetic traffic, never dropped. */
+export const SEARCH_TELEMETRY_CLIENT_FLAG_KEYS = Object.freeze(["webdriver", "non_live", "demo"]);
+
+const SURFACE_SET = new Set(SEARCH_TELEMETRY_SURFACES);
+const ACTION_SET = new Set(SEARCH_INTERACTION_ACTIONS);
+const OPAQUE_ID = /^[A-Za-z0-9_-]{16,80}$/;
+
+const EXECUTION_V2_KEYS = Object.freeze([
+  "schema",
+  "kind",
+  "surface",
+  "execution_id",
+  "occurred_at",
+  "search_session_id",
+  "seq_index",
+  "prev_execution_id",
+  "ms_since_prev",
+  "query",
+  "active_filters",
+  "has_profile_codes",
+  "sort_mode",
+  "outcome",
+  "total_count",
+  "open_cr_count",
+  "open_pp_count",
+  "planned_count",
+  "semantic_active",
+  "expanded_terms",
+  "top_results",
+  "latency_ms",
+  "client_flags",
+]);
+
+const INTERACTION_V2_KEYS = Object.freeze([
+  "schema",
+  "kind",
+  "surface",
+  "event_id",
+  "execution_id",
+  "search_session_id",
+  "occurred_at",
+  "action",
+  "notice_id",
+  "rank_position",
+  "dwell_ms",
+  "target_meta",
+  "client_flags",
+]);
+
+const TOP_RESULT_KEYS = Object.freeze(["notice_id", "rank", "match_tier"]);
+
+/** An opaque client-minted identifier: bounded, URL-safe, never derived from a person. */
+export function isOpaqueTelemetryId(value) {
+  return typeof value === "string" && OPAQUE_ID.test(value);
+}
+
+/**
+ * True when a parsed body belongs to the v2 telemetry contract rather than the v1
+ * `/search/` receipt. Routing is by declared shape; validation is still strict.
+ */
+export function isSearchTelemetryV2Submission(input) {
+  if (!plainObject(input)) return false;
+  if (input.schema === SEARCH_EXECUTION_V2_SCHEMA || input.schema === SEARCH_INTERACTION_V2_SCHEMA) return true;
+  if (input.schema === SEARCH_EXECUTION_RECEIPT_SCHEMA) return false;
+  return input.kind === "interaction" || Object.hasOwn(input, "surface");
+}
+
+function workerOwnedField(candidate) {
+  return SEARCH_TELEMETRY_WORKER_OWNED_FIELDS.find((key) => Object.hasOwn(candidate, key)) || null;
+}
+
+function boundedInteger(value, { min = 0, max }) {
+  return Number.isSafeInteger(value) && value >= min && value <= max;
+}
+
+function optionalInteger(value, bounds, reason) {
+  if (value == null) return { value: null };
+  if (!boundedInteger(value, bounds)) return { reason };
+  return { value };
+}
+
+function optionalOpaqueId(value, reason) {
+  if (value == null) return { value: null };
+  if (!isOpaqueTelemetryId(value)) return { reason };
+  return { value };
+}
+
+function scalarOrScalarList(value) {
+  const scalar = (item) => item === null || typeof item === "boolean"
+    || (typeof item === "number" && Number.isFinite(item))
+    || (typeof item === "string" && item.length <= 200);
+  if (Array.isArray(value)) return value.length <= 50 && value.every(scalar);
+  return scalar(value);
+}
+
+/**
+ * A flat, bounded object of scalars (or short scalar lists). Filters and target
+ * metadata describe controls, not documents, so nesting is refused outright.
+ */
+function boundedFlatObject(candidate, maxBytes, reason) {
+  if (candidate == null) return { value: {} };
+  if (!plainObject(candidate)) return { reason };
+  const keys = Object.keys(candidate);
+  if (keys.length > 40) return { reason };
+  const out = {};
+  for (const key of keys.sort()) {
+    const cleanKey = cleanReceiptText(key, 60);
+    if (!cleanKey || cleanKey !== key || !scalarOrScalarList(candidate[key])) return { reason };
+    out[key] = Array.isArray(candidate[key])
+      ? candidate[key].map((item) => (typeof item === "string" ? cleanReceiptText(item, 200) : item))
+      : typeof candidate[key] === "string" ? cleanReceiptText(candidate[key], 200) : candidate[key];
+  }
+  if (new TextEncoder().encode(JSON.stringify(out)).length > maxBytes) return { reason };
+  return { value: out };
+}
+
+function optionalBoolean(value, reason) {
+  if (value == null) return { value: false };
+  if (typeof value !== "boolean") return { reason };
+  return { value };
+}
+
+function normalizedClientFlags(candidate) {
+  const empty = Object.fromEntries(SEARCH_TELEMETRY_CLIENT_FLAG_KEYS.map((key) => [key, false]));
+  if (candidate == null) return { value: empty };
+  if (!plainObject(candidate)) return { reason: "client_flags" };
+  if (unknownKey(candidate, SEARCH_TELEMETRY_CLIENT_FLAG_KEYS)) return { reason: "unknown_field" };
+  const flags = { ...empty };
+  for (const key of SEARCH_TELEMETRY_CLIENT_FLAG_KEYS) {
+    const flag = optionalBoolean(candidate[key], "client_flags");
+    if (flag.reason) return flag;
+    flags[key] = flag.value;
+  }
+  return { value: flags };
+}
+
+/** v2 permits an empty query: a filter-only browse is still a search execution. */
+function normalizedTelemetryQuery(candidate) {
+  if (!plainObject(candidate)) return { reason: "query" };
+  if (unknownKey(candidate, QUERY_KEYS)) return { reason: "unknown_field" };
+  if (typeof candidate.raw !== "string" || typeof candidate.normalized !== "string") return { reason: "query" };
+  if (candidate.raw.length > SEARCH_ACTIVITY_MAX_QUERY_LENGTH * 2
+    || candidate.normalized.length > SEARCH_ACTIVITY_MAX_QUERY_LENGTH * 2) {
+    return { reason: "query" };
+  }
+  return {
+    value: {
+      raw: cleanReceiptText(candidate.raw, SEARCH_ACTIVITY_MAX_QUERY_LENGTH),
+      normalized: cleanReceiptText(candidate.normalized, SEARCH_ACTIVITY_MAX_QUERY_LENGTH),
+    },
+  };
+}
+
+function normalizedExpandedTerms(candidate) {
+  if (candidate == null) return { value: [] };
+  if (!Array.isArray(candidate) || candidate.length > SEARCH_TELEMETRY_MAX_EXPANDED_TERMS) {
+    return { reason: "expanded_terms" };
+  }
+  const terms = [];
+  for (const raw of candidate) {
+    if (typeof raw !== "string" || raw.length > 240) return { reason: "expanded_terms" };
+    const term = cleanReceiptText(raw, 120);
+    if (!term) return { reason: "expanded_terms" };
+    terms.push(term);
+  }
+  return { value: terms };
+}
+
+function normalizedTopResults(candidate) {
+  if (candidate == null) return { value: [] };
+  if (!Array.isArray(candidate)) return { reason: "top_results" };
+  if (candidate.length > SEARCH_TELEMETRY_MAX_TOP_RESULTS) return { reason: "too_many_results" };
+  const rows = [];
+  for (const [index, row] of candidate.entries()) {
+    if (!plainObject(row)) return { reason: "top_results" };
+    if (unknownKey(row, TOP_RESULT_KEYS)) return { reason: "unknown_field" };
+    const noticeId = typeof row.notice_id === "string" ? cleanReceiptText(row.notice_id, 120) : "";
+    if (!noticeId || row.rank !== index + 1) return { reason: "top_results" };
+    const tier = row.match_tier == null ? null : cleanReceiptText(row.match_tier, 40) || null;
+    rows.push({ notice_id: noticeId, rank: index + 1, match_tier: tier });
+  }
+  return { value: rows };
+}
+
+function v2Preamble(input, schema, allowedKeys) {
+  if (!plainObject(input)) return { reason: "not_an_object" };
+  if (workerOwnedField(input)) return { reason: "worker_owned_field" };
+  if (unknownKey(input, allowedKeys)) return { reason: "unknown_field" };
+  if (input.schema !== schema) return { reason: "schema" };
+  const occurredAtMs = receiptInstant(input.occurred_at);
+  if (occurredAtMs === null) return { reason: "occurred_at" };
+  if (!isOpaqueTelemetryId(input.search_session_id)) return { reason: "search_session_id" };
+  if (!isOpaqueTelemetryId(input.execution_id)) return { reason: "execution_id" };
+  const clientFlags = normalizedClientFlags(input.client_flags);
+  if (clientFlags.reason) return { reason: clientFlags.reason };
+  return { occurredAt: new Date(occurredAtMs).toISOString(), clientFlags: clientFlags.value };
+}
+
+/**
+ * Validate one v2 execution submission. Same posture as v1: unknown fields,
+ * Worker-owned fields, oversized lists and malformed values reject the whole body.
+ *
+ * Returns `{ ok: true, value }` or `{ ok: false, reason }`.
+ */
+export function normalizeSearchExecutionV2Submission(input) {
+  const head = v2Preamble(input, SEARCH_EXECUTION_V2_SCHEMA, EXECUTION_V2_KEYS);
+  if (head.reason) return { ok: false, reason: head.reason };
+  if (input.kind != null && input.kind !== "execution") return { ok: false, reason: "kind" };
+
+  const surface = typeof input.surface === "string" ? input.surface : "";
+  if (!SURFACE_SET.has(surface)) return { ok: false, reason: "surface" };
+
+  if (!boundedInteger(input.seq_index, { min: 0, max: SEARCH_TELEMETRY_MAX_SEQ_INDEX })) {
+    return { ok: false, reason: "seq_index" };
+  }
+  const prev = optionalOpaqueId(input.prev_execution_id, "prev_execution_id");
+  if (prev.reason) return { ok: false, reason: prev.reason };
+  if (prev.value === input.execution_id) return { ok: false, reason: "prev_execution_id" };
+  const msSincePrev = optionalInteger(input.ms_since_prev, { max: SEARCH_TELEMETRY_MAX_GAP_MS }, "ms_since_prev");
+  if (msSincePrev.reason) return { ok: false, reason: msSincePrev.reason };
+
+  const query = normalizedTelemetryQuery(input.query);
+  if (query.reason) return { ok: false, reason: query.reason };
+
+  const filters = boundedFlatObject(input.active_filters, SEARCH_TELEMETRY_MAX_FILTERS_BYTES, "active_filters");
+  if (filters.reason) return { ok: false, reason: filters.reason };
+
+  const hasProfileCodes = optionalBoolean(input.has_profile_codes, "has_profile_codes");
+  if (hasProfileCodes.reason) return { ok: false, reason: hasProfileCodes.reason };
+  const semanticActive = optionalBoolean(input.semantic_active, "semantic_active");
+  if (semanticActive.reason) return { ok: false, reason: semanticActive.reason };
+
+  let sortMode = null;
+  if (input.sort_mode != null) {
+    if (typeof input.sort_mode !== "string") return { ok: false, reason: "sort_mode" };
+    sortMode = cleanReceiptText(input.sort_mode, 40) || null;
+  }
+
+  const outcome = typeof input.outcome === "string" ? input.outcome : "";
+  if (!OUTCOME_SET.has(outcome)) return { ok: false, reason: "outcome" };
+
+  const counts = {};
+  for (const key of ["total_count", "open_cr_count", "open_pp_count", "planned_count"]) {
+    const count = optionalInteger(input[key], { max: SEARCH_TELEMETRY_MAX_COUNT }, key);
+    if (count.reason) return { ok: false, reason: count.reason };
+    counts[key] = count.value;
+  }
+
+  const expandedTerms = normalizedExpandedTerms(input.expanded_terms);
+  if (expandedTerms.reason) return { ok: false, reason: expandedTerms.reason };
+
+  const topResults = normalizedTopResults(input.top_results);
+  if (topResults.reason) return { ok: false, reason: topResults.reason };
+  if (outcome === "empty" && (topResults.value.length || counts.total_count)) return { ok: false, reason: "outcome" };
+  if (counts.total_count != null && topResults.value.length > counts.total_count) {
+    return { ok: false, reason: "total_count" };
+  }
+
+  const latency = optionalInteger(input.latency_ms, { max: SEARCH_TELEMETRY_MAX_LATENCY_MS }, "latency_ms");
+  if (latency.reason) return { ok: false, reason: latency.reason };
+
+  return {
+    ok: true,
+    value: {
+      schema: SEARCH_EXECUTION_V2_SCHEMA,
+      kind: "execution",
+      surface,
+      execution_id: input.execution_id,
+      occurred_at: head.occurredAt,
+      search_session_id: input.search_session_id,
+      seq_index: input.seq_index,
+      prev_execution_id: prev.value,
+      ms_since_prev: msSincePrev.value,
+      query: query.value,
+      active_filters: filters.value,
+      has_profile_codes: hasProfileCodes.value,
+      sort_mode: sortMode,
+      outcome,
+      ...counts,
+      semantic_active: semanticActive.value,
+      expanded_terms: expandedTerms.value,
+      top_results: topResults.value,
+      latency_ms: latency.value,
+      client_flags: head.clientFlags,
+    },
+  };
+}
+
+/**
+ * Validate one v2 interaction submission (`kind: "interaction"`). An unknown action
+ * is refused rather than stored under a catch-all, so the action vocabulary stays
+ * exactly the reviewed one.
+ */
+export function normalizeSearchInteractionV2Submission(input) {
+  const head = v2Preamble(input, SEARCH_INTERACTION_V2_SCHEMA, INTERACTION_V2_KEYS);
+  if (head.reason) return { ok: false, reason: head.reason };
+  if (input.kind !== "interaction") return { ok: false, reason: "kind" };
+  if (input.surface != null && !SURFACE_SET.has(input.surface)) return { ok: false, reason: "surface" };
+  if (!isOpaqueTelemetryId(input.event_id)) return { ok: false, reason: "event_id" };
+
+  const action = typeof input.action === "string" ? input.action : "";
+  if (!ACTION_SET.has(action)) return { ok: false, reason: "action" };
+
+  let noticeId = null;
+  if (input.notice_id != null) {
+    if (typeof input.notice_id !== "string") return { ok: false, reason: "notice_id" };
+    noticeId = cleanReceiptText(input.notice_id, 120) || null;
+    if (!noticeId) return { ok: false, reason: "notice_id" };
+  }
+  const rank = optionalInteger(input.rank_position, { min: 1, max: SEARCH_TELEMETRY_MAX_RANK }, "rank_position");
+  if (rank.reason) return { ok: false, reason: rank.reason };
+  const dwell = optionalInteger(input.dwell_ms, { max: SEARCH_TELEMETRY_MAX_DWELL_MS }, "dwell_ms");
+  if (dwell.reason) return { ok: false, reason: dwell.reason };
+  const targetMeta = boundedFlatObject(input.target_meta, SEARCH_TELEMETRY_MAX_TARGET_META_BYTES, "target_meta");
+  if (targetMeta.reason) return { ok: false, reason: targetMeta.reason };
+
+  return {
+    ok: true,
+    value: {
+      schema: SEARCH_INTERACTION_V2_SCHEMA,
+      kind: "interaction",
+      surface: input.surface ?? null,
+      event_id: input.event_id,
+      execution_id: input.execution_id,
+      search_session_id: input.search_session_id,
+      occurred_at: head.occurredAt,
+      action,
+      notice_id: noticeId,
+      rank_position: rank.value,
+      dwell_ms: dwell.value,
+      target_meta: targetMeta.value,
+      client_flags: head.clientFlags,
+    },
+  };
+}
+
+/** Dispatch one v2 body to its validator. */
+export function normalizeSearchTelemetryV2Submission(input) {
+  if (plainObject(input) && (input.kind === "interaction" || input.schema === SEARCH_INTERACTION_V2_SCHEMA)) {
+    return normalizeSearchInteractionV2Submission(input);
+  }
+  return normalizeSearchExecutionV2Submission(input);
+}

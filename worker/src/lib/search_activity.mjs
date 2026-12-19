@@ -17,6 +17,7 @@
 
 import {
   SEARCH_ACTIVITY_RETENTION_DAYS,
+  SEARCH_TELEMETRY_TRAFFIC_CLASSES,
   cleanReceiptText,
 } from "../../../capabilities/search_activity.mjs";
 
@@ -322,4 +323,145 @@ export function buildSearchExecutionReceipt(submission, {
     traffic_class: trafficClass,
     retention_days: SEARCH_ACTIVITY_RETENTION_DAYS,
   };
+}
+
+/* ------------------------------------------------------------------------- *
+ * v2 durable telemetry: traffic classification and private D1 rows.
+ * ------------------------------------------------------------------------- */
+
+export const WCW_SEARCH_EXECUTIONS_TABLE = "wcw_search_executions";
+export const WCW_SEARCH_INTERACTIONS_TABLE = "wcw_search_interactions";
+
+/** Server-observed automation markers in the request's own User-Agent. */
+const AUTOMATION_USER_AGENT = /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|WebDriver|Lighthouse|Chrome-Lighthouse/i;
+
+/**
+ * The full account label of a server-verified reader: the session email, trimmed
+ * and lower-cased, never redacted. Only ever called with an address the Worker
+ * resolved from its own session cookie, never one read from a request body.
+ */
+export function fullAccountLabel(email) {
+  const address = cleanReceiptText(email, 320).toLowerCase();
+  const at = address.lastIndexOf("@");
+  if (at <= 0 || at === address.length - 1) return null;
+  return address;
+}
+
+/** Comma- or whitespace-separated operator list from configuration, normalized. */
+export function testOperatorSet(raw) {
+  return new Set(String(raw || "")
+    .split(/[\s,]+/)
+    .map((value) => value.trim().toLowerCase())
+    .filter(Boolean));
+}
+
+/**
+ * Five-layer traffic classification for durable telemetry. Every layer tags; none
+ * drops, so logging can be verified end to end without polluting production cuts.
+ *
+ *   1. non-production runtime (`ANALYTICS_ENVIRONMENT`)      -> developer
+ *   2. valid developer-exclusion token header                -> developer
+ *   3. reader is a configured test operator                  -> developer
+ *   4. client-reported webdriver / non-live / demo flags     -> synthetic
+ *   5. server-observed automation User-Agent                 -> synthetic
+ *   otherwise                                                -> production
+ *
+ * Server-verified evidence (1-3) is checked first so an operator's own scripted
+ * run stays attributed to developer traffic rather than anonymous automation.
+ */
+export function classifySearchTelemetryTraffic({
+  environment,
+  developerTokenValid = false,
+  testOperator = false,
+  clientFlags = {},
+  userAgent = "",
+} = {}) {
+  if (environment !== "production") return "developer";
+  if (developerTokenValid) return "developer";
+  if (testOperator) return "developer";
+  if (clientFlags.webdriver === true || clientFlags.non_live === true || clientFlags.demo === true) {
+    return "synthetic";
+  }
+  if (AUTOMATION_USER_AGENT.test(String(userAgent || ""))) return "synthetic";
+  return "production";
+}
+
+function trafficClassOrThrow(value) {
+  if (!SEARCH_TELEMETRY_TRAFFIC_CLASSES.includes(value)) throw new Error(`unknown traffic class: ${value}`);
+  return value;
+}
+
+/**
+ * Assemble the stored execution row. Worker-owned values come only from `context`;
+ * the submission cannot carry them (the validator refuses those fields outright).
+ */
+export function buildWcwSearchExecutionRow(submission, {
+  receivedAt,
+  visitorId,
+  subscriberId = null,
+  accountLabel = null,
+  trafficClass,
+}) {
+  return {
+    execution_id: submission.execution_id,
+    received_at: receivedAt,
+    occurred_at: submission.occurred_at,
+    traffic_class: trafficClassOrThrow(trafficClass),
+    surface: submission.surface,
+    visitor_id: visitorId,
+    subscriber_id: subscriberId,
+    account_label: accountLabel,
+    search_session_id: submission.search_session_id,
+    seq_index: submission.seq_index,
+    prev_execution_id: submission.prev_execution_id,
+    ms_since_prev: submission.ms_since_prev,
+    query_raw: submission.query.raw,
+    query_normalized: submission.query.normalized,
+    active_filters_json: JSON.stringify(submission.active_filters || {}),
+    has_profile_codes: submission.has_profile_codes ? 1 : 0,
+    sort_mode: submission.sort_mode,
+    outcome: submission.outcome,
+    total_count: submission.total_count,
+    open_cr_count: submission.open_cr_count,
+    open_pp_count: submission.open_pp_count,
+    planned_count: submission.planned_count,
+    semantic_active: submission.semantic_active ? 1 : 0,
+    expanded_terms_json: JSON.stringify(submission.expanded_terms || []),
+    top_results_json: JSON.stringify(submission.top_results || []),
+    latency_ms: submission.latency_ms,
+  };
+}
+
+export function buildWcwSearchInteractionRow(submission, { receivedAt, trafficClass }) {
+  return {
+    event_id: submission.event_id,
+    execution_id: submission.execution_id,
+    search_session_id: submission.search_session_id,
+    occurred_at: submission.occurred_at,
+    received_at: receivedAt,
+    traffic_class: trafficClassOrThrow(trafficClass),
+    action: submission.action,
+    notice_id: submission.notice_id,
+    rank_position: submission.rank_position,
+    dwell_ms: submission.dwell_ms,
+    target_meta_json: JSON.stringify(submission.target_meta || {}),
+  };
+}
+
+/** Column order is the row's own key order, so the statement and binds cannot drift. */
+async function insertOrIgnore(db, table, row) {
+  const columns = Object.keys(row);
+  const placeholders = columns.map(() => "?").join(", ");
+  const sql = `INSERT OR IGNORE INTO ${table} (${columns.join(", ")}) VALUES (${placeholders})`;
+  return db.prepare(sql).bind(...columns.map((column) => row[column] ?? null)).run();
+}
+
+/** Idempotent on execution_id: a retried beacon keeps the first stored row. */
+export function insertWcwSearchExecution(db, row) {
+  return insertOrIgnore(db, WCW_SEARCH_EXECUTIONS_TABLE, row);
+}
+
+/** Idempotent on event_id. */
+export function insertWcwSearchInteraction(db, row) {
+  return insertOrIgnore(db, WCW_SEARCH_INTERACTIONS_TABLE, row);
 }
