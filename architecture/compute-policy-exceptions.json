@@ -129,6 +129,222 @@
       "evidence_digest": "de5a978ee1a49640c8e93e9d0935f7f6fab19e615e183686f5922b0027a4d53e",
       "expires_at": "2027-12-31",
       "code_digest": "11b39619a763377dc3231d1448f2649617362858ce3912236f3c4c4057fc1384"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/money_award_links.mjs",
+      "symbol": "linkSolicitationsToAwards",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_solicitations": 8000,
+        "max_award_notices": 40000,
+        "unit": "City Record rows"
+      },
+      "budget": {
+        "value": 1000,
+        "unit": "ms"
+      },
+      "rationale": "Offline award-link join runs once per build over the bounded City Record solicitation and award-notice rows; this change only adds a method-group field to each linked row.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ae8440dcd7948d93236ce0bca6365774868fc73f56ff5c95177b614bc4bff252",
+          "revisions": {
+            "incumbent": "origin/main@4cb62e77a374793e99fa92b21ea7fc16027b558b",
+            "candidate": "convoy/oculus-07-app-agency-method-timing-split"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 106,
+          "samples": [
+            238.475709,
+            272.100917,
+            308.7665,
+            318.165708,
+            276.64575
+          ],
+          "median": 276.64575
+        }
+      },
+      "evidence_digest": "816463b5707e5ba4080c384fe3b0d308f502dfc517b54282b3fcc43719b0bb3b",
+      "expires_at": "2027-12-31",
+      "code_digest": "484246f540e86f1281ee308d14f8f1545785569bdcdd2b832d45dc28138f8723"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/money_award_links.mjs",
+      "symbol": "methodGroupBuckets",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 8000,
+        "unit": "award-link solicitation rows"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Buckets at most one build's bounded award-link rows into the fixed eight canonical method groups before one summary pass.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "6f1dad65586c2babdbb0d7c36062e80bd29753eaf91c3b9b6186e49db97878e8",
+          "revisions": {
+            "incumbent": "origin/main@4cb62e77a374793e99fa92b21ea7fc16027b558b",
+            "candidate": "convoy/oculus-07-app-agency-method-timing-split"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 12,
+          "samples": [
+            0.702542,
+            0.581791,
+            0.229791,
+            0.767083,
+            0.915209
+          ],
+          "median": 0.702542
+        }
+      },
+      "evidence_digest": "08b83abada0e06b4164282cfb07151b6645afac7129b0c8d1ef06eac4014ee01",
+      "expires_at": "2027-12-31",
+      "code_digest": "9d6efeba88e21593a3ece0ad8b1c3ce510e9c121aecb6fca810ac6a75d782869"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/money_award_links.mjs",
+      "symbol": "measureAwardLinkCoverage",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 8000,
+        "unit": "award-link solicitation rows"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "Offline coverage summary over the bounded award-link rows adds method-group tallies alongside the existing agency and cohort-year tallies.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "5f182f2d732e58147ca37531ea863f552c179970a76fdf3b00504d6ff72e5b93",
+          "revisions": {
+            "incumbent": "origin/main@4cb62e77a374793e99fa92b21ea7fc16027b558b",
+            "candidate": "convoy/oculus-07-app-agency-method-timing-split"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 108,
+          "samples": [
+            30.97,
+            18.061958,
+            16.76675,
+            20.155542,
+            17.052875
+          ],
+          "median": 18.061958
+        }
+      },
+      "evidence_digest": "15415d340f9eac7424488f57d6df6a19fd37db345c42c5a224859cfac806823c",
+      "expires_at": "2027-12-31",
+      "code_digest": "3670a6e2b9eb5a9421051901a7a5b7ab282fd7a57333c6fade1e70a6aadfdba5"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/money_award_links.mjs",
+      "symbol": "measureNychaCoverage",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 8000,
+        "unit": "award-link solicitation rows"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Offline NYCHA coverage summary over the bounded award-link rows adds method-group tallies to the Housing Authority totals.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "972f24b6e62126e07ee4ae3470764bbaf121cd662f12f349a35aa70d26c6864c",
+          "revisions": {
+            "incumbent": "origin/main@4cb62e77a374793e99fa92b21ea7fc16027b558b",
+            "candidate": "convoy/oculus-07-app-agency-method-timing-split"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 129,
+          "samples": [
+            4.531291,
+            3.398542,
+            4.268209,
+            4.01,
+            3.762417
+          ],
+          "median": 4.01
+        }
+      },
+      "evidence_digest": "ba4545d88ccf968c6657cce49e414dd296d2b4e47d7eafb6b4b6e8b37396af4a",
+      "expires_at": "2027-12-31",
+      "code_digest": "84eb635020e07d8f5b4ab2360a4d97caab15b3e672c1d0f898eaff6362bfcf55"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/first_payment_timing.mjs",
+      "symbol": "firstPaymentTiming",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_contracts": 30000,
+        "unit": "registered contracts"
+      },
+      "budget": {
+        "value": 1500,
+        "unit": "ms"
+      },
+      "rationale": "Offline warehouse batch summarises the bounded registered-contract population once per build and adds a method-group breakdown beside each agency summary.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2e451b6b6fba059fa94fc8185694998323bebd8016213c02011336061810052f",
+          "revisions": {
+            "incumbent": "origin/main@4cb62e77a374793e99fa92b21ea7fc16027b558b",
+            "candidate": "convoy/oculus-07-app-agency-method-timing-split"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 39,
+          "samples": [
+            816.771583,
+            723.409792,
+            670.081708,
+            713.612125,
+            770.930208
+          ],
+          "median": 723.409792
+        }
+      },
+      "evidence_digest": "a69f21aec9ef87234dfb8d567e8f11def2f3dfffa66aeca5d62f0db9d39c9857",
+      "expires_at": "2027-12-31",
+      "code_digest": "22421b46b419fa8a9e6f0e5caf2d06bae22ba841f3a61dabbdf2e8c39fc2f04c"
     }
   ]
 }
