@@ -235,6 +235,14 @@
         {
           "path": "worker/src/attachment_metadata.mjs",
           "contains": "notice_attachments"
+        },
+        {
+          "path": "tools/enrich_vendor_product_space.mjs",
+          "contains": "open: \"site/data/money_open_solicitations.json\""
+        },
+        {
+          "path": "site/data/vendor_product_space.json",
+          "contains": "\"open_city_record\":{"
         }
       ],
       "delivery_tier": "live-only",
@@ -2741,6 +2749,10 @@
         {
           "path": "ontology/join_gate_policy.mjs",
           "contains": "evaluateRc1PlanPassportGate"
+        },
+        {
+          "path": "site/data/vendor_product_space.json",
+          "contains": "\"state\":\"not_joinable_by_l3\""
         }
       ],
       "delivery_tier": "inline-at-build",
@@ -2812,6 +2824,10 @@
         {
           "path": "ontology/join_gate_policy.mjs",
           "contains": "evaluateRc1PlanPassportGate"
+        },
+        {
+          "path": "site/data/vendor_product_space.json",
+          "contains": "\"state\":\"not_joinable_by_l3\""
         }
       ],
       "delivery_tier": "inline-at-build",
@@ -3640,6 +3656,14 @@
         {
           "path": "worker/src/lib/rfx_documents_join.mjs",
           "contains": "measureRfxDocumentJoin"
+        },
+        {
+          "path": "tools/enrich_vendor_product_space.mjs",
+          "contains": "FISCAL_YEAR_EPIN_DIGITS = \"27\""
+        },
+        {
+          "path": "site/data/vendor_product_space.json",
+          "contains": "\"planned_passport\":{"
         }
       ],
       "delivery_tier": "edge-materialized",
@@ -4171,6 +4195,10 @@
         {
           "path": "site/data/vendor_product_space.json",
           "contains": "\"source_contract_id\":\"sbs-certified-business-list\""
+        },
+        {
+          "path": "tools/enrich_vendor_product_space.mjs",
+          "contains": "ENRICHMENT_SCHEMA = \"cityscroll.vendor_product_space_demand.v1\""
         }
       ],
       "delivery_tier": "inline-at-build",
@@ -4185,7 +4213,73 @@
         "public_visibility": "backstage-only",
         "backstage_detail": "receipts-and-errors",
         "relationship_coverage": "separate"
-      }
+      },
+      "derived_artifacts": [
+        {
+          "path": "site/data/vendor_product_space.json",
+          "base_builder": "tools/build_vendor_product_space.mjs",
+          "enrichment_builder": "tools/enrich_vendor_product_space.mjs",
+          "enrichment_schema": "cityscroll.vendor_product_space_demand.v1",
+          "enrichment_rule_version": "vendor-product-space-demand-v1",
+          "edge_fields": [
+            "open_cr_count",
+            "open_pp_count",
+            "open_total",
+            "fy27_planned_count",
+            "fy27_planned_ll63",
+            "fy27_planned_ll1_mwbe",
+            "demand_state",
+            "pay_median_days",
+            "pay_state",
+            "pay_n",
+            "pay_agency_id",
+            "pay_basis",
+            "top_buying_agencies",
+            "hurdles",
+            "added_hurdles",
+            "hurdle_evidence"
+          ],
+          "hurdle_flags": [
+            "pql_required",
+            "bid_bond",
+            "prevailing_wage",
+            "mwbe_subcontracting_goal",
+            "cgl_per_occurrence_step_up"
+          ],
+          "hurdle_states": [
+            "added",
+            "shared",
+            "present_seed_unknown",
+            "not_required",
+            "unknown"
+          ],
+          "pay_states": [
+            "measured",
+            "too_few_contracts",
+            "over_6_months",
+            "unknown"
+          ],
+          "demand_states": [
+            "measured",
+            "partial"
+          ],
+          "hurdle_evidence_states": [
+            "measured",
+            "partial",
+            "unknown"
+          ],
+          "pruning_rule": "open_total === 0 && fy27_planned_count === 0, both measured; pruned edges move to zero_demand_edges and audit_summary.dropped_zero_demand_count",
+          "honesty_invariants": [
+            "Open and planned demand count only items whose L3 is an exact code join or an exact normalized label match; no title or keyword substring match.",
+            "A source that is unavailable publishes null for its count, never zero, and a null count never prunes an edge.",
+            "An edge is pruned only when open_total is 0 and fy27_planned_count is 0, both measured; pruned edges stay listed under zero_demand_edges.",
+            "MOCS FY2027 plans carry no commodity code, so fy27_planned_ll63 and fy27_planned_ll1_mwbe are null at the L3 level; the split appears only per agency.",
+            "pay_median_days is the FY2026 median of the lead buying agency and is null unless pay_state is measured; a missing agency or median is unknown, never interpolated.",
+            "A hurdle is added only when evidence states it for the target and evidence rules it out for the seed; missing packet evidence is unknown, never absent.",
+            "revenue_size_proxy fields are self-reported contract sizes, not profit; this file carries no margin."
+          ]
+        }
+      ]
     },
     {
       "id": "dcas-vehicle-auction-list",

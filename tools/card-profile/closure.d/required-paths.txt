@@ -2031,6 +2031,7 @@ worker/migrations/0041_passport_stage.sql
 worker/migrations/0042_mail_sink.sql
 worker/migrations/0043_mail_probes.sql
 worker/migrations/0044_digest_recovery_checkpoint.sql
+worker/migrations/0044_wcw_search_telemetry.sql
 worker/migrations/0045_desk_release_authorization.sql
 worker/migrations/0046_ocp_awards_warehouse_fts.sql
 worker/ops-contract.v1.json
