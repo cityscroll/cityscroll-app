@@ -62,6 +62,10 @@ import { fileURLToPath } from "node:url";
 
 import { isolatedGitEnv } from "../tools/architecture_evidence_shards.mjs";
 
+import { assertHistoryRequirementsForTest } from "../ops/unit_history/requirements.mjs";
+
+assertHistoryRequirementsForTest(import.meta.url);
+
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
 /*

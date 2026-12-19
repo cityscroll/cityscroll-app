@@ -5,9 +5,10 @@
 // fixture is produced, so a test can re-derive it from the pinned blob and prove
 // the retained rows are exactly the published ones.
 
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+
+import { readHistoricalBlobByOid } from "../../ops/unit_history/git_history.mjs";
 
 export const LOCAL_ESCAPE_FIXTURE_PATH = fileURLToPath(
   new URL("../fixtures/near_you_local_escape/district_activity.reduced.json", import.meta.url),
@@ -71,15 +72,13 @@ export function readLocalEscapeFixture() {
   return JSON.parse(readFileSync(LOCAL_ESCAPE_FIXTURE_PATH, "utf8"));
 }
 
-/** The pinned full snapshot, or null when this checkout lacks that history. */
+/** The pinned full snapshot, failing clearly when its historical object is missing. */
 export function readPinnedDistrictActivity(cwd = fileURLToPath(new URL("../..", import.meta.url))) {
-  try {
-    execFileSync("git", ["cat-file", "-e", LOCAL_ESCAPE_SOURCE.blob], { cwd, stdio: "ignore" });
-  } catch {
-    return null;
-  }
-  const bytes = execFileSync("git", ["cat-file", "blob", LOCAL_ESCAPE_SOURCE.blob], {
-    cwd,
+  const bytes = readHistoricalBlobByOid({
+    root: cwd,
+    oid: LOCAL_ESCAPE_SOURCE.blob,
+    revision: LOCAL_ESCAPE_SOURCE.revision,
+    path: LOCAL_ESCAPE_SOURCE.path,
     maxBuffer: 64 * 1024 * 1024,
   });
   return JSON.parse(bytes.toString("utf8"));

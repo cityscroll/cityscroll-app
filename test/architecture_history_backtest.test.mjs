@@ -26,6 +26,10 @@ import {
 } from "../tools/backtest_architecture_canaries.mjs";
 import { WATERMARK_SCHEMA, buildWatermark } from "../tools/architecture_watermark.mjs";
 
+import { assertHistoryRequirementsForTest } from "../ops/unit_history/requirements.mjs";
+
+assertHistoryRequirementsForTest(import.meta.url);
+
 const SEEDED_PRS = [1076, 1058, 1056];
 
 test("frozen set includes the seeded architecture-affecting PRs and land-action collapse", () => {

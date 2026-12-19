@@ -22,6 +22,10 @@ import {
   renderNearYouDocument,
 } from "../site/near_you_view.mjs";
 
+import { assertHistoryRequirementsForTest } from "../ops/unit_history/requirements.mjs";
+
+assertHistoryRequirementsForTest(import.meta.url);
+
 const COUNTS = Object.freeze({ land: 0, property: 0, rules: 0, meetings: 0, money: 0 });
 
 function fixtureActivity() {
@@ -884,15 +888,11 @@ test("each Near You section renders from its own state; all-ready output is byte
   assert.equal(nothingLoaded.bags.citywide.count, null);
 });
 
-test("the section fixture is the exact reduction of the pinned published snapshot", (t) => {
+test("the section fixture is the exact reduction of the pinned published snapshot", () => {
   const frozen = readSectionIsolationFixture();
   assert.equal(frozen.provenance.revision, SECTION_ISOLATION_SOURCE.revision);
   assert.equal(frozen.provenance.blob, SECTION_ISOLATION_SOURCE.blob);
   const pinned = readPinnedDistrictActivity();
-  if (!pinned) {
-    t.skip(`pinned blob ${SECTION_ISOLATION_SOURCE.blob} is not in this checkout's object store`);
-    return;
-  }
   const { provenance: _provenance, ...rows } = frozen;
   assert.deepEqual(rows, reduceSectionIsolationActivity(pinned));
   // Positive control: a changed row is caught.
@@ -1227,16 +1227,12 @@ function topThree(counts) {
     .slice(0, 3).map(([key, count]) => `${key.split(":")[2]}:${count}`);
 }
 
-test("the suggestion fixture is the exact reduction of the pinned published snapshot and layer", (t) => {
+test("the suggestion fixture is the exact reduction of the pinned published snapshot and layer", () => {
   const frozen = readPlaceSuggestionsFixture();
   assert.equal(frozen.provenance.activity.blob, PLACE_SUGGESTIONS_SOURCE.activity.blob);
   assert.equal(frozen.provenance.layer.blob, PLACE_SUGGESTIONS_SOURCE.layer.blob);
   const pinned = readPinnedDistrictActivity();
   const pinnedLayer = readPinnedNtaLayer();
-  if (!pinned || !pinnedLayer) {
-    t.skip("pinned blobs are not in this checkout's object store");
-    return;
-  }
   assert.deepEqual(frozen.activity, reducePlaceSuggestionActivity(pinned));
   assert.deepEqual(frozen.layer, reducePlaceSuggestionLayer(pinnedLayer, placeSuggestionKeys(pinned)));
   // Positive control: a changed membership row is caught.

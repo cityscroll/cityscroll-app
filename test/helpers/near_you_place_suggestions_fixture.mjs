@@ -12,9 +12,10 @@
 // only way the committed fixture is produced, so a test can re-derive it from
 // the pinned blobs and prove the retained rows are exactly the published ones.
 
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+
+import { readHistoricalBlobByOid } from "../../ops/unit_history/git_history.mjs";
 
 import { LOCAL_ESCAPE_SOURCE, readPinnedDistrictActivity } from "./near_you_local_escape_fixture.mjs";
 
@@ -117,15 +118,13 @@ export function readPlaceSuggestionsFixture() {
   return JSON.parse(readFileSync(PLACE_SUGGESTIONS_FIXTURE_PATH, "utf8"));
 }
 
-/** The pinned NTA layer, or null when this checkout lacks that object. */
+/** The pinned NTA layer, failing clearly when its historical object is missing. */
 export function readPinnedNtaLayer(cwd = fileURLToPath(new URL("../..", import.meta.url))) {
-  try {
-    execFileSync("git", ["cat-file", "-e", PLACE_SUGGESTIONS_SOURCE.layer.blob], { cwd, stdio: "ignore" });
-  } catch {
-    return null;
-  }
-  const bytes = execFileSync("git", ["cat-file", "blob", PLACE_SUGGESTIONS_SOURCE.layer.blob], {
-    cwd,
+  const bytes = readHistoricalBlobByOid({
+    root: cwd,
+    oid: PLACE_SUGGESTIONS_SOURCE.layer.blob,
+    revision: PLACE_SUGGESTIONS_SOURCE.layer.revision,
+    path: PLACE_SUGGESTIONS_SOURCE.layer.path,
     maxBuffer: 64 * 1024 * 1024,
   });
   return JSON.parse(bytes.toString("utf8"));

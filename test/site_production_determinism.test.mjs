@@ -29,6 +29,10 @@ import {
 import { findUninjectedClockAdditions } from "../tools/audit-test-clocks.mjs";
 import { isolatedGitEnv } from "../tools/architecture_evidence_shards.mjs";
 
+import { assertHistoryRequirementsForTest } from "../ops/unit_history/requirements.mjs";
+
+assertHistoryRequirementsForTest(import.meta.url);
+
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const TOOL = path.join(ROOT, "tools", "determinism_lint.mjs");
 

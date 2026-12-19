@@ -9,9 +9,11 @@
  */
 
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
+
+import { readHistoricalBlob } from "../ops/unit_history/git_history.mjs";
 
 import {
   LAND_SAME_APPLICANT_RELATION,
@@ -21,6 +23,10 @@ import {
   sameApplicantLabelKey,
   sameApplicantProjectsView,
 } from "../site/land_same_applicant_projects.mjs";
+
+import { assertHistoryRequirementsForTest } from "../ops/unit_history/requirements.mjs";
+
+assertHistoryRequirementsForTest(import.meta.url);
 
 const WAREHOUSE = JSON.parse(readFileSync(
   new URL("../site/data/zap_projects_warehouse_lookup.json", import.meta.url),
@@ -43,16 +49,13 @@ const BASELINE_COMMIT = "4e4cacf891099f88d308430a87beaf08c6fc6569";
 const BASELINE_PATH = "site/data/zap_projects_warehouse_lookup.json";
 
 function baselineRows() {
-  try {
-    const blob = execFileSync(
-      "git",
-      ["show", `${BASELINE_COMMIT}:${BASELINE_PATH}`],
-      { cwd: new URL("..", import.meta.url).pathname, maxBuffer: 1 << 28 },
-    ).toString("utf8");
-    return JSON.parse(blob);
-  } catch {
-    return null;
-  }
+  const blob = readHistoricalBlob({
+    root: fileURLToPath(new URL("..", import.meta.url)),
+    revision: BASELINE_COMMIT,
+    path: BASELINE_PATH,
+    maxBuffer: 1 << 28,
+  });
+  return JSON.parse(blob);
 }
 
 /** The merged corpus the Land route actually holds in the browser. */
@@ -114,12 +117,8 @@ function pairedApplicantSpecimen(rows = WAREHOUSE_ROWS, count = 2) {
   return { label, projects };
 }
 
-test("the reviewed baseline repeats 18 exact applicant labels across 42 of 238 projects", (t) => {
+test("the reviewed baseline repeats 18 exact applicant labels across 42 of 238 projects", () => {
   const baseline = baselineRows();
-  if (!baseline) {
-    t.skip(`the baseline snapshot at ${BASELINE_COMMIT} is not readable in this checkout`);
-    return;
-  }
   assert.equal(baseline.rows.length, 238);
   const repeated = repeatedLabels(baseline.rows);
   assert.equal(repeated.length, 18);
