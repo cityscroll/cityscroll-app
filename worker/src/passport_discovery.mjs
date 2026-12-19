@@ -238,8 +238,7 @@ function decodeCursor(value, includeRounds, lane = null) {
     const padded = text.replace(/-/g, "+").replace(/_/g, "/");
     const pad = padded.length % 4 === 0 ? "" : "=".repeat(4 - (padded.length % 4));
     const binary = atob(padded + pad);
-    const bytes = new Uint8Array(binary.length);
-    for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
     const parsed = JSON.parse(new TextDecoder().decode(bytes));
     const expectMode = lane === "planned" ? "planned" : (includeRounds ? ROUNDS_MODE : null);
     const modeOk = expectMode ? parsed?.mode === expectMode : !Object.hasOwn(parsed || {}, "mode");

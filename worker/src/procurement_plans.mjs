@@ -160,8 +160,7 @@ function agencyMatches(agency, filters) {
   if (!filters.agency && filters.mwbe == null) return true;
   if (filters.agency) {
     const wanted = fold(filters.agency);
-    const names = [agency.agency_code, agency.agency_id, ...(agency.published_names || [])].map(fold);
-    if (!names.includes(wanted)) return false;
+    if (!agencyFoldNames(agency).includes(wanted)) return false;
   }
   if (filters.mwbe === true && !(agency.by_source?.ll1?.rows_listable > 0)) return false;
   if (filters.mwbe === false && !(agency.by_source?.ll63?.rows_listable > 0)) return false;
@@ -229,6 +228,14 @@ function shardPublicPath(path) {
   return text;
 }
 
+function publicShardPaths(shards) {
+  return (shards || []).map(shardPublicPath);
+}
+
+function agencyFoldNames(agency) {
+  return [agency.agency_code, agency.agency_id, ...(agency.published_names || [])].map(fold);
+}
+
 export function buildProcurementPlansCatalog(index, filters = {}) {
   const agencies = (index.agencies || []).filter((agency) => agencyMatches(agency, filters));
   const shardPaths = new Set(agencies.flatMap((agency) => agency.shards || []));
@@ -266,7 +273,7 @@ export function buildProcurementPlansCatalog(index, filters = {}) {
       quarters: agency.quarters,
       industries: agency.industries,
       estimated_amount: agency.estimated_amount,
-      shards: (agency.shards || []).map(shardPublicPath),
+      shards: publicShardPaths(agency.shards),
     })),
     plans: [],
   };
@@ -350,9 +357,7 @@ export async function handleProcurementPlans(request, env, deps = {}) {
   }
   if (parsed.filters.agency) {
     const wanted = fold(parsed.filters.agency);
-    const hit = (index.agencies || []).find((agency) => (
-      [agency.agency_code, agency.agency_id, ...(agency.published_names || [])].map(fold).includes(wanted)
-    ));
+    const hit = (index.agencies || []).find((agency) => agencyFoldNames(agency).includes(wanted));
     if (hit) parsed.filters = { ...parsed.filters, agency: hit.agency_code };
   }
   let document;

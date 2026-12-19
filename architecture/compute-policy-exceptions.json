@@ -345,6 +345,49 @@
       "evidence_digest": "a69f21aec9ef87234dfb8d567e8f11def2f3dfffa66aeca5d62f0db9d39c9857",
       "expires_at": "2027-12-31",
       "code_digest": "22421b46b419fa8a9e6f0e5caf2d06bae22ba841f3a61dabbdf2e8c39fc2f04c"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/passport_discovery.mjs",
+      "symbol": "buildPlannedPassportDiscovery",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 2000,
+        "unit": "planned PASSPort RFx rows"
+      },
+      "budget": {
+        "value": 1000,
+        "unit": "ms"
+      },
+      "rationale": "The opt-in planned-RFx lane classifies at most the bounded 2,000-row PASSPort page and sorts it into due/release/EPIN order for cursor pagination; the D1 query already filters and orders the candidate window, and the lane builds no new cross-request index.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "30705e711f00e81959c8972b0b0095e0c40815204773b95a57e5c84f33ef98ce",
+          "revisions": {
+            "incumbent": "origin/main@0830957ccb8064fb7bb055165a17457fb3ef3fc6",
+            "candidate": "convoy/cov-04-app-intent-to-award-and-upcoming-pipeline"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 23.6,
+          "samples": [
+            304.076417,
+            257.009208,
+            247.319584,
+            242.079375,
+            244.2865
+          ],
+          "median": 247.319584
+        }
+      },
+      "evidence_digest": "70dd811c229d6e0d5e0d8878b85621cd9fdc76f88e7cf04e18f8fbfc483846c8",
+      "expires_at": "2027-12-31",
+      "code_digest": "2dc4718e0a896dee4dca78392ab8e3b974d61ca1d3225bf8a15c20bdc1fea5e0"
     }
   ]
 }

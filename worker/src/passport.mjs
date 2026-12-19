@@ -270,7 +270,7 @@ export async function readPassportIngestMeta(env, { ensureSchema = true } = {}) 
     const rows = result?.results || result || [];
     const meta = { ok: true };
     for (const row of rows) {
-      if (row?.key) meta[row.key] = row.value;
+      if (row?.key) Object.assign(meta, { [row.key]: row.value });
     }
     return meta;
   } catch (error) {
