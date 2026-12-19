@@ -745,6 +745,464 @@
       "evidence_digest": "e7ea39be7703bc3db772929cd1239097379dff9141c80bbf0809cfcfc71393b8",
       "expires_at": "2027-12-31",
       "code_digest": "50db93a16867c8cc1f79570317611a171da7352d7ff79b5f4003fb2533881d22"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_vendor_product_space.mjs",
+      "symbol": "sortKeys",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_keys": 60000,
+        "unit": "vendor product-space output keys"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "Canonical output ordering recursively sorts the keys of one bounded vendor product-space artifact before it is compared or written.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "1cb95a7a0091084512ba4adaa439d44fbcfe190d153a198dfa8f30638740fb29",
+          "revisions": {
+            "incumbent": "origin/main@fc4b5a231da1fca4a4bb9319ae9c3ace72848e9c",
+            "candidate": "convoy/ps-01-app-vendor-product-space-graph"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 5.39,
+          "samples": [
+            2.515875,
+            1.999291,
+            1.890083,
+            1.871791,
+            1.866542,
+            1.891125,
+            1.84575
+          ],
+          "median": 1.890083
+        }
+      },
+      "evidence_digest": "ee2f221c907720b71ff1ed058621e27a2527d2a9f0fcf297b9b8af2037a91bf0",
+      "expires_at": "2027-12-31",
+      "code_digest": "9c66b0d167cfc48cb797741bdf1a1ddd58b6cf6f710c73d698afa5d0fdd685e7"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_vendor_product_space.mjs",
+      "symbol": "median",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_items": 12000,
+        "unit": "reported contract-value samples"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Computes the median of one bounded cohort or peer contract-value sample array; it runs once per edge group during the offline precompute.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "82ed9d2528b9b5712916954b857fc5f5b726112baeae3cbfd014a8322f624799",
+          "revisions": {
+            "incumbent": "origin/main@fc4b5a231da1fca4a4bb9319ae9c3ace72848e9c",
+            "candidate": "convoy/ps-01-app-vendor-product-space-graph"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 0.29,
+          "samples": [
+            1.276417,
+            1.3015,
+            1.309084,
+            1.30325,
+            1.297708,
+            1.278709,
+            1.277667
+          ],
+          "median": 1.297708
+        }
+      },
+      "evidence_digest": "1c70dbc6d51a13a90c386f924a6c148d2787916440a1509c4780602a9d0dac68",
+      "expires_at": "2027-12-31",
+      "code_digest": "35e6c6af3be3c466669647809c9579f3d4bb959683d25a40a7b8264f62e28e9e"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_vendor_product_space.mjs",
+      "symbol": "indexTaxonomy",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_codes": 9038,
+        "max_categories": 463,
+        "unit": "official taxonomy codes and categories"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Indexes the fixed official NYC commodity taxonomy code map and L3 label map once per offline build.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "bd4501abfa8336c5e8e0212d0cddf74ad010139df4bc4ecba11280c45056a5cc",
+          "revisions": {
+            "incumbent": "origin/main@fc4b5a231da1fca4a4bb9319ae9c3ace72848e9c",
+            "candidate": "convoy/ps-01-app-vendor-product-space-graph"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 1.34,
+          "samples": [
+            0.558625,
+            0.586125,
+            0.352958,
+            0.390167,
+            0.361417,
+            0.338833,
+            0.362208
+          ],
+          "median": 0.362208
+        }
+      },
+      "evidence_digest": "32e4083c684758e08e0e2086e51f1a05fa26b59772df2497fd29f09ed5bc6924",
+      "expires_at": "2027-12-31",
+      "code_digest": "dcc09ab0f0b7e8e8b09acbc8018663cfbb5a6a1fdaa3d4c27eeb84fe5affac1b"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_vendor_product_space.mjs",
+      "symbol": "auditFindings",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_trades": 26,
+        "max_denials": 64,
+        "unit": "reviewed audit trades and denials"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Validates the fixed reviewed precision-audit trade and denial list against taxonomy labels once per build; the audit has a bounded number of trades.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "29e892109c0e23098d3eff7a591868d9903e36abbb556e23ee341f242ef428bd",
+          "revisions": {
+            "incumbent": "origin/main@fc4b5a231da1fca4a4bb9319ae9c3ace72848e9c",
+            "candidate": "convoy/ps-01-app-vendor-product-space-graph"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 0.01,
+          "samples": [
+            0.029167,
+            0.016791,
+            0.019125,
+            0.014917,
+            0.0105,
+            0.009,
+            0.010375
+          ],
+          "median": 0.014917
+        }
+      },
+      "evidence_digest": "957fbf6345fcc135639d66b36a1cace983cf36c6e880b5cae2427248fb5ab6d7",
+      "expires_at": "2027-12-31",
+      "code_digest": "887f24eb4dc34d1061bf7fefebe94573800cb4e3e8afdd1d99f47f61d605ffe5"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_vendor_product_space.mjs",
+      "symbol": "buildFirmCohort",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 11670,
+        "max_codes": 70000,
+        "unit": "SBS firm rows and NIGP codes"
+      },
+      "budget": {
+        "value": 1000,
+        "unit": "ms"
+      },
+      "rationale": "Offline precompute maps one bounded SBS directory population through the exact code-to-L3 index and filters generalist brokers; it never runs on a request path.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c0899ea3d93ae1fab0292b3255875dd4c60b881e034da70f2c08364e687bb61e",
+          "revisions": {
+            "incumbent": "origin/main@fc4b5a231da1fca4a4bb9319ae9c3ace72848e9c",
+            "candidate": "convoy/ps-01-app-vendor-product-space-graph"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 6.14,
+          "samples": [
+            10.391,
+            7.723833,
+            8.190333,
+            7.771833,
+            7.558083,
+            7.133333,
+            7.298292
+          ],
+          "median": 7.723833
+        }
+      },
+      "evidence_digest": "d38f2aff6c1a99f85daa8304fd61ad7a5b53243ac14c00e0176a549fb7d14d2d",
+      "expires_at": "2027-12-31",
+      "code_digest": "98991d763aab371367e88fd2d7623889fb762f74b64def90b81e30a9e5a059dd"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_vendor_product_space.mjs",
+      "symbol": "membership",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_firms": 11670,
+        "max_l3_links": 60000,
+        "unit": "specialist firm L3 memberships"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "Builds one invertible L3 membership index over the bounded specialist cohort during the offline precompute.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "6a7f0846120c5405683bae241f9f8508d88e4e3a5161d90d89a30a14bc386076",
+          "revisions": {
+            "incumbent": "origin/main@fc4b5a231da1fca4a4bb9319ae9c3ace72848e9c",
+            "candidate": "convoy/ps-01-app-vendor-product-space-graph"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 2.01,
+          "samples": [
+            1.1355,
+            1.104333,
+            1.016125,
+            1.200167,
+            1.173541,
+            1.141459,
+            1.129916
+          ],
+          "median": 1.1355
+        }
+      },
+      "evidence_digest": "73e2b67acbccc84d748927da01b32e7dc62690df523fa4cb8cb53b04b7eb4cae",
+      "expires_at": "2027-12-31",
+      "code_digest": "3d8cf16136239466df47ca1c8803f1bc02c6d58cd2d70f06de52610cea661ae7"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_vendor_product_space.mjs",
+      "symbol": "buildEdges",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_firms": 11200,
+        "max_candidate_pairs": 20000,
+        "unit": "specialist firms and candidate L3 pairs"
+      },
+      "budget": {
+        "value": 1000,
+        "unit": "ms"
+      },
+      "rationale": "The offline vendor product-space precompute counts specialist co-occurrence, applies the peer/lift floors and reviewed denylist, and sorts each seed's bounded surviving edges.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "78cdb28a0799f93cee86808b35f2f1753935a5834804e767ad38bf7ca991a501",
+          "revisions": {
+            "incumbent": "origin/main@fc4b5a231da1fca4a4bb9319ae9c3ace72848e9c",
+            "candidate": "convoy/ps-01-app-vendor-product-space-graph"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 13.26,
+          "samples": [
+            7.259916,
+            6.584416,
+            7.22825,
+            5.344709,
+            6.210458,
+            7.822709,
+            5.158667
+          ],
+          "median": 6.584416
+        }
+      },
+      "evidence_digest": "30146096a221dad07905b9571cb14b72e99625ce9c4edbca3edacf4546dc6b1a",
+      "expires_at": "2027-12-31",
+      "code_digest": "d52e13cda54ce5445a71d24945fdccce4bec9ba508d18c0818ff437a2fbeceba"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_vendor_product_space.mjs",
+      "symbol": "buildMethodLadders",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 30450,
+        "max_vendors": 9000,
+        "unit": "Checkbook contract rows and vendors"
+      },
+      "budget": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "rationale": "Orders each vendor's bounded Checkbook contract rows by start date and collapses award methods into ladder steps during the offline precompute.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "fd6f4b19c84c824b5d3b9ca93c7f613f1898392ceb56d1e07a246242b2270a5b",
+          "revisions": {
+            "incumbent": "origin/main@fc4b5a231da1fca4a4bb9319ae9c3ace72848e9c",
+            "candidate": "convoy/ps-01-app-vendor-product-space-graph"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 16.64,
+          "samples": [
+            4.923417,
+            4.850667,
+            5.437542,
+            3.320791,
+            3.265,
+            3.422084,
+            3.299708
+          ],
+          "median": 3.422084
+        }
+      },
+      "evidence_digest": "2507af1b9da370e8e3f125ad7a10cbac2d3483d705980debfae86744321924e9",
+      "expires_at": "2027-12-31",
+      "code_digest": "6385cc6ce606a118e881dc5650d3cee71713db88387173e2887aa2c44cad2a63"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_vendor_product_space.mjs",
+      "symbol": "buildAuditSummary",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_trades": 26,
+        "max_edges": 2200,
+        "unit": "audited trades and published edges"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Summarizes the fixed audited trade list against one bounded edge set and denylist application list for the published precision audit.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "1cb95a7a0091084512ba4adaa439d44fbcfe190d153a198dfa8f30638740fb29",
+          "revisions": {
+            "incumbent": "origin/main@fc4b5a231da1fca4a4bb9319ae9c3ace72848e9c",
+            "candidate": "convoy/ps-01-app-vendor-product-space-graph"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 0.1,
+          "samples": [
+            0.058875,
+            0.0435,
+            0.03725,
+            0.039833,
+            0.04625,
+            0.031833,
+            0.036458
+          ],
+          "median": 0.039833
+        }
+      },
+      "evidence_digest": "807b66c0df69ffbbc4886fb775f4a1f03c1155b292d1ee2e439aa975b37f41d4",
+      "expires_at": "2027-12-31",
+      "code_digest": "17242c23a309188c2682a9896ccfb40f28a8d223af923ae1cd1f9c238ee7808e"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_vendor_product_space.mjs",
+      "symbol": "validateProductSpace",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_edges": 2200,
+        "max_denials": 64,
+        "unit": "published edges and denylist entries"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "Structural check mode validates one bounded published artifact's edges and denylist without rebuilding from source inputs.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "1cb95a7a0091084512ba4adaa439d44fbcfe190d153a198dfa8f30638740fb29",
+          "revisions": {
+            "incumbent": "origin/main@fc4b5a231da1fca4a4bb9319ae9c3ace72848e9c",
+            "candidate": "convoy/ps-01-app-vendor-product-space-graph"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 1.05,
+          "samples": [
+            1.517917,
+            1.688042,
+            1.348458,
+            1.295584,
+            1.352167,
+            1.360958,
+            1.3035
+          ],
+          "median": 1.352167
+        }
+      },
+      "evidence_digest": "ca5417efe9e3143a1f015da8bc42ade356ec8ac8f2c08923342e6ba460f7d64b",
+      "expires_at": "2027-12-31",
+      "code_digest": "9b11ad11cbcb263eb2beb44cb99e7350fd4eeabc1832eb410c51ac566cd0ebc3"
     }
   ]
 }
