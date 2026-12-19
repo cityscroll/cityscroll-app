@@ -93,6 +93,25 @@ test("NYCHA links that name a contract missing from the pinned snapshot are join
   assert.equal(again.changed, 0);
 });
 
+test("realigning NYCHA links preserves the solicitation's method group", () => {
+  const row = {
+    request_id: "20260101001",
+    pin: "2617125",
+    agency_name: "Housing Authority",
+    agency_id: "housing-authority",
+    solicitation_date: "2025-01-10",
+    response_due_date: null,
+    method_group: "mwbe_small_purchase",
+    reason: "linked_nycha_rfq",
+    link_state: "linked",
+    awards: [{ contract_number: "2617125", vendor_name: "Newer Vendor" }],
+  };
+  const { artifact: next, changed } = realignNychaLinksToSnapshot(artifact([row]), snapshot([]));
+  assert.ok(changed >= 1);
+  assert.equal(next.solicitations[0].method_group, "mwbe_small_purchase");
+  assert.equal(realignNychaLinksToSnapshot(next, snapshot([])).changed, 0);
+});
+
 test("realigning hydrated NYCHA links reseals the procurement input digest", () => {
   const root = mkdtempSync(join(tmpdir(), "nycha-realign-digest-"));
   try {

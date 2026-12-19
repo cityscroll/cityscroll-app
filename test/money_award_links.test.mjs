@@ -336,12 +336,12 @@ test("the published rows hold no contact fields, no markup and only declared key
   assert.doesNotMatch(JSON.stringify(snap.solicitations), /[<>]/);
   const rowKeys = [
     "request_id", "pin", "agency_name", "agency_id", "cohort_year", "solicitation_date",
-    "response_due_date", "pin_shape", "stem_solicitation_count", "rfq_numbers", "rfq_solicitation_count",
+    "response_due_date", "method_group", "pin_shape", "stem_solicitation_count", "rfq_numbers", "rfq_solicitation_count",
     "link_state", "reason", "link_basis", "award_count", "first_award_lag_days", "awards",
     "linked_award", "other_awards", "other_awards_label", "other_awards_omitted",
   ].sort();
   for (const row of snap.solicitations) assert.deepEqual(Object.keys(row).sort(), rowKeys);
-  assert.deepEqual(MONEY_AWARD_LINKS_SOLICITATION_FIELDS, ["request_id", "start_date", "agency_name", "pin", "due_date"]);
+  assert.deepEqual(MONEY_AWARD_LINKS_SOLICITATION_FIELDS, ["request_id", "start_date", "agency_name", "pin", "due_date", "selection_method_description"]);
   assert.equal(MONEY_AWARD_LINKS_AWARD_FIELDS.includes("email"), false);
 });
 
@@ -374,7 +374,7 @@ test("an artifact over its byte bound is refused so the last good file stays", (
 test("queries select only the published fields, from 2023-01-01, procurement section only", () => {
   const s = moneyAwardLinksQuery("Solicitation", { limit: 10 });
   const a = moneyAwardLinksQuery("Award", { limit: 10 });
-  assert.equal(s.$select, "request_id,start_date,agency_name,pin,due_date");
+  assert.equal(s.$select, "request_id,start_date,agency_name,pin,due_date,selection_method_description");
   assert.equal(a.$select, "request_id,start_date,agency_name,pin,contract_amount,vendor_name");
   assert.match(s.$where, /type_of_notice_description='Solicitation'/);
   assert.match(a.$where, /type_of_notice_description='Award'/);
@@ -417,6 +417,76 @@ test("the offline build reads the fixtures through the build entry point", async
   const snap = await buildMoneyAwardLinks({ fixture: true, now: NOW });
   assert.equal(snap.count, SOL.length + read(join(FIXTURE, "nycha_solicitations_raw.json")).length);
   assert.equal(snap.population.state, "complete");
+});
+
+test("method-group coverage splits linked award lags by agency and method group with a ten-contract minimum sample", () => {
+  const solicitations = Array.from({ length: 30 }, (_, i) => {
+    const stem = `84126B${String(i + 1).padStart(4, "0")}`;
+    const method = i < 10
+      ? "Competitive Sealed Bids"
+      : i < 19
+        ? "M/WBE Noncompetitive Small Purchase"
+        : i < 29
+          ? "BP/City Council Discretionary"
+          : "SMALL PURCHASE - WRITTEN";
+    return {
+      request_id: `20250101${String(i + 1).padStart(3, "0")}`,
+      start_date: "2023-01-03T00:00:00.000",
+      agency_name: "Transportation",
+      pin: stem,
+      due_date: null,
+      selection_method_description: method,
+    };
+  });
+  const awards = Array.from({ length: 30 }, (_, i) => {
+    const stem = `84126B${String(i + 1).padStart(4, "0")}`;
+    return {
+      request_id: `20250201${String(i + 1).padStart(3, "0")}`,
+      start_date: "2023-02-02T00:00:00.000",
+      agency_name: "Transportation",
+      pin: `${stem}001`,
+      contract_amount: "100",
+      vendor_name: `Vendor ${i}`,
+    };
+  });
+  const snap = buildMoneyAwardLinksSnapshot(
+    { solicitations, awards, solicitationCount: solicitations.length, awardCount: awards.length },
+    { now: new Date("2026-11-17T00:00:00.000Z") },
+  );
+  assert.equal(snap.population.state, "complete");
+  assert.equal(snap.solicitations[0].method_group, "csb");
+  assert.equal(snap.solicitations[10].method_group, "mwbe_small_purchase");
+  assert.equal(snap.solicitations[19].method_group, "discretionary_council_bp");
+  assert.equal(snap.solicitations[29].method_group, "small_purchase");
+  assert.deepEqual(snap.coverage.by_method_group.map((g) => g.method_group), [
+    "small_purchase", "mwbe_small_purchase", "csb", "discretionary_council_bp",
+  ]);
+  const byGroup = Object.fromEntries(snap.coverage.by_method_group.map((g) => [g.method_group, g]));
+  assert.equal(byGroup.small_purchase.linked, 1);
+  assert.equal(byGroup.small_purchase.median_lag_days, null);
+  assert.equal(byGroup.small_purchase.median_lag_sample, 1);
+  assert.equal(byGroup.small_purchase.median_state, "too_few_contracts");
+  assert.equal(byGroup.mwbe_small_purchase.linked, 9);
+  assert.equal(byGroup.mwbe_small_purchase.median_lag_days, null);
+  assert.equal(byGroup.mwbe_small_purchase.median_state, "too_few_contracts");
+  assert.equal(byGroup.csb.linked, 10);
+  assert.equal(byGroup.csb.median_lag_days, 30);
+  assert.equal(byGroup.csb.median_lag_sample, 10);
+  assert.equal(byGroup.csb.median_state, "measured");
+  assert.equal(byGroup.discretionary_council_bp.linked, 10);
+  assert.equal(byGroup.discretionary_council_bp.median_lag_days, 30);
+  assert.equal(byGroup.discretionary_council_bp.median_state, "measured");
+  assert.equal(snap.coverage.by_method_group.reduce((n, g) => n + g.solicitations, 0), 30);
+  const agency = snap.coverage.by_agency.find((row) => row.agency_id === "transportation");
+  assert.deepEqual(agency.by_method_group.map((g) => [g.method_group, g.median_state]), [
+    ["small_purchase", "too_few_contracts"],
+    ["mwbe_small_purchase", "too_few_contracts"],
+    ["csb", "measured"],
+    ["discretionary_council_bp", "measured"],
+  ]);
+  assert.equal(snap.coverage.median_lag_days, 30);
+  assert.equal(snap.coverage.median_lag_sample, 30);
+  assert.equal(snap.coverage.median_state, "measured");
 });
 
 // The committed artifact changes on every refresh. These checks pin invariants, never the counts.

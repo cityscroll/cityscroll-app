@@ -617,6 +617,7 @@
     "site/procurement_lifecycle_spine_boot.mjs",
     "site/procurement_lifecycle_spine_view.mjs",
     "site/procurement_lifecycle_spine.mjs",
+    "site/procurement_method_group.mjs",
     "site/procurement_object_contract.mjs",
     "site/procurement_opportunity_window.mjs",
     "site/procurement_payment_place_context.mjs",

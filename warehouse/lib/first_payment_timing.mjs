@@ -14,6 +14,13 @@
  * reported as such, never as unpaid for longer than the retained years show.
  */
 
+import {
+  MIN_METHOD_GROUP_SAMPLE,
+  PROCUREMENT_METHOD_GROUPS,
+  classifyMethodGroup,
+  methodGroupRank,
+} from "../../site/procurement_method_group.mjs";
+
 export const FIRST_PAYMENT_TIMING_SCHEMA = "cityscroll.analytics_first_payment_timing.v1";
 export const FIRST_PAYMENT_TIMING_CONTRACTS_SCHEMA = "cityscroll.analytics_first_payment_timing_contracts.v1";
 export const FIRST_PAYMENT_TIMING_URL = "data/analytics_first_payment_timing.json";
@@ -24,7 +31,7 @@ export const HORIZONS = Object.freeze([
   Object.freeze({ id: "within_12_months", months: 12 }),
 ]);
 export const MEDIAN_HORIZON = "within_6_months";
-export const MIN_CONTRACTS_FOR_MEDIAN = 10;
+export const MIN_CONTRACTS_FOR_MEDIAN = MIN_METHOD_GROUP_SAMPLE;
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -117,6 +124,7 @@ export function firstPaymentTiming({ contracts, firstPayments, coverage, contrac
     measured.push({
       prime_contract_id: id,
       agency: row.agency || null,
+      method_group: classifyMethodGroup(row.award_method ?? row.procurement_method ?? row.selection_method_description),
       start_date: start,
       registration_date: isoDate(row.registration_date),
       first_payment_date: paid,
@@ -132,7 +140,7 @@ export function firstPaymentTiming({ contracts, firstPayments, coverage, contrac
     if (!byAgency.has(key)) byAgency.set(key, []);
     byAgency.get(key).push(row);
   }
-  const summarize = (rows, label) => {
+  const summarizeMetrics = (rows) => {
     const horizons = {};
     for (const { id, months } of HORIZONS) {
       const observable = rows.filter((row) => horizonEnd(row.start_date, months) <= coverage.through);
@@ -154,7 +162,6 @@ export function firstPaymentTiming({ contracts, firstPayments, coverage, contrac
       else medianState = "over_6_months";
     }
     return {
-      agency: label,
       contracts: rows.length,
       first_paid_in_payment_years: paid,
       no_payment_in_payment_years: rows.length - paid,
@@ -164,10 +171,27 @@ export function firstPaymentTiming({ contracts, firstPayments, coverage, contrac
       median_state: medianState,
     };
   };
+  const methodGroupSummaries = (rows) => {
+    const byGroup = new Map();
+    for (const row of rows) {
+      const group = row.method_group || "other";
+      if (!byGroup.has(group)) byGroup.set(group, []);
+      byGroup.get(group).push(row);
+    }
+    return [...byGroup.entries()]
+      .sort((a, b) => methodGroupRank(a[0]) - methodGroupRank(b[0]) || a[0].localeCompare(b[0]))
+      .map(([method_group, groupRows]) => ({ method_group, ...summarizeMetrics(groupRows) }));
+  };
+  const summarize = (rows, label) => ({
+    agency: label,
+    ...summarizeMetrics(rows),
+    by_method_group: methodGroupSummaries(rows),
+  });
   const agencies = [...byAgency.entries()].map(([agency, rows]) => summarize(rows, agency))
     .sort((a, b) => a.agency.localeCompare(b.agency));
   const all = summarize(measured, "All agencies");
   delete all.agency;
+  const byMethodGroup = methodGroupSummaries(measured);
   return {
     summary: {
       schema: FIRST_PAYMENT_TIMING_SCHEMA,
@@ -186,6 +210,8 @@ export function firstPaymentTiming({ contracts, firstPayments, coverage, contrac
       ],
       horizons: HORIZONS.map(({ id, months }) => ({ id, months })),
       min_contracts_for_median: MIN_CONTRACTS_FOR_MEDIAN,
+      method_groups: PROCUREMENT_METHOD_GROUPS,
+      method_group_rule: "Each contract takes the Checkbook award method, mapped to the canonical method group; a missing or unrecognised label is published as other. A method-group median uses the same six-month median rule and the same minimum sample.",
       population: {
         registered_contracts_read: contracts.length,
         measured_contracts: measured.length,
@@ -193,6 +219,7 @@ export function firstPaymentTiming({ contracts, firstPayments, coverage, contrac
         payment_rows: paymentStats,
       },
       all_agencies: all,
+      by_method_group: byMethodGroup,
       agencies,
       contracts_path: FIRST_PAYMENT_TIMING_CONTRACTS_URL,
     },

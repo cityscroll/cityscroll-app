@@ -16,6 +16,12 @@
 // Pure functions plus one bounded fetch. No DOM, no markup, no contact fields.
 
 import { resolveAgencyIdentity } from "../../site/agency_identity.mjs";
+import {
+  MIN_METHOD_GROUP_SAMPLE,
+  PROCUREMENT_METHOD_GROUPS,
+  classifyMethodGroup,
+  methodGroupRank,
+} from "../../site/procurement_method_group.mjs";
 import { CITY_RECORD_DATASET, fetchJson, sodaUrl } from "./batch_precompute_snapshots.mjs";
 import { NYCHA_FEED_URL, NYCHA_PAGE_URL, NYCHA_SOURCE_ID, nychaSnapshotUse } from "./nycha_awarded_contracts.mjs";
 
@@ -46,6 +52,7 @@ export const MONEY_AWARD_LINKS_SOLICITATION_FIELDS = Object.freeze([
   "agency_name",
   "pin",
   "due_date",
+  "selection_method_description",
 ]);
 export const MONEY_AWARD_LINKS_OTHER_AWARDS_LABEL = "other awards on the same contract number";
 export const MONEY_AWARD_LINKS_AWARD_FIELDS = Object.freeze([
@@ -459,6 +466,7 @@ export function linkSolicitationsToAwards(
       cohort_year: Number(date.slice(0, 4)),
       solicitation_date: date,
       response_due_date: due || null,
+      method_group: classifyMethodGroup(sol.selection_method_description),
       pin_shape: readsNycha && rfqNumbers.length ? "rfq" : shape,
       stem_solicitation_count: stem ? stemCounts.get(stem) : null,
       rfq_numbers: rfqNumbers,
@@ -484,6 +492,25 @@ export function linkSolicitationsToAwards(
     awardRowsRejected: (Array.isArray(awards) ? awards.length : 0) - goodAwards.length,
     agencyAwardRows,
   };
+}
+
+function medianLagSummary(lags) {
+  const sample = lags.length;
+  if (sample < MIN_METHOD_GROUP_SAMPLE) {
+    return { median_lag_days: null, median_lag_sample: sample, median_state: "too_few_contracts" };
+  }
+  return { median_lag_days: median(lags), median_lag_sample: sample, median_state: "measured" };
+}
+
+function methodGroupBuckets(rows) {
+  const byGroup = new Map();
+  for (const row of rows) {
+    const group = row.method_group || "other";
+    if (!byGroup.has(group)) byGroup.set(group, []);
+    byGroup.get(group).push(row);
+  }
+  return [...byGroup.entries()]
+    .sort((a, b) => methodGroupRank(a[0]) - methodGroupRank(b[0]) || a[0].localeCompare(b[0]));
 }
 
 function tally(rows, asOf, medianLag) {
@@ -526,7 +553,7 @@ function tally(rows, asOf, medianLag) {
   }
   out.linked_pct_of_all = pct(out.linked, out.solicitations);
   out.linked_pct_of_stem_shaped = pct(out.linked_pin_stem, out.stem_shaped);
-  out.median_lag_days = median(lags);
+  Object.assign(out, medianLagSummary(lags));
   out.at_least_median_lag_old = {
     min_age_days: matureCutoff,
     stem_shaped: matureStem,
@@ -536,12 +563,13 @@ function tally(rows, asOf, medianLag) {
   return out;
 }
 
-/** Coverage by cohort year and by agency, measured on the published rows. */
+/** Coverage by cohort year, agency and method group, measured on the published rows. */
 export function measureAwardLinkCoverage(rows, { asOf }) {
   const allLags = rows
     .filter((row) => row.link_state === "linked" && row.reason !== "linked_nycha_rfq")
     .map((row) => row.first_award_lag_days);
-  const medianLag = median(allLags);
+  const medianSummary = medianLagSummary(allLags);
+  const medianLag = medianSummary.median_lag_days;
   const byYear = new Map();
   const byAgency = new Map();
   for (const row of rows) {
@@ -553,22 +581,30 @@ export function measureAwardLinkCoverage(rows, { asOf }) {
   }
   return {
     totals: tally(rows, asOf, medianLag),
-    median_lag_days: medianLag,
+    ...medianSummary,
     by_cohort_year: Object.fromEntries(
       [...byYear.entries()].sort((a, b) => a[0] - b[0]).map(([year, list]) => [String(year), tally(list, asOf, medianLag)]),
     ),
+    by_method_group: methodGroupBuckets(rows)
+      .map(([method_group, list]) => ({ method_group, ...tally(list, asOf, medianLag) })),
     by_agency: [...byAgency.entries()]
       .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
-      .map(([agency, list]) => ({ agency_name: agency, agency_id: list[0].agency_id, ...tally(list, asOf, medianLag) })),
+      .map(([agency, list]) => ({
+        agency_name: agency,
+        agency_id: list[0].agency_id,
+        ...tally(list, asOf, medianLag),
+        by_method_group: methodGroupBuckets(list)
+          .map(([method_group, groupRows]) => ({ method_group, ...tally(groupRows, asOf, medianLag) })),
+      })),
   };
 }
 
-function nychaTally(list, asOf) {
+function nychaTally(list, asOf, { includeMethodGroups = false } = {}) {
   const reason = (code) => list.filter((row) => row.reason === code).length;
   const linkedRows = list.filter((row) => row.reason === "linked_nycha_rfq");
   const withRfq = list.filter((row) => row.pin_shape === "rfq").length;
   const old = list.filter((row) => daysBetween(row.solicitation_date, asOf) >= NYCHA_EARLY_WINDOW_DAYS);
-  return {
+  const summary = {
     solicitations: list.length,
     with_rfq_number: withRfq,
     linked: linkedRows.length,
@@ -581,7 +617,7 @@ function nychaTally(list, asOf) {
     no_pin: reason("no_pin"),
     pin_has_no_rfq_number: reason("nycha_pin_has_no_rfq_number"),
     list_unavailable: reason("nycha_award_list_unavailable"),
-    median_lag_days: median(linkedRows.map((row) => row.first_award_lag_days)),
+    ...medianLagSummary(linkedRows.map((row) => row.first_award_lag_days)),
     at_least_a_year_old: {
       min_age_days: NYCHA_EARLY_WINDOW_DAYS,
       solicitations: old.length,
@@ -589,6 +625,11 @@ function nychaTally(list, asOf) {
       linked_pct_of_all: pct(old.filter((row) => row.reason === "linked_nycha_rfq").length, old.length),
     },
   };
+  if (includeMethodGroups) {
+    summary.by_method_group = methodGroupBuckets(list)
+      .map(([method_group, groupRows]) => ({ method_group, ...nychaTally(groupRows, asOf) }));
+  }
+  return summary;
 }
 
 /**
@@ -619,7 +660,7 @@ export function measureNychaCoverage(rows, { asOf }) {
     years.get(row.cohort_year).push(row);
   }
   return {
-    totals: nychaTally(nycha, asOf),
+    totals: nychaTally(nycha, asOf, { includeMethodGroups: true }),
     by_cohort_year: Object.fromEntries(
       [...byYear.entries()].sort((a, b) => a[0] - b[0]).map(([year, list]) => [String(year), nychaTally(list, asOf)]),
     ),
@@ -673,7 +714,9 @@ export function realignNychaLinksToSnapshot(artifact, snapshot) {
   const solicitationsOut = artifact.solicitations.map((row) => {
     if (row.agency_id !== NYCHA_AGENCY_ID || !NYCHA_PATH_REASONS.has(row.reason)) return row;
     const next = byId.get(row.request_id);
-    if (!next || JSON.stringify(next) === JSON.stringify(row)) return row;
+    if (!next) return row;
+    next.method_group = row.method_group ?? next.method_group;
+    if (JSON.stringify(next) === JSON.stringify(row)) return row;
     changed += 1;
     return next;
   });
@@ -759,6 +802,8 @@ export function buildMoneyAwardLinksSnapshot(
       awards_from: MONEY_AWARD_LINKS_WINDOW_START,
     },
     join_rule: MONEY_AWARD_LINKS_JOIN_RULE,
+    method_groups: PROCUREMENT_METHOD_GROUPS,
+    method_group_rule: "Each solicitation takes its City Record selection method, mapped to the canonical method group; a missing or unrecognised label is published as other. A median award lag is shown only for ten or more linked City Record solicitations in the group and is left null otherwise.",
     ...(nychaRead ? { nycha_rule_version: NYCHA_RULE_VERSION, nycha_join_rule: NYCHA_JOIN_RULE } : {}),
     sources: {
       city_record_award_notices: {
