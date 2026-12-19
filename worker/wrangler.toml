@@ -165,7 +165,7 @@ RUM_INGEST_ENABLED = "true"
 #     attachments-history, buildings-dob-parcels, fiscal-subsidies,
 #     geography-boundaries, staffing-payroll-exams. A named family with no
 #     verified head still answers from the incumbent route.
-DATA_PLANE_ACQUIRERS = "council-calendar,land-upcoming-hearings,passport-public"
+DATA_PLANE_ACQUIRERS = ""
 DATA_PLANE_RESIDUAL_FAMILIES = "attachments-history,buildings-dob-parcels,fiscal-subsidies,geography-boundaries,staffing-payroll-exams"
 # Shadow-only identity capture. Public reads do not consume these tables. A
 # source's capture stops in the Worker when DATA_PLANE_ACQUIRERS hands that

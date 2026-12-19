@@ -123,8 +123,8 @@ test("a deploy writes no read-model rows once the data plane is the publisher", 
   assert.throws(() => decidePublication({ fingerprint, priorState: changed, owner: "both" }), /invalid D1 publisher owner/);
 });
 
-test("the checked-in release policy names the data plane as the read-model publisher", () => {
-  assert.equal(publisherOwner(), "data");
+test("the checked-in release policy names the App as the read-model publisher", () => {
+  assert.equal(publisherOwner(), "app");
   const root = mkdtempSync(join(tmpdir(), "cityscroll-d1rc-01-owner-"));
   try {
     const path = join(root, "policy.json");
