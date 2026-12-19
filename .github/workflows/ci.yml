@@ -520,6 +520,16 @@ jobs:
         if: matrix.family != 'worker'
         with:
           node-version-file: .node-version
+      - name: Prefetch unit test history
+        if: matrix.family == 'static-standards' || matrix.family == 'site-node'
+        env:
+          LEGACY_ALLOWLIST_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || (github.event_name == 'merge_group' && github.event.merge_group.base_sha || '') }}
+          COMPUTE_POLICY_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || (github.event_name == 'merge_group' && github.event.merge_group.base_sha || 'origin/main') }}
+        # Fetch the exact historical blobs recorded in
+        # ops/unit_history/requirements.json before tests run. The script
+        # retries transient fetch failures with a bounded timeout so a network
+        # blip does not fail a shard mid-assertion.
+        run: node ops/unit_history/prefetch.mjs --family "${{ matrix.family }}" --shard "${{ matrix.shard }}" --shard-count "${{ matrix.shard_count }}"
       - uses: ./.github/actions/setup-playwright
         if: matrix.family == 'site-node'
       - uses: ./.github/actions/ensure-contracts-awards-release

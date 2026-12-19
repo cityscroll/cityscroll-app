@@ -28,6 +28,10 @@ import {
   trackedAggregateFindings,
 } from "../tools/governance_cutover_receipt.mjs";
 
+import { assertHistoryRequirementsForTest } from "../ops/unit_history/requirements.mjs";
+
+assertHistoryRequirementsForTest(import.meta.url);
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const classification = JSON.parse(readFileSync(join(ROOT, "docs/repository-governance/classification.v1.json"), "utf8"));
 const mapping = JSON.parse(readFileSync(join(ROOT, "docs/repository-governance/semantic-owner-mapping.v1.json"), "utf8"));

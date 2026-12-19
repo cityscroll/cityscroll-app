@@ -23,6 +23,10 @@ import {
   scopeWithGeographies,
 } from "../site/scope_v0.mjs";
 
+import { assertHistoryRequirementsForTest } from "../ops/unit_history/requirements.mjs";
+
+assertHistoryRequirementsForTest(import.meta.url);
+
 const ROOT = new URL("../", import.meta.url);
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, ROOT), "utf8"));
 const activity = readJson("site/data/district_activity.json");
@@ -393,14 +397,10 @@ function assertNoPlaceConstraint(scope, label) {
   assert.deepEqual(scope.place.geographies || [], [], label);
 }
 
-frozenTest("the frozen fixture is the exact reduction of the pinned published snapshot", (t) => {
+frozenTest("the frozen fixture is the exact reduction of the pinned published snapshot", () => {
   assert.deepEqual(frozen.provenance.revision, LOCAL_ESCAPE_SOURCE.revision);
   assert.deepEqual(frozen.provenance.blob, LOCAL_ESCAPE_SOURCE.blob);
   const pinned = readPinnedDistrictActivity();
-  if (!pinned) {
-    t.skip(`pinned blob ${LOCAL_ESCAPE_SOURCE.blob} is not in this checkout's object store`);
-    return;
-  }
   const { provenance, ...rows } = frozen;
   assert.deepEqual(rows, reduceDistrictActivity(pinned));
 });

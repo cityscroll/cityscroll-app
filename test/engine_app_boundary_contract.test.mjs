@@ -7,6 +7,10 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { verifyEngineContract, collectPublishedContract, forbiddenAppRole } from '../tools/verify_engine_app_boundary.mjs';
 
+import { assertHistoryRequirementsForTest } from "../ops/unit_history/requirements.mjs";
+
+assertHistoryRequirementsForTest(import.meta.url);
+
 function fixture(t, extra = {}) {
   const home = mkdtempSync(join(tmpdir(), 'boundary-contract-test-'));
   t.after(() => rmSync(home, { recursive: true, force: true }));

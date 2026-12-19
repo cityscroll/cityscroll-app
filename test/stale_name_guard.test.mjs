@@ -16,6 +16,10 @@ import { fileURLToPath } from "node:url";
 
 import { assertTrackedWorkingTreeClean } from "./helpers/tracked_working_tree.mjs";
 
+import { assertHistoryRequirementsForTest } from "../ops/unit_history/requirements.mjs";
+
+assertHistoryRequirementsForTest(import.meta.url);
+
 const REAL_ROOT = fileURLToPath(new URL("../", import.meta.url));
 const GUARD = fileURLToPath(new URL("../tools/check_stale_repo_name.mjs", import.meta.url));
 const REAL_ALLOWLIST = join(REAL_ROOT, ".github", "legacy-name-allowlist.txt");

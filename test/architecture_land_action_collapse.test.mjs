@@ -28,6 +28,10 @@ import {
 import { parseWorkspace, reconcileArchitecture } from "../tools/reconcile_architecture.mjs";
 import { filterLandSnapshot } from "../site/resident_snapshot_queries.mjs";
 
+import { assertHistoryRequirementsForTest } from "../ops/unit_history/requirements.mjs";
+
+assertHistoryRequirementsForTest(import.meta.url);
+
 const CASE_ID = "land-action-collapse";
 const BLIND_PATHS = [
   "site/land_use_action_type.mjs",

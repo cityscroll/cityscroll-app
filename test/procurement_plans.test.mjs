@@ -13,6 +13,10 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
+import { assertHistoryRequirementsForTest } from "../ops/unit_history/requirements.mjs";
+
+assertHistoryRequirementsForTest(import.meta.url);
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const WAREHOUSE = join(ROOT, "warehouse");
 const PYTHON = existsSync(join(WAREHOUSE, ".venv", "bin", "python"))
@@ -501,9 +505,20 @@ fixtures = Path("test/fixtures/procurement_plans")
 
 # origin/main already carries the list-row + probability patch; the refreshed
 # collection keeps only plan-shaped rows.
-baseline_bytes = subprocess.check_output(
-    ["git", "show", "origin/main:warehouse/lib/procurement_plans.py"]
-)
+baseline_commit = subprocess.check_output(
+    ["git", "rev-parse", "origin/main"], text=True
+).strip()
+try:
+    baseline_bytes = subprocess.check_output(
+        ["git", "show", f"{baseline_commit}:warehouse/lib/procurement_plans.py"],
+        stderr=subprocess.PIPE,
+    )
+except subprocess.CalledProcessError as exc:
+    detail = exc.stderr.decode("utf-8", "replace").strip()
+    raise SystemExit(
+        f"missing historical git object for commit {baseline_commit}, "
+        f"path warehouse/lib/procurement_plans.py: {detail}"
+    )
 tmpdir = Path(tempfile.mkdtemp(prefix="a8-main-parser-"))
 try:
     tmp = tmpdir / "procurement_plans.py"

@@ -4,15 +4,21 @@
 // (generic document rendering, existing filters, existing URLs, nullable
 // older records) must keep working exactly as before.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
+
+import { readHistoricalBlob } from "../ops/unit_history/git_history.mjs";
 import { gzipSync } from "node:zlib";
 
 import { filterLandSnapshot } from "../site/resident_snapshot_queries.mjs";
 import { landFilingEvidenceSummaryHTML, landFilingHistoryHTML } from "../site/land_filing_evidence_view.mjs";
 import { buildLandFilingEvidenceReportDetail, buildLandFilingEvidenceSummary } from "../site/land_filing_evidence.mjs";
 import { buildLandUseFilingDocument, buildLandUseFilingObligation, buildRacialEquityReportEnvelope, racialEquityReportGoverningAuthority } from "../ontology/land_use_filing.mjs";
+
+import { assertHistoryRequirementsForTest } from "../ops/unit_history/requirements.mjs";
+
+assertHistoryRequirementsForTest(import.meta.url);
 
 const ROOT = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, ROOT), "utf8");
@@ -23,11 +29,11 @@ const mainSrc = read("site/app/main.mjs");
 const evidence = JSON.parse(read("docs/evidence/index-module-split.json"));
 
 function gitShow(ref, path) {
-  try {
-    return execFileSync("git", ["show", `${ref}:${path}`], { cwd: new URL("../", import.meta.url), encoding: "utf8" });
-  } catch {
-    return null;
-  }
+  return readHistoricalBlob({
+    root: fileURLToPath(new URL("../", import.meta.url)),
+    revision: ref,
+    path,
+  });
 }
 
 /* ===== A7: the structured report detail is route-lazy, not first paint ===== */

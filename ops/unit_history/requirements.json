@@ -1,0 +1,256 @@
+{
+  "schema": "cityscroll.unit_history_requirements.v1",
+  "description": "Unit tests and CI gates that read Git objects from commits other than the checked-out tip. The prefetch step reads this file to fetch those exact objects once before tests run.",
+  "entries": [
+    {
+      "id": "governance-evidence-placement",
+      "tests": [
+        "test/governance_evidence_placement.test.mjs",
+        "test/hook_safe_git_subprocesses.test.mjs"
+      ],
+      "requirements": [
+        {
+          "kind": "commit-paths",
+          "revision": "c9b83920345a2e1172390eafb3af6e7bd35651b2",
+          "paths": [
+            "docs/analytics-readiness-audit.md",
+            "docs/api-parity-b2-additional-migrations.md",
+            "docs/api-parity-b2.md",
+            "docs/evidence-tip-migration.json",
+            "docs/evidence/authority-native-procurement/before/capture.json",
+            "docs/evidence/cc7-round-trip/README.md",
+            "docs/evidence/civic-action-paths/after/capture-manifest.json",
+            "docs/evidence/civic-action-paths/after/ways-to-participate-capture.json",
+            "docs/evidence/civic-action-paths/before/capture-manifest.json",
+            "docs/evidence/docs-capability-refresh/receipt.json",
+            "docs/evidence/exam-cycle-coherence/class-measurement.json",
+            "docs/evidence/frontstage-root/README.md",
+            "docs/evidence/map-money-localization/yield_receipt.json",
+            "docs/evidence/vendor-footprint.md",
+            "docs/performance/content-parity/notice-context-critical-path/after/capture.json",
+            "docs/performance/content-parity/notice-context-critical-path/before/capture.json",
+            "docs/performance/content-parity/notice-context-critical-path/reports/index.html",
+            "docs/performance/content-parity/rank-5/focused-pass/baseline/capture.json",
+            "docs/performance/content-parity/rank-5/focused-pass/candidate/capture.json",
+            "docs/performance/content-parity/rank-5/full-six/baseline/capture.json",
+            "docs/performance/content-parity/rank-5/full-six/candidate/capture.json",
+            "docs/repository-control-plane/classification.v1.json",
+            "docs/repository-scrim-review.md",
+            "docs/screenshots/action-outcome-prompt/capture-receipt.json",
+            "docs/screenshots/agency-false-splits/summary.json",
+            "docs/screenshots/api-parity-b2-search/capture-receipt.json",
+            "docs/screenshots/browse-civic-domains/manifest.json",
+            "docs/screenshots/browse-interaction-grammar/capture-receipt.json",
+            "docs/screenshots/city-record-decentering/capture-receipt.json",
+            "docs/screenshots/community-board-money/manifest.json",
+            "docs/screenshots/community-boards-directory/manifest.json",
+            "docs/screenshots/community-boards-map/manifest.json",
+            "docs/screenshots/deadline-exam-cards/metrics.json",
+            "docs/screenshots/exam-outcomes/metrics.json",
+            "docs/screenshots/footer-browse-hierarchy/manifest.json",
+            "docs/screenshots/gap-taxonomy/metrics.json",
+            "docs/screenshots/land-stage-coherence/manifest.json",
+            "docs/screenshots/mandate-edges-specific/receipt.json",
+            "docs/screenshots/map-geography-labels/manifest.json",
+            "docs/screenshots/mobile-intentional/capture-receipt.json",
+            "docs/screenshots/near-you-map-nav-fixes/manifest.json",
+            "docs/screenshots/near-you-static-first/manifest.json",
+            "docs/screenshots/near-you-surface-polish/manifest.json",
+            "docs/screenshots/notice-methodology/capture-receipt.json",
+            "docs/screenshots/now-surface/manifest.json",
+            "docs/screenshots/project-calendar/README.md",
+            "docs/screenshots/r2-token-consistency/manifest.json",
+            "docs/screenshots/rfx-documents-recon/manifest.json",
+            "docs/screenshots/staffing-guide/metrics.json",
+            "docs/screenshots/ulurp-statutory-clock/manifest.json",
+            "docs/screenshots/us16-parcels-worker-corpus/README.md",
+            "docs/screenshots/us17-committees-worker-lens/README.md",
+            "docs/screenshots/zap-hearing-logistics/receipt.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "governance-cutover-receipt",
+      "tests": [
+        "test/governance_cutover_receipt.test.mjs"
+      ],
+      "requirements": [
+        {
+          "kind": "entry",
+          "entry": "governance-evidence-placement"
+        },
+        {
+          "kind": "governance-cutover"
+        }
+      ]
+    },
+    {
+      "id": "architecture-watermark-history",
+      "tests": [
+        "test/architecture_history_backtest.test.mjs",
+        "test/architecture_land_action_collapse.test.mjs"
+      ],
+      "requirements": [
+        {
+          "kind": "architecture-watermark-history"
+        }
+      ]
+    },
+    {
+      "id": "existing-connections-baseline",
+      "tests": [
+        "test/existing_connections_applicants.test.mjs"
+      ],
+      "requirements": [
+        {
+          "kind": "commit-path",
+          "revision": "4e4cacf891099f88d308430a87beaf08c6fc6569",
+          "path": "site/data/zap_projects_warehouse_lookup.json"
+        }
+      ]
+    },
+    {
+      "id": "near-you-pinned-snapshots",
+      "tests": [
+        "test/near_you_geography_scope.test.mjs",
+        "test/near_you_static.test.mjs"
+      ],
+      "requirements": [
+        {
+          "kind": "blob",
+          "revision": "d886b385d647f4534df985f5922749a9414fab26",
+          "path": "site/data/district_activity.json",
+          "oid": "5deaa202fe578e09b58380d43755419dbb85ec60"
+        },
+        {
+          "kind": "blob",
+          "revision": "d886b385d647f4534df985f5922749a9414fab26",
+          "path": "site/data/geography/layers/nta2020/26B.json",
+          "oid": "d1adafa84a543842ec28d8c79f3c96afa33b86c0"
+        }
+      ]
+    },
+    {
+      "id": "engine-contract-base",
+      "tests": [
+        "test/engine_app_boundary_contract.test.mjs"
+      ],
+      "requirements": [
+        {
+          "kind": "revision-tree-blobs",
+          "revision": "HEAD^",
+          "pathPrefix": "capabilities/",
+          "pathSuffix": ".mjs"
+        }
+      ]
+    },
+    {
+      "id": "procurement-plans-origin-main-baseline",
+      "tests": [
+        "test/procurement_plans.test.mjs"
+      ],
+      "requirements": [
+        {
+          "kind": "commit-path",
+          "revision": "origin/main",
+          "path": "warehouse/lib/procurement_plans.py"
+        }
+      ]
+    },
+    {
+      "id": "land-payload-baseline",
+      "tests": [
+        "test/land_payload_budget.test.mjs"
+      ],
+      "requirements": [
+        {
+          "kind": "commit-path",
+          "revision": "HEAD",
+          "path": "site/app/land.mjs"
+        }
+      ]
+    },
+    {
+      "id": "compute-policy-base-diff",
+      "tests": [
+        "test/compute-policy.test.mjs"
+      ],
+      "gateShards": {
+        "site-node": [
+          1
+        ]
+      },
+      "requirements": [
+        {
+          "kind": "comparison-base-diff",
+          "selection": "all",
+          "pathspecs": [
+            "warehouse",
+            "site",
+            "entity_resolution",
+            "tools",
+            "worker",
+            "rust"
+          ],
+          "explicitEnv": [
+            "COMPUTE_POLICY_BASE",
+            "CITYSCROLL_COMPUTE_BASE"
+          ],
+          "defaultRefs": [
+            "origin/main",
+            "main"
+          ],
+          "baseRefEnv": "GITHUB_BASE_REF"
+        }
+      ]
+    },
+    {
+      "id": "test-clock-audit-base-diff",
+      "tests": [
+        "test/site_production_determinism.test.mjs",
+        "test/hook_safe_git_subprocesses.test.mjs"
+      ],
+      "gateFamilies": [
+        "static-standards"
+      ],
+      "requirements": [
+        {
+          "kind": "comparison-base-diff",
+          "selection": "first",
+          "pathspecs": [
+            "test",
+            "worker/test"
+          ],
+          "explicitEnv": [],
+          "defaultRefs": [
+            "origin/main",
+            "main"
+          ],
+          "baseRefEnv": null
+        }
+      ]
+    },
+    {
+      "id": "stale-repo-name-allowlist",
+      "tests": [
+        "test/stale_name_guard.test.mjs"
+      ],
+      "gateFamilies": [
+        "static-standards"
+      ],
+      "requirements": [
+        {
+          "kind": "stale-name-allowlist",
+          "env": [
+            "LEGACY_ALLOWLIST_BASE_SHA"
+          ],
+          "refs": [
+            "origin/main",
+            "main"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -19,6 +19,10 @@ import {
   unitCodeDigest,
 } from "../tools/compute-policy.mjs";
 
+import { assertHistoryRequirementsForTest } from "../ops/unit_history/requirements.mjs";
+
+assertHistoryRequirementsForTest(import.meta.url);
+
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const TOOL = join(ROOT, "tools", "compute-policy.mjs");
 const NOW = "2026-12-18T00:00:00Z";
