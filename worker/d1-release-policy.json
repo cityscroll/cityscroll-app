@@ -11,6 +11,10 @@
   "abort_threshold": {
     "max_findings": 25
   },
+  "large_change": {
+    "max_live_ops": 20000,
+    "max_live_deletes": 1000
+  },
   "budget_guardrail": {
     "window": "rolling_30d",
     "measurements": {

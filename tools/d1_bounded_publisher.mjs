@@ -35,7 +35,11 @@
  * This module accepts keyed delta plans and the staged "rebuild" plan produced
  * by tools/d1_explicit_rebuild.mjs. Rebuild batches retain the same fence,
  * checkpoint, retry, and receipt machinery; this module still never decides
- * that a rebuild is necessary.
+ * that a rebuild is necessary. Rebuilds and large deltas (above the release
+ * policy's live-delta row and delete bounds, or deleting at least half a
+ * non-trivial table) are staged into generation-scoped shadow tables and
+ * applied to the served tables in one final atomic swap transaction, so
+ * readers never observe a partially refilled table.
  *
  * This publisher is off by default (see boundedPublisherEnabled). The ordinary
  * deploy workflow uses the upsert SQL path; the workflow_dispatch rebuild job
@@ -64,7 +68,7 @@ import { deleteOrder, deleteStatement, insertStatement, readSourceDocument, sqlL
 import { PLAN_SCHEMA } from "./d1_delta_plan.mjs";
 import { checkGenerationCommit, createWranglerKvStore, fileStore, renewGeneration } from "./d1_generation_fence.mjs";
 import { loadManifest, modelEntry } from "./d1_manifest.mjs";
-import { VIRTUAL_TABLES, tableRows } from "./d1_stable_keys.mjs";
+import { TABLE_COLUMNS, VIRTUAL_TABLES, WHOLE_MODEL_PARTITION, keyColumns, tableRows } from "./d1_stable_keys.mjs";
 import { createWranglerInvoker } from "./lib/wrangler_exec.mjs";
 
 export const D1_BOUNDED_PUBLISH_PLAN_SCHEMA = "cityscroll.d1-bounded-publish-plan.v1";
@@ -173,6 +177,9 @@ export function commitProgressBatch(receipt, entry) {
 }
 
 export const DEFAULT_MAX_OPS_PER_BATCH = 500;
+export const DEFAULT_MAX_LIVE_DELTA_OPS = 20_000;
+export const DEFAULT_MAX_LIVE_DELTA_DELETES = 1_000;
+export const MIN_LIVE_DELETE_SHARE_FLOOR = 100;
 export const DEFAULT_MAX_ATTEMPTS = 4;
 export const DEFAULT_BACKOFF_MS = 500;
 export const FEATURE_FLAG_ENV = "D1_BOUNDED_PUBLISHER_ENABLED";
@@ -264,48 +271,73 @@ export function resolvePartitionOps(entry, planModel, currentRowsByKey) {
 }
 
 function estimatedWritesFor(op) {
+  if (op.kind === "stage-table") return 0;
+  if (op.kind === "stage-row") return 1;
+  if (op.kind === "stage-swap") return Number.isInteger(op.estimated_writes) ? op.estimated_writes : 1;
   return op.kind === "upsert" && VIRTUAL_TABLES.has(op.table) ? 2 : 1;
 }
 
-const KEYWORD_REBUILD_IDS = "keyword_search_rebuild_ids";
+/** Staging table name for one model table within a generation. */
+export function stageTableName(generation, table) {
+  if (!Number.isInteger(generation) || generation < 1) fail("generation must be a positive integer");
+  return `__d1_stage_${generation}_${table}`;
+}
 
 /**
- * Keyword search is the store behind exact contract and PIN queries. A rebuild
- * that commits `DELETE FROM keyword_search_*` before the replacement rows
- * leaves those queries empty for the rest of the rebuild. Upsert the serving
- * rows first, record their ids, and delete only identifiers absent from the
- * new baseline after every replacement row is in place.
- *
- * Id inserts are conflict-tolerant so a retried batch is a no-op. The opening
- * `DELETE` of the id table sits in the first batch; a committed first batch is
- * not replayed, and a failed one rolls back with its transaction.
+ * A publication whose change would delete enough rows to expose an empty or
+ * partial served table is routed through shadow tables and one atomic swap.
+ * Rebuilds always take that path. Ordinary keyed deltas stay on the bounded
+ * live path only while their size and delete share stay below the policy
+ * bounds.
  */
-function keywordSearchRebuildOps(currentRows) {
-  const ops = [
-    { kind: "sql", sql: `CREATE TABLE IF NOT EXISTS ${KEYWORD_REBUILD_IDS} (document_id TEXT PRIMARY KEY);` },
-    { kind: "sql", sql: `DELETE FROM ${KEYWORD_REBUILD_IDS};` },
-  ];
-  const familyIds = [];
-  for (const row of currentRows) {
-    if (row.table === "keyword_search_families") familyIds.push(row.key_values[0]);
-    ops.push({ kind: "upsert", table: row.table, key_values: row.key_values, columns: row.columns });
-    if (row.table === "keyword_search_documents") {
-      ops.push({
-        kind: "sql",
-        sql: `INSERT INTO ${KEYWORD_REBUILD_IDS} (document_id) VALUES (${sqlLiteral(row.columns.document_id)}) ON CONFLICT(document_id) DO NOTHING;`,
-      });
-    }
-  }
-  const familySql = familyIds.length
-    ? `DELETE FROM keyword_search_families WHERE family_id NOT IN (${familyIds.map((id) => sqlLiteral(id)).join(", ")});`
-    : "DELETE FROM keyword_search_families;";
-  ops.push(
-    { kind: "sql", sql: `DELETE FROM keyword_search_fts WHERE document_id NOT IN (SELECT document_id FROM ${KEYWORD_REBUILD_IDS});` },
-    { kind: "sql", sql: `DELETE FROM keyword_search_documents WHERE document_id NOT IN (SELECT document_id FROM ${KEYWORD_REBUILD_IDS});` },
-    { kind: "sql", sql: familySql },
-    { kind: "sql", sql: `DROP TABLE IF EXISTS ${KEYWORD_REBUILD_IDS};` },
-  );
-  return ops;
+export function stagedPublicationReason(plan, planModel, {
+  maxLiveOps = DEFAULT_MAX_LIVE_DELTA_OPS,
+  maxLiveDeletes = DEFAULT_MAX_LIVE_DELTA_DELETES,
+} = {}) {
+  if (!Number.isInteger(maxLiveOps) || maxLiveOps < 1) fail("maxLiveOps must be a positive integer");
+  if (!Number.isInteger(maxLiveDeletes) || maxLiveDeletes < 1) fail("maxLiveDeletes must be a positive integer");
+  if (plan?.operation === "rebuild") return "rebuild";
+  const totals = planModel?.totals;
+  if (!totals) return null;
+  const totalOps = Number(totals.total_ops) || 0;
+  const deletes = Number(totals.delete) || 0;
+  const priorRows = (Number(totals.unchanged) || 0) + (Number(totals.update) || 0) + deletes;
+  if (totalOps > maxLiveOps) return "large_delta";
+  if (deletes > maxLiveDeletes) return "large_delete";
+  if (deletes >= MIN_LIVE_DELETE_SHARE_FLOOR && deletes * 2 >= priorRows) return "majority_delete";
+  return null;
+}
+
+/** Resolve the policy's live-delta bounds with the checked-in defaults. */
+export function publicationBoundsFromPolicy(policy) {
+  const large = policy?.large_change || {};
+  return {
+    maxLiveOps: Number.isInteger(large.max_live_ops) ? large.max_live_ops : DEFAULT_MAX_LIVE_DELTA_OPS,
+    maxLiveDeletes: Number.isInteger(large.max_live_deletes) ? large.max_live_deletes : DEFAULT_MAX_LIVE_DELTA_DELETES,
+  };
+}
+
+function stagedModelPartition(entry, currentRows, generation) {
+  const createOps = entry.tables.map((table) => ({
+    kind: "stage-table",
+    table: table.name,
+    stage_table: stageTableName(generation, table.name),
+  }));
+  const rowOps = currentRows.map((row) => ({
+    kind: "stage-row",
+    table: row.table,
+    stage_table: stageTableName(generation, row.table),
+    columns: row.columns,
+  }));
+  const swapOp = {
+    kind: "stage-swap",
+    tables: entry.tables.map((table) => ({
+      table: table.name,
+      stage_table: stageTableName(generation, table.name),
+    })),
+    estimated_writes: Math.max(1, currentRows.length),
+  };
+  return [{ partition: WHOLE_MODEL_PARTITION, ops: [...createOps, ...rowOps, swapOp] }];
 }
 
 /**
@@ -313,11 +345,21 @@ function keywordSearchRebuildOps(currentRows) {
  * of bounded batches (one D1 transaction each), with per-model summaries for
  * reporting. Pure: no I/O beyond reading the already-loaded source documents.
  */
-export function planBatches({ plan, manifest, sourceDocuments, generation, maxOpsPerBatch = DEFAULT_MAX_OPS_PER_BATCH }) {
+export function planBatches({
+  plan,
+  manifest,
+  sourceDocuments,
+  generation,
+  maxOpsPerBatch = DEFAULT_MAX_OPS_PER_BATCH,
+  maxLiveOps = DEFAULT_MAX_LIVE_DELTA_OPS,
+  maxLiveDeletes = DEFAULT_MAX_LIVE_DELTA_DELETES,
+}) {
   if (!plan || plan.schema !== PLAN_SCHEMA) fail("plan is missing or has the wrong schema");
   if (!["delta", "rebuild"].includes(plan.operation)) fail(`bounded publisher accepts delta or rebuild plans only, got operation "${plan.operation}"`);
   if (!Number.isInteger(generation) || generation < 1) fail("generation must be a positive integer");
   if (!Number.isInteger(maxOpsPerBatch) || maxOpsPerBatch < 1) fail("maxOpsPerBatch must be a positive integer");
+  if (!Number.isInteger(maxLiveOps) || maxLiveOps < 1) fail("maxLiveOps must be a positive integer");
+  if (!Number.isInteger(maxLiveDeletes) || maxLiveDeletes < 1) fail("maxLiveDeletes must be a positive integer");
 
   const batches = [];
   const models = [];
@@ -330,20 +372,14 @@ export function planBatches({ plan, manifest, sourceDocuments, generation, maxOp
     if (source === undefined) fail(`no source document for ${planModel.model_id}`);
     const currentRows = tableRows(entry, source).rows;
     const currentRowsByKey = new Map(currentRows.map((row) => [`${row.table}|${row.key}`, row]));
-    const partitions = plan.operation === "rebuild"
-      ? [{
-          partition: "__model__",
-          ops: entry.model_id === "keyword_search"
-            ? keywordSearchRebuildOps(currentRows)
-            : [
-                ...deleteOrder(entry).map((table) => ({ kind: "truncate", table })),
-                ...currentRows.map((row) => ({ kind: "insert", table: row.table, key_values: row.key_values, columns: row.columns })),
-              ],
-        }]
+    const stagingReason = stagedPublicationReason(plan, planModel, { maxLiveOps, maxLiveDeletes });
+    const partitions = stagingReason
+      ? stagedModelPartition(entry, currentRows, generation)
       : resolvePartitionOps(entry, planModel, currentRowsByKey);
 
     let modelBatchCount = 0;
     let modelEstimatedWrites = 0;
+    let modelOpCount = 0;
     for (const { partition, ops } of partitions) {
       for (let start = 0, ordinal = 0; start < ops.length; start += maxOpsPerBatch, ordinal += 1) {
         const slice = ops.slice(start, start + maxOpsPerBatch);
@@ -359,15 +395,19 @@ export function planBatches({ plan, manifest, sourceDocuments, generation, maxOp
         });
         modelBatchCount += 1;
         modelEstimatedWrites += estimatedWrites;
-        totalOps += slice.length;
+        modelOpCount += slice.length;
         totalEstimatedWrites += estimatedWrites;
       }
     }
+    totalOps += modelOpCount;
     models.push({
       model_id: planModel.model_id,
       delta_counts: planModel.totals || null,
       batch_count: modelBatchCount,
       estimated_writes: modelEstimatedWrites,
+      publication_mode: stagingReason ? "staged_swap" : "live_delta",
+      staging_reason: stagingReason,
+      staged_rows: stagingReason ? currentRows.length : 0,
     });
   }
 
@@ -394,6 +434,33 @@ export function renderBatch(entry, ops) {
       lines.push(deleteStatement(entry, op.table, op.key_values));
     } else if (op.kind === "insert") {
       lines.push(insertStatement(entry, { table: op.table, key_values: op.key_values, columns: op.columns }));
+    } else if (op.kind === "stage-table") {
+      const columns = TABLE_COLUMNS[op.table];
+      if (!columns) fail(`no column contract for ${op.table}`);
+      lines.push(`DROP TABLE IF EXISTS ${op.stage_table};`);
+      lines.push(`CREATE TABLE ${op.stage_table} AS SELECT ${columns.join(", ")} FROM ${op.table} WHERE 0;`);
+    } else if (op.kind === "stage-row") {
+      const columns = TABLE_COLUMNS[op.table];
+      if (!columns) fail(`no column contract for ${op.table}`);
+      const values = columns.map((column) => sqlLiteral(op.columns[column]));
+      lines.push(`INSERT INTO ${op.stage_table} (${columns.join(", ")}) VALUES (${values.join(", ")});`);
+    } else if (op.kind === "stage-swap") {
+      for (const table of deleteOrder(entry)) lines.push(`DELETE FROM ${table};`);
+      for (const table of entry.tables.map((candidate) => candidate.name)) {
+        const columns = TABLE_COLUMNS[table];
+        const stage = op.tables.find((candidate) => candidate.table === table)?.stage_table;
+        if (!columns || !stage) fail(`stage swap for ${entry.model_id} is missing ${table}`);
+        if (VIRTUAL_TABLES.has(table)) {
+          const target = entry.tables.find((candidate) => candidate.name === table).identity.of;
+          const predicate = keyColumns(entry, target)
+            .map((column) => `${target}.${column} = s.${column}`).join(" AND ");
+          const selected = columns.map((column) => `s.${column}`).join(", ");
+          lines.push(`INSERT INTO ${table} (rowid, ${columns.join(", ")}) SELECT (SELECT rowid FROM ${target} WHERE ${predicate}), ${selected} FROM ${stage} s;`);
+        } else {
+          lines.push(`INSERT INTO ${table} (${columns.join(", ")}) SELECT ${columns.join(", ")} FROM ${stage};`);
+        }
+      }
+      for (const candidate of op.tables) lines.push(`DROP TABLE ${candidate.stage_table};`);
     } else {
       lines.push(...upsertStatements(entry, { table: op.table, key_values: op.key_values, columns: op.columns }));
     }

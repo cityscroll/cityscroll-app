@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { performance } from "node:perf_hooks";
 
 import { statementsForModel } from "../tools/build_worker_d1_read_models.mjs";
 import { publishBounded, planBatches, renderBatch } from "../tools/d1_bounded_publisher.mjs";
@@ -40,9 +41,15 @@ try {
   ({ DatabaseSync } = await import("node:sqlite"));
 } catch {}
 
-function openDatabase(sources = fixture.prior) {
+function openDatabase(sources = fixture.prior, { includeOcpFts = false } = {}) {
   const db = new DatabaseSync(":memory:");
-  for (const migration of ["0025_search_and_ocp_read_models.sql", "0026_entity_intelligence_read_model.sql", "0031_d1_publication_batches.sql"]) {
+  const migrations = [
+    "0025_search_and_ocp_read_models.sql",
+    "0026_entity_intelligence_read_model.sql",
+    "0031_d1_publication_batches.sql",
+    ...(includeOcpFts ? ["0046_ocp_awards_warehouse_fts.sql"] : []),
+  ];
+  for (const migration of migrations) {
     db.exec(readFileSync(join(ROOT, "worker/migrations", migration), "utf8"));
   }
   for (const entry of manifest.models) db.exec(statementsForModel(entry, sources[entry.model_id], { mode: "rebuild" }).sql);
@@ -849,6 +856,97 @@ test("canary and reconciliation failures are terminal and block publication", { 
   }
 });
 
+test("a production-size OCP replacement (54,236 changed rows) swaps atomically and readers never observe a partial table", { skip: !DatabaseSync }, async () => {
+  const rowCount = 54_236;
+  const productionSizeOcp = (prefix, date, materializedAt) => {
+    const sources = structuredClone(fixture.prior);
+    sources.ocp_awards = {
+      materialized_at: materializedAt,
+      rows: Array.from({ length: rowCount }, (_, index) => ({
+        request_id: `${prefix}-request-${String(index).padStart(6, "0")}`,
+        pin: `${prefix}-pin-${String(index).padStart(6, "0")}`,
+        start_date: date,
+        agency_name: "Agency",
+        type_of_notice_description: "Contract Award",
+        short_title: `${prefix} award ${String(index).padStart(6, "0")}`,
+        contract_amount: index,
+        vendor_name: `${prefix}Vendor${String(index).padStart(6, "0")}`,
+      })),
+    };
+    return sources;
+  };
+  const prior = productionSizeOcp("Old", "2025-06-01", "2025-06-01T00:00:00Z");
+  const current = productionSizeOcp("New", "2026-06-01", "2026-06-01T00:00:00Z");
+  const priorSnapshot = snapshotFor(manifest, prior);
+  const currentSnapshot = snapshotFor(manifest, current);
+  const { fenceStore, generation, holder } = await claimed(currentSnapshot, "production-size-swap");
+  const db = openDatabase(prior, { includeOcpFts: true });
+  const baseAdapter = databaseAdapter(db, { generation, holder });
+  const observations = [];
+  const adapter = {
+    ...baseAdapter,
+    async execute(sql, batch) {
+      await baseAdapter.execute(sql, batch);
+      const observed = db.prepare(`SELECT COUNT(*) AS n,
+        COALESCE(SUM(CASE WHEN row_key LIKE 'Old-%' THEN 1 ELSE 0 END), 0) AS old_rows
+        FROM ocp_awards_warehouse`).get();
+      observations.push({ batch_id: batch.batch_id, count: Number(observed.n), old_rows: Number(observed.old_rows) });
+    },
+  };
+
+  const started = performance.now();
+  const result = await runProductionDelta({
+    priorSnapshot, currentSnapshot, manifest, sourceDocuments: current,
+    generation, fingerprint, holder, fenceStore, adapter, appliedBatchStore: adapter,
+    policy, maxOpsPerBatch: 500, now: clock,
+  });
+  const elapsedMs = performance.now() - started;
+
+  assert.equal(result.outcome, "published");
+  assert.equal(result.canaryEvidence.status, "passed");
+  assert.equal(result.reconcileReport.consistent, true);
+  assert.equal(result.reconcileReport.findings_count, 0);
+  const ocpModel = result.batchPlan.models.find((model) => model.model_id === "ocp_awards");
+  assert.equal(ocpModel.publication_mode, "staged_swap");
+  assert.notEqual(ocpModel.staging_reason, null);
+  const ocpBatches = result.batchPlan.batches.filter((batch) => batch.model_id === "ocp_awards");
+  const swapBatches = ocpBatches.filter((batch) => batch.ops.some((op) => op.kind === "stage-swap"));
+  assert.equal(swapBatches.length, 1, "the entire replacement commits in one swap batch");
+  const swapIndex = ocpBatches.findIndex((batch) => batch.batch_id === swapBatches[0].batch_id);
+  for (const batch of ocpBatches.slice(0, swapIndex)) {
+    const sql = renderBatch(modelEntry(manifest, "ocp_awards"), batch.ops);
+    assert.doesNotMatch(sql, /DELETE FROM ocp_awards_warehouse;/);
+    assert.doesNotMatch(sql, /^INSERT INTO ocp_awards_warehouse\b/m);
+  }
+  assert.equal(observations.length, ocpBatches.length, "every committed batch was observed after commit");
+  for (const observed of observations) {
+    assert.equal(observed.count, rowCount);
+    assert.ok(
+      observed.old_rows === rowCount || observed.old_rows === 0,
+      `readers observed a partial table after ${observed.batch_id}: ${observed.old_rows}/${observed.count}`,
+    );
+  }
+  for (const observed of observations.slice(0, swapIndex)) {
+    assert.equal(observed.old_rows, rowCount, `staging must not touch the served table after ${observed.batch_id}`);
+  }
+  assert.equal(observations[swapIndex].old_rows, 0, "the complete new table replaces the old one in one swap");
+  assert.equal(observations.at(-1).old_rows, 0);
+
+  const finalRows = db.prepare("SELECT COUNT(*) AS n FROM ocp_awards_warehouse WHERE row_key LIKE 'New-%'").get().n;
+  assert.equal(Number(finalRows), rowCount);
+  assert.equal(
+    db.prepare("SELECT COUNT(*) AS n FROM ocp_awards_warehouse_fts WHERE ocp_awards_warehouse_fts MATCH 'NewVendor054235'").get().n,
+    1,
+    "the FTS companion is complete after the atomic swap",
+  );
+  assert.equal(
+    db.prepare("SELECT COUNT(*) AS n FROM ocp_awards_warehouse_fts WHERE ocp_awards_warehouse_fts MATCH 'OldVendor000000'").get().n,
+    0,
+    "old-cohort FTS entries are gone after the atomic swap",
+  );
+  assert.ok(elapsedMs > 0, "the staged publication duration is measured");
+});
+
 test("the ordinary workflow uses the production delta runner and contains no whole-model SQL fallback", () => {
   const workflow = readFileSync(join(ROOT, ".github/workflows/deploy-worker.yml"), "utf8");
   const ordinary = workflow.slice(
@@ -938,7 +1036,7 @@ test("a missing prior snapshot recovers by rebuild and the next cycle plans a de
   assert.ok(delta.batchPlan.batches.every((batch) => batch.ops.every((op) => op.kind !== "truncate")));
 });
 
-test("abandoned prior-generation markers do not skip rebuild truncates (Deploy 36933227439)", { skip: !DatabaseSync }, async () => {
+test("abandoned prior-generation markers do not skip rebuild staging (Deploy 36933227439)", { skip: !DatabaseSync }, async () => {
   // Reproduces gen27 abandoned delta leaving an ordinal-0 marker that, under
   // fingerprint-only checkpoint ids, made gen28 rebuild skip truncates and hit
   // UNIQUE on entity_intelligence inserts. Generation+holder scoped ids force
@@ -963,7 +1061,7 @@ test("abandoned prior-generation markers do not skip rebuild truncates (Deploy 3
     (batch) => batch.model_id === "entity_intelligence" && batch.ordinal === 0,
   );
   assert.ok(priorTruncateBatch);
-  assert.ok(priorTruncateBatch.ops.some((op) => op.kind === "truncate"));
+  assert.ok(priorTruncateBatch.ops.some((op) => op.kind === "stage-table"));
 
   // Legacy fingerprint-only marker shape that collided across generations.
   const legacyCheckpointId = `${fingerprint}:entity_intelligence:__model__:0`;
@@ -1029,7 +1127,7 @@ test("abandoned prior-generation markers do not skip rebuild truncates (Deploy 3
   assert.equal(rebuilt.outcome, "published");
   assert.equal(rebuilt.plan.operation, "rebuild");
   const truncateBatchId = `${nextClaim.generation}:entity_intelligence:__model__:0`;
-  assert.ok(adapter.executions.includes(truncateBatchId), "rebuild truncate batch must execute");
+  assert.ok(adapter.executions.includes(truncateBatchId), "rebuild staging batch must execute");
   const truncateReceipt = rebuilt.publishReceipt.completed_batches.find((batch) => batch.batch_id === truncateBatchId);
   assert.ok(truncateReceipt);
   assert.equal(truncateReceipt.recovered, false);

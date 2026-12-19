@@ -27,7 +27,9 @@ import {
   DEFAULT_MAX_OPS_PER_BATCH,
   D1_BOUNDED_PUBLISH_RECEIPT_SCHEMA,
   planBatches,
+  publicationBoundsFromPolicy,
   publishBounded,
+  stagedPublicationReason,
 } from "./d1_bounded_publisher.mjs";
 import {
   buildCanaryEvidence,
@@ -245,7 +247,7 @@ function sha256Text(text) {
 /**
  * Durable applied-batch marker key. Scoped to the claimed generation and
  * holder so an abandoned prior generation (same fingerprint) can never mark
- * this generation's batches — especially rebuild truncates — as already done.
+ * this generation's batches — especially rebuild staging and swap batches — as already done.
  * Shape: generation:holder:fingerprint:model:partition:ordinal
  */
 export function applicationCheckpointId(fingerprint, batch, { generation, holder } = {}) {
@@ -321,14 +323,28 @@ export async function runProductionDelta({
   const plan = planDelta({ prior: priorSnapshot, current: currentSnapshot });
   if (plan.operation !== "delta") fail("ordinary publication accepted a non-delta plan");
   const batchOps = canaryBatchOpCap({ maxOpsPerBatch, policy });
-  const batchPlan = planBatches({ plan, manifest, sourceDocuments, generation, maxOpsPerBatch: batchOps });
-
-  const scope = alignCanarySlice(selectCanaryScope({ plan, policy }), batchOps);
+  const bounds = publicationBoundsFromPolicy(policy);
+  const batchPlan = planBatches({
+    plan, manifest, sourceDocuments, generation, maxOpsPerBatch: batchOps, ...bounds,
+  });
+  // A staged model is written only to shadow tables until its final atomic
+  // swap, so the live canary must not apply a delete/insert prefix to that
+  // served table. Small changed models still get the ordinary live canary;
+  // staged models are proved by the complete post-swap reconcile.
+  const stagedModels = new Set(plan.models
+    .filter((model) => stagedPublicationReason(plan, model, bounds))
+    .map((model) => model.model_id));
+  const canarySourcePlan = stagedModels.size > 0
+    ? { ...plan, models: plan.models.filter((model) => !stagedModels.has(model.model_id)) }
+    : plan;
+  const scope = alignCanarySlice(selectCanaryScope({ plan: canarySourcePlan, policy }), batchOps);
   let canaryPublishReceipt = null;
   let verification = null;
   if (scope.selected.length > 0) {
-    const canaryPlan = scopedDeltaPlan(plan, scope.selected, { manifest, sourceDocuments });
-    const canaryBatchPlan = planBatches({ plan: canaryPlan, manifest, sourceDocuments, generation, maxOpsPerBatch: batchOps });
+    const canaryPlan = scopedDeltaPlan(canarySourcePlan, scope.selected, { manifest, sourceDocuments });
+    const canaryBatchPlan = planBatches({
+      plan: canaryPlan, manifest, sourceDocuments, generation, maxOpsPerBatch: batchOps, ...bounds,
+    });
     canaryPublishReceipt = await publishBounded({
       batchPlan: canaryBatchPlan, manifest, fenceStore, fenceLedger, holder, fingerprint,
       executor: adapter, appliedBatchStore, now, monotonicNow,

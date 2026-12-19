@@ -62,6 +62,13 @@ function requireNonEmptyString(value, field) {
 export function validateAdoptedReleasePolicy(policy) {
   validateReleasePolicy(policy);
 
+  // Bounds that decide when a large change moves off the live delta path
+  // into generation-scoped shadow tables with one atomic swap.
+  requirePlainObject(policy.large_change, "policy.large_change");
+  requireKnownKeys(policy.large_change, ["max_live_ops", "max_live_deletes"], "policy.large_change");
+  requirePositiveInteger(policy.large_change.max_live_ops, "policy.large_change.max_live_ops");
+  requirePositiveInteger(policy.large_change.max_live_deletes, "policy.large_change.max_live_deletes");
+
   requirePlainObject(policy.budget_guardrail, "policy.budget_guardrail");
   requireKnownKeys(policy.budget_guardrail, ["window", "measurements", "thresholds", "escalation_contact", "escalation"], "policy.budget_guardrail");
   requireNonEmptyString(policy.budget_guardrail.window, "policy.budget_guardrail.window");
