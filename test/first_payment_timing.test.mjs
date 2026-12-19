@@ -79,15 +79,37 @@ describe("first-payment timing from retained Checkbook payments", () => {
       assert.equal(acs.horizons.within_12_months.observable_contracts, 6);
       assert.equal(acs.median_state, "measured");
       assert.equal(acs.median_days_to_first_payment, 170);
+      const acsSmall = acs.by_method_group.find((group) => group.method_group === "small_purchase");
+      assert.equal(acsSmall.contracts, 8);
+      assert.equal(acsSmall.median_state, "too_few_contracts");
+      assert.equal(acsSmall.median_days_to_first_payment, null);
       const ddc = byName["Department of Design and Construction"];
       assert.equal(ddc.contracts, 12);
       assert.equal(ddc.first_paid_in_payment_years, 1);
       assert.equal(ddc.median_state, "over_6_months");
       assert.equal(ddc.median_days_to_first_payment, null);
+      const ddcDiscretionary = ddc.by_method_group.find((group) => group.method_group === "discretionary_council_bp");
+      assert.equal(ddcDiscretionary.contracts, 4);
+      assert.equal(ddcDiscretionary.median_state, "too_few_contracts");
+      assert.equal(ddc.by_method_group.some((group) => group.method_group === "mwbe_small_purchase"), false);
       const dvs = byName["Department of Veterans' Services"];
       assert.equal(dvs.contracts, 2);
       assert.equal(dvs.median_state, "too_few_contracts");
       assert.equal(dvs.median_days_to_first_payment, null);
+      assert.deepEqual(summary.by_method_group.map((group) => group.method_group), [
+        "small_purchase", "csb", "discretionary_council_bp", "other",
+      ]);
+      assert.equal(summary.by_method_group.reduce((sum, group) => sum + group.contracts, 0), 24);
+      for (const agency of summary.agencies) {
+        assert.ok(Array.isArray(agency.by_method_group));
+        assert.equal(agency.by_method_group.reduce((sum, group) => sum + group.contracts, 0), agency.contracts);
+        for (const group of agency.by_method_group) {
+          assert.equal(group.first_paid_in_payment_years + group.no_payment_in_payment_years, group.contracts);
+        }
+      }
+      for (const group of summary.by_method_group) {
+        assert.equal(group.first_paid_in_payment_years + group.no_payment_in_payment_years, group.contracts);
+      }
       // A contract first paid 180 days after an October 1 start is within six months (before April 1).
       const late = contracts.rows.find((row) => row.prime_contract_id === "CT106820261401576");
       assert.deepEqual([late.first_payment_date, late.days_to_first_payment], ["2026-03-30", 180]);
@@ -164,6 +186,42 @@ describe("first-payment timing from retained Checkbook payments", () => {
     assert.deepEqual(agency.horizons.within_6_months, { observable_contracts: 1, first_paid_within: 0, not_observable_contracts: 2 });
     assert.deepEqual(agency.horizons.within_12_months, { observable_contracts: 1, first_paid_within: 0, not_observable_contracts: 2 });
     assert.equal(agency.median_state, "too_few_contracts");
+  });
+
+  it("keeps method groups separate and gates each method median at ten observable contracts", () => {
+    const contract = (id, method) => ({ prime_contract_id: id, agency: "Agency Four", start_date: "2025-07-01", award_method: method });
+    const contracts = [
+      ...Array.from({ length: 10 }, (_, i) => contract(`CSB-${i}`, "COMPETITIVE SEALED BIDDING")),
+      ...Array.from({ length: 10 }, (_, i) => contract(`SMALL-${i}`, "SMALL PURCHASE - WRITTEN")),
+      ...Array.from({ length: 9 }, (_, i) => contract(`MWBE-${i}`, "M/WBE SMALL PURCHASE")),
+      ...Array.from({ length: 12 }, (_, i) => contract(`BP-${i}`, "BORO NEEDS/DISCRETIONARY FUND")),
+    ];
+    const payments = [
+      ...Array.from({ length: 10 }, (_, i) => ({ contractId: `CSB-${i}`, issueDate: "2025-07-11", amount: 1 })),
+      ...Array.from({ length: 10 }, (_, i) => ({ contractId: `SMALL-${i}`, issueDate: "2025-07-06", amount: 1 })),
+      ...Array.from({ length: 9 }, (_, i) => ({ contractId: `MWBE-${i}`, issueDate: "2025-07-16", amount: 1 })),
+      ...Array.from({ length: 12 }, (_, i) => ({ contractId: `BP-${i}`, issueDate: "2025-08-10", amount: 1 })),
+    ];
+    const { summary } = timing(contracts, payments);
+    const groups = Object.fromEntries(summary.by_method_group.map((group) => [group.method_group, group]));
+    assert.deepEqual(summary.by_method_group.map((group) => group.method_group), [
+      "small_purchase", "mwbe_small_purchase", "csb", "discretionary_council_bp",
+    ]);
+    assert.equal(groups.small_purchase.contracts, 10);
+    assert.equal(groups.small_purchase.median_state, "measured");
+    assert.equal(groups.small_purchase.median_days_to_first_payment, 5);
+    assert.equal(groups.mwbe_small_purchase.contracts, 9);
+    assert.equal(groups.mwbe_small_purchase.median_basis_contracts, 9);
+    assert.equal(groups.mwbe_small_purchase.median_state, "too_few_contracts");
+    assert.equal(groups.mwbe_small_purchase.median_days_to_first_payment, null);
+    assert.equal(groups.csb.contracts, 10);
+    assert.equal(groups.csb.median_days_to_first_payment, 10);
+    assert.equal(groups.discretionary_council_bp.contracts, 12);
+    assert.equal(groups.discretionary_council_bp.median_state, "measured");
+    assert.equal(groups.discretionary_council_bp.median_days_to_first_payment, 40);
+    const agency = summary.agencies[0];
+    assert.equal(agency.by_method_group.length, 4);
+    assert.equal(agency.by_method_group.find((group) => group.method_group === "mwbe_small_purchase").median_state, "too_few_contracts");
   });
 
   it("states a median only from ten or more observable contracts with a measured middle value", () => {
