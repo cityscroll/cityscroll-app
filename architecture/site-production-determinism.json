@@ -42,6 +42,7 @@
     "site/agency_constellation_sections/staffing.mjs",
     "site/agency_constellation_sections/vendors.mjs",
     "site/agency_constellation.mjs",
+    "site/agency_demand_hierarchy.mjs",
     "site/agency_directory_contract.mjs",
     "site/agency_directory_runtime.mjs",
     "site/agency_directory.mjs",

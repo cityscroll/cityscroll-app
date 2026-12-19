@@ -1,0 +1,457 @@
+{
+  "schema": "cityscroll.analytics_first_payment_timing.v1",
+  "generated_at": "2026-12-10T22:24:37.197Z",
+  "snapshot_date": "2026-12-10T22:24:37.197Z",
+  "contracts_snapshot_date": "2026-12-10",
+  "payment_years": {
+    "fiscal_years": [
+      2026
+    ],
+    "from": "2025-07-01",
+    "through": "2026-06-30"
+  },
+  "min_contracts_for_median": 10,
+  "agencies": [
+    {
+      "agency": "Administration for Children's Services",
+      "contracts": 188,
+      "median_basis_contracts": 126,
+      "median_days_to_first_payment": 72,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Board of Correction",
+      "contracts": 1,
+      "median_basis_contracts": 1,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Board of Elections",
+      "contracts": 31,
+      "median_basis_contracts": 19,
+      "median_days_to_first_payment": 125,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Borough President - Brooklyn",
+      "contracts": 3,
+      "median_basis_contracts": 2,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Borough President - Queens",
+      "contracts": 95,
+      "median_basis_contracts": 95,
+      "median_days_to_first_payment": null,
+      "median_state": "over_6_months"
+    },
+    {
+      "agency": "Borough President - Staten Island",
+      "contracts": 1,
+      "median_basis_contracts": 1,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Brooklyn Community Board # 14",
+      "contracts": 1,
+      "median_basis_contracts": 1,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Brooklyn Public Library",
+      "contracts": 3,
+      "median_basis_contracts": 3,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Business Integrity Commission",
+      "contracts": 1,
+      "median_basis_contracts": 0,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Campaign Finance Board",
+      "contracts": 15,
+      "median_basis_contracts": 10,
+      "median_days_to_first_payment": 148.5,
+      "median_state": "measured"
+    },
+    {
+      "agency": "City Council",
+      "contracts": 93,
+      "median_basis_contracts": 73,
+      "median_days_to_first_payment": 83,
+      "median_state": "measured"
+    },
+    {
+      "agency": "City University Construction Fund",
+      "contracts": 99,
+      "median_basis_contracts": 57,
+      "median_days_to_first_payment": null,
+      "median_state": "over_6_months"
+    },
+    {
+      "agency": "City University of New York",
+      "contracts": 53,
+      "median_basis_contracts": 37,
+      "median_days_to_first_payment": null,
+      "median_state": "over_6_months"
+    },
+    {
+      "agency": "Civilian Complaint Review Board",
+      "contracts": 9,
+      "median_basis_contracts": 8,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Commission on Human Rights",
+      "contracts": 5,
+      "median_basis_contracts": 3,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "COMMISSION ON RACIAL EQUITY",
+      "contracts": 1,
+      "median_basis_contracts": 0,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Conflicts of Interest Board",
+      "contracts": 3,
+      "median_basis_contracts": 1,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
+      "contracts": 176,
+      "median_basis_contracts": 108,
+      "median_days_to_first_payment": null,
+      "median_state": "over_6_months"
+    },
+    {
+      "agency": "Department for the Aging",
+      "contracts": 121,
+      "median_basis_contracts": 95,
+      "median_days_to_first_payment": 113,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Department of Buildings",
+      "contracts": 16,
+      "median_basis_contracts": 7,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Department of City Planning",
+      "contracts": 16,
+      "median_basis_contracts": 7,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Department of Citywide Administrative Services",
+      "contracts": 238,
+      "median_basis_contracts": 143,
+      "median_days_to_first_payment": 127,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Department of Consumer & Worker Protection",
+      "contracts": 20,
+      "median_basis_contracts": 16,
+      "median_days_to_first_payment": 100,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Department of Correction",
+      "contracts": 111,
+      "median_basis_contracts": 65,
+      "median_days_to_first_payment": 122,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Department of Cultural Affairs",
+      "contracts": 11,
+      "median_basis_contracts": 9,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Department of Design and Construction",
+      "contracts": 347,
+      "median_basis_contracts": 163,
+      "median_days_to_first_payment": null,
+      "median_state": "over_6_months"
+    },
+    {
+      "agency": "Department of Education",
+      "contracts": 3521,
+      "median_basis_contracts": 1822,
+      "median_days_to_first_payment": 112,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Department of Emergency Management",
+      "contracts": 28,
+      "median_basis_contracts": 16,
+      "median_days_to_first_payment": 114,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Department of Environmental Protection",
+      "contracts": 242,
+      "median_basis_contracts": 130,
+      "median_days_to_first_payment": null,
+      "median_state": "over_6_months"
+    },
+    {
+      "agency": "Department of Finance",
+      "contracts": 44,
+      "median_basis_contracts": 26,
+      "median_days_to_first_payment": 44,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Department of Health and Mental Hygiene",
+      "contracts": 740,
+      "median_basis_contracts": 510,
+      "median_days_to_first_payment": 119,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Department of Homeless Services",
+      "contracts": 114,
+      "median_basis_contracts": 86,
+      "median_days_to_first_payment": 42.5,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Department of Information Technology and Telecommunications",
+      "contracts": 188,
+      "median_basis_contracts": 102,
+      "median_days_to_first_payment": null,
+      "median_state": "over_6_months"
+    },
+    {
+      "agency": "Department of Parks and Recreation",
+      "contracts": 1147,
+      "median_basis_contracts": 540,
+      "median_days_to_first_payment": 72,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Department of Probation",
+      "contracts": 21,
+      "median_basis_contracts": 18,
+      "median_days_to_first_payment": 146.5,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Department of Records and Information Services",
+      "contracts": 1,
+      "median_basis_contracts": 0,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Department of Sanitation",
+      "contracts": 149,
+      "median_basis_contracts": 105,
+      "median_days_to_first_payment": null,
+      "median_state": "over_6_months"
+    },
+    {
+      "agency": "Department of Small Business Services",
+      "contracts": 134,
+      "median_basis_contracts": 100,
+      "median_days_to_first_payment": null,
+      "median_state": "over_6_months"
+    },
+    {
+      "agency": "Department of Social Services",
+      "contracts": 351,
+      "median_basis_contracts": 296,
+      "median_days_to_first_payment": null,
+      "median_state": "over_6_months"
+    },
+    {
+      "agency": "Department of Transportation",
+      "contracts": 202,
+      "median_basis_contracts": 97,
+      "median_days_to_first_payment": 177,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Department of Veterans' Services",
+      "contracts": 2,
+      "median_basis_contracts": 2,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Department of Youth and Community Development",
+      "contracts": 808,
+      "median_basis_contracts": 608,
+      "median_days_to_first_payment": 0,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Financial Information Services Agency",
+      "contracts": 39,
+      "median_basis_contracts": 30,
+      "median_days_to_first_payment": 26.5,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Fire Department",
+      "contracts": 127,
+      "median_basis_contracts": 79,
+      "median_days_to_first_payment": 182,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Health and Hospitals Corporation",
+      "contracts": 115,
+      "median_basis_contracts": 79,
+      "median_days_to_first_payment": null,
+      "median_state": "over_6_months"
+    },
+    {
+      "agency": "Housing Preservation and Development",
+      "contracts": 406,
+      "median_basis_contracts": 215,
+      "median_days_to_first_payment": null,
+      "median_state": "over_6_months"
+    },
+    {
+      "agency": "Independent Budget Office",
+      "contracts": 10,
+      "median_basis_contracts": 6,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Landmarks Preservation Commission",
+      "contracts": 5,
+      "median_basis_contracts": 5,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Law Department",
+      "contracts": 62,
+      "median_basis_contracts": 35,
+      "median_days_to_first_payment": null,
+      "median_state": "over_6_months"
+    },
+    {
+      "agency": "Manhattan Community Board # 4",
+      "contracts": 1,
+      "median_basis_contracts": 0,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Mayoralty",
+      "contracts": 79,
+      "median_basis_contracts": 51,
+      "median_days_to_first_payment": 104,
+      "median_state": "measured"
+    },
+    {
+      "agency": "New York Research Libraries",
+      "contracts": 13,
+      "median_basis_contracts": 8,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "NYC Taxi and Limousine Commission",
+      "contracts": 11,
+      "median_basis_contracts": 9,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Office of Administrative Tax Appeals",
+      "contracts": 1,
+      "median_basis_contracts": 1,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Office of Administrative Trials and Hearings",
+      "contracts": 15,
+      "median_basis_contracts": 5,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "OFFICE OF CRIMINAL JUSTICE",
+      "contracts": 37,
+      "median_basis_contracts": 30,
+      "median_days_to_first_payment": 112,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Office of Payroll Administration",
+      "contracts": 1,
+      "median_basis_contracts": 0,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Office of the Actuary",
+      "contracts": 2,
+      "median_basis_contracts": 2,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Office of the Comptroller",
+      "contracts": 82,
+      "median_basis_contracts": 57,
+      "median_days_to_first_payment": null,
+      "median_state": "over_6_months"
+    },
+    {
+      "agency": "Police Department",
+      "contracts": 247,
+      "median_basis_contracts": 153,
+      "median_days_to_first_payment": 93,
+      "median_state": "measured"
+    },
+    {
+      "agency": "Queens Borough Public Library",
+      "contracts": 2,
+      "median_basis_contracts": 0,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Staten Island Community Board # 1",
+      "contracts": 1,
+      "median_basis_contracts": 1,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    },
+    {
+      "agency": "Transit Authority",
+      "contracts": 1,
+      "median_basis_contracts": 1,
+      "median_days_to_first_payment": null,
+      "median_state": "too_few_contracts"
+    }
+  ]
+}

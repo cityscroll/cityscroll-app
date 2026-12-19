@@ -1,0 +1,2821 @@
+{
+  "schema": "cityscroll.agency_demand_hierarchy.v1",
+  "schema_version": 1,
+  "delivery_tier": "inline-at-build",
+  "rule_version": "agency-demand-hierarchy-v1",
+  "generated_at": "2026-12-19T12:00:26.917Z",
+  "as_of": "2026-12-19",
+  "discipline_names": [
+    "Tech & IT",
+    "Design, Creative & Media",
+    "Consulting & Prof. Services",
+    "Construction & Trades",
+    "Human Services",
+    "Goods & Equipment"
+  ],
+  "normalization": {
+    "reviewed_plan_aliases": {
+      "DPRC": "parks-and-recreation"
+    },
+    "plan_code_to_agency": {
+      "ACS": "administration-for-childrens-services",
+      "CCHR": "commission-on-human-rights",
+      "CCRB": "civilian-complaint-review-board",
+      "CFB": "campaign-finance-board",
+      "COMPTROLLER": "comptroller",
+      "CORE": "commission-on-racial-equity",
+      "DCAS": "citywide-administrative-services",
+      "DCP": "city-planning",
+      "DCWP": "consumer-and-worker-protection",
+      "DDC": "design-and-construction",
+      "DEP": "environmental-protection",
+      "DHS": "homeless-services",
+      "DOB": "buildings",
+      "DOC": "correction",
+      "DOF": "finance",
+      "DOHMH": "health-and-mental-hygiene",
+      "DOI": "investigation",
+      "DOP": "probation",
+      "DORIS": "records-and-information-services",
+      "DOT": "transportation",
+      "DPR": "parks-and-recreation",
+      "DSNY": "sanitation",
+      "DYCD": "youth-and-community-development",
+      "FDNY": "fire-department",
+      "FISA": "financial-information-services-agency",
+      "HPD": "housing-preservation-and-development",
+      "HRA": "human-resources-administration",
+      "LAW": "law-department",
+      "MAYORALTY": "office-of-the-mayor",
+      "MOCJ": "mayors-office-of-criminal-justice",
+      "MOCS": "mayors-office-of-contract-services",
+      "NYCEM": "emergency-management",
+      "NYPD": "police-department",
+      "OATH": "administrative-trials-and-hearings",
+      "OCME": "chief-medical-examiner",
+      "OLR": "office-of-labor-relations",
+      "OMB": "management-and-budget",
+      "OPA": "payroll-administration",
+      "OTI": "information-technology-and-telecommunications",
+      "SBS": "small-business-services",
+      "TLC": "taxi-and-limousine-commission"
+    }
+  },
+  "sources": {
+    "open_city_record": {
+      "path": "site/data/money_open_solicitations.json",
+      "schema": "cityscroll.money_open_solicitations.v1",
+      "as_of": "2026-12-16",
+      "generated_at": "2026-12-16T21:21:46.327Z",
+      "count": 209,
+      "state": "available"
+    },
+    "open_passport": {
+      "source_system": "passport_public_rfx",
+      "discovery_route": "/passport-discovery",
+      "schema": "cityscroll.passport_discovery.v1",
+      "state": "available",
+      "as_of": "2026-12-19",
+      "observed_at": "2026-12-19T12:00:26.917Z",
+      "count": 49,
+      "accepted": 49,
+      "rejected": 0,
+      "coverage": {
+        "competitive_solicitations": 14,
+        "confirmed_open": 49,
+        "information_requests": 35,
+        "status": "complete"
+      }
+    },
+    "planned_fy27": {
+      "path": "site/data/procurement_plan_index.json",
+      "schema": "cityscroll.procurement_plan_index.v1",
+      "fiscal_year": 2027,
+      "generated_at": "2026-12-18T13:13:24.000Z",
+      "rows": 11867,
+      "state": "available"
+    },
+    "history_24m": {
+      "path": "site/data/agency_procurement_history_by_agency.json",
+      "schema": "cityscroll.agency_procurement_history_by_agency.v1",
+      "as_of": "2026-12-16",
+      "generated_at": "2026-12-16T02:55:17.011Z",
+      "window": {
+        "months": 24,
+        "start_inclusive": "2024-12-16",
+        "end_exclusive": "2026-12-16"
+      },
+      "agencies": 86,
+      "state": "available"
+    },
+    "pay_speed": {
+      "path": "site/data/analytics_first_payment_timing.json",
+      "schema": "cityscroll.analytics_first_payment_timing.v1",
+      "state": "available",
+      "generated_at": "2026-12-10T22:24:37.197Z",
+      "snapshot_date": "2026-12-10T22:24:37.197Z",
+      "payment_years": {
+        "fiscal_years": [
+          2026
+        ],
+        "from": "2025-07-01",
+        "through": "2026-06-30"
+      },
+      "agencies": 63,
+      "excluded_agency_labels": [
+        "Brooklyn Community Board # 14",
+        "Manhattan Community Board # 4",
+        "Staten Island Community Board # 1"
+      ]
+    }
+  },
+  "totals": {
+    "agencies": 88,
+    "open_cr": 209,
+    "open_pp": 49,
+    "open_total": 258,
+    "disciplines": {
+      "Construction & Trades": 133,
+      "Consulting & Prof. Services": 21,
+      "Design, Creative & Media": 3,
+      "Goods & Equipment": 32,
+      "Human Services": 51,
+      "Tech & IT": 18
+    },
+    "planned_fy27": {
+      "total": 11867,
+      "ll63": 9035,
+      "ll1_mwbe": 2832
+    },
+    "notices_24m": 1875,
+    "history_agencies": 86,
+    "agencies_with_open": 37,
+    "agencies_with_planned": 43
+  },
+  "agencies": [
+    {
+      "agency_id": "administration-for-childrens-services",
+      "name": "Administration for Children's Services",
+      "aliases": [
+        "ACS",
+        "ADMINISTRATION FOR CHILDREN'S SERVICES",
+        "Administration for Children's Services"
+      ],
+      "open_cr": 0,
+      "open_pp": 1,
+      "open_total": 1,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 1
+      },
+      "planned_fy27": {
+        "total": 52,
+        "ll63": 47,
+        "ll1_mwbe": 5
+      },
+      "notices_24m": 8,
+      "median_window_days": 32,
+      "pay_median_days": 72,
+      "pay_state": "measured",
+      "pay_n": 188,
+      "pay_median_n": 126
+    },
+    {
+      "agency_id": "administrative-trials-and-hearings",
+      "name": "Administrative Trials and Hearings",
+      "aliases": [
+        "Administrative Trials and Hearings",
+        "OATH",
+        "Office of Administrative Trials and Hearings"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 3,
+        "ll63": 3,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 15,
+      "pay_median_n": 5
+    },
+    {
+      "agency_id": "aging",
+      "name": "Aging",
+      "aliases": [
+        "Aging",
+        "Department for the Aging"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 4,
+      "median_window_days": 35,
+      "pay_median_days": 113,
+      "pay_state": "measured",
+      "pay_n": 121,
+      "pay_median_n": 95
+    },
+    {
+      "agency_id": "board-of-correction",
+      "name": "Board of Correction",
+      "aliases": [
+        "Board of Correction"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 1,
+      "pay_median_n": 1
+    },
+    {
+      "agency_id": "board-of-education-retirement-system",
+      "name": "Board of Education Retirement System",
+      "aliases": [
+        "Board of Education Retirement System"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 6,
+      "median_window_days": 43,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "board-of-elections",
+      "name": "Board of Elections",
+      "aliases": [
+        "Board of Elections"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 4,
+      "median_window_days": 31,
+      "pay_median_days": 125,
+      "pay_state": "measured",
+      "pay_n": 31,
+      "pay_median_n": 19
+    },
+    {
+      "agency_id": "borough-president-bronx",
+      "name": "Borough President - Bronx",
+      "aliases": [
+        "Borough President - Bronx"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "borough-president-brooklyn",
+      "name": "Borough President - Brooklyn",
+      "aliases": [
+        "Borough President - Brooklyn"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 3,
+      "pay_median_n": 2
+    },
+    {
+      "agency_id": "borough-president-manhattan",
+      "name": "Borough President - Manhattan",
+      "aliases": [
+        "Borough President - Manhattan"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "borough-president-queens",
+      "name": "Borough President - Queens",
+      "aliases": [
+        "Borough President - Queens"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "over_6_months",
+      "pay_n": 95,
+      "pay_median_n": 95
+    },
+    {
+      "agency_id": "borough-president-staten-island",
+      "name": "Borough President - Staten Island",
+      "aliases": [
+        "Borough President - Staten Island"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 1,
+      "pay_median_n": 1
+    },
+    {
+      "agency_id": "brooklyn-bridge-park",
+      "name": "Brooklyn Bridge Park",
+      "aliases": [
+        "Brooklyn Bridge Park"
+      ],
+      "open_cr": 2,
+      "open_pp": 0,
+      "open_total": 2,
+      "disciplines": {
+        "Construction & Trades": 2,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 18,
+      "median_window_days": 28,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "brooklyn-navy-yard-development-corp",
+      "name": "Brooklyn Navy Yard Development Corp.",
+      "aliases": [
+        "Brooklyn Navy Yard Development Corp."
+      ],
+      "open_cr": 1,
+      "open_pp": 0,
+      "open_total": 1,
+      "disciplines": {
+        "Construction & Trades": 1,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 27,
+      "median_window_days": 36,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "brooklyn-public-library",
+      "name": "Brooklyn Public Library",
+      "aliases": [
+        "Brooklyn Public Library"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 3,
+      "pay_median_n": 3
+    },
+    {
+      "agency_id": "buildings",
+      "name": "Buildings",
+      "aliases": [
+        "Buildings",
+        "DOB",
+        "Department of Buildings"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 21,
+        "ll63": 21,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 2,
+      "median_window_days": 31.5,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 16,
+      "pay_median_n": 7
+    },
+    {
+      "agency_id": "business-integrity-commission",
+      "name": "Business Integrity Commission",
+      "aliases": [
+        "Business Integrity Commission"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 1,
+      "pay_median_n": 0
+    },
+    {
+      "agency_id": "campaign-finance-board",
+      "name": "Campaign Finance Board",
+      "aliases": [
+        "CFB",
+        "Campaign Finance Board"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 25,
+        "ll63": 25,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 8,
+      "median_window_days": 30.5,
+      "pay_median_days": 148.5,
+      "pay_state": "measured",
+      "pay_n": 15,
+      "pay_median_n": 10
+    },
+    {
+      "agency_id": "chief-medical-examiner",
+      "name": "Chief Medical Examiner",
+      "aliases": [
+        "Chief Medical Examiner",
+        "OCME",
+        "OFFICE OF THE CHIEF MEDICAL EXAMINER",
+        "Office of Chief Medical Examiner"
+      ],
+      "open_cr": 0,
+      "open_pp": 1,
+      "open_total": 1,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 1,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 10,
+        "ll63": 7,
+        "ll1_mwbe": 3
+      },
+      "notices_24m": 2,
+      "median_window_days": 14,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "city-council",
+      "name": "City Council",
+      "aliases": [
+        "City Council"
+      ],
+      "open_cr": 1,
+      "open_pp": 0,
+      "open_total": 1,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 1,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 4,
+      "median_window_days": 16.5,
+      "pay_median_days": 83,
+      "pay_state": "measured",
+      "pay_n": 93,
+      "pay_median_n": 73
+    },
+    {
+      "agency_id": "city-hall",
+      "name": "City Hall",
+      "aliases": [
+        "CITYHALL",
+        "City Hall"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 1,
+        "ll63": 1,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": null,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "city-planning",
+      "name": "City Planning",
+      "aliases": [
+        "City Planning",
+        "DCP",
+        "Department of City Planning"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 106,
+        "ll63": 76,
+        "ll1_mwbe": 30
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 16,
+      "pay_median_n": 7
+    },
+    {
+      "agency_id": "city-university",
+      "name": "City University",
+      "aliases": [
+        "City University",
+        "City University of New York"
+      ],
+      "open_cr": 5,
+      "open_pp": 0,
+      "open_total": 5,
+      "disciplines": {
+        "Construction & Trades": 5,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 66,
+      "median_window_days": 27.5,
+      "pay_median_days": null,
+      "pay_state": "over_6_months",
+      "pay_n": 53,
+      "pay_median_n": 37
+    },
+    {
+      "agency_id": "city-university-construction-fund",
+      "name": "City University Construction Fund",
+      "aliases": [
+        "City University Construction Fund"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "over_6_months",
+      "pay_n": 99,
+      "pay_median_n": 57
+    },
+    {
+      "agency_id": "citywide-administrative-services",
+      "name": "Citywide Administrative Services",
+      "aliases": [
+        "Citywide Administrative Services",
+        "DCAS",
+        "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
+        "DEPARTMENT OF CITYWIDE ADMINISTRATIVE SERVICES",
+        "Department of Citywide Administrative Services"
+      ],
+      "open_cr": 18,
+      "open_pp": 6,
+      "open_total": 24,
+      "disciplines": {
+        "Construction & Trades": 9,
+        "Consulting & Prof. Services": 4,
+        "Design, Creative & Media": 1,
+        "Goods & Equipment": 8,
+        "Human Services": 0,
+        "Tech & IT": 2
+      },
+      "planned_fy27": {
+        "total": 236,
+        "ll63": 121,
+        "ll1_mwbe": 115
+      },
+      "notices_24m": 254,
+      "median_window_days": 38,
+      "pay_median_days": 127,
+      "pay_state": "measured",
+      "pay_n": 238,
+      "pay_median_n": 143
+    },
+    {
+      "agency_id": "civilian-complaint-review-board",
+      "name": "Civilian Complaint Review Board",
+      "aliases": [
+        "CCRB",
+        "Civilian Complaint Review Board"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 4,
+        "ll63": 0,
+        "ll1_mwbe": 4
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 9,
+      "pay_median_n": 8
+    },
+    {
+      "agency_id": "commission-on-human-rights",
+      "name": "Commission on Human Rights",
+      "aliases": [
+        "CCHR",
+        "City Commission on Human Rights",
+        "Commission on Human Rights"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 3,
+        "ll63": 0,
+        "ll1_mwbe": 3
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 5,
+      "pay_median_n": 3
+    },
+    {
+      "agency_id": "commission-on-racial-equity",
+      "name": "Commission on Racial Equity",
+      "aliases": [
+        "COMMISSION ON RACIAL EQUITY",
+        "CORE",
+        "Commission on Racial Equity"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 2,
+        "ll63": 2,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 1,
+      "median_window_days": 31,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 1,
+      "pay_median_n": 0
+    },
+    {
+      "agency_id": "comptroller",
+      "name": "Comptroller",
+      "aliases": [
+        "COMPTROLLER",
+        "Comptroller",
+        "Office of the Comptroller"
+      ],
+      "open_cr": 1,
+      "open_pp": 0,
+      "open_total": 1,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 1,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 87,
+        "ll63": 87,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 10,
+      "median_window_days": 23.5,
+      "pay_median_days": null,
+      "pay_state": "over_6_months",
+      "pay_n": 82,
+      "pay_median_n": 57
+    },
+    {
+      "agency_id": "conflicts-of-interest-board",
+      "name": "Conflicts of Interest Board",
+      "aliases": [
+        "Conflicts of Interest Board"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 3,
+      "pay_median_n": 1
+    },
+    {
+      "agency_id": "consumer-and-worker-protection",
+      "name": "Consumer and Worker Protection",
+      "aliases": [
+        "Consumer and Worker Protection",
+        "DCWP",
+        "Department of Consumer & Worker Protection",
+        "Department of Consumer and Worker Protection"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 8,
+        "ll63": 3,
+        "ll1_mwbe": 5
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": 100,
+      "pay_state": "measured",
+      "pay_n": 20,
+      "pay_median_n": 16
+    },
+    {
+      "agency_id": "correction",
+      "name": "Correction",
+      "aliases": [
+        "Correction",
+        "DEPARTMENT OF CORRECTION",
+        "DOC",
+        "Department of Correction"
+      ],
+      "open_cr": 0,
+      "open_pp": 3,
+      "open_total": 3,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 1,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 1,
+        "Human Services": 1,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 74,
+        "ll63": 43,
+        "ll1_mwbe": 31
+      },
+      "notices_24m": 18,
+      "median_window_days": 36.5,
+      "pay_median_days": 122,
+      "pay_state": "measured",
+      "pay_n": 111,
+      "pay_median_n": 65
+    },
+    {
+      "agency_id": "criminal-justice-coordinator",
+      "name": "Criminal Justice Coordinator",
+      "aliases": [
+        "Criminal Justice Coordinator",
+        "OFFICE OF CRIMINAL JUSTICE"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": 112,
+      "pay_state": "measured",
+      "pay_n": 37,
+      "pay_median_n": 30
+    },
+    {
+      "agency_id": "cultural-affairs",
+      "name": "Cultural Affairs",
+      "aliases": [
+        "Cultural Affairs",
+        "DEPARTMENT OF CULTURAL AFFAIRS",
+        "Department of Cultural Affairs"
+      ],
+      "open_cr": 0,
+      "open_pp": 3,
+      "open_total": 3,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 1,
+        "Goods & Equipment": 1,
+        "Human Services": 0,
+        "Tech & IT": 1
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 11,
+      "pay_median_n": 9
+    },
+    {
+      "agency_id": "department-of-social-services",
+      "name": "Department of Social Services",
+      "aliases": [
+        "DEPARTMENT OF SOCIAL SERVICES",
+        "Department of Social Services"
+      ],
+      "open_cr": 0,
+      "open_pp": 6,
+      "open_total": 6,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 1,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 2,
+        "Human Services": 2,
+        "Tech & IT": 1
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "over_6_months",
+      "pay_n": 351,
+      "pay_median_n": 296
+    },
+    {
+      "agency_id": "design-and-construction",
+      "name": "Design and Construction",
+      "aliases": [
+        "DDC",
+        "DEPARTMENT OF DESIGN AND CONSTRUCTION",
+        "Department of Design and Construction",
+        "Design and Construction"
+      ],
+      "open_cr": 42,
+      "open_pp": 3,
+      "open_total": 45,
+      "disciplines": {
+        "Construction & Trades": 44,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 1,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 1148,
+        "ll63": 998,
+        "ll1_mwbe": 150
+      },
+      "notices_24m": 137,
+      "median_window_days": 31,
+      "pay_median_days": null,
+      "pay_state": "over_6_months",
+      "pay_n": 347,
+      "pay_median_n": 163
+    },
+    {
+      "agency_id": "district-attorney-bronx-county",
+      "name": "District Attorney - Bronx County",
+      "aliases": [
+        "District Attorney - Bronx County"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 4,
+      "median_window_days": 47,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "district-attorney-kings-county",
+      "name": "District Attorney - Kings County",
+      "aliases": [
+        "District Attorney - Kings County"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 2,
+      "median_window_days": 17.5,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "district-attorney-new-york-county",
+      "name": "District Attorney - New York County",
+      "aliases": [
+        "District Attorney - New York County"
+      ],
+      "open_cr": 1,
+      "open_pp": 0,
+      "open_total": 1,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 1,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 7,
+      "median_window_days": 35,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "dpr-e",
+      "name": "DPR-E",
+      "aliases": [
+        "DPR-E",
+        "DPRE"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 56,
+        "ll63": 56,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": null,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "economic-development-corporation",
+      "name": "Economic Development Corporation",
+      "aliases": [
+        "Economic Development Corporation"
+      ],
+      "open_cr": 1,
+      "open_pp": 0,
+      "open_total": 1,
+      "disciplines": {
+        "Construction & Trades": 1,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 84,
+      "median_window_days": 40.5,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "education",
+      "name": "Education",
+      "aliases": [
+        "Department of Education",
+        "Education"
+      ],
+      "open_cr": 19,
+      "open_pp": 0,
+      "open_total": 19,
+      "disciplines": {
+        "Construction & Trades": 5,
+        "Consulting & Prof. Services": 2,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 9,
+        "Human Services": 1,
+        "Tech & IT": 2
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 62,
+      "median_window_days": 86.5,
+      "pay_median_days": 112,
+      "pay_state": "measured",
+      "pay_n": 3521,
+      "pay_median_n": 1822
+    },
+    {
+      "agency_id": "educational-construction-fund",
+      "name": "Educational Construction Fund",
+      "aliases": [
+        "Educational Construction Fund"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 2,
+      "median_window_days": 19.5,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "emergency-management",
+      "name": "Emergency Management",
+      "aliases": [
+        "Department of Emergency Management",
+        "Emergency Management",
+        "NYCEM",
+        "New York City Emergency Management Department",
+        "OFFICE OF EMERGENCY MANAGEMENT"
+      ],
+      "open_cr": 0,
+      "open_pp": 2,
+      "open_total": 2,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 2
+      },
+      "planned_fy27": {
+        "total": 19,
+        "ll63": 7,
+        "ll1_mwbe": 12
+      },
+      "notices_24m": 9,
+      "median_window_days": 24,
+      "pay_median_days": 114,
+      "pay_state": "measured",
+      "pay_n": 28,
+      "pay_median_n": 16
+    },
+    {
+      "agency_id": "environmental-protection",
+      "name": "Environmental Protection",
+      "aliases": [
+        "DEP",
+        "DEPARTMENT OF ENVIRONMENTAL PROTECTION",
+        "Department of Environmental Protection",
+        "Environmental Protection"
+      ],
+      "open_cr": 13,
+      "open_pp": 1,
+      "open_total": 14,
+      "disciplines": {
+        "Construction & Trades": 13,
+        "Consulting & Prof. Services": 1,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 393,
+        "ll63": 260,
+        "ll1_mwbe": 133
+      },
+      "notices_24m": 172,
+      "median_window_days": 35.5,
+      "pay_median_days": null,
+      "pay_state": "over_6_months",
+      "pay_n": 242,
+      "pay_median_n": 130
+    },
+    {
+      "agency_id": "finance",
+      "name": "Finance",
+      "aliases": [
+        "DOF",
+        "Department of Finance",
+        "Finance"
+      ],
+      "open_cr": 1,
+      "open_pp": 0,
+      "open_total": 1,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 1
+      },
+      "planned_fy27": {
+        "total": 38,
+        "ll63": 27,
+        "ll1_mwbe": 11
+      },
+      "notices_24m": 10,
+      "median_window_days": 32.5,
+      "pay_median_days": 44,
+      "pay_state": "measured",
+      "pay_n": 44,
+      "pay_median_n": 26
+    },
+    {
+      "agency_id": "financial-information-services-agency",
+      "name": "Financial Information Services Agency",
+      "aliases": [
+        "FISA",
+        "Financial Information Services Agency"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 51,
+        "ll63": 51,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": 26.5,
+      "pay_state": "measured",
+      "pay_n": 39,
+      "pay_median_n": 30
+    },
+    {
+      "agency_id": "fire-department",
+      "name": "Fire Department (FDNY)",
+      "aliases": [
+        "FDNY",
+        "FIRE DEPARTMENT",
+        "Fire Department",
+        "Fire Department (FDNY)",
+        "Fire Department of New York"
+      ],
+      "open_cr": 1,
+      "open_pp": 3,
+      "open_total": 4,
+      "disciplines": {
+        "Construction & Trades": 1,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 3,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 136,
+        "ll63": 74,
+        "ll1_mwbe": 62
+      },
+      "notices_24m": 25,
+      "median_window_days": 27,
+      "pay_median_days": 182,
+      "pay_state": "measured",
+      "pay_n": 127,
+      "pay_median_n": 79
+    },
+    {
+      "agency_id": "health-and-mental-hygiene",
+      "name": "Health and Mental Hygiene",
+      "aliases": [
+        "DEPARTMENT OF HEALTH AND MENTAL HYGIENE",
+        "DOHMH",
+        "Department of Health and Mental Hygiene",
+        "Health and Mental Hygiene"
+      ],
+      "open_cr": 34,
+      "open_pp": 1,
+      "open_total": 35,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 34,
+        "Tech & IT": 1
+      },
+      "planned_fy27": {
+        "total": 211,
+        "ll63": 203,
+        "ll1_mwbe": 8
+      },
+      "notices_24m": 22,
+      "median_window_days": 46,
+      "pay_median_days": 119,
+      "pay_state": "measured",
+      "pay_n": 740,
+      "pay_median_n": 510
+    },
+    {
+      "agency_id": "homeless-services",
+      "name": "Homeless Services",
+      "aliases": [
+        "DEPARTMENT OF HOMELESS SERVICES",
+        "DHS",
+        "Department of Homeless Services",
+        "Homeless Services"
+      ],
+      "open_cr": 2,
+      "open_pp": 5,
+      "open_total": 7,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 7,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 54,
+        "ll63": 36,
+        "ll1_mwbe": 18
+      },
+      "notices_24m": 10,
+      "median_window_days": 33.5,
+      "pay_median_days": 42.5,
+      "pay_state": "measured",
+      "pay_n": 114,
+      "pay_median_n": 86
+    },
+    {
+      "agency_id": "housing-authority",
+      "name": "Housing Authority",
+      "aliases": [
+        "Housing Authority"
+      ],
+      "open_cr": 15,
+      "open_pp": 0,
+      "open_total": 15,
+      "disciplines": {
+        "Construction & Trades": 8,
+        "Consulting & Prof. Services": 3,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 4,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 267,
+      "median_window_days": 34,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "housing-preservation-and-development",
+      "name": "Housing Preservation and Development",
+      "aliases": [
+        "HPD",
+        "Housing Preservation and Development"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 69,
+        "ll63": 35,
+        "ll1_mwbe": 34
+      },
+      "notices_24m": 18,
+      "median_window_days": 36,
+      "pay_median_days": null,
+      "pay_state": "over_6_months",
+      "pay_n": 406,
+      "pay_median_n": 215
+    },
+    {
+      "agency_id": "human-resources-administration",
+      "name": "Human Resources Administration",
+      "aliases": [
+        "Dept. of Social Svcs/Human Resources Administration",
+        "HRA",
+        "Human Resources Administration"
+      ],
+      "open_cr": 1,
+      "open_pp": 0,
+      "open_total": 1,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 1,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 90,
+        "ll63": 73,
+        "ll1_mwbe": 17
+      },
+      "notices_24m": 12,
+      "median_window_days": 35,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "independent-budget-office",
+      "name": "Independent Budget Office",
+      "aliases": [
+        "Independent Budget Office"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 10,
+      "pay_median_n": 6
+    },
+    {
+      "agency_id": "information-technology-and-telecommunications",
+      "name": "Tech & Innovation (OTI/DoITT)",
+      "aliases": [
+        "DEPARTMENT OF INFORMATION TECHNOLOGY AND TELECOMMUNICATIONS",
+        "Department of Information Technology and Telecommunications",
+        "Information Technology and Telecommunications",
+        "OTI",
+        "Office of Technology and Innovation",
+        "Tech & Innovation (OTI/DoITT)"
+      ],
+      "open_cr": 0,
+      "open_pp": 2,
+      "open_total": 2,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 1,
+        "Human Services": 0,
+        "Tech & IT": 1
+      },
+      "planned_fy27": {
+        "total": 651,
+        "ll63": 403,
+        "ll1_mwbe": 248
+      },
+      "notices_24m": 4,
+      "median_window_days": 43.5,
+      "pay_median_days": null,
+      "pay_state": "over_6_months",
+      "pay_n": 188,
+      "pay_median_n": 102
+    },
+    {
+      "agency_id": "investigation",
+      "name": "Investigation",
+      "aliases": [
+        "DOI",
+        "Department of Investigation",
+        "Investigation"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 17,
+        "ll63": 2,
+        "ll1_mwbe": 15
+      },
+      "notices_24m": 5,
+      "median_window_days": 9,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "landmarks-preservation-commission",
+      "name": "Landmarks Preservation Commission",
+      "aliases": [
+        "Landmarks Preservation Commission"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 5,
+      "pay_median_n": 5
+    },
+    {
+      "agency_id": "law-department",
+      "name": "Law Department",
+      "aliases": [
+        "LAW",
+        "Law Department"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 45,
+        "ll63": 21,
+        "ll1_mwbe": 24
+      },
+      "notices_24m": 2,
+      "median_window_days": 35.5,
+      "pay_median_days": null,
+      "pay_state": "over_6_months",
+      "pay_n": 62,
+      "pay_median_n": 35
+    },
+    {
+      "agency_id": "management-and-budget",
+      "name": "Management and Budget",
+      "aliases": [
+        "Management and Budget",
+        "Mayor's Office of Management and Budget",
+        "OFFICE OF MANAGEMENT AND BUDGET",
+        "OMB"
+      ],
+      "open_cr": 1,
+      "open_pp": 1,
+      "open_total": 2,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 1,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 1
+      },
+      "planned_fy27": {
+        "total": 103,
+        "ll63": 61,
+        "ll1_mwbe": 42
+      },
+      "notices_24m": 2,
+      "median_window_days": 52,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "mayors-fund-to-advance-new-york-city",
+      "name": "Mayor's Fund to Advance New York City",
+      "aliases": [
+        "Mayor's Fund to Advance New York City"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 6,
+      "median_window_days": 17,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "mayors-office-of-contract-services",
+      "name": "Mayor's Office of Contract Services",
+      "aliases": [
+        "MOCS",
+        "Mayor's Office of Contract Services"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 2,
+        "ll63": 2,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 1,
+      "median_window_days": 107,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "mayors-office-of-criminal-justice",
+      "name": "Mayor's Office of Criminal Justice",
+      "aliases": [
+        "MOCJ",
+        "Mayor's Office of Criminal Justice"
+      ],
+      "open_cr": 2,
+      "open_pp": 0,
+      "open_total": 2,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 1,
+        "Design, Creative & Media": 1,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 4,
+        "ll63": 0,
+        "ll1_mwbe": 4
+      },
+      "notices_24m": 4,
+      "median_window_days": 3,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "new-york-city-fire-pension-fund",
+      "name": "New York City Fire Pension Fund",
+      "aliases": [
+        "New York City Fire Pension Fund"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 4,
+      "median_window_days": 40,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "new-york-city-police-pension-fund",
+      "name": "New York City Police Pension Fund",
+      "aliases": [
+        "New York City Police Pension Fund"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 7,
+      "median_window_days": 41,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "new-york-research-libraries",
+      "name": "New York Research Libraries",
+      "aliases": [
+        "New York Research Libraries"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 13,
+      "pay_median_n": 8
+    },
+    {
+      "agency_id": "nyc-department-of-veterans-services",
+      "name": "NYC Department of Veterans' Services",
+      "aliases": [
+        "Department of Veterans' Services",
+        "NYC Department of Veterans' Services",
+        "Veterans' Services"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 1,
+      "median_window_days": 14,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 2,
+      "pay_median_n": 2
+    },
+    {
+      "agency_id": "nyc-health-hospitals",
+      "name": "NYC Health + Hospitals",
+      "aliases": [
+        "Health and Hospitals Corporation",
+        "NYC Health + Hospitals"
+      ],
+      "open_cr": 16,
+      "open_pp": 0,
+      "open_total": 16,
+      "disciplines": {
+        "Construction & Trades": 10,
+        "Consulting & Prof. Services": 4,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 1,
+        "Tech & IT": 1
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 105,
+      "median_window_days": 42,
+      "pay_median_days": null,
+      "pay_state": "over_6_months",
+      "pay_n": 115,
+      "pay_median_n": 79
+    },
+    {
+      "agency_id": "nyc-taxi-and-limousine-commission",
+      "name": "NYC Taxi and Limousine Commission",
+      "aliases": [
+        "NYC TAXI AND LIMOUSINE COMMISSION",
+        "NYC Taxi and Limousine Commission"
+      ],
+      "open_cr": 0,
+      "open_pp": 2,
+      "open_total": 2,
+      "disciplines": {
+        "Construction & Trades": 1,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 1
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 11,
+      "pay_median_n": 9
+    },
+    {
+      "agency_id": "office-of-administrative-tax-appeals",
+      "name": "Office of Administrative Tax Appeals",
+      "aliases": [
+        "OFFICE OF ADMINISTRATIVE TAX APPEALS",
+        "Office of Administrative Tax Appeals"
+      ],
+      "open_cr": 0,
+      "open_pp": 1,
+      "open_total": 1,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 1
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 1,
+      "pay_median_n": 1
+    },
+    {
+      "agency_id": "office-of-labor-relations",
+      "name": "Office of Labor Relations",
+      "aliases": [
+        "OLR",
+        "Office of Labor Relations"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 88,
+        "ll63": 48,
+        "ll1_mwbe": 40
+      },
+      "notices_24m": 8,
+      "median_window_days": 28,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "office-of-the-actuary",
+      "name": "Office of The Actuary",
+      "aliases": [
+        "Office of The Actuary",
+        "Office of the Actuary"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 2,
+      "pay_median_n": 2
+    },
+    {
+      "agency_id": "office-of-the-mayor",
+      "name": "Office of the Mayor",
+      "aliases": [
+        "MAYORALTY",
+        "Mayor's Office",
+        "Mayoralty",
+        "Office of the Mayor"
+      ],
+      "open_cr": 0,
+      "open_pp": 1,
+      "open_total": 1,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 1,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 3,
+        "ll63": 0,
+        "ll1_mwbe": 3
+      },
+      "notices_24m": 1,
+      "median_window_days": 58,
+      "pay_median_days": 104,
+      "pay_state": "measured",
+      "pay_n": 79,
+      "pay_median_n": 51
+    },
+    {
+      "agency_id": "parks-and-recreation",
+      "name": "Parks and Recreation",
+      "aliases": [
+        "DEPARTMENT OF PARKS AND RECREATION",
+        "DPR",
+        "DPR-C",
+        "DPRC",
+        "Department of Parks and Recreation",
+        "Parks and Recreation"
+      ],
+      "open_cr": 19,
+      "open_pp": 3,
+      "open_total": 22,
+      "disciplines": {
+        "Construction & Trades": 22,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 3208,
+        "ll63": 1602,
+        "ll1_mwbe": 1606
+      },
+      "notices_24m": 141,
+      "median_window_days": 27,
+      "pay_median_days": 72,
+      "pay_state": "measured",
+      "pay_n": 1147,
+      "pay_median_n": 540
+    },
+    {
+      "agency_id": "payroll-administration",
+      "name": "Payroll Administration",
+      "aliases": [
+        "OPA",
+        "Office of Payroll Administration",
+        "Payroll Administration"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 1,
+        "ll63": 1,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 1,
+      "pay_median_n": 0
+    },
+    {
+      "agency_id": "police-department",
+      "name": "Police Department",
+      "aliases": [
+        "NEW YORK CITY POLICE DEPARTMENT",
+        "NYPD",
+        "New York Police Department",
+        "Police Department"
+      ],
+      "open_cr": 0,
+      "open_pp": 1,
+      "open_total": 1,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 1
+      },
+      "planned_fy27": {
+        "total": 1856,
+        "ll63": 1824,
+        "ll1_mwbe": 32
+      },
+      "notices_24m": 46,
+      "median_window_days": 35,
+      "pay_median_days": 93,
+      "pay_state": "measured",
+      "pay_n": 247,
+      "pay_median_n": 153
+    },
+    {
+      "agency_id": "probation",
+      "name": "Probation",
+      "aliases": [
+        "DOP",
+        "Department of Probation",
+        "Probation"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 3,
+        "ll63": 3,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": 146.5,
+      "pay_state": "measured",
+      "pay_n": 21,
+      "pay_median_n": 18
+    },
+    {
+      "agency_id": "public-housing-preservation-trust",
+      "name": "Public Housing Preservation Trust",
+      "aliases": [
+        "Public Housing Preservation Trust"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 4,
+      "median_window_days": 16.5,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "public-library-queens",
+      "name": "Public Library - Queens",
+      "aliases": [
+        "Public Library - Queens"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 12,
+      "median_window_days": 23,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "queens-borough-public-library",
+      "name": "Queens Borough Public Library",
+      "aliases": [
+        "Queens Borough Public Library"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 2,
+      "pay_median_n": 0
+    },
+    {
+      "agency_id": "records-and-information-services",
+      "name": "Records and Information Services",
+      "aliases": [
+        "DORIS",
+        "Department of Records and Information Services",
+        "Records and Information Services"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 12,
+        "ll63": 2,
+        "ll1_mwbe": 10
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 1,
+      "pay_median_n": 0
+    },
+    {
+      "agency_id": "sanitation",
+      "name": "Sanitation",
+      "aliases": [
+        "DEPARTMENT OF SANITATION",
+        "DSNY",
+        "Department of Sanitation",
+        "Sanitation"
+      ],
+      "open_cr": 2,
+      "open_pp": 2,
+      "open_total": 4,
+      "disciplines": {
+        "Construction & Trades": 4,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 95,
+        "ll63": 58,
+        "ll1_mwbe": 37
+      },
+      "notices_24m": 15,
+      "median_window_days": 47,
+      "pay_median_days": null,
+      "pay_state": "over_6_months",
+      "pay_n": 149,
+      "pay_median_n": 105
+    },
+    {
+      "agency_id": "school-construction-authority",
+      "name": "School Construction Authority",
+      "aliases": [
+        "School Construction Authority"
+      ],
+      "open_cr": 4,
+      "open_pp": 0,
+      "open_total": 4,
+      "disciplines": {
+        "Construction & Trades": 1,
+        "Consulting & Prof. Services": 1,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 1,
+        "Tech & IT": 1
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 129,
+      "median_window_days": 12,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "small-business-services",
+      "name": "Small Business Services",
+      "aliases": [
+        "DEPARTMENT OF SMALL BUSINESS SERVICES",
+        "Department of Small Business Services",
+        "SBS",
+        "Small Business Services"
+      ],
+      "open_cr": 0,
+      "open_pp": 1,
+      "open_total": 1,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 1,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 45,
+        "ll63": 44,
+        "ll1_mwbe": 1
+      },
+      "notices_24m": 5,
+      "median_window_days": 44,
+      "pay_median_days": null,
+      "pay_state": "over_6_months",
+      "pay_n": 134,
+      "pay_median_n": 100
+    },
+    {
+      "agency_id": "taxi-and-limousine-commission",
+      "name": "Taxi and Limousine Commission",
+      "aliases": [
+        "TLC",
+        "Taxi and Limousine Commission"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 13,
+        "ll63": 8,
+        "ll1_mwbe": 5
+      },
+      "notices_24m": 2,
+      "median_window_days": 52,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "teachers-retirement-system",
+      "name": "Teachers' Retirement System",
+      "aliases": [
+        "Teachers' Retirement System"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 10,
+      "median_window_days": 27.5,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "transit-authority",
+      "name": "Transit Authority",
+      "aliases": [
+        "Transit Authority"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 0,
+      "median_window_days": null,
+      "pay_median_days": null,
+      "pay_state": "too_few_contracts",
+      "pay_n": 1,
+      "pay_median_n": 1
+    },
+    {
+      "agency_id": "transportation",
+      "name": "Transportation",
+      "aliases": [
+        "DOT",
+        "Department of Transportation",
+        "Transportation"
+      ],
+      "open_cr": 5,
+      "open_pp": 0,
+      "open_total": 5,
+      "disciplines": {
+        "Construction & Trades": 5,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 2746,
+        "ll63": 2658,
+        "ll1_mwbe": 88
+      },
+      "notices_24m": 66,
+      "median_window_days": 34,
+      "pay_median_days": 177,
+      "pay_state": "measured",
+      "pay_n": 202,
+      "pay_median_n": 97
+    },
+    {
+      "agency_id": "trust-for-governors-island",
+      "name": "Trust for Governors Island",
+      "aliases": [
+        "Trust for Governors Island"
+      ],
+      "open_cr": 2,
+      "open_pp": 0,
+      "open_total": 2,
+      "disciplines": {
+        "Construction & Trades": 1,
+        "Consulting & Prof. Services": 1,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 0,
+        "ll63": 0,
+        "ll1_mwbe": 0
+      },
+      "notices_24m": 18,
+      "median_window_days": 43.5,
+      "pay_median_days": null,
+      "pay_state": "unavailable",
+      "pay_n": null,
+      "pay_median_n": null
+    },
+    {
+      "agency_id": "youth-and-community-development",
+      "name": "Youth and Community Development",
+      "aliases": [
+        "DYCD",
+        "Department of Youth and Community Development",
+        "Youth and Community Development"
+      ],
+      "open_cr": 0,
+      "open_pp": 0,
+      "open_total": 0,
+      "disciplines": {
+        "Construction & Trades": 0,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 0,
+        "Goods & Equipment": 0,
+        "Human Services": 0,
+        "Tech & IT": 0
+      },
+      "planned_fy27": {
+        "total": 78,
+        "ll63": 42,
+        "ll1_mwbe": 36
+      },
+      "notices_24m": 2,
+      "median_window_days": 43,
+      "pay_median_days": 0,
+      "pay_state": "measured",
+      "pay_n": 808,
+      "pay_median_n": 608
+    }
+  ]
+}

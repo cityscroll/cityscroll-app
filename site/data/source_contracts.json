@@ -7113,6 +7113,42 @@
       "production_evidence_field": "first_class.agency_procurement_history_by_agency"
     },
     {
+      "id": "agency-demand-hierarchy",
+      "public_artifact_path": "site/data/agency_demand_hierarchy.json",
+      "primary_routes": [
+        "/browse/",
+        "/browse/contracts/"
+      ],
+      "source_contract_id": "city-record",
+      "acquisition_command": [
+        "node",
+        "tools/build_agency_demand_hierarchy.mjs"
+      ],
+      "owning_builder": "tools/build_agency_demand_hierarchy.mjs",
+      "builder_command": [
+        "node",
+        "tools/build_agency_demand_hierarchy.mjs"
+      ],
+      "dependent_materializers": [
+        "tools/build_source_health_observations.mjs"
+      ],
+      "normal_refresh_cadence_hours": 24,
+      "warning_age_hours": 24,
+      "hard_maximum_age_hours": 36,
+      "vintage_fields": [
+        "generated_at",
+        "as_of"
+      ],
+      "population_fields": [
+        "totals",
+        "agencies"
+      ],
+      "last_known_good_behavior": "Retain the last verified agency demand hierarchy within the hard age; a rebuild whose counts do not reconcile is refused before it replaces the artifact.",
+      "resident_stale_behavior": "Do not present open demand counts, planned totals, response windows or payment medians as current after the hard maximum age.",
+      "resident_unavailable_behavior": "Show each horizon and discipline as unavailable with its reason. Never read an absent PASSPort or payment source as zero demand.",
+      "production_evidence_field": "first_class.agency_demand_hierarchy"
+    },
+    {
       "id": "procurement-evidence-capabilities",
       "public_artifact_path": "site/data/procurement_evidence_capabilities.json",
       "primary_routes": [
