@@ -306,12 +306,6 @@ function precedenceRank(row) {
   return rank.tier * 10000 + rank.number;
 }
 
-function rankedRows(rows) {
-  return rows
-    .map((row, index) => ({ row, index, rank: precedenceRank(row) }))
-    .sort((left, right) => right.rank - left.rank || left.index - right.index);
-}
-
 function itemSourceRef(row, item) {
   if (typeof item?.source_ref === "string" && item.source_ref.trim()) return item.source_ref.trim();
   const page = item?.pdf_page;
@@ -322,29 +316,51 @@ function itemSourceRef(row, item) {
   return documentId ? `document:${documentId}#page=${page}` : null;
 }
 
+function firstWantedFact(row, wanted) {
+  for (const fact of row?.facts || []) {
+    if (wanted.has(fact?.id)) return fact;
+  }
+  return null;
+}
+
 function selectFact(rows, ids) {
   const wanted = new Set(ids);
-  for (const { row } of rankedRows(rows)) {
-    for (const fact of row?.facts || []) {
-      if (wanted.has(fact?.id)) return { fact, row };
+  let selected = { fact: null, row: null };
+  let selectedRank = null;
+  for (const row of rows) {
+    const rank = precedenceRank(row);
+    const fact = firstWantedFact(row, wanted);
+    if (!fact) continue;
+    if (selectedRank == null || rank > selectedRank) {
+      selected = { fact, row };
+      selectedRank = rank;
     }
   }
-  return { fact: null, row: null };
+  return selected;
+}
+
+function firstEventOfType(row, type) {
+  for (const event of row?.events || []) {
+    if (event?.type === type && event.local) return event;
+  }
+  return null;
 }
 
 function selectEvent(rows, type) {
   const matches = [];
-  for (const { row, rank } of rankedRows(rows)) {
-    for (const event of row?.events || []) {
-      if (event?.type !== type || !event.local) continue;
-      matches.push({ event, row, rank });
-      break;
-    }
+  for (const row of rows) {
+    const event = firstEventOfType(row, type);
+    if (!event) continue;
+    matches.push({ event, row, rank: precedenceRank(row) });
   }
   if (!matches.length) return { current: null, superseded: [] };
-  const current = matches[0];
-  const superseded = matches.slice(1)
-    .filter((item) => item.event.local !== current.event.local)
+  let currentIndex = 0;
+  for (let index = 1; index < matches.length; index += 1) {
+    if (matches[index].rank > matches[currentIndex].rank) currentIndex = index;
+  }
+  const current = matches[currentIndex];
+  const superseded = matches
+    .filter((item, index) => index !== currentIndex && item.event.local !== current.event.local)
     .map((item) => ({
       type,
       local: item.event.local,
@@ -352,6 +368,35 @@ function selectEvent(rows, type) {
     }))
     .filter((item) => item.source_ref);
   return { current, superseded };
+}
+
+function isAddendumRow(row) {
+  return /\baddendum\b/i.test(String(row?.label || ""));
+}
+
+function isPostponementRow(row) {
+  return /\bpostponement\b/i.test(String(row?.label || ""));
+}
+
+function applyPacketEstimate(row, rank, state) {
+  for (const fact of row?.facts || []) {
+    if (fact?.id !== "explicit-cost-estimate") continue;
+    const minUsd = fact.value?.min_usd;
+    const maxUsd = fact.value?.max_usd;
+    const page = fact.pdf_page;
+    const sourceRef = typeof fact.source_ref === "string" ? fact.source_ref : "";
+    if (!(typeof minUsd === "number" && minUsd > 0 && typeof maxUsd === "number" && maxUsd >= minUsd)) continue;
+    if (!Number.isSafeInteger(page) || page < 1 || !sourceRef) continue;
+    const period = fact.value?.period === "per_year" ? "per_year" : null;
+    const next = { min_usd: minUsd, max_usd: maxUsd, ...(period ? { period } : {}), page, source_ref: sourceRef };
+    if (state.rank == null || rank > state.rank) {
+      state.estimate = next;
+      state.rank = rank;
+      state.conflict = false;
+    } else if (rank === state.rank) {
+      state.conflict = true;
+    }
+  }
 }
 
 /**
@@ -366,8 +411,8 @@ export function buildSubjectDigest(shard) {
   const allEvents = rows.flatMap((row) => row?.events || []);
   const sectionsCount = rows.reduce((sum, row) => sum + (Array.isArray(row?.sections) ? row.sections.length : 0), 0);
   const pagesRead = rows.reduce((sum, row) => sum + (Number.isInteger(row?.page_count) ? row.page_count : 0), 0);
-  const addendaCount = rows.filter((row) => /\baddendum\b/i.test(String(row?.label || ""))).length;
-  const hasPostponement = rows.some((row) => /\bpostponement\b/i.test(String(row?.label || "")));
+  const addendaCount = rows.filter(isAddendumRow).length;
+  const hasPostponement = rows.some(isPostponementRow);
 
   const pickedFact = (...ids) => selectFact(rows, ids).fact;
   const mwbeGoalPick = selectFact(rows, ["mwbe-participation-goal", "mwbe-goals"]);
@@ -434,30 +479,9 @@ export function buildSubjectDigest(shard) {
     ? budget.amount_usd
     : null;
 
-  let packetEstimate = null;
-  let packetRank = null;
-  let packetConflict = false;
-  for (const { row, rank } of rankedRows(rows)) {
-    for (const fact of row?.facts || []) {
-      if (fact?.id !== "explicit-cost-estimate") continue;
-      const minUsd = fact.value?.min_usd;
-      const maxUsd = fact.value?.max_usd;
-      const page = fact.pdf_page;
-      const sourceRef = typeof fact.source_ref === "string" ? fact.source_ref : "";
-      if (!(typeof minUsd === "number" && minUsd > 0 && typeof maxUsd === "number" && maxUsd >= minUsd)) continue;
-      if (!Number.isSafeInteger(page) || page < 1 || !sourceRef) continue;
-      const period = fact.value?.period === "per_year" ? "per_year" : null;
-      const next = { min_usd: minUsd, max_usd: maxUsd, ...(period ? { period } : {}), page, source_ref: sourceRef };
-      if (packetRank == null || rank > packetRank) {
-        packetEstimate = next;
-        packetRank = rank;
-        packetConflict = false;
-      } else if (rank === packetRank) {
-        packetConflict = true;
-      }
-    }
-  }
-  if (packetConflict) packetEstimate = null;
+  const packet = { estimate: null, rank: null, conflict: false };
+  for (const row of rows) applyPacketEstimate(row, precedenceRank(row), packet);
+  const packetEstimate = packet.conflict ? null : packet.estimate;
 
   return {
     rfp_id: String(shard?.subject?.rfp_id || ""),
