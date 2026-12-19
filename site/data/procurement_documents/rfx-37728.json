@@ -1,0 +1,794 @@
+{
+ "schema": "cityscroll.procurement_document_read_model_shard.v1",
+ "subject": {
+  "rfp_id": "37728",
+  "bpm_id": "37402",
+  "epin": "84627B0012",
+  "round_label": "1",
+  "displayed_id": "037402",
+  "title": "84627B0012-Maintenance and Repair of Automated Logic WebCTRL and Carrier",
+  "agency": "DEPARTMENT OF PARKS AND RECREATION",
+  "navigator_url": "https://passport.cityofnewyork.us/page.aspx/en/bpm/process_manage_extranet/37728",
+  "observed_at": "2026-11-05T04:24:15+00:00"
+ },
+ "rows": [
+  {
+   "document_id": "253289498",
+   "label": "Bid Opening Information(6)",
+   "official_url": "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=253289498",
+   "sha256": "402a4d65afc67952754129063ecdecc70259645fb1ad50e0d1ce888ef053e8ab",
+   "bytes": 304598,
+   "content_type": "application/pdf",
+   "acquired_at": "2026-11-05T03:48:22.339805+00:00",
+   "access_mode": "anonymous-direct-http",
+   "page_count": 1,
+   "pages_with_text": 1,
+   "ocr_required_pages": [],
+   "roles": [
+    "event_notice"
+   ],
+   "standing": "solicitation",
+   "extraction_key": {
+    "sha256": "402a4d65afc67952754129063ecdecc70259645fb1ad50e0d1ce888ef053e8ab",
+    "extractor": "seqra_document_page_extract.py.v2",
+    "pdf_library": "pdftotext 26.11.0",
+    "ontology_version": "procurement-documents.v1",
+    "rules_version": "navigator_rfx_document_facts.v1"
+   },
+   "sections": [],
+   "events": [
+    {
+     "id": "response-deadline",
+     "type": "response_deadline",
+     "local": "2026-11-09T14:00:00",
+     "timezone": "America/New_York",
+     "pdf_page": 1,
+     "excerpt": "Bids are due by November 9th, 2026 @ 2:00PM.",
+     "excerpt_sha256": "3dfc59be80028be5ee51203b7d4270a5a53d2aac149ceba451174ac8840023d7"
+    },
+    {
+     "id": "bid-opening",
+     "type": "bid_opening",
+     "local": "2026-11-09T15:00:00",
+     "timezone": "America/New_York",
+     "mode": "remote (Microsoft Teams); in-person prohibited",
+     "pdf_page": 1,
+     "excerpt": "The Bid Opening will be conducted via Microsoft Teams at 3:00PM on November 9th, 2026. In-person",
+     "excerpt_sha256": "94c1cbd88f2c8555bff1dba3e16b750c963074ec86f5d7dff20b1e5df228461a"
+    }
+   ],
+   "facts": [
+    {
+     "id": "opening-logon-test",
+     "role": "event_notice",
+     "subject": "Teams logon test window",
+     "applicability": "informational",
+     "value": "2:45 PM on the opening day",
+     "basis": "stated courtesy window",
+     "condition": "not a deadline",
+     "pdf_page": 1,
+     "rule": "opening_text",
+     "excerpt": "open the Microsoft TEAMS portal at 2:45PM",
+     "excerpt_sha256": "8224892df912b23739c1fcc10f63d0cdeb269b30d5af2d59011fe2c98780f7dc"
+    },
+    {
+     "id": "questions-channel",
+     "role": "event_notice",
+     "subject": "Where to ask questions",
+     "applicability": "informational",
+     "value": "PASSPort “Discussion with Buyer” forum",
+     "basis": "stated instruction",
+     "condition": "no question deadline is stated",
+     "pdf_page": 1,
+     "rule": "opening_text",
+     "excerpt": "All questions must be submitted in the “Discussion with Buyer” forum in PASSPort.",
+     "excerpt_sha256": "a85fdb159cab1cfd44b08fa08513e6b3dbb5771530c7d903cad53276e637ddff"
+    }
+   ],
+   "abstentions": []
+  },
+  {
+   "document_id": "253286611",
+   "label": "Contract Book -(9)",
+   "official_url": "https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=253286611",
+   "sha256": "f39a054a1aa94d64c30d08fd5772b80d16909b973428a5b534c6e2e3556cb28a",
+   "bytes": 2128439,
+   "content_type": "application/pdf",
+   "acquired_at": "2026-11-05T03:48:22.847064+00:00",
+   "access_mode": "anonymous-direct-http",
+   "page_count": 237,
+   "pages_with_text": 237,
+   "ocr_required_pages": [
+    65,
+    66
+   ],
+   "roles": [
+    "bid_form",
+    "bond_insurance",
+    "eligibility_evidence",
+    "labor_compliance",
+    "participation_plan",
+    "proposed_agreement",
+    "scope_specification",
+    "solicitation_instructions"
+   ],
+   "standing": "solicitation",
+   "extraction_key": {
+    "sha256": "f39a054a1aa94d64c30d08fd5772b80d16909b973428a5b534c6e2e3556cb28a",
+    "extractor": "seqra_document_page_extract.py.v2",
+    "pdf_library": "pdftotext 26.11.0",
+    "ontology_version": "procurement-documents.v1",
+    "rules_version": "navigator_rfx_document_facts.v1"
+   },
+   "container": true,
+   "sections": [
+    {
+     "id": "cover",
+     "label": "Cover and submission channel",
+     "roles": [
+      "solicitation_instructions"
+     ],
+     "standing": "solicitation",
+     "pdf_pages": [
+      1,
+      1
+     ],
+     "anchor": "BIDS ARE TO BE SUBMITTED VIA PASSPort"
+    },
+    {
+     "id": "schedule-a-reference",
+     "label": "Schedule A: reference item requirements",
+     "roles": [
+      "bond_insurance",
+      "eligibility_evidence",
+      "labor_compliance"
+     ],
+     "standing": "solicitation",
+     "pdf_pages": [
+      2,
+      4
+     ],
+     "anchor": "REFERENCE ITEM REQUIREMENTS"
+    },
+    {
+     "id": "schedule-a-insurance",
+     "label": "Schedule A: insurance types and limits",
+     "roles": [
+      "bond_insurance"
+     ],
+     "standing": "solicitation",
+     "pdf_pages": [
+      5,
+      10
+     ],
+     "anchor": "Types of Insurance"
+    },
+    {
+     "id": "insurance-certificates",
+     "label": "Certificates of insurance and broker certification",
+     "roles": [
+      "bond_insurance",
+      "bid_form"
+     ],
+     "standing": "solicitation",
+     "pdf_pages": [
+      11,
+      12
+     ],
+     "anchor": "CERTIFICATES OF"
+    },
+    {
+     "id": "notice-vendex-fee",
+     "label": "Notice: VENDEX name-check fee",
+     "roles": [
+      "solicitation_instructions"
+     ],
+     "standing": "solicitation",
+     "pdf_pages": [
+      13,
+      13
+     ],
+     "anchor": "Procurement Policy Board Rule 2-08(f)(2)"
+    },
+    {
+     "id": "notice-subcontractor-reporting",
+     "label": "Notice to bidders: subcontractor reporting",
+     "roles": [
+      "labor_compliance"
+     ],
+     "standing": "solicitation",
+     "pdf_pages": [
+      14,
+      14
+     ],
+     "anchor": "NOTICE TO BIDDERS"
+    },
+    {
+     "id": "mwbe-notice",
+     "label": "M/WBE participation notice",
+     "roles": [
+      "participation_plan"
+     ],
+     "standing": "solicitation",
+     "pdf_pages": [
+      15,
+      24
+     ],
+     "anchor": "PARTICIPATION BY MINORITY"
+    },
+    {
+     "id": "notices-whistleblower-doi",
+     "label": "Notices: whistleblower protection and DOI reporting",
+     "roles": [
+      "labor_compliance"
+     ],
+     "standing": "solicitation",
+     "pdf_pages": [
+      25,
+      28
+     ],
+     "anchor": "NOTICE TO BIDDERS, PROPOSERS"
+    },
+    {
+     "id": "essta-rider",
+     "label": "Earned Safe and Sick Time Act contract rider",
+     "roles": [
+      "labor_compliance"
+     ],
+     "standing": "solicitation",
+     "pdf_pages": [
+      29,
+      34
+     ],
+     "anchor": "CONTRACT RIDER"
+    },
+    {
+     "id": "bid-book",
+     "label": "Part I: bid book (terms, conditions, affirmations)",
+     "roles": [
+      "solicitation_instructions",
+      "bid_form"
+     ],
+     "standing": "solicitation",
+     "pdf_pages": [
+      35,
+      51
+     ],
+     "anchor": "PART I – BID BOOK"
+    },
+    {
+     "id": "general-specifications",
+     "label": "Part I-D: general specifications",
+     "roles": [
+      "scope_specification"
+     ],
+     "standing": "solicitation",
+     "pdf_pages": [
+      52,
+      66
+     ],
+     "anchor": "GENERAL SPECIFICATIONS"
+    },
+    {
+     "id": "agreement",
+     "label": "Part II: supply and service contract (proposed terms)",
+     "roles": [
+      "proposed_agreement"
+     ],
+     "standing": "proposed",
+     "pdf_pages": [
+      67,
+      141
+     ],
+     "anchor": "SUPPLY AND SERVICE CONTRACT"
+    },
+    {
+     "id": "prevailing-wage-schedule",
+     "label": "Comptroller's prevailing wage schedule (reference)",
+     "roles": [
+      "labor_compliance"
+     ],
+     "standing": "solicitation",
+     "pdf_pages": [
+      142,
+      237
+     ],
+     "anchor": "PREVAILING WAGE SCHEDULE"
+    }
+   ],
+   "unsectioned_pages": [],
+   "events": [],
+   "facts": [
+    {
+     "id": "bid-bond",
+     "role": "bond_insurance",
+     "subject": "Bid bond",
+     "applicability": "not_applicable",
+     "value": null,
+     "basis": "N/A box marked",
+     "condition": null,
+     "pdf_page": 2,
+     "rule": "schedule_a_checkbox",
+     "excerpt": "Bid Bond ☒ N/A or ☐___% of Total Bid Price",
+     "excerpt_sha256": "9620c48dd9820a6d31d5c214c478836b735933055a5952b5dfc3b59e221332d1"
+    },
+    {
+     "id": "bid-security",
+     "role": "bond_insurance",
+     "subject": "Bid security",
+     "applicability": "not_applicable",
+     "value": null,
+     "basis": "N/A box marked",
+     "condition": null,
+     "pdf_page": 2,
+     "rule": "schedule_a_checkbox",
+     "excerpt": "Bid Security ☒N/A or ☐__% of Total Bid Price",
+     "excerpt_sha256": "c546bc22a5eb00b3735f9e9e5ea3555259006832f735c279bb62ac4a963a782b"
+    },
+    {
+     "id": "performance-bond",
+     "role": "bond_insurance",
+     "subject": "Performance bond",
+     "applicability": "not_applicable",
+     "value": null,
+     "basis": "N/A box marked",
+     "condition": null,
+     "pdf_page": 2,
+     "rule": "schedule_a_checkbox",
+     "excerpt": "Performance Bond ☒N/A or ☐",
+     "excerpt_sha256": "1657c467561772be161f0e84c71b1dff52ec409e715d9697355e1bd57559c1f6"
+    },
+    {
+     "id": "payment-bond",
+     "role": "bond_insurance",
+     "subject": "Payment bond",
+     "applicability": "not_applicable",
+     "value": null,
+     "basis": "N/A box marked",
+     "condition": null,
+     "pdf_page": 2,
+     "rule": "schedule_a_checkbox",
+     "excerpt": "Payment Bond ☒N/A or ☐",
+     "excerpt_sha256": "fb10894f70d9cb8204a3fef4f2738dfd8d384ebea3745f7d05e183f493c3a739"
+    },
+    {
+     "id": "period-of-performance",
+     "role": "scope_specification",
+     "subject": "Period of performance (term of contract)",
+     "article": "Article 6 of Agreement",
+     "applicability": "required",
+     "value": "5 Years from the Order to Work Date",
+     "basis": "stated contract term",
+     "condition": null,
+     "pdf_page": 2,
+     "rule": "schedule_a_text",
+     "excerpt": "Period of Performance (Term 5 Years from the Order to Work Date of Contract)",
+     "excerpt_sha256": "796254186d81ed4bccf1f5f91d84e5603b49996264287d2ed16bbff53a39bf1d"
+    },
+    {
+     "id": "damage-claims",
+     "role": "scope_specification",
+     "subject": "Damage claims repair window",
+     "article": "Article 16 of Detailed Specifications",
+     "applicability": "required",
+     "value": "All damages shall be repaired within 2 weeks",
+     "basis": "stated requirement",
+     "condition": "Agency may withhold payment on outstanding invoices until damage rectifications are met",
+     "pdf_page": 2,
+     "rule": "schedule_a_text",
+     "excerpt": "All damages shall be repaired within 2 weeks. Agency reserves the right to withhold payment on all outstanding invoices until all damage rectifications are met.",
+     "excerpt_sha256": "6fdcaf20492f39b79d48e46f884249264e0eb13c99d896bcc225eb319fa52958"
+    },
+    {
+     "id": "subcontracting",
+     "role": "scope_specification",
+     "subject": "Subcontracting",
+     "article": "Article 6 of Detailed Specifications",
+     "applicability": "conditional",
+     "value": "No Subcontracting unless approved by the ACCO",
+     "basis": "stated restriction",
+     "condition": "requires prior ACCO approval",
+     "pdf_page": 3,
+     "rule": "schedule_a_text",
+     "excerpt": "No Subcontracting unless approved by the ACCO",
+     "excerpt_sha256": "8d9831b4f7efde29775fff4efd3e63fef5016b8ccc6263fa921dcf7260f52e94"
+    },
+    {
+     "id": "retained-percentage",
+     "role": "bond_insurance",
+     "subject": "Retained percentage",
+     "applicability": "not_applicable",
+     "value": null,
+     "basis": "N/A box marked",
+     "condition": null,
+     "pdf_page": 3,
+     "rule": "schedule_a_checkbox",
+     "excerpt": "Retained Percentage ☒N/A ☐___%",
+     "excerpt_sha256": "d6761a5779196afca52e1a9f1dfcf402d013c09035b490f6a53026dec3b7d55a"
+    },
+    {
+     "id": "maintenance-guaranty-security",
+     "role": "bond_insurance",
+     "subject": "Maintenance and guaranty security",
+     "applicability": "conflicting",
+     "value": null,
+     "basis": "both N/A and an alternative are marked",
+     "condition": null,
+     "pdf_page": 3,
+     "rule": "schedule_a_checkbox",
+     "excerpt": "Maintenance and Guaranty ☒N/A ☒ ___% of Total Contract Amount Security",
+     "excerpt_sha256": "82ed2c279a6a216d466b86e1356c06ed16209b007172cab87a838ff767e25ac6"
+    },
+    {
+     "id": "guaranty-period",
+     "role": "bond_insurance",
+     "subject": "Guaranty period",
+     "applicability": "required",
+     "value": "1 Year(s)",
+     "basis": "N/A unmarked; value entered",
+     "condition": null,
+     "pdf_page": 3,
+     "rule": "schedule_a_checkbox",
+     "excerpt": "Guaranty Period ☐N/A or 1 Year(s)",
+     "excerpt_sha256": "6a25a3daedf6fb8a68ff1007294da8cd8b1ec4cdefb55a76cea56f9cd7e40833"
+    },
+    {
+     "id": "partial-payment",
+     "role": "pricing_schedule",
+     "subject": "Partial payment",
+     "applicability": "informational",
+     "value": "Will Be Allowed",
+     "basis": "contract term marked",
+     "condition": null,
+     "pdf_page": 3,
+     "rule": "schedule_a_checkbox",
+     "excerpt": "Partial Payment ☒ Will Be Allowed ☐ Will Not Be Allowed",
+     "excerpt_sha256": "1ef079ad80ec15643dbde054f939271738c0257204f506bfeb5a5c8049e6346c"
+    },
+    {
+     "id": "liquidated-damages",
+     "role": "pricing_schedule",
+     "subject": "Liquidated damages",
+     "article": "Article 8 of Agreement; Article 7 & Article 8 of Detailed Specifications",
+     "applicability": "conditional",
+     "value": [
+      "$100/day after 2 business days to complete incomplete or unsatisfactory work",
+      "$100/day per incident for failure to respond to a work order within 2 business days",
+      "$75/hr for failure to respond to an emergency work order within 4 hours",
+      "$100/day for failure to respond to a routine repair request within 2 business days"
+     ],
+     "basis": "stated liquidated-damages schedule",
+     "condition": "assessed on non-response or incomplete/unsatisfactory work",
+     "pdf_page": 3,
+     "rule": "schedule_a_text",
+     "excerpt": "$100 per day/incident for failure to respond to a work order within two business days. $75 Per Hour for failure to respond to an emergency work order within 4 hours $100 per day if Contractor fails to respond to a routine (non-emergency) repair service request within two business days.",
+     "excerpt_sha256": "9fb77b0d3272cba0144baa9322d9adb6559979c0f7dd0d27bf3253ec279238c7"
+    },
+    {
+     "id": "labor-law",
+     "role": "labor_compliance",
+     "subject": "Labor law and living wage requirements",
+     "applicability": "required",
+     "value": "New York Labor Law § 220 (prevailing wage)",
+     "basis": "one option marked",
+     "condition": null,
+     "pdf_page": 4,
+     "rule": "schedule_a_checkbox",
+     "anticipated_trades": [
+      "Field Engineer",
+      "Electrician",
+      "Plumber"
+     ],
+     "excerpt": "☐N/A -Electrician ☒NY LABOR LAW 220 -Plumber ☐NY Labor Law 230 ☐Living Wage",
+     "excerpt_sha256": "0ec57d497314d1681b2071a71aafd169a4058c1bdb5da2f548180fb84b6faa38"
+    },
+    {
+     "id": "insurance-commercial-general-liability",
+     "role": "bond_insurance",
+     "subject": "Commercial General Liability",
+     "article": "Art. 15(II)(A)",
+     "applicability": "required",
+     "value": [
+      "$ 1,000,000.00 per occurrence",
+      "$ 2,000,000.00 aggregate"
+     ],
+     "basis": "marked box means required (page 5 legend)",
+     "condition": null,
+     "pdf_page": 5,
+     "rule": "schedule_a_insurance_checkbox",
+     "excerpt": "☒Commercial General Liability",
+     "excerpt_sha256": "511023b5edfeecf19a16053bd1862620fb1577f1a6b7a6763489ec35b234bdca"
+    },
+    {
+     "id": "insurance-workers-compensation",
+     "role": "bond_insurance",
+     "subject": "Workers’ Compensation",
+     "article": "Art. 15(I)",
+     "applicability": "required",
+     "value": [
+      "Statutory"
+     ],
+     "basis": "marked box means required (page 5 legend)",
+     "condition": null,
+     "pdf_page": 6,
+     "rule": "schedule_a_insurance_checkbox",
+     "excerpt": "☒Workers’ Compensation",
+     "excerpt_sha256": "6a1376928461564f971726ad0bb924d4a0dfaac7cd02042125996867db662c94"
+    },
+    {
+     "id": "insurance-disability-benefits",
+     "role": "bond_insurance",
+     "subject": "Disability Benefits Insurance",
+     "article": "Art. 15(I)",
+     "applicability": "required",
+     "value": [
+      "Statutory"
+     ],
+     "basis": "marked box means required (page 5 legend)",
+     "condition": null,
+     "pdf_page": 6,
+     "rule": "schedule_a_insurance_checkbox",
+     "excerpt": "☒Disability Benefits Insurance",
+     "excerpt_sha256": "ccb8d0515c1590425416a4f546bf8f947f31438a8c1db7f8a7d7df1946864710"
+    },
+    {
+     "id": "insurance-employers-liability",
+     "role": "bond_insurance",
+     "subject": "Employers’ Liability",
+     "article": "Art. 15(I)",
+     "applicability": "required",
+     "value": [
+      "Statutory"
+     ],
+     "basis": "marked box means required (page 5 legend)",
+     "condition": null,
+     "pdf_page": 6,
+     "rule": "schedule_a_insurance_checkbox",
+     "excerpt": "☒Employers’ Liability",
+     "excerpt_sha256": "15ec5228ed94ecb9d6789cf2d3905d12c495850222f56aef0d0502efc84d6c23"
+    },
+    {
+     "id": "insurance-jones-act",
+     "role": "bond_insurance",
+     "subject": "Jones Act",
+     "article": "Art. 15(II)(F)",
+     "applicability": "not_applicable",
+     "value": null,
+     "basis": "box unmarked",
+     "condition": null,
+     "pdf_page": 6,
+     "rule": "schedule_a_insurance_checkbox",
+     "excerpt": "☐Jones Act",
+     "excerpt_sha256": "831f4474b645bd773f8011d457c34b73b3b9f56af7fbd5defdf5fafb2ad18099"
+    },
+    {
+     "id": "insurance-longshore-harbor-workers",
+     "role": "bond_insurance",
+     "subject": "U.S. Longshoremen’s and Harbor",
+     "article": "Art. 15(II)(F)",
+     "applicability": "not_applicable",
+     "value": null,
+     "basis": "box unmarked",
+     "condition": null,
+     "pdf_page": 6,
+     "rule": "schedule_a_insurance_checkbox",
+     "excerpt": "☐U.S. Longshoremen’s and Harbor",
+     "excerpt_sha256": "7f8a6716acb80f4d1f411e1ac9d893b2144ce6b8c7450a34fc3134d7daadb8ff"
+    },
+    {
+     "id": "insurance-commercial-auto-liability",
+     "role": "bond_insurance",
+     "subject": "Commercial Auto Liability",
+     "article": "Art. 15(II)(B)",
+     "applicability": "required",
+     "value": [
+      "$1,000,000.00 per accident combined single limit"
+     ],
+     "basis": "marked box means required (page 5 legend)",
+     "condition": null,
+     "pdf_page": 6,
+     "rule": "schedule_a_insurance_checkbox",
+     "excerpt": "☒ Commercial Auto Liability",
+     "excerpt_sha256": "d7f234987e352935e72f1b733fc36fb974e0414254af186aeb380cabb04a7091"
+    },
+    {
+     "id": "insurance-contractors-pollution-liability",
+     "role": "bond_insurance",
+     "subject": "Contractors Pollution Liability",
+     "article": "Art. 15(II)(F)",
+     "applicability": "not_applicable",
+     "value": null,
+     "basis": "box unmarked",
+     "condition": null,
+     "pdf_page": 7,
+     "rule": "schedule_a_insurance_checkbox",
+     "excerpt": "☐Contractors Pollution Liability",
+     "excerpt_sha256": "218abb8cd799ea2e3400b94e20429b0d357c67f1d619ad40d2ca0bb4509349b6"
+    },
+    {
+     "id": "insurance-marine-protection-indemnity",
+     "role": "bond_insurance",
+     "subject": "Marine Protection and Indemnity",
+     "article": "Art. 15(II)(F)",
+     "applicability": "not_applicable",
+     "value": null,
+     "basis": "box unmarked",
+     "condition": null,
+     "pdf_page": 8,
+     "rule": "schedule_a_insurance_checkbox",
+     "excerpt": "☐ Marine Protection and Indemnity",
+     "excerpt_sha256": "feaf75d1eb702642828324a865a83e4f95abe46d71fd3d98fc4d8d31c2e629a5"
+    },
+    {
+     "id": "insurance-hull-machinery",
+     "role": "bond_insurance",
+     "subject": "Hull and Machinery Insurance",
+     "article": "Art. 15(II)(F)",
+     "applicability": "not_applicable",
+     "value": null,
+     "basis": "box unmarked",
+     "condition": null,
+     "pdf_page": 8,
+     "rule": "schedule_a_insurance_checkbox",
+     "excerpt": "☐ Hull and Machinery Insurance",
+     "excerpt_sha256": "9a49ef056c7aa086bc1751d56333f4250b7d3d5b87e3dabcf2b8e947caf431e2"
+    },
+    {
+     "id": "insurance-marine-pollution-liability",
+     "role": "bond_insurance",
+     "subject": "Marine Pollution Liability",
+     "article": "Art. 15(II)(F)",
+     "applicability": "not_applicable",
+     "value": null,
+     "basis": "box unmarked",
+     "condition": null,
+     "pdf_page": 8,
+     "rule": "schedule_a_insurance_checkbox",
+     "excerpt": "☐ Marine Pollution Liability",
+     "excerpt_sha256": "460008f10f08bbb40002ff1864d1a593a0b9caf20e4b3c7abb4d46fa1a97db0c"
+    },
+    {
+     "id": "insurance-professional-liability",
+     "role": "bond_insurance",
+     "subject": "Professional Liability Insurance",
+     "article": "Art. 15(II)(C)",
+     "applicability": "not_applicable",
+     "value": null,
+     "basis": "box unmarked",
+     "condition": null,
+     "pdf_page": 8,
+     "rule": "schedule_a_insurance_checkbox",
+     "excerpt": "☐ Professional Liability Insurance",
+     "excerpt_sha256": "00402ea110cc14e10b15b45bd446fb9149c070361c0e3a21f476e19d5e75ec45"
+    },
+    {
+     "id": "insurance-personal-property",
+     "role": "bond_insurance",
+     "subject": "Personal Property Insurance",
+     "article": "Art. 15(II)(F)",
+     "applicability": "not_applicable",
+     "value": null,
+     "basis": "box unmarked",
+     "condition": null,
+     "pdf_page": 9,
+     "rule": "schedule_a_insurance_checkbox",
+     "excerpt": "☐ Personal Property Insurance",
+     "excerpt_sha256": "a30686620cfa492ec7666f5564076f87559a9f246ff9bba99bc46f6ef9364d94"
+    },
+    {
+     "id": "insurance-other-template-p10",
+     "role": "bond_insurance",
+     "subject": "Other insurance (blank template slots)",
+     "article": "Art. 15(II)(F)",
+     "applicability": "not_applicable",
+     "value": null,
+     "basis": "2 unchecked [OTHER] template slots with blank agency instructions",
+     "condition": null,
+     "pdf_page": 10,
+     "rule": "schedule_a_insurance_checkbox",
+     "excerpt": "(a) check the box and fill in the type of insurance in left-hand column",
+     "excerpt_sha256": "0a9942946339eb603ac4c28185b97d4e8b78b9b074429518ed1f9d3517d53a48"
+    },
+    {
+     "id": "experience-three-years",
+     "role": "eligibility_evidence",
+     "subject": "Contractor experience",
+     "applicability": "required",
+     "value": "At least 3 years testing, maintaining and repairing the named systems",
+     "basis": "stated requirement",
+     "condition": "joint venture: at least one member meets it",
+     "pdf_page": 2,
+     "rule": "schedule_a_text",
+     "excerpt": "at least 3 years of experience",
+     "excerpt_sha256": "36450be020c029c496989e889a8c23bc84fbb7156da2010f734ae98d15751447"
+    },
+    {
+     "id": "client-references",
+     "role": "eligibility_evidence",
+     "subject": "Client references",
+     "applicability": "required",
+     "value": "Names and contacts of at least two client organizations",
+     "basis": "stated requirement",
+     "condition": "before award, not with the bid",
+     "pdf_page": 2,
+     "rule": "schedule_a_text",
+     "excerpt": "Prior to award, the Contractor must submit the names and contact information of at least two (2) client organizations",
+     "excerpt_sha256": "11085406337a0836ea0c241fd848869f2f2b9f7e55c57810c27bd0c459d6787a"
+    },
+    {
+     "id": "mwbe-waiver-deadline",
+     "role": "participation_plan",
+     "subject": "M/WBE goal waiver request",
+     "applicability": "conditional",
+     "value": "7 calendar days before bids are due",
+     "basis": "stated rule",
+     "condition": "only if participation goals are set on Schedule B, which this book does not contain",
+     "pdf_page": 19,
+     "rule": "participation_notice_text",
+     "excerpt": "no later than seven (7) calendar days prior to the date and time the bids",
+     "excerpt_sha256": "a933b7aeffd092f789a9ce0791b93cab4a518ec4ebe6af72617a2c00f856c4e5"
+    },
+    {
+     "id": "mwbe-goals",
+     "role": "participation_plan",
+     "subject": "M/WBE participation goals",
+     "applicability": "unknown",
+     "value": null,
+     "basis": "goals are set on Schedule B; Schedule B is not in this document",
+     "condition": null,
+     "pdf_page": 16,
+     "rule": "participation_notice_text",
+     "excerpt": "are set forth on Schedule B, Part 1",
+     "excerpt_sha256": "dd7201d50d2dbe67f07c4e252dec66e2e17d834ad5256baeb2a2015f072f60a1"
+    },
+    {
+     "id": "submission-channel",
+     "role": "solicitation_instructions",
+     "subject": "How to submit",
+     "applicability": "required",
+     "value": "PASSPort only; no paper bids",
+     "basis": "stated instruction",
+     "condition": null,
+     "pdf_page": 1,
+     "rule": "cover_text",
+     "excerpt": "BIDS ARE TO BE SUBMITTED VIA PASSPort – the City’s digital Procurement and Sourcing Solutions Portal NO PAPER BIDS WILL BE ACCEPTED!",
+     "excerpt_sha256": "95afbe1a6482fea5d149c6af9a8dff9be93e89565f545545c0f27965e3a9e9c6"
+    }
+   ],
+   "abstentions": [
+    {
+     "id": "pre-bid-conference",
+     "pdf_page": 36,
+     "reason": "table-of-contents heading; keyword is not a requirement",
+     "creates_task": false,
+     "excerpt": "Pre-Bid Conference (Optional)",
+     "excerpt_sha256": "77ee9cff0bbbd173bb97b46dde8e9d684c3a8d4c88f3e97647bbd88fb0b0ec5b"
+    },
+    {
+     "id": "site-visit",
+     "pdf_page": 36,
+     "reason": "table-of-contents heading; keyword is not a requirement",
+     "creates_task": false,
+     "excerpt": "Site Visit",
+     "excerpt_sha256": "e1ca1f96f380e5f8d817ddc8c04f3ce18d0a0fbc396686f34db1da4aacd592e1"
+    },
+    {
+     "id": "bid-security-toc",
+     "pdf_page": 36,
+     "reason": "table-of-contents heading; keyword is not a requirement",
+     "creates_task": false,
+     "excerpt": "Bid Security",
+     "excerpt_sha256": "531b07f42942657e3f3a865f2c5a8d6c08319300f281e93682b584e40e44e5de"
+    },
+    {
+     "id": "performance-bond-toc",
+     "pdf_page": 36,
+     "reason": "table-of-contents heading; keyword is not a requirement",
+     "creates_task": false,
+     "excerpt": "Performance Bond",
+     "excerpt_sha256": "40ec4d8780af616612260b405a55f07c4ea91b1883662b71a91252d01de37064"
+    }
+   ]
+  }
+ ]
+}

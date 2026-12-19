@@ -55,6 +55,7 @@ import {
   sanitizePublicFailure,
   workSiteResolverSources,
 } from "./lib/open_notice_work_site_resolver.mjs";
+import { packetSiteDigestsFromManifest } from "./lib/open_notice_packet_pdf_site.mjs";
 
 // The snapshot reader classifies a missing local file. This builder publishes
 // that stable reason and does not keep the runner path.
@@ -71,6 +72,10 @@ const MONEY_AGENCIES_OUT = path.join(DATA_DIR, "money_procurement_agencies.json"
 const STAFFING_HIRES_OUT = path.join(DATA_DIR, "staffing_default_hires.json");
 const RFX_COMMODITY_SLICE_OUT = path.join(ROOT, PASSPORT_RFX_COMMODITY_SLICE_PATH);
 const FIXTURE_DIR = path.join(ROOT, "test", "fixtures", "batch-precompute");
+// The committed procurement document read model carries subject digests for the resident refresh;
+// the fixture is a small manifest bound to captured notice ids.
+const PROCUREMENT_DOCUMENTS_MANIFEST = path.join(DATA_DIR, "procurement_documents.json");
+const PROCUREMENT_DOCUMENTS_FIXTURE = path.join(FIXTURE_DIR, "procurement_documents_subject_digests.json");
 
 function parseArgs(argv) {
   return {
@@ -86,6 +91,25 @@ function parseArgs(argv) {
 
 async function loadFixture(name) {
   return JSON.parse(await readFile(path.join(FIXTURE_DIR, name), "utf8"));
+}
+
+/**
+ * Read packet work-site digests from a local procurement document manifest. Never
+ * fetches: an absent or unreadable manifest becomes a stated unavailable reason.
+ */
+export async function readPacketSiteDigests(filePath) {
+  let text;
+  try {
+    text = await readFile(filePath, "utf8");
+  } catch (error) {
+    if (error?.code === "ENOENT") return packetSiteDigestsFromManifest(null);
+    return { subjectDigests: null, generatedAt: null, unavailableReason: "procurement_documents_unreadable" };
+  }
+  try {
+    return packetSiteDigestsFromManifest(JSON.parse(text));
+  } catch {
+    return packetSiteDigestsFromManifest({});
+  }
 }
 
 function stableStringify(value) {
@@ -136,6 +160,7 @@ export async function buildAll({
   moneyOpenSolicitationsOnly = false,
   log = null,
   createGeocoder = createCommittedAddressGeocoder,
+  procurementDocumentsPath = null,
 } = {}) {
   const args = { dataOnly, landOnly, moneyOnly, staffingOnly, moneyOpenSolicitationsOnly };
   const results = {};
@@ -262,8 +287,11 @@ export async function buildAll({
         });
       }
     }
+    const packetSites = await readPacketSiteDigests(
+      procurementDocumentsPath || (fixture ? PROCUREMENT_DOCUMENTS_FIXTURE : PROCUREMENT_DOCUMENTS_MANIFEST),
+    );
     results.money_open_solicitations = buildMoneyOpenSolicitationsSnapshot(
-      { ...population, commodity, workSite },
+      { ...population, commodity, workSite, packetSites },
       { now },
     );
   }

@@ -6,6 +6,7 @@ import { attachOpenNoticeCommodityCategories } from "./open_notice_commodity_cat
 import { attachOpenNoticeParticipation } from "./open_notice_participation.mjs";
 import { attachOpenNoticeBidderGeography } from "../../site/open_notice_bidder_geography.mjs";
 import { NOTICE_TEXT_FIELDS, attachOpenNoticeWorkSites } from "../../site/open_notice_work_site.mjs";
+import { applyPacketPdfSites } from "./open_notice_packet_pdf_site.mjs";
 import { buildMoneyOpenPostingFactsSnapshot } from "./money_open_posting_facts.mjs";
 import {
   MONEY_DEFAULT_LIST_FIELDS,
@@ -372,7 +373,7 @@ function isValidMoneyOpenSolicitationRequestId(id) {
  * published v1 payload either way, and the default build attaches nothing.
  */
 export function buildMoneyOpenSolicitationsSnapshot(
-  { rows, sourceCount, commodity = null, workSite = null } = {},
+  { rows, sourceCount, commodity = null, workSite = null, packetSites = null } = {},
   { now = new Date(), maxRows = MONEY_OPEN_SOLICITATIONS_MAX_ROWS, maxBytes = MONEY_OPEN_SOLICITATIONS_MAX_BYTES, postingFacts = false } = {},
 ) {
   if (!Array.isArray(rows)) throw new Error("money open solicitations: rows must be an array");
@@ -438,8 +439,11 @@ export function buildMoneyOpenSolicitationsSnapshot(
       observedAt: workSite.observedAt || null,
       sourceUrl: workSite.sourceUrl || `https://data.cityofnewyork.us/d/${CITY_RECORD_DATASET}`,
     });
-    published = bidder.notices;
-    bidderGeographyCoverage = bidder.coverage;
+    // The bid packet's work site ranks directly below a resolved exact site. A missing
+    // document manifest publishes the notice-text projection with the reason stated.
+    const bridged = applyPacketPdfSites(bidder, packetSites || {});
+    published = bridged.notices;
+    bidderGeographyCoverage = bridged.coverage;
   }
   // The participation facts read the same notice text as the work site, joined by request_id
   // before the text is dropped. Additive to the v1 envelope: a separately versioned header

@@ -1,0 +1,83 @@
+{
+  "schema": "cityscroll.procurement_document_read_model.v1",
+  "generated_at": "2026-11-17T06:00:00.000Z",
+  "fixture_note": "Synthetic packet work-site digests bound to captured open-notice ids in money_open_solicitations_raw.json. Labels and source refs are illustrative, not publisher text.",
+  "subject_digests": {
+    "notice:20260130016": {
+      "rfp_id": "cr-20260130016",
+      "work_site_boroughs": null,
+      "work_site_label": null,
+      "work_site_source_ref": null
+    },
+    "notice:20260421016": {
+      "rfp_id": "cr-20260421016",
+      "work_site_boroughs": [
+        "Manhattan"
+      ],
+      "work_site_label": "Project location: 1 Centre Street, 25th Floor, New York, NY 10007, Manhattan.",
+      "work_site_source_ref": "https://example.test/packets/cr-20260421016.pdf#page=1"
+    },
+    "notice:20260514019": {
+      "rfp_id": "cr-20260514019",
+      "work_site_boroughs": [
+        "Brooklyn"
+      ],
+      "work_site_label": "Project location: 360 Adams Street, Brooklyn, New York.",
+      "work_site_source_ref": "https://example.test/packets/cr-20260514019.pdf#page=1"
+    },
+    "notice:20260821028": {
+      "rfp_id": "cr-20260821028",
+      "work_site_boroughs": [
+        "Bronx"
+      ],
+      "work_site_label": "Project location: the work will be performed at 851 Grand Concourse, Bronx, New York.",
+      "work_site_source_ref": "https://example.test/packets/cr-20260821028.pdf#page=2"
+    },
+    "notice:20260924021": {
+      "rfp_id": "cr-20260924021",
+      "work_site_boroughs": [
+        "Bronx"
+      ],
+      "work_site_label": "Project location: Lincoln Hospital, 234 East 149th Street, Bronx, NY.",
+      "work_site_source_ref": "https://example.test/packets/cr-20260924021.pdf#page=1"
+    },
+    "notice:20261014020": {
+      "rfp_id": "cr-20261014020",
+      "work_site_boroughs": [
+        "Queens"
+      ],
+      "work_site_label": "Project location: the work site is the Tallman Island Wastewater Resource Recovery Facility, 127-01 Powells Cove Boulevard, College Point, Queens.",
+      "work_site_source_ref": "https://example.test/packets/cr-20261014020.pdf#page=3"
+    },
+    "notice:20261015017": {
+      "rfp_id": "cr-20261015017",
+      "work_site_boroughs": [
+        "Manhattan"
+      ],
+      "work_site_label": "Work site: bids must be delivered to the agency contracts office in Manhattan.",
+      "work_site_source_ref": "https://example.test/packets/cr-20261015017.pdf#page=1"
+    },
+    "notice:20261026019": {
+      "rfp_id": "cr-20261026019",
+      "work_site_boroughs": [
+        "Brooklyn"
+      ],
+      "work_site_label": "Work will be performed at various locations listed in Schedule A.",
+      "work_site_source_ref": "https://example.test/packets/cr-20261026019.pdf#page=2"
+    },
+    "notice:20261027026": {
+      "rfp_id": "cr-20261027026",
+      "work_site_boroughs": [
+        "Queens"
+      ],
+      "work_site_label": "Location of work: green infrastructure will be installed at park sites in Queens Community District 12.",
+      "work_site_source_ref": "https://example.test/packets/cr-20261027026.pdf#page=4"
+    },
+    "notice:20261028024": {
+      "rfp_id": "cr-20261028024",
+      "work_site_boroughs": [],
+      "work_site_label": "Project location: Gilboa Dam, Schoharie County.",
+      "work_site_source_ref": "https://example.test/packets/cr-20261028024.pdf#page=1"
+    }
+  }
+}
