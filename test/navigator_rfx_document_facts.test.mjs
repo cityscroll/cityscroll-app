@@ -8,6 +8,8 @@ import test from "node:test";
 import {
   projectNavigatorDocumentFacts,
   extractExplicitCostEstimate,
+  extractWorkSite,
+  classifySubmissionChannel,
   readNavigatorDocumentFacts,
   summarizeNavigatorDocumentFacts,
 } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
@@ -547,7 +549,7 @@ test("generic NYC solicitation clause extraction quotes verbatim M/WBE, Schedule
     [
       ["mwbe-participation-goal", 2, "20%"],
       ["mwbe-utilization-plan", 2, "Complete and submit Schedule B (M/WBE Utilization Plan)"],
-      ["submission-channel", 2, "Submit via PASSPort (electronic only)"],
+      ["submission-channel", 2, "PASSPort"],
       ["labor-law", 3, "New York Labor Law § 220 (prevailing wage)"],
     ],
   );
@@ -643,4 +645,63 @@ test("a two-page solicitation names an explicit scope section on the heading pag
     pageCount: 1,
   });
   assert.deepEqual(image.sections.map((section) => [section.id, section.pdf_pages]), [["scope-specifications", [1, 1]]]);
+});
+
+test("page-cited channel, work site, estimate period, bond, M/WBE, events, and duration", () => {
+  const source = "https://example.test/packet.pdf";
+  assert.equal(classifySubmissionChannel("Bids must be mailed to the agency."), "Paper / Mail");
+  assert.equal(classifySubmissionChannel("Bids must be submitted via PASSPort."), "PASSPort");
+  const hq = extractWorkSite([
+    { page_number: 1, text: "Bid opening will be held at agency headquarters in Manhattan. Project location: the work will be performed in Brooklyn." },
+  ], { officialUrl: source });
+  assert.deepEqual(hq.boroughs, ["Brooklyn"]);
+  assert.equal(hq.source_ref, `${source}#page=1`);
+  assert.equal(extractWorkSite([
+    { page_number: 1, text: "Bids shall be delivered to 100 Gold Street, Manhattan." },
+  ]), null);
+
+  const reading = readNavigatorDocumentFacts({
+    document: { document_id: "recall-1", label: "Bid Booklet", official_url: source, page_count: 2 },
+    pages: [
+      {
+        page_number: 1,
+        text: [
+          "Engineer's Estimate: $1,200,000 per year",
+          "Bids must be emailed to contracts@agency.nyc.gov.",
+          "A bid bond of 5% of the bid price is required.",
+          "M/WBE participation goal of 15 percent.",
+          "Contract duration shall be 730 consecutive calendar days.",
+          "Pre-Bid Conference: December 2, 2026 at 10:00 AM.",
+          "Site Visit: December 3, 2026 at 9:00 AM.",
+          "Questions due: December 1, 2026 at 3:00 PM.",
+          "Project location: work will be performed in Queens.",
+        ].join("\n"),
+        ocr_required: false,
+      },
+      {
+        page_number: 2,
+        text: "Commercial General Liability insurance of not less than $1,000,000 per occurrence.",
+        ocr_required: false,
+      },
+    ],
+    pageCount: 2,
+  });
+  const byId = new Map(reading.facts.map((fact) => [fact.id, fact]));
+  assert.equal(byId.get("submission-channel")?.value, "Email");
+  assert.equal(byId.get("submission-channel")?.pdf_page, 1);
+  assert.equal(byId.get("explicit-cost-estimate")?.value.period, "per_year");
+  assert.equal(byId.get("explicit-cost-estimate")?.source_ref, `${source}#page=1`);
+  assert.equal(byId.get("bid-bond")?.applicability, "required");
+  assert.equal(byId.get("bid-bond")?.value, "5% of Bid");
+  assert.equal(byId.get("mwbe-participation-goal")?.value, "15%");
+  assert.equal(byId.get("period-of-performance")?.value, "730 consecutive calendar days");
+  assert.equal(byId.get("insurance-commercial-general-liability")?.pdf_page, 2);
+  assert.match(byId.get("insurance-commercial-general-liability")?.value, /\$1,000,000 per occurrence/);
+  assert.deepEqual(byId.get("work-site")?.value.boroughs, ["Queens"]);
+  assert.equal(byId.get("work-site")?.source_ref, `${source}#page=1`);
+  const events = new Map(reading.events.map((event) => [event.type, event]));
+  assert.equal(events.get("pre_bid_conference")?.local, "2026-12-02T10:00:00");
+  assert.equal(events.get("site_visit")?.local, "2026-12-03T09:00:00");
+  assert.equal(events.get("questions_deadline")?.local, "2026-12-01T15:00:00");
+  assert.equal(events.get("pre_bid_conference")?.pdf_page, 1);
 });
