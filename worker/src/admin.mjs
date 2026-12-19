@@ -118,7 +118,6 @@ import {
   SEARCH_ACTIVITY_FILTERS,
   SEARCH_ACTIVITY_FILTER_KEYS,
   SEARCH_ACTIVITY_MAX_FILTER_SCAN,
-  SEARCH_ACTIVITY_READ_PARAMS,
   SEARCH_ACTIVITY_SOURCES,
   SEARCH_SESSION_FILTERS,
   SEARCH_SESSION_FILTER_KEYS,
@@ -2147,11 +2146,10 @@ async function buildSearchActivityDeskContext(req, env) {
 
   const jsonUrl = new URL(readUrl);
   const hidden = { key: url.searchParams.get("key") || "", view: "html" };
-  for (const name of SEARCH_ACTIVITY_READ_PARAMS) {
-    if (Object.hasOwn(hidden, name)) continue;
-    const value = url.searchParams.get(name);
-    if (value) hidden[name] = value;
-  }
+  const limit = url.searchParams.get("limit");
+  if (limit) hidden.limit = limit;
+  const trafficClass = url.searchParams.get("traffic_class");
+  if (trafficClass) hidden.traffic_class = trafficClass;
   // An operator who chose the stored-receipt view beside the durable timeline
   // stays on it when applying a filter.
   if (url.searchParams.get("source") === "receipts") {

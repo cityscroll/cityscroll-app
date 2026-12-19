@@ -439,11 +439,9 @@ export function parseSearchSessionRequest(searchParams, { defaultLimit, maxLimit
 
 /** Echo of the applied durable filters, without the parsed ISO boundaries. */
 export function appliedSearchSessionFilters(filters = {}) {
-  const applied = {};
-  for (const key of SEARCH_SESSION_FILTER_KEYS) {
-    if (Object.hasOwn(filters, key)) applied[key] = filters[key];
-  }
-  return applied;
+  return Object.fromEntries(SEARCH_SESSION_FILTER_KEYS
+    .filter((key) => Object.hasOwn(filters, key))
+    .map((key) => [key, filters[key]]));
 }
 
 /**
@@ -625,9 +623,13 @@ export function groupSearchSessions(executionRows = [], interactionRows = [], { 
   };
 }
 
+function summaryRow(row, fields) {
+  return Object.fromEntries(fields.map((field) => [field,
+    ["executions", "sessions", "pogo_backs"].includes(field) ? Number(row[field] || 0) : row[field] ?? null]));
+}
+
 function summaryRows(rows = [], fields) {
-  return rows.map((row) => Object.fromEntries(fields.map((field) => [field,
-    ["executions", "sessions", "pogo_backs"].includes(field) ? Number(row[field] || 0) : row[field] ?? null])));
+  return rows.map((row) => summaryRow(row, fields));
 }
 
 /** The durable Desk model. The JSON route and the Desk panel serve this one object. */
@@ -671,14 +673,14 @@ export function buildSearchSessionTimelineModel({
  * Export lines: every stored execution column verbatim (JSON columns stay the
  * stored text a mirror can keep byte for byte), plus its interactions as stored.
  */
+function copyInteractions(rows = []) {
+  return rows.map((row) => ({ ...row }));
+}
+
 export function buildSearchActivityExportLines(executionRows = [], interactionRows = []) {
-  const byExecution = new Map();
-  for (const row of interactionRows) {
-    if (!byExecution.has(row.execution_id)) byExecution.set(row.execution_id, []);
-    byExecution.get(row.execution_id).push({ ...row });
-  }
+  const byExecution = Map.groupBy(interactionRows, (row) => row.execution_id);
   return executionRows.map((row) => {
-    const interactions = byExecution.get(row.execution_id) || [];
+    const interactions = copyInteractions(byExecution.get(row.execution_id) || []);
     return {
       schema: SEARCH_ACTIVITY_EXPORT_SCHEMA,
       ...row,

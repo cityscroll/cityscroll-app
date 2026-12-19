@@ -1203,6 +1203,144 @@
       "evidence_digest": "ca5417efe9e3143a1f015da8bc42ade356ec8ac8f2c08923342e6ba460f7d64b",
       "expires_at": "2027-12-31",
       "code_digest": "9b11ad11cbcb263eb2beb44cb99e7350fd4eeabc1832eb410c51ac566cd0ebc3"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/admin.mjs",
+      "symbol": "renderAdminStatsPage",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_rows": 2000,
+        "unit": "private desk aggregate rows"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "Render the operator-only Product Activity page from bounded aggregate rows; the panel sorts a handful of daily and channel keys before emitting static HTML, and runs behind the operator key with no public or resident read path.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "1bbd50b685218dcf2e7477f7dfd2b05daa73f091b2772e78ec1b662039cc5f4f",
+          "revisions": {
+            "incumbent": "origin/main@63caab0fed4f727955a81e325870edf51f37da04",
+            "candidate": "convoy/bc-03-app-desk-search-session-timeline"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 56.305,
+          "samples": [
+            104.74425,
+            89.112792,
+            77.404166,
+            76.116667,
+            80.228083,
+            78.623042,
+            79.430958
+          ],
+          "median": 79.430958
+        }
+      },
+      "evidence_digest": "29494b48032bf48171d32699fad5da7dc20ff46bb315b149e78a597a571e6417",
+      "expires_at": "2027-12-31",
+      "code_digest": "095f8878d90eebb94da00d23de5d6eb07567b0eaec36ded485fe782339e5f5fd"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/search_activity_view.mjs",
+      "symbol": "orderSessionTimeline",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_executions": 2000,
+        "max_interactions": 2000,
+        "unit": "telemetry rows in one search session"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "Order one operator-opened search session's stored executions and interactions by sequence and time for the private Desk timeline; bounded by the desk page's retained D1 telemetry rows and never runs on a public or resident read path.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "8205ef0a3d5f31176cc93be863fe4135069a01e45e40f764f33ba1148e383f37",
+          "revisions": {
+            "incumbent": "origin/main@63caab0fed4f727955a81e325870edf51f37da04",
+            "candidate": "convoy/bc-03-app-desk-search-session-timeline"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 72.085,
+          "samples": [
+            2.088959,
+            1.487,
+            2.421125,
+            1.265416,
+            1.255625,
+            1.34725,
+            1.393
+          ],
+          "median": 1.393
+        }
+      },
+      "evidence_digest": "e9806f998e678b976378fcb583e8040bf3529d29151750e770b96ae504391e98",
+      "expires_at": "2027-12-31",
+      "code_digest": "627cece64c6814b52f31413457d65b705de1ca8a5288ba80bbe4eb35d5854fec"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/search_activity_view.mjs",
+      "symbol": "groupSearchSessions",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_sessions": 100,
+        "max_executions": 2000,
+        "max_interactions": 2000,
+        "unit": "telemetry rows in one desk page"
+      },
+      "budget": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "rationale": "Group the bounded page of stored D1 search telemetry into sessions, sequence order and reformulation chains for the private operator Desk timeline; the D1 query already filters, joins and limits sessions, and the result is never a public or resident read path.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "00d40c181a9e990eedc737a3cb4bdcd4d1460f4a5b262ccd16c2d6803edeabdd",
+          "revisions": {
+            "incumbent": "origin/main@63caab0fed4f727955a81e325870edf51f37da04",
+            "candidate": "convoy/bc-03-app-desk-search-session-timeline"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 75.225,
+          "samples": [
+            2.744584,
+            4.297875,
+            2.199833,
+            2.044666,
+            2.010625,
+            3.149167,
+            1.989542
+          ],
+          "median": 2.199833
+        }
+      },
+      "evidence_digest": "7eab56ae54b6ddc45b4a7637ce7b502b3792bf011a38e7880011990d06bb3209",
+      "expires_at": "2027-12-31",
+      "code_digest": "b71263d2160f5e78630abaa9a9f3bc21aec7d2ac6f61f622bbbfcaf88dddddab"
     }
   ]
 }
