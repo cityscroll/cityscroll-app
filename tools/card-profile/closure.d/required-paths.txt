@@ -496,6 +496,7 @@ site/data/non_council_outcome_sources/community_board_committees.json
 site/data/ontology_inventory_baseline.json
 site/data/people_examples.json
 site/data/performance-classification-manifest.v1.json
+site/data/procurement_plan_index.json
 site/data/property_domain_observations.json
 site/data/regulatory_agenda.json
 site/data/rule_versions.json
@@ -1144,6 +1145,7 @@ test/fixtures/legistar/upcoming_contracts_22691.json
 test/fixtures/near_you_coverage_semantics.v1.json
 test/fixtures/oath/daily-calendar-2026-09-15.csv
 test/fixtures/passport/rfx_commodity_sample.js
+test/fixtures/procurement_plans/plan_listing_shard_0.fixture.json
 test/fixtures/procurement_search/golden_cohort.json
 test/fixtures/repository_governance/positive/test-example.mjs
 test/fixtures/rules_stage/20260728026.json
@@ -2369,6 +2371,7 @@ worker/src/performance_events.mjs
 worker/src/pins.mjs
 worker/src/prefs.mjs
 worker/src/prior_cycle.mjs
+worker/src/procurement_plans.mjs
 worker/src/project_connections.mjs
 worker/src/property.mjs
 worker/src/public_relationship_graph.mjs
