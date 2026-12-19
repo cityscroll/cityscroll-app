@@ -6,8 +6,8 @@
   "representation": "family-sharded-compressed",
   "shard_schema": "cityscroll.keyword_search_index_shard.v1",
   "logical_index": {
-    "sha256": "c825a00e35c85545bf6573c1074b91778c8d374513c6d476daab15d75131335a",
-    "bytes": 86856725,
+    "sha256": "65c599def7f990dcad0e47743a3a8c1ac85f9d2bc607309d36224c7c3fd66396",
+    "bytes": 86856581,
     "family_count": 12,
     "document_count": 24071
   },
@@ -70,26 +70,26 @@
       "path": "agencies.json.br",
       "gzip_path": "agencies.json.gz",
       "document_count": 89,
-      "uncompressed_bytes": 214276,
-      "gzip_bytes": 10891,
-      "brotli_bytes": 9046,
-      "sha256": "3b85a73bd7f19f7c2d7e49edfa65fcecd89dc53dea7a51e065ed9db924a1928f",
-      "gzip_sha256": "b604c9280a9d78c240f417240da3cea9d40861d5b50543eb619dfb7b224f6630",
-      "brotli_sha256": "74b76187990cc2e64c2f8505e495e1fd526ad1ec210396467b0c009c2ad95b29",
-      "receipt_sha256": "71762810d90a26c42224b56e4b3e5e4824d74601dd1bb4bcd0d9bbdd38085961"
+      "uncompressed_bytes": 214204,
+      "gzip_bytes": 10890,
+      "brotli_bytes": 9044,
+      "sha256": "2a172a22472fc80e98ab54622ef3ca436f74e9171cc5964b9afb61f11c8d3b15",
+      "gzip_sha256": "e9f2e080be3c0417d5303c068fff64c829b8c725a906b996fd7af9048822b559",
+      "brotli_sha256": "cf5780f590100c810d86c6f9e866d65f9b0a4fdeae52e2e89919a595f578e6e3",
+      "receipt_sha256": "beb1881b64e2c1a0f4cb4ef163ec77be763357685c2ed32767fa960a9b5c0c3a"
     },
     {
       "family": "people-organizations",
       "path": "people-organizations.json.br",
       "gzip_path": "people-organizations.json.gz",
       "document_count": 89,
-      "uncompressed_bytes": 214300,
+      "uncompressed_bytes": 214228,
       "gzip_bytes": 10907,
       "brotli_bytes": 9055,
-      "sha256": "c0e9c01891f45dd88efe29328a4e00f0059783ff9de0648800ce4ec56032237f",
-      "gzip_sha256": "b31eee1b42d4ea026ac8acb05d8b01c45381daff25732b745a918f1af4bc97f8",
-      "brotli_sha256": "04c6cee4af1bd0e3981edc779537546c54adcdcab8406dee2f446db060b73782",
-      "receipt_sha256": "51bee7326b55e341c0a27237196751d8ced73e371f497469fc0a1b99461c05e7"
+      "sha256": "e6a7e0f7387374536a25bb976a5c2b58e3e68df90ef3461636e6fc89b79429c8",
+      "gzip_sha256": "48e98a425458aca67ef5691ffe521aeeddc127cdeb577149e38ac17c3c756733",
+      "brotli_sha256": "54a5e91992a818baff80b5af8d5660571a3f4a9347bd9f8eebf027bd08d5526a",
+      "receipt_sha256": "5bed7d7f443c5197244b051234f6bdf51359c0e0bccf825f27ee9d36b08fad11"
     },
     {
       "family": "vendors",

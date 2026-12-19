@@ -4,12 +4,12 @@
   "datasets": [
     {
       "dataset_id": "agency-constellation-lookup",
-      "release_id": "20261217T010138Z-3bb7c26470a4",
+      "release_id": "20261219T133041Z-0ee4c5cbf58f",
       "files": [
         {
           "path": "site/data/agency_constellation_lookup.json",
-          "sha256": "3bb7c26470a476640832455cf3124bb92abca9e71ddbdb1fe1fb1946eb004f2b",
-          "bytes": 1846628
+          "sha256": "6003324b4bf76a7509f5e1543398ae5512e8add61cc970c9262049f44dc6a127",
+          "bytes": 1844746
         }
       ]
     },
@@ -695,11 +695,11 @@
     },
     {
       "dataset_id": "process-conformance-lookup",
-      "release_id": "20261217T010138Z-d60583d82f20",
+      "release_id": "20261219T133045Z-a7e47efad993",
       "files": [
         {
           "path": "site/data/process_conformance_lookup.json",
-          "sha256": "d60583d82f205de90eeac50db05a244794ac5578c56b243c25e6148c1c962810",
+          "sha256": "f5de775ba79bb285540229f3da9e5cceb3a36e68ac94fb27f9a0a174c25b23b2",
           "bytes": 2683532
         }
       ]
