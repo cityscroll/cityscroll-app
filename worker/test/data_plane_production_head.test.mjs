@@ -3,7 +3,13 @@ import { createHash } from "node:crypto";
 import test from "node:test";
 
 import { createChannelManifestLoader, handleDataPlaneRequest } from "../src/lib/data_plane_origin.mjs";
-import { PRODUCTION_HEAD_SCHEMA, SERVED_PART_TARGETS, SERVED_PATH_TARGETS } from "../src/lib/data_plane_production_head.mjs";
+import {
+  PROCUREMENT_DELIVERY_RECEIPT_SCHEMA,
+  PRODUCTION_HEAD_SCHEMA,
+  SERVED_PART_TARGETS,
+  SERVED_PATH_TARGETS,
+  productionProofKey,
+} from "../src/lib/data_plane_production_head.mjs";
 import { CHANNEL_SCHEMA } from "../src/lib/data_plane_manifest.mjs";
 
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
@@ -401,7 +407,7 @@ const PROCUREMENT_SHARD_DIR = "data/shared_procurement_read_model/";
  * extra parts bound in that member's manifest, each stored once by digest.
  * `mutateModelManifest` rewrites the read model manifest before it is hashed.
  */
-function buildProcurementFixture({ extraMembers = [], mutateModelManifest = null } = {}) {
+function buildProcurementFixture({ extraMembers = [], mutateModelManifest = null, withProof = true } = {}) {
   const shards = Object.fromEntries(["000", "001"].map((shardId) => [
     `shared_procurement_read_model/shard-${shardId}.json`,
     Buffer.from(JSON.stringify({
@@ -506,7 +512,46 @@ function buildProcurementFixture({ extraMembers = [], mutateModelManifest = null
   const head = Buffer.from(JSON.stringify(headDoc));
   entries["production/heads/procurement.json"] = head;
 
-  return { payloads, shards, head, headDoc, membersMap, descriptorSha, entries };
+  const proofDoc = {
+    schema: PROCUREMENT_DELIVERY_RECEIPT_SCHEMA,
+    source: "installed",
+    installed: true,
+    observed_at: "2026-12-18T12:05:00.000Z",
+    changed_at: "2026-12-18T11:00:00.000Z",
+    group: "procurement",
+    members: [
+      "contracts-award-links",
+      "contracts-procurement-query",
+      "contracts-procurement-rows",
+      "open-notice-document-listings",
+      "open-procurement-documents",
+    ],
+    producer: "c".repeat(40),
+    app: "b".repeat(40),
+    epoch: headDoc.epoch,
+    generation: headDoc.group_id,
+    group_id: headDoc.group_id,
+    vintage: observedAt,
+    publication: descriptorSha,
+    descriptor: descriptorSha,
+    consumers: { App: "b".repeat(40), Product: "d".repeat(40) },
+    fixture: false,
+    merge: false,
+    skipped: false,
+    head: {
+      generation: headDoc.generation,
+      version: headDoc.version,
+      epoch: headDoc.epoch,
+      writer: headDoc.writer,
+      producer_commit: headDoc.producer_commit,
+      descriptor_sha256: headDoc.descriptor_sha256,
+      previous_group_id: null,
+    },
+  };
+  const proof = Buffer.from(JSON.stringify(proofDoc));
+  if (withProof) entries[productionProofKey("production", "procurement")] = proof;
+
+  return { payloads, shards, head, headDoc, proof, proofDoc, membersMap, descriptorSha, entries };
 }
 
 /**
@@ -586,6 +631,57 @@ test("procurement documents and shards keep the incumbent channel route while pr
   );
   assert.equal(missingPublic.status, 404);
   assert.equal((await missingPublic.json()).error, "no_active_group");
+});
+
+test("procurement head keeps the incumbent route until its stored delivery receipt names it", async () => {
+  const incumbent = buildProcurementIncumbent();
+  const fx = buildProcurementFixture({ withProof: false });
+  const proofKey = productionProofKey("production", "procurement");
+  assert.equal(fx.entries[proofKey], undefined);
+
+  const noProofEnv = procurementEnv({ ...incumbent.entries, ...fx.entries });
+  await assertServesProcurementIncumbent(noProofEnv, incumbent, "head without proof");
+  const publicHead = await handleDataPlaneRequest(
+    new Request("https://cityscroll.org/data/releases/public/procurement/head.json"),
+    noProofEnv,
+  );
+  assert.equal(publicHead.status, 200);
+  assert.deepEqual(Buffer.from(await publicHead.arrayBuffer()), fx.head);
+
+  const proofDoc = fx.proofDoc;
+  const moved = { ...proofDoc, generation: "20261218T110000Z-000000000000", group_id: "20261218T110000Z-000000000000" };
+  const mismatches = {
+    "wrong schema": { ...proofDoc, schema: "cityscroll.procurement_delivery_proof.v1" },
+    "not installed": { ...proofDoc, source: "shadow", installed: false },
+    "fixture receipt": { ...proofDoc, fixture: true },
+    "merge receipt": { ...proofDoc, merge: true },
+    "skipped receipt": { ...proofDoc, skipped: true },
+    "another group": { ...proofDoc, group: "checkbook" },
+    "another generation": moved,
+    "another producer": { ...proofDoc, producer: "d".repeat(40) },
+    "producer equals app": { ...proofDoc, producer: proofDoc.app },
+    "another descriptor": { ...proofDoc, descriptor: "e".repeat(64) },
+    "another publication": { ...proofDoc, publication: "e".repeat(64) },
+    "epoch above the head": { ...proofDoc, epoch: proofDoc.epoch + 1 },
+    "missing required member": { ...proofDoc, members: proofDoc.members.filter((id) => id !== "contracts-award-links") },
+    unreadable: Buffer.from("{not-json"),
+  };
+  for (const [label, proof] of Object.entries(mismatches)) {
+    const bytes = Buffer.isBuffer(proof) ? proof : Buffer.from(JSON.stringify(proof));
+    const env = procurementEnv({ ...incumbent.entries, ...fx.entries, [proofKey]: bytes });
+    await assertServesProcurementIncumbent(env, incumbent, label);
+  }
+
+  const provedEnv = procurementEnv({ ...incumbent.entries, ...fx.entries, [proofKey]: fx.proof });
+  for (const [datasetId, path] of Object.entries(PROCUREMENT_PATHS)) {
+    const res = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${path}`), provedEnv);
+    assert.equal(res.status, 200, path);
+    assert.equal(res.headers.get("x-cityscroll-data-plane"), "r2-group-head", path);
+    assert.equal(res.headers.get("x-cityscroll-data-release"), `${datasetId}@${fx.membersMap[datasetId]}`, path);
+    assert.equal(res.headers.get("x-cityscroll-group-generation"), "3", path);
+    assert.equal(res.headers.get("x-cityscroll-group-epoch"), "2", path);
+    assert.deepEqual(Buffer.from(await res.arrayBuffer()), fx.payloads[datasetId], path);
+  }
 });
 
 test("procurement documents serve from a verified production/heads/procurement.json and match the origin by SHA-256", async () => {

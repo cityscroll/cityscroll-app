@@ -3,17 +3,22 @@
  *
  * Keeps incumbent `channels/<channel>.json` routing (and Pages fallback)
  * untouched until a valid release head exists under
- * `${channel}/heads/<group>.json`, and exposes bounded public readback routes
- * under `/data/releases/public/` for independent origin verification without
- * changing the deployed Worker build.
+ * `${channel}/heads/<group>.json` (and, for `procurement`, until its stored
+ * delivery receipt names that head), and exposes bounded public readback
+ * routes under `/data/releases/public/` for independent origin verification
+ * without changing the deployed Worker build.
  */
 
 import { readsResidualFamilyFromDataPlane } from "./data_plane_ownership.mjs";
 
 export const PRODUCTION_HEAD_SCHEMA = "cityscroll.release_group_head.v1";
 export const RESIDUAL_MEMBER_SCHEMA = "cityscroll.residual_release_member.v1";
+export const PROCUREMENT_DELIVERY_RECEIPT_SCHEMA = "cityscroll.procurement_delivery_receipt.v1";
+export const productionProofKey = (channel, group) => `${channel}/proofs/${group}.json`;
 
 const SHA256_RE = /^[a-f0-9]{64}$/;
+const COMMIT_RE = /^[a-f0-9]{40}$/;
+const PROOF_HEAD_GROUPS = new Set(["procurement"]);
 const NO_STORE = {
   "cache-control": "no-store",
   "access-control-allow-origin": "*",
@@ -556,6 +561,39 @@ function isValidGroupHead(head, channel, group) {
   );
 }
 
+/**
+ * True when an installed delivery receipt names exactly the served head, the
+ * same rule Data's reader applies before selecting a Data-published group.
+ * A missing, malformed, fixture, merge, or different-head receipt keeps the
+ * reader on the incumbent route.
+ */
+export function receiptNamesProductionHead(receipt, head, group) {
+  if (!receipt || typeof receipt !== "object" || Array.isArray(receipt)) return false;
+  if (receipt.schema !== PROCUREMENT_DELIVERY_RECEIPT_SCHEMA) return false;
+  if (receipt.source !== "installed" || receipt.installed !== true) return false;
+  if (receipt.group !== group) return false;
+  if (receipt.fixture === true || receipt.merge === true || receipt.skipped === true) return false;
+  if (!COMMIT_RE.test(receipt.producer || "") || !COMMIT_RE.test(receipt.app || "")) return false;
+  if (receipt.producer === receipt.app) return false;
+  if (receipt.group_id !== undefined && receipt.group_id !== head.group_id) return false;
+  if (receipt.generation !== head.group_id) return false;
+  if (receipt.producer !== head.producer_commit) return false;
+  if (receipt.descriptor !== head.descriptor_sha256) return false;
+  if (receipt.publication !== undefined && receipt.publication !== head.descriptor_sha256) return false;
+  const required = GROUP_REQUIRED_MEMBERS[group] || [];
+  if (!Array.isArray(receipt.members) || !required.every((memberId) => receipt.members.includes(memberId))) return false;
+  if (!Number.isInteger(receipt.epoch) || receipt.epoch < 2) return false;
+  return Number.isInteger(head.epoch) && head.epoch >= receipt.epoch;
+}
+
+async function productionHeadProofAccepted(env, channel, group, head) {
+  if (!PROOF_HEAD_GROUPS.has(group)) return true;
+  const proofObj = await env.DATA_PLANE.get(productionProofKey(channel, group));
+  if (!proofObj) return false;
+  const receipt = await readR2Json(proofObj);
+  return receiptNamesProductionHead(receipt, head, group);
+}
+
 function ifNoneMatchMatches(request, etag) {
   const header = request.headers.get("if-none-match");
   return Boolean(header && header.split(",").map((tag) => tag.trim()).includes(etag));
@@ -583,6 +621,11 @@ function notFoundResponse(error, extra = {}) {
  * and its parts are one generation: with a verified head, a part path is
  * answered from that head or not at all, and never from the channel route an
  * earlier generation left behind.
+ *
+ * A `procurement` head is used only while its stored installed delivery
+ * receipt at `${channel}/proofs/procurement.json` names it. Without that
+ * receipt every procurement path, parts included, keeps the incumbent route,
+ * so App readers do not move before the delivery proof selects the group.
  */
 export async function handleProductionHeadDataRequest(request, env, servedPath) {
   const target = resolveServedTarget(servedPath);
@@ -597,6 +640,7 @@ export async function handleProductionHeadDataRequest(request, env, servedPath) 
 
   const head = await readR2Json(headObj);
   if (!isValidGroupHead(head, channel, group)) return null;
+  if (!await productionHeadProofAccepted(env, channel, group, head)) return null;
 
   const releaseId = head.members[datasetId];
   const descriptorObj = await env.DATA_PLANE.get(`${channel}/objects/${head.descriptor_sha256}`);
