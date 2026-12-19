@@ -77,7 +77,7 @@ const BOROUGH_ALIASES = Object.freeze({
 });
 
 const BOROUGH_NAME_RE = /\b(New York County|Bronx County|Kings County|Queens County|Richmond County|Staten Island|Manhattan|Bronx|Brooklyn|Queens)\b/gi;
-const COMMUNITY_DISTRICT_RE = /\b(MN|BX|BK|QN|SI)\s?0?([1-9]|1[0-8])\b/g;
+const BIDDER_COMMUNITY_DISTRICT_RE = /\b(MN|BX|BK|QN|SI)\s?0?([1-9]|1[0-8])\b/g;
 const COMMUNITY_DISTRICT_BOROUGH = Object.freeze({
   MN: "Manhattan",
   BX: "Bronx",
@@ -348,7 +348,7 @@ function boroughMatches(text) {
     const borough = BOROUGH_ALIASES[match[1].toLowerCase()];
     if (borough) matches.push({ borough, token: match[1] });
   }
-  for (const match of text.matchAll(COMMUNITY_DISTRICT_RE)) {
+  for (const match of text.matchAll(BIDDER_COMMUNITY_DISTRICT_RE)) {
     const borough = COMMUNITY_DISTRICT_BOROUGH[match[1].toUpperCase()];
     if (borough) matches.push({ borough, token: match[0] });
   }
