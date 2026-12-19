@@ -25,6 +25,7 @@ import {
   adoptProcurementInputPins,
   checkProcurementInputPins,
   describePinSetCoverage,
+  pinSetCoverage,
   proposeProcurementInputPins,
 } from "../tools/refresh_procurement_input_pins.mjs";
 
@@ -219,4 +220,78 @@ test("both producer rails gate promotion on the pin set, and both delivery paths
   assert.ok(adopt > 0 && adopt < tail.indexOf("tools/hydrate_contracts_awards_release.mjs --disposable-tree"));
   assert.ok(adopt < tail.indexOf("rebuild-committed-read-models.mjs"), "the pin advances before the read models are rebuilt");
   assert.match(tail, /git add -u -- "\$procurement_input_pin"/);
+});
+
+// A real promoted group manifest, extracted verbatim from production group
+// 20261219T115949Z-c911acbf578a: the descriptor and the sealed source cohort of
+// its shared_procurement_read_model.json manifest.
+const REAL_GROUP = JSON.parse(readFileSync(
+  path.join(REPO, "test/fixtures/procurement_release_groups/20261219T115949Z-c911acbf578a.json"),
+  "utf8",
+));
+
+const STALE_PIN_ROWS = {
+  spine: { release_id: "objects-710a21a1c637", sha256: "b835f77dad8102f6ef6f2790f19fe0e02bbce0032d6407a5239c98725621f48d", bytes: 28166225 },
+  awards: { release_id: "objects-ae325013b339", sha256: "8aaefcd81fd62841b8b414762a42db446447c3fd9eeeca4de82b38b541d28501", bytes: 19753584 },
+};
+
+function stalePin() {
+  const pin = JSON.parse(readFileSync(path.join(REPO, CONTRACTS_AWARDS_PIN), "utf8"));
+  for (const [role, datasetId] of [["spine", "procurement-spine-sources"], ["awards", "ocp-awards-warehouse-lookup"]]) {
+    const row = pin.datasets.find((entry) => entry.dataset_id === datasetId);
+    const stale = STALE_PIN_ROWS[role];
+    row.release_id = stale.release_id;
+    row.files = [{ ...row.files[0], sha256: stale.sha256, bytes: stale.bytes }];
+  }
+  return pin;
+}
+
+function makeRealCohortTree({ pin, withModel, overwrittenInputs }) {
+  const root = mkdtempSync(path.join(os.tmpdir(), "procurement-real-group-"));
+  const mtaBytes = readFileSync(path.join(REPO, MTA_SOURCE_PATH));
+  write(root, MTA_SOURCE_PATH, mtaBytes);
+  write(root, CONTRACTS_AWARDS_PIN, `${JSON.stringify(pin, null, 2)}\n`);
+  if (withModel) {
+    write(root, READ_MODEL_PATH, JSON.stringify(REAL_GROUP.manifest));
+    const spine = REAL_GROUP.manifest.source_cohort.sources.find((source) => source.role === "spine");
+    const awards = REAL_GROUP.manifest.source_cohort.sources.find((source) => source.role === "awards");
+    write(root, spine.path, overwrittenInputs ? '{"spine":"advanced by a later cohort"}\n' : "{}");
+    write(root, awards.path, overwrittenInputs ? '{"awards":"advanced by a later cohort"}\n' : "{}");
+  }
+  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^GIT_(DIR|WORK_TREE|INDEX_FILE)$/.test(name)));
+  execFileSync("git", ["init", "--quiet"], { cwd: root, env });
+  execFileSync("git", ["add", "-A"], { cwd: root, env });
+  execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "--quiet", "-m", "base"], { cwd: root, env });
+  return { root, done: () => rmSync(root, { recursive: true, force: true }) };
+}
+
+test("the committed pin reproduces a real promoted group manifest, and the delivery tail adopts it after later cohorts advance the inputs", () => {
+  const producerPin = JSON.parse(readFileSync(path.join(REPO, CONTRACTS_AWARDS_PIN), "utf8"));
+  const producer = makeRealCohortTree({ pin: producerPin, withModel: true, overwrittenInputs: true });
+  const delivery = makeRealCohortTree({ pin: stalePin(), withModel: false, overwrittenInputs: false });
+  try {
+    // A later cohort rewrote the spine and awards lookup after promotion, so
+    // the promotion gate's on-disk check no longer matches the sealed model.
+    const gate = checkProcurementInputPins({ sourceRoot: producer.root, worktree: producer.root });
+    assert.equal(gate.reproducible, false);
+    assert.match(gate.reason, /do not match the sealed source cohort/);
+
+    // The producer's pin still names its sealed cohort, so the delivery tail
+    // carries the real rows into the checkout instead of keeping the stale pin.
+    const receipt = adoptProcurementInputPins({ sourceRoot: producer.root, worktree: delivery.root });
+    assert.equal(receipt.status, "adopted");
+    const delivered = JSON.parse(readFileSync(path.join(delivery.root, CONTRACTS_AWARDS_PIN), "utf8"));
+    for (const [role, datasetId] of [["spine", "procurement-spine-sources"], ["awards", "ocp-awards-warehouse-lookup"]]) {
+      const source = REAL_GROUP.manifest.source_cohort.sources.find((entry) => entry.role === role);
+      const row = delivered.datasets.find((entry) => entry.dataset_id === datasetId);
+      assert.deepEqual(row.files, [{ path: source.path, sha256: source.sha256, bytes: source.bytes }]);
+    }
+    // The committed pin in this checkout names the same sealed cohort.
+    const committed = JSON.parse(readFileSync(path.join(REPO, CONTRACTS_AWARDS_PIN), "utf8"));
+    const mta = sha256Bytes(readFileSync(path.join(REPO, MTA_SOURCE_PATH)));
+    assert.equal(pinSetCoverage(REAL_GROUP.manifest.source_cohort, { pin: committed, mtaSha256: mta }).reproducible, true);
+  } finally {
+    producer.done();
+    delivery.done();
+  }
 });

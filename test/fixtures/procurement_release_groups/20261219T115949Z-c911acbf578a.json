@@ -1,0 +1,166 @@
+{
+  "schema": "cityscroll.procurement_release_group_manifest_fixture.v1",
+  "note": "Extracted verbatim from the promoted production group 20261219T115949Z-c911acbf578a: its descriptor and the sealed source cohort and coherence receipt of its shared_procurement_read_model.json manifest.",
+  "group_id": "20261219T115949Z-c911acbf578a",
+  "descriptor": {
+    "schema": "cityscroll.procurement_group_descriptor.v1",
+    "group_name": "procurement",
+    "group_id": "20261219T115949Z-c911acbf578a",
+    "schema_major": 1,
+    "derivation_hash": "c911acbf578af4c468b18df4b01983a43dfb8f22147924c57211c3fae69a9ad4",
+    "producer_commit": "7527fa35d55b6df6ab14836d4f6a0dfb5613fc1c",
+    "members": [
+      {
+        "dataset_id": "money-award-links",
+        "release_id": "20261219T115949Z-90542739dadf",
+        "manifest_sha256": "90542739dadfaab0277f88eafb233d8d7c8910db8729d1d89c7f15073e5401c0",
+        "observed_at": "2026-12-19T11:59:49.680Z",
+        "files": [
+          {
+            "path": "money_award_links.json",
+            "sha256": "83a03f4614025e8ddc36e1a15181086beb170975dfcc37c932c189bb8ea4892e",
+            "bytes": 4641380
+          }
+        ]
+      },
+      {
+        "dataset_id": "shared-procurement-read-model",
+        "release_id": "20261219T115945Z-cc5ce3796926",
+        "manifest_sha256": "cc5ce3796926028b5e22f343c2a9fda7e86826ccb37d3d9ce9679a3e27554b39",
+        "observed_at": "2026-12-19T11:59:45.428Z",
+        "files": [
+          {
+            "path": "shared_procurement_read_model.json",
+            "sha256": "2af1db46dffd242eacc1699cf568407db4e12ba110409ce32e1afe844b86db50",
+            "bytes": 12987572
+          },
+          {
+            "path": "shared_procurement_read_model/shard-000.json",
+            "sha256": "d9d8f8bad5e6385d20cbb60d37a7a251898e6dbe5a9db4487f8fb3f272ca8a2a",
+            "bytes": 18850682
+          },
+          {
+            "path": "shared_procurement_read_model/shard-001.json",
+            "sha256": "2304828d7374e5438835d6ab51b14a64315749042a49a8fe580e630973395570",
+            "bytes": 18852111
+          },
+          {
+            "path": "shared_procurement_read_model/shard-002.json",
+            "sha256": "b2ac6ba93597b0cf5c12b81d2d07bbd508edb41e436aa5f0ac919dab386d6f2d",
+            "bytes": 18851628
+          },
+          {
+            "path": "shared_procurement_read_model/shard-003.json",
+            "sha256": "dd9426cde1fb54ffb43d37523d8740704509d3efba7de897e47065eabbb07031",
+            "bytes": 18852241
+          },
+          {
+            "path": "shared_procurement_read_model/shard-004.json",
+            "sha256": "bfc06492e748800c6b7c75e0a0b7ee1b0c6fd8c64fe23f94ddeb36e1938636c0",
+            "bytes": 18864006
+          },
+          {
+            "path": "shared_procurement_read_model/shard-005.json",
+            "sha256": "02911d5ec09ccf2f57c9683eeafe67736ec271924d4d82703638b88b50b1e878",
+            "bytes": 18862912
+          },
+          {
+            "path": "shared_procurement_read_model/shard-006.json",
+            "sha256": "d6afaddca38a6b7b62482b10cace7e8f65d7b02abcd303f8ed6f619c5fe28cfb",
+            "bytes": 18860792
+          },
+          {
+            "path": "shared_procurement_read_model/shard-007.json",
+            "sha256": "40f7b1358821f1083b3ae320279fa60482ea436c5b4388f3744bce932358c1f7",
+            "bytes": 18860010
+          },
+          {
+            "path": "shared_procurement_read_model/shard-008.json",
+            "sha256": "8c875722d4a1e0f43cf1b1f8db67a650f4d712f0d69cfbf6e2dfeabae570a491",
+            "bytes": 18855271
+          },
+          {
+            "path": "shared_procurement_read_model/shard-009.json",
+            "sha256": "145ef1254cb79fb22994078ed859a8bb60a2147332cafa600d41845814438f7b",
+            "bytes": 18848780
+          },
+          {
+            "path": "shared_procurement_read_model/shard-010.json",
+            "sha256": "cb9238c35fde31be240e6832b0a8766949035d32119a15f6b236d8812554fd31",
+            "bytes": 18859839
+          },
+          {
+            "path": "shared_procurement_read_model/shard-011.json",
+            "sha256": "f1d2c21212889f511b4a2cf9db4af41f7871ddc143199f1590a33eeba21a148e",
+            "bytes": 18857701
+          },
+          {
+            "path": "shared_procurement_read_model/shard-012.json",
+            "sha256": "022a4a6d29f351638776462f9b69f562620513d9cba248b7997c58753c95bbab",
+            "bytes": 18850292
+          },
+          {
+            "path": "shared_procurement_read_model/shard-013.json",
+            "sha256": "b373d036d1630d02b60aa5f320b9744c7a81e09603692cfe9c460396bebbddd8",
+            "bytes": 18856272
+          },
+          {
+            "path": "shared_procurement_read_model/shard-014.json",
+            "sha256": "d5e4f3904acc625802f64d4640296f8c9f98990c1e1d5d72ca0aa629ce9eb8e7",
+            "bytes": 18831349
+          },
+          {
+            "path": "shared_procurement_read_model/shard-015.json",
+            "sha256": "ff154ceec58be89acf2f5ae341365476f3a9bcacee557628e423d8e4263d8f7a",
+            "bytes": 18855461
+          },
+          {
+            "path": "shared_procurement_read_model/shard-016.json",
+            "sha256": "511efd3aed9cb0522e5a7189c5e1029e94b85009f7d9893822b2e2d784822448",
+            "bytes": 18560826
+          }
+        ]
+      }
+    ]
+  },
+  "manifest": {
+    "schema": "cityscroll.shared_procurement_read_model.v1",
+    "version": 1,
+    "generated_at": "2026-12-19T11:59:45.428Z",
+    "source_cohort": {
+      "schema": "cityscroll.procurement_source_cohort.v1",
+      "version": "cityscroll.procurement_source_model.v2",
+      "sources": [
+        {
+          "role": "spine",
+          "path": "site/data/procurement_spine_sources.json",
+          "sha256": "d642fa20d9d27eb186a75e4c7968cac5d3d242b537651dde81992584a75e1f55",
+          "bytes": 27912939
+        },
+        {
+          "role": "awards",
+          "path": "site/data/ocp_awards_warehouse_lookup.json",
+          "sha256": "dfd84da7f3a55ff24394b6852ceef5cfec31e446a21fe254b928ecceb8a51cb1",
+          "bytes": 20259675
+        },
+        {
+          "role": "mta",
+          "path": "site/data/mta_procurement_sources.json",
+          "sha256": "e675aafed82b41828ee8e0a4baa00dbbfe4a449125cd6c54d323c8f19557fa33",
+          "bytes": 6293
+        }
+      ],
+      "source_model_fingerprint": "20b96a02690169e13d2437a30b991f9dbe17d673af0c8bb1286f63e26f7febcf"
+    },
+    "coherence_receipt": {
+      "schema": "cityscroll.procurement_index_coherence.v1",
+      "source_model_fingerprint": "20b96a02690169e13d2437a30b991f9dbe17d673af0c8bb1286f63e26f7febcf",
+      "generated_at": "2026-12-19T11:59:45.428Z",
+      "selected_row_count": 35089,
+      "artifact_hashes": {
+        "shared_procurement_read_model": "9cdd0fc236fe14e230d51c131ea2abdbea9f336b798b4df65923b16827372ba0",
+        "keyword_search_procurements": "39e0a02c9daad84a0432d4b6e8ad1f1f5dab49dc526ebbca8d58a9d18cbaa4e0"
+      }
+    }
+  }
+}
