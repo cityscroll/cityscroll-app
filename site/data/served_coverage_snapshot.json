@@ -53,7 +53,7 @@
   ],
   "evidence_vintage": {
     "oldest": "2026-05-26T00:00:00.000Z",
-    "newest": "2026-12-16T21:22:06.498Z"
+    "newest": "2026-12-19T11:59:45.428Z"
   },
   "domains": [
     {
@@ -69,15 +69,15 @@
           "source_id": null,
           "source_name": null,
           "state": "measured",
-          "value": 20657,
-          "evidence_vintage": "2026-12-10T22:24:26.058Z",
+          "value": 20491,
+          "evidence_vintage": "2026-12-19T11:59:45.428Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
           "sources": [
             {
               "source_id": "checkbook-contracts",
               "source_name": "Checkbook NYC registered contracts",
-              "served_records": 9489,
+              "served_records": 9299,
               "state": "measured"
             },
             {
@@ -95,7 +95,7 @@
             {
               "source_id": "city-record",
               "source_name": "City Record Online",
-              "served_records": 12705,
+              "served_records": 12686,
               "state": "measured"
             },
             {
@@ -167,8 +167,8 @@
           "source_id": "ocp-recent-contract-awards",
           "source_name": "Recent Contract Awards (OCP)",
           "state": "measured",
-          "value": 54187,
-          "evidence_vintage": "2026-12-10T00:00:00.000Z",
+          "value": 54236,
+          "evidence_vintage": "2026-12-18T00:00:00.000Z",
           "vintage_field": "source_snapshot.snapshot_date",
           "vintage_basis": "single"
         }

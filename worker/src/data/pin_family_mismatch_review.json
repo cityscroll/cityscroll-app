@@ -2,21 +2,21 @@
   "schema_version": 1,
   "version": "pin_family_mismatch_review_v1",
   "title": "PIN-family Checkbook ↔ PASSPort contract-id mismatches",
-  "observed_on": "2026-12-10",
-  "generated_at": "2026-12-10T22:24:26.058Z",
+  "observed_on": "2026-12-19",
+  "generated_at": "2026-12-19T11:59:45.428Z",
   "sources": {
     "crosswalk": "site/data/passport_checkbook_crosswalk.json",
     "spine": "site/data/procurement_spine_sources.json"
   },
   "metrics": {
-    "pin_family_id_mismatches": 146,
-    "auto_related_instrument": 137,
+    "pin_family_id_mismatches": 144,
+    "auto_related_instrument": 135,
     "needs_review": 9,
     "auto_same_contract": 0,
     "by_rule": {
       "successor_term": 78,
       "later_term_renewal": 12,
-      "fms_document_type_mismatch": 47
+      "fms_document_type_mismatch": 45
     },
     "public_same_contract_rule": "contract_id_exact only; PIN-family id mismatches are not sold as the same contract"
   },
@@ -1042,7 +1042,7 @@
           "agency": "Department of Social Services",
           "current_amount": 8152305,
           "original_amount": 8152305,
-          "spent_amount": 674448.66,
+          "spent_amount": 1005807.17,
           "start": "2026-07-01",
           "end": "2027-06-30",
           "registered": "2026-08-03",
@@ -4877,7 +4877,7 @@
           "agency": "Department of Information Technology and Telecommunications",
           "current_amount": 96500000,
           "original_amount": 96500000,
-          "spent_amount": 10230776.23,
+          "spent_amount": 10320692.34,
           "start": "2026-07-01",
           "end": "2030-06-30",
           "registered": "2026-09-18",
@@ -5801,124 +5801,6 @@
         },
         "amount_ratio": 0.006564102564102564,
         "term_gap_days": -1182
-      }
-    },
-    {
-      "pair_id": "pf:CTA184620267202221::MMA1-846-20258801159",
-      "identity_class": "related_instrument",
-      "label_source": "rule",
-      "rule": "fms_document_type_mismatch",
-      "rationale": "Checkbook CTA1 and PASSPort MMA1 are different FMS document types sharing a PIN (requirement contract / task order vs master agreement, or another instrument pair). They are related, not the same registered contract.",
-      "evidence": {
-        "pin": "84622P8004KXLR001",
-        "epin": "84622P8004KXLR001",
-        "join_method": "pin_epin_exact",
-        "checkbook": {
-          "contract_id": "CTA184620267202221",
-          "subject_ref": "contract:CTA184620267202221",
-          "source_record_id": "checkbook:contract:CTA184620267202221",
-          "vendor": "MP ENGINEERS AND ARCHITECTS PC",
-          "agency": "Department of Parks and Recreation",
-          "current_amount": 63420,
-          "original_amount": 63420,
-          "spent_amount": 560,
-          "start": "2025-12-12",
-          "end": "2027-08-12",
-          "registered": "2025-12-03",
-          "status": "registered",
-          "fms": {
-            "type": "CTA1",
-            "agency": "846",
-            "form": "compact"
-          }
-        },
-        "passport": {
-          "contract_id": "MMA1-846-20258801159",
-          "subject_ref": "contract:MMA1-846-20258801159",
-          "source_record_id": "passport:contract:MMA1-846-20258801159",
-          "vendor": "MP ENGINEERS AND ARCHITECTS PC",
-          "agency": "DEPARTMENT OF PARKS AND RECREATION",
-          "current_amount": 625000,
-          "award_amount": 625000,
-          "paid_amount": 0,
-          "start": "2024-08-30",
-          "end": "2027-08-29",
-          "registered": "2024-08-06",
-          "status": "Registered",
-          "title": "CNYG-322MR Special Inspections & Laboratory Testing Renewal",
-          "procurement_method": "Renewal",
-          "fms": {
-            "type": "MMA1",
-            "agency": "846",
-            "form": "hyphen"
-          }
-        },
-        "vendor_same": true,
-        "vendor_stems": {
-          "checkbook": "MP ENGINEERS AND ARCHITECTS",
-          "passport": "MP ENGINEERS AND ARCHITECTS"
-        },
-        "amount_ratio": 0.101472,
-        "term_gap_days": -625
-      }
-    },
-    {
-      "pair_id": "pf:CTA184620267202311::MMA1-846-20268803017",
-      "identity_class": "related_instrument",
-      "label_source": "rule",
-      "rule": "fms_document_type_mismatch",
-      "rationale": "Checkbook CTA1 and PASSPort MMA1 are different FMS document types sharing a PIN (requirement contract / task order vs master agreement, or another instrument pair). They are related, not the same registered contract.",
-      "evidence": {
-        "pin": "84622P0013002R001",
-        "epin": "84622P0013002R001",
-        "join_method": "pin_epin_exact",
-        "checkbook": {
-          "contract_id": "CTA184620267202311",
-          "subject_ref": "contract:CTA184620267202311",
-          "source_record_id": "checkbook:contract:CTA184620267202311",
-          "vendor": "QUENNELL ROTHSCHILD & PARTNERS LLP",
-          "agency": "Department of Parks and Recreation",
-          "current_amount": 1424982.49,
-          "original_amount": 1424982.49,
-          "spent_amount": 206861.54,
-          "start": "2025-12-15",
-          "end": "2029-09-10",
-          "registered": "2025-12-17",
-          "status": "registered",
-          "fms": {
-            "type": "CTA1",
-            "agency": "846",
-            "form": "compact"
-          }
-        },
-        "passport": {
-          "contract_id": "MMA1-846-20268803017",
-          "subject_ref": "contract:MMA1-846-20268803017",
-          "source_record_id": "passport:contract:MMA1-846-20268803017",
-          "vendor": "QUENNELL ROTHSCHILD & PARTNERS LLP",
-          "agency": "DEPARTMENT OF PARKS AND RECREATION",
-          "current_amount": 9000000,
-          "award_amount": 9000000,
-          "paid_amount": 0,
-          "start": "2025-11-01",
-          "end": "2027-10-31",
-          "registered": "2025-10-29",
-          "status": "Registered",
-          "title": "CNYG-5422MR -Landscape Architecture Consulting Renewal",
-          "procurement_method": "Renewal",
-          "fms": {
-            "type": "MMA1",
-            "agency": "846",
-            "form": "hyphen"
-          }
-        },
-        "vendor_same": true,
-        "vendor_stems": {
-          "checkbook": "QUENNELL ROTHSCHILD PARTNERS",
-          "passport": "QUENNELL ROTHSCHILD PARTNERS"
-        },
-        "amount_ratio": 0.15833138777777778,
-        "term_gap_days": -685
       }
     },
     {
@@ -7945,7 +7827,7 @@
           "agency": "DCASDIVISION OF MUNICIPAL SUPPLY SERVICE",
           "current_amount": 66867092.43,
           "original_amount": 66867092.43,
-          "spent_amount": 5895839.9,
+          "spent_amount": 6292057.93,
           "start": "2026-08-01",
           "end": "2027-07-31",
           "registered": "2026-07-28",

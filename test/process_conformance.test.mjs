@@ -270,7 +270,7 @@ test("committed agency lifecycle lookup is reproducible and excludes synthetic c
     const requestId = row.case_id.replace(/^notice:/, "");
     const source = awards.find((award) => String(award.request_id) === requestId);
     assert.equal(source?.agency_name, "Transportation");
-    assert.equal(source?.start_date, row.event_log[0]?.occurred_at);
+    assert.equal(String(source?.start_date || "").slice(0, 10), row.event_log[0]?.occurred_at);
   }
 });
 
