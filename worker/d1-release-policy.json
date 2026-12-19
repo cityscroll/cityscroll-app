@@ -43,5 +43,9 @@
     "disable_input": "disable_incremental_publication",
     "recovery": "deploy-worker missing-snapshot rebuild; workflow_dispatch explicit rebuild for operator-directed cases",
     "ordinary_path": "delta_upsert_only"
+  },
+  "publisher": {
+    "owner": "app",
+    "return_path": "set owner back to app, then run the explicit rebuild so this repository's snapshot baseline matches the tables again"
   }
 }

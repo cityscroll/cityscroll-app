@@ -128,6 +128,9 @@ simple = { limit = 2, period = 60 }
 # calendar events before shared hearings, then refreshes the sell-facing ZAP
 # lookup, land upcoming hearings, and staffing exams so those lists are not
 # stuck behind the digest chain.
+# The 08:00 and 12:00 windows are the acquisition windows moving to the data
+# plane. Their triggers stay until every source in them has a proven
+# replacement; DATA_PLANE_ACQUIRERS below hands sources over one at a time.
 [triggers]
 crons = [
   "0 8 * * *",
@@ -149,7 +152,24 @@ MAIL_PROBE_ADDRESS = "mail-probe@cityscroll.org"
 ANALYTICS_ENVIRONMENT = "production"
 # RUM intake is independently gated. Production-only; beta/preview stay off.
 RUM_INGEST_ENABLED = "true"
-# Shadow-only identity capture. Public reads do not consume these tables.
+# Units the data plane has taken over, as comma-separated names. Both lists
+# are empty while the Worker and the static site are the incumbents; clearing a
+# list returns its units to them on the next deploy. An unknown name is ignored
+# and logged, so the incumbent keeps running.
+#   DATA_PLANE_ACQUIRERS: sources the Worker stops acquiring in the 08:00 and
+#     12:00 windows. Names: council-calendar, land-upcoming-hearings,
+#     passport-public, staffing-exams, zap-lookup. Name a source only after its
+#     data-plane schedule is running, or nothing acquires it.
+#   DATA_PLANE_RESIDUAL_FAMILIES: residual release families whose /data/*
+#     documents are read from the family's release head. Names:
+#     attachments-history, buildings-dob-parcels, fiscal-subsidies,
+#     geography-boundaries, staffing-payroll-exams. A named family with no
+#     verified head still answers from the incumbent route.
+DATA_PLANE_ACQUIRERS = ""
+DATA_PLANE_RESIDUAL_FAMILIES = ""
+# Shadow-only identity capture. Public reads do not consume these tables. A
+# source's capture stops in the Worker when DATA_PLANE_ACQUIRERS hands that
+# source's window step to the data plane.
 CITY_RECORD_SOURCE_RECORD_DUAL_WRITE = "true"
 PASSPORT_SOURCE_RECORD_DUAL_WRITE = "true"
 CHECKBOOK_SOURCE_RECORD_DUAL_WRITE = "true"

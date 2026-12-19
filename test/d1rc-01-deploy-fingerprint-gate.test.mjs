@@ -11,6 +11,7 @@ import {
   D1_PUBLICATION_STATE_SCHEMA,
   computeDeployFingerprint,
   decidePublication,
+  publisherOwner,
   resolveFingerprintInputs,
 } from "../tools/d1_deploy_fingerprint.mjs";
 import {
@@ -97,6 +98,42 @@ test("operator bypass publishes an unchanged fingerprint", () => {
   assert.equal(result.shouldPublish, true);
   assert.equal(result.receipt.reason, "operator_bypass");
   assert.equal(result.receipt.operator_bypass, true);
+});
+
+test("a deploy writes no read-model rows once the data plane is the publisher", () => {
+  const fingerprint = "b".repeat(64);
+  const changed = { status: "published", fingerprint: "c".repeat(64) };
+  for (const priorState of [null, changed, { status: "published", fingerprint }]) {
+    const result = decidePublication({ fingerprint, priorState, owner: "data" });
+    assert.equal(result.shouldPublish, false);
+    assert.equal(result.receipt.decision, "skip");
+    assert.equal(result.receipt.reason, "data_plane_owned");
+    assert.deepEqual(result.receipt.d1_writes, { commands: 0, rows: 0 });
+  }
+  // The explicit operator force is the manual way back.
+  const forced = decidePublication({ fingerprint, priorState: changed, owner: "data", force: true });
+  assert.equal(forced.shouldPublish, true);
+  assert.equal(forced.receipt.reason, "operator_bypass");
+  // The incumbent owner decides exactly as before.
+  assert.equal(decidePublication({ fingerprint, priorState: changed, owner: "app" }).receipt.reason, "fingerprint_changed");
+  assert.equal(decidePublication({ fingerprint, priorState: changed }).shouldPublish, true);
+  assert.throws(() => decidePublication({ fingerprint, priorState: changed, owner: "both" }), /invalid D1 publisher owner/);
+});
+
+test("the checked-in release policy keeps this repository as the read-model publisher", () => {
+  assert.equal(publisherOwner(), "app");
+  const root = mkdtempSync(join(tmpdir(), "cityscroll-d1rc-01-owner-"));
+  try {
+    const path = join(root, "policy.json");
+    writeFileSync(path, JSON.stringify({ publisher: { owner: "data" } }));
+    assert.equal(publisherOwner(path), "data");
+    writeFileSync(path, JSON.stringify({ publisher: { owner: "nobody" } }));
+    assert.throws(() => publisherOwner(path), /names no publisher owner/);
+    writeFileSync(path, "{}");
+    assert.throws(() => publisherOwner(path), /names no publisher owner/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test("a later model manifest can extend the deploy fingerprint without becoming a d1-01 dependency", async () => {

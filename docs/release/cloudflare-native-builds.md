@@ -93,6 +93,25 @@ daily aggregate unchanged.
 | `0 12 * * *` | PASSPort Public contracts and RFx only. One dump is staged at a time, and the run returns before search-use refresh, notice ingest, prewarm, digest delivery, and shared rehearsal reconciliation. |
 | `0 13 * * *` | The delivery chain: Socrata to D1 ingest refresh, prior-cycle pre-warm, hearings, Property and vendor projection rebuilds, payroll title mart refresh, then digest fan-out under the send caps. In parallel, the [mail delivery check](../mail-leg-health.md#delivery-probes) sends one welcome and one sample digest to the configured probe mailbox when live. |
 
+**Sources moving to the data plane.** The `0 8 * * *` and `0 12 * * *` windows
+stay configured. `DATA_PLANE_ACQUIRERS` in `worker/wrangler.toml` is a
+comma-separated list of the sources the data plane has taken over:
+`council-calendar`, `zap-lookup`, `land-upcoming-hearings`, `staffing-exams`
+(08:00) and `passport-public` (12:00). The Worker skips a named source and runs
+every other step of the window as before, so each source has one acquirer. The
+list is empty by default. Name a source only after its data-plane schedule is
+running; clear the name and redeploy to return it to the Worker. A name the
+Worker does not know is ignored and logged. The shared hearings view, the Land
+outcomes prewarm, and the `0 10 * * *` and `0 13 * * *` digest windows are not
+affected by the list.
+
+**One D1 read-model publisher.** `publisher.owner` in
+`worker/d1-release-policy.json` is `app`: this workflow publishes
+`keyword_search`, `ocp_awards`, and `entity_intelligence`. Set to `data`, the
+publication gate records `data_plane_owned` and writes no read-model rows, and
+only `force_d1_publication` overrides it. To return, set the owner to `app` and
+run the explicit rebuild so the snapshot baseline matches the tables again.
+
 **UTC is authoritative.** These are the expressions Cloudflare schedules, and
 they do not shift with New York's daylight-saving changes; the local clock a
 subscriber sees a `0 13 * * *` digest arrive on moves by an hour twice a year.

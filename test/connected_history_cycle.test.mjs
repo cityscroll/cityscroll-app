@@ -664,10 +664,15 @@ test("rebuilding from committed inputs, as a deploy or a builder does, emits no 
   assert.deepEqual(readdirSync(join(copy, "site/data")).filter((name) => name.includes("cycle")), []);
 
   // No deploy, build, or other scheduled path invokes the cycle, and only the
-  // cycle's own code names the receipt.
+  // cycle's own code names the receipt path or schema. A dataset catalog may
+  // name the bare document stem it serves without naming the receipt.
   const named = spawnSync(
     "git",
-    ["grep", "--untracked", "-l", "connected_history_cycle", "--", "*.mjs", "*.js", "*.yml", "*.sh", "*.py", ":!test/**"],
+    [
+      "grep", "--untracked", "-lE",
+      "connected_history_cycle\\.mjs|connected_history_cycle\\.json|connected_history_cycle_receipt",
+      "--", "*.mjs", "*.js", "*.yml", "*.sh", "*.py", ":!test/**",
+    ],
     { cwd: ROOT, encoding: "utf8" },
   );
   assert.deepEqual(named.stdout.trim().split("\n").filter(Boolean).sort(), [

@@ -100,6 +100,11 @@ export function validateAdoptedReleasePolicy(policy) {
   if (policy.incremental_publication.ordinary_path !== "delta_upsert_only") {
     fail("policy.incremental_publication.ordinary_path must be delta_upsert_only");
   }
+
+  // The owner is always written down, so a deploy never has to guess it.
+  requirePlainObject(policy.publisher, "policy.publisher");
+  requireNonEmptyString(policy.publisher.owner, "policy.publisher.owner");
+  requireNonEmptyString(policy.publisher.return_path, "policy.publisher.return_path");
   return policy;
 }
 

@@ -153,6 +153,7 @@ import {
   logCostControlProbe,
   runNativeCostControlProbe,
 } from "./lib/cost_control_probe.mjs";
+import { describeAcquisitionOwnership, workerAcquires } from "./lib/data_plane_ownership.mjs";
 import { LAND_PROJECT_ID_PATTERN } from "../../capabilities/land_projects.mjs";
 import { RUM_MARKED_TRAFFIC_CLASSES, isRumProductionOrigin } from "../../site/rum_production.mjs";
 
@@ -269,6 +270,18 @@ async function reattemptMissedMeetingOutcomes(env, event, runId) {
   });
 }
 
+// A source the data plane has taken over is skipped here, so each source has
+// one acquirer. The line names every hand-over and any name the switch does not
+// know; a window that the Worker still runs in full logs nothing.
+function logAcquisitionOwnership(env, cron) {
+  const ownership = describeAcquisitionOwnership(env, cron);
+  if (ownership?.data_plane?.length) console.log("acquisition handed to data plane:", JSON.stringify(ownership));
+  if (ownership?.unknown?.length) {
+    console.error("acquisition switch names unknown sources (Worker keeps acquiring):", JSON.stringify(ownership.unknown));
+  }
+  return ownership;
+}
+
 async function runAdvisoryStep(env, label, work) {
   const step = await runScheduledStep(label, work, {
     timeoutMs: scheduledStepDeadlineMs(env),
@@ -298,7 +311,10 @@ const COST_PROBE_HTTP_WORKLOADS = Object.freeze({
       && input.body?.event === "page_view"
       && input.body?.surface === "home"
       && input.body?.traffic_class === "developer"
-      && Object.keys(input.body || {}).sort().join(",") === "event,surface,traffic_class"
+      && Object.keys(input.body).length === 3
+      && Object.hasOwn(input.body, "event")
+      && Object.hasOwn(input.body, "surface")
+      && Object.hasOwn(input.body, "traffic_class")
     ),
   },
   "rum-16": {
@@ -741,6 +757,9 @@ const worker = {
     // PASSPort keeps its own isolate. The 13:00 delivery chain used to download
     // both dumps beside notices, prewarm, and digest reconciliation.
     if (event.cron === "0 12 * * *") {
+      logAcquisitionOwnership(env, event.cron);
+      // The data plane materializes PASSPort Public once it owns the source.
+      if (!workerAcquires(env, "passport-public")) return;
       const passportIngest = await runScheduledStep("passport public ingest", async (signal) => {
         const priorMeta = await readPassportIngestMeta(env);
         const r = await ingestPassportPublic(env, { signal });
@@ -804,16 +823,18 @@ const worker = {
       // shared meeting view, route slices, Search, Now, and later alert replay
       // consume the same vintage instead of yesterday's snapshot.
       if (event.cron === "0 8 * * *") {
+      logAcquisitionOwnership(env, event.cron);
       // Publish Council outcomes before the Land prewarm. The Land step is
       // deadline-bounded, but publisher work that does not observe its abort can
       // remain live after the deadline; starting Council acquisition afterward
       // would put both large materializations back in the same isolate peak.
-      await runAcquisitionStep({
+      if (workerAcquires(env, "council-calendar")) await runAcquisitionStep({
         env, sourceContractId: "nyc-council-legistar", runId,
         label: "meeting outcomes", logLabel: "meeting outcomes",
         work: (signal) => signal ? refreshMeetingOutcomes(env, fetchWithSignal(signal)) : refreshMeetingOutcomes(env),
       });
-      const morningZap = startMorningZapOutcomes(ctx, env, runId, refreshZapOutcomes, console, async (lookupOptions) => {
+      // Without the lookup step the outcomes prewarm reads the lookup already published.
+      const morningZap = startMorningZapOutcomes(ctx, env, runId, refreshZapOutcomes, console, !workerAcquires(env, "zap-lookup") ? null : async (lookupOptions) => {
         const { signal, ...options } = lookupOptions || {};
         const r = await withWorkerAcquisitionReceipt(env, "zap-projects", runId, () => refreshZapProjectsLookup(env, {
           ...options,
@@ -834,7 +855,7 @@ const worker = {
           ? refreshHearings(env, fetchWithSignal(signal), undefined, { includeCommunityBoard: true })
           : refreshHearings(env, undefined, undefined, { includeCommunityBoard: true }),
       });
-      await runAcquisitionStep({
+      if (workerAcquires(env, "land-upcoming-hearings")) await runAcquisitionStep({
         env, sourceContractId: "city-record", runId,
         label: "land upcoming hearings", logLabel: "land upcoming hearings",
         work: (signal) => (
@@ -843,7 +864,7 @@ const worker = {
             : refreshLandUpcomingHearings(env)
         ),
       });
-      await runAcquisitionStep({
+      if (workerAcquires(env, "staffing-exams")) await runAcquisitionStep({
         env, sourceContractId: "dcas-exam-notices", runId,
         label: "staffing exams", logLabel: "staffing exams",
         work: (signal) => signal ? refreshStaffingExams(env, { fetchImpl: fetchWithSignal(signal) }) : refreshStaffingExams(env),

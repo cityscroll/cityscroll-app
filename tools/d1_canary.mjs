@@ -49,6 +49,12 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const D1_CANARY_EVIDENCE_SCHEMA = "cityscroll.d1-canary-evidence.v1";
 export const D1_RELEASE_POLICY_SCHEMA = "cityscroll.d1-release-policy.v1";
 export const DEFAULT_RELEASE_POLICY_PATH = resolve(ROOT, "worker/d1-release-policy.json");
+/**
+ * Who publishes the D1 read models. `app` is this repository's deploy; `data`
+ * is the data plane's publisher. All three models share one writer here, so
+ * the owner is one value and not a per-model list.
+ */
+export const D1_PUBLISHER_OWNERS = Object.freeze(["app", "data"]);
 
 export const FINDING_CLASSIFICATIONS = Object.freeze(["missing", "duplicate", "stale", "unexpected"]);
 
@@ -120,7 +126,7 @@ export function validateReleasePolicy(policy) {
   requirePlainObject(policy, "policy");
   if (policy.schema !== D1_RELEASE_POLICY_SCHEMA) policyFail(`policy.schema must be ${D1_RELEASE_POLICY_SCHEMA}`);
   requireKnownKeys(policy, [
-    "schema", "canary", "reconcile", "abort_threshold", "budget_guardrail", "incremental_publication",
+    "schema", "canary", "reconcile", "abort_threshold", "budget_guardrail", "incremental_publication", "publisher",
   ], "policy");
 
   requirePlainObject(policy.canary, "policy.canary");
@@ -181,6 +187,18 @@ export function validateReleasePolicy(policy) {
       if (typeof policy.incremental_publication[key] !== "string" || policy.incremental_publication[key].trim() === "") {
         policyFail(`policy.incremental_publication.${key} must be a non-empty string`);
       }
+    }
+  }
+
+  if (policy.publisher !== undefined) {
+    requirePlainObject(policy.publisher, "policy.publisher");
+    requireKnownKeys(policy.publisher, ["owner", "return_path"], "policy.publisher");
+    if (!D1_PUBLISHER_OWNERS.includes(policy.publisher.owner)) {
+      policyFail(`policy.publisher.owner must be one of ${D1_PUBLISHER_OWNERS.join(", ")}`);
+    }
+    if (policy.publisher.return_path !== undefined
+      && (typeof policy.publisher.return_path !== "string" || policy.publisher.return_path.trim() === "")) {
+      policyFail("policy.publisher.return_path must be a non-empty string");
     }
   }
 

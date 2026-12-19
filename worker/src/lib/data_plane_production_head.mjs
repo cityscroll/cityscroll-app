@@ -8,7 +8,10 @@
  * changing the deployed Worker build.
  */
 
+import { readsResidualFamilyFromDataPlane } from "./data_plane_ownership.mjs";
+
 export const PRODUCTION_HEAD_SCHEMA = "cityscroll.release_group_head.v1";
+export const RESIDUAL_MEMBER_SCHEMA = "cityscroll.residual_release_member.v1";
 
 const SHA256_RE = /^[a-f0-9]{64}$/;
 const NO_STORE = {
@@ -16,7 +19,75 @@ const NO_STORE = {
   "access-control-allow-origin": "*",
 };
 
+/**
+ * The site documents each residual release family owns, by file stem under
+ * `data/`. A family publishes as the group `residual_<family>` with one member
+ * per document; the member id is the stem with every run of other characters
+ * folded to a hyphen. The lists match the data plane's residual catalog.
+ */
+export const RESIDUAL_FAMILY_DOCUMENTS = Object.freeze({
+  "attachments-history": Object.freeze([
+    "attachment_metadata_lookup",
+    "attachment_related_notices",
+    "code_history_backfill",
+    "connected_history_coverage",
+    "connected_history_cycle",
+    "connected_history_documents",
+    "connected_history_evaluation_cohort",
+    "connected_history_relations",
+    "connected_history_roles",
+    "connected_history_time",
+  ]),
+  "buildings-dob-parcels": Object.freeze([
+    "community_board_land_positions",
+    "council_land_matter_links",
+    "e_designation_project_digest",
+    "land_authority_summary",
+    "land_authority_summary_receipt",
+    "land_filing_evidence_summary",
+    "land_place_membership",
+    "land_procedure_profiles",
+    "land_project_geometry",
+    "land_project_geometry_receipt",
+    "land_project_geometry_source_lookup",
+    "land_project_map_points",
+    "land_project_map_points_receipt",
+    "land_review_regimes",
+    "later_housing_activity",
+    "property_disposition_cohort",
+    "property_disposition_timing_model",
+    "property_ll48_lookup",
+    "zoning_statistics",
+  ]),
+  "fiscal-subsidies": Object.freeze([
+    "dcas_vehicle_auctions",
+    "subsidy_project_lookup",
+    "tax_lien_sale_summary",
+  ]),
+  "geography-boundaries": Object.freeze([
+    "board_neighborhood_index",
+    "community_board_district_projects",
+    "community_district_digests",
+    "council_district_boundaries",
+    "district_boundaries",
+    "district_weekly_digests",
+    "neighborhood_gazetteer",
+    "neighborhood_gazetteer_receipt",
+  ]),
+  "staffing-payroll-exams": Object.freeze([
+    "community_board_payroll_staff_count",
+    "title_crosswalk",
+  ]),
+});
+
+export const residualGroupName = (family) => `residual_${family.replaceAll("-", "_")}`;
+export const residualMemberId = (stem) => stem.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 const GROUP_REQUIRED_MEMBERS = Object.freeze({
+  ...Object.fromEntries(Object.entries(RESIDUAL_FAMILY_DOCUMENTS).map(([family, stems]) => [
+    residualGroupName(family),
+    Object.freeze(stems.map(residualMemberId)),
+  ])),
   checkbook: Object.freeze(["contracts-payments"]),
   land_catalog: Object.freeze(["land-project-catalog", "zap-projects", "land-default"]),
   procurement: Object.freeze(["contracts-award-links", "contracts-procurement-rows"]),
@@ -85,6 +156,10 @@ const GROUP_REQUIRED_MEMBERS = Object.freeze({
 });
 
 export const SERVED_PATH_TARGETS = Object.freeze({
+  ...Object.fromEntries(Object.entries(RESIDUAL_FAMILY_DOCUMENTS).flatMap(([family, stems]) => stems.map((stem) => [
+    `data/${stem}.json`,
+    Object.freeze({ group: residualGroupName(family), datasetId: residualMemberId(stem), residualFamily: family }),
+  ]))),
   "data/analytics_payments.json": Object.freeze({
     group: "checkbook",
     datasetId: "contracts-payments",
@@ -386,12 +461,24 @@ const PART_ROOT = "data/";
 
 function resolveServedTarget(servedPath) {
   const document = SERVED_PATH_TARGETS[servedPath];
-  if (document) return { ...document, partPath: null };
+  if (document) return { residualFamily: null, ...document, partPath: null };
   if (typeof servedPath !== "string") return null;
   const part = SERVED_PART_TARGETS.find((row) => servedPath.startsWith(row.prefix));
   return part
-    ? { group: part.group, datasetId: part.datasetId, partPath: servedPath.slice(PART_ROOT.length) }
+    ? { group: part.group, datasetId: part.datasetId, residualFamily: null, partPath: servedPath.slice(PART_ROOT.length) }
     : null;
+}
+
+async function readR2Bytes(obj) {
+  try {
+    if (typeof obj?.arrayBuffer === "function") return new Uint8Array(await obj.arrayBuffer());
+    if (typeof obj?.text === "function") return new TextEncoder().encode(await obj.text());
+    if (obj?.body instanceof Uint8Array) return obj.body;
+    if (typeof obj?.body === "string") return new TextEncoder().encode(obj.body);
+  } catch {
+    return null;
+  }
+  return null;
 }
 
 function isBoundFile(file) {
@@ -421,6 +508,29 @@ async function readR2Json(obj) {
     return null;
   }
   return null;
+}
+
+const RESIDUAL_ENVELOPE_RE =
+  /^\{"schema":"cityscroll\.residual_release_member\.v1","release_family":"([a-z0-9-]+)","path":"([A-Za-z0-9_./-]+)","observed_at":"([0-9TZ:.-]+)","payload":/;
+const RESIDUAL_ENVELOPE_SCAN_BYTES = 1024;
+const CLOSING_BRACE = 0x7d;
+
+/**
+ * A residual member is its site document inside a small envelope:
+ * `{schema, release_family, path, observed_at, payload}`, in that order. The
+ * reader checks the envelope names this family and this document, then returns
+ * the payload's own bytes without parsing them, so a large document costs one
+ * copy and the served bytes are exactly what the producer serialized. Any
+ * other shape returns `null`.
+ */
+export function residualPayloadBytes(bytes, { family, servedPath }) {
+  if (!(bytes instanceof Uint8Array) || bytes.length < 2 || bytes[bytes.length - 1] !== CLOSING_BRACE) return null;
+  const scanned = bytes.subarray(0, Math.min(bytes.length, RESIDUAL_ENVELOPE_SCAN_BYTES));
+  // Latin-1 maps one byte to one character, so the match length is a byte offset.
+  const match = RESIDUAL_ENVELOPE_RE.exec(new TextDecoder("latin1").decode(scanned));
+  if (!match || match[1] !== family || match[2] !== `site/${servedPath}`) return null;
+  const payload = bytes.subarray(match[0].length, bytes.length - 1);
+  return payload.length > 0 ? payload : null;
 }
 
 function isValidGroupHead(head, channel, group) {
@@ -478,7 +588,9 @@ export async function handleProductionHeadDataRequest(request, env, servedPath) 
   const target = resolveServedTarget(servedPath);
   if (!target) return null;
 
-  const { group, datasetId, partPath } = target;
+  const { group, datasetId, partPath, residualFamily } = target;
+  // A residual family is read from its head only while its switch names it.
+  if (residualFamily && !readsResidualFamilyFromDataPlane(env, residualFamily)) return null;
   const channel = env.DATA_PLANE_CHANNEL || "production";
   const headObj = await env.DATA_PLANE.get(`${channel}/heads/${group}.json`);
   if (!headObj) return null;
@@ -489,12 +601,10 @@ export async function handleProductionHeadDataRequest(request, env, servedPath) 
   const releaseId = head.members[datasetId];
   const descriptorObj = await env.DATA_PLANE.get(`${channel}/objects/${head.descriptor_sha256}`);
   const descriptor = await readR2Json(descriptorObj);
-  const member = Array.isArray(descriptor?.members)
-    ? descriptor.members.find((row) =>
-      row?.dataset_id === datasetId &&
-      row?.release_id === releaseId &&
-      SHA256_RE.test(row?.manifest_sha256 || ""))
+  const named = Array.isArray(descriptor?.members)
+    ? descriptor.members.find((row) => row?.dataset_id === datasetId && row?.release_id === releaseId)
     : null;
+  const member = named && SHA256_RE.test(named.manifest_sha256 || "") ? named : null;
   if (!descriptor || descriptor.group_name !== group || descriptor.group_id !== head.group_id || !member) {
     return missingObjectResponse({ served_path: servedPath, group, generation: head.generation });
   }
@@ -502,6 +612,9 @@ export async function handleProductionHeadDataRequest(request, env, servedPath) 
   const manifestObj = await env.DATA_PLANE.get(`${channel}/objects/${member.manifest_sha256}`);
   const manifest = await readR2Json(manifestObj);
   if (!manifest || manifest.dataset_id !== datasetId || !isBoundFile(manifest.file)) {
+    return missingObjectResponse({ served_path: servedPath, group, generation: head.generation });
+  }
+  if (residualFamily && manifest.schema !== RESIDUAL_MEMBER_SCHEMA) {
     return missingObjectResponse({ served_path: servedPath, group, generation: head.generation });
   }
 
@@ -525,11 +638,14 @@ export async function handleProductionHeadDataRequest(request, env, servedPath) 
     file = named[0];
   }
 
-  const etag = `"${file.sha256}"`;
+  // The envelope's digest identifies the payload too; the suffix keeps the two
+  // byte sequences from sharing a validator.
+  const etag = residualFamily ? `"${file.sha256}-payload"` : `"${file.sha256}"`;
   const headers = new Headers({
     "content-type": "application/json; charset=utf-8",
     etag,
-    "content-length": String(file.bytes),
+    // The payload length is known only after the envelope is read.
+    ...(residualFamily ? {} : { "content-length": String(file.bytes) }),
     "cache-control": "public, max-age=60, stale-while-revalidate=300",
     "access-control-allow-origin": "*",
     "x-cityscroll-data-plane": "r2-group-head",
@@ -548,6 +664,19 @@ export async function handleProductionHeadDataRequest(request, env, servedPath) 
   const blob = await env.DATA_PLANE.get(`${channel}/objects/${file.sha256}`);
   if (!blob) {
     return missingObjectResponse({ served_path: servedPath, group, generation: head.generation });
+  }
+  if (residualFamily) {
+    const stored = await readR2Bytes(blob);
+    // The length bound in the manifest rules out a cut-off object, which could
+    // otherwise still end in a closing brace.
+    const payload = stored?.length === file.bytes
+      ? residualPayloadBytes(stored, { family: residualFamily, servedPath })
+      : null;
+    if (!payload) {
+      return missingObjectResponse({ served_path: servedPath, group, generation: head.generation });
+    }
+    headers.set("content-length", String(payload.length));
+    return new Response(payload, { status: 200, headers });
   }
   return new Response(blob.body, { status: 200, headers });
 }
