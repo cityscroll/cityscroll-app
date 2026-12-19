@@ -32,7 +32,16 @@ The ordinary path is the fenced, idempotent delta path:
    D1 import transaction as its application mutations. A retry or later run
    recovers that marker and does not replay the completed batch. Batches are
    capped at the canary row bound. Canary batches use their full-plan
-   identities, so the wide phase does not reapply the canary slice.
+   identities, so the wide phase does not reapply the canary slice. A change
+   above the policy's `large_change` bounds (`max_live_ops` or
+   `max_live_deletes`), or one that deletes at least half of a non-trivial
+   table, never runs delete-then-insert against the served table. It is staged
+   into generation-scoped shadow tables in bounded batches and applied in one
+   final atomic swap transaction, so readers see either the complete previous
+   table or the complete new table, never a partially refilled one. Rebuilds
+   use the same shadow-swap transaction instead of truncating a live table. The
+   live canary skips a staged model and does not apply a destructive prefix to
+   it; the complete post-swap reconcile proves the staged rows.
 4. Run the bounded canary and stop on any finding, watermark mismatch, or
    failed representative query. A changed partition that fits the row bound is
    proved whole. When every changed partition is larger than that bound, the
@@ -85,9 +94,9 @@ The next deploy can then plan and apply a delta. The missing baseline is never
 treated as an empty or zero-row prior. A claim abandoned before it is accepted
 still names the published generation it superseded, and the next deploy plans
 a delta against that snapshot instead of rebuilding. A keyword-search rebuild
-upserts replacement rows before it deletes identifiers absent from the new
-baseline, so an exact contract or PIN search is not emptied while the rebuild
-is in progress. The `disable_incremental_publication`
+stages its replacement rows in shadow tables and swaps them in one atomic
+transaction, so an exact contract or PIN search is not emptied while the
+rebuild is in progress. The `disable_incremental_publication`
 kill switch pauses both ordinary deltas and this recovery path. Operator-
 directed rebuilds remain available through the separate explicit rebuild
 workflow.

@@ -617,93 +617,134 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "tools/build_agency_demand_hierarchy.mjs",
-      "symbol": "buildFromRoot",
-      "owner": "procurement-records",
+      "path": "tools/d1_bounded_publisher.mjs",
+      "symbol": "planBatches",
+      "owner": "deployment-release",
       "input_scale": {
-        "max_bytes": 3000000,
-        "unit": "committed JSON input bytes"
+        "max_rows": 60000,
+        "max_models": 3,
+        "unit": "D1 read-model rows per publication"
       },
       "budget": {
-        "value": 2000,
+        "value": 1000,
         "unit": "ms"
       },
-      "rationale": "Offline builder wrapper reads the bounded committed inputs and invokes the single precompute reducer; it runs once per build, not per request.",
+      "rationale": "The deployment planner indexes one bounded publication source into manifest partitions and capped batch slices before D1 executes the SQL; it runs once per deploy, not on a request path. Measured on the committed production-size OCP fixture of 54,236 changed rows and 109 batches.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "c804139781f4da3d7416d8b362200f2be96c5a6e2887eda28daf14fe810a7036",
+          "input_digest": "6e88b24b5ff692d28d7a4b73bdc448f68d762af2173404dc58f1d9d53238e923",
           "revisions": {
-            "incumbent": "origin/main@bfec93d5c05c310198998999f00ba4ac7c3175a9",
-            "candidate": "convoy/dem-01-app-agency-demand-hierarchy-artifact"
+            "incumbent": "origin/main@b4bab750983f2f88e12aaa6184ec857b5d4d7d66",
+            "candidate": "convoy/d1-delta-refill-no-partial-table"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 50,
+          "peak_memory": 45.792328,
           "samples": [
-            8.640125000000012,
-            9.008207999999996,
-            9.983625000000018,
-            8.264374999999973,
-            8.294916999999998,
-            8.014375000000001,
-            7.991208999999998
+            46.286083,
+            42.3145,
+            49.245334,
+            97.702208,
+            64.251542
           ],
-          "median": 8.294916999999998
+          "median": 49.245334
         }
       },
-      "evidence_digest": "0d9c8aef64a34c48aa8a5589245f0cf55ee02c90612b2fc73616e8dcfbd1764e",
+      "evidence_digest": "563936d9e2e07b6cc330ebf5fbc7280244dc9b647ff28bee3ab69a92808edcbe",
       "expires_at": "2027-12-31",
-      "code_digest": "7566aa812338bf528c8aae8ac3b3a4d3245c60151aa5a9a8fdb98c8480f7f638"
+      "code_digest": "70782236f2dc4c3fbba3b788f92e7751d5c9fa7b492e851cbcfbc1eee8fd6d05"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "tools/build_agency_demand_hierarchy.mjs",
-      "symbol": "main",
-      "owner": "procurement-records",
+      "path": "tools/d1_bounded_publisher.mjs",
+      "symbol": "renderBatch",
+      "owner": "deployment-release",
       "input_scale": {
-        "max_bytes": 3000000,
-        "unit": "committed JSON input bytes"
+        "max_ops": 500,
+        "unit": "logical operations per bounded batch"
       },
       "budget": {
-        "value": 2000,
+        "value": 50,
         "unit": "ms"
       },
-      "rationale": "CLI entry point performs one bounded precompute or check pass over the committed inputs and writes only the compact hierarchy artifact.",
+      "rationale": "Each call renders at most one bounded batch of 500 logical operations into SQL literals while D1 performs the row writes; the batch planner caps the input. Measured on a 500-row OCP staging batch rendered from the production-size fixture.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "c804139781f4da3d7416d8b362200f2be96c5a6e2887eda28daf14fe810a7036",
+          "input_digest": "6e88b24b5ff692d28d7a4b73bdc448f68d762af2173404dc58f1d9d53238e923",
           "revisions": {
-            "incumbent": "origin/main@bfec93d5c05c310198998999f00ba4ac7c3175a9",
-            "candidate": "convoy/dem-01-app-agency-demand-hierarchy-artifact"
+            "incumbent": "origin/main@b4bab750983f2f88e12aaa6184ec857b5d4d7d66",
+            "candidate": "convoy/d1-delta-refill-no-partial-table"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 71,
+          "peak_memory": 1.136818,
           "samples": [
-            9.488124999999997,
-            8.023917000000012,
-            8.867333000000002,
-            8.707250000000016,
-            8.770250000000004,
-            8.024208000000016,
-            8.028750000000002
+            0.674917,
+            0.397208,
+            0.398083,
+            0.388834,
+            0.386625
           ],
-          "median": 8.707250000000016
+          "median": 0.397208
         }
       },
-      "evidence_digest": "0f4443715abe0feaa10264c0b4c7e5751c1ed1bce97bdc4f2c47049e95beacbc",
+      "evidence_digest": "7c8efed612300934a149f3a4107532a4890a98e1e130b9a8a189e8592161e56d",
       "expires_at": "2027-12-31",
-      "code_digest": "2522afbff47a10beee62a38629be5dbb84f8f224e44d27e7ca35ee8991baa345"
+      "code_digest": "24b1b46dab59b11b9602e9eab9221b4c8090e8d20c586c3aca62668beb8fedd2"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/d1_production_delta.mjs",
+      "symbol": "runProductionDelta",
+      "owner": "deployment-release",
+      "input_scale": {
+        "max_rows": 60000,
+        "max_partitions": 25,
+        "unit": "D1 read-model rows across one deployment generation"
+      },
+      "budget": {
+        "value": 15000,
+        "unit": "ms"
+      },
+      "rationale": "The deployment coordinator walks at most three manifest models, bounded partitions, and capped batches around D1 SQL execution; it runs once per deployment generation and performs no row-level matching in JavaScript. Measured end to end against an in-memory SQLite D1 double for the 54,236-row production-size OCP replacement with the FTS companion migration.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "6e88b24b5ff692d28d7a4b73bdc448f68d762af2173404dc58f1d9d53238e923",
+          "revisions": {
+            "incumbent": "origin/main@b4bab750983f2f88e12aaa6184ec857b5d4d7d66",
+            "candidate": "convoy/d1-delta-refill-no-partial-table"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 139.200302,
+          "samples": [
+            2018.291666,
+            2586.948959,
+            3067.501416,
+            3210.242333,
+            2549.442833
+          ],
+          "median": 2586.948959
+        }
+      },
+      "evidence_digest": "e7ea39be7703bc3db772929cd1239097379dff9141c80bbf0809cfcfc71393b8",
+      "expires_at": "2027-12-31",
+      "code_digest": "50db93a16867c8cc1f79570317611a171da7352d7ff79b5f4003fb2533881d22"
     }
   ]
 }

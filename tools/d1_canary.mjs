@@ -126,7 +126,8 @@ export function validateReleasePolicy(policy) {
   requirePlainObject(policy, "policy");
   if (policy.schema !== D1_RELEASE_POLICY_SCHEMA) policyFail(`policy.schema must be ${D1_RELEASE_POLICY_SCHEMA}`);
   requireKnownKeys(policy, [
-    "schema", "canary", "reconcile", "abort_threshold", "budget_guardrail", "incremental_publication", "publisher",
+    "schema", "canary", "reconcile", "abort_threshold", "large_change",
+    "budget_guardrail", "incremental_publication", "publisher",
   ], "policy");
 
   requirePlainObject(policy.canary, "policy.canary");
@@ -142,6 +143,13 @@ export function validateReleasePolicy(policy) {
   requirePlainObject(policy.abort_threshold, "policy.abort_threshold");
   requireKnownKeys(policy.abort_threshold, ["max_findings"], "policy.abort_threshold");
   requirePositiveInteger(policy.abort_threshold.max_findings, "policy.abort_threshold.max_findings");
+
+  if (policy.large_change !== undefined) {
+    requirePlainObject(policy.large_change, "policy.large_change");
+    requireKnownKeys(policy.large_change, ["max_live_ops", "max_live_deletes"], "policy.large_change");
+    requirePositiveInteger(policy.large_change.max_live_ops, "policy.large_change.max_live_ops");
+    requirePositiveInteger(policy.large_change.max_live_deletes, "policy.large_change.max_live_deletes");
+  }
 
   if (policy.budget_guardrail !== undefined) {
     requirePlainObject(policy.budget_guardrail, "policy.budget_guardrail");

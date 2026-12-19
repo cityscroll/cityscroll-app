@@ -184,6 +184,36 @@ test("a 10k-row delta splits into bounded batches without a full-table reset", (
   assert.equal(ocpBatches[19].batch_id, batchId({ generation: 1, modelId: "ocp_awards", partition: "__model__", ordinal: 19 }));
 });
 
+test("a large delete-and-reinsert delta routes to the staged shadow path above the live bound", () => {
+  const prior = baseSources();
+  const current = baseSources();
+  current.ocp_awards.materialized_at = "2026-09-02T00:00:00Z";
+  current.ocp_awards.rows = Array.from({ length: 40 }, (_, index) => ({
+    request_id: `next-${index}`, pin: `next-pin-${index}`, start_date: "2026-02-01",
+    agency_name: "DOT", vendor_name: `Vendor ${index}`, contract_amount: index,
+  }));
+  const plan = planDelta({
+    prior: snapshotFor(manifest, prior),
+    current: snapshotFor(manifest, current),
+  });
+  const staged = planBatches({
+    plan, manifest, sourceDocuments: current, generation: 9, maxOpsPerBatch: 8,
+    maxLiveOps: 20, maxLiveDeletes: 5,
+  });
+  const ocp = staged.models.find((model) => model.model_id === "ocp_awards");
+  assert.equal(ocp.publication_mode, "staged_swap");
+  assert.notEqual(ocp.staging_reason, null);
+  const batches = staged.batches.filter((batch) => batch.model_id === "ocp_awards");
+  assert.ok(batches.some((batch) => batch.ops.some((op) => op.kind === "stage-table")));
+  assert.equal(batches.flatMap((batch) => batch.ops).filter((op) => op.kind === "stage-swap").length, 1);
+  assert.ok(batches.every((batch) => batch.ops.every((op) => op.kind !== "truncate")));
+  const live = planBatches({
+    plan, manifest, sourceDocuments: current, generation: 9, maxOpsPerBatch: 8,
+    maxLiveOps: 1_000, maxLiveDeletes: 1_000,
+  });
+  assert.equal(live.models.find((model) => model.model_id === "ocp_awards").publication_mode, "live_delta");
+});
+
 test("a companion delete/insert pair never splits across a batch boundary", () => {
   const prior = snapshotFor(manifest, baseSources());
   const current = changedSources();
@@ -361,24 +391,40 @@ test("classifyFailure separates transient from permanent errors", () => {
   assert.equal(classifyFailure(new Error("syntax error near INSERT")), "permanent");
 });
 
-test("bounded batches stage a rebuild plan with table resets before inserts", () => {
+test("bounded batches stage a rebuild plan into shadow tables with one atomic swap", () => {
   const current = snapshotFor(manifest, baseSources());
   const rebuildPlan = planDelta({ prior: null, current, rebuild: "first publication" });
   const batchPlan = planBatches({ plan: rebuildPlan, manifest, sourceDocuments: baseSources(), generation: 1 });
   assert.ok(batchPlan.batches.length > 0);
-  const other = batchPlan.batches.find((batch) => batch.model_id !== "keyword_search");
-  assert.ok(other);
-  assert.equal(other.ops[0].kind, "truncate");
-  const keyword = batchPlan.batches.find((batch) => batch.model_id === "keyword_search");
-  assert.ok(keyword);
-  assert.ok(keyword.ops.every((op) => op.kind !== "truncate"));
-  assert.doesNotMatch(
-    renderBatch(modelEntry(manifest, "keyword_search"), keyword.ops),
-    /DELETE FROM keyword_search_(documents|fts|families);/,
-  );
+  for (const model of batchPlan.models) {
+    assert.equal(model.publication_mode, "staged_swap");
+    assert.equal(model.staging_reason, "rebuild");
+  }
+  const ocpBatches = batchPlan.batches.filter((batch) => batch.model_id === "ocp_awards");
+  assert.ok(ocpBatches.length > 0);
+  assert.ok(ocpBatches.every((batch) => batch.ops.every((op) => op.kind !== "truncate")));
+  assert.equal(ocpBatches[0].ops[0].kind, "stage-table");
+  const swapBatch = ocpBatches.find((batch) => batch.ops.some((op) => op.kind === "stage-swap"));
+  assert.ok(swapBatch, "the staged model ends with one atomic swap batch");
+  const swapSql = renderBatch(modelEntry(manifest, "ocp_awards"), swapBatch.ops);
+  assert.match(swapSql, /DELETE FROM ocp_awards_warehouse;/);
+  assert.match(swapSql, /INSERT INTO ocp_awards_warehouse \([^)]+\) SELECT [^;]+ FROM __d1_stage_1_ocp_awards_warehouse;/);
+  assert.match(swapSql, /DROP TABLE __d1_stage_1_ocp_awards_warehouse;/);
+  const keywordBatches = batchPlan.batches.filter((batch) => batch.model_id === "keyword_search");
+  assert.ok(keywordBatches.length > 0);
+  assert.ok(keywordBatches.every((batch) => batch.ops.every((op) => op.kind !== "truncate")));
+  assert.ok(keywordBatches.some((batch) => batch.ops.some((op) => op.kind === "stage-swap")));
+  for (const batch of keywordBatches) {
+    const sql = renderBatch(modelEntry(manifest, "keyword_search"), batch.ops);
+    if (batch.ops.some((op) => op.kind === "stage-swap")) {
+      assert.match(sql, /INSERT INTO keyword_search_fts \(rowid, document_id, family_id, search_text\)/);
+    } else {
+      assert.doesNotMatch(sql, /DELETE FROM keyword_search_(documents|fts|families);/);
+    }
+  }
 });
 
-test("keyword search rebuild keeps exact identifiers until absent rows are deleted last", { skip: !DatabaseSync && "node:sqlite unavailable" }, () => {
+test("keyword search rebuild serves the complete previous baseline until the atomic swap", { skip: !DatabaseSync && "node:sqlite unavailable" }, () => {
   const sources = baseSources();
   sources.keyword_search.families.alpha.documents.push({
     title: "City Sanctuary Facility",
@@ -404,24 +450,31 @@ test("keyword search rebuild keeps exact identifiers until absent rows are delet
   ) VALUES (?, 'alpha', 99, 'procurement:contract:GONE', '[]', '{}', 'retired identifier')`)
     .run("alpha:retired");
 
-  const orphanDelete = "DELETE FROM keyword_search_documents WHERE document_id NOT IN";
+  const swapBatches = keywordBatches.filter((batch) => batch.ops.some((op) => op.kind === "stage-swap"));
+  assert.equal(swapBatches.length, 1, "the staged rebuild swaps once atomically");
+  const swapBatchId = swapBatches[0].batch_id;
   for (const batch of keywordBatches) {
-    const sql = renderBatch(modelEntry(manifest, "keyword_search"), batch.ops);
-    if (sql.includes(orphanDelete)) break;
-    db.exec(sql);
+    if (batch.batch_id === swapBatchId) break;
+    db.exec(renderBatch(modelEntry(manifest, "keyword_search"), batch.ops));
     const visible = db.prepare(
       "SELECT COUNT(*) AS n FROM keyword_search_documents WHERE object_ref = ?",
     ).get("procurement:contract:CT107120258801626").n;
-    assert.equal(visible, 1, "exact contract id stays readable before the rebuild finishes");
+    assert.equal(visible, 1, "exact contract id stays readable while staging completes");
+    assert.equal(
+      db.prepare("SELECT COUNT(*) AS n FROM keyword_search_documents WHERE object_ref = ?")
+        .get("procurement:contract:GONE").n,
+      1,
+      "the complete previous baseline stays served until the atomic swap",
+    );
   }
   assert.equal(
     db.prepare("SELECT COUNT(*) AS n FROM keyword_search_documents WHERE object_ref = ?")
       .get("procurement:contract:GONE").n,
     1,
-    "rows absent from the new baseline stay until the closing delete",
+    "rows absent from the new baseline stay until the swap batch",
   );
 
-  for (const batch of keywordBatches) {
+  for (const batch of keywordBatches.slice(keywordBatches.findIndex((item) => item.batch_id === swapBatchId))) {
     db.exec(renderBatch(modelEntry(manifest, "keyword_search"), batch.ops));
   }
   assert.equal(
