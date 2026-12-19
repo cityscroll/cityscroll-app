@@ -98,9 +98,23 @@ schedules.
 
 The remaining five cohort release groups (`meetings`, `entity_geo`, `land_use`,
 `civic`, and `procurement_catalog`) share one opt-in hook
-(`_maybe_publish_cohort_head`) invoked from `cohort_meetings`,
-`cohort_entity_geo_lookup`, `r2_parcel_spines`, `r2_full_catalog_publish`, and
-`cohort_procurement` respectively.
+(`_maybe_publish_cohort_head`). `procurement_catalog` is offered from
+`cohort_procurement`. The other four are offered from their own leaf steps in
+`full_civic_refresh_job`, each after the asset whose output it publishes:
+
+| Step | Runs after | Offers the group only when |
+| --- | --- | --- |
+| `cohort_meetings_publish` | `cohort_meetings` | its builders reported no failure in this run |
+| `cohort_entity_geo_publish` | `cohort_entity_geo_lookup` | its builders reported no failure in this run |
+| `cohort_civic_publish` | `r2_full_catalog_publish` | the catalog publication materialized in this run |
+| `cohort_land_use_publish` | `r2_parcel_spines` | the parcel directory was published in this run |
+
+No asset depends on these steps. A refusal fails only that step, so the catalog,
+parcel and optional refresh publications still run, the run is reported as
+failed through the failure sensor, and the refused group's head is left as it
+was. A step whose upstream did not materialize in the same run (for example a
+re-execution of the publish step alone) skips instead of publishing a worktree
+another run may have rewritten.
 
 | Setting | Meaning |
 | --- | --- |
@@ -113,7 +127,8 @@ When unset, absent, or when the group is not listed in
 `CITYSCROLL_COHORT_PUBLISHER_GROUPS`, the asset skips without invoking the
 publisher and leaves the incumbent untouched. Refusals raise a non-retryable
 `Failure`; `no_due_slot` no-ops succeed cleanly. [The cohort hook tests](tests/test_cohort_publisher.py)
-cover every group and refusal path.
+cover every group and refusal path, and [the isolation tests](tests/test_cohort_publish_isolation.py)
+run the full job with each of the four groups refusing in turn.
 
 ## Local / Operator Setup
 

@@ -40,6 +40,10 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
             "r2_gap_refresh",
             "r2_parcel_spines",
             "warehouse_data_pr",
+            "cohort_meetings_publish",
+            "cohort_entity_geo_publish",
+            "cohort_civic_publish",
+            "cohort_land_use_publish",
         }
         self.assertEqual(keys, expected)
 

@@ -5,6 +5,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 from dagster import Failure, build_asset_context
@@ -91,6 +92,10 @@ class CohortPublisherHookTests(unittest.TestCase):
             "CITYSCROLL_DATA_REVISION": DATA_REV,
         }
 
+    @staticmethod
+    def _context() -> SimpleNamespace:
+        return SimpleNamespace(run=SimpleNamespace(tags={}), run_id="f" * 32, log=mock.Mock())
+
     def test_skips_when_unset_or_group_not_in_allowlist(self) -> None:
         ctx = build_asset_context()
         with mock.patch.object(assets, "run_step") as run_step:
@@ -136,19 +141,34 @@ class CohortPublisherHookTests(unittest.TestCase):
                 assets._maybe_publish_cohort_head(ctx, self.workspace, self._env("land_use"), "node", "land_use")
         self.assertFalse(raised.exception.allow_retries)
 
-    def test_cohort_meetings_and_entity_geo_suppress_publish_on_builder_failure(self) -> None:
-        summary_fail = {"succeeded": [], "failed": [{"script": "x"}], "skipped": [], "duration_s": 0.1}
+    def test_incumbent_assets_never_call_the_cohort_publisher(self) -> None:
+        # The meetings, entity_geo, civic and land_use groups publish from their
+        # own leaf steps (see test_cohort_publish_isolation), so a refusal can
+        # never fail the incumbent asset that the catalog publication waits on.
+        summary_ok = {"succeeded": ["ok"], "failed": [], "skipped": [], "duration_s": 0.1}
+        env = {
+            **self._env("meetings,entity_geo,civic,land_use,procurement_catalog"),
+            "CITYSCROLL_R2_PUBLISH_CHANNEL": "staging",
+        }
         with (
-            mock.patch.object(assets, "build_refresh_env", return_value=self._env("meetings,entity_geo")),
+            mock.patch.object(assets, "build_refresh_env", return_value=env),
             mock.patch.object(assets, "resolve_staging_workspace", return_value=self.workspace),
-            mock.patch.object(assets, "_run_cohort_builders", return_value=summary_fail),
+            mock.patch.object(assets, "_run_cohort_builders", return_value=summary_ok),
+            mock.patch.object(assets, "_r2_common_args", return_value=["--r2-api-bucket", "b"]),
+            mock.patch.object(assets, "_require_owner_epoch"),
+            mock.patch.object(assets, "run_step", side_effect=_ok_step),
             mock.patch.object(assets, "_maybe_publish_cohort_head") as hook,
         ):
-            assets.cohort_meetings(build_asset_context())
-            assets.cohort_entity_geo_lookup(build_asset_context())
+            for incumbent in (
+                assets.cohort_meetings,
+                assets.cohort_entity_geo_lookup,
+                assets.r2_full_catalog_publish,
+                assets.r2_parcel_spines,
+            ):
+                incumbent.op.compute_fn.decorated_fn(self._context())
             hook.assert_not_called()
 
-    def test_all_five_assets_invoke_expected_group_names(self) -> None:
+    def test_procurement_cohort_still_offers_procurement_catalog(self) -> None:
         calls: list[str] = []
         summary_ok = {"succeeded": ["ok"], "failed": [], "skipped": [], "duration_s": 0.1}
 
@@ -156,25 +176,14 @@ class CohortPublisherHookTests(unittest.TestCase):
             calls.append(group)
             return {"group_id": f"grp-{group}"}
 
-        with (
-            mock.patch.object(assets, "build_refresh_env", return_value=self._env("meetings,entity_geo,civic,land_use,procurement_catalog")),
-            mock.patch.object(assets, "resolve_staging_workspace", return_value=self.workspace),
-            mock.patch.object(assets, "_run_cohort_builders", return_value=summary_ok),
-            mock.patch.object(assets, "_r2_common_args", return_value=["--r2-api-bucket", "b"]),
-            mock.patch.object(assets, "_require_owner_epoch"),
-            mock.patch.object(assets, "run_step", side_effect=_ok_step),
-            mock.patch.object(assets, "_maybe_publish_cohort_head", side_effect=record_hook),
-        ):
-            assets.cohort_meetings(build_asset_context())
-            assets.cohort_entity_geo_lookup(build_asset_context())
-            assets.r2_full_catalog_publish(build_asset_context())
-            assets.r2_parcel_spines(build_asset_context())
-        self.assertEqual(calls, ["meetings", "entity_geo", "civic", "land_use"])
-
-        # Verify procurement_catalog hook in cohort_procurement
         receipt_path = self.workspace / ".artifacts" / "procurement-producer-rebuild-receipt.json"
-        receipt_path.parent.mkdir(parents=True, exist_ok=True)
-        receipt_path.write_text(json.dumps({"status": "rebuilt", "members": []}))
+
+        def rebuilt(command: list[str], **kwargs) -> StepResult:
+            if command[1:2] == [assets.PROCUREMENT_REBUILD_TOOL]:
+                receipt_path.parent.mkdir(parents=True, exist_ok=True)
+                receipt_path.write_text(json.dumps({"status": "rebuilt", "members": []}))
+            return _ok_step(command)
+
         with (
             mock.patch.object(assets, "build_refresh_env", return_value=self._env("procurement_catalog")),
             mock.patch.object(assets, "resolve_staging_workspace", return_value=self.workspace),
@@ -183,11 +192,10 @@ class CohortPublisherHookTests(unittest.TestCase):
             mock.patch.object(assets, "_maybe_publish_checkbook_head", return_value=None),
             mock.patch.object(assets, "_maybe_publish_procurement_head", return_value=None),
             mock.patch.object(assets, "_maybe_publish_cohort_head", side_effect=record_hook),
-            mock.patch.object(assets, "run_step", side_effect=_ok_step),
+            mock.patch.object(assets, "run_step", side_effect=rebuilt),
         ):
-            list(assets.cohort_procurement(build_asset_context()))
-        self.assertEqual(calls[-1], "procurement_catalog")
-
+            next(assets.cohort_procurement.op.compute_fn.decorated_fn(self._context()))
+        self.assertEqual(calls, ["procurement_catalog"])
 
 if __name__ == "__main__":
     unittest.main()
