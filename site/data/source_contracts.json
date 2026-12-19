@@ -607,6 +607,14 @@
         {
           "path": "warehouse/scripts/checkbook_contracts.mjs",
           "contains": "<type_of_data>Contracts</type_of_data>"
+        },
+        {
+          "path": "tools/build_vendor_product_space.mjs",
+          "contains": "CHECKBOOK_CONTRACT_ID = \"checkbook-contracts\""
+        },
+        {
+          "path": "site/data/vendor_product_space.json",
+          "contains": "\"source_contract_id\":\"checkbook-contracts\""
         }
       ],
       "delivery_tier": "edge-materialized",
@@ -4155,6 +4163,14 @@
         {
           "path": "test/sbs_certified_business_directory.test.mjs",
           "contains": "sbs-certified-business-list"
+        },
+        {
+          "path": "tools/build_vendor_product_space.mjs",
+          "contains": "SBS_CONTRACT_ID = \"sbs-certified-business-list\""
+        },
+        {
+          "path": "site/data/vendor_product_space.json",
+          "contains": "\"source_contract_id\":\"sbs-certified-business-list\""
         }
       ],
       "delivery_tier": "inline-at-build",
