@@ -30,15 +30,17 @@ function errorSummary(result) {
   return "unknown failure";
 }
 
-function defaultRunFetch({ root, remote, oids, timeoutMs, env }) {
+export function prefetchFetchArgs({ root, remote, timeoutMs }) {
   const lowSpeedSeconds = Math.max(1, Math.ceil(timeoutMs / 1000));
-  return spawnSync("git", [
+  return [
     "-C",
     root,
     "-c",
     "http.lowSpeedLimit=1",
     "-c",
     `http.lowSpeedTime=${lowSpeedSeconds}`,
+    "-c",
+    "fetch.negotiationAlgorithm=noop",
     "fetch",
     "--no-tags",
     "--no-write-fetch-head",
@@ -46,7 +48,11 @@ function defaultRunFetch({ root, remote, oids, timeoutMs, env }) {
     "--filter=blob:none",
     "--stdin",
     remote,
-  ], {
+  ];
+}
+
+function defaultRunFetch({ root, remote, oids, timeoutMs, env }) {
+  return spawnSync("git", prefetchFetchArgs({ root, remote, timeoutMs }), {
     cwd: root,
     env: env ?? isolatedHistoryGitEnv(),
     input: `${oids.join("\n")}\n`,

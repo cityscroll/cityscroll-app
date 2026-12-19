@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
 
 import { readHistoricalBlob } from "../ops/unit_history/git_history.mjs";
-import { prefetchObjectSet } from "../ops/unit_history/prefetch.mjs";
+import { prefetchFetchArgs, prefetchObjectSet } from "../ops/unit_history/prefetch.mjs";
 import {
   REQUIREMENTS_RELATIVE,
   assertHistoryRequirementsForTest,
@@ -102,6 +102,14 @@ test("a test preflight checks local object presence without fetching", (t) => {
       return true;
     },
   );
+});
+
+test("prefetch disables history negotiation so reachable historical blobs are requested", () => {
+  const args = prefetchFetchArgs({ root: ROOT, remote: "origin", timeoutMs: 45_000 });
+  const noopIndex = args.indexOf("fetch.negotiationAlgorithm=noop");
+  assert.ok(noopIndex > 0);
+  assert.equal(args[noopIndex - 1], "-c");
+  assert.ok(noopIndex < args.indexOf("fetch"));
 });
 
 test("prefetch retries a transient fetch failure and succeeds", () => {
