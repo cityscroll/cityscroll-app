@@ -139,7 +139,7 @@ export function retiredPathViolations(changedPaths, r2Registry) {
 // `served_reader_files` lists reviewed callers that read the published release
 // over HTTP without consuming the checkout copy or writing tracked outputs.
 const READER_SCAN_EXTENSIONS = /\.(?:mjs|js|py|sh)$/;
-const READER_SCAN_EXCLUDED = /^(?:test|worker\/test|docs|site\/data|warehouse\/fixtures)\//;
+const READER_SCAN_EXCLUDED = /^(?:test|worker\/test|ops\/dagster\/tests|docs|site\/data|warehouse\/fixtures)\//;
 
 export function trackedFiles(root = ROOT) {
   const listed = spawnSync("git", ["-C", root, "ls-files", "-z"], { encoding: "utf8", maxBuffer: 1 << 28 });

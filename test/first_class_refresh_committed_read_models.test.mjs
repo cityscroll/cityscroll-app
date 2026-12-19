@@ -1134,7 +1134,16 @@ test("the retirement guard names a reader, exempts only listed owner files, and 
     writeFileSync(path.join(scratch, "tools/reader.mjs"), "export const f = 'site/data/widget_index.json';\n");
     writeFileSync(path.join(scratch, "tools/lookalike.mjs"), "export const f = 'widget_index_extra';\n");
     writeFileSync(path.join(scratch, "test/widget.test.mjs"), "export const f = 'widget_index';\n");
-    const files = ["tools/owner.mjs", "tools/reader.mjs", "tools/lookalike.mjs", "test/widget.test.mjs", "site/data/widget_index.json"];
+    mkdirSync(path.join(scratch, "ops/dagster/tests"), { recursive: true });
+    writeFileSync(path.join(scratch, "ops/dagster/tests/test_widget.py"), "PATH = 'site/data/widget_index.json'\n");
+    const files = [
+      "tools/owner.mjs",
+      "tools/reader.mjs",
+      "tools/lookalike.mjs",
+      "test/widget.test.mjs",
+      "ops/dagster/tests/test_widget.py",
+      "site/data/widget_index.json",
+    ];
     const registry = {
       datasets: [
         { dataset_id: "widget", git_commit: false, paths: ["site/data/widget_index.json"], owner_files: ["tools/owner.mjs"] },

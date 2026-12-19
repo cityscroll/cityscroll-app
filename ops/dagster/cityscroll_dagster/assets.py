@@ -941,6 +941,35 @@ def cohort_land_use(context: AssetExecutionContext) -> MaterializeResult:
     )
 
 
+# The IRS exempt-organization register is rebuilt only from an acquired IRS
+# file this workspace never downloads, so the cohort first copies the release
+# the data plane serves. The two table registers are restored the same way only
+# when absent; the serve-lookup refresh still rebuilds them from their
+# publishers once they are due. Every register the entity_geo publisher stages
+# is therefore present before it runs.
+ENTITY_GEO_COHORT_BUILDERS: list[list[str]] = [
+    [
+        "tools/hydrate_served_register_release.mjs",
+        "--disposable-tree",
+        "--register", "irs_eo_bmf_ny",
+        "--receipt-out", ".artifacts/served-register-hydration-receipt.irs.json",
+    ],
+    [
+        "tools/hydrate_served_register_release.mjs",
+        "--disposable-tree",
+        "--only-missing",
+        "--register", "nys_dol_contractor_registry",
+        "--register", "nyc_sca_prequalified_firms",
+        "--receipt-out", ".artifacts/served-register-hydration-receipt.tables.json",
+    ],
+    ["ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs"],
+    ["tools/build_doing_business_warehouse_lookup.mjs"],
+    ["tools/build_entity_intelligence.mjs"],
+    ["tools/build_project_agency_vendor_evidence.mjs"],
+    ["tools/build_agency_source_identity_snapshot.mjs"],
+]
+
+
 @asset(
     group_name="entity_geo",
     deps=[warehouse_priority_acquire],
@@ -954,13 +983,7 @@ def cohort_entity_geo_lookup(context: AssetExecutionContext) -> MaterializeResul
         context,
         workspace,
         env,
-        [
-            ["ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs"],
-            ["tools/build_doing_business_warehouse_lookup.mjs"],
-            ["tools/build_entity_intelligence.mjs"],
-            ["tools/build_project_agency_vendor_evidence.mjs"],
-            ["tools/build_agency_source_identity_snapshot.mjs"],
-        ],
+        ENTITY_GEO_COHORT_BUILDERS,
         continue_on_optional_failure=True,
     )
     entity_geo_delivery = None
