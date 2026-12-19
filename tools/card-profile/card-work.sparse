@@ -1181,6 +1181,7 @@
 /worker/src/near_you.mjs
 /worker/src/nl.mjs
 /worker/src/notice.mjs
+/worker/src/open_solicitations.mjs
 /worker/src/operator_notification.mjs
 /worker/src/organization_search_route.mjs
 /worker/src/owed_backlog.mjs

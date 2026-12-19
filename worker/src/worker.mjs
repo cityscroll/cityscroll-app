@@ -85,6 +85,7 @@ import { redactEmail } from "./lib/subscriptions.mjs";
 import { recoverDeprecatedDoubleOptIn } from "./recovered_signups.mjs";
 import { ingestNotices } from "./ingest.mjs";
 import { handleNotice, prewarmNotices } from "./notice.mjs";
+import { handleOpenSolicitations } from "./open_solicitations.mjs";
 import { handlePriorCycle, prewarm as prewarmPriorCycle } from "./prior_cycle.mjs";
 import { handleExternalAward, refreshAboAwards, prewarmNycha } from "./external_award.mjs";
 import { handleAgency } from "./agency.mjs";
@@ -603,6 +604,7 @@ const worker = {
     if (pathname === "/people-organizations") return handlePeopleOrganizations(request, env);
     if (pathname === "/search") return handleSearch(request, env, { ctx });
     if (pathname === "/notice") return handleNotice(request, env);
+    if (pathname === "/open-solicitations") return handleOpenSolicitations(request, env);
     if (pathname === "/checkbook") return handleCheckbook(request, env);
     if (pathname === "/forecast") return handleForecast(request, env);
     if (pathname === "/forecast/accuracy") return handleForecastAccuracy(request, env);

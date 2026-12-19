@@ -1110,6 +1110,7 @@ test/federated_search_capability.test.mjs
 test/federated_search_client.test.mjs
 test/federated_search_scope.test.mjs
 test/fixtures/action_path_v0.json
+test/fixtures/batch-precompute/money_open_solicitations_raw.json
 test/fixtures/capability_semantic_scout.json
 test/fixtures/card-profile/swallowed-missing-input.mjs
 test/fixtures/cloudflare_os_entity_research.json
@@ -2356,6 +2357,7 @@ worker/src/monitor_packs.mjs
 worker/src/near_you.mjs
 worker/src/nl.mjs
 worker/src/notice.mjs
+worker/src/open_solicitations.mjs
 worker/src/operator_notification.mjs
 worker/src/organization_search_route.mjs
 worker/src/owed_backlog.mjs
