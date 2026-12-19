@@ -20,11 +20,18 @@ export const OPEN_SOLICITATIONS_CACHE_CONTROL = "public, max-age=300, s-maxage=9
 export const OPEN_SOLICITATIONS_MAX_OFFSET = 100_000;
 
 const FILTER_SQL = "type_of_notice = 'Solicitation' AND due_date > ?";
+const INTENT_FILTER_SQL = "type_of_notice = 'Intent to Award' AND due_date > ?";
 const COUNT_SQL = `SELECT COUNT(*) AS n FROM notices WHERE ${FILTER_SQL}`;
 const FRESHNESS_SQL = `SELECT MAX(ingested_at) AS mirror_ingested_at FROM notices WHERE ${FILTER_SQL}`;
-const PAGE_SQL = `SELECT request_id, pin, start_date, due_date, agency, type_of_notice, category,
-  short_title, selection_method, contract_amount, vendor_name, ingested_at
+const PAGE_COLUMNS = `request_id, pin, start_date, due_date, agency, type_of_notice, category,
+  short_title, selection_method, contract_amount, vendor_name, ingested_at`;
+const PAGE_SQL = `SELECT ${PAGE_COLUMNS}
   FROM notices WHERE ${FILTER_SQL}
+  ORDER BY due_date ASC, request_id ASC
+  LIMIT ? OFFSET ?`;
+const INTENT_COUNT_SQL = `SELECT COUNT(*) AS n FROM notices WHERE ${INTENT_FILTER_SQL}`;
+const INTENT_PAGE_SQL = `SELECT ${PAGE_COLUMNS}
+  FROM notices WHERE ${INTENT_FILTER_SQL}
   ORDER BY due_date ASC, request_id ASC
   LIMIT ? OFFSET ?`;
 
@@ -189,6 +196,57 @@ export function buildOpenSolicitationsDocument(rows, {
   return payload;
 }
 
+/**
+ * Opt-in City Record Intent to Award notices. Solicitation `notices` are left
+ * untouched. Each intent row is tagged and still due after the NY calendar day.
+ */
+export function attachIntentNotices(document, rows, {
+  sourceCount,
+  maxBytes = MONEY_OPEN_SOLICITATIONS_MAX_BYTES,
+} = {}) {
+  const rejected = [];
+  const intent = [];
+  for (const row of Array.isArray(rows) ? rows : []) {
+    const notice = noticeFromMirror(row);
+    if (!notice || notice.type_of_notice_description !== "Intent to Award") {
+      rejected.push(row);
+      continue;
+    }
+    if (!(String(notice.due_date || "") > String(document.open_as_of || ""))) {
+      rejected.push(row);
+      continue;
+    }
+    intent.push({ ...notice, notice_role: "intent_to_award" });
+  }
+  const count = Number(sourceCount);
+  const reasons = [];
+  if (rejected.length) reasons.push("invalid_rows");
+  if (Number.isInteger(count) && count > intent.length) reasons.push("page");
+  const finish = (list, stateReasons) => ({
+    ...document,
+    intent_population: {
+      state: stateReasons.length ? "partial" : "complete",
+      reasons: stateReasons,
+      source_count: Number.isInteger(count) ? count : list.length,
+      published_count: list.length,
+      rejected_rows: rejected.length,
+    },
+    intent_notices: list,
+  });
+  let published = intent;
+  let payload = finish(published, reasons);
+  let encoded = byteLength(JSON.stringify(payload));
+  if (encoded > maxBytes) {
+    const byteReasons = reasons.includes("byte_cap") ? reasons : [...reasons, "byte_cap"];
+    while (published.length && encoded > maxBytes) {
+      published = published.slice(0, -1);
+      payload = finish(published, byteReasons);
+      encoded = byteLength(JSON.stringify(payload));
+    }
+  }
+  return payload;
+}
+
 export async function handleOpenSolicitations(request, env, now = new Date()) {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: { ...corsHeaders(), "Cache-Control": "no-store" } });
@@ -197,6 +255,11 @@ export async function handleOpenSolicitations(request, env, now = new Date()) {
     return json({ error: "method not allowed" }, 405, "no-store");
   }
   const url = new URL(request.url);
+  const includeIntentRaw = url.searchParams.get("include_intent");
+  if (includeIntentRaw != null && includeIntentRaw !== "1") {
+    return json({ error: "include_intent must be 1" }, 400, "no-store");
+  }
+  const includeIntent = includeIntentRaw === "1";
   const page = parsePage(url);
   if (page.error) return json({ error: page.error }, 400, "no-store");
   const db = env?.DB;
@@ -208,13 +271,21 @@ export async function handleOpenSolicitations(request, env, now = new Date()) {
   const freshRow = await db.prepare(FRESHNESS_SQL).bind(openAsOf).first();
   const listed = await db.prepare(PAGE_SQL).bind(openAsOf, page.limit, page.offset).all();
   const rows = Array.isArray(listed?.results) ? listed.results : [];
-  const document = buildOpenSolicitationsDocument(rows, {
+  let document = buildOpenSolicitationsDocument(rows, {
     now,
     sourceCount: Number(countRow?.n ?? 0),
     mirrorIngestedAt: freshRow?.mirror_ingested_at ?? null,
     limit: page.limit,
     offset: page.offset,
   });
+  if (includeIntent) {
+    const intentCount = await db.prepare(INTENT_COUNT_SQL).bind(openAsOf).first();
+    const intentListed = await db.prepare(INTENT_PAGE_SQL).bind(openAsOf, page.limit, page.offset).all();
+    const intentRows = Array.isArray(intentListed?.results) ? intentListed.results : [];
+    document = attachIntentNotices(document, intentRows, {
+      sourceCount: Number(intentCount?.n ?? 0),
+    });
+  }
   const body = JSON.stringify(document);
   return new Response(request.method === "HEAD" ? null : body, {
     status: 200,

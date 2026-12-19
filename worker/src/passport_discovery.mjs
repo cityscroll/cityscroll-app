@@ -44,6 +44,7 @@ const EXCLUDED_KEYS = [
 // row cap. Both queries project the discovery columns only.
 const RELEASED_STATUS_TRIM = "char(9)||char(10)||char(11)||char(12)||char(13)||char(32)||char(160)";
 const RELEASED_STATUS_PREDICATE = `LOWER(TRIM(rfx_status, ${RELEASED_STATUS_TRIM})) = 'released'`;
+const PLANNED_STATUS_PREDICATE = `LOWER(TRIM(rfx_status, ${RELEASED_STATUS_TRIM})) = 'planned'`;
 const RFX_LIST_SQL = `SELECT epin, epin_norm, rfp_id, procurement_name, agency, rfx_status,
        release_date, due_date, procurement_method, main_commodity, industry
   FROM passport_rfx
@@ -53,6 +54,15 @@ const RFX_LIST_SQL = `SELECT epin, epin_norm, rfp_id, procurement_name, agency, 
 const RFX_RELEASED_COUNT_SQL = `SELECT COUNT(*) AS n
   FROM passport_rfx
  WHERE ${RELEASED_STATUS_PREDICATE}`;
+const RFX_PLANNED_LIST_SQL = `SELECT epin, epin_norm, rfp_id, procurement_name, agency, rfx_status,
+       release_date, due_date, procurement_method, main_commodity, industry
+  FROM passport_rfx
+ WHERE ${PLANNED_STATUS_PREDICATE}
+ ORDER BY epin_norm, rfp_id
+ LIMIT ?`;
+const RFX_PLANNED_COUNT_SQL = `SELECT COUNT(*) AS n
+  FROM passport_rfx
+ WHERE ${PLANNED_STATUS_PREDICATE}`;
 const NOTICE_LIST_SQL = "SELECT request_id, pin, selection_method_description FROM notices";
 const NOTICE_LIST_COMPAT_SQL = "SELECT request_id, pin, selection_method AS selection_method_description FROM notices";
 const NOTICE_PIN_SQL = "SELECT pin FROM notices";
@@ -102,6 +112,7 @@ function responseBody({
   limit = PASSPORT_DISCOVERY_PAGE_DEFAULT,
   requests = [],
   nextCursor = null,
+  lane = null,
 }) {
   return {
     schema: PASSPORT_DISCOVERY_SCHEMA,
@@ -114,6 +125,7 @@ function responseBody({
       information_requests: counts.information_requests || 0,
       competitive_solicitations: counts.competitive_solicitations || 0,
       confirmed_open: counts.confirmed_open || 0,
+      ...(lane === "planned" ? { lane: "planned", planned: counts.planned || 0 } : {}),
       excluded,
       omitted_over_byte_budget: omitted,
     },
@@ -203,13 +215,14 @@ function requestKind(method) {
   return null;
 }
 
-function encodeCursor(item, includeRounds) {
+function encodeCursor(item, includeRounds, lane = null) {
+  const mode = lane === "planned" ? "planned" : (includeRounds ? ROUNDS_MODE : null);
   const json = JSON.stringify({
     d: item.dueMs,
     r: item.releaseMs,
     e: item.epin,
     f: item.rfpId,
-    ...(includeRounds ? { mode: ROUNDS_MODE } : {}),
+    ...(mode ? { mode } : {}),
   });
   const bytes = new TextEncoder().encode(json);
   let binary = "";
@@ -217,7 +230,7 @@ function encodeCursor(item, includeRounds) {
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 
-function decodeCursor(value, includeRounds) {
+function decodeCursor(value, includeRounds, lane = null) {
   if (value == null || value === "") return { ok: true, cursor: null };
   try {
     const text = String(value);
@@ -228,13 +241,15 @@ function decodeCursor(value, includeRounds) {
     const bytes = new Uint8Array(binary.length);
     for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
     const parsed = JSON.parse(new TextDecoder().decode(bytes));
+    const expectMode = lane === "planned" ? "planned" : (includeRounds ? ROUNDS_MODE : null);
+    const modeOk = expectMode ? parsed?.mode === expectMode : !Object.hasOwn(parsed || {}, "mode");
     if (
       !parsed
       || typeof parsed.d !== "number"
       || typeof parsed.r !== "number"
       || typeof parsed.e !== "string"
       || typeof parsed.f !== "string"
-      || (includeRounds ? parsed.mode !== ROUNDS_MODE : Object.hasOwn(parsed, "mode"))
+      || !modeOk
     ) {
       return { ok: false };
     }
@@ -498,13 +513,172 @@ export function buildPassportDiscovery(input = {}) {
   return { ok: true, body: finish(chosen, cursorAfter(chosen), omitted) };
 }
 
+function classifyPlannedRow(row, nowMs) {
+  const epin = String(row.epin || "").trim();
+  const rfpId = String(row.rfp_id || "").trim();
+  const method = String(row.procurement_method || "").trim();
+  const status = String(row.rfx_status || "").trim();
+  const statusKey = status.toLowerCase();
+  if (!epin || !rfpId || !method) return "partial";
+  if (/restricted/i.test(status) || /restricted/i.test(method)) return "restricted";
+  const releaseMs = instantFor(row.release_date, "release");
+  const dueMs = instantFor(row.due_date, "due");
+  if (releaseMs == null || dueMs == null) return "unknown_date";
+  if (statusKey === "withdrawn" || statusKey === "cancelled" || statusKey === "canceled") return "withdrawn";
+  if (statusKey !== "planned") return "expired";
+  if (dueMs < nowMs) return "expired";
+  const kind = requestKind(method);
+  return {
+    kind: kind || "planned_rfx",
+    noticePinMatch: false,
+    matchedNoticeRequestId: null,
+    dueMs,
+    releaseMs,
+    epin,
+    rfpId,
+    id: passportSourceSystemId("rfx", { epin, epin_norm: row.epin_norm, rfp_id: rfpId }),
+    name: String(row.procurement_name || "").trim() || null,
+    agency: String(row.agency || "").trim() || null,
+    category: String(row.main_commodity || "").trim() || null,
+    industry: String(row.industry ?? "").trim() || null,
+    method,
+    state: status,
+    release: parseUsDate(row.release_date),
+    due: parseUsDate(row.due_date),
+  };
+}
+
+/** Opt-in planned RFx. Never mixed into confirmed_open. */
+export function buildPlannedPassportDiscovery(input = {}) {
+  const now = asDate(input.now);
+  const limit = input.limit == null ? PASSPORT_DISCOVERY_PAGE_DEFAULT : input.limit;
+  if (!validLimit(limit)) return { ok: false, error: "invalid_limit" };
+  const decoded = decodeCursor(input.cursor, false, "planned");
+  if (!decoded.ok) return { ok: false, error: "invalid_cursor" };
+  const byteBudget = input.byteBudget ?? PASSPORT_DISCOVERY_BYTE_BUDGET;
+  const rowBudget = input.rowBudget ?? PASSPORT_DISCOVERY_ROW_BUDGET;
+  const meta = input.meta ?? null;
+  const gate = ingestGate(meta, now);
+  if (gate) {
+    return {
+      ok: true,
+      body: responseBody({ now, meta, limit, lane: "planned", ...gate }),
+    };
+  }
+  const excluded = emptyExcluded();
+  const ordered = (input.rows || []).slice().sort((left, right) => (
+    String(left.epin_norm || normId(left.epin)).localeCompare(String(right.epin_norm || normId(right.epin)))
+    || String(left.rfp_id || "").localeCompare(String(right.rfp_id || ""))
+  ));
+  let scan = ordered;
+  if (ordered.length > rowBudget) scan = ordered.slice(0, rowBudget);
+  const explicitUnscanned = input.plannedUnscanned;
+  excluded.budget = Number.isInteger(explicitUnscanned) && explicitUnscanned >= 0
+    ? explicitUnscanned
+    : Math.max(0, ordered.length - scan.length);
+  const planned = [];
+  for (const row of scan) {
+    const outcome = classifyPlannedRow(row, now.getTime());
+    if (typeof outcome === "string") excluded[outcome] += 1;
+    else planned.push(outcome);
+  }
+  planned.sort(compareItems);
+  const counts = {
+    information_requests: planned.filter((item) => item.kind === "information_request").length,
+    competitive_solicitations: planned.filter((item) => item.kind === "competitive_solicitation").length,
+    confirmed_open: 0,
+    planned: planned.length,
+  };
+  const remaining = decoded.cursor
+    ? planned.filter((item) => compareKey(item, decoded.cursor) > 0)
+    : planned;
+  const window = remaining.slice(0, limit);
+  let chosen = window.slice();
+  let omitted = 0;
+  const finish = (items, nextCursor, omittedCount) => {
+    const bounded = omittedCount > 0 || excluded.budget > 0;
+    return responseBody({
+      now,
+      meta,
+      status: bounded ? "bounded" : "complete",
+      completed: true,
+      stale: false,
+      counts,
+      excluded,
+      omitted: omittedCount,
+      limit,
+      requests: items.map((item) => ({
+        ...projectRequest(item, false),
+        rfx_status: "planned",
+      })),
+      nextCursor,
+      lane: "planned",
+    });
+  };
+  const cursorAfter = (items) => {
+    if (!items.length) return null;
+    const last = items[items.length - 1];
+    return remaining.some((item) => compareItems(item, last) > 0) ? encodeCursor(last, false, "planned") : null;
+  };
+  while (chosen.length && byteLength(finish(chosen, cursorAfter(chosen), omitted)) > byteBudget) {
+    chosen.pop();
+    omitted += 1;
+  }
+  if (!chosen.length && window.length) {
+    const skipped = finish([], encodeCursor(window[0], false, "planned"), 1);
+    if (byteLength(skipped) <= byteBudget) return { ok: true, body: skipped };
+    return { ok: true, body: finish([], null, 1) };
+  }
+  return { ok: true, body: finish(chosen, cursorAfter(chosen), omitted) };
+}
+
 export async function readPassportDiscovery(env, opts = {}) {
   const now = asDate(opts.now);
   const limit = opts.limit == null ? PASSPORT_DISCOVERY_PAGE_DEFAULT : opts.limit;
   if (!validLimit(limit)) return { ok: false, error: "invalid_limit" };
   const includeRounds = opts.includeRounds === true;
-  const decoded = decodeCursor(opts.cursor, includeRounds);
+  const plannedLane = opts.plannedLane === true;
+  const decoded = decodeCursor(opts.cursor, includeRounds, plannedLane ? "planned" : null);
   if (!decoded.ok) return { ok: false, error: "invalid_cursor" };
+  if (plannedLane) {
+    if (!env?.DB) {
+      return {
+        ok: true,
+        body: responseBody({ now, status: "unavailable", completed: false, limit, lane: "planned" }),
+      };
+    }
+    const meta = await readPassportIngestMeta(env, { ensureSchema: false });
+    const gate = ingestGate(meta, now);
+    if (gate) {
+      return { ok: true, body: responseBody({ now, meta, limit, lane: "planned", ...gate }) };
+    }
+    const rowBudget = opts.rowBudget ?? PASSPORT_DISCOVERY_ROW_BUDGET;
+    let rfxRows;
+    let plannedCount;
+    try {
+      const counted = await env.DB.prepare(RFX_PLANNED_COUNT_SQL).all();
+      plannedCount = Number(counted?.results?.[0]?.n);
+      if (!Number.isInteger(plannedCount) || plannedCount < 0) throw new Error("planned count");
+      rfxRows = await env.DB.prepare(RFX_PLANNED_LIST_SQL).bind(rowBudget).all();
+    } catch {
+      return {
+        ok: true,
+        body: responseBody({ now, meta, status: "unavailable", completed: false, limit, lane: "planned" }),
+      };
+    }
+    const fetched = rfxRows?.results || [];
+    const scanned = fetched.length > rowBudget ? fetched.slice(0, rowBudget) : fetched;
+    return buildPlannedPassportDiscovery({
+      rows: scanned,
+      meta,
+      now,
+      limit,
+      cursor: opts.cursor,
+      byteBudget: opts.byteBudget,
+      rowBudget,
+      plannedUnscanned: Math.max(0, plannedCount - scanned.length),
+    });
+  }
   if (!env?.DB) {
     return {
       ok: true,
@@ -594,8 +768,17 @@ export async function handlePassportDiscovery(request, env, opts = {}) {
     });
   }
   const url = new URL(request.url);
+  const statusParam = url.searchParams.get("status");
+  const includePlanned = url.searchParams.get("include_planned");
+  if (statusParam != null && statusParam !== "planned") {
+    return jsonResponse({ schema: PASSPORT_DISCOVERY_SCHEMA, error: "invalid_status" }, 400, headers);
+  }
+  if (includePlanned != null && includePlanned !== "1") {
+    return jsonResponse({ schema: PASSPORT_DISCOVERY_SCHEMA, error: "invalid_include_planned" }, 400, headers);
+  }
+  const plannedLane = statusParam === "planned" || includePlanned === "1";
   const include = url.searchParams.getAll("include");
-  if (include.length > 1 || (include.length === 1 && include[0] !== ROUNDS_MODE)) {
+  if (include.length > 1 || (include.length === 1 && include[0] !== ROUNDS_MODE) || (plannedLane && include.length)) {
     return jsonResponse({ schema: PASSPORT_DISCOVERY_SCHEMA, error: "invalid_include" }, 400, headers);
   }
   const rawLimit = url.searchParams.get("limit");
@@ -617,6 +800,7 @@ export async function handlePassportDiscovery(request, env, opts = {}) {
     limit,
     cursor,
     includeRounds: include[0] === ROUNDS_MODE,
+    plannedLane,
     byteBudget: opts.byteBudget,
     rowBudget: opts.rowBudget,
   });

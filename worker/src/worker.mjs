@@ -113,6 +113,7 @@ import { EMMONS_CHECKBOOK_ANCHOR, handleContractLifecycle, prewarmContractLifecy
 import { handleSubsidyLifecycle, prewarmSubsidyLifecycle } from "./subsidy_lifecycle.mjs";
 import { ingestPassportPublic, PASSPORT_SCHEDULED_DEADLINE_MS, readPassportIngestMeta } from "./passport.mjs";
 import { handlePassportDiscovery } from "./passport_discovery.mjs";
+import { handleProcurementPlans } from "./procurement_plans.mjs";
 import { recordPassportAcquisitionFromMeta } from "./lib/source_acquisition_receipt.mjs";
 import {
   handleZapOutcomes,
@@ -639,6 +640,7 @@ const worker = {
     if (pathname === "/organization-search") return handleOrganizationSearch(request, env);
     if (pathname === "/contract-lifecycle") return handleContractLifecycle(request, env, ctx);
     if (pathname === "/passport-discovery") return handlePassportDiscovery(request, env);
+    if (pathname === "/procurement-plans") return handleProcurementPlans(request, env);
     if (pathname === "/subsidy-lifecycle") return handleSubsidyLifecycle(request, env, ctx);
     if (pathname === "/hearings") return handleHearings(request, env, ctx);
     if (pathname === "/land-upcoming-hearings") return handleLandUpcomingHearings(request, env);
