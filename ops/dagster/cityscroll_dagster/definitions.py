@@ -17,6 +17,7 @@ from dagster import (
 from dagster._utils.schedules import cron_string_iterator
 
 from cityscroll_dagster.assets import (
+    COHORT_PUBLISH_ASSETS,
     OPTIONAL_REFRESH_CUTOFF_TAG,
     PROCUREMENT_START_MARGIN_S,
     WAREHOUSE_DATA_PR_DATE_TAG,
@@ -46,6 +47,9 @@ ALL_ASSETS = [
     r2_gap_refresh,
     r2_parcel_spines,
     warehouse_data_pr,
+    # Leaf steps, so a refused cohort publication never stops the catalog,
+    # parcel or optional refresh publications.
+    *COHORT_PUBLISH_ASSETS,
 ]
 
 # Every asset works in the one staging worktree and writes the one retained

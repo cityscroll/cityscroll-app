@@ -16,6 +16,7 @@ import subprocess
 import tempfile
 import threading
 import unittest
+from types import SimpleNamespace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
@@ -163,10 +164,29 @@ class EntityGeoRegisterTests(unittest.TestCase):
             mock.patch.object(assets, "resolve_staging_workspace", return_value=self.workspace),
             mock.patch.object(assets, "_node_bin", return_value="node"),
             mock.patch.object(assets, "run_step", side_effect=self._run_step),
+        ):
+            return assets.cohort_entity_geo_lookup(build_asset_context())
+
+    def _run_publish(self, metadata):
+        run_id = "r" * 32
+        context = SimpleNamespace(
+            instance=SimpleNamespace(
+                get_latest_materialization_event=lambda key: SimpleNamespace(
+                    run_id=run_id,
+                    asset_materialization=SimpleNamespace(metadata=metadata),
+                )
+            ),
+            run=SimpleNamespace(run_id=run_id),
+            log=mock.Mock(),
+        )
+        with (
+            mock.patch.object(assets, "build_refresh_env", return_value={}),
+            mock.patch.object(assets, "resolve_staging_workspace", return_value=self.workspace),
+            mock.patch.object(assets, "_node_bin", return_value="node"),
             mock.patch.object(assets, "_maybe_publish_cohort_head", side_effect=self._offer) as publish,
         ):
-            result = assets.cohort_entity_geo_lookup(build_asset_context())
-        return result, publish
+            outcome = assets.cohort_entity_geo_publish.op.compute_fn.decorated_fn(context)
+        return outcome, publish
 
     def test_registers_are_restored_before_the_serve_lookup_refresh(self) -> None:
         scripts = [argv[0] for argv in assets.ENTITY_GEO_COHORT_BUILDERS]
@@ -179,9 +199,10 @@ class EntityGeoRegisterTests(unittest.TestCase):
 
     def test_cohort_step_leaves_every_entity_geo_alias_present(self) -> None:
         self._seed_checkout_inputs()
-        result, publish = self._run_cohort()
-        publish.assert_called_once()
+        result = self._run_cohort()
         self.assertEqual(result.metadata["builders_failed"].value, 0, result.metadata["failures"].value)
+        _, publish = self._run_publish(result.metadata)
+        publish.assert_called_once()
         missing = [alias for alias, present in self.offered.items() if not present]
         self.assertEqual(missing, [], f"entity_geo aliases absent when the publisher ran: {missing}")
 
@@ -197,10 +218,13 @@ class EntityGeoRegisterTests(unittest.TestCase):
     def test_unreadable_served_register_withholds_publication(self) -> None:
         self._seed_checkout_inputs()
         del self.tree["/data/irs_eo_bmf_ny/manifest.json"]
-        result, publish = self._run_cohort()
-        publish.assert_not_called()
+        result = self._run_cohort()
+        self.assertEqual(result.metadata["builders_failed"].value, 1)
         failures = result.metadata["failures"].value
         self.assertTrue(any(HYDRATOR in row["script"] and "irs_eo_bmf_ny" in row["script"] for row in failures), failures)
+        outcome, publish = self._run_publish(result.metadata)
+        publish.assert_not_called()
+        self.assertEqual(outcome.metadata["status"], "skipped")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,249 @@
+"""A refused cohort publication fails its own step and nothing else.
+
+The full civic job runs in process with every command answered by a fixture.
+No publisher, catalog, bucket or public origin is contacted. The stub cohort
+publisher keeps one head file per group; a refusal leaves that file alone.
+"""
+from __future__ import annotations
+
+import io
+import json
+import os
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from dagster import AssetKey, DagsterInstance, build_run_status_sensor_context
+
+from cityscroll_dagster import assets, definitions
+from cityscroll_dagster.definitions import defs, full_civic_refresh_job, notify_on_run_failure
+from cityscroll_dagster.runner import StepResult
+
+GROUPS = ("meetings", "entity_geo", "land_use", "civic")
+DATA_REV = "d" * 40
+# A fixed instant far beyond any run, so the optional steps never meet the
+# procurement margin and the test never reads the clock.
+CUTOFF = "4102444800"
+OBSERVED_AT = "2026-12-18T12:00:00.000Z"
+INCUMBENT = "incumbent"
+INCUMBENT_STEPS = ("r2_full_catalog_publish", "r2_parcel_spines", "r2_gap_refresh")
+
+
+def _flag(command: list[str], name: str) -> str | None:
+    return command[command.index(name) + 1] if name in command else None
+
+
+class FixtureCommands:
+    """Stands in for `run_step` and plays every command of the full job."""
+
+    def __init__(self, publisher: Path, heads: Path, *, refuse: str | None = None, fail_builder: str | None = None):
+        self.publisher = str(publisher)
+        self.heads = heads
+        self.refuse = refuse
+        self.fail_builder = fail_builder
+        self.commands: list[list[str]] = []
+
+    def _result(self, command: list[str], returncode: int = 0, stdout: str = "") -> StepResult:
+        return StepResult(command=command, returncode=returncode, duration_s=0.01, stdout_tail=stdout, stderr_tail="")
+
+    def __call__(self, command, *, cwd, env=None, timeout_s=0, check=True, kill_process_group=False) -> StepResult:
+        command = list(command)
+        self.commands.append(command)
+        script = command[1] if len(command) > 1 else command[0]
+        receipt = _flag(command, "--receipt-out")
+        if command[:2] == ["git", "rev-parse"]:
+            return self._result(command, stdout="c" * 40)
+        if script == self.publisher:
+            return self._cohort_publish(command)
+        if script == self.fail_builder:
+            return self._result(command, returncode=1)
+        if script == assets.PROCUREMENT_REBUILD_TOOL:
+            self._write(Path(receipt), {"status": "rebuilt", "members": []})
+        elif script == "tools/release_group_switches.mjs":
+            return self._result(command, stdout="stage=0 activate=0\n")
+        elif script == "tools/first_class_refresh.mjs":
+            self._write(Path(receipt), {"status": "succeeded", "commands": ["fixture"]})
+        elif script == "tools/publish_data_release.mjs" and receipt:
+            registry = json.loads(Path(_flag(command, "--registry")).read_text(encoding="utf-8"))
+            self._write(Path(receipt), {"datasets": [{"dataset_id": row["dataset_id"]} for row in registry["datasets"]]})
+        return self._result(command)
+
+    def _cohort_publish(self, command: list[str]) -> StepResult:
+        group = _flag(command, "--group")
+        if group == self.refuse:
+            refusal = {"ok": False, "status": "refused", "code": "epoch_not_transferred", "served": INCUMBENT}
+            return self._result(command, returncode=1, stdout=json.dumps(refusal))
+        group_id = f"20261218T120000Z-{group}"
+        self._write(self.heads / f"{group}.json", {"group_id": group_id})
+        self._write(Path(_flag(command, "--receipt-out")), {"ok": True, "group": group, "group_id": group_id, "generation": 2})
+        return self._result(command)
+
+    @staticmethod
+    def _write(path: Path, payload: dict) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload), encoding="utf-8")
+
+    def publisher_groups(self) -> list[str]:
+        return [_flag(command, "--group") for command in self.commands if command[1:2] == [self.publisher]]
+
+    def ran(self, predicate) -> bool:
+        return any(predicate(command) for command in self.commands)
+
+
+class CohortPublishIsolationTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp(prefix="cityscroll-dagster-cohort-"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.workspace = self.tmp / "workspace"
+        self.workspace.mkdir()
+        (self.tmp / "warehouse/duckdb").mkdir(parents=True)
+        (self.tmp / "warehouse/duckdb/cityscroll.duckdb").write_bytes(b"")
+        catalog = self.workspace / assets.R2_CATALOG
+        catalog.parent.mkdir(parents=True)
+        catalog.write_text(json.dumps({"datasets": [
+            {"dataset_id": dataset_id, "git_commit": False, "paths": [f"site/data/{dataset_id}.json"]}
+            for dataset_id in assets.OPTIONAL_REFRESH_DATASETS.values()
+        ]}), encoding="utf-8")
+        state = self.tmp / "state"
+        state.mkdir()
+        (state / "ledger.sqlite").write_bytes(b"")
+        self.publisher = self.tmp / "cohort-publish.mjs"
+        self.publisher.write_text("// fixture\n", encoding="utf-8")
+        self.notifier = self.tmp / "notify"
+        self.notifier.write_text("", encoding="utf-8")
+        self.heads = state / "heads"
+        for group in GROUPS:
+            FixtureCommands._write(self.heads / f"{group}.json", {"group_id": f"{INCUMBENT}-{group}"})
+        env = {
+            "CITYSCROLL_DAGSTER_WORKSPACE": str(self.workspace),
+            "CITYSCROLL_WAREHOUSE_ROOT": str(self.tmp / "warehouse"),
+            "CITYSCROLL_R2_PUBLISH_BUCKET": "fixture-bucket",
+            "CITYSCROLL_R2_PUBLISH_CHANNEL": "staging",
+            "CITYSCROLL_R2_PUBLISH_TIER": "all",
+            "CITYSCROLL_COHORT_PUBLISHER_SCRIPT": str(self.publisher),
+            "CITYSCROLL_COHORT_PUBLISHER_GROUPS": ",".join(GROUPS),
+            "CITYSCROLL_DATA_STATE_DIR": str(state),
+            "CITYSCROLL_DATA_REVISION": DATA_REV,
+            "CITYSCROLL_FAILURE_NOTIFY_BIN": str(self.notifier),
+        }
+        patcher = mock.patch.dict(os.environ, env)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        for name in (
+            "CITYSCROLL_REFRESH_ENV_FILE", "CITYSCROLL_R2_TOKEN_FILE", "CITYSCROLL_R2_PRODUCTION_WRITER",
+            "CITYSCROLL_CHECKBOOK_PUBLISHER_SCRIPT", "CITYSCROLL_PROCUREMENT_PUBLISHER_SCRIPT",
+            "CITYSCROLL_LAND_PUBLISHER_SCRIPT",
+        ):
+            os.environ.pop(name, None)
+
+    def _run(self, commands: FixtureCommands):
+        head = {"group_id": "fixture"}
+        descriptor = {"members": [{"dataset_id": "money-award-links", "observed_at": OBSERVED_AT}]}
+        responses = [io.BytesIO(json.dumps(payload).encode("utf-8")) for payload in (head, descriptor)]
+        instance = DagsterInstance.ephemeral()
+        with (
+            mock.patch.object(assets, "run_step", commands),
+            mock.patch.object(assets, "sync_staging_worktree", return_value="c" * 40),
+            mock.patch.object(assets, "assert_loaded_code_current"),
+            mock.patch.object(assets.urllib.request, "urlopen", side_effect=responses),
+        ):
+            result = defs.resolve_job_def(full_civic_refresh_job.name).execute_in_process(
+                instance=instance,
+                raise_on_error=False,
+                tags={assets.OPTIONAL_REFRESH_CUTOFF_TAG: CUTOFF},
+            )
+        return instance, result
+
+    def _head(self, group: str) -> str:
+        return json.loads((self.heads / f"{group}.json").read_text(encoding="utf-8"))["group_id"]
+
+    def _status(self, result, key: str):
+        [event] = [
+            e for e in result.get_asset_materialization_events()
+            if e.asset_key == AssetKey(key)
+        ]
+        return event.materialization.metadata["status"].value
+
+    def test_each_refusal_fails_only_its_publish_step(self) -> None:
+        for refused in GROUPS:
+            with self.subTest(group=refused):
+                for group in GROUPS:
+                    FixtureCommands._write(self.heads / f"{group}.json", {"group_id": f"{INCUMBENT}-{group}"})
+                commands = FixtureCommands(self.publisher, self.heads, refuse=refused)
+                instance, result = self._run(commands)
+
+                self.assertFalse(result.success)
+                failures = result.get_step_failure_events()
+                self.assertEqual([e.step_key for e in failures], [f"cohort_{refused}_publish"])
+                message = failures[0].step_failure_data.error.message
+                self.assertIn(f"{refused} fenced publication refused: epoch_not_transferred", message)
+                # A refusal is not retried.
+                self.assertEqual(commands.publisher_groups().count(refused), 1)
+
+                succeeded = {e.step_key for e in result.get_step_success_events()}
+                for step in INCUMBENT_STEPS:
+                    self.assertIn(step, succeeded)
+                self.assertTrue(commands.ran(lambda c: "--skip-group-members" in c and "--receipt-out" not in c))
+                self.assertTrue(commands.ran(lambda c: _flag(c, "--dataset") == assets.PARCEL_DATASET))
+                self.assertEqual(self._status(result, "r2_parcel_spines"), "published")
+                self.assertEqual(self._status(result, "r2_gap_refresh"), "published")
+                self.assertEqual(self._status(result, "warehouse_data_pr"), "not_scheduled")
+
+                self.assertEqual(self._head(refused), f"{INCUMBENT}-{refused}")
+                for group in GROUPS:
+                    if group != refused:
+                        self.assertEqual(self._head(group), f"20261218T120000Z-{group}")
+                        self.assertIn(f"cohort_{group}_publish", succeeded)
+
+                sensor_context = build_run_status_sensor_context(
+                    sensor_name=notify_on_run_failure.name,
+                    dagster_event=result.get_run_failure_event(),
+                    dagster_instance=instance,
+                    dagster_run=result.dagster_run,
+                ).for_run_failure()
+                with mock.patch.object(definitions.subprocess, "run") as notify:
+                    notify_on_run_failure(sensor_context)
+                notify.assert_called_once()
+                argv = notify.call_args.args[0]
+                self.assertEqual(argv[0], str(self.notifier))
+                self.assertIn("full_civic_refresh_job", argv[-1])
+
+    def test_publish_steps_wait_for_a_clean_upstream_in_the_same_run(self) -> None:
+        builder = self.workspace / "tools/build_committee_graph.mjs"
+        builder.parent.mkdir(parents=True, exist_ok=True)
+        builder.write_text("", encoding="utf-8")
+        os.environ["CITYSCROLL_R2_PUBLISH_TIER"] = "wave1"
+        commands = FixtureCommands(self.publisher, self.heads, fail_builder="tools/build_committee_graph.mjs")
+        _, result = self._run(commands)
+
+        self.assertTrue(result.success)
+        self.assertEqual(sorted(commands.publisher_groups()), ["civic", "entity_geo"])
+        self.assertEqual(self._status(result, "cohort_meetings_publish"), "skipped")
+        self.assertEqual(self._status(result, "r2_parcel_spines"), "not_selected")
+        self.assertEqual(self._status(result, "cohort_land_use_publish"), "skipped")
+        self.assertEqual(self._head("meetings"), f"{INCUMBENT}-meetings")
+        self.assertEqual(self._head("land_use"), f"{INCUMBENT}-land_use")
+
+    def test_publish_steps_are_leaves_after_their_incumbent(self) -> None:
+        graph = defs.resolve_asset_graph()
+        expected = {
+            "cohort_meetings_publish": "cohort_meetings",
+            "cohort_entity_geo_publish": "cohort_entity_geo_lookup",
+            "cohort_civic_publish": "r2_full_catalog_publish",
+            "cohort_land_use_publish": "r2_parcel_spines",
+        }
+        for key, parent in expected.items():
+            node = graph.get(AssetKey(key))
+            self.assertEqual({k.to_user_string() for k in node.parent_keys}, {parent})
+            self.assertFalse(node.child_keys, f"{key} must not gate another asset")
+        full = defs.resolve_job_def(full_civic_refresh_job.name)
+        fast = defs.resolve_job_def(definitions.procurement_fast_refresh_job.name)
+        for key in expected:
+            self.assertTrue(full.graph.has_node_named(key))
+            self.assertFalse(fast.graph.has_node_named(key))
+
+
+if __name__ == "__main__":
+    unittest.main()

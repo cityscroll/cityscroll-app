@@ -13,7 +13,7 @@ import os
 import subprocess
 import time
 import urllib.request
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any, Optional
 
@@ -23,6 +23,7 @@ from dagster import (
     AssetCheckSeverity,
     AssetCheckSpec,
     AssetExecutionContext,
+    AssetsDefinition,
     Backoff,
     Failure,
     Jitter,
@@ -890,18 +891,12 @@ def cohort_meetings(context: AssetExecutionContext) -> MaterializeResult:
         ],
         continue_on_optional_failure=True,
     )
-    meetings_delivery = None
-    if summary["failed"]:
-        context.log.warning("Skipping meetings fenced publisher because cohort builders reported failures.")
-    else:
-        meetings_delivery = _maybe_publish_cohort_head(context, workspace, env, _node_bin(env), "meetings")
     return MaterializeResult(
         metadata={
             "builders_succeeded": MetadataValue.int(len(summary["succeeded"])),
             "builders_failed": MetadataValue.int(len(summary["failed"])),
             "duration_s": MetadataValue.float(summary["duration_s"]),
             "failures": MetadataValue.json(summary["failed"]),
-            "meetings_delivery": MetadataValue.json(meetings_delivery or {}),
         }
     )
 
@@ -986,18 +981,12 @@ def cohort_entity_geo_lookup(context: AssetExecutionContext) -> MaterializeResul
         ENTITY_GEO_COHORT_BUILDERS,
         continue_on_optional_failure=True,
     )
-    entity_geo_delivery = None
-    if summary["failed"]:
-        context.log.warning("Skipping entity_geo fenced publisher because cohort builders reported failures.")
-    else:
-        entity_geo_delivery = _maybe_publish_cohort_head(context, workspace, env, _node_bin(env), "entity_geo")
     return MaterializeResult(
         metadata={
             "builders_succeeded": MetadataValue.int(len(summary["succeeded"])),
             "builders_failed": MetadataValue.int(len(summary["failed"])),
             "duration_s": MetadataValue.float(summary["duration_s"]),
             "failures": MetadataValue.json(summary["failed"]),
-            "entity_geo_delivery": MetadataValue.json(entity_geo_delivery or {}),
         }
     )
 
@@ -1086,13 +1075,11 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
                 if release and release.get("dataset_id") == dataset and release.get("release_id"):
                     source["status"] = "published"
                     source["published_release"] = release["release_id"]
-    civic_delivery = _maybe_publish_cohort_head(context, workspace, env, node, "civic")
     return MaterializeResult(
         metadata={
             "r2_published": MetadataValue.bool(published),
             "duration_s": MetadataValue.float(duration_s),
             "source_acquisition_results": MetadataValue.json(acquisition_results),
-            "civic_delivery": MetadataValue.json(civic_delivery or {}),
         }
     )
 
@@ -1131,11 +1118,85 @@ def r2_parcel_spines(context: AssetExecutionContext) -> MaterializeResult:
          "--path", "site/data/parcel-spines", *args[args.index("--r2-api-bucket"):]],
         cwd=workspace, env=env, timeout_s=budget(900),
     )
-    land_use_delivery = _maybe_publish_cohort_head(context, workspace, env, node, "land_use")
-    return MaterializeResult(metadata={
-        "status": "published",
-        "land_use_delivery": MetadataValue.json(land_use_delivery or {}),
-    })
+    return MaterializeResult(metadata={"status": "published"})
+
+
+def _metadata_from_this_run(context: AssetExecutionContext, upstream: AssetsDefinition) -> dict[str, Any] | None:
+    """Return what `upstream` recorded when it materialized in this run, else None.
+
+    A re-execution or a later run may find the staging worktree rewritten by
+    another run, so an earlier run's materialization never vouches for it.
+    """
+    event = context.instance.get_latest_materialization_event(upstream.key)
+    if event is None or event.run_id != context.run.run_id or event.asset_materialization is None:
+        return None
+    return {name: value.value for name, value in event.asset_materialization.metadata.items()}
+
+
+def _builders_clean(metadata: dict[str, Any]) -> str | None:
+    if metadata.get("builders_failed"):
+        return "cohort builders reported failures"
+    return None
+
+
+def _parcels_published(metadata: dict[str, Any]) -> str | None:
+    if metadata.get("status") != "published":
+        return f"parcel directory {metadata.get('status') or 'not published'}"
+    return None
+
+
+def _cohort_publish_asset(
+    group: str,
+    upstream: AssetsDefinition,
+    not_ready: Callable[[dict[str, Any]], str | None],
+) -> AssetsDefinition:
+    """Offer one cohort group to its fenced publisher in its own leaf step.
+
+    The incumbent assets never call a cohort publisher. A refusal therefore
+    fails only this step, which nothing depends on: the catalog, parcel and
+    optional refresh publications still run, the run is reported as failed,
+    and the refused group's head stays where the publisher left it.
+    """
+
+    @asset(
+        name=f"cohort_{group}_publish",
+        group_name="cohort_publish",
+        deps=[upstream],
+        retry_policy=COHORT_RETRY_POLICY,
+        op_tags={"cityscroll/resource_class": "r2_publish"},
+        description=(
+            f"Offers the {group} release group to the opt-in fenced cohort publisher after "
+            f"{upstream.key.to_user_string()}. A refusal fails this step only."
+        ),
+    )
+    def _publish(context: AssetExecutionContext) -> MaterializeResult:
+        metadata = _metadata_from_this_run(context, upstream)
+        reason = "upstream not materialized in this run" if metadata is None else not_ready(metadata)
+        if reason:
+            context.log.warning(f"Skipping {group} fenced publisher: {reason}.")
+            return MaterializeResult(metadata={"status": "skipped", "reason": reason})
+        env = build_refresh_env()
+        workspace = resolve_staging_workspace()
+        delivery = _maybe_publish_cohort_head(context, workspace, env, _node_bin(env), group)
+        status = "not_configured" if delivery is None else delivery.get("status") or "published"
+        return MaterializeResult(metadata={
+            "status": status,
+            f"{group}_delivery": MetadataValue.json(delivery or {}),
+        })
+
+    return _publish
+
+
+cohort_meetings_publish = _cohort_publish_asset("meetings", cohort_meetings, _builders_clean)
+cohort_entity_geo_publish = _cohort_publish_asset("entity_geo", cohort_entity_geo_lookup, _builders_clean)
+cohort_civic_publish = _cohort_publish_asset("civic", r2_full_catalog_publish, lambda metadata: None)
+cohort_land_use_publish = _cohort_publish_asset("land_use", r2_parcel_spines, _parcels_published)
+COHORT_PUBLISH_ASSETS = [
+    cohort_meetings_publish,
+    cohort_entity_geo_publish,
+    cohort_civic_publish,
+    cohort_land_use_publish,
+]
 
 
 @asset(
