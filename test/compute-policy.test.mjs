@@ -218,6 +218,117 @@ export function scoreVendors(rows) {
   }
 });
 
+test("ordinary lookups, helper calls, type checks, constant regexes, and bounded loops are not heavy", () => {
+  const root = makeRepo();
+  try {
+    put(root, "tools/ordinary_lookup.mjs", `const STATUS_KEYS = ["open", "closed", "pending"];
+function cleanText(value) {
+  return String(value ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+}
+export function lookupNotice(source, keys) {
+  for (const key of keys) {
+    if (Object.hasOwn(source, key) && source[key] != null) return source[key];
+  }
+  return null;
+}
+export function firstText(candidates) {
+  for (const candidate of candidates) {
+    const text = cleanText(candidate);
+    if (text) return text;
+  }
+  return null;
+}
+export function validateFamily(meta) {
+  const seen = new Set();
+  for (const [familyId, family] of Object.entries(meta.families)) {
+    if (Array.isArray(family) || Number.isInteger(family?.family_idx)) return false;
+    if (seen.has(familyId)) return false;
+  }
+  return true;
+}
+export function hasStatus(value) {
+  for (const key of STATUS_KEYS) {
+    if (new RegExp("^" + key + "$").test(value)) return true;
+  }
+  return /^[a-z]+$/i.test(value);
+}
+`);
+    const report = auditComputePolicy({ root, base: "HEAD", now: NOW });
+    assert.equal(report.ok, true, report.violations.map((violation) => violation.message).join("; "));
+    assert.deepEqual(report.findings, []);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("scaled constructs are rejected with the construct and line in the reason", () => {
+  const root = makeRepo();
+  try {
+    put(root, "tools/nested_scan.mjs", `export function scanAll(rows, candidates) {
+  const matches = [];
+  for (const row of rows) {
+    for (const candidate of candidates) {
+      if (candidate.name.includes(row.name)) matches.push(candidate);
+    }
+  }
+  return matches;
+}
+`);
+    put(root, "tools/sort_rows.mjs", `export function sortRows(rows) {
+  return rows.slice().sort((left, right) => left.offset - right.offset);
+}
+`);
+    put(root, "tools/index_rows.mjs", `export function indexRows(rows) {
+  const byId = new Map();
+  for (const row of rows) byId.set(row.id, row);
+  return byId;
+}
+`);
+    put(root, "tools/regex_rows.mjs", `export function matchRows(rows, largeText) {
+  const hits = [];
+  for (const row of rows) {
+    if (/needle/.test(largeText)) hits.push(row);
+  }
+  return hits;
+}
+`);
+    put(root, "tools/scale_python.py", `def sort_rows(rows):
+    return sorted(rows, key=lambda row: row["offset"])
+
+
+def index_rows(rows):
+    by_id = {}
+    for row in rows:
+        by_id[row["id"]] = row
+    return by_id
+
+
+def match_rows(rows, large_text):
+    hits = []
+    for row in rows:
+        if re.search("needle", large_text):
+            hits.append(row)
+    return hits
+`);
+    const report = auditComputePolicy({ root, base: "HEAD", now: NOW });
+    assert.equal(report.ok, false);
+    const reasonsFor = (path, symbol) => {
+      const finding = report.findings.find((item) => item.path === path && item.symbol === symbol);
+      assert.ok(finding, `${path}#${symbol} was not flagged: ${report.violations.map((violation) => violation.message).join("; ")}`);
+      return finding.reasons;
+    };
+    assert.ok(reasonsFor("tools/nested_scan.mjs", "scanAll").some((reason) => /^nested_iteration at line 4$/.test(reason)));
+    assert.ok(reasonsFor("tools/sort_rows.mjs", "sortRows").some((reason) => /^sort_over_input at line 2$/.test(reason)));
+    assert.ok(reasonsFor("tools/index_rows.mjs", "indexRows").some((reason) => /^index_build at line 3$/.test(reason)));
+    assert.ok(reasonsFor("tools/regex_rows.mjs", "matchRows").some((reason) => /^repeated_regex at line 4$/.test(reason)));
+    assert.ok(reasonsFor("tools/scale_python.py", "sort_rows").some((reason) => /^sort_over_input at line 2$/.test(reason)));
+    assert.ok(reasonsFor("tools/scale_python.py", "index_rows").some((reason) => /^index_build at line 8$/.test(reason)));
+    assert.ok(reasonsFor("tools/scale_python.py", "match_rows").some((reason) => /^repeated_regex at line 15$/.test(reason)));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("a measured exception passes and mutation, expiry, owner, evidence, and budget failures are rejected", () => {
   const root = makeRepo();
   try {

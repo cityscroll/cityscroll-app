@@ -13,6 +13,15 @@
  * grandfathers unchanged code. A changed slow-language unit must either be a
  * thin wrapper / I/O path, adopt a compiled engine, or carry a narrow
  * machine-readable exception in architecture/compute-policy-exceptions.json.
+ *
+ * Heaviness rule: a unit is heavy only when it shows real per-request or
+ * per-build scale over data that is not a bounded small constant. Qualifying
+ * scale is nested iteration, looping or bulk-transforming (map/filter/reduce/
+ * sort) an input-sized collection, building an index over input-sized data,
+ * or repeating regex work over input-sized text. Single calls to helpers,
+ * single lookups, type checks, and constant-size regexes alone never qualify;
+ * their units are ordinary glue and pass without exception paperwork. Each
+ * finding reason names the specific scaled construct and its source line.
  */
 
 import { createHash } from "node:crypto";
@@ -363,7 +372,10 @@ function collectJsUnits(relPath, source, stripped) {
   }
 
   for (const match of stripped.matchAll(/\b(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s*\*?\s*([A-Za-z_$][\w$]*)?\s*\(/g)) {
-    const brace = stripped.indexOf("{", match.index + match[0].length);
+    const openParen = match.index + match[0].lastIndexOf("(");
+    const closeParen = matchDelimiter(stripped, openParen, "(", ")");
+    if (closeParen == null) continue;
+    const brace = stripped.indexOf("{", closeParen + 1);
     if (brace < 0) continue;
     const close = matchDelimiter(stripped, brace, "{", "}");
     if (close == null) continue;
@@ -498,165 +510,11 @@ function collectPythonUnits(relPath, source, stripped) {
   return units;
 }
 
-function findJsLoops(text) {
-  const loops = [];
-  const addBlockLoop = (startIndex, headerEnd) => {
-    let cursor = headerEnd;
-    while (cursor < text.length && /\s/.test(text[cursor])) cursor += 1;
-    if (text[cursor] === "{") {
-      const close = matchDelimiter(text, cursor, "{", "}") ?? text.length - 1;
-      loops.push({ start: startIndex, end: close + 1, bodyStart: cursor, bodyEnd: close + 1 });
-    } else {
-      const newline = text.indexOf("\n", cursor);
-      const end = newline < 0 ? text.length : newline;
-      loops.push({ start: startIndex, end, bodyStart: cursor, bodyEnd: end });
-    }
-  };
-  for (const match of text.matchAll(/\bfor\s*(?:await\s*)?\(/g)) {
-    const openParen = text.indexOf("(", match.index);
-    const closeParen = matchDelimiter(text, openParen, "(", ")") ?? match.index + match[0].length - 1;
-    addBlockLoop(match.index, closeParen + 1);
-  }
-  for (const match of text.matchAll(/\bwhile\s*\(/g)) {
-    const openParen = text.indexOf("(", match.index);
-    const closeParen = matchDelimiter(text, openParen, "(", ")") ?? match.index + match[0].length - 1;
-    addBlockLoop(match.index, closeParen + 1);
-  }
-  for (const match of text.matchAll(/\bdo\s*\{/g)) {
-    const brace = match.index + match[0].lastIndexOf("{");
-    const close = matchDelimiter(text, brace, "{", "}") ?? text.length - 1;
-    loops.push({ start: match.index, end: close + 1, bodyStart: brace, bodyEnd: close + 1 });
-  }
-  for (const match of text.matchAll(/\.(?:forEach|map|filter|reduce|reduceRight|some|every|flatMap|find|findIndex)\s*\(/g)) {
-    const openParen = match.index + match[0].length - 1;
-    const close = matchDelimiter(text, openParen, "(", ")") ?? text.length - 1;
-    loops.push({ start: match.index, end: close + 1, bodyStart: openParen + 1, bodyEnd: close });
-  }
-  for (const loop of loops) {
-    loop.body = text.slice(loop.bodyStart, loop.bodyEnd);
-    loop.nested = loops.some((other) => (
-      other !== loop
-      && other.start >= loop.bodyStart
-      && other.start < loop.bodyEnd
-      && other.end <= loop.bodyEnd
-    ));
-  }
-  return loops;
-}
-
-function findPythonLoops(text) {
-  const lines = text.split("\n");
-  const loops = [];
-  for (let index = 0; index < lines.length; index += 1) {
-    const match = lines[index].match(/^(\s*)(?:for|while)\b.*:\s*$/);
-    if (match) {
-      const indent = match[1].length;
-      const bodyLines = [];
-      let cursor = index + 1;
-      let lastBody = index;
-      while (cursor < lines.length) {
-        const line = lines[cursor];
-        if (!line.trim()) {
-          cursor += 1;
-          continue;
-        }
-        const lineIndent = line.match(/^\s*/)[0].length;
-        if (lineIndent <= indent) break;
-        bodyLines.push(line);
-        lastBody = cursor;
-        cursor += 1;
-      }
-      const body = bodyLines.join("\n");
-      loops.push({
-        startLine: index,
-        endLine: lastBody,
-        body,
-        nested: bodyLines.some((line) => /^\s*(?:for|while)\b.*:\s*$/.test(line))
-          || /(?:\[|\{|\().*\bfor\b.*\bfor\b/.test(body),
-      });
-      index = lastBody;
-      continue;
-    }
-    const inlineFor = (lines[index].match(/\bfor\b/g) || []).length;
-    if (inlineFor > 0 && /(?:\[|\{|\().*\bfor\b/.test(lines[index])) {
-      loops.push({
-        startLine: index,
-        endLine: index,
-        body: lines[index],
-        nested: inlineFor >= 2,
-      });
-    }
-  }
-  return loops;
-}
-
-const JS_HEAVY_SIGNALS = [
-  ["collection_search", /\.(?:find|findIndex|filter|some|every|includes|indexOf|lastIndexOf)\s*\(/],
-  ["regex_or_match", /\.(?:match|matchAll|exec|replace|replaceAll|test)\s*\(|\bnew\s+RegExp\b|\bRegExp\s*\(/],
-  ["string_normalize", /\.(?:normalize|toLowerCase|toUpperCase|localeCompare)\s*\(/],
-  ["scoring_or_similarity", /\b(?:score|similar\w*|jaccard|cosine|levenshtein|editDistance|trigram|ngram|tokeni[sz]e|stem\w*|hash|digest|fingerprint)\w*\s*\(|\.(?:score|similarity|distance)\b/i],
-  ["sorting", /\.sort\s*\(/],
-  ["index_build", /\.(?:set|add)\s*\(|\bnew\s+(?:Map|Set|WeakMap|WeakSet)\s*\(/],
-  ["bulk_transform", /\bJSON\.(?:parse|stringify)\s*\(|\bstructuredClone\s*\(|\bObject\.(?:entries|keys|values|assign)\s*\(|\bArray\.from\s*\(/],
-  ["math_compute", /\bMath\.(?:sqrt|log|log2|log10|exp|sin|cos|tan|pow|hypot|atan2|cbrt|random)\s*\(/],
-];
-
-const PY_HEAVY_SIGNALS = [
-  ["collection_search", /\.(?:index|count)\s*\(/],
-  ["regex_or_match", /\bre\.(?:compile|search|match|fullmatch|findall|finditer|sub|subn|split)\s*\(|\bfnmatch\.|\bdifflib\.|\bSequenceMatcher\b|\bfuzzy\w*\s*\(|\bLevenshtein\b/],
-  ["string_normalize", /\.(?:lower|upper|casefold|normalize)\s*\(/],
-  ["scoring_or_similarity", /\b(?:score|similar\w*|jaccard|cosine|levenshtein|edit_distance|trigram|ngram|tokeni[sz]e|stem\w*|hash|digest|fingerprint)\w*\s*\(/i],
-  ["sorting", /\bsorted\s*\(|\.sort\s*\(/],
-  ["index_build", /\.(?:setdefault|add)\s*\(/],
-  ["bulk_transform", /\bjson\.(?:loads|dumps)\s*\(|\bcopy\.deepcopy\s*\(|\.extend\s*\(|\.update\s*\(/],
-  ["math_compute", /\bmath\.(?:sqrt|log|log2|log10|exp|sin|cos|tan|pow|hypot|atan2)\s*\(/],
-];
-
 const KEYWORDS = new Set([
   "if", "elif", "else", "for", "while", "switch", "case", "do", "try", "catch", "finally",
   "with", "return", "function", "async", "await", "new", "typeof", "instanceof", "in", "of",
   "lambda", "def", "class", "import", "from", "as", "not", "and", "or", "is", "yield",
   "throw", "delete", "void", "super", "this",
-]);
-
-const ALLOWED_CALLS = new Set([
-  "String", "Number", "Boolean", "BigInt", "Symbol", "Object", "Array", "Map", "Set",
-  "WeakMap", "WeakSet", "Date", "RegExp", "JSON", "Math", "Promise", "Error", "TypeError",
-  "RangeError", "URL", "URLSearchParams", "Buffer", "TextEncoder", "TextDecoder",
-  "Uint8Array", "Int32Array", "Float64Array", "ArrayBuffer", "DataView", "parseInt",
-  "parseFloat", "isNaN", "isFinite", "encodeURIComponent", "decodeURIComponent", "encodeURI",
-  "decodeURI", "console", "log", "warn", "error", "info", "debug", "trace", "assert",
-  "setTimeout", "clearTimeout", "setInterval", "clearInterval", "queueMicrotask", "require",
-  "push", "unshift", "pop", "shift", "slice", "splice", "concat", "join", "reverse", "flat",
-  "flatMap", "map", "filter", "reduce", "reduceRight", "forEach", "some", "every", "find",
-  "findIndex", "includes", "indexOf", "lastIndexOf", "at", "keys", "values", "entries", "has",
-  "get", "set", "add", "delete", "clear", "toString", "valueOf", "toJSON", "toFixed",
-  "toPrecision", "startsWith", "endsWith", "padStart", "padEnd", "repeat", "charAt",
-  "charCodeAt", "codePointAt", "fromCharCode", "substring", "substr", "trim", "trimStart",
-  "trimEnd", "split", "replace", "replaceAll", "match", "matchAll", "search", "test", "exec",
-  "toLowerCase", "toUpperCase", "normalize", "localeCompare", "readFile", "readFileSync",
-  "writeFile", "writeFileSync", "appendFile", "appendFileSync", "createReadStream",
-  "createWriteStream", "readdir", "readdirSync", "stat", "statSync", "lstat", "lstatSync",
-  "existsSync", "mkdir", "mkdirSync", "rm", "rmSync", "unlink", "unlinkSync", "rename",
-  "renameSync", "copyFile", "copyFileSync", "open", "openSync", "close", "closeSync", "read",
-  "readSync", "write", "writeSync", "resolve", "join", "dirname", "basename", "extname",
-  "relative", "isAbsolute", "fetch", "text", "blob", "arrayBuffer", "formData", "redirect",
-  "headers", "post", "put", "all", "first", "run", "bind", "prepare", "batch", "dump",
-  "load", "query", "execute", "cwd", "exit", "nextTick", "hrtime", "structuredClone",
-  "copyFile", "renameSync", "rmSync", "mkdirSync", "readText", "writeText", "Path",
-  "print", "len", "range", "enumerate", "zip", "str", "int", "float", "bool", "list", "dict",
-  "tuple", "frozenset", "bytes", "bytearray", "type", "isinstance", "issubclass", "hasattr",
-  "getattr", "setattr", "any", "min", "max", "sum", "abs", "round", "repr", "format",
-  "sorted", "reversed", "iter", "next", "items", "append", "extend", "insert", "remove",
-  "copy", "update", "discard", "union", "intersection", "difference", "lower", "upper",
-  "strip", "lstrip", "rstrip", "casefold", "rsplit", "splitlines", "startswith", "endswith",
-  "rfind", "encode", "decode", "readline", "readlines", "writelines", "flush", "seek",
-  "exists", "is_file", "is_dir", "joinpath", "glob", "rglob", "loads", "dumps", "connect",
-  "cursor", "executemany", "fetchone", "fetchall", "fetchmany", "commit", "rollback",
-  "duckdb", "wasmtime", "subprocess", "check_call", "check_output", "sleep", "monotonic",
-  "perf_counter", "open", "copyfile", "copytree", "rmtree", "read_text", "write_text",
-  "read_bytes", "write_bytes", "rename", "replace", "stat", "lstat", "listdir", "walk",
-  "scandir", "makedirs", "remove", "rmdir", "get", "post",
 ]);
 
 function isCompiledEngineName(name) {
@@ -667,69 +525,865 @@ function hasCompiledEngineCall(text) {
   return /\b(?:WebAssembly|wasmtime|duckdb|DuckDB|sqlite3?|child_process|subprocess)\b|\b[A-Za-z_$]*[Ww]asm[A-Za-z_$]*\b/.test(text);
 }
 
-function nonIoCallNames(body) {
+// Collections at or below this literal size are bounded constants; iterations
+// over them are bounded work, not input-sized scale.
+const SMALL_CONSTANT_MAX_ITEMS = 16;
+const JS_REGEX_METHOD = /\.\s*(?:match|matchAll|exec|replace|replaceAll|test)\s*\(|\bnew\s+RegExp\b|\bRegExp\s*\(/g;
+const JS_SCORING_CALL = /\b(?:score|similar\w*|jaccard|cosine|levenshtein|editDistance|trigram|ngram|tokeni[sz]e|stem\w*|hash|digest|fingerprint)\w*\s*\(|\.(?:score|similarity|distance)\b/gi;
+const PY_REGEX_CALL = /\bre\.(?:compile|search|match|fullmatch|findall|finditer|sub|subn|split)\s*\(|\bfnmatch\.|\bSequenceMatcher\b/g;
+const PY_SCORING_CALL = /\b(?:score|similar\w*|jaccard|cosine|levenshtein|edit_distance|trigram|ngram|tokeni[sz]e|stem\w*|hash|digest|fingerprint)\w*\s*\(|\bfuzzy\w*\s*\(|\bLevenshtein\b/gi;
+
+function unwrapParens(text) {
+  let value = String(text || "").trim();
+  while (value.startsWith("(") && value.endsWith(")")) {
+    let depth = 0;
+    let closesAtEnd = false;
+    for (let index = 0; index < value.length; index += 1) {
+      if (value[index] === "(") depth += 1;
+      else if (value[index] === ")") {
+        depth -= 1;
+        if (depth === 0) {
+          closesAtEnd = index === value.length - 1;
+          break;
+        }
+      }
+    }
+    if (!closesAtEnd) break;
+    value = value.slice(1, -1).trim();
+  }
+  return value;
+}
+
+function balancedClosingIndex(text, openIndex, openChar, closeChar) {
+  if (openIndex < 0 || text[openIndex] !== openChar) return -1;
+  let depth = 0;
+  for (let index = openIndex; index < text.length; index += 1) {
+    if (text[index] === openChar) depth += 1;
+    else if (text[index] === closeChar) {
+      depth -= 1;
+      if (depth === 0) return index;
+    }
+  }
+  return -1;
+}
+
+function topLevelItems(text) {
+  let depth = 0;
+  let count = 0;
+  let hasContent = false;
+  let sawSpread = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const ch = text[index];
+    if (ch === "(" || ch === "[" || ch === "{") depth += 1;
+    else if (ch === ")" || ch === "]" || ch === "}") depth -= 1;
+    if (depth === 0) {
+      if (ch === ",") {
+        if (hasContent) count += 1;
+        hasContent = false;
+        continue;
+      }
+      if (!/\s/.test(ch)) {
+        hasContent = true;
+        if (ch === "." && text.slice(index, index + 3) === "...") sawSpread = true;
+      }
+    } else if (!/\s/.test(ch)) {
+      hasContent = true;
+    }
+  }
+  if (hasContent) count += 1;
+  return { count, sawSpread };
+}
+
+function isSmallLiteral(text) {
+  const value = unwrapParens(text);
+  if (!value) return false;
+  const freezeMatch = value.match(/^(?:Object\.(?:freeze|seal))\s*\(/);
+  if (freezeMatch) {
+    const open = freezeMatch[0].length - 1;
+    const close = balancedClosingIndex(value, open, "(", ")");
+    return close === value.length - 1 && isSmallLiteral(value.slice(open + 1, close));
+  }
+  const collectionMatch = value.match(/^new\s+(?:Set|Map)\s*\(/);
+  if (collectionMatch) {
+    const open = collectionMatch[0].length - 1;
+    const close = balancedClosingIndex(value, open, "(", ")");
+    if (close !== value.length - 1) return false;
+    const inner = value.slice(open + 1, close).trim();
+    return !inner || isSmallLiteral(inner);
+  }
+  if (value.startsWith("[")) {
+    const close = balancedClosingIndex(value, 0, "[", "]");
+    if (close < 0) return false;
+    if (close === value.length - 1) {
+      const { count, sawSpread } = topLevelItems(value.slice(1, close));
+      return !sawSpread && count <= SMALL_CONSTANT_MAX_ITEMS;
+    }
+    const rest = value.slice(close + 1).trim();
+    if (!/^\.\s*[A-Za-z_$][\w$]*\s*\(/.test(rest)) return false;
+    if (!isSmallLiteral(value.slice(0, close + 1))) return false;
+    return /^(?:\.\s*(?:map|filter|slice|concat|sort|reverse)\s*\([\s\S]*\))+$/.test(rest)
+      && !/\.\s*(?:flatMap|reduce)\s*\(/.test(rest);
+  }
+  if (value.startsWith("{")) {
+    const close = balancedClosingIndex(value, 0, "{", "}");
+    if (close !== value.length - 1) return false;
+    const { count, sawSpread } = topLevelItems(value.slice(1, close));
+    return !sawSpread && count <= SMALL_CONSTANT_MAX_ITEMS;
+  }
+  if (/^(?:true|false|null|undefined)$/.test(value)) return true;
+  if (/^[-+]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)) return true;
+  if (/^(["'`])[^"'`]*\1$/.test(value)) return true;
+  return false;
+}
+
+function readJsInitializer(text, start) {
+  let paren = 0;
+  let bracket = 0;
+  let brace = 0;
+  let index = start;
+  while (index < text.length) {
+    const ch = text[index];
+    if (ch === "(") paren += 1;
+    else if (ch === ")") {
+      if (paren === 0) break;
+      paren -= 1;
+    } else if (ch === "[") bracket += 1;
+    else if (ch === "]") {
+      if (bracket === 0) break;
+      bracket -= 1;
+    } else if (ch === "{") brace += 1;
+    else if (ch === "}") {
+      if (brace === 0) break;
+      brace -= 1;
+    }
+    if (paren === 0 && bracket === 0 && brace === 0 && (ch === ";" || ch === "\n" || ch === ",")) break;
+    index += 1;
+  }
+  return text.slice(start, index).trim();
+}
+
+function isSmallPythonLiteral(text) {
+  let value = unwrapParens(text);
+  if (!value) return false;
+  if (value.startsWith("[") && value.endsWith("]")) {
+    const { count, sawSpread } = topLevelItems(value.slice(1, -1));
+    if (sawSpread || /(?:^|,)\s*\*/.test(value.slice(1, -1))) return false;
+    return count <= SMALL_CONSTANT_MAX_ITEMS;
+  }
+  if (value.startsWith("{") && value.endsWith("}")) {
+    const { count, sawSpread } = topLevelItems(value.slice(1, -1));
+    if (sawSpread || /(?:^|,)\s*\*/.test(value.slice(1, -1))) return false;
+    return count <= SMALL_CONSTANT_MAX_ITEMS;
+  }
+  if (value.startsWith("(") && value.endsWith(")")) {
+    const { count, sawSpread } = topLevelItems(value.slice(1, -1));
+    if (sawSpread || /(?:^|,)\s*\*/.test(value.slice(1, -1))) return false;
+    return count <= SMALL_CONSTANT_MAX_ITEMS;
+  }
+  if (/^(?:True|False|None)$/.test(value)) return true;
+  if (/^[-+]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)) return true;
+  if (/^(["'])[^"']*\1$/.test(value)) return true;
+  const frozen = value.match(/^(?:frozenset|tuple|list|dict|set)\s*\(/);
+  if (frozen) {
+    const open = frozen[0].length - 1;
+    const close = balancedClosingIndex(value, open, "(", ")");
+    if (close !== value.length - 1) return false;
+    const inner = value.slice(open + 1, close).trim();
+    return !inner || isSmallPythonLiteral(inner);
+  }
+  return false;
+}
+
+function collectSmallConstants(stripped, language) {
   const names = new Set();
-  for (const match of body.matchAll(/\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(/g)) {
-    const name = match[1];
-    if (KEYWORDS.has(name) || ALLOWED_CALLS.has(name) || isCompiledEngineName(name)) continue;
-    names.add(name);
+  if (language === "javascript") {
+    for (const match of stripped.matchAll(/\b(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*=/g)) {
+      const init = readJsInitializer(stripped, match.index + match[0].length);
+      if (isSmallLiteral(init)) names.add(match[1]);
+    }
+    return names;
+  }
+  for (const line of stripped.split("\n")) {
+    const match = line.match(/^([A-Za-z_]\w*)\s*=\s*(.+)$/);
+    if (match && isSmallPythonLiteral(match[2])) names.add(match[1]);
   }
   return names;
 }
 
-function evaluateLoopBody(body, language, nested, compiledContext = { names: new Set(), fileCompiled: false }) {
-  const reasons = new Set();
-  if (nested) reasons.add("nested_iteration");
-  const signals = language === "javascript" ? JS_HEAVY_SIGNALS : PY_HEAVY_SIGNALS;
-  for (const [name, pattern] of signals) {
-    if (pattern.test(body)) reasons.add(name);
+function expressionBeforeDot(text, dotIndex) {
+  let index = dotIndex - 1;
+  let paren = 0;
+  let bracket = 0;
+  let brace = 0;
+  while (index >= 0) {
+    const ch = text[index];
+    if (ch === ")") paren += 1;
+    else if (ch === "(") {
+      if (paren > 0) paren -= 1;
+      else break;
+    } else if (ch === "]") bracket += 1;
+    else if (ch === "[") {
+      if (bracket > 0) bracket -= 1;
+      else break;
+    } else if (ch === "}") brace += 1;
+    else if (ch === "{") {
+      if (brace > 0) brace -= 1;
+      else break;
+    } else if (paren === 0 && bracket === 0 && brace === 0) {
+      if (";\n=,+*/%&|!<>:-".includes(ch)) break;
+    }
+    index -= 1;
   }
-  if (language === "javascript") {
-    if (/\.(?:push|unshift)\s*\(/.test(body)
-      && (/\.\.\./.test(body) || /[+*/%]|===?|!==?|<=?|>=?/.test(body))) {
-      reasons.add("bulk_transform");
-    }
-  } else {
-    const withoutNestedFor = body.replace(/\bfor\s+[^:\n]*\bin\b[^:\n]*:/g, " ");
-    if (/\b(?:if|elif|while|return|and|or)\b[^\n:]*\bin\b\s+[A-Za-z_][\w.\[\]'"]*/.test(withoutNestedFor)) {
-      reasons.add("collection_search");
-    }
-    if (/\.append\s*\(/.test(body) && (/\.\.\./.test(body) || /[+*/%]|==|!=|<=|>=/.test(body))) {
-      reasons.add("bulk_transform");
-    }
-    if (/(?:^|\n)\s*[A-Za-z_]\w*\s*\[[^\]\n]+\]\s*[+\-*/]?=/.test(body) && /[+*/%]|==|!=|<=|>=/.test(body)) {
-      reasons.add("bulk_transform");
-    }
-  }
-  for (const name of nonIoCallNames(body)) {
-    reasons.add(`non_io_call:${name}`);
-  }
-  const names = compiledContext.names instanceof Set ? [...compiledContext.names] : [];
-  const compiled = hasCompiledEngineCall(body)
-    || Boolean(compiledContext.fileCompiled)
-    || names.some((name) => new RegExp(`\\b${escapeRegExp(name)}\\b`).test(body));
-  const isEngineName = (name) => isCompiledEngineName(name) || names.includes(name);
-  return [...reasons].filter((reason) => {
-    if (!compiled) return true;
-    if (reason === "nested_iteration") return false;
-    const call = reason.match(/^non_io_call:(.*)$/);
-    if (call && isEngineName(call[1])) return false;
-    if (reason === "scoring_or_similarity") {
-      const scoringNames = [...body.matchAll(/\b((?:score|similar\w*|jaccard|cosine|levenshtein|editDistance|trigram|ngram|tokeni[sz]e|stem\w*|hash|digest|fingerprint)\w*)\s*\(/gi)]
-        .map((match) => match[1]);
-      if (scoringNames.length && scoringNames.every((name) => isEngineName(name))) return false;
-    }
-    return true;
-  });
+  return text.slice(index + 1, dotIndex).trim();
 }
 
-function evaluateUnitHeaviness(unit, compiledContext = { names: new Set(), fileCompiled: false }) {
-  const loops = unit.language === "javascript" ? findJsLoops(unit.stripped) : findPythonLoops(unit.stripped);
-  const reasons = new Set();
-  for (const loop of loops) {
-    for (const reason of evaluateLoopBody(loop.body || "", unit.language, loop.nested, compiledContext)) reasons.add(reason);
+function referencedIdentifiers(expression) {
+  const names = new Set();
+  for (const match of String(expression || "").matchAll(/[A-Za-z_$][\w$]*/g)) {
+    const before = match.index > 0 ? expression[match.index - 1] : "";
+    const after = expression[match.index + match[0].length] || "";
+    if (before === "." || after === ":") continue;
+    names.add(match[0]);
   }
-  const ordered = [...reasons].sort();
+  return names;
+}
+
+function referencesAnyName(expression, names) {
+  if (!names || !names.size) return false;
+  for (const name of referencedIdentifiers(expression)) {
+    if (names.has(name)) return true;
+  }
+  return false;
+}
+
+function isBoundedCollectionExpression(expression, state) {
+  const raw = unwrapParens(expression);
+  if (!raw) return false;
+  if (isSmallLiteral(raw)) return true;
+  const wrapMatch = raw.match(/^new\s+(?:Set|Map)\s*\(/);
+  if (wrapMatch) {
+    const open = wrapMatch[0].length - 1;
+    const close = balancedClosingIndex(raw, open, "(", ")");
+    if (close === raw.length - 1) {
+      const inner = raw.slice(open + 1, close).trim();
+      return !inner || isBoundedCollectionExpression(inner, state);
+    }
+    return false;
+  }
+  if (/^[A-Za-z_$][\w$]*$/.test(raw)) return state.small.has(raw) && !state.tainted.has(raw);
+  const tokens = referencedIdentifiers(raw);
+  if (!tokens.size) return false;
+  for (const token of tokens) {
+    if (state.tainted.has(token)) return false;
+    if (!state.small.has(token) && !["Boolean", "Number", "String", "Object", "Array"].includes(token)) return false;
+  }
+  return true;
+}
+
+function extractJsParameterNames(unitText, unit) {
+  if (unit && unit.symbol === "<module>") return [];
+  const text = String(unitText || "");
+  const arrowIndex = text.indexOf("=>");
+  const openParen = text.indexOf("(");
+  let paramText = null;
+  if (arrowIndex >= 0 && (openParen < 0 || arrowIndex < openParen)) {
+    const single = text.slice(0, arrowIndex).match(/=\s*(?:async\s+)?([A-Za-z_$][\w$]*)\s*$/);
+    if (single) paramText = single[1];
+  }
+  if (paramText == null && openParen >= 0) {
+    const closeParen = balancedClosingIndex(text, openParen, "(", ")");
+    if (closeParen > openParen) paramText = text.slice(openParen + 1, closeParen);
+  }
+  if (paramText == null) return [];
+  const ignored = new Set([...KEYWORDS, "true", "false", "null", "undefined", "async", "await", "const", "let", "var", "function"]);
+  const names = [];
+  for (const match of paramText.matchAll(/[A-Za-z_$][\w$]*/g)) {
+    if (!ignored.has(match[0]) && !names.includes(match[0])) names.push(match[0]);
+  }
+  return names;
+}
+
+function findTopLevelWord(text, word) {
+  let paren = 0;
+  let bracket = 0;
+  let brace = 0;
+  for (let index = 0; index < text.length; index += 1) {
+    const ch = text[index];
+    if (ch === "(") paren += 1;
+    else if (ch === ")") paren -= 1;
+    else if (ch === "[") bracket += 1;
+    else if (ch === "]") bracket -= 1;
+    else if (ch === "{") brace += 1;
+    else if (ch === "}") brace -= 1;
+    if (paren !== 0 || bracket !== 0 || brace !== 0) continue;
+    if (text.slice(index, index + word.length) === word) {
+      const before = index > 0 ? text[index - 1] : " ";
+      const after = text[index + word.length] || " ";
+      if (!/[A-Za-z0-9_$]/.test(before) && !/[A-Za-z0-9_$]/.test(after)) return index;
+    }
+  }
+  return -1;
+}
+
+function bindingNames(text) {
+  const names = [];
+  for (const match of text.matchAll(/[A-Za-z_$][\w$]*/g)) {
+    const name = match[0];
+    if (KEYWORDS.has(name) || ["const", "let", "var", "await", "of", "in"].includes(name)) continue;
+    if (!names.includes(name)) names.push(name);
+  }
+  return names;
+}
+
+function callbackParameterNames(text, openParen, closeParen) {
+  const inside = text.slice(openParen + 1, closeParen);
+  const match = inside.match(/^\s*(?:async\s*)?(?:\(([^)]*)\)|([A-Za-z_$][\w$]*))\s*=>/);
+  if (!match) return [];
+  return bindingNames(match[1] || match[2] || "");
+}
+
+function findJsLoopConstructs(text) {
+  const loops = [];
+  const addBlockLoop = (kind, startIndex, openParen, closeParen, collection, loopVars) => {
+    let cursor = closeParen + 1;
+    while (cursor < text.length && /\s/.test(text[cursor])) cursor += 1;
+    let bodyStart;
+    let bodyEnd;
+    let end;
+    if (text[cursor] === "{") {
+      const close = matchDelimiter(text, cursor, "{", "}") ?? text.length - 1;
+      bodyStart = cursor;
+      bodyEnd = close + 1;
+      end = close + 1;
+    } else {
+      const newline = text.indexOf("\n", cursor);
+      const stop = newline < 0 ? text.length : newline;
+      bodyStart = cursor;
+      bodyEnd = stop;
+      end = stop;
+    }
+    let condition = "";
+    if (kind === "while") condition = text.slice(openParen + 1, closeParen);
+    loops.push({
+      kind,
+      start: startIndex,
+      headerStart: openParen + 1,
+      headerEnd: closeParen,
+      bodyStart,
+      bodyEnd,
+      end,
+      collection,
+      loopVars,
+      condition,
+    });
+  };
+  for (const match of text.matchAll(/\bfor\s*(?:await\s*)?\(/g)) {
+    const openParen = text.indexOf("(", match.index);
+    const closeParen = matchDelimiter(text, openParen, "(", ")") ?? match.index + match[0].length - 1;
+    const header = text.slice(openParen + 1, closeParen);
+    const ofIndex = findTopLevelWord(header, "of");
+    const inIndex = ofIndex < 0 ? findTopLevelWord(header, "in") : -1;
+    if (ofIndex >= 0 || inIndex >= 0) {
+      const split = ofIndex >= 0 ? ofIndex : inIndex;
+      const left = header.slice(0, split);
+      const right = header.slice(split + 2).trim();
+      addBlockLoop("for-of", match.index, openParen, closeParen, right, bindingNames(left));
+      continue;
+    }
+    const parts = [];
+    let depth = 0;
+    let partStart = 0;
+    for (let index = 0; index < header.length; index += 1) {
+      const ch = header[index];
+      if ("([{".includes(ch)) depth += 1;
+      else if (")]}".includes(ch)) depth -= 1;
+      else if (ch === ";" && depth === 0) {
+        parts.push(header.slice(partStart, index));
+        partStart = index + 1;
+      }
+    }
+    parts.push(header.slice(partStart));
+    const condition = parts[1] || "";
+    const lengthMatch = condition.match(/([A-Za-z_$][\w$]*(?:\??\.[A-Za-z_$][\w$]*)*)\s*\.\s*(?:length|count|size)\b/);
+    let collection = lengthMatch ? lengthMatch[1] : condition;
+    let smallNumericBound = false;
+    if (!lengthMatch) {
+      const bound = condition.match(/[<>]=?\s*(\d+)\b/);
+      if (bound && Number(bound[1]) <= SMALL_CONSTANT_MAX_ITEMS) smallNumericBound = true;
+      else {
+        const ids = [...referencedIdentifiers(condition)];
+        collection = ids.join(" ");
+      }
+    }
+    addBlockLoop("for-classic", match.index, openParen, closeParen, collection, bindingNames(parts[0] || ""));
+    loops[loops.length - 1].smallNumericBound = smallNumericBound;
+  }
+  for (const match of text.matchAll(/\bwhile\s*\(/g)) {
+    const openParen = text.indexOf("(", match.index);
+    const closeParen = matchDelimiter(text, openParen, "(", ")") ?? match.index + match[0].length - 1;
+    addBlockLoop("while", match.index, openParen, closeParen, "", []);
+  }
+  for (const match of text.matchAll(/\bdo\s*\{/g)) {
+    const brace = match.index + match[0].lastIndexOf("{");
+    const close = matchDelimiter(text, brace, "{", "}") ?? text.length - 1;
+    loops.push({
+      kind: "do",
+      start: match.index,
+      headerStart: match.index,
+      headerEnd: match.index + 2,
+      bodyStart: brace,
+      bodyEnd: close + 1,
+      end: close + 1,
+      collection: "",
+      loopVars: [],
+      condition: "",
+    });
+  }
+  for (const match of text.matchAll(/\.(?:forEach|map|filter|reduce|reduceRight|some|every|flatMap|find|findIndex)\s*\(/g)) {
+    const openParen = match.index + match[0].length - 1;
+    const closeParen = matchDelimiter(text, openParen, "(", ")") ?? text.length - 1;
+    const collection = expressionBeforeDot(text, match.index);
+    const loopVars = callbackParameterNames(text, openParen, closeParen);
+    const methodName = match[0].match(/\.([A-Za-z]+)/);
+    loops.push({
+      kind: "method",
+      method: methodName ? methodName[1] : "",
+      start: match.index,
+      headerStart: openParen + 1,
+      headerEnd: closeParen,
+      bodyStart: openParen + 1,
+      bodyEnd: closeParen,
+      end: closeParen + 1,
+      collection,
+      loopVars,
+      condition: "",
+    });
+  }
+  return loops.sort((left, right) => left.start - right.start);
+}
+
+function classifyJsLoopScaled(loop, state) {
+  if (loop.kind === "do") return true;
+  if (loop.kind === "while") {
+    if (/^[\s\d<>!=&|()]+$/.test(loop.condition || "")) {
+      const bound = loop.condition.match(/\d+/);
+      if (bound && Number(bound[0]) <= SMALL_CONSTANT_MAX_ITEMS) return false;
+    }
+    return true;
+  }
+  if (loop.kind === "for-classic" && loop.smallNumericBound) return false;
+  return !isBoundedCollectionExpression(loop.collection || "", state);
+}
+
+function isContainerInitializer(text) {
+  const value = unwrapParens(text);
+  return value === "[]"
+    || value === "{}"
+    || /^new\s+(?:Map|Set|WeakMap|WeakSet)\s*\(\s*\)$/.test(value)
+    || /^(?:\[\s*\]|\{\s*\})$/.test(value);
+}
+
+function computeJsScaleState(text, unit, fileSmallConstants, loops) {
+  const params = new Set(extractJsParameterNames(text, unit));
+  const state = {
+    params,
+    tainted: new Set(params),
+    small: new Set(fileSmallConstants),
+    containers: new Set(),
+  };
+  const declarations = [];
+  for (const match of text.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=/g)) {
+    declarations.push({
+      name: match[1],
+      init: readJsInitializer(text, match.index + match[0].length),
+    });
+  }
+  for (const declaration of declarations) {
+    const init = declaration.init.trim();
+    const name = declaration.name;
+    if (isContainerInitializer(init)) {
+      state.containers.add(name);
+      state.small.add(name);
+      continue;
+    }
+    if (isSmallLiteral(init)) {
+      state.small.add(name);
+      continue;
+    }
+    if (/^[A-Za-z_$][\w$]*$/.test(init)) {
+      if (state.tainted.has(init)) {
+        state.tainted.add(name);
+        state.small.delete(name);
+      } else if (state.small.has(init)) state.small.add(name);
+      continue;
+    }
+    if (referencesAnyName(init, state.tainted)) {
+      state.tainted.add(name);
+      state.small.delete(name);
+    }
+  }
+  for (let pass = 0; pass < 6; pass += 1) {
+    let changed = false;
+    for (const loop of loops) {
+      loop.scaled = classifyJsLoopScaled(loop, state);
+      if (!loop.scaled) continue;
+      for (const name of loop.loopVars) {
+        if (!state.tainted.has(name)) {
+          state.tainted.add(name);
+          state.small.delete(name);
+          changed = true;
+        }
+      }
+      const body = text.slice(loop.bodyStart, loop.bodyEnd);
+      for (const match of body.matchAll(/([A-Za-z_$][\w$]*)\s*\.\s*(?:push|unshift|set|add)\s*\(/g)) {
+        const name = match[1];
+        if (!state.tainted.has(name)) {
+          state.tainted.add(name);
+          state.small.delete(name);
+          changed = true;
+        }
+      }
+      for (const match of body.matchAll(/([A-Za-z_$][\w$]*)\s*\[(?:[^[\]\n]|\[[^\]\n]*\])+\]\s*=(?!=)/g)) {
+        const name = match[1];
+        if (!state.tainted.has(name)) {
+          state.tainted.add(name);
+          state.small.delete(name);
+          changed = true;
+        }
+      }
+    }
+    for (const declaration of declarations) {
+      const init = declaration.init.trim();
+      const name = declaration.name;
+      if (isContainerInitializer(init) || isSmallLiteral(init)) continue;
+      if (!state.tainted.has(name) && referencesAnyName(init, state.tainted)) {
+        state.tainted.add(name);
+        state.small.delete(name);
+        changed = true;
+      }
+    }
+    if (!changed) break;
+  }
+  return state;
+}
+
+function jsIdentifierUsedAfter(text, name, offset) {
+  const pattern = new RegExp(`\\b${escapeRegExp(name)}\\b`, "g");
+  for (const match of text.matchAll(pattern)) {
+    if (match.index >= offset) return true;
+  }
+  return false;
+}
+
+function jsIndexTargetEscapes(text, loop, target, state) {
+  if (state.params.has(target)) return true;
+  if (jsIdentifierUsedAfter(text, target, loop.end)) return true;
+  return (loop.method === "reduce" || loop.method === "reduceRight") && loop.loopVars.includes(target);
+}
+
+function loopBodyIsCompiled(body, compiledContext) {
+  if (hasCompiledEngineCall(body)) return true;
+  if (compiledContext && compiledContext.fileCompiled) return true;
+  const names = compiledContext && compiledContext.names instanceof Set ? [...compiledContext.names] : [];
+  return names.some((name) => new RegExp(`\\b${escapeRegExp(name)}\\b`).test(body));
+}
+
+function scoringCallIsCompiled(matchText, compiledContext) {
+  const names = compiledContext && compiledContext.names instanceof Set ? [...compiledContext.names] : [];
+  const isEngineName = (name) => isCompiledEngineName(name) || names.includes(name);
+  const call = matchText.match(/^([A-Za-z_$][\w$]*)\s*\(/);
+  return Boolean(call && isEngineName(call[1]));
+}
+
+function evaluateJsUnit(unit, compiledContext, fileSmallConstants) {
+  const text = unit.stripped;
+  const lineStarts = lineStartsFor(text);
+  const lineForOffset = (offset) => unit.startLine + offsetToLine(lineStarts, offset) - 1;
+  const loops = findJsLoopConstructs(text);
+  const state = computeJsScaleState(text, unit, fileSmallConstants, loops);
+  const reasons = new Set();
+  const addReason = (value) => reasons.add(value);
+
+  for (const loop of loops) {
+    loop.scaled = classifyJsLoopScaled(loop, state);
+    if (!loop.scaled) continue;
+    const body = text.slice(loop.bodyStart, loop.bodyEnd);
+    const compiled = loopBodyIsCompiled(body, compiledContext);
+
+    const hasScaledParent = loops.some((other) => (
+      other !== loop
+      && other.scaled
+      && other.bodyStart <= loop.start
+      && loop.end <= other.bodyEnd
+    ));
+    if (hasScaledParent && !compiled) {
+      addReason(`nested_iteration at line ${lineForOffset(loop.start)}`);
+    }
+
+    for (const match of body.matchAll(/([A-Za-z_$][\w$]*)\s*\.\s*(?:set|add)\s*\(/g)) {
+      const target = match[1];
+      if (target === "console" || state.small.has(target) && !state.tainted.has(target)) continue;
+      if (!jsIndexTargetEscapes(text, loop, target, state)) continue;
+      addReason(`index_build at line ${lineForOffset(loop.bodyStart + match.index)}`);
+    }
+    for (const match of body.matchAll(/([A-Za-z_$][\w$]*)\s*\[(?:[^[\]\n]|\[[^\]\n]*\])+\]\s*=(?!=)/g)) {
+      const target = match[1];
+      if (state.small.has(target) && !state.tainted.has(target)) continue;
+      if (!jsIndexTargetEscapes(text, loop, target, state)) continue;
+      addReason(`index_build at line ${lineForOffset(loop.bodyStart + match.index)}`);
+    }
+
+    const scanText = text.slice(loop.start, loop.bodyEnd);
+    for (const match of scanText.matchAll(JS_REGEX_METHOD)) {
+      addReason(`repeated_regex at line ${lineForOffset(loop.start + match.index)}`);
+    }
+    for (const match of scanText.matchAll(JS_SCORING_CALL)) {
+      if (!compiled && !scoringCallIsCompiled(match[0], compiledContext)) {
+        addReason(`scoring_or_similarity at line ${lineForOffset(loop.start + match.index)}`);
+      }
+    }
+  }
+
+  for (const match of text.matchAll(/\.\s*sort\s*\(/g)) {
+    const receiver = expressionBeforeDot(text, match.index);
+    if (!isBoundedCollectionExpression(receiver, state)) {
+      addReason(`sort_over_input at line ${lineForOffset(match.index)}`);
+    }
+  }
+
+  return [...reasons].sort();
+}
+
+function findPythonLoops(text) {
+  const lines = text.split("\n");
+  const loops = [];
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    const match = line.match(/^(\s*)(for|while)\b(.*):\s*$/);
+    if (match) {
+      const indent = match[1].length;
+      const kind = match[2];
+      const rest = match[3];
+      let collection = "";
+      let loopVars = [];
+      if (kind === "for") {
+        const forMatch = rest.match(/^\s+(.+?)\s+in\s+(.+)$/);
+        if (forMatch) {
+          loopVars = bindingNames(forMatch[1]);
+          collection = forMatch[2].trim();
+        }
+      } else {
+        collection = rest.trim();
+      }
+      let cursor = index + 1;
+      let lastBody = index;
+      while (cursor < lines.length) {
+        const bodyLine = lines[cursor];
+        if (!bodyLine.trim()) {
+          cursor += 1;
+          continue;
+        }
+        const lineIndent = bodyLine.match(/^\s*/)[0].length;
+        if (lineIndent <= indent) break;
+        lastBody = cursor;
+        cursor += 1;
+      }
+      loops.push({
+        kind,
+        startLine: index,
+        endLine: lastBody,
+        indent,
+        collection,
+        loopVars,
+        condition: kind === "while" ? rest.trim() : "",
+        bodyText: lines.slice(index + 1, lastBody + 1).join("\n"),
+        nested: false,
+        scaled: false,
+      });
+      continue;
+    }
+    const inlineMatches = [...line.matchAll(/\bfor\s+([A-Za-z_]\w*)\s+in\s+([^:\]\n]+)/g)];
+    if (inlineMatches.length && /[[{(]/.test(line)) {
+      for (const inline of inlineMatches) {
+        loops.push({
+          kind: "comprehension",
+          startLine: index,
+          endLine: index,
+          indent: line.match(/^\s*/)[0].length,
+          collection: inline[2].trim(),
+          loopVars: [inline[1]],
+          condition: "",
+          bodyText: line,
+          nested: inlineMatches.length > 1,
+          scaled: false,
+        });
+      }
+    }
+  }
+  return loops;
+}
+
+function pythonLineOffset(unit, lineIndex) {
+  return unit.startLine + lineIndex;
+}
+
+function computePythonScaleState(text, unit, fileSmallConstants, loops) {
+  const params = new Set();
+  const defMatch = String(unit.symbol) === "<module>" ? null : text.match(/^\s*(?:async\s+)?def\s+[A-Za-z_]\w*\s*\(([^)]*)\)/);
+  if (defMatch) {
+    for (const token of defMatch[1].matchAll(/[A-Za-z_]\w*/g)) {
+      if (!["self", "cls", "True", "False", "None"].includes(token[0])) params.add(token[0]);
+    }
+  }
+  const state = {
+    params,
+    tainted: new Set(params),
+    small: new Set(fileSmallConstants),
+    containers: new Set(),
+  };
+  const declarations = [];
+  for (const line of text.split("\n")) {
+    const match = line.match(/^(\s*)([A-Za-z_]\w*)\s*=\s*(.+)$/);
+    if (!match) continue;
+    const rhs = match[3].replace(/\s+#.*$/, "").trim();
+    declarations.push({ name: match[2], init: rhs });
+    if (/^(?:\[\s*\]|\{\s*\}|set\(\)|dict\(\)|list\(\)|deque\(\))$/.test(rhs)) state.containers.add(match[2]);
+    if (isSmallPythonLiteral(rhs)) state.small.add(match[2]);
+    else if (referencesAnyName(rhs, state.tainted)) {
+      state.tainted.add(match[2]);
+      state.small.delete(match[2]);
+    }
+  }
+  for (let pass = 0; pass < 6; pass += 1) {
+    let changed = false;
+    for (const loop of loops) {
+      if (loop.kind === "while") loop.scaled = !/^(?:True|False|\d+)$/.test(loop.condition || "");
+      else loop.scaled = !isBoundedCollectionExpression(loop.collection || "", state);
+      if (!loop.scaled) continue;
+      for (const name of loop.loopVars) {
+        if (!state.tainted.has(name)) {
+          state.tainted.add(name);
+          state.small.delete(name);
+          changed = true;
+        }
+      }
+      for (const match of loop.bodyText.matchAll(/([A-Za-z_]\w*)\s*\.\s*(?:append|extend|add|setdefault|update)\s*\(/g)) {
+        const name = match[1];
+        if (!state.tainted.has(name)) {
+          state.tainted.add(name);
+          state.small.delete(name);
+          changed = true;
+        }
+      }
+      for (const match of loop.bodyText.matchAll(/([A-Za-z_]\w*)\s*\[(?:[^[\]\n]|\[[^\]\n]*\])+\]\s*=(?!=)/g)) {
+        const name = match[1];
+        if (!state.tainted.has(name)) {
+          state.tainted.add(name);
+          state.small.delete(name);
+          changed = true;
+        }
+      }
+    }
+    for (const declaration of declarations) {
+      if (isSmallPythonLiteral(declaration.init)) continue;
+      if (/^(?:\[\s*\]|\{\s*\}|set\(\)|dict\(\)|list\(\))$/.test(declaration.init)) continue;
+      if (!state.tainted.has(declaration.name) && referencesAnyName(declaration.init, state.tainted)) {
+        state.tainted.add(declaration.name);
+        state.small.delete(declaration.name);
+        changed = true;
+      }
+    }
+    if (!changed) break;
+  }
+  return state;
+}
+
+function pythonIdentifierUsedAfter(lines, name, endLine) {
+  const pattern = new RegExp(`\\b${escapeRegExp(name)}\\b`);
+  for (let index = endLine + 1; index < lines.length; index += 1) {
+    if (pattern.test(lines[index])) return true;
+  }
+  return false;
+}
+
+function evaluatePythonUnit(unit, compiledContext, fileSmallConstants) {
+  const text = unit.stripped;
+  const lines = text.split("\n");
+  const loops = findPythonLoops(text);
+  const state = computePythonScaleState(text, unit, fileSmallConstants, loops);
+  const reasons = new Set();
+  const addReason = (value) => reasons.add(value);
+  const compiledFile = Boolean(compiledContext && compiledContext.fileCompiled);
+  const compiledNames = compiledContext && compiledContext.names instanceof Set ? [...compiledContext.names] : [];
+
+  for (const loop of loops) {
+    if (loop.kind === "while") loop.scaled = !/^(?:True|False|\d+)$/.test(loop.condition || "");
+    else loop.scaled = !isBoundedCollectionExpression(loop.collection || "", state);
+    if (!loop.scaled) continue;
+    const loopText = lines.slice(loop.startLine, loop.endLine + 1).join("\n");
+    const compiled = compiledFile || hasCompiledEngineCall(loopText)
+      || compiledNames.some((name) => new RegExp(`\\b${escapeRegExp(name)}\\b`).test(loopText));
+
+    const hasScaledParent = loops.some((other) => (
+      other !== loop
+      && other.scaled
+      && other.startLine < loop.startLine
+      && loop.endLine <= other.endLine
+      && other.indent < loop.indent
+    )) || loop.nested;
+    if (hasScaledParent && !compiled) {
+      addReason(`nested_iteration at line ${pythonLineOffset(unit, loop.startLine)}`);
+    }
+
+    const bodyStartLine = loop.startLine + 1;
+    for (const match of loop.bodyText.matchAll(/([A-Za-z_]\w*)\s*\.\s*(?:setdefault|add)\s*\(/g)) {
+      const target = match[1];
+      if (!pythonIdentifierUsedAfter(lines, target, loop.endLine) && !state.params.has(target)) continue;
+      const relativeLine = loop.bodyText.slice(0, match.index).split("\n").length - 1;
+      addReason(`index_build at line ${pythonLineOffset(unit, bodyStartLine + relativeLine)}`);
+    }
+    for (const match of loop.bodyText.matchAll(/([A-Za-z_]\w*)\s*\[(?:[^[\]\n]|\[[^\]\n]*\])+\]\s*=(?!=)/g)) {
+      const target = match[1];
+      if (!pythonIdentifierUsedAfter(lines, target, loop.endLine) && !state.params.has(target)) continue;
+      const relativeLine = loop.bodyText.slice(0, match.index).split("\n").length - 1;
+      addReason(`index_build at line ${pythonLineOffset(unit, bodyStartLine + relativeLine)}`);
+    }
+    for (const match of loopText.matchAll(PY_REGEX_CALL)) {
+      const relativeLine = loopText.slice(0, match.index).split("\n").length - 1;
+      addReason(`repeated_regex at line ${pythonLineOffset(unit, loop.startLine + relativeLine)}`);
+    }
+    for (const match of loopText.matchAll(PY_SCORING_CALL)) {
+      if (!compiled) {
+        const relativeLine = loopText.slice(0, match.index).split("\n").length - 1;
+        addReason(`scoring_or_similarity at line ${pythonLineOffset(unit, loop.startLine + relativeLine)}`);
+      }
+    }
+  }
+
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    const sortMatch = line.match(/([A-Za-z_][\w.]*)\s*\.\s*sort\s*\(/);
+    if (sortMatch && !isBoundedCollectionExpression(sortMatch[1], state)) {
+      addReason(`sort_over_input at line ${pythonLineOffset(unit, index)}`);
+    }
+    for (const match of line.matchAll(/\bsorted\s*\(/g)) {
+      const open = line.indexOf("(", match.index);
+      const close = balancedClosingIndex(line, open, "(", ")");
+      if (close < 0) continue;
+      const argument = line.slice(open + 1, close).split(",")[0].trim();
+      if (argument && !isBoundedCollectionExpression(argument, state)) {
+        addReason(`sort_over_input at line ${pythonLineOffset(unit, index)}`);
+      }
+    }
+  }
+
+  return [...reasons].sort();
+}
+
+function evaluateUnitHeaviness(unit, compiledContext = { names: new Set(), fileCompiled: false }, fileSmallConstants = new Set()) {
+  const ordered = unit.language === "javascript"
+    ? evaluateJsUnit(unit, compiledContext, fileSmallConstants)
+    : evaluatePythonUnit(unit, compiledContext, fileSmallConstants);
   unit.heavyReasons = ordered;
   return ordered;
 }
@@ -915,7 +1569,8 @@ function buildFileAnalysis(root, relPath, source, language) {
     : collectPythonUnits(relPath, source, stripped);
   const imports = extractImports(root, relPath, source, language);
   const context = compiledEngineContext(root, source, imports.bindings);
-  for (const unit of units) evaluateUnitHeaviness(unit, context);
+  const smallConstants = collectSmallConstants(stripped, language);
+  for (const unit of units) evaluateUnitHeaviness(unit, context, smallConstants);
   const dependencies = dependencyDigests(root, imports.targets);
   return { path: relPath, source, language, stripped, units, bindings: imports.bindings, dependencies };
 }
