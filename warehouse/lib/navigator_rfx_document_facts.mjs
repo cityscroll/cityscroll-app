@@ -9,7 +9,7 @@
 import { EVIDENCE_ROLES, STANDING_LABELS } from "../../site/procurement_contract_substance_contract.mjs";
 import { sha256Hex } from "./document_processing.mjs";
 
-export const NAVIGATOR_DOCUMENT_FACTS_VERSION = "navigator_rfx_document_facts.v4";
+export const NAVIGATOR_DOCUMENT_FACTS_VERSION = "navigator_rfx_document_facts.v5";
 export const NAVIGATOR_DOCUMENT_FACTS_ONTOLOGY_VERSION = "procurement_document_facts.v1";
 
 const CONTRACT_TEMPLATE = "parks_supply_service_contract.v7-3-25";
@@ -73,9 +73,9 @@ const GENERIC_EVENT_RULES = Object.freeze([
   {
     id: "pre-bid-conference",
     type: "pre_bid_conference",
-    pattern: new RegExp(`(?:A\\s+)?(?:mandatory\\s+|optional\\s+)?Pre-?(?:Bid|Proposal)\\s+Conference\\s+(?:will\\s+take\\s+place|will\\s+be\\s+held|is\\s+scheduled)[^.\\n]{0,80}?\\bon\\s+(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})[^.\\n]{0,120}\\.?`, "i"),
-    dateGroup: 1,
-    timeGroup: 2,
+    pattern: new RegExp(`(?:A\\s+)?(?:mandatory\\s+|optional\\s+)?Pre-?(?:Bid|Proposal)\\s+Conference\\s+(?:will\\s+take\\s+place|will\\s+be\\s+held|is\\s+scheduled)[^.\\n]{0,80}?\\bon\\s+(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})[^.\\n]{0,120}\\.?|Pre-?(?:Bid|Proposal)\\s+Conference\\s*:\\s*(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})`, "i"),
+    dateGroup: [1, 3],
+    timeGroup: [2, 4],
     modeOf(match) {
       const text = match[0];
       const parts = [];
@@ -88,9 +88,9 @@ const GENERIC_EVENT_RULES = Object.freeze([
   {
     id: "site-visit",
     type: "site_visit",
-    pattern: new RegExp(`(?:A\\s+)?(?:mandatory\\s+|optional\\s+)?Site\\s+Visit\\s+(?:will\\s+take\\s+place|will\\s+be\\s+held|is\\s+scheduled)[^.\\n]{0,80}?\\bon\\s+(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})[^.\\n]{0,120}\\.?`, "i"),
-    dateGroup: 1,
-    timeGroup: 2,
+    pattern: new RegExp(`(?:A\\s+)?(?:mandatory\\s+|optional\\s+)?Site\\s+Visit\\s+(?:will\\s+take\\s+place|will\\s+be\\s+held|is\\s+scheduled)[^.\\n]{0,80}?\\bon\\s+(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})[^.\\n]{0,120}\\.?|Site\\s+Visit\\s*:\\s*(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})`, "i"),
+    dateGroup: [1, 3],
+    timeGroup: [2, 4],
     modeOf(match) {
       const text = match[0];
       if (/\bmandatory\b/i.test(text)) return "mandatory";
@@ -101,9 +101,9 @@ const GENERIC_EVENT_RULES = Object.freeze([
   {
     id: "questions-deadline",
     type: "questions_deadline",
-    pattern: new RegExp(`(?:Questions|RFIs?)\\s+(?:must\\s+be\\s+(?:submitted|received)|are\\s+due)[^.\\n]{0,60}?(?:by|on|before)\\s+(${DATE_TOKEN})\\s+(?:at|by)\\s+(${TIME_TOKEN})[^.\\n]{0,80}\\.?`, "i"),
-    dateGroup: 1,
-    timeGroup: 2,
+    pattern: new RegExp(`(?:Questions|RFIs?)\\s+(?:must\\s+be\\s+(?:submitted|received)|are\\s+due)[^.\\n]{0,60}?(?:by|on|before)\\s+(${DATE_TOKEN})\\s+(?:at|by)\\s+(${TIME_TOKEN})[^.\\n]{0,80}\\.?|Questions\\s+due\\s*:\\s*(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})`, "i"),
+    dateGroup: [1, 3],
+    timeGroup: [2, 4],
     modeOf: () => null,
   },
   {
@@ -148,14 +148,14 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     subject: "Project M/WBE participation goal",
     applicability: "required",
     applicabilityOf(match) {
-      const pct = Number(match[1] ?? match[2] ?? match[3]);
+      const pct = Number(match[1] ?? match[2] ?? match[3] ?? match[4]);
       return pct === 0 ? "not_applicable" : "required";
     },
     basis: "verbatim M/WBE participation goal clause",
     condition: null,
-    pattern: /(?:(?:the\s+)?(?:total\s+|combined\s+|project\s+)?M\/WBE\s+(?:participation\s+)?goals?(?:\s+for\s+this\s+(?:project|contract|solicitation))?\s*(?:is|are|shall be|has been set at|:)\s*(\d{1,3})\s*%[^.\n]{0,80}\.?|M\/WBE\s+Requirements\s+☐\s*NO\s+☒\s*YES\s+(\d{1,3})\s*%|Total\s+Participation\s+Goals?\s*[:\-–—]?\s*(\d{1,3})\s*%[^.\n]{0,60}\.?)/i,
+    pattern: /(?:(?:the\s+)?(?:total\s+|combined\s+|project\s+)?M\/WBE\s+(?:participation\s+)?goals?(?:\s+for\s+this\s+(?:project|contract|solicitation))?\s*(?:is|are|shall be|has been set at|:)\s*(\d{1,3})\s*%[^.\n]{0,80}\.?|M\/WBE\s+Requirements\s+☐\s*NO\s+☒\s*YES\s+(\d{1,3})\s*%|Total\s+Participation\s+Goals?\s*[:\-–—]?\s*(\d{1,3})\s*%[^.\n]{0,60}\.?|(?:M\/WBE|MBE\/WBE)\s+participation\s+goal\s+of\s+(\d{1,3})\s*(?:%|percent)\b[^.\n]{0,40}\.)/i,
     valueOf(match) {
-      const pct = Number(match[1] ?? match[2] ?? match[3]);
+      const pct = Number(match[1] ?? match[2] ?? match[3] ?? match[4]);
       return Number.isInteger(pct) && pct >= 0 && pct <= 100 ? `${pct}%` : null;
     },
   },
@@ -199,8 +199,10 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     applicability: "required",
     basis: "verbatim PASSPort submission instruction",
     condition: null,
-    pattern: /(?:(?:all\s+)?(?:bids?|proposals?|responses?)\s+(?:must|shall|are to)\s+be\s+submitted\s+(?:electronically\s+)?(?:via|through|in)\s+PASSPort\b[^.\n]{0,160}[.!]|BIDDERS\s+MUST\s+SUBMIT\s+THEIR\s+BIDS\s+ELECTRONICALLY\s+IN\s+PASSPORT[^.\n]{0,140}[.!]|PAPER\s+BID\s+SUBMISSIONS\s+ARE\s+NOT\s+ACCEPTABLE[^.\n]{0,140}\.)/i,
-    valueOf: () => "Submit via PASSPort (electronic only)",
+    pattern: /(?:(?:all\s+)?(?:bids?|proposals?|responses?)\s+(?:must|shall|are to)\s+be\s+submitted\s+(?:electronically\s+)?(?:via|through|in)\s+PASSPort\b[^.\n]{0,160}[.!]|BIDDERS\s+MUST\s+SUBMIT\s+THEIR\s+BIDS\s+ELECTRONICALLY\s+IN\s+PASSPORT[^.\n]{0,140}[.!]|PAPER\s+BID\s+SUBMISSIONS\s+ARE\s+NOT\s+ACCEPTABLE[^.\n]{0,140}\.|(?:bids?|proposals?|responses?)\s+(?:must|shall|are to)\s+be\s+(?:mailed|submitted\s+by\s+mail|submitted\s+on\s+paper)\b[^.\n]{0,140}[.!]|(?:bids?|proposals?|responses?)\s+(?:must|shall|are to)\s+be\s+(?:e-?mailed|submitted\s+by\s+e-?mail)\s+to\b[^.\n]{0,140}[.!]|(?:bids?|proposals?|responses?)\s+(?:must|shall|are to)\s+be\s+submitted\s+(?:through|via)\s+the\s+agency(?:['’]s)?\s+portal\b[^.\n]{0,140}[.!])/i,
+    valueOf(match) {
+      return classifySubmissionChannel(match[0]);
+    },
   },
   {
     id: "questions-channel",
@@ -228,14 +230,17 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     subject: "Bid bond / bid security",
     applicability: "required",
     applicabilityOf(match) {
-      return /(?:\b0\s*%|\bN\/A\b|\bnot\s+required\b)/i.test(match[0]) ? "not_applicable" : "required";
+      if (/(?:\b0\s*%|\bN\/A\b|\bnot\s+required\b)/i.test(match[0])) return "not_applicable";
+      if (/\bconditional\b/i.test(match[0])) return "conditional";
+      return "required";
     },
     basis: "verbatim bid security / bid bond clause",
     condition: null,
-    pattern: /(?:Bid\s+Security\s+or\s+(\d{1,3})\s*%\s+of\s+Bid\s+Bid\s+Bond|A\s+Bid\s+Bond\s+or\s+a\s+Performance\s+Bond\s+is\s+not\s+required[^.\n]{0,80}\.?|Bid\s+Security\s+must\s+be\s+submitted\s+in\s+a\s+form\s+of\s+Bid\s+Bond[^.\n]{0,120}\.|Bid\s+Bond\s+[☒■]\s*N\/A|Bid\s+Bond\s+(?:in\s+the\s+amount\s+of\s+)?(\d{1,3})\s*%\s+of\s+(?:the\s+)?(?:Total\s+)?Bid|Bid\s+Security\s+(?:is\s+not\s+required|is\s+required)[^.\n]{0,100}\.)/i,
+    pattern: /(?:Bid\s+Security\s+or\s+(\d{1,3})\s*%\s+of\s+Bid\s+Bid\s+Bond|A\s+Bid\s+Bond\s+or\s+a\s+Performance\s+Bond\s+is\s+not\s+required[^.\n]{0,80}\.?|Bid\s+Security\s+must\s+be\s+submitted\s+in\s+a\s+form\s+of\s+Bid\s+Bond[^.\n]{0,120}\.|Bid\s+Bond\s+[☒■]\s*N\/A|Bid\s+Bond\s+(?:in\s+the\s+amount\s+of\s+)?(\d{1,3})\s*%\s+of\s+(?:the\s+)?(?:Total\s+)?Bid|Bid\s+Security\s+(?:is\s+not\s+required|is\s+required)[^.\n]{0,100}\.|A\s+bid\s+bond\s+(?:equal\s+to\s+|of\s+)?(\d{1,3})\s*%\s+of\s+the\s+bid\s+(?:amount|price)\s+is\s+required[^.\n]{0,40}\.|Bid\s+bond\s+is\s+conditional[^.\n]{0,100}\.)/i,
     valueOf(match) {
       if (/(?:\b0\s*%|\bN\/A\b|\bnot\s+required\b)/i.test(match[0])) return "Not required (0% / N/A)";
-      const pct = match[1] || match[2];
+      const pct = [match[1], match[2], match[3]].find((part) => part && /^\d+$/.test(part));
+      if (/\bconditional\b/i.test(match[0])) return pct ? `Conditional ${pct}% of Bid` : "Conditional";
       return pct ? `${pct}% of Bid` : "Bid Bond or Certified Check required";
     },
   },
@@ -280,8 +285,8 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     applicability: "required",
     basis: "verbatim Schedule A checked insurance requirement",
     condition: null,
-    pattern: /[■☒]\s*Commercial\s+General\s+Liability[^$\n]{0,60}(\$[\d,]+(?:\.\d{2})?\s+per\s+occurrence(?:\s+\$[\d,]+(?:\.\d{2})?\s+aggregate)?)/i,
-    valueOf: (match) => match[1].replace(/\s+/g, " ").trim(),
+    pattern: /(?:[■☒]\s*Commercial\s+General\s+Liability[^$\n]{0,60}(\$[\d,]+(?:\.\d{2})?\s+per\s+occurrence(?:\s+\$[\d,]+(?:\.\d{2})?\s+aggregate)?)|Commercial\s+General\s+Liability(?:\s+insurance)?[^.\n]{0,80}?(?:of\s+)?(?:not\s+less\s+than\s+)?(\$[\d,]+(?:\.\d{2})?)\s+per\s+occurrence)/i,
+    valueOf: (match) => (match[1] || `${match[2]} per occurrence`).replace(/\s+/g, " ").trim(),
   },
   {
     id: "insurance-workers-compensation",
@@ -457,10 +462,11 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     applicability: "required",
     basis: "verbatim contract performance period clause",
     condition: null,
-    pattern: /(?:(?:THE\s+)?PERFORMANCE\s+PERIOD\s+OF\s+(?:THIS\s+)?CONTRACT\s+SHALL\s+BE:\s*FROM:\s*([A-Z]+\s+\d{1,2},\s+\d{4})\s+TO:\s*([A-Z]+\s+\d{1,2},\s+\d{4})|Period\s+of\s+Performance\s*\(term\s+of[^)]{0,40}\)?[^0-9\n]{0,40}[_\s]*(\d{1,4})[_\s]+(Consecutive\s+Calendar\s+Days|Calendar\s+Days|Year\(?s?\)?))/i,
+    pattern: /(?:(?:THE\s+)?PERFORMANCE\s+PERIOD\s+OF\s+(?:THIS\s+)?CONTRACT\s+SHALL\s+BE:\s*FROM:\s*([A-Z]+\s+\d{1,2},\s+\d{4})\s+TO:\s*([A-Z]+\s+\d{1,2},\s+\d{4})|Period\s+of\s+Performance\s*\(term\s+of[^)]{0,40}\)?[^0-9\n]{0,40}[_\s]*(\d{1,4})[_\s]+(Consecutive\s+Calendar\s+Days|Calendar\s+Days|Year\(?s?\)?)|Contract\s+(?:duration|term)\s+(?:shall\s+be|is|:)\s*(\d{1,4})\s+(consecutive\s+calendar\s+days|calendar\s+days|years?|months?)\b[^.\n]{0,40}\.)/i,
     valueOf(match) {
       if (match[1] && match[2]) return `${match[1]} to ${match[2]}`;
       if (match[3] && match[4]) return `${match[3]} ${match[4].trim()}`;
+      if (match[5] && match[6]) return `${match[5]} ${match[6].trim()}`;
       return null;
     },
   },
@@ -1000,8 +1006,119 @@ function genericSolicitationProjection({ document = {}, index, pageCount }) {
 }
 
 const ESTIMATE_HEADING = /^(?:engineer(?:['’]s|s)?\s+(?:estimate|cost\s+estimate|estimated\s+cost|cost)|estimated\s+(?:construction\s+cost|cost(?:\s+range|\s+estimate)?|value|procurement\s+value|contract\s+value)|project\s+(?:construction\s+)?budget|construction\s+budget|capital\s+budget|budget)\b/i;
-const ESTIMATE_PRICE = /^(?:[\s:–—|.\-]+)?(?:between\s+)?(?:\$|USD\s*\$?)\s*([\d,.]+)(?:\s*(?:(?:-|–|—|to|through|and)\s*(?:\$|USD\s*\$?)?|\|\s*(?:\$|USD\s*\$?)?|\s+)([\d,.]+))?\s*(?:USD)?[\s.;|]*$/i;
+const ESTIMATE_PRICE = /^(?:[\s:–—|.\-]+)?(?:between\s+)?(?:\$|USD\s*\$?)\s*([\d,.]+)(?:\s*(?:(?:-|–|—|to|through|and)\s*(?:\$|USD\s*\$?)?|\|\s*(?:\$|USD\s*\$?)?|\s+)([\d,.]+))?\s*(?:USD)?(?:\s+(?:per\s+year|annually|per\s+annum))?\s*[.;|]*$/i;
 const POSITIVE_USD = /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?$/;
+
+const WORK_SITE_BOROUGHS = Object.freeze([
+  ["staten island", "Staten Island"],
+  ["brooklyn", "Brooklyn"],
+  ["manhattan", "Manhattan"],
+  ["queens", "Queens"],
+  ["bronx", "Bronx"],
+]);
+
+const WORK_SITE_REJECT = /\b(?:bid\s*-?\s*drop|bid\s+opening|headquarters|agency\s+hq|drop-?off|mailing\s+address|bids?\s+(?:shall|must|will|are\s+to)\s+be\s+(?:delivered|mailed|submitted|received))\b/i;
+const WORK_SITE_CUE = /\b(?:work\s+site|project\s+location|location\s+of\s+work|site\s+of\s+work|work\s+(?:will|shall)\s+be\s+(?:performed|located)|project\s+is\s+located)\b/i;
+
+/**
+ * Map a submission instruction to the channel the sentence actually names.
+ * A paper-rejection sentence that does not name another channel stays PASSPort,
+ * matching the electronic-only clause it accompanies.
+ */
+export function classifySubmissionChannel(value) {
+  const text = String(value || "");
+  if (!text.trim()) return null;
+  if (/pass\s*port/i.test(text)) return "PASSPort";
+  if (/paper\s+bid\s+submissions\s+are\s+not\s+acceptable/i.test(text)) return "PASSPort";
+  if (/e-?mail/i.test(text)) return "Email";
+  if (/agency(?:['’]s)?\s+portal/i.test(text)) return "Agency Portal";
+  if (/\b(?:paper|mail(?:ed)?|by\s+mail)\b/i.test(text)) return "Paper / Mail";
+  if (text === "Paper / Mail" || text === "Email" || text === "Agency Portal" || text === "PASSPort") return text;
+  return null;
+}
+
+function boroughsIn(text) {
+  const found = [];
+  const lower = String(text || "").toLowerCase();
+  for (const [needle, label] of WORK_SITE_BOROUGHS) {
+    if (lower.includes(needle) && !found.includes(label)) found.push(label);
+  }
+  return found.sort();
+}
+
+function workSitePageRank(page) {
+  const head = String(page?.normalized_text || page?.text || "").slice(0, 280);
+  if (/\b(?:scope\s+of\s+(?:work|services)|project\s+description|project\s+location|location\s+of\s+work)\b/i.test(head)) return 2;
+  if (page?.page_number === 1) return 1;
+  return 0;
+}
+
+/**
+ * One cited work location from a cover, project-description, or scope page.
+ * Bid-drop, bid-opening, and agency-headquarters sentences are ignored.
+ */
+export function extractWorkSite(pages = [], { officialUrl = null } = {}) {
+  const ranked = (Array.isArray(pages) ? pages : [])
+    .map((page) => ({
+      page,
+      rank: workSitePageRank({ ...page, normalized_text: normalizedText(page?.text ?? page?.normalized_text) }),
+    }))
+    .filter((item) => item.rank > 0)
+    .sort((left, right) => right.rank - left.rank || (left.page.page_number || 0) - (right.page.page_number || 0));
+  const boroughs = [];
+  let label = null;
+  let pageNumber = null;
+  for (const { page } of ranked) {
+    const text = normalizedText(page?.text ?? page?.normalized_text);
+    const sentences = text.split(/(?<=[.!?])\s+/);
+    for (const sentence of sentences) {
+      if (!WORK_SITE_CUE.test(sentence) || WORK_SITE_REJECT.test(sentence)) continue;
+      const named = boroughsIn(sentence);
+      if (!named.length && !/\d{1,5}\s+[A-Za-z]/.test(sentence)) continue;
+      for (const name of named) {
+        if (!boroughs.includes(name)) boroughs.push(name);
+      }
+      if (!label) {
+        label = sentence.trim().slice(0, 160);
+        pageNumber = page.page_number ?? page.page ?? null;
+      }
+    }
+    if (label) break;
+  }
+  if (!label || !Number.isInteger(pageNumber) || pageNumber < 1) return null;
+  const base = String(officialUrl || "").split("#")[0];
+  return {
+    boroughs: boroughs.sort(),
+    label,
+    page: pageNumber,
+    source_ref: base ? `${base}#page=${pageNumber}` : null,
+  };
+}
+
+function attachWorkSite(projection, document, pages) {
+  if ((projection.facts || []).some((fact) => fact?.id === "work-site")) return projection;
+  const found = extractWorkSite(pages, { officialUrl: document?.official_url || null });
+  if (!found) return projection;
+  const fact = Object.freeze({
+    id: "work-site",
+    role: "scope_specification",
+    subject: "Work site",
+    applicability: "informational",
+    value: Object.freeze({ boroughs: Object.freeze([...found.boroughs]), label: found.label }),
+    basis: "verbatim work-site sentence on a cover or scope page",
+    condition: null,
+    pdf_page: found.page,
+    locator: "work_site",
+    source_ref: found.source_ref,
+    ...citation(found.label),
+  });
+  const roles = new Set([...(projection.roles || []), fact.role]);
+  return Object.freeze({
+    ...projection,
+    roles: Object.freeze([...roles].sort()),
+    facts: Object.freeze([...(projection.facts || []), fact]),
+  });
+}
 
 function positiveUsd(raw) {
   const digits = String(raw ?? "").replace(/^\$/, "");
@@ -1062,9 +1179,11 @@ export function extractExplicitCostEstimate(pages = []) {
       const pair = estimatePair(priceText);
       if (!pair || !Number.isSafeInteger(pageNumber) || pageNumber < 1) return null;
       const base = String(page?.source_ref || "").split("#")[0];
+      const period = /\bper\s+year\b|\bannually\b|\bper\s+annum\b/i.test(priceText) ? "per_year" : null;
       found = {
         min_usd: pair.minUsd,
         max_usd: pair.maxUsd,
+        ...(period ? { period } : {}),
         page: pageNumber,
         source_ref: base ? `${base}#page=${pageNumber}` : null,
         excerpt,
@@ -1087,7 +1206,11 @@ function attachExplicitCostEstimate(projection, document, pages) {
     role: "solicitation_instructions",
     subject: "Explicit cost estimate",
     applicability: "informational",
-    value: Object.freeze({ min_usd: found.min_usd, max_usd: found.max_usd }),
+    value: Object.freeze({
+      min_usd: found.min_usd,
+      max_usd: found.max_usd,
+      ...(found.period ? { period: found.period } : {}),
+    }),
     basis: "verbatim explicit dollar estimate",
     condition: null,
     pdf_page: found.page,
@@ -1133,7 +1256,7 @@ export function readNavigatorDocumentFacts({ document = {}, pages = [], pageCoun
             ...citation(null),
           })]),
         };
-  return Object.freeze(attachExplicitCostEstimate(projection, document, pages));
+  return Object.freeze(attachWorkSite(attachExplicitCostEstimate(projection, document, pages), document, pages));
 }
 
 function projectionCacheKey(extractionKey = {}) {

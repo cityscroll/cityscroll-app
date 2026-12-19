@@ -14,6 +14,7 @@ import {
   refreshOpenProcurementDocuments,
   selectCorroboratedOpenTargets,
   buildSubjectDigest,
+  documentPrecedence,
   stageMergedProcurementPublication,
 } from "../tools/refresh_open_procurement_documents.mjs";
 import { buildOpenNoticeDocumentListings } from "../tools/lib/open_notice_document_listing.mjs";
@@ -1080,4 +1081,68 @@ test("an unchanged timeout keeps the shard bytes, and a changed or revised file 
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("postponement outranks addendum and booklet, and the channel is the extracted value", () => {
+  assert.ok(documentPrecedence({ label: "Postponement Notice No. 2" }).tier > documentPrecedence({ label: "Postponement Notice" }).tier
+    || documentPrecedence({ label: "Postponement Notice No. 2" }).number > documentPrecedence({ label: "Postponement Notice" }).number);
+  assert.ok(documentPrecedence({ label: "Postponement Notice" }).tier > documentPrecedence({ label: "Addendum No. 3" }).tier);
+  assert.ok(documentPrecedence({ label: "Addendum No. 3" }).tier > documentPrecedence({ label: "Bid Booklet" }).tier);
+
+  const booklet = "https://example.test/booklet.pdf";
+  const notice = "https://example.test/postponement-2.pdf";
+  const digest = buildSubjectDigest({
+    subject: { rfp_id: "39838" },
+    rows: [
+      {
+        document_id: "book",
+        label: "Bid Booklet",
+        official_url: booklet,
+        page_count: 2,
+        facts: [{
+          id: "submission-channel",
+          value: "Bids must be submitted on paper.",
+          pdf_page: 1,
+        }],
+        events: [{ type: "bid_opening", local: "2026-11-20T10:00:00", pdf_page: 1 }],
+        sections: [],
+      },
+      {
+        document_id: "post-1",
+        label: "Postponement Notice",
+        official_url: "https://example.test/postponement-1.pdf",
+        page_count: 1,
+        facts: [],
+        events: [{ type: "bid_opening", local: "2026-12-01T10:00:00", pdf_page: 1 }],
+        sections: [],
+      },
+      {
+        document_id: "post-2",
+        label: "Postponement Notice No. 2",
+        official_url: notice,
+        page_count: 1,
+        facts: [{
+          id: "submission-channel",
+          value: "Paper / Mail",
+          pdf_page: 1,
+        }, {
+          id: "work-site",
+          value: { boroughs: ["Brooklyn"], label: "Project location: work will be performed in Brooklyn." },
+          pdf_page: 1,
+          source_ref: `${notice}#page=1`,
+        }],
+        events: [{ type: "bid_opening", local: "2026-12-22T10:00:00", pdf_page: 1 }],
+        sections: [],
+      },
+    ],
+  });
+  assert.equal(digest.bid_opening_local, "2026-12-22T10:00:00");
+  assert.equal(digest.bid_opening_source_ref, `${notice}#page=1`);
+  assert.deepEqual(digest.superseded_events.map((event) => event.local).sort(), ["2026-11-20T10:00:00", "2026-12-01T10:00:00"]);
+  assert.ok(digest.superseded_events.every((event) => event.type === "bid_opening" && event.source_ref));
+  assert.equal(digest.submission_channel, "Paper / Mail");
+  assert.equal(digest.submission_channel_source_ref, `${notice}#page=1`);
+  assert.deepEqual(digest.work_site_boroughs, ["Brooklyn"]);
+  assert.equal(digest.work_site_source_ref, `${notice}#page=1`);
+  assert.ok(Buffer.byteLength(JSON.stringify(digest)) < 4000);
 });

@@ -39,7 +39,7 @@ import {
   observeCityRecordNoticeDocuments,
   observeNavigatorRfxDocuments,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
-import { NAVIGATOR_DOCUMENT_FACTS_VERSION } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
+import { classifySubmissionChannel, NAVIGATOR_DOCUMENT_FACTS_VERSION } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
 import {
   WORK_INDEX_RELATIVE_PATH,
   WORK_INDEX_SCHEMA,
@@ -289,9 +289,76 @@ function readCachedJsonFiles(directory) {
 }
 
 /**
+ * Postponement Notice No. N outranks an unnumbered postponement, which outranks
+ * Addendum No. N, which outranks the original bid booklet or notice.
+ */
+export function documentPrecedence(row) {
+  const label = String(row?.label || "");
+  const postponement = /\bpostponement(?:\s+notice)?(?:\s+(?:no\.?|#)\s*(\d+))?/i.exec(label);
+  if (postponement) return { tier: 3, number: postponement[1] ? Number(postponement[1]) : 0 };
+  const addendum = /\baddend(?:um|a)(?:\s+(?:no\.?|#)\s*|\s+)(\d+)\b/i.exec(label);
+  if (addendum) return { tier: 2, number: Number(addendum[1]) };
+  return { tier: 1, number: 0 };
+}
+
+function precedenceRank(row) {
+  const rank = documentPrecedence(row);
+  return rank.tier * 10000 + rank.number;
+}
+
+function rankedRows(rows) {
+  return rows
+    .map((row, index) => ({ row, index, rank: precedenceRank(row) }))
+    .sort((left, right) => right.rank - left.rank || left.index - right.index);
+}
+
+function itemSourceRef(row, item) {
+  if (typeof item?.source_ref === "string" && item.source_ref.trim()) return item.source_ref.trim();
+  const page = item?.pdf_page;
+  if (!Number.isInteger(page) || page < 1) return null;
+  const url = typeof row?.official_url === "string" ? row.official_url.trim() : "";
+  if (url) return `${url}#page=${page}`;
+  const documentId = row?.document_id == null ? "" : String(row.document_id).trim();
+  return documentId ? `document:${documentId}#page=${page}` : null;
+}
+
+function selectFact(rows, ids) {
+  const wanted = new Set(ids);
+  for (const { row } of rankedRows(rows)) {
+    for (const fact of row?.facts || []) {
+      if (wanted.has(fact?.id)) return { fact, row };
+    }
+  }
+  return { fact: null, row: null };
+}
+
+function selectEvent(rows, type) {
+  const matches = [];
+  for (const { row, rank } of rankedRows(rows)) {
+    for (const event of row?.events || []) {
+      if (event?.type !== type || !event.local) continue;
+      matches.push({ event, row, rank });
+      break;
+    }
+  }
+  if (!matches.length) return { current: null, superseded: [] };
+  const current = matches[0];
+  const superseded = matches.slice(1)
+    .filter((item) => item.event.local !== current.event.local)
+    .map((item) => ({
+      type,
+      local: item.event.local,
+      source_ref: itemSourceRef(item.row, item.event),
+    }))
+    .filter((item) => item.source_ref);
+  return { current, superseded };
+}
+
+/**
  * Compact, fixed-shape per-subject digest embedded in procurement_documents.json
- * (~160 bytes/subject) so Discover, Fit, Alerts, and Prepare can render key
- * document-derived signals on initial load with zero extra fetches or lag.
+ * so Discover, Fit, Alerts, and Prepare can render key document-derived signals
+ * on initial load with zero extra fetches or lag. Current values follow
+ * postponement, then addendum, then the original booklet.
  */
 export function buildSubjectDigest(shard) {
   const rows = Array.isArray(shard?.rows) ? shard.rows : [];
@@ -302,37 +369,58 @@ export function buildSubjectDigest(shard) {
   const addendaCount = rows.filter((row) => /\baddendum\b/i.test(String(row?.label || ""))).length;
   const hasPostponement = rows.some((row) => /\bpostponement\b/i.test(String(row?.label || "")));
 
-  const firstFact = (...ids) => {
-    for (const id of ids) {
-      const hit = allFacts.find((fact) => fact?.id === id);
-      if (hit) return hit;
-    }
-    return null;
-  };
-  const firstEvent = (type) => allEvents.find((event) => event?.type === type) || null;
-
-  const mwbeGoalFact = firstFact("mwbe-participation-goal", "mwbe-goals");
+  const pickedFact = (...ids) => selectFact(rows, ids).fact;
+  const mwbeGoalPick = selectFact(rows, ["mwbe-participation-goal", "mwbe-goals"]);
+  const mwbeGoalFact = mwbeGoalPick.fact;
   let mwbeGoalPct = null;
   if (mwbeGoalFact && typeof mwbeGoalFact.value === "string") {
     const m = /^(\d{1,3})%/.exec(mwbeGoalFact.value.trim());
     if (m) mwbeGoalPct = Number(m[1]);
   }
-  const laborFact = firstFact("labor-law", "prevailing-wage");
+  const laborFact = pickedFact("labor-law", "prevailing-wage");
   const prevailingWage = laborFact ? laborFact.applicability !== "not_applicable" : null;
-  const bidBondFact = firstFact("bid-bond");
-  const cglFact = firstFact("insurance-commercial-general-liability", "cgl-insurance");
+  const bidBondPick = selectFact(rows, ["bid-bond"]);
+  const bidBondFact = bidBondPick.fact;
+  const cglPick = selectFact(rows, ["insurance-commercial-general-liability", "cgl-insurance"]);
+  const cglFact = cglPick.fact;
   let cglPerOccurrence = null;
   if (cglFact) {
     const raw = Array.isArray(cglFact.value) ? cglFact.value.join(" ") : String(cglFact.value || "");
     const m = /\$\s*[\d,]+(?:\.\d{2})?/.exec(raw);
     if (m) cglPerOccurrence = m[0].replace(/\s+/g, "");
   }
-  const ldFact = firstFact("liquidated-damages");
-  const subChannelFact = firstFact("submission-channel");
-  const preBid = firstEvent("pre_bid_conference");
-  const siteVisit = firstEvent("site_visit");
-  const questionsDue = firstEvent("questions_deadline");
-  const bidOpening = firstEvent("bid_opening");
+  const ldFact = pickedFact("liquidated-damages");
+  const subChannelPick = selectFact(rows, ["submission-channel"]);
+  const subChannelFact = subChannelPick.fact;
+  const preBidPick = selectEvent(rows, "pre_bid_conference");
+  const siteVisitPick = selectEvent(rows, "site_visit");
+  const questionsPick = selectEvent(rows, "questions_deadline");
+  const bidOpeningPick = selectEvent(rows, "bid_opening");
+  const preBid = preBidPick.current?.event ?? null;
+  const siteVisit = siteVisitPick.current?.event ?? null;
+  const questionsDue = questionsPick.current?.event ?? null;
+  const bidOpening = bidOpeningPick.current?.event ?? null;
+  const supersededEvents = [
+    ...preBidPick.superseded,
+    ...siteVisitPick.superseded,
+    ...questionsPick.superseded,
+    ...bidOpeningPick.superseded,
+  ];
+  const durationFact = pickedFact("period-of-performance");
+  const workSitePick = selectFact(rows, ["work-site"]);
+  const workSite = workSitePick.fact;
+  const workBoroughs = Array.isArray(workSite?.value?.boroughs)
+    ? workSite.value.boroughs.filter((name) => typeof name === "string" && name)
+    : [];
+  let bidBondPct = null;
+  if (bidBondFact) {
+    const raw = Array.isArray(bidBondFact.value) ? bidBondFact.value.join(" ") : String(bidBondFact.value || "");
+    const pct = /(\d{1,3})\s*%/.exec(raw);
+    if (pct) {
+      const number = Number(pct[1]);
+      if (number >= 0 && number <= 100) bidBondPct = number;
+    }
+  }
   const budget = shard?.subject?.fields?.budget;
   const estimatedValueUsd = budget?.origin === "published"
     && typeof budget.amount_usd === "number"
@@ -346,8 +434,10 @@ export function buildSubjectDigest(shard) {
     ? budget.amount_usd
     : null;
 
-  const estimates = [];
-  for (const row of rows) {
+  let packetEstimate = null;
+  let packetRank = null;
+  let packetConflict = false;
+  for (const { row, rank } of rankedRows(rows)) {
     for (const fact of row?.facts || []) {
       if (fact?.id !== "explicit-cost-estimate") continue;
       const minUsd = fact.value?.min_usd;
@@ -356,10 +446,18 @@ export function buildSubjectDigest(shard) {
       const sourceRef = typeof fact.source_ref === "string" ? fact.source_ref : "";
       if (!(typeof minUsd === "number" && minUsd > 0 && typeof maxUsd === "number" && maxUsd >= minUsd)) continue;
       if (!Number.isSafeInteger(page) || page < 1 || !sourceRef) continue;
-      estimates.push({ min_usd: minUsd, max_usd: maxUsd, page, source_ref: sourceRef });
+      const period = fact.value?.period === "per_year" ? "per_year" : null;
+      const next = { min_usd: minUsd, max_usd: maxUsd, ...(period ? { period } : {}), page, source_ref: sourceRef };
+      if (packetRank == null || rank > packetRank) {
+        packetEstimate = next;
+        packetRank = rank;
+        packetConflict = false;
+      } else if (rank === packetRank) {
+        packetConflict = true;
+      }
     }
   }
-  const packetEstimate = estimates.length === 1 ? estimates[0] : null;
+  if (packetConflict) packetEstimate = null;
 
   return {
     rfp_id: String(shard?.subject?.rfp_id || ""),
@@ -374,18 +472,39 @@ export function buildSubjectDigest(shard) {
     addenda_count: addendaCount,
     has_postponement: hasPostponement,
     mwbe_goal_pct: mwbeGoalPct,
-    mwbe_schedule_b: Boolean(firstFact("mwbe-utilization-plan")),
-    mwbe_point_pref: Boolean(firstFact("mwbe-technical-point-preference")),
+    mwbe_goal_source_ref: mwbeGoalPct != null ? itemSourceRef(mwbeGoalPick.row, mwbeGoalFact) : null,
+    mwbe_schedule_b: Boolean(pickedFact("mwbe-utilization-plan")),
+    mwbe_point_pref: Boolean(pickedFact("mwbe-technical-point-preference")),
     prevailing_wage: prevailingWage,
     bid_bond: bidBondFact ? bidBondFact.applicability : null,
+    bid_bond_pct: bidBondPct,
+    bid_bond_source_ref: bidBondFact ? itemSourceRef(bidBondPick.row, bidBondFact) : null,
     cgl_per_occurrence: cglPerOccurrence,
+    cgl_source_ref: cglPerOccurrence ? itemSourceRef(cglPick.row, cglFact) : null,
     liquidated_damages: Boolean(ldFact && ldFact.applicability !== "not_applicable"),
-    submission_channel: subChannelFact ? "PASSPort" : null,
+    submission_channel: classifySubmissionChannel(subChannelFact?.value),
+    submission_channel_source_ref: classifySubmissionChannel(subChannelFact?.value)
+      ? itemSourceRef(subChannelPick.row, subChannelFact)
+      : null,
     pre_bid_local: preBid?.local ?? null,
+    pre_bid_source_ref: preBid ? itemSourceRef(preBidPick.current.row, preBid) : null,
     pre_bid_mandatory: preBid?.mode ? /\bmandatory\b/i.test(preBid.mode) : false,
     site_visit_local: siteVisit?.local ?? null,
+    site_visit_source_ref: siteVisit ? itemSourceRef(siteVisitPick.current.row, siteVisit) : null,
     questions_due_local: questionsDue?.local ?? null,
+    questions_due_source_ref: questionsDue ? itemSourceRef(questionsPick.current.row, questionsDue) : null,
     bid_opening_local: bidOpening?.local ?? null,
+    bid_opening_source_ref: bidOpening ? itemSourceRef(bidOpeningPick.current.row, bidOpening) : null,
+    superseded_events: supersededEvents,
+    contract_duration: typeof durationFact?.value === "string" && durationFact.value.trim() ? durationFact.value.trim() : null,
+    contract_duration_source_ref: typeof durationFact?.value === "string" && durationFact.value.trim()
+      ? itemSourceRef(selectFact(rows, ["period-of-performance"]).row, durationFact)
+      : null,
+    work_site_boroughs: workBoroughs.length ? workBoroughs : null,
+    work_site_label: typeof workSite?.value?.label === "string" && workSite.value.label.trim() ? workSite.value.label.trim() : null,
+    work_site_source_ref: workBoroughs.length || (typeof workSite?.value?.label === "string" && workSite.value.label.trim())
+      ? itemSourceRef(workSitePick.row, workSite)
+      : null,
   };
 }
 
