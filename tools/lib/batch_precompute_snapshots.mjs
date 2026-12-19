@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { attachOpenNoticeCommodityCategories } from "./open_notice_commodity_category.mjs";
 import { attachOpenNoticeParticipation } from "./open_notice_participation.mjs";
+import { attachOpenNoticeBidderGeography } from "../../site/open_notice_bidder_geography.mjs";
 import { NOTICE_TEXT_FIELDS, attachOpenNoticeWorkSites } from "../../site/open_notice_work_site.mjs";
 import { buildMoneyOpenPostingFactsSnapshot } from "./money_open_posting_facts.mjs";
 import {
@@ -354,6 +355,10 @@ export function buildMoneyDefaultOpenSnapshot(rows, { now = new Date() } = {}) {
   };
 }
 
+function isValidMoneyOpenSolicitationRequestId(id) {
+  return MONEY_OPEN_SOLICITATION_REQUEST_ID.test(id);
+}
+
 /**
  * Every open solicitation, not only the soonest-due first-paint strip. Same publisher
  * predicate and list-card fields as money_default_open (no contact fields), one bounded
@@ -381,7 +386,7 @@ export function buildMoneyOpenSolicitationsSnapshot(
   const notices = [];
   for (const row of rows) {
     const id = typeof row?.request_id === "string" ? row.request_id.trim() : "";
-    if (!MONEY_OPEN_SOLICITATION_REQUEST_ID.test(id) || seen.has(id)) {
+    if (!isValidMoneyOpenSolicitationRequestId(id) || seen.has(id)) {
       rejected += 1;
       continue;
     }
@@ -409,6 +414,7 @@ export function buildMoneyOpenSolicitationsSnapshot(
     commodityCategoryCoverage = attached.coverage;
   }
   let workSiteCoverage = null;
+  let bidderGeographyCoverage = null;
   const textUnavailable = workSite?.textUnavailable || workSite?.unavailable || null;
   if (workSite) {
     const attached = attachOpenNoticeWorkSites(published, {
@@ -421,8 +427,19 @@ export function buildMoneyOpenSolicitationsSnapshot(
       sourceUrl: workSite.sourceUrl || `https://data.cityofnewyork.us/d/${CITY_RECORD_DATASET}`,
       resolverSources: workSite.resolverSources || null,
     });
+    if (!textUnavailable && workSite.geocodeUnavailableReason) {
+      attached.coverage.unavailable_reason = workSite.geocodeUnavailableReason;
+    }
     published = attached.notices;
     workSiteCoverage = attached.coverage;
+    const bidder = attachOpenNoticeBidderGeography(published, {
+      textRows: workSite.textRows,
+      asOf: calendarDayISO(now),
+      observedAt: workSite.observedAt || null,
+      sourceUrl: workSite.sourceUrl || `https://data.cityofnewyork.us/d/${CITY_RECORD_DATASET}`,
+    });
+    published = bidder.notices;
+    bidderGeographyCoverage = bidder.coverage;
   }
   // The participation facts read the same notice text as the work site, joined by request_id
   // before the text is dropped. Additive to the v1 envelope: a separately versioned header
@@ -468,6 +485,7 @@ export function buildMoneyOpenSolicitationsSnapshot(
     notices: published,
     ...(commodityCategoryCoverage ? { commodity_category_coverage: commodityCategoryCoverage } : {}),
     ...(workSiteCoverage ? { work_site_coverage: workSiteCoverage } : {}),
+    ...(bidderGeographyCoverage ? { bidder_geography_coverage: bidderGeographyCoverage } : {}),
     ...(participation ? { participation } : {}),
   };
   const bytes = Buffer.byteLength(`${JSON.stringify(payload, null, 2)}\n`);

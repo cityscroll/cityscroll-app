@@ -24,8 +24,50 @@ import { OPEN_NOTICE_WORK_SITE_SOURCE } from "../../site/open_notice_work_site.m
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
+export const ADDRESS_INDEX_DIR = "site/data/address-index";
+export const PARCEL_GEOGRAPHY_DIR = "site/data/parcel-geography";
+export const OFFLINE_ADDRESS_INDEX_DIR = "test/fixtures/geography/address-index";
+export const OFFLINE_PARCEL_GEOGRAPHY_DIR = "test/fixtures/geography/parcel-geography";
+
 function readJson(relative, root) {
   return JSON.parse(readFileSync(path.join(root, relative), "utf8"));
+}
+
+/**
+ * Resolve the committed PAD and MapPLUTO snapshot directories. A hydrated live
+ * directory wins; otherwise the compact committed offline snapshot is used.
+ * Neither silently substitutes an empty resolver: both directories are returned
+ * as requested and the manifest read fails with the stable local-input reason.
+ */
+export function resolveOfflineGeographyDirs({
+  root = ROOT,
+  addressDir = ADDRESS_INDEX_DIR,
+  parcelDir = PARCEL_GEOGRAPHY_DIR,
+  useFixtureFallback = true,
+} = {}) {
+  const resolvedAddressDir = useFixtureFallback
+    && !existsSync(path.join(root, addressDir, "manifest.json"))
+    && existsSync(path.join(root, OFFLINE_ADDRESS_INDEX_DIR, "manifest.json"))
+    ? OFFLINE_ADDRESS_INDEX_DIR
+    : addressDir;
+  const resolvedParcelDir = useFixtureFallback
+    && !existsSync(path.join(root, parcelDir, "manifest.json"))
+    && existsSync(path.join(root, OFFLINE_PARCEL_GEOGRAPHY_DIR, "manifest.json"))
+    ? OFFLINE_PARCEL_GEOGRAPHY_DIR
+    : parcelDir;
+  return { addressDir: resolvedAddressDir, parcelDir: resolvedParcelDir };
+}
+
+function readRequiredManifest(dir, reason, root) {
+  const filePath = path.join(root, dir, "manifest.json");
+  if (!existsSync(filePath)) {
+    const error = new Error(reason);
+    error.code = "ENOENT";
+    error.path = filePath;
+    error.reason = reason;
+    throw error;
+  }
+  return JSON.parse(readFileSync(filePath, "utf8"));
 }
 
 /** Load the navigation boundary layers at full fidelity from the committed registry. */
@@ -60,18 +102,20 @@ export function sanitizePublicFailure(error) {
  */
 export function createCommittedAddressGeocoder({
   root = ROOT,
-  addressDir = "site/data/address-index",
-  parcelDir = "site/data/parcel-geography",
-  useFixtureFallback = false,
+  addressDir = ADDRESS_INDEX_DIR,
+  parcelDir = PARCEL_GEOGRAPHY_DIR,
+  useFixtureFallback = true,
 } = {}) {
-  const effectiveAddressDir = (useFixtureFallback && !existsSync(path.join(root, addressDir, "manifest.json")))
-    ? "test/fixtures/geography/address-index"
-    : addressDir;
-  const effectiveParcelDir = (useFixtureFallback && !existsSync(path.join(root, parcelDir, "manifest.json")))
-    ? "test/fixtures/geography/parcel-geography"
-    : parcelDir;
-  const manifest = readJson(path.join(effectiveAddressDir, "manifest.json"), root);
-  const parcelManifest = readJson(path.join(effectiveParcelDir, "manifest.json"), root);
+  const resolved = resolveOfflineGeographyDirs({
+    root,
+    addressDir,
+    parcelDir,
+    useFixtureFallback,
+  });
+  const effectiveAddressDir = resolved.addressDir;
+  const effectiveParcelDir = resolved.parcelDir;
+  const manifest = readRequiredManifest(effectiveAddressDir, "address_index_unavailable", root);
+  const parcelManifest = readRequiredManifest(effectiveParcelDir, "parcel_geography_unavailable", root);
   const addressShards = new Map();
   const parcelShards = new Map();
 
