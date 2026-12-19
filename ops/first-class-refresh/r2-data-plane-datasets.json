@@ -369,7 +369,9 @@
         "warehouse/lib/register_lookups.mjs",
         "warehouse/lib/serve_publish_contract.mjs",
         "worker/src/organization_search_route.mjs",
-        "worker/src/lib/data_plane_production_head.mjs"
+        "worker/src/lib/data_plane_production_head.mjs",
+        "ops/dagster/cityscroll_dagster/assets.py",
+        "tools/hydrate_served_register_release.mjs"
       ]
     },
     {
@@ -391,7 +393,9 @@
         "warehouse/lib/register_lookups.mjs",
         "warehouse/lib/serve_publish_contract.mjs",
         "worker/src/organization_search_route.mjs",
-        "worker/src/lib/data_plane_production_head.mjs"
+        "worker/src/lib/data_plane_production_head.mjs",
+        "ops/dagster/cityscroll_dagster/assets.py",
+        "tools/hydrate_served_register_release.mjs"
       ]
     },
     {
@@ -672,7 +676,9 @@
         "warehouse/lib/register_lookups.mjs",
         "warehouse/lib/serve_publish_contract.mjs",
         "worker/src/organization_search_route.mjs",
-        "worker/src/lib/data_plane_production_head.mjs"
+        "worker/src/lib/data_plane_production_head.mjs",
+        "ops/dagster/cityscroll_dagster/assets.py",
+        "tools/hydrate_served_register_release.mjs"
       ]
     },
     {
