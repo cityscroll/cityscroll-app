@@ -326,7 +326,7 @@ test("a geocoder that cannot start is logged and published with its stable unava
   const messages = [];
   const missing = Object.assign(new Error("ENOENT: missing address index"), {
     code: "ENOENT",
-    path: "/Users/runner/site/data/address-index/manifest.json",
+    path: "/srv/cityscroll/address-index/manifest.json",
   });
   const built = await buildAll({
     fixture: true,
@@ -342,7 +342,7 @@ test("a geocoder that cannot start is logged and published with its stable unava
   assert.equal(coverage.state, "measured");
   assert.equal(coverage.unavailable_reason, "address_index_unavailable");
   assert.deepEqual(coverage.resolver, { state: "unavailable", reason: "address_index_unavailable" });
-  assert.equal(JSON.stringify(built.money_open_solicitations).includes("/Users/runner"), false);
+  assert.equal(JSON.stringify(built.money_open_solicitations).includes("/srv/cityscroll"), false);
   const placed = built.money_open_solicitations.notices.find((row) => row.request_id === CANARY);
   assert.equal(placed.coverage.work_site.state, "missing");
   assert.equal(placed.work_sites.length, 0);

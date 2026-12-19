@@ -478,7 +478,7 @@ test("an unavailable geocoder input carries an explicit reason and resolver reco
     now: NOW,
     moneyOpenSolicitationsOnly: true,
     log: () => {},
-    createGeocoder: () => { throw Object.assign(new Error("missing"), { code: "ENOENT", path: "/home/runner/site/data/address-index/manifest.json" }); },
+    createGeocoder: () => { throw Object.assign(new Error("missing"), { code: "ENOENT", path: "/srv/cityscroll/address-index/manifest.json" }); },
   });
   const coverage = built.money_open_solicitations.work_site_coverage;
   assert.equal(coverage.state, "measured");
