@@ -174,8 +174,7 @@ function findDigest(lookups, noticeIds, rfpIds) {
     lookups?.subjectDigests
     || lookups?.digests
     || lookups?.subject_digests
-    || lookups?.procurementDocuments?.subject_digests
-    || lookups?.procurement_documents?.subject_digests,
+    || lookups?.procurementDocuments?.subject_digests,
   );
   const keys = [];
   for (const id of noticeIds) {

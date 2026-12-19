@@ -31,7 +31,7 @@
   "public_tool_inventory": [
     {
       "adapter_id": "mcp.search_federated@1",
-      "adapter_semantic_sha256": "af7273ab1ff53b87eacd2493978afb6eb66391e4c0ac56b2b543c954bd82c38b",
+      "adapter_semantic_sha256": "fd533ea1bfd7057a07ef51834f6e34012dad264fa22fa43ddb012282cee9fdec",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -47,7 +47,7 @@
       },
       "calls": 1,
       "capability_reference": "search.federated@1",
-      "direct_semantic_sha256": "af7273ab1ff53b87eacd2493978afb6eb66391e4c0ac56b2b543c954bd82c38b",
+      "direct_semantic_sha256": "fd533ea1bfd7057a07ef51834f6e34012dad264fa22fa43ddb012282cee9fdec",
       "name": "search_federated",
       "operation_class": "read",
       "parity": "pass",
