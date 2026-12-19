@@ -465,3 +465,210 @@ export function insertWcwSearchExecution(db, row) {
 export function insertWcwSearchInteraction(db, row) {
   return insertOrIgnore(db, WCW_SEARCH_INTERACTIONS_TABLE, row);
 }
+
+/* ------------------------------------------------------------------------- *
+ * v2 durable telemetry: private operator reads (Desk timeline and export).
+ *
+ * Every read here runs behind the operator key. Filters are bound parameters,
+ * never interpolated text; the only interpolated fragments are fixed SQL written
+ * in this module. Session and page lists are re-derived inside each statement as
+ * a subquery rather than passed back as an IN (...) list, so a 2,000-row export
+ * page never approaches D1's bound-parameter ceiling.
+ * ------------------------------------------------------------------------- */
+
+/** One bounded export page: incremental sync reads forward in these steps. */
+export const WCW_SEARCH_EXPORT_DEFAULT_LIMIT = 500;
+export const WCW_SEARCH_EXPORT_MAX_LIMIT = 2_000;
+/** Sessions per Desk page, and rows per summary card. */
+export const WCW_SEARCH_SESSION_DEFAULT_LIMIT = 25;
+export const WCW_SEARCH_SESSION_MAX_LIMIT = 100;
+export const WCW_SEARCH_SUMMARY_LIMIT = 10;
+/** A session reformulated at least this far is a high-reformulation session. */
+export const WCW_SEARCH_HIGH_REFORMULATION_SEQ_INDEX = 3;
+/** Reader actions that count a session as converted. */
+export const WCW_SEARCH_CONVERSION_ACTIONS = Object.freeze(["pursue_bid", "alert_subscribe"]);
+
+/** True when the durable tables are not there yet (binding present, migration not applied). */
+export function isMissingWcwTelemetryTable(error) {
+  return /no such table/i.test(String(error?.message || error || ""));
+}
+
+/**
+ * Scope that every durable read honors: traffic class and surface. `all` widens
+ * either one explicitly; nothing widens it implicitly.
+ */
+function scopeSql(alias, { trafficClass = "production", surface = "all" } = {}, { withSurface = true } = {}) {
+  const clauses = [];
+  const params = [];
+  if (trafficClass !== "all") {
+    clauses.push(`${alias}.traffic_class = ?`);
+    params.push(trafficClassOrThrow(trafficClass));
+  }
+  if (withSurface && surface !== "all") {
+    clauses.push(`${alias}.surface = ?`);
+    params.push(surface);
+  }
+  return { clauses, params };
+}
+
+/**
+ * Execution-level predicate for the Desk filters. A session-level filter
+ * (high reformulation, converted) is expressed as membership of the execution's
+ * own session, so it reads the same rows the timeline then shows.
+ */
+export function wcwExecutionFilterSql(filters = {}, scope = {}) {
+  const { clauses, params } = scopeSql("e", scope);
+  if (filters.since_at) {
+    clauses.push("e.received_at >= ?");
+    params.push(filters.since_at);
+  }
+  if (filters.until_at) {
+    clauses.push("e.received_at <= ?");
+    params.push(filters.until_at);
+  }
+  if (filters.query) {
+    clauses.push("(instr(lower(e.query_raw), ?) > 0 OR instr(lower(e.query_normalized), ?) > 0)");
+    const needle = String(filters.query).toLowerCase();
+    params.push(needle, needle);
+  }
+  if (filters.signed_in_only) clauses.push("(e.account_label IS NOT NULL AND e.account_label <> '')");
+  if (filters.account) {
+    // The full stored label, matched case-insensitively as a substring: an exact
+    // address is its own substring, and a domain narrows to every reader there.
+    clauses.push("instr(lower(e.account_label), ?) > 0");
+    params.push(String(filters.account).toLowerCase());
+  }
+  if (filters.zero_results) {
+    clauses.push("e.outcome <> 'unavailable' AND (e.outcome = 'empty' OR e.total_count = 0)");
+  }
+  if (filters.high_reformulation) {
+    clauses.push(`e.search_session_id IN (SELECT h.search_session_id FROM ${WCW_SEARCH_EXECUTIONS_TABLE} h WHERE h.seq_index >= ?)`);
+    params.push(WCW_SEARCH_HIGH_REFORMULATION_SEQ_INDEX);
+  }
+  if (filters.converted) {
+    const actions = WCW_SEARCH_CONVERSION_ACTIONS.map(() => "?").join(", ");
+    clauses.push(`e.search_session_id IN (SELECT c.search_session_id FROM ${WCW_SEARCH_INTERACTIONS_TABLE} c WHERE c.action IN (${actions}))`);
+    params.push(...WCW_SEARCH_CONVERSION_ACTIONS);
+  }
+  return { sql: clauses.length ? clauses.join(" AND ") : "1 = 1", params };
+}
+
+async function allRows(db, sql, params) {
+  const result = await db.prepare(sql).bind(...params).all();
+  return result?.results || [];
+}
+
+/**
+ * One Desk page of search sessions, newest session first.
+ *
+ * A session is selected when any execution in it matches the filters; the page
+ * then carries every in-scope execution of that session, each marked with
+ * whether it matched, so a zero-result search is read with the reformulations
+ * around it. One extra session is read to report `has_more` honestly.
+ */
+export async function readWcwSearchSessionPage(db, { filters = {}, scope = {}, limit = WCW_SEARCH_SESSION_DEFAULT_LIMIT } = {}) {
+  const match = wcwExecutionFilterSql(filters, scope);
+  const inScope = scopeSql("x", scope);
+  const sessionsCte = `WITH page_sessions AS (
+      SELECT e.search_session_id AS search_session_id, MAX(e.received_at) AS last_received_at
+      FROM ${WCW_SEARCH_EXECUTIONS_TABLE} e
+      WHERE ${match.sql}
+      GROUP BY e.search_session_id
+      ORDER BY last_received_at DESC, e.search_session_id DESC
+      LIMIT ?
+    )`;
+  const cteParams = [...match.params, limit + 1];
+
+  const executionRows = await allRows(db, `${sessionsCte}
+    SELECT x.*, s.last_received_at AS session_last_received_at,
+      CASE WHEN x.execution_id IN (SELECT e.execution_id FROM ${WCW_SEARCH_EXECUTIONS_TABLE} e WHERE ${match.sql}) THEN 1 ELSE 0 END AS matches_filters
+    FROM ${WCW_SEARCH_EXECUTIONS_TABLE} x
+    JOIN page_sessions s ON s.search_session_id = x.search_session_id
+    ${inScope.clauses.length ? `WHERE ${inScope.clauses.join(" AND ")}` : ""}
+    ORDER BY s.last_received_at DESC, x.search_session_id DESC, x.seq_index ASC, x.received_at ASC, x.execution_id ASC`,
+  [...cteParams, ...match.params, ...inScope.params]);
+
+  const interactionScope = scopeSql("i", scope, { withSurface: false });
+  const interactionRows = await allRows(db, `${sessionsCte}
+    SELECT i.* FROM ${WCW_SEARCH_INTERACTIONS_TABLE} i
+    JOIN page_sessions s ON s.search_session_id = i.search_session_id
+    ${interactionScope.clauses.length ? `WHERE ${interactionScope.clauses.join(" AND ")}` : ""}
+    ORDER BY i.search_session_id ASC, i.occurred_at ASC, i.event_id ASC`,
+  [...cteParams, ...interactionScope.params]);
+
+  return { executionRows, interactionRows };
+}
+
+/**
+ * Summary cards over the whole filtered set (not just the page): the queries
+ * that most often returned nothing, and the queries readers most often bounced
+ * back from (`pogo_back`).
+ */
+export async function readWcwSearchSummary(db, { filters = {}, scope = {}, limit = WCW_SEARCH_SUMMARY_LIMIT } = {}) {
+  const match = wcwExecutionFilterSql(filters, scope);
+  const zeroResultQueries = await allRows(db, `
+    SELECT e.query_normalized AS query_normalized, COUNT(*) AS executions,
+      COUNT(DISTINCT e.search_session_id) AS sessions, MAX(e.received_at) AS last_received_at
+    FROM ${WCW_SEARCH_EXECUTIONS_TABLE} e
+    WHERE ${match.sql} AND e.outcome <> 'unavailable' AND (e.outcome = 'empty' OR e.total_count = 0)
+    GROUP BY e.query_normalized
+    ORDER BY executions DESC, last_received_at DESC, query_normalized ASC
+    LIMIT ?`, [...match.params, limit]);
+
+  const interactionScope = scopeSql("i", scope, { withSurface: false });
+  const pogoQueries = await allRows(db, `
+    SELECT e.query_normalized AS query_normalized, COUNT(*) AS pogo_backs,
+      COUNT(DISTINCT e.execution_id) AS executions, COUNT(DISTINCT e.search_session_id) AS sessions,
+      MAX(i.occurred_at) AS last_occurred_at
+    FROM ${WCW_SEARCH_INTERACTIONS_TABLE} i
+    JOIN ${WCW_SEARCH_EXECUTIONS_TABLE} e ON e.execution_id = i.execution_id
+    WHERE i.action = 'pogo_back' AND ${match.sql}${interactionScope.clauses.length ? ` AND ${interactionScope.clauses.join(" AND ")}` : ""}
+    GROUP BY e.query_normalized
+    ORDER BY pogo_backs DESC, last_occurred_at DESC, query_normalized ASC
+    LIMIT ?`, [...match.params, ...interactionScope.params, limit]);
+
+  return { zeroResultQueries, pogoQueries };
+}
+
+/** received_at of one stored execution, for resolving a bare `after_id` cursor. */
+export async function readWcwExecutionReceivedAt(db, executionId) {
+  const row = await db
+    .prepare(`SELECT received_at FROM ${WCW_SEARCH_EXECUTIONS_TABLE} WHERE execution_id = ?`)
+    .bind(executionId)
+    .first();
+  return row?.received_at || null;
+}
+
+/**
+ * One export page in ascending `(received_at, execution_id)` order.
+ *
+ * The cursor is the last line's `(received_at, execution_id)`: the next page
+ * starts strictly after it, so pages never overlap and never skip a row that
+ * shares the boundary instant. Without `after_id`, `since` is an inclusive lower
+ * bound. One extra row is read to report `has_more`.
+ *
+ * Interactions are nested as stored when the page is read; one that arrives after
+ * its execution was exported is picked up by re-reading that window.
+ */
+export async function readWcwSearchExportPage(db, { scope = {}, sinceAt = null, afterId = null, limit = WCW_SEARCH_EXPORT_DEFAULT_LIMIT } = {}) {
+  const { clauses, params } = scopeSql("e", scope);
+  if (sinceAt && afterId) {
+    clauses.push("(e.received_at > ? OR (e.received_at = ? AND e.execution_id > ?))");
+    params.push(sinceAt, sinceAt, afterId);
+  } else if (sinceAt) {
+    clauses.push("e.received_at >= ?");
+    params.push(sinceAt);
+  }
+  const pageSql = `SELECT e.* FROM ${WCW_SEARCH_EXECUTIONS_TABLE} e
+    ${clauses.length ? `WHERE ${clauses.join(" AND ")}` : ""}
+    ORDER BY e.received_at ASC, e.execution_id ASC
+    LIMIT ?`;
+  const pageParams = [...params, limit + 1];
+  const executionRows = await allRows(db, pageSql, pageParams);
+  const interactionRows = executionRows.length
+    ? await allRows(db, `SELECT i.* FROM ${WCW_SEARCH_INTERACTIONS_TABLE} i
+        WHERE i.execution_id IN (SELECT page.execution_id FROM (${pageSql}) page)
+        ORDER BY i.execution_id ASC, i.occurred_at ASC, i.event_id ASC`, pageParams)
+    : [];
+  return { executionRows, interactionRows };
+}
