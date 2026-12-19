@@ -14,6 +14,7 @@ import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const DEFAULT_RELEASE_POLICY_PATH = resolve(ROOT, "worker/d1-release-policy.json");
 
 export const D1_DEPLOY_FINGERPRINT_SCHEMA = "cityscroll.d1-deploy-fingerprint.v1";
 export const D1_PUBLICATION_STATE_SCHEMA = "cityscroll.d1-publication-state.v1";
@@ -117,17 +118,27 @@ export function loadPublishedState(path) {
   return state;
 }
 
-export function decidePublication({ fingerprint, priorState = null, force = false }) {
+/**
+ * `owner` is the release policy's publisher. When the data plane owns the
+ * read models this deploy writes nothing to them, whatever the fingerprint
+ * says, so the tables have one writer. An operator's explicit force still
+ * publishes: it is the manual way back while the policy change is in review.
+ */
+export function decidePublication({ fingerprint, priorState = null, force = false, owner = "app" }) {
   if (!/^[a-f0-9]{64}$/.test(fingerprint || "")) throw new Error("invalid D1 deploy fingerprint");
+  if (owner !== "app" && owner !== "data") throw new Error(`invalid D1 publisher owner: ${owner}`);
   const unchanged = priorState?.fingerprint === fingerprint;
-  const shouldPublish = Boolean(force) || !unchanged;
+  const dataPlaneOwned = owner === "data";
+  const shouldPublish = Boolean(force) || (!dataPlaneOwned && !unchanged);
   const reason = force
     ? "operator_bypass"
-    : unchanged
-      ? "fingerprint_unchanged"
-      : priorState
-        ? "fingerprint_changed"
-        : "published_state_missing";
+    : dataPlaneOwned
+      ? "data_plane_owned"
+      : unchanged
+        ? "fingerprint_unchanged"
+        : priorState
+          ? "fingerprint_changed"
+          : "published_state_missing";
   return {
     shouldPublish,
     receipt: {
@@ -142,6 +153,13 @@ export function decidePublication({ fingerprint, priorState = null, force = fals
         : { commands: 0, rows: 0 },
     },
   };
+}
+
+/** The checked-in owner. A policy file that cannot be read stops the deploy. */
+export function publisherOwner(path = DEFAULT_RELEASE_POLICY_PATH) {
+  const owner = JSON.parse(readFileSync(path, "utf8"))?.publisher?.owner;
+  if (owner !== "app" && owner !== "data") throw new Error(`D1 release policy names no publisher owner: ${path}`);
+  return owner;
 }
 
 function writeJson(path, value) {
@@ -192,6 +210,7 @@ async function main(argv) {
       fingerprint,
       priorState,
       force: parseBoolean(args.force),
+      owner: publisherOwner(args.policy || DEFAULT_RELEASE_POLICY_PATH),
     });
     writeJson(required(args, "receipt"), result.receipt);
     writeGithubOutput(args["github-output"], {
