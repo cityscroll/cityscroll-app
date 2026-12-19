@@ -304,6 +304,42 @@ test("hosted publication retains a pinned staffing generation inside its hard ma
   }
 });
 
+test("a real retained staffing release manifest does not extend its data clock past the hard maximum", () => {
+  const manifest = JSON.parse(readFileSync(
+    path.join(REPO_ROOT, "test/fixtures/retained_staffing_exams/release-manifest.json"),
+    "utf8",
+  ));
+  assert.equal(manifest.dataset_id, "staffing-exams");
+  assert.equal(manifest.release_id, "20261213T152134Z-4857eac71ff3");
+  assert.equal(manifest.observed_at, "2026-12-13T15:21:34.033Z");
+  const step = {
+    id: "staffing-exams",
+    command: ["tools/build_staffing_exams.mjs"],
+    retained_release_output: "site/data/staffing_exams.json",
+    retained_release_max_age_hours: 168,
+  };
+  const root = mkdtempSync(path.join(tmpdir(), "real-retained-staffing-"));
+  const artifactPath = path.join(root, step.retained_release_output);
+  mkdirSync(path.dirname(artifactPath), { recursive: true });
+  // The release manifest was published on 2026-12-13, but the retained artifact
+  // it serves carries its own 2026-12-10 open-window clock. At the real clock
+  // 2026-12-19 the data is nine days old, so the manifest publication stamp must
+  // never extend the 168-hour data maximum.
+  writeFileSync(artifactPath, `${JSON.stringify({ open_window_as_of: "2026-12-10" })}\n`);
+  try {
+    const decision = retainedReleaseDecision(step, {
+      releasePins: new Map([[step.retained_release_output, "pinned-digest"]]),
+      root,
+      buildDay: "2026-12-19",
+    });
+    assert.equal(decision.status, "failed");
+    assert.match(decision.reason, /168h hard maximum \(9 days; clock 2026-12-10\)/);
+    assert.equal(decision.status === "skipped", false);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("the private story-signal route is rebuilt after the comparative evaluation", () => {
   const registry = readRegistry(REPO_ROOT);
   const byId = new Map(registry.rebuild_sequence.map((step, index) => [step.id, { step, index }]));

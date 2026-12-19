@@ -1141,8 +1141,10 @@
         "tools/build_published_wall_candidates.mjs",
         "tools/build_title_code_alias_registry.mjs",
         "tools/build_title_code_family_coverage.mjs",
+        "tools/lib/linked_release_generation.mjs",
         "tools/measure_precision_baselines.mjs",
-        "tools/rebuild_list_depth_closed_exams.mjs"
+        "tools/rebuild_list_depth_closed_exams.mjs",
+        "tools/refresh_retained_pin_generations.mjs"
       ]
     },
     {

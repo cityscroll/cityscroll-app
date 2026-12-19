@@ -31,6 +31,7 @@ roll=official-roll-call-session
 codes=procurement-codes-naics-2022,procurement-codes-nyc-commodity-directory
 pin=city-record-pin-chain
 agency="agency-procurement-history"
+staffing="staffing-exams"
 FIRST_CLASS_REFRESH_STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 export FIRST_CLASS_REFRESH_STARTED_AT
 
@@ -69,7 +70,7 @@ if [ -f "$source_checkout/tools/refresh_procurement_input_pins.mjs" ] \
   fi
 fi
 
-selection="$council,$roll,$codes,$pin,$agency"
+selection="$council,$roll,$codes,$pin,$agency,$staffing"
 due="$("$node" tools/first_class_refresh.mjs --list-due --datasets "$selection" --now "$FIRST_CLASS_REFRESH_STARTED_AT")"
 due_count="$("$node" -p 'JSON.parse(require("node:fs").readFileSync(0)).due_count' <<< "$due")"
 
@@ -233,6 +234,13 @@ stage_complete "$agency_receipt" "$agency" \
   warehouse/receipts/proof/checkbook_contracts_population_latest.json \
   site/data/procurement_evidence_capabilities.json \
   site/data/source_health_observations.json
+# Retained staffing exams are acquired from the live publisher here because the
+# hosted rail keeps the pinned release and the catalog pass skips the dataset.
+# The retained-pin step below publishes the refreshed artifact and its source
+# snapshots together, advancing both pin rows before the read models rebuild.
+staffing_receipt=.artifacts/warehouse-staffing-exams-refresh.json
+refresh "$staffing" "$staffing_receipt"
+stage_complete "$staffing_receipt" "$staffing" site/data/exam_sources
 
 # Observations can move while another acquisition stays on last-known-good.
 # The vintage, public projection, and data-health page are generated from the

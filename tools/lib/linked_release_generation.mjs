@@ -36,6 +36,9 @@ export const RETAINED_PIN_DATASETS = Object.freeze([
   Object.freeze({ artifact_id: "property-resident", dataset_id: "property-resident-snapshot", pin: LOOKUP_TAIL_PIN, path: "site/data/property_resident_snapshot.json" }),
   Object.freeze({ artifact_id: "shared-meetings", dataset_id: "shared-meeting-read-model", pin: MEETINGS_PIN, path: "site/data/shared_meeting_read_model.json" }),
   Object.freeze({ artifact_id: "staffing-exams", dataset_id: "staffing-exams", pin: LOOKUP_TAIL_PIN, path: "site/data/staffing_exams.json" }),
+  // The exam builder refreshes its source snapshots beside the artifact. Both
+  // releases must advance together or a pinned rebuild loses reproducibility.
+  Object.freeze({ artifact_id: "staffing-exams", dataset_id: "exam-sources", pin: LOOKUP_TAIL_PIN, path: "site/data/exam_sources/annual_schedule.json" }),
 ]);
 // Git artifacts that share an acquisition with a pinned dataset. The same
 // evening command owns them. A failure of either side does not rewrite the other.
