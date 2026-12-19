@@ -9,6 +9,8 @@
  * verify: node --test worker/test/search_activity_desk.test.mjs
  */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 
 import { signToken } from "optin-token";
@@ -16,11 +18,29 @@ import { signToken } from "optin-token";
 import {
   SEARCH_ACTIVITY_FAMILIES,
   SEARCH_EXECUTION_RECEIPT_SCHEMA,
+  SEARCH_EXECUTION_V2_SCHEMA,
 } from "../../capabilities/search_activity.mjs";
-import { handleAdminSearchActivity, handleAdminStats } from "../src/admin.mjs";
+import {
+  handleAdminSearchActivity,
+  handleAdminSearchActivityExport,
+  handleAdminStats,
+} from "../src/admin.mjs";
 import { handleSearchActivity } from "../src/search_activity.mjs";
-import { SEARCH_ACTIVITY_KEY_PREFIX, VISITOR_COOKIE_NAME } from "../src/lib/search_activity.mjs";
-import { SEARCH_ACTIVITY_FILTER_KEYS } from "../src/lib/search_activity_view.mjs";
+import {
+  SEARCH_ACTIVITY_KEY_PREFIX,
+  VISITOR_COOKIE_NAME,
+  WCW_SEARCH_EXPORT_MAX_LIMIT,
+  buildWcwSearchExecutionRow,
+  buildWcwSearchInteractionRow,
+  insertWcwSearchExecution,
+  insertWcwSearchInteraction,
+} from "../src/lib/search_activity.mjs";
+import {
+  SEARCH_ACTIVITY_FILTER_KEYS,
+  SEARCH_SESSION_FILTER_KEYS,
+  orderSessionTimeline,
+} from "../src/lib/search_activity_view.mjs";
+import { withPinnedClock } from "../../test/helpers/test_clock.mjs";
 import { deriveSubscriberId } from "../src/lib/subscriptions.mjs";
 import { sessionPayload } from "../src/lib/session.mjs";
 
@@ -614,3 +634,413 @@ test("a stored link outside the safe result roots renders as text, never as a li
   assert.ok(!html.includes("https://evil.example/steal"), "an unsafe stored URL is not rendered at all");
   assert.match(html, /No canonical link stored/);
 });
+
+// ---- Durable Session Timeline (v2 telemetry in D1) and the JSONL export ----
+//
+// Fixtures only: every row below is written through the same row builders and
+// idempotent inserts the v2 intake uses, into node:sqlite with the real migration
+// applied, with fixed received_at instants so ordering is deterministic.
+
+const WCW_MIGRATION = readFileSync(new URL("../migrations/0044_wcw_search_telemetry.sql", import.meta.url), "utf8");
+const FULL_LABEL = "maria.ortiz@bodega-supply.example";
+const OTHER_LABEL = "lee@cleanco.example";
+
+function wrapD1(sqlite) {
+  return {
+    prepare(sql) {
+      let args = [];
+      const statement = {
+        bind(...values) { args = values; return statement; },
+        async run() { return sqlite.prepare(sql).run(...args); },
+        async first() { return sqlite.prepare(sql).get(...args) ?? null; },
+        async all() { return { results: sqlite.prepare(sql).all(...args) }; },
+      };
+      return statement;
+    },
+  };
+}
+
+function durableEnv(overrides = {}) {
+  const sqlite = new DatabaseSync(":memory:");
+  sqlite.exec(WCW_MIGRATION);
+  return deskEnv({ DB: wrapD1(sqlite), ...overrides });
+}
+
+async function storeExecution(env, {
+  id, session, seq, at, query, outcome = "matched", total = 12, label = null, trafficClass = "production",
+  surface = "wincitywork_live", topResults = [{ notice_id: `${id}-n1`, rank: 1, match_tier: "exact" }],
+}) {
+  const row = buildWcwSearchExecutionRow({
+    execution_id: id,
+    occurred_at: at,
+    surface,
+    search_session_id: session,
+    seq_index: seq,
+    prev_execution_id: null,
+    ms_since_prev: seq ? 9000 : null,
+    query: { raw: query, normalized: query.toLowerCase().trim() },
+    active_filters: { borough: "bronx" },
+    has_profile_codes: false,
+    sort_mode: "relevance",
+    outcome,
+    total_count: total,
+    open_cr_count: null,
+    open_pp_count: null,
+    planned_count: null,
+    semantic_active: false,
+    expanded_terms: [],
+    top_results: outcome === "empty" ? [] : topResults,
+    latency_ms: 120,
+  }, {
+    receivedAt: at,
+    visitorId: "v1_fixture",
+    subscriberId: label ? `sub_${label.length}` : null,
+    accountLabel: label,
+    trafficClass,
+  });
+  await insertWcwSearchExecution(env.DB, row);
+}
+
+async function storeInteraction(env, { id, execution, session, at, action, notice = "n-1", rank = 1, trafficClass = "production" }) {
+  await insertWcwSearchInteraction(env.DB, buildWcwSearchInteractionRow({
+    event_id: id,
+    execution_id: execution,
+    search_session_id: session,
+    occurred_at: at,
+    action,
+    notice_id: notice,
+    rank_position: rank,
+    dwell_ms: 3000,
+    target_meta: {},
+  }, { receivedAt: at, trafficClass }));
+}
+
+/**
+ * Session A (signed-in, converted, high reformulation): four searches, one of them
+ * empty, a pogo_back and a pursue_bid. Session B: anonymous, one search. Session C:
+ * another signed-in reader. Plus one developer and one synthetic session that the
+ * default view must not show.
+ */
+async function seedDurable(env) {
+  await storeExecution(env, { id: "exec_a0", session: "sess_a", seq: 0, at: "2026-12-01T15:00:00.000Z", query: "bodega cat", label: FULL_LABEL });
+  await storeExecution(env, { id: "exec_a1", session: "sess_a", seq: 1, at: "2026-12-01T15:01:00.000Z", query: "bodega cat pest", outcome: "empty", total: 0, label: FULL_LABEL });
+  await storeExecution(env, { id: "exec_a2", session: "sess_a", seq: 2, at: "2026-12-01T15:02:00.000Z", query: "pest control bronx", label: FULL_LABEL });
+  await storeExecution(env, { id: "exec_a3", session: "sess_a", seq: 3, at: "2026-12-01T15:03:00.000Z", query: "rodent abatement", label: FULL_LABEL });
+  await storeInteraction(env, { id: "evt_a0_click", execution: "exec_a0", session: "sess_a", at: "2026-12-01T15:00:20.000Z", action: "click_notice" });
+  await storeInteraction(env, { id: "evt_a0_pogo", execution: "exec_a0", session: "sess_a", at: "2026-12-01T15:00:30.000Z", action: "pogo_back" });
+  await storeInteraction(env, { id: "evt_a3_pursue", execution: "exec_a3", session: "sess_a", at: "2026-12-01T15:03:40.000Z", action: "pursue_bid", notice: "n-9", rank: 2 });
+
+  await storeExecution(env, { id: "exec_b0", session: "sess_b", seq: 0, at: "2026-12-01T16:00:00.000Z", query: "window washing", surface: "cityscroll_search" });
+  await storeExecution(env, { id: "exec_c0", session: "sess_c", seq: 0, at: "2026-12-01T17:00:00.000Z", query: "janitorial", label: OTHER_LABEL });
+  await storeInteraction(env, { id: "evt_c0_alert", execution: "exec_c0", session: "sess_c", at: "2026-12-01T17:00:10.000Z", action: "alert_subscribe" });
+
+  await storeExecution(env, { id: "exec_dev0", session: "sess_dev", seq: 0, at: "2026-12-01T18:00:00.000Z", query: "developer probe", label: "operator@cityscroll.example", trafficClass: "developer" });
+  await storeExecution(env, { id: "exec_syn0", session: "sess_syn", seq: 0, at: "2026-12-01T18:30:00.000Z", query: "synthetic probe", trafficClass: "synthetic" });
+}
+
+async function durableRead(env, query = "") {
+  const response = await handleAdminSearchActivity(
+    new Request(`https://api.cityscroll.org/admin/search-activity?key=${ADMIN_KEY}${query}`),
+    env,
+  );
+  return { status: response.status, headers: response.headers, body: await response.json() };
+}
+
+async function exportPage(env, query = "") {
+  const response = await handleAdminSearchActivity(
+    new Request(`https://api.cityscroll.org/admin/search-activity/export.jsonl?key=${ADMIN_KEY}${query}`),
+    env,
+  );
+  const text = await response.text();
+  const lines = response.status === 200 && text ? text.trimEnd().split("\n").map((line) => JSON.parse(line)) : [];
+  return { status: response.status, headers: response.headers, text, lines };
+}
+
+const sessionIds = (body) => body.sessions.map((session) => session.search_session_id);
+
+test("durable view: ADMIN_KEY gate fails closed on the JSON route and the export", async () => {
+  const env = durableEnv();
+  await seedDurable(env);
+  const unset = { ...env, ADMIN_KEY: undefined };
+  for (const path of ["/admin/search-activity", "/admin/search-activity/export.jsonl"]) {
+    const hidden = await handleAdminSearchActivity(new Request(`https://api.cityscroll.org${path}?key=${ADMIN_KEY}`), unset);
+    assert.equal(hidden.status, 404, `${path} is 404 while ADMIN_KEY is unset`);
+    const wrong = await handleAdminSearchActivity(new Request(`https://api.cityscroll.org${path}?key=wrong`), env);
+    assert.equal(wrong.status, 401, `${path} rejects a wrong key`);
+    const missing = await handleAdminSearchActivity(new Request(`https://api.cityscroll.org${path}`), env);
+    assert.equal(missing.status, 401, `${path} rejects a missing key`);
+    for (const response of [hidden, wrong, missing]) {
+      const text = await response.text();
+      assert.ok(!text.includes(FULL_LABEL) && !text.includes("bodega"), "nothing leaks without the key");
+    }
+  }
+  const direct = await handleAdminSearchActivityExport(new Request("https://api.cityscroll.org/admin/search-activity/export.jsonl"), unset);
+  assert.equal(direct.status, 404, "the export handler is gated on its own as well");
+  const stats = await handleAdminStats(new Request("https://api.cityscroll.org/admin/stats?view=html&key=wrong"), env, { now: NOW });
+  assert.equal(stats.status, 401);
+});
+
+test("durable view: the full account label renders in JSON and on Desk, and filters cleanly", async () => {
+  const env = durableEnv();
+  await seedDurable(env);
+
+  const all = await durableRead(env);
+  assert.equal(all.status, 200);
+  assert.equal(all.headers.get("cache-control"), "private, no-store");
+  assert.equal(all.body.source, "durable");
+  const sessionA = all.body.sessions.find((session) => session.search_session_id === "sess_a");
+  assert.equal(sessionA.account_label, FULL_LABEL, "the full label, never a redaction");
+  assert.ok(!JSON.stringify(all.body).includes("m…@"), "no redacted label is produced");
+
+  const html = await productActivity(env);
+  assert.match(html, /id="search-activity"/);
+  assert.match(html, /Search activity · session timeline/);
+  assert.ok(html.includes(FULL_LABEL), "Desk shows the full account label");
+  assert.ok(html.includes(OTHER_LABEL));
+
+  const exact = await durableRead(env, `&account=${encodeURIComponent(FULL_LABEL)}`);
+  assert.deepEqual(sessionIds(exact.body), ["sess_a"]);
+  const byDomain = await durableRead(env, "&account=CLEANCO.example");
+  assert.deepEqual(sessionIds(byDomain.body), ["sess_c"], "case-insensitive substring of the stored label");
+  const signedIn = await durableRead(env, "&signed_in_only=1");
+  assert.deepEqual(sessionIds(signedIn.body), ["sess_c", "sess_a"], "anonymous sess_b drops out");
+  const nobody = await durableRead(env, "&account=nobody@example.org");
+  assert.equal(nobody.body.session_count, 0);
+
+  const deskFiltered = await productActivity(env, `&account=${encodeURIComponent(OTHER_LABEL)}`);
+  assert.ok(deskFiltered.includes(OTHER_LABEL));
+  assert.ok(!deskFiltered.includes(FULL_LABEL), "the Desk filter narrows the rendered sessions too");
+  assert.match(deskFiltered, new RegExp(`name="account" value="${OTHER_LABEL.replace(/\./g, "\\.")}"`));
+});
+
+test("durable view: production by default; developer and synthetic only when asked", async () => {
+  const env = durableEnv();
+  await seedDurable(env);
+
+  const defaults = await durableRead(env);
+  assert.equal(defaults.body.traffic_class, "production");
+  assert.equal(defaults.body.surface, "all");
+  assert.deepEqual(sessionIds(defaults.body), ["sess_c", "sess_b", "sess_a"], "newest session first");
+  const html = await productActivity(env);
+  assert.ok(!html.includes("developer probe") && !html.includes("synthetic probe"));
+  assert.ok(!html.includes("operator@cityscroll.example"));
+
+  assert.deepEqual(sessionIds((await durableRead(env, "&traffic_class=developer")).body), ["sess_dev"]);
+  assert.deepEqual(sessionIds((await durableRead(env, "&traffic_class=synthetic")).body), ["sess_syn"]);
+  assert.equal((await durableRead(env, "&traffic_class=all")).body.session_count, 5);
+  assert.deepEqual(sessionIds((await durableRead(env, "&surface=cityscroll_search")).body), ["sess_b"]);
+
+  const exported = await exportPage(env);
+  assert.ok(exported.lines.every((line) => line.traffic_class === "production"), "export defaults to production");
+  assert.equal((await exportPage(env, "&traffic_class=all")).lines.length, 8);
+});
+
+test("durable view: the Session Timeline orders reformulations and interactions by (session, seq_index)", async () => {
+  const env = durableEnv();
+  await seedDurable(env);
+  // An interaction stamped by a skewed client clock BEFORE its search still sits
+  // after that search: the session's own sequence is authoritative.
+  await storeInteraction(env, { id: "evt_a2_skewed", execution: "exec_a2", session: "sess_a", at: "2026-12-01T14:00:00.000Z", action: "click_notice" });
+
+  const { body } = await durableRead(env, "&account=maria");
+  const [session] = body.sessions;
+  assert.deepEqual(session.reformulation_chain.map((step) => step.query_raw),
+    ["bodega cat", "bodega cat pest", "pest control bronx", "rodent abatement"]);
+  assert.deepEqual(session.timeline.map((entry) => entry.type === "execution" ? entry.execution_id : entry.event_id), [
+    "exec_a0", "evt_a0_click", "evt_a0_pogo",
+    "exec_a1",
+    "exec_a2", "evt_a2_skewed",
+    "exec_a3", "evt_a3_pursue",
+  ]);
+  assert.deepEqual(session.timeline.map((entry) => entry.seq_index), [0, 0, 0, 1, 2, 2, 3, 3]);
+  assert.equal(session.pogo_back_count, 1);
+  assert.equal(session.pursue_bid_count, 1);
+  assert.equal(session.converted, true);
+  assert.deepEqual(session.timeline[0].top_results, [{ notice_id: "exec_a0-n1", rank: 1, match_tier: "exact" }]);
+
+  const html = await productActivity(env, "&account=maria");
+  const order = ["#0</span> bodega cat<", "Opened notice", "Bounced back (pogo)", "#1</span> bodega cat pest<",
+    "#2</span> pest control bronx<", "#3</span> rodent abatement<", "Pursued bid"].map((needle) => html.indexOf(needle));
+  assert.ok(order.every((index) => index > 0), "every timeline entry renders");
+  assert.deepEqual([...order].sort((a, b) => a - b), order, "Desk renders the same order");
+  assert.match(html, /<details class="session">/, "each session is expandable");
+
+  // An interaction whose search is not on the page closes the timeline instead of vanishing.
+  const ordered = orderSessionTimeline(
+    [{ execution_id: "x1", seq_index: 0, occurred_at: "2026-12-01T10:00:00.000Z" }],
+    [{ event_id: "e_orphan", execution_id: "missing", occurred_at: "2026-12-01T09:00:00.000Z" },
+      { event_id: "e1", execution_id: "x1", occurred_at: "2026-12-01T10:00:01.000Z" }],
+  );
+  assert.deepEqual(ordered.map((entry) => entry.event_id || entry.execution_id), ["x1", "e1", "e_orphan"]);
+  assert.equal(ordered[2].attached, false);
+});
+
+test("durable view: zero-result, high-reformulation, converted, query and date filters", async () => {
+  const env = durableEnv();
+  await seedDurable(env);
+
+  const zero = await durableRead(env, "&zero_results=1");
+  assert.deepEqual(sessionIds(zero.body), ["sess_a"]);
+  const [zeroSession] = zero.body.sessions;
+  assert.equal(zeroSession.execution_count, 4, "the whole session is shown around the zero-result search");
+  assert.deepEqual(zeroSession.timeline.filter((entry) => entry.type === "execution" && entry.matches_filters)
+    .map((entry) => entry.execution_id), ["exec_a1"], "only the matching search is marked");
+
+  assert.deepEqual(sessionIds((await durableRead(env, "&high_reformulation=1")).body), ["sess_a"]);
+  assert.deepEqual(sessionIds((await durableRead(env, "&converted=1")).body), ["sess_c", "sess_a"]);
+  assert.deepEqual(sessionIds((await durableRead(env, "&query=WINDOW")).body), ["sess_b"]);
+  assert.deepEqual(sessionIds((await durableRead(env, "&since=2026-12-01T16:30:00Z")).body), ["sess_c"]);
+  assert.deepEqual(sessionIds((await durableRead(env, "&until=2026-12-01T15:30:00Z")).body), ["sess_a"]);
+  assert.equal((await durableRead(env, "&until=2026-11-30")).body.session_count, 0);
+  assert.equal((await durableRead(env, "&zero_results=0")).body.session_count, 3, "an unchecked flag filters nothing");
+
+  const limited = await durableRead(env, "&limit=2");
+  assert.deepEqual(sessionIds(limited.body), ["sess_c", "sess_b"]);
+  assert.equal(limited.body.has_more, true);
+  assert.equal((await durableRead(env, "&limit=3")).body.has_more, false);
+
+  const { summary } = (await durableRead(env)).body;
+  assert.deepEqual(summary.top_zero_result_queries.map((row) => [row.query_normalized, row.executions]), [["bodega cat pest", 1]]);
+  assert.deepEqual(summary.top_pogo_queries.map((row) => [row.query_normalized, row.pogo_backs]), [["bodega cat", 1]]);
+  const html = await productActivity(env);
+  assert.match(html, /Top zero-result queries/);
+  assert.match(html, /Top pogo-sticking queries/);
+
+  for (const bad of ["&zero_results=maybe", "&traffic_class=everyone", "&surface=elsewhere", "&since=yesterday", "&ip=1", "&limit=-4"]) {
+    const refused = await durableRead(env, bad);
+    assert.equal(refused.status, 400, `${bad} is refused, not read as an empty page`);
+    assert.equal(refused.body.error, "unsupported-filter");
+  }
+  const form = html.slice(html.indexOf('<form class="search-activity-filters"'), html.indexOf("</form>"));
+  for (const key of [...SEARCH_SESSION_FILTER_KEYS, "traffic_class", "surface"]) {
+    assert.match(form, new RegExp(`name="${key}"`), `${key} is offered on Desk`);
+  }
+});
+
+test("durable view: the stored-receipt view stays reachable and is the fallback without the tables", async () => {
+  const env = durableEnv();
+  await seedDurable(env);
+  await seedSpecimens(env);
+
+  const receipts = await readModel(env, "&source=receipts");
+  assert.equal(receipts.status, 200);
+  assert.ok(receipts.body.items.some((item) => item.query?.raw === "rats"), "v1 receipts are still served");
+  const receiptsDesk = await productActivity(env, "&source=receipts");
+  assert.match(receiptsDesk, /<h3>rats<\/h3>/);
+  assert.match(receiptsDesk, /<input type="hidden" name="source" value="receipts">/, "the choice survives a filter submit");
+
+  // D1 bound, migration not applied yet: fall back to the receipt view, not an error.
+  const bare = deskEnv({ DB: wrapD1(new DatabaseSync(":memory:")) });
+  await seedSpecimens(bare);
+  const fallback = await readModel(bare);
+  assert.equal(fallback.status, 200);
+  assert.ok(Array.isArray(fallback.body.items) && fallback.body.items.length > 0);
+  assert.match(await productActivity(bare), /<h3>rats<\/h3>/);
+  assert.equal((await exportPage(bare)).status, 503, "the export is durable-only and says so");
+  assert.equal((await exportPage(deskEnv())).status, 503);
+
+  // A real D1 failure is reported, never hidden behind the fallback.
+  const broken = deskEnv({ DB: { prepare() { return { bind() { return { all: async () => { throw new Error("D1 down"); } }; } }; } } });
+  const failed = await durableRead(broken);
+  assert.equal(failed.status, 503);
+  assert.equal(failed.body.error, "read-failed");
+  assert.match(await productActivity(broken), /could not be read/);
+});
+
+test("export.jsonl: ordered by (received_at, execution_id) with nested interactions", async () => {
+  const env = durableEnv();
+  await seedDurable(env);
+  // Two executions at the same instant: the id breaks the tie.
+  await storeExecution(env, { id: "exec_tie_b", session: "sess_t", seq: 0, at: "2026-12-01T16:00:00.000Z", query: "tie b" });
+  await storeExecution(env, { id: "exec_tie_a", session: "sess_t2", seq: 0, at: "2026-12-01T16:00:00.000Z", query: "tie a" });
+
+  const page = await exportPage(env);
+  assert.equal(page.status, 200);
+  assert.equal(page.headers.get("content-type"), "application/x-ndjson; charset=utf-8");
+  assert.equal(page.headers.get("cache-control"), "private, no-store");
+  assert.ok(page.text.endsWith("\n"), "newline-terminated JSON lines");
+  assert.deepEqual(page.lines.map((line) => line.execution_id),
+    ["exec_a0", "exec_a1", "exec_a2", "exec_a3", "exec_b0", "exec_tie_a", "exec_tie_b", "exec_c0"]);
+  const first = page.lines[0];
+  for (const field of ["traffic_class", "surface", "account_label", "subscriber_id", "search_session_id", "seq_index",
+    "query_raw", "active_filters_json", "top_results_json", "outcome", "total_count", "received_at", "interactions"]) {
+    assert.ok(Object.hasOwn(first, field), `export line carries ${field}`);
+  }
+  assert.equal(first.account_label, FULL_LABEL, "the export carries the full label");
+  assert.equal(first.active_filters_json, JSON.stringify({ borough: "bronx" }), "stored JSON text kept verbatim");
+  assert.deepEqual(first.interactions.map((row) => [row.event_id, row.action, row.traffic_class]),
+    [["evt_a0_click", "click_notice", "production"], ["evt_a0_pogo", "pogo_back", "production"]]);
+  assert.equal(first.interaction_count, 2);
+  assert.equal(page.headers.get("x-search-activity-has-more"), "false");
+  assert.equal(page.headers.get("x-search-activity-next-after-id"), "exec_c0");
+});
+
+test("export.jsonl: cursor pagination is deterministic and duplicate-free", async () => {
+  const env = durableEnv();
+  await seedDurable(env);
+  for (const suffix of ["a", "b", "c"]) {
+    await storeExecution(env, { id: `exec_same_${suffix}`, session: `sess_same_${suffix}`, seq: 0, at: "2026-12-01T16:00:00.000Z", query: `same ${suffix}` });
+  }
+  const full = (await exportPage(env)).lines.map((line) => line.execution_id);
+
+  async function walk(limit, { bareAfterId = false } = {}) {
+    const seen = [];
+    let cursor = "";
+    for (let guard = 0; guard < 50; guard += 1) {
+      const page = await exportPage(env, `&limit=${limit}${cursor}`);
+      assert.equal(page.status, 200);
+      seen.push(...page.lines.map((line) => line.execution_id));
+      if (page.headers.get("x-search-activity-has-more") !== "true") return seen;
+      const after = page.headers.get("x-search-activity-next-after-id");
+      const since = page.headers.get("x-search-activity-next-since");
+      assert.equal(after, page.lines.at(-1).execution_id);
+      assert.equal(since, page.lines.at(-1).received_at);
+      cursor = bareAfterId
+        ? `&after_id=${encodeURIComponent(after)}`
+        : `&since=${encodeURIComponent(since)}&after_id=${encodeURIComponent(after)}`;
+    }
+    throw new Error("cursor walk did not terminate");
+  }
+
+  for (const limit of [1, 2, 3, 4]) {
+    const walked = await walk(limit);
+    assert.deepEqual(walked, full, `limit=${limit} walks the same rows in the same order`);
+    assert.equal(new Set(walked).size, walked.length, `limit=${limit} never repeats a row`);
+    assert.deepEqual(await walk(limit), walked, "a second walk is identical");
+    assert.deepEqual(await walk(limit, { bareAfterId: true }), full, "after_id alone resolves its own instant");
+  }
+
+  const sinceOnly = await exportPage(env, "&since=2026-12-01T16:00:00.000Z");
+  assert.equal(sinceOnly.lines[0].received_at, "2026-12-01T16:00:00.000Z", "since alone is an inclusive bound");
+
+  assert.equal((await exportPage(env, "&after_id=exec_never_stored")).status, 400, "an unknown cursor is refused");
+  assert.equal((await exportPage(env, "&limit=0")).status, 400);
+  assert.equal((await exportPage(env, "&account=x")).status, 400, "the export takes only scope and cursor");
+  const clamped = await exportPage(env, `&limit=${WCW_SEARCH_EXPORT_MAX_LIMIT + 5000}`);
+  assert.equal(clamped.status, 200, "a limit above the ceiling is clamped, not refused");
+});
+
+test("durable view: a signed-in search through the real intake shows the full label on Desk", () => withPinnedClock("2026-12-01T15:30:06.000Z", async () => {
+  const env = durableEnv();
+  const token = await signToken(TOKEN_SECRET, sessionPayload("Maria.Ortiz@Bodega-Supply.example"), { ttlSeconds: 3600 });
+  const response = await handleSearchActivity(new Request(INTAKE_URL, {
+    method: "POST",
+    headers: { Origin: ORIGIN, "Content-Type": "application/json", "User-Agent": CHROME_UA, Cookie: `cs_session=${token}` },
+    body: JSON.stringify({
+      schema: SEARCH_EXECUTION_V2_SCHEMA,
+      surface: "wincitywork_live",
+      execution_id: "exec_0123456789abcdef",
+      occurred_at: "2026-12-01T15:30:00.000Z",
+      search_session_id: "sess_0123456789abcdef",
+      seq_index: 0,
+      query: { raw: "Bodega Cat", normalized: "bodega cat" },
+      outcome: "matched",
+      total_count: 3,
+    }),
+  }), env);
+  assert.equal(response.status, 202);
+  const { body } = await durableRead(env);
+  assert.equal(body.sessions[0].account_label, FULL_LABEL, "the Worker-resolved label, lower-cased and unredacted");
+  assert.equal(body.sessions[0].subscriber_id, await deriveSubscriberId("maria.ortiz@bodega-supply.example"));
+  assert.ok((await productActivity(env)).includes(FULL_LABEL));
+}));

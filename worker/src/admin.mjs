@@ -99,6 +99,15 @@ import {
   SEARCH_ACTIVITY_DEVELOPER_KEY_PREFIX,
   SEARCH_ACTIVITY_KEY_PREFIX,
   SEARCH_ACTIVITY_MAX_READ_LIMIT,
+  WCW_SEARCH_EXPORT_DEFAULT_LIMIT,
+  WCW_SEARCH_EXPORT_MAX_LIMIT,
+  WCW_SEARCH_SESSION_DEFAULT_LIMIT,
+  WCW_SEARCH_SESSION_MAX_LIMIT,
+  isMissingWcwTelemetryTable,
+  readWcwExecutionReceivedAt,
+  readWcwSearchExportPage,
+  readWcwSearchSessionPage,
+  readWcwSearchSummary,
 } from "./lib/search_activity.mjs";
 import {
   SEARCH_ACTIVITY_ADMIN_PATH,
@@ -110,9 +119,18 @@ import {
   SEARCH_ACTIVITY_FILTER_KEYS,
   SEARCH_ACTIVITY_MAX_FILTER_SCAN,
   SEARCH_ACTIVITY_READ_PARAMS,
+  SEARCH_ACTIVITY_SOURCES,
+  SEARCH_SESSION_FILTERS,
+  SEARCH_SESSION_FILTER_KEYS,
+  SEARCH_SESSION_SURFACES,
+  SEARCH_SESSION_TRAFFIC_CLASSES,
   buildSearchActivityDeskModel,
+  buildSearchActivityExportLines,
+  buildSearchSessionTimelineModel,
   matchesSearchActivityFilters,
+  parseSearchActivityExportRequest,
   parseSearchActivityFilters,
+  parseSearchSessionRequest,
 } from "./lib/search_activity_view.mjs";
 import {
   loadReportAdjudication,
@@ -1860,6 +1878,123 @@ export function renderSearchActivityPanel(model, { formAction = "/admin/stats", 
     ${body}</section>`;
 }
 
+const SEARCH_SESSION_ACTION_COPY = Object.freeze({
+  click_notice: "Opened notice",
+  pogo_back: "Bounced back (pogo)",
+  open_plain: "Opened plain view",
+  pursue_bid: "Pursued bid",
+  save_shortlist: "Saved to shortlist",
+  alert_subscribe: "Subscribed to alert",
+  zero_result_recovery_click: "Zero-result recovery click",
+  adjacent_explore: "Explored adjacent",
+  adjacent_dismiss: "Dismissed adjacent",
+});
+
+const SEARCH_SESSION_HIGHLIGHT_ACTIONS = new Set(["pogo_back", "pursue_bid", "alert_subscribe"]);
+
+function searchSessionFilterField(filter, filters) {
+  const id = `ss-filter-${filter.key}`;
+  if (filter.input === "flag") {
+    return `<div class="filter-field filter-flag"><label for="${id}"><input id="${id}" type="checkbox" name="${escapeHtml(filter.key)}" value="1"${filters[filter.key] ? " checked" : ""}> ${escapeHtml(filter.label)}</label><small>${escapeHtml(filter.description)}</small></div>`;
+  }
+  const value = filters[filter.key] == null ? "" : String(filters[filter.key]);
+  const type = filter.input === "date" ? "date" : "search";
+  return `<div class="filter-field"><label for="${id}">${escapeHtml(filter.label)}</label><input id="${id}" type="${type}" name="${escapeHtml(filter.key)}" value="${escapeHtml(value)}"${type === "date" ? "" : ' autocomplete="off" spellcheck="false"'}><small>${escapeHtml(filter.description)}</small></div>`;
+}
+
+function searchSessionScopeField(name, label, options, selected) {
+  const id = `ss-scope-${name}`;
+  return `<div class="filter-field"><label for="${id}">${escapeHtml(label)}</label><select id="${id}" name="${escapeHtml(name)}">${options
+    .map((option) => `<option value="${escapeHtml(option)}"${option === selected ? " selected" : ""}>${escapeHtml(option)}</option>`)
+    .join("")}</select></div>`;
+}
+
+function searchSessionTopResults(execution) {
+  if (!execution.top_results.length) return "<small>No top results stored.</small>";
+  return `<ol class="top-results">${execution.top_results.map((row) => `<li><code>${escapeHtml(row.notice_id)}</code>${row.match_tier ? ` <small>${escapeHtml(row.match_tier)}</small>` : ""}</li>`).join("")}</ol>`;
+}
+
+function searchSessionTimelineEntry(entry) {
+  if (entry.type === "execution") {
+    const counts = [
+      entry.total_count == null ? "total not recorded" : `${deskNumber(entry.total_count)} total`,
+      entry.open_cr_count == null ? null : `${deskNumber(entry.open_cr_count)} open CR`,
+      entry.open_pp_count == null ? null : `${deskNumber(entry.open_pp_count)} open PASSPort`,
+      entry.planned_count == null ? null : `${deskNumber(entry.planned_count)} planned`,
+    ].filter(Boolean).join(" · ");
+    const filtersText = Object.keys(entry.active_filters || {}).length ? JSON.stringify(entry.active_filters) : "none";
+    return `<li class="timeline-execution${entry.matches_filters ? " matched" : ""}" data-seq="${escapeHtml(entry.seq_index)}"><div class="execution-head"><h4><span class="seq">#${escapeHtml(entry.seq_index)}</span> ${escapeHtml(entry.query_raw || "Query not recorded")}</h4><span class="outcome outcome-${escapeHtml(entry.outcome || "unknown")}">${escapeHtml(SEARCH_ACTIVITY_OUTCOME_COPY[entry.outcome] || entry.outcome || "Not recorded")}</span></div>
+      <dl class="execution-facts"><dt>Searched</dt><dd>${escapeHtml(deskDate(entry.occurred_at))}${entry.ms_since_prev == null ? "" : `<br><small>${deskNumber(Math.round(entry.ms_since_prev / 1000))}s after the previous search</small>`}</dd>
+      <dt>Results</dt><dd>${escapeHtml(counts)}</dd>
+      <dt>Filters</dt><dd><code>${escapeHtml(filtersText)}</code>${entry.sort_mode ? `<br><small>Sort ${escapeHtml(entry.sort_mode)}</small>` : ""}</dd>
+      <dt>Top results</dt><dd>${searchSessionTopResults(entry)}</dd>
+      <dt>Execution</dt><dd><code>${escapeHtml(entry.execution_id)}</code> <small>${escapeHtml(entry.surface)} · ${escapeHtml(entry.traffic_class)}</small></dd></dl></li>`;
+  }
+  const highlight = SEARCH_SESSION_HIGHLIGHT_ACTIONS.has(entry.action) ? ` action-${escapeHtml(entry.action)}` : "";
+  const detail = [
+    entry.notice_id ? `notice <code>${escapeHtml(entry.notice_id)}</code>` : null,
+    entry.rank_position == null ? null : `rank ${escapeHtml(entry.rank_position)}`,
+    entry.dwell_ms == null ? null : `${deskNumber(Math.round(entry.dwell_ms / 1000))}s dwell`,
+  ].filter(Boolean).join(" · ");
+  return `<li class="timeline-interaction${highlight}"><span class="action">${escapeHtml(SEARCH_SESSION_ACTION_COPY[entry.action] || entry.action)}</span> ${detail}<br><small>${escapeHtml(deskDate(entry.occurred_at))}${entry.attached ? "" : " · its search is not on this page"}</small></li>`;
+}
+
+function searchSessionCard(session) {
+  const reader = session.signed_in
+    ? `${escapeHtml(session.account_label)}${session.account_labels.length > 1 ? ` <small>(also ${session.account_labels.slice(1).map((label) => escapeHtml(label)).join(", ")})</small>` : ""}`
+    : "Anonymous reader";
+  const chain = session.reformulation_chain.map((step) => escapeHtml(step.query_raw || "—")).join(" → ");
+  const badges = [
+    session.zero_result_count ? `${deskNumber(session.zero_result_count)} zero-result` : null,
+    session.pogo_back_count ? `${deskNumber(session.pogo_back_count)} pogo` : null,
+    session.converted ? "converted" : null,
+  ].filter(Boolean).map((label) => `<span class="badge">${escapeHtml(label)}</span>`).join("");
+  return `<details class="session"><summary><span class="session-reader">${reader}</span> <span class="session-chain">${chain}</span> ${badges}<br><small>${escapeHtml(session.surfaces.join(", "))} · ${deskNumber(session.execution_count)} search${session.execution_count === 1 ? "" : "es"} · ${deskNumber(session.interaction_count)} action${session.interaction_count === 1 ? "" : "s"} · started ${escapeHtml(deskDate(session.started_at))}</small></summary>
+    <p class="session-ids"><small>Session <code>${escapeHtml(session.search_session_id)}</code>${session.subscriber_id ? ` · subscriber <code>${escapeHtml(session.subscriber_id)}</code>` : ""}</small></p>
+    <ol class="timeline">${session.timeline.map(searchSessionTimelineEntry).join("")}</ol></details>`;
+}
+
+function searchSessionSummaryCard(title, rows, measure, empty) {
+  const body = rows.length
+    ? `<table><thead><tr><th>Query</th><th>${escapeHtml(measure.label)}</th><th>Sessions</th></tr></thead><tbody>${rows.map((row) => `<tr><th scope="row">${escapeHtml(row.query_normalized || "(empty query)")}</th><td>${deskNumber(row[measure.field])}</td><td>${deskNumber(row.sessions)}</td></tr>`).join("")}</tbody></table>`
+    : `<p class="no-results">${escapeHtml(empty)}</p>`;
+  return `<article class="summary-card"><h3>${escapeHtml(title)}</h3>${body}</article>`;
+}
+
+/**
+ * Durable Search activity: the Session Timeline over private D1 telemetry. Each
+ * session expands into its searches in sequence order, each followed by what the
+ * reader did with that result list. The full account label is shown because this
+ * panel exists only behind the operator key.
+ */
+export function renderSearchSessionTimelinePanel(model, { formAction = "/admin/stats", hidden = {}, jsonHref = "/admin/search-activity", exportHref = "/admin/search-activity/export.jsonl", receiptsHref = null } = {}) {
+  const heading = `<h2 id="search-activity-heading">Search activity · session timeline</h2>`;
+  const receiptsLink = receiptsHref ? `<a href="${escapeHtml(receiptsHref)}">Stored receipts view</a>` : "";
+  if (!model || model.available === false) {
+    const reason = model?.unavailable_reason === "unsupported-filter"
+      ? `Unsupported filter: ${[...(model.unsupported_filters || []), ...(model.invalid_filters || [])].map((name) => escapeHtml(name)).join(", ")}. Only stored telemetry fields can be filtered.`
+      : "The search telemetry store could not be read. This is a read failure, not a configuration problem — retry.";
+    return `<section class="panel search-activity-panel" id="search-activity" aria-labelledby="search-activity-heading"><div class="panel-heading"><div>${heading}<p class="panel-note">${reason}</p></div><span class="panel-actions">${receiptsLink}</span></div></section>`;
+  }
+  const hiddenFields = Object.entries(hidden)
+    .map(([name, value]) => `<input type="hidden" name="${escapeHtml(name)}" value="${escapeHtml(value)}">`)
+    .join("");
+  const fields = [
+    searchSessionScopeField("traffic_class", "Traffic", SEARCH_SESSION_TRAFFIC_CLASSES, model.traffic_class),
+    searchSessionScopeField("surface", "Surface", SEARCH_SESSION_SURFACES, model.surface),
+    ...SEARCH_SESSION_FILTERS.map((filter) => searchSessionFilterField(filter, model.filters)),
+  ].join("");
+  const more = model.has_more ? " Older sessions match too; narrow the filters or raise the limit." : "";
+  const note = model.session_count === 0
+    ? `No stored search session matches these filters.${more}`
+    : `${deskNumber(model.session_count)} session${model.session_count === 1 ? "" : "s"} (${deskNumber(model.execution_count)} search${model.execution_count === 1 ? "" : "es"}), newest first. Traffic: ${escapeHtml(model.traffic_class)}. Surface: ${escapeHtml(model.surface)}.${more}`;
+  const summary = `<div class="summary-cards">${searchSessionSummaryCard("Top zero-result queries", model.summary.top_zero_result_queries, { field: "executions", label: "Searches" }, "No zero-result searches in this cut.")}${searchSessionSummaryCard("Top pogo-sticking queries", model.summary.top_pogo_queries, { field: "pogo_backs", label: "Pogo backs" }, "No pogo-back actions in this cut.")}</div>`;
+  return `<section class="panel search-activity-panel" id="search-activity" aria-labelledby="search-activity-heading">
+    <div class="panel-heading"><div>${heading}<p class="panel-note">${note}</p></div><span class="panel-actions"><a href="${escapeHtml(jsonHref)}">Open JSON</a><a href="${escapeHtml(exportHref)}">Export JSONL</a>${receiptsLink}</span></div>
+    <form class="search-activity-filters" method="get" action="${escapeHtml(formAction)}">${hiddenFields}${fields}<div class="filter-actions"><button type="submit">Apply filters</button></div></form>
+    ${summary}${model.sessions.map(searchSessionCard).join("")}</section>`;
+}
+
 /**
  * Completed searches on Product Activity: what readers actually finished, from the
  * accepted execution receipts, over the two established private windows.
@@ -1943,9 +2078,11 @@ export function renderAdminStatsPage(stats = {}, owedBacklog = null, owedBacklog
     : backlogRows.length === 0
       ? "<p>No owed delivery items.</p>"
       : `<table><thead><tr><th>Subscriber</th><th>Owed</th><th>Oldest</th><th>Last delivery</th><th>Drill-in</th></tr></thead><tbody>${backlogRows.map((row) => `<tr${row.overdue ? ' class="overdue-row"' : ""}><th scope="row">${escapeHtml(row.subscriber_label)}<br><small>${escapeHtml(row.subscriber_id)} · ${row.active_watch_count == null ? "watch count unavailable" : `${deskNumber(row.active_watch_count)} active watch${row.active_watch_count === 1 ? "" : "es"}`}</small></th><td>${deskNumber(row.owed_count)} ${row.overdue ? '<strong class="overdue-badge">OVERDUE</strong>' : ""}</td><td>${escapeHtml(row.oldest_age)}<br><small>${escapeHtml(deskDate(row.oldest_owed_at))}</small></td><td>${escapeHtml(row.last_delivery_status || "Not recorded")}<br><small>${escapeHtml(deskDate(row.last_sent_at))}</small></td><td>${escapeHtml(row.oldest_lens || "Not recorded")} / ${escapeHtml(row.oldest_item_id || "Not recorded")}${row.oldest_watch_id ? `<br><small>${escapeHtml(row.oldest_watch_id)}</small>` : ""}</td></tr>`).join("")}</tbody></table>`;
-  const searchActivityPanel = searchActivity?.model
-    ? renderSearchActivityPanel(searchActivity.model, searchActivity)
-    : "";
+  const searchActivityPanel = !searchActivity?.model
+    ? ""
+    : searchActivity.model.source === "durable"
+      ? renderSearchSessionTimelinePanel(searchActivity.model, searchActivity)
+      : renderSearchActivityPanel(searchActivity.model, searchActivity);
   // Completed-search statistics travel inside the same private stats body the rest of
   // this page renders, so Desk and JSON cannot disagree about a window.
   const completedSearches = stats.search_executions || {};
@@ -1971,7 +2108,7 @@ export function renderAdminStatsPage(stats = {}, owedBacklog = null, owedBacklog
   const backlogPanel = `<section class="panel backlog-panel" aria-labelledby="owed-backlog-heading"><div class="panel-heading"><div><h2 id="owed-backlog-heading">Owed delivery backlog</h2><p class="panel-note">${backlogUnavailable ? "D1 read model unavailable." : `${deskNumber(backlogTotal)} item${backlogTotal === 1 ? "" : "s"} owed across ${deskNumber(backlogRows.length)} subscriber${backlogRows.length === 1 ? "" : "s"}. Next scheduled digest: ${escapeHtml(deskDate(owedBacklog?.next_scheduled_at))}.`}</p></div><span class="panel-actions"><a href="${escapeHtml(owedBacklogHref)}">Open JSON</a><a href="${escapeHtml(nextDigestPreviewHref)}">Preview next digests</a></span></div>${backlogContent}</section>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Product activity · CityScroll desk</title><style>
-  :root{color-scheme:light;--ink:#172031;--muted:#5f6875;--paper:#f2f0e9;--card:#fffdf7;--rule:#cbc6b8;--green:#1f6b4f;--red:#a52d25}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,sans-serif}.wrap{max-width:1080px;margin:auto;padding:28px 20px 64px}header{border-bottom:3px solid var(--ink);padding-bottom:18px}.eyebrow{margin:0 0 6px;color:var(--green);font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.75rem}h1{font:700 clamp(2rem,5vw,3.6rem)/1.02 ui-serif,Georgia,serif;margin:0}.lede{max-width:70ch;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}.card,.panel{min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px}.value{font:750 2rem/1 ui-serif,Georgia,serif}.label{margin-top:8px;color:var(--muted);font-size:.82rem;font-weight:750;text-transform:uppercase;letter-spacing:.05em}.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px}.backlog-panel{grid-column:1/-1}.panel-heading{display:flex;justify-content:space-between;gap:16px;align-items:start}.panel-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}.panel-actions a{white-space:nowrap}.panel-note{color:var(--muted);margin:0 0 12px}.overdue-row{background:#fff0ed}.overdue-badge{display:inline-block;color:#fff;background:var(--red);border-radius:4px;padding:1px 5px;font-size:.68rem;letter-spacing:.04em;margin-left:4px}h2{margin:0 0 10px;font:700 1.25rem ui-serif,Georgia,serif}.ops{display:grid;grid-template-columns:1fr auto;gap:8px 14px;margin:0}.ops dt{color:var(--muted)}.ops dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}th:first-child{text-align:left}small{color:var(--muted);font-weight:400}.stamp{color:var(--muted);font-size:.82rem;margin-top:18px}.completed-searches-panel{grid-column:1/-1}.completed-searches-panel td.measure{text-align:left;padding-left:22px;color:var(--muted)}.completed-searches-panel tr.group th{text-align:left;padding-top:14px;font-size:.74rem;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-bottom:none}.optional-cuts{margin:12px 0 0;padding-left:20px;color:var(--muted);font-size:.85rem}.optional-cuts li{margin-bottom:4px}.search-activity-panel{grid-column:1/-1}.search-activity-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 14px;align-items:end;margin:0 0 18px;padding:14px;border:1px solid var(--rule);border-radius:10px;background:#fbf9f2}.filter-field{display:flex;flex-direction:column;gap:4px;min-width:0}.filter-field label{font-size:.74rem;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.filter-field input,.filter-field select{min-width:0;width:100%;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.filter-field small{color:var(--muted);font-size:.72rem;line-height:1.35}.filter-actions{display:flex;align-items:end}.filter-actions button{padding:7px 16px;border:1px solid var(--ink);border-radius:6px;background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer}.execution{border:1px solid var(--rule);border-radius:10px;padding:14px;margin-bottom:12px;background:#fbf9f2}.execution-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.execution-head h3{margin:0;font:700 1.05rem ui-serif,Georgia,serif;overflow-wrap:anywhere}.outcome{flex:none;border-radius:4px;padding:2px 8px;font-size:.72rem;font-weight:750;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--rule);background:var(--card)}.outcome-matched{border-color:var(--green);color:var(--green)}.outcome-partial{border-color:#8a6100;color:#8a6100}.outcome-unavailable{border-color:var(--red);color:var(--red)}.execution-facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:10px 0 0}.execution-facts dt{color:var(--muted);font-size:.8rem;font-weight:750;text-transform:uppercase;letter-spacing:.04em}.execution-facts dd{margin:0;min-width:0;text-align:left;font-size:.9rem;overflow-wrap:anywhere}.execution code{font-size:.8rem;overflow-wrap:anywhere}.results{margin-top:12px}.results summary{cursor:pointer;font-weight:700;font-size:.9rem}.results table{margin-top:10px;display:block;overflow-x:auto}.results th,.results td{text-align:left;vertical-align:top}.result-title{min-width:14ch;overflow-wrap:anywhere}.result-link{overflow-wrap:anywhere}.no-results{margin:10px 0 0;color:var(--muted);font-size:.9rem}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panels{grid-template-columns:1fr}.backlog-panel{grid-column:auto}}@media(max-width:430px){.wrap{padding-inline:14px}.grid{grid-template-columns:1fr}.value{font-size:1.75rem}}
+  :root{color-scheme:light;--ink:#172031;--muted:#5f6875;--paper:#f2f0e9;--card:#fffdf7;--rule:#cbc6b8;--green:#1f6b4f;--red:#a52d25}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,sans-serif}.wrap{max-width:1080px;margin:auto;padding:28px 20px 64px}header{border-bottom:3px solid var(--ink);padding-bottom:18px}.eyebrow{margin:0 0 6px;color:var(--green);font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.75rem}h1{font:700 clamp(2rem,5vw,3.6rem)/1.02 ui-serif,Georgia,serif;margin:0}.lede{max-width:70ch;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}.card,.panel{min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px}.value{font:750 2rem/1 ui-serif,Georgia,serif}.label{margin-top:8px;color:var(--muted);font-size:.82rem;font-weight:750;text-transform:uppercase;letter-spacing:.05em}.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px}.backlog-panel{grid-column:1/-1}.panel-heading{display:flex;justify-content:space-between;gap:16px;align-items:start}.panel-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}.panel-actions a{white-space:nowrap}.panel-note{color:var(--muted);margin:0 0 12px}.overdue-row{background:#fff0ed}.overdue-badge{display:inline-block;color:#fff;background:var(--red);border-radius:4px;padding:1px 5px;font-size:.68rem;letter-spacing:.04em;margin-left:4px}h2{margin:0 0 10px;font:700 1.25rem ui-serif,Georgia,serif}.ops{display:grid;grid-template-columns:1fr auto;gap:8px 14px;margin:0}.ops dt{color:var(--muted)}.ops dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}th:first-child{text-align:left}small{color:var(--muted);font-weight:400}.stamp{color:var(--muted);font-size:.82rem;margin-top:18px}.completed-searches-panel{grid-column:1/-1}.completed-searches-panel td.measure{text-align:left;padding-left:22px;color:var(--muted)}.completed-searches-panel tr.group th{text-align:left;padding-top:14px;font-size:.74rem;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-bottom:none}.optional-cuts{margin:12px 0 0;padding-left:20px;color:var(--muted);font-size:.85rem}.optional-cuts li{margin-bottom:4px}.search-activity-panel{grid-column:1/-1}.search-activity-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 14px;align-items:end;margin:0 0 18px;padding:14px;border:1px solid var(--rule);border-radius:10px;background:#fbf9f2}.filter-field{display:flex;flex-direction:column;gap:4px;min-width:0}.filter-field label{font-size:.74rem;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.filter-field input,.filter-field select{min-width:0;width:100%;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}.filter-field small{color:var(--muted);font-size:.72rem;line-height:1.35}.filter-actions{display:flex;align-items:end}.filter-actions button{padding:7px 16px;border:1px solid var(--ink);border-radius:6px;background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer}.execution{border:1px solid var(--rule);border-radius:10px;padding:14px;margin-bottom:12px;background:#fbf9f2}.execution-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.execution-head h3{margin:0;font:700 1.05rem ui-serif,Georgia,serif;overflow-wrap:anywhere}.outcome{flex:none;border-radius:4px;padding:2px 8px;font-size:.72rem;font-weight:750;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--rule);background:var(--card)}.outcome-matched{border-color:var(--green);color:var(--green)}.outcome-partial{border-color:#8a6100;color:#8a6100}.outcome-unavailable{border-color:var(--red);color:var(--red)}.execution-facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:10px 0 0}.execution-facts dt{color:var(--muted);font-size:.8rem;font-weight:750;text-transform:uppercase;letter-spacing:.04em}.execution-facts dd{margin:0;min-width:0;text-align:left;font-size:.9rem;overflow-wrap:anywhere}.execution code{font-size:.8rem;overflow-wrap:anywhere}.results{margin-top:12px}.results summary{cursor:pointer;font-weight:700;font-size:.9rem}.results table{margin-top:10px;display:block;overflow-x:auto}.results th,.results td{text-align:left;vertical-align:top}.result-title{min-width:14ch;overflow-wrap:anywhere}.result-link{overflow-wrap:anywhere}.no-results{margin:10px 0 0;color:var(--muted);font-size:.9rem}.filter-flag label{display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:.88rem;color:var(--ink)}.summary-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0 0 16px}.summary-card{min-width:0;border:1px solid var(--rule);border-radius:10px;padding:12px;background:#fbf9f2}.summary-card h3{margin:0 0 6px;font:700 1rem ui-serif,Georgia,serif}.session{border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin-bottom:10px;background:#fbf9f2}.session summary{cursor:pointer;overflow-wrap:anywhere}.session-reader{font-weight:750}.session-chain{color:var(--muted)}.badge{display:inline-block;margin-left:6px;border:1px solid var(--rule);border-radius:4px;padding:0 6px;font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:.04em}.timeline{list-style:none;margin:8px 0 0;padding:0 0 0 12px;border-left:2px solid var(--rule)}.timeline li{margin:0 0 10px;padding-left:10px;min-width:0;overflow-wrap:anywhere}.timeline h4{margin:0;font:700 .98rem ui-serif,Georgia,serif}.timeline .seq{color:var(--muted)}.timeline-execution.matched h4{color:var(--green)}.timeline-interaction{font-size:.9rem}.timeline-interaction .action{font-weight:700}.action-pogo_back .action{color:var(--red)}.action-pursue_bid .action,.action-alert_subscribe .action{color:var(--green)}.top-results{margin:0;padding-left:18px}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panels{grid-template-columns:1fr}.backlog-panel{grid-column:auto}}@media(max-width:430px){.wrap{padding-inline:14px}.grid{grid-template-columns:1fr}.value{font-size:1.75rem}}
   </style></head><body><main class="wrap"><header><p class="eyebrow">Authenticated desk · private operations</p><h1>Product activity</h1><p class="lede">Usage, subscriptions, and delivery volumes live here because they describe product operations and people’s activity—not the public civic corpus.</p></header>
   <section class="grid" aria-label="Product activity summary">
     <article class="card"><div class="value">${deskNumber(stats.subscriptions?.accounts)}</div><div class="label">Accounts with watches</div></article>
@@ -2001,6 +2138,11 @@ async function buildSearchActivityDeskContext(req, env) {
   const readUrl = new URL(req.url);
   readUrl.pathname = SEARCH_ACTIVITY_ADMIN_PATH;
   readUrl.searchParams.delete("view");
+
+  const durable = await readSearchActivityDurable(env, readUrl);
+  if (durable) return searchSessionDeskContext(req, readUrl, durable);
+
+  readUrl.searchParams.delete("source");
   const model = await readSearchActivityPage(env, readUrl);
 
   const jsonUrl = new URL(readUrl);
@@ -2009,6 +2151,12 @@ async function buildSearchActivityDeskContext(req, env) {
     if (Object.hasOwn(hidden, name)) continue;
     const value = url.searchParams.get(name);
     if (value) hidden[name] = value;
+  }
+  // An operator who chose the stored-receipt view beside the durable timeline
+  // stays on it when applying a filter.
+  if (url.searchParams.get("source") === "receipts") {
+    hidden.source = "receipts";
+    jsonUrl.searchParams.set("source", "receipts");
   }
   return {
     model,
@@ -2024,6 +2172,40 @@ async function buildSearchActivityDeskContext(req, env) {
       if (execution.visitor_id) visitorUrl.searchParams.set("visitor", execution.visitor_id);
       return `${visitorUrl.pathname}${visitorUrl.search}`;
     },
+  };
+}
+
+/**
+ * Desk context for the durable Session Timeline. The filter form, the JSON link
+ * and the export link all carry the same scope, so the three surfaces describe
+ * the same stored rows.
+ */
+function searchSessionDeskContext(req, readUrl, model) {
+  const url = new URL(req.url);
+  const hidden = { key: url.searchParams.get("key") || "", view: "html" };
+  const limit = url.searchParams.get("limit");
+  if (limit) hidden.limit = limit;
+
+  const exportUrl = new URL(readUrl);
+  exportUrl.pathname = SEARCH_ACTIVITY_EXPORT_PATH;
+  exportUrl.search = "";
+  if (hidden.key) exportUrl.searchParams.set("key", hidden.key);
+  exportUrl.searchParams.set("traffic_class", model.traffic_class);
+  exportUrl.searchParams.set("surface", model.surface);
+
+  const receiptsUrl = new URL(req.url);
+  receiptsUrl.search = "";
+  if (hidden.key) receiptsUrl.searchParams.set("key", hidden.key);
+  receiptsUrl.searchParams.set("view", "html");
+  receiptsUrl.searchParams.set("source", "receipts");
+
+  return {
+    model,
+    formAction: url.pathname,
+    hidden,
+    jsonHref: `${readUrl.pathname}${readUrl.search}`,
+    exportHref: `${exportUrl.pathname}${exportUrl.search}`,
+    receiptsHref: `${receiptsUrl.pathname}${receiptsUrl.search}#search-activity`,
   };
 }
 
@@ -2336,6 +2518,139 @@ async function readSearchActivityPage(env, url) {
   return buildSearchActivityDeskModel({ ...base, items, scanned, scanComplete });
 }
 
+export const SEARCH_ACTIVITY_EXPORT_PATH = `${SEARCH_ACTIVITY_ADMIN_PATH}/export.jsonl`;
+
+/**
+ * The durable Session Timeline read, or null when the durable store is absent
+ * (no D1 binding, or the telemetry migration not applied yet) or the operator
+ * asked for the stored-receipt view — in which case the caller falls back to the
+ * KV receipts exactly as before. A real read failure is reported, not hidden
+ * behind the fallback.
+ */
+async function readSearchActivityDurable(env, url) {
+  if (url.searchParams.get("source") === "receipts") return null;
+  if (!env?.DB?.prepare) return null;
+  const parsed = parseSearchSessionRequest(url.searchParams, {
+    defaultLimit: WCW_SEARCH_SESSION_DEFAULT_LIMIT,
+    maxLimit: WCW_SEARCH_SESSION_MAX_LIMIT,
+  });
+  const source = url.searchParams.get("source");
+  if (source && !SEARCH_ACTIVITY_SOURCES.includes(source)) parsed.invalid.push("source");
+  const base = {
+    filters: parsed.filters,
+    scope: parsed.scope,
+    limit: parsed.limit,
+    unsupported: parsed.unsupported,
+    invalid: parsed.invalid,
+  };
+  if (parsed.unsupported.length || parsed.invalid.length) {
+    return buildSearchSessionTimelineModel({ ...base, available: false, unavailableReason: "unsupported-filter" });
+  }
+  try {
+    const page = await readWcwSearchSessionPage(env.DB, { filters: parsed.filters, scope: parsed.scope, limit: parsed.limit });
+    const summary = await readWcwSearchSummary(env.DB, { filters: parsed.filters, scope: parsed.scope });
+    return buildSearchSessionTimelineModel({ ...base, ...page, summary });
+  } catch (error) {
+    if (isMissingWcwTelemetryTable(error)) return null;
+    return buildSearchSessionTimelineModel({ ...base, available: false, unavailableReason: "read-failed" });
+  }
+}
+
+function durableSearchActivityResponse(model) {
+  if (!model.available) {
+    if (model.unavailable_reason === "unsupported-filter") {
+      return json({
+        error: "unsupported-filter",
+        source: "durable",
+        unsupported_filters: model.unsupported_filters,
+        invalid_filters: model.invalid_filters,
+        offered_filters: SEARCH_SESSION_FILTER_KEYS,
+      }, 400);
+    }
+    return json({ error: model.unavailable_reason, source: "durable" }, 503);
+  }
+  return privateJson({
+    schema: model.schema,
+    source: model.source,
+    traffic_class: model.traffic_class,
+    surface: model.surface,
+    limit: model.limit,
+    filters: model.filters,
+    offered_filters: SEARCH_SESSION_FILTER_KEYS,
+    session_count: model.session_count,
+    execution_count: model.execution_count,
+    has_more: model.has_more,
+    summary: model.summary,
+    sessions: model.sessions,
+  }, 200);
+}
+
+/**
+ * GET /admin/search-activity/export.jsonl?key=… — incremental, ordered export of
+ * the durable execution rows, each line carrying its interactions.
+ *
+ * FAIL CLOSED: 404 until ADMIN_KEY is set, 401 on a wrong key. Lines are ordered
+ * ascending by `(received_at, execution_id)`. A mirror reads forward by passing
+ * the last line's `received_at` and `execution_id` back as `since` and `after_id`
+ * (also returned in the X-Search-Activity-Next-* headers); pages never overlap.
+ * Default scope is production traffic on every surface; `traffic_class=all`
+ * widens it explicitly. There is no KV fallback: the export is durable-only.
+ */
+export async function handleAdminSearchActivityExport(req, env) {
+  const auth = checkAdminKey(req, env);
+  if (!auth.ok) return auth.res;
+  if (req.method !== "GET") return json({ error: "method not allowed" }, 405);
+  const parsed = parseSearchActivityExportRequest(new URL(req.url).searchParams, {
+    defaultLimit: WCW_SEARCH_EXPORT_DEFAULT_LIMIT,
+    maxLimit: WCW_SEARCH_EXPORT_MAX_LIMIT,
+  });
+  if (parsed.unsupported.length || parsed.invalid.length) {
+    return json({
+      error: "unsupported-filter",
+      unsupported_filters: parsed.unsupported,
+      invalid_filters: parsed.invalid,
+    }, 400);
+  }
+  if (!env?.DB?.prepare) return json({ error: "no-durable-store" }, 503);
+
+  let page;
+  try {
+    let sinceAt = parsed.sinceAt;
+    if (parsed.afterId && !sinceAt) {
+      sinceAt = await readWcwExecutionReceivedAt(env.DB, parsed.afterId);
+      if (!sinceAt) return json({ error: "unknown-cursor", invalid_filters: ["after_id"] }, 400);
+    }
+    page = await readWcwSearchExportPage(env.DB, {
+      scope: parsed.scope,
+      sinceAt,
+      afterId: parsed.afterId,
+      limit: parsed.limit,
+    });
+  } catch (error) {
+    if (isMissingWcwTelemetryTable(error)) return json({ error: "no-durable-store" }, 503);
+    return json({ error: "read-failed" }, 503);
+  }
+
+  const hasMore = page.executionRows.length > parsed.limit;
+  const rows = page.executionRows.slice(0, parsed.limit);
+  const lines = buildSearchActivityExportLines(rows, page.interactionRows);
+  const last = rows.at(-1);
+  const headers = {
+    "Content-Type": "application/x-ndjson; charset=utf-8",
+    "Cache-Control": "private, no-store",
+    "X-Search-Activity-Count": String(lines.length),
+    "X-Search-Activity-Has-More": hasMore ? "true" : "false",
+    "X-Search-Activity-Traffic-Class": parsed.scope.trafficClass,
+    "X-Search-Activity-Surface": parsed.scope.surface,
+  };
+  if (last) {
+    headers["X-Search-Activity-Next-Since"] = last.received_at;
+    headers["X-Search-Activity-Next-After-Id"] = last.execution_id;
+  }
+  const body = lines.map((line) => `${JSON.stringify(line)}\n`).join("");
+  return new Response(body, { status: 200, headers });
+}
+
 // GET /admin/search-activity?key=… — private read model over recent search-execution
 // receipts. FAIL CLOSED: 404 until ADMIN_KEY is set. Read-only, newest first, and
 // bounded: receipt keys sort descending by time, so an unfiltered read touches exactly
@@ -2348,11 +2663,19 @@ async function readSearchActivityPage(env, url) {
 // be mistaken for an honest empty result. This is the same read the Desk section uses,
 // which is why Desk and JSON cannot disagree about an execution.
 export async function handleAdminSearchActivity(req, env) {
+  const requestUrl = new URL(req.url);
+  if (requestUrl.pathname === SEARCH_ACTIVITY_EXPORT_PATH) return handleAdminSearchActivityExport(req, env);
   const auth = checkAdminKey(req, env);
   if (!auth.ok) return auth.res;
   if (req.method !== "GET") return json({ error: "method not allowed" }, 405);
 
-  const model = await readSearchActivityPage(env, new URL(req.url));
+  // Durable telemetry is the default read when its store exists; the stored
+  // receipts stay reachable with source=receipts and remain the fallback.
+  const durable = await readSearchActivityDurable(env, requestUrl);
+  if (durable) return durableSearchActivityResponse(durable);
+  requestUrl.searchParams.delete("source");
+
+  const model = await readSearchActivityPage(env, requestUrl);
   if (!model.available) {
     if (model.unavailable_reason === "unsupported-filter") {
       return json({
