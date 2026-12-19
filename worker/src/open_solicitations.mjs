@@ -9,7 +9,12 @@ import {
   MONEY_OPEN_SOLICITATION_REQUEST_ID,
   moneyOpenSolicitationsQuery,
   projectToMoneyRow,
-} from "../../tools/lib/batch_precompute_snapshots.mjs";
+} from "../../tools/lib/money_open_solicitations_contract.mjs";
+
+const UTF8 = new TextEncoder();
+function byteLength(text) {
+  return UTF8.encode(text).length;
+}
 
 export const OPEN_SOLICITATIONS_CACHE_CONTROL = "public, max-age=300, s-maxage=900";
 export const OPEN_SOLICITATIONS_MAX_OFFSET = 100_000;
@@ -170,14 +175,14 @@ export function buildOpenSolicitationsDocument(rows, {
     };
   };
   let payload = finish(published, uniqueReasons);
-  let encoded = Buffer.byteLength(JSON.stringify(payload));
+  let encoded = byteLength(JSON.stringify(payload));
   if (encoded > maxBytes) {
     const trimmed = published.slice();
     const byteReasons = uniqueReasons.includes("byte_cap") ? uniqueReasons : [...uniqueReasons, "byte_cap"];
     while (trimmed.length && encoded > maxBytes) {
       trimmed.pop();
       payload = finish(trimmed, byteReasons);
-      encoded = Buffer.byteLength(JSON.stringify(payload));
+      encoded = byteLength(JSON.stringify(payload));
     }
     published = trimmed;
   }
