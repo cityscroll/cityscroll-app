@@ -215,6 +215,7 @@
 /site/agency_constellation_model.mjs
 /site/agency_constellation_section_registry.mjs
 /site/agency_constellation_sections/
+/site/agency_demand_hierarchy.mjs
 /site/agency_directory.mjs
 /site/agency_directory_contract.mjs
 /site/agency_directory_runtime.mjs

@@ -388,6 +388,322 @@
       "evidence_digest": "70dd811c229d6e0d5e0d8878b85621cd9fdc76f88e7cf04e18f8fbfc483846c8",
       "expires_at": "2027-12-31",
       "code_digest": "2dc4718e0a896dee4dca78392ab8e3b974d61ca1d3225bf8a15c20bdc1fea5e0"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/agency_demand_hierarchy.mjs",
+      "symbol": "sortedObject",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_keys": 200,
+        "unit": "deterministic output keys"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Deterministic key ordering sorts one bounded per-agency aggregate object before serialization.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c804139781f4da3d7416d8b362200f2be96c5a6e2887eda28daf14fe810a7036",
+          "revisions": {
+            "incumbent": "origin/main@bfec93d5c05c310198998999f00ba4ac7c3175a9",
+            "candidate": "convoy/dem-01-app-agency-demand-hierarchy-artifact"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 24,
+          "samples": [
+            0.07158400000000142,
+            0.01695800000000247,
+            0.014958999999997502,
+            0.015208999999998696,
+            0.01595899999999517,
+            0.020792000000000144,
+            0.01624999999999943
+          ],
+          "median": 0.01624999999999943
+        }
+      },
+      "evidence_digest": "bc56ad33aaa37314d2439df9bd456a0790fc92102410eeed0d1b8447fce8c06f",
+      "expires_at": "2027-12-31",
+      "code_digest": "1c57c0ce36dd351d4fa83c09fe932b0c81a1216de9a0adc29268e1cac68a3906"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/agency_demand_hierarchy.mjs",
+      "symbol": "maxInstant",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_items": 8,
+        "unit": "source vintage timestamps"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Picks the latest of the fixed set of declared source vintage timestamps for one deterministic generated_at.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c804139781f4da3d7416d8b362200f2be96c5a6e2887eda28daf14fe810a7036",
+          "revisions": {
+            "incumbent": "origin/main@bfec93d5c05c310198998999f00ba4ac7c3175a9",
+            "candidate": "convoy/dem-01-app-agency-demand-hierarchy-artifact"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 30,
+          "samples": [
+            0.5816669999999959,
+            0.010750000000001592,
+            0.007666000000000395,
+            0.006250000000001421,
+            0.006875000000000853,
+            0.006374999999998465,
+            0.006333999999995399
+          ],
+          "median": 0.006875000000000853
+        }
+      },
+      "evidence_digest": "1c88658540a3b1002f0fe447b0cb86c13b329dff07afddcced161030c3052983",
+      "expires_at": "2027-12-31",
+      "code_digest": "56b3c1b4b4655e748bb67fcc60e4a975cd0db8a528b07e889ad178e86fca7e27"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/agency_demand_hierarchy.mjs",
+      "symbol": "classifyDiscipline",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_bytes": 2048,
+        "unit": "notice title and category text"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Classifies one open notice into one of six bidder disciplines using constant-size rule tables and explicit guards.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c804139781f4da3d7416d8b362200f2be96c5a6e2887eda28daf14fe810a7036",
+          "revisions": {
+            "incumbent": "origin/main@bfec93d5c05c310198998999f00ba4ac7c3175a9",
+            "candidate": "convoy/dem-01-app-agency-demand-hierarchy-artifact"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 33,
+          "samples": [
+            1.7035410000000013,
+            1.1132500000000078,
+            0.039041999999994914,
+            0.02891599999999528,
+            0.024540999999999258,
+            0.023458000000005086,
+            0.022917000000006738
+          ],
+          "median": 0.02891599999999528
+        }
+      },
+      "evidence_digest": "e9b4e3d0db9f9add4a62e15f7bd6868c147a6bed33b8a9972c3273a17f01d8de",
+      "expires_at": "2027-12-31",
+      "code_digest": "ceb0e4f867b4b41b0919b05e5bf1beb700bc27787c1bb107c4de9a7a057204da"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/agency_demand_hierarchy.mjs",
+      "symbol": "createAgencyResolver",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_items": 400,
+        "unit": "history, plan and crosswalk agency spellings"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "Builds one exact-key alias index over the bounded agency crosswalk, history and plan spellings for a single precompute run.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c804139781f4da3d7416d8b362200f2be96c5a6e2887eda28daf14fe810a7036",
+          "revisions": {
+            "incumbent": "origin/main@bfec93d5c05c310198998999f00ba4ac7c3175a9",
+            "candidate": "convoy/dem-01-app-agency-demand-hierarchy-artifact"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 33,
+          "samples": [
+            0.34754200000000424,
+            0.23487499999998818,
+            0.21949999999999648,
+            0.2871669999999966,
+            0.2094589999999954,
+            0.20595799999999542,
+            0.20429199999999526
+          ],
+          "median": 0.21949999999999648
+        }
+      },
+      "evidence_digest": "ebfcc701b372e688f1c7ea89bd30323de520aa8be49a54af269e228a46fc7c46",
+      "expires_at": "2027-12-31",
+      "code_digest": "dfae53c66e4405c80a24217f6446fb668cb9126f4fb32002d2a0ed0ab7218946"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/agency_demand_hierarchy.mjs",
+      "symbol": "buildAgencyDemandHierarchy",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_agencies": 120,
+        "max_notices": 500,
+        "unit": "open notices and agencies"
+      },
+      "budget": {
+        "value": 1500,
+        "unit": "ms"
+      },
+      "rationale": "One deterministic precompute pass reconciles at most 500 open notices and the fixed plan/history populations into the compact hierarchy artifact.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c804139781f4da3d7416d8b362200f2be96c5a6e2887eda28daf14fe810a7036",
+          "revisions": {
+            "incumbent": "origin/main@bfec93d5c05c310198998999f00ba4ac7c3175a9",
+            "candidate": "convoy/dem-01-app-agency-demand-hierarchy-artifact"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 35,
+          "samples": [
+            9.890124999999998,
+            7.267749999999992,
+            6.868583000000001,
+            6.711042000000006,
+            6.836665999999994,
+            6.83695800000001,
+            6.654584
+          ],
+          "median": 6.83695800000001
+        }
+      },
+      "evidence_digest": "5bf940940941c9e24c5dbffe0176e47f966e8026f000e1459546d049a41e1f32",
+      "expires_at": "2027-12-31",
+      "code_digest": "436998575d7c910c953dd1c080281e74b55c96989b5fb62dfb2516c85074f9ae"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_agency_demand_hierarchy.mjs",
+      "symbol": "buildFromRoot",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_bytes": 3000000,
+        "unit": "committed JSON input bytes"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "Offline builder wrapper reads the bounded committed inputs and invokes the single precompute reducer; it runs once per build, not per request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c804139781f4da3d7416d8b362200f2be96c5a6e2887eda28daf14fe810a7036",
+          "revisions": {
+            "incumbent": "origin/main@bfec93d5c05c310198998999f00ba4ac7c3175a9",
+            "candidate": "convoy/dem-01-app-agency-demand-hierarchy-artifact"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 50,
+          "samples": [
+            8.640125000000012,
+            9.008207999999996,
+            9.983625000000018,
+            8.264374999999973,
+            8.294916999999998,
+            8.014375000000001,
+            7.991208999999998
+          ],
+          "median": 8.294916999999998
+        }
+      },
+      "evidence_digest": "0d9c8aef64a34c48aa8a5589245f0cf55ee02c90612b2fc73616e8dcfbd1764e",
+      "expires_at": "2027-12-31",
+      "code_digest": "7566aa812338bf528c8aae8ac3b3a4d3245c60151aa5a9a8fdb98c8480f7f638"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_agency_demand_hierarchy.mjs",
+      "symbol": "main",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_bytes": 3000000,
+        "unit": "committed JSON input bytes"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "CLI entry point performs one bounded precompute or check pass over the committed inputs and writes only the compact hierarchy artifact.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c804139781f4da3d7416d8b362200f2be96c5a6e2887eda28daf14fe810a7036",
+          "revisions": {
+            "incumbent": "origin/main@bfec93d5c05c310198998999f00ba4ac7c3175a9",
+            "candidate": "convoy/dem-01-app-agency-demand-hierarchy-artifact"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 71,
+          "samples": [
+            9.488124999999997,
+            8.023917000000012,
+            8.867333000000002,
+            8.707250000000016,
+            8.770250000000004,
+            8.024208000000016,
+            8.028750000000002
+          ],
+          "median": 8.707250000000016
+        }
+      },
+      "evidence_digest": "0f4443715abe0feaa10264c0b4c7e5751c1ed1bce97bdc4f2c47049e95beacbc",
+      "expires_at": "2027-12-31",
+      "code_digest": "2522afbff47a10beee62a38629be5dbb84f8f224e44d27e7ca35ee8991baa345"
     }
   ]
 }
