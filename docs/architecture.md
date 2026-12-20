@@ -343,6 +343,73 @@ Bottom-up, the way it's built: public Socrata feeds and Checkbook are the ground
 - **Feeds:** `/feed.xml`, `/feed.json`, `/feed.ics` — any saved search as a standing feed.
 - **CLI:** none; the worker is deployed via `wrangler deploy`.
 
+<a id="issue-portability"></a>
+### Issue portability
+
+One tracked-issue history and one source-qualified board document classifier
+serve every monitored issue and Community Board. The shared operation is
+`capabilities/issue_portability.mjs`.
+
+#### Contract
+
+- **Explicit inputs.** `buildTrackedIssue` takes the issue (slug, title,
+  summary), the board (`board_id`, route), exact anchors, alias sets, events,
+  watches, source links, location evidence, coverage statements and
+  presentation. A missing issue slug, invalid board id, or empty alias set
+  throws. `normalizeBoardDocumentIssueConfig` returns `configured: false` with
+  named reasons when `issue_id` or `board_id` is absent, and the classifier then
+  admits nothing. No input falls back to the Emmons issue or Community Board 15.
+- **Board membership before text.** A document is considered only when its own
+  `board_id` equals the configured board. A passage naming another issue's
+  alias, or this issue's alias on another board, is not admitted.
+- **Authority from the source kind.** `formal_vote`, `resolution` and
+  `official_board_statement` give `formal_board_action`. `testimony` gives
+  public testimony, `chair_statement` gives an individual chair action, and
+  any other matched document is a mention. Words in a passage never upgrade
+  it. A `board_document_hit` event that claims a formal board action must carry
+  a formal `source_kind`, or the builder throws.
+- **One alias source.** An issue's alias sets drive both its registry aliases
+  and its classifier config (`trackedIssueBoardDocumentConfig`).
+- **No cross-issue state.** Board document events must point at the issue's own
+  board route, `community-board:` watch filters must name the issue's board,
+  watch child ids are namespaced by issue, and `trackedIssueCollisions`
+  reports a duplicate issue, child id, alias term or foreign board event among
+  concurrently configured issues.
+- **Board copy comes from configuration.** Slice headings and empty-state copy
+  use the configured `board_label` or the board's own name. The tracked-issue
+  page renderer (`renderTrackedIssuePageHTML` in `site/tracked_issue_location.mjs`)
+  takes every issue-specific word from the built issue.
+
+#### Compatibility adapters
+
+`site/board_document_issue_slice.mjs` re-exports the classifier and keeps
+`EMMONS_BOARD_DOCUMENT_ISSUE_CONFIG`. `site/emmons_shelter_monitor_pack.mjs`
+supplies the Emmons inputs to `buildTrackedIssue` and keeps its export names,
+error wording and enumerable output shape. The builder's additional fields
+(`board`, `alias_sets`, `presentation`) are non-enumerable on the Emmons pack,
+so serialized readers see the same JSON as before. The capability imports
+nothing from `site/`.
+
+#### Release evidence
+
+Input revision for the baseline: `4fa35f0b6cb5a98f48e5e8ec1a54cb20b4b81924`.
+All rows below are fixtures under
+`test/fixtures/issue-portability/`, not
+live observations.
+
+| Check | Result |
+|---|---|
+| Old failure (`legacy-failure.json`) | Before: an unconfigured CB1 daycare config normalized to `emmons-shelter` / `brooklyn-cb-15` and rendered "What CB15 material says". After: `configured: false`, zero hits, no Emmons or CB15 copy. |
+| Emmons compatibility (`emmons-baseline.json`) | Slice JSON, slice HTML, monitor pack JSON and monitor pack HTML SHA-256 match the pre-change output; the page hash equals the committed resident capture manifest. |
+| Emmons replay | 4 CB15 rows: 3 hits (mention, chair action, public testimony), 1 unrelated row excluded. |
+| CB1 daycare replay | 6 rows: 3 hits (mention, public testimony, formal board action from a resolution). Excluded: 1 CB1 row naming only Emmons hotel aliases, 1 CB15 row naming the daycare alias, 1 row without an https source. The testimony saying "the board approved" stays public testimony. |
+| Empty third issue (Queens CB3) | 0 documents and 0 events; heading and empty state name Community Board 3. |
+| Concurrent configurations | Emmons, CB1 and Queens CB3 together: no collisions; 6 watch children, all distinct. |
+| Search budget | The classifier is one in-memory pass over rows already loaded for the board: no fetch, no added shard or round trip. |
+| p95, identical query | 2,000 runs over the 10 combined fixture rows: 0.041 ms before, 0.043 ms after. The test holds both entry points under 5 ms p95 and fails if `fetch` is called. |
+
+Check: `node --test test/issue-portability.test.mjs`.
+
 ## Seams
 
 - **Consumes:** Scheduled/manual acquisition consumes NYC Open Data Socrata SODA (City Record `dg92-zbpx`, payroll `k397-673e`, annual exam schedule `4ptz-hmtc`, active civil-service lists `vx8i-nprf`, ZAP `hgx4-8ukb`), current DCAS exam schedules and NOEs, NYS Open Data Socrata SODA (Authorities Budget Office local-authority awards `8w5p-k45m`, local-development-corporation awards `d84c-dk28`, state-authority awards `ehig-g5x3`), Checkbook NYC API (`Contracts`, `Contracts_NYCHA`), NYC GeoSearch / MapPLUTO, and DOB job filings. Resident use of those interfaces is forbidden except for exact, expiring entries in `architecture/no-live-external-debt.json`. Explicit transactions consume Anthropic Claude Haiku (`/nl`), Resend (email), and Cloudflare Turnstile; the platform also consumes Cloudflare D1 + KV + Queues + Analytics Engine + Cron Triggers (R2 is a declared but unbound seam; the configured inventory is `docs/release/cloudflare-native-builds.md`). MOCS Local Law 63 spreadsheets are documented but disabled until they have a stable machine contract.

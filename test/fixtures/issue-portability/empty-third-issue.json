@@ -1,0 +1,24 @@
+{
+  "schema": "cityscroll.issue_portability.issue_fixture.v1",
+  "kind": "fixture",
+  "note": "Synthetic third issue with no retained documents and no events. It proves an empty issue keeps its own board and copy.",
+  "issue": {
+    "slug": "qn3-library-fixture",
+    "title": "Library hours tracker (fixture)",
+    "summary": "Fixture records connected with branch library hours."
+  },
+  "board": { "board_id": "queens-cb-03", "route": "/community-boards/queens-cb-03/" },
+  "anchors": { "fixture_record": "fixture:library-hours-001" },
+  "alias_sets": [ { "id": "branch", "terms": ["branch library hours"] } ],
+  "watches": [
+    { "id": "qn3-meeting-alias", "label": "Queens CB3 meetings and library aliases", "lens": "meetings", "filter": { "communityBoard": "community-board:queens-cb-03", "text_query": { "all": ["branch library hours"] } } }
+  ],
+  "source_links": [
+    { "label": "Community Board 3 meeting material", "href": "https://www.nyc.gov/site/queenscb3/index.page", "source_observation_ref": "fixture:qn3-meetings" }
+  ],
+  "location_evidence": { "method": "fixture_exact_anchor", "source_observation_ref": "fixture:location" },
+  "coverage_statements": { "board": "No retained board document is held for this fixture." },
+  "presentation": { "identity_line": "Fixture record fixture:library-hours-001" },
+  "documents": [],
+  "expected": { "hits": [] }
+}

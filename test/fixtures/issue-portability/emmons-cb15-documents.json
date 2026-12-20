@@ -1,0 +1,11 @@
+{
+  "schema": "cityscroll.issue_portability.document_fixture.v1",
+  "kind": "fixture",
+  "note": "Synthetic replay rows shaped like retained Community Board 15 documents. They are fixtures, not observations of live documents.",
+  "documents": [
+    { "board_id": "brooklyn-cb-15", "document_id": "cb15-2026-06-30-minutes", "source_kind": "minutes", "meeting_date": "2026-06-30", "retrieval_date": "2026-09-10", "document_url": "https://www.nyc.gov/site/brooklyncb15/meetings/fixture-2026-06-30.pdf", "text": "The committee discussed 3218 Emmons Avenue and the shelter." },
+    { "board_id": "brooklyn-cb-15", "document_id": "cb15-2026-07-14-testimony", "source_kind": "testimony", "meeting_date": "2026-07-14", "retrieval_date": "2026-09-10", "document_url": "https://www.nyc.gov/site/brooklyncb15/meetings/fixture-2026-07-14.pdf", "text": "A speaker said the board approved the Gold Star Inn plan." },
+    { "board_id": "brooklyn-cb-15", "document_id": "cb15-2026-07-14-chair", "source_kind": "chair_statement", "meeting_date": "2026-07-14", "retrieval_date": "2026-09-10", "document_url": "https://www.nyc.gov/site/brooklyncb15/meetings/fixture-2026-07-14-chair.pdf", "text": "The CB15 chair, as plaintiff, opposed the Sheepshead Bay shelter." },
+    { "board_id": "brooklyn-cb-15", "document_id": "cb15-2026-08-01-unrelated", "source_kind": "minutes", "meeting_date": "2026-08-01", "retrieval_date": "2026-09-10", "document_url": "https://www.nyc.gov/site/brooklyncb15/meetings/fixture-2026-08-01.pdf", "text": "Street tree plantings on Nostrand Avenue." }
+  ]
+}

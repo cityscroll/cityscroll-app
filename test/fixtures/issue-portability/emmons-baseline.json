@@ -1,0 +1,16 @@
+{
+  "schema": "cityscroll.issue_portability.emmons_baseline.v1",
+  "kind": "fixture",
+  "captured_from": {
+    "revision": "4fa35f0b6cb5a98f48e5e8ec1a54cb20b4b81924"
+  },
+  "board_slice_sha256": "bd1bc0a11b964df7eda7cd054a12247019ff1ff28fa0bdeafe10a564b0d72e66",
+  "board_slice_html_sha256": "9ec9964750a8e5d115465140b219faa4b7925aa1004c2b9a7cf688dba3b97ca0",
+  "hit_action_types": [
+    "mention",
+    "chair_action",
+    "public_testimony"
+  ],
+  "monitor_pack_sha256": "b5c9f8f196400a6dc15a95dcc2c6e8f54fa2229bbbdbddfdd208c05696672214",
+  "monitor_pack_html_sha256": "b2d1086a512b420992f92346a20cf43907ed63ac879956dcfa6edb6ccfd5298a"
+}

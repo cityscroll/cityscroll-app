@@ -1,0 +1,40 @@
+{
+  "schema": "cityscroll.issue_portability.legacy_failure_capture.v1",
+  "captured_from": {
+    "revision": "4fa35f0b6cb5a98f48e5e8ec1a54cb20b4b81924",
+    "module": "site/board_document_issue_slice.mjs"
+  },
+  "kind": "fixture",
+  "input": {
+    "config": {
+      "aliases": [
+        {
+          "id": "daycare",
+          "terms": [
+            "Kent Avenue daycare"
+          ]
+        }
+      ]
+    },
+    "documents": [
+      {
+        "board_id": "brooklyn-cb-01",
+        "document_id": "cb1-2026-05-12-minutes",
+        "source_kind": "minutes",
+        "meeting_date": "2026-05-12",
+        "retrieval_date": "2026-09-10",
+        "document_url": "https://www.nyc.gov/site/brooklyncb1/meetings/fixture-2026-05-12.pdf",
+        "text": "Residents asked about the Kent Avenue daycare lease."
+      }
+    ]
+  },
+  "observed": {
+    "normalized_config": {
+      "issue_id": "emmons-shelter",
+      "board_id": "brooklyn-cb-15"
+    },
+    "hits": 0,
+    "documents_searched": 1,
+    "rendered_html": "<section id=\"board-document-issue-slice\" data-schema=\"cityscroll.board_document_issue_slice.v1\"><h2>What CB15 material says</h2><p>No retained CB15 document matched these reviewed aliases. Searched 1 retained document through 2026-09-10.</p></section>"
+  }
+}
