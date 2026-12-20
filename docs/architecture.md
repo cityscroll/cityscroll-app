@@ -521,12 +521,29 @@ without renaming their native records. The shared operation is
   alias implementation. Without a facility projection, or with a missing or
   unsupported release, their output is byte-identical to the previous path and
   land keeps its three-field parcel site history.
-- **Bounded index build.** `tools/build_keyword_search_index.mjs` consumes the
-  optional `site/data/facility_history_lookup.json` artifact (override
-  `FACILITY_SEARCH_INPUT`) only when it exists. With no artifact it adds no
-  key, family, shard or build-receipt field. With an artifact it passes the
-  projection to the existing parcel and land producers; no query-time fetch,
-  extra shard, extra D1 statement or extra round trip is introduced.
+- **Bounded index build.** `tools/build_keyword_search_index.mjs` reads the
+  exact verified `site/data/facility_history_lookup.json` release bytes
+  whenever that build input is present (explicit `--facility-release <path>`
+  requires it, and a missing, corrupt, unknown-schema or zero-row input fails)
+  and passes the projection to the existing parcel and land producers. There is
+  no `FACILITY_SEARCH_INPUT` local override; Data owns acquisition and
+  publication of the release bytes. No query-time fetch, extra shard, extra D1
+  statement or extra round trip is introduced.
+- **Verified public consumer.** `buildFacilitySearchConsumerBytes` hashes the
+  exact producer response bytes to lowercase SHA-256, checks the
+  `cityscroll.facility_history.v1` schema, full lowercase `build_commit`,
+  verified non-fixture provenance and the content seal, rejects a cross-site
+  BBL or contradiction, and refuses a zero-row projection. Its output carries
+  `build_commit` (the supplying app revision passed at build time),
+  `producer_build_commit`, `input_sha256`, the accepted source-keyed rows and
+  `lookups` with `query`, `site_code` and the absolute cited-brief `href`.
+  `tools/hydrate_facility_history_release.mjs` fetches the public producer at
+  build time, keeps exact bytes and preserves the last verified copy on a
+  failed read; `tools/build_facility_search_consumer.mjs` writes
+  `site/data/facility_search.json` only from that verified input and keeps the
+  last good artifact when asked. Search reads the resident consumer only to
+  resolve an exact accepted lookup to its cited brief; unrelated and vendor
+  results are unchanged, and KBME never receives the KBVC parcel or brief.
 
 #### Release evidence
 
@@ -546,7 +563,10 @@ live production probe is recorded separately and read only the public
 | Native and old-reader parity | Parcel documents stay 2 before and after; land documents stay 2 before and after. For unrelated property and land queries (`3017910019`, `123 Fulton Street`, `C 210239 ZMK`, `Unrelated waterfront rezoning`), base and enriched JS, Wasm and D1 readers return identical refs. With a missing or unsupported facility input, parcel and land outputs match the baseline exactly; land's `site_history` keeps `parcel_ids`, `href` and `relation`. |
 | Search budget and p95 | The query path is unchanged and enrichment happens at index build. Each family query keeps 2 D1 statements for every admitted and baseline query; the test fails if `fetch` is called and asserts no added document or family. 200 identical `3024510008` query runs at `2026-12-20T08:39:25Z` measured p95 0.270 ms before and 0.302 ms after, within the test's 50 ms bound. |
 
-Check: `node --test test/facility-search-handoff.test.mjs`.
+| Verified release consumer (`test/facility-release-consumer.test.mjs`) | The reviewed Data candidate release bytes (candidate `build_commit`, not a live publication claim) hash to their exact lowercase SHA-256 and project accepted rows and lookups for `KBVC`, `3024510008`, `C 160133 PQK`, `384 South 4th Street` and `KBME`. KBME stays separate: no BBL, no KBVC CPC key and no KBVC brief. Missing bytes, non-JSON, unknown schema, a bad `build_commit`, a fixture or mislabeled release, a broken content seal, zero projected rows, a shared BBL and a subject/site BBL contradiction all fail closed; the builder and hydrator preserve the last good artifact on a failed rebuild. |
+| Resident search consumer | `worker/src/search.mjs` reads the bounded `data/facility_search.json` resident asset once per isolate, adds only the matching cited-brief result and `cited_brief` link to the parcel/land cards, and leaves vendor and unrelated results unchanged. The `/search/` UI renders the cited-brief link. |
+
+Check: `node --test test/facility-search-handoff.test.mjs test/facility-release-consumer.test.mjs`.
 
 ## Seams
 

@@ -6,6 +6,8 @@
  * syntax or rewrite the document's classification.
  */
 
+import { FACILITY_SEARCH_BRIEF_ROUTE_ROOT } from "../capabilities/facility_search.mjs";
+
 export const SEARCH_DOCUMENT_SCHEMA = "cityscroll.search_document.v1";
 export const SEARCH_TEXT_MAX_LENGTH = 8_000;
 
@@ -93,6 +95,7 @@ const SAFE_ROUTE_ROOTS = Object.freeze([
   "/consultations/",
   "/administrative-code/",
   "/vendors/",
+  FACILITY_SEARCH_BRIEF_ROUTE_ROOT,
 ]);
 
 const OUTCOME_SET = new Set(SEARCH_DOCUMENT_OUTCOMES);

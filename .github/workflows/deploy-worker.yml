@@ -96,6 +96,13 @@ jobs:
       - uses: ./.github/actions/ensure-lookup-tail-release
       - uses: ./.github/actions/ensure-procurement-read-model
       - uses: ./.github/actions/ensure-meetings-release
+      - name: Hydrate the facility history release and rebuild the facility-enriched keyword index
+        run: |
+          set -euo pipefail
+          node tools/hydrate_facility_history_release.mjs --source-dir . --keep-last-good --allow-missing --commit-sha "$GITHUB_SHA"
+          if [ -f site/data/facility_history_lookup.json ]; then
+            node tools/build_keyword_search_index.mjs --facility-release site/data/facility_history_lookup.json
+          fi
       - name: Derive Near You board activity with current land positions
         run: node tools/build_community_board_activity_lookup.mjs
       - name: Inspect bounded canary state
@@ -213,6 +220,13 @@ jobs:
       - uses: ./.github/actions/ensure-lookup-tail-release
       - uses: ./.github/actions/ensure-procurement-read-model
       - uses: ./.github/actions/ensure-meetings-release
+      - name: Hydrate the facility history release and rebuild the facility-enriched keyword index
+        run: |
+          set -euo pipefail
+          node tools/hydrate_facility_history_release.mjs --source-dir . --keep-last-good --allow-missing --commit-sha "$GITHUB_SHA"
+          if [ -f site/data/facility_history_lookup.json ]; then
+            node tools/build_keyword_search_index.mjs --facility-release site/data/facility_history_lookup.json
+          fi
       - name: Derive Near You board activity with current land positions
         run: node tools/build_community_board_activity_lookup.mjs
       - name: Resolve Worker cost-control enforcement

@@ -123,6 +123,21 @@ runNode(sourceDir, "hydrate_lookup_tail_release.mjs", [
   "--source-dir", sourceDir,
   "--disposable-tree",
 ]);
+// The facility-history release is owned by the data plane and fetched once at
+// build time as exact bytes. A failed or corrupt read keeps the last verified
+// copy; with no copy yet the facility-search artifact stays an honest absence.
+runNode(sourceDir, "hydrate_facility_history_release.mjs", [
+  "--source-dir", sourceDir,
+  "--keep-last-good",
+  "--allow-missing",
+  "--commit-sha", commitSha || process.env.GITHUB_SHA || "",
+]);
+runNode(sourceDir, "build_facility_search_consumer.mjs", [
+  "--source-dir", sourceDir,
+  "--commit-sha", commitSha || process.env.GITHUB_SHA || "",
+  "--keep-last-good",
+  "--allow-missing",
+]);
 runNode(sourceDir, "build_geocoder_address_index.mjs", ["--check"]);
 runNode(sourceDir, "build_bbl_mappluto_centroids.mjs", ["--check"]);
 runNode(sourceDir, "build_land_project_catalog.mjs", ["--check"]);

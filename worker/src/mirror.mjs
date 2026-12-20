@@ -126,6 +126,16 @@ async function fetchFallback(startUrl, fetchOptions, maxHops = 5) {
   return { response, pathname: current.pathname };
 }
 
+function dataJsonHtmlFallback(response, pathname) {
+  if (!/^\/data\/.+\.json$/.test(String(pathname || ""))) return null;
+  const contentType = response?.headers?.get?.("content-type") || "";
+  if (!String(contentType).toLowerCase().includes("text/html")) return null;
+  return Response.json(
+    { error: "data_asset_unavailable", served_path: String(pathname).replace(/^\/+/, "") },
+    { status: 404, headers: { "cache-control": "no-store", "access-control-allow-origin": "*" } },
+  );
+}
+
 export async function handleMirror(request) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method not allowed", { status: 405, headers: { "Content-Type": "text/plain", "Allow": "GET, HEAD" } });
@@ -144,9 +154,13 @@ export async function handleMirror(request) {
   const fetchOptions = { method: request.method, headers, redirect: "manual" };
   const originResponse = await fetch(originUrl.toString(), fetchOptions);
   const mirrorRedirect = redirectedToMirror(originResponse);
-  if (!mirrorRedirect) return relay(originResponse);
+  if (!mirrorRedirect) {
+    const guarded = dataJsonHtmlFallback(originResponse, normalizedPathname);
+    return guarded || relay(originResponse);
+  }
 
   const fallback = fallbackUrl(mirrorRedirect);
   const { response: fallbackResponse, pathname } = await fetchFallback(fallback, fetchOptions);
-  return relay(fallbackResponse, pathname);
+  const guarded = dataJsonHtmlFallback(fallbackResponse, normalizedPathname);
+  return guarded || relay(fallbackResponse, pathname);
 }

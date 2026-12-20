@@ -105,6 +105,7 @@ capabilities/contracts_analysis_projection.mjs
 capabilities/entity_dossier.mjs
 capabilities/entity_relationships.mjs
 capabilities/exams.mjs
+capabilities/facility_search.mjs
 capabilities/federated_search.mjs
 capabilities/land_decision_path.mjs
 capabilities/land_projects.mjs

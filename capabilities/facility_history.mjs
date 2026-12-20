@@ -61,18 +61,18 @@ export const FACILITY_UNJOINED_REASONS = Object.freeze([
   "conflicting_evidence",
 ]);
 
-const clean = (value, max = 240) => String(value ?? "")
+const facilityHistoryClean = (value, max = 240) => String(value ?? "")
   .normalize("NFKC")
   .replace(/[\u0000-\u001f\u007f]/g, " ")
   .replace(/\s+/g, " ")
   .trim()
   .slice(0, max);
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const FACILITY_HISTORY_ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Normalize one key value inside its namespace. Returns null when unusable. */
 export function normalizeFacilityKey(namespace, value) {
-  const text = clean(value);
+  const text = facilityHistoryClean(value);
   if (!text) return null;
   switch (namespace) {
     case "bbl": {
@@ -103,7 +103,7 @@ export function facilityRef(namespace, value) {
  */
 export function siteHistoryForParcelIds(values) {
   const parcelIds = [...new Set((Array.isArray(values) ? values : [values])
-    .map((value) => clean(value, 20).replace(/\.0$/, ""))
+    .map((value) => facilityHistoryClean(value, 20).replace(/\.0$/, ""))
     .filter((value) => /^\d{10}$/.test(value)))].sort();
   if (!parcelIds.length) return null;
   return {
@@ -115,8 +115,8 @@ export function siteHistoryForParcelIds(values) {
 
 function interval(record) {
   const raw = record?.effective_interval || {};
-  const start = clean(raw.start, 10) || null;
-  const end = clean(raw.end, 10) || null;
+  const start = facilityHistoryClean(raw.start, 10) || null;
+  const end = facilityHistoryClean(raw.end, 10) || null;
   return { start, end };
 }
 
@@ -130,19 +130,19 @@ function overlaps(a, b) {
 
 function recordProblems(record) {
   const problems = [];
-  if (!clean(record?.record_id)) problems.push("record_id");
+  if (!facilityHistoryClean(record?.record_id)) problems.push("record_id");
   if (!FACILITY_EDGE_ROLES.includes(record?.role)) problems.push("role");
-  if (!/^https:\/\/\S+$/.test(clean(record?.source_url, 600))) problems.push("source_url");
-  if (!ISO_DATE.test(clean(record?.observed_date, 10))) problems.push("observed_date");
+  if (!/^https:\/\/\S+$/.test(facilityHistoryClean(record?.source_url, 600))) problems.push("source_url");
+  if (!FACILITY_HISTORY_ISO_DATE.test(facilityHistoryClean(record?.observed_date, 10))) problems.push("observed_date");
   if (!("page" in (record || {})) || !(record.page === null || (Number.isInteger(record.page) && record.page >= 1))) {
     problems.push("page");
   }
   const span = interval(record);
-  if ((span.start && !ISO_DATE.test(span.start)) || (span.end && !ISO_DATE.test(span.end))
+  if ((span.start && !FACILITY_HISTORY_ISO_DATE.test(span.start)) || (span.end && !FACILITY_HISTORY_ISO_DATE.test(span.end))
     || (span.start && span.end && span.start > span.end)) problems.push("effective_interval");
   for (const key of Array.isArray(record?.keys) ? record.keys : []) {
     if (!FACILITY_ID_NAMESPACES.includes(key?.namespace) || !normalizeFacilityKey(key.namespace, key.value)) {
-      problems.push(`key:${clean(key?.namespace, 40) || "?"}`);
+      problems.push(`key:${facilityHistoryClean(key?.namespace, 40) || "?"}`);
     }
   }
   return problems;
@@ -174,14 +174,14 @@ function identityKey(keys) {
 
 function edge(record, { namespace, value, role, method, matched }) {
   return Object.freeze({
-    record_id: clean(record.record_id),
+    record_id: facilityHistoryClean(record.record_id),
     id_namespace: namespace,
     source_identifier: value,
     role,
     effective_interval: Object.freeze(interval(record)),
-    source_url: clean(record.source_url, 600),
+    source_url: facilityHistoryClean(record.source_url, 600),
     page: record.page,
-    observed_date: clean(record.observed_date, 10),
+    observed_date: facilityHistoryClean(record.observed_date, 10),
     relationship_evidence: Object.freeze({ method, matched_keys: Object.freeze([...matched].sort()) }),
     status: "accepted",
   });
@@ -199,7 +199,7 @@ function seedFacilities(siteRecords) {
         facility_ref: ref,
         id_namespace: identity.namespace,
         source_identifier: identity.value,
-        label: clean(record.label) || null,
+        label: facilityHistoryClean(record.label) || null,
         edges: [],
         locations: [],
       });
@@ -255,7 +255,7 @@ function placeRecord(record, keys, facilities) {
     }
     return { facility, method: "exact_source_identifier", matched: [ref] };
   }
-  if (AMOUNT_ROLES.has(record.role) && clean(record.amount_scope) === "operator") {
+  if (AMOUNT_ROLES.has(record.role) && facilityHistoryClean(record.amount_scope) === "operator") {
     return { reason: "operator_wide_amount", candidates: [] };
   }
   if (address && bbl) {
@@ -291,7 +291,7 @@ export function buildFacilityHistories(input = {}) {
   for (const record of records) {
     const problems = recordProblems(record);
     if (problems.length) {
-      unjoined.push({ record_id: clean(record?.record_id) || null, role: record?.role ?? null, reason: "invalid_record", candidates: [], problems });
+      unjoined.push({ record_id: facilityHistoryClean(record?.record_id) || null, role: record?.role ?? null, reason: "invalid_record", candidates: [], problems });
     } else {
       valid.push(record);
     }
@@ -302,7 +302,7 @@ export function buildFacilityHistories(input = {}) {
     const keys = keysOf(record);
     if (record.role === "site") {
       if (identityKey(keys).length === 1) siteRecords.push(record);
-      else unjoined.push({ record_id: clean(record.record_id), role: "site", reason: identityKey(keys).length ? "conflicting_evidence" : "invalid_record", candidates: [], problems: [] });
+      else unjoined.push({ record_id: facilityHistoryClean(record.record_id), role: "site", reason: identityKey(keys).length ? "conflicting_evidence" : "invalid_record", candidates: [], problems: [] });
     } else {
       otherRecords.push({ record, keys });
     }
@@ -316,12 +316,12 @@ export function buildFacilityHistories(input = {}) {
       placed.facility.edges.push(edge(record, { ...key, role: record.role, method: placed.method, matched: placed.matched }));
       continue;
     }
-    unjoined.push({ record_id: clean(record.record_id), role: record.role, reason: placed.reason, candidates: placed.candidates, problems: [] });
+    unjoined.push({ record_id: facilityHistoryClean(record.record_id), role: record.role, reason: placed.reason, candidates: placed.candidates, problems: [] });
     // Operator-scoped records stay navigable from the operator, never the building.
     const operator = only(keys, "operator");
     if (operator && (placed.reason === "operator_wide_amount" || placed.reason === "name_only")) {
       if (!operatorRecords.has(operator)) operatorRecords.set(operator, []);
-      operatorRecords.get(operator).push(clean(record.record_id));
+      operatorRecords.get(operator).push(facilityHistoryClean(record.record_id));
     }
   }
 
@@ -358,7 +358,7 @@ export function buildFacilityHistories(input = {}) {
 
   return Object.freeze({
     schema: FACILITY_HISTORY_SCHEMA,
-    input_revision: clean(input.input_revision) || null,
+    input_revision: facilityHistoryClean(input.input_revision) || null,
     facilities: Object.freeze(facilityList),
     parcels: Object.freeze([...parcels.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([bbl, refs]) => Object.freeze({
       bbl,

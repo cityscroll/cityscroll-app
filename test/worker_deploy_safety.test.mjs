@@ -156,6 +156,7 @@ test("canary stage is manual-only and isolated from publication jobs", () => {
     "./.github/actions/ensure-lookup-tail-release",
     "./.github/actions/ensure-procurement-read-model",
     "./.github/actions/ensure-meetings-release",
+    "Hydrate the facility history release and rebuild the facility-enriched keyword index",
     "Derive Near You board activity with current land positions",
     "Inspect bounded canary state",
     "Upload exact tagged canary version",
@@ -194,7 +195,7 @@ test("canary stage is manual-only and isolated from publication jobs", () => {
     assert.ok(
       argv[0] === "tools/install_worker_dependencies.sh"
       || (argv[0] === "npx" && argv[1] === "wrangler@4.126.0")
-      || (argv[0] === "node" && ["-p", "tools/cloudflare_deployment_binding.mjs", "tools/worker_deploy_fence.mjs", "tools/build_community_board_activity_lookup.mjs"].includes(argv[1])),
+      || (argv[0] === "node" && ["-p", "tools/cloudflare_deployment_binding.mjs", "tools/worker_deploy_fence.mjs", "tools/build_community_board_activity_lookup.mjs", "tools/hydrate_facility_history_release.mjs", "tools/build_keyword_search_index.mjs"].includes(argv[1])),
       `unexpected executable in stage job: ${argv.join(" ")}`,
     );
   }

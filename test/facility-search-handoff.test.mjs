@@ -323,7 +323,8 @@ test("A3 migration: producers delegate to one capability and missing release pre
   const capabilitySource = source("capabilities/facility_search.mjs");
   assert.doesNotMatch(capabilitySource, /from\s+["']\.\.\/(?:site|worker)\//);
   assert.doesNotMatch(capabilitySource, /\bfetch\s*\(/);
-  assert.match(capabilitySource, /FACILITY_SEARCH_INPUT_PATH\s*=\s*"site\/data\/facility_history_lookup\.json"/);
+  assert.match(capabilitySource, /FACILITY_SEARCH_PRODUCER_URL/);
+  assert.doesNotMatch(capabilitySource, /FACILITY_SEARCH_INPUT_PATH/);
   for (const path of ["site/parcel_search_producer.mjs", "site/land_search_producer.mjs"]) {
     const text = source(path);
     assert.match(text, /from "\.\.\/capabilities\/facility_search\.mjs"/);
@@ -332,8 +333,9 @@ test("A3 migration: producers delegate to one capability and missing release pre
   }
   const builderSource = source("tools/build_keyword_search_index.mjs");
   assert.match(builderSource, /from "\.\.\/capabilities\/facility_search\.mjs"/);
-  assert.match(builderSource, /buildFacilitySearchProjection/);
-  assert.match(builderSource, /FACILITY_SEARCH_INPUT/);
+  assert.match(builderSource, /buildFacilitySearchConsumerBytes/);
+  assert.match(builderSource, /facility_history_lookup\.json/);
+  assert.doesNotMatch(builderSource, /FACILITY_SEARCH_INPUT/);
   assert.match(builderSource, /land\.facility_search = facilitySearchProjection/);
   assert.doesNotMatch(builderSource, /\bfetch\s*\(/);
 
