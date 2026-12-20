@@ -22,6 +22,19 @@ import {
 } from "node:fs";
 import { fileURLToPath } from "node:url";
 
+
+// Compatibility adapter: the shared Latin diacritic name-recall operation lives
+// in capabilities/name_recall.mjs. This old keyword-index path re-exports it
+// unchanged and holds no duplicate fold logic.
+export {
+  NAME_RECALL_RECEIPT,
+  NAME_RECALL_SCHEMA,
+  foldLatinDiacritics,
+  nameRecallIndexKeys,
+  nameRecallSecondaryKeys,
+  unionNameRecallMatches,
+} from "../capabilities/name_recall.mjs";
+
 export const KEYWORD_SEARCH_INDEX_SHARD_SCHEMA = "cityscroll.keyword_search_index_shard.v1";
 export const KEYWORD_SEARCH_INDEX_SHARD_RECEIPT_SCHEMA = "cityscroll.keyword_search_index_shard_receipt.v1";
 export const KEYWORD_SEARCH_INDEX_SHARD_DIR = "worker/src/data/keyword_search_index_shards";

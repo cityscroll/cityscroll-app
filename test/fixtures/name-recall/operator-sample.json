@@ -1,0 +1,200 @@
+{
+  "schema": "cityscroll.name_recall.operator_sample.v1",
+  "kind": "fixture",
+  "frozen_on": "2026-12-20",
+  "note": "Synthetic frozen eight-row operator sample for the name-recall replay. Every value is invented for the test; it is not a live observation.",
+  "operator": {
+    "display_name": "NUESTROS NIÑOS DAY CARE CENTER, INC.",
+    "folded_name": "NUESTROS NINOS DAY CARE CENTER, INC."
+  },
+  "queries": {
+    "accented": "Nuestros Niños",
+    "decomposed": "Nuestros Niños",
+    "unaccented": "Nuestros Ninos"
+  },
+  "award_lookup": {
+    "schema_version": 1,
+    "source": "ocp-recent-contract-awards",
+    "dataset_id": "qyyg-4tf5",
+    "table_name": "ocp_recent_contract_awards",
+    "materialized_at": "2026-12-01T00:00:00.000Z",
+    "rows": [
+      {
+        "request_id": "20261201001",
+        "start_date": "2026-12-01",
+        "agency_name": "Department of Education",
+        "type_of_notice_description": "Award",
+        "short_title": "UPK-BTF",
+        "pin": "FIXTUREPIN1001",
+        "contract_amount": "1550962",
+        "vendor_name": "NUESTROS NINOS DAY CARE CENTER, INC."
+      },
+      {
+        "request_id": "20261201002",
+        "start_date": "2026-12-02",
+        "agency_name": "Department of Education",
+        "type_of_notice_description": "Award",
+        "short_title": "UPK-Family Child Care Networks",
+        "pin": "FIXTUREPIN1002",
+        "contract_amount": "1762047.65",
+        "vendor_name": "NUESTROS NINOS DAY CARE CENTER, INC."
+      },
+      {
+        "request_id": "20261201003",
+        "start_date": "2026-12-03",
+        "agency_name": "Department of Education",
+        "type_of_notice_description": "Award",
+        "short_title": "UPK FAMILY CHILD CARE NETWORKS",
+        "pin": "FIXTUREPIN1003",
+        "contract_amount": "16031528",
+        "vendor_name": "NUESTROS NINOS DAY CARE CENTER, INC."
+      },
+      {
+        "request_id": "20261201004",
+        "start_date": "2026-12-04",
+        "agency_name": "Department of Education",
+        "type_of_notice_description": "Award",
+        "short_title": "Early Childhood Education Services",
+        "pin": "FIXTUREPIN1004",
+        "contract_amount": "250500",
+        "vendor_name": "NUESTROS NINOS DAY CARE CENTER, INC."
+      }
+    ]
+  },
+  "procurement_model": {
+    "schema": "cityscroll.shared_procurement_read_model.v1",
+    "generated_at": "2026-12-19T11:59:45.428Z",
+    "rows": [
+      {
+        "object_type": "procurement",
+        "procurement_id": "procurement:contract:CTFIXTURE1001",
+        "source_observation_refs": ["passport_public_contracts:contract:FIXTUREPIN2001:1"],
+        "stages": [{ "stage": "registered" }],
+        "identity_keys": {
+          "contract_ids": ["CTFIXTURE1001"],
+          "epins": ["FIXTUREPIN2001"]
+        }
+      },
+      {
+        "object_type": "procurement",
+        "procurement_id": "procurement:contract:CTFIXTURE1002",
+        "source_observation_refs": ["passport_public_contracts:contract:FIXTUREPIN2002:1"],
+        "stages": [{ "stage": "registered" }],
+        "identity_keys": {
+          "contract_ids": ["CTFIXTURE1002"],
+          "epins": ["FIXTUREPIN2002"]
+        }
+      },
+      {
+        "object_type": "procurement",
+        "procurement_id": "procurement:contract:CTFIXTURE1003",
+        "source_observation_refs": ["passport_public_contracts:contract:FIXTUREPIN2003:1"],
+        "stages": [{ "stage": "registered" }],
+        "identity_keys": {
+          "contract_ids": ["CTFIXTURE1003"],
+          "epins": ["FIXTUREPIN2003"]
+        }
+      },
+      {
+        "object_type": "procurement",
+        "procurement_id": "procurement:contract:CTFIXTURE1004",
+        "source_observation_refs": ["passport_public_contracts:contract:FIXTUREPIN2004:1"],
+        "stages": [{ "stage": "registered" }],
+        "identity_keys": {
+          "contract_ids": ["CTFIXTURE1004"],
+          "epins": ["FIXTUREPIN2004"]
+        }
+      }
+    ],
+    "observations": [
+      {
+        "source_observation_ref": "passport_public_contracts:contract:FIXTUREPIN2001:1",
+        "source_system": "passport_public_contracts",
+        "ingested_at": "2026-12-01T00:00:00.000Z",
+        "snapshot": {
+          "epin": "FIXTUREPIN2001",
+          "contract_id": "CTFIXTURE1001",
+          "purpose": "UPK-BTF",
+          "agency_name": "Department of Education",
+          "vendor_name": "NUESTROS NINOS DAY CARE CENTER, INC.",
+          "start_date": "2026-07-01",
+          "end_date": "2027-06-30",
+          "contract_amount": 1550962
+        }
+      },
+      {
+        "source_observation_ref": "passport_public_contracts:contract:FIXTUREPIN2002:1",
+        "source_system": "passport_public_contracts",
+        "ingested_at": "2026-12-01T00:00:00.000Z",
+        "snapshot": {
+          "epin": "FIXTUREPIN2002",
+          "contract_id": "CTFIXTURE1002",
+          "purpose": "UPK-Family Child Care Networks",
+          "agency_name": "Department of Education",
+          "vendor_name": "NUESTROS NINOS DAY CARE CENTER, INC.",
+          "start_date": "2026-07-01",
+          "end_date": "2027-06-30",
+          "contract_amount": 1762047.65
+        }
+      },
+      {
+        "source_observation_ref": "passport_public_contracts:contract:FIXTUREPIN2003:1",
+        "source_system": "passport_public_contracts",
+        "ingested_at": "2026-12-01T00:00:00.000Z",
+        "snapshot": {
+          "epin": "FIXTUREPIN2003",
+          "contract_id": "CTFIXTURE1003",
+          "purpose": "UPK FAMILY CHILD CARE NETWORKS",
+          "agency_name": "Department of Education",
+          "vendor_name": "NUESTROS NINOS DAY CARE CENTER, INC.",
+          "start_date": "2026-07-01",
+          "end_date": "2027-06-30",
+          "contract_amount": 16031528
+        }
+      },
+      {
+        "source_observation_ref": "passport_public_contracts:contract:FIXTUREPIN2004:1",
+        "source_system": "passport_public_contracts",
+        "ingested_at": "2026-12-01T00:00:00.000Z",
+        "snapshot": {
+          "epin": "FIXTUREPIN2004",
+          "contract_id": "CTFIXTURE1004",
+          "purpose": "Early Childhood Education Services",
+          "agency_name": "Department of Education",
+          "vendor_name": "NUESTROS NINOS DAY CARE CENTER, INC.",
+          "start_date": "2026-07-01",
+          "end_date": "2027-06-30",
+          "contract_amount": 250500
+        }
+      }
+    ],
+    "sources": {}
+  },
+  "expected": {
+    "record_count": 8,
+    "object_refs": [
+      "procurement:FIXTUREPIN1001",
+      "procurement:FIXTUREPIN1002",
+      "procurement:FIXTUREPIN1003",
+      "procurement:FIXTUREPIN1004",
+      "procurement:contract:CTFIXTURE1001",
+      "procurement:contract:CTFIXTURE1002",
+      "procurement:contract:CTFIXTURE1003",
+      "procurement:contract:CTFIXTURE1004"
+    ],
+    "amounts": {
+      "procurement:FIXTUREPIN1001": 1550962,
+      "procurement:FIXTUREPIN1002": 1762047.65,
+      "procurement:FIXTUREPIN1003": 16031528,
+      "procurement:FIXTUREPIN1004": 250500,
+      "procurement:contract:CTFIXTURE1001": 1550962,
+      "procurement:contract:CTFIXTURE1002": 1762047.65,
+      "procurement:contract:CTFIXTURE1003": 16031528,
+      "procurement:contract:CTFIXTURE1004": 250500
+    },
+    "producer_counts": {
+      "contract_award_search_document.v1": 4,
+      "shared_procurement_search_document.v1": 4
+    }
+  }
+}

@@ -44,6 +44,12 @@ import {
 } from "../../site/procurement_title_normalizer.mjs";
 import { projectContractSizeSignals } from "../../site/contract_size_signals.mjs";
 import { probePrintedContractIdentifier } from "../../capabilities/printed_identifiers.mjs";
+import {
+  NAME_RECALL_RECEIPT,
+  foldLatinDiacritics,
+  matchNameRecallDocument,
+  nameRecallFoldedResolved,
+} from "../../capabilities/name_recall.mjs";
 
 const MAX_QUERY_LENGTH = 240;
 const RESULT_LIMIT = 100;
@@ -157,6 +163,13 @@ function cleanQuery(value) {
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, MAX_QUERY_LENGTH);
+}
+
+function recallMatchDocument(document, resolved, foldedResolved) {
+  return matchNameRecallDocument(document, resolved, {
+    matchDocument: matchKeywordDocument,
+    foldedResolved,
+  });
 }
 
 const RULE_PROJECTION_INDEX = buildCityRecordRuleProjectionIndex(rulesDomainObservations);
@@ -507,6 +520,7 @@ export async function noticeSearchLanes(env, resolved, ctx = null, options = {})
     };
   }
 
+  const foldedResolved = nameRecallFoldedResolved(resolved, resolveKeywordQuery);
   try {
     const noticePromise = executeNoticeSearch(
       workerD1NoticeSearch(env.DB),
@@ -532,7 +546,7 @@ export async function noticeSearchLanes(env, resolved, ctx = null, options = {})
     const projected = result.results.map((record) => publicSearchResult(record, { nowMs })).filter(Boolean);
     const cityMatches = projected.map((document) => ({
       document,
-      evidence: matchKeywordDocument(document, resolved),
+      evidence: recallMatchDocument(document, resolved, foldedResolved).evidence,
     })).filter(({ evidence }) => evidence || resolved.alias);
     const noticeMerged = mergeUniversalSearchCandidates({
       cityRecordDocuments: cityMatches.map(({ document }) => document),
@@ -547,11 +561,11 @@ export async function noticeSearchLanes(env, resolved, ctx = null, options = {})
     });
     const matched = merged.documents.map((document) => ({
       document,
-      evidence: matchKeywordDocument(document, resolved),
+      evidence: recallMatchDocument(document, resolved, foldedResolved).evidence,
     })).filter(({ evidence }) => evidence || resolved.alias);
     const noticeMatched = noticeMerged.documents.map((document) => ({
       document,
-      evidence: matchKeywordDocument(document, resolved),
+      evidence: recallMatchDocument(document, resolved, foldedResolved).evidence,
     })).filter(({ evidence }) => evidence || resolved.alias);
     console.log("notice-search-documents:", JSON.stringify({
       city_record_document_count: cityMatches.length,
@@ -678,11 +692,13 @@ async function staticSearchLane(id, resolved, env, ctx = null) {
 function keywordFamilyProvider(familyId, env, ctx = null) {
   return Object.freeze({
     async search({ query, limit }) {
+      const resolved = resolveKeywordQuery(query);
+      const foldedResolved = nameRecallFoldedResolved(resolved, resolveKeywordQuery);
       try {
         const indexed = await searchKeywordFamilyFromD1(
           env?.DB,
           familyId,
-          resolveKeywordQuery(query),
+          resolved,
           { limit: limit * 20, env, ctx },
         );
         const family = indexed.family;
@@ -699,21 +715,24 @@ function keywordFamilyProvider(familyId, env, ctx = null) {
             },
           };
         }
-        const resolved = resolveKeywordQuery(query);
         const matches = indexed.matches;
         const complete = Number.isInteger(family.source_row_count)
           && family.source_row_count === family.indexed_count;
         return {
           candidates: matches.map((document, index) => {
-            const evidence = matchKeywordDocument(document, resolved);
+            const matched = document.match_evidence
+              ? { evidence: document.match_evidence }
+              : recallMatchDocument(document, resolved, foldedResolved);
+            const evidence = matched.evidence;
             return {
               document,
               local_score: index + 1,
-              match_evidence: document.match_evidence || null,
+              match_evidence: document.match_evidence || evidence || null,
               match_fields: [{
-                field: evidence.field,
-                matched_term: evidence.matched_normalized_term,
-                source_observation_ref: evidence.source_identifier,
+                field: evidence?.field || "search_text",
+                matched_term: evidence?.matched_normalized_term || resolved.raw_query,
+                source_observation_ref: evidence?.source_identifier
+                  || document.source_observation_refs?.[0],
               }],
             };
           }),
@@ -1143,6 +1162,7 @@ export async function handleSearch(request, env, {
   const results = federation.results
     .map((document) => federatedPublicCard(document, cardOptions))
     .slice(0, RESULT_LIMIT);
+  const foldedQuery = foldLatinDiacritics(resolved.raw_query);
   const response = json({
     schema: RESPONSE_SCHEMA,
     capability_reference: FEDERATED_SEARCH_CAPABILITY_REFERENCE,
@@ -1155,6 +1175,13 @@ export async function handleSearch(request, env, {
       alias_receipt: resolved.alias?.receipt || null,
       expansion_tokens: resolved.expansion_tokens,
       expansion_receipt: resolved.expansion?.receipt || null,
+      ...(foldedQuery !== resolved.raw_query ? {
+        name_recall: {
+          receipt: NAME_RECALL_RECEIPT,
+          original_query: resolved.raw_query,
+          folded_query: foldedQuery,
+        },
+      } : {}),
       ...(printedIdentifier ? {
         printed_identifier: {
           input: printedIdentifier.input,

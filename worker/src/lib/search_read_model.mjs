@@ -1,4 +1,12 @@
-import { matchKeywordDocument, searchKeywordDocuments } from "../../../site/keyword_matcher.mjs";
+import {
+  matchKeywordDocument,
+  resolveKeywordQuery,
+  searchKeywordDocuments,
+} from "../../../site/keyword_matcher.mjs";
+import {
+  nameRecallFoldedResolved,
+  searchNameRecallFamily,
+} from "../../../capabilities/name_recall.mjs";
 import { runKeywordMatcherStrangler } from "./keyword_matcher_wasm.mjs";
 import { normalizeSearchIndexEngine } from "./search_index_wasm.mjs";
 import {
@@ -77,14 +85,19 @@ async function searchKeywordFamilyViaD1Only(db, familyId, resolved, { candidateL
     LIMIT ?
   `).bind(familyId, query, candidateLimit).all();
   const documents = (result?.results || []).map(parseDocument).filter(Boolean);
-  const matches = await runKeywordMatcherStrangler({
-    documents,
-    resolved,
+  const searchEngine = (candidateDocuments, resolvedQuery) => runKeywordMatcherStrangler({
+    documents: candidateDocuments,
+    resolved: resolvedQuery,
     limit: candidateLimit,
     familyId,
     env,
     ctx,
     jsSearch: searchKeywordDocuments,
+  });
+  const matches = await searchNameRecallFamily(documents, resolved, {
+    search: searchEngine,
+    foldedResolved: nameRecallFoldedResolved(resolved, resolveKeywordQuery),
+    limit: candidateLimit,
   });
   return { family, matches };
 }
@@ -116,15 +129,24 @@ export async function searchKeywordFamilyFromD1(
       const wasmRes = await searchKeywordFamilyFromWasmR2(env, familyId, resolved, { limit: candidateLimit });
       if (!wasmRes) throw new Error("search index bundle unavailable");
       if (!wasmRes.family) return { family: null, matches: [] };
-      const matches = await runKeywordMatcherStrangler({
-        documents: wasmRes.documents.map(normalizeSearchDocument),
-        resolved,
+      const searchEngine = (candidateDocuments, resolvedQuery) => runKeywordMatcherStrangler({
+        documents: candidateDocuments,
+        resolved: resolvedQuery,
         limit: candidateLimit,
         familyId,
         env,
         ctx,
         jsSearch: searchKeywordDocuments,
       });
+      const matches = await searchNameRecallFamily(
+        wasmRes.documents.map(normalizeSearchDocument),
+        resolved,
+        {
+          search: searchEngine,
+          foldedResolved: nameRecallFoldedResolved(resolved, resolveKeywordQuery),
+          limit: candidateLimit,
+        },
+      );
       const durationMs = Number((performance.now() - t0).toFixed(2));
       console.log("search_index_wasm:", JSON.stringify({
         family: familyId,

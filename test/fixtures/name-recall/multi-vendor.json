@@ -1,0 +1,153 @@
+{
+  "schema": "cityscroll.name_recall.multi_vendor.v1",
+  "kind": "fixture",
+  "frozen_on": "2026-12-20",
+  "note": "Synthetic multiple-vendor fixture with composed, decomposed and unaccented Latin diacritic labels and colliding folded vendor names. Every value is invented for the test.",
+  "queries": {
+    "accented": "Café Verde",
+    "decomposed": "Café Verde",
+    "unaccented": "Cafe Verde",
+    "other": "José Niño"
+  },
+  "award_lookup": {
+    "schema_version": 1,
+    "source": "ocp-recent-contract-awards",
+    "dataset_id": "qyyg-4tf5",
+    "table_name": "ocp_recent_contract_awards",
+    "materialized_at": "2026-12-01T00:00:00.000Z",
+    "rows": [
+      {
+        "request_id": "20261202001",
+        "start_date": "2026-12-01",
+        "agency_name": "Department of Education",
+        "type_of_notice_description": "Award",
+        "short_title": "UPK Classroom Supplies",
+        "pin": "MVFIXTURE1001",
+        "contract_amount": "410000",
+        "vendor_name": "CAFÉ VERDE LEARNING CENTER, INC."
+      },
+      {
+        "request_id": "20261202002",
+        "start_date": "2026-12-02",
+        "agency_name": "Department of Education",
+        "type_of_notice_description": "Award",
+        "short_title": "Family Child Care Network",
+        "pin": "MVFIXTURE1002",
+        "contract_amount": "520000",
+        "vendor_name": "CAFE VERDE LEARNING CENTER, INC."
+      },
+      {
+        "request_id": "20261202003",
+        "start_date": "2026-12-03",
+        "agency_name": "Department of Education",
+        "type_of_notice_description": "Award",
+        "short_title": "Child Care Technical Assistance",
+        "pin": "MVFIXTURE2001",
+        "contract_amount": "630000",
+        "vendor_name": "JOSÉ NIÑO SERVICES, INC."
+      }
+    ]
+  },
+  "procurement_model": {
+    "schema": "cityscroll.shared_procurement_read_model.v1",
+    "generated_at": "2026-12-19T11:59:45.428Z",
+    "rows": [
+      {
+        "object_type": "procurement",
+        "procurement_id": "procurement:contract:CTMVFIX1001",
+        "source_observation_refs": ["passport_public_contracts:contract:MVFIXTURE3001:1"],
+        "stages": [{ "stage": "registered" }],
+        "identity_keys": {
+          "contract_ids": ["CTMVFIX1001"],
+          "epins": ["MVFIXTURE3001"]
+        }
+      },
+      {
+        "object_type": "procurement",
+        "procurement_id": "procurement:contract:CTMVFIX1002",
+        "source_observation_refs": ["passport_public_contracts:contract:MVFIXTURE3002:1"],
+        "stages": [{ "stage": "registered" }],
+        "identity_keys": {
+          "contract_ids": ["CTMVFIX1002"],
+          "epins": ["MVFIXTURE3002"]
+        }
+      },
+      {
+        "object_type": "procurement",
+        "procurement_id": "procurement:contract:CTMVFIX2001",
+        "source_observation_refs": ["passport_public_contracts:contract:MVFIXTURE4001:1"],
+        "stages": [{ "stage": "registered" }],
+        "identity_keys": {
+          "contract_ids": ["CTMVFIX2001"],
+          "epins": ["MVFIXTURE4001"]
+        }
+      }
+    ],
+    "observations": [
+      {
+        "source_observation_ref": "passport_public_contracts:contract:MVFIXTURE3001:1",
+        "source_system": "passport_public_contracts",
+        "ingested_at": "2026-12-01T00:00:00.000Z",
+        "snapshot": {
+          "epin": "MVFIXTURE3001",
+          "contract_id": "CTMVFIX1001",
+          "purpose": "Café Verde after-school program",
+          "agency_name": "Department of Education",
+          "vendor_name": "CAFÉ VERDE LEARNING CENTER, INC.",
+          "start_date": "2026-07-01",
+          "end_date": "2027-06-30",
+          "contract_amount": 410000
+        }
+      },
+      {
+        "source_observation_ref": "passport_public_contracts:contract:MVFIXTURE3002:1",
+        "source_system": "passport_public_contracts",
+        "ingested_at": "2026-12-01T00:00:00.000Z",
+        "snapshot": {
+          "epin": "MVFIXTURE3002",
+          "contract_id": "CTMVFIX1002",
+          "purpose": "Cafe Verde family child care network",
+          "agency_name": "Department of Education",
+          "vendor_name": "CAFE VERDE LEARNING CENTER, INC.",
+          "start_date": "2026-07-01",
+          "end_date": "2027-06-30",
+          "contract_amount": 520000
+        }
+      },
+      {
+        "source_observation_ref": "passport_public_contracts:contract:MVFIXTURE4001:1",
+        "source_system": "passport_public_contracts",
+        "ingested_at": "2026-12-01T00:00:00.000Z",
+        "snapshot": {
+          "epin": "MVFIXTURE4001",
+          "contract_id": "CTMVFIX2001",
+          "purpose": "Jose Niño technical assistance",
+          "agency_name": "Department of Education",
+          "vendor_name": "JOSÉ NIÑO SERVICES, INC.",
+          "start_date": "2026-07-01",
+          "end_date": "2027-06-30",
+          "contract_amount": 630000
+        }
+      }
+    ],
+    "sources": {}
+  },
+  "expected": {
+    "cafe_verde_object_refs": [
+      "procurement:MVFIXTURE1001",
+      "procurement:MVFIXTURE1002",
+      "procurement:contract:CTMVFIX1001",
+      "procurement:contract:CTMVFIX1002"
+    ],
+    "jose_nino_object_refs": [
+      "procurement:MVFIXTURE2001",
+      "procurement:contract:CTMVFIX2001"
+    ],
+    "labels": {
+      "procurement:MVFIXTURE1001": "CAFÉ VERDE LEARNING CENTER, INC.",
+      "procurement:MVFIXTURE1002": "CAFE VERDE LEARNING CENTER, INC.",
+      "procurement:contract:CTMVFIX1001": "CAFÉ VERDE LEARNING CENTER, INC.",
+      "procurement:contract:CTMVFIX1002": "CAFE VERDE LEARNING CENTER, INC."
+    }
+  }
+}

@@ -1355,35 +1355,78 @@
         "value": 25,
         "unit": "ms"
       },
-      "rationale": "The search handler sorts and de-duplicates the request's own scope parameters to build an edge-cache key and copies cached response headers; both are bounded by one request's query string. The printed contract-number probe is a pure string transform on the single query and adds no lookup.",
+      "rationale": "The search handler sorts and de-duplicates the request's own scope parameters to build an edge-cache key and copies cached response headers; both are bounded by one request's query string. The printed contract-number probe and the Latin diacritic query fold are pure string transforms on the single query and add no lookup or round trip.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "4dffed48d1bf6df0b8451504c2215a1bd18be02a00c34501ddf427794dc0280b",
+          "input_digest": "607f1b0257c69c1ff3b63f980b2a6253eaae4046050888304c535ef7273cca45",
           "revisions": {
-            "incumbent": "origin/main@c18e0d9c480d20013fb66318e3acc69f1f54a2a1",
-            "candidate": "convoy/printed-identifiers"
+            "incumbent": "origin/main@7618201e348aea11a80d8864ab26be569ed9edf5",
+            "candidate": "convoy/name-recall"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 1584.097,
+          "peak_memory": 1787.188,
           "samples": [
-            1.945459,
-            1.867333,
-            1.7165,
-            2.374042,
-            2.008541
+            7.637666,
+            6.444333,
+            3.361167,
+            1.797959,
+            1.773625
           ],
-          "median": 1.945459
+          "median": 3.361167
         }
       },
-      "evidence_digest": "dc78e87103692651257df75006548e757db1e485b3aa66b7638fd7c9fff5eb09",
+      "evidence_digest": "9616d128c5a7041cdd508c5e19c1635c76afac3b8b1844ffc5dc7aaa80d0946b",
       "expires_at": "2027-12-31",
-      "code_digest": "2f46eaddaabbb514186ad5b37bd6e225d1c348476c5cf0c7ed7e9c307aafa79a"
+      "code_digest": "c6d3fca25266c22468359b9362321b21313e8af121c964907228b3df916c0af8"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/contract_award_search_producer.mjs",
+      "symbol": "searchContractAwardDocuments",
+      "owner": "universal-search",
+      "input_scale": {
+        "max_rows": 160,
+        "unit": "OCP award rows per query"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "The award producer checks exact and folded Latin token mentions across one query's bounded OCP row batch and sorts that candidate list with exact matches first. The fold is a pure string transform and adds no extra read.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "607f1b0257c69c1ff3b63f980b2a6253eaae4046050888304c535ef7273cca45",
+          "revisions": {
+            "incumbent": "origin/main@7618201e348aea11a80d8864ab26be569ed9edf5",
+            "candidate": "convoy/name-recall"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 721.156,
+          "samples": [
+            2.047667,
+            4.983709,
+            2.3155,
+            1.631834,
+            0.829416
+          ],
+          "median": 2.047667
+        }
+      },
+      "evidence_digest": "8f5c1b05393be4f957ad3e5a7ea9a5500f06b5b6d5f139239e4aad5343e9c501",
+      "expires_at": "2027-12-31",
+      "code_digest": "8c2ed7b31214d811e5ceb24dc6c49c31d22166b8e8ebea5133ad92dfa510f8c0"
     }
   ]
 }
