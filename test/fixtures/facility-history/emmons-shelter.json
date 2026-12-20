@@ -1,0 +1,22 @@
+{
+  "schema": "cityscroll.facility_history.replay_fixture.v1",
+  "kind": "fixture",
+  "note": "Independent shelter fixture. The 3218 Emmons Avenue site, parcel, procurement and operator values restate the reviewed curated anchors; the 3206 Emmons Avenue row, the operator payment row and every example.org URL are invented for the test.",
+  "input_revision": "fixture:emmons-shelter:v1",
+  "records": [
+    { "record_id": "emmons-3218-site", "role": "site", "label": "3218 Emmons Avenue shelter", "keys": [{ "namespace": "curated_site_anchor", "value": "emmons-shelter" }, { "namespace": "address", "value": "3218 Emmons Avenue" }, { "namespace": "bbl", "value": "3088150590" }, { "namespace": "operator", "value": "BHRAGS HOME CARE CORP" }], "effective_interval": { "start": "2023-10-11", "end": null }, "source_url": "https://a0333-passportpublic.nyc.gov/", "page": null, "observed_date": "2024-08-28" },
+    { "record_id": "emmons-3218-contract", "role": "procurement", "keys": [{ "namespace": "procurement_id", "value": "procurement:contract:CT107120258801626" }, { "namespace": "curated_site_anchor", "value": "emmons-shelter" }], "effective_interval": { "start": "2023-10-11", "end": "2026-06-30" }, "source_url": "https://a0333-passportpublic.nyc.gov/", "page": null, "observed_date": "2024-08-28" },
+    { "record_id": "emmons-3206-record", "role": "procurement", "keys": [{ "namespace": "procurement_id", "value": "procurement:contract:CTFIXTURE3206" }, { "namespace": "address", "value": "3206 Emmons Avenue" }], "effective_interval": { "start": "2024-01-01", "end": null }, "source_url": "https://www.example.org/fixture/emmons-3206", "page": null, "observed_date": "2026-09-10" },
+    { "record_id": "emmons-3206-with-parcel", "role": "procurement", "keys": [{ "namespace": "procurement_id", "value": "procurement:contract:CTFIXTURE3207" }, { "namespace": "address", "value": "3206 Emmons Avenue" }, { "namespace": "bbl", "value": "3088150590" }], "effective_interval": { "start": "2024-01-01", "end": null }, "source_url": "https://www.example.org/fixture/emmons-3206-parcel", "page": null, "observed_date": "2026-09-10" },
+    { "record_id": "bhrags-operator-payment", "role": "payment", "amount_scope": "operator", "amount": 1000000, "keys": [{ "namespace": "operator", "value": "BHRAGS HOME CARE CORP" }], "effective_interval": { "start": "2024-07-01", "end": "2025-06-30" }, "source_url": "https://www.example.org/fixture/bhrags-payment", "page": null, "observed_date": "2026-09-10" }
+  ],
+  "expected": {
+    "facility_refs": ["curated_site_anchor:emmons-shelter"],
+    "joined": { "curated_site_anchor:emmons-shelter": ["emmons-3218-contract"] },
+    "unjoined": {
+      "bhrags-operator-payment": "operator_wide_amount",
+      "emmons-3206-record": "address_without_parcel",
+      "emmons-3206-with-parcel": "no_exact_facility"
+    }
+  }
+}

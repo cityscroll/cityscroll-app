@@ -42,14 +42,9 @@ export function exactIdentifierVariants(values) {
   return output;
 }
 
-export function siteHistoryForParcelIds(values) {
-  const parcelIds = [...new Set((Array.isArray(values) ? values : [values])
-    .map((value) => clean(value, 20).replace(/\.0$/, ""))
-    .filter((value) => /^\d{10}$/.test(value)))].sort();
-  if (!parcelIds.length) return null;
-  return {
-    parcel_ids: parcelIds,
-    href: `/parcels/${parcelIds[0]}/`,
-    relation: "accepted_exact_parcel_membership",
-  };
-}
+/**
+ * Compatibility re-export. Site history now lives in
+ * `capabilities/facility_history.mjs`, the one owner of parcel and facility
+ * history; existing producers keep importing it from this path.
+ */
+export { siteHistoryForParcelIds } from "../capabilities/facility_history.mjs";

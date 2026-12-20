@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/facility-history",
+  "status": "implemented",
+  "fingerprint": "facility-history.v1",
+  "updated_at": "2026-12-19T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "facility-history-capability",
+      "path": "capabilities/facility_history.mjs"
+    },
+    {
+      "id": "facility-history-identifier-adapter",
+      "path": "site/search_identifier_support.mjs"
+    },
+    {
+      "id": "facility-history-procurement-search",
+      "path": "site/procurement_search_producer.mjs"
+    },
+    {
+      "id": "facility-history-tests",
+      "path": "test/facility-history.test.mjs"
+    }
+  ]
+}

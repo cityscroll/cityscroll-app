@@ -107,5 +107,6 @@ Start here for JavaScript work on the main site. Read the named module and `core
 | `site/app/routing.mjs` | Permalinks, URL/filter state, route history, and item-route dispatch. |
 | `site/app/boot.mjs` | Event wiring, initial loads, language repaint, alert quiz, and session boot. |
 | `site/board_document_issue_slice.mjs`, `site/emmons_shelter_monitor_pack.mjs` | Compatibility adapters over `capabilities/issue_portability.mjs`, the one tracked-issue builder and source-qualified board document classifier. They hold only the reviewed Emmons/CB15 configuration; a new issue or board is configured by input, never by editing them. `renderTrackedIssuePageHTML` in `site/tracked_issue_location.mjs` renders any built issue. See [`docs/architecture.md#issue-portability`](architecture.md#issue-portability). |
+| `capabilities/facility_history.mjs` | Dated site, parcel and operator histories (`cityscroll.facility_history.v1`) and the shared `siteHistoryForParcelIds`, re-exported by `site/search_identifier_support.mjs`. Only accepted exact facility links reach procurement search. See [`docs/architecture.md#facility-history`](architecture.md#facility-history). |
 
 Source-extraction tests use `test/helpers/site_source.mjs`, which reads this module set in runtime order without rebuilding a monolith.

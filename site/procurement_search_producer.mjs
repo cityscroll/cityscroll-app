@@ -12,7 +12,8 @@ import {
   admitSearchDocument,
 } from "./search_document_contract.mjs";
 import { procurementProcessStates } from "./procurement_process_state_vocabulary.mjs";
-import { exactIdentifierVariants, siteHistoryForParcelIds } from "./search_identifier_support.mjs";
+import { exactIdentifierVariants } from "./search_identifier_support.mjs";
+import { acceptedFacilityLinks, siteHistoryForRecord } from "../capabilities/facility_history.mjs";
 import { agencyRouteAliasTarget, resolveAgencyIdentity } from "./agency_identity.mjs";
 import { procurementOpportunityWindow } from "./procurement_opportunity_window.mjs";
 import { projectProcurementFacts } from "./procurement_fact_projection.mjs";
@@ -234,15 +235,20 @@ export function materializeProcurementSearchDocument(object = {}, readModel = {}
   const stages = stagesFor(object);
   const processStates = procurementProcessStates(object.process_events);
   const aliases = aliasesForProcurement(aliasRegistry, object.procurement_id);
+  // Only accepted facility-history edges participate in retrieval and links;
+  // a candidate or name-only link carried on the object is ignored here.
+  const facilityLinks = acceptedFacilityLinks(object.facility_history);
   const identifiers = exactIdentifierVariants([
     contractId, epin,
     object.identity_keys?.contract_reporter_numbers?.[0],
     object.identity_keys?.solicitation_ids?.[0], object.identity_keys?.event_ids?.[0],
     ...evidence.map((entry) => entry.request_id),
+    ...facilityLinks.map((link) => link.source_identifier),
   ]);
-  const siteHistory = siteHistoryForParcelIds([
-    ...(object.bbls || []), ...(object.parcel_ids || []), ...(object.site_history?.parcel_ids || []),
-  ]);
+  const siteHistory = siteHistoryForRecord({
+    parcel_ids: [...(object.bbls || []), ...(object.parcel_ids || []), ...(object.site_history?.parcel_ids || [])],
+    facility_links: facilityLinks,
+  });
   // Vendor/search summaries use the typed compatibility amount (action-first).
   // amount_role on the browse record names which role was selected so a clock
   // shift cannot silently retarget the figure.

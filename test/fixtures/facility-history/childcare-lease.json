@@ -1,0 +1,32 @@
+{
+  "schema": "cityscroll.facility_history.replay_fixture.v1",
+  "kind": "fixture",
+  "note": "Synthetic replay fixture. Every identifier, address, parcel, operator, amount and URL below is invented for the test and is not an observation of a live record.",
+  "input_revision": "fixture:childcare-lease:v1",
+  "records": [
+    { "record_id": "doe-site-K901-a", "role": "site", "label": "Kent Avenue early learning site (fixture)", "keys": [{ "namespace": "doe_site_id", "value": "K901" }, { "namespace": "address", "value": "100 Kent Avenue, Brooklyn" }, { "namespace": "bbl", "value": "3023670001" }, { "namespace": "operator", "value": "Fixture Early Learning Inc" }], "effective_interval": { "start": "2019-09-01", "end": "2022-06-30" }, "source_url": "https://www.example.org/fixture/doe-sites/K901", "page": 3, "observed_date": "2026-09-10" },
+    { "record_id": "doe-site-K901-b", "role": "site", "label": "Kent Avenue early learning site (fixture)", "keys": [{ "namespace": "doe_site_id", "value": "K 901" }, { "namespace": "address", "value": "120 Kent Avenue, Brooklyn" }, { "namespace": "bbl", "value": "3023670001" }, { "namespace": "operator", "value": "Fixture Early Learning Inc" }], "effective_interval": { "start": "2022-07-01", "end": null }, "source_url": "https://www.example.org/fixture/doe-sites/K901", "page": 4, "observed_date": "2026-09-10" },
+    { "record_id": "doe-site-K902", "role": "site", "label": "Wythe Avenue early learning site (fixture)", "keys": [{ "namespace": "doe_site_id", "value": "K902" }, { "namespace": "address", "value": "250 Wythe Avenue, Brooklyn" }, { "namespace": "bbl", "value": "3023800010" }, { "namespace": "operator", "value": "Fixture Early Learning Inc" }], "effective_interval": { "start": "2020-09-01", "end": null }, "source_url": "https://www.example.org/fixture/doe-sites/K902", "page": 7, "observed_date": "2026-09-10" },
+    { "record_id": "cpc-lease-N270101PXK", "role": "proposed_lease", "keys": [{ "namespace": "cpc_key", "value": "N 270101 PXK" }, { "namespace": "address", "value": "250 Wythe Avenue, Brooklyn" }, { "namespace": "bbl", "value": "3023800010" }], "effective_interval": { "start": "2027-01-01", "end": "2041-12-31" }, "source_url": "https://www.example.org/fixture/cpc/N270101PXK.pdf", "page": 2, "observed_date": "2026-09-12" },
+    { "record_id": "contract-K901", "role": "procurement", "keys": [{ "namespace": "procurement_id", "value": "procurement:contract:CTFIXTURE0901" }, { "namespace": "doe_site_id", "value": "K901" }], "effective_interval": { "start": "2023-07-01", "end": "2026-06-30" }, "source_url": "https://www.example.org/fixture/contracts/CTFIXTURE0901", "page": null, "observed_date": "2026-09-10" },
+    { "record_id": "contract-K902", "role": "procurement", "keys": [{ "namespace": "procurement_id", "value": "procurement:contract:CTFIXTURE0902" }, { "namespace": "doe_site_id", "value": "K902" }], "effective_interval": { "start": "2023-07-01", "end": "2026-06-30" }, "source_url": "https://www.example.org/fixture/contracts/CTFIXTURE0902", "page": null, "observed_date": "2026-09-10" },
+    { "record_id": "operator-payment-fy26", "role": "payment", "amount_scope": "operator", "amount": 4200000, "keys": [{ "namespace": "operator", "value": "Fixture Early Learning Inc" }], "effective_interval": { "start": "2025-07-01", "end": "2026-06-30" }, "source_url": "https://www.example.org/fixture/payments/operator-fy26", "page": null, "observed_date": "2026-09-10" },
+    { "record_id": "service-amount-by-name", "role": "service_amount", "amount": 910000, "name": "Fixture Early Learning Inc - Wythe", "keys": [], "effective_interval": { "start": "2025-07-01", "end": "2026-06-30" }, "source_url": "https://www.example.org/fixture/payments/service-wythe", "page": null, "observed_date": "2026-09-10" },
+    { "record_id": "contract-stale-address", "role": "procurement", "keys": [{ "namespace": "procurement_id", "value": "procurement:contract:CTFIXTURE0950" }, { "namespace": "address", "value": "100 Kent Avenue, Brooklyn" }, { "namespace": "bbl", "value": "3023670001" }], "effective_interval": { "start": "2024-01-01", "end": "2024-12-31" }, "source_url": "https://www.example.org/fixture/contracts/CTFIXTURE0950", "page": null, "observed_date": "2026-09-10" },
+    { "record_id": "contract-old-address", "role": "procurement", "keys": [{ "namespace": "procurement_id", "value": "procurement:contract:CTFIXTURE0940" }, { "namespace": "address", "value": "100 Kent Avenue, Brooklyn" }, { "namespace": "bbl", "value": "3023670001" }], "effective_interval": { "start": "2020-07-01", "end": "2021-06-30" }, "source_url": "https://www.example.org/fixture/contracts/CTFIXTURE0940", "page": 1, "observed_date": "2026-09-10" },
+    { "record_id": "contract-conflict", "role": "procurement", "keys": [{ "namespace": "procurement_id", "value": "procurement:contract:CTFIXTURE0960" }, { "namespace": "doe_site_id", "value": "K901" }, { "namespace": "bbl", "value": "3023800010" }], "effective_interval": { "start": "2024-01-01", "end": "2024-12-31" }, "source_url": "https://www.example.org/fixture/contracts/CTFIXTURE0960", "page": null, "observed_date": "2026-09-10" }
+  ],
+  "expected": {
+    "facility_refs": ["doe_site_id:K901", "doe_site_id:K902"],
+    "joined": {
+      "doe_site_id:K901": ["contract-K901", "contract-old-address"],
+      "doe_site_id:K902": ["contract-K902", "cpc-lease-N270101PXK"]
+    },
+    "unjoined": {
+      "contract-conflict": "conflicting_evidence",
+      "contract-stale-address": "no_exact_facility",
+      "operator-payment-fy26": "operator_wide_amount",
+      "service-amount-by-name": "name_only"
+    }
+  }
+}

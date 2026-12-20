@@ -1,0 +1,30 @@
+{
+  "schema": "cityscroll.facility_history.procurement_fixture.v1",
+  "kind": "fixture",
+  "note": "Synthetic procurement for the search pathway replay. Every value is invented for the test.",
+  "object": {
+    "object_type": "procurement",
+    "procurement_id": "procurement:contract:CTFIXTURE0902",
+    "source_observation_refs": ["passport_public_contracts:contract:FIXTUREPIN0902:1"],
+    "stages": [{ "stage": "registered" }],
+    "identity_keys": { "contract_ids": ["CTFIXTURE0902"], "epins": ["FIXTUREPIN0902"] },
+    "bbls": ["3023800010"]
+  },
+  "observations": [
+    {
+      "source_observation_ref": "passport_public_contracts:contract:FIXTUREPIN0902:1",
+      "source_system": "passport_public_contracts",
+      "ingested_at": "2026-09-10T00:00:00.000Z",
+      "snapshot": {
+        "epin": "FIXTUREPIN0902",
+        "contract_id": "CTFIXTURE0902",
+        "purpose": "Early childhood education services (fixture)",
+        "agency_name": "Department of Education",
+        "vendor_name": "Fixture Early Learning Inc",
+        "start_date": "2023-07-01",
+        "end_date": "2026-06-30",
+        "contract_amount": 910000
+      }
+    }
+  ]
+}

@@ -410,6 +410,75 @@ live observations.
 
 Check: `node --test test/issue-portability.test.mjs`.
 
+<a id="facility-history"></a>
+### Facility history
+
+One operation links site, parcel and operator records to a physical facility
+without merging them: `capabilities/facility_history.mjs`, schema
+`cityscroll.facility_history.v1`.
+
+#### Contract
+
+- **Typed edges.** Every edge names its ID namespace (`doe_site_id`,
+  `curated_site_anchor`, `cpc_key`, `address`, `bbl`, `procurement_id`,
+  `operator`), source identifier, effective interval, role, source URL, page,
+  observed date and relationship evidence (method and matched keys). A record
+  with a missing or non-https source URL, a bad date, an invalid interval or no
+  `page` field is reported as `invalid_record`.
+- **Facilities come from site records.** A `site` record carrying exactly one
+  facility identifier seeds a facility and its dated address, parcel and
+  operator edges. Several site records with the same identifier give one
+  facility whose address can change over time.
+- **Exact joins only.** A record joins a facility by an exact facility
+  identifier (`exact_source_identifier`), or by an exact address and parcel
+  that were both in effect for one facility on the record's dates
+  (`exact_address_and_parcel`). A parcel alone (`parcel_only`), an address
+  without a parcel, a name, or an address after it changed does not join.
+- **Amounts stay where the source put them.** An operator-scoped service amount
+  or payment is never transferred to a building. It is listed on the operator
+  history (`operator_scoped_record_ids`). A name-only amount joins nothing. An
+  amount row joins a facility only when it carries that facility's exact
+  identifier.
+- **Several facilities per parcel, conflicts unjoined.** Parcel histories list
+  every facility on the parcel. A record that matches two facilities is
+  `ambiguous_multiple_facilities`. A facility key that contradicts the
+  facility's dated address or parcel is `conflicting_evidence`. Both stay
+  unjoined and name their candidates.
+- **Retrieval and native links.** `acceptedFacilityLinks` admits only accepted
+  links whose method is exact. The procurement search producer adds those
+  facility identifiers to the document's exact identifiers and to
+  `provenance.site_history.facility_refs`. A candidate or name-only link is
+  ignored. With no accepted link, the document is unchanged.
+
+#### Compatibility adapter
+
+`siteHistoryForParcelIds` moved into the capability. `site/search_identifier_support.mjs`
+re-exports the same function, so the procurement, land and Council matter
+producers return the same parcel history through either path. The capability
+imports nothing from `site/`. The Emmons monitor pack keeps its anchors; the
+independent shelter fixture replays the same facility through the new
+operation.
+
+#### Release evidence
+
+Input revision: `c18e0d9c480d20013fb66318e3acc69f1f54a2a1`. All rows below are
+fixtures under `test/fixtures/facility-history/`, not live observations. The
+childcare and ambiguous fixtures are synthetic. The shelter fixture restates the
+reviewed 3218 Emmons anchors and adds synthetic rows.
+
+| Check | Result |
+|---|---|
+| Old failure (`legacy-failure.json`) | Before: one provider's two parcels produced one site history pointing at the first parcel, and the shelter builder threw `Emmons anchor mismatch: address` for a second facility. After: two separate facility histories, one per parcel. |
+| Childcare replay | 11 records: 2 facilities (`K901`, `K902`), 16 accepted edges, 4 unjoined. The CPC key `N270101PXK` joins `K902` only, by exact address and parcel. Unjoined: 1 operator-wide payment, 1 name-only service amount, 1 contract at an address no longer in effect, 1 contract whose `K901` key contradicts its parcel. |
+| Shelter replay | 5 records: 1 facility, 5 accepted edges, 3 unjoined. Both 3206 Emmons Avenue rows stay unjoined (no parcel; parcel with a different address). The operator payment stays on the operator history. |
+| Ambiguous parcel | 4 records: 2 facilities on one parcel, 6 accepted edges. The lease is `ambiguous_multiple_facilities`; a parcel-only contract is `parcel_only`. |
+| Empty input | 0 facilities, 0 edges, 0 unjoined. |
+| Old readers | A procurement with no facility links gives the same document as before; `site_history` keeps its three fields. |
+| Search budget | Facility links ride on the procurement object already in the shard. No fetch, no added shard, no added round trip. |
+| p95, identical query | 2,500 runs of produce plus match for `K902` on the fixture procurement: 0.102 ms before, 0.118 ms after without links, 0.126 ms after with one accepted link. The test fails if `fetch` is called and holds each p95 under 10 ms. |
+
+Check: `node --test test/facility-history.test.mjs`.
+
 ## Seams
 
 - **Consumes:** Scheduled/manual acquisition consumes NYC Open Data Socrata SODA (City Record `dg92-zbpx`, payroll `k397-673e`, annual exam schedule `4ptz-hmtc`, active civil-service lists `vx8i-nprf`, ZAP `hgx4-8ukb`), current DCAS exam schedules and NOEs, NYS Open Data Socrata SODA (Authorities Budget Office local-authority awards `8w5p-k45m`, local-development-corporation awards `d84c-dk28`, state-authority awards `ehig-g5x3`), Checkbook NYC API (`Contracts`, `Contracts_NYCHA`), NYC GeoSearch / MapPLUTO, and DOB job filings. Resident use of those interfaces is forbidden except for exact, expiring entries in `architecture/no-live-external-debt.json`. Explicit transactions consume Anthropic Claude Haiku (`/nl`), Resend (email), and Cloudflare Turnstile; the platform also consumes Cloudflare D1 + KV + Queues + Analytics Engine + Cron Triggers (R2 is a declared but unbound seam; the configured inventory is `docs/release/cloudflare-native-builds.md`). MOCS Local Law 63 spreadsheets are documented but disabled until they have a stable machine contract.
