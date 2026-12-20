@@ -1384,6 +1384,49 @@
       "evidence_digest": "dc78e87103692651257df75006548e757db1e485b3aa66b7638fd7c9fff5eb09",
       "expires_at": "2027-12-31",
       "code_digest": "2f46eaddaabbb514186ad5b37bd6e225d1c348476c5cf0c7ed7e9c307aafa79a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/procurement_search_producer.mjs",
+      "symbol": "materializeProcurementSearchDocument",
+      "owner": "universal-search",
+      "input_scale": {
+        "max_rows": 200,
+        "unit": "facility history links"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Search-document assembly for one procurement filters its own facility-history links to accepted exact edges, dedupes them by facility ref and sorts the short result; the list is bounded per procurement and the output feeds exact retrieval and site_history only.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "6880f0179d3e592a9c0dda35fd414e64d102b963f633ab677ac0af98c00cc80c",
+          "revisions": {
+            "incumbent": "origin/main@c18e0d9c480d20013fb66318e3acc69f1f54a2a1",
+            "candidate": "convoy/facility-history"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 24.269,
+          "samples": [
+            0.206959,
+            0.205709,
+            0.2835,
+            0.201667,
+            0.205417
+          ],
+          "median": 0.205709
+        }
+      },
+      "evidence_digest": "4c85b41806f2823ac11e19b6e181c3bf0e3bdd5b4bf649f3af669b4934a5da72",
+      "expires_at": "2027-12-31",
+      "code_digest": "1c89e4da28f5f1f4dd96fb205ad1b010277519c1dda437388c0d601936f1a122"
     }
   ]
 }
