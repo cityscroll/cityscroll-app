@@ -27,9 +27,22 @@ export const FACILITY_SEARCH_RECEIPT = "facility_search_v1";
 export const FACILITY_SEARCH_COVERAGE_STATE = "unknown";
 export const FACILITY_SEARCH_PRODUCER_URL = "https://api.cityscroll.org/data/facility_history_lookup.json";
 export const FACILITY_SEARCH_PUBLIC_PATH = "data/facility_search.json";
-export const FACILITY_SEARCH_BRIEF_URL = "https://cityscroll.org/wincitywork/patterns/investigate";
+export const FACILITY_SEARCH_BRIEF_ROUTE_ROOT = "/wincitywork/";
+export const FACILITY_SEARCH_BRIEF_PATH = "/wincitywork/patterns/investigate";
+export const FACILITY_SEARCH_BRIEF_URL = `https://cityscroll.org${FACILITY_SEARCH_BRIEF_PATH}`;
 export const FACILITY_SEARCH_CONSUMER_SCHEMA = "cityscroll.facility_search_consumer.v1";
 export const FACILITY_HISTORY_PRODUCER_SCHEMA = "cityscroll.facility_history.v1";
+
+export function facilityBriefPath(siteCode) {
+  const code = clean(siteCode, 60);
+  return code ? `${FACILITY_SEARCH_BRIEF_PATH}?site=${encodeURIComponent(code)}` : null;
+}
+
+export function isFacilityBriefHref(value) {
+  const href = clean(value, 600);
+  const prefix = `${FACILITY_SEARCH_BRIEF_URL}?site=`;
+  return href.startsWith(prefix) && /^[A-Za-z0-9_-]+$/.test(href.slice(prefix.length));
+}
 
 export function facilityBriefHref(siteCode, base = FACILITY_SEARCH_BRIEF_URL) {
   const code = clean(siteCode, 60);

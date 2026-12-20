@@ -6,6 +6,7 @@
  */
 
 import { isSafeSearchCanonicalRoute } from "./search_document_contract.mjs";
+import { isFacilityBriefHref } from "../capabilities/facility_search.mjs";
 import {
   SEARCH_RESULT_TITLE_LINK_CLASS,
   renderSearchResultFullRecordLink,
@@ -332,7 +333,7 @@ export function renderUniversalSearchResultHtml(record = {}) {
     ? renderSearchResultFullRecordLink(facts, { escape: escapeHtml })
     : "";
   const briefHref = clean(record?.cited_brief?.href, 600);
-  const citedBrief = /^https:\/\/cityscroll\.org\/wincitywork\/patterns\/investigate\?site=[A-Za-z0-9_-]+$/.test(briefHref)
+  const citedBrief = isFacilityBriefHref(briefHref)
     ? `<p class="topic-search-result-brief"><a href="${escapeHtml(briefHref)}" data-cited-brief>Open the cited brief for ${escapeHtml(clean(record?.cited_brief?.site_code, 60) || "this site")}</a></p>`
     : "";
   const uidAttr = facts ? ` data-search-result-uid="${escapeHtml(facts.uid)}"` : "";

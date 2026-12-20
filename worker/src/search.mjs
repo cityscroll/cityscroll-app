@@ -50,7 +50,7 @@ import {
   matchNameRecallDocument,
   nameRecallFoldedResolved,
 } from "../../capabilities/name_recall.mjs";
-import { facilityLookupsForQuery } from "../../capabilities/facility_search.mjs";
+import { facilityBriefPath, facilityLookupsForQuery } from "../../capabilities/facility_search.mjs";
 
 const MAX_QUERY_LENGTH = 240;
 const RESULT_LIMIT = 100;
@@ -1202,7 +1202,7 @@ export async function handleSearch(request, env, {
     object_ref: `facility:${lookup.facility_ref}`,
     object_type: "facility",
     domain: "property",
-    canonical_href: `/wincitywork/patterns/investigate?site=${encodeURIComponent(lookup.site_code)}`,
+    canonical_href: facilityBriefPath(lookup.site_code),
     title: lookup.label || lookup.site_code,
     summary: "Cited facility history brief",
     search_text: lookup.query,
