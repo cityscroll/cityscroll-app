@@ -4,8 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  FACILITY_SEARCH_INPUT_PATH,
-  buildFacilitySearchProjection,
+  buildFacilitySearchConsumerBytes,
 } from "../capabilities/facility_search.mjs";
 
 import { buildAgencySearchDocuments } from "../site/agency_search_producer.mjs";
@@ -151,15 +150,22 @@ const councilLandMatterLinks = json("site/data/council_land_matter_links.json");
 const exams = json("site/data/staffing_exams.json");
 const parcels = json("site/data/property_cross_domain_lookup.json");
 const propertyResidents = json("site/data/property_resident_snapshot.json");
-const facilitySearchInput = process.env.FACILITY_SEARCH_INPUT || FACILITY_SEARCH_INPUT_PATH;
-const facilitySearchInputPath = resolve(fileURLToPath(ROOT), facilitySearchInput);
+const FACILITY_RELEASE_PATH = "site/data/facility_history_lookup.json";
+const facilityReleaseArgIndex = process.argv.indexOf("--facility-release");
+const requireFacilityRelease = process.argv.includes("--require-facility-release");
+const facilitySearchInput = facilityReleaseArgIndex >= 0 ? process.argv[facilityReleaseArgIndex + 1] : FACILITY_RELEASE_PATH;
+const facilitySearchInputPath = resolve(fileURLToPath(ROOT), facilitySearchInput || FACILITY_RELEASE_PATH);
 let facilitySearchProjection = null;
+let facilitySearchConsumer = null;
 if (existsSync(facilitySearchInputPath)) {
-  try {
-    facilitySearchProjection = buildFacilitySearchProjection(JSON.parse(readFileSync(facilitySearchInputPath, "utf8")));
-  } catch (error) {
-    console.error(`facility search input ignored: ${String(error?.message || error)}`);
-  }
+  const releaseBytes = readFileSync(facilitySearchInputPath);
+  facilitySearchConsumer = buildFacilitySearchConsumerBytes(releaseBytes, {
+    buildCommit: process.env.GITHUB_SHA || process.env.COMMIT_SHA || null,
+  });
+  facilitySearchProjection = facilitySearchConsumer;
+} else if (facilityReleaseArgIndex >= 0 || requireFacilityRelease) {
+  console.error(`facility history release is required but missing: ${facilitySearchInputPath}`);
+  process.exit(1);
 }
 const committees = json("site/data/committee_graph_lookup.json");
 const communityBoardPeople = json("site/data/community_board_people.json");
@@ -311,7 +317,11 @@ const output = {
       exams: "site/data/staffing_exams.json",
       parcels: "site/data/property_cross_domain_lookup.json",
       property_residents: "site/data/property_resident_snapshot.json",
-      ...(facilitySearchProjection ? { facility_search: FACILITY_SEARCH_INPUT_PATH } : {}),
+      ...(facilitySearchProjection ? {
+        facility_search: FACILITY_RELEASE_PATH,
+        facility_search_input_sha256: facilitySearchConsumer.input_sha256,
+        facility_search_producer_build_commit: facilitySearchConsumer.producer_build_commit,
+      } : {}),
       committees: "site/data/committee_graph_lookup.json",
       community_board_people: "site/data/community_board_people.json",
       community_board_committees: "site/data/non_council_outcome_sources/community_board_committees.json",

@@ -50,6 +50,7 @@ import {
   matchNameRecallDocument,
   nameRecallFoldedResolved,
 } from "../../capabilities/name_recall.mjs";
+import { facilityLookupsForQuery } from "../../capabilities/facility_search.mjs";
 
 const MAX_QUERY_LENGTH = 240;
 const RESULT_LIMIT = 100;
@@ -396,6 +397,26 @@ async function readSearchDataJson(env, path) {
     return null;
   }
 }
+
+const FACILITY_LOOKUP_CACHE = new WeakMap();
+
+async function loadFacilitySearchLookups(env) {
+  if (!env || typeof env !== "object") return null;
+  if (FACILITY_LOOKUP_CACHE.has(env)) return FACILITY_LOOKUP_CACHE.get(env);
+  const pending = (async () => {
+    try {
+      const document = await readSearchDataJson(env, "/data/facility_search.json");
+      if (!document || document.schema !== "cityscroll.facility_search.v1" || !Array.isArray(document.lookups)) return null;
+      return document;
+    } catch {
+      return null;
+    }
+  })();
+  FACILITY_LOOKUP_CACHE.set(env, pending);
+  return pending;
+}
+
+export function resetFacilitySearchLookupCacheForTests() {}
 
 /** Build request-id keyed lookup maps from the served procurement manifests. */
 export function contractSizeSignalLookupsFromArtifacts({
@@ -1077,6 +1098,7 @@ export async function handleSearch(request, env, {
     }
   }
   const lookupsPromise = loadContractSizeSignalLookups(env);
+  const facilityLookupPromise = loadFacilitySearchLookups(env);
   let federation;
   try {
     federation = await executeFederatedSearch(
@@ -1159,9 +1181,66 @@ export async function handleSearch(request, env, {
       source: FEDERATED_SEARCH_PRESENTATION_SCOPES.consultations.source,
     }, cardOptions),
   };
-  const results = federation.results
-    .map((document) => federatedPublicCard(document, cardOptions))
-    .slice(0, RESULT_LIMIT);
+  const facilityConsumer = await facilityLookupPromise;
+  const facilityLookups = facilityConsumer
+    ? facilityLookupsForQuery(facilityConsumer, resolved.raw_query)
+    : [];
+  const facilityByRef = new Map();
+  for (const lookup of facilityLookups) {
+    if (!facilityByRef.has(lookup.facility_ref)) facilityByRef.set(lookup.facility_ref, lookup);
+  }
+  const facilityBriefFor = (document) => {
+    const refs = document?.provenance?.site_history?.facility_refs;
+    if (!Array.isArray(refs)) return null;
+    for (const ref of refs) {
+      const lookup = facilityByRef.get(ref);
+      if (lookup) return Object.freeze({ site_code: lookup.site_code, href: lookup.href, label: lookup.label });
+    }
+    return null;
+  };
+  const facilityDocuments = [...facilityByRef.values()].map((lookup) => Object.freeze({
+    object_ref: `facility:${lookup.facility_ref}`,
+    object_type: "facility",
+    domain: "property",
+    canonical_href: `/wincitywork/patterns/investigate?site=${encodeURIComponent(lookup.site_code)}`,
+    title: lookup.label || lookup.site_code,
+    summary: "Cited facility history brief",
+    search_text: lookup.query,
+    source_family: "facility_history",
+    source_observation_refs: [`facility:${lookup.facility_ref}`],
+    process_role: null,
+    classification: {
+      method: "facility_search_lookup_v1",
+      basis: "exact accepted facility identifier in the verified facility-search projection",
+    },
+    provenance: {
+      producer: "facility_search_consumer_v1",
+      facility_ref: lookup.facility_ref,
+      site_code: lookup.site_code,
+    },
+    cited_brief: Object.freeze({ site_code: lookup.site_code, href: lookup.href, label: lookup.label }),
+    outcome: "indexed",
+    coverage_state: "matched",
+    match_fields: [{
+      field: "facility_lookup",
+      matched_term: lookup.query,
+      source_observation_ref: `facility:${lookup.facility_ref}`,
+    }],
+    match_evidence: {
+      field: "facility_lookup",
+      matched_normalized_term: lookup.normalized_query,
+      source_identifier: `facility:${lookup.facility_ref}`,
+      status: "matched",
+    },
+  }));
+  const results = [
+    ...facilityDocuments,
+    ...federation.results.map((document) => {
+      const card = federatedPublicCard(document, cardOptions);
+      const cited = facilityBriefFor(card);
+      return cited ? Object.freeze({ ...card, cited_brief: cited }) : card;
+    }),
+  ].slice(0, RESULT_LIMIT);
   const foldedQuery = foldLatinDiacritics(resolved.raw_query);
   const response = json({
     schema: RESPONSE_SCHEMA,
@@ -1192,6 +1271,7 @@ export async function handleSearch(request, env, {
       } : {}),
     },
     lanes: LANE_ORDER.map((id) => lanes[id]),
+    facility_lookups: facilityLookups,
     results,
     coverage: universalSearchCoverage(lanes, results, [], federation.coverage),
   }, 200, cors, "public, max-age=60, stale-while-revalidate=300");

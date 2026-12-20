@@ -93,6 +93,7 @@ const SAFE_ROUTE_ROOTS = Object.freeze([
   "/consultations/",
   "/administrative-code/",
   "/vendors/",
+  "/wincitywork/",
 ]);
 
 const OUTCOME_SET = new Set(SEARCH_DOCUMENT_OUTCOMES);

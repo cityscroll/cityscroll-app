@@ -331,12 +331,17 @@ export function renderUniversalSearchResultHtml(record = {}) {
   const fullRecord = facts
     ? renderSearchResultFullRecordLink(facts, { escape: escapeHtml })
     : "";
+  const briefHref = clean(record?.cited_brief?.href, 600);
+  const citedBrief = /^https:\/\/cityscroll\.org\/wincitywork\/patterns\/investigate\?site=[A-Za-z0-9_-]+$/.test(briefHref)
+    ? `<p class="topic-search-result-brief"><a href="${escapeHtml(briefHref)}" data-cited-brief>Open the cited brief for ${escapeHtml(clean(record?.cited_brief?.site_code, 60) || "this site")}</a></p>`
+    : "";
   const uidAttr = facts ? ` data-search-result-uid="${escapeHtml(facts.uid)}"` : "";
   return `<article class="topic-search-result is-${escapeHtml(view.lifecycle.group)}" data-search-result data-search-entity-type="${escapeHtml(view.entity_type)}" data-search-lens="${escapeHtml(view.lens)}" data-lifecycle-state="${escapeHtml(view.lifecycle.state)}"${uidAttr}>
     <h4><a class="${SEARCH_RESULT_TITLE_LINK_CLASS}" href="${escapeHtml(view.href)}">${titleHtml}</a>${inspectButton}</h4>
     <p class="topic-search-result-meta"><span class="topic-search-result-type">${escapeHtml(view.entity_type_label)}</span><span class="topic-search-result-lens">${escapeHtml(view.lens_label)}</span>${statusHtml}</p>
     <p class="topic-search-result-evidence" data-match-field="${escapeHtml(view.evidence.field)}"><span class="topic-search-result-reason">${escapeHtml(view.evidence.reason)}</span><span>${highlightEvidenceHtml(view.evidence)}</span></p>
     ${summaryHtml}
+    ${citedBrief}
     ${fullRecord ? `<p class="topic-search-result-record-actions">${fullRecord}</p>` : ""}
   </article>`;
 }

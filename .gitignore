@@ -312,3 +312,9 @@ site/data/zap_projects_warehouse_lookup.json
 site/data/parcel-spines/
 site/data/parcel-spines.staging/
 site/data/parcel-spines.previous/
+
+# Facility-history release bytes are fetched at build time from the public data
+# plane and the bounded consumer projection is derived from them; neither is a
+# committed generated data blob.
+site/data/facility_history_lookup.json
+site/data/facility_search.json
