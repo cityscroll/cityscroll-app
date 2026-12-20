@@ -117,6 +117,7 @@ capabilities/notice_get.mjs
 capabilities/notice_search.mjs
 capabilities/people_organizations.mjs
 capabilities/people_organizations_provider.mjs
+capabilities/printed_identifiers.mjs
 capabilities/procurement_browse_capability_read.mjs
 capabilities/procurement_detail_index.mjs
 capabilities/procurement_lifecycle_spine_read.mjs
