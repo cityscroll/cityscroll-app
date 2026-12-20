@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/printed-identifiers",
+  "status": "implemented",
+  "fingerprint": "printed-identifiers.v1",
+  "updated_at": "2026-12-19T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "printed-identifier-capability",
+      "path": "capabilities/printed_identifiers.mjs"
+    },
+    {
+      "id": "printed-identifier-compatibility-adapter",
+      "path": "site/search_identifier_support.mjs"
+    },
+    {
+      "id": "printed-identifier-contract",
+      "path": "docs/printed-identifiers.md"
+    },
+    {
+      "id": "printed-identifier-tests",
+      "path": "test/printed-identifiers.test.mjs"
+    }
+  ]
+}
