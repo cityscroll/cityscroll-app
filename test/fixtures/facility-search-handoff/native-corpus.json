@@ -1,0 +1,78 @@
+{
+  "schema": "cityscroll.facility_search.native_corpus_fixture.v1",
+  "kind": "fixture",
+  "note": "Synthetic native parcel and ZAP project read-model rows for offline pathway replay. Every identifier and label is a fixture value. The parcel row exists independently of facility history; nothing here synthesizes a parcel from a site code.",
+  "parcel_cross_domain": {
+    "schema_version": 1,
+    "version": "property_cross_domain_v1",
+    "generated_at": "2026-12-20T00:00:00.000Z",
+    "provenance": {
+      "methods": ["exact_bbl_v1"],
+      "sources": ["property_domain_observations", "zap-bbl"],
+      "property_feed": { "source_generated_at": "2026-12-19T00:00:00.000Z" }
+    },
+    "coverage": { "by_bbl_count": 2, "property_rows_with_bbl": 2, "zap_matched_bbl_count": 1 },
+    "by_bbl": {
+      "3017910019": {
+        "bbl": "3017910019",
+        "parcel_ref": "bbl:3017910019",
+        "status": "matched",
+        "property_notices": [{ "request_id": "FIXTURE-NOTICE-3017910019", "method": "exact_bbl_v1" }],
+        "land_projects": []
+      },
+      "3024510008": {
+        "bbl": "3024510008",
+        "parcel_ref": "bbl:3024510008",
+        "status": "matched",
+        "property_notices": [{ "request_id": "FIXTURE-NOTICE-3024510008", "method": "exact_bbl_v1" }],
+        "land_projects": [{ "project_id": "FIXTURE-160133", "method": "exact_bbl_v1", "confidence": "strong" }]
+      }
+    }
+  },
+  "property_resident_snapshot": {
+    "schema_version": 1,
+    "generated_at": "2026-12-19T00:00:00.000Z",
+    "properties": []
+  },
+  "land_artifact": {
+    "schema_version": 1,
+    "dataset_id": "hgx4-8ukb",
+    "source": "fixture",
+    "materialized_at": "2026-12-19T00:00:00.000Z",
+    "rows": [
+      {
+        "project_id": "FIXTURE-160133",
+        "project_name": "Fixture block 2451 lot 8 childcare acquisition",
+        "ulurp_numbers": "C 160133 PQK",
+        "ceqr_number": "16DCP133K",
+        "bbls": ["3024510008"],
+        "public_status": "Fixture status",
+        "project_status": "Fixture",
+        "borough": "Brooklyn",
+        "community_district": "K01",
+        "actions": "Fixture acquisition",
+        "current_milestone": "Fixture milestone",
+        "primary_applicant": "Fixture applicant"
+      },
+      {
+        "project_id": "FIXTURE-OTHER",
+        "project_name": "Unrelated waterfront rezoning",
+        "ulurp_numbers": "C 210239 ZMK",
+        "ceqr_number": "21DCP123K",
+        "bbls": ["3017910019"],
+        "public_status": "Fixture status",
+        "project_status": "Fixture",
+        "borough": "Brooklyn",
+        "community_district": "K01",
+        "actions": "Unrelated rezoning",
+        "current_milestone": "Fixture milestone",
+        "primary_applicant": "Fixture applicant"
+      }
+    ]
+  },
+  "expected": {
+    "parcel_refs": ["bbl:3017910019", "bbl:3024510008"],
+    "land_refs": ["land_use_project:FIXTURE-160133", "land_use_project:FIXTURE-OTHER"],
+    "kbvc_refs": ["bbl:3024510008", "land_use_project:FIXTURE-160133"]
+  }
+}

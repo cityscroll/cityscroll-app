@@ -4,6 +4,10 @@ import { landProjectDisplayTitle } from "./display_title.mjs";
 import { exactIdentifierVariants, siteHistoryForParcelIds } from "./search_identifier_support.mjs";
 import { SEARCH_TEXT_MAX_LENGTH } from "./search_document_contract.mjs";
 import {
+  enrichFacilitySearchDocument,
+  landFacilitySourceKeys,
+} from "../capabilities/facility_search.mjs";
+import {
   admitProjectedSearchDocument,
   cleanSearchText,
   failedSearchProjection,
@@ -17,7 +21,7 @@ export const LAND_SEARCH_PRODUCER_SCHEMA = "cityscroll.land_search_producer.v1";
 export const LAND_SEARCH_PRODUCER = "zap_land_use_project_search_document.v1";
 export const LAND_SEARCH_READ_MODEL_SCHEMA_VERSION = 1;
 
-export function projectLandSearchDocument(row = {}, { artifact = {} } = {}) {
+export function projectLandSearchDocument(row = {}, { artifact = {}, facilitySearch = null } = {}) {
   if (artifact.schema_version !== LAND_SEARCH_READ_MODEL_SCHEMA_VERSION || artifact.dataset_id !== "hgx4-8ukb") {
     return failedSearchProjection("not_indexed", "unsupported_zap_project_read_model", ["read_model"]);
   }
@@ -46,6 +50,27 @@ export function projectLandSearchDocument(row = {}, { artifact = {} } = {}) {
     row.current_milestone,
     row.primary_applicant,
   ]);
+  const searchText = fields.join(" ").slice(0, SEARCH_TEXT_MAX_LENGTH);
+  const parcelIds = [
+    ...(row.bbls || []), ...(row.parcel_ids || []), ...(row.footprint_bbls || []),
+  ];
+  const provenance = {
+    producer: LAND_SEARCH_PRODUCER,
+    dataset_id: artifact.dataset_id,
+    source_system: artifact.source,
+    materialized_at: artifact.materialized_at || null,
+    source_row_key: projectId,
+    search_text_fields: fields,
+    identifier_values: identifiers,
+    ...(siteHistory ? { site_history: siteHistory } : {}),
+  };
+  const facility = enrichFacilitySearchDocument({
+    facilitySearch: facilitySearch || artifact.facility_search || null,
+    keys: landFacilitySourceKeys(row),
+    searchText,
+    provenance,
+    parcelIds,
+  });
   return admitProjectedSearchDocument({
     object_ref: `land_use_project:${projectId}`,
     object_type: "land_use_project",
@@ -58,7 +83,7 @@ export function projectLandSearchDocument(row = {}, { artifact = {} } = {}) {
       row.public_status,
       row.current_milestone,
     ]).join(" · ") || null,
-    search_text: fields.join(" ").slice(0, SEARCH_TEXT_MAX_LENGTH),
+    search_text: facility ? facility.search_text : searchText,
     source_family: "nyc_open_data_zap_projects",
     source_observation_refs: [`nyc_open_data:hgx4-8ukb:${projectId}`],
     process_role: cleanSearchText(row.current_milestone, 160) || null,
@@ -66,16 +91,7 @@ export function projectLandSearchDocument(row = {}, { artifact = {} } = {}) {
       method: "publisher_zap_project_id",
       basis: "project_id in the bounded ZAP Open Data warehouse lookup",
     },
-    provenance: {
-      producer: LAND_SEARCH_PRODUCER,
-      dataset_id: artifact.dataset_id,
-      source_system: artifact.source,
-      materialized_at: artifact.materialized_at || null,
-      source_row_key: projectId,
-      search_text_fields: fields,
-      identifier_values: identifiers,
-      ...(siteHistory ? { site_history: siteHistory } : {}),
-    },
+    provenance: facility ? facility.provenance : provenance,
   }, "publisher_zap_project_id");
 }
 

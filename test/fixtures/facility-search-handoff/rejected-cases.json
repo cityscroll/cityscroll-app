@@ -1,0 +1,165 @@
+{
+  "schema": "cityscroll.facility_search.rejected_cases_fixture.v1",
+  "kind": "fixture",
+  "note": "Synthetic boundary rows. Every value is invented for the test. They prove orphan links, mixed vintage, and name-only or operator-wide records stay unindexed and never synthesize or rename a native record.",
+  "orphan_and_stale_input": {
+    "input_revision": "fixture:facility-search-handoff:orphan-stale:v1",
+    "records": [
+      {
+        "record_id": "orphan-site",
+        "role": "site",
+        "label": "Orphan site (fixture)",
+        "keys": [
+          { "namespace": "doe_site_id", "value": "KORPH" },
+          { "namespace": "address", "value": "10 Orphan Street" },
+          { "namespace": "bbl", "value": "3999999999" },
+          { "namespace": "operator", "value": "Nuestros Ninos Day Care Center, Inc." }
+        ],
+        "effective_interval": { "start": "2020-01-01", "end": null },
+        "source_url": "https://www.example.org/fixture/orphan/site",
+        "page": 1,
+        "observed_date": "2026-12-20"
+      },
+      {
+        "record_id": "stale-address-procurement",
+        "role": "procurement",
+        "keys": [
+          { "namespace": "procurement_id", "value": "procurement:contract:CTFIXTUREORPHAN1" },
+          { "namespace": "address", "value": "10 Orphan Street" },
+          { "namespace": "bbl", "value": "3999999999" }
+        ],
+        "effective_interval": { "start": "2019-01-01", "end": "2019-12-31" },
+        "source_url": "https://www.example.org/fixture/orphan/stale",
+        "page": null,
+        "observed_date": "2026-12-20"
+      },
+      {
+        "record_id": "name-only-amount",
+        "role": "service_amount",
+        "amount": 123456,
+        "name": "Nuestros Ninos Day Care Center, Inc.",
+        "keys": [],
+        "effective_interval": { "start": "2025-07-01", "end": "2026-06-30" },
+        "source_url": "https://www.example.org/fixture/orphan/name-only",
+        "page": null,
+        "observed_date": "2026-12-20"
+      },
+      {
+        "record_id": "operator-wide-payment",
+        "role": "payment",
+        "amount_scope": "operator",
+        "amount": 654321,
+        "keys": [{ "namespace": "operator", "value": "Nuestros Ninos Day Care Center, Inc." }],
+        "effective_interval": { "start": "2025-07-01", "end": "2026-06-30" },
+        "source_url": "https://www.example.org/fixture/orphan/operator-payment",
+        "page": null,
+        "observed_date": "2026-12-20"
+      }
+    ]
+  },
+  "prebuilt_mixed_history": {
+    "schema": "cityscroll.facility_history.v1",
+    "input_revision": "fixture:facility-search-handoff:prebuilt-mixed:v1",
+    "facilities": [
+      {
+        "facility_ref": "doe_site_id:KBVC",
+        "id_namespace": "doe_site_id",
+        "source_identifier": "KBVC",
+        "label": "Nuestros Ninos DCC I (KBVC)",
+        "edges": [
+          {
+            "record_id": "site-KBVC",
+            "id_namespace": "doe_site_id",
+            "source_identifier": "KBVC",
+            "role": "site",
+            "effective_interval": { "start": "2016-10-19", "end": null },
+            "source_url": "https://www.schools.nyc.gov/schools/KBVC",
+            "page": null,
+            "observed_date": "2026-12-20",
+            "relationship_evidence": { "method": "site_record", "matched_keys": ["doe_site_id:KBVC"] },
+            "status": "accepted"
+          },
+          {
+            "record_id": "address-KBVC",
+            "id_namespace": "address",
+            "source_identifier": "384 South 4th Street",
+            "role": "address",
+            "effective_interval": { "start": "2016-10-19", "end": null },
+            "source_url": "https://www.schools.nyc.gov/schools/KBVC",
+            "page": null,
+            "observed_date": "2026-12-20",
+            "relationship_evidence": { "method": "site_record", "matched_keys": ["doe_site_id:KBVC"] },
+            "status": "accepted"
+          },
+          {
+            "record_id": "parcel-KBVC",
+            "id_namespace": "bbl",
+            "source_identifier": "3024510008",
+            "role": "parcel",
+            "effective_interval": { "start": "2016-10-19", "end": null },
+            "source_url": "https://www.schools.nyc.gov/schools/KBVC",
+            "page": null,
+            "observed_date": "2026-12-20",
+            "relationship_evidence": { "method": "site_record", "matched_keys": ["doe_site_id:KBVC"] },
+            "status": "accepted"
+          },
+          {
+            "record_id": "candidate-cpc",
+            "id_namespace": "cpc_key",
+            "source_identifier": "C 999999 XYZ",
+            "role": "proposed_lease",
+            "effective_interval": { "start": "2016-10-19", "end": null },
+            "source_url": "https://www.example.org/fixture/candidate",
+            "page": 1,
+            "observed_date": "2026-12-20",
+            "relationship_evidence": { "method": "exact_source_identifier", "matched_keys": [] },
+            "status": "candidate"
+          },
+          {
+            "record_id": "name-only-cpc",
+            "id_namespace": "cpc_key",
+            "source_identifier": "C 888888 XYZ",
+            "role": "proposed_lease",
+            "effective_interval": { "start": "2016-10-19", "end": null },
+            "source_url": "https://www.example.org/fixture/name-only",
+            "page": 1,
+            "observed_date": "2026-12-20",
+            "relationship_evidence": { "method": "name_only", "matched_keys": [] },
+            "status": "accepted"
+          },
+          {
+            "record_id": "mixed-vintage-cpc",
+            "id_namespace": "cpc_key",
+            "source_identifier": "C 777777 XYZ",
+            "role": "proposed_lease",
+            "effective_interval": { "start": "2016-10-19", "end": null },
+            "source_url": "https://www.example.org/fixture/mixed-vintage",
+            "page": 1,
+            "observed_date": "2026-12-20T00:00:00Z",
+            "relationship_evidence": { "method": "exact_source_identifier", "matched_keys": [] },
+            "status": "accepted"
+          },
+          {
+            "record_id": "orphan-procurement",
+            "id_namespace": "procurement_id",
+            "source_identifier": "procurement:contract:CTFIXTUREORPHAN2",
+            "role": "procurement",
+            "effective_interval": { "start": "2016-10-19", "end": null },
+            "source_url": "https://www.example.org/fixture/orphan-procurement",
+            "page": 1,
+            "observed_date": "2026-12-20",
+            "relationship_evidence": { "method": "exact_source_identifier", "matched_keys": [] },
+            "status": "accepted"
+          }
+        ]
+      },
+      {
+        "facility_ref": "doe_site_id:KBVC",
+        "id_namespace": "doe_site_id",
+        "source_identifier": "KBME",
+        "label": "Mismatched facility reference (fixture)",
+        "edges": []
+      }
+    ]
+  }
+}

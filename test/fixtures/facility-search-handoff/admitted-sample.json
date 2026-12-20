@@ -1,0 +1,161 @@
+{
+  "schema": "cityscroll.facility_history.search_admitted_sample.v1",
+  "kind": "fixture",
+  "note": "Admitted sample values restated from public NYC Department of Education, City Planning Commission, City Record and DOE Panel for Educational Policy sources observed on 2026-12-20. The fixture is replayed offline and is not a live index snapshot. The shared operator name and the separate KBME site are negative controls and never join KBVC.",
+  "input_revision": "fixture:facility-search-handoff:admitted-sample:v1",
+  "records": [
+    {
+      "record_id": "doe-site-KBVC",
+      "role": "site",
+      "label": "Nuestros Ninos DCC I (KBVC)",
+      "keys": [
+        {
+          "namespace": "doe_site_id",
+          "value": "KBVC"
+        },
+        {
+          "namespace": "address",
+          "value": "384 South 4th Street"
+        },
+        {
+          "namespace": "bbl",
+          "value": "3024510008"
+        },
+        {
+          "namespace": "operator",
+          "value": "Nuestros Ninos Day Care Center, Inc."
+        }
+      ],
+      "effective_interval": {
+        "start": "2016-10-19",
+        "end": null
+      },
+      "source_url": "https://www.schools.nyc.gov/schools/KBVC",
+      "page": null,
+      "observed_date": "2026-12-20"
+    },
+    {
+      "record_id": "doe-site-KBME",
+      "role": "site",
+      "label": "Nuestros Ninos DCC II (KBME)",
+      "keys": [
+        {
+          "namespace": "doe_site_id",
+          "value": "KBME"
+        },
+        {
+          "namespace": "address",
+          "value": "243 South 2nd Street"
+        },
+        {
+          "namespace": "operator",
+          "value": "Nuestros Ninos Day Care Center, Inc."
+        }
+      ],
+      "effective_interval": {
+        "start": "2016-10-19",
+        "end": null
+      },
+      "source_url": "https://www.schools.nyc.gov/schools/KBME",
+      "page": null,
+      "observed_date": "2026-12-20"
+    },
+    {
+      "record_id": "cpc-c160133-p1",
+      "role": "proposed_lease",
+      "keys": [
+        {
+          "namespace": "cpc_key",
+          "value": "C 160133 PQK"
+        },
+        {
+          "namespace": "address",
+          "value": "384 South 4th Street"
+        },
+        {
+          "namespace": "bbl",
+          "value": "3024510008"
+        }
+      ],
+      "effective_interval": {
+        "start": "2016-10-19",
+        "end": "2016-10-19"
+      },
+      "source_url": "https://www.nyc.gov/assets/planning/download/pdf/about/cpc/160133.pdf",
+      "page": 1,
+      "observed_date": "2026-12-20"
+    },
+    {
+      "record_id": "cityrecord-2017-02-22-p7-lease",
+      "role": "proposed_lease",
+      "keys": [
+        {
+          "namespace": "address",
+          "value": "384 South 4th Street"
+        },
+        {
+          "namespace": "bbl",
+          "value": "3024510008"
+        }
+      ],
+      "effective_interval": {
+        "start": "2017-02-22",
+        "end": "2026-01-31"
+      },
+      "source_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/cityrecord/2017/cityrecord-02-22-17.pdf",
+      "page": 7,
+      "observed_date": "2026-12-20"
+    },
+    {
+      "record_id": "doe-pep-2024-10-30-p23-KBVC",
+      "role": "procurement",
+      "keys": [
+        {
+          "namespace": "doe_site_id",
+          "value": "KBVC"
+        }
+      ],
+      "effective_interval": {
+        "start": "2024-10-30",
+        "end": "2024-10-30"
+      },
+      "source_url": "https://www.schools.nyc.gov/docs/default-source/data/contracts-agendabf496859-418f-484a-b9d2-c9e7f9e7e90f.pdf",
+      "page": 23,
+      "observed_date": "2026-12-20"
+    },
+    {
+      "record_id": "doe-pep-2024-10-30-p23-KBME",
+      "role": "procurement",
+      "keys": [
+        {
+          "namespace": "doe_site_id",
+          "value": "KBME"
+        }
+      ],
+      "effective_interval": {
+        "start": "2024-10-30",
+        "end": "2024-10-30"
+      },
+      "source_url": "https://www.schools.nyc.gov/docs/default-source/data/contracts-agendabf496859-418f-484a-b9d2-c9e7f9e7e90f.pdf",
+      "page": 23,
+      "observed_date": "2026-12-20"
+    }
+  ],
+  "expected": {
+    "facility_refs": [
+      "doe_site_id:KBVC",
+      "doe_site_id:KBME"
+    ],
+    "joined": {
+      "doe_site_id:KBVC": [
+        "cityrecord-2017-02-22-p7-lease",
+        "cpc-c160133-p1",
+        "doe-pep-2024-10-30-p23-KBVC"
+      ],
+      "doe_site_id:KBME": [
+        "doe-pep-2024-10-30-p23-KBME"
+      ]
+    },
+    "unjoined": {}
+  }
+}
