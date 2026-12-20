@@ -19,6 +19,15 @@ export const productionProofKey = (channel, group) => `${channel}/proofs/${group
 const SHA256_RE = /^[a-f0-9]{64}$/;
 const COMMIT_RE = /^[a-f0-9]{40}$/;
 const PROOF_HEAD_GROUPS = new Set(["procurement"]);
+/**
+ * Groups with no incumbent channel route or static copy. Their paths are always
+ * answered from a verified production head; before the first publication, or
+ * when the head cannot be verified, they return an explicit unavailable state
+ * instead of falling through to the static mirror.
+ */
+const HEAD_CLAIMED_GROUPS = new Set(["facility_history"]);
+/** Groups whose referenced objects are re-hashed before they are served. */
+const VERIFIED_OBJECT_GROUPS = new Set(["facility_history"]);
 const NO_STORE = {
   "cache-control": "no-store",
   "access-control-allow-origin": "*",
@@ -94,6 +103,7 @@ const GROUP_REQUIRED_MEMBERS = Object.freeze({
     Object.freeze(stems.map(residualMemberId)),
   ])),
   checkbook: Object.freeze(["contracts-payments"]),
+  facility_history: Object.freeze(["facility-history-lookup"]),
   land_catalog: Object.freeze(["land-project-catalog", "zap-projects", "land-default"]),
   procurement: Object.freeze(["contracts-award-links", "contracts-procurement-rows"]),
   meetings: Object.freeze([
@@ -168,6 +178,10 @@ export const SERVED_PATH_TARGETS = Object.freeze({
   "data/analytics_payments.json": Object.freeze({
     group: "checkbook",
     datasetId: "contracts-payments",
+  }),
+  "data/facility_history_lookup.json": Object.freeze({
+    group: "facility_history",
+    datasetId: "facility-history-lookup",
   }),
   "data/land_project_catalog.json": Object.freeze({
     group: "land_catalog",
@@ -515,6 +529,28 @@ async function readR2Json(obj) {
   return null;
 }
 
+async function sha256Hex(bytes) {
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Read one content-addressed object and verify its own digest before parsing.
+ * Returns `{ json }`, `{ missing: true }` or `{ corrupt: true }`.
+ */
+async function readVerifiedR2Json(bucket, key, expectedSha256) {
+  const obj = await bucket.get(key);
+  if (!obj) return { missing: true };
+  const bytes = await readR2Bytes(obj);
+  if (!bytes || await sha256Hex(bytes) !== expectedSha256) return { corrupt: true };
+  try {
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    return { json: JSON.parse(text) };
+  } catch {
+    return { corrupt: true };
+  }
+}
+
 const RESIDUAL_ENVELOPE_RE =
   /^\{"schema":"cityscroll\.residual_release_member\.v1","release_family":"([a-z0-9-]+)","path":"([A-Za-z0-9_./-]+)","observed_at":"([0-9TZ:.-]+)","payload":/;
 const RESIDUAL_ENVELOPE_SCAN_BYTES = 1024;
@@ -606,6 +642,13 @@ function missingObjectResponse(details) {
   );
 }
 
+function releaseUnavailableResponse(servedPath, group) {
+  return Response.json(
+    { error: "data_plane_release_unavailable", state: "unavailable", group, served_path: servedPath },
+    { status: 503, headers: NO_STORE },
+  );
+}
+
 function notFoundResponse(error, extra = {}) {
   return Response.json({ error, ...extra }, { status: 404, headers: NO_STORE });
 }
@@ -626,6 +669,11 @@ function notFoundResponse(error, extra = {}) {
  * receipt at `${channel}/proofs/procurement.json` names it. Without that
  * receipt every procurement path, parts included, keeps the incumbent route,
  * so App readers do not move before the delivery proof selects the group.
+ *
+ * Groups with no incumbent route (`facility_history`) always answer on their
+ * served path: a missing or invalid head is an explicit unavailable state,
+ * never a fall-through to the static mirror, and their referenced objects are
+ * re-verified against the recorded digests before serving.
  */
 export async function handleProductionHeadDataRequest(request, env, servedPath) {
   const target = resolveServedTarget(servedPath);
@@ -634,17 +682,36 @@ export async function handleProductionHeadDataRequest(request, env, servedPath) 
   const { group, datasetId, partPath, residualFamily } = target;
   // A residual family is read from its head only while its switch names it.
   if (residualFamily && !readsResidualFamilyFromDataPlane(env, residualFamily)) return null;
+  const claimed = HEAD_CLAIMED_GROUPS.has(group);
+  const verified = VERIFIED_OBJECT_GROUPS.has(group);
   const channel = env.DATA_PLANE_CHANNEL || "production";
   const headObj = await env.DATA_PLANE.get(`${channel}/heads/${group}.json`);
-  if (!headObj) return null;
+  if (!headObj) return claimed ? releaseUnavailableResponse(servedPath, group) : null;
 
   const head = await readR2Json(headObj);
-  if (!isValidGroupHead(head, channel, group)) return null;
-  if (!await productionHeadProofAccepted(env, channel, group, head)) return null;
+  if (!isValidGroupHead(head, channel, group)) {
+    return claimed ? releaseUnavailableResponse(servedPath, group) : null;
+  }
+  if (!await productionHeadProofAccepted(env, channel, group, head)) {
+    return claimed ? releaseUnavailableResponse(servedPath, group) : null;
+  }
 
   const releaseId = head.members[datasetId];
-  const descriptorObj = await env.DATA_PLANE.get(`${channel}/objects/${head.descriptor_sha256}`);
-  const descriptor = await readR2Json(descriptorObj);
+  let descriptor;
+  if (verified) {
+    const loaded = await readVerifiedR2Json(env.DATA_PLANE, `${channel}/objects/${head.descriptor_sha256}`, head.descriptor_sha256);
+    if (!loaded.json) {
+      return missingObjectResponse({
+        served_path: servedPath,
+        group,
+        generation: head.generation,
+        ...(loaded.corrupt ? { problem: "digest_mismatch" } : {}),
+      });
+    }
+    descriptor = loaded.json;
+  } else {
+    descriptor = await readR2Json(await env.DATA_PLANE.get(`${channel}/objects/${head.descriptor_sha256}`));
+  }
   const named = Array.isArray(descriptor?.members)
     ? descriptor.members.find((row) => row?.dataset_id === datasetId && row?.release_id === releaseId)
     : null;
@@ -653,8 +720,21 @@ export async function handleProductionHeadDataRequest(request, env, servedPath) 
     return missingObjectResponse({ served_path: servedPath, group, generation: head.generation });
   }
 
-  const manifestObj = await env.DATA_PLANE.get(`${channel}/objects/${member.manifest_sha256}`);
-  const manifest = await readR2Json(manifestObj);
+  let manifest;
+  if (verified) {
+    const loaded = await readVerifiedR2Json(env.DATA_PLANE, `${channel}/objects/${member.manifest_sha256}`, member.manifest_sha256);
+    if (!loaded.json) {
+      return missingObjectResponse({
+        served_path: servedPath,
+        group,
+        generation: head.generation,
+        ...(loaded.corrupt ? { problem: "digest_mismatch" } : {}),
+      });
+    }
+    manifest = loaded.json;
+  } else {
+    manifest = await readR2Json(await env.DATA_PLANE.get(`${channel}/objects/${member.manifest_sha256}`));
+  }
   if (!manifest || manifest.dataset_id !== datasetId || !isBoundFile(manifest.file)) {
     return missingObjectResponse({ served_path: servedPath, group, generation: head.generation });
   }
@@ -721,6 +801,18 @@ export async function handleProductionHeadDataRequest(request, env, servedPath) 
     }
     headers.set("content-length", String(payload.length));
     return new Response(payload, { status: 200, headers });
+  }
+  if (verified) {
+    const stored = await readR2Bytes(blob);
+    if (!stored || stored.length !== file.bytes || await sha256Hex(stored) !== file.sha256) {
+      return missingObjectResponse({
+        served_path: servedPath,
+        group,
+        generation: head.generation,
+        problem: "digest_mismatch",
+      });
+    }
+    return new Response(stored, { status: 200, headers });
   }
   return new Response(blob.body, { status: 200, headers });
 }
