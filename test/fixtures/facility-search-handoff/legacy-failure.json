@@ -1,0 +1,40 @@
+{
+  "schema": "cityscroll.facility_search.legacy_failure_fixture.v1",
+  "kind": "fixture",
+  "note": "Recorded pre-change behavior. The fixture observations replay the parcel and ZAP land producers at the captured revision over native-corpus.json without facility enrichment. The live observations were read from the public CityScroll search API on 2026-12-20 UTC and are recorded separately from the fixture.",
+  "captured_revision": "832e42871d0555a1cb6bf4c6b72ec95da19ef140",
+  "input_fixture": "test/fixtures/facility-search-handoff/native-corpus.json",
+  "observed": {
+    "parcel_documents": 2,
+    "land_documents": 2,
+    "parcel_matches": {
+      "KBVC": [],
+      "384 South 4th Street": [],
+      "3024510008": ["bbl:3024510008"],
+      "C 160133 PQK": []
+    },
+    "land_matches": {
+      "KBVC": [],
+      "384 South 4th Street": [],
+      "3024510008": ["land_use_project:FIXTURE-160133"],
+      "C 160133 PQK": ["land_use_project:FIXTURE-160133"]
+    },
+    "combined_matches": {
+      "KBVC": [],
+      "384 South 4th Street": [],
+      "3024510008": ["bbl:3024510008", "land_use_project:FIXTURE-160133"],
+      "C 160133 PQK": ["land_use_project:FIXTURE-160133"]
+    }
+  },
+  "live_production_probe": {
+    "observed_at": "2026-12-20T08:26:51Z",
+    "origin": "https://api.cityscroll.org/search",
+    "queries": {
+      "KBVC": { "result_count": 0, "object_refs": [] },
+      "384 South 4th Street": { "result_count": 0, "object_refs": [] },
+      "3024510008": { "result_count": 0, "object_refs": [] },
+      "C 160133 PQK": { "result_count": 0, "object_refs": [] },
+      "KBME": { "result_count": 0, "object_refs": [] }
+    }
+  }
+}

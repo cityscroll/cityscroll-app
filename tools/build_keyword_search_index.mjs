@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 
 import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  FACILITY_SEARCH_INPUT_PATH,
+  buildFacilitySearchProjection,
+} from "../capabilities/facility_search.mjs";
 
 import { buildAgencySearchDocuments } from "../site/agency_search_producer.mjs";
 import { buildCommitteeSearchDocuments } from "../site/committee_search_producer.mjs";
@@ -146,6 +151,16 @@ const councilLandMatterLinks = json("site/data/council_land_matter_links.json");
 const exams = json("site/data/staffing_exams.json");
 const parcels = json("site/data/property_cross_domain_lookup.json");
 const propertyResidents = json("site/data/property_resident_snapshot.json");
+const facilitySearchInput = process.env.FACILITY_SEARCH_INPUT || FACILITY_SEARCH_INPUT_PATH;
+const facilitySearchInputPath = resolve(fileURLToPath(ROOT), facilitySearchInput);
+let facilitySearchProjection = null;
+if (existsSync(facilitySearchInputPath)) {
+  try {
+    facilitySearchProjection = buildFacilitySearchProjection(JSON.parse(readFileSync(facilitySearchInputPath, "utf8")));
+  } catch (error) {
+    console.error(`facility search input ignored: ${String(error?.message || error)}`);
+  }
+}
 const committees = json("site/data/committee_graph_lookup.json");
 const communityBoardPeople = json("site/data/community_board_people.json");
 const communityBoardCommittees = json("site/data/non_council_outcome_sources/community_board_committees.json");
@@ -181,7 +196,9 @@ const excludedVendorRoots = (Array.isArray(vendorCorpus.outcomes) ? vendorCorpus
   }));
 const parcelCorpus = buildParcelSearchDocuments(parcels, {
   residentSnapshot: propertyResidents,
+  ...(facilitySearchProjection ? { facilitySearch: facilitySearchProjection } : {}),
 });
+if (facilitySearchProjection) land.facility_search = facilitySearchProjection;
 const communityBoardResolutionPilot = json("site/data/community_board_resolution_pilot.json");
 const communityBoardCorpus = buildBoardSearchDocuments(communityBoards, {
   resolutionPilot: communityBoardResolutionPilot,
@@ -294,6 +311,7 @@ const output = {
       exams: "site/data/staffing_exams.json",
       parcels: "site/data/property_cross_domain_lookup.json",
       property_residents: "site/data/property_resident_snapshot.json",
+      ...(facilitySearchProjection ? { facility_search: FACILITY_SEARCH_INPUT_PATH } : {}),
       committees: "site/data/committee_graph_lookup.json",
       community_board_people: "site/data/community_board_people.json",
       community_board_committees: "site/data/non_council_outcome_sources/community_board_committees.json",

@@ -340,6 +340,7 @@ Bottom-up, the way it's built: public Socrata feeds and Checkbook are the ground
 - **Browse inspection continuity:** `docs/adr/browse-inspection-continuity.md` and `site/browse_inspection_contract.mjs` own the default resident collection contract: overview, useful in-place inspection, explicit navigation and actions, coherent restoration, identity, failure, and accessibility. Every audited browsing family and all eight shared compact-calendar hosts declare primary intent, domain adapter, canonical destination policy, detail host, restoration adapter, and journey ownership. Ordinary navigation remains a documented `directory_navigation` classification with a semantic reason and positive fixture. Legacy violations live in a fingerprinted baseline that can only shrink; `test/browse_inspection_contract.test.mjs` rejects undeclared surfaces and baseline growth. The resident-surface catalog projection is `test/standards/browse_inspection_catalog.json`. Private delivery sequencing stays outside these public documents.
 - **Printed contract identifiers:** `capabilities/printed_identifiers.mjs` owns the exact identifier helpers shared by the keyword search producers and the Worker query path; `site/search_identifier_support.mjs` only re-exports it. A whole query in the printed PASSPort form `CT1-AAA-NNNNNNNNNNN` is rebuilt from its segments into the compact key the index already carries, before tokenization in `worker/src/search.mjs`. The response keeps the original text and reports the key once under `resolved_term.printed_identifier`. Partial numbers, wrong segment lengths, other prefixes and embedded numbers are not probed. A probed key is identity evidence only when an admitted indexed procurement carries it. The index bytes, shard and request budgets, and D1 statement count are unchanged. Contract and release evidence: `docs/printed-identifiers.md`; check: `test/printed-identifiers.test.mjs`.
 - **Latin diacritic name recall:** `capabilities/name_recall.mjs` owns the Latin-only diacritic fold, secondary keyword-index keys, exact-then-folded document matching and object-reference union shared by the Worker query path and the award producer; `site/keyword_search_index_shards.mjs` re-exports the reusable helpers and holds no duplicate fold logic. Exact matches keep their evidence and priority; only a miss runs the folded query and folded document fields, and fallback evidence is re-anchored on the original published passage with the `latin_diacritic_fold_v1` receipt. Non-Latin scripts, stored labels, colliding names, canonical identities and facility links are never rewritten or merged. The fold runs on the already-loaded candidate batch, adding no D1 statement, shard read, fetch or round trip and leaving committed keyword-index bytes unchanged. Contract and release evidence: `docs/name-recall.md`; check: `test/name-recall.test.mjs`.
+- **Facility search enrichment:** `capabilities/facility_search.mjs` owns the versioned additive projection (`cityscroll.facility_search.v1`, coverage defaults to `unknown`) of accepted dated exact facility-history edges into source-keyed rows. The parcel and land search producers delegate alias and provenance enrichment to it; only facility identity, address, BBL and planning-key aliases are appended to a native document's `search_text`, while `provenance.site_history.facility_refs` carries the accepted handoff. Operator and vendor names, candidate links, stale or mixed-vintage edges and orphan keys are rejected. A parcel or land document is never synthesized, and its object reference, route, title and coverage stay unchanged. `tools/build_keyword_search_index.mjs` reads `site/data/facility_history_lookup.json` (or `FACILITY_SEARCH_INPUT`) only when present; without that input the index output is unchanged. No query-time fetch, new shard, family or round trip is added. Contract and release evidence: `docs/architecture.md#facility-search-handoff`; check: `test/facility-search-handoff.test.mjs`.
 - **Subscribe-by-email retired (2026-09-08):** the Worker's `email()` handler records residual deliveries without parsing, creating watches, or sending replies. The inbound canary and its admin action are retired; existing watches, Following, and outbound delivery are unchanged. See [Mail-leg health](mail-leg-health.md).
 - **The Data:** `site/data.html` — scheduled dataset aggregates (sections, monthly volume, procurement mix, top agencies/vendors by cleaned dollars) from a committed build artifact with honesty rules applied.
 - **Feeds:** `/feed.xml`, `/feed.json`, `/feed.ics` — any saved search as a standing feed.
@@ -480,6 +481,72 @@ reviewed 3218 Emmons anchors and adds synthetic rows.
 | p95, identical query | 2,500 runs of produce plus match for `K902` on the fixture procurement: 0.102 ms before, 0.118 ms after without links, 0.126 ms after with one accepted link. The test fails if `fetch` is called and holds each p95 under 10 ms. |
 
 Check: `node --test test/facility-history.test.mjs`.
+
+<a id="facility-search-handoff"></a>
+### Facility search handoff
+
+Accepted facility histories enrich ordinary property and planning search
+without renaming their native records. The shared operation is
+`capabilities/facility_search.mjs`.
+
+#### Contract
+
+- **Versioned additive projection.** `buildFacilitySearchProjection` emits
+  schema `cityscroll.facility_search.v1`, version `1`, receipt
+  `facility_search_v1`, `coverage.state: "unknown"` and sorted source-keyed
+  rows. Each row names its source key, namespace, accepted facility references,
+  accepted links and query aliases. Inputs may be facility-history records
+  (`cityscroll.facility_history.v1` input) or an already built facility-history
+  result; malformed input is refused rather than silently indexed.
+- **Only dated exact edges.** A row exists only for an accepted facility-history
+  edge from an accepted site record whose method is `site_record`,
+  `exact_source_identifier` or `exact_address_and_parcel` and whose record,
+  HTTPS source URL, page, observed date and effective interval are valid.
+  Candidate, name-only, stale or timestamp-mixed edges and edges from a
+  mismatched facility reference are rejected and counted.
+- **Aliases never establish identity.** Facility identity,
+  identity-display variants, site addresses, BBLs and CPC planning keys can
+  become query aliases; operator and vendor names, payment
+  and service-amount roles and operator keys are excluded. A facility with a
+  shared operator name therefore never attaches to another site.
+- **Native references and coverage are preserved.** The parcel producer
+  enriches only its existing `bbl:` document and the land producer only its
+  existing `land_use_project:` document. Object reference, object type, domain,
+  canonical href, title, summary, source family, source observation refs,
+  document count and producer coverage stay unchanged. A facility without a
+  native parcel or land row creates no synthetic document and no parcel.
+- **One capability, compatibility preserved.** Both producers import
+  `enrichFacilitySearchDocument` and their source-key collectors from
+  `capabilities/facility_search.mjs`; neither carries a second enrichment or
+  alias implementation. Without a facility projection, or with a missing or
+  unsupported release, their output is byte-identical to the previous path and
+  land keeps its three-field parcel site history.
+- **Bounded index build.** `tools/build_keyword_search_index.mjs` consumes the
+  optional `site/data/facility_history_lookup.json` artifact (override
+  `FACILITY_SEARCH_INPUT`) only when it exists. With no artifact it adds no
+  key, family, shard or build-receipt field. With an artifact it passes the
+  projection to the existing parcel and land producers; no query-time fetch,
+  extra shard, extra D1 statement or extra round trip is introduced.
+
+#### Release evidence
+
+Input revision: `832e42871d0555a1cb6bf4c6b72ec95da19ef140`. All fixture rows
+below live under `test/fixtures/facility-search-handoff/` and are not live
+observations. The admitted sample restates public Department of Education, City
+Planning Commission, City Record and Panel for Educational Policy values; the
+native parcel and ZAP rows and boundary records are synthetic fixtures. The
+live production probe is recorded separately and read only the public
+`https://api.cityscroll.org/search` endpoint.
+
+| Check | Result |
+|---|---|
+| Old failure (`legacy-failure.json`) | At the captured revision, parcel and land producers ignored facility edges over the native fixture corpus: `KBVC` and `384 South 4th Street` returned 0 docs, `C 160133 PQK` returned only the native land doc, and `3024510008` returned the two native docs. On live production at `2026-12-20T08:26:51Z`, `KBVC`, `384 South 4th Street`, `3024510008`, `C 160133 PQK` and `KBME` each returned 0 results. |
+| Admitted sample replay (`admitted-sample.json`) | 6 records produce 2 facilities (`doe_site_id:KBVC`, `doe_site_id:KBME`), 11 accepted edges, 9 indexed edges, 2 ignored operator edges, 6 source-keyed rows, 0 rejected records and 0 unjoined records. The fixture replay at `2026-12-20T08:39:25Z` produced the two distinct native refs `bbl:3024510008` and `land_use_project:FIXTURE-160133`: all four queries returned both under the JS matcher, the Wasm matcher and the D1 FTS reader. New live refs are held because the pinned facility-history input is absent from this checkout; no production result is claimed. |
+| Boundary controls (`rejected-cases.json`) | Orphan and stale input: 1 facility, 3 indexed edges, 3 rows, 3 rejected edges with unjoined reasons `no_exact_facility`, `name_only`, `operator_wide_amount`; no `bbl:3999999999` parcel is synthesized and existing `3017910019` property/land matches stay. Mixed-vintage prebuilt history: 1 valid facility, 4 rejected edges; candidate, name-only, timestamp-mixed and mismatched keys add no row or alias. `KBME`, its address, operator name, partial site codes and the rejected keys return 0 enriched matches. |
+| Native and old-reader parity | Parcel documents stay 2 before and after; land documents stay 2 before and after. For unrelated property and land queries (`3017910019`, `123 Fulton Street`, `C 210239 ZMK`, `Unrelated waterfront rezoning`), base and enriched JS, Wasm and D1 readers return identical refs. With a missing or unsupported facility input, parcel and land outputs match the baseline exactly; land's `site_history` keeps `parcel_ids`, `href` and `relation`. |
+| Search budget and p95 | The query path is unchanged and enrichment happens at index build. Each family query keeps 2 D1 statements for every admitted and baseline query; the test fails if `fetch` is called and asserts no added document or family. 200 identical `3024510008` query runs at `2026-12-20T08:39:25Z` measured p95 0.270 ms before and 0.302 ms after, within the test's 50 ms bound. |
+
+Check: `node --test test/facility-search-handoff.test.mjs`.
 
 ## Seams
 

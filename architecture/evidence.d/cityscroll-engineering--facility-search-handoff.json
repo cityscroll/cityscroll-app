@@ -1,0 +1,33 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/facility-search-handoff",
+  "status": "implemented",
+  "fingerprint": "facility-search-handoff.v1",
+  "updated_at": "2026-12-20T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "facility-search-capability",
+      "path": "capabilities/facility_search.mjs"
+    },
+    {
+      "id": "facility-search-parcel-producer",
+      "path": "site/parcel_search_producer.mjs"
+    },
+    {
+      "id": "facility-search-land-producer",
+      "path": "site/land_search_producer.mjs"
+    },
+    {
+      "id": "community-board-decision-search-index-builder",
+      "path": "tools/build_keyword_search_index.mjs"
+    },
+    {
+      "id": "architecture-reference-serving-seams",
+      "path": "docs/architecture.md"
+    },
+    {
+      "id": "facility-search-tests",
+      "path": "test/facility-search-handoff.test.mjs"
+    }
+  ]
+}

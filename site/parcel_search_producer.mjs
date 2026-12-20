@@ -3,6 +3,10 @@
 import { bblReaderLabel } from "./bbl_reader.mjs";
 import { SEARCH_TEXT_MAX_LENGTH } from "./search_document_contract.mjs";
 import {
+  enrichFacilitySearchDocument,
+  parcelFacilitySourceKeys,
+} from "../capabilities/facility_search.mjs";
+import {
   admitProjectedSearchDocument,
   cleanSearchText,
   failedSearchProjection,
@@ -83,6 +87,38 @@ export function projectParcelSearchDocument(bbl, row = {}, options = {}) {
   const title = addresses[0] || readerLabel;
   const linked = projectIds.length || propertyIds.length || (row.ll48?.items || []).length;
   const matchStates = linked ? ["exact", "verified"] : ["exact"];
+  const searchText = uniqueSearchText([
+    title,
+    readerLabel,
+    identity.bbl,
+    ...addresses,
+    ...projectIds,
+    ...propertyIds,
+    ...residents.map((item) => item.short_title),
+  ]).join(" ").slice(0, SEARCH_TEXT_MAX_LENGTH);
+  const provenance = {
+    producer: PARCEL_SEARCH_PRODUCER,
+    read_model_version: crossDomain.version,
+    read_model_generated_at: crossDomain.generated_at || null,
+    resident_snapshot_generated_at: options.residentSnapshot?.generated_at || null,
+    identity: { method: EXACT_BBL_METHOD, bbl: identity.bbl },
+    match_states: matchStates,
+    address_labels: addresses,
+    linked_project_ids: projectIds,
+    linked_property_ids: propertyIds,
+    source_freshness: {
+      property_feed: crossDomain.provenance?.property_feed?.source_generated_at || null,
+      graph: crossDomain.generated_at || null,
+    },
+    coverage: crossDomain.coverage || {},
+  };
+  const facility = enrichFacilitySearchDocument({
+    facilitySearch: options.facilitySearch,
+    keys: parcelFacilitySourceKeys(identity.bbl),
+    searchText,
+    provenance,
+    parcelIds: [identity.bbl],
+  });
 
   return admitProjectedSearchDocument({
     object_ref: identity.ref,
@@ -91,15 +127,7 @@ export function projectParcelSearchDocument(bbl, row = {}, options = {}) {
     canonical_href: identity.href,
     title,
     summary: readerLabel,
-    search_text: uniqueSearchText([
-      title,
-      readerLabel,
-      identity.bbl,
-      ...addresses,
-      ...projectIds,
-      ...propertyIds,
-      ...residents.map((item) => item.short_title),
-    ]).join(" ").slice(0, SEARCH_TEXT_MAX_LENGTH),
+    search_text: facility ? facility.search_text : searchText,
     source_family: "property_cross_domain_exact_bbl",
     source_observation_refs: refs,
     process_role: null,
@@ -107,22 +135,7 @@ export function projectParcelSearchDocument(bbl, row = {}, options = {}) {
       method: "canonical_exact_bbl",
       basis: "ten-digit BBL with exact_bbl_v1 materialization; possible address matches excluded",
     },
-    provenance: {
-      producer: PARCEL_SEARCH_PRODUCER,
-      read_model_version: crossDomain.version,
-      read_model_generated_at: crossDomain.generated_at || null,
-      resident_snapshot_generated_at: options.residentSnapshot?.generated_at || null,
-      identity: { method: EXACT_BBL_METHOD, bbl: identity.bbl },
-      match_states: matchStates,
-      address_labels: addresses,
-      linked_project_ids: projectIds,
-      linked_property_ids: propertyIds,
-      source_freshness: {
-        property_feed: crossDomain.provenance?.property_feed?.source_generated_at || null,
-        graph: crossDomain.generated_at || null,
-      },
-      coverage: crossDomain.coverage || {},
-    },
+    provenance: facility ? facility.provenance : provenance,
   }, "exact_bbl_identity");
 }
 
