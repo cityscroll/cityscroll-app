@@ -63,29 +63,29 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "9eb8a331298f5d122005ab88aaaaa08a51526e5035fb1d8b08d3a276cf885570",
+          "input_digest": "6d367ef9126056721b44eb74ea0dc5d305e95e9ba88b34dbc9bce9bbc1ebaea1",
           "revisions": {
-            "incumbent": "origin/main@3b8f9e6d64b34cdd60faa56ed2ce2a67788b57fe",
-            "candidate": "convoy/oculus-05-app-contract-size-signals"
+            "incumbent": "origin/main@c18e0d9c480d20013fb66318e3acc69f1f54a2a1",
+            "candidate": "convoy/printed-identifiers"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 61,
+          "peak_memory": 38.239,
           "samples": [
-            0.064565,
-            0.056257,
-            0.050343,
-            0.048558,
-            0.04895
+            0.164791,
+            0.1365,
+            0.121084,
+            0.12475,
+            0.117209
           ],
-          "median": 0.050343
+          "median": 0.12475
         }
       },
-      "evidence_digest": "240952d6c5ddb4f64cbc9d66133e5c78c2c5cff521419ac1a20cb4dc318388e1",
+      "evidence_digest": "bd2fa835c2a0d41c3f91ca8d7843c3eadeca2e9abc0bac785104abb6e09fd2f4",
       "expires_at": "2027-12-31",
-      "code_digest": "415b22348866707304696c90554771dd33bb74fa67f26c6dc5131c78f04bdacc"
+      "code_digest": "6c5d6194283885e5df91dbc1b1c08012296d97135fa06d960aabf42d4bc5abe1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -1344,46 +1344,46 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "site/procurement_search_producer.mjs",
-      "symbol": "materializeProcurementSearchDocument",
+      "path": "worker/src/search.mjs",
+      "symbol": "handleSearch",
       "owner": "universal-search",
       "input_scale": {
-        "max_rows": 200,
-        "unit": "facility history links"
+        "max_items": 240,
+        "unit": "query characters and scope parameters per request"
       },
       "budget": {
         "value": 25,
         "unit": "ms"
       },
-      "rationale": "Search-document assembly for one procurement filters its own facility-history links to accepted exact edges, dedupes them by facility ref and sorts the short result; the list is bounded per procurement and the output feeds exact retrieval and site_history only.",
+      "rationale": "The search handler sorts and de-duplicates the request's own scope parameters to build an edge-cache key and copies cached response headers; both are bounded by one request's query string. The printed contract-number probe is a pure string transform on the single query and adds no lookup.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "6880f0179d3e592a9c0dda35fd414e64d102b963f633ab677ac0af98c00cc80c",
+          "input_digest": "4dffed48d1bf6df0b8451504c2215a1bd18be02a00c34501ddf427794dc0280b",
           "revisions": {
             "incumbent": "origin/main@c18e0d9c480d20013fb66318e3acc69f1f54a2a1",
-            "candidate": "convoy/facility-history"
+            "candidate": "convoy/printed-identifiers"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 24.269,
+          "peak_memory": 1584.097,
           "samples": [
-            0.206959,
-            0.205709,
-            0.2835,
-            0.201667,
-            0.205417
+            1.945459,
+            1.867333,
+            1.7165,
+            2.374042,
+            2.008541
           ],
-          "median": 0.205709
+          "median": 1.945459
         }
       },
-      "evidence_digest": "4c85b41806f2823ac11e19b6e181c3bf0e3bdd5b4bf649f3af669b4934a5da72",
+      "evidence_digest": "dc78e87103692651257df75006548e757db1e485b3aa66b7638fd7c9fff5eb09",
       "expires_at": "2027-12-31",
-      "code_digest": "172dda122caf83cda5197d38303afc272404507445b1fa5a36a9cf4adecb8a5a"
+      "code_digest": "2f46eaddaabbb514186ad5b37bd6e225d1c348476c5cf0c7ed7e9c307aafa79a"
     }
   ]
 }

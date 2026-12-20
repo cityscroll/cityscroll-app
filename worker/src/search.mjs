@@ -43,6 +43,7 @@ import {
   normalizeProcurementTitle,
 } from "../../site/procurement_title_normalizer.mjs";
 import { projectContractSizeSignals } from "../../site/contract_size_signals.mjs";
+import { probePrintedContractIdentifier } from "../../capabilities/printed_identifiers.mjs";
 
 const MAX_QUERY_LENGTH = 240;
 const RESULT_LIMIT = 100;
@@ -1030,7 +1031,13 @@ export async function handleSearch(request, env, {
   }
   const query = cleanQuery(url.searchParams.get("q"));
   if (!query) return json({ ok: false, reason: "missing-query" }, 400, cors);
-  const resolved = resolveKeywordQuery(query);
+  // A whole-query printed contract number (CT1-071-20258801626) is rewritten to
+  // the compact key the index carries before tokenization; the response keeps
+  // the original text. No extra lookup: the probe is a pure string transform.
+  const printed = probePrintedContractIdentifier(query);
+  const printedIdentifier = printed?.form === "printed" ? printed : null;
+  const resolved = resolveKeywordQuery(printedIdentifier ? printedIdentifier.key : query);
+  const responseQuery = printedIdentifier ? printedIdentifier.input : resolved.raw_query;
   const scopeValues = url.searchParams.getAll("scope")
     .flatMap((value) => String(value).split(","))
     .map((value) => value.trim())
@@ -1039,7 +1046,7 @@ export async function handleSearch(request, env, {
   let cacheKey = null;
   if (edgeCache) {
     const cacheUrl = new URL("/search", url.origin);
-    cacheUrl.searchParams.set("q", resolved.raw_query.toLowerCase());
+    cacheUrl.searchParams.set("q", responseQuery.toLowerCase());
     if (scopeValues.length) cacheUrl.searchParams.set("scope", [...new Set(scopeValues)].sort().join(","));
     cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
     const cached = await edgeCache.match(cacheKey).catch(() => null);
@@ -1140,7 +1147,7 @@ export async function handleSearch(request, env, {
     schema: RESPONSE_SCHEMA,
     capability_reference: FEDERATED_SEARCH_CAPABILITY_REFERENCE,
     federated: federation,
-    query: resolved.raw_query,
+    query: responseQuery,
     match_mode: resolved.match_mode,
     resolved_term: {
       canonical_tokens: resolved.canonical_tokens,
@@ -1148,6 +1155,14 @@ export async function handleSearch(request, env, {
       alias_receipt: resolved.alias?.receipt || null,
       expansion_tokens: resolved.expansion_tokens,
       expansion_receipt: resolved.expansion?.receipt || null,
+      ...(printedIdentifier ? {
+        printed_identifier: {
+          input: printedIdentifier.input,
+          key: printedIdentifier.key,
+          display: printedIdentifier.display,
+          receipt: printedIdentifier.receipt,
+        },
+      } : {}),
     },
     lanes: LANE_ORDER.map((id) => lanes[id]),
     results,

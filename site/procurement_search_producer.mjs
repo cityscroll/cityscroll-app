@@ -12,7 +12,8 @@ import {
   admitSearchDocument,
 } from "./search_document_contract.mjs";
 import { procurementProcessStates } from "./procurement_process_state_vocabulary.mjs";
-import { exactIdentifierVariants } from "./search_identifier_support.mjs";
+// Shares the identifier capability with the Worker query probe (worker/src/search.mjs).
+import { exactIdentifierVariants } from "../capabilities/printed_identifiers.mjs";
 import { acceptedFacilityLinks, siteHistoryForRecord } from "../capabilities/facility_history.mjs";
 import { agencyRouteAliasTarget, resolveAgencyIdentity } from "./agency_identity.mjs";
 import { procurementOpportunityWindow } from "./procurement_opportunity_window.mjs";

@@ -10,10 +10,6 @@
       "path": "capabilities/facility_history.mjs"
     },
     {
-      "id": "facility-history-identifier-adapter",
-      "path": "site/search_identifier_support.mjs"
-    },
-    {
       "id": "facility-history-procurement-search",
       "path": "site/procurement_search_producer.mjs"
     },

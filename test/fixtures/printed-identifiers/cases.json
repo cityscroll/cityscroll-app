@@ -1,0 +1,47 @@
+{
+  "schema": "cityscroll.printed_identifier_cases.v1",
+  "note": "Contract numbers as printed on public PASSPort, Checkbook NYC and City Record pages. Admission is checked against the committed keyword search read model, not this file.",
+  "accepted": [
+    {
+      "label": "Emmons Avenue shelter contract",
+      "printed": "CT1-071-20258801626",
+      "compact": "CT107120258801626",
+      "object_ref": "procurement:contract:CT107120258801626",
+      "source_refs": [
+        "city_record:20240829105",
+        "passport_public_contracts:contract:07124E0044001:5050251"
+      ]
+    },
+    {
+      "label": "Unrelated accepted contract from another agency",
+      "printed": "CT1-057-20278802113",
+      "compact": "CT105720278802113",
+      "object_ref": "procurement:contract:CT105720278802113",
+      "source_refs": [
+        "passport_public_contracts:contract:05727U0002001:5778239"
+      ]
+    }
+  ],
+  "rejected_probe": [
+    { "input": "CT1-071", "reason": "partial number" },
+    { "input": "CT1-071-2025880162", "reason": "serial segment has 10 digits" },
+    { "input": "CT1-071-202588016260", "reason": "serial segment has 12 digits" },
+    { "input": "CT1-71-20258801626", "reason": "agency segment has 2 digits" },
+    { "input": "CT1-0710-2025880162", "reason": "segment boundary moved" },
+    { "input": "CT2-071-20258801626", "reason": "different prefix" },
+    { "input": "CTA1-071-20258801626", "reason": "different prefix" },
+    { "input": "CT1 071 20258801626", "reason": "space separators are not the printed form" },
+    { "input": "CT1--071-20258801626", "reason": "doubled separator" },
+    { "input": "contract CT1-071-20258801626", "reason": "number embedded in a longer query" },
+    { "input": "07124E0044001", "reason": "PIN, not a CT1 contract number" }
+  ],
+  "unadmitted": [
+    { "printed": "CT1-071-20258801627", "compact": "CT107120258801627", "reason": "well-formed near miss with no admitted procurement" }
+  ],
+  "planning_formatting": [
+    { "input": ["C240123ZMK"], "expected": ["C240123ZMK", "C 240123 ZMK"] },
+    { "input": ["LU 0123-2024"], "expected": ["LU 0123-2024"] },
+    { "input": ["LU01232024"], "expected": ["LU01232024"] },
+    { "input": ["CT107120258801626", "07124E0044001"], "expected": ["CT107120258801626", "07124E0044001"] }
+  ]
+}
