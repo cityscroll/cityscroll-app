@@ -106,8 +106,8 @@ outcomes prewarm, and the `0 10 * * *` and `0 13 * * *` digest windows are not
 affected by the list.
 
 **One D1 read-model publisher.** `publisher.owner` in
-`worker/d1-release-policy.json` is `app`: this workflow publishes
-`keyword_search`, `ocp_awards`, and `entity_intelligence`. Set to `data`, the
+`worker/d1-release-policy.json` is `data`: the data plane publishes
+`keyword_search`, `ocp_awards`, and `entity_intelligence`, so this workflow's
 publication gate records `data_plane_owned` and writes no read-model rows, and
 only `force_d1_publication` overrides it. To return, set the owner to `app` and
 run the explicit rebuild so the snapshot baseline matches the tables again.

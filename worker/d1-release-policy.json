@@ -49,7 +49,7 @@
     "ordinary_path": "delta_upsert_only"
   },
   "publisher": {
-    "owner": "app",
+    "owner": "data",
     "return_path": "set owner back to app, then run the explicit rebuild so this repository's snapshot baseline matches the tables again"
   }
 }
