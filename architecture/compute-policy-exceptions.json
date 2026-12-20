@@ -85,7 +85,7 @@
       },
       "evidence_digest": "240952d6c5ddb4f64cbc9d66133e5c78c2c5cff521419ac1a20cb4dc318388e1",
       "expires_at": "2027-12-31",
-      "code_digest": "e811103b866ce6d6947754084876eb4c50686ddafb350e067b616b4f5ce6c724"
+      "code_digest": "415b22348866707304696c90554771dd33bb74fa67f26c6dc5131c78f04bdacc"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -1341,6 +1341,49 @@
       "evidence_digest": "7eab56ae54b6ddc45b4a7637ce7b502b3792bf011a38e7880011990d06bb3209",
       "expires_at": "2027-12-31",
       "code_digest": "b71263d2160f5e78630abaa9a9f3bc21aec7d2ac6f61f622bbbfcaf88dddddab"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/procurement_search_producer.mjs",
+      "symbol": "materializeProcurementSearchDocument",
+      "owner": "universal-search",
+      "input_scale": {
+        "max_rows": 200,
+        "unit": "facility history links"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Search-document assembly for one procurement filters its own facility-history links to accepted exact edges, dedupes them by facility ref and sorts the short result; the list is bounded per procurement and the output feeds exact retrieval and site_history only.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "6880f0179d3e592a9c0dda35fd414e64d102b963f633ab677ac0af98c00cc80c",
+          "revisions": {
+            "incumbent": "origin/main@c18e0d9c480d20013fb66318e3acc69f1f54a2a1",
+            "candidate": "convoy/facility-history"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 24.269,
+          "samples": [
+            0.206959,
+            0.205709,
+            0.2835,
+            0.201667,
+            0.205417
+          ],
+          "median": 0.205709
+        }
+      },
+      "evidence_digest": "4c85b41806f2823ac11e19b6e181c3bf0e3bdd5b4bf649f3af669b4934a5da72",
+      "expires_at": "2027-12-31",
+      "code_digest": "172dda122caf83cda5197d38303afc272404507445b1fa5a36a9cf4adecb8a5a"
     }
   ]
 }
