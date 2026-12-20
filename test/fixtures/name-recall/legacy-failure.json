@@ -1,0 +1,26 @@
+{
+  "schema": "cityscroll.name_recall.legacy_failure.v1",
+  "kind": "fixture",
+  "recorded_on": "2026-12-20",
+  "base_revision": "7618201e348aea11a80d8864ab26be569ed9edf5",
+  "note": "Recorded from the pre-change exact-token matcher and search handler at the base revision over the frozen eight-row operator sample. The accented spelling reached no record while the unaccented spelling reached all eight.",
+  "observed": {
+    "query_accented": "Nuestros Niños",
+    "query_unaccented": "Nuestros Ninos",
+    "handler_procurement_refs_accented": [],
+    "handler_procurement_refs_unaccented": [
+      "procurement:FIXTUREPIN1001",
+      "procurement:FIXTUREPIN1002",
+      "procurement:FIXTUREPIN1003",
+      "procurement:FIXTUREPIN1004",
+      "procurement:contract:CTFIXTURE1001",
+      "procurement:contract:CTFIXTURE1002",
+      "procurement:contract:CTFIXTURE1003",
+      "procurement:contract:CTFIXTURE1004"
+    ],
+    "exact_token_procurement_matches_accented": 0,
+    "exact_token_procurement_matches_unaccented": 4,
+    "exact_token_award_matches_accented": 0,
+    "exact_token_award_matches_unaccented": 4
+  }
+}

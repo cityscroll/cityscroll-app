@@ -1,0 +1,21 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/name-recall",
+  "status": "implemented",
+  "fingerprint": "name-recall.v1",
+  "updated_at": "2026-12-20T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "name-recall-capability",
+      "path": "capabilities/name_recall.mjs"
+    },
+    {
+      "id": "name-recall-contract",
+      "path": "docs/name-recall.md"
+    },
+    {
+      "id": "name-recall-tests",
+      "path": "test/name-recall.test.mjs"
+    }
+  ]
+}

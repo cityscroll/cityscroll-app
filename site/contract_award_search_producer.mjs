@@ -1,6 +1,7 @@
 /** Canonical procurement-award SearchDocuments from the complete OCP award materialization. */
 
 import { keywordTextMatches, resolveKeywordQuery } from "./keyword_matcher.mjs";
+import { foldLatinDiacritics } from "../capabilities/name_recall.mjs";
 import { procurementObjectTarget } from "./notice_object_links.mjs";
 import { rankSearchDocuments, SEARCH_TEXT_MAX_LENGTH } from "./search_document_contract.mjs";
 import {
@@ -210,9 +211,12 @@ export function buildContractAwardSearchDocuments(lookup = {}, options = {}) {
 
 function queryParts(query) {
   const normalized = cleanSearchText(query, 240).toLowerCase();
+  const folded = foldLatinDiacritics(normalized);
   return {
     normalized,
     terms: normalized.split(/\s+/).filter(Boolean),
+    folded,
+    foldedTerms: folded.split(/\s+/).filter(Boolean),
   };
 }
 
@@ -230,61 +234,87 @@ function rowText(row) {
 function searchableRows(lookup) {
   let rows = SEARCHABLE_ROW_CACHE.get(lookup);
   if (!rows) {
-    rows = lookup.rows.map((row) => ({ row, text: rowText(row) }));
+    rows = lookup.rows.map((row) => {
+      const text = rowText(row);
+      return { row, text, foldedText: foldLatinDiacritics(text) };
+    });
     SEARCHABLE_ROW_CACHE.set(lookup, rows);
   }
   return rows;
 }
 
 function rawScore(row, query) {
-  const pin = cleanSearchText(row?.pin, 160).toLowerCase();
-  const title = cleanSearchText(row?.short_title, 500).toLowerCase();
-  const agency = cleanSearchText(row?.agency_name, 240).toLowerCase();
-  const vendor = cleanSearchText(row?.vendor_name, 240).toLowerCase();
-  if (pin === query) return 1_000;
-  if (title === query) return 900;
-  if (title.startsWith(query)) return 750;
-  if (title.includes(query)) return 650;
-  if (vendor.includes(query)) return 500;
-  if (agency.includes(query)) return 400;
+  const normalizedQuery = foldLatinDiacritics(cleanSearchText(query, 240).toLowerCase());
+  const pin = foldLatinDiacritics(cleanSearchText(row?.pin, 160).toLowerCase());
+  const title = foldLatinDiacritics(cleanSearchText(row?.short_title, 500).toLowerCase());
+  const agency = foldLatinDiacritics(cleanSearchText(row?.agency_name, 240).toLowerCase());
+  const vendor = foldLatinDiacritics(cleanSearchText(row?.vendor_name, 240).toLowerCase());
+  if (pin === normalizedQuery) return 1_000;
+  if (title === normalizedQuery) return 900;
+  if (title.startsWith(normalizedQuery)) return 750;
+  if (title.includes(normalizedQuery)) return 650;
+  if (vendor.includes(normalizedQuery)) return 500;
+  if (agency.includes(normalizedQuery)) return 400;
   return 100;
 }
 
 /** Query the complete retained OCP award corpus before SearchDocument admission. */
 export function searchContractAwardDocuments(lookup = {}, query = "", { limit = 40, ...options } = {}) {
-  const { normalized, terms } = queryParts(query);
+  const { normalized, terms, folded, foldedTerms } = queryParts(query);
   if (!supportedLookup(lookup) || !normalized || !terms.length) {
     return buildContractAwardSearchDocuments(supportedLookup(lookup) ? { ...lookup, rows: [] } : lookup, options);
   }
   const candidateLimit = Math.max(Number(limit) || 40, 1) * 4;
   const resolved = resolveKeywordQuery(query);
+  const foldedResolved = foldLatinDiacritics(resolved.raw_query) === resolved.raw_query
+    ? resolved
+    : resolveKeywordQuery(folded);
   const lexicalTerms = terms.filter((term) => !CONTRACT_CONCEPT_TERMS.has(term));
+  const foldedLexicalTerms = foldedTerms.filter((term) => !CONTRACT_CONCEPT_TERMS.has(term));
   const mentionGroups = resolved.retrieval_groups?.length
     ? resolved.retrieval_groups
     : lexicalTerms.map((term) => [term]);
+  const foldedMentionGroups = foldedResolved.retrieval_groups?.length
+    ? foldedResolved.retrieval_groups
+    : foldedLexicalTerms.map((term) => [term]);
+  const rows = searchableRows(lookup);
   const candidates = lexicalTerms.length
-    ? searchableRows(lookup).filter(({ text }) => (
-      mentionGroups.every((group) => group.some((term) => text.includes(term)))
-      && keywordTextMatches(text, resolved)
-    ))
-    : searchableRows(lookup).slice(-candidateLimit);
+    ? rows
+      .map(({ row, text, foldedText }) => {
+        const exactMention = mentionGroups.every((group) => group.some((term) => text.includes(term)));
+        if (exactMention && keywordTextMatches(text, resolved)) {
+          return { row, exact: true, score: rawScore(row, normalized) };
+        }
+        if (!foldedText) return null;
+        const foldedMention = foldedMentionGroups.every((group) => group.some((term) => foldedText.includes(term)));
+        if (!foldedMention || !keywordTextMatches(foldedText, foldedResolved)) return null;
+        return { row, exact: false, score: rawScore(row, normalized) };
+      })
+      .filter(Boolean)
+    : rows.slice(-candidateLimit).map(({ row }) => ({ row, exact: false, score: rawScore(row, normalized) }));
   const matched = candidates
-    .map(({ row }) => ({ row, score: rawScore(row, normalized) }))
     .sort((left, right) => (
-      right.score - left.score
+      Number(right.exact) - Number(left.exact)
+      || right.score - left.score
       || String(right.row?.start_date || "").localeCompare(String(left.row?.start_date || ""))
       || String(left.row?.request_id || "").localeCompare(String(right.row?.request_id || ""))
     ))
-    .slice(0, candidateLimit)
-    .map(({ row }) => row);
-  const corpus = buildContractAwardSearchDocuments({ ...lookup, rows: matched }, options);
+    .slice(0, candidateLimit);
+  const exactObjectRefs = new Set(matched
+    .filter((candidate) => candidate.exact)
+    .map(({ row }) => `procurement:${procurementIdentifier(row?.pin)}`));
+  const matchedRows = matched.map(({ row }) => row);
+  const corpus = buildContractAwardSearchDocuments({ ...lookup, rows: matchedRows }, options);
   if (!corpus.documents.length) return corpus;
-  const ranked = rankSearchDocuments(corpus.documents, (document) => rawScore({
-    pin: document.object_ref.replace(/^procurement:/, ""),
-    short_title: document.title,
-    agency_name: document.provenance?.browse_record?.agency_name,
-    vendor_name: document.provenance?.browse_record?.vendor_name,
-  }, normalized))
+  const ranked = rankSearchDocuments(corpus.documents, (document) => (
+    (exactObjectRefs.has(document.object_ref) ? 10_000 : 0)
+    + rawScore({
+      pin: document.object_ref.replace(/^procurement:/, ""),
+      short_title: document.title,
+      agency_name: document.provenance?.browse_record?.agency_name,
+      vendor_name: document.provenance?.browse_record?.vendor_name,
+    }, normalized)
+  ))
     .slice(0, Math.max(Number(limit) || 40, 1))
     .map((document) => ({ ...document, outcome: "indexed", coverage_state: "matched" }));
   return freezeSearchValue({ ...corpus, documents: ranked });
