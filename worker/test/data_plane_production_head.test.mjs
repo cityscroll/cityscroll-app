@@ -1129,3 +1129,359 @@ test("all five remaining cohort groups serve top-level documents, bound companio
   assert.equal(totalPaths, 52);
   assert.equal(totalParts, 10);
 });
+
+const FACILITY_PATH = "data/facility_history_lookup.json";
+const FACILITY_GROUP = "facility_history";
+const FACILITY_DATASET = "facility-history-lookup";
+
+function facilityPayload(tag = "first") {
+  return Buffer.from(JSON.stringify({
+    schema: "cityscroll.facility_history.v1",
+    build_commit: tag === "first" ? "a".repeat(40) : "b".repeat(40),
+    group: FACILITY_GROUP,
+    member: FACILITY_DATASET,
+    served_path: FACILITY_PATH,
+    statements: [{ speaker: "mayor", measure: "registered", count: 4, site_named: false }],
+    sites: [{ site_code: "KBVC", bbl: "3024510008" }, { site_code: "KBME" }],
+    release: { fixture: false, tag },
+  }));
+}
+
+/**
+ * A facility_history release staged the way the fenced Data writer stages one:
+ * head -> descriptor -> member manifest -> one JSON payload. Every object is
+ * stored under its own lowercase SHA-256.
+ */
+function buildFacilityFixture({
+  payload = facilityPayload("first"),
+  observedAt = "2026-12-20T12:00:00.000Z",
+  generation = 1,
+  nextPayload = null,
+  rollbackTo = null,
+} = {}) {
+  const entries = {};
+  const stage = (bytes, digest = sha256(bytes)) => {
+    entries[`production/objects/${digest}`] = bytes;
+    return { sha256: digest, bytes: bytes.length };
+  };
+  const releaseFor = (body, releaseObservedAt, releaseTag) => {
+    const payloadFile = stage(body);
+    const manifestDoc = {
+      dataset_id: FACILITY_DATASET,
+      schema: "cityscroll.facility_history.v1",
+      observed_at: releaseObservedAt,
+      inputs: [],
+      file: payloadFile,
+    };
+    const manifest = Buffer.from(JSON.stringify(manifestDoc));
+    const manifestFile = stage(manifest);
+    const releaseId = `${releaseObservedAt.replace(/[-:]/g, "").replace(".000Z", "Z")}-${manifestFile.sha256.slice(0, 12)}`;
+    const member = {
+      dataset_id: FACILITY_DATASET,
+      observed_at: releaseObservedAt,
+      release_id: releaseId,
+      manifest_sha256: manifestFile.sha256,
+    };
+    const descriptorDoc = {
+      group_name: FACILITY_GROUP,
+      group_id: `${FACILITY_GROUP}-${releaseObservedAt.replace(/[-:]/g, "").replace(".000Z", "Z")}-${releaseTag}`,
+      schema_major: 1,
+      producer_commit: "c".repeat(40),
+      members: [member],
+    };
+    const descriptor = Buffer.from(JSON.stringify(descriptorDoc));
+    const descriptorFile = stage(descriptor);
+    return {
+      payload: body,
+      payloadFile,
+      manifest,
+      manifestFile,
+      member,
+      descriptor,
+      descriptorFile,
+      descriptorDoc,
+      releaseId,
+      groupId: descriptorDoc.group_id,
+      observedAt: releaseObservedAt,
+    };
+  };
+
+  const first = releaseFor(payload, observedAt, "gen1");
+  const snapshot = (release, generationNumber) => ({
+    group_id: release.groupId,
+    version: generationNumber,
+    generation: generationNumber,
+    producer_commit: "c".repeat(40),
+    descriptor_sha256: release.descriptorFile.sha256,
+    members: { [FACILITY_DATASET]: release.releaseId },
+    observed_at: { [FACILITY_DATASET]: release.observedAt },
+    objects: [release.payloadFile, release.manifestFile, release.descriptorFile].sort((a, b) => a.sha256.localeCompare(b.sha256)),
+  });
+  const helmet = (release, {
+    generation: gen = generation,
+    operation = "publish",
+    previous = null,
+  } = {}) => Buffer.from(JSON.stringify({
+    schema: PRODUCTION_HEAD_SCHEMA,
+    namespace: "production",
+    group_name: FACILITY_GROUP,
+    group_id: release.groupId,
+    version: gen,
+    generation: gen,
+    epoch: 2,
+    writer: "data-facility_history",
+    holder: "data-facility_history",
+    operation,
+    base_generation: gen - 1,
+    producer_commit: "c".repeat(40),
+    descriptor_sha256: release.descriptorFile.sha256,
+    members: { [FACILITY_DATASET]: release.releaseId },
+    observed_at: { [FACILITY_DATASET]: release.observedAt },
+    objects: [release.payloadFile, release.manifestFile, release.descriptorFile].sort((a, b) => a.sha256.localeCompare(b.sha256)),
+    previous,
+  }));
+
+  let active = first;
+  let head = helmet(first, { generation });
+  let headDoc = JSON.parse(head.toString("utf8"));
+  if (nextPayload) {
+    const second = releaseFor(nextPayload, "2026-12-20T13:00:00.000Z", "gen2");
+    headDoc = JSON.parse(helmet(second, {
+      generation: generation + 1,
+      previous: snapshot(first, generation),
+    }).toString("utf8"));
+    head = Buffer.from(JSON.stringify(headDoc));
+    active = second;
+    if (rollbackTo === "first") {
+      const rollbackDoc = JSON.parse(helmet(first, {
+        generation: generation + 2,
+        operation: "rollback",
+        previous: snapshot(second, generation + 1),
+      }).toString("utf8"));
+      head = Buffer.from(JSON.stringify(rollbackDoc));
+      active = first;
+    }
+  }
+  entries["production/heads/facility_history.json"] = head;
+  return {
+    entries, payload, first, active, head, headDoc,
+    payloadSha: first.payloadFile.sha256,
+  };
+}
+
+const facilityEnv = (entries) => ({
+  DATA_PLANE_ENABLED: "true",
+  DATA_PLANE_CHANNEL: "production",
+  DATA_PLANE: makeBucket(entries),
+});
+
+test("facility_history maps to its Data contract and serves exact bytes with public readback and rollback", async () => {
+  assert.deepEqual(SERVED_PATH_TARGETS[FACILITY_PATH], {
+    group: FACILITY_GROUP,
+    datasetId: FACILITY_DATASET,
+  });
+
+  // Before first publication the path is claimed and explicit; it never falls through to the HTML mirror.
+  const emptyEnv = facilityEnv({});
+  const unavailable = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${FACILITY_PATH}`), emptyEnv);
+  assert.equal(unavailable.status, 503);
+  assert.match(unavailable.headers.get("content-type"), /^application\/json/);
+  assert.equal(unavailable.headers.get("cache-control"), "no-store");
+  const unavailableBody = await unavailable.json();
+  assert.equal(unavailableBody.error, "data_plane_release_unavailable");
+  assert.equal(unavailableBody.state, "unavailable");
+  assert.equal(unavailableBody.group, FACILITY_GROUP);
+  assert.equal(unavailableBody.served_path, FACILITY_PATH);
+
+  const missingPublic = await handleDataPlaneRequest(
+    new Request(`https://cityscroll.org/data/releases/public/${FACILITY_GROUP}/head.json`),
+    emptyEnv,
+  );
+  assert.equal(missingPublic.status, 404);
+  assert.equal((await missingPublic.json()).error, "no_active_group");
+
+  // A claimed path returns a Response (never null), so the apex handler cannot hand it to the HTML mirror.
+  assert.ok(unavailable instanceof Response);
+  assert.doesNotMatch(unavailableBody && JSON.stringify(unavailableBody), /<html/i);
+
+  const fx = buildFacilityFixture();
+  const env = facilityEnv(fx.entries);
+  const res = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${FACILITY_PATH}`), env);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("content-type"), "application/json; charset=utf-8");
+  assert.equal(res.headers.get("cache-control"), "public, max-age=60, stale-while-revalidate=300");
+  assert.equal(res.headers.get("etag"), `"${fx.payloadSha}"`);
+  assert.equal(res.headers.get("content-length"), String(fx.payload.length));
+  assert.equal(res.headers.get("x-cityscroll-data-plane"), "r2-group-head");
+  assert.equal(
+    res.headers.get("x-cityscroll-data-release"),
+    `${FACILITY_DATASET}@${fx.first.releaseId}`,
+  );
+  assert.equal(res.headers.get("x-cityscroll-group-generation"), "1");
+  assert.equal(res.headers.get("x-cityscroll-group-epoch"), "2");
+  assert.deepEqual(Buffer.from(await res.arrayBuffer()), fx.payload, "served bytes are the published bytes");
+
+  const headRes = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${FACILITY_PATH}`, { method: "HEAD" }), env);
+  assert.equal(headRes.status, 200);
+  assert.equal(headRes.headers.get("content-length"), String(fx.payload.length));
+  assert.equal(await headRes.text(), "");
+  const notModified = await handleDataPlaneRequest(
+    new Request(`https://cityscroll.org/${FACILITY_PATH}`, { headers: { "if-none-match": `"${fx.payloadSha}"` } }),
+    env,
+  );
+  assert.equal(notModified.status, 304);
+
+  const originHeadRes = await handleDataPlaneRequest(
+    new Request(`https://cityscroll.org/data/releases/public/${FACILITY_GROUP}/head.json`),
+    env,
+  );
+  assert.equal(originHeadRes.status, 200);
+  assert.equal(originHeadRes.headers.get("cache-control"), "no-store");
+  const originHeadBytes = Buffer.from(await originHeadRes.arrayBuffer());
+  assert.deepEqual(originHeadBytes, fx.head);
+  const originHead = JSON.parse(originHeadBytes.toString("utf8"));
+  assert.equal(originHead.group_name, FACILITY_GROUP);
+  assert.equal(originHead.members[FACILITY_DATASET], fx.first.releaseId);
+
+  for (const [digest, expected] of [
+    [fx.payloadSha, fx.payload],
+    [fx.first.manifestFile.sha256, fx.first.manifest],
+    [fx.first.descriptorFile.sha256, fx.first.descriptor],
+  ]) {
+    assert.ok(originHead.objects.some((item) => item.sha256 === digest));
+    const objectRes = await handleDataPlaneRequest(
+      new Request(`https://cityscroll.org/data/releases/public/${FACILITY_GROUP}/objects/${digest}`),
+      env,
+    );
+    assert.equal(objectRes.status, 200);
+    assert.match(objectRes.headers.get("cache-control"), /immutable/);
+    const bytes = Buffer.from(await objectRes.arrayBuffer());
+    assert.equal(sha256(bytes), digest);
+    assert.deepEqual(bytes, expected);
+  }
+
+  const blockedObject = await handleDataPlaneRequest(
+    new Request(`https://cityscroll.org/data/releases/public/${FACILITY_GROUP}/objects/${"f".repeat(64)}`),
+    env,
+  );
+  assert.equal(blockedObject.status, 404);
+  assert.equal((await blockedObject.json()).error, "object_not_in_head");
+
+  // Roll forward, then roll back through the existing fenced head. Both serve their whole generation.
+  const secondPayload = facilityPayload("second");
+  const rolled = buildFacilityFixture({ nextPayload: secondPayload, rollbackTo: "first" });
+  const rolledEnv = facilityEnv(rolled.entries);
+  const restored = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${FACILITY_PATH}`), rolledEnv);
+  assert.equal(restored.status, 200);
+  assert.deepEqual(Buffer.from(await restored.arrayBuffer()), fx.payload, "rollback restores the earlier published bytes");
+  const rollbackHeadRes = await handleDataPlaneRequest(
+    new Request(`https://cityscroll.org/data/releases/public/${FACILITY_GROUP}/head.json`),
+    rolledEnv,
+  );
+  const rollbackHead = JSON.parse(Buffer.from(await rollbackHeadRes.arrayBuffer()).toString("utf8"));
+  assert.equal(rollbackHead.operation, "rollback");
+  assert.notEqual(rollbackHead.previous.group_id, rollbackHead.group_id);
+  assert.notEqual(rollbackHead.previous.members[FACILITY_DATASET], rollbackHead.members[FACILITY_DATASET]);
+  assert.equal(rollbackHead.members[FACILITY_DATASET], fx.first.releaseId);
+  assert.ok(rollbackHead.objects.some((item) => item.sha256 === fx.payloadSha));
+  assert.ok(rolled.headDoc.previous.objects.length >= 3);
+});
+
+test("facility_history rejects an invalid head, wrong digest and missing artifact without HTML fallback", async () => {
+  const fx = buildFacilityFixture();
+  const withHead = (mutate) => {
+    const doc = structuredClone(fx.headDoc);
+    mutate(doc);
+    return Buffer.from(JSON.stringify(doc));
+  };
+  const invalidHeads = {
+    "not JSON": Buffer.from("{not-json"),
+    "invalid UTF-8": Buffer.from([0x7b, 0xff, 0xfe, 0x7d]),
+    "JSON array": Buffer.from("[]"),
+    "wrong schema": withHead((doc) => { doc.schema = "cityscroll.data_plane_release_group.v1"; }),
+    "wrong namespace": withHead((doc) => { doc.namespace = "staging"; }),
+    "another group": withHead((doc) => { doc.group_name = "checkbook"; }),
+    "empty group id": withHead((doc) => { doc.group_id = ""; }),
+    "malformed descriptor digest": withHead((doc) => { doc.descriptor_sha256 = "not-a-digest"; }),
+    "generation zero": withHead((doc) => { doc.generation = 0; }),
+    "epoch zero": withHead((doc) => { doc.epoch = 0; }),
+    "no members": withHead((doc) => { delete doc.members; }),
+    "required member absent": withHead((doc) => { delete doc.members[FACILITY_DATASET]; }),
+    "empty member release": withHead((doc) => { doc.members[FACILITY_DATASET] = ""; }),
+  };
+  for (const [label, head] of Object.entries(invalidHeads)) {
+    const env = facilityEnv({ ...fx.entries, [`production/heads/${FACILITY_GROUP}.json`]: head });
+    const res = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${FACILITY_PATH}`), env);
+    assert.equal(res.status, 503, label);
+    assert.match(res.headers.get("content-type"), /^application\/json/, label);
+    assert.equal(res.headers.get("cache-control"), "no-store", label);
+    assert.equal((await res.json()).error, "data_plane_release_unavailable", label);
+  }
+
+  const tamperedPayload = Buffer.from(JSON.stringify({ ...JSON.parse(fx.payload.toString("utf8")), tampered: true }));
+  const wrongDigests = {
+    "descriptor bytes do not match the head digest": {
+      overrides: { [`production/objects/${fx.first.descriptorFile.sha256}`]: Buffer.from('{"tampered":true}') },
+    },
+    "manifest bytes do not match the descriptor digest": {
+      overrides: { [`production/objects/${fx.first.manifestFile.sha256}`]: Buffer.from('{"tampered":true}') },
+    },
+    "payload bytes do not match the manifest digest": {
+      overrides: { [`production/objects/${fx.payloadSha}`]: tamperedPayload },
+      tampered: tamperedPayload,
+    },
+    "head names another existing object digest": {
+      overrides: {
+        [`production/heads/${FACILITY_GROUP}.json`]: withHead((doc) => { doc.descriptor_sha256 = fx.payloadSha; }),
+      },
+    },
+    "descriptor names a wrong manifest digest": {
+      overrides: {
+        [`production/objects/${fx.first.manifestFile.sha256}`]: Buffer.from(JSON.stringify({
+          ...JSON.parse(fx.first.manifest.toString("utf8")),
+          file: { sha256: "0".repeat(64), bytes: fx.payload.length },
+        })),
+      },
+    },
+  };
+  for (const [label, { overrides, tampered }] of Object.entries(wrongDigests)) {
+    const env = facilityEnv({ ...fx.entries, ...overrides });
+    const res = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${FACILITY_PATH}`), env);
+    assert.equal(res.status, 503, label);
+    assert.equal(res.headers.get("cache-control"), "no-store", label);
+    const raw = Buffer.from(await res.arrayBuffer());
+    const body = JSON.parse(raw.toString("utf8"));
+    assert.equal(body.error, "data_plane_object_missing", label);
+    if (tampered) assert.notDeepEqual(raw, tampered, label);
+  }
+
+  const missingArtifacts = {
+    "descriptor missing": `production/objects/${fx.first.descriptorFile.sha256}`,
+    "manifest missing": `production/objects/${fx.first.manifestFile.sha256}`,
+    "payload missing": `production/objects/${fx.payloadSha}`,
+  };
+  for (const [label, key] of Object.entries(missingArtifacts)) {
+    const entries = { ...fx.entries };
+    delete entries[key];
+    const env = facilityEnv(entries);
+    const res = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${FACILITY_PATH}`), env);
+    assert.equal(res.status, 503, label);
+    assert.equal(res.headers.get("cache-control"), "no-store", label);
+    assert.equal((await res.json()).error, "data_plane_object_missing", label);
+  }
+
+  // Public object readback still refuses malformed digests and never serves HTML.
+  const badDigest = await handleDataPlaneRequest(
+    new Request(`https://cityscroll.org/data/releases/public/${FACILITY_GROUP}/objects/${"A".repeat(64)}`),
+    facilityEnv(fx.entries),
+  );
+  assert.equal(badDigest.status, 400);
+  const invalidApex = await handleDataPlaneRequest(
+    new Request(`https://cityscroll.org/${FACILITY_PATH}`),
+    facilityEnv({ ...fx.entries, [`production/heads/${FACILITY_GROUP}.json`]: invalidHeads["not JSON"] }),
+  );
+  assert.ok(invalidApex instanceof Response);
+  assert.equal(invalidApex.status, 503);
+  assert.match(invalidApex.headers.get("content-type"), /^application\/json/);
+  assert.doesNotMatch(await invalidApex.text(), /<html/i);
+});

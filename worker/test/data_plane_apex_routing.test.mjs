@@ -153,3 +153,26 @@ test("apex host serves migrated agency relationships JSON from the R2 data plane
   assert.equal(res.headers.get("etag"), `"${AGENCY_SHA}"`);
   assert.deepEqual(await res.json(), AGENCY_PAYLOAD);
 });
+
+test("apex host answers the facility history release path explicitly instead of serving the HTML mirror", async () => {
+  const empty = await worker.fetch(
+    new Request("https://cityscroll.org/data/facility_history_lookup.json"),
+    { DATA_PLANE_ENABLED: "true", DATA_PLANE_CHANNEL: "production", DATA_PLANE: makeR2Bucket({}) },
+    ctx,
+  );
+  assert.equal(empty.status, 503);
+  assert.match(empty.headers.get("content-type"), /^application\/json/);
+  assert.equal(empty.headers.get("cache-control"), "no-store");
+  const body = await empty.json();
+  assert.equal(body.error, "data_plane_release_unavailable");
+  assert.equal(body.group, "facility_history");
+
+  const api = await worker.fetch(
+    new Request("https://api.cityscroll.org/data/facility_history_lookup.json"),
+    { DATA_PLANE_ENABLED: "true", DATA_PLANE_CHANNEL: "production", DATA_PLANE: makeR2Bucket({}) },
+    ctx,
+  );
+  assert.equal(api.status, 503);
+  assert.match(api.headers.get("content-type"), /^application\/json/);
+  assert.equal((await api.json()).error, "data_plane_release_unavailable");
+});
