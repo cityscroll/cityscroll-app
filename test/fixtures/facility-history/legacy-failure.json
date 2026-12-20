@@ -1,0 +1,18 @@
+{
+  "schema": "cityscroll.facility_history.legacy_failure_fixture.v1",
+  "kind": "fixture",
+  "note": "Output recorded from the pre-change modules at the captured revision. The parcel values are the synthetic childcare fixture parcels, not live observations.",
+  "captured_revision": "c18e0d9c480d20013fb66318e3acc69f1f54a2a1",
+  "input": {
+    "provider_parcel_ids": ["3023670001", "3023800010"],
+    "second_facility_anchors": { "address": "250 Wythe Avenue, Brooklyn", "bbl": "3023800010" }
+  },
+  "observed": {
+    "site_history_for_parcel_ids": {
+      "parcel_ids": ["3023670001", "3023800010"],
+      "href": "/parcels/3023670001/",
+      "relation": "accepted_exact_parcel_membership"
+    },
+    "shelter_builder_with_second_facility_anchors": "Emmons anchor mismatch: address"
+  }
+}

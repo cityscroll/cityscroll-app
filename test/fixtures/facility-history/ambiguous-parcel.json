@@ -1,0 +1,20 @@
+{
+  "schema": "cityscroll.facility_history.replay_fixture.v1",
+  "kind": "fixture",
+  "note": "Synthetic replay fixture: two facilities on one parcel at one address. Every value is invented for the test.",
+  "input_revision": "fixture:ambiguous-parcel:v1",
+  "records": [
+    { "record_id": "doe-site-K950", "role": "site", "keys": [{ "namespace": "doe_site_id", "value": "K950" }, { "namespace": "address", "value": "77 Hall Street, Brooklyn" }, { "namespace": "bbl", "value": "3018790001" }], "effective_interval": { "start": "2021-09-01", "end": null }, "source_url": "https://www.example.org/fixture/doe-sites/K950", "page": 1, "observed_date": "2026-09-10" },
+    { "record_id": "doe-site-K951", "role": "site", "keys": [{ "namespace": "doe_site_id", "value": "K951" }, { "namespace": "address", "value": "77 Hall Street, Brooklyn" }, { "namespace": "bbl", "value": "3018790001" }], "effective_interval": { "start": "2022-09-01", "end": null }, "source_url": "https://www.example.org/fixture/doe-sites/K951", "page": 1, "observed_date": "2026-09-10" },
+    { "record_id": "lease-hall-street", "role": "proposed_lease", "keys": [{ "namespace": "cpc_key", "value": "N 270202 PXK" }, { "namespace": "address", "value": "77 Hall Street, Brooklyn" }, { "namespace": "bbl", "value": "3018790001" }], "effective_interval": { "start": "2027-01-01", "end": null }, "source_url": "https://www.example.org/fixture/cpc/N270202PXK.pdf", "page": 5, "observed_date": "2026-09-12" },
+    { "record_id": "parcel-only-record", "role": "procurement", "keys": [{ "namespace": "procurement_id", "value": "procurement:contract:CTFIXTURE0970" }, { "namespace": "bbl", "value": "3018790001" }], "effective_interval": { "start": "2023-01-01", "end": null }, "source_url": "https://www.example.org/fixture/contracts/CTFIXTURE0970", "page": null, "observed_date": "2026-09-10" }
+  ],
+  "expected": {
+    "facility_refs": ["doe_site_id:K950", "doe_site_id:K951"],
+    "joined": { "doe_site_id:K950": [], "doe_site_id:K951": [] },
+    "unjoined": {
+      "lease-hall-street": "ambiguous_multiple_facilities",
+      "parcel-only-record": "parcel_only"
+    }
+  }
+}
