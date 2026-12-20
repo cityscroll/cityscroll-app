@@ -169,6 +169,73 @@ def _raise_fenced_publisher_failure(result: StepResult, label: str) -> None:
     )
 
 
+PRODUCER_COMMIT_UNKNOWN = "producer_commit_unknown"
+PRODUCER_COMMIT_MISMATCH = "producer_commit_mismatch"
+
+
+def _snapshot_commit(script: Path) -> Optional[str]:
+    """Return the commit of the checkout the publisher script runs from.
+
+    The script must be tracked in a Git checkout whose tracked files match its
+    HEAD, so the commit describes the code that will run. Anything else (not a
+    checkout, an untracked script, local edits, Git unavailable) returns None.
+    Inherited GIT_* variables are dropped so a hook environment cannot point
+    the lookup at another repository.
+    """
+    script = Path(script).resolve()
+    git_env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+
+    def git(*args: str) -> Optional[str]:
+        try:
+            done = subprocess.run(
+                ["git", "-C", str(script.parent), *args],
+                capture_output=True, text=True, timeout=30, env=git_env, check=False,
+            )
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return done.stdout if done.returncode == 0 else None
+
+    if git("ls-files", "--error-unmatch", "--", script.name) is None:
+        return None
+    dirty = git("status", "--porcelain", "--untracked-files=no")
+    if dirty is None or dirty.strip():
+        return None
+    head = (git("rev-parse", "--verify", "HEAD^{commit}") or "").strip()
+    return head if len(head) == 40 and all(ch in "0123456789abcdef" for ch in head) else None
+
+
+def _resolve_producer_commit(
+    context: AssetExecutionContext,
+    script: str,
+    env: dict[str, str],
+    label: str,
+) -> Optional[str]:
+    """Name the producer from the publisher's own snapshot, never from a shared value.
+
+    CITYSCROLL_DATA_REVISION is optional. When set, it is an expectation: a
+    snapshot whose commit differs is refused without retries, because a run
+    stamped with it would name a producer that is not the code running.
+    Returns None (and logs) when the snapshot's commit cannot be established.
+    """
+    commit = _snapshot_commit(Path(script))
+    if commit is None:
+        context.log.warning(
+            f"{label} fenced publisher skipped: {script} is not a clean tracked file in a Git checkout, "
+            "so its producer commit cannot be established. The incumbent keeps serving."
+        )
+        return None
+    expected = env.get("CITYSCROLL_DATA_REVISION", "").strip()
+    if expected and expected != commit:
+        raise Failure(
+            description=(
+                f"{label} fenced publication refused: {PRODUCER_COMMIT_MISMATCH} "
+                f"(snapshot {commit}, CITYSCROLL_DATA_REVISION {expected})"
+            ),
+            allow_retries=False,
+        )
+    return commit
+
+
 def _raise_checkbook_publisher_failure(result: StepResult) -> None:
     """Fail the step without retries when the Checkbook publisher refused on purpose."""
     _raise_fenced_publisher_failure(result, "Checkbook")
@@ -182,13 +249,15 @@ def _maybe_publish_checkbook_head(
 ) -> dict[str, Any] | None:
     script = env.get("CITYSCROLL_CHECKBOOK_PUBLISHER_SCRIPT", "").strip()
     state_dir = env.get("CITYSCROLL_DATA_STATE_DIR", "").strip()
-    revision = env.get("CITYSCROLL_DATA_REVISION", "").strip()
-    if not script or not state_dir or not revision:
+    if not script or not state_dir:
         context.log.info("Checkbook fenced publisher not configured; skipping.")
         return None
     if not Path(script).is_file() or not (Path(state_dir) / "ledger.sqlite").is_file():
         context.log.info("Checkbook fenced publisher script or ledger absent; skipping.")
         return None
+    revision = _resolve_producer_commit(context, script, env, "Checkbook")
+    if revision is None:
+        return {"status": "skipped", "code": PRODUCER_COMMIT_UNKNOWN}
 
     try:
         tags = context.run.tags or {}
@@ -259,13 +328,15 @@ def _maybe_publish_land_head(
 ) -> dict[str, Any] | None:
     script = env.get("CITYSCROLL_LAND_PUBLISHER_SCRIPT", "").strip()
     state_dir = env.get("CITYSCROLL_DATA_STATE_DIR", "").strip()
-    revision = env.get("CITYSCROLL_DATA_REVISION", "").strip()
-    if not script or not state_dir or not revision:
+    if not script or not state_dir:
         context.log.info("Land fenced publisher not configured; skipping.")
         return None
     if not Path(script).is_file() or not (Path(state_dir) / "ledger.sqlite").is_file():
         context.log.info("Land fenced publisher script or ledger absent; skipping.")
         return None
+    revision = _resolve_producer_commit(context, script, env, "Land")
+    if revision is None:
+        return {"status": "skipped", "code": PRODUCER_COMMIT_UNKNOWN}
 
     try:
         tags = context.run.tags or {}
@@ -342,13 +413,15 @@ def _maybe_publish_procurement_head(
     """
     script = env.get("CITYSCROLL_PROCUREMENT_PUBLISHER_SCRIPT", "").strip()
     state_dir = env.get("CITYSCROLL_DATA_STATE_DIR", "").strip()
-    revision = env.get("CITYSCROLL_DATA_REVISION", "").strip()
-    if not script or not state_dir or not revision:
+    if not script or not state_dir:
         context.log.info("Procurement fenced publisher not configured; skipping.")
         return None
     if not Path(script).is_file() or not (Path(state_dir) / "ledger.sqlite").is_file():
         context.log.info("Procurement fenced publisher script or ledger absent; skipping.")
         return None
+    revision = _resolve_producer_commit(context, script, env, "Procurement")
+    if revision is None:
+        return {"status": "skipped", "code": PRODUCER_COMMIT_UNKNOWN}
 
     # The rebuild above wrote the award links, the read model and the Browse
     # query into this tree. The notice listings and the documents are never
@@ -451,21 +524,24 @@ def _maybe_publish_cohort_head(
     """Offer a cohort group to the installed fenced publisher when enabled.
 
     Gated on CITYSCROLL_COHORT_PUBLISHER_SCRIPT, CITYSCROLL_DATA_STATE_DIR,
-    CITYSCROLL_DATA_REVISION, and membership in the comma-separated allowlist
-    CITYSCROLL_COHORT_PUBLISHER_GROUPS. Leaves the incumbent untouched when
+    and membership in the comma-separated allowlist
+    CITYSCROLL_COHORT_PUBLISHER_GROUPS. The producer revision is read from the
+    script's own checkout (see `_resolve_producer_commit`). Leaves the incumbent untouched when
     unconfigured, absent, or reporting a no-op.
     """
     script = env.get("CITYSCROLL_COHORT_PUBLISHER_SCRIPT", "").strip()
     state_dir = env.get("CITYSCROLL_DATA_STATE_DIR", "").strip()
-    revision = env.get("CITYSCROLL_DATA_REVISION", "").strip()
     allowlist_raw = env.get("CITYSCROLL_COHORT_PUBLISHER_GROUPS", "").strip()
     allowed = {item.strip() for item in allowlist_raw.split(",") if item.strip()}
-    if not script or not state_dir or not revision or group not in allowed:
+    if not script or not state_dir or group not in allowed:
         context.log.info(f"{group} fenced publisher not configured; skipping.")
         return None
     if not Path(script).is_file() or not (Path(state_dir) / "ledger.sqlite").is_file():
         context.log.info(f"{group} fenced publisher script or ledger absent; skipping.")
         return None
+    revision = _resolve_producer_commit(context, script, env, group)
+    if revision is None:
+        return {"status": "skipped", "code": PRODUCER_COMMIT_UNKNOWN}
 
     try:
         tags = context.run.tags or {}

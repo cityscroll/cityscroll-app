@@ -12,6 +12,10 @@ from dagster import Failure, build_asset_context
 
 from cityscroll_dagster import assets
 from cityscroll_dagster.runner import StepResult
+try:
+    from snapshot_fixture import commit_snapshot
+except ImportError:  # run as `python -m unittest tests.<module>`
+    from tests.snapshot_fixture import commit_snapshot
 
 
 class LandPublisherHookTest(unittest.TestCase):
@@ -62,8 +66,10 @@ class LandPublisherHookTest(unittest.TestCase):
         self.assertEqual(res.metadata["land_delivery"].value, {})
         self.assertEqual(len(recorded), 3)
 
-        script = self.tmp / "land-publish.mjs"
+        script = self.tmp / "data" / "land-publish.mjs"
+        script.parent.mkdir(exist_ok=True)
         script.write_text("// stub\n", encoding="utf-8")
+        snapshot = commit_snapshot(script)
         state_dir = self.tmp / "state"
         state_dir.mkdir()
         (state_dir / "ledger.sqlite").write_text("", encoding="utf-8")
@@ -73,15 +79,17 @@ class LandPublisherHookTest(unittest.TestCase):
             extra_env={
                 "CITYSCROLL_LAND_PUBLISHER_SCRIPT": str(script),
                 "CITYSCROLL_DATA_STATE_DIR": str(state_dir),
-                "CITYSCROLL_DATA_REVISION": "b" * 40,
+                "CITYSCROLL_DATA_REVISION": snapshot,
             },
         )
         self.assertEqual(res_failed.metadata["land_delivery"].value, {})
         self.assertFalse(any("land-publish.mjs" in " ".join(c) for c in recorded_failed))
 
     def test_invoked_when_configured_and_builders_pass(self) -> None:
-        script = self.tmp / "land-publish.mjs"
+        script = self.tmp / "data" / "land-publish.mjs"
+        script.parent.mkdir(exist_ok=True)
         script.write_text("// stub\n", encoding="utf-8")
+        snapshot = commit_snapshot(script)
         state_dir = self.tmp / "state"
         state_dir.mkdir()
         (state_dir / "ledger.sqlite").write_text("", encoding="utf-8")
@@ -104,7 +112,7 @@ class LandPublisherHookTest(unittest.TestCase):
             extra_env={
                 "CITYSCROLL_LAND_PUBLISHER_SCRIPT": str(script),
                 "CITYSCROLL_DATA_STATE_DIR": str(state_dir),
-                "CITYSCROLL_DATA_REVISION": "b" * 40,
+                "CITYSCROLL_DATA_REVISION": snapshot,
             },
             tags={"cityscroll/admission": "manual", "cityscroll/land_run_key": "manual-land-test01"},
             script_behavior=ok_publish,
@@ -120,15 +128,17 @@ class LandPublisherHookTest(unittest.TestCase):
         self.assertEqual(res.metadata["land_delivery"].value["epoch"], 2)
 
     def test_refusal_disables_retries_while_crash_raises_runtime_error(self) -> None:
-        script = self.tmp / "land-publish.mjs"
+        script = self.tmp / "data" / "land-publish.mjs"
+        script.parent.mkdir(exist_ok=True)
         script.write_text("// stub\n", encoding="utf-8")
+        snapshot = commit_snapshot(script)
         state_dir = self.tmp / "state"
         state_dir.mkdir()
         (state_dir / "ledger.sqlite").write_text("", encoding="utf-8")
         env = {
             "CITYSCROLL_LAND_PUBLISHER_SCRIPT": str(script),
             "CITYSCROLL_DATA_STATE_DIR": str(state_dir),
-            "CITYSCROLL_DATA_REVISION": "b" * 40,
+            "CITYSCROLL_DATA_REVISION": snapshot,
         }
 
         refused = json.dumps({"schema": "cityscroll.land_installed_publisher.v1", "ok": False, "status": "refused", "code": "stale"})

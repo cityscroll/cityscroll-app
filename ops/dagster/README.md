@@ -67,18 +67,22 @@ installed fenced publisher that keeps its own group head. That call never
 writes the promoted group or its keys, so the promoted group keeps serving in
 every state below.
 
-The call is made only when all three settings are present:
+The call is made only when both settings are present:
 
 | Setting | Meaning |
 | --- | --- |
 | `CITYSCROLL_PROCUREMENT_PUBLISHER_SCRIPT` | Path of the installed publisher entry point |
 | `CITYSCROLL_DATA_STATE_DIR` | Directory outside any checkout that holds `ledger.sqlite` |
-| `CITYSCROLL_DATA_REVISION` | Full commit of the publisher's own repository |
+
+The producer commit passed as `--revision` is read from the script's own
+checkout; see [Producer commit](#producer-commit).
 
 | State | What the step does |
 | --- | --- |
 | A setting is unset | Logs `not configured` and makes no call |
 | The script or the ledger file is absent | Logs it and makes no call |
+| The script's producer commit cannot be established | Logs a warning, records `producer_commit_unknown`, makes no call |
+| `CITYSCROLL_DATA_REVISION` is set and names another commit | The step fails with `producer_commit_mismatch` and is not retried |
 | No verified notice listings and documents generation exists yet | Logs a warning, records `documents_generation_absent`, makes no call |
 | Scheduled run | Calls the publisher with `--admission scheduled` and `--schedule` set to the run's own schedule name |
 | Manual run | Calls it with `--admission manual` and no schedule |
@@ -121,7 +125,6 @@ another run may have rewritten.
 | `CITYSCROLL_COHORT_PUBLISHER_SCRIPT` | Path of the installed `cohort-publish.mjs` entry point |
 | `CITYSCROLL_COHORT_PUBLISHER_GROUPS` | Comma-separated allowlist of enabled groups (default empty) |
 | `CITYSCROLL_DATA_STATE_DIR` | Directory outside any checkout that holds `ledger.sqlite` |
-| `CITYSCROLL_DATA_REVISION` | Full commit of the publisher's own repository |
 
 When unset, absent, or when the group is not listed in
 `CITYSCROLL_COHORT_PUBLISHER_GROUPS`, the asset skips without invoking the
@@ -129,6 +132,23 @@ publisher and leaves the incumbent untouched. Refusals raise a non-retryable
 `Failure`; `no_due_slot` no-ops succeed cleanly. [The cohort hook tests](tests/test_cohort_publisher.py)
 cover every group and refusal path, and [the isolation tests](tests/test_cohort_publish_isolation.py)
 run the full job with each of the four groups refusing in turn.
+
+## Producer commit
+
+Every fenced publisher hook (Checkbook, Land, procurement and the cohort groups)
+stamps its call with the commit of the code that will run. The hook reads it
+from the Git checkout the configured publisher script lives in, so publishers
+installed from different snapshots each name their own commit as producer. The
+script must be tracked there and the checkout's tracked files must match its
+`HEAD`; otherwise the hook logs a warning, records `producer_commit_unknown` and
+makes no call, and the incumbent keeps serving.
+
+`CITYSCROLL_DATA_REVISION` is optional. When it is set, it is an expectation:
+a snapshot whose commit differs fails the step with `producer_commit_mismatch`
+and no retries, before the publisher is called.
+[The producer-commit tests](tests/test_producer_commit.py) cover the derivation,
+the mismatch refusal and each unestablishable case against real fixture
+checkouts.
 
 ## Local / Operator Setup
 
