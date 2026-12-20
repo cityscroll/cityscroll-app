@@ -12,8 +12,11 @@ from dagster import Failure, build_asset_context
 
 from cityscroll_dagster import assets
 from cityscroll_dagster.runner import StepResult
+try:
+    from snapshot_fixture import commit_snapshot
+except ImportError:  # run as `python -m unittest tests.<module>`
+    from tests.snapshot_fixture import commit_snapshot
 
-DATA_REV = "d" * 40
 
 
 def _ok_step(command: list[str], **kwargs) -> StepResult:
@@ -78,8 +81,10 @@ class CohortPublisherHookTests(unittest.TestCase):
         self.state_dir = self.root / "state"
         self.state_dir.mkdir()
         (self.state_dir / "ledger.sqlite").write_bytes(b"")
-        self.script = self.root / "cohort-publish.mjs"
+        self.script = self.root / "data" / "cohort-publish.mjs"
+        self.script.parent.mkdir()
         self.script.write_text("// stub\n")
+        self.data_revision = commit_snapshot(self.script)
 
     def tearDown(self) -> None:
         self._tmp.cleanup()
@@ -89,7 +94,7 @@ class CohortPublisherHookTests(unittest.TestCase):
             "CITYSCROLL_COHORT_PUBLISHER_SCRIPT": str(self.script),
             "CITYSCROLL_COHORT_PUBLISHER_GROUPS": groups,
             "CITYSCROLL_DATA_STATE_DIR": str(self.state_dir),
-            "CITYSCROLL_DATA_REVISION": DATA_REV,
+            "CITYSCROLL_DATA_REVISION": self.data_revision,
         }
 
     @staticmethod

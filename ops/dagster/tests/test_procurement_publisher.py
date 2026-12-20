@@ -32,11 +32,14 @@ from cityscroll_dagster.definitions import (
     procurement_fast_refresh_job,
 )
 from cityscroll_dagster.runner import StepResult
+try:
+    from snapshot_fixture import commit_snapshot
+except ImportError:  # run as `python -m unittest tests.<module>`
+    from tests.snapshot_fixture import commit_snapshot
 
 RUN_AT = "2026-12-14T23:15:00.000Z"
 STAGED_GROUP = "20261214T233500Z-aaaaaaaaaaaa"
 APP_REVISION = "c" * 40
-DATA_REVISION = "d" * 40
 PUBLISHER = "procurement-publish.mjs"
 SWITCHES = "tools/release_group_switches.mjs"
 # The publisher's own run key rule for a manual admission.
@@ -153,13 +156,14 @@ class ProcurementPublisherHookTest(unittest.TestCase):
         self.script = self.tmp / "data" / PUBLISHER
         self.script.parent.mkdir()
         self.script.write_text("// stub\n", encoding="utf-8")
+        self.data_revision = commit_snapshot(self.script)
         self.state_dir = self.tmp / "state"
         self.state_dir.mkdir()
         (self.state_dir / "ledger.sqlite").write_bytes(b"")
         self.configured = {
             "CITYSCROLL_PROCUREMENT_PUBLISHER_SCRIPT": str(self.script),
             "CITYSCROLL_DATA_STATE_DIR": str(self.state_dir),
-            "CITYSCROLL_DATA_REVISION": DATA_REVISION,
+            "CITYSCROLL_DATA_REVISION": self.data_revision,
         }
         env = {
             "CITYSCROLL_DAGSTER_WORKSPACE": str(self.workspace),
@@ -239,7 +243,7 @@ class ProcurementPublisherHookTest(unittest.TestCase):
                 result = self._run_scheduled(schedule, job, unset, env={
                     # Everything but the script is present: the script alone is the opt-in.
                     "CITYSCROLL_DATA_STATE_DIR": str(self.state_dir),
-                    "CITYSCROLL_DATA_REVISION": DATA_REVISION,
+                    "CITYSCROLL_DATA_REVISION": self.data_revision,
                 })
                 self.assertTrue(result.success)
                 self.assertEqual(unset.publisher_calls(), [])
@@ -260,7 +264,8 @@ class ProcurementPublisherHookTest(unittest.TestCase):
 
                 self.assertEqual(stable(configured.incumbent_chain()), stable(unset.commands))
 
-        for missing in self.configured:
+        # The revision is not an opt-in: it is read from the script's checkout.
+        for missing in ("CITYSCROLL_PROCUREMENT_PUBLISHER_SCRIPT", "CITYSCROLL_DATA_STATE_DIR"):
             with self.subTest(missing=missing):
                 run = RecordedRun()
                 delivery, log = self._hook({**self.configured, missing: "  "}, run)
@@ -297,7 +302,7 @@ class ProcurementPublisherHookTest(unittest.TestCase):
                 self.assertIn("--installed", command)
                 self.assertEqual(_flag(command, "--service-id"), "cityscroll-dagster")
                 self.assertEqual(_flag(command, "--admission"), "scheduled")
-                self.assertEqual(_flag(command, "--revision"), DATA_REVISION)
+                self.assertEqual(_flag(command, "--revision"), self.data_revision)
                 self.assertEqual(_flag(command, "--app-revision"), APP_REVISION)
                 self.assertEqual(_flag(command, "--state-dir"), str(self.state_dir))
                 self.assertEqual(_flag(command, "--origin"), "https://cityscroll.org")
@@ -320,7 +325,7 @@ class ProcurementPublisherHookTest(unittest.TestCase):
                 delivery = self._delivery(result)
                 self.assertEqual(delivery["schedule"], schedule.name)
                 self.assertEqual(delivery["admission"], "scheduled")
-                self.assertEqual(delivery["producer_commit"], DATA_REVISION)
+                self.assertEqual(delivery["producer_commit"], self.data_revision)
                 self.assertEqual((delivery["generation"], delivery["epoch"]), (3, 2))
         self.assertEqual(seen, {
             "procurement_6h_schedule": "procurement_6h_schedule",

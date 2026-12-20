@@ -32,6 +32,10 @@ from cityscroll_dagster.definitions import (
     procurement_fast_refresh_job,
 )
 from cityscroll_dagster.runner import StepResult, run_step
+try:
+    from snapshot_fixture import commit_snapshot
+except ImportError:  # run as `python -m unittest tests.<module>`
+    from tests.snapshot_fixture import commit_snapshot
 
 REPO = Path(__file__).resolve().parents[3]
 FIXTURE_HELPER = REPO / "test/helpers/procurement_producer_fixture.mjs"
@@ -605,12 +609,13 @@ class ProcurementProducerRealRebuildTest(unittest.TestCase):
         result = next(assets.cohort_procurement(build_asset_context()))
         self.assertEqual(result.metadata["checkbook_delivery"].value, {})
 
-        script = self.tmp / "checkbook-publish.mjs"
+        script = self.tmp / "checkbook-data" / "checkbook-publish.mjs"
+        script.parent.mkdir(exist_ok=True)
         script.write_text("#!/usr/bin/env node\n", encoding="utf-8")
+        snapshot = commit_snapshot(script)
         state_dir = self.tmp / "state"
         state_dir.mkdir()
         (state_dir / "ledger.sqlite").write_text("", encoding="utf-8")
-        revision = "a" * 40
         recorded: list[list[str]] = []
         real_run_step = assets.run_step
 
@@ -640,7 +645,7 @@ class ProcurementProducerRealRebuildTest(unittest.TestCase):
                 "PRODUCER_FIXTURE_SERIAL": "3",
                 "CITYSCROLL_CHECKBOOK_PUBLISHER_SCRIPT": str(script),
                 "CITYSCROLL_DATA_STATE_DIR": str(state_dir),
-                "CITYSCROLL_DATA_REVISION": revision,
+                "CITYSCROLL_DATA_REVISION": snapshot,
             },
         ), mock.patch.object(assets, "run_step", intercept):
             ctx = build_asset_context(run_tags={"cityscroll/admission": "manual", "cityscroll/checkbook_run_key": "manual-dagster-test001"})
@@ -650,13 +655,16 @@ class ProcurementProducerRealRebuildTest(unittest.TestCase):
         cmd = recorded[0]
         self.assertIn("--installed", cmd)
         self.assertIn("cityscroll-dagster", cmd)
+        self.assertEqual(cmd[cmd.index("--revision") + 1], snapshot)
         self.assertIn(str((self.workspace / "site/data/analytics_payments.json").resolve()), cmd)
         self.assertEqual(configured.metadata["checkbook_delivery"].value["group_id"], "20261217T120000Z-fixture12345")
         self.assertEqual(configured.metadata["checkbook_delivery"].value["epoch"], 2)
 
     def _run_with_checkbook_exit(self, stdout: str) -> BaseException:
-        script = self.tmp / "checkbook-publish.mjs"
+        script = self.tmp / "checkbook-data" / "checkbook-publish.mjs"
+        script.parent.mkdir(exist_ok=True)
         script.write_text("#!/usr/bin/env node\n", encoding="utf-8")
+        snapshot = commit_snapshot(script)
         state_dir = self.tmp / "state"
         state_dir.mkdir(exist_ok=True)
         (state_dir / "ledger.sqlite").write_text("", encoding="utf-8")
@@ -675,7 +683,7 @@ class ProcurementProducerRealRebuildTest(unittest.TestCase):
                 "PRODUCER_FIXTURE_SERIAL": "4",
                 "CITYSCROLL_CHECKBOOK_PUBLISHER_SCRIPT": str(script),
                 "CITYSCROLL_DATA_STATE_DIR": str(state_dir),
-                "CITYSCROLL_DATA_REVISION": "a" * 40,
+                "CITYSCROLL_DATA_REVISION": snapshot,
             },
         ), mock.patch.object(assets, "run_step", intercept):
             with self.assertRaises(BaseException) as raised:

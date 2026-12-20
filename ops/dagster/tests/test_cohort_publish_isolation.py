@@ -20,9 +20,12 @@ from dagster import AssetKey, DagsterInstance, build_run_status_sensor_context
 from cityscroll_dagster import assets, definitions
 from cityscroll_dagster.definitions import defs, full_civic_refresh_job, notify_on_run_failure
 from cityscroll_dagster.runner import StepResult
+try:
+    from snapshot_fixture import commit_snapshot
+except ImportError:  # run as `python -m unittest tests.<module>`
+    from tests.snapshot_fixture import commit_snapshot
 
 GROUPS = ("meetings", "entity_geo", "land_use", "civic")
-DATA_REV = "d" * 40
 # A fixed instant far beyond any run, so the optional steps never meet the
 # procurement margin and the test never reads the clock.
 CUTOFF = "4102444800"
@@ -109,8 +112,10 @@ class CohortPublishIsolationTest(unittest.TestCase):
         state = self.tmp / "state"
         state.mkdir()
         (state / "ledger.sqlite").write_bytes(b"")
-        self.publisher = self.tmp / "cohort-publish.mjs"
+        self.publisher = self.tmp / "data" / "cohort-publish.mjs"
+        self.publisher.parent.mkdir()
         self.publisher.write_text("// fixture\n", encoding="utf-8")
+        self.data_revision = commit_snapshot(self.publisher)
         self.notifier = self.tmp / "notify"
         self.notifier.write_text("", encoding="utf-8")
         self.heads = state / "heads"
@@ -125,7 +130,7 @@ class CohortPublishIsolationTest(unittest.TestCase):
             "CITYSCROLL_COHORT_PUBLISHER_SCRIPT": str(self.publisher),
             "CITYSCROLL_COHORT_PUBLISHER_GROUPS": ",".join(GROUPS),
             "CITYSCROLL_DATA_STATE_DIR": str(state),
-            "CITYSCROLL_DATA_REVISION": DATA_REV,
+            "CITYSCROLL_DATA_REVISION": self.data_revision,
             "CITYSCROLL_FAILURE_NOTIFY_BIN": str(self.notifier),
         }
         patcher = mock.patch.dict(os.environ, env)
