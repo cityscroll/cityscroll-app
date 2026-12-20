@@ -1,0 +1,52 @@
+{
+  "schema": "cityscroll.issue_portability.issue_fixture.v1",
+  "kind": "fixture",
+  "note": "Synthetic replay fixture for a second board and issue. Every record below is invented for the test and is not an observation of a live document, contract, or address.",
+  "issue": {
+    "slug": "cb1-daycare-fixture",
+    "title": "Kent Avenue daycare tracker (fixture)",
+    "summary": "Fixture records connected with the Kent Avenue daycare lease."
+  },
+  "board": { "board_id": "brooklyn-cb-01", "route": "/community-boards/brooklyn-cb-01/" },
+  "anchors": {
+    "fixture_record": "fixture:daycare-lease-001",
+    "board_ref": "community-board:brooklyn-cb-01",
+    "address": "Kent Avenue daycare fixture site"
+  },
+  "alias_sets": [
+    { "id": "site", "terms": ["Kent Avenue daycare"] },
+    { "id": "program", "terms": ["Kent Avenue child care center"] }
+  ],
+  "watches": [
+    { "id": "cb1-meeting-alias", "label": "CB1 meetings and daycare aliases", "lens": "meetings", "filter": { "communityBoard": "community-board:brooklyn-cb-01", "text_query": { "all": ["Kent Avenue daycare"] } } },
+    { "id": "fixture-record", "label": "Fixture record", "lens": "money", "filter": { "subject_refs_all": ["fixture:daycare-lease-001"] } }
+  ],
+  "source_links": [
+    { "label": "Community Board 1 meeting material", "href": "https://www.nyc.gov/site/brooklyncb1/meetings/meetings.page", "source_observation_ref": "fixture:cb1-meetings" }
+  ],
+  "location_evidence": { "address": "Kent Avenue daycare fixture site", "method": "fixture_exact_anchor", "source_observation_ref": "fixture:location" },
+  "coverage_statements": {
+    "board": "Community Board support or opposition is not asserted unless a retained formal board action supports it."
+  },
+  "presentation": {
+    "identity_line": "Fixture record fixture:daycare-lease-001 · Kent Avenue daycare fixture site"
+  },
+  "board_label": "Brooklyn CB1",
+  "documents": [
+    { "board_id": "brooklyn-cb-01", "document_id": "cb1-2026-05-12-minutes", "source_kind": "minutes", "meeting_date": "2026-05-12", "retrieval_date": "2026-09-10", "document_url": "https://www.nyc.gov/site/brooklyncb1/meetings/fixture-2026-05-12.pdf", "text": "Residents asked about the Kent Avenue daycare lease." },
+    { "board_id": "brooklyn-cb-01", "document_id": "cb1-2026-06-09-testimony", "source_kind": "testimony", "meeting_date": "2026-06-09", "retrieval_date": "2026-09-10", "document_url": "https://www.nyc.gov/site/brooklyncb1/meetings/fixture-2026-06-09.pdf", "text": "A speaker said the board approved the Kent Avenue child care center." },
+    { "board_id": "brooklyn-cb-01", "document_id": "cb1-2026-07-14-resolution", "source_kind": "resolution", "meeting_date": "2026-07-14", "retrieval_date": "2026-09-10", "document_url": "https://www.nyc.gov/site/brooklyncb1/meetings/fixture-2026-07-14.pdf", "text": "Resolution on the Kent Avenue daycare lease, adopted by vote of the full board." },
+    { "board_id": "brooklyn-cb-01", "document_id": "cb1-2026-07-14-hotel", "source_kind": "minutes", "meeting_date": "2026-07-14", "retrieval_date": "2026-09-10", "document_url": "https://www.nyc.gov/site/brooklyncb1/meetings/fixture-2026-07-14-hotel.pdf", "text": "A member compared the item with the Gold Star Inn and 3218 Emmons Avenue." },
+    { "board_id": "brooklyn-cb-15", "document_id": "cb15-2026-07-21-daycare", "source_kind": "formal_vote", "meeting_date": "2026-07-21", "retrieval_date": "2026-09-10", "document_url": "https://www.nyc.gov/site/brooklyncb15/meetings/fixture-2026-07-21.pdf", "text": "Another board voted on a Kent Avenue daycare item." },
+    { "board_id": "brooklyn-cb-01", "document_id": "cb1-2026-08-04-nourl", "source_kind": "minutes", "meeting_date": "2026-08-04", "retrieval_date": "2026-09-10", "document_url": "http://example.invalid/not-https.pdf", "text": "Kent Avenue daycare follow-up." }
+  ],
+  "expected": {
+    "hits": ["cb1-2026-05-12-minutes", "cb1-2026-06-09-testimony", "cb1-2026-07-14-resolution"],
+    "action_types": ["mention", "public_testimony", "formal_board_action"],
+    "excluded": {
+      "cb1-2026-07-14-hotel": "matches only another issue's aliases",
+      "cb15-2026-07-21-daycare": "another board's document",
+      "cb1-2026-08-04-nourl": "no https source document"
+    }
+  }
+}

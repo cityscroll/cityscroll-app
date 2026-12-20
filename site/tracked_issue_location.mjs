@@ -373,3 +373,22 @@ function coverageHTML(coverage) {
 export function renderTrackedIssueLocationHTML(location, coverage = null) {
   return `${locationHTML(location)}${coverageHTML(coverage)}`;
 }
+
+/**
+ * Static resident page for one tracked issue built by
+ * `capabilities/issue_portability.mjs#buildTrackedIssue`. Every issue-specific
+ * word — title, summary, identity line, links, watch action — comes from the
+ * built issue; this renderer names no issue, board, or alias of its own.
+ */
+export function renderTrackedIssuePageHTML(pack) {
+  if (!pack?.presentation || !pack?.registry) throw new TypeError("renderTrackedIssuePageHTML requires a built tracked issue");
+  const view = pack.presentation;
+  const sections = pack.registry.sections;
+  const pageEsc = (value) => esc(String(value ?? "").replace(/\s+/g, " ").trim());
+  const timeline = pack.events.map((event) => `<li data-event-type="${pageEsc(event.type)}"><a href="${pageEsc(event.canonical_href)}">${pageEsc(event.label)}</a>${event.date ? ` <time datetime="${pageEsc(event.date)}">${pageEsc(event.date)}</time>` : ""}<details><summary>Source observation</summary><p>${pageEsc(event.source_observation_ref)}${event.excerpt ? ` — ${pageEsc(event.excerpt)}` : ""}</p></details></li>`).join("");
+  const watches = pack.watches.map((watch) => `<li data-watch-id="${pageEsc(watch.id)}"><a href="/following/?lens=${encodeURIComponent(watch.lens)}">${pageEsc(watch.label)}</a><code>${pageEsc(JSON.stringify(watch.filter))}</code></li>`).join("");
+  const sourceLinks = pack.source_links.map((link) => `<li><a href="${pageEsc(link.href)}">${pageEsc(link.label)}</a><small> · ${pageEsc(link.source_observation_ref)}</small></li>`).join("");
+  const nav = view.nav_links.map((link) => `<a href="${pageEsc(link.href)}">${pageEsc(link.label)}</a>`).join(" · ");
+  const coverage = Object.values(pack.coverage || {}).map((line) => `<p>${pageEsc(line)}</p>`).join("");
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${pageEsc(pack.title)} · CityScroll</title><link rel="canonical" href="https://cityscroll.org${pageEsc(pack.routes.issue)}"></head><body><main id="main" data-civic-object-kind="monitor-pack" data-subject-ref="${pageEsc(pack.subject_ref)}"><p>Monitor pack</p><h1>${pageEsc(pack.title)}</h1><p>${pageEsc(view.summary)}</p><nav aria-label="Issue links">${nav}</nav><section id="identity" data-section="knows"><h2>${pageEsc(sections.knows)}</h2><p>${pageEsc(view.identity_line)}</p><details><summary>Sources</summary><ul>${sourceLinks}</ul></details></section><section id="timeline"><h2>${pageEsc(sections.timeline)}</h2><ol>${timeline}</ol></section><section id="watches" data-section="watch"><h2>${pageEsc(sections.watch)}</h2><ul>${watches}</ul><button type="button" ${view.watch_action_attribute}>${pageEsc(view.watch_action_label)}</button></section><section id="coverage" data-section="not_yet_covered"><h2>${pageEsc(sections.not_yet_covered)}</h2>${coverage}</section></main></body></html>`;
+}

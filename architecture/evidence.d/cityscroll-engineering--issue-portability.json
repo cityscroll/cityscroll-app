@@ -1,0 +1,29 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/issue-portability",
+  "status": "implemented",
+  "fingerprint": "issue-portability.v1",
+  "updated_at": "2026-12-19T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "issue-portability-capability",
+      "path": "capabilities/issue_portability.mjs"
+    },
+    {
+      "id": "issue-portability-board-slice-adapter",
+      "path": "site/board_document_issue_slice.mjs"
+    },
+    {
+      "id": "issue-portability-emmons-adapter",
+      "path": "site/emmons_shelter_monitor_pack.mjs"
+    },
+    {
+      "id": "issue-portability-page-renderer",
+      "path": "site/tracked_issue_location.mjs"
+    },
+    {
+      "id": "issue-portability-tests",
+      "path": "test/issue-portability.test.mjs"
+    }
+  ]
+}
