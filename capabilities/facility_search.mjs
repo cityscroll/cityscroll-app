@@ -34,18 +34,18 @@ export const FACILITY_SEARCH_CONSUMER_SCHEMA = "cityscroll.facility_search_consu
 export const FACILITY_HISTORY_PRODUCER_SCHEMA = "cityscroll.facility_history.v1";
 
 export function facilityBriefPath(siteCode) {
-  const code = clean(siteCode, 60);
+  const code = facilitySearchClean(siteCode, 60);
   return code ? `${FACILITY_SEARCH_BRIEF_PATH}?site=${encodeURIComponent(code)}` : null;
 }
 
 export function isFacilityBriefHref(value) {
-  const href = clean(value, 600);
+  const href = facilitySearchClean(value, 600);
   const prefix = `${FACILITY_SEARCH_BRIEF_URL}?site=`;
   return href.startsWith(prefix) && /^[A-Za-z0-9_-]+$/.test(href.slice(prefix.length));
 }
 
 export function facilityBriefHref(siteCode, base = FACILITY_SEARCH_BRIEF_URL) {
-  const code = clean(siteCode, 60);
+  const code = facilitySearchClean(siteCode, 60);
   return code ? `${base}?site=${encodeURIComponent(code)}` : null;
 }
 
@@ -58,7 +58,7 @@ export function normalizeFacilityLookupQuery(value) {
     .trim();
 }
 
-const SEARCH_TEXT_MAX_LENGTH = 8_000;
+const FACILITY_SEARCH_TEXT_MAX_LENGTH = 8_000;
 const EXACT_METHODS = new Set(["site_record", "exact_source_identifier", "exact_address_and_parcel"]);
 const SOURCE_KEY_NAMESPACES = new Set([
   ...FACILITY_IDENTITY_NAMESPACES,
@@ -76,7 +76,7 @@ const ALIAS_ORDER = new Map([
   ["address", 3],
   ["bbl", 4],
 ]);
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const FACILITY_SEARCH_ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const EMPTY_MATCH = Object.freeze({
   matched: false,
   source_keys: Object.freeze([]),
@@ -87,7 +87,7 @@ const EMPTY_MATCH = Object.freeze({
 });
 const PROJECTION_INDEX = new WeakMap();
 
-function clean(value, max = 240) {
+function facilitySearchClean(value, max = 240) {
   return String(value ?? "")
     .replace(/[\u0000-\u001f\u007f]/g, " ")
     .replace(/\s+/g, " ")
@@ -103,36 +103,36 @@ function normalizedKey(namespace, value) {
 
 function validEdge(edge) {
   if (!edge || typeof edge !== "object") return null;
-  if (clean(edge.status, 40) !== "accepted") return null;
+  if (facilitySearchClean(edge.status, 40) !== "accepted") return null;
   if (!EXACT_METHODS.has(edge?.relationship_evidence?.method)) return null;
-  if (!clean(edge.record_id)) return null;
-  if (!/^https:\/\/\S+$/.test(clean(edge.source_url, 600))) return null;
+  if (!facilitySearchClean(edge.record_id)) return null;
+  if (!/^https:\/\/\S+$/.test(facilitySearchClean(edge.source_url, 600))) return null;
   if (!(edge.page === null || (Number.isInteger(edge.page) && edge.page >= 1))) return null;
   const observed = String(edge.observed_date ?? "").trim();
-  if (!ISO_DATE.test(observed)) return null;
+  if (!FACILITY_SEARCH_ISO_DATE.test(observed)) return null;
   const startRaw = String(edge.effective_interval?.start ?? "").trim();
   const endRaw = String(edge.effective_interval?.end ?? "").trim();
   const start = startRaw || null;
   const end = endRaw || null;
-  if ((start && !ISO_DATE.test(start)) || (end && !ISO_DATE.test(end))) return null;
+  if ((start && !FACILITY_SEARCH_ISO_DATE.test(start)) || (end && !FACILITY_SEARCH_ISO_DATE.test(end))) return null;
   if (start && end && start > end) return null;
-  const namespace = clean(edge.id_namespace, 40);
+  const namespace = facilitySearchClean(edge.id_namespace, 40);
   const value = normalizeFacilityKey(namespace, edge.source_identifier);
   if (!value) return null;
-  const role = clean(edge.role, 40);
+  const role = facilitySearchClean(edge.role, 40);
   if (!FACILITY_EDGE_ROLES.includes(role)) return null;
   if (EXCLUDED_ROLES.has(role) || !SOURCE_KEY_NAMESPACES.has(namespace)) {
     return Object.freeze({ ignored: true });
   }
   return Object.freeze({
     ignored: false,
-    record_id: clean(edge.record_id),
+    record_id: facilitySearchClean(edge.record_id),
     id_namespace: namespace,
     source_identifier: value,
     source_key: `${namespace}:${value}`,
     role,
     effective_interval: Object.freeze({ start, end }),
-    source_url: clean(edge.source_url, 600),
+    source_url: facilitySearchClean(edge.source_url, 600),
     page: edge.page,
     observed_date: observed,
     method: edge.relationship_evidence.method,
@@ -161,7 +161,7 @@ function aliasesForFacility(facility) {
   for (const edge of facility.edges) {
     if (!ALIAS_NAMESPACES.has(edge.id_namespace)) continue;
     for (const variant of exactIdentifierVariants([edge.source_identifier])) {
-      const value = clean(variant, 240);
+      const value = facilitySearchClean(variant, 240);
       if (value) entries.push({ namespace: edge.id_namespace, value });
     }
   }
@@ -184,10 +184,10 @@ function projectionFromHistory(input) {
   let rejectedEdges = 0;
   let ignoredEdges = 0;
   for (const facility of Array.isArray(history.facilities) ? history.facilities : []) {
-    const namespace = clean(facility?.id_namespace, 40);
+    const namespace = facilitySearchClean(facility?.id_namespace, 40);
     const value = normalizeFacilityKey(namespace, facility?.source_identifier);
     if (!FACILITY_IDENTITY_NAMESPACES.includes(namespace) || !value
-      || clean(facility?.facility_ref) !== `${namespace}:${value}`) {
+      || facilitySearchClean(facility?.facility_ref) !== `${namespace}:${value}`) {
       rejectedEdges += 1;
       continue;
     }
@@ -218,7 +218,7 @@ function projectionFromHistory(input) {
       facility_ref: `${namespace}:${value}`,
       id_namespace: namespace,
       source_identifier: value,
-      label: clean(facility?.label, 240) || null,
+      label: facilitySearchClean(facility?.label, 240) || null,
       edges: Object.freeze(edges),
       aliases: aliasesForFacility({ edges }),
     });
@@ -289,7 +289,7 @@ function projectionFromHistory(input) {
     schema: FACILITY_SEARCH_SCHEMA,
     version: FACILITY_SEARCH_VERSION,
     receipt: FACILITY_SEARCH_RECEIPT,
-    input_revision: clean(history.input_revision) || null,
+    input_revision: facilitySearchClean(history.input_revision) || null,
     source,
     coverage: Object.freeze({ state: FACILITY_SEARCH_COVERAGE_STATE }),
     counts,
@@ -372,31 +372,31 @@ function isFullFacilityRelease(input) {
 }
 
 function siteCodeOf(value) {
-  return clean(value, 80).toLocaleUpperCase("en-US");
+  return facilitySearchClean(value, 80).toLocaleUpperCase("en-US");
 }
 
 function isoDateOrNull(value) {
-  const text = clean(value, 40);
-  return ISO_DATE.test(text) ? text : null;
+  const text = facilitySearchClean(value, 40);
+  return FACILITY_SEARCH_ISO_DATE.test(text) ? text : null;
 }
 
 function validReleaseRecord(record) {
   if (!record || typeof record !== "object") return false;
-  if (!clean(record.record_id)) return false;
-  if (!/^https:\/\/\S+$/.test(clean(record.source_url, 600))) return false;
+  if (!facilitySearchClean(record.record_id)) return false;
+  if (!/^https:\/\/\S+$/.test(facilitySearchClean(record.source_url, 600))) return false;
   if (!(record.page === null || record.page === undefined || (Number.isInteger(record.page) && record.page >= 1))) return false;
-  if (!ISO_DATE.test(clean(record.observed_date, 10))) return false;
+  if (!FACILITY_SEARCH_ISO_DATE.test(facilitySearchClean(record.observed_date, 10))) return false;
   if (!Array.isArray(record.keys)) return false;
   const span = record.effective_interval || {};
-  const start = clean(span.start, 10) || null;
-  const end = clean(span.end, 10) || null;
-  if ((start && !ISO_DATE.test(start)) || (end && !ISO_DATE.test(end))) return false;
+  const start = facilitySearchClean(span.start, 10) || null;
+  const end = facilitySearchClean(span.end, 10) || null;
+  if ((start && !FACILITY_SEARCH_ISO_DATE.test(start)) || (end && !FACILITY_SEARCH_ISO_DATE.test(end))) return false;
   if (start && end && start > end) return false;
   return true;
 }
 
 function normalizeAddressQuery(value) {
-  return clean(value, 240).toLocaleUpperCase("en-US").replace(/[.,#]/g, " ").replace(/\s+/g, " ").trim();
+  return facilitySearchClean(value, 240).toLocaleUpperCase("en-US").replace(/[.,#]/g, " ").replace(/\s+/g, " ").trim();
 }
 
 function projectionFromRelease(release) {
@@ -413,24 +413,24 @@ function projectionFromRelease(release) {
     const siteCode = siteCodeOf(site?.site_code);
     if (!siteCode || seenSites.has(siteCode)) throw new Error(`facility release has duplicate or empty site code: ${site?.site_code}`);
     seenSites.add(siteCode);
-    const bbl = clean(site?.bbl, 20) || null;
+    const bbl = facilitySearchClean(site?.bbl, 20) || null;
     if (bbl && !/^\d{10}$/.test(bbl)) throw new Error(`facility release site ${siteCode} has an invalid BBL`);
     if (bbl) {
       if (bblOwners.has(bbl)) throw new Error(`facility release allocates BBL ${bbl} to more than one site`);
       bblOwners.set(bbl, siteCode);
     }
-    sites.push({ siteCode, bbl, address: clean(site?.address, 240) || null, site });
+    sites.push({ siteCode, bbl, address: facilitySearchClean(site?.address, 240) || null, site });
   }
   const subjects = new Map();
   for (const subject of release.subjects) {
-    const id = clean(subject?.id, 200);
+    const id = facilitySearchClean(subject?.id, 200);
     if (!id || subjects.has(id)) throw new Error(`facility release has duplicate or empty subject: ${subject?.id}`);
     subjects.set(id, subject);
     const subjectSite = siteCodeOf(subject?.source_id) || (Array.isArray(subject?.codes) ? siteCodeOf(subject.codes[0]) : "");
     if (!subjectSite) continue;
     const site = sites.find((entry) => entry.siteCode === subjectSite);
     if (!site) throw new Error(`facility release subject ${id} has no site row`);
-    const subjectBbls = Array.isArray(subject?.bbls) ? subject.bbls.map((value) => clean(value, 20)) : [];
+    const subjectBbls = Array.isArray(subject?.bbls) ? subject.bbls.map((value) => facilitySearchClean(value, 20)) : [];
     if (subjectBbls.some((value) => !/^\d{10}$/.test(value))) throw new Error(`facility release subject ${id} has an invalid BBL`);
     if (subjectBbls.length > 1) throw new Error(`facility release subject ${id} has more than one BBL`);
     if (subjectBbls.length === 1 && subjectBbls[0] !== site.bbl) {
@@ -450,21 +450,21 @@ function projectionFromRelease(release) {
     ));
     const addresses = uniqueAliases([
       ...(site.address ? [{ namespace: "address", value: site.address }] : []),
-      ...((subject?.addresses || []).map((value) => ({ namespace: "address", value: clean(value, 240) }))),
+      ...((subject?.addresses || []).map((value) => ({ namespace: "address", value: facilitySearchClean(value, 240) }))),
     ].filter((entry) => entry.value));
-    const names = uniqueAliases((subject?.names || []).map((value) => ({ namespace: "operator", value: clean(value, 240) })).filter((entry) => entry.value));
+    const names = uniqueAliases((subject?.names || []).map((value) => ({ namespace: "operator", value: facilitySearchClean(value, 240) })).filter((entry) => entry.value));
     const facility = {
       facility_ref: `doe_site_id:${site.siteCode}`,
       id_namespace: "doe_site_id",
       source_identifier: site.siteCode,
       site_code: site.siteCode,
-      label: clean(subject?.label, 240) || clean(site.siteCode, 240),
+      label: facilitySearchClean(subject?.label, 240) || facilitySearchClean(site.siteCode, 240),
       addresses,
       names,
       bbl: site.bbl,
       cpc_keys: [],
       href: facilityBriefHref(site.siteCode),
-      source_urls: [site.site?.address_source_url, site.site?.bbl_source_url].filter((value) => /^https:\/\/\S+$/.test(clean(value, 600))),
+      source_urls: [site.site?.address_source_url, site.site?.bbl_source_url].filter((value) => /^https:\/\/\S+$/.test(facilitySearchClean(value, 600))),
       edges: [],
     };
     facilityBySite.set(site.siteCode, facility);
@@ -479,19 +479,19 @@ function projectionFromRelease(release) {
       rejectedEdges += 1;
       continue;
     }
-    const role = clean(record.role, 40);
+    const role = facilitySearchClean(record.role, 40);
     if (EXCLUDED_ROLES.has(role)) {
       ignoredEdges += 1;
       continue;
     }
-    const keys = record.keys.filter((key) => key && SOURCE_KEY_NAMESPACES.has(clean(key.namespace, 40)) && normalizeFacilityKey(clean(key.namespace, 40), key.value));
+    const keys = record.keys.filter((key) => key && SOURCE_KEY_NAMESPACES.has(facilitySearchClean(key.namespace, 40)) && normalizeFacilityKey(facilitySearchClean(key.namespace, 40), key.value));
     if (!keys.length) {
       rejectedEdges += 1;
       continue;
     }
     let matches = new Map();
     for (const key of keys) {
-      const namespace = clean(key.namespace, 40);
+      const namespace = facilitySearchClean(key.namespace, 40);
       const normalized = normalizeFacilityKey(namespace, key.value);
       const sourceKey = `${namespace}:${normalized}`;
       if (namespace === "doe_site_id") {
@@ -517,21 +517,21 @@ function projectionFromRelease(release) {
       continue;
     }
     facility.edges.push(Object.freeze({
-      record_id: clean(record.record_id),
+      record_id: facilitySearchClean(record.record_id),
       role: role || "site",
       effective_interval: Object.freeze({
-        start: clean(record.effective_interval?.start, 10) || null,
-        end: clean(record.effective_interval?.end, 10) || null,
+        start: facilitySearchClean(record.effective_interval?.start, 10) || null,
+        end: facilitySearchClean(record.effective_interval?.end, 10) || null,
       }),
-      source_url: clean(record.source_url, 600),
+      source_url: facilitySearchClean(record.source_url, 600),
       page: record.page ?? null,
-      observed_date: clean(record.observed_date, 10),
+      observed_date: facilitySearchClean(record.observed_date, 10),
       method: role === "site" && keys.some((key) => key.namespace === "doe_site_id") ? "site_record" : "exact_source_identifier",
     }));
     for (const key of keys) {
-      const namespace = clean(key.namespace, 40);
+      const namespace = facilitySearchClean(key.namespace, 40);
       if (namespace === "cpc_key") {
-        const value = clean(key.value, 240);
+        const value = facilitySearchClean(key.value, 240);
         if (value && !facility.cpc_keys.includes(value)) facility.cpc_keys.push(value);
       }
     }
@@ -588,7 +588,7 @@ function projectionFromRelease(release) {
       facility.label,
     ];
     for (const query of rawQueries) {
-      const cleaned = clean(query, 240);
+      const cleaned = facilitySearchClean(query, 240);
       const normalized = normalizeFacilityLookupQuery(cleaned);
       if (!cleaned || !normalized) continue;
       const key = `${normalized}\u0000${facility.site_code}`;
@@ -626,8 +626,8 @@ function projectionFromRelease(release) {
     schema: FACILITY_SEARCH_SCHEMA,
     version: FACILITY_SEARCH_VERSION,
     receipt: FACILITY_SEARCH_RECEIPT,
-    input_revision: clean(release.build_commit) || clean(release.release?.id) || null,
-    producer_build_commit: clean(release.build_commit) || null,
+    input_revision: facilitySearchClean(release.build_commit) || facilitySearchClean(release.release?.id) || null,
+    producer_build_commit: facilitySearchClean(release.build_commit) || null,
     source: "release",
     coverage: Object.freeze({ state: FACILITY_SEARCH_COVERAGE_STATE }),
     counts,
@@ -679,7 +679,7 @@ export function buildFacilitySearchConsumerBytes(input, { buildCommit = null, pr
   if (release.schema !== FACILITY_HISTORY_PRODUCER_SCHEMA) {
     throw new Error(`unknown facility release schema: ${String(release.schema ?? "(missing)")}`);
   }
-  const producerCommit = clean(release.build_commit, 40);
+  const producerCommit = facilitySearchClean(release.build_commit, 40);
   if (!/^[a-f0-9]{40}$/.test(producerCommit)) {
     throw new Error("facility release build_commit must be a full lowercase git SHA");
   }
@@ -753,7 +753,7 @@ function collectLandKeys(row = {}) {
   }
   for (const field of ["ulurp_numbers", "ceqr_number"]) {
     const raw = row?.[field];
-    const parts = Array.isArray(raw) ? raw : clean(raw, 600).split(/[;,]/);
+    const parts = Array.isArray(raw) ? raw : facilitySearchClean(raw, 600).split(/[;,]/);
     for (const part of parts) add("cpc_key", part);
   }
   return [...keys.values()].sort((left, right) => left.source_key.localeCompare(right.source_key, "en-US"));
@@ -803,7 +803,7 @@ function matchFacilityProjection(projection, keys) {
     facility_refs: Object.freeze(facilityRefs),
     facility_links: Object.freeze(facilityRefs.map((ref) => links.get(ref)).filter(Boolean)),
     coverage: Object.freeze({ state: FACILITY_SEARCH_COVERAGE_STATE }),
-    input_revision: clean(projection.input_revision) || null,
+    input_revision: facilitySearchClean(projection.input_revision) || null,
   });
 }
 
@@ -825,7 +825,7 @@ function enrichDocument({
     .join(" ")
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, SEARCH_TEXT_MAX_LENGTH);
+    .slice(0, FACILITY_SEARCH_TEXT_MAX_LENGTH);
   const siteHistory = siteHistoryForRecord({
     parcel_ids: Array.isArray(parcelIds) ? parcelIds : [],
     facility_links: match.facility_links,

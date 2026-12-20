@@ -20,7 +20,7 @@
 
 export const PRINTED_CONTRACT_IDENTIFIER_RECEIPT = "printed_contract_identifier_v1";
 
-const clean = (value, max = 240) => String(value ?? "")
+const printedIdentifierClean = (value, max = 240) => String(value ?? "")
   .normalize("NFKC")
   .replace(/[\u0000-\u001f\u007f]/g, " ")
   .replace(/\s+/g, " ")
@@ -34,12 +34,12 @@ const PRINTED_CONTRACT = /^CT1[-‐‑‒–](\d{3})[-‐‑‒–](\d{11})$/;
 const COMPACT_CONTRACT = /^CT1(\d{3})(\d{11})$/;
 
 export function normalizeSearchIdentifier(value) {
-  const normalized = clean(value, 240).toLocaleUpperCase("en-US").replace(/[^A-Z0-9]/g, "");
+  const normalized = printedIdentifierClean(value, 240).toLocaleUpperCase("en-US").replace(/[^A-Z0-9]/g, "");
   return normalized || null;
 }
 
 function contractSegments(value) {
-  const text = clean(value, 64).toLocaleUpperCase("en-US");
+  const text = printedIdentifierClean(value, 64).toLocaleUpperCase("en-US");
   const printed = text.match(PRINTED_CONTRACT);
   if (printed) return { form: "printed", agency: printed[1], serial: printed[2] };
   const compact = text.match(COMPACT_CONTRACT);
@@ -60,7 +60,7 @@ export function printedContractDisplayVariant(value) {
  * prefixes, or a number embedded in a longer query).
  */
 export function probePrintedContractIdentifier(value) {
-  const input = clean(value, 240);
+  const input = printedIdentifierClean(value, 240);
   const segments = contractSegments(input);
   if (!segments) return null;
   const key = `CT1${segments.agency}${segments.serial}`;
@@ -74,7 +74,7 @@ export function probePrintedContractIdentifier(value) {
 }
 
 function displayVariant(value) {
-  const text = clean(value, 240).toLocaleUpperCase("en-US");
+  const text = printedIdentifierClean(value, 240).toLocaleUpperCase("en-US");
   const application = text.match(/^([CN])\s*(\d{6})\s*([A-Z]{3})$/);
   if (application) return `${application[1]} ${application[2]} ${application[3]}`;
   const matter = text.match(/^(LU|RES)\s*(\d{4})\s*[- ]\s*(\d{4})$/);
@@ -87,12 +87,12 @@ export function exactIdentifierVariants(values) {
   const output = [];
   const seen = new Set();
   const sourceValues = (Array.isArray(values) ? values : [values])
-    .flatMap((value) => clean(value, 240).split(/[;,]/));
+    .flatMap((value) => printedIdentifierClean(value, 240).split(/[;,]/));
   for (const value of sourceValues) {
-    const raw = clean(value, 240);
+    const raw = printedIdentifierClean(value, 240);
     if (!raw) continue;
     for (const variant of [raw, displayVariant(raw)]) {
-      const item = clean(variant, 240);
+      const item = printedIdentifierClean(variant, 240);
       const key = item.toLocaleUpperCase("en-US");
       if (item && !seen.has(key)) {
         seen.add(key);
