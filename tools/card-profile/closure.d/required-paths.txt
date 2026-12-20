@@ -113,6 +113,7 @@ capabilities/mcp_tool_declarations.mjs
 capabilities/mcp_usage_observation.mjs
 capabilities/meeting_availability.mjs
 capabilities/meetings.mjs
+capabilities/name_recall.mjs
 capabilities/notice_get.mjs
 capabilities/notice_search.mjs
 capabilities/people_organizations.mjs
