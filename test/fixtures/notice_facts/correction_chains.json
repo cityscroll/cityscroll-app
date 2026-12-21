@@ -1,0 +1,91 @@
+{
+  "schema_version": "notice-correction-chains.v1",
+  "snapshot_date": "2026-12-04",
+  "source_dataset": "dg92-zbpx",
+  "notices": [
+    {
+      "request_id": "20250811008",
+      "publication_date": "2025-08-25",
+      "due_date": "2025-09-26",
+      "agency_name": "Transportation",
+      "section_name": "Procurement",
+      "pin": "84125P0012",
+      "short_title": "Lead Paint Removal Operations and Environmental Remediation, Citywide",
+      "evidence_text": "The Agency is seeking an appropriately qualified vendor to provide Independent Monitoring of Lead Paint Removal Operations and Environmental Remediation Projects at Various Bridge Locations, Citywide. as described in the RFP. The selected prime consultant should have at least 51% of the total contract hours to be considered a Prime Consultant. This RFP is released through PASSPort, New York City's online procurement portal, as an RFx. Responses to this RFP/RFx must be submitted via PASSPort. To access the RFP, vendors should visit the PASSPort Public Portal. To reach the Public Portal, visit the following site: https://passport.cityofnewyork.us/page.aspx/en/rfp/request_browse_public Or https://www.nyc.gov/site/mocs/passport/about-passport.page Then click on the rectangle captioned 'Procurement Navigator,' whereupon you will arrive at the Portal. To quickly locate the RFP, insert the following EPIN: 84125P0012, into the Keyword search field, then click search. In order to respond to the RFP, vendors must create an account within the PASSPort system if they have not already done so. Any inquiries concerning this RFP should be directed by email to agency contact udommaraju@dot.nyc.gov, under the subject line EPIN: 84125P0012-Lead Paint Removal Operations and Environmental Remediation, Citywide. Submit your response to this RFP prior to the due date, 09/26/2025 by 2:00 P.M.",
+      "evidence_sha256": "ac08f83d0463e4edb9b5784304c12ac6cc20e4e94f16892f3982c22f88092f9c",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20250811008"
+    },
+    {
+      "request_id": "20250911019",
+      "publication_date": "2025-09-18",
+      "due_date": "2025-10-03",
+      "agency_name": "Transportation",
+      "section_name": "Procurement",
+      "pin": "84125P0012",
+      "short_title": "84125P0012-Lead Paint Removal Operations and Environmental Remediation, Citywide",
+      "evidence_text": "This ad was originally posted on 8/25/25 https://a856-cityrecord.nyc.gov/RequestDetail/20250811008. The RFP remains unchanged, however due to PASSPort limitations in re-releasing online, this solicitation has been re-published. The services to be procured are for Independent Monitoring of Lead Paint Removal Operations and Environmental Remediation Projects at Various Bridge Locations This Procurement is subject to participation goals for Minority-Owned Business Enterprises (MBEs) as required by Section 6-129 of the New York Administrative Code. The M/WBE goal for this project is 30%. A Pre-Proposal Conference (Optional) has been scheduled for September 9,2025, at 10:00 AM through Zoom. Proposers who wish to attend the Zoom Conference meeting can access by using the Zoom Link provided in the 'Prepare RFX' Section - SETUP Tab - Pre-Proposal/Pre-Bid Conference Section in PASSPort. This Request for Proposals (RFP) is available through PASSPort, New York City's online procurement portal. Responses to this RFP must be submitted via PASSPort. To access the RFP, vendors should visit the PASSPort public Portal at https://passport.cityofnewyork.us/page.aspx/en/rfp/request_browse_public",
+      "evidence_sha256": "3bcb7c6c8a959553d97430e9ac45edcd097afeedc905678bfbb4e406f3c05bde",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20250911019"
+    },
+    {
+      "request_id": "20251119033",
+      "publication_date": "2025-11-26",
+      "due_date": "2025-12-08",
+      "agency_name": "Probation",
+      "section_name": "Procurement",
+      "pin": "78126N0001",
+      "short_title": "Neighborhood Employment Svcs",
+      "evidence_text": "Pursuant to Section 3-04(b)(2)(iii) of the Procurement Policy Board Rules, the NYC Department of Probation intends to extend the contract with Center for Employment Opportunities, Inc. for provision of the Neighborhood Employment Services Program. Center for Employment Opportunities, Inc. will provide these services during the extension term, by means of Negotiated Acquisition Extension, for one year from 3/1/2025 to 2/28/2026. The estimated contract value is $4,274,907.35.",
+      "evidence_sha256": "d603584ec24261587996404dbcdd2e078413c03ee0e49e2fa1c0bde5aee2ca8a",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20251119033"
+    },
+    {
+      "request_id": "20260114005",
+      "publication_date": "2026-01-16",
+      "due_date": "2026-01-27",
+      "agency_name": "Administration for Children's Services",
+      "section_name": "Procurement",
+      "pin": "06822P0009001R001",
+      "short_title": "CSEC Program Services",
+      "evidence_text": "The Administration for Children's Services intends to renew its contract with The Children's Village for the continued provision of a program to provide assessment and prevention of Commercial Sexual Exploitation of Children ('CSEC'). The Children's Village headquarters is located at 1 Echo Hills, Dobbs Ferry, NY 10522. Renewing this program allows ACS to continue year-round programming to assess for and prevent sex and labor trafficking for trafficked youth and youth at risk for trafficking. This program includes teaching and coaching youth on topics such as healthy relationships, safer sex practices and community safety, using developmentally appropriate engagement strategies; and provides individual assessments, group workshops, and referrals to community-based organizations for youth and training for staff. The renewal term of this contract is July 1, 2026, through June 30, 2028. The renewal total contract amount is $462,500.00, and the EPIN is 06822P0009001R001. This notice is for informational purposes only. Anyone who would like to share comments or concerns regarding the provider's performance and other factors relevant to the renewal, may contact Peter Pabon via email at peter.pabon@acs.nyc.gov. Organizations interested in future solicitations for these services are encouraged to register with the City of New York's digital procurement system, PASSPort. Registration information and user guides are available at www.nyc.gov/PASSPort.",
+      "evidence_sha256": "f9faa0ac571809eb735b7ea673c66292c38c85bfff0d83f99ed4153ea70198e9",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260114005"
+    },
+    {
+      "request_id": "20260401036",
+      "publication_date": "2026-04-09",
+      "due_date": "2026-04-20",
+      "agency_name": "Administration for Children's Services",
+      "section_name": "Procurement",
+      "pin": "06822P0009001R001",
+      "short_title": "Commercial Sexual Exploitation of Children (CSEC)",
+      "evidence_text": "Correction Notice - This correction notice serves to revise the renewal ending term listed in the original notice of intent ad published on Jan. 1, 2026, from June 30, 2028 to June 30, 2029. The term now correctly states, 'The renewal term of this contract is July 1, 2026 through June 30, 2029.' Pursuant to the Procurement Policy Board Rules, Section 4-04, the Administration for Children's Services intends to renew its contract with The Children's Village for the continued provision of a program to provide assessment and prevention of Commercial Sexual Exploitation of Children ('CSEC'). The Children's Village headquarters is located at 1 Echo Hills, Dobbs Ferry, NY 10522. Renewing this program allows ACS to continue year-round programming to assess for and prevent sex and labor trafficking for trafficked youth and youth at risk for trafficking. This program includes teaching and coaching youth on topics such as healthy relationships, safer sex practices and community safety, using developmentally appropriate engagement strategies; and provides individual assessments, group workshops, and referrals to community-based organizations for youth and training for staff. The renewal term of this contract is July 1, 2026, through June 30, 2029. The renewal total contract amount is $693,750.00, and the EPIN is 06822P0009001R001. This notice is for informational purposes only. Anyone who would like to share comments or concerns regarding the providers' performance and other factors relevant to the renewal, or if you wish to get a copy of the contract summary, contact Peter Pabon via email at peter.pabon@acs.nyc.gov. Organizations interested in future solicitations for these services, are invited to do so by registering with the NYC Mayor's Office of Contract Services (MOCS) PASSPo",
+      "evidence_sha256": "7497c97d69deaef39e443a8b8357c8e0670377c380f31af5fb2654747133547c",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260401036"
+    },
+    {
+      "request_id": "20260623033",
+      "publication_date": "2026-06-29",
+      "due_date": null,
+      "agency_name": "Administration for Children's Services",
+      "section_name": "Procurement",
+      "pin": "06822P0009001R001",
+      "short_title": "Commercial Sexual Exploitation of Children (CSEC)",
+      "evidence_text": "This Commercial Sexual Exploitation of Children (CSEC) Renewal will continue year-round programming to assess for and prevent sex and labor trafficking for trafficked youth and youth at risk for trafficking. This program would include teaching and coaching youth on topics such as healthy relationships, safer sex practices and community safety, using developmentally appropriate engagement strategies; and would provide individual assessments, group workshops, and referrals to community-based organizations for youth and training for staff. The total contract amount is $693,750.00 ($555,000.00 + $138,750.00 25% allowance allocation).",
+      "evidence_sha256": "4dc6fdefeb4de9dff327dc67bafede7cd031e6915fbe0ff862df87650e35d77e",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260623033"
+    },
+    {
+      "request_id": "20261102001",
+      "publication_date": "2026-11-09",
+      "due_date": "2026-11-10",
+      "agency_name": "Probation",
+      "section_name": "Procurement",
+      "pin": "78126N0001001",
+      "short_title": "NYCHA Neighborhood Employment Services",
+      "evidence_text": "Corrected Notice Pursuant to Section 3-04(b)(2)(iii) of the New York City Procurement Policy Board (PPB) Rules, the New York City Department of Probation (DOP) intends to extend its existing contract with Center for Employment Opportunities, Inc. (CEO) through a Negotiated Acquisition Extension (NAE) for the continued provision of Neighborhood Employment Services. Under this agreement, CEO will provide DOP clients and other justice-involved young adults with job readiness services, contractor-supervised transitional work opportunities at New York City Housing Authority (NYCHA) locations, and subsequent job placement and retention services. DOP has determined that a negotiated acquisition extension is necessary to address a compelling need for the continued provision of these essential employment services without interruption. The extension will allow DOP to maintain services with the existing provider while addressing its longer-term contracting needs. The proposed extension period represents the minimum time necessary to maintain service continuity. The proposed extension term is March 1, 2025, through February 28, 2027, for a total not-to-exceed amount of $8,549,814.70. This notice updates and supersedes the previously published Notice of Intent dated November 26, 2025, to reflect the revised contract term and amount. Vendors interested in expressing interest in this procurement or future opportunities to provide similar services may contact the Department of Probation at CJeffrey@probation.nyc.gov, referencing EPIN 78126N0001001.",
+      "evidence_sha256": "172cee6acab0e0744c65b8a0b6300a3ac50d5bb2c77aff1a6c53b1d17d21d49c",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261102001"
+    }
+  ]
+}
