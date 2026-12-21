@@ -29,6 +29,10 @@
       "reason": "The agency constellation builder records the lookup bytes it writes. The freshness gate restores this pin, so the pin has to travel with the lookup."
     },
     {
+      "path": "tools/card-profile",
+      "reason": "The reduced card-work sparse-checkout patterns and closure inventories must track every path a refresh commits, including newly tracked release lookups. Site-node freshness re-derives them with derive_card_profile --check."
+    },
+    {
       "path": "artifacts/capability-spine/remote-mcp.json",
       "reason": "The pinned client interoperability receipt contains the refreshed provider semantic hashes."
     },
@@ -299,7 +303,6 @@
         "tools/derived_json_build_boundary.mjs"
       ],
       "covers": [
-        "tools/build_keyword_search_index.mjs",
         "tools/build_organization_index.mjs",
         "tools/build_shared_procurement_read_model.mjs",
         "tools/build_money_resident_snapshot.mjs",
@@ -349,7 +352,39 @@
       "after": [
         "derived-json-build-boundary"
       ],
-      "note": "Rewrites the committed agency constellation lookup from the datasets the refresh just published and records that lookup's bytes on the lookup-tail pin. The freshness gate restores the pin before it re-derives the lookup, so a pin left on the previous bytes fails the refresh's own pull request."
+      "note": "Rewrites the committed agency constellation lookup from the datasets the refresh just published and records that lookup's bytes on the lookup-tail pin. The freshness gate restores the pin before it re-derives the lookup, so a pin left on the previous bytes fails the refresh's own pull request. keeps_release_outputs lets the publication gate reseal that pin when the lookup advances.",
+      "keeps_release_outputs": [
+        "site/data/agency_constellation_lookup.json"
+      ]
+    },
+    {
+      "id": "keyword-search-index",
+      "command": [
+        "tools/build_keyword_search_index.mjs"
+      ],
+      "covers": [
+        "tools/build_keyword_search_index.mjs"
+      ],
+      "after": [
+        "agency-constellation-documents",
+        "derived-json-build-boundary"
+      ],
+      "note": "The keyword index reads the agency constellation lookup. The constellation step rewrites that lookup and its pin after the derived-JSON boundary, so the index must rebuild afterward. Pull request checks hydrate the pinned lookup and re-derive the index in check mode."
+    },
+    {
+      "id": "card-work-profile",
+      "command": [
+        "tools/derive_card_profile.mjs"
+      ],
+      "covers": [
+        "tools/derive_card_profile.mjs"
+      ],
+      "after": [
+        "keyword-search-index",
+        "agency-constellation-documents",
+        "derived-json-build-boundary"
+      ],
+      "note": "Regenerates the reduced card-work sparse-checkout patterns and closure inventories so every path the refresh commits, including newly tracked lookups, stays covered. Site-node freshness runs derive_card_profile --check."
     },
     {
       "id": "agency-demand-hierarchy",
@@ -970,6 +1005,7 @@
     "tools/capture_committee_shared_members_evidence.py",
     "tools/capture_official_colleagues.py",
     "tools/check_institution_source_census.mjs",
+    "tools/derive_card_profile.mjs",
     "tools/evaluate_comparative_signals.mjs",
     "tools/first_class_refresh.mjs",
     "tools/land_filter_parity_receipt.mjs",

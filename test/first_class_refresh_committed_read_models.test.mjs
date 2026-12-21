@@ -115,23 +115,30 @@ test("no builder is accounted for twice", () => {
 test("an undeclared advance of a pinned release output blocks publication", () => {
   const registry = readRegistry(REPO_ROOT);
   // Outputs a rebuild step explicitly declares it keeps (the roll-call votes
-  // lookup, the rebuilt matter lookup) are expected to advance and are
-  // repinned through the release flow, so they never block publication.
+  // lookup, the rebuilt matter lookup, the agency constellation lookup) are
+  // expected to advance and are repinned through the release flow, so they
+  // never block publication.
   assert.deepEqual(advancedReleaseBlockers(registry, ["site/data/person_votes_lookup.json"]), []);
+  assert.deepEqual(advancedReleaseBlockers(registry, ["site/data/agency_constellation_lookup.json"]), []);
   assert.deepEqual(advancedReleaseBlockers(registry, []), []);
   assert.deepEqual(advancedReleaseBlockers(registry, null), []);
-  // A pinned output with no declaring step — the agency constellation lookup
-  // is rebuilt by the derived-JSON boundary — cannot travel with a Git-only
-  // publication: pull request checks hydrate the pinned release and re-derive
-  // the artifact from those bytes, so an advanced tree fails its own gates.
+  // A pinned output with no declaring step — district activity is hydrated
+  // from the org-entity-geo pin and no rebuild step keeps it — cannot travel
+  // with a Git-only publication: pull request checks hydrate the pinned
+  // release, so an advanced tree fails its own gates.
   assert.deepEqual(
-    advancedReleaseBlockers(registry, ["site/data/person_votes_lookup.json", "site/data/agency_constellation_lookup.json"]),
-    ["site/data/agency_constellation_lookup.json"],
+    advancedReleaseBlockers(registry, ["site/data/person_votes_lookup.json", "site/data/district_activity.json"]),
+    ["site/data/district_activity.json"],
   );
-  // Every derived release output the boundary can advance must be named as a
-  // blocker when it is not declared: no silent publication ahead of the pins.
-  const undeclared = ["site/data/agency_constellation_lookup.json", "site/data/district_activity.json"];
-  assert.deepEqual(advancedReleaseBlockers(registry, undeclared), [...undeclared].sort());
+  // Declared constellation advances stay off the blocker list; undeclared
+  // district activity stays on it.
+  assert.deepEqual(
+    advancedReleaseBlockers(registry, [
+      "site/data/agency_constellation_lookup.json",
+      "site/data/district_activity.json",
+    ]),
+    ["site/data/district_activity.json"],
+  );
 });
 
 test("the derived JSON boundary really does build the gates it is credited with", () => {
@@ -220,11 +227,92 @@ test("the refresh rebuilds the agency constellation lookup and records its pin",
   assert.deepEqual(step?.command, ["tools/build_agency_constellation_documents.mjs"]);
   assert.ok(step.covers.includes("tools/build_agency_constellation_documents.mjs"));
   assert.ok(step.after.includes("derived-json-build-boundary"));
+  assert.ok(
+    (step.keeps_release_outputs || []).includes("site/data/agency_constellation_lookup.json"),
+    "constellation advances the lookup-tail pin and must declare that output so publication can reseal it",
+  );
   const boundary = registry.rebuild_sequence.find((entry) => entry.id === "derived-json-build-boundary");
   assert.equal(boundary.covers.includes("tools/build_agency_constellation_documents.mjs"), false);
   assert.ok(publishedPaths(registry).includes("ops/first-class-refresh/lookup-tail-release-pin.json"));
   const workflow = readFileSync(WORKFLOW, "utf8");
   assert.match(workflow, /rebuild-committed-read-models\.mjs/);
+});
+
+test("the keyword search index rebuilds after the agency constellation lookup", () => {
+  // The index reads site/data/agency_constellation_lookup.json. When constellation
+  // moved out of the derived-JSON boundary so its pin could be resealed, a refresh
+  // that rebuilt the boundary's early keyword pass and then rewrote the lookup
+  // left the committed shards stale against the pinned lookup CI hydrates.
+  const registry = readRegistry(REPO_ROOT);
+  const byId = new Map(registry.rebuild_sequence.map((step, index) => [step.id, { step, index }]));
+  const constellation = byId.get("agency-constellation-documents");
+  const keyword = byId.get("keyword-search-index");
+  assert.ok(constellation, "agency-constellation-documents must remain a rebuild step");
+  assert.ok(keyword, "keyword-search-index must be a rebuild step");
+  assert.deepEqual(keyword.step.command, ["tools/build_keyword_search_index.mjs"]);
+  assert.ok(keyword.step.after.includes("agency-constellation-documents"));
+  assert.ok(
+    keyword.index > constellation.index,
+    "keyword-search-index must run after agency-constellation-documents",
+  );
+  const boundary = byId.get("derived-json-build-boundary");
+  assert.equal(
+    boundary.step.covers.includes("tools/build_keyword_search_index.mjs"),
+    false,
+    "keyword coverage belongs to the post-constellation step, not the boundary",
+  );
+});
+
+test("the card-work profile rebuilds with every freshness-checked refresh", () => {
+  // Newly tracked release lookups (constellation, restored district activity, and
+  // similar) widen the card-work closure. Site-node freshness runs
+  // derive_card_profile --check; a refresh that omits this step fails that gate.
+  const registry = readRegistry(REPO_ROOT);
+  const step = registry.rebuild_sequence.find((entry) => entry.id === "card-work-profile");
+  assert.deepEqual(step?.command, ["tools/derive_card_profile.mjs"]);
+  assert.ok(step.covers.includes("tools/derive_card_profile.mjs"));
+  assert.ok(step.after.includes("keyword-search-index"));
+  assert.ok(publishedPaths(registry).includes("tools/card-profile"));
+  assert.ok(
+    (registry.additional_gate_builders || []).includes("tools/derive_card_profile.mjs"),
+    "derive_card_profile must stay in the freshness-gate manifest the drift test reads",
+  );
+});
+
+test("every freshness-checked builder the refresh must restate is on the ordered rebuild list", () => {
+  // Positive control for the complete restate list: dropping keyword, constellation,
+  // or the card-work profile from rebuild_sequence must surface as registry drift.
+  const registry = readRegistry(REPO_ROOT);
+  const required = [
+    "tools/build_keyword_search_index.mjs",
+    "tools/build_agency_constellation_documents.mjs",
+    "tools/derive_card_profile.mjs",
+  ];
+  const rebuilt = new Set(registry.rebuild_sequence.flatMap((step) => step.covers ?? []));
+  assert.deepEqual(
+    required.filter((builder) => !rebuilt.has(builder)),
+    [],
+    "a freshness-checked artifact is missing from the refresh rebuild sequence",
+  );
+
+  for (const builder of required) {
+    // Keep the builder in the gate set (workflow or additional_gate_builders) so
+    // drift reports it as unaccounted once covers no longer name it.
+    const stripped = {
+      ...registry,
+      rebuild_sequence: registry.rebuild_sequence
+        .map((step) => ({
+          ...step,
+          covers: (step.covers || []).filter((entry) => entry !== builder),
+        }))
+        .filter((step) => (step.covers || []).length > 0 || step.id === "derived-json-build-boundary"),
+      additional_gate_builders: [...new Set([...(registry.additional_gate_builders || []), builder])],
+    };
+    assert.ok(
+      registryDrift(REPO_ROOT, stripped).unaccountedGates.includes(builder),
+      `removing ${builder} from the rebuild list must fail the freshness manifest`,
+    );
+  }
 });
 
 test("the staffing-exams first-class artifact's rebuild steps are registered and ordered", () => {

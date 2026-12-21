@@ -3,6 +3,7 @@
 # concurrent addition is kept rather than resolved by hand; readers sort and
 # deduplicate, and the next regeneration restores this canonical order.
 site/data/abo_award_residual_lookup.json
+site/data/agency_constellation_lookup.json
 site/data/community_board_people.json
 site/data/land_default_ulurp.json
 site/data/land_upcoming_hearings.json

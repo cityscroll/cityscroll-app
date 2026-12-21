@@ -441,11 +441,13 @@
 /site/data.html
 /site/data/abo_award_residual_lookup.json
 /site/data/action_link_health.json
+/site/data/agency_constellation_lookup.json
 /site/data/community_board_people.json
 /site/data/community_board_resolution_pilot.json
 /site/data/community_board_resolution_sources/
 /site/data/comparative_story_signals.json
 /site/data/council_land_matter_links.json
+/site/data/district_activity.json
 /site/data/following_procurement_suggestions.json
 /site/data/geography/layer_registry.json
 /site/data/geography/layers/nta2020/

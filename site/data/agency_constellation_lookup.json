@@ -2,7 +2,7 @@
   "schema": "cityscroll.agency_constellation.v1",
   "method": "agency_constellation_v1",
   "er_match_basis": "agency_canonical_v1+publisher_certification_record_v1+statute_actor_alias_v1",
-  "generated_at": "12796|2026-08-06T00:00:00Z|2026-08-11T21:12:40.677Z|2026-12-05T03:37:14.935Z|2026-12-10T23:16:39.443Z|2026-12-10T23:27:18.786Z|2026-12-19T11:57:10.800Z|2026-08-18T04:05:51.552Z|2026-08-26T00:00:00.000Z|2026-08-27T17:59:48Z|2026-12-05T03:37:14.935Z|2026-12-10|2026-12-10T23:27:18.786Z|2026-12-19T11:57:10.800Z|2026-12-19T11:59:45.428Z|2026-12-19T11:59:45.428Z|2026-12-21|2026-12-21T17:33:46.589Z|2026-12-21T17:33:47.918Z",
+  "generated_at": "12796|2026-08-06T00:00:00Z|2026-08-11T21:12:40.677Z|2026-12-05T03:37:14.935Z|2026-12-10T23:16:39.443Z|2026-12-10T23:27:18.786Z|2026-12-19T11:57:10.800Z|2026-08-18T04:05:51.552Z|2026-08-26T00:00:00.000Z|2026-08-27T17:59:48Z|2026-12-05T03:37:14.935Z|2026-12-10|2026-12-10T23:27:18.786Z|2026-12-19T11:57:10.800Z|2026-12-21|2026-12-21T17:33:46.589Z|2026-12-21T17:33:47.918Z|2026-12-21T19:02:42.272Z|2026-12-21T19:02:42.272Z",
   "iteration": "v1",
   "demo_ids": [
     "parks-and-recreation",
@@ -29696,7 +29696,7 @@
             "mode": "open",
             "entity_ref": "agency:id:housing-authority"
           },
-          "as_of": "2026-12-19T11:59:45.428Z",
+          "as_of": "2026-12-21T19:02:42.272Z",
           "source": {
             "kind": "agency",
             "id": "housing-authority",
@@ -29708,7 +29708,7 @@
             "source_record_id": null,
             "source_fields": null,
             "join_method": null,
-            "observed_at": "2026-12-19T11:59:45.428Z",
+            "observed_at": "2026-12-21T19:02:42.272Z",
             "cross_spine_confidence": "unmatched",
             "cross_spine_explicit": false
           },
@@ -29752,11 +29752,11 @@
               "complete": "true"
             },
             "freshness": {
-              "reference_day": "2026-12-19",
-              "snapshot_day": "2026-12-19",
+              "reference_day": "2026-12-21",
+              "snapshot_day": "2026-12-21",
               "latest_day": "2026-12-02",
               "latest_source": "published_record",
-              "age_days": "17",
+              "age_days": "19",
               "max_age_days": null,
               "status": "known"
             }
@@ -34671,15 +34671,15 @@
           "target_name": "Contracts",
           "count": 1,
           "state": "matched",
-          "href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Along-island-rail-road%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-19",
-          "canonical_href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Along-island-rail-road%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-19",
+          "href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Along-island-rail-road%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-21",
+          "canonical_href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Along-island-rail-road%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-21",
           "scope": {
             "facet": null,
             "universe": "open",
             "mode": "open",
             "entity_ref": "agency:id:long-island-rail-road"
           },
-          "as_of": "2026-12-19",
+          "as_of": "2026-12-21",
           "source": {
             "kind": "agency",
             "id": "long-island-rail-road",
@@ -34691,7 +34691,7 @@
             "source_record_id": null,
             "source_fields": null,
             "join_method": null,
-            "observed_at": "2026-12-19",
+            "observed_at": "2026-12-21",
             "cross_spine_confidence": "unmatched",
             "cross_spine_explicit": false
           },
@@ -34735,11 +34735,11 @@
               "complete": "true"
             },
             "freshness": {
-              "reference_day": "2026-12-19",
-              "snapshot_day": "2026-12-19",
+              "reference_day": "2026-12-21",
+              "snapshot_day": "2026-12-21",
               "latest_day": "2018-06-19",
               "latest_source": "published_record",
-              "age_days": "3105",
+              "age_days": "3107",
               "max_age_days": null,
               "status": "known"
             }
@@ -37607,15 +37607,15 @@
           "target_name": "Contracts",
           "count": 5,
           "state": "matched",
-          "href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Ametropolitan-transportation-authority%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-19",
-          "canonical_href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Ametropolitan-transportation-authority%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-19",
+          "href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Ametropolitan-transportation-authority%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-21",
+          "canonical_href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Ametropolitan-transportation-authority%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-21",
           "scope": {
             "facet": null,
             "universe": "open",
             "mode": "open",
             "entity_ref": "agency:id:metropolitan-transportation-authority"
           },
-          "as_of": "2026-12-19",
+          "as_of": "2026-12-21",
           "source": {
             "kind": "agency",
             "id": "metropolitan-transportation-authority",
@@ -37627,7 +37627,7 @@
             "source_record_id": null,
             "source_fields": null,
             "join_method": null,
-            "observed_at": "2026-12-19",
+            "observed_at": "2026-12-21",
             "cross_spine_confidence": "unmatched",
             "cross_spine_explicit": false
           },
@@ -37671,11 +37671,11 @@
               "complete": "true"
             },
             "freshness": {
-              "reference_day": "2026-12-19",
-              "snapshot_day": "2026-12-19",
+              "reference_day": "2026-12-21",
+              "snapshot_day": "2026-12-21",
               "latest_day": "2018-06-19",
               "latest_source": "published_record",
-              "age_days": "3105",
+              "age_days": "3107",
               "max_age_days": null,
               "status": "known"
             }
@@ -38160,15 +38160,15 @@
           "target_name": "Contracts",
           "count": 3,
           "state": "matched",
-          "href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Amta-construction-and-development%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-19",
-          "canonical_href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Amta-construction-and-development%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-19",
+          "href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Amta-construction-and-development%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-21",
+          "canonical_href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3Amta-construction-and-development%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-21",
           "scope": {
             "facet": null,
             "universe": "open",
             "mode": "open",
             "entity_ref": "agency:id:mta-construction-and-development"
           },
-          "as_of": "2026-12-19",
+          "as_of": "2026-12-21",
           "source": {
             "kind": "agency",
             "id": "mta-construction-and-development",
@@ -38180,7 +38180,7 @@
             "source_record_id": null,
             "source_fields": null,
             "join_method": null,
-            "observed_at": "2026-12-19",
+            "observed_at": "2026-12-21",
             "cross_spine_confidence": "unmatched",
             "cross_spine_explicit": false
           },
@@ -38224,8 +38224,8 @@
               "complete": "true"
             },
             "freshness": {
-              "reference_day": "2026-12-19",
-              "snapshot_day": "2026-12-19",
+              "reference_day": "2026-12-21",
+              "snapshot_day": "2026-12-21",
               "latest_day": null,
               "latest_source": null,
               "age_days": null,
@@ -38713,15 +38713,15 @@
           "target_name": "Contracts",
           "count": 1,
           "state": "matched",
-          "href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3An-y-c-transit-authority%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-19",
-          "canonical_href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3An-y-c-transit-authority%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-19",
+          "href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3An-y-c-transit-authority%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-21",
+          "canonical_href": "/browse/contracts/?mode=award&facet=%7B%22entity_refs_all%22%3A%5B%22agency%3Aid%3An-y-c-transit-authority%22%5D%2C%22connection_relation%22%3A%22published_by_agency%22%7D&as_of=2026-12-21",
           "scope": {
             "facet": null,
             "universe": "open",
             "mode": "open",
             "entity_ref": "agency:id:n-y-c-transit-authority"
           },
-          "as_of": "2026-12-19",
+          "as_of": "2026-12-21",
           "source": {
             "kind": "agency",
             "id": "n-y-c-transit-authority",
@@ -38733,7 +38733,7 @@
             "source_record_id": null,
             "source_fields": null,
             "join_method": null,
-            "observed_at": "2026-12-19",
+            "observed_at": "2026-12-21",
             "cross_spine_confidence": "unmatched",
             "cross_spine_explicit": false
           },
@@ -38777,8 +38777,8 @@
               "complete": "true"
             },
             "freshness": {
-              "reference_day": "2026-12-19",
-              "snapshot_day": "2026-12-19",
+              "reference_day": "2026-12-21",
+              "snapshot_day": "2026-12-21",
               "latest_day": null,
               "latest_source": null,
               "age_days": null,
