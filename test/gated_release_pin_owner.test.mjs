@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -15,6 +14,7 @@ import {
   pinRowHeldByRelease,
   restoreDeferredGatedInputs,
 } from "../tools/lib/gated_release_outputs.mjs";
+import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 import { checkGatedOutputPins, proposeGatedOutputPins } from "../tools/refresh_gated_output_pins.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -83,7 +83,7 @@ test("a pin row is held only when the release manifest names the same bytes", ()
 
 test("propose advances a pin from the published manifest and check rejects a release that lacks those bytes", () => {
   const output = GATED_PIN_OUTPUTS.find((entry) => entry.dataset_id === "legislative-matter-lookup");
-  const root = mkdtempSync(path.join(tmpdir(), "gated-pin-"));
+  withTempDirSync("gated-pin", (root) => {
   mkdirSync(path.join(root, path.dirname(output.pin)), { recursive: true });
   mkdirSync(path.join(root, path.dirname(output.path)), { recursive: true });
   const priorSha = "c".repeat(64);
@@ -126,11 +126,12 @@ test("propose advances a pin from the published manifest and check rejects a rel
   });
   assert.equal(localOnly.status, "gap");
   assert.equal(JSON.parse(readFileSync(path.join(root, output.pin), "utf8")).datasets[0].release_id, manifest.release_id);
+  });
 });
 
 test("a hosted deferral restores a gated input and names the finding", () => {
   const input = GATED_PIN_INPUTS.find((entry) => entry.artifact_id === "meetings-domain");
-  const root = mkdtempSync(path.join(tmpdir(), "gated-input-"));
+  withTempDirSync("gated-input", (root) => {
   const file = path.join(root, input.path);
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, "{\"rows\":1}\n");
@@ -140,6 +141,7 @@ test("a hosted deferral restores a gated input and names the finding", () => {
   assert.deepEqual(restored, [input.artifact_id]);
   assert.equal(readFileSync(file, "utf8"), "{\"rows\":1}\n");
   assert.match(deferredGatedInputFinding(input.artifact_id), /advances its pin/);
+  });
 });
 
 test("district activity stamps built_at from input vintages", () => {
