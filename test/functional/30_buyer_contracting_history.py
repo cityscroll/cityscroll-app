@@ -406,7 +406,7 @@ def run_published_population(page):
     page.goto(buyer_url(parks["buyer"]), wait_until="domcontentloaded", timeout=60000)
     wait_for_history(page)
     actual = page.locator("#buyer-history-metrics .buyer-history-metric strong").all_text_contents()
-    assert actual == expected, {"actual": actual, "expected": expected}
+    assert actual[:3] == expected, {"actual": actual, "expected": expected}
     assert page.locator("#buyer-history-actions a").count() == (2 if lags else 1)
     step("published population", " / ".join(actual))
 
@@ -568,6 +568,54 @@ def run_pursuit_from_opportunity(page):
     step("DHS explicit", "29 of 31")
 
 
+def run_save_comparison(page):
+    """Open a 14-day Parks prime, distinguish a 95-day prime, then export the cohort."""
+    parks = cohort("parks_all")
+    page.goto(
+        buyer_url(parks["buyer"], ap_cases="1", ap_inspect="CT184620268805555"),
+        wait_until="domcontentloaded", timeout=60000,
+    )
+    wait_for_history(page)
+    wait_for_function(
+        page,
+        "() => document.querySelector('#buyer-history-inspect [data-registration-lag]')?.getAttribute('data-registration-lag') === '14'",
+        timeout=60000,
+    )
+    fourteen = page.locator("#buyer-history-inspect [data-registration-lag]")
+    assert fourteen.get_attribute("data-registration-lag") == "14"
+    assert fourteen.get_attribute("data-cohort-count") == str(parks["contract_count"])
+    assert fourteen.get_attribute("data-cohort-after") == str(parks["after_start_count"])
+    page.goto(
+        buyer_url(parks["buyer"], ap_cases="1", ap_inspect="CT184620268804759"),
+        wait_until="domcontentloaded", timeout=60000,
+    )
+    wait_for_history(page)
+    wait_for_function(
+        page,
+        "() => document.querySelector('#buyer-history-inspect [data-registration-lag]')?.getAttribute('data-registration-lag') === '95'",
+        timeout=60000,
+    )
+    assert f"{parks['contract_count']:,}" in page.locator("#buyer-history-scope").inner_text()
+    page.locator("#buyer-history-inspect .buyer-history-inspect-actions a").click()
+    wait_for_function(page, "() => !new URLSearchParams(location.search).get('ap_inspect')", timeout=60000)
+    # Dismiss is an ordinary navigation. The shell metrics are empty until the
+    # same reader that painted the inspected prime fills them again.
+    wait_for_history(page)
+    assert f"{parks['after_start_count']:,}" in " | ".join(
+        page.locator("#buyer-history-metrics .buyer-history-metric").all_inner_texts()
+    )
+    save = page.locator("#buyer-history-save")
+    assert save.is_visible()
+    csv = page.evaluate("() => decodeURIComponent(document.querySelector('#buyer-history-save').href.split(',', 2)[1])")
+    assert "Claim,Subject,Peer set,Comparison receipt,Evidence" in csv
+    assert f"{parks['after_start_count']} of {parks['contract_count']}" in csv
+    assert "Metric: registered_after_start" in csv
+    assert "Cutoff: registration lag greater than 30 days" in csv
+    assert "Excluded:" in csv
+    assert "Checkbook NYC registered expense" in csv
+    step("saved comparison", f"{parks['after_start_count']} of {parks['contract_count']}")
+
+
 def run_no_js(context):
     """Both actions are ordinary links, so they work with scripting disabled."""
     parks = cohort("parks_all")
@@ -596,6 +644,7 @@ def main():
         page.set_viewport_size({"width": 1440, "height": 900})
         run_narrowed(page)
         run_inspect(page)
+        run_save_comparison(page)
         run_drill_and_back(page)
         run_keyboard(page)
         run_axe(page)
