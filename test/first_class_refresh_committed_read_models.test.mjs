@@ -225,7 +225,7 @@ test("the staffing-exams first-class artifact's rebuild steps are registered and
   assert.equal(staffing.step.retained_release_max_age_hours, artifact.hard_maximum_age_hours);
 });
 
-test("hosted publication retains a pinned staffing generation inside its hard maximum and fails closed after it", async () => {
+test("hosted publication retains a pinned staffing generation inside its hard maximum and still rebuilds the other read models", async () => {
   const output = "site/data/staffing_exams.json";
   const step = {
     id: "staffing-exams",
@@ -291,13 +291,15 @@ test("hosted publication retains a pinned staffing generation inside its hard ma
         CROL_BUILD_DAY: "2026-12-18",
       }, { releasePins });
       const expiredById = Object.fromEntries(expiredRun.results.map((row) => [row.id, row]));
-      assert.equal(expiredById["staffing-exams"].status, "failed");
+      assert.equal(expiredById["staffing-exams"].status, "skipped");
+      assert.equal(expiredById["staffing-exams"].skip_reason, "retained_release_expired");
       assert.match(expiredById["staffing-exams"].reason, /hard maximum/);
-      assert.equal(expiredById.dependent.status, "skipped");
-      assert.equal(expiredById.dependent.blocked_by, "staffing-exams");
+      assert.equal(existsSync(fixture.marker("staffing-exams")), false);
+      assert.equal(expiredById.dependent.status, "succeeded");
+      assert.ok(existsSync(fixture.marker("dependent")));
       assert.equal(rebuildProcessExitCode(writeRebuildReceipt(fixture.root, expiredRun.results, {
         now: "2026-12-18T00:00:00.000Z",
-      })), 1);
+      })), 0);
     } finally {
       rmSync(fixture.root, { recursive: true, force: true });
     }
@@ -541,6 +543,7 @@ test("every site and Worker CI freshness test runs before refresh publication, i
   assert.deepEqual(worker.args, ["--test"]);
   const runner = readFileSync(path.join(REPO_ROOT, "ops/first-class-refresh/rebuild-committed-read-models.mjs"), "utf8");
   assert.match(runner, /verifyFreshnessTests\(registry, ROOT, env\)/);
+  assert.match(runner, /prefetchHistory\(\{ root, family: "site-node", shard: 1, shardCount: 1, env \}\)/);
   assert.match(runner, /writeRebuildReceipt\([\s\S]*verification/);
   assert.doesNotMatch(readFileSync(WORKFLOW, "utf8"), /--rebuild-only/);
 });
