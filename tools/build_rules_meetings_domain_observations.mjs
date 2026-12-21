@@ -186,10 +186,10 @@ export function peopleSnapshotReplacement({
 } = {}) {
   const attested = new Set((attestedEventIds || []).map((id) => String(id)).filter(Boolean));
   const next = new Set((nextEligibleEventIds || []).map((id) => String(id)).filter(Boolean));
-  const unattested = [...next].filter((id) => !attested.has(id)).sort();
+  const unattested = [...next].filter((id) => !attested.has(id)).toSorted();
   const droppedAttested = [...new Set((existingEligibleEventIds || []).map((id) => String(id)).filter(Boolean))]
     .filter((id) => !next.has(id) && attested.has(id))
-    .sort();
+    .toSorted();
   return {
     keep: unattested.length > 0 || droppedAttested.length > 0,
     unattested,
@@ -200,7 +200,7 @@ export function peopleSnapshotReplacement({
 function writePeopleDoc(peopleRows, seedNotices, retrievedAt, eligibleEventIds = []) {
   const eventIds = [
     ...new Set(peopleRows.map((r) => r.event_id).filter(Boolean).map(String)),
-  ].sort();
+  ].toSorted();
   const peopleDoc = {
     schema_version: 2,
     domain: "people",
@@ -216,7 +216,7 @@ function writePeopleDoc(peopleRows, seedNotices, retrievedAt, eligibleEventIds =
       eligible_event_filter: "city_council_roll_call_events_with_vote_rows",
       seed_notices: seedNotices,
       event_ids: eventIds,
-      eligible_event_ids: [...new Set((eligibleEventIds || eventIds).map((id) => String(id)).filter(Boolean))].sort(),
+      eligible_event_ids: [...new Set((eligibleEventIds || eventIds).map((id) => String(id)).filter(Boolean))].toSorted(),
       demo_notices: [...PEOPLE_DEMO_NOTICE_IDS],
     },
     row_count: peopleRows.length,
