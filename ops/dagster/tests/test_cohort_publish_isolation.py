@@ -194,7 +194,8 @@ class CohortPublishIsolationTest(unittest.TestCase):
                 self.assertTrue(commands.ran(lambda c: _flag(c, "--dataset") == assets.PARCEL_DATASET))
                 self.assertEqual(self._status(result, "r2_parcel_spines"), "published")
                 self.assertEqual(self._status(result, "r2_gap_refresh"), "published")
-                self.assertEqual(self._status(result, "warehouse_data_pr"), "not_scheduled")
+                self.assertFalse(defs.resolve_job_def(full_civic_refresh_job.name).graph.has_node_named("warehouse_data_pr"))
+                self.assertTrue(defs.resolve_job_def("warehouse_data_pr_job").graph.has_node_named("warehouse_data_pr"))
 
                 self.assertEqual(self._head(refused), f"{INCUMBENT}-{refused}")
                 for group in GROUPS:
