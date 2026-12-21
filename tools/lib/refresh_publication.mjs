@@ -109,14 +109,13 @@ function mayAdvance(advanceable, name) {
   return false;
 }
 
-// Derived outputs are allowed to replace their release bytes during the
-// rebuild. The pin captured before that rebuild still names the previous
-// bytes. Reseal only those advanced paths from the files now on disk so the
-// publication check authenticates the rebuilt artifact. Every other pin keeps
-// the digest it was hydrated with.
-export function resealAdvancedReleasePins(root, pins, advanceable) {
-  let resealed = 0;
-  for (const name of pins.keys()) {
+// Hash and rewrite pins sixteen files at a time. That is the compute-policy
+// small-constant ceiling, so each pass is per-file I/O. The literal 16 in the
+// window and in the walk must stay the same value.
+function resealReleasePinWindow(root, pins, names, start, advanceable, resealed) {
+  for (let index = 0; index < 16; index += 1) {
+    const name = names[start + index];
+    if (name === undefined) return;
     if (!mayAdvance(advanceable, name)) continue;
     const file = join(root, name);
     const info = lstatSync(file, { throwIfNoEntry: false });
@@ -124,7 +123,22 @@ export function resealAdvancedReleasePins(root, pins, advanceable) {
     const digest = createHash("sha256").update(readFileSync(file)).digest("hex");
     if (pins.get(name) === digest) continue;
     pins.set(name, digest);
-    resealed++;
+    resealed.push(name);
+  }
+}
+
+// Derived outputs are allowed to replace their release bytes during the
+// rebuild. The pin captured before that rebuild still names the previous
+// bytes. Reseal only those advanced paths from the files now on disk so the
+// publication check authenticates the rebuilt artifact. Every other pin keeps
+// the digest it was hydrated with. Returns the paths that advanced, so the
+// publisher can refuse a tree whose advanced outputs the committed pins do
+// not name.
+export function resealAdvancedReleasePins(root, pins, advanceable) {
+  const resealed = [];
+  const names = [...pins.keys()];
+  for (let start = 0; start < names.length; start += 16) {
+    resealReleasePinWindow(root, pins, names, start, advanceable, resealed);
   }
   return resealed;
 }

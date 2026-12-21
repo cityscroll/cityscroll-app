@@ -21,7 +21,11 @@
 // check mode fails on the refresh's own pull request. The registry declares that
 // list as published_paths, the commit scripts read it from here rather than
 // restating it, and this script fails the run when the rebuild dirtied anything
-// the list does not cover.
+// the list does not cover. The same reproducibility rule binds the pinned
+// releases: pull request checks hydrate the pinned bytes and re-derive every
+// gated artifact from them, so a rebuild that advanced a pinned release output
+// past its pin cannot be proposed until that release and its pin advance. The
+// publication gate below withholds such a tree and names each output.
 //
 // Usage:
 //   node ops/first-class-refresh/rebuild-committed-read-models.mjs
@@ -1050,7 +1054,23 @@ async function main(argv) {
   if (isolatePublication && verifiedPublication(registry, receipt) && rebuildProcessExitCode(receipt) === 0) {
     // The checkpoint keeps rebuilt derived outputs. Their pin was taken before
     // that rebuild, so authenticate the bytes this run actually produced.
-    resealAdvancedReleasePins(ROOT, releasePins, hostedAdvanceableOutputs(registry, ROOT));
+    const resealed = resealAdvancedReleasePins(ROOT, releasePins, hostedAdvanceableOutputs(registry, ROOT));
+    const advanced = advancedReleaseBlockers(registry, resealed);
+    if (advanced.length) {
+      // A Git-only publication cannot carry advanced release bytes: pull
+      // request checks hydrate the pinned releases and re-derive every gated
+      // artifact from them, so a tree built from outputs the pins do not name
+      // fails its own freshness gates no matter how green the isolated
+      // verification was. Withhold publication and name each release that
+      // must advance before this tree can be proposed.
+      for (const path of advanced) console.error(`pinned release output advanced past its pin: ${path}`);
+      console.error("refreshed data must not be published ahead of its pinned releases");
+      if (env.GITHUB_STEP_SUMMARY) {
+        appendFileSync(env.GITHUB_STEP_SUMMARY, `\n### Refresh publication blocked\n\nThe rebuild advanced pinned release outputs whose new bytes cannot travel with a Git-only publication: pull request checks hydrate the pinned releases and re-derive each gated artifact from them. Advance each named release and its pin, then re-run the refresh.\n\n${advanced.map((path) => `- \`${path}\``).join("\n")}\n`);
+      }
+      process.exitCode = 1;
+      return;
+    }
     verifyReleasePins(ROOT, releasePins);
     appendFileSync(env.GITHUB_OUTPUT, "publishable=true\n");
   }
@@ -1067,6 +1087,19 @@ async function main(argv) {
 export async function publicationInputBlockers(root = ROOT, options = {}) {
   const { describeGroupReproducibility, hydratedGroupReproducibility } = await import("../../tools/lib/procurement_release_input.mjs");
   return describeGroupReproducibility(hydratedGroupReproducibility(root, options));
+}
+
+// Pinned release outputs the rebuild advanced past the committed pins, minus
+// the outputs a rebuild step explicitly declares it keeps. An undeclared
+// advance cannot be reproduced by pull request checks, which hydrate the
+// pinned releases and re-derive each gated artifact from those bytes, so
+// publishing it would open a pull request whose own freshness gates fail.
+export function advancedReleaseBlockers(registry, resealedPaths) {
+  const declared = new Set();
+  for (const step of registry?.rebuild_sequence || []) {
+    for (const path of step.keeps_release_outputs || []) declared.add(path);
+  }
+  return [...new Set(resealedPaths || [])].filter((path) => !declared.has(path)).sort();
 }
 
 // Every declared builder must have run and succeeded (apart from declared
