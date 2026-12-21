@@ -121,7 +121,7 @@ Schedule frequency is the opportunity to run, not a replacement for cadence.
 | `official-roll-call-session` | G | 24 / 168 | R2 + Git |
 | `property-domain` | H | 24 / 168 | Git |
 | `property-resident` | H | 24 / 168 | R2 |
-| `rules-domain` | H | 24 / 168 | Git |
+| `rules-domain` | H, G | 24 / 168 | Git |
 | `rules-semantic-lane` | H | 24 / 168 | Git |
 | `bsa-calendar` | H | 24 / 168 | Git |
 | `shared-meetings` | H | 24 / 168 | R2 |
@@ -194,7 +194,7 @@ rebuilds. The hosted rail excludes procurement group commands even here.
 | `build_shared_procurement_read_model.mjs` | P | Group |
 | `build_procurement_evidence.mjs` | H, P | Git + R2 |
 | `build_first_payment_timing.mjs` | H, C | R2 |
-| `build_district_activity.mjs` | H | Git + R2 |
+| `build_district_activity.mjs` | H, G | Git + R2 |
 | `build_worker_route_read_models.mjs` | H | [Worker deployment](../../.github/workflows/deploy-worker.yml) |
 | `build_near_you_pages.mjs` | H | Git |
 | `build_community_board_constellation_documents.mjs` | H | Git + R2 |

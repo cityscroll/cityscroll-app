@@ -24,6 +24,18 @@ export const PUBLISHED_SOURCE_ARTIFACT_IDS = Object.freeze(
 // Evening publication of retained pin generations. The command reads the
 // checkout and the existing publisher. It does not open a new network read.
 export const RETAINED_PIN_OWNER = "tools/refresh_retained_pin_generations.mjs";
+// District activity is not a first-class artifact. The warehouse data pull
+// request publishes it only after rebuilding from the rules snapshot it is
+// about to commit, then splices this pin. It is not part of the retained
+// artifact-id schedule check.
+export const DISTRICT_ACTIVITY_PIN_DATASET = Object.freeze({
+  dataset_id: "district-activity",
+  artifact_id: "district-activity",
+  pin: ORG_ENTITY_GEO_PIN,
+  path: "site/data/district_activity.json",
+  vintage_field: "built_at",
+});
+
 export const RETAINED_PIN_DATASETS = Object.freeze([
   Object.freeze({ artifact_id: "address-geography-refresh", dataset_id: "meeting-geography-backfill", pin: MEETINGS_PIN, path: "site/data/meeting-geography-backfill/manifest.json" }),
   Object.freeze({ artifact_id: "agency-constellation", dataset_id: "agency-constellation-lookup", pin: LOOKUP_TAIL_PIN, path: "site/data/agency_constellation_lookup.json" }),
