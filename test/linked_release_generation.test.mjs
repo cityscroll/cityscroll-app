@@ -452,7 +452,7 @@ test("retained generations match the installed schedules, and removing an owner 
   const daily = readFileSync(join(ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8");
   const landAt = daily.indexOf("refresh_linked_land_generation.mjs");
   const rebuildAt = daily.indexOf("rebuild-committed-read-models.mjs");
-  const retainedAt = daily.indexOf(RETAINED_PIN_OWNER);
+  const retainedAt = daily.lastIndexOf(RETAINED_PIN_OWNER);
   const quietAt = daily.indexOf("No warehouse Git outputs are due.");
   assert.ok(
     landAt > 0 && rebuildAt > landAt && retainedAt > rebuildAt && quietAt > retainedAt,

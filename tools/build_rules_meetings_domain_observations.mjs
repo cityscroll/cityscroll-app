@@ -51,6 +51,24 @@ import {
 } from "../site/meeting_origin.mjs";
 import { normalizeCityRecordMeeting } from "../site/meeting_object_contract.mjs";
 import { attachRulemakingSiblings } from "../worker/src/lib/rules.mjs";
+import { rowMatchesMapDrillFilter } from "../site/map_exploration.mjs";
+
+// Hosted refresh sets this. A rules restatement whose citywide count no longer
+// matches the pinned district-activity release cannot travel in a Git-only
+// pull request: checks hydrate that release and compare the two. The warehouse
+// data pull request publishes a new district-activity release and advances the
+// pin with the same snapshot, and does not set this flag.
+export const RULES_FOLLOW_ACTIVITY_PIN = "CITYSCROLL_RULES_FOLLOW_ACTIVITY_PIN";
+
+export function citywideRulesCount(doc) {
+  const rows = Array.isArray(doc) ? doc : doc?.rows || doc?.rules || doc?.items || [];
+  return rows.filter((row) => rowMatchesMapDrillFilter("rules", row, { locationScope: "citywide" })).length;
+}
+
+export function rulesRestatementDivergesFromActivity(rulesDoc, activity) {
+  if (!activity || activity.citywide == null || typeof activity.citywide !== "object") return false;
+  return citywideRulesCount(rulesDoc) !== (Number(activity.citywide.rules) || 0);
+}
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_RULES = path.join(ROOT, "site/data/rules_domain_observations.json");
@@ -983,12 +1001,27 @@ async function main() {
       : {}),
   };
 
+  const activityPath = path.join(ROOT, "site/data/district_activity.json");
+  const followActivityPin = process.env[RULES_FOLLOW_ACTIVITY_PIN] === "1";
+  let withholdRules = false;
+  if (followActivityPin && existsSync(activityPath)) {
+    const activity = JSON.parse(readFileSync(activityPath, "utf8"));
+    withholdRules = rulesRestatementDivergesFromActivity(rulesDoc, activity);
+  }
   mkdirSync(path.dirname(OUT_RULES), { recursive: true });
-  writeFileSync(OUT_RULES, `${JSON.stringify(rulesDoc, null, 2)}\n`);
+  if (withholdRules) {
+    console.log(
+      "withheld rules restatement: pinned district activity has not caught up with the citywide rules count",
+    );
+  } else {
+    writeFileSync(OUT_RULES, `${JSON.stringify(rulesDoc, null, 2)}\n`);
+  }
   if (!args.rulesOnly) writeFileSync(OUT_MEETINGS, `${JSON.stringify(meetingsDoc, null, 2)}\n`);
-  console.log(
-    `wrote ${path.relative(ROOT, OUT_RULES)} rows=${rulesDoc.row_count} agencies=${rulesDoc.agency_count}`,
-  );
+  if (!withholdRules) {
+    console.log(
+      `wrote ${path.relative(ROOT, OUT_RULES)} rows=${rulesDoc.row_count} agencies=${rulesDoc.agency_count}`,
+    );
+  }
   if (!args.rulesOnly) {
     console.log(
       `wrote ${path.relative(ROOT, OUT_MEETINGS)} rows=${meetingsDoc.row_count} agencies=${meetingsDoc.agency_count}`,

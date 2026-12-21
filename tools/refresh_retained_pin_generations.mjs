@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 
 import { vintageFrom } from "./first_class_refresh.mjs";
 import {
+  DISTRICT_ACTIVITY_PIN_DATASET,
   RETAINED_PIN_DATASETS,
   RETAINED_PIN_GIT_COMPANIONS,
   proposeRetainedPinGenerations,
@@ -52,6 +53,16 @@ function loadPins(worktree, datasets) {
     pins[dataset.pin] = JSON.parse(text);
   }
   return { pins, texts };
+}
+
+function fileVintage(root, rel, field) {
+  if (!field || !rel) return null;
+  try {
+    const value = JSON.parse(readFileSync(join(root, rel), "utf8"))?.[field];
+    return typeof value === "string" && value ? value : null;
+  } catch {
+    return null;
+  }
 }
 
 function vintageFor(artifactRoot, artifactId, registry) {
@@ -131,7 +142,8 @@ export function runRetainedPinPropose({
     }
     const observedAt = vintages
       ? vintages[dataset.artifact_id] ?? null
-      : vintageFor(selectedRoot, dataset.artifact_id, registry);
+      : fileVintage(selectedRoot, dataset.path, dataset.vintage_field)
+        || vintageFor(selectedRoot, dataset.artifact_id, registry);
     const { present, absent, drifted, primaryMissing } = hashed;
     // A partial tree must not be published over a release that still lists the
     // absent files. When every file that is present still matches, keep the
@@ -244,13 +256,14 @@ export function runRetainedPinPropose({
 }
 
 function parseArgs(argv) {
-  const out = { propose: false, sourceRoot: ROOT, worktree: ROOT, receiptPath: null };
+  const out = { propose: false, sourceRoot: ROOT, worktree: ROOT, receiptPath: null, only: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--propose") out.propose = true;
     else if (arg === "--source-root") out.sourceRoot = resolve(argv[++i]);
     else if (arg === "--worktree") out.worktree = resolve(argv[++i]);
     else if (arg === "--receipt-out") out.receiptPath = resolve(argv[++i]);
+    else if (arg === "--only") out.only = new Set(String(argv[++i] || "").split(",").filter(Boolean));
     else throw new Error(`unexpected argument: ${arg}`);
   }
   if (!out.propose) throw new Error("specify --propose");
@@ -261,10 +274,15 @@ const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(imp
 if (isMain) {
   try {
     const args = parseArgs(process.argv.slice(2));
+    const selected = args.only
+      ? [DISTRICT_ACTIVITY_PIN_DATASET, ...RETAINED_PIN_DATASETS].filter((row) => args.only.has(row.dataset_id))
+      : undefined;
+    if (args.only && !selected.length) throw new Error(`unknown retained dataset: ${[...args.only].join(",")}`);
     const decision = runRetainedPinPropose({
       sourceRoot: args.sourceRoot,
       worktree: args.worktree,
       receiptPath: args.receiptPath || join(args.worktree, ".artifacts/retained-pin-generations.json"),
+      ...(selected ? { datasets: selected, companions: [] } : {}),
     });
     process.stdout.write(`${JSON.stringify({ status: decision.status, gaps: decision.gaps })}\n`);
     if (decision.status === "gap" || decision.status === "partial") process.exitCode = 1;

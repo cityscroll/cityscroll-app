@@ -219,6 +219,10 @@ jobs:
         id: acquire
         env:
           LEGISTAR_API_TOKEN: ${{ secrets.LEGISTAR_API_TOKEN }}
+          # A rules restatement that moves the citywide count ahead of the
+          # pinned district-activity release is withheld. The warehouse data
+          # pull request publishes that release and advances the pin.
+          CITYSCROLL_RULES_FOLLOW_ACTIVITY_PIN: "1"
         run: |
           set -o pipefail
           # The committee sample records when it was retrieved, so the run stamps
