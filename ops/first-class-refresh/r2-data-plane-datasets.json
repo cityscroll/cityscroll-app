@@ -152,7 +152,9 @@
         "tools/publish_data_release.mjs",
         "tools/refresh_open_procurement_documents.mjs"
       ],
-      "served_reader_files": []
+      "served_reader_files": [
+        "worker/src/lib/data_plane_production_head.mjs"
+      ]
     },
     {
       "dataset_id": "open-procurement-documents",
