@@ -30,6 +30,7 @@ export const RETAINED_PIN_OWNER = "tools/refresh_retained_pin_generations.mjs";
 // artifact-id schedule check.
 export const DISTRICT_ACTIVITY_PIN_DATASET = Object.freeze({
   dataset_id: "district-activity",
+  artifact_id: "district-activity",
   pin: ORG_ENTITY_GEO_PIN,
   path: "site/data/district_activity.json",
   vintage_field: "built_at",

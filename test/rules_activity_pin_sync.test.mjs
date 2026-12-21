@@ -34,6 +34,7 @@ test("the warehouse data pull request publishes district activity with the rules
   assert.ok(rulesAt > 0 && buildAt > rulesAt && pinAt > buildAt && rebuildAt > pinAt);
   assert.match(script, /selection="[^"]*\$rules/);
   assert.equal(DISTRICT_ACTIVITY_PIN_DATASET.dataset_id, "district-activity");
+  assert.equal(DISTRICT_ACTIVITY_PIN_DATASET.artifact_id, "district-activity");
   assert.equal(DISTRICT_ACTIVITY_PIN_DATASET.vintage_field, "built_at");
   const workflow = readFileSync(join(ROOT, ".github/workflows/first-class-refresh.yml"), "utf8");
   assert.match(workflow, /CITYSCROLL_RULES_FOLLOW_ACTIVITY_PIN: "1"/);
