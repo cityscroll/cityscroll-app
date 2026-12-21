@@ -70,8 +70,7 @@ function headerGet(headers, name) {
 }
 
 function headerIsR2(headers) {
-  const plane = headerGet(headers, "x-cityscroll-data-plane").toLowerCase();
-  return plane === "r2" || plane === "r2-group-head";
+  return headerGet(headers, "x-cityscroll-data-plane").toLowerCase() === "r2";
 }
 
 async function fetchBytes(fetchImpl, url) {
