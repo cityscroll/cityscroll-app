@@ -22,13 +22,7 @@
 //     timing, or a forecast for the reader's own opportunity. It is the signed
 //     difference between two published dates on the current contract version.
 
-import {
-  filterAnalyticalContracts,
-  registrationLagDaysBetween,
-  registrationTimingSummary,
-  reconcileRegistrationCohort,
-  analyticalDrillThroughHref,
-} from "./analytical_projection.mjs";
+import { filterAnalyticalContracts, registrationLagDaysBetween, registrationTimingSummary, reconcileRegistrationCohort, analyticalDrillThroughHref } from "./analytical_projection.mjs";
 import { readerDimensionValue } from "./analytical_projection_contract.mjs";
 import { resolveAgencyIdentity } from "./agency_identity.mjs";
 
