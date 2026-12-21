@@ -8,6 +8,7 @@ import test from "node:test";
 
 import {
   ROOT,
+  advancedReleaseBlockers,
   coveredByPublishedPaths,
   publishedGitPathspecs,
   publishedPaths,
@@ -109,6 +110,28 @@ test("every committed-freshness gate is accounted for by the refresh", () => {
 test("no builder is accounted for twice", () => {
   const builders = registryBuilders(readRegistry(REPO_ROOT));
   assert.equal(new Set(builders).size, builders.length);
+});
+
+test("an undeclared advance of a pinned release output blocks publication", () => {
+  const registry = readRegistry(REPO_ROOT);
+  // Outputs a rebuild step explicitly declares it keeps (the roll-call votes
+  // lookup, the rebuilt matter lookup) are expected to advance and are
+  // repinned through the release flow, so they never block publication.
+  assert.deepEqual(advancedReleaseBlockers(registry, ["site/data/person_votes_lookup.json"]), []);
+  assert.deepEqual(advancedReleaseBlockers(registry, []), []);
+  assert.deepEqual(advancedReleaseBlockers(registry, null), []);
+  // A pinned output with no declaring step — the agency constellation lookup
+  // is rebuilt by the derived-JSON boundary — cannot travel with a Git-only
+  // publication: pull request checks hydrate the pinned release and re-derive
+  // the artifact from those bytes, so an advanced tree fails its own gates.
+  assert.deepEqual(
+    advancedReleaseBlockers(registry, ["site/data/person_votes_lookup.json", "site/data/agency_constellation_lookup.json"]),
+    ["site/data/agency_constellation_lookup.json"],
+  );
+  // Every derived release output the boundary can advance must be named as a
+  // blocker when it is not declared: no silent publication ahead of the pins.
+  const undeclared = ["site/data/agency_constellation_lookup.json", "site/data/district_activity.json"];
+  assert.deepEqual(advancedReleaseBlockers(registry, undeclared), [...undeclared].sort());
 });
 
 test("the derived JSON boundary really does build the gates it is credited with", () => {

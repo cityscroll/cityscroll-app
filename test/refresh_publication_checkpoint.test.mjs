@@ -76,11 +76,11 @@ test("a rebuilt meeting catalog keeps its shard directory with the index", () =>
     assert.equal(readFileSync(join(root, pinned), "utf8"), "{\"v\":1}\n");
     assert.throws(() => verifyReleasePins(root, pins), /missing or mismatched pinned release input: site\/data\/shared_meeting_read_model\.json/);
     const advanceable = [index, "site/data/shared_meeting_read_model"];
-    assert.equal(resealAdvancedReleasePins(root, pins, advanceable), 2);
+    assert.deepEqual(resealAdvancedReleasePins(root, pins, advanceable), [index, shard]);
     verifyReleasePins(root, pins);
     assert.equal(pins.get(pinned), sha("{\"v\":1}\n"));
     writeFileSync(join(root, pinned), "{\"v\":2}\n");
-    assert.equal(resealAdvancedReleasePins(root, pins, advanceable), 0);
+    assert.deepEqual(resealAdvancedReleasePins(root, pins, advanceable), []);
     assert.equal(pins.get(pinned), sha("{\"v\":1}\n"));
     assert.throws(() => verifyReleasePins(root, pins), /district_boundaries/);
   } finally {

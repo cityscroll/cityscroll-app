@@ -113,9 +113,11 @@ function mayAdvance(advanceable, name) {
 // rebuild. The pin captured before that rebuild still names the previous
 // bytes. Reseal only those advanced paths from the files now on disk so the
 // publication check authenticates the rebuilt artifact. Every other pin keeps
-// the digest it was hydrated with.
+// the digest it was hydrated with. Returns the paths that advanced, so the
+// publisher can refuse a tree whose advanced outputs the committed pins do
+// not name.
 export function resealAdvancedReleasePins(root, pins, advanceable) {
-  let resealed = 0;
+  const resealed = [];
   for (const name of pins.keys()) {
     if (!mayAdvance(advanceable, name)) continue;
     const file = join(root, name);
@@ -124,7 +126,7 @@ export function resealAdvancedReleasePins(root, pins, advanceable) {
     const digest = createHash("sha256").update(readFileSync(file)).digest("hex");
     if (pins.get(name) === digest) continue;
     pins.set(name, digest);
-    resealed++;
+    resealed.push(name);
   }
   return resealed;
 }
