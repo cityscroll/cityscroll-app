@@ -1,0 +1,61 @@
+{
+  "schema": "cityscroll.registered_value_cases.v1",
+  "release_id": "checkbook-registered-expense-2026-11-10",
+  "as_of": "2026-11-10",
+  "ledger_cutoff": "2026-11-10",
+  "rows": [
+    {
+      "prime_contract_id": "CT1-857-20228800365",
+      "contract_version": "3",
+      "prime_vendor": "Firematic",
+      "original_registered_amount": 158997.84,
+      "current_registered_amount": 208687.62,
+      "source": "checkbook-contracts",
+      "category": "expense"
+    },
+    {
+      "prime_contract_id": "CT1-850-20228802305",
+      "contract_version": "4",
+      "prime_vendor": "TAMEER",
+      "original_registered_amount": 100000,
+      "current_registered_amount": 436522.68,
+      "source": "checkbook-contracts",
+      "category": "expense"
+    },
+    {
+      "prime_contract_id": "CT107120258801626",
+      "contract_version": "7",
+      "prime_vendor": "BHRAGS HOME CARE CORP",
+      "original_registered_amount": 10869881,
+      "current_registered_amount": 10869881,
+      "source": "checkbook-contracts",
+      "category": "expense"
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "firematic-increase-1",
+      "prime_contract_id": "CT1-857-20228800365",
+      "contract_version": "3",
+      "action_date": "2024-06-01",
+      "kind": "increase",
+      "amount": 49689.78
+    },
+    {
+      "action_id": "firematic-increase-1",
+      "prime_contract_id": "CT1-857-20228800365",
+      "contract_version": "3",
+      "action_date": "2024-06-01",
+      "kind": "increase",
+      "amount": 49689.78
+    },
+    {
+      "action_id": "tameer-increase-1",
+      "prime_contract_id": "CT1-850-20228802305",
+      "contract_version": "4",
+      "action_date": "2024-09-15",
+      "kind": "increase",
+      "amount": 26112.93
+    }
+  ]
+}
