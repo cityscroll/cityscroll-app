@@ -135,6 +135,24 @@ class CohortPublisherHookTests(unittest.TestCase):
         self.assertEqual(out2, {"status": "skipped", "reason": "manual run", "admission": "manual"})
         self.assertEqual(len(seen), 1)
 
+        opv_ctx = build_asset_context(run_tags={"cityscroll/admission": "operator_verified"})
+        with mock.patch.object(assets, "run_step", side_effect=capture):
+            out3 = assets._maybe_publish_cohort_head(opv_ctx, self.workspace, self._env("meetings"), "node", "meetings")
+        self.assertIsNotNone(out3)
+        self.assertEqual(out3["admission"], "operator_verified")
+        opv_cmd = seen[1]
+        self.assertEqual(opv_cmd[opv_cmd.index("--admission") + 1], "operator_verified")
+        self.assertNotIn("--schedule", opv_cmd)
+        self.assertRegex(opv_cmd[opv_cmd.index("--run-key") + 1], r"^[a-z0-9][a-z0-9-]{7,79}$")
+
+        sched_untagged = build_asset_context(run_tags={"cityscroll/admission": "scheduled"})
+        with mock.patch.object(assets, "run_step", side_effect=capture) as untagged_run:
+            out4 = assets._maybe_publish_cohort_head(
+                sched_untagged, self.workspace, self._env("meetings"), "node", "meetings"
+            )
+        untagged_run.assert_not_called()
+        self.assertEqual(out4, {"status": "skipped", "reason": "manual run", "admission": "manual"})
+
     def test_noop_succeeds_and_refusal_raises_non_retryable_failure(self) -> None:
         ctx = build_asset_context(run_tags={"dagster/schedule_name": "full_civic_12h_schedule"})
         with mock.patch.object(assets, "run_step", side_effect=_noop_cohort):

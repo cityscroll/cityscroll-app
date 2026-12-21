@@ -9,6 +9,7 @@ import {
   SERVED_PART_TARGETS,
   SERVED_PATH_TARGETS,
   productionProofKey,
+  receiptNamesProductionHead,
 } from "../src/lib/data_plane_production_head.mjs";
 import { CHANNEL_SCHEMA } from "../src/lib/data_plane_manifest.mjs";
 
@@ -1484,4 +1485,43 @@ test("facility_history rejects an invalid head, wrong digest and missing artifac
   assert.equal(invalidApex.status, 503);
   assert.match(invalidApex.headers.get("content-type"), /^application\/json/);
   assert.doesNotMatch(await invalidApex.text(), /<html/i);
+});
+
+test("receiptNamesProductionHead accepts installed operator_verified functional receipts and still rejects invalid ones", () => {
+  const head = {
+    schema: PRODUCTION_HEAD_SCHEMA,
+    namespace: "production",
+    group_name: "procurement",
+    group_id: "20261221T140000Z-abcdef012345",
+    generation: 2,
+    epoch: 3,
+    producer_commit: "a".repeat(40),
+    descriptor_sha256: "b".repeat(64),
+    members: Object.fromEntries(["contracts-award-links", "contracts-procurement-rows"].map((m) => [m, "r1"])),
+  };
+  const baseReceipt = {
+    schema: PROCUREMENT_DELIVERY_RECEIPT_SCHEMA,
+    source: "installed",
+    installed: true,
+    group: "procurement",
+    group_id: head.group_id,
+    generation: head.group_id,
+    producer: head.producer_commit,
+    app: "c".repeat(40),
+    descriptor: head.descriptor_sha256,
+    publication: head.descriptor_sha256,
+    members: Object.keys(head.members),
+    epoch: 3,
+    admission: "operator_verified",
+    proof_mode: "functional",
+    scheduled_soak: "pending",
+    fixture: false,
+    merge: false,
+    skipped: false,
+  };
+  assert.equal(receiptNamesProductionHead(baseReceipt, head, "procurement"), true);
+  assert.equal(receiptNamesProductionHead({ ...baseReceipt, fixture: true }, head, "procurement"), false);
+  assert.equal(receiptNamesProductionHead({ ...baseReceipt, merge: true }, head, "procurement"), false);
+  assert.equal(receiptNamesProductionHead({ ...baseReceipt, skipped: true }, head, "procurement"), false);
+  assert.equal(receiptNamesProductionHead({ ...baseReceipt, epoch: 1 }, head, "procurement"), false);
 });
