@@ -2,7 +2,7 @@
   const api = factory();
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.CrolActions = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+})(typeof globalThis !== "undefined" ? globalThis : this, function cityscrollActionRegistry() {
   "use strict";
 
   const OUTCOME_ENUM = Object.freeze(["submitted", "attended", "bid", "won", "not_useful"]);
