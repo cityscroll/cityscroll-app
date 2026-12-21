@@ -266,7 +266,11 @@ def _maybe_publish_checkbook_head(
     admission = tags.get("cityscroll/admission") or (
         "scheduled" if tags.get("dagster/schedule_name") else "manual"
     )
-    run_key = tags.get("cityscroll/checkbook_run_key") or f"manual-dagster-{context.run_id[:16]}"
+    run_prefix = "opv" if admission == "operator_verified" else "manual"
+    run_key = (
+        tags.get("cityscroll/checkbook_run_key")
+        or f"{run_prefix}-checkbook-{context.run_id[:16].lower()}"
+    )
     origin = env.get("CITYSCROLL_PUBLIC_ORIGIN", "https://cityscroll.org").strip() or "https://cityscroll.org"
     receipt_path = Path(state_dir) / "last-checkbook-delivery.json"
 
@@ -344,7 +348,11 @@ def _maybe_publish_land_head(
         tags = getattr(context, "run_tags", None) or {}
     schedule_name = tags.get("dagster/schedule_name")
     admission = tags.get("cityscroll/admission") or ("scheduled" if schedule_name else "manual")
-    run_key = tags.get("cityscroll/land_run_key") or f"manual-dagster-{context.run_id[:16]}"
+    run_prefix = "opv" if admission == "operator_verified" else "manual"
+    run_key = (
+        tags.get("cityscroll/land_run_key")
+        or f"{run_prefix}-land-{context.run_id[:16].lower()}"
+    )
     origin = env.get("CITYSCROLL_PUBLIC_ORIGIN", "https://cityscroll.org").strip() or "https://cityscroll.org"
     receipt_path = Path(state_dir) / "last-land-delivery.json"
 
@@ -447,7 +455,10 @@ def _maybe_publish_procurement_head(
     schedule_name = tags.get("dagster/schedule_name")
     admission = tags.get("cityscroll/admission") or ("scheduled" if schedule_name else "manual")
     run_prefix = "opv" if admission == "operator_verified" else "manual"
-    run_key = tags.get("cityscroll/procurement_run_key") or f"{run_prefix}-dagster-{context.run_id[:16].lower()}"
+    run_key = (
+        tags.get("cityscroll/procurement_run_key")
+        or f"{run_prefix}-procurement-{context.run_id[:16].lower()}"
+    )
     origin = env.get("CITYSCROLL_PUBLIC_ORIGIN", "https://cityscroll.org").strip() or "https://cityscroll.org"
     receipt_path = Path(state_dir) / "last-procurement-delivery.json"
     # The App revision that built the inputs is passed beside the producer
