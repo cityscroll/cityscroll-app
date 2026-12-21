@@ -1163,7 +1163,7 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
 @asset(
     group_name="publish",
     deps=[r2_full_catalog_publish],
-    retry_policy=RetryPolicy(max_retries=0),
+    retry_policy=RetryPolicy(max_retries=2, delay=60, backoff=Backoff.EXPONENTIAL),
     op_tags={"cityscroll/resource_class": "r2_publish"},
     description="Build and verify exact-lot parcel shards before releasing the directory together.",
 )
@@ -1369,9 +1369,8 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
 
 @asset(
     group_name="publish",
-    deps=[r2_gap_refresh],
     retry_policy=RetryPolicy(max_retries=0),
-    description="Deliver due Git-tracked warehouse outputs after data-store publication.",
+    description="Deliver due Git-tracked warehouse outputs independently of the civic refresh job.",
 )
 def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
     tags = context.run.tags
