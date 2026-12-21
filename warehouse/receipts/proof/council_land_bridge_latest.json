@@ -1,16 +1,16 @@
 {
   "coverage": {
-    "eligible_rows": 115,
+    "eligible_rows": 109,
     "matched": 63,
     "rejected": 0,
     "rejected_reasons": {},
-    "unresolved": 52,
+    "unresolved": 46,
     "unresolved_reasons": {
-      "no_exact_land_key": 52
+      "no_exact_land_key": 46
     }
   },
   "gate": {
-    "rationale": "63 of 115 eligible Council matter appearances (54.78%) carry a retained exact land identifier.",
+    "rationale": "63 of 109 eligible Council matter appearances (57.80%) carry a retained exact land identifier.",
     "resident_ingestion_committed": false,
     "result": "GO",
     "thresholds": {
@@ -24,8 +24,8 @@
     "rates": {
       "exact_land_identifier": {
         "joined": 63,
-        "rate": 0.547826,
-        "total": 115
+        "rate": 0.577982,
+        "total": 109
       }
     },
     "strategy": "exact_ulurp_token | exact_zap_project_id",
@@ -37,13 +37,19 @@
       "compatibility_relation": "decides_land_project",
       "council_depth": {
         "actions": [
-          "Introduced"
+          "Hearing on P-C Item by Comm",
+          "P-C Item Laid Over by Comm"
         ],
         "documents": [
           {
             "name": "Agenda",
             "scope": "event",
             "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Minutes",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_M_Subcommittee_on_Zoning_and_Franchises_26-12-08_Meeting_Minutes.pdf"
           },
           {
             "name": "Legistar matter detail",
@@ -58,12 +64,12 @@
           "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
         },
         "matter": {
-          "matter_file": "T2026-2949",
+          "matter_file": "LU 0173-2026",
           "matter_id": "79902",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79902",
           "title": "Zoning, 150 Noll Street, Brooklyn (C 260269 ZMK)."
         },
-        "outcome": "Introduced",
+        "outcome": "P-C Item Laid Over by Comm",
         "votes": null
       },
       "from": "legistar-event:22837:matter:79902",
@@ -97,13 +103,19 @@
       "compatibility_relation": "decides_land_project",
       "council_depth": {
         "actions": [
-          "Introduced"
+          "Hearing on P-C Item by Comm",
+          "P-C Item Laid Over by Comm"
         ],
         "documents": [
           {
             "name": "Agenda",
             "scope": "event",
             "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Minutes",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_M_Subcommittee_on_Zoning_and_Franchises_26-12-08_Meeting_Minutes.pdf"
           },
           {
             "name": "Legistar matter detail",
@@ -118,12 +130,12 @@
           "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
         },
         "matter": {
-          "matter_file": "T2026-2950",
+          "matter_file": "LU 0174-2026",
           "matter_id": "79903",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79903",
           "title": "Zoning, 9818 Fort Hamilton Parkway Rezoning, Brooklyn (C 260115 ZMK)."
         },
-        "outcome": "Introduced",
+        "outcome": "P-C Item Laid Over by Comm",
         "votes": null
       },
       "from": "legistar-event:22837:matter:79903",
@@ -157,13 +169,19 @@
       "compatibility_relation": "decides_land_project",
       "council_depth": {
         "actions": [
-          "Introduced"
+          "Hearing on P-C Item by Comm",
+          "P-C Item Laid Over by Comm"
         ],
         "documents": [
           {
             "name": "Agenda",
             "scope": "event",
             "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Minutes",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_M_Subcommittee_on_Zoning_and_Franchises_26-12-08_Meeting_Minutes.pdf"
           },
           {
             "name": "Legistar matter detail",
@@ -178,12 +196,12 @@
           "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
         },
         "matter": {
-          "matter_file": "T2026-2951",
+          "matter_file": "LU 0175-2026",
           "matter_id": "79904",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79904",
           "title": "Zoning, 9818 Fort Hamilton Parkway Rezoning, Brooklyn (N 260116 ZRK)."
         },
-        "outcome": "Introduced",
+        "outcome": "P-C Item Laid Over by Comm",
         "votes": null
       },
       "from": "legistar-event:22837:matter:79904",
@@ -217,13 +235,19 @@
       "compatibility_relation": "decides_land_project",
       "council_depth": {
         "actions": [
-          "Introduced"
+          "Hearing on P-C Item by Comm",
+          "P-C Item Laid Over by Comm"
         ],
         "documents": [
           {
             "name": "Agenda",
             "scope": "event",
             "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Minutes",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_M_Subcommittee_on_Zoning_and_Franchises_26-12-08_Meeting_Minutes.pdf"
           },
           {
             "name": "Legistar matter detail",
@@ -238,12 +262,12 @@
           "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
         },
         "matter": {
-          "matter_file": "T2026-2952",
+          "matter_file": "LU 0176-2026",
           "matter_id": "79905",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79905",
           "title": "Zoning, 364 Coney Island Avenue Rezoning, Brooklyn (C 260132 ZMK)."
         },
-        "outcome": "Introduced",
+        "outcome": "P-C Item Laid Over by Comm",
         "votes": null
       },
       "from": "legistar-event:22837:matter:79905",
@@ -277,13 +301,19 @@
       "compatibility_relation": "decides_land_project",
       "council_depth": {
         "actions": [
-          "Introduced"
+          "Hearing on P-C Item by Comm",
+          "P-C Item Laid Over by Comm"
         ],
         "documents": [
           {
             "name": "Agenda",
             "scope": "event",
             "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Minutes",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_M_Subcommittee_on_Zoning_and_Franchises_26-12-08_Meeting_Minutes.pdf"
           },
           {
             "name": "Legistar matter detail",
@@ -298,12 +328,12 @@
           "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
         },
         "matter": {
-          "matter_file": "T2026-2953",
+          "matter_file": "LU 0177-2026",
           "matter_id": "79906",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79906",
           "title": "Zoning, 364 Coney Island Avenue Rezoning, Brooklyn (N 260133 ZRK)."
         },
-        "outcome": "Introduced",
+        "outcome": "P-C Item Laid Over by Comm",
         "votes": null
       },
       "from": "legistar-event:22837:matter:79906",
@@ -337,13 +367,19 @@
       "compatibility_relation": "decides_land_project",
       "council_depth": {
         "actions": [
-          "Introduced"
+          "Hearing on P-C Item by Comm",
+          "P-C Item Laid Over by Comm"
         ],
         "documents": [
           {
             "name": "Agenda",
             "scope": "event",
             "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Minutes",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_M_Subcommittee_on_Zoning_and_Franchises_26-12-08_Meeting_Minutes.pdf"
           },
           {
             "name": "Legistar matter detail",
@@ -358,12 +394,12 @@
           "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
         },
         "matter": {
-          "matter_file": "T2026-2954",
+          "matter_file": "LU 0178-2026",
           "matter_id": "79907",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79907",
-          "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (C 260348 ZMQ )."
+          "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (C 260348 ZMQ)."
         },
-        "outcome": "Introduced",
+        "outcome": "P-C Item Laid Over by Comm",
         "votes": null
       },
       "from": "legistar-event:22837:matter:79907",
@@ -397,13 +433,19 @@
       "compatibility_relation": "decides_land_project",
       "council_depth": {
         "actions": [
-          "Introduced"
+          "Hearing on P-C Item by Comm",
+          "P-C Item Laid Over by Comm"
         ],
         "documents": [
           {
             "name": "Agenda",
             "scope": "event",
             "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Minutes",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_M_Subcommittee_on_Zoning_and_Franchises_26-12-08_Meeting_Minutes.pdf"
           },
           {
             "name": "Legistar matter detail",
@@ -418,12 +460,12 @@
           "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
         },
         "matter": {
-          "matter_file": "T2026-2955",
+          "matter_file": "LU 0179-2026",
           "matter_id": "79908",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79908",
-          "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (N 260349 ZRQ )."
+          "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (N 260349 ZRQ)."
         },
-        "outcome": "Introduced",
+        "outcome": "P-C Item Laid Over by Comm",
         "votes": null
       },
       "from": "legistar-event:22837:matter:79908",
@@ -457,13 +499,19 @@
       "compatibility_relation": "decides_land_project",
       "council_depth": {
         "actions": [
-          "Introduced"
+          "Hearing on P-C Item by Comm",
+          "P-C Item Laid Over by Comm"
         ],
         "documents": [
           {
             "name": "Agenda",
             "scope": "event",
             "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Minutes",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_M_Subcommittee_on_Zoning_and_Franchises_26-12-08_Meeting_Minutes.pdf"
           },
           {
             "name": "Legistar matter detail",
@@ -478,12 +526,12 @@
           "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
         },
         "matter": {
-          "matter_file": "T2026-2956",
+          "matter_file": "LU 0180-2026",
           "matter_id": "79909",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79909",
-          "title": "Zoning, 50-01 Queens Boulevard Rezoning, Queens ( C 260267 ZMQ)."
+          "title": "Zoning, 50-01 Queens Boulevard Rezoning, Queens (C 260267 ZMQ)."
         },
-        "outcome": "Introduced",
+        "outcome": "P-C Item Laid Over by Comm",
         "votes": null
       },
       "from": "legistar-event:22837:matter:79909",
@@ -517,13 +565,19 @@
       "compatibility_relation": "decides_land_project",
       "council_depth": {
         "actions": [
-          "Introduced"
+          "Hearing on P-C Item by Comm",
+          "P-C Item Laid Over by Comm"
         ],
         "documents": [
           {
             "name": "Agenda",
             "scope": "event",
             "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Minutes",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_M_Subcommittee_on_Zoning_and_Franchises_26-12-08_Meeting_Minutes.pdf"
           },
           {
             "name": "Legistar matter detail",
@@ -538,12 +592,12 @@
           "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
         },
         "matter": {
-          "matter_file": "T2026-2957",
+          "matter_file": "LU 0181-2026",
           "matter_id": "79910",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79910",
           "title": "Zoning, 50-01 Queens Boulevard Rezoning, Queens (N 260268 ZRQ)."
         },
-        "outcome": "Introduced",
+        "outcome": "P-C Item Laid Over by Comm",
         "votes": null
       },
       "from": "legistar-event:22837:matter:79910",
@@ -577,13 +631,19 @@
       "compatibility_relation": "decides_land_project",
       "council_depth": {
         "actions": [
-          "Introduced"
+          "Hearing on P-C Item by Comm",
+          "P-C Item Laid Over by Comm"
         ],
         "documents": [
           {
             "name": "Agenda",
             "scope": "event",
             "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Minutes",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_M_Subcommittee_on_Zoning_and_Franchises_26-12-08_Meeting_Minutes.pdf"
           },
           {
             "name": "Legistar matter detail",
@@ -598,12 +658,12 @@
           "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
         },
         "matter": {
-          "matter_file": "T2026-2958",
+          "matter_file": "LU 0182-2026",
           "matter_id": "79911",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79911",
-          "title": "Zoning, 50-02 Queens Boulevard Rezoning, Queens (C 240316 ZMQ )."
+          "title": "Zoning, 50-02 Queens Boulevard Rezoning, Queens (C 240316 ZMQ)."
         },
-        "outcome": "Introduced",
+        "outcome": "P-C Item Laid Over by Comm",
         "votes": null
       },
       "from": "legistar-event:22837:matter:79911",
@@ -637,13 +697,19 @@
       "compatibility_relation": "decides_land_project",
       "council_depth": {
         "actions": [
-          "Introduced"
+          "Hearing on P-C Item by Comm",
+          "P-C Item Laid Over by Comm"
         ],
         "documents": [
           {
             "name": "Agenda",
             "scope": "event",
             "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Minutes",
+            "scope": "event",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_M_Subcommittee_on_Zoning_and_Franchises_26-12-08_Meeting_Minutes.pdf"
           },
           {
             "name": "Legistar matter detail",
@@ -658,12 +724,12 @@
           "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22837&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3"
         },
         "matter": {
-          "matter_file": "T2026-2959",
+          "matter_file": "LU 0183-2026",
           "matter_id": "79912",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79912",
           "title": "Zoning, 50-02 Queens Boulevard Rezoning, Queens (N 240317 ZRQ)."
         },
-        "outcome": "Introduced",
+        "outcome": "P-C Item Laid Over by Comm",
         "votes": null
       },
       "from": "legistar-event:22837:matter:79912",
@@ -5151,7 +5217,7 @@
       "event_id": "22837",
       "join_key": "260269ZMK",
       "join_method": "exact_ulurp_token",
-      "matter_file": "T2026-2949",
+      "matter_file": "LU 0173-2026",
       "matter_id": "79902",
       "project_id": "2023K0231",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79902"
@@ -5160,7 +5226,7 @@
       "event_id": "22837",
       "join_key": "260115ZMK",
       "join_method": "exact_ulurp_token",
-      "matter_file": "T2026-2950",
+      "matter_file": "LU 0174-2026",
       "matter_id": "79903",
       "project_id": "2024K0274",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79903"
@@ -5169,7 +5235,7 @@
       "event_id": "22837",
       "join_key": "260116ZRK",
       "join_method": "exact_ulurp_token",
-      "matter_file": "T2026-2951",
+      "matter_file": "LU 0175-2026",
       "matter_id": "79904",
       "project_id": "2024K0274",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79904"
@@ -5178,7 +5244,7 @@
       "event_id": "22837",
       "join_key": "260132ZMK",
       "join_method": "exact_ulurp_token",
-      "matter_file": "T2026-2952",
+      "matter_file": "LU 0176-2026",
       "matter_id": "79905",
       "project_id": "2024K0369",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79905"
@@ -5187,7 +5253,7 @@
       "event_id": "22837",
       "join_key": "260133ZRK",
       "join_method": "exact_ulurp_token",
-      "matter_file": "T2026-2953",
+      "matter_file": "LU 0177-2026",
       "matter_id": "79906",
       "project_id": "2024K0369",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79906"
@@ -5196,7 +5262,7 @@
       "event_id": "22837",
       "join_key": "260348ZMQ",
       "join_method": "exact_ulurp_token",
-      "matter_file": "T2026-2954",
+      "matter_file": "LU 0178-2026",
       "matter_id": "79907",
       "project_id": "2025Q0331",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79907"
@@ -5205,7 +5271,7 @@
       "event_id": "22837",
       "join_key": "260349ZRQ",
       "join_method": "exact_ulurp_token",
-      "matter_file": "T2026-2955",
+      "matter_file": "LU 0179-2026",
       "matter_id": "79908",
       "project_id": "2025Q0331",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79908"
@@ -5214,7 +5280,7 @@
       "event_id": "22837",
       "join_key": "260267ZMQ",
       "join_method": "exact_ulurp_token",
-      "matter_file": "T2026-2956",
+      "matter_file": "LU 0180-2026",
       "matter_id": "79909",
       "project_id": "2025Q0304",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79909"
@@ -5223,7 +5289,7 @@
       "event_id": "22837",
       "join_key": "260268ZRQ",
       "join_method": "exact_ulurp_token",
-      "matter_file": "T2026-2957",
+      "matter_file": "LU 0181-2026",
       "matter_id": "79910",
       "project_id": "2025Q0304",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79910"
@@ -5232,7 +5298,7 @@
       "event_id": "22837",
       "join_key": "240316ZMQ",
       "join_method": "exact_ulurp_token",
-      "matter_file": "T2026-2958",
+      "matter_file": "LU 0182-2026",
       "matter_id": "79911",
       "project_id": "2023Q0177",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79911"
@@ -5241,11 +5307,11 @@
   "schema": "cityscroll.council_land_bridge_measurement.v1",
   "source_vintage": {
     "meeting_outcomes_snapshot_counts": {
-      "absent_count": 298,
-      "present_count": 15,
-      "record_count": 313
+      "absent_count": 281,
+      "present_count": 14,
+      "record_count": 295
     },
-    "meeting_outcomes_snapshot_generated_at": "2026-12-06T10:35:06.524Z",
+    "meeting_outcomes_snapshot_generated_at": "2026-12-21T08:00:07.846Z",
     "zap_projects_warehouse_lookup_materialized_at": "2026-12-10T23:16:39.443Z"
   }
 }

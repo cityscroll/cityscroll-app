@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-16T03:17:18.051Z",
+  "generated_at": "2026-12-21T17:33:55.093Z",
   "source": {
     "name": "City Record Online — Changes in Personnel (APPOINTED)",
     "dataset": "dg92-zbpx",
@@ -17,564 +17,564 @@
   "count": 80,
   "notices": [
     {
-      "request_id": "1005914",
+      "request_id": "1007076",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FERRARA,DANIEL  ."
+      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 174.22; Employee Name: RAHMAN,TARAQUR  ."
     },
     {
-      "request_id": "1005913",
+      "request_id": "1007075",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DOLDEN,GINGER  ."
+      "additional_description_1": "Effective Date: 09/14/2026; Provisional Status: Yes; Title Code: 10102; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: CODALLOS,LARISSA  ."
     },
     {
-      "request_id": "1005912",
+      "request_id": "1007072",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EVERETT,DAMYA D."
+      "additional_description_1": "Effective Date: 09/09/2026; Provisional Status: Yes; Title Code: 51221; Reason For Change: APPOINTED; Salary: 85047.00; Employee Name: BELSKAYA,AKILINA  ."
     },
     {
-      "request_id": "1005911",
+      "request_id": "1007071",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DECLEMENTE,PRISCILL  ."
+      "additional_description_1": "Effective Date: 09/11/2026; Provisional Status: Yes; Title Code: 51221; Reason For Change: APPOINTED; Salary: 82807.00; Employee Name: CONIDI,GIANNA M."
     },
     {
-      "request_id": "1005910",
+      "request_id": "1007068",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DODENHOFF,PETER C."
+      "additional_description_1": "Effective Date: 09/01/2026; Provisional Status: Yes; Title Code: 56056; Reason For Change: APPOINTED; Salary: 37697.00; Employee Name: LAU,JADEN  ."
     },
     {
-      "request_id": "1005909",
+      "request_id": "1007066",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FELIX,ERIC A."
+      "additional_description_1": "Effective Date: 08/10/2026; Provisional Status: Yes; Title Code: 10102; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: RODRIGUEZ,MIGUEL  ."
     },
     {
-      "request_id": "1005908",
+      "request_id": "1007065",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EVERHART,SAVION  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 51221; Reason For Change: APPOINTED; Salary: 82807.00; Employee Name: MOSES,SAMANTHA R."
     },
     {
-      "request_id": "1005907",
+      "request_id": "1007064",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EVANG,YASMINE A."
+      "additional_description_1": "Effective Date: 07/01/2026; Provisional Status: Yes; Title Code: 10102; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: LEE,HAE YOUN  ."
     },
     {
-      "request_id": "1005906",
+      "request_id": "1007058",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EUDOXIE,SHERRILY S."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 10102; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: PANDEY,TIRUPATI  ."
     },
     {
-      "request_id": "1005905",
+      "request_id": "1007057",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DE LA ROSA,MARIA  ."
+      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 149.88; Employee Name: ROWE,JERMAINE A."
     },
     {
-      "request_id": "1005904",
+      "request_id": "1007056",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FIGUEROA,STEPHANI N."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 87.33; Employee Name: LAMARRE,RACQUEL  ."
     },
     {
-      "request_id": "1005903",
+      "request_id": "1007055",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FERRARO,SUSAN M."
+      "additional_description_1": "Effective Date: 09/14/2026; Provisional Status: Yes; Title Code: 04861; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: WILLIAMS,DONIQUE  ."
     },
     {
-      "request_id": "1005902",
+      "request_id": "1007054",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DILIP,MD  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 187.59; Employee Name: ELIYAHU SHTRAIZ,EFRAT  ."
     },
     {
-      "request_id": "1005901",
+      "request_id": "1007053",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DIPETTO,LISA  ."
+      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 87.11; Employee Name: WIJESINGHE,VAJIRA H."
     },
     {
-      "request_id": "1005900",
+      "request_id": "1007052",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EMERT,ANITA K."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 109.16; Employee Name: TELLES,LACY  ."
     },
     {
-      "request_id": "1005899",
+      "request_id": "1007051",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEL VALLE SR,CLAUDIO A."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 187.59; Employee Name: PUERTA MARTINEZ,FRANCISC  ."
     },
     {
-      "request_id": "1005898",
+      "request_id": "1007049",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FINAN,MELINDA J."
+      "additional_description_1": "Effective Date: 09/11/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 53000.00; Employee Name: MENDEZ,KATHERIN  ."
     },
     {
-      "request_id": "1005897",
+      "request_id": "1007046",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEL RIO,MABEL A."
+      "additional_description_1": "Effective Date: 08/10/2026; Provisional Status: Yes; Title Code: 10102; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: RON,HAZEL U."
     },
     {
-      "request_id": "1005896",
+      "request_id": "1007045",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FELIZ,LORENA  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 117.24; Employee Name: HU,HAISI  ."
     },
     {
-      "request_id": "1005895",
+      "request_id": "1007044",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FALCHOOK,JASON L."
+      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 218.06; Employee Name: SCHADER-KELL,STEFAN D."
     },
     {
-      "request_id": "1005894",
+      "request_id": "1007043",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EAGEN,KATHLEEN M."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 109.16; Employee Name: FRANCIS,SHERESE V."
     },
     {
-      "request_id": "1005893",
+      "request_id": "1007042",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEAN,ASHENA K."
+      "additional_description_1": "Effective Date: 08/10/2026; Provisional Status: Yes; Title Code: 10102; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: ANTONAKOS-GUTIE,SOFIA D."
     },
     {
-      "request_id": "1005892",
+      "request_id": "1007041",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FAWZI,ASHRAF  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 44432.00; Employee Name: BOHAN,DANA  ."
     },
     {
-      "request_id": "1005891",
+      "request_id": "1007040",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEGENESTE,JUSTINA  ."
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 04097; Reason For Change: APPOINTED; Salary: 130755.00; Employee Name: KWON,JUBIN P."
     },
     {
-      "request_id": "1005890",
+      "request_id": "1007038",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FERNANDEZ,LUIS E."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 523.13; Employee Name: XIA,ZHENCHAO  ."
     },
     {
-      "request_id": "1005889",
+      "request_id": "1007037",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FERGUSON,CLAUDIA  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 93.80; Employee Name: ANOKHIN,MAKSIM  ."
     },
     {
-      "request_id": "1005888",
+      "request_id": "1007036",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FALCONI,MARIA J."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 187.59; Employee Name: BLANCO,EGLEE N."
     },
     {
-      "request_id": "1005887",
+      "request_id": "1007034",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FORD-WILLIAMS,SYLVIA A."
+      "additional_description_1": "Effective Date: 09/15/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 44432.00; Employee Name: MELENDEZ,SELINA  ."
     },
     {
-      "request_id": "1005886",
+      "request_id": "1007033",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FELDER,SEAN G."
+      "additional_description_1": "Effective Date: 09/03/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 60000.00; Employee Name: PINEDA,JESSICA  ."
     },
     {
-      "request_id": "1005885",
+      "request_id": "1007032",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FEMIA,PATRICK T."
+      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 234.21; Employee Name: NICOLOSI,L S  ."
     },
     {
-      "request_id": "1005884",
+      "request_id": "1007031",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ELEMINO,EMELITA D."
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 95050; Reason For Change: APPOINTED; Salary: 61293.00; Employee Name: AGUI,PATRICIA  ."
     },
     {
-      "request_id": "1005883",
+      "request_id": "1007030",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ESTRELLA,DARIEL  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 228.23; Employee Name: SHOJAEE,MILAD  ."
     },
     {
-      "request_id": "1005882",
+      "request_id": "1007029",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DUARTE,JOSIE E."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 21.83; Employee Name: FRANCO,MELISSA  ."
     },
     {
-      "request_id": "1005881",
+      "request_id": "1007025",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEFOE,LYNDON  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 44432.00; Employee Name: EPPS,BARBARA  ."
     },
     {
-      "request_id": "1005880",
+      "request_id": "1007024",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EBRAHIMI,THOMAS  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 117.24; Employee Name: BALTER,BARRIE  ."
     },
     {
-      "request_id": "1005879",
+      "request_id": "1007023",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FLETCHER,CHERIE  ."
+      "additional_description_1": "Effective Date: 09/11/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 51094.00; Employee Name: JONES,ANDREA  ."
     },
     {
-      "request_id": "1005878",
+      "request_id": "1007022",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FOSTER,TARA E."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 51221; Reason For Change: APPOINTED; Salary: 85047.00; Employee Name: CHENG,ADELLA  ."
     },
     {
-      "request_id": "1005877",
+      "request_id": "1007021",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DON VALLES III,ANDREW  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 51094.00; Employee Name: CHEN,LUYIN  ."
     },
     {
-      "request_id": "1005876",
+      "request_id": "1007020",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEMULDER,JESSICA  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 218.33; Employee Name: AHUJA,PALAVI  ."
     },
     {
-      "request_id": "1005875",
+      "request_id": "1007018",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FERREIRA,PATRICIA  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 51094.00; Employee Name: ARIETTA,CODY  ."
     },
     {
-      "request_id": "1005874",
+      "request_id": "1007015",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FILOSA,ANITA  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 93.80; Employee Name: RICHARDS,MARILIA  ."
     },
     {
-      "request_id": "1005873",
+      "request_id": "1007014",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DRAVES,ANYA  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 51221; Reason For Change: APPOINTED; Salary: 85047.00; Employee Name: HERRERA,SABRINA  ."
     },
     {
-      "request_id": "1005872",
+      "request_id": "1007012",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FIGUEROA,MARIAH E."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 44432.00; Employee Name: AGUSTIN MARTINE,TERESA  ."
     },
     {
-      "request_id": "1005870",
+      "request_id": "1007011",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ESPOSITO,MARGHERI  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 217.80; Employee Name: TORRES,JOHANNA  ."
     },
     {
-      "request_id": "1005869",
+      "request_id": "1007010",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ERDOS,KATIE  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 44432.00; Employee Name: JIMENEZ,ENISA M."
     },
     {
-      "request_id": "1005868",
+      "request_id": "1007009",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ESTRELLA,ALEXIS  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 51221; Reason For Change: APPOINTED; Salary: 82807.00; Employee Name: CRUZ,OSCAR  ."
     },
     {
-      "request_id": "1005867",
+      "request_id": "1007007",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FISHER,PATRICE  ."
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 04099; Reason For Change: APPOINTED; Salary: 85556.00; Employee Name: CORREA SOLORZAN,JOHN J."
     },
     {
-      "request_id": "1005866",
+      "request_id": "1007006",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "HUNTER COLLEGE HIGH SCHOOL",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FAGUNDO,ELIZABET  ."
+      "additional_description_1": "Effective Date: 09/01/2026; Provisional Status: Yes; Title Code: 04603; Reason For Change: APPOINTED; Salary: 36223.00; Employee Name: GALGANO,GRACE  ."
     },
     {
-      "request_id": "1005865",
+      "request_id": "1007005",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FIERA,ROSA  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 374.23; Employee Name: WALDMAN,DANIEL  ."
     },
     {
-      "request_id": "1005864",
+      "request_id": "1007004",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (HOSTOS)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ELENTARI,CHOLE  ."
+      "additional_description_1": "Effective Date: 08/28/2026; Provisional Status: Yes; Title Code: 04601; Reason For Change: APPOINTED; Salary: 34.20; Employee Name: RAHMAN,NASIMA  ."
     },
     {
-      "request_id": "1005863",
+      "request_id": "1007003",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ENYINNA,CHINEDUM  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 93.80; Employee Name: GARAFOLA,GABRIELL  ."
     },
     {
-      "request_id": "1005862",
+      "request_id": "1007002",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ESQUITIN,ROBERT  ."
+      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 54503; Reason For Change: APPOINTED; Salary: 41248.00; Employee Name: GOMEZ,MARLENI  ."
     },
     {
-      "request_id": "1005860",
+      "request_id": "1007000",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EMPTAGE,ALYSSA B."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 51221; Reason For Change: APPOINTED; Salary: 82807.00; Employee Name: AMATO,GIANNA  ."
     },
     {
-      "request_id": "1005859",
+      "request_id": "1006999",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ENTRADES,KEVIN  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 51222; Reason For Change: APPOINTED; Salary: 85047.00; Employee Name: LEVITON,SARA  ."
     },
     {
-      "request_id": "1005858",
+      "request_id": "1006997",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DOMOND,JEFFREY  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 117.24; Employee Name: RIEDEMANN,ANDREW D."
     },
     {
-      "request_id": "1005857",
+      "request_id": "1006996",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DONALDSON,MAURICE N."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 87.33; Employee Name: BODY,TREVOR  ."
     },
     {
-      "request_id": "1005856",
+      "request_id": "1006995",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FOLKS,JAYDEN  ."
+      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 187.11; Employee Name: MOHAMED AHMED,SARA S."
     },
     {
-      "request_id": "1005855",
+      "request_id": "1006994",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEVORE ROMERO,BRANDON  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 04099; Reason For Change: APPOINTED; Salary: 85556.00; Employee Name: MOOSMANN,LINNEA M."
     },
     {
-      "request_id": "1005854",
+      "request_id": "1006993",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EATON,MIA I."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 93.80; Employee Name: PRADO ACOSTA,MARIANO  ."
     },
     {
-      "request_id": "1005853",
+      "request_id": "1006992",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DESUZE,SAMANTHA  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 46.90; Employee Name: BORRELL,VANESSA M."
     },
     {
-      "request_id": "1005852",
+      "request_id": "1006991",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FERRIS II,THOMAS E."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 109.16; Employee Name: WILLIAMS,MELISSA M."
     },
     {
-      "request_id": "1005849",
+      "request_id": "1006989",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ERICKSON,KATHRYN M."
+      "additional_description_1": "Effective Date: 08/10/2026; Provisional Status: Yes; Title Code: 10102; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: ALCANTARA,MICHAEL J."
     },
     {
-      "request_id": "1005848",
+      "request_id": "1006988",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (HOSTOS)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DELSOLE,STACEY A."
+      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 87.11; Employee Name: RAJKHOWA,NEHA  ."
     },
     {
-      "request_id": "1005847",
+      "request_id": "1006987",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DURSO CAVALIERE,CARA  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 103.34; Employee Name: RAMOS,WAGNER Y."
     },
     {
-      "request_id": "1005846",
+      "request_id": "1006983",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (HOSTOS)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DAVIS,JACQYELY  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 99.81; Employee Name: TAYLOR,MARQUIS T."
     },
     {
-      "request_id": "1005845",
+      "request_id": "1006981",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "HUNTER COLLEGE HIGH SCHOOL",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DEMARTINO,MICHAEL E."
+      "additional_description_1": "Effective Date: 09/10/2026; Provisional Status: Yes; Title Code: 04617; Reason For Change: APPOINTED; Salary: 224.83; Employee Name: ATASSI,NEDDA I."
     },
     {
-      "request_id": "1005844",
+      "request_id": "1006980",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (HOSTOS)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FAISON,GISELE  ."
+      "additional_description_1": "Effective Date: 08/26/2026; Provisional Status: Yes; Title Code: 04008; Reason For Change: APPOINTED; Salary: 76937.00; Employee Name: RODRIGUEZ-SOLOM,GRISELDA  ."
     },
     {
-      "request_id": "1005843",
+      "request_id": "1006979",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FABILA,EDWARD  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 261.99; Employee Name: AGUIRRE,BRIAN  ."
     },
     {
-      "request_id": "1005842",
+      "request_id": "1006977",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FISCHER,CLAIRE  ."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 44432.00; Employee Name: HWANG,JENNY  ."
     },
     {
-      "request_id": "1005841",
+      "request_id": "1006976",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FALIVENA,CHARLES  ."
+      "additional_description_1": "Effective Date: 09/09/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 51094.00; Employee Name: BA,MAMADOU  ."
     },
     {
-      "request_id": "1005840",
+      "request_id": "1006974",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (HOSTOS)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DOUGHERTY,ELIZABET A."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 99.81; Employee Name: HEFFERNAN,DANIEL G."
     },
     {
-      "request_id": "1005839",
+      "request_id": "1006972",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: EAGAN,EYMINE  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 43.67; Employee Name: HYMAN,MIKAYLA S."
     },
     {
-      "request_id": "1005838",
+      "request_id": "1006969",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FORSETH,ALEXANDR P."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 43.67; Employee Name: HAMEED,TANIA A."
     },
     {
-      "request_id": "1005837",
+      "request_id": "1006968",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FERGUSON,JACKSON H."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 87.33; Employee Name: GRAVLEE,JUSTIN  ."
     },
     {
-      "request_id": "1005836",
+      "request_id": "1006967",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (HOSTOS)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: FORBES,MICHAEL  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 133.99; Employee Name: WRIGHT,NATHAN  ."
     },
     {
-      "request_id": "1005835",
+      "request_id": "1006966",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DONLON,CATHERIN M."
+      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 253.26; Employee Name: NANDI,NILADRI  ."
     },
     {
-      "request_id": "1005834",
+      "request_id": "1006964",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DECASPERIS,PETER  ."
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 351.73; Employee Name: BERKELEY,JULIE  ."
     },
     {
-      "request_id": "1005833",
+      "request_id": "1006963",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ENGEL,ZOE B."
+      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 256.17; Employee Name: UTSAB,SEMANTO S."
     },
     {
-      "request_id": "1005832",
+      "request_id": "1006962",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: DAVIS,ROBERT G."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 44432.00; Employee Name: ANGUS,LESLIE  ."
     },
     {
-      "request_id": "1005831",
+      "request_id": "1006960",
       "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "BOARD OF ELECTION POLL WORKERS",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
       "short_title": "APPOINTED",
-      "additional_description_1": "Effective Date: 01/01/2026; Provisional Status: Yes; Title Code: 9POLL; Reason For Change: APPOINTED; Salary: 1.00; Employee Name: ESTRADA,JOSEPH H."
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 51221; Reason For Change: APPOINTED; Salary: 82807.00; Employee Name: HARDY,ANDREW P."
     }
   ]
 }

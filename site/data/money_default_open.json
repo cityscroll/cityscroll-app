@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-16T21:21:44.574Z",
-  "open_as_of": "2026-12-16",
+  "generated_at": "2026-12-21T17:33:47.918Z",
+  "open_as_of": "2026-12-21",
   "source": {
     "name": "City Record Online",
     "dataset": "dg92-zbpx",
@@ -10,336 +10,13 @@
   },
   "query": {
     "$select": "request_id,start_date,agency_name,type_of_notice_description,category_description,short_title,pin,contract_amount,vendor_name,due_date,selection_method_description",
-    "$where": "type_of_notice_description='Solicitation' AND due_date > '2026-12-16'",
+    "$where": "type_of_notice_description='Solicitation' AND due_date > '2026-12-21'",
     "$order": "due_date ASC",
     "$limit": "40",
     "note": "Default Money tab acquisition: open solicitations, all agencies, no keyword/method. Resident reads filter the committed snapshot."
   },
   "count": 40,
   "notices": [
-    {
-      "request_id": "20261014040",
-      "start_date": "2026-10-21T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "82626B0054-BEDC-PS-318 Reconstruction of Paerdegat Pumping Station",
-      "pin": "82626B0054",
-      "due_date": "2026-12-16T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
-      "raw_title": "82626B0054-BEDC-PS-318 Reconstruction of Paerdegat Pumping Station",
-      "display_title": "Reconstruction of Paerdegat Pumping Station",
-      "identifiers": {
-        "pin": "82626B0054",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261014040"
-      }
-    },
-    {
-      "request_id": "20261104019",
-      "start_date": "2026-11-12T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "82627B0019-BEDC-CSO-FC-DF Flushing Creek CSO Disinfection Project",
-      "pin": "82627B0019",
-      "due_date": "2026-12-16T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "82627B0019-BEDC-CSO-FC-DF Flushing Creek CSO Disinfection Project",
-      "display_title": "Flushing Creek CSO Disinfection Project",
-      "identifiers": {
-        "pin": "82627B0019",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261104019"
-      }
-    },
-    {
-      "request_id": "20261104013",
-      "start_date": "2026-11-12T00:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "SMD_A&CM_RFQ #518113 - Elevator Rehabilitation and Maintenance for Haber Houses, Coney Island Site 8 and O\u001aDwyer Gardens",
-      "pin": "518113",
-      "due_date": "2026-12-16T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "SMD_A&CM_RFQ #518113 - Elevator Rehabilitation and Maintenance for Haber Houses, Coney Island Site 8 and O\u001aDwyer Gardens",
-      "display_title": "SMD_A&CM_RFQ #518113 - Elevator Rehabilitation and Maintenance for Haber Houses, Coney Island Site 8 and O\u001aDwyer Gardens",
-      "identifiers": {
-        "pin": "518113",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261104013"
-      }
-    },
-    {
-      "request_id": "20261105023",
-      "start_date": "2026-11-12T00:00:00.000",
-      "agency_name": "Transportation",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "When & Where Structural and Miscellaneous Repair Brooklyn, Bronx and Staten Island",
-      "pin": "84126B0029",
-      "due_date": "2026-12-16T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "When & Where Structural and Miscellaneous Repair Brooklyn, Bronx and Staten Island",
-      "display_title": "When & Where Structural and Miscellaneous Repair Brooklyn, Bronx and Staten Island",
-      "identifiers": {
-        "pin": "84126B0029",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261105023"
-      }
-    },
-    {
-      "request_id": "20261105022",
-      "start_date": "2026-11-12T00:00:00.000",
-      "agency_name": "Transportation",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "When & Where Structural and Miscellaneous Repairs - Manhattan and Queens",
-      "pin": "84126B0028",
-      "due_date": "2026-12-16T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
-      "raw_title": "When & Where Structural and Miscellaneous Repairs - Manhattan and Queens",
-      "display_title": "When & Where Structural and Miscellaneous Repairs - Manhattan and Queens",
-      "identifiers": {
-        "pin": "84126B0028",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261105022"
-      }
-    },
-    {
-      "request_id": "20261102020",
-      "start_date": "2026-11-06T00:00:00.000",
-      "agency_name": "NYC Health + Hospitals",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Correction: Metropolitan - Nuclear Camera Suite Renovation GC Work and MISC MEP Trades",
-      "pin": "37202041",
-      "due_date": "2026-12-16T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Correction: Metropolitan - Nuclear Camera Suite Renovation GC Work and MISC MEP Trades",
-      "display_title": "Correction: Metropolitan - Nuclear Camera Suite Renovation GC Work and MISC MEP Trades",
-      "identifiers": {
-        "pin": "37202041",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261102020"
-      }
-    },
-    {
-      "request_id": "20261102019",
-      "start_date": "2026-11-06T00:00:00.000",
-      "agency_name": "NYC Health + Hospitals",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Correction: CT Scanner Suite Renovation - GC & MISC MEP Trades",
-      "pin": "37202341",
-      "due_date": "2026-12-16T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Correction: CT Scanner Suite Renovation - GC & MISC MEP Trades",
-      "display_title": "Correction: CT Scanner Suite Renovation - GC & MISC MEP Trades",
-      "identifiers": {
-        "pin": "37202341",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261102019"
-      }
-    },
-    {
-      "request_id": "20261116019",
-      "start_date": "2026-11-20T00:00:00.000",
-      "agency_name": "Design and Construction",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "HWXPRATT - RECONSTRUCTION OF PRATT AVENUE RETAINING WALL, THE BRONX",
-      "pin": "85027B0023",
-      "due_date": "2026-12-16T14:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "HWXPRATT - RECONSTRUCTION OF PRATT AVENUE RETAINING WALL, THE BRONX",
-      "display_title": "Hwxpratt - Reconstruction of Pratt Avenue Retaining Wall, the Bronx",
-      "identifiers": {
-        "pin": "85027B0023",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261116019"
-      }
-    },
-    {
-      "request_id": "20261125005",
-      "start_date": "2026-12-02T00:00:00.000",
-      "agency_name": "School Construction Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods and Services",
-      "short_title": "RFP 27-00042R - Information Technology Services in Connection with Contingent and Temporary Staffing",
-      "pin": "27-00042R",
-      "due_date": "2026-12-16T23:59:00.000",
-      "selection_method_description": "Request for Proposals",
-      "raw_title": "RFP 27-00042R - Information Technology Services in Connection with Contingent and Temporary Staffing",
-      "display_title": "RFP 27-00042R - Information Technology Services in Connection with Contingent and Temporary Staffing",
-      "identifiers": {
-        "pin": "27-00042R",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261125005"
-      }
-    },
-    {
-      "request_id": "20261023001",
-      "start_date": "2026-10-30T00:00:00.000",
-      "agency_name": "NYC Health + Hospitals",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "SBH-02201602-Power and Cooling Upgrade",
-      "pin": "SBH-02201602-Power-C",
-      "due_date": "2026-12-17T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "SBH-02201602-Power and Cooling Upgrade",
-      "display_title": "and Cooling Upgrade",
-      "identifiers": {
-        "pin": "SBH-02201602-Power-C",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261023001"
-      }
-    },
-    {
-      "request_id": "20261001018",
-      "start_date": "2026-10-02T00:00:00.000",
-      "agency_name": "NYC Health + Hospitals",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Correction: 24202204: NCB OTxHU Main Construction",
-      "pin": "NCB-24202204-Main",
-      "due_date": "2026-12-17T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Correction: 24202204: NCB OTxHU Main Construction",
-      "display_title": "Correction: 24202204: NCB OTxHU Main Construction",
-      "identifiers": {
-        "pin": "NCB-24202204-Main",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261001018"
-      }
-    },
-    {
-      "request_id": "20261112004",
-      "start_date": "2026-11-19T00:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods",
-      "short_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
-      "pin": "528532",
-      "due_date": "2026-12-17T12:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
-      "display_title": "Bid Extension: SMPD_Materials _Heating Materials (Heating CMA & Boilers/Parts)",
-      "identifiers": {
-        "pin": "528532",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261112004"
-      }
-    },
-    {
-      "request_id": "20260312023",
-      "start_date": "2026-03-19T00:00:00.000",
-      "agency_name": "Education",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods and Services",
-      "short_title": "Bid Extension: Job Order Contract for Cafeteria Experience Enhancement",
-      "pin": "B5948040",
-      "due_date": "2026-12-17T16:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: Job Order Contract for Cafeteria Experience Enhancement",
-      "display_title": "Bid Extension: Job Order Contract for Cafeteria Experience Enhancement",
-      "identifiers": {
-        "pin": "B5948040",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260312023"
-      }
-    },
-    {
-      "request_id": "20261028022",
-      "start_date": "2026-11-04T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "82627B0012-BEPA: GI-CONS-8: Installation of green infrastructure at various NYC Parks in Queens",
-      "pin": "82627B0012",
-      "due_date": "2026-12-18T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "82627B0012-BEPA: GI-CONS-8: Installation of green infrastructure at various NYC Parks in Queens",
-      "display_title": "82627B0012-BEPA: GI-CONS-8: Installation of green infrastructure at various NYC Parks in Queens",
-      "identifiers": {
-        "pin": "82627B0012",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261028022"
-      }
-    },
-    {
-      "request_id": "20261207018",
-      "start_date": "2026-12-14T00:00:00.000",
-      "agency_name": "City Council",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods and Services",
-      "short_title": "VARIOUS PRINTING & PRINT FINISHING EQUIPMENT AND ACCESSORIES FOR THE NYC COUNCIL",
-      "pin": "102202700004",
-      "due_date": "2026-12-18T13:00:00.000",
-      "selection_method_description": "M/WBE Noncompetitive Small Purchase",
-      "raw_title": "VARIOUS PRINTING & PRINT FINISHING EQUIPMENT AND ACCESSORIES FOR THE NYC COUNCIL",
-      "display_title": "Various Printing & Print Finishing Equipment and Accessories for the NYC Council",
-      "identifiers": {
-        "pin": "102202700004",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261207018"
-      }
-    },
-    {
-      "request_id": "20261124014",
-      "start_date": "2026-12-01T00:00:00.000",
-      "agency_name": "NYC Health + Hospitals",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Services (other than human services)",
-      "short_title": "Correction: Request for Information (RFI) for Member Experience and Journey Measurement Platform",
-      "pin": "M-RFI1007",
-      "due_date": "2026-12-18T15:00:00.000",
-      "selection_method_description": "Request for Information",
-      "raw_title": "Correction: Request for Information (RFI) for Member Experience and Journey Measurement Platform",
-      "display_title": "Correction: Request for Information (RFI) for Member Experience and Journey Measurement Platform",
-      "identifiers": {
-        "pin": "M-RFI1007",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261124014"
-      }
-    },
-    {
-      "request_id": "20260918005",
-      "start_date": "2026-09-25T00:00:00.000",
-      "agency_name": "City University",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "College of Staten Island-Campus-Wide Flood Mitigation",
-      "pin": "CSI-CUCF-11-26",
-      "due_date": "2026-12-18T23:59:00.000",
-      "selection_method_description": "Competitive Sealed Proposals",
-      "raw_title": "College of Staten Island-Campus-Wide Flood Mitigation",
-      "display_title": "College of Staten Island-Campus-Wide Flood Mitigation",
-      "identifiers": {
-        "pin": "CSI-CUCF-11-26",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260918005"
-      }
-    },
     {
       "request_id": "20260706027",
       "start_date": "2026-07-13T00:00:00.000",
@@ -497,17 +174,35 @@
       "agency_name": "NYC Health + Hospitals",
       "type_of_notice_description": "Solicitation",
       "category_description": "Services (other than human services)",
-      "short_title": "Bid Extension: Temporary Security Staffing",
+      "short_title": "Correction: Temporary Security Staffing",
       "pin": "2886",
       "due_date": "2026-12-23T17:00:00.000",
       "selection_method_description": "Request for Proposals",
-      "raw_title": "Bid Extension: Temporary Security Staffing",
-      "display_title": "Bid Extension: Temporary Security Staffing",
+      "raw_title": "Correction: Temporary Security Staffing",
+      "display_title": "Correction: Temporary Security Staffing",
       "identifiers": {
         "pin": "2886",
         "epin": null,
         "contract_id": null,
         "request_id": "20261112002"
+      }
+    },
+    {
+      "request_id": "20261113002",
+      "start_date": "2026-11-24T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods and Services",
+      "short_title": "SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
+      "due_date": "2026-12-24T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
+      "display_title": "SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
+      "identifiers": {
+        "pin": null,
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261113002"
       }
     },
     {
@@ -527,24 +222,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261023014"
-      }
-    },
-    {
-      "request_id": "20261113002",
-      "start_date": "2026-11-24T00:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods and Services",
-      "short_title": "SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
-      "due_date": "2026-12-24T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
-      "display_title": "SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
-      "identifiers": {
-        "pin": null,
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261113002"
       }
     },
     {
@@ -773,6 +450,329 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20260408021"
+      }
+    },
+    {
+      "request_id": "20261007001",
+      "start_date": "2026-11-06T00:00:00.000",
+      "agency_name": "Health and Mental Hygiene",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Human Services/Client Services",
+      "short_title": "OPEN-ENDED \u001a JUSTICE INVOLVED SUPPORTIVE HOUSING (JISH) RFP",
+      "pin": "81622P0004",
+      "due_date": "2026-12-31T23:59:00.000",
+      "selection_method_description": "Competitive Sealed Proposals/Pre-Qualified List",
+      "raw_title": "OPEN-ENDED \u001a JUSTICE INVOLVED SUPPORTIVE HOUSING (JISH) RFP",
+      "display_title": "Open-Ended \u001a Justice Involved Supportive Housing (Jish) RFP",
+      "identifiers": {
+        "pin": "81622P0004",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261007001"
+      }
+    },
+    {
+      "request_id": "20261023015",
+      "start_date": "2026-10-30T00:00:00.000",
+      "agency_name": "Economic Development Corporation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods and Services",
+      "short_title": "Queensboro Bridge Ramps Transfer of Development Rights",
+      "pin": "11861",
+      "due_date": "2027-01-04T16:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Queensboro Bridge Ramps Transfer of Development Rights",
+      "display_title": "Queensboro Bridge Ramps Transfer of Development Rights",
+      "identifiers": {
+        "pin": "11861",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261023015"
+      }
+    },
+    {
+      "request_id": "20260917021",
+      "start_date": "2026-09-24T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Correction: Addendum #1 &  NYC H+H/Queens - Dialysis Space Construction",
+      "pin": "34202301_Queens Dial",
+      "due_date": "2027-01-05T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Correction: Addendum #1 &  NYC H+H/Queens - Dialysis Space Construction",
+      "display_title": "Correction: Addendum #1 &  NYC H+H/Queens - Dialysis Space Construction",
+      "identifiers": {
+        "pin": "34202301_Queens Dial",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260917021"
+      }
+    },
+    {
+      "request_id": "20261013013",
+      "start_date": "2026-10-21T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Bid Extension: 22202201- NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
+      "pin": "22202201- ENY- ADA-",
+      "due_date": "2027-01-05T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: 22202201- NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
+      "display_title": "Bid Extension: NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
+      "identifiers": {
+        "pin": "22202201- ENY- ADA-",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261013013"
+      }
+    },
+    {
+      "request_id": "20261124046",
+      "start_date": "2026-12-03T00:00:00.000",
+      "agency_name": "School Construction Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Operations Services in Connection with Internal Audit Co-Source and Risk Advisory",
+      "pin": "27-00014R",
+      "due_date": "2027-01-05T14:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Operations Services in Connection with Internal Audit Co-Source and Risk Advisory",
+      "display_title": "Operations Services in Connection with Internal Audit Co-Source and Risk Advisory",
+      "identifiers": {
+        "pin": "27-00014R",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261124046"
+      }
+    },
+    {
+      "request_id": "20261124012",
+      "start_date": "2026-12-01T00:00:00.000",
+      "agency_name": "City University",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Correction: Hunter College North Building Roof Replacement Phase 3",
+      "pin": "HU-CUCF-21-26",
+      "due_date": "2027-01-05T23:59:00.000",
+      "selection_method_description": "Public Bid",
+      "raw_title": "Correction: Hunter College North Building Roof Replacement Phase 3",
+      "display_title": "Correction: Hunter College North Building Roof Replacement Phase 3",
+      "identifiers": {
+        "pin": "HU-CUCF-21-26",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261124012"
+      }
+    },
+    {
+      "request_id": "20261209030",
+      "start_date": "2026-12-16T00:00:00.000",
+      "agency_name": "School Construction Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "CONSTRUCTION MANAGEMENT SERVICES IN CONNECTION WITH CONTINGENT AND TEMPORARY STAFFING",
+      "pin": "27-00040R",
+      "due_date": "2027-01-06T00:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "CONSTRUCTION MANAGEMENT SERVICES IN CONNECTION WITH CONTINGENT AND TEMPORARY STAFFING",
+      "display_title": "Construction Management Services in Connection with Contingent and Temporary Staffing",
+      "identifiers": {
+        "pin": "27-00040R",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261209030"
+      }
+    },
+    {
+      "request_id": "20261027026",
+      "start_date": "2026-11-04T00:00:00.000",
+      "agency_name": "Environmental Protection",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "82627B0011-BEPA: GI-CONS-6: Installation of green infrastructure at various NYC Parks in Queens and Brooklyn",
+      "pin": "82627B0011",
+      "due_date": "2027-01-06T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "82627B0011-BEPA: GI-CONS-6: Installation of green infrastructure at various NYC Parks in Queens and Brooklyn",
+      "display_title": "82627B0011-BEPA: GI-CONS-6: Installation of green infrastructure at various NYC Parks in Queens and Brooklyn",
+      "identifiers": {
+        "pin": "82627B0011",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261027026"
+      }
+    },
+    {
+      "request_id": "20261021030",
+      "start_date": "2026-10-28T00:00:00.000",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Correction: 85727B0004-Citywide Moving Services",
+      "pin": "85727B0004",
+      "due_date": "2027-01-06T14:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Correction: 85727B0004-Citywide Moving Services",
+      "display_title": "Correction: 85727B0004-Citywide Moving Services",
+      "identifiers": {
+        "pin": "85727B0004",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261021030"
+      }
+    },
+    {
+      "request_id": "20260826038",
+      "start_date": "2026-09-02T00:00:00.000",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Bid Extension: 85625P0004-RFP Appraisal of Real Estate",
+      "pin": "85625P0004",
+      "due_date": "2027-01-06T14:00:00.000",
+      "selection_method_description": "Competitive Sealed Proposals",
+      "raw_title": "Bid Extension: 85625P0004-RFP Appraisal of Real Estate",
+      "display_title": "Bid Extension: Appraisal of Real Estate",
+      "identifiers": {
+        "pin": "85625P0004",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260826038"
+      }
+    },
+    {
+      "request_id": "20261116018",
+      "start_date": "2026-11-23T00:00:00.000",
+      "agency_name": "Transportation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction Related Services",
+      "short_title": "REI SRVS CONNECT WITH REHAB UNION TURNPIKE BRIDGE OVR CROSS ISLAND PKWY, QUEENS",
+      "pin": "84127P0006",
+      "due_date": "2027-01-06T14:00:00.000",
+      "selection_method_description": "Competitive Sealed Proposals",
+      "raw_title": "REI SRVS CONNECT WITH REHAB UNION TURNPIKE BRIDGE OVR CROSS ISLAND PKWY, QUEENS",
+      "display_title": "Rei Srvs Connect with Rehab Union Turnpike Bridge Ovr Cross Island Pkwy, Queens",
+      "identifiers": {
+        "pin": "84127P0006",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261116018"
+      }
+    },
+    {
+      "request_id": "20260421016",
+      "start_date": "2026-04-28T00:00:00.000",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Bid Extension: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
+      "pin": "85624B0012",
+      "due_date": "2027-01-07T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: 85624B0012-CSB 25th FL Construction at 1 Centre Street",
+      "display_title": "Bid Extension: 25th FL Construction at 1 Centre Street",
+      "identifiers": {
+        "pin": "85624B0012",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260421016"
+      }
+    },
+    {
+      "request_id": "20261106020",
+      "start_date": "2026-11-13T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Correction: Jacobi Building 1 Roof 2",
+      "pin": "21202604",
+      "due_date": "2027-01-07T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Correction: Jacobi Building 1 Roof 2",
+      "display_title": "Correction: Jacobi Building 1 Roof 2",
+      "identifiers": {
+        "pin": "21202604",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261106020"
+      }
+    },
+    {
+      "request_id": "20261106018",
+      "start_date": "2026-11-13T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction Related Services",
+      "short_title": "Correction: Jacobi Patient Account Decanting",
+      "pin": "21202303",
+      "due_date": "2027-01-07T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Correction: Jacobi Patient Account Decanting",
+      "display_title": "Correction: Jacobi Patient Account Decanting",
+      "identifiers": {
+        "pin": "21202303",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261106018"
+      }
+    },
+    {
+      "request_id": "20261102020",
+      "start_date": "2026-11-06T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Bid Extension: Metropolitan - Nuclear Camera Suite Renovation GC Work and MISC MEP Trades",
+      "pin": "37202041",
+      "due_date": "2027-01-07T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: Metropolitan - Nuclear Camera Suite Renovation GC Work and MISC MEP Trades",
+      "display_title": "Bid Extension: Metropolitan - Nuclear Camera Suite Renovation GC Work and MISC MEP Trades",
+      "identifiers": {
+        "pin": "37202041",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261102020"
+      }
+    },
+    {
+      "request_id": "20261102019",
+      "start_date": "2026-11-06T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Bid Extension: CT Scanner Suite Renovation - GC & MISC MEP Trades",
+      "pin": "37202341",
+      "due_date": "2027-01-07T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: CT Scanner Suite Renovation - GC & MISC MEP Trades",
+      "display_title": "Bid Extension: CT Scanner Suite Renovation - GC & MISC MEP Trades",
+      "identifiers": {
+        "pin": "37202341",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261102019"
+      }
+    },
+    {
+      "request_id": "20260924021",
+      "start_date": "2026-09-30T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Bid Extension: Community Pharmacy at Lincoln Hospital - GC Work (MISC) MEP Trades",
+      "pin": "25202504",
+      "due_date": "2027-01-07T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: Community Pharmacy at Lincoln Hospital - GC Work (MISC) MEP Trades",
+      "display_title": "Bid Extension: Community Pharmacy at Lincoln Hospital - GC Work (MISC) MEP Trades",
+      "identifiers": {
+        "pin": "25202504",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20260924021"
       }
     }
   ]

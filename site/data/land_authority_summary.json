@@ -24,7 +24,7 @@
     },
     "publisher": {
       "source_type": "published_hearing",
-      "checked_vintage": "2026-12-16"
+      "checked_vintage": "2026-12-21"
     }
   },
   "legal_basis_by_stage": {
@@ -67,12 +67,12 @@
     "generated_at": "2026-12-10T22:46:39.021Z",
     "as_of": "2026-12-10T22:46:39.021Z",
     "source_vintages": {
-      "hearings_generated_at": "2026-12-16T03:16:49.872Z"
+      "hearings_generated_at": "2026-12-21T17:33:45.377Z"
     }
   },
   "published_next_defaults": {
     "checked": true,
-    "checked_vintage": "2026-12-16",
+    "checked_vintage": "2026-12-21",
     "source": "land_upcoming_hearings",
     "source_id": null,
     "label": null,
@@ -470,14 +470,23 @@
           "profile_version": "2026-08-27.v1"
         },
         "publisher": {
-          "source": "land_upcoming_hearings",
-          "source_id": null,
+          "source": "zap-api-milestones",
+          "source_id": "341f51a3-43d4-f011-8544-001dd80340cd",
           "checked": true
         }
       },
       "expected_next_stage": null,
       "published_next_opportunity": {
-        "status": "none"
+        "status": "published",
+        "checked": true,
+        "checked_vintage": "2026-12-21",
+        "source_id": "341f51a3-43d4-f011-8544-001dd80340cd",
+        "source": "zap-api-milestones",
+        "label": "Review Session - Pre-Hearing Review / Post Referral",
+        "date": "2027-01-04",
+        "representing": "City Planning Commission",
+        "phase_id": "cpc",
+        "body_ref": "agency:id:city-planning-commission"
       },
       "next_procedural_body": null,
       "affected_actor_refs": [],
@@ -731,23 +740,14 @@
           "profile_version": null
         },
         "publisher": {
-          "source": "zap-api-dispositions",
+          "source": "land_upcoming_hearings",
           "source_id": null,
           "checked": true
         }
       },
       "expected_next_stage": null,
       "published_next_opportunity": {
-        "status": "published",
-        "checked": true,
-        "checked_vintage": "2026-12-16",
-        "source_id": null,
-        "source": "zap-api-dispositions",
-        "label": null,
-        "date": "2026-12-17",
-        "representing": "Community Board",
-        "phase_id": "community_board",
-        "body_ref": null
+        "status": "none"
       },
       "next_procedural_body": null,
       "affected_actor_refs": [],
@@ -810,7 +810,7 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-16",
+        "checked_vintage": "2026-12-21",
         "source_id": "761b9289-305e-ee11-be6e-001dd804eb39",
         "source": "zap-api-milestones",
         "label": "Review Session - Pre-Hearing Review / Post Referral",
@@ -1129,7 +1129,7 @@
           "profile_version": "2026-08-27.v1"
         },
         "publisher": {
-          "source": "zap-api-dispositions",
+          "source": "land_upcoming_hearings",
           "source_id": null,
           "checked": true
         }
@@ -1140,16 +1140,7 @@
         "status": "known"
       },
       "published_next_opportunity": {
-        "status": "published",
-        "checked": true,
-        "checked_vintage": "2026-12-16",
-        "source_id": null,
-        "source": "zap-api-dispositions",
-        "label": null,
-        "date": "2026-12-17",
-        "representing": "Community Board",
-        "phase_id": "community_board",
-        "body_ref": null
+        "status": "none"
       },
       "next_procedural_body": null,
       "affected_actor_refs": [
@@ -2079,7 +2070,7 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-16",
+        "checked_vintage": "2026-12-21",
         "source_id": "f7663498-f3f9-ef11-9341-001dd80644b1",
         "source": "zap-api-milestones",
         "label": "Review Session - Pre-Hearing Review / Post Referral",
@@ -2269,8 +2260,8 @@
           "profile_version": "2026-08-27.v1"
         },
         "publisher": {
-          "source": "land_upcoming_hearings",
-          "source_id": null,
+          "source": "zap-api-milestones",
+          "source_id": "839aff5e-da71-ee11-8dee-001dd804e004",
           "checked": true
         }
       },
@@ -2280,9 +2271,22 @@
         "status": "known"
       },
       "published_next_opportunity": {
-        "status": "none"
+        "status": "published",
+        "checked": true,
+        "checked_vintage": "2026-12-21",
+        "source_id": "839aff5e-da71-ee11-8dee-001dd804e004",
+        "source": "zap-api-milestones",
+        "label": "Review Session - Pre-Hearing Review / Post Referral",
+        "date": "2027-01-04",
+        "representing": "City Planning Commission",
+        "phase_id": "cpc",
+        "body_ref": "agency:id:city-planning-commission"
       },
-      "next_procedural_body": null,
+      "next_procedural_body": {
+        "body_ref": "agency:id:city-planning-commission",
+        "source_id": "839aff5e-da71-ee11-8dee-001dd804e004",
+        "source": "zap-api-milestones"
+      },
       "affected_actor_refs": [
         {
           "body_ref": "community-board:brooklyn-cb-18",
@@ -2338,14 +2342,23 @@
           "profile_version": "2026-08-27.v1"
         },
         "publisher": {
-          "source": "land_upcoming_hearings",
-          "source_id": null,
+          "source": "zap-api-milestones",
+          "source_id": "7e644060-d20f-f011-bae2-001dd80db62a",
           "checked": true
         }
       },
       "expected_next_stage": null,
       "published_next_opportunity": {
-        "status": "none"
+        "status": "published",
+        "checked": true,
+        "checked_vintage": "2026-12-21",
+        "source_id": "7e644060-d20f-f011-bae2-001dd80db62a",
+        "source": "zap-api-milestones",
+        "label": "Review Session - Pre-Hearing Review / Post Referral",
+        "date": "2027-01-04",
+        "representing": "City Planning Commission",
+        "phase_id": "cpc",
+        "body_ref": "agency:id:city-planning-commission"
       },
       "next_procedural_body": null,
       "affected_actor_refs": [],
@@ -2403,11 +2416,11 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-16",
+        "checked_vintage": "2026-12-21",
         "source_id": "55c89b39-4642-f011-877a-001dd806295a",
         "source": "zap-api-milestones",
         "label": "Review Session - Pre-Hearing Review / Post Referral",
-        "date": "2027-01-04",
+        "date": "2027-01-19",
         "representing": "City Planning Commission",
         "phase_id": "cpc",
         "body_ref": "agency:id:city-planning-commission"
@@ -2473,7 +2486,7 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-16",
+        "checked_vintage": "2026-12-21",
         "source_id": "a7aba63e-2563-f011-bec2-001dd80c29f4",
         "source": "zap-api-milestones",
         "label": "Review Session - Pre-Hearing Review / Post Referral",
@@ -2599,8 +2612,8 @@
           "profile_version": "2026-08-27.v1"
         },
         "publisher": {
-          "source": "land_upcoming_hearings",
-          "source_id": null,
+          "source": "zap-api-milestones",
+          "source_id": "3c531217-7135-ef11-840a-001dd8306c80",
           "checked": true
         }
       },
@@ -2610,9 +2623,22 @@
         "status": "known"
       },
       "published_next_opportunity": {
-        "status": "none"
+        "status": "published",
+        "checked": true,
+        "checked_vintage": "2026-12-21",
+        "source_id": "3c531217-7135-ef11-840a-001dd8306c80",
+        "source": "zap-api-milestones",
+        "label": "Review Session - Pre-Hearing Review / Post Referral",
+        "date": "2027-01-04",
+        "representing": "City Planning Commission",
+        "phase_id": "cpc",
+        "body_ref": "agency:id:city-planning-commission"
       },
-      "next_procedural_body": null,
+      "next_procedural_body": {
+        "body_ref": "agency:id:city-planning-commission",
+        "source_id": "3c531217-7135-ef11-840a-001dd8306c80",
+        "source": "zap-api-milestones"
+      },
       "affected_actor_refs": [
         {
           "body_ref": "community-board:queens-cb-07",
@@ -2669,8 +2695,8 @@
           "profile_version": "2026-08-27.v1"
         },
         "publisher": {
-          "source": "land_upcoming_hearings",
-          "source_id": null,
+          "source": "zap-api-milestones",
+          "source_id": "53035f43-9098-ef11-ac21-001dd8055a8b",
           "checked": true
         }
       },
@@ -2680,9 +2706,22 @@
         "status": "known"
       },
       "published_next_opportunity": {
-        "status": "none"
+        "status": "published",
+        "checked": true,
+        "checked_vintage": "2026-12-21",
+        "source_id": "53035f43-9098-ef11-ac21-001dd8055a8b",
+        "source": "zap-api-milestones",
+        "label": "Review Session - Pre-Hearing Review / Post Referral",
+        "date": "2027-01-04",
+        "representing": "City Planning Commission",
+        "phase_id": "cpc",
+        "body_ref": "agency:id:city-planning-commission"
       },
-      "next_procedural_body": null,
+      "next_procedural_body": {
+        "body_ref": "agency:id:city-planning-commission",
+        "source_id": "53035f43-9098-ef11-ac21-001dd8055a8b",
+        "source": "zap-api-milestones"
+      },
       "affected_actor_refs": [
         {
           "body_ref": "community-board:queens-cb-05",
@@ -2741,7 +2780,7 @@
       "published_next_opportunity": {
         "status": "published",
         "checked": true,
-        "checked_vintage": "2026-12-16",
+        "checked_vintage": "2026-12-21",
         "source_id": null,
         "source": "zap-api-dispositions",
         "label": null,

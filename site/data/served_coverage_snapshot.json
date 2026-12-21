@@ -41,19 +41,19 @@
       "state": "measured",
       "value": 19,
       "counting_rule_key": "coverage_rule_source_represented",
-      "evidence_vintage": "2026-05-26T00:00:00.000Z"
+      "evidence_vintage": "2026-08-06T00:00:00.000Z"
     },
     {
       "metric_id": "served_record_sets",
       "state": "measured",
       "value": 20,
       "counting_rule_key": "coverage_rule_unit_published",
-      "evidence_vintage": "2026-05-26T00:00:00.000Z"
+      "evidence_vintage": "2026-08-06T00:00:00.000Z"
     }
   ],
   "evidence_vintage": {
-    "oldest": "2026-05-26T00:00:00.000Z",
-    "newest": "2026-12-19T11:59:45.428Z"
+    "oldest": "2026-08-06T00:00:00.000Z",
+    "newest": "2026-12-21T17:33:55.093Z"
   },
   "domains": [
     {
@@ -187,7 +187,7 @@
           "source_id": "city-record",
           "source_name": "City Record Online",
           "state": "measured",
-          "value": 1241,
+          "value": 1219,
           "evidence_vintage": "2026-12-10T22:52:06.314Z",
           "vintage_field": "sources.city_record.generated_at",
           "vintage_basis": "single"
@@ -229,11 +229,11 @@
           "source_id": "nyc-council-legistar",
           "source_name": "NYC Council Legistar API",
           "state": "measured",
-          "value": 15,
-          "evidence_vintage": "2026-12-06T10:35:06.524Z",
+          "value": 14,
+          "evidence_vintage": "2026-12-21T08:00:07.846Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single",
-          "records_considered": 313
+          "records_considered": 295
         }
       ]
     },
@@ -264,7 +264,7 @@
           "source_id": "nyc-council-members",
           "source_name": "NYC Council Members (1999 to Present)",
           "state": "measured",
-          "value": 1374,
+          "value": 2196,
           "evidence_vintage": "2026-12-10T22:55:11.776Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
@@ -326,8 +326,8 @@
           "source_id": "zap-api-outcomes",
           "source_name": "Zoning Application Portal — project outcomes (Planning Labs API)",
           "state": "measured",
-          "value": 10,
-          "evidence_vintage": "2026-12-16T03:16:49.872Z",
+          "value": 16,
+          "evidence_vintage": "2026-12-21T17:33:45.377Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         }
@@ -366,8 +366,8 @@
           "source_id": "city-record",
           "source_name": "City Record Online",
           "state": "measured",
-          "value": 93,
-          "evidence_vintage": "2026-12-16T21:22:06.498Z",
+          "value": 92,
+          "evidence_vintage": "2026-12-21T17:33:54.429Z",
           "vintage_field": "retrieved_at",
           "vintage_basis": "single"
         }
@@ -387,7 +387,7 @@
           "source_name": "City Record Online",
           "state": "measured",
           "value": 80,
-          "evidence_vintage": "2026-12-16T03:17:18.051Z",
+          "evidence_vintage": "2026-12-21T17:33:55.093Z",
           "vintage_field": "generated_at",
           "vintage_basis": "single"
         }
@@ -441,7 +441,7 @@
           "source_name": "Community Districts",
           "state": "measured",
           "value": 59,
-          "evidence_vintage": "2026-05-26T00:00:00.000Z",
+          "evidence_vintage": "2026-11-02T00:00:00.000Z",
           "vintage_field": "boundary_vintage",
           "vintage_basis": "single"
         }
