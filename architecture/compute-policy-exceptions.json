@@ -1517,6 +1517,51 @@
       "evidence_digest": "8e1d8d091067f86f4ad82b12c734873bea868a1b6660006ff81f28e5c5a39842",
       "expires_at": "2027-12-31",
       "code_digest": "b868e37c591209db718fbe11e48aa3b3f5c6da32d0d32d943ce5a5514e1d7968"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/action_registry.js",
+      "symbol": "cityscrollActionRegistry",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_bytes": 4096,
+        "unit": "bounded published notice text bytes per extractor call"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "The browser and Worker shared action registry is one factory, so the diff-aware gate attributes the factory to one unit. The comment-deadline extractor and the published-instant cutoff scan one notice (at most 4 KiB) with bounded operator, date, and clock work. The factory's other repeated-regex loops predate this change. Measured extraction over eight representative notices stays far below the 25 ms budget. The factory is named so this exception binds that unit rather than the short wrapper around it.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "82dd2c13406518edc2bfa1c598bdd6dcd08b281bc3f4ca49e4d6a161ddda1bbb",
+          "revisions": {
+            "incumbent": "origin/main@ba46fa992e373192fdf6e9ac2316bcb98313f2cb",
+            "candidate": "convoy/honor-cutoff"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 5.951,
+          "samples": [
+            0.07804199999999994,
+            0.048292,
+            0.046875,
+            0.04979099999999903,
+            0.04449999999999932,
+            0.0431670000000004,
+            0.04295899999999975
+          ],
+          "median": 0.046875
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "03b323e3d76b98e049a000ae4dfb042522b1f1bcbb5e820ad909d95c52a0d475",
+      "evidence_digest": "4b8550bc09ca202137574c164a6b597345536cc01c618f9eadd12f97a187f7bd"
     }
   ]
 }
