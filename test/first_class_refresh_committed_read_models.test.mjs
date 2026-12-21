@@ -1081,7 +1081,6 @@ test("a release-group member may stop its Git commits; other derived datasets ma
     live.datasets.filter((dataset) => dataset.git_commit === false).map((dataset) => dataset.dataset_id).sort(),
     [
       "address-index",
-      "agency-entity-publication",
       "agency-fiscal-agency-index",
       "agency-fiscal-context",
       "agency-obligations-lookup",

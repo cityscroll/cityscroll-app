@@ -213,11 +213,11 @@ test("the committed pin records the verified lookup-tail releases and keeps the 
   for (const dataset of pin.datasets) {
     assert.match(dataset.release_id, /^\d{8}T\d{6}Z-[a-f0-9]{12}$/);
     const entry = wave4.find((row) => row.dataset_id === dataset.dataset_id);
-    assert.equal(
-      entry.git_commit,
-      dataset.dataset_id === "agency-constellation-lookup" ? true : false,
-      dataset.dataset_id,
-    );
+    const trackedReleaseLookups = new Set([
+      "agency-constellation-lookup",
+      "agency-entity-publication",
+    ]);
+    assert.equal(entry.git_commit, trackedReleaseLookups.has(dataset.dataset_id), dataset.dataset_id);
     assert.ok((entry.owner_files || []).length + (entry.served_reader_files || []).length > 0, dataset.dataset_id);
     for (const file of dataset.files) {
       assert.match(file.sha256, /^[a-f0-9]{64}$/);
