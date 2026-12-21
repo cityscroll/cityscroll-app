@@ -249,6 +249,7 @@ in the [Worker guide](../worker/README.md). See also `worker/wrangler.toml` and
 Cron (four daily UTC triggers — 08:00, 10:00, 12:00 and 13:00; the 12:00 trigger is the PASSPort import alone; responsibilities and the
   authoritative schedule list are in `docs/release/cloudflare-native-builds.md`).
   The five 08:00 and 12:00 acquisition sources each run in the Worker unless `DATA_PLANE_ACQUIRERS` hands that source to the data plane.
+  The same `council-calendar` name also skips the 10:00 meeting-outcomes re-attempt and the 13:00 meeting-outcomes refresh. The rest of those digest windows still runs, and the hearings view keeps reading the shared snapshot.
   At 13:00 an independent delivery check sends two fixed examples through the
   shared transport when `ALERTS_LIVE` is `true` and `MAIL_PROBE_ADDRESS` is set
   to an owned address. D1 claims each kind once per UTC day. The check never

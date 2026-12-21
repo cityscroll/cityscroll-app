@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import vm from "node:vm";
 
 import { handleDataPlaneRequest } from "../src/lib/data_plane_origin.mjs";
 import {
@@ -17,6 +18,11 @@ import {
   workerAcquires,
   workerAcquisitionPlan,
 } from "../src/lib/data_plane_ownership.mjs";
+import {
+  MEETING_OUTCOMES_KV_KEY,
+  meetingOutcomesPublishedSincePrimary,
+  refreshMeetingOutcomes,
+} from "../src/lib/meeting_outcomes.mjs";
 import {
   PRODUCTION_HEAD_SCHEMA,
   RESIDUAL_FAMILY_DOCUMENTS,
@@ -93,22 +99,132 @@ test("the deployed configuration keeps all four cron triggers and every unit wit
   ]) assert.equal(tomlVar(toml, flag), "true", flag);
 });
 
-test("the scheduled handler gates each moved source on its own switch and leaves the digest windows alone", () => {
+test("the scheduled handler gates each moved source on its own switch and gates council-calendar on every window that would acquire it", () => {
   const source = read("../src/worker.mjs");
   const morning = source.slice(source.indexOf('if (event.cron === "0 8 * * *") {\n      logAcquisitionOwnership'), source.indexOf("// 06:00 ET rehearsal"));
   const passport = source.slice(source.indexOf('if (event.cron === "0 12 * * *") {'), source.indexOf("const deferSearchUsageRefresh"));
-  assert.ok(morning.length > 0 && passport.length > 0);
+  const reattempt = source.slice(source.indexOf("async function reattemptMissedMeetingOutcomes"), source.indexOf("function logAcquisitionOwnership"));
+  const afternoon = source.slice(source.indexOf("// Council Events acquisition precedes"), source.indexOf("// Hearings use a small read-optimized"));
+  assert.ok(morning.length > 0 && passport.length > 0 && reattempt.length > 0 && afternoon.length > 0);
   assert.match(passport, /if \(!workerAcquires\(env, "passport-public"\)\) return;\s+const passportIngest/);
   assert.match(morning, /if \(workerAcquires\(env, "council-calendar"\)\) await runAcquisitionStep\(\{\s+env, sourceContractId: "nyc-council-legistar"/);
   assert.match(morning, /!workerAcquires\(env, "zap-lookup"\) \? null : async \(lookupOptions\)/);
   assert.match(morning, /if \(workerAcquires\(env, "land-upcoming-hearings"\)\) await runAcquisitionStep\(\{[^}]*label: "land upcoming hearings"/);
   assert.match(morning, /if \(workerAcquires\(env, "staffing-exams"\)\) await runAcquisitionStep\(\{[^}]*label: "staffing exams"/);
+  assert.match(reattempt, /if \(!workerAcquires\(env, "council-calendar"\)\) \{\s+console\.log\("meeting outcomes re-attempt belongs to the data plane"\);/);
+  assert.match(afternoon, /if \(workerAcquires\(env, "council-calendar"\)\) \{\s+await runAcquisitionStep\(\{[^}]*label: "meeting outcomes"/);
+  assert.match(afternoon, /acquisition handed to data plane:/);
   for (const name of ACQUIRER_SOURCES) {
     const uses = source.split(`workerAcquires(env, "${name}")`).length - 1;
-    assert.equal(uses, 1, `${name} is gated in exactly one place`);
+    assert.equal(uses, name === "council-calendar" ? 3 : 1, `${name} gate count`);
   }
-  const rest = source.replace(morning, "").replace(passport, "");
-  assert.equal(rest.includes("workerAcquires("), false, "the 10:00 and 13:00 windows are not gated");
+  const rest = source.replace(morning, "").replace(passport, "").replace(reattempt, "").replace(afternoon, "");
+  assert.equal(rest.includes("workerAcquires("), false, "no ungated acquisition window remains");
+});
+
+const COUNCIL_DAY = Date.UTC(2026, 11, 21);
+const PRIOR_MEETING_VIEW = JSON.stringify({
+  generated_at: "2026-12-20T08:00:07.000Z",
+  records: [{ event_id: "1" }],
+});
+
+function meetingOutcomesKv() {
+  const values = new Map([[MEETING_OUTCOMES_KV_KEY, PRIOR_MEETING_VIEW]]);
+  const puts = [];
+  return {
+    puts,
+    async get(key) { return values.has(key) ? values.get(key) : null; },
+    async put(key, value) {
+      puts.push(key);
+      values.set(key, value);
+    },
+    async delete(key) { values.delete(key); },
+  };
+}
+
+function councilScheduledWorker() {
+  const source = read("../src/worker.mjs");
+  const fetches = [];
+  const logs = [];
+  const context = {
+    Date,
+    AbortController,
+    AbortSignal,
+    Response,
+    URL,
+    URLSearchParams,
+    setTimeout,
+    clearTimeout,
+    fetch: async (input) => {
+      const url = typeof input === "string" ? input : input?.url || String(input);
+      fetches.push(url);
+      if (url.includes("legistar.com")) {
+        return new Response(JSON.stringify({ Message: "forbidden" }), {
+          status: 403,
+          headers: { "content-type": "application/json" },
+        });
+      }
+      return new Response("[]", { status: 200, headers: { "content-type": "application/json" } });
+    },
+    console: {
+      log: (...args) => logs.push(args.join(" ")),
+      error: (...args) => logs.push(args.join(" ")),
+    },
+  };
+  for (const match of source.matchAll(/import\s+\{([^}]+)\}\s+from\s+"[^"]+";/g)) {
+    for (const entry of match[1].split(",").map((name) => name.trim()).filter(Boolean)) {
+      const name = entry.split(/\s+as\s+/).at(-1);
+      context[name] = async (...args) => {
+        if (name === "withWorkerAcquisitionReceipt") return args[3](args[4]?.signal);
+        return {};
+      };
+    }
+  }
+  context.workerAcquires = workerAcquires;
+  context.describeAcquisitionOwnership = describeAcquisitionOwnership;
+  context.refreshMeetingOutcomes = refreshMeetingOutcomes;
+  context.meetingOutcomesPublishedSincePrimary = meetingOutcomesPublishedSincePrimary;
+  vm.runInNewContext(
+    source.replace(/^import[\s\S]*?;\s*/gm, "").replace("export default", "globalThis.worker ="),
+    context,
+  );
+  return {
+    fetches,
+    logs,
+    run(cron, env) {
+      return context.worker.runScheduled(
+        { cron, scheduledTime: COUNCIL_DAY + (cron === "0 13 * * *" ? 13 : cron === "0 10 * * *" ? 10 : 8) * 60 * 60 * 1000 },
+        env,
+        { waitUntil() {} },
+      );
+    },
+  };
+}
+
+test("with council-calendar handed over, the 08:00, 10:00, and 13:00 runs do not fetch Legistar or write the meeting-outcomes key", async () => {
+  const worker = councilScheduledWorker();
+  const store = meetingOutcomesKv();
+  const env = { DATA_PLANE_ACQUIRERS: "council-calendar", LEGISTAR_API_TOKEN: "fixture-token", ALERT_STATE: store };
+  for (const cron of ["0 8 * * *", "0 10 * * *", "0 13 * * *"]) {
+    await worker.run(cron, env);
+  }
+  assert.equal(worker.fetches.filter((url) => url.includes("legistar.com")).length, 0);
+  assert.equal(store.puts.filter((key) => key === MEETING_OUTCOMES_KV_KEY).length, 0);
+  assert.equal(await store.get(MEETING_OUTCOMES_KV_KEY), PRIOR_MEETING_VIEW);
+  assert.ok(worker.logs.some((line) => line.startsWith("meeting outcomes re-attempt belongs to the data plane")));
+  assert.ok(worker.logs.some((line) => line.startsWith("acquisition handed to data plane:") && line.includes("council-calendar") && line.includes("0 13 * * *")));
+  assert.equal(worker.logs.some((line) => /^meeting outcomes:/.test(line) || line.startsWith("meeting outcomes refresh failed")), false);
+});
+
+test("with the switch empty, the 08:00 refresh, 10:00 re-attempt, and 13:00 refresh still call Legistar", async () => {
+  const worker = councilScheduledWorker();
+  const env = { DATA_PLANE_ACQUIRERS: "", LEGISTAR_API_TOKEN: "fixture-token", ALERT_STATE: meetingOutcomesKv() };
+  for (const cron of ["0 8 * * *", "0 10 * * *", "0 13 * * *"]) {
+    const before = worker.fetches.filter((url) => url.includes("legistar.com")).length;
+    await worker.run(cron, env);
+    assert.ok(worker.fetches.filter((url) => url.includes("legistar.com")).length > before, cron);
+  }
+  assert.equal(worker.logs.some((line) => line.includes("belongs to the data plane")), false);
 });
 
 test("a 12:00 run touches nothing once the data plane owns PASSPort Public", async () => {

@@ -253,9 +253,14 @@ async function runAcquisitionStep({ env, sourceContractId, runId, label, logLabe
 // The 08:00 window is the primary daily Council refresh, and its view ages past
 // the 36-hour serving limit after a single missed day. The 10:00 window therefore
 // re-attempts once, as a fresh acquisition, only when today's 08:00 attempt did
-// not publish. Cost probes never acquire.
+// not publish. When the data plane owns council-calendar, that re-attempt is
+// theirs. Cost probes never acquire.
 async function reattemptMissedMeetingOutcomes(env, event, runId) {
   if (event.costProbe === true) return null;
+  if (!workerAcquires(env, "council-calendar")) {
+    console.log("meeting outcomes re-attempt belongs to the data plane");
+    return null;
+  }
   const publication = await meetingOutcomesPublishedSincePrimary(
     env,
     new Date(event.scheduledTime ?? Date.now()),
@@ -1192,11 +1197,20 @@ const worker = {
     if (suggestions.ok) console.log("suggestions:", JSON.stringify(suggestions.value));
     // Council Events acquisition precedes every shared meeting consumer so a
     // newly observed eligible hearing is in the same cycle's hearings view.
-    await runAcquisitionStep({
-      env, sourceContractId: "nyc-council-legistar", runId,
-      label: "meeting outcomes", logLabel: "meeting outcomes",
-      work: (signal) => signal ? refreshMeetingOutcomes(env, fetchWithSignal(signal)) : refreshMeetingOutcomes(env),
-    });
+    // The data plane's council-calendar run is the only writer once it owns
+    // the source; the hearings view below still reads the shared snapshot.
+    if (workerAcquires(env, "council-calendar")) {
+      await runAcquisitionStep({
+        env, sourceContractId: "nyc-council-legistar", runId,
+        label: "meeting outcomes", logLabel: "meeting outcomes",
+        work: (signal) => signal ? refreshMeetingOutcomes(env, fetchWithSignal(signal)) : refreshMeetingOutcomes(env),
+      });
+    } else {
+      console.log("acquisition handed to data plane:", JSON.stringify({
+        cron: event.cron,
+        data_plane: ["council-calendar"],
+      }));
+    }
     // Hearings use a small read-optimized materialized view over both City Record sections that carry
     // public events. A daily refresh keeps location extraction and GeoSearch work off the
     // browser path; a stale view remains usable if either upstream is briefly unavailable.
