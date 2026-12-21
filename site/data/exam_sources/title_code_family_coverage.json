@@ -33,22 +33,15 @@
     "cohort": 80,
     "exact_title_code": 80,
     "exact_title_code_rate": 1,
-    "unique_exact_families": 19,
+    "unique_exact_families": 16,
     "crosswalk_named": 78,
     "crosswalk_named_rate": 0.975
   },
   "constellation": {
-    "shared_exact_families": 9,
+    "shared_exact_families": 2,
     "shared_title_codes": [
-      "10104",
-      "12158",
-      "12200",
-      "51274",
-      "52287",
-      "52408",
-      "70210",
-      "70810",
-      "92510"
+      "51221",
+      "51222"
     ]
   },
   "backfill": {

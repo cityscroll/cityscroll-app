@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-16T03:16:49.872Z",
+  "generated_at": "2026-12-21T17:33:45.377Z",
   "sources": [
     "zap-api-dispositions",
     "zap-api-milestones"
@@ -9,23 +9,26 @@
   "materialization": {
     "method": "zap_published_hearing_sweep_v2",
     "mode": "live",
-    "today": "2026-12-16",
+    "today": "2026-12-21",
     "projects_listed": 234,
-    "projects_fetched": 234,
-    "projects_failed": 0,
-    "unavailable_project_ids": [],
-    "hearings_extracted": 400,
-    "disposition_hearings_extracted": 91,
-    "milestone_hearings_extracted": 309,
-    "disposition_upcoming_count": 4,
-    "milestone_upcoming_count": 6,
-    "incremental_milestone_count": 6,
+    "projects_fetched": 232,
+    "projects_failed": 2,
+    "unavailable_project_ids": [
+      "2020K0413",
+      "2020M0325"
+    ],
+    "hearings_extracted": 401,
+    "disposition_hearings_extracted": 93,
+    "milestone_hearings_extracted": 308,
+    "disposition_upcoming_count": 3,
+    "milestone_upcoming_count": 13,
+    "incremental_milestone_count": 13,
     "accepted_milestone_classes": {
-      "cpc_pre_hearing_review_session": 6
+      "cpc_pre_hearing_review_session": 13
     },
-    "published_meeting_dates_evaluated": 813,
-    "hearing_shaped_candidates_reviewed": 787,
-    "upcoming_count": 10,
+    "published_meeting_dates_evaluated": 815,
+    "hearing_shaped_candidates_reviewed": 789,
+    "upcoming_count": 16,
     "statuses": [
       "In Public Review",
       "Noticed",
@@ -35,104 +38,6 @@
     "polite_delay_ms": 350
   },
   "hearings": [
-    {
-      "schema_version": 1,
-      "source": "zap-api-dispositions",
-      "project_id": "2023K0400",
-      "portal_url": "https://zap.planning.nyc.gov/projects/2023K0400",
-      "borough": "Brooklyn",
-      "disposition_id": "d9af6323-69b0-f111-aaad-001dd80d9e2a",
-      "disposition_name": "2023K0400_ZM_BK CB13",
-      "representing": "Community Board",
-      "phase_id": "community_board",
-      "hearing_date": "2026-12-17",
-      "hearing_at": "2026-12-17",
-      "hearing_location_raw": "2601 Ocean Parkway, South Brooklyn Health, 2nd floor auditorium",
-      "venue_address": "2601 Ocean Parkway, South Brooklyn Health, 2nd floor auditorium",
-      "livestream_url": null,
-      "vote_location": null,
-      "attendance_modes": [
-        "in_person"
-      ],
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=2601%20Ocean%20Parkway%2C%20South%20Brooklyn%20Health%2C%202nd%20floor%20auditorium%2C%20New%20York%2C%20NY",
-      "parse_status": "partial",
-      "provenance": {
-        "field": "dcp-publichearinglocation",
-        "source": "zap-api-dispositions",
-        "derived": [
-          {
-            "field": "venue_address",
-            "method": "address_shaped_raw",
-            "excerpt": "2601 Ocean Parkway, South Brooklyn Health, 2nd floor auditorium"
-          }
-        ],
-        "hearing_at": {
-          "field": "dcp-dateofpublichearing",
-          "source": "zap-api-dispositions",
-          "value": "2026-12-17"
-        },
-        "representing": {
-          "field": "dcp-representing",
-          "source": "zap-api-dispositions",
-          "value": "Community Board"
-        }
-      },
-      "project_name": "Pemmil West 25th Street Rezoning",
-      "public_status": "In Public Review",
-      "community_district": "K13",
-      "cc_district": "47",
-      "latitude": null,
-      "longitude": null
-    },
-    {
-      "schema_version": 1,
-      "source": "zap-api-dispositions",
-      "project_id": "2024X0217",
-      "portal_url": "https://zap.planning.nyc.gov/projects/2024X0217",
-      "borough": "Bronx",
-      "disposition_id": "ac07e366-0aa6-f111-b8de-001dd8070e6e",
-      "disposition_name": "2024X0217_HA_BX CB1",
-      "representing": "Community Board",
-      "phase_id": "community_board",
-      "hearing_date": "2026-12-17",
-      "hearing_at": "2026-12-17T23:00:00.000Z",
-      "hearing_location_raw": "Lincoln+ HHC Medical and Mental Health Center 234 East 149th Street - Lower Level (Employee Lounge) Bronx, NY 10454",
-      "venue_address": "Lincoln+ HHC Medical and Mental Health Center 234 East 149th Street - Lower Level (Employee Lounge) Bronx, NY 10454",
-      "livestream_url": null,
-      "vote_location": null,
-      "attendance_modes": [
-        "in_person"
-      ],
-      "maps_url": "https://www.google.com/maps/search/?api=1&query=Lincoln%2B%20HHC%20Medical%20and%20Mental%20Health%20Center%20234%20East%20149th%20Street%20-%20Lower%20Level%20(Employee%20Lounge)%20Bronx%2C%20NY%2010454%2C%20New%20York%2C%20NY",
-      "parse_status": "partial",
-      "provenance": {
-        "field": "dcp-publichearinglocation",
-        "source": "zap-api-dispositions",
-        "derived": [
-          {
-            "field": "venue_address",
-            "method": "address_shaped_raw",
-            "excerpt": "Lincoln+ HHC Medical and Mental Health Center 234 East 149th Street - Lower Level (Employee Lounge) Bronx, NY 10454"
-          }
-        ],
-        "hearing_at": {
-          "field": "dcp-dateofpublichearing",
-          "source": "zap-api-dispositions",
-          "value": "2026-12-17T23:00:00.000Z"
-        },
-        "representing": {
-          "field": "dcp-representing",
-          "source": "zap-api-dispositions",
-          "value": "Community Board"
-        }
-      },
-      "project_name": "Melrose Cornerstone B2",
-      "public_status": "In Public Review",
-      "community_district": "X01",
-      "cc_district": "17",
-      "latitude": null,
-      "longitude": null
-    },
     {
       "schema_version": 1,
       "source": "zap-api-milestones",
@@ -176,14 +81,214 @@
     {
       "schema_version": 1,
       "source": "zap-api-milestones",
-      "project_id": "2025M0338",
-      "project_name": "Imperial Theatre Text Amendment",
+      "project_id": "2022Q0160",
+      "project_name": "10-86 Cypress Avenue Rezoning",
       "public_status": "In Public Review",
-      "portal_url": "https://zap.planning.nyc.gov/projects/2025M0338",
-      "borough": "Manhattan",
-      "community_district": "M05",
-      "cc_district": "3",
-      "milestone_id": "55c89b39-4642-f011-877a-001dd806295a",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2022Q0160",
+      "borough": "Queens",
+      "community_district": "Q05",
+      "cc_district": "34",
+      "milestone_id": "53035f43-9098-ef11-ac21-001dd8055a8b",
+      "milestone_title": "Review Session - Pre-Hearing Review / Post Referral",
+      "milestone_source_title": "Review Session - Pre-Hearing Review / Post Referral",
+      "event_class": "cpc_pre_hearing_review_session",
+      "representing": "City Planning Commission",
+      "phase_id": "cpc",
+      "hearing_date": "2027-01-04",
+      "hearing_at": "2027-01-04T05:00:00.000Z",
+      "hearing_location_raw": null,
+      "venue_address": null,
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [],
+      "maps_url": null,
+      "parse_status": "published_date_only",
+      "provenance": {
+        "field": "dcp-reviewmeetingdate",
+        "source": "zap-api-milestones",
+        "value": "2027-01-04T05:00:00.000Z",
+        "title": {
+          "field": "milestonename",
+          "value": "Review Session - Pre-Hearing Review / Post Referral"
+        },
+        "classification": {
+          "method": "exact_published_title_v1",
+          "event_class": "cpc_pre_hearing_review_session"
+        },
+        "derived": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-milestones",
+      "project_id": "2023K0357",
+      "project_name": "East 56th Street Demapping",
+      "public_status": "In Public Review",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2023K0357",
+      "borough": "Brooklyn",
+      "community_district": "K18",
+      "cc_district": "45",
+      "milestone_id": "839aff5e-da71-ee11-8dee-001dd804e004",
+      "milestone_title": "Review Session - Pre-Hearing Review / Post Referral",
+      "milestone_source_title": "Review Session - Pre-Hearing Review / Post Referral",
+      "event_class": "cpc_pre_hearing_review_session",
+      "representing": "City Planning Commission",
+      "phase_id": "cpc",
+      "hearing_date": "2027-01-04",
+      "hearing_at": "2027-01-04T05:00:00.000Z",
+      "hearing_location_raw": null,
+      "venue_address": null,
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [],
+      "maps_url": null,
+      "parse_status": "published_date_only",
+      "provenance": {
+        "field": "dcp-reviewmeetingdate",
+        "source": "zap-api-milestones",
+        "value": "2027-01-04T05:00:00.000Z",
+        "title": {
+          "field": "milestonename",
+          "value": "Review Session - Pre-Hearing Review / Post Referral"
+        },
+        "classification": {
+          "method": "exact_published_title_v1",
+          "event_class": "cpc_pre_hearing_review_session"
+        },
+        "derived": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-milestones",
+      "project_id": "2023Q0328",
+      "project_name": "35-20 College Point Blvd SFWD Expansion",
+      "public_status": "In Public Review",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2023Q0328",
+      "borough": "Queens",
+      "community_district": "Q07",
+      "cc_district": "20",
+      "milestone_id": "6de01716-d974-ee11-8dee-001dd804e004",
+      "milestone_title": "Review Session - Pre-Hearing Review / Post Referral",
+      "milestone_source_title": "Review Session - Pre-Hearing Review / Post Referral",
+      "event_class": "cpc_pre_hearing_review_session",
+      "representing": "City Planning Commission",
+      "phase_id": "cpc",
+      "hearing_date": "2027-01-04",
+      "hearing_at": "2027-01-04T05:00:00.000Z",
+      "hearing_location_raw": null,
+      "venue_address": null,
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [],
+      "maps_url": null,
+      "parse_status": "published_date_only",
+      "provenance": {
+        "field": "dcp-reviewmeetingdate",
+        "source": "zap-api-milestones",
+        "value": "2027-01-04T05:00:00.000Z",
+        "title": {
+          "field": "milestonename",
+          "value": "Review Session - Pre-Hearing Review / Post Referral"
+        },
+        "classification": {
+          "method": "exact_published_title_v1",
+          "event_class": "cpc_pre_hearing_review_session"
+        },
+        "derived": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-milestones",
+      "project_id": "2024Q0324",
+      "project_name": "32-02 Linden Place Rezoning",
+      "public_status": "In Public Review",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2024Q0324",
+      "borough": "Queens",
+      "community_district": "Q07",
+      "cc_district": "20",
+      "milestone_id": "3c531217-7135-ef11-840a-001dd8306c80",
+      "milestone_title": "Review Session - Pre-Hearing Review / Post Referral",
+      "milestone_source_title": "Review Session - Pre-Hearing Review / Post Referral",
+      "event_class": "cpc_pre_hearing_review_session",
+      "representing": "City Planning Commission",
+      "phase_id": "cpc",
+      "hearing_date": "2027-01-04",
+      "hearing_at": "2027-01-04T05:00:00.000Z",
+      "hearing_location_raw": null,
+      "venue_address": null,
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [],
+      "maps_url": null,
+      "parse_status": "published_date_only",
+      "provenance": {
+        "field": "dcp-reviewmeetingdate",
+        "source": "zap-api-milestones",
+        "value": "2027-01-04T05:00:00.000Z",
+        "title": {
+          "field": "milestonename",
+          "value": "Review Session - Pre-Hearing Review / Post Referral"
+        },
+        "classification": {
+          "method": "exact_published_title_v1",
+          "event_class": "cpc_pre_hearing_review_session"
+        },
+        "derived": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-milestones",
+      "project_id": "2025K0232",
+      "project_name": "900 60th Street Rezoning",
+      "public_status": "In Public Review",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2025K0232",
+      "borough": "Brooklyn",
+      "community_district": "K12",
+      "cc_district": "43",
+      "milestone_id": "7e644060-d20f-f011-bae2-001dd80db62a",
+      "milestone_title": "Review Session - Pre-Hearing Review / Post Referral",
+      "milestone_source_title": "Review Session - Pre-Hearing Review / Post Referral",
+      "event_class": "cpc_pre_hearing_review_session",
+      "representing": "City Planning Commission",
+      "phase_id": "cpc",
+      "hearing_date": "2027-01-04",
+      "hearing_at": "2027-01-04T05:00:00.000Z",
+      "hearing_location_raw": null,
+      "venue_address": null,
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [],
+      "maps_url": null,
+      "parse_status": "published_date_only",
+      "provenance": {
+        "field": "dcp-reviewmeetingdate",
+        "source": "zap-api-milestones",
+        "value": "2027-01-04T05:00:00.000Z",
+        "title": {
+          "field": "milestonename",
+          "value": "Review Session - Pre-Hearing Review / Post Referral"
+        },
+        "classification": {
+          "method": "exact_published_title_v1",
+          "event_class": "cpc_pre_hearing_review_session"
+        },
+        "derived": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-milestones",
+      "project_id": "2025Q0403",
+      "project_name": "Willets Point Non-ULURP Modification",
+      "public_status": "In Public Review",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2025Q0403",
+      "borough": "Queens",
+      "community_district": "Q07",
+      "cc_district": "21",
+      "milestone_id": "a9172d1a-689d-f111-8077-001dd802a900",
       "milestone_title": "Review Session - Pre-Hearing Review / Post Referral",
       "milestone_source_title": "Review Session - Pre-Hearing Review / Post Referral",
       "event_class": "cpc_pre_hearing_review_session",
@@ -295,6 +400,95 @@
     },
     {
       "schema_version": 1,
+      "source": "zap-api-milestones",
+      "project_id": "2026X0180",
+      "project_name": "1701 Boone Avenue Rezoning",
+      "public_status": "In Public Review",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2026X0180",
+      "borough": "Bronx",
+      "community_district": "X03",
+      "cc_district": "17",
+      "milestone_id": "341f51a3-43d4-f011-8544-001dd80340cd",
+      "milestone_title": "Review Session - Pre-Hearing Review / Post Referral",
+      "milestone_source_title": "Review Session - Pre-Hearing Review / Post Referral",
+      "event_class": "cpc_pre_hearing_review_session",
+      "representing": "City Planning Commission",
+      "phase_id": "cpc",
+      "hearing_date": "2027-01-04",
+      "hearing_at": "2027-01-04T05:00:00.000Z",
+      "hearing_location_raw": null,
+      "venue_address": null,
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [],
+      "maps_url": null,
+      "parse_status": "published_date_only",
+      "provenance": {
+        "field": "dcp-reviewmeetingdate",
+        "source": "zap-api-milestones",
+        "value": "2027-01-04T05:00:00.000Z",
+        "title": {
+          "field": "milestonename",
+          "value": "Review Session - Pre-Hearing Review / Post Referral"
+        },
+        "classification": {
+          "method": "exact_published_title_v1",
+          "event_class": "cpc_pre_hearing_review_session"
+        },
+        "derived": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-dispositions",
+      "project_id": "2026R0368",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2026R0368",
+      "borough": "Staten Island",
+      "disposition_id": "b4a6ca42-9c92-f111-ab0f-001dd80c0373",
+      "disposition_name": "2026R0368_ZA_SI CB2",
+      "representing": "Community Board",
+      "phase_id": "community_board",
+      "hearing_date": "2027-01-06",
+      "hearing_at": "2027-01-06",
+      "hearing_location_raw": "Executive Suites at the Garden, 1110 South Avenue, 1st Floor Conference Rm., SINY 10314",
+      "venue_address": "Executive Suites at the Garden, 1110 South Avenue, 1st Floor Conference Rm., SINY 10314",
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [
+        "in_person"
+      ],
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Executive%20Suites%20at%20the%20Garden%2C%201110%20South%20Avenue%2C%201st%20Floor%20Conference%20Rm.%2C%20SINY%2010314%2C%20New%20York%2C%20NY",
+      "parse_status": "partial",
+      "provenance": {
+        "field": "dcp-publichearinglocation",
+        "source": "zap-api-dispositions",
+        "derived": [
+          {
+            "field": "venue_address",
+            "method": "address_shaped_raw",
+            "excerpt": "Executive Suites at the Garden, 1110 South Avenue, 1st Floor Conference Rm., SINY 10314"
+          }
+        ],
+        "hearing_at": {
+          "field": "dcp-dateofpublichearing",
+          "source": "zap-api-dispositions",
+          "value": "2027-01-06"
+        },
+        "representing": {
+          "field": "dcp-representing",
+          "source": "zap-api-dispositions",
+          "value": "Community Board"
+        }
+      },
+      "project_name": "75 Westentry Road",
+      "public_status": "In Public Review",
+      "community_district": "R02",
+      "cc_district": "50",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "schema_version": 1,
       "source": "zap-api-dispositions",
       "project_id": "2025Q0494",
       "portal_url": "https://zap.planning.nyc.gov/projects/2025Q0494",
@@ -402,6 +596,46 @@
       "community_district": "M01",
       "cc_district": "1",
       "milestone_id": "d9a2bfdd-049c-ed11-aad0-001dd806a702",
+      "milestone_title": "Review Session - Pre-Hearing Review / Post Referral",
+      "milestone_source_title": "Review Session - Pre-Hearing Review / Post Referral",
+      "event_class": "cpc_pre_hearing_review_session",
+      "representing": "City Planning Commission",
+      "phase_id": "cpc",
+      "hearing_date": "2027-01-19",
+      "hearing_at": "2027-01-19T05:00:00.000Z",
+      "hearing_location_raw": null,
+      "venue_address": null,
+      "livestream_url": null,
+      "vote_location": null,
+      "attendance_modes": [],
+      "maps_url": null,
+      "parse_status": "published_date_only",
+      "provenance": {
+        "field": "dcp-reviewmeetingdate",
+        "source": "zap-api-milestones",
+        "value": "2027-01-19T05:00:00.000Z",
+        "title": {
+          "field": "milestonename",
+          "value": "Review Session - Pre-Hearing Review / Post Referral"
+        },
+        "classification": {
+          "method": "exact_published_title_v1",
+          "event_class": "cpc_pre_hearing_review_session"
+        },
+        "derived": []
+      }
+    },
+    {
+      "schema_version": 1,
+      "source": "zap-api-milestones",
+      "project_id": "2025M0338",
+      "project_name": "Imperial Theatre Text Amendment",
+      "public_status": "In Public Review",
+      "portal_url": "https://zap.planning.nyc.gov/projects/2025M0338",
+      "borough": "Manhattan",
+      "community_district": "M05",
+      "cc_district": "3",
+      "milestone_id": "55c89b39-4642-f011-877a-001dd806295a",
       "milestone_title": "Review Session - Pre-Hearing Review / Post Referral",
       "milestone_source_title": "Review Session - Pre-Hearing Review / Post Referral",
       "event_class": "cpc_pre_hearing_review_session",

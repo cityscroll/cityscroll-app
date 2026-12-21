@@ -2,7 +2,7 @@
   "schema": "cityscroll.community_board_land_positions.v1",
   "method": "retained_board_identity_reverse_index_v1",
   "negative_rule": "A recorded position is one board's advisory recommendation on one application, read back from the identity the retained record already carries. It is never a decision on the project, never a count of meetings, and a recorded tally is the vote on the recommendation motion rather than a count of support for the development.",
-  "generated_at": "2026-12-16T16:00:00.000Z",
+  "generated_at": "2026-12-21T00:00:00.000Z",
   "source": {
     "publisher": "NYC Department of City Planning, Zoning Application Portal",
     "dataset_id": "hgx4-8ukb",
@@ -13,24 +13,24 @@
     "retained_projects": 40,
     "projects_with_observed_recommendations": 12,
     "board_recommendations": 10,
-    "board_positions": 64,
-    "boards_with_positions": 31,
-    "projects_with_board_positions": 63,
+    "board_positions": 67,
+    "boards_with_positions": 32,
+    "projects_with_board_positions": 66,
     "undated_board_recommendations": 1,
     "unsubmitted_board_recommendations": 0,
     "unresolved_board_recommendations": 0,
     "waivers": 0,
     "positions_without_recorded_tally": 0,
-    "disposition_projects_observed": 236,
+    "disposition_projects_observed": 232,
     "projects_schema_drift": 0,
-    "projects_unavailable": 0
+    "projects_unavailable": 2
   },
   "boards": {
     "bronx-cb-01": {
       "body_id": "bronx-cb-01",
-      "position_count": 2,
-      "project_count": 2,
-      "recorded_date_count": 2,
+      "position_count": 1,
+      "project_count": 1,
+      "recorded_date_count": 1,
       "positions": [
         {
           "project_id": "2022X0393",
@@ -125,40 +125,6 @@
               "source_record_id": "e7abdbe7-c718-f111-8342-001dd80822c1"
             }
           ]
-        },
-        {
-          "project_id": "2026X0362",
-          "project_name": "351 Powers Avenue (HPD ELURP)",
-          "project_public_status": "Completed",
-          "project_portal_url": "https://zap.planning.nyc.gov/projects/2026X0362",
-          "position": "Conditional Favorable",
-          "position_class": "conditional_favorable",
-          "status": "Submitted",
-          "recorded_on": "2026-02-26",
-          "recorded_tally": {
-            "recorded": true,
-            "votes_for": 11,
-            "votes_against": 8,
-            "votes_abstain": 1
-          },
-          "source_record_id": "1c87dc5a-670e-f111-8406-001dd80dc452",
-          "other_positions": [
-            {
-              "representing": "Borough President",
-              "body_ref": null,
-              "position": "Favorable",
-              "position_class": "favorable",
-              "status": "Submitted",
-              "recorded_on": null,
-              "recorded_tally": {
-                "recorded": false,
-                "votes_for": null,
-                "votes_against": null,
-                "votes_abstain": null
-              },
-              "source_record_id": "3f14de30-670e-f111-8406-001dd80dc452"
-            }
-          ]
         }
       ]
     },
@@ -184,7 +150,38 @@
             "votes_abstain": 0
           },
           "source_record_id": "746415a4-2e81-f111-ab0f-001dd80ed938",
-          "other_positions": []
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "fb691c14-15e8-f111-84e9-001dd806079d"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "016a1c14-15e8-f111-84e9-001dd806079d"
+            }
+          ]
         }
       ]
     },
@@ -316,7 +313,23 @@
             "votes_abstain": 2
           },
           "source_record_id": "e9c51aea-49c9-f011-bbd3-001dd80822c1",
-          "other_positions": []
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Favorable",
+              "position_class": "favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "94b0e7ef-49c9-f011-bbd3-001dd806079d"
+            }
+          ]
         }
       ]
     },
@@ -1056,6 +1069,32 @@
         }
       ]
     },
+    "brooklyn-cb-11": {
+      "body_id": "brooklyn-cb-11",
+      "position_count": 1,
+      "project_count": 1,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2025K0306",
+          "project_name": "1900 Shore Parkway Rezoning",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2025K0306",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-12-10",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 26,
+            "votes_against": 0,
+            "votes_abstain": 0
+          },
+          "source_record_id": "3d801c4e-1c17-f111-8407-001dd80822c1",
+          "other_positions": []
+        }
+      ]
+    },
     "brooklyn-cb-13": {
       "body_id": "brooklyn-cb-13",
       "position_count": 2,
@@ -1328,6 +1367,32 @@
         }
       ]
     },
+    "manhattan-cb-03": {
+      "body_id": "manhattan-cb-03",
+      "position_count": 1,
+      "project_count": 1,
+      "recorded_date_count": 1,
+      "positions": [
+        {
+          "project_id": "2026M0208",
+          "project_name": "50-64 Third Avenue/St. Mark’s Landmarks Transfer",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2026M0208",
+          "position": "Conditional Favorable",
+          "position_class": "conditional_favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-12-17",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 34,
+            "votes_against": 0,
+            "votes_abstain": 0
+          },
+          "source_record_id": "b0084b10-05c4-f111-aaae-001dd80ba017",
+          "other_positions": []
+        }
+      ]
+    },
     "manhattan-cb-04": {
       "body_id": "manhattan-cb-04",
       "position_count": 1,
@@ -1407,7 +1472,23 @@
             "votes_abstain": 1
           },
           "source_record_id": "bf0b09c5-bbe2-f111-84ea-001dd805face",
-          "other_positions": []
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "7bd3229b-1b17-f111-8407-001dd8070e6e"
+            }
+          ]
         },
         {
           "project_id": "2026M0382",
@@ -1657,63 +1738,6 @@
         }
       ]
     },
-    "manhattan-cb-11": {
-      "body_id": "manhattan-cb-11",
-      "position_count": 1,
-      "project_count": 1,
-      "recorded_date_count": 1,
-      "positions": [
-        {
-          "project_id": "2022M0258",
-          "project_name": "Timbale Terrace",
-          "project_public_status": "Completed",
-          "project_portal_url": "https://zap.planning.nyc.gov/projects/2022M0258",
-          "position": "Conditional Favorable",
-          "position_class": "conditional_favorable",
-          "status": "Submitted",
-          "recorded_on": "2023-10-24",
-          "recorded_tally": {
-            "recorded": true,
-            "votes_for": 28,
-            "votes_against": 2,
-            "votes_abstain": 2
-          },
-          "source_record_id": "b8550318-9a2c-ee11-9965-001dd8305eae",
-          "other_positions": [
-            {
-              "representing": "Borough President",
-              "body_ref": null,
-              "position": "Conditional Favorable",
-              "position_class": "conditional_favorable",
-              "status": "Submitted",
-              "recorded_on": null,
-              "recorded_tally": {
-                "recorded": false,
-                "votes_for": null,
-                "votes_against": null,
-                "votes_abstain": null
-              },
-              "source_record_id": "30071106-9a2c-ee11-9965-001dd8305eae"
-            },
-            {
-              "representing": "Borough President",
-              "body_ref": null,
-              "position": "Conditional Favorable",
-              "position_class": "conditional_favorable",
-              "status": "Submitted",
-              "recorded_on": null,
-              "recorded_tally": {
-                "recorded": false,
-                "votes_for": null,
-                "votes_against": null,
-                "votes_abstain": null
-              },
-              "source_record_id": "7b071106-9a2c-ee11-9965-001dd8305eae"
-            }
-          ]
-        }
-      ]
-    },
     "queens-cb-01": {
       "body_id": "queens-cb-01",
       "position_count": 1,
@@ -1723,7 +1747,7 @@
         {
           "project_id": "2026Q0460",
           "project_name": "Halletts North Special Permit Renewal",
-          "project_public_status": "In Public Review",
+          "project_public_status": "Completed",
           "project_portal_url": "https://zap.planning.nyc.gov/projects/2026Q0460",
           "position": "Conditional Favorable",
           "position_class": "conditional_favorable",
@@ -1904,7 +1928,38 @@
             "votes_abstain": 1
           },
           "source_record_id": "aff636d6-c1f0-f011-8407-001dd80d9613",
-          "other_positions": []
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "b19b53df-c1f0-f011-8407-001dd80822c1"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "3b9c53df-c1f0-f011-8407-001dd80822c1"
+            }
+          ]
         },
         {
           "project_id": "2023Q0424",
@@ -2168,7 +2223,38 @@
             "votes_abstain": 1
           },
           "source_record_id": "45fabbc6-250f-f011-bae2-001dd80822c1",
-          "other_positions": []
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "5f0723d3-250f-f011-bae2-001dd80d9613"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "b70723d3-250f-f011-bae2-001dd80d9613"
+            }
+          ]
         },
         {
           "project_id": "2024Q0324",
@@ -2186,7 +2272,38 @@
             "votes_abstain": 2
           },
           "source_record_id": "75d60cc5-0c6f-f111-ab0d-001dd80eb6be",
-          "other_positions": []
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "23ba77cf-0c6f-f111-ab0d-001dd80055e6"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "33ba77cf-0c6f-f111-ab0d-001dd80055e6"
+            }
+          ]
         },
         {
           "project_id": "2025Q0155",
@@ -2261,7 +2378,38 @@
             "votes_abstain": 0
           },
           "source_record_id": "7962de45-6706-f011-bae4-001dd80822c1",
-          "other_positions": []
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "d74dd151-6706-f011-bae4-001dd80822c1"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "034ed151-6706-f011-bae4-001dd80822c1"
+            }
+          ]
         },
         {
           "project_id": "2023Q0303",
@@ -2279,7 +2427,38 @@
             "votes_abstain": 1
           },
           "source_record_id": "9bbb6e47-6dab-f011-bbd3-001dd8006beb",
-          "other_positions": []
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "e715ff51-6dab-f011-bbd3-001dd806079d"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "0216ff51-6dab-f011-bbd3-001dd806079d"
+            }
+          ]
         }
       ]
     },
@@ -2404,16 +2583,101 @@
             "votes_abstain": 5
           },
           "source_record_id": "a6a5da0f-e510-f111-8407-001dd80d6397",
-          "other_positions": []
+          "other_positions": [
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "33949719-e510-f111-8407-001dd80822c1"
+            },
+            {
+              "representing": "Borough President",
+              "body_ref": null,
+              "position": "Conditional Favorable",
+              "position_class": "conditional_favorable",
+              "status": "Submitted",
+              "recorded_on": null,
+              "recorded_tally": {
+                "recorded": false,
+                "votes_for": null,
+                "votes_against": null,
+                "votes_abstain": null
+              },
+              "source_record_id": "5b949719-e510-f111-8407-001dd80822c1"
+            }
+          ]
         }
       ]
     },
     "staten-island-cb-02": {
       "body_id": "staten-island-cb-02",
-      "position_count": 2,
-      "project_count": 2,
-      "recorded_date_count": 2,
+      "position_count": 5,
+      "project_count": 5,
+      "recorded_date_count": 3,
       "positions": [
+        {
+          "project_id": "2023R0111",
+          "project_name": "151 Forest Road",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2023R0111",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-12-15",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 15,
+            "votes_against": 0,
+            "votes_abstain": 0
+          },
+          "source_record_id": "c0d9261d-89c9-f111-aaae-001dd80ba017",
+          "other_positions": []
+        },
+        {
+          "project_id": "2026R0299",
+          "project_name": "334 Ocean Terrace",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2026R0299",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-12-15",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 11,
+            "votes_against": 2,
+            "votes_abstain": 2
+          },
+          "source_record_id": "f627c18b-3cd9-f111-a05c-001dd80c4b81",
+          "other_positions": []
+        },
+        {
+          "project_id": "2026R0338",
+          "project_name": "66 Cromwell Circle",
+          "project_public_status": "In Public Review",
+          "project_portal_url": "https://zap.planning.nyc.gov/projects/2026R0338",
+          "position": "Favorable",
+          "position_class": "favorable",
+          "status": "Submitted",
+          "recorded_on": "2026-12-15",
+          "recorded_tally": {
+            "recorded": true,
+            "votes_for": 15,
+            "votes_against": 0,
+            "votes_abstain": 0
+          },
+          "source_record_id": "64481355-4ec3-f111-aaae-001dd8086f37",
+          "other_positions": []
+        },
         {
           "project_id": "2025R0312",
           "project_name": "39 The Oval",

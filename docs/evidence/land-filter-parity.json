@@ -209,7 +209,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
@@ -403,7 +403,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
@@ -597,7 +597,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
@@ -678,7 +678,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
@@ -759,7 +759,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
@@ -858,7 +858,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
@@ -938,7 +938,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
@@ -1016,7 +1016,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
@@ -1098,7 +1098,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
@@ -1180,7 +1180,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
@@ -1254,7 +1254,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 39,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
@@ -1445,7 +1445,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
@@ -1639,7 +1639,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 45,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
@@ -1833,7 +1833,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
@@ -1848,10 +1848,8 @@
       "canonical_ids": [
         "2026X0180",
         "2023Q0177",
-        "2024X0217",
         "2024M0148",
         "2024M0193",
-        "2023K0400",
         "2022K0416",
         "2026K0233",
         "2023Q0125",
@@ -1874,10 +1872,8 @@
       "list_ids": [
         "2026X0180",
         "2023Q0177",
-        "2024X0217",
         "2024M0148",
         "2024M0193",
-        "2023K0400",
         "2022K0416",
         "2026K0233",
         "2023Q0125",
@@ -1900,10 +1896,8 @@
       "marker_ids": [
         "2026X0180",
         "2023Q0177",
-        "2024X0217",
         "2024M0148",
         "2024M0193",
-        "2023K0400",
         "2022K0416",
         "2026K0233",
         "2023Q0125",
@@ -1925,8 +1919,8 @@
       ],
       "unmapped_ids": [],
       "counts": {
-        "total": 24,
-        "mapped": 24,
+        "total": 22,
+        "mapped": 22,
         "unmapped": 0
       },
       "partition": {
@@ -1977,7 +1971,7 @@
         "placeMembership": null,
         "today": "2026-08-31",
         "limit": 40,
-        "action_rows_count": 10
+        "action_rows_count": 16
       },
       "semantic_scope": {
         "status": "all",
