@@ -25,6 +25,13 @@ import {
   ESTATE_LEGISTAR_TOKEN_FLAG,
 } from "./lib/council_acquisition_child_env.mjs";
 import { hostedReleasePins, withPublicationCheckpoint } from "./lib/refresh_publication.mjs";
+import {
+  DEFER_GATED_PIN_INPUTS,
+  deferredGatedInputFinding,
+  GATED_PIN_INPUTS,
+  gatedInputSnapshots,
+  restoreDeferredGatedInputs,
+} from "./lib/gated_release_outputs.mjs";
 import { withTempDirSync } from "./lib/with_temp_dir.mjs";
 
 export const FIRST_CLASS_REPORT_SCHEMA = "cityscroll.first_class_freshness_report.v1";
@@ -1375,8 +1382,33 @@ function main(argv = process.argv.slice(2)) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-  try { main(); } catch (error) {
+  // Restore after the whole hosted run. The command graph itself stays
+  // unchanged; the inputs are back before this process exits and Git commits.
+  const argv = process.argv.slice(2);
+  const deferGated = process.env[DEFER_GATED_PIN_INPUTS] === "1"
+    && (argv.includes("--run-due") || argv.includes("--run-all"));
+  const hostedRoot = resolve(option(argv, "--source-dir", ROOT));
+  const gatedIds = [];
+  if (deferGated) {
+    for (let index = 0; index < 8; index += 1) {
+      const input = GATED_PIN_INPUTS[index];
+      if (!input) break;
+      gatedIds.push(input.artifact_id);
+    }
+  }
+  const gatedSnaps = deferGated ? gatedInputSnapshots(hostedRoot, gatedIds) : [];
+  try {
+    main();
+  } catch (error) {
     console.error(error?.stack || error);
     process.exitCode = 1;
+  } finally {
+    if (gatedSnaps.length) {
+      const restored = restoreDeferredGatedInputs(hostedRoot, gatedSnaps);
+      if (restored.length) {
+        const finding = restored.map(deferredGatedInputFinding).join("; ");
+        console.log(finding);
+      }
+    }
   }
 }

@@ -3,6 +3,90 @@
   "exceptions": [
     {
       "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 8,
+        "unit": "dataset files"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Publishing one gated lookup file delegates hashing to the existing release publisher. Five samples of a one-file local publish, including manifest readback, stayed under 100 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e5f1eb4d806641698a35efe20e098efd20d7d57a9b90ee69079d5bb650920726",
+          "revisions": {
+            "candidate": "convoy/dataplane-repin-gated-outputs"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 5.565,
+          "samples": [
+            64.874542,
+            57.915791,
+            58.36820800000001,
+            58.13774999999998,
+            58.588708
+          ],
+          "median": 58.368208
+        }
+      },
+      "evidence_digest": "0ecae0aa000999f0f3e0d906a5449866ea06459800e4d31e6edd07802165806a",
+      "expires_at": "2027-12-31",
+      "path": "tools/gated_dataset_release.mjs",
+      "symbol": "publishWithManifest",
+      "code_digest": "c3e3191367655c4a142d1e03354c9df7562531f3157ed602c53b4f63ea594984"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 8,
+        "unit": "dataset files"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "The gated release command publishes one lookup file through the existing release publisher. Five samples of that one-file local publish, including manifest readback, stayed under 100 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e5f1eb4d806641698a35efe20e098efd20d7d57a9b90ee69079d5bb650920726",
+          "revisions": {
+            "candidate": "convoy/dataplane-repin-gated-outputs"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 5.565,
+          "samples": [
+            64.874542,
+            57.915791,
+            58.36820800000001,
+            58.13774999999998,
+            58.588708
+          ],
+          "median": 58.368208
+        }
+      },
+      "evidence_digest": "0ecae0aa000999f0f3e0d906a5449866ea06459800e4d31e6edd07802165806a",
+      "expires_at": "2027-12-31",
+      "path": "tools/gated_dataset_release.mjs",
+      "symbol": "<module>",
+      "code_digest": "23f3327155d53f01a03f8900b5d46ee9aad43f7255297fd1c51c898daf7fca2c"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
       "path": "site/contract_size_signals.mjs",
       "symbol": "noticeIdsFor",
       "owner": "universal-search",
@@ -1204,7 +1288,7 @@
       "expires_at": "2027-12-31",
       "code_digest": "9b11ad11cbcb263eb2beb44cb99e7350fd4eeabc1832eb410c51ac566cd0ebc3"
     },
-  {
+    {
       "schema": "cityscroll.compute-policy-exception.v1",
       "path": "worker/src/lib/bid_class_batch.mjs",
       "symbol": "sameBatchIds",

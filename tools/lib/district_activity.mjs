@@ -1790,6 +1790,45 @@ export function landDistrictActivityNtaFindings(activity, membership, ntaId) {
   return findings;
 }
 
+function vintageStamp(value) {
+  if (typeof value !== "string" || !value) return null;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return `${value}T00:00:00.000Z`;
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed)) return null;
+  return new Date(parsed).toISOString();
+}
+
+function laterStamp(current, next) {
+  if (!next) return current;
+  if (!current || next > current) return next;
+  return current;
+}
+
+function rowVintage(row) {
+  let newest = vintageStamp(row?.stamp_value);
+  const dates = row?.source_dates;
+  if (!dates || typeof dates !== "object") return newest;
+  const keys = Object.keys(dates);
+  for (let index = 0; index < keys.length; index += 1) {
+    newest = laterStamp(newest, vintageStamp(dates[keys[index]]));
+  }
+  return newest;
+}
+
+/** Newest input vintage, so an unchanged rebuild stamps the same built_at. */
+export function districtActivityBuiltAt(inputs = {}) {
+  let newest = vintageStamp(inputs.boundaries?.boundary_vintage);
+  const corpora = inputs.districtCorpora || {};
+  const keys = Object.keys(corpora);
+  for (let index = 0; index < keys.length; index += 1) {
+    newest = laterStamp(newest, rowVintage(corpora[keys[index]]));
+  }
+  if (!newest) {
+    throw new Error("district activity rebuild has no input vintage to stamp built_at");
+  }
+  return newest;
+}
+
 export function buildDistrictActivity(opts = {}) {
   const boundaries = opts.boundaries;
   if (!boundaries || !boundaries.boundary_vintage) {
