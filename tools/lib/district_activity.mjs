@@ -1790,6 +1790,34 @@ export function landDistrictActivityNtaFindings(activity, membership, ntaId) {
   return findings;
 }
 
+function vintageStamp(value) {
+  if (typeof value !== "string" || !value) return null;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return `${value}T00:00:00.000Z`;
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed)) return null;
+  return new Date(parsed).toISOString();
+}
+
+/** Newest input vintage, so an unchanged rebuild stamps the same built_at. */
+export function districtActivityBuiltAt(inputs = {}) {
+  const stamps = [];
+  const boundary = vintageStamp(inputs.boundaries?.boundary_vintage);
+  if (boundary) stamps.push(boundary);
+  for (const row of Object.values(inputs.districtCorpora || {})) {
+    const own = vintageStamp(row?.stamp_value);
+    if (own) stamps.push(own);
+    for (const value of Object.values(row?.source_dates || {})) {
+      const stamp = vintageStamp(value);
+      if (stamp) stamps.push(stamp);
+    }
+  }
+  if (!stamps.length) {
+    throw new Error("district activity rebuild has no input vintage to stamp built_at");
+  }
+  stamps.sort();
+  return stamps[stamps.length - 1];
+}
+
 export function buildDistrictActivity(opts = {}) {
   const boundaries = opts.boundaries;
   if (!boundaries || !boundaries.boundary_vintage) {

@@ -11,6 +11,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   buildDistrictActivity,
+  districtActivityBuiltAt,
   DISTRICT_ACTIVITY_SCHEMA,
   NEAR_YOU_PUBLIC_GEOGRAPHY_TYPES,
 } from "./lib/district_activity.mjs";
@@ -229,7 +230,7 @@ export function loadDistrictActivityInputs() {
 
 function build() {
   const inputs = loadDistrictActivityInputs();
-  const builtAt = new Date().toISOString();
+  const builtAt = districtActivityBuiltAt(inputs);
   const activity = buildDistrictActivity({ ...inputs, builtAt });
   return {
     activity,
@@ -528,7 +529,8 @@ if (isMain) {
     if (JSON.stringify(existingAudit) !== JSON.stringify(geographyAuditReceipt(existing))) {
       throw new Error("geography located_in audit receipt drift");
     }
-    // Rebuild and compare shape invariants (not full byte equality — built_at moves).
+    // Rebuild and compare shape invariants. built_at is derived from input
+    // vintages, so a second rebuild of the same inputs stamps the same instant.
     const existingDigest = loadJson(DIGEST_OUT);
     checkDigest(existingDigest);
     checkCommunityDigest(loadJson(COMMUNITY_DIGEST_OUT));

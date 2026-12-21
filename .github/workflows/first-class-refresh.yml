@@ -223,6 +223,10 @@ jobs:
           # pinned district-activity release is withheld. The warehouse data
           # pull request publishes that release and advances the pin.
           CITYSCROLL_RULES_FOLLOW_ACTIVITY_PIN: "1"
+          # Meetings, meeting outcomes, and the open-contracts family feed pinned
+          # releases. Hold those inputs until the warehouse publishes the release
+          # and advances the pin. The outputs stay untracked.
+          CITYSCROLL_DEFER_GATED_PIN_INPUTS: "1"
         run: |
           set -o pipefail
           # The committee sample records when it was retrieved, so the run stamps

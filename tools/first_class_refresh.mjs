@@ -25,6 +25,12 @@ import {
   ESTATE_LEGISTAR_TOKEN_FLAG,
 } from "./lib/council_acquisition_child_env.mjs";
 import { hostedReleasePins, withPublicationCheckpoint } from "./lib/refresh_publication.mjs";
+import {
+  DEFER_GATED_PIN_INPUTS,
+  deferredGatedInputFinding,
+  gatedInputSnapshots,
+  restoreDeferredGatedInputs,
+} from "./lib/gated_release_outputs.mjs";
 import { withTempDirSync } from "./lib/with_temp_dir.mjs";
 
 export const FIRST_CLASS_REPORT_SCHEMA = "cityscroll.first_class_freshness_report.v1";
@@ -1124,9 +1130,19 @@ export function runRefreshCommands(registry, options = {}) {
         reason: `required input ${blockedBy} did not succeed; retained the last-known-good artifact`,
       });
     } else {
+      const deferGated = baseEnv[DEFER_GATED_PIN_INPUTS] === "1";
+      const gatedSnaps = deferGated ? gatedInputSnapshots(root, declared.map((artifact) => artifact.id)) : [];
       const result = spawnStep(command);
       status = result?.error || result?.status !== 0 ? "failed" : "succeeded";
       let reason = result?.reason;
+      if (deferGated && status === "succeeded") {
+        const restored = restoreDeferredGatedInputs(root, gatedSnaps);
+        if (restored.length) {
+          const finding = restored.map(deferredGatedInputFinding).join("; ");
+          reason = reason ? `${reason}; ${finding}` : finding;
+          console.log(finding);
+        }
+      }
       if (!result?.error && result?.status === GEOGRAPHY_HELD && kind === "acquisition"
         && command[1] === "tools/build_district_boundaries.mjs" && command.includes("--retain-unreviewed-generation")) {
         status = "skipped";

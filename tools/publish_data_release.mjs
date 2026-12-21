@@ -422,6 +422,7 @@ export async function publishDatasetRelease({
   concurrency = DEFAULT_CONCURRENCY,
   dryRun = false,
   expectedPreviousRelease = null,
+  includeManifestFiles = false,
 }) {
   if (!store) throw new Error("store is required");
   if (retainedPaths.some((file) => !paths.includes(file))) {
@@ -476,6 +477,14 @@ export async function publishDatasetRelease({
   // avoid probing every individual object key over the network.
   if (unchanged && !dryRun) {
     const totalBytes = fileEntries.reduce((sum, item) => sum + item.bytes, 0);
+    let manifestFiles;
+    if (includeManifestFiles) {
+      const stored = await store.getJson(releaseKeyFor(datasetId, previous.release_id));
+      if (!stored?.files?.length || stored.release_id !== previous.release_id || stored.manifest_sha256 !== contentDigest) {
+        throw new Error(`stored release manifest does not match the active release of ${datasetId}`);
+      }
+      manifestFiles = stored.files;
+    }
     return {
       dataset_id: datasetId,
       release_id: previous.release_id,
@@ -487,6 +496,7 @@ export async function publishDatasetRelease({
       deduplicated_objects: fileEntries.length,
       uploaded_bytes: 0,
       deduplicated_bytes: totalBytes,
+      ...(manifestFiles ? { manifest_files: manifestFiles } : {}),
     };
   }
 
@@ -613,6 +623,7 @@ export async function publishDatasetRelease({
     uploaded_bytes: uploadedBytes,
     deduplicated_bytes: deduplicatedBytes,
     previous_release_id: previous?.release_id ?? null,
+    ...(includeManifestFiles ? { manifest_files: releaseManifest.files } : {}),
   };
 }
 
@@ -730,6 +741,9 @@ function parseCli(argv) {
     channel: "production",
     observedAt: null,
     dryRun: false,
+    includeManifestFiles: false,
+    showRelease: null,
+    releaseId: null,
     skipDatasets: [],
   };
   for (let i = 0; i < argv.length; i += 1) {
@@ -775,6 +789,9 @@ function parseCli(argv) {
     else if (arg === "--channel") parsed.channel = argv[++i];
     else if (arg === "--observed-at") parsed.observedAt = argv[++i];
     else if (arg === "--dry-run") parsed.dryRun = true;
+    else if (arg === "--include-manifest-files") parsed.includeManifestFiles = true;
+    else if (arg === "--show-release") parsed.showRelease = argv[++i];
+    else if (arg === "--release-id") parsed.releaseId = argv[++i];
     else throw new Error(`unexpected argument: ${arg}`);
   }
   return parsed;
@@ -817,6 +834,13 @@ async function main() {
     store = createWranglerR2Store(opts.r2Bucket);
   }
   if (!store) throw new Error("specify --store-dir <dir>, --r2-api-bucket <name>, or --r2-bucket <name>");
+  if (opts.showRelease) {
+    if (!opts.releaseId) throw new Error("--show-release requires --release-id");
+    const manifest = await store.getJson(releaseKeyFor(opts.showRelease, opts.releaseId));
+    if (!manifest) throw new Error(`release not in the store: ${opts.showRelease}@${opts.releaseId}`);
+    emit(manifest, opts.receiptOut);
+    return;
+  }
   const writer = assertProductionWriterAuthority({ channel: opts.channel, store });
   const lockOptions = {
     storeIdentity: store.identity,
@@ -932,6 +956,7 @@ async function main() {
     concurrency: opts.concurrency,
     dryRun: opts.dryRun,
     expectedPreviousRelease: opts.expectedPreviousRelease,
+    includeManifestFiles: opts.includeManifestFiles,
   }));
   emit(receipt, opts.receiptOut);
 }

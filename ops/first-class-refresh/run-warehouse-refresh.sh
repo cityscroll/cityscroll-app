@@ -297,6 +297,10 @@ if [ -n "${CITYSCROLL_R2_PUBLISH_BUCKET:-}" ]; then
     if [ "$rebuild_status" -eq 0 ]; then
       rebuild_status="$r2_status"
     fi
+  elif ! node tools/refresh_gated_output_pins.mjs --propose \
+      || ! node tools/refresh_gated_output_pins.mjs --check; then
+    echo "Gated release pins were not advanced from published manifests. Refusing to commit inputs ahead of those pins." >&2
+    exit 1
   fi
 fi
 
@@ -330,6 +334,15 @@ procurement_input_pin=ops/first-class-refresh/contracts-awards-release-pin.json
 if ! git diff --quiet -- "$procurement_input_pin"; then
   commit_paths+=("$procurement_input_pin")
 fi
+# Pin rows advanced from the published manifests of the gated outputs.
+for gated_pin in \
+  ops/first-class-refresh/lookup-tail-release-pin.json \
+  ops/first-class-refresh/org-entity-geo-release-pin.json
+do
+  if ! git diff --quiet -- "$gated_pin"; then
+    commit_paths+=("$gated_pin")
+  fi
+done
 
 if [ -z "$(git status --porcelain -- "${commit_paths[@]}")" ]; then
   echo "No warehouse-backed dataset changes."
