@@ -87,3 +87,26 @@ test("a rebuilt meeting catalog keeps its shard directory with the index", () =>
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("reseal names every advanced pin across the bounded hash window", () => {
+  const root = mkdtempSync(join(tmpdir(), "refresh-checkpoint-window-"));
+  try {
+    mkdirSync(join(root, "site/data"), { recursive: true });
+    const pins = new Map();
+    const expected = [];
+    for (let index = 0; index < 17; index += 1) {
+      const name = `site/data/release_output_${String(index).padStart(2, "0")}.json`;
+      writeFileSync(join(root, name), `{"v":1,"i":${index}}\n`);
+      pins.set(name, sha(`{"v":0,"i":${index}}\n`));
+      expected.push(name);
+    }
+    const held = "site/data/release_output_held.json";
+    writeFileSync(join(root, held), "{\"v\":1}\n");
+    pins.set(held, sha("{\"v\":0}\n"));
+    assert.deepEqual(resealAdvancedReleasePins(root, pins, expected), expected);
+    for (const name of expected) assert.equal(pins.get(name), sha(readFileSync(join(root, name), "utf8")));
+    assert.equal(pins.get(held), sha("{\"v\":0}\n"));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
