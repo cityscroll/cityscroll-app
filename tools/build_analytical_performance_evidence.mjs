@@ -62,22 +62,41 @@ function dataError(message) {
 }
 
 function args(argv) {
-  const result = {};
+  let check = false;
+  let restoreServed = false;
+  let disposableTree = false;
+  let help = false;
+  let contracts;
+  let evidence;
+  let output;
+  let sourceDir;
+  let origin;
+  let receiptOut;
   for (let i = 0; i < argv.length; i += 1) {
     const key = argv[i];
-    if (key === "--check") result.check = true;
-    else if (key === "--restore-served") result.restoreServed = true;
-    else if (key === "--disposable-tree") result.disposableTree = true;
-    else if (["--contracts", "--evidence", "--output", "--source-dir", "--origin", "--receipt-out"].includes(key)) {
-      const name = key.slice(2).replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
-      result[name] = argv[++i];
-    } else if (key === "--help" || key === "-h") result.help = true;
+    if (key === "--check") check = true;
+    else if (key === "--restore-served") restoreServed = true;
+    else if (key === "--disposable-tree") disposableTree = true;
+    else if (key === "--help" || key === "-h") help = true;
+    else if (key === "--contracts") contracts = argv[++i];
+    else if (key === "--evidence") evidence = argv[++i];
+    else if (key === "--output") output = argv[++i];
+    else if (key === "--source-dir") sourceDir = argv[++i];
+    else if (key === "--origin") origin = argv[++i];
+    else if (key === "--receipt-out") receiptOut = argv[++i];
     else throw usageError(`unknown argument: ${key}`);
   }
-  if (result.sourceDir) result.sourceDir = resolve(result.sourceDir);
-  for (const name of ["contracts", "evidence", "output"]) {
-    if (result[name]) result[name] = resolve(result[name]);
-  }
+  const result = {};
+  if (check) result.check = true;
+  if (restoreServed) result.restoreServed = true;
+  if (disposableTree) result.disposableTree = true;
+  if (help) result.help = true;
+  if (sourceDir !== undefined) result.sourceDir = sourceDir ? resolve(sourceDir) : sourceDir;
+  if (contracts !== undefined) result.contracts = contracts ? resolve(contracts) : contracts;
+  if (evidence !== undefined) result.evidence = evidence ? resolve(evidence) : evidence;
+  if (output !== undefined) result.output = output ? resolve(output) : output;
+  if (origin !== undefined) result.origin = origin;
+  if (receiptOut !== undefined) result.receiptOut = receiptOut;
   return result;
 }
 
