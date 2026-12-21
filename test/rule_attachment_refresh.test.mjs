@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { buildRulesObservationRows } from "../tools/build_rules_meetings_domain_observations.mjs";
+import { buildRulesObservationRows, peopleSnapshotReplacement } from "../tools/build_rules_meetings_domain_observations.mjs";
 import { densifyRulesFromAttachmentText } from "../tools/densify_rule_evidence_attachments.mjs";
 import { buildAgencyConformanceView } from "../site/process_conformance.mjs";
 
@@ -78,4 +78,28 @@ test("only marked attachment evidence with a known snapshot vintage is retained"
   ]) {
     assert.equal(observation(buildRulesObservationRows([raw], previous)).status, "evidence_only");
   }
+});
+
+test("a shorter attested meetings extract does not replace the roll-call people snapshot", () => {
+  const attested = ["22526", "30001", "30002"];
+  const shrunk = peopleSnapshotReplacement({
+    existingEligibleEventIds: attested,
+    nextEligibleEventIds: ["22526"],
+    attestedEventIds: attested,
+  });
+  assert.equal(shrunk.keep, true);
+  assert.deepEqual(shrunk.droppedAttested, ["30001", "30002"]);
+  const same = peopleSnapshotReplacement({
+    existingEligibleEventIds: attested,
+    nextEligibleEventIds: attested,
+    attestedEventIds: attested,
+  });
+  assert.equal(same.keep, false);
+  const unattested = peopleSnapshotReplacement({
+    existingEligibleEventIds: attested,
+    nextEligibleEventIds: [...attested, "99999"],
+    attestedEventIds: attested,
+  });
+  assert.equal(unattested.keep, true);
+  assert.deepEqual(unattested.unattested, ["99999"]);
 });
