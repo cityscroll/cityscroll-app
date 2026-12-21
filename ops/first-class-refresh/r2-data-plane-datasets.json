@@ -299,6 +299,7 @@
         "tools/build_district_activity.mjs",
         "tools/build_location_resolution_inventory.mjs",
         "tools/build_near_you_pages.mjs",
+        "tools/build_rules_meetings_domain_observations.mjs",
         "tools/build_worker_route_read_models.mjs",
         "tools/capture_chelsea_served_surface_production_read.py",
         "tools/capture_place_navigation_release.py",
@@ -307,6 +308,7 @@
         "tools/lib/community_district_digest.mjs",
         "tools/lib/district_activity.mjs",
         "tools/lib/district_weekly_digest.mjs",
+        "tools/lib/linked_release_generation.mjs",
         "tools/lib/near_you_membership_served_read.py",
         "tools/serve_near_you_capture.mjs",
         "worker/src/lib/compile.mjs"
@@ -1182,7 +1184,7 @@
     {
       "dataset_id": "agency-constellation-lookup",
       "tier": "wave4",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/agency_constellation_lookup.json"
       ],
@@ -1208,7 +1210,7 @@
     {
       "dataset_id": "agency-entity-publication",
       "tier": "wave4",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/agency_entity_publication.json"
       ],

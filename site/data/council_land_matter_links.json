@@ -1,11 +1,11 @@
 {
   "bridge": {
-    "eligible_appearances": 109,
+    "eligible_appearances": 115,
     "gate": "GO",
     "linked_matters": 41,
     "linked_projects": 21,
     "matched_appearances": 63,
-    "matched_rate": 0.577982
+    "matched_rate": 0.547826
   },
   "generated_at": "2026-09-05T00:00:00.000Z",
   "matters": {
@@ -941,20 +941,19 @@
       "appearances": [
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "event_date": "2026-12-08",
           "event_id": "22837",
           "event_name": "Subcommittee on Zoning and Franchises",
           "named_votes": null,
-          "outcome": "P-C Item Laid Over by Comm"
+          "outcome": "Introduced"
         }
       ],
       "join_key": "ulurp_number",
       "join_method": "exact_ulurp_token",
       "join_value": "260269ZMK",
-      "matter_file": "LU 0173-2026",
+      "matter_file": "T2026-2949",
       "matter_id": "79902",
       "project_id": "2023K0231",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79902",
@@ -964,20 +963,19 @@
       "appearances": [
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "event_date": "2026-12-08",
           "event_id": "22837",
           "event_name": "Subcommittee on Zoning and Franchises",
           "named_votes": null,
-          "outcome": "P-C Item Laid Over by Comm"
+          "outcome": "Introduced"
         }
       ],
       "join_key": "ulurp_number",
       "join_method": "exact_ulurp_token",
       "join_value": "260115ZMK",
-      "matter_file": "LU 0174-2026",
+      "matter_file": "T2026-2950",
       "matter_id": "79903",
       "project_id": "2024K0274",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79903",
@@ -987,20 +985,19 @@
       "appearances": [
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "event_date": "2026-12-08",
           "event_id": "22837",
           "event_name": "Subcommittee on Zoning and Franchises",
           "named_votes": null,
-          "outcome": "P-C Item Laid Over by Comm"
+          "outcome": "Introduced"
         }
       ],
       "join_key": "ulurp_number",
       "join_method": "exact_ulurp_token",
       "join_value": "260116ZRK",
-      "matter_file": "LU 0175-2026",
+      "matter_file": "T2026-2951",
       "matter_id": "79904",
       "project_id": "2024K0274",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79904",
@@ -1010,20 +1007,19 @@
       "appearances": [
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "event_date": "2026-12-08",
           "event_id": "22837",
           "event_name": "Subcommittee on Zoning and Franchises",
           "named_votes": null,
-          "outcome": "P-C Item Laid Over by Comm"
+          "outcome": "Introduced"
         }
       ],
       "join_key": "ulurp_number",
       "join_method": "exact_ulurp_token",
       "join_value": "260132ZMK",
-      "matter_file": "LU 0176-2026",
+      "matter_file": "T2026-2952",
       "matter_id": "79905",
       "project_id": "2024K0369",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79905",
@@ -1033,20 +1029,19 @@
       "appearances": [
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "event_date": "2026-12-08",
           "event_id": "22837",
           "event_name": "Subcommittee on Zoning and Franchises",
           "named_votes": null,
-          "outcome": "P-C Item Laid Over by Comm"
+          "outcome": "Introduced"
         }
       ],
       "join_key": "ulurp_number",
       "join_method": "exact_ulurp_token",
       "join_value": "260133ZRK",
-      "matter_file": "LU 0177-2026",
+      "matter_file": "T2026-2953",
       "matter_id": "79906",
       "project_id": "2024K0369",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79906",
@@ -1056,89 +1051,85 @@
       "appearances": [
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "event_date": "2026-12-08",
           "event_id": "22837",
           "event_name": "Subcommittee on Zoning and Franchises",
           "named_votes": null,
-          "outcome": "P-C Item Laid Over by Comm"
+          "outcome": "Introduced"
         }
       ],
       "join_key": "ulurp_number",
       "join_method": "exact_ulurp_token",
       "join_value": "260348ZMQ",
-      "matter_file": "LU 0178-2026",
+      "matter_file": "T2026-2954",
       "matter_id": "79907",
       "project_id": "2025Q0331",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79907",
-      "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (C 260348 ZMQ)."
+      "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (C 260348 ZMQ )."
     },
     "79908": {
       "appearances": [
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "event_date": "2026-12-08",
           "event_id": "22837",
           "event_name": "Subcommittee on Zoning and Franchises",
           "named_votes": null,
-          "outcome": "P-C Item Laid Over by Comm"
+          "outcome": "Introduced"
         }
       ],
       "join_key": "ulurp_number",
       "join_method": "exact_ulurp_token",
       "join_value": "260349ZRQ",
-      "matter_file": "LU 0179-2026",
+      "matter_file": "T2026-2955",
       "matter_id": "79908",
       "project_id": "2025Q0331",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79908",
-      "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (N 260349 ZRQ)."
+      "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (N 260349 ZRQ )."
     },
     "79909": {
       "appearances": [
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "event_date": "2026-12-08",
           "event_id": "22837",
           "event_name": "Subcommittee on Zoning and Franchises",
           "named_votes": null,
-          "outcome": "P-C Item Laid Over by Comm"
+          "outcome": "Introduced"
         }
       ],
       "join_key": "ulurp_number",
       "join_method": "exact_ulurp_token",
       "join_value": "260267ZMQ",
-      "matter_file": "LU 0180-2026",
+      "matter_file": "T2026-2956",
       "matter_id": "79909",
       "project_id": "2025Q0304",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79909",
-      "title": "Zoning, 50-01 Queens Boulevard Rezoning, Queens (C 260267 ZMQ)."
+      "title": "Zoning, 50-01 Queens Boulevard Rezoning, Queens ( C 260267 ZMQ)."
     },
     "79910": {
       "appearances": [
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "event_date": "2026-12-08",
           "event_id": "22837",
           "event_name": "Subcommittee on Zoning and Franchises",
           "named_votes": null,
-          "outcome": "P-C Item Laid Over by Comm"
+          "outcome": "Introduced"
         }
       ],
       "join_key": "ulurp_number",
       "join_method": "exact_ulurp_token",
       "join_value": "260268ZRQ",
-      "matter_file": "LU 0181-2026",
+      "matter_file": "T2026-2957",
       "matter_id": "79910",
       "project_id": "2025Q0304",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79910",
@@ -1148,43 +1139,41 @@
       "appearances": [
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "event_date": "2026-12-08",
           "event_id": "22837",
           "event_name": "Subcommittee on Zoning and Franchises",
           "named_votes": null,
-          "outcome": "P-C Item Laid Over by Comm"
+          "outcome": "Introduced"
         }
       ],
       "join_key": "ulurp_number",
       "join_method": "exact_ulurp_token",
       "join_value": "240316ZMQ",
-      "matter_file": "LU 0182-2026",
+      "matter_file": "T2026-2958",
       "matter_id": "79911",
       "project_id": "2023Q0177",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79911",
-      "title": "Zoning, 50-02 Queens Boulevard Rezoning, Queens (C 240316 ZMQ)."
+      "title": "Zoning, 50-02 Queens Boulevard Rezoning, Queens (C 240316 ZMQ )."
     },
     "79912": {
       "appearances": [
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "event_date": "2026-12-08",
           "event_id": "22837",
           "event_name": "Subcommittee on Zoning and Franchises",
           "named_votes": null,
-          "outcome": "P-C Item Laid Over by Comm"
+          "outcome": "Introduced"
         }
       ],
       "join_key": "ulurp_number",
       "join_method": "exact_ulurp_token",
       "join_value": "240317ZRQ",
-      "matter_file": "LU 0183-2026",
+      "matter_file": "T2026-2959",
       "matter_id": "79912",
       "project_id": "2023Q0177",
       "source_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79912",
@@ -1370,11 +1359,11 @@
   "schema": "cityscroll.council_land_matter_links.v1",
   "source_vintage": {
     "meeting_outcomes_snapshot_counts": {
-      "absent_count": 281,
-      "present_count": 14,
-      "record_count": 295
+      "absent_count": 298,
+      "present_count": 15,
+      "record_count": 313
     },
-    "meeting_outcomes_snapshot_generated_at": "2026-12-21T08:00:07.846Z",
+    "meeting_outcomes_snapshot_generated_at": "2026-12-06T10:35:06.524Z",
     "zap_projects_warehouse_lookup_materialized_at": "2026-12-10T23:16:39.443Z"
   }
 }

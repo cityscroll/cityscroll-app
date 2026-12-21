@@ -1,45 +1,13 @@
 {
   "schema": "cityscroll.meeting_outcomes_snapshot.v1",
-  "generated_at": "2026-12-21T08:00:07.846Z",
+  "generated_at": "2026-12-06T10:35:06.524Z",
   "delivery_tier": "inline-at-build",
-  "record_count": 295,
-  "present_count": 14,
-  "absent_count": 281,
+  "record_count": 313,
+  "present_count": 15,
+  "absent_count": 298,
   "by_notice": {
     "20261104028": {
       "request_id": "20261104028",
-      "snapshot_state": "absent"
-    },
-    "20261211024": {
-      "request_id": "20261211024",
-      "snapshot_state": "absent"
-    },
-    "20261207001": {
-      "request_id": "20261207001",
-      "snapshot_state": "absent"
-    },
-    "20261203022": {
-      "request_id": "20261203022",
-      "snapshot_state": "absent"
-    },
-    "20261203003": {
-      "request_id": "20261203003",
-      "snapshot_state": "absent"
-    },
-    "20261204003": {
-      "request_id": "20261204003",
-      "snapshot_state": "absent"
-    },
-    "20261211016": {
-      "request_id": "20261211016",
-      "snapshot_state": "absent"
-    },
-    "20261118031": {
-      "request_id": "20261118031",
-      "snapshot_state": "absent"
-    },
-    "20261208014": {
-      "request_id": "20261208014",
       "snapshot_state": "absent"
     },
     "20261124045": {
@@ -54,28 +22,12 @@
       "request_id": "20261124018",
       "snapshot_state": "absent"
     },
-    "20261201037": {
-      "request_id": "20261201037",
-      "snapshot_state": "absent"
-    },
     "20261201036": {
       "request_id": "20261201036",
       "snapshot_state": "absent"
     },
     "20261112013": {
       "request_id": "20261112013",
-      "snapshot_state": "absent"
-    },
-    "20261203017": {
-      "request_id": "20261203017",
-      "snapshot_state": "absent"
-    },
-    "20261204027": {
-      "request_id": "20261204027",
-      "snapshot_state": "absent"
-    },
-    "20261209008": {
-      "request_id": "20261209008",
       "snapshot_state": "absent"
     },
     "20261120021": {
@@ -86,32 +38,16 @@
       "request_id": "20261117024",
       "snapshot_state": "absent"
     },
-    "20261203014": {
-      "request_id": "20261203014",
-      "snapshot_state": "absent"
-    },
-    "20261202038": {
-      "request_id": "20261202038",
-      "snapshot_state": "absent"
-    },
     "20261119034": {
       "request_id": "20261119034",
-      "snapshot_state": "absent"
-    },
-    "20261124049": {
-      "request_id": "20261124049",
       "snapshot_state": "absent"
     },
     "20261116002": {
       "request_id": "20261116002",
       "snapshot_state": "absent"
     },
-    "20261110021": {
-      "request_id": "20261110021",
-      "snapshot_state": "absent"
-    },
-    "20261203023": {
-      "request_id": "20261203023",
+    "20261124049": {
+      "request_id": "20261124049",
       "snapshot_state": "absent"
     },
     "20261117016": {
@@ -120,14 +56,6 @@
     },
     "20261124015": {
       "request_id": "20261124015",
-      "snapshot_state": "absent"
-    },
-    "20261207026": {
-      "request_id": "20261207026",
-      "snapshot_state": "absent"
-    },
-    "20261207035": {
-      "request_id": "20261207035",
       "snapshot_state": "absent"
     },
     "20261116024": {
@@ -162,20 +90,12 @@
       "request_id": "20261112003",
       "snapshot_state": "absent"
     },
-    "20261204020": {
-      "request_id": "20261204020",
-      "snapshot_state": "absent"
-    },
     "20261118037": {
       "request_id": "20261118037",
       "snapshot_state": "absent"
     },
     "20261124038": {
       "request_id": "20261124038",
-      "snapshot_state": "absent"
-    },
-    "20261130008": {
-      "request_id": "20261130008",
       "snapshot_state": "absent"
     },
     "20261106001": {
@@ -198,10 +118,6 @@
       "request_id": "20261123014",
       "snapshot_state": "absent"
     },
-    "20261118018": {
-      "request_id": "20261118018",
-      "snapshot_state": "absent"
-    },
     "20261124031": {
       "request_id": "20261124031",
       "snapshot_state": "present",
@@ -214,30 +130,19 @@
           {
             "name": "Agenda",
             "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_A_Subcommittee_on_Zoning_and_Franchises_26-12-08_Committee_Agenda.pdf"
-          },
-          {
-            "name": "Minutes",
-            "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22837_M_Subcommittee_on_Zoning_and_Franchises_26-12-08_Meeting_Minutes.pdf"
           }
         ]
       },
       "matters": [
         {
           "actions": [
-            "Hearing Held by Committee",
-            "Laid Over by Subcommittee"
+            "Committee"
           ],
           "documents": [],
           "item_actions": [
             {
               "agenda_item_id": "445082",
-              "action": "Hearing Held by Committee",
-              "vote_state": "no_roll_call_recorded",
-              "votes": null
-            },
-            {
-              "agenda_item_id": "445219",
-              "action": "Laid Over by Subcommittee",
+              "action": "Committee",
               "vote_state": "no_roll_call_recorded",
               "votes": null
             }
@@ -246,307 +151,234 @@
           "matter_file": "LU 0158-2026",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79762",
           "title": "Zoning, Cozy Corner, Queens (D 2650082809 SWQ).",
-          "outcome": "Laid Over by Subcommittee",
+          "outcome": "Committee",
           "votes": null
         },
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "documents": [],
           "item_actions": [
             {
               "agenda_item_id": "445101",
-              "action": "Hearing on P-C Item by Comm",
-              "vote_state": "no_roll_call_recorded",
-              "votes": null
-            },
-            {
-              "agenda_item_id": "445230",
-              "action": "P-C Item Laid Over by Comm",
+              "action": "Introduced",
               "vote_state": "no_roll_call_recorded",
               "votes": null
             }
           ],
           "matter_id": "79902",
-          "matter_file": "LU 0173-2026",
+          "matter_file": "T2026-2949",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79902",
           "title": "Zoning, 150 Noll Street, Brooklyn (C 260269 ZMK).",
-          "outcome": "P-C Item Laid Over by Comm",
+          "outcome": "Introduced",
           "votes": null
         },
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "documents": [],
           "item_actions": [
             {
               "agenda_item_id": "445103",
-              "action": "Hearing on P-C Item by Comm",
-              "vote_state": "no_roll_call_recorded",
-              "votes": null
-            },
-            {
-              "agenda_item_id": "445229",
-              "action": "P-C Item Laid Over by Comm",
+              "action": "Introduced",
               "vote_state": "no_roll_call_recorded",
               "votes": null
             }
           ],
           "matter_id": "79903",
-          "matter_file": "LU 0174-2026",
+          "matter_file": "T2026-2950",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79903",
           "title": "Zoning, 9818 Fort Hamilton Parkway Rezoning, Brooklyn (C 260115 ZMK).",
-          "outcome": "P-C Item Laid Over by Comm",
+          "outcome": "Introduced",
           "votes": null
         },
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "documents": [],
           "item_actions": [
             {
               "agenda_item_id": "445104",
-              "action": "Hearing on P-C Item by Comm",
-              "vote_state": "no_roll_call_recorded",
-              "votes": null
-            },
-            {
-              "agenda_item_id": "445228",
-              "action": "P-C Item Laid Over by Comm",
+              "action": "Introduced",
               "vote_state": "no_roll_call_recorded",
               "votes": null
             }
           ],
           "matter_id": "79904",
-          "matter_file": "LU 0175-2026",
+          "matter_file": "T2026-2951",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79904",
           "title": "Zoning, 9818 Fort Hamilton Parkway Rezoning, Brooklyn (N 260116 ZRK).",
-          "outcome": "P-C Item Laid Over by Comm",
+          "outcome": "Introduced",
           "votes": null
         },
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "documents": [],
           "item_actions": [
             {
               "agenda_item_id": "445105",
-              "action": "Hearing on P-C Item by Comm",
-              "vote_state": "no_roll_call_recorded",
-              "votes": null
-            },
-            {
-              "agenda_item_id": "445227",
-              "action": "P-C Item Laid Over by Comm",
+              "action": "Introduced",
               "vote_state": "no_roll_call_recorded",
               "votes": null
             }
           ],
           "matter_id": "79905",
-          "matter_file": "LU 0176-2026",
+          "matter_file": "T2026-2952",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79905",
           "title": "Zoning, 364 Coney Island Avenue Rezoning, Brooklyn (C 260132 ZMK).",
-          "outcome": "P-C Item Laid Over by Comm",
+          "outcome": "Introduced",
           "votes": null
         },
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "documents": [],
           "item_actions": [
             {
               "agenda_item_id": "445106",
-              "action": "Hearing on P-C Item by Comm",
-              "vote_state": "no_roll_call_recorded",
-              "votes": null
-            },
-            {
-              "agenda_item_id": "445226",
-              "action": "P-C Item Laid Over by Comm",
+              "action": "Introduced",
               "vote_state": "no_roll_call_recorded",
               "votes": null
             }
           ],
           "matter_id": "79906",
-          "matter_file": "LU 0177-2026",
+          "matter_file": "T2026-2953",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79906",
           "title": "Zoning, 364 Coney Island Avenue Rezoning, Brooklyn (N 260133 ZRK).",
-          "outcome": "P-C Item Laid Over by Comm",
+          "outcome": "Introduced",
           "votes": null
         },
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "documents": [],
           "item_actions": [
             {
               "agenda_item_id": "445107",
-              "action": "Hearing on P-C Item by Comm",
-              "vote_state": "no_roll_call_recorded",
-              "votes": null
-            },
-            {
-              "agenda_item_id": "445225",
-              "action": "P-C Item Laid Over by Comm",
+              "action": "Introduced",
               "vote_state": "no_roll_call_recorded",
               "votes": null
             }
           ],
           "matter_id": "79907",
-          "matter_file": "LU 0178-2026",
+          "matter_file": "T2026-2954",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79907",
-          "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (C 260348 ZMQ).",
-          "outcome": "P-C Item Laid Over by Comm",
+          "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (C 260348 ZMQ ).",
+          "outcome": "Introduced",
           "votes": null
         },
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "documents": [],
           "item_actions": [
             {
               "agenda_item_id": "445108",
-              "action": "Hearing on P-C Item by Comm",
-              "vote_state": "no_roll_call_recorded",
-              "votes": null
-            },
-            {
-              "agenda_item_id": "445224",
-              "action": "P-C Item Laid Over by Comm",
+              "action": "Introduced",
               "vote_state": "no_roll_call_recorded",
               "votes": null
             }
           ],
           "matter_id": "79908",
-          "matter_file": "LU 0179-2026",
+          "matter_file": "T2026-2955",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79908",
-          "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (N 260349 ZRQ).",
-          "outcome": "P-C Item Laid Over by Comm",
+          "title": "Zoning, 44-17 Greenpoint Avenue Rezoning, Queens (N 260349 ZRQ ).",
+          "outcome": "Introduced",
           "votes": null
         },
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "documents": [],
           "item_actions": [
             {
               "agenda_item_id": "445109",
-              "action": "Hearing on P-C Item by Comm",
-              "vote_state": "no_roll_call_recorded",
-              "votes": null
-            },
-            {
-              "agenda_item_id": "445223",
-              "action": "P-C Item Laid Over by Comm",
+              "action": "Introduced",
               "vote_state": "no_roll_call_recorded",
               "votes": null
             }
           ],
           "matter_id": "79909",
-          "matter_file": "LU 0180-2026",
+          "matter_file": "T2026-2956",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79909",
-          "title": "Zoning, 50-01 Queens Boulevard Rezoning, Queens (C 260267 ZMQ).",
-          "outcome": "P-C Item Laid Over by Comm",
+          "title": "Zoning, 50-01 Queens Boulevard Rezoning, Queens ( C 260267 ZMQ).",
+          "outcome": "Introduced",
           "votes": null
         },
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "documents": [],
           "item_actions": [
             {
               "agenda_item_id": "445110",
-              "action": "Hearing on P-C Item by Comm",
-              "vote_state": "no_roll_call_recorded",
-              "votes": null
-            },
-            {
-              "agenda_item_id": "445222",
-              "action": "P-C Item Laid Over by Comm",
+              "action": "Introduced",
               "vote_state": "no_roll_call_recorded",
               "votes": null
             }
           ],
           "matter_id": "79910",
-          "matter_file": "LU 0181-2026",
+          "matter_file": "T2026-2957",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79910",
           "title": "Zoning, 50-01 Queens Boulevard Rezoning, Queens (N 260268 ZRQ).",
-          "outcome": "P-C Item Laid Over by Comm",
+          "outcome": "Introduced",
           "votes": null
         },
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "documents": [],
           "item_actions": [
             {
               "agenda_item_id": "445111",
-              "action": "Hearing on P-C Item by Comm",
-              "vote_state": "no_roll_call_recorded",
-              "votes": null
-            },
-            {
-              "agenda_item_id": "445221",
-              "action": "P-C Item Laid Over by Comm",
+              "action": "Introduced",
               "vote_state": "no_roll_call_recorded",
               "votes": null
             }
           ],
           "matter_id": "79911",
-          "matter_file": "LU 0182-2026",
+          "matter_file": "T2026-2958",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79911",
-          "title": "Zoning, 50-02 Queens Boulevard Rezoning, Queens (C 240316 ZMQ).",
-          "outcome": "P-C Item Laid Over by Comm",
+          "title": "Zoning, 50-02 Queens Boulevard Rezoning, Queens (C 240316 ZMQ ).",
+          "outcome": "Introduced",
           "votes": null
         },
         {
           "actions": [
-            "Hearing on P-C Item by Comm",
-            "P-C Item Laid Over by Comm"
+            "Introduced"
           ],
           "documents": [],
           "item_actions": [
             {
               "agenda_item_id": "445112",
-              "action": "Hearing on P-C Item by Comm",
-              "vote_state": "no_roll_call_recorded",
-              "votes": null
-            },
-            {
-              "agenda_item_id": "445220",
-              "action": "P-C Item Laid Over by Comm",
+              "action": "Introduced",
               "vote_state": "no_roll_call_recorded",
               "votes": null
             }
           ],
           "matter_id": "79912",
-          "matter_file": "LU 0183-2026",
+          "matter_file": "T2026-2959",
           "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79912",
           "title": "Zoning, 50-02 Queens Boulevard Rezoning, Queens (N 240317 ZRQ).",
-          "outcome": "P-C Item Laid Over by Comm",
+          "outcome": "Introduced",
           "votes": null
         }
       ]
+    },
+    "20261118018": {
+      "request_id": "20261118018",
+      "snapshot_state": "absent"
     },
     "20261104022": {
       "request_id": "20261104022",
@@ -580,36 +412,36 @@
       "request_id": "20261124019",
       "snapshot_state": "absent"
     },
-    "20261102015": {
-      "request_id": "20261102015",
-      "snapshot_state": "absent"
-    },
     "20261119036": {
       "request_id": "20261119036",
+      "snapshot_state": "absent"
+    },
+    "20261102015": {
+      "request_id": "20261102015",
       "snapshot_state": "absent"
     },
     "20261104001": {
       "request_id": "20261104001",
       "snapshot_state": "absent"
     },
-    "20261027004": {
-      "request_id": "20261027004",
+    "20261020014": {
+      "request_id": "20261020014",
       "snapshot_state": "absent"
     },
     "20261109025": {
       "request_id": "20261109025",
       "snapshot_state": "absent"
     },
-    "20261020014": {
-      "request_id": "20261020014",
-      "snapshot_state": "absent"
-    },
-    "20261118006": {
-      "request_id": "20261118006",
+    "20261027004": {
+      "request_id": "20261027004",
       "snapshot_state": "absent"
     },
     "20261118007": {
       "request_id": "20261118007",
+      "snapshot_state": "absent"
+    },
+    "20261118006": {
+      "request_id": "20261118006",
       "snapshot_state": "absent"
     },
     "20261109032": {
@@ -789,12 +621,12 @@
       "request_id": "20261014024",
       "snapshot_state": "absent"
     },
-    "20261014002": {
-      "request_id": "20261014002",
-      "snapshot_state": "absent"
-    },
     "20261013025": {
       "request_id": "20261013025",
+      "snapshot_state": "absent"
+    },
+    "20261014002": {
+      "request_id": "20261014002",
       "snapshot_state": "absent"
     },
     "20261009010": {
@@ -809,12 +641,12 @@
       "request_id": "20261026022",
       "snapshot_state": "absent"
     },
-    "20261009014": {
-      "request_id": "20261009014",
-      "snapshot_state": "absent"
-    },
     "20261015024": {
       "request_id": "20261015024",
+      "snapshot_state": "absent"
+    },
+    "20261009014": {
+      "request_id": "20261009014",
       "snapshot_state": "absent"
     },
     "20261112001": {
@@ -837,16 +669,16 @@
       "request_id": "20261013022",
       "snapshot_state": "absent"
     },
-    "20261014038": {
-      "request_id": "20261014038",
-      "snapshot_state": "absent"
-    },
     "20261027024": {
       "request_id": "20261027024",
       "snapshot_state": "absent"
     },
     "20261019007": {
       "request_id": "20261019007",
+      "snapshot_state": "absent"
+    },
+    "20261014038": {
+      "request_id": "20261014038",
       "snapshot_state": "absent"
     },
     "20261007005": {
@@ -885,10 +717,6 @@
       "request_id": "20261013021",
       "snapshot_state": "absent"
     },
-    "20261021015": {
-      "request_id": "20261021015",
-      "snapshot_state": "absent"
-    },
     "20261001007": {
       "request_id": "20261001007",
       "snapshot_state": "absent"
@@ -913,20 +741,24 @@
       "request_id": "20261027029",
       "snapshot_state": "absent"
     },
-    "20261002028": {
-      "request_id": "20261002028",
-      "snapshot_state": "absent"
-    },
-    "20261008024": {
-      "request_id": "20261008024",
-      "snapshot_state": "absent"
-    },
     "20261019018": {
       "request_id": "20261019018",
       "snapshot_state": "absent"
     },
     "20261021010": {
       "request_id": "20261021010",
+      "snapshot_state": "absent"
+    },
+    "20261021015": {
+      "request_id": "20261021015",
+      "snapshot_state": "absent"
+    },
+    "20261008024": {
+      "request_id": "20261008024",
+      "snapshot_state": "absent"
+    },
+    "20261002028": {
+      "request_id": "20261002028",
       "snapshot_state": "absent"
     },
     "20261020005": {
@@ -937,12 +769,12 @@
       "request_id": "20261014023",
       "snapshot_state": "absent"
     },
-    "20261006029": {
-      "request_id": "20261006029",
-      "snapshot_state": "absent"
-    },
     "20261009013": {
       "request_id": "20261009013",
+      "snapshot_state": "absent"
+    },
+    "20261006029": {
+      "request_id": "20261006029",
       "snapshot_state": "absent"
     },
     "20260929011": {
@@ -1005,16 +837,16 @@
       "request_id": "20261021004",
       "snapshot_state": "absent"
     },
-    "20261006022": {
-      "request_id": "20261006022",
-      "snapshot_state": "absent"
-    },
     "20260929021": {
       "request_id": "20260929021",
       "snapshot_state": "absent"
     },
     "20261014031": {
       "request_id": "20261014031",
+      "snapshot_state": "absent"
+    },
+    "20261006022": {
+      "request_id": "20261006022",
       "snapshot_state": "absent"
     },
     "20261015027": {
@@ -1059,6 +891,10 @@
     },
     "20260922032": {
       "request_id": "20260922032",
+      "snapshot_state": "absent"
+    },
+    "20261013004": {
+      "request_id": "20261013004",
       "snapshot_state": "absent"
     },
     "20261006004": {
@@ -1917,10 +1753,6 @@
         }
       ]
     },
-    "20261013004": {
-      "request_id": "20261013004",
-      "snapshot_state": "absent"
-    },
     "20260921022": {
       "request_id": "20260921022",
       "snapshot_state": "absent"
@@ -1949,16 +1781,16 @@
       "request_id": "20260925019",
       "snapshot_state": "absent"
     },
-    "20260827020": {
-      "request_id": "20260827020",
+    "20260915022": {
+      "request_id": "20260915022",
       "snapshot_state": "absent"
     },
     "20260916024": {
       "request_id": "20260916024",
       "snapshot_state": "absent"
     },
-    "20260915022": {
-      "request_id": "20260915022",
+    "20260827020": {
+      "request_id": "20260827020",
       "snapshot_state": "absent"
     },
     "20261008019": {
@@ -3512,16 +3344,8 @@
       "request_id": "20260814012",
       "snapshot_state": "absent"
     },
-    "20260819033": {
-      "request_id": "20260819033",
-      "snapshot_state": "absent"
-    },
     "20260817001": {
       "request_id": "20260817001",
-      "snapshot_state": "absent"
-    },
-    "20260902022": {
-      "request_id": "20260902022",
       "snapshot_state": "absent"
     },
     "20260909019": {
@@ -3754,6 +3578,14 @@
         }
       ]
     },
+    "20260902022": {
+      "request_id": "20260902022",
+      "snapshot_state": "absent"
+    },
+    "20260819033": {
+      "request_id": "20260819033",
+      "snapshot_state": "absent"
+    },
     "20260911033": {
       "request_id": "20260911033",
       "snapshot_state": "present",
@@ -3831,16 +3663,16 @@
       "request_id": "20260810007",
       "snapshot_state": "absent"
     },
-    "20260818004": {
-      "request_id": "20260818004",
-      "snapshot_state": "absent"
-    },
     "20260827003": {
       "request_id": "20260827003",
       "snapshot_state": "absent"
     },
     "20260910007": {
       "request_id": "20260910007",
+      "snapshot_state": "absent"
+    },
+    "20260818004": {
+      "request_id": "20260818004",
       "snapshot_state": "absent"
     },
     "20260910024": {
@@ -3917,10 +3749,6 @@
     },
     "20260106034": {
       "request_id": "20260106034",
-      "snapshot_state": "absent"
-    },
-    "20260728026": {
-      "request_id": "20260728026",
       "snapshot_state": "absent"
     },
     "20260825026": {
@@ -5338,20 +5166,12 @@
         }
       ]
     },
-    "20260714002": {
-      "request_id": "20260714002",
+    "20260728026": {
+      "request_id": "20260728026",
       "snapshot_state": "absent"
     },
     "20260709020": {
       "request_id": "20260709020",
-      "snapshot_state": "absent"
-    },
-    "20260723022": {
-      "request_id": "20260723022",
-      "snapshot_state": "absent"
-    },
-    "20260810050": {
-      "request_id": "20260810050",
       "snapshot_state": "absent"
     },
     "20260818027": {
@@ -5366,8 +5186,20 @@
       "request_id": "20260814016",
       "snapshot_state": "absent"
     },
+    "20260723022": {
+      "request_id": "20260723022",
+      "snapshot_state": "absent"
+    },
     "20260811001": {
       "request_id": "20260811001",
+      "snapshot_state": "absent"
+    },
+    "20260714002": {
+      "request_id": "20260714002",
+      "snapshot_state": "absent"
+    },
+    "20260810050": {
+      "request_id": "20260810050",
       "snapshot_state": "absent"
     },
     "20260824048": {
@@ -5450,10 +5282,6 @@
       "request_id": "20260805006",
       "snapshot_state": "absent"
     },
-    "20260813022": {
-      "request_id": "20260813022",
-      "snapshot_state": "absent"
-    },
     "20260602001": {
       "request_id": "20260602001",
       "snapshot_state": "absent"
@@ -5466,12 +5294,12 @@
       "request_id": "20260811003",
       "snapshot_state": "absent"
     },
-    "20260715041": {
-      "request_id": "20260715041",
-      "snapshot_state": "absent"
-    },
     "20260728028": {
       "request_id": "20260728028",
+      "snapshot_state": "absent"
+    },
+    "20260715041": {
+      "request_id": "20260715041",
       "snapshot_state": "absent"
     },
     "20260730025": {
@@ -6800,12 +6628,12 @@
       "request_id": "20260721023",
       "snapshot_state": "absent"
     },
-    "20260709028": {
-      "request_id": "20260709028",
-      "snapshot_state": "absent"
-    },
     "20260716022": {
       "request_id": "20260716022",
+      "snapshot_state": "absent"
+    },
+    "20260709028": {
+      "request_id": "20260709028",
       "snapshot_state": "absent"
     },
     "20260723030": {
@@ -7082,12 +6910,12 @@
       "request_id": "20260713032",
       "snapshot_state": "absent"
     },
-    "20260609003": {
-      "request_id": "20260609003",
-      "snapshot_state": "absent"
-    },
     "20260624036": {
       "request_id": "20260624036",
+      "snapshot_state": "absent"
+    },
+    "20260609003": {
+      "request_id": "20260609003",
       "snapshot_state": "absent"
     },
     "20260617040": {
@@ -8374,6 +8202,14 @@
         }
       ]
     },
+    "20260605058": {
+      "request_id": "20260605058",
+      "snapshot_state": "absent"
+    },
+    "20260602003": {
+      "request_id": "20260602003",
+      "snapshot_state": "absent"
+    },
     "20260618050": {
       "request_id": "20260618050",
       "snapshot_state": "absent"
@@ -8384,6 +8220,10 @@
     },
     "20260605007": {
       "request_id": "20260605007",
+      "snapshot_state": "absent"
+    },
+    "20260522007": {
+      "request_id": "20260522007",
       "snapshot_state": "absent"
     },
     "20260618037": {
@@ -8686,8 +8526,16 @@
       "request_id": "20260609065",
       "snapshot_state": "absent"
     },
+    "20260522008": {
+      "request_id": "20260522008",
+      "snapshot_state": "absent"
+    },
     "20260610012": {
       "request_id": "20260610012",
+      "snapshot_state": "absent"
+    },
+    "20260506007": {
+      "request_id": "20260506007",
       "snapshot_state": "absent"
     },
     "20260610007": {
@@ -8706,12 +8554,20 @@
       "request_id": "20260618032",
       "snapshot_state": "absent"
     },
+    "20260514022": {
+      "request_id": "20260514022",
+      "snapshot_state": "absent"
+    },
     "20260605006": {
       "request_id": "20260605006",
       "snapshot_state": "absent"
     },
     "20260610067": {
       "request_id": "20260610067",
+      "snapshot_state": "absent"
+    },
+    "20260521020": {
+      "request_id": "20260521020",
       "snapshot_state": "absent"
     },
     "20260601045": {
@@ -8722,13 +8578,330 @@
       "request_id": "20260604005",
       "snapshot_state": "absent"
     },
+    "20260528032": {
+      "request_id": "20260528032",
+      "snapshot_state": "absent"
+    },
     "20260603002": {
       "request_id": "20260603002",
+      "snapshot_state": "absent"
+    },
+    "20260514002": {
+      "request_id": "20260514002",
       "snapshot_state": "absent"
     },
     "20260603039": {
       "request_id": "20260603039",
       "snapshot_state": "absent"
+    },
+    "20260415033": {
+      "request_id": "20260415033",
+      "snapshot_state": "absent"
+    },
+    "20260602006": {
+      "request_id": "20260602006",
+      "snapshot_state": "absent"
+    },
+    "20260519043": {
+      "request_id": "20260519043",
+      "snapshot_state": "absent"
+    },
+    "20260612036": {
+      "request_id": "20260612036",
+      "snapshot_state": "absent"
+    },
+    "20260527017": {
+      "request_id": "20260527017",
+      "snapshot_state": "absent"
+    },
+    "20260512036": {
+      "request_id": "20260512036",
+      "snapshot_state": "absent"
+    },
+    "20260610003": {
+      "request_id": "20260610003",
+      "snapshot_state": "absent"
+    },
+    "20260603052": {
+      "request_id": "20260603052",
+      "snapshot_state": "present",
+      "event": {
+        "event_id": "22437",
+        "name": "Subcommittee on Zoning and Franchises",
+        "date": "2026-06-17",
+        "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22437&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+        "documents": [
+          {
+            "name": "Agenda",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/6/22437_A_Subcommittee_on_Zoning_and_Franchises_26-06-17_Committee_Agenda.pdf"
+          },
+          {
+            "name": "Minutes",
+            "url": "https://nyc.legistar1.com/nyc/meetings/2026/6/22437_M_Subcommittee_on_Zoning_and_Franchises_26-06-17_Meeting_Minutes.pdf"
+          }
+        ]
+      },
+      "matters": [
+        {
+          "actions": [
+            "Hearing Held by Committee",
+            "Laid Over by Subcommittee"
+          ],
+          "documents": [],
+          "item_actions": [
+            {
+              "agenda_item_id": "439276",
+              "action": "Hearing Held by Committee",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            },
+            {
+              "agenda_item_id": "439396",
+              "action": "Laid Over by Subcommittee",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "matter_id": "79065",
+          "matter_file": "LU 0094-2026",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79065",
+          "title": "Zoning, 164th Street Rezoning, Queens (C 250290 ZMQ).",
+          "outcome": "Laid Over by Subcommittee",
+          "votes": null
+        },
+        {
+          "actions": [
+            "Hearing Held by Committee",
+            "Laid Over by Subcommittee"
+          ],
+          "documents": [],
+          "item_actions": [
+            {
+              "agenda_item_id": "439277",
+              "action": "Hearing Held by Committee",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            },
+            {
+              "agenda_item_id": "439401",
+              "action": "Laid Over by Subcommittee",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "matter_id": "79066",
+          "matter_file": "LU 0095-2026",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79066",
+          "title": "Zoning, 164th Street Rezoning, Queens (N 250291 ZRQ).",
+          "outcome": "Laid Over by Subcommittee",
+          "votes": null
+        },
+        {
+          "actions": [
+            "Hearing Held by Committee",
+            "Laid Over by Subcommittee"
+          ],
+          "documents": [],
+          "item_actions": [
+            {
+              "agenda_item_id": "439278",
+              "action": "Hearing Held by Committee",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            },
+            {
+              "agenda_item_id": "439400",
+              "action": "Laid Over by Subcommittee",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "matter_id": "79067",
+          "matter_file": "LU 0096-2026",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79067",
+          "title": "Zoning, 50-20 108th Street Rezoning, Queens (C 250253 ZMQ).",
+          "outcome": "Laid Over by Subcommittee",
+          "votes": null
+        },
+        {
+          "actions": [
+            "Hearing Held by Committee",
+            "Laid Over by Subcommittee"
+          ],
+          "documents": [],
+          "item_actions": [
+            {
+              "agenda_item_id": "439279",
+              "action": "Hearing Held by Committee",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            },
+            {
+              "agenda_item_id": "439399",
+              "action": "Laid Over by Subcommittee",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "matter_id": "79068",
+          "matter_file": "LU 0097-2026",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79068",
+          "title": "Zoning, 50-20 108th Street Rezoning, Queens (N 250254 ZRQ).",
+          "outcome": "Laid Over by Subcommittee",
+          "votes": null
+        },
+        {
+          "actions": [
+            "Hearing Held by Committee",
+            "Laid Over by Subcommittee"
+          ],
+          "documents": [],
+          "item_actions": [
+            {
+              "agenda_item_id": "439280",
+              "action": "Hearing Held by Committee",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            },
+            {
+              "agenda_item_id": "439398",
+              "action": "Laid Over by Subcommittee",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "matter_id": "79069",
+          "matter_file": "LU 0098-2026",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79069",
+          "title": "Zoning, 198-208 Richmond Terrace, Staten Island (C 260169 ZMR).",
+          "outcome": "Laid Over by Subcommittee",
+          "votes": null
+        },
+        {
+          "actions": [
+            "Hearing Held by Committee",
+            "Laid Over by Subcommittee"
+          ],
+          "documents": [],
+          "item_actions": [
+            {
+              "agenda_item_id": "439281",
+              "action": "Hearing Held by Committee",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            },
+            {
+              "agenda_item_id": "439397",
+              "action": "Laid Over by Subcommittee",
+              "vote_state": "no_roll_call_recorded",
+              "votes": null
+            }
+          ],
+          "matter_id": "79070",
+          "matter_file": "LU 0099-2026",
+          "matter_url": "https://nyc.legistar.com/Gateway.aspx?M=L&ID=79070",
+          "title": "Zoning, 198-208 Richmond Terrace, Staten Island (N 260170 ZRR).",
+          "outcome": "Laid Over by Subcommittee",
+          "votes": null
+        }
+      ]
+    },
+    "20260528020": {
+      "request_id": "20260528020",
+      "snapshot_state": "absent"
+    },
+    "20260512035": {
+      "request_id": "20260512035",
+      "snapshot_state": "absent"
+    },
+    "20260513035": {
+      "request_id": "20260513035",
+      "snapshot_state": "absent"
+    },
+    "20260528031": {
+      "request_id": "20260528031",
+      "snapshot_state": "absent"
+    },
+    "20260608005": {
+      "request_id": "20260608005",
+      "snapshot_state": "absent"
+    },
+    "20260515018": {
+      "request_id": "20260515018",
+      "snapshot_state": "absent"
+    },
+    "20260513034": {
+      "request_id": "20260513034",
+      "snapshot_state": "absent"
+    },
+    "20260505026": {
+      "request_id": "20260505026",
+      "snapshot_state": "absent"
+    },
+    "20260513024": {
+      "request_id": "20260513024",
+      "snapshot_state": "absent"
+    },
+    "20260507005": {
+      "request_id": "20260507005",
+      "snapshot_state": "absent"
+    },
+    "20260528021": {
+      "request_id": "20260528021",
+      "snapshot_state": "absent"
+    },
+    "20260512007": {
+      "request_id": "20260512007",
+      "snapshot_state": "absent"
+    },
+    "20260429031": {
+      "request_id": "20260429031",
+      "snapshot_state": "absent"
+    },
+    "20260528018": {
+      "request_id": "20260528018",
+      "snapshot_state": "absent"
+    },
+    "20260527036": {
+      "request_id": "20260527036",
+      "snapshot_state": "absent"
+    },
+    "20260601042": {
+      "request_id": "20260601042",
+      "snapshot_state": "absent"
+    },
+    "20260512010": {
+      "request_id": "20260512010",
+      "snapshot_state": "absent"
+    },
+    "20260428020": {
+      "request_id": "20260428020",
+      "snapshot_state": "absent"
+    },
+    "20260603044": {
+      "request_id": "20260603044",
+      "snapshot_state": "absent"
+    },
+    "20260106032": {
+      "request_id": "20260106032",
+      "snapshot_state": "absent"
+    },
+    "20260417003": {
+      "request_id": "20260417003",
+      "snapshot_state": "absent"
+    },
+    "20260519007": {
+      "request_id": "20260519007",
+      "snapshot_state": "absent"
+    }
+  },
+  "freshness": {
+    "state": "stale",
+    "max_age_ms": 129600000,
+    "refresh_error": {
+      "class": "forbidden",
+      "http_status": 403,
+      "observed_at": "2026-12-16T10:00:31.513Z"
     }
   }
 }

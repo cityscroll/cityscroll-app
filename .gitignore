@@ -86,6 +86,7 @@ site/data/analytics_payments.json
 site/data/sbs_certified_businesses.json
 site/data/sbs_certified_businesses/
 site/data/entity_intelligence_lookup.json
+site/data/district_activity.json
 site/data/committee_graph_lookup.json
 site/data/agency_obligations_lookup.json
 site/data/zap_bbl_warehouse_lookup.json
@@ -269,6 +270,8 @@ site/data/exam_sources/noe_differentiators.json
 site/data/exam_sources/oasys_exam_map.json
 site/data/exam_sources/title_code_alias_registry.json
 site/data/notice_procurement_subjects
+site/data/agency_constellation_lookup.json
+site/data/agency_entity_publication.json
 site/data/agency_fiscal_agency_index.json
 site/data/award_registration_dwell_lookup.json
 site/data/bbl_mappluto_centroids_lookup.json
@@ -283,6 +286,7 @@ site/data/entity_intelligence_shards/passport_graph.json
 site/data/exam_certification_agency_refs.json
 site/data/land_outcomes_seed.json
 site/data/land_project_catalog.json
+site/data/legislative_matter_lookup.json
 site/data/mih_project_lookup.json
 site/data/mta_plan_holders.json
 site/data/notice_context_lookup.json
@@ -295,6 +299,7 @@ site/data/payroll_title_warehouse_lookup.json
 site/data/people_organizations_read_model.json
 site/data/person_hub_lookup.json
 site/data/person_votes_lookup.json
+site/data/process_conformance_lookup.json
 site/data/procurement_planning_thread_lookup.json
 site/data/property_cross_domain_lookup.json
 site/data/property_resident_snapshot.json

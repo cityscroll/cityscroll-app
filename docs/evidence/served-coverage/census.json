@@ -104,7 +104,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 14,
+      "value": 15,
       "reason": null
     },
     {
@@ -1079,8 +1079,8 @@
           {
             "unit_id": "meeting-outcomes",
             "route": "/browse/meetings/",
-            "served_records": 14,
-            "evidence_vintage": "2026-12-21T08:00:07.846Z"
+            "served_records": 15,
+            "evidence_vintage": "2026-12-06T10:35:06.524Z"
           },
           {
             "unit_id": "committee-memberships",

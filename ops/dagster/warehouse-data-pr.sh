@@ -32,6 +32,7 @@ codes=procurement-codes-naics-2022,procurement-codes-nyc-commodity-directory
 pin=city-record-pin-chain
 agency="agency-procurement-history"
 staffing="staffing-exams"
+rules="rules-domain"
 FIRST_CLASS_REFRESH_STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 export FIRST_CLASS_REFRESH_STARTED_AT
 
@@ -70,7 +71,7 @@ if [ -f "$source_checkout/tools/refresh_procurement_input_pins.mjs" ] \
   fi
 fi
 
-selection="$council,$roll,$codes,$pin,$agency,$staffing"
+selection="$council,$roll,$codes,$pin,$agency,$staffing,$rules"
 due="$("$node" tools/first_class_refresh.mjs --list-due --datasets "$selection" --now "$FIRST_CLASS_REFRESH_STARTED_AT")"
 due_count="$("$node" -p 'JSON.parse(require("node:fs").readFileSync(0)).due_count' <<< "$due")"
 
@@ -241,6 +242,30 @@ stage_complete "$agency_receipt" "$agency" \
 staffing_receipt=.artifacts/warehouse-staffing-exams-refresh.json
 refresh "$staffing" "$staffing_receipt"
 stage_complete "$staffing_receipt" "$staffing" site/data/exam_sources
+
+# Rules roll on a daily window. District activity is a pinned release built
+# from that snapshot. Publish the rebuilt activity and advance its pin before
+# the read-model rebuild, so the committed rules and the pin name one release.
+# A failed publication keeps the previous rules file. A night when rules are
+# not due leaves both where they are.
+if due_id "$rules" <<< "$due"; then
+rules_receipt=.artifacts/warehouse-rules-refresh.json
+refresh "$rules" "$rules_receipt"
+stage_complete "$rules_receipt" "$rules" site/data/rules_domain_observations.json
+if git diff --cached --name-only -- site/data/rules_domain_observations.json | grep -q .; then
+  if ! "$node" tools/build_district_activity.mjs \
+    || ! "$node" tools/refresh_retained_pin_generations.mjs --propose \
+      --source-root "$PWD" --worktree "$PWD" --only district-activity \
+      --receipt-out .artifacts/warehouse-district-activity-pin.json; then
+    echo "District activity was not published with the rules snapshot. Retaining the prior rules generation." >&2
+    git reset -q HEAD -- site/data/rules_domain_observations.json ops/first-class-refresh/org-entity-geo-release-pin.json || true
+    git checkout --quiet -- site/data/rules_domain_observations.json ops/first-class-refresh/org-entity-geo-release-pin.json || true
+    failed=1
+  else
+    git add -u -- ops/first-class-refresh/org-entity-geo-release-pin.json
+  fi
+fi
+fi
 
 # Observations can move while another acquisition stays on last-known-good.
 # The vintage, public projection, and data-health page are generated from the

@@ -16,7 +16,7 @@
     "mandate_meeting": {
       "totals": {
         "public_inferred": 1,
-        "evidence_only": 44
+        "evidence_only": 43
       },
       "denominators": {
         "eligible_left_rows": 19,
@@ -24,13 +24,13 @@
         "pre_route_pairs": 2280
       },
       "by_tier": {
-        "evidence_only": 44,
+        "evidence_only": 43,
         "public_inferred": 1
       },
       "by_reason": {
         "held_out_precision_gate_passed": 1,
-        "matter_body_subject": 44,
-        "temporal": 27
+        "matter_body_subject": 43,
+        "temporal": 26
       },
       "by_agency": {
         "administration-for-childrens-services": {
@@ -193,9 +193,9 @@
             "pre_route_pairs": 120
           },
           "public_inferred": 0,
-          "evidence_only": 3,
+          "evidence_only": 4,
           "reason_counts": {
-            "matter_body_subject": 3
+            "matter_body_subject": 4
           }
         },
         "correction": {
@@ -328,10 +328,10 @@
             "pre_route_pairs": 120
           },
           "public_inferred": 0,
-          "evidence_only": 6,
+          "evidence_only": 7,
           "reason_counts": {
-            "matter_body_subject": 6,
-            "temporal": 6
+            "matter_body_subject": 7,
+            "temporal": 7
           }
         },
         "human-resources-administration": {
@@ -383,10 +383,10 @@
             "pre_route_pairs": 240
           },
           "public_inferred": 0,
-          "evidence_only": 10,
+          "evidence_only": 8,
           "reason_counts": {
-            "matter_body_subject": 10,
-            "temporal": 10
+            "matter_body_subject": 8,
+            "temporal": 8
           }
         },
         "law-department": {
@@ -566,10 +566,10 @@
             "pre_route_pairs": 120
           },
           "public_inferred": 1,
-          "evidence_only": 10,
+          "evidence_only": 9,
           "reason_counts": {
             "held_out_precision_gate_passed": 1,
-            "matter_body_subject": 10
+            "matter_body_subject": 9
           }
         },
         "youth-and-community-development": {
@@ -584,7 +584,7 @@
         }
       },
       "by_source_system": {
-        "city_record": 45
+        "city_record": 44
       }
     },
     "mandate_land_use": {

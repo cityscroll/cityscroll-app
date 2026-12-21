@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 
 import { vintageFrom } from "./first_class_refresh.mjs";
 import {
+  DISTRICT_ACTIVITY_PIN_DATASET,
   RETAINED_PIN_DATASETS,
   RETAINED_PIN_GIT_COMPANIONS,
   proposeRetainedPinGenerations,
@@ -257,14 +258,76 @@ function parseArgs(argv) {
   return out;
 }
 
+function splitDatasetIds(raw) {
+  const ids = [];
+  for (const part of String(raw || "").split(",")) {
+    if (part) ids.push(part);
+  }
+  return ids;
+}
+
+function withoutOnlyFlag(argv) {
+  const rest = [];
+  let only = null;
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === "--only") {
+      only = new Set(splitDatasetIds(argv[i + 1]));
+      i += 1;
+    } else {
+      rest.push(argv[i]);
+    }
+  }
+  return { only, rest };
+}
+
+function selectPinDatasets(only) {
+  const selected = [];
+  for (const row of [DISTRICT_ACTIVITY_PIN_DATASET, ...RETAINED_PIN_DATASETS]) {
+    if (only.has(row.dataset_id)) selected.push(row);
+  }
+  return selected;
+}
+
+function readVintageField(root, rel, field) {
+  if (!field || !rel) return null;
+  try {
+    const value = JSON.parse(readFileSync(join(root, rel), "utf8"))?.[field];
+    return typeof value === "string" && value ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+// District activity has no first-class artifact row, so its recorded age is the
+// built_at on the file the warehouse just rebuilt. Pass that age in only when
+// every selected dataset carries one. The two roots are the same checkout in
+// the data pull request; prefer the worktree copy when they differ.
+function vintageOverrides(datasets, sourceRoot, worktree) {
+  const pairs = [];
+  for (const dataset of datasets) {
+    if (!dataset.vintage_field || !dataset.artifact_id) return null;
+    const value = readVintageField(worktree, dataset.path, dataset.vintage_field)
+      || readVintageField(sourceRoot, dataset.path, dataset.vintage_field);
+    if (!value) return null;
+    pairs.push([dataset.artifact_id, value]);
+  }
+  return Object.fromEntries(pairs);
+}
+
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   try {
-    const args = parseArgs(process.argv.slice(2));
+    const { only, rest } = withoutOnlyFlag(process.argv.slice(2));
+    const args = parseArgs(rest);
+    const selected = only ? selectPinDatasets(only) : null;
+    if (only && !selected.length) throw new Error(`unknown retained dataset: ${[...only].join(",")}`);
+    const vintages = selected ? vintageOverrides(selected, args.sourceRoot, args.worktree) : null;
     const decision = runRetainedPinPropose({
       sourceRoot: args.sourceRoot,
       worktree: args.worktree,
       receiptPath: args.receiptPath || join(args.worktree, ".artifacts/retained-pin-generations.json"),
+      ...(selected ? { datasets: selected, companions: [] } : {}),
+      ...(vintages ? { vintages } : {}),
     });
     process.stdout.write(`${JSON.stringify({ status: decision.status, gaps: decision.gaps })}\n`);
     if (decision.status === "gap" || decision.status === "partial") process.exitCode = 1;
