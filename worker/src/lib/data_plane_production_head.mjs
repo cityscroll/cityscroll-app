@@ -105,7 +105,13 @@ const GROUP_REQUIRED_MEMBERS = Object.freeze({
   checkbook: Object.freeze(["contracts-payments"]),
   facility_history: Object.freeze(["facility-history-lookup"]),
   land_catalog: Object.freeze(["land-project-catalog", "zap-projects", "land-default"]),
-  procurement: Object.freeze(["contracts-award-links", "contracts-procurement-rows"]),
+  procurement: Object.freeze([
+    "contracts-award-links",
+    "contracts-procurement-rows",
+    "contracts-procurement-query",
+    "open-notice-document-listings",
+    "open-procurement-documents",
+  ]),
   meetings: Object.freeze([
     "committee-graph",
     "community-board-committees",
@@ -202,6 +208,18 @@ export const SERVED_PATH_TARGETS = Object.freeze({
   "data/shared_procurement_read_model.json": Object.freeze({
     group: "procurement",
     datasetId: "contracts-procurement-rows",
+  }),
+  "data/procurement_browse_query.json": Object.freeze({
+    group: "procurement",
+    datasetId: "contracts-procurement-query",
+  }),
+  "data/open_notice_document_listings.json": Object.freeze({
+    group: "procurement",
+    datasetId: "open-notice-document-listings",
+  }),
+  "data/procurement_documents.json": Object.freeze({
+    group: "procurement",
+    datasetId: "open-procurement-documents",
   }),
   "data/committee_graph_lookup.json": Object.freeze({
     group: "meetings",
@@ -423,6 +441,16 @@ export const SERVED_PART_TARGETS = Object.freeze([
     prefix: "data/shared_procurement_read_model/",
     group: "procurement",
     datasetId: "contracts-procurement-rows",
+  }),
+  Object.freeze({
+    prefix: "data/procurement_browse_rows/",
+    group: "procurement",
+    datasetId: "contracts-procurement-query",
+  }),
+  Object.freeze({
+    prefix: "data/procurement_documents/",
+    group: "procurement",
+    datasetId: "open-procurement-documents",
   }),
   Object.freeze({
     prefix: "data/community_board_meeting_index/",

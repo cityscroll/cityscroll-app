@@ -398,6 +398,9 @@ test("falls back when production/heads/land_catalog.json is absent or incomplete
 const PROCUREMENT_PATHS = Object.freeze({
   "contracts-award-links": "data/money_award_links.json",
   "contracts-procurement-rows": "data/shared_procurement_read_model.json",
+  "contracts-procurement-query": "data/procurement_browse_query.json",
+  "open-notice-document-listings": "data/open_notice_document_listings.json",
+  "open-procurement-documents": "data/procurement_documents.json",
 });
 
 const PROCUREMENT_MODEL_ID = "contracts-procurement-rows";
@@ -431,14 +434,23 @@ function buildProcurementFixture({ extraMembers = [], mutateModelManifest = null
     shards: Object.entries(shards).map(([path, bytes]) => ({ path, bytes: bytes.length, sha256: sha256(bytes) })),
   }));
 
-  const specs = [
+  const baseSpecs = [
     ["contracts-award-links", "cityscroll.money_award_links.v1", awardLinks],
     ["contracts-procurement-rows", "cityscroll.shared_procurement_read_model.v1", readModel],
-    ...extraMembers.map((datasetId) => [
-      datasetId,
-      "cityscroll.fixture_member.v1",
-      Buffer.from(JSON.stringify({ fixture_member: datasetId })),
-    ]),
+    ["contracts-procurement-query", "cityscroll.procurement_browse_query.v1", Buffer.from(JSON.stringify({ schema: "cityscroll.procurement_browse_query.v1", generated_at: "2026-12-18T12:00:00.000Z" }))],
+    ["open-notice-document-listings", "cityscroll.open_notice_document_listings.v1", Buffer.from(JSON.stringify({ schema: "cityscroll.open_notice_document_listings.v1", generated_at: "2026-12-18T12:00:00.000Z", notices: [] }))],
+    ["open-procurement-documents", "cityscroll.procurement_documents.v1", Buffer.from(JSON.stringify({ schema: "cityscroll.procurement_documents.v1", generated_at: "2026-12-18T12:00:00.000Z", documents: [] }))],
+  ];
+  const seenBase = new Set(baseSpecs.map(([datasetId]) => datasetId));
+  const specs = [
+    ...baseSpecs,
+    ...extraMembers
+      .filter((datasetId) => !seenBase.has(datasetId))
+      .map((datasetId) => [
+        datasetId,
+        "cityscroll.fixture_member.v1",
+        Buffer.from(JSON.stringify({ fixture_member: datasetId })),
+      ]),
   ];
 
   const observedAt = "2026-12-18T12:00:00.000Z";
@@ -1497,7 +1509,13 @@ test("receiptNamesProductionHead accepts installed operator_verified functional 
     epoch: 3,
     producer_commit: "a".repeat(40),
     descriptor_sha256: "b".repeat(64),
-    members: Object.fromEntries(["contracts-award-links", "contracts-procurement-rows"].map((m) => [m, "r1"])),
+    members: Object.fromEntries([
+      "contracts-award-links",
+      "contracts-procurement-rows",
+      "contracts-procurement-query",
+      "open-notice-document-listings",
+      "open-procurement-documents",
+    ].map((m) => [m, "r1"])),
   };
   const baseReceipt = {
     schema: PROCUREMENT_DELIVERY_RECEIPT_SCHEMA,
