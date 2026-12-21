@@ -173,6 +173,30 @@ function parseArgs(argv) {
  * @param {string} retrievedAt
  * @param {string[]} [eligibleEventIds]
  */
+// A meetings densify may only replace the people snapshot when every event it
+// writes is already attested and it does not drop an attested event the
+// current snapshot still carries. The roll-call tranche is the attested
+// population. A shorter extract whose events happen to be a subset of that
+// receipt is not a new population, and publishing it makes the person-votes
+// lookup disagree with the receipt the freshness gate reads.
+export function peopleSnapshotReplacement({
+  existingEligibleEventIds = [],
+  nextEligibleEventIds = [],
+  attestedEventIds = [],
+} = {}) {
+  const attested = new Set((attestedEventIds || []).map((id) => String(id)).filter(Boolean));
+  const next = new Set((nextEligibleEventIds || []).map((id) => String(id)).filter(Boolean));
+  const unattested = [...next].filter((id) => !attested.has(id)).sort();
+  const droppedAttested = [...new Set((existingEligibleEventIds || []).map((id) => String(id)).filter(Boolean))]
+    .filter((id) => !next.has(id) && attested.has(id))
+    .sort();
+  return {
+    keep: unattested.length > 0 || droppedAttested.length > 0,
+    unattested,
+    droppedAttested,
+  };
+}
+
 function writePeopleDoc(peopleRows, seedNotices, retrievedAt, eligibleEventIds = []) {
   const eventIds = [
     ...new Set(peopleRows.map((r) => r.event_id).filter(Boolean).map(String)),
@@ -208,14 +232,29 @@ function writePeopleDoc(peopleRows, seedNotices, retrievedAt, eligibleEventIds =
   // is the same rule the roll-call tranche states for its own writes.
   const retentionReceipt = loadLatestOfficialRetentionReceipt(peopleDoc.source.eligible_event_ids);
   const attested = receiptEventIds(retentionReceipt);
-  const unattested = peopleDoc.source.eligible_event_ids.filter((id) => !attested.has(String(id)));
-  if (unattested.length && existsSync(OUT_PEOPLE)) {
+  let previous = null;
+  if (existsSync(OUT_PEOPLE)) {
+    try {
+      previous = JSON.parse(readFileSync(OUT_PEOPLE, "utf8"));
+    } catch {
+      previous = null;
+    }
+  }
+  const previousEventIds = previous?.source?.eligible_event_ids || previous?.source?.event_ids || [];
+  const replacement = peopleSnapshotReplacement({
+    existingEligibleEventIds: previousEventIds,
+    nextEligibleEventIds: peopleDoc.source.eligible_event_ids,
+    attestedEventIds: attested,
+  });
+  if (previous && replacement.keep) {
+    const detail = replacement.droppedAttested.length
+      ? `would drop ${replacement.droppedAttested.length} attested event(s) still in the current snapshot`
+      : `${replacement.unattested.length} eligible event(s) (${replacement.unattested.join(", ")}) carry no roll-call retention receipt`;
     console.log(
-      `kept ${path.relative(ROOT, OUT_PEOPLE)}: ${unattested.length} eligible event(s) `
-      + `(${unattested.join(", ")}) carry no roll-call retention receipt; `
-      + "run tools/build_official_roll_call_tranche.mjs to attest them",
+      `kept ${path.relative(ROOT, OUT_PEOPLE)}: ${detail}; `
+      + "run tools/build_official_roll_call_tranche.mjs to attest a new population",
     );
-    return JSON.parse(readFileSync(OUT_PEOPLE, "utf8"));
+    return previous;
   }
   mkdirSync(path.dirname(OUT_PEOPLE), { recursive: true });
   writeFileSync(OUT_PEOPLE, `${JSON.stringify(peopleDoc, null, 2)}\n`);
