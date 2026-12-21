@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "calculation_version": 1,
+  "release": {
+    "index_url": "https://www1.nyc.gov/site/dcas/business/recent-citywide-bid-tabulations.page",
+    "index_sha256": "9e1aa8c1e1c7fcb81f3b22d077f901dd1665e54fb93b78c2c8970327a0a155fc",
+    "index_bytes": 42270
+  },
+  "openings": [
+    {
+      "opening_id": "85726B0004",
+      "index": {
+        "opening_date": "1/27/2026",
+        "title": "Trucks, Asphalt Cement Distribution - DOT",
+        "href": "/assets/dcas/downloads/pdf/business/bidtabs/2026/85726B0004.pdf",
+        "source_url": "https://www1.nyc.gov/assets/dcas/downloads/pdf/business/bidtabs/2026/85726B0004.pdf",
+        "row_html": "<tr>\n<td data-label=\"Bid / EPIN Number\"><a title=\"Link to Bid / EPIN Number - 85726B0004\" href=\"/assets/dcas/downloads/pdf/business/bidtabs/2026/85726B0004.pdf\">85726B0004</a> (pdf)</td>\n<td data-label=\"Bid Opening Date\">1/27/2026</td>\n<td data-label=\"Bid Title\">Trucks, Asphalt Cement Distribution - DOT</td>\n</tr>"
+      },
+      "pdf": {
+        "sha256": "983f6721835bd9cca431e7f4049f618f653a9f84b3d7dcf7439ce96c61a20235",
+        "bytes": 73229,
+        "page_count": 1
+      },
+      "pages": [
+        "                                        NYC Department of Citywide Administrative Services\n                                                   Office of City Procurement\nEPIN                                                                                85726B0004\nBid Title                                                            TRUCKS, ASPHALT CEMENT DISTRIBUTION- DOT\nBid Opening Date                                                                     1/27/2026\nProcurement Analyst                                                               SUKHJEET SINGH\n\nFOR INFORMATIONAL PURPOSES ONLY \u2013 SUBJECT TO VERIFICATION\n\n                    Vendors                       CLASS 1, Response Price in dollars ($)     CLASS 2, Response Price in dollars ($)\n              DIEHL & SONS INC                              $ 4,565,623.00                                 NO BID\n          GABRIELLI TRUCK SALES LTD                         $ 4,756,040.00                              $5,026,940.00\n\f"
+      ],
+      "independent_tally": {
+        "classes": [
+          {
+            "class_id": "1",
+            "rows": [
+              {
+                "firm": "DIEHL & SONS INC",
+                "kind": "priced",
+                "page": 1,
+                "price": "$4,565,623.00"
+              },
+              {
+                "firm": "GABRIELLI TRUCK SALES LTD",
+                "kind": "priced",
+                "page": 1,
+                "price": "$4,756,040.00"
+              }
+            ]
+          },
+          {
+            "class_id": "2",
+            "rows": [
+              {
+                "firm": "DIEHL & SONS INC",
+                "kind": "no_bid",
+                "page": 1,
+                "price": null
+              },
+              {
+                "firm": "GABRIELLI TRUCK SALES LTD",
+                "kind": "priced",
+                "page": 1,
+                "price": "$5,026,940.00"
+              }
+            ]
+          }
+        ],
+        "blank_pages": []
+      }
+    },
+    {
+      "opening_id": "85726B0009",
+      "index": {
+        "opening_date": "1/13/2026",
+        "title": "Lab Supplies, Consumables, Reagents, Equipment (OCME)",
+        "href": "/assets/dcas/downloads/pdf/business/bidtabs/2026/85726B0009.pdf",
+        "source_url": "https://www1.nyc.gov/assets/dcas/downloads/pdf/business/bidtabs/2026/85726B0009.pdf",
+        "row_html": "<tr>\n<td data-label=\"Bid / EPIN Number\"><a title=\"Link to Bid / EPIN Number - 85726B0009\" href=\"/assets/dcas/downloads/pdf/business/bidtabs/2026/85726B0009.pdf\">85726B0009</a> (pdf)</td>\n<td data-label=\"Bid Opening Date\">1/13/2026</td>\n<td data-label=\"Bid Title\">Lab Supplies, Consumables, Reagents, Equipment (OCME)</td>\n</tr>"
+      },
+      "pdf": {
+        "sha256": "c44007d48357f6366e476790011d7eb7684716e74b21c170b7913f3157de8acd",
+        "bytes": 430364,
+        "page_count": 1
+      },
+      "pages": [
+        "                           NYC Department of Citywide Administrative Services\n                                    Office of Citywide Procurement\n\nEPIN:                      85726B0009\nBid Title:                 Bid 2600009 - Lab Supplies, Consumables, Reagents, Equipment (OCME)\nBid Opening Date:          1/13/2026\nProcurement Analyst:       Brian Lee\n\n                  FOR INFORMATIONAL PURPOSES ONLY \u2013 SUBJECT TO VERIFICATION\n\nVendor Name                                                                     CLASS 1 Totals\nJCD DISTRIBUTION INC                                              $                            81,600.00\nTAVA PRODUCTS LLC                                                 $                         2,470,881.75\nKRACKELER SCIENTIFIC INC                                          $                         3,346,333.77\nFINESSE CREATIONS INC                                             $                         4,098,632.00\n\f"
+      ],
+      "independent_tally": {
+        "classes": [
+          {
+            "class_id": "1",
+            "rows": [
+              {
+                "firm": "JCD DISTRIBUTION INC",
+                "kind": "priced",
+                "page": 1,
+                "price": "$81,600.00"
+              },
+              {
+                "firm": "TAVA PRODUCTS LLC",
+                "kind": "priced",
+                "page": 1,
+                "price": "$2,470,881.75"
+              },
+              {
+                "firm": "KRACKELER SCIENTIFIC INC",
+                "kind": "priced",
+                "page": 1,
+                "price": "$3,346,333.77"
+              },
+              {
+                "firm": "FINESSE CREATIONS INC",
+                "kind": "priced",
+                "page": 1,
+                "price": "$4,098,632.00"
+              }
+            ]
+          }
+        ],
+        "blank_pages": []
+      }
+    },
+    {
+      "opening_id": "85726B0014",
+      "index": {
+        "opening_date": "2/17/2026",
+        "title": "Stryker Patient Care Medical Equipment, Products, Supplies, Accessories, &amp; GRP (Brand Specific) &ndash; FDNY",
+        "href": "/assets/dcas/downloads/pdf/business/bidtabs/2026/85726B0014.pdf",
+        "source_url": "https://www1.nyc.gov/assets/dcas/downloads/pdf/business/bidtabs/2026/85726B0014.pdf",
+        "row_html": "<tr>\n<td data-label=\"Bid / EPIN Number\"><a title=\"Link to Bid / EPIN Number - 85726B0014\" href=\"/assets/dcas/downloads/pdf/business/bidtabs/2026/85726B0014.pdf\">85726B0014</a> (pdf)</td>\n<td data-label=\"Bid Opening Date\">2/17/2026</td>\n<td data-label=\"Bid Title\">Stryker Patient Care Medical Equipment, Products, Supplies, Accessories, &amp; GRP (Brand Specific) &ndash; FDNY</td>\n</tr>"
+      },
+      "pdf": {
+        "sha256": "5e0ef3c52c676360cccd6fa799497eb185bb911915631f3d089c607f37348769",
+        "bytes": 404420,
+        "page_count": 1
+      },
+      "pages": [
+        "                       NYC Department of Citywide Administrative Services\n                                Office of Citywide Procurement\n\nEPIN:                      85726B0014\n                           Bid 2600015 - Stryker Patient Care Medical Equipment, Products,\nBid Title:\n                           Supplies, Accessories, & GRP (Brand Specific) - FDNY\nBid Opening Date:          2/17/2026\nProcurement Analyst:       Brian Lee\n\n              FOR INFORMATIONAL PURPOSES ONLY \u2013 SUBJECT TO VERIFICATION\n\nVendor Name                                                                 CLASS 1 Totals\nCVS TRADING CORP                                                    $               2,876,100.00\nPHYSIO CONTROL INC                                                  $             106,261,776.00\n\f"
+      ],
+      "independent_tally": {
+        "classes": [
+          {
+            "class_id": "1",
+            "rows": [
+              {
+                "firm": "CVS TRADING CORP",
+                "kind": "priced",
+                "page": 1,
+                "price": "$2,876,100.00"
+              },
+              {
+                "firm": "PHYSIO CONTROL INC",
+                "kind": "priced",
+                "page": 1,
+                "price": "$106,261,776.00"
+              }
+            ]
+          }
+        ],
+        "blank_pages": []
+      }
+    }
+  ]
+}
