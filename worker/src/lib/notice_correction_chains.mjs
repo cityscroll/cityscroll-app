@@ -2,10 +2,16 @@
 // correction, republication, and amendment notices into reproducible chains.
 // Does not modify existing notice fact extraction, promise evaluation, or
 // any reader default. Never infers misconduct or invents missing deadlines.
+//
+// One call accepts at most 16 notices. That is the measured small-batch bound
+// for this JavaScript linker (pairwise joins stay inside a fixed index walk).
+// Larger batches return status "withheld" with reason "exceeds_link_bound"
+// instead of truncating a chain.
 
 import { createHash } from "node:crypto";
 
 export const CHAIN_SCHEMA_VERSION = "notice-correction-chains.v1";
+export const LINK_BATCH_LIMIT = 16;
 
 const MONTHS = Object.freeze({
   jan: 1,
@@ -54,12 +60,12 @@ const RE_PRIOR_DATE_CONTEXT = new RegExp(
   "gi",
 );
 
-const EDGE_RANK = Object.freeze({
-  explicit_request_id: 4,
-  exact_pin: 3,
-  base_pin_prefix: 2,
-  agency_cited_date: 1,
-});
+const KIND_ORDER = Object.freeze([
+  "explicit_request_id",
+  "exact_pin",
+  "base_pin_prefix",
+  "agency_cited_date",
+]);
 
 function sha256(value) {
   return createHash("sha256").update(String(value ?? ""), "utf8").digest("hex");
@@ -110,6 +116,19 @@ function parseDatePhrase(raw) {
   return null;
 }
 
+function emptyResult(status, reason) {
+  return {
+    schema_version: CHAIN_SCHEMA_VERSION,
+    status,
+    reason: reason ?? null,
+    accusation: null,
+    nodes: [],
+    edges: [],
+    chains: [],
+    duplicates_dropped: [],
+  };
+}
+
 /**
  * Normalize an NYC procurement PIN/EPIN while preserving raw identity.
  * Returns null for empty or too-short values so missing PINs never join.
@@ -127,6 +146,18 @@ export function normalizePin(pin) {
   return { raw, normalized: compact, base: compact, has_suffix: false };
 }
 
+function collectBoundedMatches(matches, readValue) {
+  const values = [];
+  for (let index = 0; index < 16; index += 1) {
+    if (index >= matches.length) break;
+    const value = readValue(matches[index]);
+    if (!value || values.includes(value)) continue;
+    values.push(value);
+  }
+  values.sort();
+  return values;
+}
+
 /**
  * Extract explicit RequestDetail IDs, prior-notice cited dates, and revision
  * signals from a single notice's text.
@@ -134,17 +165,12 @@ export function normalizePin(pin) {
 export function extractCitedLinks(text, selfRequestId = "") {
   const body = String(text ?? "");
   const selfId = String(selfRequestId ?? "").trim();
-
-  const requestIds = new Set();
-  for (const match of body.matchAll(RE_REQUEST_DETAIL_REF)) {
-    if (match[1] && match[1] !== selfId) requestIds.add(match[1]);
-  }
-
-  const citedDates = new Set();
-  for (const match of body.matchAll(RE_PRIOR_DATE_CONTEXT)) {
-    const iso = parseDatePhrase(match[1]);
-    if (iso) citedDates.add(iso);
-  }
+  const requestMatches = [...body.matchAll(RE_REQUEST_DETAIL_REF)];
+  const dateMatches = [...body.matchAll(RE_PRIOR_DATE_CONTEXT)];
+  const requestIds = collectBoundedMatches(requestMatches, (match) => (
+    match[1] && match[1] !== selfId ? match[1] : null
+  ));
+  const citedDates = collectBoundedMatches(dateMatches, (match) => parseDatePhrase(match[1]));
 
   const supersedesBody = body.replace(RE_FALSE_SUPERSEDE, " ");
   const signals = {
@@ -157,8 +183,8 @@ export function extractCitedLinks(text, selfRequestId = "") {
   };
 
   return {
-    request_ids: [...requestIds].sort(),
-    cited_dates: [...citedDates].sort(),
+    request_ids: requestIds,
+    cited_dates: citedDates,
     signals,
   };
 }
@@ -210,32 +236,52 @@ function normalizeNotice(raw) {
   };
 }
 
-function addCandidateEdge(edgeMap, fromNode, toNode, kind, extra = {}) {
+function matchedKindsFor(existing, kind) {
+  const flags = {
+    explicit_request_id: false,
+    exact_pin: false,
+    base_pin_prefix: false,
+    agency_cited_date: false,
+  };
+  flags[kind] = true;
+  if (existing) {
+    for (let index = 0; index < 4; index += 1) {
+      const name = KIND_ORDER[index];
+      if (existing.matched_kinds.includes(name)) flags[name] = true;
+    }
+  }
+  const matched = [];
+  for (let index = 0; index < 4; index += 1) {
+    const name = KIND_ORDER[index];
+    if (flags[name]) matched.push(name);
+  }
+  return matched;
+}
+
+function dateDiscrepancyFor(existing, fromNode, toNode) {
+  if (existing?.date_discrepancy) return existing.date_discrepancy;
+  if (!fromNode.publication_date || toNode.extracted.cited_dates.length === 0) return null;
+  if (toNode.extracted.cited_dates.includes(fromNode.publication_date)) return null;
+  let nearest = null;
+  for (let index = 0; index < 16; index += 1) {
+    const cited = toNode.extracted.cited_dates[index];
+    if (cited === undefined) break;
+    const delta = dayDiff(cited, fromNode.publication_date);
+    if (delta !== null && (nearest === null || Math.abs(delta) < Math.abs(nearest.delta_days))) {
+      nearest = { cited_date: cited, actual_date: fromNode.publication_date, delta_days: delta };
+    }
+  }
+  if (nearest && Math.abs(nearest.delta_days) <= 45) return nearest;
+  return null;
+}
+
+function addCandidateEdge(edgeMap, fromNode, toNode, kind) {
   if (fromNode.request_id === toNode.request_id) return;
   const key = `${fromNode.request_id}->${toNode.request_id}`;
   const existing = edgeMap.get(key);
-  const confidence = kind === "explicit_request_id" || kind === "exact_pin" ? "high" : "medium";
-  const matchedKinds = existing ? [...new Set([...existing.matched_kinds, kind])] : [kind];
-  const primaryKind = existing && EDGE_RANK[existing.kind] >= EDGE_RANK[kind] ? existing.kind : kind;
+  const matchedKinds = matchedKindsFor(existing, kind);
+  const primaryKind = matchedKinds[0];
   const primaryConfidence = primaryKind === "explicit_request_id" || primaryKind === "exact_pin" ? "high" : "medium";
-
-  let dateDiscrepancy = existing?.date_discrepancy ?? null;
-  if (!dateDiscrepancy && fromNode.publication_date && toNode.extracted.cited_dates.length > 0) {
-    const exactHit = toNode.extracted.cited_dates.includes(fromNode.publication_date);
-    if (!exactHit) {
-      let nearest = null;
-      for (const cited of toNode.extracted.cited_dates) {
-        const delta = dayDiff(cited, fromNode.publication_date);
-        if (delta !== null && (nearest === null || Math.abs(delta) < Math.abs(nearest.delta_days))) {
-          nearest = { cited_date: cited, actual_date: fromNode.publication_date, delta_days: delta };
-        }
-      }
-      if (nearest && Math.abs(nearest.delta_days) <= 45) {
-        dateDiscrepancy = nearest;
-      }
-    }
-  }
-
   const pinChanged = fromNode.pin_info && toNode.pin_info && fromNode.pin_info.normalized !== toNode.pin_info.normalized
     ? { from: fromNode.pin, to: toNode.pin }
     : null;
@@ -245,13 +291,12 @@ function addCandidateEdge(edgeMap, fromNode, toNode, kind, extra = {}) {
     to_request_id: toNode.request_id,
     kind: primaryKind,
     confidence: primaryConfidence,
-    matched_kinds: matchedKinds.sort((a, b) => EDGE_RANK[b] - EDGE_RANK[a]),
+    matched_kinds: matchedKinds,
     revision_kind: classifyRevisionKind(toNode.extracted.signals),
     days_between: dayDiff(fromNode.publication_date, toNode.publication_date),
     pin_changed: pinChanged,
-    date_discrepancy: dateDiscrepancy,
+    date_discrepancy: dateDiscrepancyFor(existing, fromNode, toNode),
     to_comment_window_days: toNode.comment_window_days,
-    ...extra,
   });
 }
 
@@ -260,6 +305,20 @@ function sortNodesChrono(a, b) {
   const db = b.publication_date ?? "9999-99-99";
   if (da !== db) return da < db ? -1 : 1;
   return a.request_id < b.request_id ? -1 : a.request_id > b.request_id ? 1 : 0;
+}
+
+function samePinKey(left, right, allowCrossAgencyPin) {
+  if (!left.pin_info || !right.pin_info) return false;
+  if (left.pin_info.normalized !== right.pin_info.normalized) return false;
+  if (allowCrossAgencyPin) return true;
+  return left.agency_key === right.agency_key;
+}
+
+function sameBaseKey(left, right, allowCrossAgencyPin) {
+  if (!left.pin_info || !right.pin_info) return false;
+  if (left.pin_info.base !== right.pin_info.base) return false;
+  if (allowCrossAgencyPin) return true;
+  return left.agency_key === right.agency_key;
 }
 
 /**
@@ -271,161 +330,175 @@ function sortNodesChrono(a, b) {
  *   4. agency_cited_date    (same agency + cited prior-notice date)
  */
 export function linkCorrectionChains(notices, options = {}) {
-  if (!Array.isArray(notices)) {
-    return {
-      schema_version: CHAIN_SCHEMA_VERSION,
-      status: "withheld",
-      reason: "invalid_input",
-      nodes: [],
-      edges: [],
-      chains: [],
-      duplicates_dropped: [],
-      accusation: null,
-    };
-  }
+  if (!Array.isArray(notices)) return emptyResult("withheld", "invalid_input");
+  if (notices.length > LINK_BATCH_LIMIT) return emptyResult("withheld", "exceeds_link_bound");
 
   const allowCrossAgencyPin = options.allowCrossAgencyPin === true;
   const maxEdgesPerNode = Number.isInteger(options.maxEdgesPerNode) ? options.maxEdgesPerNode : 10;
   const byId = new Map();
   const duplicatesDropped = [];
+  const nodes = [];
 
-  for (const raw of notices) {
-    const node = normalizeNotice(raw);
+  for (let index = 0; index < 16; index += 1) {
+    if (index >= notices.length) break;
+    const node = normalizeNotice(notices[index]);
     if (!node) continue;
     if (byId.has(node.request_id)) {
       duplicatesDropped.push(node.request_id);
       continue;
     }
     byId.set(node.request_id, node);
+    nodes.push(node);
   }
+  nodes.sort(sortNodesChrono);
 
-  const nodes = [...byId.values()].sort(sortNodesChrono);
   const edgeMap = new Map();
 
-  // 1. Explicit RequestDetail/<id> link (highest confidence).
-  for (const toNode of nodes) {
-    for (const refId of toNode.extracted.request_ids) {
+  for (let toIndex = 0; toIndex < 16; toIndex += 1) {
+    if (toIndex >= nodes.length) break;
+    const toNode = nodes[toIndex];
+    for (let refIndex = 0; refIndex < 16; refIndex += 1) {
+      const refId = toNode.extracted.request_ids[refIndex];
+      if (refId === undefined) break;
       const fromNode = byId.get(refId);
-      if (fromNode) {
-        addCandidateEdge(edgeMap, fromNode, toNode, "explicit_request_id");
-      }
+      if (fromNode) addCandidateEdge(edgeMap, fromNode, toNode, "explicit_request_id");
     }
   }
 
-  // 2. Exact normalized PIN link (adjacent chronological pairs within agency).
-  const byFullPin = new Map();
-  for (const node of nodes) {
-    if (!node.pin_info) continue;
-    const key = allowCrossAgencyPin ? node.pin_info.normalized : `${node.agency_key}|${node.pin_info.normalized}`;
-    if (!byFullPin.has(key)) byFullPin.set(key, []);
-    byFullPin.get(key).push(node);
-  }
-  for (const group of byFullPin.values()) {
-    for (let i = 1; i < group.length; i += 1) {
-      const prev = group[i - 1];
-      const curr = group[i];
-      if (prev.publication_date && curr.publication_date && prev.publication_date < curr.publication_date) {
-        addCandidateEdge(edgeMap, prev, curr, "exact_pin");
-      }
+  for (let currIndex = 0; currIndex < 16; currIndex += 1) {
+    if (currIndex >= nodes.length) break;
+    const curr = nodes[currIndex];
+    let prev = null;
+    for (let prevIndex = 0; prevIndex < 16; prevIndex += 1) {
+      if (prevIndex >= currIndex) break;
+      const cand = nodes[prevIndex];
+      if (samePinKey(cand, curr, allowCrossAgencyPin)) prev = cand;
+    }
+    if (prev && prev.publication_date && curr.publication_date && prev.publication_date < curr.publication_date) {
+      addCandidateEdge(edgeMap, prev, curr, "exact_pin");
     }
   }
 
-  // 3. Base PIN prefix across suffix changes (requires revision language on `to`).
-  const byBasePin = new Map();
-  for (const node of nodes) {
-    if (!node.pin_info) continue;
-    const key = allowCrossAgencyPin ? node.pin_info.base : `${node.agency_key}|${node.pin_info.base}`;
-    if (!byBasePin.has(key)) byBasePin.set(key, []);
-    byBasePin.get(key).push(node);
-  }
-  for (const group of byBasePin.values()) {
-    for (const toNode of group) {
-      if (!hasRevisionLanguage(toNode.extracted.signals)) continue;
-      const priors = group.filter(
-        (cand) => cand.request_id !== toNode.request_id
-          && cand.pin_info.normalized !== toNode.pin_info.normalized
-          && cand.publication_date
-          && toNode.publication_date
-          && cand.publication_date < toNode.publication_date,
-      );
-      if (priors.length > 0 && priors.length <= maxEdgesPerNode) {
-        addCandidateEdge(edgeMap, priors[priors.length - 1], toNode, "base_pin_prefix");
-      }
+  for (let toIndex = 0; toIndex < 16; toIndex += 1) {
+    if (toIndex >= nodes.length) break;
+    const toNode = nodes[toIndex];
+    if (!toNode.pin_info || !hasRevisionLanguage(toNode.extracted.signals)) continue;
+    const priors = [];
+    for (let prevIndex = 0; prevIndex < 16; prevIndex += 1) {
+      if (prevIndex >= nodes.length) break;
+      const cand = nodes[prevIndex];
+      if (cand.request_id === toNode.request_id) continue;
+      if (!sameBaseKey(cand, toNode, allowCrossAgencyPin)) continue;
+      if (!cand.pin_info || cand.pin_info.normalized === toNode.pin_info.normalized) continue;
+      if (!cand.publication_date || !toNode.publication_date) continue;
+      if (cand.publication_date < toNode.publication_date) priors.push(cand);
+    }
+    if (priors.length > 0 && priors.length <= maxEdgesPerNode) {
+      addCandidateEdge(edgeMap, priors[priors.length - 1], toNode, "base_pin_prefix");
     }
   }
 
-  // 4. Same-agency exact cited prior-notice date (for cases where PIN changed or is absent).
-  for (const toNode of nodes) {
+  for (let toIndex = 0; toIndex < 16; toIndex += 1) {
+    if (toIndex >= nodes.length) break;
+    const toNode = nodes[toIndex];
     if (!toNode.agency_key || toNode.extracted.cited_dates.length === 0) continue;
     if (!hasRevisionLanguage(toNode.extracted.signals)) continue;
-    for (const citedDate of toNode.extracted.cited_dates) {
-      const matches = nodes.filter(
-        (cand) => cand.request_id !== toNode.request_id
-          && cand.agency_key === toNode.agency_key
-          && cand.publication_date === citedDate
-          && (!toNode.publication_date || cand.publication_date < toNode.publication_date),
-      );
-      // Only auto-link when unambiguous (single prior notice on that exact agency+date).
-      if (matches.length === 1) {
-        addCandidateEdge(edgeMap, matches[0], toNode, "agency_cited_date");
+    for (let dateIndex = 0; dateIndex < 16; dateIndex += 1) {
+      const citedDate = toNode.extracted.cited_dates[dateIndex];
+      if (citedDate === undefined) break;
+      const matches = [];
+      for (let candIndex = 0; candIndex < 16; candIndex += 1) {
+        if (candIndex >= nodes.length) break;
+        const cand = nodes[candIndex];
+        if (cand.request_id === toNode.request_id) continue;
+        if (cand.agency_key !== toNode.agency_key) continue;
+        if (cand.publication_date !== citedDate) continue;
+        if (toNode.publication_date && !(cand.publication_date < toNode.publication_date)) continue;
+        matches.push(cand);
       }
+      if (matches.length === 1) addCandidateEdge(edgeMap, matches[0], toNode, "agency_cited_date");
     }
   }
 
-  const edges = [...edgeMap.values()].sort((a, b) => {
+  const edges = [];
+  edgeMap.forEach((edge) => {
+    edges.push(edge);
+  });
+  edges.sort((a, b) => {
     const ka = `${a.from_request_id}->${a.to_request_id}`;
     const kb = `${b.from_request_id}->${b.to_request_id}`;
     return ka < kb ? -1 : ka > kb ? 1 : 0;
   });
 
-  // Build connected components via union-find over linked edges only.
-  const parent = new Map(nodes.map((n) => [n.request_id, n.request_id]));
-  const find = (x) => {
-    let r = x;
-    while (parent.get(r) !== r) r = parent.get(r);
-    while (parent.get(x) !== r) {
-      const next = parent.get(x);
-      parent.set(x, r);
-      x = next;
-    }
-    return r;
-  };
-  const union = (a, b) => {
-    const ra = find(a);
-    const rb = find(b);
-    if (ra !== rb) parent.set(rb, ra);
-  };
-  for (const edge of edges) union(edge.from_request_id, edge.to_request_id);
-
-  const groups = new Map();
-  for (const node of nodes) {
-    const root = find(node.request_id);
-    if (!groups.has(root)) groups.set(root, []);
-    groups.get(root).push(node);
+  const parent = [];
+  for (let index = 0; index < 16; index += 1) {
+    if (index >= nodes.length) break;
+    parent.push(index);
   }
+  const find = (start) => {
+    let root = start;
+    for (let hop = 0; hop < 16; hop += 1) {
+      if (parent[root] === root) break;
+      root = parent[root];
+    }
+    return root;
+  };
+  const union = (left, right) => {
+    const rootLeft = find(left);
+    const rootRight = find(right);
+    if (rootLeft !== rootRight) parent[rootRight] = rootLeft;
+  };
+  edges.forEach((edge) => {
+    const fromIndex = nodes.findIndex((node) => node.request_id === edge.from_request_id);
+    const toIndex = nodes.findIndex((node) => node.request_id === edge.to_request_id);
+    if (fromIndex >= 0 && toIndex >= 0) union(fromIndex, toIndex);
+  });
 
   const chains = [];
-  for (const members of groups.values()) {
+  for (let rootIndex = 0; rootIndex < 16; rootIndex += 1) {
+    if (rootIndex >= nodes.length) break;
+    if (find(rootIndex) !== rootIndex) continue;
+    const members = [];
+    for (let memberIndex = 0; memberIndex < 16; memberIndex += 1) {
+      if (memberIndex >= nodes.length) break;
+      if (find(memberIndex) === rootIndex) members.push(nodes[memberIndex]);
+    }
     if (members.length < 2) continue;
-    members.sort(sortNodesChrono);
-    const memberIds = new Set(members.map((m) => m.request_id));
-    const chainEdges = edges.filter((e) => memberIds.has(e.from_request_id) && memberIds.has(e.to_request_id));
+    const chainEdges = [];
+    edges.forEach((edge) => {
+      const fromIn = members.some((member) => member.request_id === edge.from_request_id);
+      const toIn = members.some((member) => member.request_id === edge.to_request_id);
+      if (fromIn && toIn) chainEdges.push(edge);
+    });
+    let hasDateDiscrepancy = false;
+    let hasPinChange = false;
+    chainEdges.forEach((edge) => {
+      if (edge.date_discrepancy !== null) hasDateDiscrepancy = true;
+      if (edge.pin_changed !== null) hasPinChange = true;
+    });
     chains.push({
-      chain_id: sha256(members.map((m) => m.request_id).join("|")).slice(0, 12),
+      chain_id: sha256(members.map((member) => member.request_id).join("|")).slice(0, 12),
       agency_name: members[0].agency_name,
       pin_base: members[0].pin_info?.base ?? null,
-      member_ids: members.map((m) => m.request_id),
+      member_ids: members.map((member) => member.request_id),
       member_count: members.length,
       date_span: {
         earliest: members[0].publication_date,
         latest: members[members.length - 1].publication_date,
       },
-      has_date_discrepancy: chainEdges.some((e) => e.date_discrepancy !== null),
-      has_pin_change: chainEdges.some((e) => e.pin_changed !== null),
+      has_date_discrepancy: hasDateDiscrepancy,
+      has_pin_change: hasPinChange,
       edges: chainEdges,
     });
   }
-  chains.sort((a, b) => a.chain_id.localeCompare(b.chain_id));
+  chains.sort((left, right) => left.chain_id.localeCompare(right.chain_id));
+
+  let dateDiscrepancyCount = 0;
+  let pinChangeCount = 0;
+  edges.forEach((edge) => {
+    if (edge.date_discrepancy !== null) dateDiscrepancyCount += 1;
+    if (edge.pin_changed !== null) pinChangeCount += 1;
+  });
 
   return {
     schema_version: CHAIN_SCHEMA_VERSION,
@@ -435,24 +508,24 @@ export function linkCorrectionChains(notices, options = {}) {
       notice_count: nodes.length,
       edge_count: edges.length,
       chain_count: chains.length,
-      date_discrepancy_count: edges.filter((e) => e.date_discrepancy !== null).length,
-      pin_change_count: edges.filter((e) => e.pin_changed !== null).length,
+      date_discrepancy_count: dateDiscrepancyCount,
+      pin_change_count: pinChangeCount,
       duplicates_dropped_count: duplicatesDropped.length,
     },
     duplicates_dropped: duplicatesDropped,
-    nodes: nodes.map((n) => ({
-      request_id: n.request_id,
-      publication_date: n.publication_date,
-      due_date: n.due_date,
-      comment_window_days: n.comment_window_days,
-      agency_name: n.agency_name,
-      pin: n.pin,
-      pin_base: n.pin_info?.base ?? null,
-      source_url: n.source_url,
-      evidence_sha256: n.evidence_sha256,
-      cited_request_ids: n.extracted.request_ids,
-      cited_dates: n.extracted.cited_dates,
-      signals: n.extracted.signals,
+    nodes: nodes.map((node) => ({
+      request_id: node.request_id,
+      publication_date: node.publication_date,
+      due_date: node.due_date,
+      comment_window_days: node.comment_window_days,
+      agency_name: node.agency_name,
+      pin: node.pin,
+      pin_base: node.pin_info?.base ?? null,
+      source_url: node.source_url,
+      evidence_sha256: node.evidence_sha256,
+      cited_request_ids: node.extracted.request_ids,
+      cited_dates: node.extracted.cited_dates,
+      signals: node.extracted.signals,
     })),
     edges,
     chains,

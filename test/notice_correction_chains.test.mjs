@@ -176,6 +176,23 @@ test("negative controls reject false joins, boilerplate supersede, and bad input
   assert.equal(ambiguous.summary.edge_count, 0);
 });
 
+test("batches above the 16-notice linker bound are withheld instead of truncated", () => {
+  const notices = [];
+  for (let index = 0; index < 17; index += 1) {
+    notices.push({
+      request_id: `202601010${String(index).padStart(2, "0")}`,
+      publication_date: "2026-01-02",
+      agency_name: "Agency A",
+      pin: "84125P0012",
+      evidence_text: "Correction notice.",
+    });
+  }
+  const withheld = linkCorrectionChains(notices);
+  assert.equal(withheld.status, "withheld");
+  assert.equal(withheld.reason, "exceeds_link_bound");
+  assert.equal(withheld.edges.length, 0);
+});
+
 test("self-reference and different-agency identical PIN are ignored by default", () => {
   const res = linkCorrectionChains([
     {
