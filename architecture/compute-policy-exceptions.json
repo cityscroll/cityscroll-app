@@ -1667,52 +1667,6 @@
     {
       "schema": "cityscroll.compute-policy-exception.v1",
       "path": "worker/src/admin.mjs",
-      "symbol": "handleAdminDigestWatchdog",
-      "owner": "digest-delivery",
-      "input_scale": {
-        "max_findings": 1,
-        "max_scopes": 1,
-        "unit": "recovery-hold repair findings per hourly check"
-      },
-      "budget": {
-        "value": 25,
-        "unit": "ms"
-      },
-      "rationale": "The hourly digest watchdog folds at most one recovery-hold finding into the existing repair queue. The queue helper loops a bounded list, and this caller passes one finding and one recovery scope.",
-      "evidence": {
-        "schema": "cityscroll.compute-policy-evidence.v1",
-        "measurement": {
-          "method": "within_budget",
-          "unit": "ms",
-          "input_digest": "9b4edbcc1b761c24b5726affa84d2064f86e6259e287c1098c9f859f0d190576",
-          "revisions": {
-            "incumbent": "51b1ca58b3d1114d5a376fde4310b582d12334d3",
-            "candidate": "convoy/digest-recovery-hold-monitor"
-          },
-          "engine_counts": {
-            "javascript": 1
-          },
-          "errors": 0,
-          "peak_memory": 0.386,
-          "samples": [
-            0.106583,
-            0.037417,
-            0.031125,
-            0.037,
-            0.166167,
-            0.044167,
-            0.037
-          ],
-          "median": 0.037417
-        }
-      },
-      "evidence_digest": "0e3f89910185e9f53649d7d7fa13450bf8acf2a96baae4a201335d9631655c30",
-      "expires_at": "2027-12-31",
-      "code_digest": "5a8a64c225b50f8e7768ec005cc748b2456d263c5b4cd9f22d3f55af5bc714f5"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "worker/src/admin.mjs",
       "symbol": "renderAdminStatsPage",
       "owner": "product-desk",
       "input_scale": {
