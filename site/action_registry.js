@@ -625,23 +625,159 @@
     };
   }
 
+  const COMMENT_WINDOW_ZONE = "America/New_York";
+  const COMMENT_WINDOW_EXCLUSIVE = new Set(["before", "until"]);
+  const COMMENT_WINDOW_INCLUSIVE = new Set(["by", "no later than"]);
+
+  function commentWindowZonedParts(instant) {
+    const fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: COMMENT_WINDOW_ZONE,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+    });
+    const bag = {};
+    for (const part of fmt.formatToParts(instant)) {
+      if (part.type !== "literal") bag[part.type] = part.value;
+    }
+    if (!bag.year || !bag.month || !bag.day) return null;
+    let hour = Number(bag.hour);
+    if (hour === 24) hour = 0;
+    return {
+      year: Number(bag.year),
+      month: Number(bag.month),
+      day: Number(bag.day),
+      hour,
+      minute: Number(bag.minute),
+      second: Number(bag.second),
+    };
+  }
+
+  function commentWindowCalendarDay(instant) {
+    const parts = commentWindowZonedParts(instant);
+    if (!parts) return null;
+    const two = (value) => String(value).padStart(2, "0");
+    return `${parts.year}-${two(parts.month)}-${two(parts.day)}`;
+  }
+
+  // One New York wall time maps to one instant. A spring-forward gap and a
+  // fall-back overlap both return null so the caller cannot pick a side.
+  function commentWindowWallEpoch(day, localTime) {
+    const date = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(day || ""));
+    const clock = /^(\d{2}):(\d{2})$/.exec(String(localTime || ""));
+    if (!date || !clock) return null;
+    const year = Number(date[1]);
+    const month = Number(date[2]);
+    const dom = Number(date[3]);
+    const hour = Number(clock[1]);
+    const minute = Number(clock[2]);
+    const matches = [];
+    for (const offsetHours of [-5, -4]) {
+      const epoch = Date.UTC(year, month - 1, dom, hour - offsetHours, minute, 0);
+      const parts = commentWindowZonedParts(new Date(epoch));
+      if (!parts) continue;
+      if (parts.year === year && parts.month === month && parts.day === dom
+        && parts.hour === hour && parts.minute === minute && parts.second === 0) {
+        matches.push(epoch);
+      }
+    }
+    return matches.length === 1 ? matches[0] : null;
+  }
+
+  function commentWindowPublishedClock(extraction) {
+    if (!extraction || !extraction.local_time || !extraction.day) return null;
+    const clock = /^(\d{2}):(\d{2})$/.exec(extraction.local_time);
+    const date = /^(\d{4})-(\d{2})-(\d{2})$/.exec(extraction.day);
+    if (!clock || !date) return null;
+    const hour24 = Number(clock[1]);
+    const minute = clock[2];
+    const suffix = hour24 >= 12 ? "p.m." : "a.m.";
+    const hour12 = hour24 % 12 || 12;
+    const monthName = CONTRACT_COMMENT_MONTH.split("|")[Number(date[2]) - 1];
+    if (!monthName) return null;
+    return `${monthName} ${Number(date[3])}, ${date[1]} at ${hour12}:${minute} ${suffix} America/New_York`;
+  }
+
+  function commentWindowReference(options) {
+    const opts = options || {};
+    if (opts.now == null) {
+      const today = String(opts.today || new Date().toISOString().slice(0, 10)).slice(0, 10);
+      return {
+        instant: null,
+        day: /^\d{4}-\d{2}-\d{2}$/.test(today) ? today : null,
+        clock_unreadable: !/^\d{4}-\d{2}-\d{2}$/.test(today),
+      };
+    }
+    const instant = opts.now instanceof Date ? opts.now : new Date(opts.now);
+    if (Number.isNaN(instant.getTime())) return {instant: null, day: null, clock_unreadable: true};
+    const day = commentWindowCalendarDay(instant);
+    if (!day) return {instant: null, day: null, clock_unreadable: true};
+    return {instant, day, clock_unreadable: false};
+  }
+
+  /**
+   * Date-only evidence stays a calendar comparison in America/New_York.
+   * A published clock closes on its operator: before/until at the instant,
+   * by/no later than one second after that instant. A missing clock, a missing
+   * operator, or an ambiguous daylight-saving wall time cannot open a submission.
+   */
+  function commentWindowDecision(deadline, extraction, reference) {
+    const extracted = extraction || {};
+    if (!deadline) return {closed: false, open_allowed: false, closes_at: null, reason: "no_deadline"};
+    const dayKnown = !!(reference && reference.day && /^\d{4}-\d{2}-\d{2}$/.test(reference.day));
+    const dayPast = dayKnown && deadline < reference.day;
+    if (!extracted.local_time) {
+      if (!dayKnown) return {closed: false, open_allowed: false, closes_at: null, reason: "clock"};
+      return {
+        closed: dayPast,
+        open_allowed: !dayPast,
+        closes_at: null,
+        reason: dayPast ? "date" : "date_open",
+      };
+    }
+    const operator = extracted.operator || null;
+    const exclusive = COMMENT_WINDOW_EXCLUSIVE.has(operator);
+    const inclusive = COMMENT_WINDOW_INCLUSIVE.has(operator);
+    const cutoff = commentWindowWallEpoch(deadline, extracted.local_time);
+    if (dayPast) return {closed: true, open_allowed: false, closes_at: null, reason: "date"};
+    if (!reference || reference.clock_unreadable || !reference.instant || cutoff == null || (!exclusive && !inclusive)) {
+      return {closed: false, open_allowed: false, closes_at: null, reason: "clock"};
+    }
+    const nowMs = reference.instant.getTime();
+    const closed = exclusive ? nowMs >= cutoff : nowMs > cutoff;
+    const closesAt = exclusive ? cutoff : cutoff + 1000;
+    return {
+      closed,
+      open_allowed: !closed,
+      closes_at: new Date(closesAt).toISOString(),
+      reason: closed ? "instant" : "instant_open",
+    };
+  }
+
   /**
    * Comment-window handoff for the "contract_comment" rail: submission destination when a
    * verified channel and an open deadline both exist, otherwise the official instructions.
    * Never a hearing/attend/calendar affordance — see compileActionRail's contract_comment
    * branch, which renders no calendar control for this kind (A2).
+   * Pass options.now as the reference instant. A date-only options.today still compares
+   * calendar days and does not invent a midnight close.
    */
   function contractCommentHandoff(matter, options) {
     const opts = options || {};
-    const today = String(opts.today || new Date().toISOString().slice(0, 10)).slice(0, 10);
     const evidence = contractPublicCommentEvidence(matter);
     if (!evidence) {
       return {system: "contract_comment_extracted", mode: "unknown", destination: null, has_fields: false};
     }
     const deadline = evidence.comment_deadline;
-    const closed = !!deadline && isPast(deadline, today);
-    const open = !closed && !!evidence.comment_url && !!deadline;
-    const mode = closed ? "closed" : open ? "comment_open" : "unknown";
+    const extraction = evidence.deadline_extraction || null;
+    const reference = commentWindowReference(opts);
+    const decision = commentWindowDecision(deadline, extraction, reference);
+    const open = decision.open_allowed && !!evidence.comment_url && !!deadline;
+    const mode = decision.closed ? "closed" : open ? "comment_open" : "unknown";
     return {
       system: "contract_comment_extracted",
       mode,
@@ -649,11 +785,99 @@
       comment_url: evidence.comment_url,
       comment_email: evidence.comment_email,
       comment_deadline: deadline,
-      deadline_extraction: evidence.deadline_extraction || null,
+      deadline_extraction: extraction,
+      published_clock: commentWindowPublishedClock(extraction),
+      closes_at: decision.closes_at,
+      time_zone: COMMENT_WINDOW_ZONE,
       official_notice_url: evidence.official_notice_url,
       original_section: evidence.original_section,
       original_type: evidence.original_type,
       has_fields: !!(evidence.comment_url || evidence.comment_email || deadline || evidence.official_notice_url),
+    };
+  }
+
+  function commentWindowVisualAgrees(root, handoff) {
+    if (!root || !handoff || typeof root.querySelector !== "function") return false;
+    const el = root.querySelector("[data-action]");
+    if (!el) return false;
+    const expected = handoff.mode === "comment_open"
+      ? "rule_comment_btn"
+      : handoff.mode === "closed"
+        ? "next_action_comment_closed"
+        : "read_official_notice";
+    return el.getAttribute("data-action") === expected;
+  }
+
+  /**
+   * Repaint a contract-comment action at its published instant and when the
+   * document becomes visible again (a suspended tab returning).
+   */
+  function installCommentWindowRefresh(target, matter, options) {
+    if (!target || typeof document === "undefined") throw new TypeError("comment window refresh needs a document target");
+    const opts = options || {};
+    const translate = typeof opts.t === "function" ? opts.t : (_key, fallback) => fallback;
+    let timer = 0;
+    let previousMode = null;
+
+    function currentNow() {
+      if (typeof opts.now === "function") return opts.now();
+      // determinism-lint: allow clock the open page reads the device instant only to compare it with the published New York deadline and to repaint at that boundary
+      return new Date();
+    }
+
+    function paint() {
+      const now = currentNow();
+      const handoff = contractCommentHandoff(matter, {now});
+      const actions = compileActionRail(matter, {now});
+      const primary = actions[0];
+      const label = translate(primary.label_key, primary.label);
+      target.replaceChildren();
+      let actionEl;
+      if (primary.delivery === "official_handoff" && primary.destination) {
+        actionEl = document.createElement("a");
+        actionEl.href = primary.destination;
+        actionEl.textContent = label;
+      } else {
+        actionEl = document.createElement("p");
+        actionEl.tabIndex = 0;
+        actionEl.textContent = label;
+      }
+      actionEl.id = "comment-window-action";
+      actionEl.setAttribute("data-action", primary.label_key);
+      target.appendChild(actionEl);
+      if (handoff.published_clock) {
+        const clock = document.createElement("p");
+        clock.id = "comment-window-clock";
+        clock.textContent = handoff.published_clock;
+        target.appendChild(clock);
+      }
+      target.dataset.mode = handoff.mode;
+      target.dataset.agrees = commentWindowVisualAgrees(target, handoff) ? "yes" : "no";
+      if (timer) clearTimeout(timer);
+      timer = 0;
+      if (handoff.mode === "comment_open" && handoff.closes_at) {
+        const delay = new Date(handoff.closes_at).getTime() - now.getTime();
+        if (delay > 0 && delay <= 48 * 60 * 60 * 1000) timer = setTimeout(paint, delay);
+      }
+      if (previousMode === "comment_open" && handoff.mode !== "comment_open" && typeof actionEl.focus === "function") {
+        actionEl.focus();
+      }
+      previousMode = handoff.mode;
+      return handoff;
+    }
+
+    function onReturn() {
+      if (document.visibilityState === "hidden") return;
+      paint();
+    }
+
+    document.addEventListener("visibilitychange", onReturn);
+    if (typeof window !== "undefined") window.addEventListener("pageshow", onReturn);
+    paint();
+    return function stopCommentWindowRefresh() {
+      if (timer) clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onReturn);
+      if (typeof window !== "undefined") window.removeEventListener("pageshow", onReturn);
     };
   }
 
@@ -681,7 +905,7 @@
       }));
     }
     if (guide.comment_deadline) {
-      steps.push(t("bid_guide_notice_due_step", {date: fdt(guide.comment_deadline)}));
+      steps.push(t("bid_guide_notice_due_step", {date: guide.published_clock || fdt(guide.comment_deadline)}));
     }
     steps.push(t("contract_comment_guide_consequence_step_html", {url: esc(CONTRACT_COMMENT_CONSEQUENCE_URL)}));
     return steps;
@@ -2372,7 +2596,7 @@
       // calendar control is ever rendered here (A2) — only a comment submission or a
       // pointer to the official instructions, each carrying the consider-before-award
       // consequence in its guide (A4).
-      const handoff = contractCommentHandoff(matter, {today});
+      const handoff = contractCommentHandoff(matter, {today, now: opts.now});
       // No custom heading_key: defaults to the existing "How to respond" guide heading.
       const guide = {
         ...handoff,
@@ -2675,6 +2899,8 @@
     franchiseHandoff,
     contractPublicCommentEvidence,
     contractCommentHandoff,
+    commentWindowVisualAgrees,
+    installCommentWindowRefresh,
     extractContractCommentDeadline,
     zoningStage,
     landHearingBody,
