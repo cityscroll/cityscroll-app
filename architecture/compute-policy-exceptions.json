@@ -1204,6 +1204,466 @@
       "expires_at": "2027-12-31",
       "code_digest": "9b11ad11cbcb263eb2beb44cb99e7350fd4eeabc1832eb410c51ac566cd0ebc3"
     },
+  {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/bid_class_batch.mjs",
+      "symbol": "sameBatchIds",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_openings": 3,
+        "max_pages": 16,
+        "max_lines": 80,
+        "max_classes": 8,
+        "unit": "published bid-tabulation lines"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Checks that an opt-in census names exactly the three published DCAS openings and rejects an adjacent pin or another series.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2eb0d8a4c20baa15f1b75d623d2a014111579f35aaea7b03abf25e6cddf8d9f2",
+          "revisions": {
+            "incumbent": "origin/main@6268b69237107f1fb44e204a928a84105528f7be",
+            "candidate": "convoy/extend-classes"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 6.258,
+          "samples": [
+            0.18475,
+            0.145625,
+            0.12475,
+            0.378583,
+            0.0905
+          ],
+          "median": 0.145625
+        }
+      },
+      "evidence_digest": "40473dfeaef0e09bb9980eb3721165c121fc3a02ca34d503e61ca5ad5a114267",
+      "expires_at": "2027-12-31",
+      "code_digest": "bae1848041d88290c487b44dc5689ee0054784cbfa95567ef83b835167819333"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/bid_class_batch.mjs",
+      "symbol": "pilotSummary",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_openings": 3,
+        "max_pages": 16,
+        "max_lines": 80,
+        "max_classes": 8,
+        "unit": "published bid-tabulation lines"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Copies the two retained opening controls into a short status record so a failed page or class keeps the reader on the source.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2eb0d8a4c20baa15f1b75d623d2a014111579f35aaea7b03abf25e6cddf8d9f2",
+          "revisions": {
+            "incumbent": "origin/main@6268b69237107f1fb44e204a928a84105528f7be",
+            "candidate": "convoy/extend-classes"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 6.258,
+          "samples": [
+            0.18475,
+            0.145625,
+            0.12475,
+            0.378583,
+            0.0905
+          ],
+          "median": 0.145625
+        }
+      },
+      "evidence_digest": "40473dfeaef0e09bb9980eb3721165c121fc3a02ca34d503e61ca5ad5a114267",
+      "expires_at": "2027-12-31",
+      "code_digest": "38e85883449716696b16bb8426138da2351a603ee39055fe92def0766e6a661d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/bid_class_batch.mjs",
+      "symbol": "headerColumns",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_openings": 3,
+        "max_pages": 16,
+        "max_lines": 80,
+        "max_classes": 8,
+        "unit": "published bid-tabulation lines"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Reads at most eight CLASS headings on one tabulation line and rejects a merged heading instead of guessing a class.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2eb0d8a4c20baa15f1b75d623d2a014111579f35aaea7b03abf25e6cddf8d9f2",
+          "revisions": {
+            "incumbent": "origin/main@6268b69237107f1fb44e204a928a84105528f7be",
+            "candidate": "convoy/extend-classes"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 6.258,
+          "samples": [
+            0.18475,
+            0.145625,
+            0.12475,
+            0.378583,
+            0.0905
+          ],
+          "median": 0.145625
+        }
+      },
+      "evidence_digest": "40473dfeaef0e09bb9980eb3721165c121fc3a02ca34d503e61ca5ad5a114267",
+      "expires_at": "2027-12-31",
+      "code_digest": "93ad21eefd4c0611c577ab3bb067c0c0786765f4f60bdf16f0283d03e5a21f2f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/bid_class_batch.mjs",
+      "symbol": "extractColumnClasses",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_openings": 3,
+        "max_pages": 16,
+        "max_lines": 80,
+        "max_classes": 8,
+        "unit": "published bid-tabulation lines"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Reads at most sixteen pages and eighty lines per opening, keeping a price, NO BID, blank, and corrected cell separate.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2eb0d8a4c20baa15f1b75d623d2a014111579f35aaea7b03abf25e6cddf8d9f2",
+          "revisions": {
+            "incumbent": "origin/main@6268b69237107f1fb44e204a928a84105528f7be",
+            "candidate": "convoy/extend-classes"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 6.258,
+          "samples": [
+            0.18475,
+            0.145625,
+            0.12475,
+            0.378583,
+            0.0905
+          ],
+          "median": 0.145625
+        }
+      },
+      "evidence_digest": "40473dfeaef0e09bb9980eb3721165c121fc3a02ca34d503e61ca5ad5a114267",
+      "expires_at": "2027-12-31",
+      "code_digest": "107855ad690bd8993e19e4fb6e533ff44d1c2a07c813000474ee4b10a87b1156"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/bid_class_batch.mjs",
+      "symbol": "syntheticPage",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_openings": 3,
+        "max_pages": 16,
+        "max_lines": 80,
+        "max_classes": 8,
+        "unit": "published bid-tabulation lines"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Rebuilds one opening's parsed rows into the column layout the retained page reader already checks.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2eb0d8a4c20baa15f1b75d623d2a014111579f35aaea7b03abf25e6cddf8d9f2",
+          "revisions": {
+            "incumbent": "origin/main@6268b69237107f1fb44e204a928a84105528f7be",
+            "candidate": "convoy/extend-classes"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 6.258,
+          "samples": [
+            0.18475,
+            0.145625,
+            0.12475,
+            0.378583,
+            0.0905
+          ],
+          "median": 0.145625
+        }
+      },
+      "evidence_digest": "40473dfeaef0e09bb9980eb3721165c121fc3a02ca34d503e61ca5ad5a114267",
+      "expires_at": "2027-12-31",
+      "code_digest": "0b5e7c9c4c0f3b75f9945b380dce42ca91115ddbd330372a4dc8961bf3119920"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/bid_class_batch.mjs",
+      "symbol": "keysFor",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_openings": 3,
+        "max_pages": 16,
+        "max_lines": 80,
+        "max_classes": 8,
+        "unit": "published bid-tabulation lines"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Builds one comparison key per parsed firm and class so a page, class, or cell mismatch withholds the census.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2eb0d8a4c20baa15f1b75d623d2a014111579f35aaea7b03abf25e6cddf8d9f2",
+          "revisions": {
+            "incumbent": "origin/main@6268b69237107f1fb44e204a928a84105528f7be",
+            "candidate": "convoy/extend-classes"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 6.258,
+          "samples": [
+            0.18475,
+            0.145625,
+            0.12475,
+            0.378583,
+            0.0905
+          ],
+          "median": 0.145625
+        }
+      },
+      "evidence_digest": "40473dfeaef0e09bb9980eb3721165c121fc3a02ca34d503e61ca5ad5a114267",
+      "expires_at": "2027-12-31",
+      "code_digest": "4d71e71bd8650bd44c2c101d2a574533cc9ff33426aeec85a9170bbd8fafc51f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/bid_class_batch.mjs",
+      "symbol": "censusFromVerified",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_openings": 3,
+        "max_pages": 16,
+        "max_lines": 80,
+        "max_classes": 8,
+        "unit": "published bid-tabulation lines"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Counts received and priced firms for each published class without assigning an award or a responsiveness judgment.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2eb0d8a4c20baa15f1b75d623d2a014111579f35aaea7b03abf25e6cddf8d9f2",
+          "revisions": {
+            "incumbent": "origin/main@6268b69237107f1fb44e204a928a84105528f7be",
+            "candidate": "convoy/extend-classes"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 6.258,
+          "samples": [
+            0.18475,
+            0.145625,
+            0.12475,
+            0.378583,
+            0.0905
+          ],
+          "median": 0.145625
+        }
+      },
+      "evidence_digest": "40473dfeaef0e09bb9980eb3721165c121fc3a02ca34d503e61ca5ad5a114267",
+      "expires_at": "2027-12-31",
+      "code_digest": "74f8fb55f33ab7f20c589bf315a9daf6105aea440403e585642de1e05bdaaa7e"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/bid_class_batch.mjs",
+      "symbol": "verifiedAgrees",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_openings": 3,
+        "max_pages": 16,
+        "max_lines": 80,
+        "max_classes": 8,
+        "unit": "published bid-tabulation lines"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Compares the column reading with the retained page reading and withholds the census when the two disagree.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2eb0d8a4c20baa15f1b75d623d2a014111579f35aaea7b03abf25e6cddf8d9f2",
+          "revisions": {
+            "incumbent": "origin/main@6268b69237107f1fb44e204a928a84105528f7be",
+            "candidate": "convoy/extend-classes"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 6.258,
+          "samples": [
+            0.18475,
+            0.145625,
+            0.12475,
+            0.378583,
+            0.0905
+          ],
+          "median": 0.145625
+        }
+      },
+      "evidence_digest": "40473dfeaef0e09bb9980eb3721165c121fc3a02ca34d503e61ca5ad5a114267",
+      "expires_at": "2027-12-31",
+      "code_digest": "47696b34b1e04be68f00ccbee6c304ae4dbdca327d44028d2cf494a713292417"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/bid_class_batch.mjs",
+      "symbol": "orderOpenings",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_openings": 3,
+        "max_pages": 16,
+        "max_lines": 80,
+        "max_classes": 8,
+        "unit": "published bid-tabulation lines"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Orders the three named openings by identifier before publication.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2eb0d8a4c20baa15f1b75d623d2a014111579f35aaea7b03abf25e6cddf8d9f2",
+          "revisions": {
+            "incumbent": "origin/main@6268b69237107f1fb44e204a928a84105528f7be",
+            "candidate": "convoy/extend-classes"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 6.258,
+          "samples": [
+            0.18475,
+            0.145625,
+            0.12475,
+            0.378583,
+            0.0905
+          ],
+          "median": 0.145625
+        }
+      },
+      "evidence_digest": "40473dfeaef0e09bb9980eb3721165c121fc3a02ca34d503e61ca5ad5a114267",
+      "expires_at": "2027-12-31",
+      "code_digest": "a564369193a1068a09d591b562bf10e00a180bb7fd76630b7d83c6348cd9cd31"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/bid_class_batch.mjs",
+      "symbol": "reconcileBidClassBatch",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_openings": 3,
+        "max_pages": 16,
+        "max_lines": 80,
+        "max_classes": 8,
+        "unit": "published bid-tabulation lines"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Censuses three DCAS 2026 class tabulations on one retained index snapshot and withholds the result when a page, class, file hash, or retained control does not reconcile.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2eb0d8a4c20baa15f1b75d623d2a014111579f35aaea7b03abf25e6cddf8d9f2",
+          "revisions": {
+            "incumbent": "origin/main@6268b69237107f1fb44e204a928a84105528f7be",
+            "candidate": "convoy/extend-classes"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 6.258,
+          "samples": [
+            0.18475,
+            0.145625,
+            0.12475,
+            0.378583,
+            0.0905
+          ],
+          "median": 0.145625
+        }
+      },
+      "evidence_digest": "40473dfeaef0e09bb9980eb3721165c121fc3a02ca34d503e61ca5ad5a114267",
+      "expires_at": "2027-12-31",
+      "code_digest": "00f4992d0a92711e43c81e66c9a4e6acaee770301368d23d5fcec557f0831420"
+    },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
       "path": "worker/src/admin.mjs",
