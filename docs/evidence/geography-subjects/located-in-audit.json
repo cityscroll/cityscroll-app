@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.geography_located_in_audit.v1",
-  "polygon_memberships": 6693,
-  "unique_geography_pairs": 6693,
-  "public_edges": 7616,
+  "polygon_memberships": 6824,
+  "unique_geography_pairs": 6824,
+  "public_edges": 7748,
   "evidence_only_edges": 78,
   "reconciled": true,
   "by_lens": {
@@ -84,9 +84,9 @@
       }
     },
     "meetings": {
-      "polygon_memberships": 5425,
-      "unique_geography_pairs": 5425,
-      "public_edges": 6359,
+      "polygon_memberships": 5556,
+      "unique_geography_pairs": 5556,
+      "public_edges": 6491,
       "evidence_only_edges": 67,
       "reconciled": true,
       "by_method": {
@@ -96,29 +96,29 @@
           "total": 1838
         },
         "cd_intersects_council": {
-          "public": 3257,
+          "public": 3259,
           "evidence_only": 37,
-          "total": 3294
+          "total": 3296
         },
         "parcel_membership": {
-          "public": 1164,
+          "public": 1302,
           "evidence_only": 0,
-          "total": 1164
+          "total": 1302
         },
         "matter_body_borough": {
-          "public": 65,
+          "public": 61,
           "evidence_only": 0,
-          "total": 65
-        },
-        "venue_line": {
-          "public": 5,
-          "evidence_only": 0,
-          "total": 5
+          "total": 61
         },
         "matter_title_place": {
-          "public": 19,
+          "public": 25,
           "evidence_only": 0,
-          "total": 19
+          "total": 25
+        },
+        "venue_line": {
+          "public": 4,
+          "evidence_only": 0,
+          "total": 4
         },
         "stamped": {
           "public": 0,
@@ -131,14 +131,14 @@
           "total": 2
         },
         "civic_address_pip": {
-          "public": 9,
+          "public": 0,
           "evidence_only": 3,
-          "total": 12
+          "total": 3
         }
       },
       "by_tier": {
-        "strong": 6343,
-        "derived": 16,
+        "strong": 6482,
+        "derived": 9,
         "weak": 67
       }
     },
@@ -187,7 +187,7 @@
       "land": 3,
       "property": 0,
       "rules": 90,
-      "meetings": 11,
+      "meetings": 10,
       "money": 42
     },
     "virtual": {
@@ -201,13 +201,13 @@
       "land": 0,
       "property": 0,
       "rules": 0,
-      "meetings": 35,
+      "meetings": 16,
       "money": 212
     }
   },
   "note": "Each polygon membership has at least one routed located_in candidate; distinct record×geography pairs reconcile to membership bags while separate venue and jurisdiction roles may share a pair. Citywide, virtual, and unlocated remain non-polygon buckets. Weak agency-HQ and vendor fallbacks remain evidence-only.",
   "boundary_vintage": "2026-11-02",
-  "built_at": "2026-12-21T17:36:47.664Z",
+  "built_at": "2026-12-21T20:21:10.690Z",
   "subject_counts": {
     "borough": 5,
     "community-district": 59,

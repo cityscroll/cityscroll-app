@@ -191,6 +191,19 @@ test("both halves of the refresh run the rebuild", () => {
   assert.match(daily, /did not verify; refusing to publish/, "a failed rebuild must withhold the pull request");
 });
 
+test("the refresh rebuilds the agency constellation lookup and records its pin", () => {
+  const registry = readRegistry(REPO_ROOT);
+  const step = registry.rebuild_sequence.find((entry) => entry.id === "agency-constellation-documents");
+  assert.deepEqual(step?.command, ["tools/build_agency_constellation_documents.mjs"]);
+  assert.ok(step.covers.includes("tools/build_agency_constellation_documents.mjs"));
+  assert.ok(step.after.includes("derived-json-build-boundary"));
+  const boundary = registry.rebuild_sequence.find((entry) => entry.id === "derived-json-build-boundary");
+  assert.equal(boundary.covers.includes("tools/build_agency_constellation_documents.mjs"), false);
+  assert.ok(publishedPaths(registry).includes("ops/first-class-refresh/lookup-tail-release-pin.json"));
+  const workflow = readFileSync(WORKFLOW, "utf8");
+  assert.match(workflow, /rebuild-committed-read-models\.mjs/);
+});
+
 test("the staffing-exams first-class artifact's rebuild steps are registered and ordered", () => {
   // tools/build_staffing_exams.mjs had no rebuild_sequence step at all, so
   // neither refresh path ever reran it: the refreshed open-competitive and
@@ -957,7 +970,6 @@ test("a release-group member may stop its Git commits; other derived datasets ma
     live.datasets.filter((dataset) => dataset.git_commit === false).map((dataset) => dataset.dataset_id).sort(),
     [
       "address-index",
-      "agency-constellation-lookup",
       "agency-entity-publication",
       "agency-fiscal-agency-index",
       "agency-fiscal-context",

@@ -10,6 +10,7 @@
  * development. The relationship fragments, lookup and identity report are
  * committed read models.
  */
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -863,6 +864,26 @@ export function buildAgencyConstellationMaterialization(sources = loadSources())
 const DEFERRED_VIEW_OMITTED_KEYS = new Set(["route_identity_report", "budget_requests"]);
 
 const STALE_REPORT_LIMIT = 20;
+const LOOKUP_TAIL_PIN = join(ROOT, "ops/first-class-refresh/lookup-tail-release-pin.json");
+const LOOKUP_PIN_DATASET = "agency-constellation-lookup";
+const LOOKUP_REPO_PATH = "site/data/agency_constellation_lookup.json";
+
+// CI restores this lookup from the pin before the freshness check. A refresh
+// that rewrites the lookup and leaves the pin on the previous bytes is
+// overwritten on the next check. Record the bytes the builder just wrote.
+function recordLookupPin(content, check) {
+  const pin = JSON.parse(readFileSync(LOOKUP_TAIL_PIN, "utf8"));
+  const dataset = pin.datasets.find((entry) => entry.dataset_id === LOOKUP_PIN_DATASET);
+  const file = dataset?.files?.find((entry) => entry.path === LOOKUP_REPO_PATH);
+  if (!file) throw new Error(`lookup-tail pin is missing ${LOOKUP_REPO_PATH}`);
+  const bytes = Buffer.from(content);
+  file.sha256 = createHash("sha256").update(bytes).digest("hex");
+  file.bytes = bytes.length;
+  if (check) {
+    return;
+  }
+  writeFileSync(LOOKUP_TAIL_PIN, `${JSON.stringify(pin, null, 2)}\n`);
+}
 
 export function isCommittedAgencyArtifact(path) {
   return path === LOOKUP || path === IDENTITY_REPORT || basename(path) === "relationships.json";
@@ -906,6 +927,8 @@ export function writeAgencyConstellationArtifacts({ check = false } = {}) {
       // determinism-lint: allow write non-check materialization output
       writeFileSync(path, content);
     }
+    const lookupContent = everything.find(([path]) => path === LOOKUP)?.[1];
+    if (lookupContent) recordLookupPin(lookupContent, check);
   }
 
   const stale = stalePaths.length;

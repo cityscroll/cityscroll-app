@@ -25,6 +25,10 @@
       "reason": "The regenerated route identity snapshot is checked by the site unit family."
     },
     {
+      "path": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "reason": "The agency constellation builder records the lookup bytes it writes. The freshness gate restores this pin, so the pin has to travel with the lookup."
+    },
+    {
       "path": "artifacts/capability-spine/remote-mcp.json",
       "reason": "The pinned client interoperability receipt contains the refreshed provider semantic hashes."
     },
@@ -295,7 +299,6 @@
         "tools/derived_json_build_boundary.mjs"
       ],
       "covers": [
-        "tools/build_agency_constellation_documents.mjs",
         "tools/build_keyword_search_index.mjs",
         "tools/build_organization_index.mjs",
         "tools/build_shared_procurement_read_model.mjs",
@@ -334,6 +337,19 @@
         "council-committee-proceedings",
         "project-agency-vendor-evidence"
       ]
+    },
+    {
+      "id": "agency-constellation-documents",
+      "command": [
+        "tools/build_agency_constellation_documents.mjs"
+      ],
+      "covers": [
+        "tools/build_agency_constellation_documents.mjs"
+      ],
+      "after": [
+        "derived-json-build-boundary"
+      ],
+      "note": "Rewrites the committed agency constellation lookup from the datasets the refresh just published and records that lookup's bytes on the lookup-tail pin. The freshness gate restores the pin before it re-derives the lookup, so a pin left on the previous bytes fails the refresh's own pull request."
     },
     {
       "id": "agency-demand-hierarchy",
