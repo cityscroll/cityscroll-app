@@ -128,7 +128,11 @@ another run may have rewritten.
 
 When unset, absent, or when the group is not listed in
 `CITYSCROLL_COHORT_PUBLISHER_GROUPS`, the asset skips without invoking the
-publisher and leaves the incumbent untouched. Refusals raise a non-retryable
+publisher and leaves the incumbent untouched. A run that has no
+`dagster/schedule_name` tag is a manual run: the step reports `skipped` with
+reason `manual run` and does not call the publisher, including from the
+unscheduled civic subgroup jobs. A scheduled run passes admission `scheduled`
+and the schedule name. Refusals raise a non-retryable
 `Failure`; `no_due_slot` no-ops succeed cleanly. [The cohort hook tests](tests/test_cohort_publisher.py)
 cover every group and refusal path, and [the isolation tests](tests/test_cohort_publish_isolation.py)
 run the full job with each of the four groups refusing in turn.

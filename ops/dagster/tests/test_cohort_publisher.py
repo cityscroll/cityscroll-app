@@ -110,7 +110,7 @@ class CohortPublisherHookTests(unittest.TestCase):
             )
             run_step.assert_not_called()
 
-    def test_invokes_publisher_for_scheduled_and_manual_runs(self) -> None:
+    def test_invokes_publisher_only_for_scheduled_runs(self) -> None:
         seen: list[list[str]] = []
 
         def capture(cmd: list[str], **kwargs) -> StepResult:
@@ -129,11 +129,11 @@ class CohortPublisherHookTests(unittest.TestCase):
         self.assertEqual(cmd[cmd.index("--workspace") + 1], str(self.workspace))
 
         manual_ctx = build_asset_context()
-        with mock.patch.object(assets, "run_step", side_effect=capture):
+        with mock.patch.object(assets, "run_step", side_effect=capture) as manual_run:
             out2 = assets._maybe_publish_cohort_head(manual_ctx, self.workspace, self._env("entity_geo"), "node", "entity_geo")
-        self.assertIsNotNone(out2)
-        self.assertEqual(seen[1][seen[1].index("--admission") + 1], "manual")
-        self.assertNotIn("--schedule", seen[1])
+        manual_run.assert_not_called()
+        self.assertEqual(out2, {"status": "skipped", "reason": "manual run", "admission": "manual"})
+        self.assertEqual(len(seen), 1)
 
     def test_noop_succeeds_and_refusal_raises_non_retryable_failure(self) -> None:
         ctx = build_asset_context(run_tags={"dagster/schedule_name": "full_civic_12h_schedule"})

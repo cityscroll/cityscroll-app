@@ -103,7 +103,10 @@ class ProducerCommitFromRunningCodeTest(unittest.TestCase):
 
     def _offer(self, kind: str, env: dict[str, str]):
         recorder = Recorder({str(path) for path in self.scripts.values()})
-        context = SimpleNamespace(log=mock.Mock(), run=SimpleNamespace(tags={}), run_id="0" * 32)
+        # Cohort publication is offered only from a scheduled run. The other
+        # publishers still accept a manual admission in this fixture.
+        tags = {"dagster/schedule_name": "full_civic_12h_schedule"} if kind == "cohort" else {}
+        context = SimpleNamespace(log=mock.Mock(), run=SimpleNamespace(tags=tags), run_id="0" * 32)
         with mock.patch.object(assets, "run_step", recorder):
             if kind == "checkbook":
                 result = assets._maybe_publish_checkbook_head(context, self.workspace, env, "node")

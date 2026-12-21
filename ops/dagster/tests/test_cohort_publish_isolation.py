@@ -157,7 +157,10 @@ class CohortPublishIsolationTest(unittest.TestCase):
             result = defs.resolve_job_def(full_civic_refresh_job.name).execute_in_process(
                 instance=instance,
                 raise_on_error=False,
-                tags={assets.OPTIONAL_REFRESH_CUTOFF_TAG: CUTOFF},
+                tags={
+                    assets.OPTIONAL_REFRESH_CUTOFF_TAG: CUTOFF,
+                    "dagster/schedule_name": "full_civic_12h_schedule",
+                },
             )
         return instance, result
 
