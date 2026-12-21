@@ -446,7 +446,8 @@ def _maybe_publish_procurement_head(
         tags = getattr(context, "run_tags", None) or {}
     schedule_name = tags.get("dagster/schedule_name")
     admission = tags.get("cityscroll/admission") or ("scheduled" if schedule_name else "manual")
-    run_key = tags.get("cityscroll/procurement_run_key") or f"manual-dagster-{context.run_id[:16]}"
+    run_prefix = "opv" if admission == "operator_verified" else "manual"
+    run_key = tags.get("cityscroll/procurement_run_key") or f"{run_prefix}-dagster-{context.run_id[:16].lower()}"
     origin = env.get("CITYSCROLL_PUBLIC_ORIGIN", "https://cityscroll.org").strip() or "https://cityscroll.org"
     receipt_path = Path(state_dir) / "last-procurement-delivery.json"
     # The App revision that built the inputs is passed beside the producer
@@ -525,12 +526,14 @@ def _maybe_publish_cohort_head(
 
     Gated on CITYSCROLL_COHORT_PUBLISHER_SCRIPT, CITYSCROLL_DATA_STATE_DIR,
     and membership in the comma-separated allowlist
-    CITYSCROLL_COHORT_PUBLISHER_GROUPS. A run with no Dagster schedule name is
-    a manual run: the publisher is not called, because a manual publication
-    cannot carry a provable receipt. The producer revision is read from the
-    script's own checkout (see `_resolve_producer_commit`) only for a scheduled
-    offer. Leaves the incumbent untouched when unconfigured, absent, skipped,
-    or reporting a no-op.
+    CITYSCROLL_COHORT_PUBLISHER_GROUPS. A plain manual run (no Dagster schedule
+    name and not explicitly tagged cityscroll/admission=operator_verified) is
+    skipped without invoking the publisher. An explicit operator_verified run
+    may offer a functional cutover proof without consuming a scheduled due
+    slot. The producer revision is read from the script's own checkout (see
+    `_resolve_producer_commit`) only when the offer proceeds. Leaves the
+    incumbent untouched when unconfigured, absent, skipped, or reporting a
+    no-op.
     """
     script = env.get("CITYSCROLL_COHORT_PUBLISHER_SCRIPT", "").strip()
     state_dir = env.get("CITYSCROLL_DATA_STATE_DIR", "").strip()
@@ -549,14 +552,19 @@ def _maybe_publish_cohort_head(
         tags = getattr(context, "run_tags", None) or {}
     schedule_name = tags.get("dagster/schedule_name")
     admission = tags.get("cityscroll/admission") or ("scheduled" if schedule_name else "manual")
-    if not schedule_name or admission != "scheduled":
+    is_operator_verified = admission == "operator_verified"
+    if not is_operator_verified and (not schedule_name or admission != "scheduled"):
         context.log.info(f"{group} fenced publisher skipped: manual run.")
         return {"status": "skipped", "reason": "manual run", "admission": "manual"}
 
     revision = _resolve_producer_commit(context, script, env, group)
     if revision is None:
         return {"status": "skipped", "code": PRODUCER_COMMIT_UNKNOWN}
-    run_key = tags.get(f"cityscroll/{group}_run_key") or f"manual-{group.replace('_', '-')}-{context.run_id[:16]}"
+    run_prefix = "opv" if is_operator_verified else "manual"
+    run_key = (
+        tags.get(f"cityscroll/{group}_run_key")
+        or f"{run_prefix}-{group.replace('_', '-')}-{context.run_id[:16].lower()}"
+    )
     origin = env.get("CITYSCROLL_PUBLIC_ORIGIN", "https://cityscroll.org").strip() or "https://cityscroll.org"
     receipt_path = Path(state_dir) / f"last-{group}-delivery.json"
 

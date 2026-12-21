@@ -413,6 +413,14 @@ class ProcurementPublisherHookTest(unittest.TestCase):
         })
         self.assertEqual(_flag(tagged.publisher_calls()[0], "--run-key"), "manual-procurement-0001")
 
+        opv = RecordedRun()
+        self._hook(dict(self.configured), opv, tags={"cityscroll/admission": "operator_verified"})
+        opv_cmd = opv.publisher_calls()[0]
+        self.assertEqual(_flag(opv_cmd, "--admission"), "operator_verified")
+        self.assertTrue(_flag(opv_cmd, "--run-key").startswith("opv-dagster-"))
+        self.assertRegex(_flag(opv_cmd, "--run-key"), PUBLISHER_RUN_KEY)
+        self.assertNotIn("--schedule", opv_cmd)
+
     def test_documents_come_from_the_verified_generation_never_the_worktree(self) -> None:
         # A file left in the worktree is not a published generation.
         for name in ("open_notice_document_listings.json", "procurement_documents.json"):
