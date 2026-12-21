@@ -18,6 +18,7 @@ import {
   filterAnalyticalContracts,
   normalizeAnalyticalContractRow,
   preserveAnalyticalProjectionQuery,
+  registrationLagDaysBetween,
   registrationTimingSummary,
 } from "../site/analytical_projection.mjs";
 import { resolveAgencyIdentity } from "../site/agency_identity.mjs";
@@ -26,6 +27,7 @@ import {
   BUYER_HISTORY_REPAIR_GUARD,
   BUYER_HISTORY_TIMING_STATES,
   CHECKBOOK_PASSPORT_DATE_CONFLICT_IDS,
+  buyerAgenciesMatch,
   buyerContractingHistory,
   buyerContractingHistoryCase,
   buyerContractingHistoryFailure,
@@ -464,6 +466,103 @@ describe("repair lineage", () => {
     assert.equal(second.item.repeat_count, 2);
     assert.equal(first.item.first_seen, second.item.first_seen);
     assert.equal([...storage.keys()].filter((key) => key.startsWith("ops:repair:item:")).length, 1);
+  });
+});
+
+describe("registration lag reconciliation", () => {
+  const THREE_BUYERS = [
+    "Department of Parks and Recreation",
+    "Department of Transportation",
+    "Department of Homeless Services",
+  ];
+
+  it("reports 619 positive lags and 174 over 30 days for the retained three-buyer cohort", () => {
+    const histories = THREE_BUYERS.map((buyer) => buyerContractingHistory(PROJECTION, {
+      agency: buyer,
+      registration_fiscal_year: 2026,
+    }));
+    const summed = histories.reduce((total, history) => {
+      total.positive += history.timing.positive_lag_count;
+      total.over30 += history.timing.over_30_day_count;
+      total.intermediate += history.timing.intermediate_positive_count;
+      total.eligible += history.timing.measured_contract_count;
+      total.unknown += history.timing.unknown_contract_count;
+      return total;
+    }, { positive: 0, over30: 0, intermediate: 0, eligible: 0, unknown: 0 });
+    const independent = { positive: 0, over30: 0, intermediate: 0, eligible: 0 };
+    for (const row of PROJECTION) {
+      if (row.registration_fiscal_year !== 2026) continue;
+      if (!THREE_BUYERS.some((buyer) => buyerAgenciesMatch(row.agency, buyer))) continue;
+      const lag = registrationLagDaysBetween(row.registration_date, row.start_date);
+      if (lag == null) continue;
+      independent.eligible += 1;
+      if (lag > 0) independent.positive += 1;
+      if (lag > 30) independent.over30 += 1;
+      if (lag > 0 && lag <= 30) independent.intermediate += 1;
+    }
+    assert.deepEqual(summed, {
+      positive: 619,
+      over30: 174,
+      intermediate: 445,
+      eligible: independent.eligible,
+      unknown: 0,
+    });
+    assert.equal(independent.positive, 619);
+    assert.equal(independent.over30, 174);
+    assert.equal(independent.intermediate, 445);
+    assert.equal(summed.eligible, summed.positive + (summed.eligible - summed.positive));
+    assert.ok(summed.eligible >= 445);
+    for (const history of histories) {
+      assert.equal(history.prefilter.registration_fiscal_year, 2026);
+      assert.equal(history.prefilter.award_method, null);
+      assert.equal(history.timing.positive_lag_count, history.timing.over_30_day_count + history.timing.intermediate_positive_count);
+      assert.equal(
+        history.timing.day_bands.before_start
+          + history.timing.day_bands.same_day
+          + history.timing.day_bands.one_through_thirty
+          + history.timing.day_bands.over_thirty,
+        history.timing.measured_contract_count,
+      );
+    }
+  });
+
+  it("filters by buyer, method, and registration year without changing date ownership", () => {
+    const expected = cohort("parks_construction_bid");
+    const sampleId = expected.contract_ids[0];
+    const owned = PROJECTION.find((row) => row.prime_contract_id === sampleId);
+    const history = buyerContractingHistory(PROJECTION, {
+      agency: expected.buyer,
+      registration_fiscal_year: 2026,
+      industry: expected.industry,
+      award_method: expected.award_method,
+    });
+    const kept = history.cases.find((entry) => entry.source_contract_id === sampleId);
+    assert.equal(history.contract_count, expected.contract_count);
+    assert.deepEqual(kept.date_observations, owned.date_ownership);
+    assert.equal(history.prefilter.award_method, expected.award_method);
+    assert.equal(history.prefilter.buyer, expected.buyer);
+    const repeated = PROJECTION.filter((row) => row.prime_contract_id === sampleId);
+    const withRepeatAndGap = [
+      ...PROJECTION,
+      { ...owned },
+      { ...owned, prime_contract_id: "CT-FRESH-MISSING", start_date: null, registration_lag_days: 12 },
+    ];
+    const refreshed = buyerContractingHistory(withRepeatAndGap, {
+      agency: expected.buyer,
+      registration_fiscal_year: 2026,
+      industry: expected.industry,
+      award_method: expected.award_method,
+    });
+    assert.equal(repeated.length, 1);
+    assert.equal(refreshed.contract_count, history.contract_count + 1);
+    assert.equal(refreshed.timing.unknown_contract_count, history.timing.unknown_contract_count + 1);
+    assert.equal(refreshed.timing.positive_lag_count, history.timing.positive_lag_count);
+    const gap = refreshed.cases.find((entry) => entry.source_contract_id === "CT-FRESH-MISSING");
+    assert.equal(gap.registration_lag_days, null);
+    assert.deepEqual(
+      refreshed.cases.find((entry) => entry.source_contract_id === sampleId).date_observations,
+      owned.date_ownership,
+    );
   });
 });
 

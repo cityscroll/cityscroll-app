@@ -27,8 +27,11 @@ import {
   filterAnalyticalContracts,
   groupAnalyticalContracts,
   normalizeAnalyticalContractRow,
+  REGISTRATION_BADGE_MIN_DAYS,
+  REGISTRATION_TIMING_PREFILTER,
   registrationLagDaysBetween,
   registrationTimingSummary,
+  registrationTimingView,
   registrationFiscalYear,
   vendorConcentration,
 } from "../site/analytical_projection.mjs";
@@ -230,14 +233,24 @@ describe("registered contract analytical projection contract", () => {
       total_contract_count: 4,
       eligible_contract_count: 3,
       missing_date_contract_count: 1,
+      conflicting_prime_date_contract_count: 0,
+      unknown_contract_count: 1,
       retroactive_contract_count: 1,
+      positive_lag_contract_count: 1,
+      over_30_day_contract_count: 0,
+      intermediate_positive_contract_count: 1,
       early_on_time_contract_count: 2,
       retroactive_share: 1 / 3,
+      positive_lag_share: 1 / 3,
+      over_30_day_share: 0,
       missing_date_share: 1 / 4,
       median_lag_days: 0,
       p75_lag_days: 11,
       p90_lag_days: 11,
+      day_bands: { before_start: 1, same_day: 1, one_through_thirty: 1, over_thirty: 0 },
       excluded_row_count: 1,
+      prefilter: REGISTRATION_TIMING_PREFILTER,
+      reconciled: true,
     });
     assert.deepEqual(filterAnalyticalContracts(rows, { retroactive: "true" }).map((row) => row.prime_contract_id), ["CT-AFTER"]);
     assert.match(analyticalDrillThroughHref({ agency: "Department of Timing", retroactive: true }), /retroactive=true/);
@@ -271,6 +284,103 @@ describe("registered contract analytical projection contract", () => {
     );
     assert.equal(Number(actual.retroactive_share), expected.retroactive_share);
     assert.equal(Number(actual.missing_date_share), expected.missing_date_share);
+  });
+
+  it("reconciles the positive-lag count with the over-30 badge on one prime-owned cohort", () => {
+    const day = (days) => new Date(Date.UTC(2024, 0, 1 + days)).toISOString().slice(0, 10);
+    const prime = (id, days, extra = {}) => ({
+      prime_contract_id: id,
+      contract_version: "1",
+      vendor_record_type: "Prime Vendor",
+      registration_date: day(days),
+      start_date: "2024-01-01",
+      ...extra,
+    });
+    const rows = [
+      prime("LAG-NEG", -1),
+      prime("LAG-ZERO", 0),
+      prime("LAG-ONE", 1),
+      prime("LAG-THIRTY", 30),
+      prime("LAG-THIRTY-ONE", 31),
+      {
+        prime_contract_id: "LAG-LEAP",
+        contract_version: "1",
+        vendor_record_type: "Prime Vendor",
+        start_date: "2024-02-29",
+        registration_date: "2024-03-01",
+      },
+      prime("LAG-ROLLOVER", 0, { registration_date: "2024-02-31" }),
+      prime("LAG-MISSING", 0, { start_date: null }),
+      prime("LAG-CONFLICT-A", 10),
+      prime("LAG-CONFLICT-A", 40, { registration_date: day(40) }),
+      prime("LAG-REPEAT", 5),
+      prime("LAG-REPEAT", 5),
+      prime("LAG-SUB", 12),
+      {
+        prime_contract_id: "LAG-SUB",
+        contract_version: "1",
+        vendor_record_type: "Sub Vendor",
+        start_date: "2024-01-01",
+        registration_date: day(90),
+      },
+      prime("LAG-V1", 4, { contract_version: "1" }),
+      prime("LAG-V1", 45, { contract_version: "2", registration_date: day(45) }),
+    ];
+    assert.equal(registrationLagDaysBetween("2024-03-01", "2024-02-29"), 1);
+    assert.equal(registrationLagDaysBetween("2024-02-31", "2024-01-01"), null);
+    const summary = registrationTimingSummary(rows);
+    const independent = {
+      positive: 0,
+      over30: 0,
+      intermediate: 0,
+      eligible: 0,
+    };
+    const cohort = new Map();
+    for (const row of rows) {
+      if (row.prime_contract_id === "LAG-CONFLICT-A") continue;
+      if (row.vendor_record_type === "Sub Vendor") continue;
+      if (row.registration_date === "2024-02-31" || row.start_date == null) continue;
+      const key = `${row.prime_contract_id}\u0000${row.contract_version}`;
+      cohort.set(key, registrationLagDaysBetween(row.registration_date, row.start_date));
+    }
+    for (const lag of cohort.values()) {
+      independent.eligible += 1;
+      if (lag > 0) independent.positive += 1;
+      if (lag > REGISTRATION_BADGE_MIN_DAYS) independent.over30 += 1;
+      if (lag > 0 && lag <= REGISTRATION_BADGE_MIN_DAYS) independent.intermediate += 1;
+    }
+    assert.equal(summary.positive_lag_contract_count, independent.positive);
+    assert.equal(summary.over_30_day_contract_count, independent.over30);
+    assert.equal(summary.intermediate_positive_contract_count, independent.intermediate);
+    assert.equal(summary.eligible_contract_count, independent.eligible);
+    assert.equal(summary.positive_lag_contract_count, 8);
+    assert.equal(summary.over_30_day_contract_count, 2);
+    assert.equal(summary.intermediate_positive_contract_count, 6);
+    assert.equal(summary.missing_date_contract_count, 2);
+    assert.equal(summary.conflicting_prime_date_contract_count, 1);
+    assert.equal(summary.unknown_contract_count, 3);
+    assert.equal(summary.day_bands.over_thirty + summary.day_bands.one_through_thirty + summary.day_bands.same_day + summary.day_bands.before_start, summary.eligible_contract_count);
+    assert.equal(summary.median_lag_days <= summary.p90_lag_days, true);
+    const withheld = summary.unknown_contract_count;
+    assert.equal(summary.eligible_contract_count + withheld, summary.total_contract_count);
+    const prior = {
+      total_contract_count: summary.total_contract_count,
+      eligible_contract_count: summary.eligible_contract_count,
+      missing_date_contract_count: summary.missing_date_contract_count,
+      retroactive_contract_count: summary.retroactive_contract_count,
+      early_on_time_contract_count: summary.early_on_time_contract_count,
+      retroactive_share: summary.retroactive_share,
+      missing_date_share: summary.missing_date_share,
+      median_lag_days: summary.median_lag_days,
+      p75_lag_days: summary.p75_lag_days,
+      p90_lag_days: summary.p90_lag_days,
+      excluded_row_count: summary.excluded_row_count,
+    };
+    assert.equal(registrationTimingView(prior).reconciled, false);
+    assert.equal(registrationTimingView(prior).retroactive_contract_count, prior.retroactive_contract_count);
+    assert.equal(registrationTimingView(summary, { projection_contract: "cityscroll.analytical_projection.v1" }).reconciled, true);
+    assert.equal(registrationTimingView(summary, { schema: "cityscroll.analytical_projection.v2" }).reconciled, false);
+    assert.equal(registrationTimingView(summary, { schema: "cityscroll.analytical_projection.v2" }).retroactive_contract_count, summary.retroactive_contract_count);
   });
 
   it("preserves linked agency and vendor scopes across the cold document-route handoff", () => {

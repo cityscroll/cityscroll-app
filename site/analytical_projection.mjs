@@ -179,27 +179,218 @@ function nearestRank(values, percentile) {
   return sorted[Math.max(0, Math.ceil(sorted.length * percentile) - 1)];
 }
 
+/** Contract badge line: a registration is past the badge only when the lag is greater than this many civil days. */
+export const REGISTRATION_BADGE_MIN_DAYS = 30;
+
+/**
+ * Cohort rule applied before any sort, page, or optional join.
+ * One exact prime contract and observed version. Prime-owned civil dates
+ * outrank subvendor dates. Missing dates and contradictory prime dates stay
+ * out of both rates.
+ */
+export const REGISTRATION_TIMING_PREFILTER = Object.freeze({
+  identity: "prime_contract_id+observed_contract_version",
+  date_rule: "prime_owned_civil_day",
+  positive_lag: "registration_lag_days > 0",
+  badge_lag: `registration_lag_days > ${REGISTRATION_BADGE_MIN_DAYS}`,
+  withheld_from_rates: Object.freeze(["missing_dates", "invalid_calendar_days", "contradictory_prime_dates"]),
+  order: "before_sort_pagination_and_optional_joins",
+});
+
+const PRIOR_REGISTRATION_TIMING_FIELDS = Object.freeze([
+  "total_contract_count",
+  "eligible_contract_count",
+  "missing_date_contract_count",
+  "retroactive_contract_count",
+  "early_on_time_contract_count",
+  "retroactive_share",
+  "missing_date_share",
+  "median_lag_days",
+  "p75_lag_days",
+  "p90_lag_days",
+  "excluded_row_count",
+]);
+
+function observedContractVersion(row) {
+  const version = row?.contract_version;
+  if (version == null || String(version).trim() === "") return "";
+  return String(version).trim();
+}
+
+function registrationCohortKey(row) {
+  const id = String(row?.prime_contract_id || "").trim();
+  if (!id) return null;
+  return `${id}\u0000${observedContractVersion(row)}`;
+}
+
+function vendorRecordType(row) {
+  return String(row?.vendor_record_type || row?.vendorRecordType || "").trim().toLowerCase();
+}
+
+function isPrimeDateOwner(row) {
+  if (vendorRecordType(row) === "prime vendor") return true;
+  return row?.date_ownership?.owner === "prime_vendor_slice";
+}
+
+function isSubvendorSlice(row) {
+  const type = vendorRecordType(row);
+  if (type === "sub vendor" || type === "subvendor") return true;
+  return row?.date_ownership?.owner === "subvendor_slice";
+}
+
+function publishedCivilLag(row) {
+  return registrationLagDaysBetween(
+    row?.registration_date ?? row?.registered,
+    row?.start_date ?? row?.start,
+  );
+}
+
+function primeDatesConflict(row) {
+  return row?.registration_prime_date_conflict === true
+    || row?.date_ownership?.prime_dates_conflict === true;
+}
+
+function observationsConflict(row) {
+  return Boolean(
+    row?.date_ownership?.conflicting_start_date_observations
+    || row?.date_ownership?.conflicting_registration_date_observations,
+  );
+}
+
+function classifyRegistrationRow(row) {
+  if (primeDatesConflict(row)) return { status: "conflicting", lag: null };
+  const lag = publishedCivilLag(row);
+  if (Number.isFinite(lag)) return { status: "eligible", lag };
+  // A conflict flag with no usable prime-owned pair means the prime dates
+  // were withheld. A subvendor disagreement that still has one prime pair
+  // is eligible above and is not reclassified here.
+  if (observationsConflict(row)) return { status: "conflicting", lag: null };
+  return { status: "missing", lag: null };
+}
+
+/**
+ * One prime-owned civil-day cohort. Repeated imports of the same contract and
+ * version collapse. A later observed version stays its own member. Subvendor
+ * dates never replace a prime pair. Two prime pairs that disagree are held
+ * out of both rates.
+ */
+export function reconcileRegistrationCohort(rows) {
+  const groups = new Map();
+  for (const row of Array.isArray(rows) ? rows : []) {
+    const key = registrationCohortKey(row);
+    if (!key) continue;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  }
+  const cohort = [];
+  for (const members of groups.values()) {
+    if (members.length === 1 && members[0]?.registration_cohort_status) {
+      cohort.push(members[0]);
+      continue;
+    }
+    const primes = members.filter(isPrimeDateOwner);
+    const neutrals = members.filter((row) => !isSubvendorSlice(row));
+    const dateOwners = primes.length ? primes : (neutrals.length ? neutrals : members);
+    const classified = dateOwners.map((row) => ({ row, ...classifyRegistrationRow(row) }));
+    const eligible = classified.filter((entry) => entry.status === "eligible");
+    const distinctPairs = new Set(eligible.map((entry) => `${entry.lag}`));
+    let status = "missing";
+    let lag = null;
+    let representative = dateOwners[0];
+    if (eligible.length && distinctPairs.size > 1) {
+      status = "conflicting";
+    } else if (eligible.length === 1 || distinctPairs.size === 1) {
+      status = "eligible";
+      lag = eligible[0].lag;
+      representative = eligible[0].row;
+    } else if (classified.some((entry) => entry.status === "conflicting")) {
+      status = "conflicting";
+    }
+    cohort.push({
+      ...representative,
+      registration_lag_days: status === "eligible" ? lag : null,
+      registration_cohort_status: status,
+      registration_prime_date_conflict: status === "conflicting",
+    });
+  }
+  return cohort;
+}
+
 export function registrationTimingSummary(rows) {
-  const uniqueRows = [...new Map((Array.isArray(rows) ? rows : [])
-    .filter((row) => row?.prime_contract_id)
-    .map((row) => [row.prime_contract_id, row])).values()];
-  const eligibleRows = uniqueRows.filter((row) => row.registration_lag_days != null && Number.isFinite(Number(row.registration_lag_days)));
+  const uniqueRows = reconcileRegistrationCohort(rows);
+  const eligibleRows = uniqueRows.filter((row) => row.registration_cohort_status === "eligible"
+    && Number.isFinite(Number(row.registration_lag_days)));
+  const conflictingCount = uniqueRows.filter((row) => row.registration_cohort_status === "conflicting").length;
+  const missingDateCount = uniqueRows.length - eligibleRows.length - conflictingCount;
   const lags = eligibleRows.map((row) => Number(row.registration_lag_days));
   const retroactiveCount = lags.filter((lag) => lag > 0).length;
-  const missingDateCount = uniqueRows.length - eligibleRows.length;
+  const overBadgeCount = lags.filter((lag) => lag > REGISTRATION_BADGE_MIN_DAYS).length;
+  const intermediateCount = lags.filter((lag) => lag > 0 && lag <= REGISTRATION_BADGE_MIN_DAYS).length;
+  const dayBands = {
+    before_start: lags.filter((lag) => lag < 0).length,
+    same_day: lags.filter((lag) => lag === 0).length,
+    one_through_thirty: intermediateCount,
+    over_thirty: overBadgeCount,
+  };
+  const unknownCount = missingDateCount + conflictingCount;
+  const share = (count) => (eligibleRows.length ? count / eligibleRows.length : null);
   return {
     total_contract_count: uniqueRows.length,
     eligible_contract_count: eligibleRows.length,
     missing_date_contract_count: missingDateCount,
+    conflicting_prime_date_contract_count: conflictingCount,
+    unknown_contract_count: unknownCount,
     retroactive_contract_count: retroactiveCount,
+    positive_lag_contract_count: retroactiveCount,
+    over_30_day_contract_count: overBadgeCount,
+    intermediate_positive_contract_count: intermediateCount,
     early_on_time_contract_count: lags.filter((lag) => lag <= 0).length,
-    retroactive_share: eligibleRows.length ? retroactiveCount / eligibleRows.length : null,
+    retroactive_share: share(retroactiveCount),
+    positive_lag_share: share(retroactiveCount),
+    over_30_day_share: share(overBadgeCount),
     missing_date_share: uniqueRows.length ? missingDateCount / uniqueRows.length : null,
+    // Signed nearest-rank median and nearest-rank p90 of the eligible lags.
+    // Negative, zero, and positive lags stay signed; withheld rows are absent.
     median_lag_days: nearestRank(lags, 0.5),
     p75_lag_days: nearestRank(lags, 0.75),
     p90_lag_days: nearestRank(lags, 0.9),
-    excluded_row_count: missingDateCount,
+    day_bands: dayBands,
+    excluded_row_count: unknownCount,
+    prefilter: REGISTRATION_TIMING_PREFILTER,
+    reconciled: true,
   };
+}
+
+/**
+ * Older saved summaries and a projection contract other than the current one
+ * stay on the prior positive-lag view. Missing reconciliation fields do not
+ * blank that view.
+ */
+export function registrationTimingView(summary, document = null) {
+  if (!summary || typeof summary !== "object") return null;
+  const prior = {};
+  for (const key of PRIOR_REGISTRATION_TIMING_FIELDS) {
+    if (Object.hasOwn(summary, key)) prior[key] = summary[key];
+  }
+  const release = document?.projection_contract || document?.schema || null;
+  const releaseMatches = release == null
+    || release === ANALYTICAL_PROJECTION_SCHEMA
+    || release === "cityscroll.analytics_registered_contracts.v1";
+  const bands = summary.day_bands;
+  const bandsSum = bands
+    ? Number(bands.before_start) + Number(bands.same_day) + Number(bands.one_through_thirty) + Number(bands.over_thirty)
+    : NaN;
+  const reconciled = releaseMatches
+    && summary.reconciled === true
+    && summary.positive_lag_contract_count === summary.retroactive_contract_count
+    && Number.isInteger(summary.over_30_day_contract_count)
+    && Number.isInteger(summary.intermediate_positive_contract_count)
+    && summary.positive_lag_contract_count === summary.over_30_day_contract_count + summary.intermediate_positive_contract_count
+    && bandsSum === summary.eligible_contract_count;
+  if (!reconciled) {
+    return { reconciled: false, population: "unreconciled", ...prior };
+  }
+  return { reconciled: true, population: "reconciled", ...summary };
 }
 
 export function groupAnalyticalContracts(rows, { groupBy = "agency", measure = "current", topN = 10 } = {}) {

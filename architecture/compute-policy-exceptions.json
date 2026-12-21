@@ -1427,6 +1427,96 @@
       "evidence_digest": "8f5c1b05393be4f957ad3e5a7ea9a5500f06b5b6d5f139239e4aad5343e9c501",
       "expires_at": "2027-12-31",
       "code_digest": "61f5507b39b7019bf540f1554e11a187e00bf82c607b224fe62bb02aeec968ef"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/analytical_projection.mjs",
+      "symbol": "reconcileRegistrationCohort",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 2000,
+        "unit": "registered-contract rows in one prime-owned cohort"
+      },
+      "budget": {
+        "value": 15,
+        "unit": "ms"
+      },
+      "rationale": "Registration timing groups one buyer cohort by prime contract and observed version, then keeps a single prime-owned civil-day lag. The grouping map and the per-group date pass are bounded by that cohort. Seven runs of 2000 synthetic rows measured a 3.0 ms median, under a 15 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "3ae116efb27aa9fdea0cd2b80049b734bb9688ad01146deaf06bfda3b9ba4676",
+          "revisions": {
+            "incumbent": "origin/main@bcc5754b0b3b1be510cab28a28dee0d6a6e1da34",
+            "candidate": "convoy/reconcile-lags"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 4.921,
+          "samples": [
+            9.433540999999991,
+            5.364666999999997,
+            5.671665999999988,
+            3.000124999999997,
+            1.727125000000001,
+            1.9454589999999996,
+            2.962291999999991
+          ],
+          "median": 3.000124999999997
+        }
+      },
+      "evidence_digest": "7a4c556ad9494e0bc4ad5473a27b9ede70de461efd4f8e549a94e57edc1bf42d",
+      "expires_at": "2027-12-31",
+      "code_digest": "1935419c20f7700f71f9049507c2944b795ae671feb30d34313ef21e09b6b0f1"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/buyer_contracting_history.mjs",
+      "symbol": "buyerContractingHistory",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 2000,
+        "unit": "registered-contract rows in one buyer history"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "Buyer history sorts the already reconciled cohort by signed lag before the optional case limit. The sort is the same ordering the page already applied, now over the prime-owned cohort. Seven runs of 2000 synthetic rows measured a 0.182 ms median, under a 5 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "3ae116efb27aa9fdea0cd2b80049b734bb9688ad01146deaf06bfda3b9ba4676",
+          "revisions": {
+            "incumbent": "origin/main@bcc5754b0b3b1be510cab28a28dee0d6a6e1da34",
+            "candidate": "convoy/reconcile-lags"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 0.097,
+          "samples": [
+            1.6828749999999957,
+            0.191250000000025,
+            0.1822920000000181,
+            0.30033299999999485,
+            0.16279199999999605,
+            0.1452499999999759,
+            0.14066600000001017
+          ],
+          "median": 0.1822920000000181
+        }
+      },
+      "evidence_digest": "8e1d8d091067f86f4ad82b12c734873bea868a1b6660006ff81f28e5c5a39842",
+      "expires_at": "2027-12-31",
+      "code_digest": "b868e37c591209db718fbe11e48aa3b3f5c6da32d0d32d943ce5a5514e1d7968"
     }
   ]
 }
