@@ -29,6 +29,7 @@
 //   node ops/first-class-refresh/rebuild-committed-read-models.mjs --check-registry
 //   node ops/first-class-refresh/rebuild-committed-read-models.mjs --published-paths
 
+import { prefetchHistory } from "../../ops/unit_history/prefetch.mjs";
 import { hostedReleasePins, resealAdvancedReleasePins, verifyReleasePins, withPublicationCheckpoint } from "../../tools/lib/refresh_publication.mjs";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
@@ -511,13 +512,16 @@ export const REBUILD_RECEIPT_PATH = ".artifacts/first-class-rebuild-receipt.json
 export const NON_BLOCKING_SKIP_REASONS = new Set([
   "visual_captures_skipped",
   "retained_release_pin",
+  "retained_release_expired",
 ]);
 
 // A hosted publication restores every pinned release after the rebuild. Re-running
 // the staffing builder against wall-clock today fails its source window, and a
 // successful run would still be thrown away after restamping tracked receipts.
 // Keep the verified generation while its open-window clock is inside the
-// artifact's hard maximum age. Past that age the step fails closed.
+// artifact's hard maximum age. Past that age the step keeps those same bytes and
+// records the expiry, but it does not block the other read models: the data
+// plane owns advancing this pin, and one stale pin must not freeze every dataset.
 export function retainedReleaseDecision(step, { releasePins, root, buildDay } = {}) {
   const output = step?.retained_release_output;
   if (!output || !releasePins?.has?.(output)) return null;
@@ -567,6 +571,20 @@ function takeRetainedRelease(step, { releasePins, root, env }) {
   if (!decision) return null;
   const tool = step.command[0];
   if (decision.status === "failed") {
+    const expired = decision.reason.includes("hard maximum");
+    if (expired) {
+      console.error(
+        `rebuild step ${step.id} kept its retained release past the hard maximum; other read models still rebuild (${decision.reason})`,
+      );
+      return {
+        id: step.id,
+        tool,
+        status: "skipped",
+        skip_reason: "retained_release_expired",
+        reason: decision.reason,
+        block: false,
+      };
+    }
     console.error(`rebuild step ${step.id} failed (${tool}): ${decision.reason}`);
     return { id: step.id, tool, status: "failed", reason: decision.reason, block: true };
   }
@@ -604,6 +622,14 @@ function takeRetainedRelease(step, { releasePins, root, env }) {
 // links that already used that list are joined again before the gate runs.
 // The file names stay in the snapshot's owner, which already publishes the links.
 
+export function hostedAdvanceableOutputs(registry, root = ROOT) {
+  const outputs = new Set(derivedReleaseOutputs(root));
+  for (const step of registry?.rebuild_sequence || []) {
+    for (const path of step.keeps_release_outputs || []) outputs.add(path);
+  }
+  return [...outputs];
+}
+
 export function derivedReleaseOutputs(root = ROOT) {
   const manifestPath = join(root, "warehouse/derived_json_build_manifest.json");
   // Scratch rebuild fixtures have no warehouse manifest and no derived pins to keep.
@@ -619,7 +645,7 @@ export function derivedReleaseOutputs(root = ROOT) {
 export function runRebuildSequence(registry, root, env, { inputBlockers = new Map(), isolatePublication, checkpoint, releasePins } = {}) {
   if (isolatePublication) {
     return withPublicationCheckpoint(root, publishedPaths(registry), finish =>
-      runRebuildSequence(registry, root, env, { inputBlockers, checkpoint: finish, releasePins }), releasePins, derivedReleaseOutputs(root));
+      runRebuildSequence(registry, root, env, { inputBlockers, checkpoint: finish, releasePins }), releasePins, hostedAdvanceableOutputs(registry, root));
   }
   assertExecutables(registry, root);
   const before = dirtyPaths(root);
@@ -888,6 +914,12 @@ export function verificationSpawnArgs(args, env = process.env) {
 export function verifyFreshnessTests(registry, root, env) {
   const results = [];
   for (const { family, cwd, args } of verificationCommands(registry, root)) {
+    if (family === "site-node") {
+      // The hosted checkout is blobless. History assertions fail closed until
+      // the same prefetch the site-node CI shard runs has fetched those blobs.
+      console.log("Prefetching site-node unit-test history before publication");
+      prefetchHistory({ root, family: "site-node", shard: 1, shardCount: 1, env });
+    }
     console.log(`Verifying ${family} freshness gates before publication`);
     const spawnArgs = verificationSpawnArgs(args, env);
     const result = spawnSync(process.execPath, spawnArgs, { cwd, stdio: "inherit", env: { ...env, CS10_SKIP_LIVE_CANARY: "true" } });
@@ -1018,7 +1050,7 @@ async function main(argv) {
   if (isolatePublication && verifiedPublication(registry, receipt) && rebuildProcessExitCode(receipt) === 0) {
     // The checkpoint keeps rebuilt derived outputs. Their pin was taken before
     // that rebuild, so authenticate the bytes this run actually produced.
-    resealAdvancedReleasePins(ROOT, releasePins, derivedReleaseOutputs(ROOT));
+    resealAdvancedReleasePins(ROOT, releasePins, hostedAdvanceableOutputs(registry, ROOT));
     verifyReleasePins(ROOT, releasePins);
     appendFileSync(env.GITHUB_OUTPUT, "publishable=true\n");
   }

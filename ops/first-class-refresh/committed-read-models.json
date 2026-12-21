@@ -76,7 +76,10 @@
       "after": [
         "publication-guard"
       ],
-      "note": "Re-materializes the person-votes lookup from the refreshed people-domain observations the roll-call refresh rewrites. Its serving bytes are a retained release pin, but the committed tree and freshness tests read the derived lookup after the data step."
+      "keeps_release_outputs": [
+        "site/data/person_votes_lookup.json"
+      ],
+      "note": "Re-materializes the person-votes lookup from the refreshed people-domain observations the roll-call refresh rewrites. Its serving bytes are a retained release pin, but the committed tree and freshness tests read the derived lookup after the data step. The hosted checkpoint must keep this rebuild instead of restoring the previous pin."
     },
     {
       "id": "procurement-code-manifest",
@@ -163,6 +166,10 @@
       "after": [
         "procurement-crosswalk",
         "pin-family-review"
+      ],
+      "keeps_release_outputs": [
+        "site/data/entity_intelligence_lookup.json",
+        "site/data/entity_intelligence_shards/passport_graph.json"
       ]
     },
     {
@@ -175,6 +182,10 @@
       ],
       "after": [
         "entity-intelligence"
+      ],
+      "keeps_release_outputs": [
+        "site/data/entity_intelligence_lookup.json",
+        "site/data/entity_intelligence_shards/passport_graph.json"
       ],
       "note": "Re-derives reviewed project-agency-vendor evidence and its property/entity attachments after the entity-intelligence step rebuilds the lookup from refreshed domain snapshots. Must precede the derived-JSON boundary because keyword search reads the attached entity_refs."
     },
@@ -197,6 +208,9 @@
       ],
       "covers": [
         "tools/build_legislative_matter_documents.mjs"
+      ],
+      "keeps_release_outputs": [
+        "site/data/legislative_matter_lookup.json"
       ],
       "after": [
         "publication-guard"
