@@ -103,7 +103,17 @@ schedules.
 The remaining five cohort release groups (`meetings`, `entity_geo`, `land_use`,
 `civic`, and `procurement_catalog`) share one opt-in hook
 (`_maybe_publish_cohort_head`). `procurement_catalog` is offered from
-`cohort_procurement`. The other four are offered from their own leaf steps in
+`cohort_procurement`. Before that offer, the same step materializes
+`site/data/analytics_performance_evidence.json`. The file is not in Git. When
+the registered-contract projection is already in the workspace, the analytical
+performance-evidence builder writes a fresh document. Otherwise the builder
+copies the release the public data plane is serving and keeps it only when the
+response digest matches the body. If that document is not materialized, only
+the `procurement_catalog` offer is skipped. The checkbook publisher, the
+procurement publisher, and this step's own result still complete, so the
+incumbent catalog publication is unchanged. The procurement fast clock and the
+full civic clock both run this step. The other four groups are offered from
+their own leaf steps in
 `full_civic_refresh_job`, each after the asset whose output it publishes:
 
 | Step | Runs after | Offers the group only when |
