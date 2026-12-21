@@ -79,6 +79,7 @@ import { consumeRecoveryJob, isDigestRecoveryJob } from "./lib/digest_recovery_c
 import {
   DESK_RELEASE_ROUTES, DESK_RELEASE_SUMMARY_ROUTE, handleDeskReleaseOwnerRoute,
 } from "./lib/desk_release_authorization.mjs";
+import { RECOVERY_HOLD_RELEASE_ROUTE, handleRecoveryHoldRelease } from "./lib/digest_recovery_hold_release.mjs";
 import { readPendingDarkHold } from "./digest_shadow_hold.mjs";
 import { recordDigestDeliveryReceipt, recordDigestDeliveryStarted, recordDigestQueueFailure, recordDigestShadowReceipt, recordInboundEmailReceipt } from "./reliability_watchdogs.mjs";
 import { redactEmail } from "./lib/subscriptions.mjs";
@@ -681,6 +682,7 @@ const worker = {
     // Owner decisions. No edition reader, transport or release operation is passed, so a
     // verified owner request is still refused as not activated.
     if (pathname === DESK_RELEASE_SUMMARY_ROUTE) return handleAdminDeskReleaseSummary(request, env);
+    if (pathname === RECOVERY_HOLD_RELEASE_ROUTE) return handleRecoveryHoldRelease(request, env);
     if (Object.hasOwn(DESK_RELEASE_ROUTES, pathname)) return handleDeskReleaseOwnerRoute(request, env);
     if (pathname === "/admin/recipient-suppressions/reconcile") return handleAdminRecipientSuppressionsReconcile(request, env);
     if (pathname === "/admin/watch-seen-membership") return handleAdminWatchSeenMembership(request, env);
