@@ -1798,24 +1798,35 @@ function vintageStamp(value) {
   return new Date(parsed).toISOString();
 }
 
+function laterStamp(current, next) {
+  if (!next) return current;
+  if (!current || next > current) return next;
+  return current;
+}
+
+function rowVintage(row) {
+  let newest = vintageStamp(row?.stamp_value);
+  const dates = row?.source_dates;
+  if (!dates || typeof dates !== "object") return newest;
+  const keys = Object.keys(dates);
+  for (let index = 0; index < keys.length; index += 1) {
+    newest = laterStamp(newest, vintageStamp(dates[keys[index]]));
+  }
+  return newest;
+}
+
 /** Newest input vintage, so an unchanged rebuild stamps the same built_at. */
 export function districtActivityBuiltAt(inputs = {}) {
-  const stamps = [];
-  const boundary = vintageStamp(inputs.boundaries?.boundary_vintage);
-  if (boundary) stamps.push(boundary);
-  for (const row of Object.values(inputs.districtCorpora || {})) {
-    const own = vintageStamp(row?.stamp_value);
-    if (own) stamps.push(own);
-    for (const value of Object.values(row?.source_dates || {})) {
-      const stamp = vintageStamp(value);
-      if (stamp) stamps.push(stamp);
-    }
+  let newest = vintageStamp(inputs.boundaries?.boundary_vintage);
+  const corpora = inputs.districtCorpora || {};
+  const keys = Object.keys(corpora);
+  for (let index = 0; index < keys.length; index += 1) {
+    newest = laterStamp(newest, rowVintage(corpora[keys[index]]));
   }
-  if (!stamps.length) {
+  if (!newest) {
     throw new Error("district activity rebuild has no input vintage to stamp built_at");
   }
-  stamps.sort();
-  return stamps[stamps.length - 1];
+  return newest;
 }
 
 export function buildDistrictActivity(opts = {}) {

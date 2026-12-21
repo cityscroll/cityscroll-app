@@ -28,6 +28,7 @@ import { hostedReleasePins, withPublicationCheckpoint } from "./lib/refresh_publ
 import {
   DEFER_GATED_PIN_INPUTS,
   deferredGatedInputFinding,
+  GATED_PIN_INPUTS,
   gatedInputSnapshots,
   restoreDeferredGatedInputs,
 } from "./lib/gated_release_outputs.mjs";
@@ -1130,19 +1131,9 @@ export function runRefreshCommands(registry, options = {}) {
         reason: `required input ${blockedBy} did not succeed; retained the last-known-good artifact`,
       });
     } else {
-      const deferGated = baseEnv[DEFER_GATED_PIN_INPUTS] === "1";
-      const gatedSnaps = deferGated ? gatedInputSnapshots(root, declared.map((artifact) => artifact.id)) : [];
       const result = spawnStep(command);
       status = result?.error || result?.status !== 0 ? "failed" : "succeeded";
       let reason = result?.reason;
-      if (deferGated && status === "succeeded") {
-        const restored = restoreDeferredGatedInputs(root, gatedSnaps);
-        if (restored.length) {
-          const finding = restored.map(deferredGatedInputFinding).join("; ");
-          reason = reason ? `${reason}; ${finding}` : finding;
-          console.log(finding);
-        }
-      }
       if (!result?.error && result?.status === GEOGRAPHY_HELD && kind === "acquisition"
         && command[1] === "tools/build_district_boundaries.mjs" && command.includes("--retain-unreviewed-generation")) {
         status = "skipped";
@@ -1391,8 +1382,33 @@ function main(argv = process.argv.slice(2)) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-  try { main(); } catch (error) {
+  // Restore after the whole hosted run. The command graph itself stays
+  // unchanged; the inputs are back before this process exits and Git commits.
+  const argv = process.argv.slice(2);
+  const deferGated = process.env[DEFER_GATED_PIN_INPUTS] === "1"
+    && (argv.includes("--run-due") || argv.includes("--run-all"));
+  const hostedRoot = resolve(option(argv, "--source-dir", ROOT));
+  const gatedIds = [];
+  if (deferGated) {
+    for (let index = 0; index < 8; index += 1) {
+      const input = GATED_PIN_INPUTS[index];
+      if (!input) break;
+      gatedIds.push(input.artifact_id);
+    }
+  }
+  const gatedSnaps = deferGated ? gatedInputSnapshots(hostedRoot, gatedIds) : [];
+  try {
+    main();
+  } catch (error) {
     console.error(error?.stack || error);
     process.exitCode = 1;
+  } finally {
+    if (gatedSnaps.length) {
+      const restored = restoreDeferredGatedInputs(hostedRoot, gatedSnaps);
+      if (restored.length) {
+        const finding = restored.map(deferredGatedInputFinding).join("; ");
+        console.log(finding);
+      }
+    }
   }
 }

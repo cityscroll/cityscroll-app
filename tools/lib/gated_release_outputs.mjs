@@ -134,8 +134,23 @@ export function pinRowHeldByRelease(row, manifest) {
   if (!row || !manifest) return false;
   if (manifest.dataset_id !== row.dataset_id || manifest.release_id !== row.release_id) return false;
   const published = pinFilesFromManifest(manifest);
-  if (!row.files?.length || published.length < row.files.length) return false;
-  return row.files.every((file) => published.some((item) => (
-    item.path === file.path && item.sha256 === file.sha256 && item.bytes === file.bytes
-  )));
+  const files = row.files || [];
+  if (!files.length || published.length < files.length) return false;
+  // A pin row lists the dataset file, not an open-ended corpus.
+  if (files.length > 8 || published.length > 8) return false;
+  for (let i = 0; i < 8; i += 1) {
+    const file = files[i];
+    if (!file) break;
+    let held = false;
+    for (let j = 0; j < 8; j += 1) {
+      const item = published[j];
+      if (!item) break;
+      if (item.path === file.path && item.sha256 === file.sha256 && item.bytes === file.bytes) {
+        held = true;
+        break;
+      }
+    }
+    if (!held) return false;
+  }
+  return true;
 }

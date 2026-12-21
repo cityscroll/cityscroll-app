@@ -308,6 +308,7 @@
         "tools/lib/community_district_digest.mjs",
         "tools/lib/district_activity.mjs",
         "tools/lib/district_weekly_digest.mjs",
+        "tools/lib/gated_release_outputs.mjs",
         "tools/lib/linked_release_generation.mjs",
         "tools/lib/near_you_membership_served_read.py",
         "tools/serve_near_you_capture.mjs",
@@ -1199,6 +1200,7 @@
         "tools/capture_related_public_bodies_evidence.py",
         "tools/capture_reviewed_institution_identity_evidence.py",
         "tools/lib/linked_release_generation.mjs",
+        "tools/lib/gated_release_outputs.mjs",
         "tools/refresh_retained_pin_generations.mjs",
         "worker/src/lib/data_plane_production_head.mjs"
       ],
@@ -1541,6 +1543,7 @@
         "tools/build_legislative_matter_documents.mjs",
         "tools/capture_phc04_legislative_consequence.mjs",
         "tools/lib/legislative_matter_lookup_checkout.mjs",
+        "tools/lib/gated_release_outputs.mjs",
         "tools/render_agenda_project_group_fixtures.mjs",
         "tools/render_legislative_matter_calendar_fixtures.mjs",
         "tools/render_legislative_matter_history_fixtures.mjs",
@@ -1809,6 +1812,7 @@
         "tools/build_cross_spine_shadow_census.mjs",
         "tools/build_notice_mandate_backlinks.mjs",
         "tools/build_process_conformance.mjs",
+        "tools/lib/gated_release_outputs.mjs",
         "tools/prepare_guide_preview.mjs"
       ],
       "served_reader_files": [

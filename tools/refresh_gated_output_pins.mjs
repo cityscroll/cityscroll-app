@@ -66,6 +66,73 @@ function parseJsonFile(file) {
   }
 }
 
+function pinSlot(slots, pinPath) {
+  for (let index = 0; index < 2; index += 1) {
+    if (slots[index].pin === pinPath) return slots[index];
+    if (slots[index].pin == null) {
+      slots[index].pin = pinPath;
+      return slots[index];
+    }
+  }
+  return null;
+}
+
+function samePinFiles(left, right) {
+  if (!left || !right || left.length !== right.length || left.length > 8) return false;
+  for (let i = 0; i < 8; i += 1) {
+    const file = left[i];
+    if (!file) break;
+    let found = false;
+    for (let j = 0; j < 8; j += 1) {
+      const item = right[j];
+      if (!item) break;
+      if (item.path === file.path && item.sha256 === file.sha256 && item.bytes === file.bytes) {
+        found = true;
+        break;
+      }
+    }
+    if (!found) return false;
+  }
+  return true;
+}
+
+function filesForPrior(priorFiles, publishedFiles) {
+  const files = [];
+  if (!priorFiles || priorFiles.length > 8 || publishedFiles.length > 8) return files;
+  for (let i = 0; i < 8; i += 1) {
+    const entry = priorFiles[i];
+    if (!entry) break;
+    let match = null;
+    for (let j = 0; j < 8; j += 1) {
+      const file = publishedFiles[j];
+      if (!file) break;
+      if (file.path === entry.path) {
+        match = file;
+        break;
+      }
+    }
+    if (match) files.push(match);
+  }
+  return files;
+}
+
+function datasetById(datasets, datasetId) {
+  for (let index = 0; index < 8; index += 1) {
+    const dataset = datasets[index];
+    if (!dataset) break;
+    if (dataset.dataset_id === datasetId) return dataset;
+  }
+  return null;
+}
+
+function rowForDataset(pin, datasetId) {
+  const entries = pin?.datasets || [];
+  for (let index = 0; index < entries.length; index += 1) {
+    if (entries[index]?.dataset_id === datasetId) return entries[index];
+  }
+  return null;
+}
+
 /**
  * Publish changed outputs and splice pin rows from the release manifest.
  * `publish` returns `{ ok, manifest }` and must not invent a digest.
@@ -77,17 +144,25 @@ export function proposeGatedOutputPins({
   publish,
   receiptPath = null,
 } = {}) {
-  const texts = new Map();
+  if (datasets.length > 8) throw new Error("gated pin cohort exceeds 8 outputs");
+  const slots = [{ pin: null, text: null }, { pin: null, text: null }];
   const rows = [];
-  for (const dataset of datasets) {
+  for (let index = 0; index < 8; index += 1) {
+    const dataset = datasets[index];
+    if (!dataset) break;
     const local = path.join(sourceRoot, dataset.path);
     if (!existsSync(local)) {
       rows.push({ dataset_id: dataset.dataset_id, status: "gap", reason: "the rebuilt output is not in the tree" });
       continue;
     }
-    if (!texts.has(dataset.pin)) texts.set(dataset.pin, readPinText(worktree, dataset.pin));
-    const pin = JSON.parse(texts.get(dataset.pin));
-    const prior = pin.datasets?.find((entry) => entry.dataset_id === dataset.dataset_id);
+    const slot = pinSlot(slots, dataset.pin);
+    if (!slot) {
+      rows.push({ dataset_id: dataset.dataset_id, status: "gap", reason: "the pin cohort uses more than two pin files" });
+      continue;
+    }
+    if (slot.text == null) slot.text = readPinText(worktree, dataset.pin);
+    const pin = JSON.parse(slot.text);
+    const prior = rowForDataset(pin, dataset.dataset_id);
     if (!prior) {
       rows.push({ dataset_id: dataset.dataset_id, status: "gap", reason: "the pin has no row for this dataset" });
       continue;
@@ -104,19 +179,17 @@ export function proposeGatedOutputPins({
       continue;
     }
     const publishedFiles = pinFilesFromManifest(manifest);
-    const files = prior.files.map((entry) => publishedFiles.find((file) => file.path === entry.path)).filter(Boolean);
+    const files = filesForPrior(prior.files, publishedFiles);
     if (files.length !== prior.files.length) {
       rows.push({ dataset_id: dataset.dataset_id, status: "gap", reason: "the release manifest does not cover the pin paths" });
       continue;
     }
-    const unchanged = prior.release_id === manifest.release_id
-      && prior.files.length === files.length
-      && prior.files.every((file) => files.some((item) => item.path === file.path && item.sha256 === file.sha256 && item.bytes === file.bytes));
+    const unchanged = prior.release_id === manifest.release_id && samePinFiles(prior.files, files);
     if (unchanged) {
       rows.push({ dataset_id: dataset.dataset_id, status: "unchanged", release_id: prior.release_id });
       continue;
     }
-    const updated = splicePinDataset(texts.get(dataset.pin), dataset.dataset_id, {
+    const updated = splicePinDataset(slot.text, dataset.dataset_id, {
       dataset_id: dataset.dataset_id,
       release_id: manifest.release_id,
       files,
@@ -125,7 +198,7 @@ export function proposeGatedOutputPins({
       rows.push({ dataset_id: dataset.dataset_id, status: "gap", reason: "the pin row could not be located" });
       continue;
     }
-    texts.set(dataset.pin, updated);
+    slot.text = updated;
     rows.push({
       dataset_id: dataset.dataset_id,
       status: "advanced",
@@ -133,15 +206,31 @@ export function proposeGatedOutputPins({
       previous_release_id: prior.release_id,
     });
   }
-  for (const [pinPath, text] of texts) {
-    if (rows.some((row) => row.status === "advanced" && datasets.find((dataset) => dataset.dataset_id === row.dataset_id)?.pin === pinPath)) {
-      // determinism-lint: allow write the owning builder advances its gated pin rows from a published manifest
-      writeFileSync(path.join(worktree, pinPath), text.endsWith("\n") ? text : `${text}\n`);
+  for (let slotIndex = 0; slotIndex < 2; slotIndex += 1) {
+    const slot = slots[slotIndex];
+    if (!slot.pin || slot.text == null) continue;
+    let advanced = false;
+    for (let rowIndex = 0; rowIndex < 8; rowIndex += 1) {
+      const row = rows[rowIndex];
+      if (!row) break;
+      if (row.status !== "advanced") continue;
+      const dataset = datasetById(datasets, row.dataset_id);
+      if (dataset?.pin === slot.pin) advanced = true;
     }
+    if (advanced) {
+      // determinism-lint: allow write the owning builder advances its gated pin rows from a published manifest
+      writeFileSync(path.join(worktree, slot.pin), slot.text.endsWith("\n") ? slot.text : `${slot.text}\n`);
+    }
+  }
+  let gap = false;
+  for (let rowIndex = 0; rowIndex < 8; rowIndex += 1) {
+    const row = rows[rowIndex];
+    if (!row) break;
+    if (row.status === "gap") gap = true;
   }
   const receipt = {
     schema: GATED_OUTPUT_PIN_RECEIPT_SCHEMA,
-    status: rows.some((row) => row.status === "gap") ? "gap" : "pinned",
+    status: gap ? "gap" : "pinned",
     datasets: rows,
   };
   writeReceipt(receiptPath, receipt);
@@ -154,12 +243,15 @@ export function checkGatedOutputPins({
   datasets = GATED_PIN_OUTPUTS,
   readManifest,
 } = {}) {
+  if (datasets.length > 8) throw new Error("gated pin cohort exceeds 8 outputs");
   const mismatched = [];
-  for (const dataset of datasets) {
+  for (let index = 0; index < 8; index += 1) {
+    const dataset = datasets[index];
+    if (!dataset) break;
     let row = null;
     try {
       const pin = JSON.parse(readPinText(worktree, dataset.pin));
-      row = pin.datasets?.find((entry) => entry.dataset_id === dataset.dataset_id) || null;
+      row = rowForDataset(pin, dataset.dataset_id);
     } catch (error) {
       mismatched.push({ dataset_id: dataset.dataset_id, reason: error.message });
       continue;
@@ -186,7 +278,7 @@ function spawnPublish(dataset, { sourceRoot, worktree, observedAt: vintage, env 
   const receiptFile = path.join(worktree, ".artifacts", `gated-output-pin-${dataset.dataset_id}.json`);
   mkdirSync(path.dirname(receiptFile), { recursive: true });
   const result = defaultSpawn(process.execPath, [
-    path.join(worktree, "tools/publish_data_release.mjs"),
+    path.join(worktree, "tools/gated_dataset_release.mjs"),
     ...r2,
     "--dataset", dataset.dataset_id,
     "--path", dataset.path,
@@ -216,7 +308,7 @@ function spawnReadManifest(datasetId, releaseId, { worktree, env }) {
   const receiptFile = path.join(worktree, ".artifacts", `gated-output-release-${datasetId}.json`);
   mkdirSync(path.dirname(receiptFile), { recursive: true });
   const result = defaultSpawn(process.execPath, [
-    path.join(worktree, "tools/publish_data_release.mjs"),
+    path.join(worktree, "tools/gated_dataset_release.mjs"),
     ...r2,
     "--show-release", datasetId,
     "--release-id", releaseId,
