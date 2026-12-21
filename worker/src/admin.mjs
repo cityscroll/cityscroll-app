@@ -45,7 +45,6 @@ import {
   runCatchUpDigests,
 } from "./alerts.mjs";
 import {
-  applyMonitorFindings,
   digestWatchdogSnapshot,
   emitMailExceptionAlerts,
   emitRecipientSuppressionFreshnessAlert,
@@ -57,6 +56,7 @@ import {
   recordSchedulerHeartbeat,
   recordDeskPublicationHeartbeat,
   schedulerWatchdogSnapshot,
+  applyMonitorFindings,
   dispatchRepairQueue,
   reportRepairResults,
   OPS_ALERT_HISTORY_KEY,
