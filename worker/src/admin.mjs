@@ -45,6 +45,7 @@ import {
   runCatchUpDigests,
 } from "./alerts.mjs";
 import {
+  applyMonitorFindings,
   digestWatchdogSnapshot,
   emitMailExceptionAlerts,
   emitRecipientSuppressionFreshnessAlert,
@@ -56,7 +57,6 @@ import {
   recordSchedulerHeartbeat,
   recordDeskPublicationHeartbeat,
   schedulerWatchdogSnapshot,
-  applyMonitorFindings,
   dispatchRepairQueue,
   reportRepairResults,
   OPS_ALERT_HISTORY_KEY,
@@ -283,6 +283,11 @@ export async function handleAdminDigestWatchdog(req, env, { now = new Date() } =
   if (!auth.ok) return auth.res;
   if (req.method !== "GET") return json({ error: "method" }, 405);
   const snapshot = await digestWatchdogSnapshot(env, { now });
+  const repair = await applyMonitorFindings(env, {
+    findings: snapshot.repair_findings,
+    recovered: snapshot.repair_recovered,
+    now,
+  });
   // A dead mail rail must alarm through HTTP/GitHub-red, not through itself.
   if (!snapshot.ok && !mailWatchdogHasMailFindings(snapshot.findings)) {
     await emitOpsAlertOnce(env, {
@@ -293,7 +298,19 @@ export async function handleAdminDigestWatchdog(req, env, { now = new Date() } =
       text: snapshot.findings.join("; "),
     });
   }
-  return json(snapshot, snapshot.ok ? 200 : 503);
+  let emergency = null;
+  if (snapshot.emergency) {
+    emergency = await emitOpsAlertOnce(env, {
+      guard: "production-emergency",
+      stage: "recovery-hold",
+      fingerprint: snapshot.repair_findings[0]?.signature || "digest-recovery-hold",
+      subject: "Digest recovery hold stopped subscriber mail",
+      findings: snapshot.repair_findings[0]?.findings || snapshot.findings,
+      emergency: { ...snapshot.emergency, verified_at: now.toISOString() },
+      now,
+    });
+  }
+  return json({ ...snapshot, repair_queue: repair, emergency_alert: emergency }, snapshot.ok ? 200 : 503);
 }
 
 // The raw scheduler receipt is readable at this route, so an alert about it can

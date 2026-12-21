@@ -57,6 +57,7 @@ export const REPAIR_FAILURE_CLASSES = Object.freeze([
   "digest-shadow-credential",
   "digest-shadow-degraded",
   "digest-shadow-started-stall",
+  "recovery-hold",
   "action-link-degraded",
   "stats-snapshot-missing",
   "missed-slot",
