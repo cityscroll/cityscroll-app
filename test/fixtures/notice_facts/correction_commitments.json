@@ -1,0 +1,421 @@
+{
+  "register_version": "notice-correction-commitments.v1",
+  "cutoff": "2026-12-20",
+  "population": "frozen_pilot",
+  "retrieval": {
+    "record_kind": "city_record_online_detail",
+    "retrieved_on": "2026-12-20",
+    "note": "Detail pages quoted below. A correction label is not an explicit commitment. Print-edition fulfillment was not in these records."
+  },
+  "candidates": [
+    {
+      "request_id": "20260330005",
+      "publication_date": "2026-04-07",
+      "applicable_due_date": "2026-04-16",
+      "label": "CORRECTED NOTICE",
+      "evidence_text": "CORRECTED NOTICE This is a notice that The Department of Youth & Community Development (DYCD) is seeking comments from the public about the two (2) proposed contract(s) below.",
+      "evidence_sha256": "94afa8b14bf1ef49e2e5bc9c5ce6e4c88eb3265a225154b4574f419379f3eb33",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260330005",
+      "vendor": null,
+      "synthetic": false,
+      "retrieved_on": "2026-12-20",
+      "record_kind": "city_record_online_detail"
+    },
+    {
+      "request_id": "20260415007",
+      "publication_date": "2026-04-21",
+      "applicable_due_date": "2026-04-29",
+      "label": "Corrected Notice",
+      "evidence_text": "Corrected Notice This is a notice that The Department of Youth & Community Development (DYCD) is seeking comments from the public about the nine (9) proposed contract(s) below.",
+      "evidence_sha256": "535909c50cabe1353edc30720ec6b1d7306c47c771956214ad5428a89f9dc655",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260415007",
+      "vendor": null,
+      "synthetic": false,
+      "retrieved_on": "2026-12-20",
+      "record_kind": "city_record_online_detail"
+    },
+    {
+      "request_id": "20260415013",
+      "publication_date": "2026-04-21",
+      "applicable_due_date": "2026-04-29",
+      "label": "Corrected Notice",
+      "evidence_text": "Corrected Notice This is a notice that The Department of Youth & Community Development (DYCD) is seeking comments from the public about the proposed contract below.",
+      "evidence_sha256": "d1760055cde9eac94dd0ec1f922e9dfc83db655b0182e8aa707da7ad2598f585",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260415013",
+      "vendor": null,
+      "synthetic": false,
+      "retrieved_on": "2026-12-20",
+      "record_kind": "city_record_online_detail"
+    },
+    {
+      "request_id": "20260415002",
+      "publication_date": "2026-04-22",
+      "applicable_due_date": "2026-04-29",
+      "label": "CORRECTED NOTICE",
+      "evidence_text": "CORRECTED NOTICE This is a notice that The Department of Youth & Community Development (DYCD) is seeking comments from the public about the proposed contract below.",
+      "evidence_sha256": "5c68cb340ca630720489f1b551ef180264345b1d5458e0a2f8ad0e0b892cacdb",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260415002",
+      "vendor": null,
+      "synthetic": false,
+      "retrieved_on": "2026-12-20",
+      "record_kind": "city_record_online_detail"
+    },
+    {
+      "request_id": "20260415003",
+      "publication_date": "2026-04-22",
+      "applicable_due_date": "2026-04-29",
+      "label": "CORRECTED NOTICE",
+      "evidence_text": "CORRECTED NOTICE This is a notice that The Department of Youth & Community Development (DYCD) is seeking comments from the public about the proposed contract below.",
+      "evidence_sha256": "5c68cb340ca630720489f1b551ef180264345b1d5458e0a2f8ad0e0b892cacdb",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260415003",
+      "vendor": null,
+      "synthetic": false,
+      "retrieved_on": "2026-12-20",
+      "record_kind": "city_record_online_detail"
+    },
+    {
+      "request_id": "20260415004",
+      "publication_date": "2026-04-22",
+      "applicable_due_date": "2026-04-29",
+      "label": "CORRECTED NOTICE",
+      "evidence_text": "CORRECTED NOTICE This is a notice that The Department of Youth & Community Development (DYCD) is seeking comments from the public about the thirty-four (34) proposed contract(s) below.",
+      "evidence_sha256": "3b404b848094db08fe00a0a3b335069ef72479101eea2aed3af3d637a02d47e6",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260415004",
+      "vendor": null,
+      "synthetic": false,
+      "retrieved_on": "2026-12-20",
+      "record_kind": "city_record_online_detail"
+    },
+    {
+      "request_id": "20260415005",
+      "publication_date": "2026-04-22",
+      "applicable_due_date": "2026-04-29",
+      "label": "CORRECTED NOTICE",
+      "evidence_text": "CORRECTED NOTICE This is a notice that The Department of Youth & Community Development (DYCD) is seeking comments from the public about the forty-five (45) proposed contract(s) below.",
+      "evidence_sha256": "fa96f9ca4f17eb2639978d792478a290718d29f242349cbad4f9dc2b6d5751af",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260415005",
+      "vendor": null,
+      "synthetic": false,
+      "retrieved_on": "2026-12-20",
+      "record_kind": "city_record_online_detail"
+    },
+    {
+      "request_id": "20260415008",
+      "publication_date": "2026-04-22",
+      "applicable_due_date": "2026-04-29",
+      "label": "CORRECTED NOTICE",
+      "evidence_text": "CORRECTED NOTICE This is a notice that The Department of Youth & Community Development (DYCD) is seeking comments from the public about the proposed contract below.",
+      "evidence_sha256": "5c68cb340ca630720489f1b551ef180264345b1d5458e0a2f8ad0e0b892cacdb",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260415008",
+      "vendor": null,
+      "synthetic": false,
+      "retrieved_on": "2026-12-20",
+      "record_kind": "city_record_online_detail"
+    },
+    {
+      "request_id": "20260415012",
+      "publication_date": "2026-04-22",
+      "applicable_due_date": "2026-04-29",
+      "label": "CORRECTED NOTICE",
+      "evidence_text": "CORRECTED NOTICE This is a notice that The Department of Youth & Community Development (DYCD) is seeking comments from the public about the proposed contract below.",
+      "evidence_sha256": "5c68cb340ca630720489f1b551ef180264345b1d5458e0a2f8ad0e0b892cacdb",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260415012",
+      "vendor": null,
+      "synthetic": false,
+      "retrieved_on": "2026-12-20",
+      "record_kind": "city_record_online_detail"
+    },
+    {
+      "request_id": "20260415028",
+      "publication_date": "2026-04-22",
+      "applicable_due_date": "2026-04-29",
+      "label": "Corrected Notice",
+      "evidence_text": "Corrected Notice This is a notice that The Department of Youth & Community Development (DYCD) is seeking comments from the public about the two (2) proposed contract(s) below.",
+      "evidence_sha256": "571ff0d283a504f1e006735e437667b6ba1c670e17891a9d6cb91a002aba71ff",
+      "source_url": "https://a856-cityrecord.nyc.gov/RequestDetail/20260415028",
+      "vendor": null,
+      "synthetic": false,
+      "retrieved_on": "2026-12-20",
+      "record_kind": "city_record_online_detail"
+    }
+  ],
+  "statements": [],
+  "editions": [],
+  "controls": [
+    {
+      "id": "seven_day_reopening",
+      "expected_state": "dismissed",
+      "expected_reason": "comment_window_reopening",
+      "candidate": {
+        "request_id": "boundary-reopen",
+        "publication_date": "2026-04-01",
+        "applicable_due_date": "2026-04-08",
+        "vendor": "Example Vendor",
+        "synthetic": true,
+        "evidence_text": "Comment period reopened for seven days.",
+        "source_url": "https://example.test/reopen"
+      },
+      "context": {
+        "statements": [
+          {
+            "speaker": "Agency notice",
+            "exact_text": "The comment period is reopened for seven days.",
+            "source_url": "https://example.test/reopen",
+            "commitment_date": "2026-04-01",
+            "covered_ids": [
+              "boundary-reopen"
+            ],
+            "original_issue": "boundary-reopen",
+            "successor_id": "boundary-reopen-2",
+            "original_publication_date": "2026-04-01",
+            "successor_publication_date": "2026-04-08",
+            "applicable_due_date": "2026-04-08",
+            "edition_coverage": "example editions",
+            "change_class": "comment_window",
+            "synthetic": true
+          }
+        ],
+        "editions": []
+      }
+    },
+    {
+      "id": "formatting_only",
+      "expected_state": "dismissed",
+      "expected_reason": "formatting_only",
+      "candidate": {
+        "request_id": "boundary-format",
+        "publication_date": "2026-04-01",
+        "applicable_due_date": "2026-04-20",
+        "synthetic": true,
+        "evidence_text": "Notice text.",
+        "source_url": "https://example.test/format"
+      },
+      "context": {
+        "statements": [
+          {
+            "speaker": "Agency notice",
+            "exact_text": "This corrects spacing only.",
+            "source_url": "https://example.test/format",
+            "commitment_date": "2026-04-01",
+            "covered_ids": [
+              "boundary-format"
+            ],
+            "original_issue": "boundary-format",
+            "successor_id": "boundary-format-2",
+            "original_publication_date": "2026-04-01",
+            "successor_publication_date": "2026-04-03",
+            "applicable_due_date": "2026-04-20",
+            "edition_coverage": "example editions",
+            "change_class": "formatting",
+            "synthetic": true
+          }
+        ],
+        "editions": [
+          {
+            "request_id": "boundary-format",
+            "text": "Provide services citywide.",
+            "covered_ids": [
+              "boundary-format"
+            ]
+          },
+          {
+            "request_id": "boundary-format-2",
+            "text": "Provide   services, citywide.",
+            "covered_ids": [
+              "boundary-format"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "withdrawal",
+      "expected_state": "dismissed",
+      "expected_reason": "withdrawal",
+      "candidate": {
+        "request_id": "boundary-withdraw",
+        "publication_date": "2026-04-01",
+        "applicable_due_date": "2026-04-20",
+        "synthetic": true,
+        "evidence_text": "Withdrawn.",
+        "source_url": "https://example.test/withdraw"
+      },
+      "context": {
+        "statements": [
+          {
+            "speaker": "Agency notice",
+            "exact_text": "The notice is withdrawn.",
+            "source_url": "https://example.test/withdraw",
+            "commitment_date": "2026-04-02",
+            "covered_ids": [
+              "boundary-withdraw"
+            ],
+            "original_issue": "boundary-withdraw",
+            "successor_id": "boundary-withdraw-2",
+            "original_publication_date": "2026-04-01",
+            "successor_publication_date": "2026-04-04",
+            "applicable_due_date": "2026-04-20",
+            "edition_coverage": "example editions",
+            "change_class": "withdrawal",
+            "synthetic": true
+          }
+        ],
+        "editions": [
+          {
+            "request_id": "boundary-withdraw-2",
+            "withdrawn": true,
+            "covered_ids": [
+              "boundary-withdraw"
+            ],
+            "text": "Withdrawn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "same_day_correction",
+      "expected_state": "dismissed",
+      "expected_reason": "same_day_correction",
+      "candidate": {
+        "request_id": "boundary-sameday",
+        "publication_date": "2026-04-02",
+        "applicable_due_date": "2026-04-20",
+        "synthetic": true,
+        "evidence_text": "Same day.",
+        "source_url": "https://example.test/sameday"
+      },
+      "context": {
+        "statements": [
+          {
+            "speaker": "Agency notice",
+            "exact_text": "This corrects the notice published today.",
+            "source_url": "https://example.test/sameday",
+            "commitment_date": "2026-04-02",
+            "covered_ids": [
+              "boundary-sameday"
+            ],
+            "original_issue": "boundary-sameday",
+            "successor_id": "boundary-sameday-2",
+            "original_publication_date": "2026-04-02",
+            "successor_publication_date": "2026-04-02",
+            "applicable_due_date": "2026-04-20",
+            "edition_coverage": "one edition",
+            "change_class": "scope",
+            "synthetic": true
+          }
+        ],
+        "editions": [
+          {
+            "request_id": "boundary-sameday",
+            "text": "Amount 10.",
+            "covered_ids": [
+              "boundary-sameday"
+            ]
+          },
+          {
+            "request_id": "boundary-sameday-2",
+            "text": "Amount 12.",
+            "covered_ids": [
+              "boundary-sameday"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unrelated_same_vendor",
+      "expected_state": "dismissed",
+      "expected_reason": "unrelated_same_vendor",
+      "candidate": {
+        "request_id": "boundary-unrelated",
+        "publication_date": "2026-04-02",
+        "applicable_due_date": "2026-04-20",
+        "vendor": "Shared Vendor",
+        "synthetic": true,
+        "evidence_text": "Different contract.",
+        "source_url": "https://example.test/unrelated"
+      },
+      "context": {
+        "statements": [
+          {
+            "speaker": "Agency notice",
+            "exact_text": "This corrects a different identifier.",
+            "source_url": "https://example.test/other",
+            "commitment_date": "2026-04-02",
+            "covered_ids": [
+              "other-contract"
+            ],
+            "vendor": "Shared Vendor",
+            "original_issue": "other-contract",
+            "successor_id": "other-contract-2",
+            "original_publication_date": "2026-04-01",
+            "successor_publication_date": "2026-04-05",
+            "applicable_due_date": "2026-04-20",
+            "edition_coverage": "example editions",
+            "change_class": "scope",
+            "synthetic": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "missing_issue",
+      "expected_state": "unknown",
+      "expected_reason": "missing_issue",
+      "candidate": {
+        "request_id": "boundary-missing-issue",
+        "publication_date": null,
+        "applicable_due_date": "2026-04-20",
+        "synthetic": true,
+        "evidence_text": "No issue date.",
+        "source_url": "https://example.test/missing"
+      },
+      "context": {
+        "statements": []
+      }
+    },
+    {
+      "id": "absent_due_date",
+      "expected_state": "unknown",
+      "expected_reason": "absent_due_date",
+      "candidate": {
+        "request_id": "boundary-no-due",
+        "publication_date": "2026-04-01",
+        "applicable_due_date": null,
+        "synthetic": true,
+        "evidence_text": "No due date.",
+        "source_url": "https://example.test/nodue"
+      },
+      "context": {
+        "statements": [
+          {
+            "speaker": "Agency notice",
+            "exact_text": "A later edition will correct this notice.",
+            "source_url": "https://example.test/nodue",
+            "commitment_date": "2026-04-01",
+            "covered_ids": [
+              "boundary-no-due"
+            ],
+            "original_issue": "boundary-no-due",
+            "successor_id": "boundary-no-due-2",
+            "original_publication_date": "2026-04-01",
+            "successor_publication_date": "2026-04-06",
+            "applicable_due_date": null,
+            "edition_coverage": "example editions",
+            "change_class": "scope",
+            "synthetic": true
+          }
+        ],
+        "editions": [
+          {
+            "request_id": "boundary-no-due-2",
+            "text": "Corrected amount.",
+            "covered_ids": [
+              "boundary-no-due"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
