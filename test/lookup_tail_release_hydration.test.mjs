@@ -121,6 +121,35 @@ test("a missing object falls back to the channel path and checks the release", a
   }
 });
 
+test("r2-group-head plane is accepted on channel fallback", async () => {
+  const body = Buffer.from('{"schema":"group-head"}\n');
+  const server = await withServer((request, response) => {
+    if (request.url.startsWith("/data/objects/")) {
+      response.writeHead(404);
+      response.end();
+      return;
+    }
+    response.writeHead(200, {
+      "x-cityscroll-data-plane": "r2-group-head",
+      "x-cityscroll-data-release": "process-conformance-lookup@20261213T160000Z-abcdef012345",
+    });
+    response.end(body);
+  });
+  try {
+    await withTempDir("lookup-tail-group-head", async (root) => {
+      const receipt = await hydrateLookupTailRelease({
+        root,
+        pinPath: writePin(root, pinFor(body)),
+        origin: server.origin,
+        disposableTree: true,
+      });
+      assert.equal(receipt.sources.path, 1);
+    });
+  } finally {
+    await server.close();
+  }
+});
+
 test("a non-R2 response is refused", async () => {
   const body = Buffer.from('{"schema":"pages"}\n');
   const server = await withServer((request, response) => {

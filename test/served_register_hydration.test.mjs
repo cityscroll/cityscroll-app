@@ -42,10 +42,10 @@ function servedRelease({ collectedAt = COLLECTED_AT, release = RELEASE, register
   return { manifest, shards, release };
 }
 
-function fakeFetch(served, { objectRoute = true, shardRelease = null, corrupt = null } = {}) {
+function fakeFetch(served, { objectRoute = true, shardRelease = null, corrupt = null, plane = "r2" } = {}) {
   const calls = [];
   const byDigest = new Map(Object.values(served.shards).map((body) => [digestOf(body), body]));
-  const headers = (release) => new Headers({ "x-cityscroll-data-plane": "r2", ...(release ? { "x-cityscroll-data-release": release } : {}) });
+  const headers = (release) => new Headers({ "x-cityscroll-data-plane": plane, ...(release ? { "x-cityscroll-data-release": release } : {}) });
   const fetchImpl = async (url) => {
     calls.push(url);
     const path = new URL(url).pathname;
@@ -83,6 +83,23 @@ test("the served registers are the entity_geo register members the data plane ro
     assert.equal(register.dir, `site/data/${name}`);
     assert.match(head, new RegExp(`"data/${name}/manifest\\.json": Object\\.freeze\\(\\{\\s*group: "entity_geo",\\s*datasetId: "${register.datasetId}"`));
   }
+});
+
+test("r2-group-head plane is accepted while non-data-plane responses remain refused", async () => {
+  await withTempDir("served-register-plane", async (root) => {
+    const served = servedRelease();
+    const ok = fakeFetch(served, { plane: "r2-group-head" });
+    const row = await hydrateServedRegister({ root, register: "irs_eo_bmf_ny", origin: ORIGIN, fetchImpl: ok.fetchImpl });
+    assert.equal(row.action, "hydrated");
+    assert.equal(row.register, "irs_eo_bmf_ny");
+    assertTreeEquals(root, served);
+
+    const bad = fakeFetch(served, { plane: "pages" });
+    await assert.rejects(
+      () => hydrateServedRegister({ root, register: "irs_eo_bmf_ny", origin: ORIGIN, fetchImpl: bad.fetchImpl }),
+      /not served by the data plane/,
+    );
+  });
 });
 
 test("an absent register is restored to exactly the served release", async () => {
