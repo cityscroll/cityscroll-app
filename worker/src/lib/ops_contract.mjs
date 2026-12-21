@@ -646,6 +646,12 @@ export const ADMIN_ROUTES = Object.freeze([
     description: "Read-only team view of owner decisions: counts by action and outcome, review states and chain integrity. No actor, request id, receipt, version or review id.",
   },
   {
+    path: "/admin/desk/recovery-hold/release",
+    methods: ["POST"],
+    auth: "DESK_OWNER_ASSERTION",
+    description: "Owner only. Names the pending recovery decision, records no catch-up, a short edition, or a full drain plus the owed-cancel receipt on the append-only ledger, then deletes the recovery marker. A request without a valid owner assertion is refused and the marker stays.",
+  },
+  {
     path: "/admin/digest-catchup",
     methods: ["POST"],
     auth: "ADMIN_KEY",

@@ -146,7 +146,7 @@ server. The Worker holds only public keys.
 | Signature | ES256, header `typ` `desk-owner-assertion+jws`, `kid` naming a policy key. |
 | Identity claims | `iss`, `aud` and `sub`. `sub` is the signed-in person's unique subject as verified by Desk, never an address typed or forwarded by a client. |
 | Lifetime | `iat` and `exp`, at most 120 seconds apart. `jti` is accepted once. |
-| Request binding | `act` (`review`, `test`, `release` or `audit-read`), `htm`, `htu` (the path), `bod` (SHA-256 hex of the exact body bytes) and `rid` (the request id header). |
+| Request binding | `act` (`review`, `test`, `release`, `audit-read` or `recovery-hold`), `htm`, `htu` (the path), `bod` (SHA-256 hex of the exact body bytes) and `rid` (the request id header). |
 | Release only | `confirm`: `{ version, receipt, audience_count }` copied from the test result the owner is looking at, in an assertion issued after that test finished. |
 
 | Route | Body | Result |
@@ -156,6 +156,7 @@ server. The Worker holds only public keys.
 | `POST /admin/desk/release/confirm` | `{ review_id }` | Releases the reviewed version once. |
 | `GET /admin/desk/release/audit` | none | The private decision log and its chain check. Owner only. |
 | `GET /admin/desk/release/summary` | none | Counts by action and outcome, review states and chain integrity. Operator key; no actor, request id, receipt or digest. |
+| `POST /admin/desk/recovery-hold/release` | `{ decision_id, choice, owed_cancel }` | Records `no_catch_up`, `short_edition` or `full_drain` and the owed-cancel receipt, then deletes the pending recovery marker. `no_catch_up` cancels the named owed rows. The other choices leave them owed. No mail is sent. |
 
 The version digest covers the sender, subject, both bodies, item ids, cadence, edition
 time, the audience, and the consent and hold reading. The Worker recomputes it from its

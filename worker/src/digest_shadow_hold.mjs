@@ -13,7 +13,7 @@ export const DIGEST_SHADOW_DARK_DAYS = 3;
 export const DIGEST_SHADOW_DEGRADED_CONTRACT = "digest-shadow-degraded-decision.v1";
 
 const DEGRADED_LATEST_KEY = "digest:shadow:degraded:latest";
-const DARK_HOLD_PENDING_KEY = "digest:shadow:dark-hold:pending";
+export const DARK_HOLD_PENDING_KEY = "digest:shadow:dark-hold:pending";
 const DEGRADED_ALERT_PREFIX = "digest:shadow:degraded:alerted:";
 const DEFAULT_RETRY_DELAYS_MS = Object.freeze([250, 1000]);
 
