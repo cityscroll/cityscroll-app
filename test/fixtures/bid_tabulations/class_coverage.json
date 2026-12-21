@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "calculation_version": 1,
+  "release": {
+    "index_url": "https://www1.nyc.gov/site/dcas/business/recent-citywide-bid-tabulations.page",
+    "index_sha256": "9e1aa8c1e1c7fcb81f3b22d077f901dd1665e54fb93b78c2c8970327a0a155fc",
+    "index_bytes": 42270
+  },
+  "openings": [
+    {
+      "opening_id": "85726B0012",
+      "index": {
+        "opening_date": "1/5/2026",
+        "title": "Paper, Multipurpose",
+        "href": "/assets/dcas/downloads/pdf/business/bidtabs/2026/85726B0012.pdf",
+        "source_url": "https://www1.nyc.gov/assets/dcas/downloads/pdf/business/bidtabs/2026/85726B0012.pdf",
+        "row_html": "<tr>\n<td data-label=\"Bid / EPIN Number\"><a title=\"Link to Bid / EPIN Number - 85726B0012\" href=\"/assets/dcas/downloads/pdf/business/bidtabs/2026/85726B0012.pdf\">85726B0012</a> (pdf)</td>\n<td data-label=\"Bid Opening Date\">1/5/2026</td>\n<td data-label=\"Bid Title\">Paper, Multipurpose</td>\n</tr>"
+      },
+      "pdf": {
+        "sha256": "56348dd2ba9a67b0a41cc67de521f37015569b9b962f22fb38c5035ea7d1419d",
+        "bytes": 80761,
+        "page_count": 1
+      },
+      "pages": [
+        "           NYC Department of Citywide Administrative Services\n                      Office of City Prourement\nEPIN:                                     85726B0012\nBid Title:                             Paper, Multipurpose\nBid Opening Date:                           1/5/2026\nProcurement Analyst                     Kevin Hernandez\n\nFOR INFORMATIONAL PURPOSES ONLY – SUBJECT TO VERIFICATION\n\nCLASS AWARD 1\n                      Vendors                                   Response Price\nFINESSE CREATIONS INC                                              NO BID\nCribProcure Inc                                                    NO BID\nWB MASON CO INC                                                 11,047,530.00\nSTAPLES CONTRACT & COMMERCIAL LLC                               11,546,100.00\nGO CREATIVE STUDIOS LLC                                         16,725,840.00\nSAVVY BUSINESS INC                                              25,719,000.00\nAgni Enterprises, LLC                                           26,119,770.00\n\n\nCLASS AWARD 2\n                     Vendors                                    Response Price\nWB MASON CO INC                                                  8,541,990.00\nFINESSE CREATIONS INC                                            8,590,500.00\nSTAPLES CONTRACT & COMMERCIAL LLC                                8,945,100.00\nCribProcure Inc                                                  9,747,000.00\nGO CREATIVE STUDIOS LLC                                         13,493,340.00\nSAVVY BUSINESS INC                                              16,488,000.00\nAgni Enterprises, LLC                                           21,028,650.00\n\f"
+      ],
+      "independent_tally": {
+        "classes": [
+          {
+            "class_id": "1",
+            "rows": [
+              {
+                "firm": "FINESSE CREATIONS INC",
+                "kind": "no_bid",
+                "page": 1,
+                "price": null
+              },
+              {
+                "firm": "CribProcure Inc",
+                "kind": "no_bid",
+                "page": 1,
+                "price": null
+              },
+              {
+                "firm": "WB MASON CO INC",
+                "kind": "priced",
+                "page": 1,
+                "price": "11,047,530.00"
+              },
+              {
+                "firm": "STAPLES CONTRACT & COMMERCIAL LLC",
+                "kind": "priced",
+                "page": 1,
+                "price": "11,546,100.00"
+              },
+              {
+                "firm": "GO CREATIVE STUDIOS LLC",
+                "kind": "priced",
+                "page": 1,
+                "price": "16,725,840.00"
+              },
+              {
+                "firm": "SAVVY BUSINESS INC",
+                "kind": "priced",
+                "page": 1,
+                "price": "25,719,000.00"
+              },
+              {
+                "firm": "Agni Enterprises, LLC",
+                "kind": "priced",
+                "page": 1,
+                "price": "26,119,770.00"
+              }
+            ]
+          },
+          {
+            "class_id": "2",
+            "rows": [
+              {
+                "firm": "WB MASON CO INC",
+                "kind": "priced",
+                "page": 1,
+                "price": "8,541,990.00"
+              },
+              {
+                "firm": "FINESSE CREATIONS INC",
+                "kind": "priced",
+                "page": 1,
+                "price": "8,590,500.00"
+              },
+              {
+                "firm": "STAPLES CONTRACT & COMMERCIAL LLC",
+                "kind": "priced",
+                "page": 1,
+                "price": "8,945,100.00"
+              },
+              {
+                "firm": "CribProcure Inc",
+                "kind": "priced",
+                "page": 1,
+                "price": "9,747,000.00"
+              },
+              {
+                "firm": "GO CREATIVE STUDIOS LLC",
+                "kind": "priced",
+                "page": 1,
+                "price": "13,493,340.00"
+              },
+              {
+                "firm": "SAVVY BUSINESS INC",
+                "kind": "priced",
+                "page": 1,
+                "price": "16,488,000.00"
+              },
+              {
+                "firm": "Agni Enterprises, LLC",
+                "kind": "priced",
+                "page": 1,
+                "price": "21,028,650.00"
+              }
+            ]
+          }
+        ],
+        "blank_pages": []
+      }
+    },
+    {
+      "opening_id": "85725B0111",
+      "index": {
+        "opening_date": "1/6/2026",
+        "title": "GRP Falcon Asphalt Repair Equipment Re-Ad",
+        "href": "/assets/dcas/downloads/pdf/business/bidtabs/2026/85725B0111.pdf",
+        "source_url": "https://www1.nyc.gov/assets/dcas/downloads/pdf/business/bidtabs/2026/85725B0111.pdf",
+        "row_html": "<tr>\n<td data-label=\"Bid / EPIN Number\"><a title=\"Link to Bid / EPIN Number - 85725B0111\" href=\"/assets/dcas/downloads/pdf/business/bidtabs/2026/85725B0111.pdf\">85725B0111</a> (pdf)</td>\n<td data-label=\"Bid Opening Date\">1/6/2026</td>\n<td data-label=\"Bid Title\">GRP Falcon Asphalt Repair Equipment Re-Ad</td>\n</tr>"
+      },
+      "pdf": {
+        "sha256": "2ed47f3d1de49ab2e542ae68a05123b7aafa1bd6e306b546fba0b51c9cb240eb",
+        "bytes": 250536,
+        "page_count": 2
+      },
+      "pages": [
+        "       NYC Department of Citywide Administrative Services\n                    Office of City Procurement\nEPIN:                                            85725B0111\nBid Title:                          GRP FALCON ASPHALT REPAIR EQUIPMENT RE-AD\n\nBid Opening Date:                                  /6/2026\nProcurement Analyst                      Anne-Sherley Almonor\n\nFOR INFORMATIONAL PURPOSES ONLY – SUBJECT TO VERIFICATION\n\n                   Vendors                                          Response Price\nMCGRATH MUNICIPAL EQUIPMENT LLC                                       $1,275,000.00\n\f",
+        "\f"
+      ],
+      "independent_tally": {
+        "classes": [
+          {
+            "class_id": null,
+            "rows": [
+              {
+                "firm": "MCGRATH MUNICIPAL EQUIPMENT LLC",
+                "kind": "priced",
+                "page": 1,
+                "price": "$1,275,000.00"
+              }
+            ]
+          }
+        ],
+        "blank_pages": [
+          2
+        ]
+      }
+    }
+  ]
+}
