@@ -26,6 +26,7 @@ import {
   filterAnalyticalContracts,
   registrationLagDaysBetween,
   registrationTimingSummary,
+  reconcileRegistrationCohort,
   analyticalDrillThroughHref,
 } from "./analytical_projection.mjs";
 import { readerDimensionValue } from "./analytical_projection_contract.mjs";
@@ -403,13 +404,22 @@ export function buyerContractingHistory(rows, options = {}) {
   // before any case limit.
   const matched = filterAnalyticalContracts(Array.isArray(rows) ? rows : [], filters)
     .filter((row) => buyerAgenciesMatch(row.agency, buyerLabel));
-  // The denominator is the deduplicated population, taken before any case
-  // limit. registrationTimingSummary already collapses to one row per exact
-  // contract id, so ten source slices of one contract count once.
-  const summary = registrationTimingSummary(matched);
-  const unique = [...new Map(matched
-    .filter((row) => row?.prime_contract_id)
-    .map((row) => [row.prime_contract_id, row])).values()];
+  // Reconcile one prime-owned civil day per contract and observed version
+  // before sort, pagination, or any optional destination join. Filtering does
+  // not change which dates own a row.
+  const unique = reconcileRegistrationCohort(matched);
+  const summary = registrationTimingSummary(unique);
+  const prefilter = {
+    buyer: buyerLabel,
+    registration_fiscal_year: Number.isInteger(fiscalYear) ? fiscalYear : null,
+    award_method: scope.award_method,
+    industry: scope.industry,
+    contract_amount_band: scope.contract_amount_band,
+    min_amount: scope.min_amount,
+    max_amount: scope.max_amount,
+    cohort_rule: summary.prefilter,
+    applied_before: "dedupe_sort_pagination_and_optional_joins",
+  };
   const sourceBuyerLabel = sourceOwnedBuyerLabel(unique, buyerLabel);
   const state = timingStateOf(summary);
   const measured = state === BUYER_HISTORY_TIMING_STATES.MEASURED
@@ -442,6 +452,7 @@ export function buyerContractingHistory(rows, options = {}) {
     registration_fiscal_year: Number.isInteger(fiscalYear) ? fiscalYear : null,
     scope,
     scope_is_narrowed: scopeIsNarrowed(scope),
+    prefilter,
     // The honest denominator: every matching registered contract, counted once.
     contract_count: summary.total_contract_count,
     timing: {
@@ -449,10 +460,20 @@ export function buyerContractingHistory(rows, options = {}) {
       measurable: measured,
       metric_meaning: BUYER_HISTORY_METRIC_MEANING,
       after_start_count: measured ? summary.retroactive_contract_count : UNAVAILABLE,
+      positive_lag_count: measured ? summary.positive_lag_contract_count : UNAVAILABLE,
+      over_30_day_count: measured ? summary.over_30_day_contract_count : UNAVAILABLE,
+      intermediate_positive_count: measured ? summary.intermediate_positive_contract_count : UNAVAILABLE,
       early_on_time_count: measured ? summary.early_on_time_contract_count : UNAVAILABLE,
       measured_contract_count: summary.eligible_contract_count,
       unmeasured_contract_count: summary.missing_date_contract_count,
+      conflicting_prime_date_contract_count: summary.conflicting_prime_date_contract_count,
+      unknown_contract_count: summary.unknown_contract_count,
       after_start_share: measured ? summary.retroactive_share : UNAVAILABLE,
+      positive_lag_share: measured ? summary.positive_lag_share : UNAVAILABLE,
+      over_30_day_share: measured ? summary.over_30_day_share : UNAVAILABLE,
+      day_bands: measured ? summary.day_bands : UNAVAILABLE,
+      median_lag_days: measured ? summary.median_lag_days : UNAVAILABLE,
+      p90_lag_days: measured ? summary.p90_lag_days : UNAVAILABLE,
     },
     cases: (caseLimit ? ordered.slice(0, caseLimit) : ordered)
       .map(buyerContractingHistoryCase).filter(Boolean),
@@ -496,16 +517,27 @@ export function buyerContractingHistoryFailure(options = {}) {
     registration_fiscal_year: Number.isInteger(fiscalYear) ? fiscalYear : null,
     scope,
     scope_is_narrowed: scopeIsNarrowed(scope),
+    prefilter: null,
     contract_count: UNAVAILABLE,
     timing: {
       state: BUYER_HISTORY_TIMING_STATES.NOT_MATERIALIZED,
       measurable: false,
       metric_meaning: BUYER_HISTORY_METRIC_MEANING,
       after_start_count: UNAVAILABLE,
+      positive_lag_count: UNAVAILABLE,
+      over_30_day_count: UNAVAILABLE,
+      intermediate_positive_count: UNAVAILABLE,
       early_on_time_count: UNAVAILABLE,
       measured_contract_count: UNAVAILABLE,
       unmeasured_contract_count: UNAVAILABLE,
+      conflicting_prime_date_contract_count: UNAVAILABLE,
+      unknown_contract_count: UNAVAILABLE,
       after_start_share: UNAVAILABLE,
+      positive_lag_share: UNAVAILABLE,
+      over_30_day_share: UNAVAILABLE,
+      day_bands: UNAVAILABLE,
+      median_lag_days: UNAVAILABLE,
+      p90_lag_days: UNAVAILABLE,
     },
     cases: [],
     case_total: UNAVAILABLE,

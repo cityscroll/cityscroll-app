@@ -15,6 +15,10 @@ import {
   deriveContractSignals,
   isContractSignalList,
 } from "../capabilities/procurement_contract_signals.mjs";
+import {
+  REGISTRATION_BADGE_MIN_DAYS,
+  registrationTimingSummary,
+} from "../capabilities/analytical_projection.mjs";
 import { lifecycleSpineFromDetail } from "../capabilities/procurement_lifecycle_spine_read.mjs";
 import { formatLifecycleAmount } from "../site/procurement_lifecycle_spine.mjs";
 import edgeWorker from "../site/pages_edge.mjs";
@@ -61,8 +65,16 @@ test("registration is retroactive only past the thirty-day line, and a decrease 
     startDate: "2024-01-01",
     registrationDate: new Date(Date.UTC(2024, 0, 1 + days)).toISOString().slice(0, 10),
   });
+  assert.equal(RETROACTIVE_REGISTRATION_MIN_DAYS, REGISTRATION_BADGE_MIN_DAYS);
   assert.equal(registered(RETROACTIVE_REGISTRATION_MIN_DAYS).length, 0);
   assert.equal(registered(RETROACTIVE_REGISTRATION_MIN_DAYS + 1).length, 1);
+  const summary = registrationTimingSummary([
+    { prime_contract_id: "AT-30", contract_version: "1", registration_date: "2024-01-31", start_date: "2024-01-01" },
+    { prime_contract_id: "AT-31", contract_version: "1", registration_date: "2024-02-01", start_date: "2024-01-01" },
+  ]);
+  assert.equal(summary.positive_lag_contract_count, 2);
+  assert.equal(summary.over_30_day_contract_count, 1);
+  assert.equal(summary.intermediate_positive_contract_count, 1);
   assert.equal(registered(-20).length, 0, "registered before the start is not retroactive");
   const down = deriveContractSignals({ valueDelta: { original_amount: 200, current_amount: 150, change_percent: -25 } });
   assert.deepEqual(down.map((signal) => signal.label), ["−25%"]);
