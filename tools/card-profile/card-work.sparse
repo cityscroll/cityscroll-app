@@ -899,6 +899,7 @@
 /site/reading-level-baseline.json
 /site/record_address_resolution_cache.mjs
 /site/record_location_memberships.mjs
+/site/registered_value_reporting_record.mjs
 /site/regulatory_agenda.mjs
 /site/regulatory_agenda_document.mjs
 /site/rendered_copy_lint.mjs
