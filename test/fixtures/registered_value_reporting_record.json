@@ -1,0 +1,28 @@
+{
+  "schema": "cityscroll.registered_value_reporting_record_fixture.v1",
+  "agency": "DCAS Division of Municipal Supply Service",
+  "as_of": "2026-11-10",
+  "selected_period": { "start": "2021-07-01", "end": "2026-11-10", "end_inclusive": true },
+  "release_id": "checkbook-registered-expense-2026-11-10",
+  "ledger_cutoff": "2026-11-10",
+  "subjects": [
+    { "prime_contract_id": "CT1-857-20228800365", "contract_version": "3", "label": "Firematic" },
+    { "prime_contract_id": "CT1-850-20228802305", "contract_version": "4", "label": "TAMEER" }
+  ],
+  "expected": {
+    "firematic_delta_cents": 4968978,
+    "firematic_original": "158997.84",
+    "firematic_current": "208687.62",
+    "tameer_delta_cents": 33652268,
+    "tameer_explained": "26112.93",
+    "tameer_residual": "310409.75"
+  },
+  "correction": {
+    "as_of": "2026-12-01",
+    "current_registered_amount": 208687.63
+  },
+  "dismissal": {
+    "reason": "The dated action accounts for the registered change in this file.",
+    "dismissed_on": "2026-11-12"
+  }
+}
