@@ -1427,6 +1427,51 @@
       "evidence_digest": "8f5c1b05393be4f957ad3e5a7ea9a5500f06b5b6d5f139239e4aad5343e9c501",
       "expires_at": "2027-12-31",
       "code_digest": "61f5507b39b7019bf540f1554e11a187e00bf82c607b224fe62bb02aeec968ef"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/action_registry.js",
+      "symbol": "<anonymous>",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_bytes": 4096,
+        "unit": "bounded published notice text bytes per extractor call"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "The browser and Worker shared action registry is one UMD factory unit, so the diff-aware gate attributes the whole factory to one unit. The new comment-deadline extractor scans one published notice (at most 4 KiB) with bounded operator, date, and clock regex work; the unit's other repeated-regex loops predate this change. Measured extraction over eight representative notices stays far below the 25 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "82dd2c13406518edc2bfa1c598bdd6dcd08b281bc3f4ca49e4d6a161ddda1bbb",
+          "revisions": {
+            "incumbent": "origin/main@ba46fa992e373192fdf6e9ac2316bcb98313f2cb",
+            "candidate": "convoy/parse-deadlines"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 5.951,
+          "samples": [
+            0.07804199999999994,
+            0.048292,
+            0.046875,
+            0.04979099999999903,
+            0.04449999999999932,
+            0.0431670000000004,
+            0.04295899999999975
+          ],
+          "median": 0.046875
+        }
+      },
+      "evidence_digest": "3c39fda2141b49f87dc4603e2f5e47e5603dc080726301d460b07a2040281620",
+      "expires_at": "2027-12-31",
+      "code_digest": "39ea432ed67766955c0ac706d1132bb64fdf75a88c9c193e21eb2d49fc1a6326"
     }
   ]
 }

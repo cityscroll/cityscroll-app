@@ -236,20 +236,23 @@
   // real hearing (including one that predates the process change) is never relabeled.
   const CONTRACT_AWARD_HEARING_FAMILY_RE = /contract award hearing|public comment.+contract award/i;
   const CONTRACT_COMMENT_LANGUAGE_RE = /\b(?:seeking|invit(?:e|ing)|accepting|requesting)\b[^.\n]{0,60}\bcomments?\b|\bcomments?\b[^.\n]{0,60}\b(?:invited|accepted|welcome|requested)\b/i;
-  // A bounded, lazy gap (not tight adjacency) between "comment(s)" and the deadline clause
+  // A bounded gap on one line between "comment(s)" and the deadline operator
   // tolerates an intervening submission channel — "comments may be submitted at
-  // <url> before <date>" — while the 140-char cap still keeps this label-bound rather
-  // than picking up an unrelated "before" elsewhere in a long notice. [\s\S], not
-  // [^.\n]: a URL's own dots must not break the span.
-  const CONTRACT_COMMENT_DEADLINE_RE = new RegExp(
-    "\\bcomments?\\b[\\s\\S]{0,140}?\\b(?:before|by|until|no\\s+later\\s+than)\\s+"
-    + "((?:January|February|March|April|May|June|July|August|September|October|November|December)"
-    + "\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4}|\\d{1,2}[/-]\\d{1,2}[/-](?:\\d{2}|\\d{4}))",
-    "i",
-  );
+  // <url> before <date>" — while the cap still keeps this label-bound. The gap
+  // stays on one line so adjacent HTML fields cannot form a clause. A URL's dots
+  // are allowed; a contract term, bid, or generic due date in the gap is not.
+  const CONTRACT_COMMENT_DEADLINE_LEAD_RE = /\bcomments?\b([^\n]{0,180}?)\b(before|by|until|no\s+later\s+than)\s+/gi;
+  const CONTRACT_COMMENT_MONTH = "January|February|March|April|May|June|July|August|September|October|November|December";
+  const CONTRACT_COMMENT_WEEKDAY = "Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday";
+  const CONTRACT_COMMENT_DATE_TOKEN = `(?:(?:${CONTRACT_COMMENT_WEEKDAY})\\s*,?\\s+)?(?:(?:${CONTRACT_COMMENT_MONTH})\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4}|\\d{1,2}[/-]\\d{1,2}[/-](?:\\d{2}|\\d{4}))`;
+  const CONTRACT_COMMENT_CLOCK_RE = /^(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?(?!\w)/i;
+  const CONTRACT_COMMENT_GAP_REJECT_RE = /\b(?:bids?|proposals?|contract\s+term|due\s+date)\b/i;
   const CONTRACT_COMMENT_MONTH_INDEX = Object.freeze({
     january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
     july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
+  });
+  const CONTRACT_COMMENT_WEEKDAY_INDEX = Object.freeze({
+    sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6,
   });
   const CONTRACT_COMMENT_CONSEQUENCE_URL = "https://www.nyc.gov/site/mocs/about/public-hearing.page";
 
@@ -294,31 +297,280 @@
     return null;
   }
 
-  function contractCommentBodyFacts(body) {
-    const text = String(body || "");
-    const hasCommentLanguage = CONTRACT_COMMENT_LANGUAGE_RE.test(text);
-    const deadlineMatch = CONTRACT_COMMENT_DEADLINE_RE.exec(text);
-    const deadline = deadlineMatch ? contractCommentParseDate(deadlineMatch[1]) : null;
-    const channelEmail = extractEmails(text)[0] || null;
-    const channelUrl = contractCommentUrlFromBody(text);
-    return {hasCommentLanguage, deadline, channelEmail, channelUrl};
+  function contractCommentWeekdayOf(isoDay) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDay || ""));
+    if (!match) return null;
+    const probe = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+    return probe.getUTCDay();
   }
 
-  // Notice body, normalized from whichever shape the caller has on hand: the client
-  // action rail's already-joined `notice_text`, or a raw City Record row's
-  // additional_description_1/2/3 fields (used by notice_object_links.mjs's search/
-  // procurement routing, which never sees a pre-joined notice_text).
-  function contractCommentNoticeBody(matter) {
-    const raw = matter && matter.notice_text
-      ? String(matter.notice_text)
-      : [matter && matter.additional_description_1, matter && matter.additional_description_2, matter && matter.additional_description_3]
-        .filter(Boolean).join(" ");
-    return raw
+  function contractCommentNormalizeClock(hourText, minuteText, meridiem) {
+    let hour = Number(hourText);
+    const minute = minuteText == null || minuteText === "" ? 0 : Number(minuteText);
+    if (!Number.isInteger(hour) || hour < 1 || hour > 12) return null;
+    if (!Number.isInteger(minute) || minute < 0 || minute > 59) return null;
+    if (hour === 12) hour = 0;
+    if (String(meridiem || "").toLowerCase() === "p") hour += 12;
+    const two = (n) => String(n).padStart(2, "0");
+    return {
+      local_time: `${two(hour)}:${two(minute)}`,
+      precision: minuteText == null || minuteText === "" ? "hour" : "minute",
+    };
+  }
+
+  function contractCommentParseDateToken(token) {
+    const text = String(token || "").trim();
+    const shaped = new RegExp(`^(?:(${CONTRACT_COMMENT_WEEKDAY})\\s*,?\\s+)?(${CONTRACT_COMMENT_MONTH}|\\d{1,2}[/-]\\d{1,2}[/-](?:\\d{2}|\\d{4})|(?:${CONTRACT_COMMENT_MONTH})\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4})$`, "i").exec(text);
+    if (!shaped) return null;
+    const weekday = shaped[1] ? shaped[1].toLowerCase() : null;
+    const day = contractCommentParseDate(text.replace(new RegExp(`^(?:${CONTRACT_COMMENT_WEEKDAY})\\s*,?\\s+`, "i"), ""));
+    return {weekday, day, impossible_date: !day};
+  }
+
+  // Reads one deadline tail after the operator. Time may lead ("10:00 A.M. on Monday, July 13, 2026")
+  // or follow the day ("July 13, 2026 at 2:00 p.m.").
+  function contractCommentParseDeadlineTail(tail) {
+    const source = String(tail || "");
+    let index = 0;
+    const rest = () => source.slice(index);
+    let clock = null;
+    let impossibleTime = false;
+    const clockMatch = CONTRACT_COMMENT_CLOCK_RE.exec(rest());
+    if (clockMatch) {
+      clock = contractCommentNormalizeClock(clockMatch[1], clockMatch[2], clockMatch[3]);
+      if (!clock) impossibleTime = true;
+      index += clockMatch[0].length;
+      const bridge = /^\s*,?\s*on\b/i.exec(rest());
+      if (bridge) index += bridge[0].length;
+      const space = /^\s+/.exec(rest());
+      if (space) index += space[0].length;
+    }
+    const dateMatch = new RegExp(`^${CONTRACT_COMMENT_DATE_TOKEN}`, "i").exec(rest());
+    if (!dateMatch) {
+      if (!clockMatch) return null;
+      return {
+        day: null,
+        local_time: clock ? clock.local_time : null,
+        precision: clock ? clock.precision : null,
+        weekday: null,
+        impossible_date: false,
+        impossible_time: impossibleTime,
+        consumed: index,
+      };
+    }
+    const parsed = contractCommentParseDateToken(dateMatch[0]);
+    index += dateMatch[0].length;
+    if (!clock) {
+      const trailing = /^\s*,?\s*(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?(?!\w)/i.exec(rest());
+      if (trailing) {
+        clock = contractCommentNormalizeClock(trailing[1], trailing[2], trailing[3]);
+        if (!clock) impossibleTime = true;
+        index += trailing[0].length;
+      }
+    }
+    const weekday = parsed && parsed.weekday;
+    const day = parsed && parsed.day;
+    const weekdayConflict = !!(weekday && day && CONTRACT_COMMENT_WEEKDAY_INDEX[weekday] !== contractCommentWeekdayOf(day));
+    return {
+      day: day || null,
+      local_time: clock ? clock.local_time : null,
+      precision: clock ? clock.precision : (day ? "day" : null),
+      weekday,
+      impossible_date: !!(parsed && parsed.impossible_date),
+      impossible_time: impossibleTime,
+      weekday_conflict: weekdayConflict,
+      consumed: index,
+    };
+  }
+
+  function contractCommentClausesFromFragment(fragment) {
+    const text = String(fragment || "");
+    const hits = [];
+    const lead = new RegExp(CONTRACT_COMMENT_DEADLINE_LEAD_RE.source, "gi");
+    let match;
+    while ((match = lead.exec(text))) {
+      const gap = match[1] || "";
+      if (CONTRACT_COMMENT_GAP_REJECT_RE.test(gap)) continue;
+      if (/\b(?:join|zoom|webcast)\b/i.test(gap)) continue;
+      if (/\bhearing\b/i.test(gap) && !/\b(?:submit(?:ted)?|received?|sent|in writing)\b/i.test(gap)) continue;
+      const tail = contractCommentParseDeadlineTail(text.slice(match.index + match[0].length));
+      if (!tail) continue;
+      const operator = String(match[2] || "").replace(/\s+/g, " ").toLowerCase();
+      const trailingSpace = (match[0].match(/\s+$/) || [""])[0].length;
+      const spanStart = match.index + match[0].length - trailingSpace - match[2].length;
+      const sourceSpan = text.slice(spanStart, match.index + match[0].length + tail.consumed).replace(/\s+/g, " ").trim();
+      hits.push({
+        day: tail.day,
+        local_time: tail.local_time,
+        operator,
+        precision: tail.precision,
+        source_span: sourceSpan,
+        impossible_date: tail.impossible_date,
+        impossible_time: tail.impossible_time,
+        weekday_conflict: !!tail.weekday_conflict,
+        weekday: tail.weekday || null,
+      });
+      if (tail.consumed > 0) lead.lastIndex = match.index + match[0].length + tail.consumed;
+    }
+    return hits;
+  }
+
+  function contractCommentStructuredDeadline(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return null;
+    const iso = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(raw);
+    if (iso) {
+      const day = contractCommentParseDate(`${iso[2]}/${iso[3]}/${iso[1]}`);
+      if (!day) return {impossible_date: true, source_span: raw, day: null, local_time: null};
+      const clock = iso[4] != null ? contractCommentNormalizeClock(
+        String(Number(iso[4]) % 12 || 12),
+        iso[5],
+        Number(iso[4]) >= 12 ? "p" : "a",
+      ) : null;
+      return {
+        day,
+        local_time: clock ? clock.local_time : null,
+        precision: clock ? "minute" : "day",
+        operator: null,
+        source_span: raw,
+        impossible_date: false,
+      };
+    }
+    const tail = contractCommentParseDeadlineTail(raw);
+    if (!tail || (!tail.day && !tail.impossible_date && !tail.impossible_time)) return null;
+    return {
+      day: tail.day,
+      local_time: tail.local_time,
+      precision: tail.precision,
+      operator: null,
+      source_span: raw,
+      impossible_date: tail.impossible_date,
+      impossible_time: tail.impossible_time,
+      weekday_conflict: !!tail.weekday_conflict,
+    };
+  }
+
+  function contractCommentBlankExtraction() {
+    return {
+      comment_deadline: null,
+      day: null,
+      local_time: null,
+      operator: null,
+      precision: null,
+      source_span: null,
+      conflicts: [],
+    };
+  }
+
+  /**
+   * Shared comment-deadline extraction for a contract notice. Returns the day,
+   * optional local clock time, operator, precision, source span, and unresolved
+   * conflicts. A generic deadline field is never read. HTML description fields
+   * are parsed separately so one field cannot complete a clause from another.
+   */
+  function extractContractCommentDeadline(matter) {
+    const hits = contractCommentNoticeFragments(matter).flatMap(contractCommentClausesFromFragment);
+    const structured = contractCommentStructuredDeadline(matter && matter.comment_by_date);
+    const conflicts = [];
+    for (const hit of hits) {
+      if (hit.impossible_date) conflicts.push({kind: "impossible_date", source_span: hit.source_span});
+      if (hit.impossible_time) conflicts.push({kind: "impossible_time", source_span: hit.source_span});
+      if (hit.weekday_conflict) conflicts.push({kind: "impossible_weekday", source_span: hit.source_span, weekday: hit.weekday, day: hit.day});
+    }
+    if (structured && structured.impossible_date) conflicts.push({kind: "impossible_date", source_span: structured.source_span});
+    if (structured && structured.weekday_conflict) conflicts.push({kind: "impossible_weekday", source_span: structured.source_span});
+    const blocked = conflicts.some((item) => item.kind === "impossible_date" || item.kind === "impossible_weekday" || item.kind === "impossible_time");
+    const usable = hits.filter((hit) => hit.day && !hit.impossible_date && !hit.impossible_time && !hit.weekday_conflict);
+    const days = [...new Set(usable.map((hit) => hit.day))];
+    let chosen = null;
+    if (!blocked && days.length > 1) {
+      conflicts.push({kind: "competing_clauses", source_spans: usable.map((hit) => hit.source_span)});
+    } else if (!blocked && days.length === 1) {
+      const times = [...new Set(usable.map((hit) => hit.local_time).filter(Boolean))];
+      if (times.length > 1) {
+        conflicts.push({kind: "competing_clauses", source_spans: usable.map((hit) => hit.source_span)});
+      } else {
+        chosen = usable.find((hit) => hit.local_time) || usable[0];
+      }
+    }
+    if (!blocked && structured && structured.day && chosen && (structured.day !== chosen.day || (structured.local_time && chosen.local_time && structured.local_time !== chosen.local_time))) {
+      conflicts.push({
+        kind: "field_disagreement",
+        field_day: structured.day,
+        field_local_time: structured.local_time || null,
+        text_day: chosen.day,
+        text_local_time: chosen.local_time || null,
+      });
+      chosen = null;
+    } else if (!blocked && structured && structured.day && !chosen && days.length === 0) {
+      chosen = {
+        day: structured.day,
+        local_time: structured.local_time,
+        operator: null,
+        precision: structured.precision,
+        source_span: structured.source_span,
+      };
+    } else if (chosen && structured && structured.day === chosen.day && structured.local_time && !chosen.local_time) {
+      chosen = {...chosen, local_time: structured.local_time, precision: "minute"};
+    }
+    if (!chosen) {
+      const blank = contractCommentBlankExtraction();
+      blank.conflicts = conflicts;
+      return blank;
+    }
+    return {
+      comment_deadline: chosen.day,
+      day: chosen.day,
+      local_time: chosen.local_time || null,
+      operator: chosen.operator || null,
+      precision: chosen.local_time ? chosen.precision : "day",
+      source_span: chosen.source_span || null,
+      conflicts,
+    };
+  }
+
+  function contractCommentBodyFacts(matter) {
+    const text = contractCommentNoticeBody(matter);
+    const hasCommentLanguage = CONTRACT_COMMENT_LANGUAGE_RE.test(text);
+    const extraction = extractContractCommentDeadline(matter);
+    const channelEmail = extractEmails(text)[0] || null;
+    const channelUrl = contractCommentUrlFromBody(text);
+    return {hasCommentLanguage, deadline: extraction.comment_deadline, extraction, channelEmail, channelUrl};
+  }
+
+  // One description field stays one fragment. Block tags become line breaks so
+  // a deadline operator cannot bind a date that lived in a different clause.
+  // Fields are not joined before matching.
+  function contractCommentPlainFragment(raw) {
+    return String(raw || "")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/(?:p|div|li|tr|h[1-6]|blockquote)>/gi, "\n")
       .replace(/<[^>]*>/g, " ")
-      .replace(/&nbsp;/gi, " ")
+      .replace(/&nbsp;|&#160;/gi, " ")
       .replace(/&amp;/gi, "&")
-      .replace(/\s+/g, " ")
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/\n[ \t]+/g, "\n")
+      .replace(/[ \t]{2,}/g, " ")
+      .replace(/\n{2,}/g, "\n")
       .trim();
+  }
+
+  function contractCommentNoticeFragments(matter) {
+    const source = matter || {};
+    if (source.notice_text) {
+      const text = contractCommentPlainFragment(source.notice_text);
+      return text ? [text] : [];
+    }
+    return [source.additional_description_1, source.additional_description_2, source.additional_description_3]
+      .filter((part) => part != null && String(part).trim() !== "")
+      .map(contractCommentPlainFragment)
+      .filter(Boolean);
+  }
+
+  // Notice body for channel and comment-language scans. Deadline matching uses
+  // the fragments above and never sees this join.
+  function contractCommentNoticeBody(matter) {
+    return contractCommentNoticeFragments(matter).join("\n");
   }
 
   /**
@@ -349,14 +601,14 @@
     // means this is a real hearing — never reclassify it (negative rule; A5, A6).
     if (linkUrl || venue.address || venue.building) return null;
 
-    const facts = contractCommentBodyFacts(body);
+    const facts = contractCommentBodyFacts(m);
     const commentUrl = httpsUrl(m.comment_url) || facts.channelUrl || null;
     const commentEmail = String(m.comment_email || "").trim() || facts.channelEmail || null;
     // A generic `deadline` field is not comment-specific evidence (it powers many other
     // notice kinds, e.g. a bid response date) — only a comment-labeled field or a body-
     // extracted "comments must be submitted by" date counts here (negative rule: never
     // from a date alone).
-    const deadline = String(m.comment_by_date || "").trim() || facts.deadline || null;
+    const deadline = facts.deadline || null;
     if (!commentUrl && !commentEmail && !deadline && !facts.hasCommentLanguage) return null;
 
     const officialNoticeUrl = httpsUrl(m.official_notice_url)
@@ -366,6 +618,7 @@
       comment_url: commentUrl,
       comment_email: commentEmail,
       comment_deadline: deadline || null,
+      deadline_extraction: facts.extraction,
       official_notice_url: officialNoticeUrl,
       original_section: String(m.section_name || "").trim() || null,
       original_type: String(m.type_of_notice_description || "").trim() || null,
@@ -396,6 +649,7 @@
       comment_url: evidence.comment_url,
       comment_email: evidence.comment_email,
       comment_deadline: deadline,
+      deadline_extraction: evidence.deadline_extraction || null,
       official_notice_url: evidence.official_notice_url,
       original_section: evidence.original_section,
       original_type: evidence.original_type,
@@ -2421,6 +2675,7 @@
     franchiseHandoff,
     contractPublicCommentEvidence,
     contractCommentHandoff,
+    extractContractCommentDeadline,
     zoningStage,
     landHearingBody,
     parcelLookupActions,
