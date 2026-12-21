@@ -40,10 +40,35 @@ function isoDate(value) {
   return /^\d{4}-\d{2}-\d{2}$/.test(text) ? text : null;
 }
 
+function countId(list, id) {
+  const items = Array.isArray(list) ? list : [];
+  let count = 0;
+  for (const item of items) {
+    if (String(item) === id) count += 1;
+  }
+  return count;
+}
+
 function sameIds(left, right) {
-  const a = [...new Set(left || [])].map(String).sort();
-  const b = [...new Set(right || [])].map(String).sort();
-  return a.length === b.length && a.every((id, index) => id === b[index]);
+  const a = Array.isArray(left) ? left : [];
+  const b = Array.isArray(right) ? right : [];
+  for (const id of a) {
+    const key = String(id);
+    if (countId(a, key) !== countId(b, key)) return false;
+  }
+  for (const id of b) {
+    const key = String(id);
+    if (countId(a, key) !== countId(b, key)) return false;
+  }
+  return true;
+}
+
+function covers(ids, requestId) {
+  const items = Array.isArray(ids) ? ids : [];
+  for (const id of items) {
+    if (String(id) === requestId) return true;
+  }
+  return false;
 }
 
 function normalizeProse(value) {
@@ -114,10 +139,18 @@ function timeliness(statement) {
   return published > due ? "after_due" : "met";
 }
 
+function editionById(editions, requestId) {
+  const items = Array.isArray(editions) ? editions : [];
+  for (const edition of items) {
+    if (edition?.request_id === requestId) return edition;
+  }
+  return null;
+}
+
 function formattingOnly(statement, editions) {
   if (statement?.change_class === "formatting") return true;
-  const original = (editions || []).find((edition) => edition.request_id === statement?.original_issue);
-  const successor = (editions || []).find((edition) => edition.request_id === statement?.successor_id);
+  const original = editionById(editions, statement?.original_issue);
+  const successor = editionById(editions, statement?.successor_id);
   if (!original?.text || !successor?.text) return false;
   return normalizeProse(original.text) === normalizeProse(successor.text);
 }
@@ -130,8 +163,14 @@ function formattingOnly(statement, editions) {
 export function classifyCandidate(candidate = {}, context = {}) {
   const statements = context.statements || [];
   const editions = context.editions || [];
-  const joined = statements.filter((statement) => (statement.covered_ids || []).map(String).includes(String(candidate.request_id)));
-  const statement = joined[0] || null;
+  const requestId = String(candidate.request_id ?? "");
+  let statement = null;
+  for (const item of statements) {
+    if (covers(item?.covered_ids, requestId)) {
+      statement = item;
+      break;
+    }
+  }
 
   if (candidate.evidence_sha256 && candidate.evidence_text && candidate.evidence_sha256 !== sha256(candidate.evidence_text)) {
     return blankDisposition(candidate, {
@@ -149,10 +188,13 @@ export function classifyCandidate(candidate = {}, context = {}) {
     });
   }
 
-  const unrelated = statements.find((item) => {
-    const covered = (item.covered_ids || []).map(String);
-    return item.vendor && candidate.vendor && item.vendor === candidate.vendor && !covered.includes(String(candidate.request_id));
-  });
+  let unrelated = null;
+  for (const item of statements) {
+    if (item?.vendor && candidate.vendor && item.vendor === candidate.vendor && !covers(item.covered_ids, requestId)) {
+      unrelated = item;
+      break;
+    }
+  }
   if (!statement && unrelated) {
     return blankDisposition(candidate, {
       state: "dismissed",
@@ -197,7 +239,8 @@ export function classifyCandidate(candidate = {}, context = {}) {
       negative_conclusion: true,
     });
   }
-  if (statement.change_class === "withdrawal" || (editions || []).some((edition) => edition.request_id === statement.successor_id && edition.withdrawn === true)) {
+  const successorEditionEarly = editionById(editions, statement.successor_id);
+  if (statement.change_class === "withdrawal" || successorEditionEarly?.withdrawn === true) {
     return blankDisposition(candidate, {
       ...base,
       state: "dismissed",
@@ -231,9 +274,9 @@ export function classifyCandidate(candidate = {}, context = {}) {
     return blankDisposition(candidate, { ...base, reason: "edition_outside_cutoff" });
   }
 
-  const successorEdition = editions.find((edition) => edition.request_id === statement.successor_id);
+  const successorEdition = editionById(editions, statement.successor_id);
   const covered = statement.covered_ids || [];
-  if (!successorEdition || !sameIds(successorEdition.covered_ids, covered) || !covered.map(String).includes(String(candidate.request_id))) {
+  if (!successorEdition || !sameIds(successorEdition.covered_ids, covered) || !covers(covered, requestId)) {
     return blankDisposition(candidate, {
       ...base,
       state: "dismissed",
