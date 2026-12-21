@@ -1182,7 +1182,7 @@
     {
       "dataset_id": "agency-constellation-lookup",
       "tier": "wave4",
-      "git_commit": false,
+      "git_commit": true,
       "paths": [
         "site/data/agency_constellation_lookup.json"
       ],
