@@ -403,7 +403,7 @@ class ProcurementPublisherHookTest(unittest.TestCase):
         # A run id is a lowercase UUID, so the default key meets the publisher's rule.
         untagged = RecordedRun()
         self._hook(dict(self.configured), untagged)
-        self.assertEqual(_flag(untagged.publisher_calls()[0], "--run-key"), "manual-dagster-0f8fad5b-d9cb-46")
+        self.assertEqual(_flag(untagged.publisher_calls()[0], "--run-key"), "manual-procurement-0f8fad5b-d9cb-46")
         self.assertRegex(_flag(untagged.publisher_calls()[0], "--run-key"), PUBLISHER_RUN_KEY)
         self.assertNotIn("--schedule", untagged.publisher_calls()[0])
 
@@ -417,9 +417,60 @@ class ProcurementPublisherHookTest(unittest.TestCase):
         self._hook(dict(self.configured), opv, tags={"cityscroll/admission": "operator_verified"})
         opv_cmd = opv.publisher_calls()[0]
         self.assertEqual(_flag(opv_cmd, "--admission"), "operator_verified")
-        self.assertTrue(_flag(opv_cmd, "--run-key").startswith("opv-dagster-"))
+        self.assertTrue(_flag(opv_cmd, "--run-key").startswith("opv-procurement-"))
         self.assertRegex(_flag(opv_cmd, "--run-key"), PUBLISHER_RUN_KEY)
         self.assertNotIn("--schedule", opv_cmd)
+
+    def test_fallback_run_keys_are_namespaced_per_publisher_group(self) -> None:
+        self._publish_documents()
+        shared_run_id = "0f8fad5b-d9cb-469f-a165-70867728950e"
+        suffix = shared_run_id[:16].lower()
+        base_env = {
+            "CITYSCROLL_CHECKBOOK_PUBLISHER_SCRIPT": str(self.script),
+            "CITYSCROLL_LAND_PUBLISHER_SCRIPT": str(self.script),
+            "CITYSCROLL_PROCUREMENT_PUBLISHER_SCRIPT": str(self.script),
+            "CITYSCROLL_COHORT_PUBLISHER_SCRIPT": str(self.script),
+            "CITYSCROLL_COHORT_PUBLISHER_GROUPS": "meetings",
+            "CITYSCROLL_DATA_STATE_DIR": str(self.state_dir),
+            "CITYSCROLL_DATA_REVISION": self.data_revision,
+        }
+
+        def invoke(hook_fn, tags: dict[str, str], *extra_args) -> str:
+            recorded = RecordedRun()
+            ctx = SimpleNamespace(log=mock.Mock(), run=SimpleNamespace(tags=tags), run_id=shared_run_id)
+            with mock.patch.object(assets, "run_step", recorded):
+                hook_fn(ctx, self.workspace, dict(base_env), "node", *extra_args)
+            cmd = recorded.publisher_calls()[0]
+            key = _flag(cmd, "--run-key")
+            self.assertRegex(key, PUBLISHER_RUN_KEY)
+            return key
+
+        manual_keys = {
+            "checkbook": invoke(assets._maybe_publish_checkbook_head, {}),
+            "land": invoke(assets._maybe_publish_land_head, {}),
+            "procurement": invoke(assets._maybe_publish_procurement_head, {}),
+        }
+        self.assertEqual(manual_keys, {
+            "checkbook": f"manual-checkbook-{suffix}",
+            "land": f"manual-land-{suffix}",
+            "procurement": f"manual-procurement-{suffix}",
+        })
+        self.assertEqual(len(set(manual_keys.values())), 3)
+
+        opv_tags = {"cityscroll/admission": "operator_verified"}
+        opv_keys = {
+            "checkbook": invoke(assets._maybe_publish_checkbook_head, opv_tags),
+            "land": invoke(assets._maybe_publish_land_head, opv_tags),
+            "procurement": invoke(assets._maybe_publish_procurement_head, opv_tags),
+            "meetings": invoke(assets._maybe_publish_cohort_head, opv_tags, "meetings"),
+        }
+        self.assertEqual(opv_keys, {
+            "checkbook": f"opv-checkbook-{suffix}",
+            "land": f"opv-land-{suffix}",
+            "procurement": f"opv-procurement-{suffix}",
+            "meetings": f"opv-meetings-{suffix}",
+        })
+        self.assertEqual(len(set(opv_keys.values())), 4)
 
     def test_documents_come_from_the_verified_generation_never_the_worktree(self) -> None:
         # A file left in the worktree is not a published generation.
