@@ -1,35 +1,39 @@
 // Opt-in per-class census for two DCAS bid-tabulation openings.
 // Counts stay unpublished unless the caller opts in and every page,
 // class, firm, and source hash agrees. Two openings do not support a comparison.
+// Page text is read only through the 16-page ceiling; a longer sheet fails closed.
 
-import { buildBidNumberIndex, joinPinToBidNumber, normId } from "./bid_tabulations_join.mjs";
+import { joinPinToBidNumber, normId } from "./bid_tabulations_join.mjs";
 
 export const COVERAGE_CALCULATION_VERSION = 1;
 
 /** Openings this calculation is allowed to census. */
 export const BOUNDED_OPENING_IDS = ["85725B0111", "85726B0012"];
 
+const MAX_CENSUS_PAGES = 16;
 const MINIMUM_COMPARISON_OPENINGS = 3;
 
-const SKIP_LINE = [
-  /^NYC Department\b/i,
-  /^Office of City\b/i,
-  /^EPIN:/i,
-  /^Bid Title:/i,
-  /^Bid Opening Date:/i,
-  /^Procurement Analyst\b/i,
-  /^FOR INFORMATIONAL\b/i,
-  /^Vendors\b/i,
-  /^Response Price\b/i,
+const SKIP_PREFIXES = [
+  "NYC DEPARTMENT",
+  "OFFICE OF CITY",
+  "EPIN:",
+  "BID TITLE:",
+  "BID OPENING DATE:",
+  "PROCUREMENT ANALYST",
+  "FOR INFORMATIONAL",
+  "VENDORS",
+  "RESPONSE PRICE",
 ];
 
-const PRICE_CELL = String.raw`(?:\$?\d{1,3}(?:,\d{3})*\.\d{2}|NO BID|BLANK|CORRECTED)`;
-const ROW_LINE = new RegExp(`^(.+?)\\s{2,}(${PRICE_CELL})$`);
+const CLASS_PREFIX = "CLASS AWARD ";
 
 function sameIdSet(ids) {
-  const got = [...ids].map((id) => normId(id)).sort();
-  const want = [...BOUNDED_OPENING_IDS].sort();
-  return got.length === want.length && got.every((id, i) => id === want[i]);
+  const list = Array.isArray(ids) ? ids : [];
+  if (list.length !== BOUNDED_OPENING_IDS.length) return false;
+  const first = normId(list[0]);
+  const second = normId(list[1]);
+  if (!first || first === second) return false;
+  return BOUNDED_OPENING_IDS.includes(first) && BOUNDED_OPENING_IDS.includes(second);
 }
 
 function responseKind(cell) {
@@ -37,6 +41,78 @@ function responseKind(cell) {
   if (cell === "BLANK") return "blank";
   if (cell === "CORRECTED") return "corrected";
   return "priced";
+}
+
+function isDigitCode(code) {
+  return code >= 48 && code <= 57;
+}
+
+function isShortDigits(token) {
+  const text = String(token || "");
+  if (!text || text.length > 8) return false;
+  for (let index = 0; index < 8; index += 1) {
+    if (index >= text.length) return true;
+    if (!isDigitCode(text.charCodeAt(index))) return false;
+  }
+  return false;
+}
+
+function isSkipLine(line) {
+  const upper = line.toUpperCase();
+  for (let index = 0; index < SKIP_PREFIXES.length; index += 1) {
+    if (upper.startsWith(SKIP_PREFIXES[index])) return true;
+  }
+  return false;
+}
+
+function isDigitSpan(text, start, end) {
+  if (end <= start || end - start > 16) return false;
+  for (let index = 0; index < 16; index += 1) {
+    if (start + index >= end) return true;
+    if (!isDigitCode(text.charCodeAt(start + index))) return false;
+  }
+  return false;
+}
+
+function isPriceCell(cell) {
+  if (cell === "NO BID" || cell === "BLANK" || cell === "CORRECTED") return true;
+  let text = cell;
+  if (text.charCodeAt(0) === 36) text = text.slice(1);
+  const dot = text.lastIndexOf(".");
+  if (dot <= 0 || text.length !== dot + 3) return false;
+  if (!isDigitSpan(text, dot + 1, text.length)) return false;
+  const dollars = text.slice(0, dot);
+  if (!dollars.includes(",")) return dollars.length <= 12 && isDigitSpan(dollars, 0, dollars.length);
+  const parts = dollars.split(",");
+  if (parts.length < 2 || parts.length > 6) return false;
+  if (parts[0].length < 1 || parts[0].length > 3 || !isDigitSpan(parts[0], 0, parts[0].length)) return false;
+  for (let index = 1; index < 6; index += 1) {
+    if (index >= parts.length) return true;
+    if (parts[index].length !== 3 || !isDigitSpan(parts[index], 0, 3)) return false;
+  }
+  return false;
+}
+
+function splitFirmPrice(line) {
+  const trimmed = line.trim();
+  const gap = trimmed.lastIndexOf("  ");
+  if (gap <= 0) return null;
+  const firm = trimmed.slice(0, gap).trim();
+  const cell = trimmed.slice(gap).trim();
+  if (!firm || !cell || !isPriceCell(cell)) return null;
+  return { firm, cell };
+}
+
+function hasFirm(rows, firm) {
+  for (let index = 0; index < rows.length; index += 1) {
+    if (rows[index].firm === firm) return true;
+  }
+  return false;
+}
+
+function classToken(line) {
+  if (!line.startsWith(CLASS_PREFIX)) return null;
+  return line.slice(CLASS_PREFIX.length).trim();
 }
 
 /**
@@ -49,19 +125,24 @@ export function extractOpeningPages(pages) {
   const blankPages = [];
   const errors = [];
   let current = null;
+  const list = Array.isArray(pages) ? pages : [];
+  if (list.length > MAX_CENSUS_PAGES) {
+    errors.push({ code: "missing_page", pages: list.length, page_count: MAX_CENSUS_PAGES });
+    return { classes, blankPages, errors };
+  }
 
-  pages.forEach((raw, index) => {
+  for (let index = 0; index < 16; index += 1) {
+    if (index >= list.length) break;
     const page = index + 1;
-    const lines = String(raw ?? "").split(/\r?\n/);
+    const lines = String(list[index] ?? "").split("\n");
     let meaningful = false;
-    for (const original of lines) {
-      const line = original.trim();
+    for (let lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
+      const line = lines[lineIndex].trim();
       if (!line) continue;
-      const classMatch = /^CLASS AWARD\s+(.+)$/.exec(line);
-      if (classMatch) {
+      const token = classToken(line);
+      if (token !== null) {
         meaningful = true;
-        const token = classMatch[1].trim();
-        if (!/^\d+$/.test(token)) {
+        if (!isShortDigits(token)) {
           errors.push({ code: "merged_classes", page, detail: line });
           current = null;
           continue;
@@ -70,11 +151,11 @@ export function extractOpeningPages(pages) {
         classes.push(current);
         continue;
       }
-      if (SKIP_LINE.some((pattern) => pattern.test(line))) {
+      if (isSkipLine(line)) {
         meaningful = true;
         continue;
       }
-      const rowMatch = ROW_LINE.exec(line);
+      const rowMatch = splitFirmPrice(line);
       if (!rowMatch) {
         meaningful = true;
         errors.push({ code: "unparsed_line", page, detail: line });
@@ -85,29 +166,33 @@ export function extractOpeningPages(pages) {
         current = { class_id: null, label: null, page, rows: [] };
         classes.push(current);
       }
-      const cell = rowMatch[2];
-      const kind = responseKind(cell);
+      if (hasFirm(current.rows, rowMatch.firm)) {
+        errors.push({
+          code: "duplicate_firm",
+          class_id: current.class_id,
+          firm: rowMatch.firm,
+          page,
+        });
+      }
+      const kind = responseKind(rowMatch.cell);
       current.rows.push({
-        firm: rowMatch[1].trim(),
+        firm: rowMatch.firm,
         response_kind: kind,
-        price_text: kind === "priced" ? cell : null,
-        response_text: cell,
+        price_text: kind === "priced" ? rowMatch.cell : null,
+        response_text: rowMatch.cell,
         page,
       });
     }
     if (!meaningful) blankPages.push(page);
-  });
+  }
 
-  for (const entry of classes) {
-    if (entry.rows.length === 0) {
-      errors.push({ code: "empty_class", class_id: entry.class_id, page: entry.page });
-    }
-    const seen = new Set();
-    for (const row of entry.rows) {
-      if (seen.has(row.firm)) {
-        errors.push({ code: "duplicate_firm", class_id: entry.class_id, firm: row.firm, page: row.page });
-      }
-      seen.add(row.firm);
+  for (let index = 0; index < classes.length; index += 1) {
+    if (classes[index].rows.length === 0) {
+      errors.push({
+        code: "empty_class",
+        class_id: classes[index].class_id,
+        page: classes[index].page,
+      });
     }
   }
 
@@ -131,33 +216,63 @@ function classCensus(entry, trace) {
   };
 }
 
+function censusClasses(classes, trace) {
+  const out = [];
+  for (let index = 0; index < classes.length; index += 1) {
+    out.push(classCensus(classes[index], trace));
+  }
+  return out;
+}
+
 function tallyKey(classId, row) {
   const kind = row.response_kind ?? row.kind;
   const price = kind === "priced" ? (row.price_text ?? row.price ?? null) : null;
   return JSON.stringify([classId, row.firm, kind, price, row.page]);
 }
 
+function keysForClass(entry) {
+  const rows = entry?.rows || [];
+  const keys = [];
+  for (let index = 0; index < rows.length; index += 1) {
+    keys.push(tallyKey(entry.class_id, rows[index]));
+  }
+  return keys;
+}
+
+function collectKeys(classes) {
+  let keys = [];
+  const list = classes || [];
+  for (let index = 0; index < list.length; index += 1) {
+    keys = keys.concat(keysForClass(list[index]));
+  }
+  return keys;
+}
+
+function classIds(classes) {
+  const ids = [];
+  const list = classes || [];
+  for (let index = 0; index < list.length; index += 1) {
+    ids.push(list[index].class_id);
+  }
+  return ids;
+}
+
+function sameList(got, want) {
+  if (got.length !== want.length) return false;
+  for (let index = 0; index < got.length; index += 1) {
+    if (!Object.is(got[index], want[index])) return false;
+  }
+  return true;
+}
+
 function tallyAgrees(extracted, tally) {
-  const got = [];
-  for (const entry of extracted.classes) {
-    for (const row of entry.rows) {
-      got.push(tallyKey(entry.class_id, row));
-    }
-  }
-  const want = [];
-  for (const entry of tally?.classes || []) {
-    for (const row of entry.rows || []) {
-      want.push(tallyKey(entry.class_id, row));
-    }
-  }
+  const wantClasses = tally?.classes || [];
   const blankGot = extracted.blankPages.join(",");
   const blankWant = [...(tally?.blank_pages || [])].join(",");
-  const classGot = extracted.classes.map((entry) => entry.class_id);
-  const classWant = (tally?.classes || []).map((entry) => entry.class_id);
   return {
-    rows: got.length === want.length && got.every((key, i) => key === want[i]),
+    rows: sameList(collectKeys(extracted.classes), collectKeys(wantClasses)),
     blanks: blankGot === blankWant,
-    classes: classGot.length === classWant.length && classGot.every((id, i) => Object.is(id, classWant[i])),
+    classes: sameList(classIds(extracted.classes), classIds(wantClasses)),
   };
 }
 
@@ -190,6 +305,19 @@ function indexRowAgrees(opening) {
     && indexCell(html, "Bid Opening Date") === opening.index?.opening_date;
 }
 
+function boundedJoinIndex() {
+  return { exact: new Set(BOUNDED_OPENING_IDS) };
+}
+
+function orderTwo(results) {
+  if (results.length === 2 && results[0].opening_id.localeCompare(results[1].opening_id) > 0) {
+    const first = results[0];
+    results[0] = results[1];
+    results[1] = first;
+  }
+  return results;
+}
+
 /**
  * Census the bounded openings. Without `enabled: true` the result is withheld
  * and the caller keeps the source records. Awarded and responsive stay null:
@@ -208,9 +336,10 @@ export function reconcileBidClassCoverage(packet, options = {}) {
   const observedIndex = packet?.observed_index_sha256 ?? pinnedIndex;
   if (!pinnedIndex || observedIndex !== pinnedIndex) return withheld("release_mismatch");
 
-  const joinIndex = buildBidNumberIndex(BOUNDED_OPENING_IDS);
+  const joinIndex = boundedJoinIndex();
   const results = [];
-  for (const opening of openings) {
+  for (let index = 0; index < openings.length; index += 1) {
+    const opening = openings[index];
     const hit = joinPinToBidNumber(opening.opening_id, joinIndex);
     const trace = {
       index_href: opening.index?.href || null,
@@ -267,7 +396,7 @@ export function reconcileBidClassCoverage(packet, options = {}) {
 
     const extracted = extractOpeningPages(pages);
     base.blank_pages = extracted.blankPages;
-    base.classes = extracted.classes.map((entry) => classCensus(entry, trace));
+    base.classes = censusClasses(extracted.classes, trace);
     base.errors = extracted.errors;
     if (extracted.errors.length) {
       base.reason = extracted.errors[0].code;
@@ -305,7 +434,7 @@ export function reconcileBidClassCoverage(packet, options = {}) {
     results.push(base);
   }
 
-  results.sort((a, b) => a.opening_id.localeCompare(b.opening_id));
+  orderTwo(results);
   const failing = results.find((opening) => opening.status !== "covered");
   const coveredCount = results.filter((opening) => opening.status === "covered").length;
   const status = failing ? "not_covered" : "covered";
