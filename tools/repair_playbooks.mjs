@@ -66,6 +66,7 @@ export const REPAIR_JUDGMENT_CLASSES = Object.freeze({
   "publication-cycle-stalled": "the desk publication cycle is a separate producer; restarting it from inside a monitor's repair would hide which of the two is actually stalled",
   "digest-shadow-credential": "the rehearsal's admin credential is missing or rejected, and minting or rotating a credential is never inside a repair's scope",
   "digest-shadow-degraded": "the rehearsal built something the redlines refused; what to do about the content is an editorial decision, not a mechanical one",
+  "recovery-hold": "a pending recovery hold has stopped subscriber mail, and clearing it is an operator decision rather than a replay of the rehearsal",
   "action-link-degraded": "an outbound action link changed on the publisher's side; choosing a replacement destination is an editorial decision",
   "stats-snapshot-missing": "the daily snapshot did not publish, and the remedy is a change to the publication path in this repository",
   "legal-source-changed": "a watched legal source text no longer matches the register, and the remedy is to re-read the source and propose a reviewed register change (a new record_version) — never an automated edit of the register or a review status",

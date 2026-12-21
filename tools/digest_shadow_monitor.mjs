@@ -138,7 +138,30 @@ function digestShadowUnreachableReason({ response, report, summary, parseFailure
   return null;
 }
 
+/** A READY rehearsal can still leave subscriber mail stopped. The issue must say that, not only the rehearsal policy. */
+export function recoveryHoldBlock(report = {}) {
+  const hold = report?.hold;
+  if (!hold || typeof hold !== "object") return null;
+  const pending = hold.pending_catch_up_status;
+  const blocked = pending === "pending" || pending === "malformed" || pending === "unavailable"
+    || hold.catch_up_required === true
+    || (hold.recovery_of && typeof hold.recovery_of === "object");
+  if (!blocked) return null;
+  const decision = hold.recovery_of?.decision_id || hold.decision_id || "unrecorded";
+  return {
+    decision_id: String(decision).slice(0, 120),
+    delivery_policy: hold.delivery_policy || "unrecorded",
+  };
+}
+
+export function digestShadowEffectiveDeliveryBody(block) {
+  if (!block) return null;
+  return `Effective delivery state: blocked by recovery hold ${block.decision_id}. Subscriber mail is stopped until that hold is cleared. The rehearsal delivery policy is ${block.delivery_policy}, which does not describe the block by itself.`;
+}
+
 function digestShadowIssueBody({ healthy, upstream, unreachable, observed, redlines, incidents, report }) {
+  const blocked = digestShadowEffectiveDeliveryBody(recoveryHoldBlock(report));
+  if (blocked && healthy) return blocked;
   const observation = (report?.summary?.observations || report?.observations || [])
     .find((row) => row?.severity === "info" || row?.code === "quiet_watermark" || row?.code === "expected_catch_up_explosion");
   if (healthy && observation) {
@@ -293,7 +316,8 @@ export async function runDigestShadowJob(job, context) {
     && observed === DIGEST_SHADOW_READY_STATUS
     && summary.ok !== false;
   const deliveryFault = hasDigestDeliveryFault(findings, report);
-  const buildClear = rehearsalReady && !deliveryFault;
+  const recoveryBlock = recoveryHoldBlock(report);
+  const buildClear = rehearsalReady && !deliveryFault && !recoveryBlock;
   const healthy = response.ok && buildClear;
   const upstream = observed === DIGEST_SHADOW_DEGRADED_UPSTREAM_STATUS && summary.run_day === today;
   const redlines = Array.isArray(summary.redlines) ? summary.redlines : [];
@@ -346,8 +370,10 @@ export async function runDigestShadowJob(job, context) {
   }
   const degradedReason = deliveryFault
     ? "delivery-receipt-fault"
-    : buildClear || healthy
-      ? null
+    : recoveryBlock && rehearsalReady
+      ? "recovery-hold-blocks-delivery"
+      : buildClear || healthy
+        ? null
       : withinGrace
         ? "rehearsal-started-within-grace"
         : upstreamWithinSoak
@@ -380,22 +406,25 @@ export async function runDigestShadowJob(job, context) {
   // watched before opening an issue. Delivery faults stay open immediately.
   const opening = deliveryFault
     ? true
-    : !(buildClear || healthy || upstream || withinGrace);
+    : recoveryBlock
+      ? true
+      : !(buildClear || healthy || upstream || withinGrace);
   const unchanged = Boolean(previous?.fingerprint && previous.fingerprint === fingerprint);
   const commentWritten = opening && !unchanged;
   const commentSuppressed = opening && unchanged ? UNCHANGED_OBSERVATION : null;
-  const status = (withinGrace || upstreamWithinSoak) && !deliveryFault
+  const status = (withinGrace || upstreamWithinSoak) && !deliveryFault && !recoveryBlock
     ? "watching"
     : deliveryFault
       ? "degraded"
-      : (buildClear || healthy)
+      : (buildClear || healthy || (recoveryBlock && rehearsalReady))
         ? "healthy"
         : "degraded";
   const severity = findingSeverity({
-    healthy: (buildClear || healthy || withinGrace || upstreamWithinSoak) && !deliveryFault,
+    healthy: (buildClear || healthy || withinGrace || upstreamWithinSoak) && !deliveryFault && !recoveryBlock,
     summary,
     opening,
   });
+  const recoveryBody = digestShadowEffectiveDeliveryBody(recoveryBlock);
   const deliveryBody = deliveryFault
     ? `The digest shadow rehearsal is READY, but the delivery ledger still reports a fault. This is a delivery incident, not a digest-build failure.\n\n${JSON.stringify({ findings: sanitize(findings), fault_domain: "digest_delivery" }, null, 2)}`
     : null;
@@ -411,11 +440,11 @@ export async function runDigestShadowJob(job, context) {
     comment_written: commentWritten,
     comment_suppressed: commentSuppressed,
     ...(upstreamRebuild ? { upstream_rebuild: sanitize(upstreamRebuild) } : {}),
-    body: withinGrace && !deliveryFault
+    body: withinGrace && !deliveryFault && !recoveryBlock
       ? `The digest shadow rehearsal is still STARTED inside the ${DIGEST_SHADOW_STARTED_GRACE_MS / 60000}-minute grace window. No attention issue is opened until grace expires or the run finalizes.\n\n${JSON.stringify({ status: observed, run_day: summary.run_day, progress_at: summary.progress_at || summary.ran_at || null }, null, 2)}`
-      : upstreamWithinSoak && !deliveryFault
+      : upstreamWithinSoak && !deliveryFault && !recoveryBlock
         ? `The digest shadow rehearsal reported a transient upstream source timeout inside the ${Math.round(upstreamSoakMs / 60000)}-minute soak window (first seen ${upstreamFirstSeenAt}). Watching for autonomous recovery before opening an issue.\n\n${JSON.stringify({ upstream_incidents: sanitize(incidents) }, null, 2).slice(0, 16000)}`
-        : deliveryBody || digestShadowIssueBody({
+        : [recoveryBody, deliveryBody].filter(Boolean).join("\n\n") || digestShadowIssueBody({
           healthy: buildClear || healthy,
           upstream,
           unreachable,
@@ -436,9 +465,10 @@ export async function runDigestShadowJob(job, context) {
   const intents = [];
   // In-grace STARTED without delivery findings: record only. Do not open or close
   // an unrelated open issue that shares the monitor title.
-  if (!withinGrace || deliveryFault) {
+  if (!withinGrace || deliveryFault || recoveryBlock) {
     // Build/STARTED attention closes on verified READY even when delivery is degraded.
-    const closeBuild = rehearsalReady || buildClear || healthy || upstream;
+    // A recovery hold keeps the issue open so the effective block is what a reader sees.
+    const closeBuild = !recoveryBlock && (rehearsalReady || buildClear || healthy || upstream);
     intents.push({
       result: digestFinding,
       issue: issueIntent(job, digestFinding, closeBuild ? "close" : "open", {

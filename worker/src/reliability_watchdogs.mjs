@@ -1,4 +1,5 @@
 import { mailDeliverySnapshot } from "./lib/mail_probe_state.mjs";
+import { readPendingDarkHold } from "./digest_shadow_hold.mjs";
 import { opsNotificationDecision } from "./lib/ops_notification_policy.mjs";
 import { evaluateSuppressionFreshness, suppressionReconcileMaxAgeMs } from "./lib/recipient_suppression.mjs";
 import { digestDayLogKey, sentWatchKeysFromDayLog } from "./lib/digest_ops.mjs";
@@ -43,6 +44,11 @@ export const MAIL_FINDINGS_HISTORY_KEY = "ops:mail:findings:history";
 export const MAIL_FINDINGS_HISTORY_LIMIT = 30;
 export const OPS_ALERT_HISTORY_KEY = "ops:alert:history:v1";
 export const OPS_ALERT_HISTORY_LIMIT = 50;
+/** A recovery hold older than this many UTC days is subscriber mail fully stopped. */
+export const RECOVERY_HOLD_ESCALATE_AFTER_DAYS = 2;
+export const RECOVERY_HOLD_MONITOR = "digest";
+export const RECOVERY_HOLD_FAILURE_CLASS = "recovery-hold";
+const RECOVERY_HOLD_EVIDENCE_URL = "https://api.cityscroll.org/admin/reliability/digest";
 
 const day = (value) => new Date(value).toISOString().slice(0, 10);
 const key = (prefix, value) => `${prefix}${day(value)}`;
@@ -477,6 +483,87 @@ export function deskPublicationWatchdogFindings(heartbeat, { now = new Date() } 
   };
 }
 
+function recoveryHoldToken(value, fallback) {
+  const token = String(value ?? "")
+    .replace(/[^A-Za-z0-9._-]+/g, "-")
+    .replace(/-{2,}/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 64);
+  return token || fallback;
+}
+
+function recoveryHoldAgeDays(pending, today) {
+  const fromDecision = String(pending?.decision_id || "").slice(0, 10);
+  const runDay = /^\d{4}-\d{2}-\d{2}$/.test(pending?.run_day || "")
+    ? pending.run_day
+    : (/^\d{4}-\d{2}-\d{2}$/.test(fromDecision) ? fromDecision : "");
+  if (!runDay || !today) return null;
+  const start = Date.parse(`${runDay}T00:00:00.000Z`);
+  const end = Date.parse(`${today}T00:00:00.000Z`);
+  if (!Number.isFinite(start) || !Number.isFinite(end)) return null;
+  return Math.max(0, Math.floor((end - start) / 86_400_000));
+}
+
+/**
+ * One signature per hold. The decision id is the subject, with the day it was
+ * opened folded into that id, so a later hour does not open a second repair item.
+ */
+export function recoveryHoldSignature(decisionId, fallback = "pending") {
+  const subject = recoveryHoldToken(decisionId, fallback);
+  return `monitor:${RECOVERY_HOLD_MONITOR}:${RECOVERY_HOLD_FAILURE_CLASS}:${subject}`;
+}
+
+export function recoveryHoldScopePrefix() {
+  return `monitor:${RECOVERY_HOLD_MONITOR}:${RECOVERY_HOLD_FAILURE_CLASS}`;
+}
+
+/**
+ * Pending, malformed, and unreadable recovery markers are findings at every hour.
+ * The prose names the decision id and its age so a reader does not have to open the marker.
+ */
+export function recoveryHoldWatch({ lookup, today }) {
+  const status = lookup?.status;
+  if (status !== "pending" && status !== "malformed" && status !== "unavailable") {
+    return { finding: null, repair: null, emergency: null, decision_id: null, age_days: null };
+  }
+  const pending = lookup?.pending && typeof lookup.pending === "object" ? lookup.pending : null;
+  const decisionId = typeof pending?.decision_id === "string" && pending.decision_id.trim()
+    ? pending.decision_id.trim().slice(0, 120)
+    : null;
+  const age = recoveryHoldAgeDays(pending, today);
+  const ageText = age == null ? "unknown" : String(age);
+  const named = decisionId || "unknown";
+  const finding = status === "pending"
+    ? `recovery hold pending ${named} (${ageText} days)`
+    : `recovery hold ${status} ${named} (${ageText} days)`;
+  const signature = recoveryHoldSignature(decisionId, status);
+  const repair = {
+    signature,
+    guard: RECOVERY_HOLD_MONITOR,
+    stage: RECOVERY_HOLD_FAILURE_CLASS,
+    findings: [finding],
+    subject: signature.split(":").at(-1),
+  };
+  const emergency = status === "pending" && age != null && age > RECOVERY_HOLD_ESCALATE_AFTER_DAYS
+    ? {
+      confirmed: true,
+      impact: "service-unavailable",
+      human_action_required: true,
+      automatic_remedy: "unavailable",
+      action: "Clear the digest recovery hold so subscriber mail can leave the queue",
+      evidence_url: RECOVERY_HOLD_EVIDENCE_URL,
+    }
+    : null;
+  return { finding, repair, emergency, decision_id: decisionId, age_days: age, status };
+}
+
+function priorDeliveryFinding(delivery) {
+  if (!delivery || typeof delivery !== "object") return null;
+  if (delivery.status === "FAILED") return "prior delivery receipt is FAILED";
+  if (delivery.status === "STARTED") return "prior delivery receipt is STARTED";
+  return null;
+}
+
 function priorUtcDay(value) {
   const stamp = day(value);
   const ms = Date.parse(`${stamp}T00:00:00Z`);
@@ -617,17 +704,26 @@ export async function digestWatchdogSnapshot(env, { now = new Date(), deadlineHo
   const shadowDay = now.getUTCHours() < 10 ? priorUtcDay(now) : today;
   const shadow = await readCurrentDigestShadowReceipt(env, shadowDay);
   const delivery = await readJson(env?.ALERT_STATE, `${DIGEST_DELIVERY_LEDGER_PREFIX}${today}`);
+  const priorDay = priorUtcDay(now);
+  const priorDelivery = priorDay
+    ? await readJson(env?.ALERT_STATE, `${DIGEST_DELIVERY_LEDGER_PREFIX}${priorDay}`)
+    : null;
+  const holdLookup = await readPendingDarkHold(env?.ALERT_STATE);
+  const holdWatch = recoveryHoldWatch({ lookup: holdLookup, today });
   const dlq = Number(await env?.ALERT_STATE?.get?.(`digest:dlq:${today}`)) || 0;
   const mail = await mailWatchdogSnapshot(env, { now });
   const findings = [];
   let watermark = { ok: true, findings: [], stuck: [] };
   if (!shadow) findings.push("shadow READY receipt missing");
   else if (shadow.status !== "READY") findings.push(digestShadowFinding(shadow));
+  if (holdWatch.finding) findings.push(holdWatch.finding);
+  // Yesterday's unfinished or failed send is visible before today's 14:00Z deadline.
+  const priorFinding = priorDeliveryFinding(priorDelivery);
+  if (priorFinding) findings.push(priorFinding);
   if (now.getUTCHours() >= deadlineHour) {
     if (!delivery) findings.push("terminal delivery receipt missing");
     else if (delivery.status !== "TERMINAL") findings.push(`delivery receipt is ${delivery.status}`);
     else if (delivery.enqueued > 0 && delivery.accepted_sends === 0) findings.push(digestZeroAcceptedSendsFinding(delivery));
-    const priorDay = priorUtcDay(now);
     if (priorDay) {
       watermark = await watermarkStalenessFromStore(env, today, priorDay, delivery);
       findings.push(...watermark.findings);
@@ -645,6 +741,18 @@ export async function digestWatchdogSnapshot(env, { now = new Date(), deadlineHo
     dlq,
     watermark_stuck: watermark.stuck?.length || 0,
     mail,
+    recovery_hold: {
+      status: holdLookup?.status || "unavailable",
+      decision_id: holdWatch.decision_id,
+      age_days: holdWatch.age_days,
+    },
+    repair_findings: holdWatch.repair ? [holdWatch.repair] : [],
+    repair_recovered: holdWatch.repair ? [] : [{
+      prefix: recoveryHoldScopePrefix(),
+      still_failing: [],
+    }],
+    emergency: holdWatch.emergency,
+    prior_delivery: priorDelivery,
   };
 }
 

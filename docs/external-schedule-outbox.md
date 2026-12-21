@@ -343,6 +343,7 @@ A failure class with no deterministic local remedy is not given a playbook that 
 | `publication-cycle-stalled` | the desk publication cycle is a separate producer, and restarting it from inside a monitor's repair would hide which of the two is stalled |
 | `digest-shadow-credential` | minting or rotating a credential is never inside a repair's scope |
 | `digest-shadow-degraded` | the rehearsal built something the redlines refused, and what to do about the content is an editorial decision |
+| `recovery-hold` | a pending recovery hold has stopped subscriber mail, and clearing it is an operator decision rather than a replay of the rehearsal |
 | `action-link-degraded` | an outbound action link changed on the publisher's side, and choosing a replacement destination is an editorial decision |
 | `stats-snapshot-missing` | the daily snapshot did not publish, and the remedy is a change to the publication path in this repository |
 | `legal-source-changed` | a watched legal source text no longer matches the register, and the remedy is to re-read the source and propose a reviewed register change — never an automated edit of the register or a review status |

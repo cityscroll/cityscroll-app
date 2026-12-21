@@ -464,6 +464,39 @@ test("verified READY closes the matching monitor-owned incident even on HTTP 503
   });
 });
 
+test("a READY rehearsal with a pending recovery hold states that delivery is blocked", async () => {
+  await withTempDir("crol-digest-shadow-recovery-hold", async (stateDir) => {
+    const github = fakeGithub();
+    const now = new Date("2026-10-23T13:30:00.000Z");
+    const receipt = readyHoldAttentionReceipt();
+    receipt.hold = {
+      source_status: "READY",
+      delivery_policy: "ALL_DIGESTS_ELIGIBLE",
+      pending_catch_up_status: "pending",
+      catch_up_required: true,
+      recovery_of: { decision_id: "2026-10-21:HOLD_ALL_DARK_PERIOD" },
+    };
+    const output = await withDigestShadowEnv({
+      CITYSCROLL_ADMIN_KEY: "probe-secret",
+      CITYSCROLL_DIGEST_SHADOW_URL: "https://example.invalid/admin/digest-shadow",
+    }, async () => runDigestShadowJob(DIGEST_SHADOW_JOB, {
+      stateDir,
+      now,
+      runKey: runKey(now),
+      async fetchImpl() {
+        return { ok: false, status: 503, async json() { return receipt; } };
+      },
+    }));
+    await persistJobOutput(stateDir, now, output);
+    await replayOutbox({ stateDir, github, now: now.toISOString() });
+    assert.equal(output.intents[0].issue.mode, "open");
+    assert.match(output.result.body, /Effective delivery state: blocked by recovery hold 2026-10-21:HOLD_ALL_DARK_PERIOD/);
+    assert.match(output.result.body, /rehearsal delivery policy is ALL_DIGESTS_ELIGIBLE/);
+    assert.equal(github.issues[0].state, "open");
+    assert.match(github.issues[0].body, /blocked by recovery hold/);
+  });
+});
+
 test("READY close is idempotent on repeat processing", async () => {
   await withTempDir("crol-digest-shadow-ready-idempotent", async (stateDir) => {
     const github = fakeGithub();

@@ -20,7 +20,11 @@ import {
   emitOpsAlertOnce,
   schedulerWatchdogSnapshot,
   DIGEST_DELIVERY_LEDGER_PREFIX,
+  recoveryHoldSignature,
 } from "../src/reliability_watchdogs.mjs";
+import { dispatchRepairItem } from "../../tools/repair_dispatch.mjs";
+import { parseRepairSignature } from "../../tools/repair_findings.mjs";
+import { opsNotificationDecision } from "../src/lib/ops_notification_policy.mjs";
 import { digestDayLogKey } from "../src/lib/digest_ops.mjs";
 import { OPS_ALERT_TO, sendOpsAlert } from "../src/alerts.mjs";
 import { handleAdminDigestWatchdog, handleAdminMailWatchdog, handleAdminOpsAlert, handleAdminOpsHealth } from "../src/admin.mjs";
@@ -695,4 +699,51 @@ test("overnight watchdog checks the last scheduled rehearsal until the next 10 U
   const due = await check("2026-11-01T10:00:00Z");
   assert.equal(due.shadow_day, "2026-11-01");
   assert.ok(due.findings.includes("shadow READY receipt missing"));
+});
+
+test("a pending recovery hold is a finding before and after the delivery hour, on one repair signature", async () => {
+  const decisionId = "2026-08-23:HOLD_ALL_DARK_PERIOD";
+  const marker = {
+    decision_id: decisionId,
+    run_day: "2026-08-23",
+    catch_up_required: true,
+  };
+  const ALERT_STATE = kv({
+    "digest:shadow:dark-hold:pending": JSON.stringify(marker),
+  });
+  await recordDigestShadowReceipt({ ALERT_STATE }, { ok: true, status: "READY" }, new Date("2026-08-25T10:00:00Z"));
+  const signature = recoveryHoldSignature(decisionId);
+  assert.equal(parseRepairSignature(signature)?.failure_class, "recovery-hold");
+  for (const at of ["2026-08-25T09:00:00Z", "2026-08-25T13:30:00Z"]) {
+    const snapshot = await digestWatchdogSnapshot({ ALERT_STATE }, { now: new Date(at) });
+    assert.equal(snapshot.ok, false, at);
+    assert.match(snapshot.findings.join("; "), new RegExp(`recovery hold pending ${decisionId} \\(2 days\\)`));
+    assert.equal(snapshot.repair_findings[0].signature, signature);
+    assert.equal(snapshot.emergency, null);
+  }
+  const dispatched = await dispatchRepairItem({ signature }, { receipts: false });
+  assert.notEqual(dispatched.outcome, "unkeyable");
+  assert.equal(dispatched.outcome, "judgment");
+
+  const older = await digestWatchdogSnapshot({ ALERT_STATE }, { now: new Date("2026-08-26T09:00:00Z") });
+  assert.match(older.findings.join("; "), /recovery hold pending .* \(3 days\)/);
+  assert.equal(older.repair_findings[0].signature, signature);
+  assert.equal(older.emergency.impact, "service-unavailable");
+  const decision = opsNotificationDecision({
+    guard: "production-emergency",
+    emergency: { ...older.emergency, verified_at: "2026-08-26T09:00:00Z" },
+  }, new Date("2026-08-26T09:00:00Z"));
+  assert.equal(decision.email, true);
+  assert.equal(decision.impact, "service-unavailable");
+});
+
+test("yesterday's FAILED or unfinished STARTED delivery is visible before 14:00Z", async () => {
+  const ALERT_STATE = kv();
+  await recordDigestShadowReceipt({ ALERT_STATE }, { ok: true }, new Date("2026-08-25T10:00:00Z"));
+  await recordDigestDeliveryStarted({ ALERT_STATE }, new Date("2026-08-24T13:00:00Z"));
+  const started = await digestWatchdogSnapshot({ ALERT_STATE }, { now: new Date("2026-08-25T09:00:00Z") });
+  assert.match(started.findings.join("; "), /prior delivery receipt is STARTED/);
+  await recordDigestDeliveryReceipt({ ALERT_STATE }, { sent: 0, enqueued: 1 }, new Date("2026-08-24T14:10:00Z"), new Error("send failed"));
+  const failed = await digestWatchdogSnapshot({ ALERT_STATE }, { now: new Date("2026-08-25T13:30:00Z") });
+  assert.match(failed.findings.join("; "), /prior delivery receipt is FAILED/);
 });
