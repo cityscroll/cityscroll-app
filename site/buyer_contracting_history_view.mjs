@@ -21,7 +21,12 @@ import {
   inspectBuyerHistoryCase,
   openedBuyerHistoryCases,
 } from "./buyer_contracting_history.mjs";
-import { formatRegisteredValue } from "./analytical_projection.mjs";
+import { formatRegisteredValue, registrationTimingView, REGISTRATION_BADGE_MIN_DAYS } from "./analytical_projection.mjs";
+import {
+  addBuyerHistoryComparison,
+  buyerHistoryCitationCsv,
+  buyerHistoryComparisonItem,
+} from "./investigation_comparative_signal.mjs";
 
 export function syncBuyerHistoryComparisonControls(rows, urlFilters, ui){
   for(const [selector, field, allKey] of [
@@ -84,6 +89,73 @@ function inspectFieldHTML(label, value, ui){
   return `<div class="buyer-history-inspect-field"><dt>${ui.esc(label)}</dt><dd>${ui.esc(value ?? ui.t("analytics_not_available"))}</dd></div>`;
 }
 
+function summaryFromHistory(history) {
+  const timing = history?.timing || {};
+  return {
+    total_contract_count: history?.contract_count,
+    eligible_contract_count: timing.measured_contract_count,
+    missing_date_contract_count: timing.unmeasured_contract_count,
+    retroactive_contract_count: timing.after_start_count,
+    early_on_time_contract_count: timing.early_on_time_count,
+    retroactive_share: timing.after_start_share,
+    missing_date_share: null,
+    median_lag_days: timing.median_lag_days,
+    p75_lag_days: null,
+    p90_lag_days: timing.p90_lag_days,
+    excluded_row_count: timing.unknown_contract_count,
+    positive_lag_contract_count: timing.positive_lag_count,
+    over_30_day_contract_count: timing.over_30_day_count,
+    intermediate_positive_contract_count: timing.intermediate_positive_count,
+    day_bands: timing.day_bands,
+    reconciled: timing.measurable === true && timing.day_bands != null,
+  };
+}
+
+/**
+ * The current reader stays in place. A projection release that is not the
+ * pinned contract, or a summary that was never reconciled, does not grow a
+ * second timing definition.
+ */
+export function buyerHistoryTimingRead(history, projection) {
+  return registrationTimingView(summaryFromHistory(history), projection || null);
+}
+
+function formatCount(value, ui) {
+  return Number.isInteger(value) ? value.toLocaleString("en-US") : ui.t("buyer_history_not_measured");
+}
+
+function renderBuyerHistoryBreakdown(history, projection, ui) {
+  const metrics = ui.$("#buyer-history-metrics");
+  if (!metrics || !history || history.state !== "available") return null;
+  const read = buyerHistoryTimingRead(history, projection);
+  if (!read?.reconciled) return read;
+  const excluded = history.timing.unknown_contract_count;
+  metrics.insertAdjacentHTML("beforeend", [
+    buyerHistoryMetricHTML(`Over ${REGISTRATION_BADGE_MIN_DAYS} days`, formatCount(history.timing.over_30_day_count, ui), ui),
+    buyerHistoryMetricHTML("Excluded", formatCount(excluded, ui), ui),
+  ].join(""));
+  return read;
+}
+
+function renderBuyerHistorySave(history, openedCase, projection, ui) {
+  const source = ui.$("#buyer-history-source");
+  if (!source) return null;
+  const read = buyerHistoryTimingRead(history, projection);
+  if (!read?.reconciled) return null;
+  const primeHref = openedCase?.source_contract_id
+    ? buyerHistoryInspectHref(history.all_cases_href, openedCase.source_contract_id)
+    : history.all_cases_href;
+  const item = buyerHistoryComparisonItem(history, openedCase, { prime_href: primeHref });
+  if (!item) return null;
+  const csv = buyerHistoryCitationCsv(item);
+  const href = `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`;
+  source.insertAdjacentHTML(
+    "beforeend",
+    ` <a id="buyer-history-save" href="${ui.esc(href)}" download="buyer-history-comparison.csv">Save this comparison</a>`,
+  );
+  return item;
+}
+
 function renderBuyerHistoryInspect(history, urlFilters, ui){
   const panel = ui.$("#buyer-history-inspect");
   if (!panel) return null;
@@ -136,6 +208,7 @@ function renderBuyerHistoryInspect(history, urlFilters, ui){
     inspectFieldHTML(ui.t("buyer_history_inspect_registered"), record.registration_date, ui),
     inspectFieldHTML(ui.t("buyer_history_inspect_timing"), formatInspectTiming(record, ui), ui),
     `</dl>`,
+    `<p class="buyer-history-inspect-cohort" data-registration-lag="${ui.esc(record.registration_lag_days ?? "")}" data-cohort-after="${ui.esc(inspected.cohort?.after_start_count ?? "")}" data-cohort-count="${ui.esc(inspected.cohort?.contract_count ?? "")}">${ui.esc(formatInspectTiming(record, ui))}. Comparison ${ui.esc(Number(inspected.cohort?.after_start_count).toLocaleString("en-US"))} of ${ui.esc(Number(inspected.cohort?.contract_count).toLocaleString("en-US"))}.</p>`,
     destinations
       ? `<div class="buyer-history-inspect-destinations"><p>${ui.esc(ui.t("buyer_history_inspect_destinations"))}</p><ul>${destinations}</ul></div>`
       : "",
@@ -264,6 +337,13 @@ export function renderBuyerHistoryPanel(projectionRows, registeredProjection, ur
   const inspectHref = urlFilters.inspect_href
     || (typeof location !== "undefined" ? `${location.pathname}${location.search}` : history.all_cases_href);
   renderBuyerHistoryCases(history, urlFilters, ui);
-  renderBuyerHistoryInspect(history, { ...urlFilters, inspect_href: inspectHref }, ui);
+  const inspected = renderBuyerHistoryInspect(history, { ...urlFilters, inspect_href: inspectHref }, ui);
+  if (!unavailable && history.timing?.measurable) {
+    renderBuyerHistoryBreakdown(history, registeredProjection, ui);
+    const openedCase = inspected?.state === "available" ? inspected.case : null;
+    renderBuyerHistorySave(history, openedCase, registeredProjection, ui);
+  }
   return history;
 }
+
+export { addBuyerHistoryComparison, buyerHistoryComparisonItem, buyerHistoryCitationCsv };

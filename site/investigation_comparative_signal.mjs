@@ -160,55 +160,6 @@ function subject(value) {
   return type && id && ref && label ? { type, id, ref, label } : null;
 }
 
-/** Validate and clamp a versioned comparative-signal Investigation item. */
-export function normalizeInvestigationComparativeSignal(item) {
-  if (
-    item?.schema !== INVESTIGATION_COMPARATIVE_SIGNAL_SCHEMA
-    || item?.t !== INVESTIGATION_SIGNAL_TYPE
-    || Object.hasOwn(item, "state")
-    || Object.hasOwn(item, "backstage")
-    || Object.hasOwn(item, "public_signal")
-  ) return null;
-  const id = text(item.id, 500);
-  const claim = text(item.claim, 1000);
-  const itemSubject = subject(item.subject);
-  const subjectHref = safeLocalHref(item.subject_href);
-  const peerSetHref = safeLocalHref(item.peer_set_href);
-  const itemComparison = comparison(item.comparison);
-  const receipt = receiptReference(item.comparison_receipt);
-  const evidence = Array.isArray(item.evidence)
-    ? item.evidence.slice(0, MAX_INV_SIGNAL_EVIDENCE).map(evidenceReference).filter(Boolean)
-    : [];
-  if (
-    !id
-    || !claim
-    || !itemSubject
-    || !subjectHref
-    || !peerSetHref
-    || !itemComparison
-    || !receipt
-    || !evidence.length
-    || id !== `story_signal:${receipt.receipt_id}`
-    || !evidence.some((entry) => entry.source_row_id === itemSubject.id)
-  ) return null;
-  return {
-    schema: INVESTIGATION_COMPARATIVE_SIGNAL_SCHEMA,
-    t: INVESTIGATION_SIGNAL_TYPE,
-    id,
-    title: text(item.title || itemSubject.label, 300),
-    meta: text(item.meta, 300),
-    claim,
-    subject: itemSubject,
-    subject_href: subjectHref,
-    peer_set_href: peerSetHref,
-    comparison: itemComparison,
-    comparison_receipt: receipt,
-    evidence,
-    note: text(item.note, 1000),
-    added: isoDay(item.added) || "",
-  };
-}
-
 /** Copy an admitted story signal into the strict Investigation item contract. */
 export function storySignalInvestigationItem(signal, { peerSetHref = "" } = {}) {
   if (
@@ -247,6 +198,242 @@ export function addInvestigationComparativeSignal(items, candidate, { added = ""
   return true;
 }
 
+function openedPrime(value) {
+  if (!value || typeof value !== "object") return null;
+  const primeContractId = text(value.prime_contract_id, 160);
+  const contractVersion = text(value.contract_version, 40);
+  const start = isoDay(value.contract_start_date);
+  const registered = isoDay(value.registration_date);
+  if (!primeContractId || !contractVersion || !start || !registered) return null;
+  const href = safeLocalHref(value.href);
+  const result = {
+    prime_contract_id: primeContractId,
+    contract_version: contractVersion,
+    contract_start_date: start,
+    registration_date: registered,
+    registration_lag_days: Number.isInteger(value.registration_lag_days) ? value.registration_lag_days : null,
+  };
+  if (href) result.href = href;
+  return result;
+}
+
+/** Validate and clamp a versioned comparative-signal Investigation item. */
+export function normalizeInvestigationComparativeSignal(item) {
+  if (
+    item?.schema !== INVESTIGATION_COMPARATIVE_SIGNAL_SCHEMA
+    || item?.t !== INVESTIGATION_SIGNAL_TYPE
+    || Object.hasOwn(item, "state")
+    || Object.hasOwn(item, "backstage")
+    || Object.hasOwn(item, "public_signal")
+  ) return null;
+  const id = text(item.id, 500);
+  const claim = text(item.claim, 1000);
+  const itemSubject = subject(item.subject);
+  const subjectHref = safeLocalHref(item.subject_href);
+  const peerSetHref = safeLocalHref(item.peer_set_href);
+  const itemComparison = comparison(item.comparison);
+  const receipt = receiptReference(item.comparison_receipt);
+  const evidence = Array.isArray(item.evidence)
+    ? item.evidence.slice(0, MAX_INV_SIGNAL_EVIDENCE).map(evidenceReference).filter(Boolean)
+    : [];
+  if (
+    !id
+    || !claim
+    || !itemSubject
+    || !subjectHref
+    || !peerSetHref
+    || !itemComparison
+    || !receipt
+    || !evidence.length
+    || id !== `story_signal:${receipt.receipt_id}`
+    || !evidence.some((entry) => entry.source_row_id === itemSubject.id)
+  ) return null;
+  const normalized = {
+    schema: INVESTIGATION_COMPARATIVE_SIGNAL_SCHEMA,
+    t: INVESTIGATION_SIGNAL_TYPE,
+    id,
+    title: text(item.title || itemSubject.label, 300),
+    meta: text(item.meta, 300),
+    claim,
+    subject: itemSubject,
+    subject_href: subjectHref,
+    peer_set_href: peerSetHref,
+    comparison: itemComparison,
+    comparison_receipt: receipt,
+    evidence,
+    note: text(item.note, 1000),
+    added: isoDay(item.added) || "",
+  };
+  // Older saves omit this. A missing prime leaves the measured comparison usable.
+  const prime = openedPrime(item.opened_prime);
+  if (prime) normalized.opened_prime = prime;
+  return normalized;
+}
+
+const CHECKBOOK_EXPENSE_DATASET = "checkbook-nyc-contracts";
+const CHECKBOOK_EXPENSE_HREF = "https://www.checkbooknyc.com/api";
+const REGISTRATION_CUTOFF_DAYS = 30;
+
+function fiscalWindow(year) {
+  const fy = Number(year);
+  if (!Number.isInteger(fy)) return null;
+  return { start: `${fy - 1}-07-01`, end: `${fy}-06-30`, end_inclusive: true };
+}
+
+function mixedReleases(options = {}) {
+  const listed = []
+    .concat(options.releases || [], options.source_releases || [])
+    .map((value) => text(value, 200))
+    .filter(Boolean);
+  return new Set(listed).size > 1;
+}
+
+/**
+ * Freeze one measured buyer comparison as an Investigation signal.
+ * A missing receipt, an unmeasured cohort, or more than one source release
+ * returns null and is not stored.
+ */
+export function buyerHistoryComparisonItem(history, openedCase = null, options = {}) {
+  if (!history || history.state !== "available" || history.timing?.measurable !== true) return null;
+  if (mixedReleases(options)) return null;
+  if (options.receipt === null || options.receipt === false) return null;
+  const observed = history.source_observation || {};
+  const snapshot = isoDay(options.snapshot_date || observed.snapshot_date);
+  const generatedAt = text(options.generated_at || observed.generated_at || snapshot, 40);
+  if (!snapshot || !generatedAt) return null;
+  const buyer = text(history.buyer?.label, 200);
+  const denominator = integer(history.contract_count);
+  const afterStart = integer(history.timing.after_start_count);
+  const excluded = integer(history.timing.unknown_contract_count);
+  const window = fiscalWindow(history.registration_fiscal_year) || { start: snapshot, end: snapshot, end_inclusive: true };
+  if (!buyer || denominator == null || afterStart == null || excluded == null) return null;
+  const prime = openedCase?.source_contract_id ? {
+    prime_contract_id: openedCase.source_contract_id,
+    contract_version: openedCase.contract_version,
+    contract_start_date: openedCase.contract_start_date,
+    registration_date: openedCase.registration_date,
+    registration_lag_days: openedCase.registration_lag_days,
+    href: safeLocalHref(options.prime_href),
+  } : null;
+  const primeKey = prime?.prime_contract_id && prime.contract_start_date
+    ? `${text(prime.prime_contract_id, 80)}:start:${prime.contract_start_date}`
+    : "cohort";
+  const receiptId = `bh:${history.registration_fiscal_year ?? "all"}:${snapshot}:${primeKey}`;
+  const scope = history.scope || {};
+  const inclusion = [
+    `buyer=${buyer}`,
+    `registration_fiscal_year=${history.registration_fiscal_year ?? "all"}`,
+    `industry=${scope.industry || "all"}`,
+    `award_method=${scope.award_method || "all"}`,
+    `contract_amount_band=${scope.contract_amount_band || "all"}`,
+    "pinned=checkbook-registered-expense",
+    "identity=prime_contract_id+observed_contract_version",
+  ].join("; ");
+  const claim = [
+    `Registered after start: ${afterStart} of ${denominator}.`,
+    `Metric: registered_after_start.`,
+    `Cutoff: registration lag greater than ${REGISTRATION_CUTOFF_DAYS} days.`,
+    `Excluded: ${excluded}.`,
+    `Source: Checkbook NYC registered expense, observed ${snapshot}.`,
+    prime?.prime_contract_id
+      ? `Prime ${prime.prime_contract_id} version ${text(prime.contract_version, 40) || "unknown"} started ${prime.contract_start_date || "unknown"}.`
+      : "",
+  ].filter(Boolean).join(" ");
+  const primeHref = safeLocalHref(options.prime_href) || safeLocalHref(history.all_cases_href);
+  return normalizeInvestigationComparativeSignal({
+    schema: INVESTIGATION_COMPARATIVE_SIGNAL_SCHEMA,
+    t: INVESTIGATION_SIGNAL_TYPE,
+    id: `story_signal:${receiptId}`,
+    title: buyer,
+    meta: `${afterStart} of ${denominator}`,
+    claim,
+    subject: {
+      type: "buyer",
+      id: buyer,
+      ref: `agency:${buyer}`,
+      label: buyer,
+    },
+    subject_href: primeHref,
+    peer_set_href: history.all_cases_href,
+    comparison: {
+      population: {
+        object_type: "registered_contract",
+        source_family: CHECKBOOK_EXPENSE_DATASET,
+        agency_name: buyer,
+      },
+      eligible_count: denominator,
+      observed_count: afterStart,
+      window,
+      rank: 1,
+    },
+    comparison_receipt: {
+      schema: COMPARATIVE_FACT_REFERENCE_SCHEMA,
+      receipt_schema: COMPARATIVE_FACT_SCHEMA,
+      receipt_id: receiptId,
+      metric_method: "registered_after_start",
+      peer_basis: {
+        class_id: `buyer-history:${buyer}:fy${history.registration_fiscal_year ?? "all"}`,
+        observability_basis: "prime_owned_civil_day",
+        source_contract_versions: prime?.contract_version
+          ? [`${prime.prime_contract_id}@${prime.contract_version}`]
+          : [`${CHECKBOOK_EXPENSE_DATASET}@${snapshot}`],
+        source_vintages: [{
+          source_contract_id: CHECKBOOK_EXPENSE_DATASET,
+          source_contract_schema_version: 1,
+          dataset_id: CHECKBOOK_EXPENSE_DATASET,
+          materialized_at: generatedAt,
+          row_count: denominator,
+        }],
+        inclusion_rule: inclusion,
+        identity_gate: "prime_contract_id+observed_contract_version",
+        observation_quality_class: "prime_owned_civil_day",
+        censoring_class: "missing_dates_and_contradictory_prime_dates_withheld",
+        selected_level: "buyer",
+        small_n_policy_id: "count_not_rate",
+      },
+      generated_at: generatedAt,
+    },
+    evidence: [{
+      kind: "checkbook_registered_expense",
+      source_contract_id: CHECKBOOK_EXPENSE_DATASET,
+      source_row_id: buyer,
+      href: CHECKBOOK_EXPENSE_HREF,
+    }],
+    opened_prime: prime,
+    note: "",
+    added: options.added || "",
+  });
+}
+
+/** Save through the same add path as every other admitted signal. */
+export function addBuyerHistoryComparison(items, history, openedCase = null, options = {}) {
+  const item = buyerHistoryComparisonItem(history, openedCase, options);
+  if (!item) return false;
+  return addInvestigationComparativeSignal(items, item, { added: options.added || "" });
+}
+
+/** Read a saved export back into the comparison it froze. */
+export function citedBuyerHistoryComparison(item) {
+  const normalized = normalizeInvestigationComparativeSignal(item);
+  if (!normalized) return null;
+  const claim = normalized.claim;
+  const cutoff = /Cutoff: registration lag greater than (\d+) days/.exec(claim);
+  const excluded = /Excluded: (\d+)/.exec(claim);
+  const source = /Source: ([^.]+)\./.exec(claim);
+  return {
+    eligible_count: normalized.comparison.eligible_count,
+    observed_count: normalized.comparison.observed_count,
+    metric: normalized.comparison_receipt.metric_method,
+    cutoff_days: cutoff ? Number(cutoff[1]) : null,
+    excluded_count: excluded ? Number(excluded[1]) : null,
+    source: source ? source[1] : null,
+    peer_set_href: normalized.peer_set_href,
+    prime_href: normalized.opened_prime?.href || normalized.subject_href,
+    opened_prime: normalized.opened_prime || null,
+    receipt_id: normalized.comparison_receipt.receipt_id,
+  };
+}
+
 /** Stable flattened fields for the existing Investigation CSV export. */
 export function comparativeSignalCsvFields(item) {
   const normalized = normalizeInvestigationComparativeSignal(item);
@@ -258,4 +445,17 @@ export function comparativeSignalCsvFields(item) {
     comparison_receipt: normalized.comparison_receipt.receipt_id,
     evidence: normalized.evidence.map((entry) => `${entry.source_contract_id}:${entry.source_row_id} ${entry.href}`).join(" | "),
   };
+}
+
+function csvCell(value) {
+  const cell = String(value ?? "");
+  return /[",\n]/.test(cell) ? `"${cell.replaceAll("\"", "\"\"")}"` : cell;
+}
+
+/** Same five columns as the Investigation CSV, with the frozen citation in the claim. */
+export function buyerHistoryCitationCsv(item) {
+  const fields = comparativeSignalCsvFields(item);
+  const headers = ["Claim", "Subject", "Peer set", "Comparison receipt", "Evidence"];
+  const row = [fields.claim, fields.subject, fields.peer_set, fields.comparison_receipt, fields.evidence];
+  return `${headers.join(",")}\n${row.map(csvCell).join(",")}\n`;
 }

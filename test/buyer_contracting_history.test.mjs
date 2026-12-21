@@ -20,6 +20,7 @@ import {
   preserveAnalyticalProjectionQuery,
   registrationLagDaysBetween,
   registrationTimingSummary,
+  registrationTimingView,
 } from "../site/analytical_projection.mjs";
 import { resolveAgencyIdentity } from "../site/agency_identity.mjs";
 import {
@@ -51,6 +52,14 @@ import {
   mapSolicitationIndustry,
 } from "../site/buyer_history_pursuit_comparison.mjs";
 import { buildRelatedProcurementContext, exactIdentityBasis } from "../site/procurement_related_context.mjs";
+import {
+  addBuyerHistoryComparison,
+  addInvestigationComparativeSignal,
+  buyerHistoryCitationCsv,
+  buyerHistoryComparisonItem,
+  citedBuyerHistoryComparison,
+} from "../site/investigation_comparative_signal.mjs";
+import { buyerHistoryTimingRead } from "../site/buyer_contracting_history_view.mjs";
 import { upsertRepairItem } from "../worker/src/lib/repair_queue.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
@@ -1005,6 +1014,117 @@ describe("pursuit comparison boundaries and failures", () => {
     assert.equal(failure.history.retry.agency, "Department of Parks and Recreation");
     assert.equal(failure.history.contract_count, null);
     assert.notEqual(failure.history.contract_count, 0);
+  });
+});
+
+describe("saved buyer timing comparison", () => {
+  const parks = () => buyerContractingHistory(PROJECTION, {
+    agency: "Department of Parks and Recreation",
+    registration_fiscal_year: 2026,
+    snapshot_date: "2026-09-06",
+    generated_at: "2026-09-06T01:17:21.998Z",
+    population_definition: "Checkbook NYC registered expense",
+  });
+
+  it("keeps 405 of 1155 while a 14-day prime stays distinct from a 95-day prime", () => {
+    const history = parks();
+    assert.equal(history.contract_count, 1155);
+    assert.equal(history.timing.after_start_count, 405);
+    const fourteen = inspectBuyerHistoryCase(history, "CT184620268805555");
+    const ninetyFive = inspectBuyerHistoryCase(history, "CT184620268804759");
+    assert.equal(fourteen.case.registration_lag_days, 14);
+    assert.equal(ninetyFive.case.registration_lag_days, 95);
+    assert.equal(fourteen.cohort.contract_count, 1155);
+    assert.equal(ninetyFive.cohort.after_start_count, 405);
+    assert.equal(history.contract_count, 1155);
+    const primeHref = buyerHistoryInspectHref(history.all_cases_href, fourteen.case.source_contract_id);
+    const saved = buyerHistoryComparisonItem(history, fourteen.case, { prime_href: primeHref });
+    const cited = citedBuyerHistoryComparison(saved);
+    assert.equal(cited.observed_count, 405);
+    assert.equal(cited.eligible_count, 1155);
+    assert.equal(cited.metric, "registered_after_start");
+    assert.equal(cited.cutoff_days, 30);
+    assert.equal(cited.excluded_count, 0);
+    assert.match(cited.source, /Checkbook NYC registered expense/);
+    assert.match(cited.source, /2026-09-06/);
+    assert.equal(cited.prime_href, primeHref);
+    assert.equal(cited.opened_prime.prime_contract_id, "CT184620268805555");
+    const csv = buyerHistoryCitationCsv(saved);
+    assert.match(csv, /^Claim,Subject,Peer set,Comparison receipt,Evidence\n/);
+    assert.match(csv, /405 of 1155/);
+    assert.match(csv, /Cutoff: registration lag greater than 30 days/);
+    assert.match(csv, /Excluded: 0/);
+  });
+
+  it("rejects a receipt-less save and a mixed release, and keeps the prime link when joins fail", () => {
+    const history = parks();
+    const opened = inspectBuyerHistoryCase(history, "CT184620268805367", {
+      candidates: new Proxy([], { get() { throw new Error("join failed"); } }),
+    });
+    assert.equal(opened.destinations.length, 0);
+    const primeHref = buyerHistoryInspectHref(history.all_cases_href, opened.case.source_contract_id);
+    assert.equal(buyerHistoryComparisonItem(history, opened.case, { receipt: null, prime_href: primeHref }), null);
+    assert.equal(addBuyerHistoryComparison([], history, opened.case, {
+      releases: ["2026-09-06", "2026-12-01"],
+      prime_href: primeHref,
+    }), false);
+    const saved = buyerHistoryComparisonItem(history, opened.case, { prime_href: primeHref });
+    assert.equal(saved.subject_href, primeHref);
+    assert.ok(!saved.subject_href.includes("checkbooknyc.com"));
+    assert.equal(saved.opened_prime.contract_start_date, "2026-03-26");
+  });
+
+  it("keeps an earlier observation when a later refresh changes the start date", () => {
+    const history = parks();
+    const opened = inspectBuyerHistoryCase(history, "CT184620268805555");
+    const items = [];
+    assert.equal(addBuyerHistoryComparison(items, history, opened.case, { added: "2026-09-06" }), true);
+    const exported = JSON.parse(JSON.stringify(items[0]));
+    const changed = {
+      ...opened.case,
+      contract_start_date: "2026-03-01",
+      registration_lag_days: 29,
+    };
+    assert.equal(addBuyerHistoryComparison(items, history, changed, { added: "2026-12-01" }), true);
+    assert.equal(items.length, 2);
+    assert.notEqual(items[0].comparison_receipt.receipt_id, items[1].comparison_receipt.receipt_id);
+    const reopened = [];
+    assert.equal(addBuyerHistoryComparison(reopened, history, changed), true);
+    const restored = [];
+    assert.equal(addInvestigationComparativeSignal(restored, exported), true);
+    assert.equal(restored[0].comparison.observed_count, 405);
+    assert.equal(restored[0].comparison.eligible_count, 1155);
+    const cited = citedBuyerHistoryComparison(exported);
+    assert.equal(cited.observed_count, 405);
+    assert.equal(cited.eligible_count, 1155);
+    assert.equal(cited.opened_prime.contract_start_date, "2026-03-16");
+    assert.notEqual(cited.opened_prime.contract_start_date, changed.contract_start_date);
+    assert.equal(reopened[0].opened_prime.contract_start_date, "2026-03-01");
+  });
+
+  it("keeps the prior measured view when the projection release does not match", () => {
+    const history = parks();
+    const matched = buyerHistoryTimingRead(history, { projection_contract: "cityscroll.analytical_projection.v1" });
+    assert.equal(matched.reconciled, true);
+    assert.equal(matched.retroactive_contract_count, 405);
+    const mismatched = buyerHistoryTimingRead(history, { schema: "cityscroll.analytics_registered_contracts.other" });
+    assert.equal(mismatched.reconciled, false);
+    assert.equal(mismatched.population, "unreconciled");
+    assert.equal(mismatched.retroactive_contract_count, 405);
+    assert.equal(mismatched.total_contract_count, 1155);
+    assert.equal(registrationTimingView({
+      total_contract_count: 10,
+      eligible_contract_count: 10,
+      missing_date_contract_count: 0,
+      retroactive_contract_count: 4,
+      early_on_time_contract_count: 6,
+      retroactive_share: 0.4,
+      missing_date_share: 0,
+      median_lag_days: 3,
+      p75_lag_days: 8,
+      p90_lag_days: 12,
+      excluded_row_count: 0,
+    }).reconciled, false);
   });
 });
 

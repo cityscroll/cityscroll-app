@@ -5,6 +5,7 @@ import test from "node:test";
 import {
   INVESTIGATION_COMPARATIVE_SIGNAL_SCHEMA,
   addInvestigationComparativeSignal,
+  buyerHistoryCitationCsv,
   comparativeSignalCsvFields,
   normalizeInvestigationComparativeSignal,
   storySignalInvestigationItem,
@@ -131,4 +132,16 @@ test("the handoff routes through the existing workspace, shared import, exports,
     "the aggregate numerator counts successful adds, not duplicate attempts");
   assert.doesNotMatch(workspace, /crd_(?:story|signal|newsroom|research_package)/,
     "the handoff must not create a parallel local-storage subsystem");
+});
+
+test("a saved signal that omits newer fields still exports the original CSV columns", () => {
+  const item = storySignalInvestigationItem(publishedSignal(), {
+    peerSetHref: "/experimental/worth-a-look/#peer-20240119104",
+  });
+  assert.equal(item.opened_prime, undefined);
+  const csv = comparativeSignalCsvFields(item);
+  assert.deepEqual(Object.keys(csv), ["claim", "subject", "peer_set", "comparison_receipt", "evidence"]);
+  const sheet = buyerHistoryCitationCsv(item);
+  assert.match(sheet, /^Claim,Subject,Peer set,Comparison receipt,Evidence\n/);
+  assert.match(sheet, new RegExp(csv.comparison_receipt));
 });
