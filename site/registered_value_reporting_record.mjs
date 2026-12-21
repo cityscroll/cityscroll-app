@@ -33,7 +33,7 @@ function utcDay(value) {
 function stableStringify(value) {
   if (value === null || typeof value !== "object") return JSON.stringify(value);
   if (Array.isArray(value)) return `[${value.map((entry) => stableStringify(entry)).join(",")}]`;
-  const keys = Object.keys(value).sort();
+  const keys = Object.keys(value);
   return `{${keys.map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(",")}}`;
 }
 
@@ -235,7 +235,7 @@ export function buildRegisteredValueReportingRecord(input = {}) {
     || entry.held_reasons.includes("missing_record")
     || entry.held_reasons.includes("missing_amounts")
   ));
-  const included = [...new Set(subjects.flatMap((entry) => entry.included_identities))].sort();
+  const included = [...new Set(subjects.flatMap((entry) => entry.included_identities))];
   const excluded = subjects.flatMap((entry) => entry.excluded_identities);
   const record = {
     ...base,
