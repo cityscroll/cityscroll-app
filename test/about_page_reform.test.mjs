@@ -17,7 +17,8 @@ test("About introduces the independent product and team with one guide entry", (
   assert.match(section, /Using CityScroll/);
   assert.equal((section.match(/href="\/guide\/"/g) || []).length, 1);
   assert.match(section, /id="maintainers"/);
-  assert.match(section, /Anna Bao, James Carroll, Dev Doshi, and Michael Sheehan/);
+  assert.match(section, /Anna Bao, James Carroll, and Michael Sheehan/);
+  assert.doesNotMatch(section, /Dev Doshi/);
   assert.match(section, /href="mailto:team@cityscroll\.org"/);
   assert.match(section, /href="https:\/\/github\.com\/cityscroll\/cityscroll-app"/);
 });
@@ -38,6 +39,7 @@ test("AI disclosure follows NYC's disclose-review-separate structure", () => {
   const section = about.match(/<h2 id="content-policy" data-i18n="about_h_content">[\s\S]*?(?=<\/main>)/)?.[0] || "";
   assert.match(section, /generative artificial intelligence \(AI\)/i);
   assert.match(section, /A human reviews and edits this content before it goes live/);
+  assert.match(section, /Optional on-demand notice translations are generated automatically/);
   assert.match(section, /AI does not create or change the official records/);
 });
 

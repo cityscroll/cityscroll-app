@@ -7,10 +7,10 @@ url: /guide/how-to/collect-records-and-export-them/
 reader_question: How do I keep a set of records together and take them with me?
 purpose: Pin records, save notes, and choose between a local export and a shared copy.
 description: Pin real records into one investigation, annotate them, take them away as a file, and learn exactly where each copy lives and who can read it.
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-22
 depends_on:
   - site/app/workspace.mjs
-return_to_task: Open your investigation | /#investigation
+return_to_task: Open your investigation | /app/#investigation
 related:
   - Trace an award and keep the trail | /guide/start/trace-an-award-and-keep-the-trail/
   - Check the evidence behind a connection | /guide/how-to/check-the-evidence-behind-a-connection/
@@ -33,7 +33,7 @@ and choose **Pin** under **More tools** there too. Pin appears on individual rec
 
 ## Step 2 — Add and check a note
 
-Open **My investigation** in the page footer, or [your investigation](/#investigation).
+Open **My investigation** in the page footer, or [your investigation](/app/#investigation).
 Check that both records appear under **Investigation workspace · stored only in this browser**.
 No account is needed. Under a record, type in **add a note…**, then click outside the field to save.
 Reload and check that the note remains.

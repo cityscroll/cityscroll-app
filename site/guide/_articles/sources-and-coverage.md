@@ -7,7 +7,7 @@ url: /guide/reference/sources-and-coverage/
 reader_question: Where does this come from, and what is covered?
 purpose: Who published each record, what CityScroll adds to it, what each date means, and what a source can and cannot answer.
 description: Where CityScroll's records come from, what it adds to them, what each date means, and how to tell an empty answer from a source that could not be read.
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-22
 return_to_task: Browse public records by type | /browse/
 related:
   - What a public record tells you | /guide/understand/what-a-public-record-tells-you/
@@ -15,7 +15,7 @@ related:
   - Check the evidence behind a connection | /guide/how-to/check-the-evidence-behind-a-connection/
   - Read a budget request and the answer to it | /guide/how-to/read-a-budget-request-and-the-answer/
   - Glossary of terms used in this guide | /guide/reference/glossary/
-  - CityScroll public endpoints and upstream data | /api.html
+  - CityScroll public endpoints and upstream data | /api
 sources:
   - The City Record Online, published by the City of New York | https://a856-cityrecord.nyc.gov/
   - City Record Online on NYC Open Data | https://data.cityofnewyork.us/City-Government/City-Record-Online/dg92-zbpx
@@ -34,9 +34,9 @@ None of these needs an account. Where a step asks for more, the table says so.
 
 | You want to | Go to | What it asks of you |
 | --- | --- | --- |
-| Search or browse records | [Search](/search/) by topic, place or agency, or [Browse](/browse/) one type of record at a time | Nothing. Your recent searches are kept in this browser only |
+| Search or browse records | [Search](/search/) by topic, place or agency, or [Browse](/browse/) one type of record at a time | Nothing. Recent searches stay in this browser when signed out, or in your account for up to 90 days when signed in at [Sign in](/account). See the [privacy policy](/privacy) for retention details |
 | Follow a topic or place | [Following](/following/) to preview matching records, or [Near you](/near-you/) for meetings around an address | Previewing is free and saves nothing. Saving a watch asks for an email address, because updates arrive by email |
-| Read about the underlying data | [Stats](/stats.html) for what is served and how far back it goes, [API and feeds](/api.html) for machine-readable access, and [the source ledger](https://github.com/cityscroll/cityscroll-app/blob/main/docs/data-sources.md) for every source | Nothing |
+| Read about the underlying data | [Stats](/stats) for what is served and how far back it goes, [API and feeds](/api) for machine-readable access, and [the source ledger](https://github.com/cityscroll/cityscroll-app/blob/main/docs/data-sources.md) for every source | Nothing |
 | Find open contracting opportunities | [Browse contracts](/browse/contracts/), which opens on solicitations still accepting responses, then the city's own [PASSPort public solicitations](https://passport.cityofnewyork.us/page.aspx/en/rfp/request_browse_public) | Reading needs no vendor account. Responding happens with the agency named on the solicitation, most often in PASSPort, which needs a vendor account |
 
 ## Three kinds of text on a page {#three-kinds-of-text}
@@ -47,7 +47,7 @@ A page can hold three different kinds of text, and each is labeled so you can te
 | --- | --- | --- |
 | The public record | The agency or other official publisher | It names the publisher and links to the published copy, for example “Source: New York City Office of Management and Budget” followed by a link to the register |
 | A CityScroll connection or interpretation | CityScroll | Links between records, plain-language summaries, and notes such as “This answer reads differently from the one published May 12, 2026.” Each is worked out from the published records beside it |
-| Sample material | CityScroll, for practice | It is marked as a demo or an example, such as the Demo view in WinCityWork. It is never a public record |
+| Sample material | CityScroll, for practice | It is marked as a demo or an example, and is never a public record |
 
 CityScroll does not write records. A summary, a change note or a match is CityScroll's reading of the
 publisher's text, and the publisher's own words stay on the page next to it.

@@ -7,7 +7,7 @@ url: /guide/how-to/follow-a-search/
 reader_question: How do I get told when new records match what I care about?
 purpose: Preview a watch, create it with your email address, and manage or stop its updates.
 description: Preview what a watch would match, create it with one step, then change how often it emails, pause it, or stop it — and know which action did what.
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-22
 return_to_task: Open Following | /following/
 related:
   - Find and narrow records | /guide/how-to/find-and-narrow-records/

@@ -485,8 +485,8 @@ test("the reference pages link their owners instead of restating them", () => {
   const controls = reference.find((article) => article.id === "R2");
   const sources = reference.find((article) => article.id === "R3");
   // Machine parameters belong to the API page; source health to the registry.
-  assert.ok(htmlFor(controls).includes('href="/api.html"'), "R2 does not point at the API page");
-  assert.ok(htmlFor(sources).includes('href="/stats.html"'), "R3 does not point at the stats page");
+  assert.ok(htmlFor(controls).includes('href="/api"'), "R2 does not point at the API page");
+  assert.ok(htmlFor(sources).includes('href="/stats"'), "R3 does not point at the stats page");
   assert.ok(
     htmlFor(sources).includes("docs/data-sources.md"),
     "R3 does not link the published source ledger",
