@@ -271,9 +271,8 @@ def _maybe_publish_checkbook_head(
         tags = context.run.tags or {}
     except Exception:
         tags = getattr(context, "run_tags", None) or {}
-    admission = tags.get("cityscroll/admission") or (
-        "scheduled" if tags.get("dagster/schedule_name") else "manual"
-    )
+    schedule_name = tags.get("dagster/schedule_name")
+    admission = tags.get("cityscroll/admission") or ("scheduled" if schedule_name else "manual")
     run_prefix = "opv" if admission == "operator_verified" else "manual"
     run_key = (
         tags.get("cityscroll/checkbook_run_key")
@@ -282,30 +281,32 @@ def _maybe_publish_checkbook_head(
     origin = env.get("CITYSCROLL_PUBLIC_ORIGIN", "https://cityscroll.org").strip() or "https://cityscroll.org"
     receipt_path = Path(state_dir) / "last-checkbook-delivery.json"
 
+    command = [
+        node,
+        script,
+        "--installed",
+        "--service-id",
+        "cityscroll-dagster",
+        "--revision",
+        revision,
+        "--state-dir",
+        state_dir,
+        "--input",
+        str(workspace / "site/data/analytics_payments.json"),
+        "--run-id",
+        context.run_id,
+        "--run-key",
+        run_key,
+        "--admission",
+        admission,
+    ]
+    # Each clock keeps its own due slots, so a scheduled run names its clock.
+    if schedule_name:
+        command.extend(["--schedule", str(schedule_name)])
+    command.extend(["--origin", origin, "--receipt-out", str(receipt_path)])
+
     published = run_step(
-        [
-            node,
-            script,
-            "--installed",
-            "--service-id",
-            "cityscroll-dagster",
-            "--revision",
-            revision,
-            "--state-dir",
-            state_dir,
-            "--input",
-            str(workspace / "site/data/analytics_payments.json"),
-            "--run-id",
-            context.run_id,
-            "--run-key",
-            run_key,
-            "--admission",
-            admission,
-            "--origin",
-            origin,
-            "--receipt-out",
-            str(receipt_path),
-        ],
+        command,
         cwd=workspace,
         env=env,
         timeout_s=300,
