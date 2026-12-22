@@ -27,6 +27,7 @@ import {
   groupIdFor,
   RECEIPT_SCHEMA,
   RELEASE_SCHEMA,
+  activeGroupOwning,
   applyReleaseToChannel,
   channelKeyFor,
   groupKeyFor,
@@ -661,6 +662,126 @@ const switchDefaults = {
   appCommit: null,
   writer: null,
 };
+
+/**
+ * Replace one member of the active group with bytes from this run, keeping
+ * every other member's already verified release. A lone dataset publish would
+ * split the cohort, and staging the whole group from disk would rebuild
+ * members this run did not acquire. The new observation must not be earlier
+ * than the member the channel serves.
+ */
+export async function stageGroupMemberAdvance({
+  store,
+  rootDir,
+  channel = "production",
+  datasetId,
+  paths,
+  observedAt,
+  expectedPreviousRelease = null,
+  producerCommit,
+  runId = null,
+  // determinism-lint: allow clock default staging instant for write-mode publication; callers and fixtures inject now
+  now = () => new Date(),
+  concurrency = DEFAULT_CONCURRENCY,
+}) {
+  if (!store) throw new Error("store is required");
+  if (!producerCommit) throw new Error("producerCommit is required to stage a group member advance");
+  if (!datasetId || !paths?.length) throw new Error("datasetId and paths are required");
+  const observedMs = Date.parse(observedAt);
+  if (!Number.isFinite(observedMs)) throw new Error("observedAt is required");
+  const channelDoc = await store.getJson(channelKeyFor(channel));
+  const owner = activeGroupOwning(channelDoc, datasetId);
+  if (!owner) throw new Error(`dataset ${datasetId} is not a member of an active release group`);
+  const servedRelease = owner.members?.[datasetId];
+  if (expectedPreviousRelease && servedRelease !== expectedPreviousRelease) {
+    throw new Error(`active release of ${datasetId} changed during acquisition`);
+  }
+  const servedObserved = owner.observed_at?.[datasetId];
+  if (servedObserved && observedMs < Date.parse(servedObserved)) {
+    throw new Error(`refusing to move ${datasetId} backwards from ${servedObserved} to ${observedAt}`);
+  }
+  const descriptorBytes = await store.getBytes(owner.descriptor_key);
+  if (!descriptorBytes) throw new Error(`active group descriptor missing for ${owner.name}`);
+  const descriptor = validateGroupDescriptor(JSON.parse(descriptorBytes.toString("utf8")), { groupName: owner.name });
+  const expanded = expandDatasetFiles(rootDir, paths);
+  const hashed = hashDatasetFiles(expanded);
+  if (!hashed.length) throw new Error(`no files matched for dataset ${datasetId}`);
+  const entries = hashed.map((item) => item.entry);
+  const manifestSha = sha256Hex(Buffer.from(JSON.stringify(entries)));
+  const observed = new Date(observedMs).toISOString();
+  const releaseId = `${stampOf(new Date(observedMs))}-${manifestSha.slice(0, 12)}`;
+  const current = descriptor.members.find((member) => member.dataset_id === datasetId);
+  if (current?.manifest_sha256 === manifestSha && current.observed_at === observed && current.release_id === servedRelease) {
+    return {
+      changed: false,
+      group_name: owner.name,
+      group_id: descriptor.group_id,
+      dataset_id: datasetId,
+      release_id: current.release_id,
+    };
+  }
+  const unique = [...new Map(hashed.map((item) => [item.objectKey, item])).values()];
+  const present = await runWithConcurrency(unique, concurrency, (item) => store.has(item.objectKey));
+  const missing = unique.filter((_, index) => !present[index]);
+  await runWithConcurrency(missing, concurrency, (item) => store.put(item.objectKey, item.bytes, {
+    contentType: item.meta.content_type,
+    contentEncoding: item.meta.content_encoding,
+  }));
+  const release = validateReleaseManifest({
+    schema: RELEASE_SCHEMA,
+    dataset_id: datasetId,
+    release_id: releaseId,
+    observed_at: observed,
+    manifest_sha256: manifestSha,
+    files: entries,
+  });
+  const releaseBytes = jsonBytes(release);
+  const releaseKey = releaseKeyFor(datasetId, releaseId);
+  await putIfAbsentOrSame(store, releaseKey, releaseBytes, "release manifest");
+  const advanced = {
+    dataset_id: datasetId,
+    release_id: releaseId,
+    release_key: releaseKey,
+    manifest_sha256: manifestSha,
+    release_doc_sha256: sha256Hex(releaseBytes),
+    observed_at: observed,
+    file_count: entries.length,
+    total_bytes: entries.reduce((sum, entry) => sum + entry.bytes, 0),
+  };
+  const memberRecords = descriptor.members
+    .map((member) => (member.dataset_id === datasetId ? advanced : member))
+    .sort((left, right) => left.dataset_id.localeCompare(right.dataset_id));
+  const stagedAt = now();
+  const derivationHash = groupDerivationHash({
+    groupName: owner.name,
+    schemaMajor: descriptor.schema_major,
+    producerCommit,
+    members: memberRecords,
+  });
+  const groupId = groupIdFor({ derivationHash, members: memberRecords });
+  const next = validateGroupDescriptor({
+    schema: GROUP_SCHEMA,
+    group_name: owner.name,
+    group_id: groupId,
+    schema_major: descriptor.schema_major,
+    producer: { commit: producerCommit, run_id: runId },
+    members: memberRecords,
+    derivation_hash: derivationHash,
+  }, { groupName: owner.name });
+  const nextBytes = jsonBytes(next);
+  const descriptorKey = groupKeyFor(owner.name, groupId);
+  await putIfAbsentOrSame(store, descriptorKey, nextBytes, "group descriptor");
+  return {
+    changed: true,
+    group_name: owner.name,
+    group_id: groupId,
+    dataset_id: datasetId,
+    release_id: releaseId,
+    previous_release_id: servedRelease,
+    descriptor_key: descriptorKey,
+    at: stagedAt.toISOString(),
+  };
+}
 
 /** Activate a staged group. See the module comment for the contract. */
 export function promoteReleaseGroup({ store, groupName, groupId, ...rest }) {

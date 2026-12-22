@@ -41,7 +41,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/gated_dataset_release.mjs",
       "symbol": "publishWithManifest",
-      "code_digest": "c3e3191367655c4a142d1e03354c9df7562531f3157ed602c53b4f63ea594984"
+      "code_digest": "ed1a7e3155484ac8e975ad4527a049d8b8646be597841c7c740b4af242561cc7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -83,7 +83,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/gated_dataset_release.mjs",
       "symbol": "<module>",
-      "code_digest": "23f3327155d53f01a03f8900b5d46ee9aad43f7255297fd1c51c898daf7fca2c"
+      "code_digest": "c97ac617987bb5e766501a3d16c2e9c0e4fb293041cfa7b6f688cf53820f113d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2106,6 +2106,132 @@
       "expires_at": "2027-12-31",
       "code_digest": "03b323e3d76b98e049a000ae4dfb042522b1f1bcbb5e820ad909d95c52a0d475",
       "evidence_digest": "4b8550bc09ca202137574c164a6b597345536cc01c618f9eadd12f97a187f7bd"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 8,
+        "unit": "dataset files"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "Advancing one group member hashes that dataset's files and writes the missing objects. Five samples of a one-file local advance stayed under 20 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d6ff9a553e44392a02a542ba7dd3d774fbaa268059ed90a9c4eddfacc26cca80",
+          "revisions": {
+            "candidate": "convoy/restore-oath-sbs-acquisition"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 0.11385345458984375,
+          "samples": [
+            0.7254170000000002,
+            0.5976669999999942,
+            0.6327909999999974,
+            0.4990409999999983,
+            0.4836659999999995
+          ],
+          "median": 0.5976669999999942
+        }
+      },
+      "evidence_digest": "eb3a9f147fc16c28e8f35f4ce5f94d3e8da7aab5dcee7881c94b4a15ad39ada9",
+      "expires_at": "2027-12-31",
+      "path": "tools/lib/data_release_group.mjs",
+      "symbol": "stageGroupMemberAdvance",
+      "code_digest": "c61c5372783cb27034f2a35790e377c8579fda6402c39967368eb71c0128a3cf"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 8,
+        "unit": "dataset files"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "The release command advances one owned group member and promotes that group. Five samples of that one-file local command stayed under 100 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d6ff9a553e44392a02a542ba7dd3d774fbaa268059ed90a9c4eddfacc26cca80",
+          "revisions": {
+            "candidate": "convoy/restore-oath-sbs-acquisition"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 16.89311981201172,
+          "samples": [
+            72.31195799999999,
+            68.96295800000001,
+            71.70741600000002,
+            69.40974999999997,
+            71.20029199999999
+          ],
+          "median": 71.20029199999999
+        }
+      },
+      "evidence_digest": "877ff32de3fd41c6732711eefccfe0d10faac15a094a11e5990a89e8dfc85c55",
+      "expires_at": "2027-12-31",
+      "path": "tools/publish_data_release.mjs",
+      "symbol": "main",
+      "code_digest": "596b5f582b2d0e469cf0abc9d7c5cb83ba54ff476bfeb70d6e123496957ec087"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 8,
+        "unit": "dataset files"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "The release command module advances one owned group member and promotes that group. Five samples of that one-file local command stayed under 100 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d6ff9a553e44392a02a542ba7dd3d774fbaa268059ed90a9c4eddfacc26cca80",
+          "revisions": {
+            "candidate": "convoy/restore-oath-sbs-acquisition"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 16.89311981201172,
+          "samples": [
+            72.31195799999999,
+            68.96295800000001,
+            71.70741600000002,
+            69.40974999999997,
+            71.20029199999999
+          ],
+          "median": 71.20029199999999
+        }
+      },
+      "evidence_digest": "877ff32de3fd41c6732711eefccfe0d10faac15a094a11e5990a89e8dfc85c55",
+      "expires_at": "2027-12-31",
+      "path": "tools/publish_data_release.mjs",
+      "symbol": "<module>",
+      "code_digest": "237e621185691d5e5ec5bf1c88e8223ec3b50388f8d284585659c9f497e7e338"
     }
   ]
 }

@@ -6,7 +6,10 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { loadSourceContracts } from "../tools/source_contracts.mjs";
-import { preparePublishedSourceAcquisitions } from "../tools/refresh_published_source_acquisitions.mjs";
+import {
+  acquisitionPreparationFailure,
+  preparePublishedSourceAcquisitions,
+} from "../tools/refresh_published_source_acquisitions.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -63,5 +66,36 @@ test("a group-head-served active release is read", async () => {
     assert.equal(nycha.status, "not_due");
     assert.equal(nycha.active_release, RELEASE);
     assert.notEqual(nycha.status, "active_release_unreadable");
+    assert.equal(acquisitionPreparationFailure([nycha]), null);
+  });
+});
+
+test("active_release_unreadable fails the preparation step", async () => {
+  const canonical = loadSourceContracts();
+  const ids = new Set(["nycha-awarded-contracts", "oath-trial-calendar", "sbs-certified-business-list"]);
+  const registry = {
+    contracts: canonical.contracts.filter(({ id }) => ids.has(id)),
+    first_class_artifacts: canonical.first_class_artifacts.filter(({ source_contract_id }) => ids.has(source_contract_id)),
+  };
+  const r2Registry = JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
+  await withTempDir("unreadable-release-", async (root) => {
+    const rows = await preparePublishedSourceAcquisitions({
+      root,
+      now: NOW,
+      registry,
+      r2Registry,
+      fetchImpl: async () => new Response("missing", {
+        status: 404,
+        headers: { "x-cityscroll-data-plane": "r2-group-head" },
+      }),
+      run: () => { throw new Error("an unreadable release must not refresh"); },
+    });
+    assert.deepEqual(rows.map(({ status }) => status), [
+      "active_release_unreadable",
+      "active_release_unreadable",
+      "active_release_unreadable",
+    ]);
+    const failure = acquisitionPreparationFailure(rows);
+    assert.equal(failure.status, "active_release_unreadable");
   });
 });

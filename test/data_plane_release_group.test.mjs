@@ -32,6 +32,7 @@ import {
   readSourcePolicy,
   resolveGroupDefinition,
   rollbackReleaseGroup,
+  stageGroupMemberAdvance,
   stageReleaseGroup,
 } from "../tools/lib/data_release_group.mjs";
 import {
@@ -588,6 +589,45 @@ test("a dataset in an active group cannot be published or rolled back alone", as
     await seedUnrelated(store);
     const channel = await store.getJson(channelKeyFor(CHANNEL));
     assert.equal(channel.groups.procurement.group_id, staged.group_id);
+  } finally { s.done(); }
+});
+
+test("an acquired group member advances inside the group and cannot move backwards", async () => {
+  const s = scratch();
+  try {
+    const store = createLocalObjectStore(path.join(s.dir, "store"));
+    const root = path.join(s.dir, "run");
+    writeRun(root, { tag: "A" });
+    const staged = await stage(store, root);
+    await promote(store, staged.group_id, path.join(s.dir, "locks"));
+    const before = await store.getJson(channelKeyFor(CHANNEL));
+    const kept = before.groups.procurement.members["shared-procurement-read-model"];
+    writeRun(root, { tag: "B", linksVintage: "2026-11-30T21:00:00.000Z" });
+    await assert.rejects(() => stageGroupMemberAdvance({
+      store, rootDir: root, channel: CHANNEL, datasetId: "money-award-links",
+      paths: ["site/data/money_award_links.json"],
+      observedAt: "2026-11-30T18:00:00.000Z",
+      expectedPreviousRelease: before.groups.procurement.members["money-award-links"],
+      producerCommit: APP_COMMIT,
+    }), /backwards/);
+    const advanced = await stageGroupMemberAdvance({
+      store, rootDir: root, channel: CHANNEL, datasetId: "money-award-links",
+      paths: ["site/data/money_award_links.json"],
+      observedAt: "2026-11-30T21:00:00.000Z",
+      expectedPreviousRelease: before.groups.procurement.members["money-award-links"],
+      producerCommit: APP_COMMIT,
+      now: () => new Date("2026-11-30T21:00:00.000Z"),
+    });
+    assert.equal(advanced.changed, true);
+    assert.equal(advanced.group_name, "procurement");
+    const promoted = await promote(store, advanced.group_id, path.join(s.dir, "locks-2"), {
+      now: () => new Date("2026-11-30T21:00:00.000Z"),
+    });
+    assert.equal(promoted.status, "promoted");
+    const after = await store.getJson(channelKeyFor(CHANNEL));
+    assert.equal(after.groups.procurement.members["shared-procurement-read-model"], kept);
+    assert.notEqual(after.groups.procurement.members["money-award-links"], before.groups.procurement.members["money-award-links"]);
+    assert.equal(after.groups.procurement.previous_group_id, staged.group_id);
   } finally { s.done(); }
 });
 
