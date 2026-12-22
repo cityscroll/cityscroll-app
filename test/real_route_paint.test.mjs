@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+
+import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 
 import {
   GOALS,
@@ -79,14 +80,15 @@ test("a run slower than its baseline fails the job", () => {
   const judged = report.routes.find((entry) => entry.route === route);
   assert.equal(judged.metrics.every((metric) => metric.regresses), true);
 
-  const directory = mkdtempSync(join(tmpdir(), "real-route-paint-"));
-  const fixturePath = join(directory, "slower.json");
-  writeFileSync(fixturePath, JSON.stringify(fixture));
-  const child = spawnSync(process.execPath, [TOOL, "--fixture", fixturePath], {
-    encoding: "utf8",
+  withTempDirSync("real-route-paint", (directory) => {
+    const fixturePath = join(directory, "slower.json");
+    writeFileSync(fixturePath, JSON.stringify(fixture));
+    const child = spawnSync(process.execPath, [TOOL, "--fixture", fixturePath], {
+      encoding: "utf8",
+    });
+    assert.equal(child.status, 1, child.stderr || child.stdout);
+    assert.match(child.stdout, /ok=false/);
   });
-  assert.equal(child.status, 1, child.stderr || child.stdout);
-  assert.match(child.stdout, /ok=false/);
 });
 
 test("known-miss ceilings stay at or above the goals", () => {
