@@ -325,29 +325,114 @@ const SOLICITATION_ACRONYMS = new Set([
   "EPIN", "PIN", "USA", "FY", "WRRF", "JISH", "HVAC", "MWBE", "M/WBE", "NYC",
 ]);
 
+function solicitationCharIsAlnum(code) {
+  return (code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
+function solicitationCharIsLetter(code) {
+  return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
+function solicitationTokenIsCode(core) {
+  let hyphens = 0;
+  let digit = false;
+  let letter = false;
+  for (let index = 0; index < core.length; index += 1) {
+    const code = core.charCodeAt(index);
+    if (core[index] === "-") hyphens += 1;
+    else if (code >= 48 && code <= 57) digit = true;
+    else if (solicitationCharIsLetter(code)) letter = true;
+  }
+  if (!digit || !letter || hyphens < 1) return false;
+  return hyphens >= 2 || core.length >= 14;
+}
+
+function solicitationTokenEdge(token) {
+  let start = 0;
+  let end = token.length;
+  while (start < end && !solicitationCharIsAlnum(token.charCodeAt(start))) start += 1;
+  while (end > start && !solicitationCharIsAlnum(token.charCodeAt(end - 1))) end -= 1;
+  return {
+    prefix: token.slice(0, start),
+    core: token.slice(start, end),
+    suffix: token.slice(end),
+    matched: start < end,
+  };
+}
+
+function solicitationLettersAreAmpersandUnit(letters) {
+  let partLength = 0;
+  let ampersands = 0;
+  for (let index = 0; index < letters.length; index += 1) {
+    if (letters[index] === "&") {
+      if (partLength === 0) return false;
+      ampersands += 1;
+      partLength = 0;
+      continue;
+    }
+    if (!solicitationCharIsLetter(letters.charCodeAt(index))) return false;
+    partLength += 1;
+  }
+  return ampersands >= 1 && partLength > 0;
+}
+
+function normalizeSolicitationText(value) {
+  let out = "";
+  let pendingSpace = false;
+  for (let index = 0; index < value.length; index += 1) {
+    const code = value.charCodeAt(index);
+    const ch = value[index];
+    if (code <= 31 || code === 127 || ch === "_" || ch === " " || ch === "\t") {
+      if (out) pendingSpace = true;
+      continue;
+    }
+    if (pendingSpace) out += " ";
+    out += ch;
+    pendingSpace = false;
+  }
+  return out;
+}
+
+function tightenSolicitationSpacing(text) {
+  let out = "";
+  let pendingSpace = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const ch = text[index];
+    if (ch === " ") {
+      if (out) pendingSpace = true;
+      continue;
+    }
+    if (pendingSpace && ",.;:".indexOf(ch) === -1) out += " ";
+    out += ch;
+    pendingSpace = false;
+  }
+  return out;
+}
+
 function cleanSolicitationDisplayTitle(value) {
-  const text = String(value ?? "")
-    .replace(/[\u0000-\u001f\u007f]/g, " ")
-    .replace(/_/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  const text = normalizeSolicitationText(String(value ?? ""));
   if (!text) return "";
   const kept = [];
+  const possessiveMark = String.fromCharCode(39);
   for (const token of text.split(" ")) {
-    const match = token.match(/^([^A-Za-z0-9]*)([A-Za-z0-9][A-Za-z0-9'&/-]*)([^A-Za-z0-9]*)$/);
-    const core = match ? match[2] : token;
-    const hyphens = core.split("-").length - 1;
-    const isCode = /\d/.test(core) && /[A-Za-z]/.test(core) && hyphens >= 1 && (hyphens >= 2 || core.length >= 14);
-    if (isCode) continue;
-    const letters = core.replace(/'S$/i, "");
-    if (SOLICITATION_ACRONYMS.has(letters.toUpperCase()) || /^[A-Za-z](?:&[A-Za-z]+)+$/.test(letters)) {
-      const possessive = /'S$/i.test(core) ? "'s" : "";
-      kept.push(`${match?.[1] || ""}${letters.toUpperCase()}${possessive}${match?.[3] || ""}`);
+    const edge = solicitationTokenEdge(token);
+    if (!edge.matched) {
+      kept.push(token);
+      continue;
+    }
+    if (solicitationTokenIsCode(edge.core)) continue;
+    const tail = edge.core.slice(-2);
+    const possessive = tail.length === 2
+      && tail.charCodeAt(0) === 39
+      && (tail.charCodeAt(1) === 83 || tail.charCodeAt(1) === 115);
+    const letters = possessive ? edge.core.slice(0, -2) : edge.core;
+    if (SOLICITATION_ACRONYMS.has(letters.toUpperCase()) || solicitationLettersAreAmpersandUnit(letters)) {
+      kept.push(edge.prefix + letters.toUpperCase() + (possessive ? possessiveMark + "s" : "") + edge.suffix);
     } else {
       kept.push(token);
     }
   }
-  return kept.join(" ").replace(/\s+/g, " ").replace(/\s+([,.;:])/g, "$1").trim();
+  return tightenSolicitationSpacing(kept.join(" "));
 }
 
 /** One bounded heading: a long publisher title cuts at a word and ends in an ellipsis. */
@@ -401,6 +486,36 @@ function openCorpus(row) {
     .filter(Boolean).join(" ").toLowerCase();
 }
 
+function rowHasEveryTerm(corpus, terms) {
+  let index = 0;
+  while (index < terms.length) {
+    if (!corpus.includes(terms[index])) return false;
+    index += 1;
+  }
+  return true;
+}
+
+function sortedUniqueLabels(values) {
+  const incoming = [];
+  for (const value of values) {
+    if (value && incoming.indexOf(value) === -1) incoming.push(value);
+  }
+  const sorted = [];
+  let placed = 0;
+  let scan = 0;
+  while (placed < incoming.length) {
+    const value = incoming[placed];
+    if (scan < sorted.length && sorted[scan].localeCompare(value) < 0) {
+      scan += 1;
+      continue;
+    }
+    sorted.splice(scan, 0, value);
+    placed += 1;
+    scan = 0;
+  }
+  return sorted;
+}
+
 function agencyMatchesState(rowAgency, wantedAgency) {
   if (!wantedAgency) return true;
   if (!rowAgency) return false;
@@ -425,7 +540,7 @@ export function buildOpenContractsResult(snapshot, state, { clock, agencies = []
   const snapshotNoticeCount = Array.isArray(snapshot?.notices) ? snapshot.notices.length : null;
   const openRows = projection.rows.map(openRow).filter(Boolean);
   const matched = openRows.filter((row) => {
-    if (terms.length && !terms.every((term) => openCorpus(row).includes(term))) return false;
+    if (terms.length && !rowHasEveryTerm(openCorpus(row), terms)) return false;
     if (state.agency && !agencyMatchesState(row.agency, state.agency)) return false;
     if (state.closing) {
       const due = Date.parse(`${(row.due_date || "").slice(0, 19)}Z`);
@@ -433,11 +548,11 @@ export function buildOpenContractsResult(snapshot, state, { clock, agencies = []
     }
     return true;
   });
-  const mergedAgencies = [...new Set([
+  const mergedAgencies = sortedUniqueLabels([
     ...agencies,
     ...openRows.map((row) => row.agency).filter(Boolean),
     ...(state.agency ? [state.agency] : []),
-  ])].sort((a, b) => a.localeCompare(b));
+  ]);
   // A page number past the end answers the last page, never an empty list that
   // claims nothing matched.
   state.page = Math.max(1, Math.min(state.page, Math.ceil(matched.length / CONTRACTS_PAGE_LIMIT)));

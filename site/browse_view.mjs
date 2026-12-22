@@ -540,36 +540,116 @@ const SOLICITATION_ACRONYMS = new Set([
   "EPIN", "PIN", "USA", "FY", "WRRF", "JISH", "HVAC", "MWBE", "M/WBE", "NYC",
 ]);
 
+function solicitationCharIsAlnum(code) {
+  return (code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
+function solicitationCharIsLetter(code) {
+  return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
 function solicitationTokenIsCode(core) {
-  const hyphens = core.split("-").length - 1;
-  if (!/\d/.test(core) || !/[A-Za-z]/.test(core) || hyphens < 1) return false;
+  let hyphens = 0;
+  let digit = false;
+  let letter = false;
+  for (let index = 0; index < core.length; index += 1) {
+    const code = core.charCodeAt(index);
+    if (core[index] === "-") hyphens += 1;
+    else if (code >= 48 && code <= 57) digit = true;
+    else if (solicitationCharIsLetter(code)) letter = true;
+  }
+  if (!digit || !letter || hyphens < 1) return false;
   // A short single-hyphen pin such as 27-00042R stays; a multi-part contract
   // code, or a long hyphenated code, is not a heading.
   return hyphens >= 2 || core.length >= 14;
 }
 
+function solicitationTokenEdge(token) {
+  let start = 0;
+  let end = token.length;
+  while (start < end && !solicitationCharIsAlnum(token.charCodeAt(start))) start += 1;
+  while (end > start && !solicitationCharIsAlnum(token.charCodeAt(end - 1))) end -= 1;
+  return {
+    prefix: token.slice(0, start),
+    core: token.slice(start, end),
+    suffix: token.slice(end),
+    matched: start < end,
+  };
+}
+
+function solicitationLettersAreAmpersandUnit(letters) {
+  let partLength = 0;
+  let ampersands = 0;
+  for (let index = 0; index < letters.length; index += 1) {
+    if (letters[index] === "&") {
+      if (partLength === 0) return false;
+      ampersands += 1;
+      partLength = 0;
+      continue;
+    }
+    if (!solicitationCharIsLetter(letters.charCodeAt(index))) return false;
+    partLength += 1;
+  }
+  return ampersands >= 1 && partLength > 0;
+}
+
+function normalizeSolicitationText(value) {
+  let out = "";
+  let pendingSpace = false;
+  for (let index = 0; index < value.length; index += 1) {
+    const code = value.charCodeAt(index);
+    const ch = value[index];
+    if (code <= 31 || code === 127 || ch === "_" || ch === " " || ch === "\t") {
+      if (out) pendingSpace = true;
+      continue;
+    }
+    if (pendingSpace) out += " ";
+    out += ch;
+    pendingSpace = false;
+  }
+  return out;
+}
+
+function tightenSolicitationSpacing(text) {
+  let out = "";
+  let pendingSpace = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const ch = text[index];
+    if (ch === " ") {
+      if (out) pendingSpace = true;
+      continue;
+    }
+    if (pendingSpace && ",.;:".indexOf(ch) === -1) out += " ";
+    out += ch;
+    pendingSpace = false;
+  }
+  return out;
+}
+
 export function cleanSolicitationDisplayTitle(value) {
-  const text = String(value ?? "")
-    .replace(/[\u0000-\u001f\u007f]/g, " ")
-    .replace(/_/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  const text = normalizeSolicitationText(String(value ?? ""));
   if (!text) return "";
   const kept = [];
+  const possessiveMark = String.fromCharCode(39);
   for (const token of text.split(" ")) {
-    const match = token.match(/^([^A-Za-z0-9]*)([A-Za-z0-9][A-Za-z0-9'&/-]*)([^A-Za-z0-9]*)$/);
-    const core = match ? match[2] : token;
-    if (solicitationTokenIsCode(core)) continue;
-    const letters = core.replace(/'S$/i, "");
-    const ampersandUnit = /^[A-Za-z](?:&[A-Za-z]+)+$/.test(letters);
-    if (SOLICITATION_ACRONYMS.has(letters.toUpperCase()) || ampersandUnit) {
-      const possessive = /'S$/i.test(core) ? "'s" : "";
-      kept.push(`${match?.[1] || ""}${letters.toUpperCase()}${possessive}${match?.[3] || ""}`);
+    const edge = solicitationTokenEdge(token);
+    if (!edge.matched) {
+      kept.push(token);
+      continue;
+    }
+    if (solicitationTokenIsCode(edge.core)) continue;
+    const tail = edge.core.slice(-2);
+    const possessive = tail.length === 2
+      && tail.charCodeAt(0) === 39
+      && (tail.charCodeAt(1) === 83 || tail.charCodeAt(1) === 115);
+    const letters = possessive ? edge.core.slice(0, -2) : edge.core;
+    if (SOLICITATION_ACRONYMS.has(letters.toUpperCase()) || solicitationLettersAreAmpersandUnit(letters)) {
+      kept.push(edge.prefix + letters.toUpperCase() + (possessive ? possessiveMark + "s" : "") + edge.suffix);
     } else {
       kept.push(token);
     }
   }
-  return kept.join(" ").replace(/\s+/g, " ").replace(/\s+([,.;:])/g, "$1").trim();
+  return tightenSolicitationSpacing(kept.join(" "));
 }
 
 function rowTitle(facet, row) {
