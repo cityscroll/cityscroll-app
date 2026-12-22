@@ -12,7 +12,7 @@
 // pages run no script and make no browser request to a data host.
 
 import { PEOPLE_ORGANIZATIONS_READ_MODEL_SCHEMAS } from "../capabilities/people_organizations.mjs";
-import { organizationsBrowseFromModel } from "../capabilities/people_organizations_provider.mjs";
+import { browseLoadedOrganizations } from "./people_capability_page.mjs";
 import { serializeCapabilityXml, wantsSemanticXml } from "../capabilities/semantic_view_projection.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import {
@@ -159,16 +159,16 @@ async function loadOrganizationsModel(env, requestUrl) {
   }
 }
 
-function browsePublishedModel(model, { kind, query = "" }) {
+async function browsePublishedModel(model, { kind, query = "" }) {
   const rows = [];
   let cursor = "";
   let first = null;
   for (let page = 0; page < ORGANIZATIONS_MAX_PAGES; page += 1) {
     let result;
     try {
-      result = organizationsBrowseFromModel(model, {
+      result = await browseLoadedOrganizations(model, {
         kind,
-        ...(query ? { query } : {}),
+        query,
         limit: ORGANIZATIONS_PAGE,
         ...(cursor ? { cursor } : {}),
       });
@@ -210,10 +210,10 @@ export async function readVendorDirectory(env, { query = "", agency = "", reques
   if (!browseUsable(vendors)) {
     const model = await loadOrganizationsModel(env, requestUrl);
     if (model) {
-      const modelVendors = browsePublishedModel(model, { kind: "vendor", query });
+      const modelVendors = await browsePublishedModel(model, { kind: "vendor", query });
       if (browseUsable(modelVendors)) {
         vendors = modelVendors;
-        if (!browseUsable(agencies)) agencies = browsePublishedModel(model, { kind: "agency" });
+        if (!browseUsable(agencies)) agencies = await browsePublishedModel(model, { kind: "agency" });
       }
     }
   }
