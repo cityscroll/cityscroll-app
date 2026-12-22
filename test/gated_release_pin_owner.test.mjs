@@ -15,10 +15,13 @@ import {
   listPinnedReleaseDatasets,
   namedHostedPinPublishers,
   pinRowHeldByRelease,
+  deriveRebuildPinnedInputs,
   restoreDeferredGatedInputs,
   restorePinnedReleaseBytes,
+  snapshotDeclaredInputs,
   snapshotPinnedReleaseBytes,
 } from "../tools/lib/gated_release_outputs.mjs";
+import { INPUTS as AGENCY_ENTITY_INPUTS } from "../tools/build_agency_entity_publication.mjs";
 import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 import { checkGatedOutputPins, proposeGatedOutputPins } from "../tools/refresh_gated_output_pins.mjs";
 import {
@@ -200,6 +203,32 @@ test("a hosted deferral restores a gated input and names the finding", () => {
   assert.equal(readFileSync(file, "utf8"), "{\"rows\":1}\n");
   assert.match(deferredGatedInputFinding(input.artifact_id), /advances its pin/);
   assert.match(deferredGatedInputFinding(input.artifact_id), /process-conformance-lookup|district-activity/);
+  });
+});
+
+test("a rebuild-written input of a pinned output is deferred", () => {
+  const rows = deriveRebuildPinnedInputs(ROOT);
+  const graph = rows.find((row) => row.path === "worker/src/data/passport_ei_graph.json");
+  assert.ok(graph, "passport graph is an input of the pinned agency entity publication");
+  assert.ok(graph.feeds.includes("agency-entity-publication"));
+  assert.deepEqual(
+    Object.values(AGENCY_ENTITY_INPUTS).sort(),
+    [
+      "site/data/agency_constellation_lookup.json",
+      "worker/src/data/agency_crosswalk.json",
+      "worker/src/data/passport_ei_graph.json",
+    ],
+  );
+  withTempDirSync("rebuild-input", (root) => {
+    const rel = "worker/src/data/passport_ei_graph.json";
+    const file = path.join(root, rel);
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, "{\"graph\":1}\n");
+    const snaps = snapshotDeclaredInputs(root, [{ path: rel, feeds: ["agency-entity-publication"] }]);
+    writeFileSync(file, "{\"graph\":2}\n");
+    const restored = restoreDeferredGatedInputs(root, snaps);
+    assert.deepEqual(restored.map((row) => row.path), [rel]);
+    assert.equal(readFileSync(file, "utf8"), "{\"graph\":1}\n");
   });
 });
 

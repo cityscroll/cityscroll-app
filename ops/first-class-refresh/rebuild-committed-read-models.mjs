@@ -24,8 +24,12 @@
 // the list does not cover. The same reproducibility rule binds the pinned
 // releases: pull request checks hydrate the pinned bytes and re-derive every
 // gated artifact from them, so a rebuild that advanced a pinned release output
-// past its pin cannot be proposed until that release and its pin advance. The
-// publication gate below withholds such a tree and names each output.
+// past its pin cannot be proposed until that release and its pin advance. On
+// the Git-only path the pinned outputs stay at those release bytes for the
+// whole rebuild: the derived-JSON step holds the families that emit them, and
+// Git-tracked files the rebuild itself writes that are inputs of a pinned
+// output are restored before later steps and before verification. The
+// publication gate below still withholds a tree that advanced a pin.
 //
 // Usage:
 //   node ops/first-class-refresh/rebuild-committed-read-models.mjs
@@ -36,7 +40,11 @@
 import { prefetchHistory } from "../../ops/unit_history/prefetch.mjs";
 import { hostedReleasePins, resealAdvancedReleasePins, verifyReleasePins, withPublicationCheckpoint } from "../../tools/lib/refresh_publication.mjs";
 import {
+  deriveRebuildPinnedInputs,
+  HOLD_PINNED_OUTPUTS,
+  restoreDeferredGatedInputs,
   restorePinnedReleaseBytes,
+  snapshotDeclaredInputs,
   snapshotPinnedReleaseBytes,
 } from "../../tools/lib/gated_release_outputs.mjs";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
@@ -650,10 +658,10 @@ export function derivedReleaseOutputs(root = ROOT) {
   return outputs;
 }
 
-export function runRebuildSequence(registry, root, env, { inputBlockers = new Map(), isolatePublication, checkpoint, releasePins } = {}) {
+export function runRebuildSequence(registry, root, env, { inputBlockers = new Map(), isolatePublication, checkpoint, releasePins, afterStep } = {}) {
   if (isolatePublication) {
     return withPublicationCheckpoint(root, publishedPaths(registry), finish =>
-      runRebuildSequence(registry, root, env, { inputBlockers, checkpoint: finish, releasePins }), releasePins, hostedAdvanceableOutputs(registry, root));
+      runRebuildSequence(registry, root, env, { inputBlockers, checkpoint: finish, releasePins, afterStep }), releasePins, hostedAdvanceableOutputs(registry, root));
   }
   assertExecutables(registry, root);
   const before = dirtyPaths(root);
@@ -668,6 +676,7 @@ export function runRebuildSequence(registry, root, env, { inputBlockers = new Ma
       console.error(`skipping ${step.id}: blocked by ${blockingDependency}, which did not succeed`);
       results.push({ id: step.id, tool: step.command[0], status: "skipped", blocked_by: blockingDependency });
       blocked.set(step.id, blockingDependency);
+      afterStep?.(step);
       continue;
     }
     const retained = takeRetainedRelease(step, { releasePins, root, env });
@@ -675,6 +684,7 @@ export function runRebuildSequence(registry, root, env, { inputBlockers = new Ma
       const { block, ...row } = retained;
       results.push(row);
       if (block) blocked.set(step.id, step.id);
+      afterStep?.(step);
       continue;
     }
     const [tool, ...args] = step.command;
@@ -689,15 +699,18 @@ export function runRebuildSequence(registry, root, env, { inputBlockers = new Ma
       console.error(`rebuild step ${step.id} failed (${tool}): ${result.error.message}`);
       results.push({ id: step.id, tool, status: "failed", reason: result.error.message });
       blocked.set(step.id, step.id);
+      afterStep?.(step);
       continue;
     }
     if (result.status !== 0) {
       console.error(`rebuild step ${step.id} failed (${tool}), exit code ${result.status}`);
       results.push({ id: step.id, tool, status: "failed", exit_code: result.status });
       blocked.set(step.id, step.id);
+      afterStep?.(step);
       continue;
     }
     results.push({ id: step.id, tool, status: "succeeded" });
+    afterStep?.(step);
   }
   const stranded = unpublishedRebuildOutputs(before, dirtyPaths(root), publishedPaths(registry));
   return { results, stranded };
@@ -732,7 +745,7 @@ export async function runRebuildSequenceAsync(
   registry,
   root,
   env,
-  { concurrency = 1, skipCaptures = false, inputBlockers = new Map(), releasePins } = {},
+  { concurrency = 1, skipCaptures = false, inputBlockers = new Map(), releasePins, afterStep } = {},
 ) {
   assertExecutables(registry, root);
   const effectiveEnv = withDerivedCacheEnv(env);
@@ -761,6 +774,7 @@ export async function runRebuildSequenceAsync(
         blocked.set(step.id, blockingDependency);
         pending.delete(id);
         progressed = true;
+        afterStep?.(step);
         continue;
       }
       if (deps.every((dependency) => resultsById.has(dependency))) {
@@ -774,6 +788,7 @@ export async function runRebuildSequenceAsync(
           });
           pending.delete(id);
           progressed = true;
+          afterStep?.(step);
           continue;
         }
         const retained = takeRetainedRelease(step, { releasePins, root, env: effectiveEnv });
@@ -783,6 +798,7 @@ export async function runRebuildSequenceAsync(
           if (block) blocked.set(step.id, step.id);
           pending.delete(id);
           progressed = true;
+          afterStep?.(step);
           continue;
         }
         ready.push(step);
@@ -809,15 +825,18 @@ export async function runRebuildSequenceAsync(
         console.error(`rebuild step ${step.id} failed (${tool}): ${result.error.message}`);
         resultsById.set(step.id, { id: step.id, tool, status: "failed", reason: result.error.message });
         blocked.set(step.id, step.id);
+        afterStep?.(step);
         return;
       }
       if (result.status !== 0) {
         console.error(`rebuild step ${step.id} failed (${tool}), exit code ${result.status}`);
         resultsById.set(step.id, { id: step.id, tool, status: "failed", exit_code: result.status });
         blocked.set(step.id, step.id);
+        afterStep?.(step);
         return;
       }
       resultsById.set(step.id, { id: step.id, tool, status: "succeeded" });
+      afterStep?.(step);
     }));
   }
 
@@ -848,6 +867,7 @@ export function writeRebuildReceipt(root, results, options = {}) {
     };
   }
   if (options.deferred_pin_inputs) receipt.deferred_pin_inputs = options.deferred_pin_inputs;
+  if (options.deferred_rebuild_inputs) receipt.deferred_rebuild_inputs = options.deferred_rebuild_inputs;
   if (options.deferred_pinned_outputs) receipt.deferred_pinned_outputs = options.deferred_pinned_outputs;
   const output = join(root, options.receiptPath || REBUILD_RECEIPT_PATH);
   mkdirSync(dirname(output), { recursive: true });
@@ -1030,7 +1050,36 @@ async function main(argv) {
     : [];
   const originalPinDigests = releasePins ? new Map(releasePins) : null;
   let deferredPinInputs = [];
-  const rebuild = (inputBlockers) => runSequence(registry, ROOT, env, { concurrency, skipCaptures, inputBlockers, isolatePublication, releasePins });
+  const deferredRebuildInputs = [];
+  const rebuildInputSnaps = isolatePublication
+    ? snapshotDeclaredInputs(ROOT, deriveRebuildPinnedInputs(ROOT))
+    : [];
+  if (isolatePublication) {
+    // Hydrated release bytes are already on disk. Hold every derived family
+    // that emits one of them, and put rebuild-written inputs back after each
+    // step so later builders and the verification gates see those bytes.
+    env[HOLD_PINNED_OUTPUTS] = "1";
+  }
+  const noteRestoredInputs = () => {
+    const restored = restoreDeferredGatedInputs(ROOT, rebuildInputSnaps);
+    for (const row of restored) {
+      if (deferredRebuildInputs.some((item) => item.path === row.path)) continue;
+      const feeds = row.feeds || [];
+      deferredRebuildInputs.push({
+        path: row.path,
+        feeds,
+        finding: `withheld rebuild input ${row.path} (pinned outputs: ${feeds.join(", ")}): the rebuild rewrote an input of a pinned release`,
+      });
+    }
+  };
+  const rebuild = (inputBlockers) => runSequence(registry, ROOT, env, {
+    concurrency,
+    skipCaptures,
+    inputBlockers,
+    isolatePublication,
+    releasePins,
+    afterStep: isolatePublication ? noteRestoredInputs : undefined,
+  });
   let receipt = null;
   if (!argv.includes("--verify-only") && refreshReceiptPaths.length) {
     // The sparse R2 audit imports registry helpers from this file without any
@@ -1047,33 +1096,17 @@ async function main(argv) {
     receipt = await rebuild(new Map());
   }
   let deferredPinnedOutputs = [];
+  let advanced = [];
   if (!argv.includes("--rebuild-only")) {
     const { realignHydratedNychaAwardLinks } = await import("../../tools/build_money_award_links.mjs");
     await realignHydratedNychaAwardLinks(ROOT);
-    const verification = verifyFreshnessTests(registry, ROOT, env);
-    // Re-write the receipt so a verification-only failure is named beside the
-    // per-step accounting. Without this, exit status 1 with failed=0 looks like
-    // a mysterious rebuild red while every rebuild step actually succeeded.
-    receipt = writeRebuildReceipt(ROOT, receipt?.steps || [], {
-      now: receipt?.generated_at,
-      stranded: receipt?.stranded || [],
-      verification,
-      deferred_pin_inputs: deferredPinInputs,
-      deferred_pinned_outputs: deferredPinnedOutputs,
-    });
-    const failedFamilies = verification.filter((row) => row.status !== "succeeded").map((row) => row.family);
-    if (failedFamilies.length) {
-      console.error(`${failedFamilies.join(", ")} gates failed; refreshed data must not be published`);
-    }
   }
-  if (isolatePublication && verifiedPublication(registry, receipt) && rebuildProcessExitCode(receipt) === 0) {
-    // The checkpoint keeps rebuilt derived outputs. Their pin was taken before
-    // that rebuild, so authenticate the bytes this run actually produced.
+  if (isolatePublication && !argv.includes("--verify-only")) {
+    noteRestoredInputs();
+    // Restore undeclared pin advances before verification. The gates then
+    // check the same tree the pull request will publish.
     let resealed = resealAdvancedReleasePins(ROOT, releasePins, hostedAdvanceableOutputs(registry, ROOT));
-    let advanced = advancedReleaseBlockers(registry, resealed);
-    // A Git-only publication cannot advance a pin. Restore any undeclared
-    // advance back to the hydrated release bytes, record it beside the deferred
-    // inputs, and leave the guard below to catch anything that still slips.
+    advanced = advancedReleaseBlockers(registry, resealed);
     if (advanced.length && pinnedByteSnaps.length) {
       deferredPinnedOutputs = restorePinnedReleaseBytes(ROOT, pinnedByteSnaps, advanced);
       for (const path of deferredPinnedOutputs) {
@@ -1086,14 +1119,27 @@ async function main(argv) {
       }
       resealed = resealAdvancedReleasePins(ROOT, releasePins, hostedAdvanceableOutputs(registry, ROOT));
       advanced = advancedReleaseBlockers(registry, resealed);
-      receipt = writeRebuildReceipt(ROOT, receipt?.steps || [], {
-        now: receipt?.generated_at,
-        stranded: receipt?.stranded || [],
-        verification: receipt?.verification?.families || null,
-        deferred_pin_inputs: deferredPinInputs,
-        deferred_pinned_outputs: deferredPinnedOutputs,
-      });
     }
+  }
+  if (!argv.includes("--rebuild-only")) {
+    const verification = verifyFreshnessTests(registry, ROOT, env);
+    // Re-write the receipt so a verification-only failure is named beside the
+    // per-step accounting. Without this, exit status 1 with failed=0 looks like
+    // a mysterious rebuild red while every rebuild step actually succeeded.
+    receipt = writeRebuildReceipt(ROOT, receipt?.steps || [], {
+      now: receipt?.generated_at,
+      stranded: receipt?.stranded || [],
+      verification,
+      deferred_pin_inputs: deferredPinInputs,
+      deferred_rebuild_inputs: deferredRebuildInputs,
+      deferred_pinned_outputs: deferredPinnedOutputs,
+    });
+    const failedFamilies = verification.filter((row) => row.status !== "succeeded").map((row) => row.family);
+    if (failedFamilies.length) {
+      console.error(`${failedFamilies.join(", ")} gates failed; refreshed data must not be published`);
+    }
+  }
+  if (isolatePublication && verifiedPublication(registry, receipt) && rebuildProcessExitCode(receipt) === 0) {
     if (advanced.length) {
       // A Git-only publication cannot carry advanced release bytes: pull
       // request checks hydrate the pinned releases and re-derive every gated

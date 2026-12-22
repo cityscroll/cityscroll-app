@@ -112,6 +112,44 @@ test("the organization-index boundary hashes the SBS shards declared by the reta
   }
 });
 
+test("a pinned family is held at release bytes instead of being rebuilt", async () => {
+  const { runFamiliesHoldingPins } = await import("../tools/derived_json_build_boundary.mjs");
+  const dir = mkdtempSync(path.join(os.tmpdir(), "derived-json-hold-pin-"));
+  const write = (file, text) => {
+    mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+    writeFileSync(path.join(dir, file), text);
+  };
+  try {
+    write("held-gen.mjs", "throw new Error('held family must not run')\n");
+    write("open-gen.mjs", "import { writeFileSync } from 'node:fs'; writeFileSync('open-out.json', 'rebuilt\\n');\n");
+    write("pinned-out.json", "release\n");
+    write("open-out.json", "prior\n");
+    write("source.json", "{}\n");
+    const held = {
+      id: "held-family",
+      generator: "held-gen.mjs",
+      source_paths: ["source.json"],
+      output_paths: ["pinned-out.json"],
+    };
+    const open = {
+      id: "open-family",
+      generator: "open-gen.mjs",
+      source_paths: ["source.json"],
+      output_paths: ["open-out.json"],
+    };
+    const results = runFamiliesHoldingPins(dir, [held, open], {
+      holdPinnedPaths: new Set(["pinned-out.json"]),
+    });
+    assert.equal(results[0].skip_reason, "pinned_release_held");
+    assert.equal(results[0].skipped, true);
+    assert.equal(readFileSync(path.join(dir, "pinned-out.json"), "utf8"), "release\n");
+    assert.equal(results[1].skipped, false);
+    assert.equal(readFileSync(path.join(dir, "open-out.json"), "utf8"), "rebuilt\n");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("required PR CI catches a stale keyword read model before Worker deployment", () => {
   const workflow = readFileSync(path.join(ROOT, ".github/workflows/ci.yml"), "utf8");
   assert.match(workflow, /name: Committed keyword search read-model freshness[\s\S]*?node tools\/build_keyword_search_index\.mjs --check/);

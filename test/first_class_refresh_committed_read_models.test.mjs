@@ -112,6 +112,18 @@ test("no builder is accounted for twice", () => {
   assert.equal(new Set(builders).size, builders.length);
 });
 
+test("verification reads the tree after pinned outputs and rebuild inputs are restored", () => {
+  const source = readFileSync(path.join(REPO_ROOT, "ops/first-class-refresh/rebuild-committed-read-models.mjs"), "utf8");
+  const pr = readFileSync(path.join(REPO_ROOT, "tools/open_first_class_refresh_pr.sh"), "utf8");
+  const restoreOutputs = source.indexOf("restorePinnedReleaseBytes");
+  const restoreInputs = source.indexOf("noteRestoredInputs()");
+  const verify = source.indexOf("const verification = verifyFreshnessTests");
+  assert.ok(restoreOutputs > 0 && restoreInputs > 0 && verify > restoreOutputs && verify > restoreInputs);
+  assert.match(source, /CITYSCROLL_HOLD_PINNED_OUTPUTS|HOLD_PINNED_OUTPUTS/);
+  assert.match(pr, /deferred_rebuild_inputs/);
+  assert.match(pr, /withheld rebuild input/);
+});
+
 test("an undeclared advance of a pinned release output blocks publication", () => {
   const registry = readRegistry(REPO_ROOT);
   // Outputs a rebuild step explicitly declares it keeps (the roll-call votes

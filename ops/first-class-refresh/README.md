@@ -502,7 +502,11 @@ script publishes evidence pages whenever their source families refresh.
 ## Verifying a proposed generation
 
 The hosted Git refresh consumes pinned releases. It checks the input digests
-before acquisition, before rebuild and after verification. A producer shared
+before acquisition, before rebuild and after verification. Pinned outputs stay
+at those release bytes for the whole rebuild: the derived-JSON step holds the
+families that emit them, and a Git-tracked file the rebuild itself writes is
+restored when it is an input of a pinned output. Verification then runs on
+that restored tree. A producer shared
 with a pinned dataset belongs to the warehouse, even when only its tracked
 sibling is due. The acquisition receipt records retained generations as
 partial. The Land catalog also binds its Git defaults by digest. Updating
