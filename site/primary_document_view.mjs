@@ -359,6 +359,6 @@ export function buildSearchDocument() {
     canonicalHref: "https://cityscroll.org/search/",
     bodyHtml,
     bodyAttributes: ' data-primary-context="search"',
-    extraHeadHtml: '\n  <link rel="stylesheet" href="/search.css">\n  <script type="module" src="/search_entry.mjs"></script>',
+    extraHeadHtml: '\n  <link rel="stylesheet" href="/search.css">\n  <script type="module" src="/search_entry.mjs"></script>\n  <script type="module" src="/analytics.js?v=1.4.0"></script>',
   });
 }
