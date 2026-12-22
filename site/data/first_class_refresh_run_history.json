@@ -1,14 +1,14 @@
 {
   "schema": "cityscroll.first_class_refresh_run_history.v1",
-  "generated_at": "2026-12-22T19:16:58.291Z",
+  "generated_at": "2026-12-22T21:23:18.347Z",
   "run": {
-    "run_id": "github-actions:51142608670:1",
-    "github_run_id": 51142608670,
-    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/51142608670",
+    "run_id": "github-actions:51168272991:1",
+    "github_run_id": 51168272991,
+    "run_url": "https://github.com/cityscroll/cityscroll-app/actions/runs/51168272991",
     "trigger": "workflow_dispatch",
-    "started_at": "2026-12-22T18:59:32Z",
-    "finished_at": "2026-12-22T19:16:58.291Z",
-    "code_revision": "b713ec828af48d7fd58f4e2a777b50f419faa2cb"
+    "started_at": "2026-12-22T21:00:27Z",
+    "finished_at": "2026-12-22T21:23:18.347Z",
+    "code_revision": "e13fcda57b2592a2b691b470f831a93d6a3f57ea"
   },
   "total": 61,
   "due_count": 47,
@@ -566,6 +566,15 @@
   ],
   "prior_runs": [
     {
+      "run_id": "github-actions:51142608670:1",
+      "trigger": "workflow_dispatch",
+      "started_at": "2026-12-22T18:59:32Z",
+      "finished_at": "2026-12-22T19:16:58.291Z",
+      "due_count": 47,
+      "published_count": 2,
+      "receipt_sha256": "sha256:a55524597af0ce027f3ea312892f6664559b69ee159cdf220cee6aaeeb84a7e3"
+    },
+    {
       "run_id": "github-actions:51102142117:1",
       "trigger": "workflow_dispatch",
       "started_at": "2026-12-22T15:56:46Z",
@@ -1095,15 +1104,6 @@
       "due_count": 33,
       "published_count": 29,
       "receipt_sha256": "sha256:198f06a16a2a5475e9c39fa81b79df0c0d3935211231d53c733cf001d04f6dd0"
-    },
-    {
-      "run_id": "github-actions:39263870736:1",
-      "trigger": "schedule",
-      "started_at": "2026-10-19T13:53:40Z",
-      "finished_at": "2026-10-19T15:09:05.978Z",
-      "due_count": 35,
-      "published_count": 30,
-      "receipt_sha256": "sha256:cc891cec990de23a25eed227ae6d8095e02c78b4a9cdb015ea0bf213346af4fe"
     }
   ]
 }
