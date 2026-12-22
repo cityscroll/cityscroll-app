@@ -3,8 +3,8 @@
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
   "rule_version": "agency-demand-hierarchy-v1",
-  "generated_at": "2026-12-19T12:00:26.917Z",
-  "as_of": "2026-12-19",
+  "generated_at": "2026-12-22T16:06:56.790Z",
+  "as_of": "2026-12-22",
   "discipline_names": [
     "Tech & IT",
     "Design, Creative & Media",
@@ -65,9 +65,9 @@
     "open_city_record": {
       "path": "site/data/money_open_solicitations.json",
       "schema": "cityscroll.money_open_solicitations.v1",
-      "as_of": "2026-12-16",
-      "generated_at": "2026-12-16T21:21:46.327Z",
-      "count": 209,
+      "as_of": "2026-12-22",
+      "generated_at": "2026-12-22T16:06:56.790Z",
+      "count": 206,
       "state": "available"
     },
     "open_passport": {
@@ -98,12 +98,12 @@
     "history_24m": {
       "path": "site/data/agency_procurement_history_by_agency.json",
       "schema": "cityscroll.agency_procurement_history_by_agency.v1",
-      "as_of": "2026-12-16",
-      "generated_at": "2026-12-16T02:55:17.011Z",
+      "as_of": "2026-12-22",
+      "generated_at": "2026-12-22T16:00:11.908Z",
       "window": {
         "months": 24,
-        "start_inclusive": "2024-12-16",
-        "end_exclusive": "2026-12-16"
+        "start_inclusive": "2024-12-22",
+        "end_exclusive": "2026-12-22"
       },
       "agencies": 86,
       "state": "available"
@@ -131,25 +131,25 @@
   },
   "totals": {
     "agencies": 88,
-    "open_cr": 209,
+    "open_cr": 206,
     "open_pp": 49,
-    "open_total": 258,
+    "open_total": 255,
     "disciplines": {
-      "Construction & Trades": 133,
+      "Construction & Trades": 130,
       "Consulting & Prof. Services": 21,
-      "Design, Creative & Media": 3,
+      "Design, Creative & Media": 4,
       "Goods & Equipment": 32,
       "Human Services": 51,
-      "Tech & IT": 18
+      "Tech & IT": 17
     },
     "planned_fy27": {
       "total": 11867,
       "ll63": 9035,
       "ll1_mwbe": 2832
     },
-    "notices_24m": 1875,
+    "notices_24m": 1881,
     "history_agencies": 86,
-    "agencies_with_open": 37,
+    "agencies_with_open": 39,
     "agencies_with_planned": 43
   },
   "agencies": [
@@ -161,12 +161,12 @@
         "ADMINISTRATION FOR CHILDREN'S SERVICES",
         "Administration for Children's Services"
       ],
-      "open_cr": 0,
+      "open_cr": 1,
       "open_pp": 1,
-      "open_total": 1,
+      "open_total": 2,
       "disciplines": {
         "Construction & Trades": 0,
-        "Consulting & Prof. Services": 0,
+        "Consulting & Prof. Services": 1,
         "Design, Creative & Media": 0,
         "Goods & Equipment": 0,
         "Human Services": 0,
@@ -177,7 +177,7 @@
         "ll63": 47,
         "ll1_mwbe": 5
       },
-      "notices_24m": 8,
+      "notices_24m": 9,
       "median_window_days": 32,
       "pay_median_days": 72,
       "pay_state": "measured",
@@ -309,14 +309,14 @@
       "aliases": [
         "Board of Elections"
       ],
-      "open_cr": 0,
+      "open_cr": 1,
       "open_pp": 0,
-      "open_total": 0,
+      "open_total": 1,
       "disciplines": {
         "Construction & Trades": 0,
         "Consulting & Prof. Services": 0,
         "Design, Creative & Media": 0,
-        "Goods & Equipment": 0,
+        "Goods & Equipment": 1,
         "Human Services": 0,
         "Tech & IT": 0
       },
@@ -325,8 +325,8 @@
         "ll63": 0,
         "ll1_mwbe": 0
       },
-      "notices_24m": 4,
-      "median_window_days": 31,
+      "notices_24m": 5,
+      "median_window_days": 33,
       "pay_median_days": 125,
       "pay_state": "measured",
       "pay_n": 31,
@@ -528,8 +528,8 @@
         "ll63": 0,
         "ll1_mwbe": 0
       },
-      "notices_24m": 27,
-      "median_window_days": 36,
+      "notices_24m": 28,
+      "median_window_days": 38.5,
       "pay_median_days": null,
       "pay_state": "unavailable",
       "pay_n": null,
@@ -692,14 +692,14 @@
       "aliases": [
         "City Council"
       ],
-      "open_cr": 1,
+      "open_cr": 0,
       "open_pp": 0,
-      "open_total": 1,
+      "open_total": 0,
       "disciplines": {
         "Construction & Trades": 0,
         "Consulting & Prof. Services": 0,
         "Design, Creative & Media": 0,
-        "Goods & Equipment": 1,
+        "Goods & Equipment": 0,
         "Human Services": 0,
         "Tech & IT": 0
       },
@@ -783,11 +783,11 @@
         "City University",
         "City University of New York"
       ],
-      "open_cr": 5,
+      "open_cr": 4,
       "open_pp": 0,
-      "open_total": 5,
+      "open_total": 4,
       "disciplines": {
-        "Construction & Trades": 5,
+        "Construction & Trades": 4,
         "Consulting & Prof. Services": 0,
         "Design, Creative & Media": 0,
         "Goods & Equipment": 0,
@@ -800,7 +800,7 @@
         "ll1_mwbe": 0
       },
       "notices_24m": 66,
-      "median_window_days": 27.5,
+      "median_window_days": 28,
       "pay_median_days": null,
       "pay_state": "over_6_months",
       "pay_n": 53,
@@ -861,7 +861,7 @@
         "ll63": 121,
         "ll1_mwbe": 115
       },
-      "notices_24m": 254,
+      "notices_24m": 253,
       "median_window_days": 38,
       "pay_median_days": 127,
       "pay_state": "measured",
@@ -1061,11 +1061,11 @@
         "DOC",
         "Department of Correction"
       ],
-      "open_cr": 0,
+      "open_cr": 1,
       "open_pp": 3,
-      "open_total": 3,
+      "open_total": 4,
       "disciplines": {
-        "Construction & Trades": 0,
+        "Construction & Trades": 1,
         "Consulting & Prof. Services": 1,
         "Design, Creative & Media": 0,
         "Goods & Equipment": 1,
@@ -1184,11 +1184,11 @@
         "Department of Design and Construction",
         "Design and Construction"
       ],
-      "open_cr": 42,
+      "open_cr": 41,
       "open_pp": 3,
-      "open_total": 45,
+      "open_total": 44,
       "disciplines": {
-        "Construction & Trades": 44,
+        "Construction & Trades": 43,
         "Consulting & Prof. Services": 0,
         "Design, Creative & Media": 0,
         "Goods & Equipment": 1,
@@ -1346,8 +1346,8 @@
         "ll63": 0,
         "ll1_mwbe": 0
       },
-      "notices_24m": 84,
-      "median_window_days": 40.5,
+      "notices_24m": 83,
+      "median_window_days": 41,
       "pay_median_days": null,
       "pay_state": "unavailable",
       "pay_n": null,
@@ -1376,8 +1376,8 @@
         "ll63": 0,
         "ll1_mwbe": 0
       },
-      "notices_24m": 62,
-      "median_window_days": 86.5,
+      "notices_24m": 63,
+      "median_window_days": 86,
       "pay_median_days": 112,
       "pay_state": "measured",
       "pay_n": 3521,
@@ -1454,11 +1454,11 @@
         "Department of Environmental Protection",
         "Environmental Protection"
       ],
-      "open_cr": 13,
+      "open_cr": 11,
       "open_pp": 1,
-      "open_total": 14,
+      "open_total": 12,
       "disciplines": {
-        "Construction & Trades": 13,
+        "Construction & Trades": 11,
         "Consulting & Prof. Services": 1,
         "Design, Creative & Media": 0,
         "Goods & Equipment": 0,
@@ -1470,8 +1470,8 @@
         "ll63": 260,
         "ll1_mwbe": 133
       },
-      "notices_24m": 172,
-      "median_window_days": 35.5,
+      "notices_24m": 171,
+      "median_window_days": 36,
       "pay_median_days": null,
       "pay_state": "over_6_months",
       "pay_n": 242,
@@ -1564,8 +1564,8 @@
         "ll63": 74,
         "ll1_mwbe": 62
       },
-      "notices_24m": 25,
-      "median_window_days": 27,
+      "notices_24m": 24,
+      "median_window_days": 28.5,
       "pay_median_days": 182,
       "pay_state": "measured",
       "pay_n": 127,
@@ -1641,14 +1641,14 @@
       "aliases": [
         "Housing Authority"
       ],
-      "open_cr": 15,
+      "open_cr": 14,
       "open_pp": 0,
-      "open_total": 15,
+      "open_total": 14,
       "disciplines": {
-        "Construction & Trades": 8,
-        "Consulting & Prof. Services": 3,
+        "Construction & Trades": 7,
+        "Consulting & Prof. Services": 4,
         "Design, Creative & Media": 0,
-        "Goods & Equipment": 4,
+        "Goods & Equipment": 3,
         "Human Services": 0,
         "Tech & IT": 0
       },
@@ -1671,11 +1671,11 @@
         "HPD",
         "Housing Preservation and Development"
       ],
-      "open_cr": 0,
+      "open_cr": 1,
       "open_pp": 0,
-      "open_total": 0,
+      "open_total": 1,
       "disciplines": {
-        "Construction & Trades": 0,
+        "Construction & Trades": 1,
         "Consulting & Prof. Services": 0,
         "Design, Creative & Media": 0,
         "Goods & Equipment": 0,
@@ -1687,8 +1687,8 @@
         "ll63": 35,
         "ll1_mwbe": 34
       },
-      "notices_24m": 18,
-      "median_window_days": 36,
+      "notices_24m": 19,
+      "median_window_days": 32,
       "pay_median_days": null,
       "pay_state": "over_6_months",
       "pay_n": 406,
@@ -1981,8 +1981,8 @@
       "open_total": 2,
       "disciplines": {
         "Construction & Trades": 0,
-        "Consulting & Prof. Services": 1,
-        "Design, Creative & Media": 1,
+        "Consulting & Prof. Services": 0,
+        "Design, Creative & Media": 2,
         "Goods & Equipment": 0,
         "Human Services": 0,
         "Tech & IT": 0
@@ -1992,8 +1992,8 @@
         "ll63": 0,
         "ll1_mwbe": 4
       },
-      "notices_24m": 4,
-      "median_window_days": 3,
+      "notices_24m": 6,
+      "median_window_days": 5,
       "pay_median_days": null,
       "pay_state": "unavailable",
       "pay_n": null,
@@ -2124,12 +2124,12 @@
         "Health and Hospitals Corporation",
         "NYC Health + Hospitals"
       ],
-      "open_cr": 16,
+      "open_cr": 14,
       "open_pp": 0,
-      "open_total": 16,
+      "open_total": 14,
       "disciplines": {
-        "Construction & Trades": 10,
-        "Consulting & Prof. Services": 4,
+        "Construction & Trades": 9,
+        "Consulting & Prof. Services": 3,
         "Design, Creative & Media": 0,
         "Goods & Equipment": 0,
         "Human Services": 1,
@@ -2140,7 +2140,7 @@
         "ll63": 0,
         "ll1_mwbe": 0
       },
-      "notices_24m": 105,
+      "notices_24m": 104,
       "median_window_days": 42,
       "pay_median_days": null,
       "pay_state": "over_6_months",
@@ -2326,7 +2326,7 @@
         "ll63": 1602,
         "ll1_mwbe": 1606
       },
-      "notices_24m": 141,
+      "notices_24m": 140,
       "median_window_days": 27,
       "pay_median_days": 72,
       "pay_state": "measured",
@@ -2373,14 +2373,14 @@
         "New York Police Department",
         "Police Department"
       ],
-      "open_cr": 0,
+      "open_cr": 1,
       "open_pp": 1,
-      "open_total": 1,
+      "open_total": 2,
       "disciplines": {
         "Construction & Trades": 0,
         "Consulting & Prof. Services": 0,
         "Design, Creative & Media": 0,
-        "Goods & Equipment": 0,
+        "Goods & Equipment": 1,
         "Human Services": 0,
         "Tech & IT": 1
       },
@@ -2462,11 +2462,11 @@
       "aliases": [
         "Public Library - Queens"
       ],
-      "open_cr": 0,
+      "open_cr": 1,
       "open_pp": 0,
-      "open_total": 0,
+      "open_total": 1,
       "disciplines": {
-        "Construction & Trades": 0,
+        "Construction & Trades": 1,
         "Consulting & Prof. Services": 0,
         "Design, Creative & Media": 0,
         "Goods & Equipment": 0,
@@ -2478,7 +2478,7 @@
         "ll63": 0,
         "ll1_mwbe": 0
       },
-      "notices_24m": 12,
+      "notices_24m": 13,
       "median_window_days": 23,
       "pay_median_days": null,
       "pay_state": "unavailable",
@@ -2570,8 +2570,8 @@
         "ll63": 58,
         "ll1_mwbe": 37
       },
-      "notices_24m": 15,
-      "median_window_days": 47,
+      "notices_24m": 16,
+      "median_window_days": 45,
       "pay_median_days": null,
       "pay_state": "over_6_months",
       "pay_n": 149,
@@ -2587,19 +2587,19 @@
       "open_pp": 0,
       "open_total": 4,
       "disciplines": {
-        "Construction & Trades": 1,
+        "Construction & Trades": 2,
         "Consulting & Prof. Services": 1,
         "Design, Creative & Media": 0,
         "Goods & Equipment": 0,
         "Human Services": 1,
-        "Tech & IT": 1
+        "Tech & IT": 0
       },
       "planned_fy27": {
         "total": 0,
         "ll63": 0,
         "ll1_mwbe": 0
       },
-      "notices_24m": 129,
+      "notices_24m": 130,
       "median_window_days": 12,
       "pay_median_days": null,
       "pay_state": "unavailable",
@@ -2734,11 +2734,11 @@
         "Department of Transportation",
         "Transportation"
       ],
-      "open_cr": 5,
+      "open_cr": 4,
       "open_pp": 0,
-      "open_total": 5,
+      "open_total": 4,
       "disciplines": {
-        "Construction & Trades": 5,
+        "Construction & Trades": 4,
         "Consulting & Prof. Services": 0,
         "Design, Creative & Media": 0,
         "Goods & Equipment": 0,
@@ -2750,7 +2750,7 @@
         "ll63": 2658,
         "ll1_mwbe": 88
       },
-      "notices_24m": 66,
+      "notices_24m": 67,
       "median_window_days": 34,
       "pay_median_days": 177,
       "pay_state": "measured",
@@ -2779,8 +2779,8 @@
         "ll63": 0,
         "ll1_mwbe": 0
       },
-      "notices_24m": 18,
-      "median_window_days": 43.5,
+      "notices_24m": 19,
+      "median_window_days": 44,
       "pay_median_days": null,
       "pay_state": "unavailable",
       "pay_n": null,

@@ -71,7 +71,7 @@
       "vintage_field": "sources.city_record.generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 1241,
+      "value": 1219,
       "reason": null
     },
     {
@@ -126,7 +126,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 1374,
+      "value": 2196,
       "reason": null
     },
     {
@@ -170,7 +170,7 @@
       "vintage_field": "generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 10,
+      "value": 16,
       "reason": null
     },
     {
@@ -633,7 +633,7 @@
           {
             "unit_id": "public-meetings",
             "route": "/browse/meetings/",
-            "served_records": 1241,
+            "served_records": 1219,
             "evidence_vintage": "2026-12-10T22:52:06.314Z"
           },
           {
@@ -707,7 +707,7 @@
             "unit_id": "community-boards",
             "route": "/browse/",
             "served_records": 59,
-            "evidence_vintage": "2026-05-26T00:00:00.000Z"
+            "evidence_vintage": "2026-11-02T00:00:00.000Z"
           }
         ]
       }
@@ -1107,7 +1107,7 @@
           {
             "unit_id": "organizations",
             "route": "/browse/people/",
-            "served_records": 1374,
+            "served_records": 2196,
             "evidence_vintage": "2026-12-10T22:55:11.776Z"
           }
         ]
@@ -1438,8 +1438,8 @@
           {
             "unit_id": "land-hearings",
             "route": "/browse/zoning/",
-            "served_records": 10,
-            "evidence_vintage": "2026-12-16T03:16:49.872Z"
+            "served_records": 16,
+            "evidence_vintage": "2026-12-22T16:06:52.273Z"
           }
         ]
       }
