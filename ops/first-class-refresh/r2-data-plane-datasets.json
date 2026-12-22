@@ -1746,6 +1746,7 @@
         "site/people_capability_page.mjs",
         "site/people_organizations_read_model.mjs",
         "site/report_issue.mjs",
+        "site/vendor_capability_page.mjs",
         "worker/src/people_organizations.mjs"
       ]
     },
