@@ -522,8 +522,21 @@ function provenanceValue(value) {
   return /^(?:nan|[+-]?infinity)(?:\s|$)/i.test(valueLabel) ? "" : valueLabel;
 }
 
+const AS_OF_MONTHS = Object.freeze(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]);
+
+/** Public chip label for a coverage instant. Machine values stay on the record. */
+export function readerAsOfDate(value) {
+  const raw = String(value ?? "").trim();
+  const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:T[\d:.]+Z?)?$/);
+  if (!match) return raw;
+  const month = AS_OF_MONTHS[Number(match[2]) - 1];
+  const day = Number(match[3]);
+  if (!month || day < 1 || day > 31) return raw;
+  return `${month} ${day}, ${match[1]}`;
+}
+
 function renderAsOfWidget(value) {
-  const date = provenanceValue(value);
+  const date = readerAsOfDate(provenanceValue(value));
   if (!date) return "";
   return `<span class="edge-summary-as-of" aria-label="Data as of ${escapeHTML(date)}">as of ${escapeHTML(date)}</span>`;
 }
