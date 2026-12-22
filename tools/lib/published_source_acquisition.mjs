@@ -2,27 +2,58 @@
 // payloads. Reading the active bytes keeps the proof and the source revision
 // on the same release, including when a release is rolled back.
 import { createHash } from "node:crypto";
+import { SERVED_PATH_TARGETS } from "../../worker/src/lib/data_plane_production_head.mjs";
 import { OATH_TRIAL_CALENDAR_SCHEMA } from "../../site/oath_trial_calendar.mjs";
 import { SBS_SCHEMA } from "../../site/sbs_certified_business_lookup.mjs";
 import { NYCHA_SNAPSHOT_SCHEMA } from "./nycha_awarded_contracts.mjs";
+
+// Public artifact paths whose active bytes are served from a release-group
+// member. The member id is read from SERVED_PATH_TARGETS so this table cannot
+// name a dataset the Worker does not serve for that path.
+const SERVED_MEMBER_PATH = Object.freeze({
+  "nycha-awarded-contracts": "data/nycha_awarded_contracts_snapshot.json",
+  "oath-trial-calendar": "data/oath_trial_calendar.json",
+  "sbs-certified-business-list": "data/sbs_certified_businesses.json",
+});
+
+function servedMemberDatasetId(sourceId) {
+  const datasetId = SERVED_PATH_TARGETS[SERVED_MEMBER_PATH[sourceId]]?.datasetId;
+  if (!datasetId) throw new Error(`served path target missing for ${sourceId}`);
+  return datasetId;
+}
 
 export const PUBLISHED_ACQUISITION_SOURCES = Object.freeze({
   "nycha-awarded-contracts": {
     artifactId: "contracts-nycha-awarded-contracts",
     datasetId: "nycha-awarded-contracts-snapshot",
+    groupDatasetId: servedMemberDatasetId("nycha-awarded-contracts"),
   },
   "oath-trial-calendar": {
     artifactId: "oath-trial-calendar",
     datasetId: "oath-trial-calendar",
+    groupDatasetId: servedMemberDatasetId("oath-trial-calendar"),
   },
   "sbs-certified-business-list": {
     artifactId: "sbs-certified-businesses",
     datasetId: "sbs-certified-businesses",
+    groupDatasetId: servedMemberDatasetId("sbs-certified-business-list"),
   },
 });
 
 const SHA256 = /^[a-f0-9]{64}$/;
+const ACCEPTED_PLANES = new Set(["r2", "r2-group-head"]);
 const digestOf = (bytes) => createHash("sha256").update(bytes).digest("hex");
+
+function releaseMatchesSource(path, datasetId, release) {
+  if (typeof release !== "string" || !release) return false;
+  const servedKey = String(path).replace(/^site\//, "").replace(/^\//, "");
+  const memberId = SERVED_PATH_TARGETS[servedKey]?.datasetId;
+  const prefixes = new Set([datasetId, memberId].filter(Boolean));
+  for (const prefix of prefixes) {
+    if (release.startsWith(`${prefix}@`) && release !== `${prefix}@`) return true;
+  }
+  return false;
+}
 const instant = (value) => typeof value === "string" && /^\d{4}-\d{2}-\d{2}T/.test(value)
   && Number.isFinite(Date.parse(value));
 
@@ -95,8 +126,8 @@ export async function readActivatedDataFile(path, datasetId, {
     redirect: "error",
   });
   const release = response.headers.get("x-cityscroll-data-release");
-  if (!response.ok || response.headers.get("x-cityscroll-data-plane") !== "r2"
-    || !release?.startsWith(`${datasetId}@`) || release === `${datasetId}@`
+  if (!response.ok || !ACCEPTED_PLANES.has(response.headers.get("x-cityscroll-data-plane"))
+    || !releaseMatchesSource(path, datasetId, release)
     || (expectedRelease && release !== expectedRelease)) {
     await response.body?.cancel();
     return null;
