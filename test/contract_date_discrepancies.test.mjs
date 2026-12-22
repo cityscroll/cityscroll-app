@@ -355,7 +355,9 @@ test("mismatched or incomplete inputs are refused and leave the valid export in 
   const refused = (code) => {
     const result = cli("--input", release, "--output", reports);
     assert.equal(result.status, 2, result.stdout);
-    assert.equal(JSON.parse(result.stderr).code, code);
+    // The refusal is the first stderr line. Node 22 follows it with its own
+    // notice that node:sqlite is experimental; later releases print nothing more.
+    assert.equal(JSON.parse(result.stderr.split("\n")[0]).code, code);
     assert.equal(readFileSync(exported, "utf8"), before);
     assert.deepEqual(readdirSync(join(reports, "release-a")).sort(), ["receipt.json", "source-date-comparison.csv", "source-date-comparison.json"]);
   };
