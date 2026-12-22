@@ -116,8 +116,13 @@ export function renderCapabilityPageShell({
   const islandTag = islandScript
     ? `\n  <script type="module" src="${esc(islandScript)}"></script>`
     : "";
-  // Module scripts do not block first paint. Skip when a caller already loads the collector.
-  const collectorTag = String(extraHeadHtml).includes("analytics.js")
+  // Contracts and zoning are the server-rendered document families that share this shell.
+  // Other capability pages stay script-free. Skip when a caller already loads the collector.
+  const documentPath = cleanRoute.split("?")[0];
+  const normalizedDocumentPath = documentPath.endsWith("/") ? documentPath : `${documentPath}/`;
+  const wantsDocumentCollector = normalizedDocumentPath === "/browse/contracts/"
+    || normalizedDocumentPath === "/browse/zoning/";
+  const collectorTag = !wantsDocumentCollector || String(extraHeadHtml).includes("analytics.js")
     ? ""
     : `\n  <script type="module" src="${esc(`${prefix}analytics.js?v=1.4.0`)}"></script>`;
   const descTag = description

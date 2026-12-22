@@ -60,6 +60,13 @@ test("the agency directory response includes the collector when the static file 
   assertCollector(await response.text(), "/agencies/");
 });
 
+test("browse, property, and vendor shells stay free of the collector", () => {
+  for (const route of ["/browse/", "/browse/property/", "/vendors/"]) {
+    const html = renderCapabilityPageShell({ route, title: "Directory", bodyHtml: "" });
+    assert.equal(html.includes("<script"), false, route);
+  }
+});
+
 test("a document that already loads the collector does not load it twice", () => {
   const search = buildSearchDocument();
   assertCollector(search, "/search/");
