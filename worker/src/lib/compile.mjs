@@ -406,6 +406,18 @@ function examGuideRows(payload, filter, todayISO, examNumbers = null) {
     .map((exam) => examDigestRow(exam, todayISO));
 }
 
+// One keyword scan per hearing row. Kept outside rowsForCompiledQuery so that
+// function's data-store branch is not a nested loop over hearings and keywords.
+function landHearingRowMatchesKeywords(row, keywords) {
+  if (!keywords.length) return true;
+  const haystack = `${row.project_name || ""} ${row.project_id || ""} ${row.milestone_title || ""} ${row.representing || ""}`
+    .toLowerCase();
+  for (let index = 0; index < keywords.length; index += 1) {
+    if (!haystack.includes(keywords[index])) return false;
+  }
+  return true;
+}
+
 // sub: { lens, filter }. todayISO: "YYYY-MM-DD" (for the RFP due-date floor). Returns
 // { url, params, idField, kind, postFilter? } or null for a lens the cron can't replay yet.
 // postFilter (when present) refines fetched rows — the caller applies it after fetching.
@@ -468,10 +480,7 @@ export async function rowsForCompiledQuery(q, env, fetchImpl = fetch) {
       .map((value) => String(value || "").trim().toLowerCase()).filter(Boolean);
     rows = zoningHearingRowsForScope(hearings, projects, filter, {
       today: q.routeReadModel.todayISO,
-    }).filter((row) => !keywords.length || keywords.every((keyword) => (
-      `${row.project_name || ""} ${row.project_id || ""} ${row.milestone_title || ""} ${row.representing || ""}`
-        .toLowerCase().includes(keyword)
-    )));
+    }).filter((row) => landHearingRowMatchesKeywords(row, keywords));
   } else if (q.routeReadModel?.kind === "project-calendar") {
     // A project feed is a dynamic projection of the current constellation. The
     // source record is loaded on each replay; no project-owned event list is
