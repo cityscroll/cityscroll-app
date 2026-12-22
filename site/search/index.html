@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://cityscroll.org/search/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/brand.css">
 <link rel="stylesheet" href="/civic-documents.css">
   <link rel="stylesheet" href="/capability-ui.css">
@@ -22,27 +22,17 @@
   </style>
   <script>
     (function () {
-      var font = document.querySelector('link[href*="fonts.googleapis.com"]');
-      if (font) { font.media = "print"; font.onload = function () { font.media = "all"; }; }
-      var API = "https://api.cityscroll.org";
+      var API = String(window.CROL_API_ORIGIN || "https://api.cityscroll.org").replace(/\/$/, "");
       var params = new URLSearchParams(location.search);
       var query = String(params.get("q") || "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
       var scope = params.get("source_scope");
-      var early = new Map();
-      var nativeFetch = window.fetch.bind(window);
       if (query && scope !== "contracts" && scope !== "consultations") {
         ["/search/candidates?q=" + encodeURIComponent(query), "/search?q=" + encodeURIComponent(query)].forEach(function (path) {
-          var url = API + path;
-          early.set(url, nativeFetch(url, { headers: { Accept: "application/json" } }));
+          window.fetch(API + path, { headers: { Accept: "application/json" } }).then(function (response) {
+            return response.arrayBuffer();
+          }).catch(function () {});
         });
       }
-      window.fetch = function (input, init) {
-        var url = typeof input === "string" ? input : (input && input.url) || "";
-        var pending = early.get(url);
-        if (!pending) return nativeFetch(input, init);
-        early.delete(url);
-        return pending.then(function (response) { return response.clone(); });
-      };
       function placeScope() {
         var row = document.querySelector(".topic-search-form-row");
         var bar = document.querySelector("[data-search-scope]");
@@ -59,11 +49,16 @@
         });
         if (queries.length === 1 && queries[0] && queries[0] === currentQuery()) section.hidden = true;
       }
-      function tighten() { placeScope(); tightenRecent(); }
-      var root = document.documentElement;
-      if (window.MutationObserver) new window.MutationObserver(tighten).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tighten);
-      else tighten();
+      function watchRecent() {
+        var section = document.querySelector("[data-search-recent]");
+        if (!section || section.nodeType !== 1 || !window.MutationObserver) return;
+        if (section.dataset.searchRecentTightened === "1") return;
+        section.dataset.searchRecentTightened = "1";
+        new window.MutationObserver(function () { tightenRecent(); }).observe(section, { childList: true, subtree: true });
+      }
+      function boot() { placeScope(); tightenRecent(); watchRecent(); }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+      else boot();
     })();
   </script>
   <script type="module" src="/search_entry.mjs"></script>

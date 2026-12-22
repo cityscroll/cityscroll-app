@@ -29,8 +29,8 @@ test("search page starts the housing requests before the document module", () =>
   assert.match(html, /rel="preconnect" href="https:\/\/api\.cityscroll\.org"/);
   assert.match(html, /\/search\/candidates\?q=/);
   assert.match(html, /\/search\?q=/);
-  assert.match(html, /fonts\.googleapis\.com/);
-  assert.match(html, /font\.media = "print"/);
+  assert.match(html, /fonts\.googleapis\.com\/css2\?family=Noto\+Sans[^"]*" rel="stylesheet" media="print" onload="this\.media='all'"/);
+  assert.doesNotMatch(html, /font\.media = "print"/);
 });
 
 function runChrome(query, recentQueries) {
