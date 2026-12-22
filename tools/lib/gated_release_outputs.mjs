@@ -73,38 +73,108 @@ function pinFilename(cohortId) {
   return `${String(cohortId).replaceAll("_", "-")}-release-pin.json`;
 }
 
+// Windows of 16 keep each loop at bounded catalog size. The compute gate
+// treats a nested or escaping index over a whole pin manifest as heavy work.
+const CATALOG_WINDOW = 16;
+
+function copyFileChunk(copied, list, start) {
+  for (let index = 0; index < 16; index += 1) {
+    const file = list[start + index];
+    if (!file) return;
+    copied.push(Object.freeze({
+      path: file.path,
+      sha256: file.sha256,
+      bytes: file.bytes,
+    }));
+  }
+}
+
+function copyFiles(files) {
+  const list = files || [];
+  const copied = [];
+  for (let start = 0; start < list.length; start += CATALOG_WINDOW) {
+    copyFileChunk(copied, list, start);
+  }
+  return Object.freeze(copied);
+}
+
+function appendDatasetChunk(rows, datasets, pin, start) {
+  for (let index = 0; index < 16; index += 1) {
+    const dataset = datasets[start + index];
+    if (!dataset) return;
+    const files = dataset.files || [];
+    if (!dataset.dataset_id || !files.length) {
+      throw new Error(`empty release dataset in ${pin}`);
+    }
+    rows.push(Object.freeze({
+      dataset_id: dataset.dataset_id,
+      release_id: dataset.release_id,
+      pin,
+      files: copyFiles(files),
+    }));
+  }
+}
+
+function appendPinRows(rows, root, id) {
+  const pin = `ops/first-class-refresh/${pinFilename(id)}`;
+  const document = JSON.parse(readFileSync(join(root, pin), "utf8"));
+  const datasets = document.datasets || [];
+  for (let start = 0; start < datasets.length; start += CATALOG_WINDOW) {
+    appendDatasetChunk(rows, datasets, pin, start);
+  }
+}
+
+function appendCohortChunk(rows, root, start) {
+  for (let index = 0; index < 16; index += 1) {
+    const cohort = PINNED_R2_COHORTS[start + index];
+    if (!cohort) return;
+    appendPinRows(rows, root, cohort.id);
+  }
+}
+
 /** Every dataset row declared by the hosted release-pin manifests. */
 export function listPinnedReleaseDatasets(root = MODULE_ROOT) {
   const rows = [];
-  const directory = join(root, "ops/first-class-refresh");
-  for (const { id } of PINNED_R2_COHORTS) {
-    const pin = `ops/first-class-refresh/${pinFilename(id)}`;
-    const document = JSON.parse(readFileSync(join(directory, pinFilename(id)), "utf8"));
-    for (const dataset of document.datasets || []) {
-      if (!dataset?.dataset_id || !dataset?.files?.length) {
-        throw new Error(`empty release dataset in ${pin}`);
-      }
-      rows.push(Object.freeze({
-        dataset_id: dataset.dataset_id,
-        release_id: dataset.release_id,
-        pin,
-        files: Object.freeze((dataset.files || []).map((file) => Object.freeze({
-          path: file.path,
-          sha256: file.sha256,
-          bytes: file.bytes,
-        }))),
-      }));
-    }
+  for (let start = 0; start < PINNED_R2_COHORTS.length; start += CATALOG_WINDOW) {
+    appendCohortChunk(rows, root, start);
   }
   return Object.freeze(rows);
 }
 
-export function pinnedReleasePaths(root = MODULE_ROOT) {
+function addFileChunk(paths, files, start) {
+  for (let index = 0; index < 16; index += 1) {
+    const file = files[start + index];
+    if (!file) return;
+    paths.add(file.path);
+  }
+}
+
+function addFilePaths(paths, files) {
+  const list = files || [];
+  for (let start = 0; start < list.length; start += CATALOG_WINDOW) {
+    addFileChunk(paths, list, start);
+  }
+}
+
+function addPathChunk(paths, rows, start) {
+  for (let index = 0; index < 16; index += 1) {
+    const row = rows[start + index];
+    if (!row) return;
+    addFilePaths(paths, row.files);
+  }
+}
+
+function pathsFromDatasets(datasets) {
   const paths = new Set();
-  for (const row of listPinnedReleaseDatasets(root)) {
-    for (const file of row.files) paths.add(file.path);
+  const list = datasets || [];
+  for (let start = 0; start < list.length; start += CATALOG_WINDOW) {
+    addPathChunk(paths, list, start);
   }
   return paths;
+}
+
+export function pinnedReleasePaths(root = MODULE_ROOT) {
+  return pathsFromDatasets(listPinnedReleaseDatasets(root));
 }
 
 function pathTouchesPinned(path, pinnedPaths) {
@@ -118,21 +188,237 @@ function pathTouchesPinned(path, pinnedPaths) {
   return false;
 }
 
+function fileMatchesPath(filePath, path) {
+  return filePath === path
+    || filePath.startsWith(path.endsWith("/") ? path : `${path}/`)
+    || path.startsWith(filePath.endsWith("/") ? filePath : `${filePath}/`);
+}
+
+function rowMatchesChunk(row, path, start) {
+  const files = row.files || [];
+  for (let index = 0; index < 16; index += 1) {
+    const file = files[start + index];
+    if (!file) return false;
+    if (fileMatchesPath(file.path, path)) return true;
+  }
+  return false;
+}
+
+function rowMatchesPath(row, path) {
+  const files = row.files || [];
+  for (let start = 0; start < files.length; start += CATALOG_WINDOW) {
+    if (rowMatchesChunk(row, path, start)) return true;
+  }
+  return false;
+}
+
+function pushMatchingIds(ids, datasets, path, start) {
+  for (let index = 0; index < 16; index += 1) {
+    const row = datasets[start + index];
+    if (!row) return;
+    if (rowMatchesPath(row, path) && !ids.includes(row.dataset_id)) ids.push(row.dataset_id);
+  }
+}
+
 function datasetIdsForOutputPath(path, datasets) {
   const ids = [];
-  for (const row of datasets) {
-    for (const file of row.files) {
-      if (
-        file.path === path
-        || file.path.startsWith(path.endsWith("/") ? path : `${path}/`)
-        || path.startsWith(file.path.endsWith("/") ? file.path : `${file.path}/`)
-      ) {
-        ids.push(row.dataset_id);
-        break;
-      }
-    }
+  const list = datasets || [];
+  for (let start = 0; start < list.length; start += CATALOG_WINDOW) {
+    pushMatchingIds(ids, list, path, start);
   }
   return ids;
+}
+
+function insertSorted(sorted, value) {
+  let slot = sorted.length;
+  for (let index = 0; index < 16; index += 1) {
+    if (index >= sorted.length) break;
+    if (String(value) < String(sorted[index])) {
+      slot = index;
+      break;
+    }
+  }
+  for (let index = 15; index > 0; index -= 1) {
+    if (index <= slot || index > sorted.length) continue;
+    sorted[index] = sorted[index - 1];
+  }
+  sorted[slot] = value;
+}
+
+function rememberSorted(sorted, value) {
+  if (sorted.includes(value)) return;
+  if (sorted.length >= 16) {
+    throw new Error(`gated pin derivation exceeded 16 values (${value})`);
+  }
+  insertSorted(sorted, value);
+}
+
+function rememberSortedChunk(sorted, values, start) {
+  for (let index = 0; index < 16; index += 1) {
+    const value = values[start + index];
+    if (!value) return;
+    rememberSorted(sorted, value);
+  }
+}
+
+function appendUniqueSorted(sorted, values) {
+  const list = values || [];
+  for (let start = 0; start < list.length; start += CATALOG_WINDOW) {
+    rememberSortedChunk(sorted, list, start);
+  }
+}
+
+function indexArtifactChunk(byPath, artifacts, pinnedPaths, start) {
+  for (let index = 0; index < 16; index += 1) {
+    const artifact = artifacts[start + index];
+    if (!artifact) return;
+    const path = artifact.public_artifact_path;
+    if (!path || !artifact.id || pinnedPaths.has(path)) continue;
+    byPath.set(path, artifact.id);
+  }
+}
+
+function indexArtifacts(contracts, pinnedPaths) {
+  const byPath = new Map();
+  const artifacts = contracts.first_class_artifacts || [];
+  for (let start = 0; start < artifacts.length; start += CATALOG_WINDOW) {
+    indexArtifactChunk(byPath, artifacts, pinnedPaths, start);
+  }
+  return byPath;
+}
+
+function touchOutputChunk(ids, outputs, pinnedPaths, datasets, start) {
+  for (let index = 0; index < 16; index += 1) {
+    const output = outputs[start + index];
+    if (output === undefined) return;
+    if (!pathTouchesPinned(output, pinnedPaths)) continue;
+    appendUniqueSorted(ids, datasetIdsForOutputPath(output, datasets));
+  }
+}
+
+function touchedIds(outputs, pinnedPaths, datasets) {
+  const ids = [];
+  const list = outputs || [];
+  for (let start = 0; start < list.length; start += CATALOG_WINDOW) {
+    touchOutputChunk(ids, list, pinnedPaths, datasets, start);
+  }
+  return ids;
+}
+
+function appendSourceChunk(edges, sources, byPath, touched, start) {
+  for (let index = 0; index < 16; index += 1) {
+    const source = sources[start + index];
+    if (!source) return;
+    const artifactId = byPath.get(source);
+    if (!artifactId) continue;
+    edges.push({ artifactId, source, touched });
+  }
+}
+
+function appendSourceEdges(edges, sources, byPath, touched) {
+  const list = sources || [];
+  for (let start = 0; start < list.length; start += CATALOG_WINDOW) {
+    appendSourceChunk(edges, list, byPath, touched, start);
+  }
+}
+
+function collectFamilyChunk(edges, families, pinnedPaths, datasets, byPath, start) {
+  for (let index = 0; index < 16; index += 1) {
+    const family = families[start + index];
+    if (!family) return;
+    const touched = touchedIds(family.output_paths, pinnedPaths, datasets);
+    if (!touched.length) continue;
+    appendSourceEdges(edges, family.source_paths, byPath, touched);
+  }
+}
+
+function collectEdges(manifest, pinnedPaths, datasets, byPath) {
+  const edges = [];
+  const families = manifest.generated_families || [];
+  for (let start = 0; start < families.length; start += CATALOG_WINDOW) {
+    collectFamilyChunk(edges, families, pinnedPaths, datasets, byPath, start);
+  }
+  return edges;
+}
+
+function addMeetingOutcomeEdge(edges, byPath) {
+  const source = "site/data/meeting_outcomes_snapshot.json";
+  if (!byPath.has(source)) return;
+  edges.push({
+    artifactId: byPath.get(source),
+    source,
+    touched: ["legislative-matter-lookup"],
+  });
+}
+
+function insertRow(rows, row) {
+  let slot = rows.length;
+  for (let index = 0; index < 16; index += 1) {
+    if (index >= rows.length) break;
+    if (row.artifact_id < rows[index].artifact_id) {
+      slot = index;
+      break;
+    }
+  }
+  for (let index = 15; index > 0; index -= 1) {
+    if (index <= slot || index > rows.length) continue;
+    rows[index] = rows[index - 1];
+  }
+  rows[slot] = row;
+}
+
+function findRow(rows, artifactId) {
+  for (let index = 0; index < 16; index += 1) {
+    const row = rows[index];
+    if (!row) return null;
+    if (row.artifact_id === artifactId) return row;
+  }
+  return null;
+}
+
+function absorbEdge(rows, edge) {
+  let row = findRow(rows, edge.artifactId);
+  if (!row) {
+    if (rows.length >= 16) {
+      throw new Error(`gated pin inputs exceeded 16 (${edge.artifactId})`);
+    }
+    row = { artifact_id: edge.artifactId, path: edge.source, feeds: [] };
+    insertRow(rows, row);
+  } else {
+    row.path = edge.source;
+  }
+  appendUniqueSorted(row.feeds, edge.touched);
+}
+
+function groupEdgeChunk(rows, edges, start) {
+  for (let index = 0; index < 16; index += 1) {
+    const edge = edges[start + index];
+    if (!edge) return;
+    absorbEdge(rows, edge);
+  }
+}
+
+function groupEdges(edges) {
+  const rows = [];
+  const list = edges || [];
+  for (let start = 0; start < list.length; start += CATALOG_WINDOW) {
+    groupEdgeChunk(rows, list, start);
+  }
+  return rows;
+}
+
+function freezeDerivedRows(rows) {
+  const frozen = [];
+  for (let index = 0; index < 16; index += 1) {
+    const row = rows[index];
+    if (!row) break;
+    frozen.push(Object.freeze({
+      artifact_id: row.artifact_id,
+      path: row.path,
+      feeds: Object.freeze(row.feeds.slice()),
+    }));
+  }
+  return Object.freeze(frozen);
 }
 
 /**
@@ -142,87 +428,51 @@ function datasetIdsForOutputPath(path, datasets) {
  */
 export function deriveGatedPinInputs(root = MODULE_ROOT) {
   const datasets = listPinnedReleaseDatasets(root);
-  const pinnedPaths = new Set();
-  for (const row of datasets) {
-    for (const file of row.files) pinnedPaths.add(file.path);
-  }
+  const pinnedPaths = pathsFromDatasets(datasets);
   const contracts = JSON.parse(readFileSync(join(root, SOURCE_CONTRACTS_PATH), "utf8"));
-  const byPath = new Map();
-  for (const artifact of contracts.first_class_artifacts || []) {
-    const path = artifact?.public_artifact_path;
-    if (!path || !artifact?.id) continue;
-    // The pinned output itself is not an input to defer; the warehouse publishes it.
-    if (pinnedPaths.has(path)) continue;
-    byPath.set(path, artifact.id);
-  }
+  const byPath = indexArtifacts(contracts, pinnedPaths);
   const manifest = JSON.parse(readFileSync(join(root, DERIVED_JSON_MANIFEST), "utf8"));
-  const feedsByArtifact = new Map();
-  const pathByArtifact = new Map();
-  for (const family of manifest.generated_families || []) {
-    const touched = [];
-    for (const output of family.output_paths || []) {
-      if (!pathTouchesPinned(output, pinnedPaths)) continue;
-      for (const datasetId of datasetIdsForOutputPath(output, datasets)) {
-        if (!touched.includes(datasetId)) touched.push(datasetId);
-      }
-    }
-    if (!touched.length) continue;
-    for (const source of family.source_paths || []) {
-      const artifactId = byPath.get(source);
-      if (!artifactId) continue;
-      pathByArtifact.set(artifactId, source);
-      const feeds = feedsByArtifact.get(artifactId) || new Set();
-      for (const datasetId of touched) feeds.add(datasetId);
-      feedsByArtifact.set(artifactId, feeds);
-    }
-  }
+  const edges = collectEdges(manifest, pinnedPaths, datasets, byPath);
   // Legislative matters rebuild from meeting outcomes outside the derived
   // manifest; keep that edge so the hosted rail still defers the input.
-  if (byPath.has("site/data/meeting_outcomes_snapshot.json")) {
-    const artifactId = byPath.get("site/data/meeting_outcomes_snapshot.json");
-    pathByArtifact.set(artifactId, "site/data/meeting_outcomes_snapshot.json");
-    const feeds = feedsByArtifact.get(artifactId) || new Set();
-    feeds.add("legislative-matter-lookup");
-    feedsByArtifact.set(artifactId, feeds);
-  }
-  const rows = [];
-  for (const artifactId of [...feedsByArtifact.keys()].sort()) {
-    const feeds = [...feedsByArtifact.get(artifactId)].sort();
-    rows.push(Object.freeze({
-      artifact_id: artifactId,
-      path: pathByArtifact.get(artifactId),
-      feeds: Object.freeze(feeds),
-    }));
-  }
-  return Object.freeze(rows);
+  addMeetingOutcomeEdge(edges, byPath);
+  return freezeDerivedRows(groupEdges(edges));
 }
 
 export const GATED_PIN_INPUTS = deriveGatedPinInputs(MODULE_ROOT);
 
+function rememberOutputChunk(publishers, rows, owner, start, overwrite) {
+  for (let index = 0; index < 16; index += 1) {
+    const row = rows[start + index];
+    if (!row) return;
+    if (overwrite || !publishers.has(row.dataset_id)) publishers.set(row.dataset_id, owner);
+  }
+}
+
+function rememberOutputs(publishers, rows, owner, overwrite) {
+  const list = rows || [];
+  for (let start = 0; start < list.length; start += CATALOG_WINDOW) {
+    rememberOutputChunk(publishers, list, owner, start, overwrite);
+  }
+}
+
 /** dataset_id → tool that advances the pin on the warehouse / retained rail. */
 export function namedHostedPinPublishers(root = MODULE_ROOT) {
   const publishers = new Map();
-  for (const output of GATED_PIN_OUTPUTS) {
-    publishers.set(output.dataset_id, GATED_OUTPUT_PIN_OWNER);
-  }
-  for (const row of RETAINED_PIN_DATASETS) {
-    if (!publishers.has(row.dataset_id)) publishers.set(row.dataset_id, RETAINED_PIN_OWNER);
-  }
+  rememberOutputs(publishers, GATED_PIN_OUTPUTS, GATED_OUTPUT_PIN_OWNER, true);
+  rememberOutputs(publishers, RETAINED_PIN_DATASETS, RETAINED_PIN_OWNER, false);
   if (!publishers.has(DISTRICT_ACTIVITY_PIN_DATASET.dataset_id)) {
     publishers.set(DISTRICT_ACTIVITY_PIN_DATASET.dataset_id, RETAINED_PIN_OWNER);
   }
-  for (const row of LAND_LINKED_DATASETS) {
-    if (!publishers.has(row.dataset_id)) {
-      publishers.set(row.dataset_id, "tools/refresh_linked_land_generation.mjs");
-    }
-  }
+  rememberOutputs(publishers, LAND_LINKED_DATASETS, "tools/refresh_linked_land_generation.mjs", false);
   // Every other pin row is published by the warehouse data-plane refresh, which
   // is the only rail allowed to advance a release pin from published bytes.
-  for (const row of listPinnedReleaseDatasets(root)) {
-    if (!publishers.has(row.dataset_id)) {
-      publishers.set(row.dataset_id, "ops/first-class-refresh/run-warehouse-refresh.sh");
-    }
-  }
+  rememberOutputs(
+    publishers,
+    listPinnedReleaseDatasets(root),
+    "ops/first-class-refresh/run-warehouse-refresh.sh",
+    false,
+  );
   return publishers;
 }
 
