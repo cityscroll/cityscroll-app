@@ -368,7 +368,10 @@ test("a stale open-solicitation snapshot is named and never reported as an empty
   // The post-deploy freshness smoke reads this marker; a stale page must carry it.
   assert.match(html, /data-contracts-freshness="stale"/);
   if (result.results.length) {
-    assert.match(visible(html), /bounded extract, not a live citywide count/);
+    assert.match(visible(html), /updated Nov 1, 2026/);
+    assert.match(html, /href="\/wincitywork\/live#discover"/);
+    assert.match(visible(html), /Open all live bids in WinCityWork -&gt;/);
+    assert.doesNotMatch(visible(html), /bounded extract, not a live citywide count/);
   } else {
     assert.match(visible(html), /cannot be confirmed|out of date/);
     assert.doesNotMatch(visible(html), /No open RFPs match/);

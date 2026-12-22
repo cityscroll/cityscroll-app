@@ -935,17 +935,23 @@ function renderProvenance(state, result) {
   return `<p class="cap-provenance">${esc(source)}${asOf ? ` As of ${esc(asOf)}.` : ""}</p>`;
 }
 
+const LIVE_BIDS_HREF = "/wincitywork/live#discover";
+
 function renderStaleNote(result) {
   if (result.mode !== "open" || result.freshness?.state !== "stale") return "";
   const label = contractsDay(result.freshness.as_of);
   const source = result.freshness.source_name || "City Record default open list";
   const stillOpen = Number.isInteger(result.freshness.still_open_in_snapshot) ? result.freshness.still_open_in_snapshot : null;
   const snapshotCount = Number.isInteger(result.freshness.snapshot_notice_count) ? result.freshness.snapshot_notice_count : null;
-  const remainder = stillOpen == null
-    ? ""
-    : ` ${stillOpen.toLocaleString("en-US")} ${stillOpen === 1 ? "solicitation is" : "solicitations are"} still before ${stillOpen === 1 ? "its" : "their"} deadline in that list${snapshotCount != null ? ` of ${snapshotCount.toLocaleString("en-US")}` : ""}.`;
+  const counts = stillOpen != null && snapshotCount != null
+    ? ` · ${stillOpen.toLocaleString("en-US")} of ${snapshotCount.toLocaleString("en-US")} still open`
+    : stillOpen != null
+      ? ` · ${stillOpen.toLocaleString("en-US")} still open`
+      : snapshotCount != null
+        ? ` · ${snapshotCount.toLocaleString("en-US")} notices`
+        : "";
   const sourceId = result.freshness.source_id || "city-record-default-open";
-  return `<p class="cap-note" role="status" data-contracts-freshness="stale" data-contracts-source="${esc(sourceId)}"${snapshotCount != null ? ` data-contracts-snapshot-count="${snapshotCount}"` : ""}${stillOpen != null ? ` data-contracts-still-open="${stillOpen}"` : ""}>This list is the ${esc(source)}${label ? `, last updated ${esc(label)}` : ""}. It is a bounded extract, not a live citywide count of notices currently posted.${remainder} Notices published after that extract, and notices left out of the extract, are not included.</p>`;
+  return `<p class="cap-note" role="status" data-contracts-freshness="stale" data-contracts-source="${esc(sourceId)}"${snapshotCount != null ? ` data-contracts-snapshot-count="${snapshotCount}"` : ""}${stillOpen != null ? ` data-contracts-still-open="${stillOpen}"` : ""}>${esc(source)}${label ? `, updated ${esc(label)}` : ""}${counts}. <a href="${LIVE_BIDS_HREF}">Open all live bids in WinCityWork -&gt;</a></p>`;
 }
 
 /**

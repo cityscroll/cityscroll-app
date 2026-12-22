@@ -41,7 +41,10 @@ test("a stale default extract names its source instead of a live open-RFP total"
   assert.match(html, /data-contracts-source="city-record-default-open"/);
   assert.match(html, /data-contracts-snapshot-count="2"/);
   assert.match(html, /data-contracts-still-open="1"/);
-  assert.match(html, /bounded extract, not a live citywide count/);
+  assert.match(html, /City Record default open list, updated Dec 16, 2026 · 1 of 2 still open/);
+  assert.match(html, /href="\/wincitywork\/live#discover"/);
+  assert.match(html, /Open all live bids in WinCityWork -&gt;/);
+  assert.doesNotMatch(html, /bounded extract, not a live citywide count/);
   assert.match(html, /solicitations still before their deadline in this extract|solicitation still before its deadline in this extract/);
   assert.doesNotMatch(html, /1 open RFP/);
 
