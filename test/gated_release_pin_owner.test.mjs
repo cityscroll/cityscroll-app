@@ -8,14 +8,22 @@ import { districtActivityBuiltAt } from "../tools/lib/district_activity.mjs";
 import {
   DEFER_GATED_PIN_INPUTS,
   deferredGatedInputFinding,
+  deriveGatedPinInputs,
   GATED_OUTPUT_PIN_OWNER,
   GATED_PIN_INPUTS,
   GATED_PIN_OUTPUTS,
+  listPinnedReleaseDatasets,
+  namedHostedPinPublishers,
   pinRowHeldByRelease,
   restoreDeferredGatedInputs,
+  restorePinnedReleaseBytes,
+  snapshotPinnedReleaseBytes,
 } from "../tools/lib/gated_release_outputs.mjs";
 import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 import { checkGatedOutputPins, proposeGatedOutputPins } from "../tools/refresh_gated_output_pins.mjs";
+import {
+  derivedReleaseOutputs,
+} from "../ops/first-class-refresh/rebuild-committed-read-models.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -30,8 +38,23 @@ function pinDocument(output, releaseId, sha, bytes) {
   };
 }
 
-test("every gated pinned output names the publisher that advances its pin", () => {
+test("pinned outputs are derived from the release-pin manifests", () => {
+  const pinned = listPinnedReleaseDatasets(ROOT);
+  assert.ok(pinned.length > GATED_PIN_OUTPUTS.length);
+  const byId = new Map(pinned.map((row) => [row.dataset_id, row]));
+  for (const output of GATED_PIN_OUTPUTS) {
+    const row = byId.get(output.dataset_id);
+    assert.ok(row, output.dataset_id);
+    assert.ok(row.files.some((file) => file.path === output.path), output.path);
+    assert.equal(row.pin, output.pin);
+  }
+  // A newly declared pin row must appear without editing a hand list.
+  assert.equal(deriveGatedPinInputs(ROOT).length, GATED_PIN_INPUTS.length);
+});
+
+test("every pinned output has hosted deferral or a named hosted publisher", () => {
   const registry = JSON.parse(readFileSync(path.join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
+  const committed = JSON.parse(readFileSync(path.join(ROOT, "ops/first-class-refresh/committed-read-models.json"), "utf8"));
   const runner = readFileSync(path.join(ROOT, "ops/first-class-refresh/run-warehouse-refresh.sh"), "utf8");
   const publisher = readFileSync(path.join(ROOT, GATED_OUTPUT_PIN_OWNER), "utf8");
   const workflow = readFileSync(path.join(ROOT, ".github/workflows/first-class-refresh.yml"), "utf8");
@@ -45,8 +68,24 @@ test("every gated pinned output names the publisher that advances its pin", () =
   assert.match(publisher, /show-release/);
   assert.match(workflow, new RegExp(`${DEFER_GATED_PIN_INPUTS}: "1"`));
   assert.match(refresh, /restoreDeferredGatedInputs/);
+  assert.match(refresh, /deferred_pin_inputs/);
   assert.match(runner, /lookup-tail-release-pin\.json/);
   assert.match(runner, /org-entity-geo-release-pin\.json/);
+
+  const advanceable = new Set(derivedReleaseOutputs(ROOT));
+  for (const step of committed.rebuild_sequence || []) {
+    for (const output of step.keeps_release_outputs || []) advanceable.add(output);
+  }
+  const deferredDatasets = new Set();
+  for (const input of GATED_PIN_INPUTS) {
+    for (const datasetId of input.feeds) deferredDatasets.add(datasetId);
+  }
+  const publishers = namedHostedPinPublishers(ROOT);
+  const pinned = listPinnedReleaseDatasets(ROOT);
+  assert.ok(GATED_PIN_INPUTS.length >= 8, "derived deferral covers more than the original hand list");
+  assert.ok(GATED_PIN_INPUTS.some((row) => row.artifact_id === "rules-domain"));
+  assert.ok(GATED_PIN_INPUTS.some((row) => row.artifact_id === "contracts-resident-snapshot"));
+
   for (const output of GATED_PIN_OUTPUTS) {
     const dataset = registry.datasets.find((entry) => entry.dataset_id === output.dataset_id);
     assert.equal(dataset?.git_commit, false, output.dataset_id);
@@ -58,8 +97,27 @@ test("every gated pinned output names the publisher that advances its pin", () =
     }
   }
   for (const input of GATED_PIN_INPUTS) {
-    assert.ok(input.feeds.every((id) => GATED_PIN_OUTPUTS.some((output) => output.dataset_id === id)));
-    assert.match(deferredGatedInputFinding(input.artifact_id), /^withheld /);
+    assert.ok(input.feeds.length, input.artifact_id);
+    assert.ok(input.feeds.every((id) => pinned.some((row) => row.dataset_id === id)), input.artifact_id);
+    assert.match(deferredGatedInputFinding(input.artifact_id), /pinned outputs:/);
+  }
+  for (const row of pinned) {
+    const canAdvance = row.files.some((file) => {
+      if (advanceable.has(file.path)) return true;
+      for (const entry of advanceable) {
+        const prefix = entry.endsWith("/") ? entry : `${entry}/`;
+        if (file.path.startsWith(prefix)) return true;
+      }
+      return false;
+    });
+    if (!canAdvance) {
+      assert.ok(publishers.has(row.dataset_id), `${row.dataset_id} needs a named publisher`);
+      continue;
+    }
+    assert.ok(
+      deferredDatasets.has(row.dataset_id) || publishers.has(row.dataset_id),
+      `${row.dataset_id} is hosted-advanceable but has neither deferral nor a named publisher`,
+    );
   }
 });
 
@@ -135,12 +193,27 @@ test("a hosted deferral restores a gated input and names the finding", () => {
   const file = path.join(root, input.path);
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, "{\"rows\":1}\n");
-  const snaps = [{ artifact_id: input.artifact_id, path: input.path, bytes: readFileSync(file) }];
+  const snaps = [{ artifact_id: input.artifact_id, path: input.path, feeds: input.feeds, bytes: readFileSync(file) }];
   writeFileSync(file, "{\"rows\":2}\n");
   const restored = restoreDeferredGatedInputs(root, snaps);
-  assert.deepEqual(restored, [input.artifact_id]);
+  assert.deepEqual(restored.map((row) => row.artifact_id), [input.artifact_id]);
   assert.equal(readFileSync(file, "utf8"), "{\"rows\":1}\n");
   assert.match(deferredGatedInputFinding(input.artifact_id), /advances its pin/);
+  assert.match(deferredGatedInputFinding(input.artifact_id), /process-conformance-lookup|district-activity/);
+  });
+});
+
+test("a hosted rebuild can restore an undeclared pinned output advance", () => {
+  withTempDirSync("pinned-output", (root) => {
+    const rel = "site/data/agency_constellation_lookup.json";
+    const file = path.join(root, rel);
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, "{\"pin\":1}\n");
+    const snaps = snapshotPinnedReleaseBytes(root, [rel]);
+    writeFileSync(file, "{\"pin\":2}\n");
+    const restored = restorePinnedReleaseBytes(root, snaps, [rel]);
+    assert.deepEqual(restored, [rel]);
+    assert.equal(readFileSync(file, "utf8"), "{\"pin\":1}\n");
   });
 });
 

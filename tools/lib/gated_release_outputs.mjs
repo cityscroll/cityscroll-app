@@ -1,14 +1,34 @@
 // Pinned releases that pull-request freshness gates re-derive from Git inputs.
 // The warehouse data plane publishes each release and advances its pin. A
 // hosted refresh must not move those inputs ahead of that publication.
+//
+// Pinned outputs are derived from the release-pin manifests (every dataset row
+// those pins declare). Tracked first-class inputs that feed any of those
+// outputs are deferred on the hosted rail: restore the prior bytes, record the
+// finding, and leave pin advancement to the warehouse publisher.
 import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-import { LOOKUP_TAIL_PIN, ORG_ENTITY_GEO_PIN } from "./linked_release_generation.mjs";
+import { PINNED_R2_COHORTS } from "../hydrate_r2_inputs.mjs";
+import {
+  DISTRICT_ACTIVITY_PIN_DATASET,
+  LAND_LINKED_DATASETS,
+  LOOKUP_TAIL_PIN,
+  ORG_ENTITY_GEO_PIN,
+  RETAINED_PIN_DATASETS,
+  RETAINED_PIN_OWNER,
+} from "./linked_release_generation.mjs";
 
 export const GATED_OUTPUT_PIN_OWNER = "tools/refresh_gated_output_pins.mjs";
 export const DEFER_GATED_PIN_INPUTS = "CITYSCROLL_DEFER_GATED_PIN_INPUTS";
+export const DERIVED_JSON_MANIFEST = "warehouse/derived_json_build_manifest.json";
+export const SOURCE_CONTRACTS_PATH = "site/data/source_contracts.json";
 
+const MODULE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
+
+// Warehouse-published subset whose pin rows this repo's gated pin tool advances.
+// Freshness gates name the PR checks that re-derive each output from the pin.
 export const GATED_PIN_OUTPUTS = Object.freeze([
   Object.freeze({
     dataset_id: "agency-constellation-lookup",
@@ -49,39 +69,170 @@ export const GATED_PIN_OUTPUTS = Object.freeze([
   }),
 ]);
 
-// Tracked inputs whose refresh changes one of the outputs above. The hosted
-// rail keeps the previous bytes and names the finding. The warehouse rail
-// refreshes them, rebuilds the outputs, publishes, and advances the pins.
-export const GATED_PIN_INPUTS = Object.freeze([
-  Object.freeze({
-    artifact_id: "meetings-domain",
-    path: "site/data/meetings_domain_observations.json",
-    feeds: Object.freeze(["process-conformance-lookup", "district-activity"]),
-  }),
-  Object.freeze({
-    artifact_id: "meeting-outcomes",
-    path: "site/data/meeting_outcomes_snapshot.json",
-    feeds: Object.freeze(["legislative-matter-lookup"]),
-  }),
-  Object.freeze({
-    artifact_id: "contracts-open",
-    path: "site/data/money_default_open.json",
-    feeds: Object.freeze(["agency-constellation-lookup"]),
-  }),
-  Object.freeze({
-    artifact_id: "contracts-open-population",
-    path: "site/data/money_open_solicitations.json",
-    feeds: Object.freeze(["agency-constellation-lookup"]),
-  }),
-  Object.freeze({
-    artifact_id: "contracts-procurement-rows",
-    path: "site/data/procurement_browse_rows.json",
-    feeds: Object.freeze(["agency-constellation-lookup"]),
-  }),
-]);
+function pinFilename(cohortId) {
+  return `${String(cohortId).replaceAll("_", "-")}-release-pin.json`;
+}
 
-export function deferredGatedInputFinding(artifactId) {
-  return `withheld ${artifactId}: the warehouse data plane publishes the gated release and advances its pin before this input moves`;
+/** Every dataset row declared by the hosted release-pin manifests. */
+export function listPinnedReleaseDatasets(root = MODULE_ROOT) {
+  const rows = [];
+  const directory = join(root, "ops/first-class-refresh");
+  for (const { id } of PINNED_R2_COHORTS) {
+    const pin = `ops/first-class-refresh/${pinFilename(id)}`;
+    const document = JSON.parse(readFileSync(join(directory, pinFilename(id)), "utf8"));
+    for (const dataset of document.datasets || []) {
+      if (!dataset?.dataset_id || !dataset?.files?.length) {
+        throw new Error(`empty release dataset in ${pin}`);
+      }
+      rows.push(Object.freeze({
+        dataset_id: dataset.dataset_id,
+        release_id: dataset.release_id,
+        pin,
+        files: Object.freeze((dataset.files || []).map((file) => Object.freeze({
+          path: file.path,
+          sha256: file.sha256,
+          bytes: file.bytes,
+        }))),
+      }));
+    }
+  }
+  return Object.freeze(rows);
+}
+
+export function pinnedReleasePaths(root = MODULE_ROOT) {
+  const paths = new Set();
+  for (const row of listPinnedReleaseDatasets(root)) {
+    for (const file of row.files) paths.add(file.path);
+  }
+  return paths;
+}
+
+function pathTouchesPinned(path, pinnedPaths) {
+  if (pinnedPaths.has(path)) return true;
+  const prefix = path.endsWith("/") ? path : `${path}/`;
+  for (const pinned of pinnedPaths) {
+    if (pinned.startsWith(prefix) || path.startsWith(pinned.endsWith("/") ? pinned : `${pinned}/`)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function datasetIdsForOutputPath(path, datasets) {
+  const ids = [];
+  for (const row of datasets) {
+    for (const file of row.files) {
+      if (
+        file.path === path
+        || file.path.startsWith(path.endsWith("/") ? path : `${path}/`)
+        || path.startsWith(file.path.endsWith("/") ? file.path : `${file.path}/`)
+      ) {
+        ids.push(row.dataset_id);
+        break;
+      }
+    }
+  }
+  return ids;
+}
+
+/**
+ * First-class Git inputs whose refresh would move a pinned release output.
+ * Derived from pin manifests + the derived-JSON source graph + source contracts,
+ * so a newly pinned output is covered without a hand list.
+ */
+export function deriveGatedPinInputs(root = MODULE_ROOT) {
+  const datasets = listPinnedReleaseDatasets(root);
+  const pinnedPaths = new Set();
+  for (const row of datasets) {
+    for (const file of row.files) pinnedPaths.add(file.path);
+  }
+  const contracts = JSON.parse(readFileSync(join(root, SOURCE_CONTRACTS_PATH), "utf8"));
+  const byPath = new Map();
+  for (const artifact of contracts.first_class_artifacts || []) {
+    const path = artifact?.public_artifact_path;
+    if (!path || !artifact?.id) continue;
+    // The pinned output itself is not an input to defer; the warehouse publishes it.
+    if (pinnedPaths.has(path)) continue;
+    byPath.set(path, artifact.id);
+  }
+  const manifest = JSON.parse(readFileSync(join(root, DERIVED_JSON_MANIFEST), "utf8"));
+  const feedsByArtifact = new Map();
+  const pathByArtifact = new Map();
+  for (const family of manifest.generated_families || []) {
+    const touched = [];
+    for (const output of family.output_paths || []) {
+      if (!pathTouchesPinned(output, pinnedPaths)) continue;
+      for (const datasetId of datasetIdsForOutputPath(output, datasets)) {
+        if (!touched.includes(datasetId)) touched.push(datasetId);
+      }
+    }
+    if (!touched.length) continue;
+    for (const source of family.source_paths || []) {
+      const artifactId = byPath.get(source);
+      if (!artifactId) continue;
+      pathByArtifact.set(artifactId, source);
+      const feeds = feedsByArtifact.get(artifactId) || new Set();
+      for (const datasetId of touched) feeds.add(datasetId);
+      feedsByArtifact.set(artifactId, feeds);
+    }
+  }
+  // Legislative matters rebuild from meeting outcomes outside the derived
+  // manifest; keep that edge so the hosted rail still defers the input.
+  if (byPath.has("site/data/meeting_outcomes_snapshot.json")) {
+    const artifactId = byPath.get("site/data/meeting_outcomes_snapshot.json");
+    pathByArtifact.set(artifactId, "site/data/meeting_outcomes_snapshot.json");
+    const feeds = feedsByArtifact.get(artifactId) || new Set();
+    feeds.add("legislative-matter-lookup");
+    feedsByArtifact.set(artifactId, feeds);
+  }
+  const rows = [];
+  for (const artifactId of [...feedsByArtifact.keys()].sort()) {
+    const feeds = [...feedsByArtifact.get(artifactId)].sort();
+    rows.push(Object.freeze({
+      artifact_id: artifactId,
+      path: pathByArtifact.get(artifactId),
+      feeds: Object.freeze(feeds),
+    }));
+  }
+  return Object.freeze(rows);
+}
+
+export const GATED_PIN_INPUTS = deriveGatedPinInputs(MODULE_ROOT);
+
+/** dataset_id → tool that advances the pin on the warehouse / retained rail. */
+export function namedHostedPinPublishers(root = MODULE_ROOT) {
+  const publishers = new Map();
+  for (const output of GATED_PIN_OUTPUTS) {
+    publishers.set(output.dataset_id, GATED_OUTPUT_PIN_OWNER);
+  }
+  for (const row of RETAINED_PIN_DATASETS) {
+    if (!publishers.has(row.dataset_id)) publishers.set(row.dataset_id, RETAINED_PIN_OWNER);
+  }
+  if (!publishers.has(DISTRICT_ACTIVITY_PIN_DATASET.dataset_id)) {
+    publishers.set(DISTRICT_ACTIVITY_PIN_DATASET.dataset_id, RETAINED_PIN_OWNER);
+  }
+  for (const row of LAND_LINKED_DATASETS) {
+    if (!publishers.has(row.dataset_id)) {
+      publishers.set(row.dataset_id, "tools/refresh_linked_land_generation.mjs");
+    }
+  }
+  // Every other pin row is published by the warehouse data-plane refresh, which
+  // is the only rail allowed to advance a release pin from published bytes.
+  for (const row of listPinnedReleaseDatasets(root)) {
+    if (!publishers.has(row.dataset_id)) {
+      publishers.set(row.dataset_id, "ops/first-class-refresh/run-warehouse-refresh.sh");
+    }
+  }
+  return publishers;
+}
+
+export function deferredGatedInputFinding(artifactId, feeds = null) {
+  const input = GATED_PIN_INPUTS.find((row) => row.artifact_id === artifactId);
+  const affected = feeds || input?.feeds || [];
+  const suffix = affected.length
+    ? ` (pinned outputs: ${affected.join(", ")})`
+    : "";
+  return `withheld ${artifactId}${suffix}: the warehouse data plane publishes the gated release and advances its pin before this input moves`;
 }
 
 export function gatedInputSnapshots(root, artifactIds) {
@@ -93,6 +244,7 @@ export function gatedInputSnapshots(root, artifactIds) {
     snaps.push({
       artifact_id: input.artifact_id,
       path: input.path,
+      feeds: input.feeds,
       bytes: existsSync(file) ? readFileSync(file) : null,
     });
   }
@@ -116,7 +268,48 @@ export function restoreDeferredGatedInputs(root, snaps) {
       // determinism-lint: allow write hosted refresh removes a gated input that did not exist before the withheld command
       unlinkSync(file);
     }
-    restored.push(snap.artifact_id);
+    restored.push({
+      artifact_id: snap.artifact_id,
+      path: snap.path,
+      feeds: snap.feeds || [],
+    });
+  }
+  return restored;
+}
+
+/** Snapshot every pinned release path so a rebuild can restore undeclared advances. */
+export function snapshotPinnedReleaseBytes(root, paths) {
+  const snaps = [];
+  for (const path of paths || []) {
+    const file = join(root, path);
+    snaps.push({
+      path,
+      bytes: existsSync(file) ? readFileSync(file) : null,
+    });
+  }
+  return snaps;
+}
+
+export function restorePinnedReleaseBytes(root, snaps, onlyPaths = null) {
+  const allow = onlyPaths ? new Set(onlyPaths) : null;
+  const restored = [];
+  for (const snap of snaps || []) {
+    if (allow && !allow.has(snap.path)) continue;
+    const file = join(root, snap.path);
+    const current = existsSync(file) ? readFileSync(file) : null;
+    const same = (current == null && snap.bytes == null)
+      || (current != null && snap.bytes != null && current.equals(snap.bytes));
+    if (same) continue;
+    if (snap.bytes) {
+      // determinism-lint: allow write hosted rebuild restores a pinned release the Git rail cannot advance
+      mkdirSync(dirname(file), { recursive: true });
+      // determinism-lint: allow write hosted rebuild restores a pinned release the Git rail cannot advance
+      writeFileSync(file, snap.bytes);
+    } else if (existsSync(file)) {
+      // determinism-lint: allow write hosted rebuild removes a pinned release file that did not exist before rebuild
+      unlinkSync(file);
+    }
+    restored.push(snap.path);
   }
   return restored;
 }

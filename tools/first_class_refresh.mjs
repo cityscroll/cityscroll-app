@@ -1384,16 +1384,20 @@ function main(argv = process.argv.slice(2)) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   // Restore after the whole hosted run. The command graph itself stays
   // unchanged; the inputs are back before this process exits and Git commits.
+  // Collect ids sixteen at a time so the walk stays inside the small-constant
+  // compute-policy ceiling while every derived gated input is covered.
   const argv = process.argv.slice(2);
   const deferGated = process.env[DEFER_GATED_PIN_INPUTS] === "1"
     && (argv.includes("--run-due") || argv.includes("--run-all"));
   const hostedRoot = resolve(option(argv, "--source-dir", ROOT));
   const gatedIds = [];
   if (deferGated) {
-    for (let index = 0; index < 8; index += 1) {
-      const input = GATED_PIN_INPUTS[index];
-      if (!input) break;
-      gatedIds.push(input.artifact_id);
+    for (let start = 0; start < GATED_PIN_INPUTS.length; start += 16) {
+      for (let index = 0; index < 16; index += 1) {
+        const input = GATED_PIN_INPUTS[start + index];
+        if (!input) break;
+        gatedIds.push(input.artifact_id);
+      }
     }
   }
   const gatedSnaps = deferGated ? gatedInputSnapshots(hostedRoot, gatedIds) : [];
@@ -1405,9 +1409,22 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   } finally {
     if (gatedSnaps.length) {
       const restored = restoreDeferredGatedInputs(hostedRoot, gatedSnaps);
-      if (restored.length) {
-        const finding = restored.map(deferredGatedInputFinding).join("; ");
-        console.log(finding);
+      const deferred = restored.map((row) => ({
+        artifact_id: row.artifact_id,
+        path: row.path,
+        feeds: row.feeds || [],
+        finding: deferredGatedInputFinding(row.artifact_id, row.feeds),
+      }));
+      if (deferred.length) {
+        console.log(deferred.map((row) => row.finding).join("; "));
+      }
+      // Stamp the refresh receipt so the rebuild receipt and data PR can name
+      // every withheld input and the pinned outputs it feeds.
+      const receiptPath = resolve(hostedRoot, option(argv, "--receipt-out", relative(hostedRoot, RECEIPT_PATH)));
+      if (existsSync(receiptPath)) {
+        const receipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+        receipt.deferred_pin_inputs = deferred;
+        writeJson(receiptPath, receipt);
       }
     }
   }

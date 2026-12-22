@@ -90,9 +90,29 @@ if [ -n "$existing" ]; then
 else
   # Any earlier pull request on this branch is closed, which does not prevent a new
   # one from being opened for the same head branch.
+  deferred_body=""
+  if [ -f .artifacts/first-class-rebuild-receipt.json ]; then
+    deferred_body="$(node --input-type=module <<'NODE'
+import { existsSync, readFileSync } from "node:fs";
+const receipt = existsSync(".artifacts/first-class-rebuild-receipt.json")
+  ? JSON.parse(readFileSync(".artifacts/first-class-rebuild-receipt.json", "utf8"))
+  : null;
+const inputs = receipt?.deferred_pin_inputs || [];
+const outputs = receipt?.deferred_pinned_outputs || [];
+if (!inputs.length && !outputs.length) process.exit(0);
+const lines = ["", "Deferred pinned-release work (warehouse data plane advances these pins):"];
+for (const row of inputs) {
+  const feeds = (row.feeds || []).length ? ` → ${row.feeds.join(", ")}` : "";
+  lines.push(`- withheld \`${row.artifact_id}\`${feeds}`);
+}
+for (const path of outputs) lines.push(`- restored pinned output \`${path}\``);
+process.stdout.write(`${lines.join("\n")}\n`);
+NODE
+)"
+  fi
   gh pr create --head "$branch" --base main \
     --title "Refresh first-class resident datasets" \
-    --body "Scheduled refresh of every first-class resident dataset that was past its declared cadence. Only datasets whose acquisition and rebuild succeeded are included here; the run summary and .artifacts/first-class-rebuild-receipt.json name any acquisition or rebuild step that did not. The retained run history at \`site/data/first_class_refresh_run_history.json\` names this run's identifier, trigger, and start and finish times, and keeps prior runs append-only so consecutive scheduled receipts stay readable from the repository after merge.
+    --body "Scheduled refresh of every first-class resident dataset that was past its declared cadence. Only datasets whose acquisition and rebuild succeeded are included here; the run summary and .artifacts/first-class-rebuild-receipt.json name any acquisition or rebuild step that did not. The retained run history at \`site/data/first_class_refresh_run_history.json\` names this run's identifier, trigger, and start and finish times, and keeps prior runs append-only so consecutive scheduled receipts stay readable from the repository after merge.${deferred_body}
 
 Folio review: this refresh regenerates materialized read models and vintage stamps only; it adds, removes, or reinterprets no architectural decision, so the passages in ARCHITECTURE.md that cite those files still hold."
   current_pr="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // ""')"
