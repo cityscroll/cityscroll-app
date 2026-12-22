@@ -174,9 +174,6 @@ export const BROWSE_GROUPS = Object.freeze([
     children: [
       { id: "people-directory", route: PEOPLE_ORGANIZATIONS_SURFACE.canonicalRoute, label: "People + organizations", linkLabel: "Browse people and organizations" },
       { id: "staffing", facet: "staffing", label: "Staffing", linkLabel: "Browse appointments" },
-      { id: "community-boards", route: "/browse/people/#community-boards", label: "Community Boards", linkLabel: "Browse Community Boards" },
-      { id: "vendors", route: "/vendors/", label: "Vendors", linkLabel: "Browse vendors" },
-      { id: "committees", route: "/browse/people/?kind=committee", label: "City Council committees", linkLabel: "Browse committees" },
     ],
   },
   {
@@ -535,13 +532,53 @@ function rowId(facet, row) {
   return row.request_id || row.id || null;
 }
 
+// Contract codes and underscore-joined publisher labels are not headings.
+// A code is a single token of at least eight characters that mixes letters,
+// digits, and a hyphen. Known procurement initialisms stay uppercase.
+const SOLICITATION_ACRONYMS = new Set([
+  "SMD", "SMPD", "RFQ", "RFP", "RFPS", "RFI", "IDIQ", "JOC", "NYCHA", "PS",
+  "EPIN", "PIN", "USA", "FY", "WRRF", "JISH", "HVAC", "MWBE", "M/WBE", "NYC",
+]);
+
+function solicitationTokenIsCode(core) {
+  const hyphens = core.split("-").length - 1;
+  if (!/\d/.test(core) || !/[A-Za-z]/.test(core) || hyphens < 1) return false;
+  // A short single-hyphen pin such as 27-00042R stays; a multi-part contract
+  // code, or a long hyphenated code, is not a heading.
+  return hyphens >= 2 || core.length >= 14;
+}
+
+export function cleanSolicitationDisplayTitle(value) {
+  const text = String(value ?? "")
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/_/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!text) return "";
+  const kept = [];
+  for (const token of text.split(" ")) {
+    const match = token.match(/^([^A-Za-z0-9]*)([A-Za-z0-9][A-Za-z0-9'&/-]*)([^A-Za-z0-9]*)$/);
+    const core = match ? match[2] : token;
+    if (solicitationTokenIsCode(core)) continue;
+    const letters = core.replace(/'S$/i, "");
+    const ampersandUnit = /^[A-Za-z](?:&[A-Za-z]+)+$/.test(letters);
+    if (SOLICITATION_ACRONYMS.has(letters.toUpperCase()) || ampersandUnit) {
+      const possessive = /'S$/i.test(core) ? "'s" : "";
+      kept.push(`${match?.[1] || ""}${letters.toUpperCase()}${possessive}${match?.[3] || ""}`);
+    } else {
+      kept.push(token);
+    }
+  }
+  return kept.join(" ").replace(/\s+/g, " ").replace(/\s+([,.;:])/g, "$1").trim();
+}
+
 function rowTitle(facet, row) {
   if (row?.civic_object?.label) return row.civic_object.label;
   if (facet === "zoning") return row.project_name || row.project_id;
   // A contract card reads the published title through the same rules as the
   // hydrated list, so the static and hydrated cards carry one heading.
   if (facet === "contracts" && (row.short_title || row.raw_title)) {
-    const shown = moneyCardDisplay(row).display_title;
+    const shown = cleanSolicitationDisplayTitle(moneyCardDisplay(row).display_title);
     if (shown) return shown;
   }
   const published = row.short_title || row.title || row.label || row.request_id;
@@ -1274,6 +1311,9 @@ export function buildBrowseView(facet, payload = {}, params = new URLSearchParam
       sourceVintage: contractsProjection.sourceVintage,
       freshnessState: contractsProjection.freshnessState,
       emptyStateEligible: contractsProjection.emptyStateEligible,
+      snapshotNoticeCount: Array.isArray(payload.notices) ? payload.notices.length : null,
+      stillOpenInSnapshot: contractsProjection.rows.length,
+      sourceName: "City Record default open list",
     } : null,
   };
 }
@@ -1460,7 +1500,13 @@ export function contractsFreshnessNoticeHtml(view) {
   if (freshness.freshnessState !== OPEN_CONTRACTS_FRESHNESS_STATES.STALE
     && freshness.freshnessState !== OPEN_CONTRACTS_FRESHNESS_STATES.UNAVAILABLE) return "";
   const dateLabel = isoDay(freshness.sourceVintage);
-  return `<p class="note warn browse-contracts-freshness" role="status" data-contracts-freshness="${esc(freshness.freshnessState)}">Open-RFP data is out of date. CityScroll cannot confirm the complete set currently accepting responses.${dateLabel ? ` Last updated ${esc(dateLabel)}.` : ""}</p>`;
+  const stillOpen = Number.isInteger(freshness.stillOpenInSnapshot) ? freshness.stillOpenInSnapshot : null;
+  const snapshotCount = Number.isInteger(freshness.snapshotNoticeCount) ? freshness.snapshotNoticeCount : null;
+  const sourceName = freshness.sourceName || "City Record default open list";
+  const remainder = stillOpen == null
+    ? ""
+    : ` ${stillOpen} ${stillOpen === 1 ? "solicitation is" : "solicitations are"} still before ${stillOpen === 1 ? "its" : "their"} deadline in that list${snapshotCount != null ? ` of ${snapshotCount}` : ""}.`;
+  return `<p class="note warn browse-contracts-freshness" role="status" data-contracts-freshness="${esc(freshness.freshnessState)}" data-contracts-source="city-record-default-open"${snapshotCount != null ? ` data-contracts-snapshot-count="${snapshotCount}"` : ""}${stillOpen != null ? ` data-contracts-still-open="${stillOpen}"` : ""}>This list is the ${esc(sourceName)}${dateLabel ? `, last updated ${esc(dateLabel)}` : ""}. It is a bounded extract, not a live citywide count of notices currently posted.${remainder} Notices published after that extract, and notices left out of the extract, are not included.</p>`;
 }
 
 export function renderBrowseView(view) {

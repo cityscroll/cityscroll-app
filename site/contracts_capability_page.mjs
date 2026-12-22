@@ -320,6 +320,36 @@ export function activeFilterChips(state) {
 
 const TITLE_LIMIT = 220;
 
+const SOLICITATION_ACRONYMS = new Set([
+  "SMD", "SMPD", "RFQ", "RFP", "RFPS", "RFI", "IDIQ", "JOC", "NYCHA", "PS",
+  "EPIN", "PIN", "USA", "FY", "WRRF", "JISH", "HVAC", "MWBE", "M/WBE", "NYC",
+]);
+
+function cleanSolicitationDisplayTitle(value) {
+  const text = String(value ?? "")
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/_/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!text) return "";
+  const kept = [];
+  for (const token of text.split(" ")) {
+    const match = token.match(/^([^A-Za-z0-9]*)([A-Za-z0-9][A-Za-z0-9'&/-]*)([^A-Za-z0-9]*)$/);
+    const core = match ? match[2] : token;
+    const hyphens = core.split("-").length - 1;
+    const isCode = /\d/.test(core) && /[A-Za-z]/.test(core) && hyphens >= 1 && (hyphens >= 2 || core.length >= 14);
+    if (isCode) continue;
+    const letters = core.replace(/'S$/i, "");
+    if (SOLICITATION_ACRONYMS.has(letters.toUpperCase()) || /^[A-Za-z](?:&[A-Za-z]+)+$/.test(letters)) {
+      const possessive = /'S$/i.test(core) ? "'s" : "";
+      kept.push(`${match?.[1] || ""}${letters.toUpperCase()}${possessive}${match?.[3] || ""}`);
+    } else {
+      kept.push(token);
+    }
+  }
+  return kept.join(" ").replace(/\s+/g, " ").replace(/\s+([,.;:])/g, "$1").trim();
+}
+
 /** One bounded heading: a long publisher title cuts at a word and ends in an ellipsis. */
 function boundedTitle(value) {
   const text = clean(value, 1000);
@@ -345,7 +375,7 @@ function openRow(notice) {
     contract_id: identifiers.contract_id,
     request_id: requestId,
   });
-  const displayTitle = boundedTitle(normalized.display_title || notice.display_title || notice.short_title) || "Untitled solicitation";
+  const displayTitle = cleanSolicitationDisplayTitle(boundedTitle(normalized.display_title || notice.display_title || notice.short_title)) || "Untitled solicitation";
   const agency = agencyLink(notice.agency_name);
   return {
     id: requestId,
@@ -392,6 +422,7 @@ export function buildOpenContractsResult(snapshot, state, { clock, agencies = []
   const terms = state.q.toLowerCase().split(" ").filter(Boolean);
   const nowMs = clock instanceof Date ? clock.valueOf() : Number(clock);
   const weekMs = 7 * 86_400_000;
+  const snapshotNoticeCount = Array.isArray(snapshot?.notices) ? snapshot.notices.length : null;
   const openRows = projection.rows.map(openRow).filter(Boolean);
   const matched = openRows.filter((row) => {
     if (terms.length && !terms.every((term) => openCorpus(row).includes(term))) return false;
@@ -432,6 +463,10 @@ export function buildOpenContractsResult(snapshot, state, { clock, agencies = []
         as_of: projection.sourceVintage,
         state: projection.freshnessState,
         empty_state_eligible: projection.emptyStateEligible,
+        source_name: "City Record default open list",
+        source_id: "city-record-default-open",
+        snapshot_notice_count: snapshotNoticeCount,
+        still_open_in_snapshot: openRows.length,
       },
       error: unavailable ? "unavailable" : null,
     },
@@ -766,7 +801,9 @@ function resultCount(state, result) {
   const total = result.total_matches.toLocaleString("en-US");
   const noun = state.mode === "award"
     ? (result.total_matches === 1 ? "registered contract" : "registered contracts")
-    : (result.total_matches === 1 ? "open RFP" : "open RFPs");
+    : result.freshness?.state === "stale"
+      ? (result.total_matches === 1 ? "solicitation still before its deadline in this extract" : "solicitations still before their deadline in this extract")
+      : (result.total_matches === 1 ? "open RFP" : "open RFPs");
   const shown = result.pagination?.returned || 0;
   const offset = state.mode === "open" ? (state.page - 1) * CONTRACTS_PAGE_LIMIT : 0;
   const range = result.total_matches > CONTRACTS_PAGE_LIMIT && shown
@@ -786,7 +823,14 @@ function renderProvenance(state, result) {
 function renderStaleNote(result) {
   if (result.mode !== "open" || result.freshness?.state !== "stale") return "";
   const label = contractsDay(result.freshness.as_of);
-  return `<p class="cap-note" role="status" data-contracts-freshness="stale">Open-RFP data is out of date. CityScroll cannot confirm the complete set currently accepting responses.${label ? ` Last updated ${esc(label)}.` : ""}</p>`;
+  const source = result.freshness.source_name || "City Record default open list";
+  const stillOpen = Number.isInteger(result.freshness.still_open_in_snapshot) ? result.freshness.still_open_in_snapshot : null;
+  const snapshotCount = Number.isInteger(result.freshness.snapshot_notice_count) ? result.freshness.snapshot_notice_count : null;
+  const remainder = stillOpen == null
+    ? ""
+    : ` ${stillOpen.toLocaleString("en-US")} ${stillOpen === 1 ? "solicitation is" : "solicitations are"} still before ${stillOpen === 1 ? "its" : "their"} deadline in that list${snapshotCount != null ? ` of ${snapshotCount.toLocaleString("en-US")}` : ""}.`;
+  const sourceId = result.freshness.source_id || "city-record-default-open";
+  return `<p class="cap-note" role="status" data-contracts-freshness="stale" data-contracts-source="${esc(sourceId)}"${snapshotCount != null ? ` data-contracts-snapshot-count="${snapshotCount}"` : ""}${stillOpen != null ? ` data-contracts-still-open="${stillOpen}"` : ""}>This list is the ${esc(source)}${label ? `, last updated ${esc(label)}` : ""}. It is a bounded extract, not a live citywide count of notices currently posted.${remainder} Notices published after that extract, and notices left out of the extract, are not included.</p>`;
 }
 
 /**

@@ -63,7 +63,7 @@ test("a stale source with future-dated rows keeps them, qualified rather than pr
   assert.equal(view.contractsFreshness.freshnessState, OPEN_CONTRACTS_FRESHNESS_STATES.STALE);
   const html = renderBrowseView(view);
   assert.match(html, /data-contracts-freshness="stale"/);
-  assert.match(html, /Open-RFP data is out of date/);
+  assert.match(html, /bounded extract, not a live citywide count/);
   assert.match(html, /Notice 2/);
   assert.doesNotMatch(html, /Notice 1/);
 });

@@ -513,7 +513,7 @@ test("primary navigation is four real document links on every promoted shell", (
   ]);
   const peopleGroup = BROWSE_GROUPS.find((group) => group.id === "people-organizations");
   assert.equal(peopleGroup.children.find((child) => child.facet === "staffing").label, "Staffing");
-  assert.deepEqual(peopleGroup.children.filter((child) => ["vendors", "committees"].includes(child.id)).map((child) => child.label), ["Vendors", "City Council committees"]);
+  assert.deepEqual(peopleGroup.children.map((child) => child.id), ["people-directory", "staffing"]);
   for (const [facet, config] of Object.entries(BROWSE_FACETS)) {
     const child = BROWSE_GROUPS.flatMap((group) => group.children).find((candidate) => candidate.facet === facet);
     assert.ok(child, `${facet} remains represented in the civic-object groups`);
