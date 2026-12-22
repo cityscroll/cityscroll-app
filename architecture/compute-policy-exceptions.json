@@ -2417,6 +2417,92 @@
       },
       "evidence_digest": "c7f73851291bdba2415875f54870e380ced14e556002c5d342dc0d5a3d8f578b",
       "code_digest": "652e57aac7c6a332bb0ba3821db405e4feac1e9ef7822d465189369ac6c2d463"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/i18n.js",
+      "symbol": "applyStrings",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_elements": 500,
+        "unit": "tagged chrome elements and anchors on one page"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "applyStrings walks one page's bounded static chrome (tagged elements and anchors) per paint or language switch; five samples over a 420-element representative page stayed near 1.1 ms, far under the 25 ms per-page budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ea60c1aaa82e24536a374355c16873d6ba2a369c17d84cbf09cd19091ac2918c",
+          "revisions": {
+            "incumbent": "origin/main@9f3a4e018c0ece1ee4cd21a7bed82872cf5a4516",
+            "candidate": "convoy/fpl-app-i18n-off-critical-path"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 4.328,
+          "samples": [
+            1.156417,
+            1.129208,
+            1.207167,
+            0.779375,
+            0.711459
+          ],
+          "median": 1.129208
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "c54ca4a04678c96aad42d48894a3d1595e45560b382903b1567c86fc794a54d7",
+      "evidence_digest": "f442cd803ecc8d7c6887dd4bb13191077ca36ea7dfa38fdf748d0a3617c5b799"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/stamp_i18n_assets.py",
+      "symbol": "_emit_object",
+      "owner": "deployment-release",
+      "input_scale": {
+        "max_entries": 1024,
+        "unit": "English shell catalog entries"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "_emit_object renders the bounded English shell catalog (543 measured entries, capped by the first-screen gzip budget) once per deploy stamp; five samples stayed near 0.5 ms, far under the 25 ms per-stamp budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "14bf43d11c98de43c199d9be701154993330776d975bd2bb4cba5b74639922e7",
+          "revisions": {
+            "incumbent": "origin/main@9f3a4e018c0ece1ee4cd21a7bed82872cf5a4516",
+            "candidate": "convoy/fpl-app-i18n-off-critical-path"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": 26.266,
+          "samples": [
+            0.510917,
+            0.499625,
+            0.493834,
+            0.487208,
+            0.485958
+          ],
+          "median": 0.493834
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "8b1de61180a8b92998af9c5322346b2d573788417dc702abb649f22eb7517eb1",
+      "evidence_digest": "ef94a13ceb71cfe9f405824044de12624e9a413bb4afa5be18a73305bfb2ed0a"
     }
   ]
 }

@@ -4814,6 +4814,19 @@ window.I18N_PROVENANCE = I18N_PROVENANCE;
 window.SECTION_I18N = SECTION_I18N;
 window.tSection = tSection;
 
+// The source file keeps the full English table so tooling can require() one
+// script. The deploy stamp may move every key that is not needed for the first
+// screen into i18n/en/deferred.js and flip the marker below to false. Until
+// that file runs, applyStrings() leaves authored English text in place instead
+// of painting a raw key. Direction and language are set from LANG_META before
+// that file is needed, including for Arabic and Urdu.
+function catalogHas(key) {
+  const lang = window.LANG || "en";
+  const dict = STRINGS[lang] || {};
+  if (dict[key] !== undefined) return true;
+  return lang !== "en" && STRINGS.en[key] !== undefined;
+}
+
 // t(key, vars) — look up a string in the active language, fall back to en.
 // vars: optional object with {placeholder: value} substitutions.
 function t(key, vars) {
@@ -4869,22 +4882,31 @@ function applyStrings() {
   const lang = window.LANG || "en";
   document.querySelectorAll("[data-i18n]").forEach(function(el) {
     const key = el.dataset.i18n;
+    if (!window.EN_CATALOG_COMPLETE && !catalogHas(key)) return;
     const translated = t(key);
     if (el.children.length === 0) {
       el.textContent = translated;
     }
   });
   document.querySelectorAll("[data-i18n-html]").forEach(function(el) {
-    el.innerHTML = t(el.dataset.i18nHtml);
+    const key = el.dataset.i18nHtml;
+    if (!window.EN_CATALOG_COMPLETE && !catalogHas(key)) return;
+    el.innerHTML = t(key);
   });
   document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el) {
-    el.placeholder = t(el.dataset.i18nPlaceholder);
+    const key = el.dataset.i18nPlaceholder;
+    if (!window.EN_CATALOG_COMPLETE && !catalogHas(key)) return;
+    el.placeholder = t(key);
   });
   document.querySelectorAll("[data-i18n-aria]").forEach(function(el) {
-    el.setAttribute("aria-label", t(el.dataset.i18nAria));
+    const key = el.dataset.i18nAria;
+    if (!window.EN_CATALOG_COMPLETE && !catalogHas(key)) return;
+    el.setAttribute("aria-label", t(key));
   });
   document.querySelectorAll("[data-i18n-alt]").forEach(function(el) {
-    el.setAttribute("alt", t(el.dataset.i18nAlt));
+    const key = el.dataset.i18nAlt;
+    if (!window.EN_CATALOG_COMPLETE && !catalogHas(key)) return;
+    el.setAttribute("alt", t(key));
   });
   // Carry the selected language through every same-origin destination. A static
   // href is still the no-script fallback; this pass makes the browser-enhanced
@@ -4917,7 +4939,7 @@ function applyStrings() {
   // key to use; applyStrings() runs on load and on every language switch, so this is the one
   // place that needs to know about it.
   var titleKey = document.documentElement.dataset.i18nTitle;
-  if (titleKey) document.title = t(titleKey);
+  if (titleKey && (window.EN_CATALOG_COMPLETE || catalogHas(titleKey))) document.title = t(titleKey);
   document.documentElement.lang = lang;
   const meta = LANG_META[lang];
   if (meta) document.documentElement.dir = meta.dir;
@@ -5094,3 +5116,13 @@ if (typeof module !== "undefined" && module.exports !== undefined && typeof requ
     }
   }
 })();
+
+// Source keeps the whole English table in this file, so the catalog is complete
+// as soon as this script finishes. The deploy stamp changes the next assignment
+// to false after moving the non-shell keys into i18n/en/deferred.js. That script
+// is parser-deferred: it does not block first paint, and it runs before the
+// module at the end of the body.
+window.EN_CATALOG_COMPLETE = true; /* shell-complete */
+if (!window.EN_CATALOG_COMPLETE && typeof document !== "undefined" && typeof document.write === "function") {
+  document.write('<script defer src="' + i18nAssetUrl("i18n/en/deferred.js") + '"><\/script>');
+}
