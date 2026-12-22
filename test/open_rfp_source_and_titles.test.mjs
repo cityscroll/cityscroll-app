@@ -37,7 +37,10 @@ test("a stale default extract names its source instead of a live open-RFP total"
   assert.equal(result.freshness.still_open_in_snapshot, 1);
   assert.equal(result.total_matches, 1);
   assert.equal(result.results[0].display_title, "SMD Services IDIQ Mold cleanup");
-  const html = renderContractsCapabilityPage(result, { state: { mode: "open", q: "", agency: "", closing: false, page: 1 } });
+  const html = renderContractsCapabilityPage(result, {
+    state: { mode: "open", q: "", agency: "", closing: false, page: 1 },
+    externalBridge: { basePath: "/wincitywork", label: "WinCityWork" },
+  });
   assert.match(html, /data-contracts-source="city-record-default-open"/);
   assert.match(html, /data-contracts-snapshot-count="2"/);
   assert.match(html, /data-contracts-still-open="1"/);

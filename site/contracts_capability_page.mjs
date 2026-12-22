@@ -21,6 +21,7 @@ import { serializeCapabilityXml } from "../capabilities/semantic_view_projection
 import { canonicalAgency, resolveAgencyIdentity } from "./agency_identity.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
+import { resolveProcurementBridge } from "./external_bridge.mjs";
 import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
 import { openContractSnapshotProjection } from "./resident_snapshot_queries.mjs";
 
@@ -935,10 +936,12 @@ function renderProvenance(state, result) {
   return `<p class="cap-provenance">${esc(source)}${asOf ? ` As of ${esc(asOf)}.` : ""}</p>`;
 }
 
-const LIVE_BIDS_HREF = "/wincitywork/live#discover";
-
-function renderStaleNote(result) {
+function renderStaleNote(result, opts) {
   if (result.mode !== "open" || result.freshness?.state !== "stale") return "";
+  const bridge = resolveProcurementBridge(opts);
+  const liveBids = bridge && !/[?#]/.test(bridge.basePath)
+    ? ` <a href="${esc(bridge.basePath.replace(/\/+$/, ""))}/live#discover">Open all live bids in ${esc(bridge.label)} -&gt;</a>`
+    : "";
   const label = contractsDay(result.freshness.as_of);
   const source = result.freshness.source_name || "City Record default open list";
   const stillOpen = Number.isInteger(result.freshness.still_open_in_snapshot) ? result.freshness.still_open_in_snapshot : null;
@@ -951,7 +954,7 @@ function renderStaleNote(result) {
         ? ` · ${snapshotCount.toLocaleString("en-US")} notices`
         : "";
   const sourceId = result.freshness.source_id || "city-record-default-open";
-  return `<p class="cap-note" role="status" data-contracts-freshness="stale" data-contracts-source="${esc(sourceId)}"${snapshotCount != null ? ` data-contracts-snapshot-count="${snapshotCount}"` : ""}${stillOpen != null ? ` data-contracts-still-open="${stillOpen}"` : ""}>${esc(source)}${label ? `, updated ${esc(label)}` : ""}${counts}. <a href="${LIVE_BIDS_HREF}">Open all live bids in WinCityWork -&gt;</a></p>`;
+  return `<p class="cap-note" role="status" data-contracts-freshness="stale" data-contracts-source="${esc(sourceId)}"${snapshotCount != null ? ` data-contracts-snapshot-count="${snapshotCount}"` : ""}${stillOpen != null ? ` data-contracts-still-open="${stillOpen}"` : ""}>${esc(source)}${label ? `, updated ${esc(label)}` : ""}${counts}.${liveBids}</p>`;
 }
 
 /**
@@ -971,7 +974,7 @@ export function renderContractsCapabilityPage(browseResult, opts = {}) {
   const deck = state.mode === "award"
     ? "Registered contracts, including small purchases and PASSPort-only registrations."
     : "Solicitations still accepting responses. Registered contracts are in Recent awards.";
-  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Contracts</h1><p class="cap-subtitle">${esc(deck)}</p></div>${renderModeBar(state)}</header><div data-contracts-region data-browse-facet="contracts">${renderFilterForm(state, options)}${renderChips(state, chips)}${renderStaleNote(browseResult)}${resultCount(state, browseResult)}${list}${rows.length ? renderMarketContext(state, browseResult) : ""}${renderPagination(state, browseResult)}${renderProvenance(state, browseResult)}</div>`;
+  const body = `<link rel="stylesheet" href="${esc(`${opts.assetPrefix || "/"}contracts-capability.css`)}"><header class="cap-header"><div><h1>Contracts</h1><p class="cap-subtitle">${esc(deck)}</p></div>${renderModeBar(state)}</header><div data-contracts-region data-browse-facet="contracts">${renderFilterForm(state, options)}${renderChips(state, chips)}${renderStaleNote(browseResult, opts)}${resultCount(state, browseResult)}${list}${rows.length ? renderMarketContext(state, browseResult) : ""}${renderPagination(state, browseResult)}${renderProvenance(state, browseResult)}</div>`;
   return renderCapabilityPageShell({
     route: CONTRACTS_PAGE_ROUTE,
     title: state.mode === "award" ? "Recent awards · Contracts" : "Open RFPs · Contracts",
