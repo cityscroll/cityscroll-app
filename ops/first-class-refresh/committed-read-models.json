@@ -631,7 +631,10 @@
       "after": [
         "derived-json-build-boundary"
       ],
-      "note": "Refreshes the award-rank receipt and story signals from the current awards lookup before measuring reorder stability, and writes those artifacts only when every gate still passes. When the refreshed award keeps the same amount, rank, and agency, the frozen inspection records the new peer count and the snapshot date. The stability rate remains complete."
+      "prepared_like_pull_request_ci": [
+        "procurement-read-model"
+      ],
+      "note": "Refreshes the award-rank receipt and story signals from the current awards lookup before measuring reorder stability, and writes those artifacts only when every gate still passes. When the refreshed award keeps the same amount, rank, and agency, the frozen inspection records the new peer count and the snapshot date. The stability rate remains complete. The evaluation fingerprints the whole shared procurement read model and its site-node test re-derives it from the model pull request CI builds, so the step runs on that model rather than on a hydrated release group's."
     },
     {
       "id": "story-signal-projection",
@@ -964,6 +967,33 @@
   ],
   "verification_preparation": [
     {
+      "id": "procurement-read-model",
+      "command": [
+        "tools/build_shared_procurement_read_model.mjs"
+      ],
+      "sets_aside": [
+        ".artifacts/procurement-release-input-receipt.json"
+      ],
+      "restores": [
+        ".artifacts/procurement-read-model-check.json",
+        "site/data/shared_procurement_read_model.json",
+        "site/data/shared_procurement_read_model",
+        "site/data/notice_procurement_subjects_lookup.json",
+        "site/data/notice_procurement_subjects",
+        "site/data/procurement_browse_rows.json",
+        "site/data/procurement_browse_rows_population",
+        "site/data/procurement_browse_rows",
+        "site/data/procurement_browse_query.json",
+        "site/data/procurement_browse_query_rows.json",
+        "site/data/procurement_browse_capability.json",
+        "site/data/procurement_browse_capability",
+        "site/data/procurement_digest_snapshot.json"
+      ],
+      "ci_action": "./.github/actions/ensure-procurement-read-model",
+      "reason": "Pull request CI never hydrates a procurement release group: it materializes the shared procurement read model from the checkout's pinned spine, awards, MTA and Checkbook inputs. A promoted group can seal the same spine, awards and MTA digests and still be built from a newer Checkbook vintage than the contracts and awards pin, so checks and fingerprints over the group's model disagree with the model pull request checks build. Preparation builds it the same way, with the hydrated group's input receipt set aside, and puts the group's files back afterwards."
+    },
+    {
+      "id": "board-activity-lookup",
       "command": [
         "tools/build_community_board_activity_lookup.mjs"
       ],
@@ -975,6 +1005,11 @@
     }
   ],
   "verification": [
+    {
+      "family": "static-standards",
+      "workflow_check_gates": true,
+      "reason": "Run every check-mode gate command the static-standards family runs, as the workflow states it. The rebuild runs each covered builder in write mode, but a later step or the publication checkpoint can still leave a Git-tracked receipt beside different pinned bytes; only the gate itself proves the published pair agrees."
+    },
     {
       "family": "site-node",
       "directory": "test",

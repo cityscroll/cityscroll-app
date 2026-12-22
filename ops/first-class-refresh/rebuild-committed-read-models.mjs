@@ -40,6 +40,7 @@
 import { prefetchHistory } from "../../ops/unit_history/prefetch.mjs";
 import { hostedReleasePins, resealAdvancedReleasePins, verifyReleasePins, withPublicationCheckpoint } from "../../tools/lib/refresh_publication.mjs";
 import {
+  deferredRebuildInputFinding,
   deriveRebuildPinnedInputs,
   HOLD_PINNED_OUTPUTS,
   restoreDeferredGatedInputs,
@@ -47,7 +48,8 @@ import {
   snapshotDeclaredInputs,
   snapshotPinnedReleaseBytes,
 } from "../../tools/lib/gated_release_outputs.mjs";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -85,12 +87,30 @@ export function readRegistry(root = ROOT) {
     if (!entry?.path) throw new Error("every published path needs a path");
     if (!entry.reason) throw new Error(`published path ${entry.path} needs a stated reason`);
   }
+  const preparationIds = new Set();
   for (const entry of registry.verification_preparation || []) {
     if (!Array.isArray(entry?.command) || !entry.command.length) throw new Error("every verification preparation needs a command");
     if (!Array.isArray(entry.restores) || !entry.restores.length) {
       throw new Error(`verification preparation ${entry.command[0]} must name the release bytes it restores`);
     }
+    if (entry.sets_aside !== undefined && !Array.isArray(entry.sets_aside)) {
+      throw new Error(`verification preparation ${entry.command[0]} must list the files it sets aside`);
+    }
     if (!entry.reason) throw new Error(`verification preparation ${entry.command[0]} needs a stated reason`);
+    if (entry.id) {
+      if (preparationIds.has(entry.id)) throw new Error(`duplicate verification preparation: ${entry.id}`);
+      preparationIds.add(entry.id);
+    }
+  }
+  for (const step of registry.rebuild_sequence) {
+    for (const id of step.prepared_like_pull_request_ci || []) {
+      if (!preparationIds.has(id)) throw new Error(`rebuild step ${step.id} names an unknown verification preparation: ${id}`);
+    }
+  }
+  for (const entry of registry.verification || []) {
+    if (entry.workflow_check_gates && !registry.gate_workflow) {
+      throw new Error(`verification family ${entry.family} reads check gates from an undeclared workflow`);
+    }
   }
   return registry;
 }
@@ -290,6 +310,32 @@ export function workflowGateBuilders(root = ROOT, { workflow, family } = {}) {
     }
   }
   return [...builders].sort();
+}
+
+// The check-mode gate commands of one workflow family, in workflow order and
+// with their own arguments, so verification runs what CI runs rather than a
+// restatement of it. A gate line that needs the shell cannot be run faithfully
+// here, so it is refused instead of being approximated.
+export function workflowGateCommands(root, registry, { family } = {}) {
+  const gateFamily = family ?? registry.gate_family;
+  const text = readFileSync(join(root, registry.gate_workflow), "utf8");
+  const commands = [];
+  const seen = new Set();
+  for (const step of text.split(/^ {6}- /m).slice(1)) {
+    if (!step.includes(`matrix.family == '${gateFamily}'`)) continue;
+    for (const line of step.split("\n")) {
+      const match = /\bnode\s+(tools\/[A-Za-z0-9._-]+\.mjs)\b[^\n]*--check\b/.exec(line);
+      if (!match) continue;
+      const command = line.slice(match.index).trim();
+      if (/[$`"'|&;<>(){}*\\]/.test(command)) {
+        throw new Error(`check gate needs a shell and cannot be verified before publication: ${command}`);
+      }
+      if (seen.has(command)) continue;
+      seen.add(command);
+      commands.push(command.split(/\s+/).slice(1));
+    }
+  }
+  return commands;
 }
 
 const REFRESHED_PATH_LITERAL = /^(?:site|worker|docs|artifacts|test\/fixtures|warehouse\/fixtures|entity_resolution)\//;
@@ -707,7 +753,8 @@ export function runRebuildSequence(registry, root, env, { inputBlockers = new Ma
     // derived JSON boundary measures itself against a declared cold-build time
     // budget; running them side by side would make that measurement meaningless.
     const executable = step.runtime === "python3" ? "python3" : process.execPath;
-    const result = spawnSync(executable, [join(root, tool), ...args], { cwd: root, stdio: "inherit", env });
+    const result = runPreparedStep(registry, root, env, step,
+      () => spawnSync(executable, [join(root, tool), ...args], { cwd: root, stdio: "inherit", env }));
     checkpoint?.(result);
     if (result.error) {
       console.error(`rebuild step ${step.id} failed (${tool}): ${result.error.message}`);
@@ -823,7 +870,8 @@ export async function runRebuildSequenceAsync(
       continue;
     }
 
-    const exclusive = ready.find((step) => EXCLUSIVE_STEP_IDS.has(step.id));
+    // A prepared step rewrites shared inputs for its own run, so nothing runs beside it.
+    const exclusive = ready.find((step) => EXCLUSIVE_STEP_IDS.has(step.id) || stepPreparations(registry, step).length);
     const wave = exclusive ? [exclusive] : ready.slice(0, maxConcurrency);
     for (const step of wave) pending.delete(step.id);
 
@@ -831,10 +879,10 @@ export async function runRebuildSequenceAsync(
       const [tool, ...args] = step.command;
       console.log(`rebuilding ${step.id}: ${tool} ${args.join(" ")}`.trimEnd());
       const executable = step.runtime === "python3" ? "python3" : process.execPath;
-      const result = await spawnStepAsync(executable, [join(root, tool), ...args], {
+      const result = await runPreparedStepAsync(registry, root, effectiveEnv, step, () => spawnStepAsync(executable, [join(root, tool), ...args], {
         cwd: root,
         env: effectiveEnv,
-      });
+      }));
       if (result.error) {
         console.error(`rebuild step ${step.id} failed (${tool}): ${result.error.message}`);
         resultsById.set(step.id, { id: step.id, tool, status: "failed", reason: result.error.message });
@@ -941,7 +989,9 @@ async function runSequence(registry, root, env, options = {}) {
 }
 
 export function verificationCommands(registry, root = ROOT) {
-  return registry.verification.map((entry) => entry.family === "worker"
+  return registry.verification.map((entry) => entry.workflow_check_gates
+    ? { family: entry.family, cwd: root, gates: workflowGateCommands(root, registry, { family: entry.family }) }
+    : entry.family === "worker"
     ? { family: entry.family, cwd: join(root, "worker"), args: ["--test"] }
     : { family: entry.family, cwd: root, args: ["--test", ...readdirSync(join(root, entry.directory)).filter((file) => file.endsWith(entry.pattern)).sort().map((file) => `${entry.directory}/${file}`)] });
 }
@@ -955,24 +1005,113 @@ export function verificationSpawnArgs(args, env = process.env) {
   return [...args.slice(0, idx + 1), `--test-concurrency=${concurrency}`, ...args.slice(idx + 1)];
 }
 
-// Pull request CI hydrates the pinned releases and then re-derives some of
-// them from Git-tracked inputs before its test families run. Verification
-// runs the same commands, so it tests the tree those checks will test. The
-// derivation exists only for the tests: the hydrated bytes are put back
+// A copy of `paths` outside the checkout, so a tree prepared only for checks
+// can be put back exactly: files the preparation rewrote, added or removed.
+export function snapshotTree(root, paths) {
+  const backup = mkdtempSync(join(tmpdir(), "refresh-ci-tree-"));
+  const held = [];
+  for (const rel of [...new Set(paths)]) {
+    const full = join(root, rel);
+    const exists = existsSync(full);
+    if (exists) cpSync(full, join(backup, rel), { recursive: true });
+    held.push({ path: rel, exists });
+  }
+  return { backup, held };
+}
+
+function filesUnder(base, rel) {
+  const full = join(base, rel);
+  if (!existsSync(full)) return [];
+  if (!statSync(full).isDirectory()) return [rel];
+  return readdirSync(full).sort().flatMap((name) => filesUnder(base, `${rel}/${name}`));
+}
+
+export function restoreTree(root, snapshot) {
+  if (!snapshot) return;
+  try {
+    for (const { path, exists } of snapshot.held) {
+      const kept = new Set(exists ? filesUnder(snapshot.backup, path) : []);
+      for (const file of filesUnder(root, path)) {
+        if (!kept.has(file)) rmSync(join(root, file), { force: true });
+      }
+      // Unchanged files are left alone, so the publication checkpoint does not
+      // see a rewrite that put the same bytes back.
+      for (const file of kept) {
+        const target = join(root, file);
+        const bytes = readFileSync(join(snapshot.backup, file));
+        if (existsSync(target) && statSync(target).isFile() && readFileSync(target).equals(bytes)) continue;
+        rmSync(target, { recursive: true, force: true });
+        mkdirSync(dirname(target), { recursive: true });
+        writeFileSync(target, bytes);
+      }
+      if (!exists) rmSync(join(root, path), { recursive: true, force: true });
+    }
+  } finally {
+    rmSync(snapshot.backup, { recursive: true, force: true });
+  }
+}
+
+// The verification preparations a rebuild step declares, in registry order,
+// which is the order pull request CI runs them in.
+export function stepPreparations(registry, step) {
+  const wanted = new Set(step?.prepared_like_pull_request_ci || []);
+  if (!wanted.size) return [];
+  return (registry.verification_preparation || []).filter((entry) => wanted.has(entry.id));
+}
+
+// Pull request CI hydrates the pinned releases, materializes the shared
+// procurement read model from the checkout's own pinned inputs (it never
+// hydrates a procurement release group), and re-derives some pinned releases
+// from Git-tracked inputs before its test families run. A preparation runs the
+// same commands, with a hydrated group's input receipt set aside as CI never
+// has one, so checks test the tree those pull request checks will test. The
+// prepared files exist only for those checks: the snapshot puts them back
 // afterwards, so the publication still carries, and pin-checks, the release.
-export function prepareVerificationTree(registry, root, env) {
-  const steps = registry.verification_preparation || [];
-  const snaps = snapshotPinnedReleaseBytes(root, steps.flatMap((step) => step.restores || []));
-  for (const step of steps) {
-    const [tool, ...args] = step.command;
-    console.log(`preparing verification like pull request CI: ${tool} ${args.join(" ")}`.trimEnd());
+export function prepareLikePullRequestCi(root, entries, env, label = "verification") {
+  const snapshot = snapshotTree(root, (entries || []).flatMap((entry) => [...entry.restores, ...(entry.sets_aside || [])]));
+  for (const entry of entries || []) {
+    for (const rel of entry.sets_aside || []) rmSync(join(root, rel), { recursive: true, force: true });
+  }
+  for (const entry of entries || []) {
+    const [tool, ...args] = entry.command;
+    console.log(`preparing ${label} like pull request CI: ${tool} ${args.join(" ")}`.trimEnd());
     const result = spawnSync(process.execPath, [join(root, tool), ...args], { cwd: root, stdio: "inherit", env });
     if (result.error || result.status !== 0) {
       const cause = result.error ? result.error.message : `exit code ${result.status}`;
-      return { snaps, failure: `verification preparation ${tool} failed (${cause})` };
+      return { snapshot, failure: `${label} preparation ${tool} failed (${cause})` };
     }
   }
-  return { snaps, failure: null };
+  return { snapshot, failure: null };
+}
+
+export function prepareVerificationTree(registry, root, env) {
+  return prepareLikePullRequestCi(root, registry.verification_preparation || [], env, "verification");
+}
+
+// Run one rebuild step on the tree its declared preparations describe, then
+// put that tree back before the publication checkpoint looks at it.
+function runPreparedStep(registry, root, env, step, run) {
+  const entries = stepPreparations(registry, step);
+  if (!entries.length) return run();
+  const prepared = prepareLikePullRequestCi(root, entries, env, `rebuild step ${step.id}`);
+  try {
+    if (prepared.failure) return { error: new Error(prepared.failure), status: null };
+    return run();
+  } finally {
+    restoreTree(root, prepared.snapshot);
+  }
+}
+
+async function runPreparedStepAsync(registry, root, env, step, run) {
+  const entries = stepPreparations(registry, step);
+  if (!entries.length) return run();
+  const prepared = prepareLikePullRequestCi(root, entries, env, `rebuild step ${step.id}`);
+  try {
+    if (prepared.failure) return { error: new Error(prepared.failure), status: null };
+    return await run();
+  } finally {
+    restoreTree(root, prepared.snapshot);
+  }
 }
 
 export function verifyFreshnessTests(registry, root, env) {
@@ -984,13 +1123,28 @@ export function verifyFreshnessTests(registry, root, env) {
     }
     return runVerificationFamilies(registry, root, env);
   } finally {
-    restorePinnedReleaseBytes(root, prepared.snaps);
+    restoreTree(root, prepared.snapshot);
   }
+}
+
+function runCheckGates(family, root, gates, env) {
+  console.log(`Verifying ${family} check gates before publication`);
+  const failed = [];
+  for (const [tool, ...args] of gates) {
+    const result = spawnSync(process.execPath, [join(root, tool), ...args], { cwd: root, stdio: "inherit", env });
+    if (result.error || result.status !== 0) failed.push([tool, ...args].join(" "));
+  }
+  if (!failed.length) return { family, status: "succeeded" };
+  return { family, status: "failed", reason: `check gates failed: ${failed.join("; ")}` };
 }
 
 function runVerificationFamilies(registry, root, env) {
   const results = [];
-  for (const { family, cwd, args } of verificationCommands(registry, root)) {
+  for (const { family, cwd, args, gates } of verificationCommands(registry, root)) {
+    if (gates) {
+      results.push(runCheckGates(family, root, gates, env));
+      continue;
+    }
     if (family === "site-node") {
       // The hosted checkout is blobless. History assertions fail closed until
       // the same prefetch the site-node CI shard runs has fetched those blobs.
@@ -1011,6 +1165,19 @@ function runVerificationFamilies(registry, root, env) {
     results.push({ family, status: "succeeded" });
   }
   return results;
+}
+
+export const ACQUISITION_RECEIPT_PATH = ".artifacts/first-class-refresh-receipt.json";
+
+export function acquisitionDeferredRebuildInputs(root = ROOT) {
+  const file = join(root, ACQUISITION_RECEIPT_PATH);
+  if (!existsSync(file)) return [];
+  const rows = JSON.parse(readFileSync(file, "utf8")).deferred_rebuild_inputs;
+  return Array.isArray(rows) ? rows.filter((row) => row?.path).map((row) => ({
+    path: row.path,
+    feeds: row.feeds || [],
+    finding: row.finding || deferredRebuildInputFinding(row.path, row.feeds || []),
+  })) : [];
 }
 
 function parseConcurrency(argv, env) {
@@ -1097,7 +1264,9 @@ async function main(argv) {
     : [];
   const originalPinDigests = releasePins ? new Map(releasePins) : null;
   let deferredPinInputs = [];
-  const deferredRebuildInputs = [];
+  // The acquisition step holds the same inputs for its own run and names what
+  // it put back in its receipt; carry those findings to the data pull request.
+  const deferredRebuildInputs = isolatePublication ? acquisitionDeferredRebuildInputs(ROOT) : [];
   const rebuildInputSnaps = isolatePublication
     ? snapshotDeclaredInputs(ROOT, deriveRebuildPinnedInputs(ROOT))
     : [];
@@ -1115,7 +1284,7 @@ async function main(argv) {
       deferredRebuildInputs.push({
         path: row.path,
         feeds,
-        finding: `withheld rebuild input ${row.path} (pinned outputs: ${feeds.join(", ")}): the rebuild rewrote an input of a pinned release`,
+        finding: deferredRebuildInputFinding(row.path, feeds),
       });
     }
   };

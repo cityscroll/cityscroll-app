@@ -27,10 +27,9 @@ import {
 import { hostedReleasePins, withPublicationCheckpoint } from "./lib/refresh_publication.mjs";
 import {
   DEFER_GATED_PIN_INPUTS,
-  deferredGatedInputFinding,
   GATED_PIN_INPUTS,
-  gatedInputSnapshots,
-  restoreDeferredGatedInputs,
+  hostedHoldSnapshots,
+  restoreHostedHold,
 } from "./lib/gated_release_outputs.mjs";
 import { withTempDirSync } from "./lib/with_temp_dir.mjs";
 
@@ -1400,30 +1399,27 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
       }
     }
   }
-  const gatedSnaps = deferGated ? gatedInputSnapshots(hostedRoot, gatedIds) : [];
+  // Git-tracked inputs of a pinned output are held as well, whichever builder
+  // rewrites them, so the rebuild that follows starts from the bytes the pinned
+  // releases were derived from.
+  const holdSnaps = deferGated ? hostedHoldSnapshots(hostedRoot, gatedIds) : null;
   try {
     main();
   } catch (error) {
     console.error(error?.stack || error);
     process.exitCode = 1;
   } finally {
-    if (gatedSnaps.length) {
-      const restored = restoreDeferredGatedInputs(hostedRoot, gatedSnaps);
-      const deferred = restored.map((row) => ({
-        artifact_id: row.artifact_id,
-        path: row.path,
-        feeds: row.feeds || [],
-        finding: deferredGatedInputFinding(row.artifact_id, row.feeds),
-      }));
-      if (deferred.length) {
-        console.log(deferred.map((row) => row.finding).join("; "));
-      }
+    if (holdSnaps) {
+      const { deferredPinInputs, deferredRebuildInputs } = restoreHostedHold(hostedRoot, holdSnaps);
+      const findings = [...deferredPinInputs, ...deferredRebuildInputs].map((row) => row.finding);
+      if (findings.length) console.log(findings.join("; "));
       // Stamp the refresh receipt so the rebuild receipt and data PR can name
       // every withheld input and the pinned outputs it feeds.
       const receiptPath = resolve(hostedRoot, option(argv, "--receipt-out", relative(hostedRoot, RECEIPT_PATH)));
       if (existsSync(receiptPath)) {
         const receipt = JSON.parse(readFileSync(receiptPath, "utf8"));
-        receipt.deferred_pin_inputs = deferred;
+        receipt.deferred_pin_inputs = deferredPinInputs;
+        receipt.deferred_rebuild_inputs = deferredRebuildInputs;
         writeJson(receiptPath, receipt);
       }
     }
