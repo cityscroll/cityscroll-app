@@ -2565,11 +2565,16 @@ export function stampDocument(html, prefix, paths, pathname) {
       }));
 }
 
+// The static asset binding receives the same URL and method, without the caller's headers.
+function codeRequest(request) {
+  return new Request(request.url, { method: request.method });
+}
+
 export async function serveCode(request, assets) {
   const url = new URL(request.url);
   const missing = () => new Response(null, { status: 404, headers: { "Cache-Control": "no-store" } });
   if (!/^\/browse\/_code\/[a-f0-9]{64}\/(?:[\w.-]+\/)*[\w.-]+\.(?:m?js|css)$/.test(url.pathname)) return missing();
-  const asset = await assets.fetch(new Request(url, { method: request.method }));
+  const asset = await assets.fetch(codeRequest(request));
   const type = asset.headers.get("Content-Type")?.split(";")[0];
   // Missing static files can be successful HTML shell responses on Pages.
   if (asset.status !== 200 || !(url.pathname.endsWith(".css")
