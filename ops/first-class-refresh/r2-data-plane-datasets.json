@@ -203,6 +203,7 @@
         "capabilities/analytical_projection.mjs",
         "capabilities/contracts_analysis.mjs",
         "capabilities/contracts_analysis_projection.mjs",
+        "ops/dagster/cityscroll_dagster/assets.py",
         "site/analytical_projection.mjs",
         "site/analytical_projection_shards.mjs",
         "site/app/money-list.mjs",
@@ -792,6 +793,7 @@
         "site/data/analytics_performance_evidence.json"
       ],
       "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py",
         "tools/build_analytical_performance_evidence.mjs",
         "tools/build_procurement_disclosure_production_proof.mjs",
         "worker/src/lib/data_plane_production_head.mjs"

@@ -62,6 +62,14 @@ PROCUREMENT_ORIGIN = os.environ.get(
 )
 
 PROCUREMENT_REBUILD_TOOL = "tools/rebuild_procurement_release_group.mjs"
+# Git ignores this document, so a synced workspace does not have it. The
+# procurement_catalog publisher reads it from the workspace. Rebuild it when
+# the registered-contract projection is already there; otherwise copy the
+# release the data plane is serving, after the builder checks its digest.
+PERFORMANCE_EVIDENCE_BUILDER = "tools/build_analytical_performance_evidence.mjs"
+PERFORMANCE_EVIDENCE_INPUT = "site/data/analytics_registered_contracts.json"
+PERFORMANCE_EVIDENCE_OUTPUT = "site/data/analytics_performance_evidence.json"
+PERFORMANCE_EVIDENCE_RECEIPT = ".artifacts/served-performance-evidence-receipt.json"
 PROCUREMENT_INPUT_PIN_TOOL = "tools/refresh_procurement_input_pins.mjs"
 DOE_CENSUS_TOOL = "ops/first-class-refresh/rebuild-institution-census.mjs"
 DOE_CENSUS_CHECK = "doe_census_acceptance"
@@ -631,6 +639,54 @@ def _maybe_publish_cohort_head(
     }
 
 
+def _materialize_contract_performance_evidence(
+    context: AssetExecutionContext,
+    workspace: Path,
+    env: dict[str, str],
+    node: str,
+) -> dict[str, Any]:
+    """Leave the procurement_catalog performance-evidence document in the workspace.
+
+    A failure is reported and does not raise. The caller uses it only to skip
+    the procurement_catalog offer. The checkbook and procurement publishers,
+    and the asset result the catalog publication depends on, still proceed.
+    """
+    output = workspace / PERFORMANCE_EVIDENCE_OUTPUT
+    if not (workspace / PERFORMANCE_EVIDENCE_BUILDER).is_file():
+        context.log.warning("Performance evidence builder is absent; procurement_catalog will not be offered.")
+        return {"ok": False, "mode": "failed", "reason": "builder_absent"}
+    rebuild = (workspace / PERFORMANCE_EVIDENCE_INPUT).is_file()
+    command = [node, PERFORMANCE_EVIDENCE_BUILDER, "--source-dir", str(workspace)]
+    if rebuild:
+        mode = "built"
+    else:
+        mode = "restored"
+        origin = env.get("CITYSCROLL_PUBLIC_ORIGIN", "https://cityscroll.org").strip() or "https://cityscroll.org"
+        command.extend([
+            "--restore-served",
+            "--disposable-tree",
+            "--origin",
+            origin,
+            "--receipt-out",
+            PERFORMANCE_EVIDENCE_RECEIPT,
+        ])
+    result = run_step(command, cwd=workspace, env=env, timeout_s=600, check=False)
+    if result.returncode != 0 or not output.is_file():
+        context.log.warning(
+            f"Performance evidence was not materialized ({mode}, exit {result.returncode}); "
+            "procurement_catalog will not be offered."
+        )
+        return {
+            "ok": False,
+            "mode": "failed",
+            "attempted": mode,
+            "returncode": result.returncode,
+            "stderr_tail": result.stderr_tail[-500:],
+        }
+    context.log.info(f"Performance evidence {mode} at {PERFORMANCE_EVIDENCE_OUTPUT}")
+    return {"ok": True, "mode": mode, "path": PERFORMANCE_EVIDENCE_OUTPUT}
+
+
 def _run_cohort_builders(
     context: AssetExecutionContext,
     workspace: Path,
@@ -882,9 +938,14 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
 
     checkbook_delivery = _maybe_publish_checkbook_head(context, workspace, env, node)
     procurement_delivery = _maybe_publish_procurement_head(context, workspace, env, node)
+    # Same step on the 6h and 12h clocks. The catalog offer is the only
+    # publisher that reads this ignored document, so only that offer waits on it.
+    performance_evidence = _materialize_contract_performance_evidence(context, workspace, env, node)
     procurement_catalog_delivery = None
-    if summary["failed"]:
-        context.log.warning("Skipping procurement_catalog fenced publisher because cohort builders reported failures.")
+    if summary["failed"] or not performance_evidence["ok"]:
+        context.log.warning(
+            "Skipping procurement_catalog fenced publisher because a catalog input was not materialized."
+        )
     else:
         procurement_catalog_delivery = _maybe_publish_cohort_head(context, workspace, env, node, "procurement_catalog")
 
@@ -934,6 +995,7 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
             "checkbook_delivery": MetadataValue.json(checkbook_delivery or {}),
             "procurement_delivery": MetadataValue.json(procurement_delivery or {}),
             "procurement_catalog_delivery": MetadataValue.json(procurement_catalog_delivery or {}),
+            "performance_evidence": MetadataValue.json(performance_evidence),
         }
     )
 

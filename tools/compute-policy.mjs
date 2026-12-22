@@ -2365,7 +2365,13 @@ export function auditComputePolicy({
       });
       continue;
     }
-    if (!unit.heavyReasons.length) {
+    const importedReasons = importedHeavyReasons(
+      normalizedRoot,
+      withoutImportLines(unit.stripped),
+      analysis.bindings,
+      cache,
+    );
+    if (!unit.heavyReasons.length && !importedReasons.length) {
       violations.push({
         kind: "stale",
         message: `${validated.label} (${key}): caller no longer contains a heavy slow-language construct (stale exception)`,

@@ -200,6 +200,14 @@ class CohortPublisherHookTests(unittest.TestCase):
             return {"group_id": f"grp-{group}"}
 
         receipt_path = self.workspace / ".artifacts" / "procurement-producer-rebuild-receipt.json"
+        # The catalog offer waits for the performance-evidence document. This
+        # workspace stands in for one where that document was just rebuilt.
+        evidence = self.workspace / assets.PERFORMANCE_EVIDENCE_OUTPUT
+        evidence.parent.mkdir(parents=True, exist_ok=True)
+        evidence.write_text("{}\n", encoding="utf-8")
+        builder = self.workspace / assets.PERFORMANCE_EVIDENCE_BUILDER
+        builder.parent.mkdir(parents=True, exist_ok=True)
+        builder.write_text("// stub\n", encoding="utf-8")
 
         def rebuilt(command: list[str], **kwargs) -> StepResult:
             if command[1:2] == [assets.PROCUREMENT_REBUILD_TOOL]:

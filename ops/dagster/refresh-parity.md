@@ -92,7 +92,7 @@ Schedule frequency is the opportunity to run, not a replacement for cadence.
 | `agency-obligations` | H, C | 720 / 1440 | R2 |
 | `contracts-registered` | H, P | 24 / 1080 | R2 |
 | `contracts-payments` | H, P | 24 / 1080 | R2 |
-| `contracts-performance-evidence` | P acquisition, H dependent → D | 24 / 1080 | R2 |
+| `contracts-performance-evidence` | P materializes before the catalog offer (rebuild from registered contracts, or the served release); H dependent → D | 24 / 1080 | R2 |
 | `committee-graph` | M | 24 / 168 | R2 |
 | `community-board-geography` | H | 720 / 17520 | R2 |
 | `address-geography-refresh` | H | 24 / 336 | R2 |
