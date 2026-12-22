@@ -83,13 +83,16 @@ async function awardPage(search, rows) {
 
 const visible = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
-test("the open list is a thin document that leads with its records and ships no script of its own", () => {
+test("the open list is a thin document that leads with its records and ships only its island and collector scripts", () => {
   const { html, result } = openPage();
   assert.ok(Buffer.byteLength(html) <= 30 * 1024, `open list is ${Buffer.byteLength(html)} bytes`);
   assert.ok(result.results.length >= 3 && result.results.length <= CONTRACTS_PAGE_LIMIT);
   assert.doesNotMatch(html, /id="tab-money"|data-i18n=/, "the application shell is not copied into the response");
   const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map((match) => match[0]);
-  assert.deepEqual(scripts, ['<script type="module" src="/contracts_island.mjs">']);
+  assert.deepEqual(scripts, [
+    '<script type="module" src="/contracts_island.mjs">',
+    '<script type="module" src="/analytics.js?v=1.4.0">',
+  ]);
   assert.ok(html.indexOf('class="cap-row"') < 9000, "records begin near the top of the document");
   assert.match(html, /<a class="cap-hub-tab" href="\/browse\/contracts\/" aria-current="page" data-contracts-nav>Open RFPs<\/a>/);
 });
