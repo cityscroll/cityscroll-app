@@ -12,7 +12,7 @@
 // pages run no script and make no browser request to a data host.
 
 import { PEOPLE_ORGANIZATIONS_READ_MODEL_SCHEMAS } from "../capabilities/people_organizations.mjs";
-import { organizationsBrowseFromModel } from "../capabilities/people_organizations_provider.mjs";
+import { browseLoadedOrganizationsModel } from "../capabilities/people_organizations_provider.mjs";
 import { serializeCapabilityXml, wantsSemanticXml } from "../capabilities/semantic_view_projection.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import {
@@ -166,7 +166,7 @@ function browsePublishedModel(model, { kind, query = "" }) {
   for (let page = 0; page < ORGANIZATIONS_MAX_PAGES; page += 1) {
     let result;
     try {
-      result = organizationsBrowseFromModel(model, {
+      result = browseLoadedOrganizationsModel(model, {
         kind,
         ...(query ? { query } : {}),
         limit: ORGANIZATIONS_PAGE,
@@ -502,8 +502,10 @@ export async function handleVendorDirectory(request, env, ctx = null) {
   let cacheKey = null;
   if (edgeCache) {
     const cacheUrl = new URL("/vendors/", url.origin);
-    for (const [k, v] of [...url.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-      cacheUrl.searchParams.append(k, v);
+    // Only the filters the directory reads. A fixed order keeps the edge key
+    // stable without sorting the raw query string.
+    for (const key of ["agency", "page", "q"]) {
+      for (const value of url.searchParams.getAll(key)) cacheUrl.searchParams.append(key, value);
     }
     cacheUrl.searchParams.set("_fmt", asXml ? "xml" : "html");
     cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
