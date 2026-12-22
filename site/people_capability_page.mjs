@@ -99,6 +99,27 @@ export function peopleCapabilityInput(state) {
   };
 }
 
+/** Natural order so "Community Board 2" precedes "Community Board 10". */
+export function compareCommunityBoardLabels(left, right) {
+  return String(left ?? "").localeCompare(String(right ?? ""), undefined, { numeric: true, sensitivity: "base" });
+}
+
+/**
+ * Reorder community-board rows among themselves. Other kinds keep their
+ * positions so kind grouping and pagination cursors stay stable.
+ */
+export function orderCommunityBoardsNaturally(rows) {
+  const boards = rows
+    .filter((row) => row?.kind === "community-board")
+    .sort((left, right) => {
+      const byLabel = compareCommunityBoardLabels(left?.label, right?.label);
+      if (byLabel !== 0) return byLabel;
+      return String(left?.id ?? "").localeCompare(String(right?.id ?? ""));
+    });
+  let index = 0;
+  return rows.map((row) => (row?.kind === "community-board" ? boards[index++] : row));
+}
+
 function summarizeKinds(model) {
   const counts = { all: 0, hubs: 0 };
   const rows = Array.isArray(model?.rows) ? model.rows : [];
@@ -124,8 +145,11 @@ export async function loadPeoplePage(state, { readAsset } = {}) {
       const model = await response.json();
       kindCounts = summarizeKinds(model);
       modelGeneratedAt = model?.generated_at || null;
-      const effectiveModel = hubDefaultOnly && Array.isArray(model?.rows)
-        ? { ...model, rows: model.rows.filter((row) => PEOPLE_HUB_DEFAULT_KINDS.has(row?.kind)) }
+      const scopedRows = hubDefaultOnly && Array.isArray(model?.rows)
+        ? model.rows.filter((row) => PEOPLE_HUB_DEFAULT_KINDS.has(row?.kind))
+        : model?.rows;
+      const effectiveModel = Array.isArray(scopedRows)
+        ? { ...model, rows: orderCommunityBoardsNaturally(scopedRows) }
         : model;
       return organizationsBrowseFromModel(effectiveModel, input);
     },
