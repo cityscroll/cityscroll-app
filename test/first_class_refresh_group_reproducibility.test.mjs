@@ -130,5 +130,5 @@ test("the declared rebuild set covers the committed artifacts derived from refre
       assert.ok(coveredByPublishedPaths(output, paths), `${output} must be a published path`);
     }
   }
-  assert.deepEqual(registry.verification.map((entry) => entry.family).sort(), ["site-node", "worker"]);
+  assert.deepEqual(registry.verification.map((entry) => entry.family).sort(), ["site-node", "static-standards", "worker"]);
 });

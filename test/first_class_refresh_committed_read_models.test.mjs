@@ -33,6 +33,8 @@ import {
   verificationSpawnArgs,
   verifyFreshnessTests,
   hostedAdvanceableOutputs,
+  acquisitionDeferredRebuildInputs,
+  workflowGateCommands,
   describeRetirementViolations,
   retiredDatasetReaders,
   retiredDatasetsGatedOnTrackedCopy,
@@ -44,6 +46,7 @@ import { meetingPublicationFindings, missingAttachmentProof, unboundRollCalls } 
 import { warehouseRebuildBlockers } from "../tools/first_class_refresh.mjs";
 import { HOLD_PINNED_OUTPUTS, pinnedReleasePaths } from "../tools/lib/gated_release_outputs.mjs";
 import { resealAdvancedReleasePins } from "../tools/lib/refresh_publication.mjs";
+import { INPUT_RECEIPT_PATH } from "../tools/lib/procurement_release_input.mjs";
 import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -571,7 +574,14 @@ test("every site and Worker CI freshness test runs before refresh publication, i
   assert.ok(runsSiteGlob, "CI workflow must execute the full test/*.test.mjs glob (unsharded or sharded)");
   assert.match(workflow, /run: node --test\s+working-directory: worker/);
   const commands = verificationCommands(registry);
-  assert.deepEqual(commands.map((command) => command.family).sort(), ["site-node", "worker"]);
+  assert.deepEqual(commands.map((command) => command.family).sort(), ["site-node", "static-standards", "worker"]);
+  // The static-standards check gates run as the workflow states them, so a
+  // gate added to the family is verified before publication without an edit here.
+  const gates = commands.find((command) => command.family === "static-standards");
+  assert.deepEqual(gates.gates, workflowGateCommands(REPO_ROOT, registry));
+  const gateTools = new Set(gates.gates.map(([tool]) => tool));
+  for (const builder of workflowGateBuilders(REPO_ROOT)) assert.ok(gateTools.has(builder), `${builder} check gate is not verified`);
+  assert.ok(gateTools.has("tools/build_agency_entity_publication.mjs"));
   const site = commands.find((command) => command.family === "site-node");
   // The expansion reads the directory at execution time, not a frozen list of
   // today's failing tests. Future in-process freshness assertions run too.
@@ -1366,12 +1376,198 @@ test("verification preparation mirrors the derivations CI runs before its unit f
     .filter((step) => /^node tools\//.test(step.run?.trim() || ""))
     .map((step) => ({ name: step.name, run: step.run.trim() }));
   const registry = readRegistry(REPO_ROOT);
+  const preparations = registry.verification_preparation || [];
   assert.deepEqual(
-    (registry.verification_preparation || []).map((entry) => ({ name: entry.ci_step, run: `node ${entry.command.join(" ")}` })),
+    preparations.filter((entry) => entry.ci_step).map((entry) => ({ name: entry.ci_step, run: `node ${entry.command.join(" ")}` })),
     ciDerivations,
   );
   const pinned = pinnedReleasePaths(REPO_ROOT);
-  for (const entry of registry.verification_preparation) {
+  for (const entry of preparations.filter((entry) => entry.ci_step)) {
     for (const restored of entry.restores) assert.ok(pinned.has(restored), `${restored} is a pinned release path`);
+  }
+  // A preparation that mirrors a CI action runs in the action's position:
+  // after the pinned releases it reads are restored and before the derivations.
+  const order = preparations.map((entry) => entry.ci_action
+    ? steps.findIndex((step) => step.uses === entry.ci_action)
+    : steps.findIndex((step) => step.name === entry.ci_step));
+  assert.ok(order.every((index) => index >= 0), "every preparation names a CI step");
+  assert.deepEqual(order, [...order].sort((left, right) => left - right));
+  for (const entry of preparations.filter((entry) => entry.ci_action)) {
+    assert.ok(order[preparations.indexOf(entry)] > steps.findIndex((step) => step.uses === "./.github/actions/ensure-contracts-awards-release"));
+  }
+});
+
+test("verification builds the shared procurement model the way pull request CI does", () => {
+  // Regression for the first data pull request after the hold: the hosted run
+  // derived committed artifacts from a hydrated procurement release group
+  // whose Checkbook vintage was newer than the contracts and awards pin, while
+  // pull request CI builds the model from that pin. The comparative signal
+  // evaluation fingerprints the whole model, so its reproduction test failed.
+  const registry = readRegistry(REPO_ROOT);
+  const entry = registry.verification_preparation.find((row) => row.ci_action === "./.github/actions/ensure-procurement-read-model");
+  assert.ok(entry, "the procurement model preparation mirrors the CI action");
+  const action = readFileSync(path.join(REPO_ROOT, ".github/actions/ensure-procurement-read-model/action.yml"), "utf8");
+  // The action rebuilds offline with no arguments when its exact cache misses.
+  assert.match(action, new RegExp(`node "\\$source_dir/${entry.command[0].replaceAll(".", "\\.")}"\\n`));
+  assert.deepEqual(entry.command, ["tools/build_shared_procurement_read_model.mjs"]);
+  const cached = action.split("- name: Restore cached deterministic shared procurement read model")[1].split("key:")[0];
+  const cachedPaths = [...cached.matchAll(/\$\{\{ inputs\.source-dir \}\}\/(\S+)/g)].map((match) => match[1]);
+  assert.deepEqual(entry.restores, cachedPaths);
+  // CI never has a hydrated group's receipt; the builder would follow it.
+  assert.deepEqual(entry.sets_aside, [INPUT_RECEIPT_PATH]);
+  const comparative = registry.rebuild_sequence.find((step) => step.id === "comparative-evaluation");
+  assert.deepEqual(comparative.prepared_like_pull_request_ci, [entry.id]);
+});
+
+function preparedStepFixture() {
+  const root = mkdtempSync(path.join(tmpdir(), "first-class-prepared-step-"));
+  mkdirSync(path.join(root, "site/data"), { recursive: true });
+  mkdirSync(path.join(root, ".artifacts"), { recursive: true });
+  writeFileSync(path.join(root, "site/data/model.json"), "group\n");
+  writeFileSync(path.join(root, ".artifacts/hydrated.json"), "receipt\n");
+  writeFileSync(path.join(root, "build.mjs"), `
+    import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+    // Like the real builder: a hydrated receipt means "derive from the group".
+    const model = existsSync(".artifacts/hydrated.json") ? "group" : "checkout";
+    writeFileSync("site/data/model.json", model + "\\n");
+    mkdirSync("site/data/model", { recursive: true });
+    writeFileSync("site/data/model/shard-000.json", model + "\\n");
+  `);
+  writeFileSync(path.join(root, "evaluate.mjs"), `
+    import { readFileSync, writeFileSync } from "node:fs";
+    writeFileSync("site/evaluation.json", readFileSync("site/data/model.json"));
+  `);
+  const registry = {
+    schema: "cityscroll.committed_read_model_rebuild.v1",
+    published_paths: [{ path: "site", reason: "test fixture" }],
+    not_rebuilt: [],
+    verification_preparation: [{
+      id: "model",
+      command: ["build.mjs"],
+      sets_aside: [".artifacts/hydrated.json"],
+      restores: ["site/data/model.json", "site/data/model"],
+      reason: "test fixture",
+    }],
+    rebuild_sequence: [
+      { id: "evaluate", command: ["evaluate.mjs"], after: [], prepared_like_pull_request_ci: ["model"] },
+    ],
+  };
+  return { root, registry };
+}
+
+test("a rebuild step prepared like pull request CI reads the CI model, and the hydrated group comes back", async () => {
+  for (const runner of ["serial", "async"]) {
+    const { root, registry } = preparedStepFixture();
+    try {
+      const { results } = runner === "serial"
+        ? runRebuildSequence(registry, root, process.env, { isolatePublication: true, releasePins: new Map() })
+        : await runRebuildSequenceAsync(registry, root, process.env, { concurrency: 2 });
+      assert.deepEqual(results.map((row) => row.status), ["succeeded"]);
+      assert.equal(readFileSync(path.join(root, "site/evaluation.json"), "utf8"), "checkout\n");
+      assert.equal(readFileSync(path.join(root, "site/data/model.json"), "utf8"), "group\n");
+      assert.equal(readFileSync(path.join(root, ".artifacts/hydrated.json"), "utf8"), "receipt\n");
+      assert.equal(existsSync(path.join(root, "site/data/model")), false, "a file the preparation added is removed");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+  // Without the declaration the step reads the hydrated group's model.
+  const { root, registry } = preparedStepFixture();
+  try {
+    delete registry.rebuild_sequence[0].prepared_like_pull_request_ci;
+    runRebuildSequence(registry, root, process.env);
+    assert.equal(readFileSync(path.join(root, "site/evaluation.json"), "utf8"), "group\n");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+function checkGateFixture(receiptBytes) {
+  const root = mkdtempSync(path.join(tmpdir(), "first-class-check-gates-"));
+  mkdirSync(path.join(root, ".github/workflows"), { recursive: true });
+  mkdirSync(path.join(root, "tools"), { recursive: true });
+  mkdirSync(path.join(root, "site"), { recursive: true });
+  writeFileSync(path.join(root, ".github/workflows/ci.yml"), [
+    "jobs:",
+    "  unit:",
+    "    steps:",
+    "      - name: Committed receipt freshness",
+    "        if: matrix.family == 'static-standards'",
+    "        run: node tools/receipt.mjs --check",
+    "      - name: Another family",
+    "        if: matrix.family == 'site-node'",
+    "        run: node tools/other.mjs --check",
+    "",
+  ].join("\n"));
+  writeFileSync(path.join(root, "tools/receipt.mjs"), `
+    import { readFileSync } from "node:fs";
+    if (readFileSync("site/receipt.json", "utf8") !== readFileSync("site/publication.json", "utf8")) {
+      console.error("stale receipt");
+      process.exit(1);
+    }
+  `);
+  writeFileSync(path.join(root, "site/publication.json"), "pinned\n");
+  writeFileSync(path.join(root, "site/receipt.json"), receiptBytes);
+  const registry = {
+    gate_workflow: ".github/workflows/ci.yml",
+    gate_family: "static-standards",
+    verification: [{ family: "static-standards", workflow_check_gates: true }],
+  };
+  return { root, registry };
+}
+
+test("verification runs the static-standards check gates and fails a stale receipt beside pinned bytes", () => {
+  // Regression: the rebuild rewrote the agency entity publication receipt from
+  // a restamped input while the checkpoint put the pinned publication back.
+  // Verification ran only the site-node and Worker families, so the
+  // static-standards freshness gate first failed on the data pull request.
+  const fresh = checkGateFixture("pinned\n");
+  try {
+    assert.deepEqual(workflowGateCommands(fresh.root, fresh.registry), [["tools/receipt.mjs", "--check"]]);
+    assert.deepEqual(verifyFreshnessTests(fresh.registry, fresh.root, process.env), [{ family: "static-standards", status: "succeeded" }]);
+  } finally {
+    rmSync(fresh.root, { recursive: true, force: true });
+  }
+  const stale = checkGateFixture("restamped\n");
+  try {
+    const [row] = verifyFreshnessTests(stale.registry, stale.root, process.env);
+    assert.equal(row.status, "failed");
+    assert.match(row.reason, /check gates failed: tools\/receipt\.mjs --check/);
+  } finally {
+    rmSync(stale.root, { recursive: true, force: true });
+  }
+});
+
+test("a check gate that needs a shell is refused rather than approximated", () => {
+  const { root, registry } = checkGateFixture("pinned\n");
+  try {
+    writeFileSync(path.join(root, ".github/workflows/ci.yml"), [
+      "jobs:",
+      "  unit:",
+      "    steps:",
+      "      - name: Shell gate",
+      "        if: matrix.family == 'static-standards'",
+      "        run: node tools/receipt.mjs --check --base \"$BASE\"",
+      "",
+    ].join("\n"));
+    assert.throws(() => workflowGateCommands(root, registry), /needs a shell/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("the data pull request names rebuild inputs the acquisition step withheld", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "first-class-acquisition-hold-"));
+  try {
+    assert.deepEqual(acquisitionDeferredRebuildInputs(root), []);
+    mkdirSync(path.join(root, ".artifacts"));
+    writeFileSync(path.join(root, ".artifacts/first-class-refresh-receipt.json"), JSON.stringify({
+      deferred_rebuild_inputs: [{ path: "worker/src/data/passport_ei_graph.json", feeds: ["agency-entity-publication"] }],
+    }));
+    const [row] = acquisitionDeferredRebuildInputs(root);
+    assert.equal(row.path, "worker/src/data/passport_ei_graph.json");
+    assert.match(row.finding, /withheld rebuild input worker\/src\/data\/passport_ei_graph\.json \(pinned outputs: agency-entity-publication\)/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
 });

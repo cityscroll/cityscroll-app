@@ -16,6 +16,8 @@ import {
   namedHostedPinPublishers,
   pinRowHeldByRelease,
   deriveRebuildPinnedInputs,
+  hostedHoldSnapshots,
+  restoreHostedHold,
   restoreDeferredGatedInputs,
   restorePinnedReleaseBytes,
   snapshotDeclaredInputs,
@@ -70,8 +72,13 @@ test("every pinned output has hosted deferral or a named hosted publisher", () =
   assert.match(publisher, /manifest_files/);
   assert.match(publisher, /show-release/);
   assert.match(workflow, new RegExp(`${DEFER_GATED_PIN_INPUTS}: "1"`));
-  assert.match(refresh, /restoreDeferredGatedInputs/);
+  // The acquisition holds first-class inputs and rebuild-written inputs of a
+  // pinned output together (restoreHostedHold restores both through
+  // restoreDeferredGatedInputs) and names both in its receipt.
+  assert.match(refresh, /hostedHoldSnapshots\(hostedRoot, gatedIds\)/);
+  assert.match(refresh, /restoreHostedHold\(hostedRoot, holdSnaps\)/);
   assert.match(refresh, /deferred_pin_inputs/);
+  assert.match(refresh, /deferred_rebuild_inputs/);
   assert.match(runner, /lookup-tail-release-pin\.json/);
   assert.match(runner, /org-entity-geo-release-pin\.json/);
 
@@ -229,6 +236,27 @@ test("a rebuild-written input of a pinned output is deferred", () => {
     const restored = restoreDeferredGatedInputs(root, snaps);
     assert.deepEqual(restored.map((row) => row.path), [rel]);
     assert.equal(readFileSync(file, "utf8"), "{\"graph\":1}\n");
+  });
+});
+
+test("a hosted acquisition holds a rebuild-written input of a pinned output for its whole run", () => {
+  // Regression: the acquisition step's due entity-intelligence builder
+  // restamped the PASSPort graph from the pinned spine before the rebuild took
+  // its snapshot, so the rebuild "restored" the restamped bytes and the pinned
+  // agency entity publication failed its freshness gate on the data PR.
+  const rel = "worker/src/data/passport_ei_graph.json";
+  assert.ok(deriveRebuildPinnedInputs(ROOT).some((row) => row.path === rel));
+  withTempDirSync("acquisition-hold", (root) => {
+    const file = path.join(root, rel);
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, "{\"observed_on\":\"2026-12-10\"}\n");
+    const snaps = hostedHoldSnapshots(root, [], [{ path: rel, feeds: ["agency-entity-publication"] }]);
+    writeFileSync(file, "{\"observed_on\":\"2026-12-19\"}\n");
+    const { deferredPinInputs, deferredRebuildInputs } = restoreHostedHold(root, snaps);
+    assert.deepEqual(deferredPinInputs, []);
+    assert.deepEqual(deferredRebuildInputs.map((row) => [row.path, row.feeds]), [[rel, ["agency-entity-publication"]]]);
+    assert.match(deferredRebuildInputs[0].finding, /withheld rebuild input .*passport_ei_graph\.json \(pinned outputs: agency-entity-publication\)/);
+    assert.equal(readFileSync(file, "utf8"), "{\"observed_on\":\"2026-12-10\"}\n");
   });
 });
 

@@ -597,6 +597,41 @@ export function deferredGatedInputFinding(artifactId, feeds = null) {
   return `withheld ${artifactId}${suffix}: the warehouse data plane publishes the gated release and advances its pin before this input moves`;
 }
 
+export function deferredRebuildInputFinding(path, feeds = []) {
+  return `withheld rebuild input ${path} (pinned outputs: ${feeds.join(", ")}): the rebuild rewrote an input of a pinned release`;
+}
+
+/**
+ * What a hosted acquisition holds for its whole run. A first-class input of a
+ * pinned output is withheld by artifact id, and so is every other Git-tracked
+ * input of a pinned output: the due builders of an acquisition can rewrite one
+ * too (the entity-intelligence builder restamps the PASSPort graph from the
+ * pinned spine), and the rebuild that follows only holds what was on disk when
+ * it started.
+ */
+export function hostedHoldSnapshots(root, artifactIds, rebuildRows = deriveRebuildPinnedInputs(root)) {
+  const gated = gatedInputSnapshots(root, artifactIds);
+  const gatedPaths = new Set(gated.map((snap) => snap.path));
+  const rebuild = snapshotDeclaredInputs(root, (rebuildRows || []).filter((row) => !gatedPaths.has(row.path)));
+  return { gated, rebuild };
+}
+
+/** Restore a hosted hold and name every input it withheld. */
+export function restoreHostedHold(root, snaps) {
+  const deferredPinInputs = restoreDeferredGatedInputs(root, snaps?.gated).map((row) => ({
+    artifact_id: row.artifact_id,
+    path: row.path,
+    feeds: row.feeds || [],
+    finding: deferredGatedInputFinding(row.artifact_id, row.feeds),
+  }));
+  const deferredRebuildInputs = restoreDeferredGatedInputs(root, snaps?.rebuild).map((row) => ({
+    path: row.path,
+    feeds: row.feeds || [],
+    finding: deferredRebuildInputFinding(row.path, row.feeds || []),
+  }));
+  return { deferredPinInputs, deferredRebuildInputs };
+}
+
 export function snapshotDeclaredInputs(root, rows) {
   const snaps = [];
   const list = rows || [];

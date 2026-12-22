@@ -504,16 +504,30 @@ script publishes evidence pages whenever their source families refresh.
 The hosted Git refresh consumes pinned releases. It checks the input digests
 before acquisition, before rebuild and after verification. Pinned outputs stay
 at those release bytes for the whole rebuild: the derived-JSON step holds the
-families that emit them, and a Git-tracked file the rebuild itself writes is
-restored when it is an input of a pinned output. A rebuild step's
+families that emit them, and a Git-tracked file that is an input of a pinned
+output is held at the bytes the run started with. The acquisition step holds
+those inputs for its whole run as well, because its due builders can rewrite
+one before the rebuild starts (the entity-intelligence builder restamps the
+PASSPort graph the pinned agency entity publication reads), and both receipts
+name what they put back. A rebuild step's
 `keeps_release_outputs` declaration does not apply on this path: the
 checkpoint restores those release bytes too, so later builders and the gates
 read the release that pull request checks hydrate. Verification then runs on
 that restored tree, after the derivations pull request CI runs between
 hydrating the releases and its unit families (`verification_preparation` in
 `committed-read-models.json`, kept in step with `ci.yml` by
-`test/first_class_refresh_committed_read_models.test.mjs`). Those derived bytes
-exist only for the tests; the release bytes are restored before publication.
+`test/first_class_refresh_committed_read_models.test.mjs`). The first of those
+builds the shared procurement read model from the checkout's pinned inputs, as
+the `ensure-procurement-read-model` action does, with the hydrated group's input
+receipt set aside: a promoted group can seal the same spine, awards and MTA
+digests while carrying a newer Checkbook vintage than the contracts and awards
+pin. A rebuild step whose committed output depends on that exact model
+declares `prepared_like_pull_request_ci` and runs on the same prepared tree
+(the comparative signal evaluation fingerprints the whole model). Verification
+then runs every check-mode gate of the static-standards family as `ci.yml`
+states it, followed by the site-node and Worker test families. Those derived
+bytes exist only for the checks; the release and group bytes are restored
+before publication.
 A producer shared
 with a pinned dataset belongs to the warehouse, even when only its tracked
 sibling is due. The acquisition receipt records retained generations as
