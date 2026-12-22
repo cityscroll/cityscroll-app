@@ -191,7 +191,7 @@ class CohortPublisherHookTests(unittest.TestCase):
                 incumbent.op.compute_fn.decorated_fn(self._context())
             hook.assert_not_called()
 
-    def test_procurement_cohort_still_offers_procurement_catalog(self) -> None:
+    def test_procurement_cohort_does_not_offer_procurement_catalog(self) -> None:
         calls: list[str] = []
         summary_ok = {"succeeded": ["ok"], "failed": [], "skipped": [], "duration_s": 0.1}
 
@@ -226,7 +226,7 @@ class CohortPublisherHookTests(unittest.TestCase):
             mock.patch.object(assets, "run_step", side_effect=rebuilt),
         ):
             next(assets.cohort_procurement.op.compute_fn.decorated_fn(self._context()))
-        self.assertEqual(calls, ["procurement_catalog"])
+        self.assertEqual(calls, [])
 
 if __name__ == "__main__":
     unittest.main()
