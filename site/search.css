@@ -1,4 +1,4 @@
-.topic-search-document{max-width:1040px;margin:0 auto;padding:8px 0 34px}
+.topic-search-document{display:flex;flex-direction:column;max-width:1040px;margin:0 auto;padding:8px 0 34px}
 .topic-search-kicker{margin:0 0 5px;color:var(--oxblood);font:800 11px/1.2 ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .topic-search-head{max-width:760px;margin-bottom:18px}
 .topic-search-head h2{margin:0 0 7px;color:var(--ink);font:700 clamp(2rem,5vw,3.25rem)/1.03 var(--font-display);overflow-wrap:anywhere}
@@ -38,6 +38,18 @@
 .topic-search-enrichment{margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
 .topic-search-coverage{min-width:0;margin:22px 0 12px;padding-bottom:9px;border-bottom:3px solid var(--ink);color:var(--muted);font:12.5px/1.45 ui-sans-serif,system-ui,sans-serif}
 .topic-search-coverage[hidden]{display:none}
+/* Scope, coverage, and the family jump list render after the first frame.
+   Their height is reserved on the lanes, then cancelled with margins once
+   they show. Flex so those margins do not collapse into each other. */
+.topic-search-recent-region{padding-top:52px}
+.topic-search-scopebar:not([hidden]){box-sizing:border-box;height:52px;min-height:0;flex-shrink:0;margin:0 0 -52px;overflow:auto}
+.topic-search-coverage:not([hidden]){box-sizing:border-box;height:72px;min-height:0;flex-shrink:0;margin:0 0 -72px;overflow:auto}
+.topic-search-family-nav:not([hidden]){box-sizing:border-box;height:220px;min-height:0;flex-shrink:0;margin:72px 0 -292px;overflow:auto}
+.topic-search-lanes{padding-top:292px}
+@media (min-width:681px){
+  .topic-search-family-nav:not([hidden]){height:156px;margin:72px 0 -228px}
+  .topic-search-lanes{padding-top:228px}
+}
 .topic-search-coverage p{margin:0}
 .topic-search-coverage p strong{color:var(--ink);font-size:13px}
 .topic-search-coverage ul{display:grid;gap:3px;margin:5px 0 0;padding:0;list-style:none}
@@ -55,9 +67,9 @@
 .topic-search-family-nav-item[data-state="error"]{border-color:var(--oxblood);color:var(--oxblood)}
 .topic-search-family-nav-label{overflow-wrap:anywhere}
 .topic-search-family-nav-status{color:var(--muted);font-weight:650;overflow-wrap:anywhere}
-.topic-search-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;min-width:0}
+.topic-search-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:34rem;gap:18px;min-width:0}
 .topic-search-lanes[hidden]{display:none}
-.topic-search-lane{min-width:0;padding:15px;background:var(--card);border:1px solid var(--rule);border-radius:9px;box-shadow:var(--shadow)}
+.topic-search-lane{min-width:0;overflow:auto;padding:15px;background:var(--card);border:1px solid var(--rule);border-radius:9px;box-shadow:var(--shadow)}
 .topic-search-lane-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid var(--rule)}
 .topic-search-lane-head h3{margin:0;color:var(--ink);font:700 22px/1.1 var(--font-display);overflow-wrap:anywhere}
 .topic-search-lane-head p{margin:5px 0 0;color:var(--muted);font:13px/1.4 ui-sans-serif,system-ui,sans-serif}
