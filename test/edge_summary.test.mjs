@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
@@ -6,6 +7,7 @@ import {
   entityPivotRouteStatus,
   normalizeEdgeSummaryRecord,
   rankEdgeSummaryRecords,
+  readerAsOfDate,
   renderEdgeSummaryProvenance,
   renderEdgeSummaryRail,
 } from "../site/edge_summary.mjs";
@@ -136,10 +138,40 @@ test("matched edges link with typed accessible metadata while names never mint r
 
   assert.match(html, /<a class="edge-summary-link" href="\/notices\/20260805001\?as_of=2026-08-11"/);
   assert.match(html, /aria-label="related meetings and hearings; Available: 1 record"/);
-  assert.match(html, /as of 2026-08-11/);
+  assert.match(html, /as of Aug 11, 2026/);
+  assert.doesNotMatch(html, /as of 2026-08-11T/);
   assert.doesNotMatch(html, /scope:|universe:|entity ref:/);
   assert.doesNotMatch(html, /href="[^"]*5261/);
   assert.match(html, /data-edge-state="matched"/);
+});
+
+test("coverage chips show a calendar date instead of a raw timestamp", () => {
+  assert.equal(readerAsOfDate("2026-12-10T23:16:02.690Z"), "Dec 10, 2026");
+  assert.equal(readerAsOfDate("2025-09-17"), "Sep 17, 2025");
+  assert.equal(readerAsOfDate("not a date"), "not a date");
+  const html = renderEdgeSummaryRail([{
+    edge_type: "sits_on_parcel",
+    relation_label: "disposition",
+    target_kind: "notice",
+    target_name: "Property",
+    count: 1,
+    state: "matched",
+    href: "#parcel-biography-property",
+    as_of: "2026-12-10T23:16:02.690Z",
+  }]);
+  assert.match(html, /aria-label="Data as of Dec 10, 2026"/);
+  assert.match(html, />as of Dec 10, 2026</);
+  assert.doesNotMatch(html, /2026-12-10T23:16/);
+  assert.match(html, /edge-summary-freshness/);
+});
+
+test("committed parcel pages keep calendar freshness chips and a wrapping header row", () => {
+  const html = readFileSync(new URL("../site/parcels/1000960001/index.html", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../site/civic-documents.css", import.meta.url), "utf8");
+  assert.match(html, /as of Dec 1, 2026/);
+  assert.doesNotMatch(html, /class="edge-summary-as-of"[^>]*>as of \d{4}-\d{2}-\d{2}T/);
+  assert.match(css, /\.edge-summary-freshness\{[^}]*flex-wrap:wrap/);
+  assert.match(css, /\.edge-summary-rail>h2\{[^}]*flex-wrap:wrap/);
 });
 
 test("held destinations stay unlinked without destination-verification disclaimer slop", () => {

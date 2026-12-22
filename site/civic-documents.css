@@ -1977,8 +1977,9 @@ select {
 }
 
 /* Evidence-bearing edge provenance — subtle warrant chips + inspector */
-.edge-summary-freshness{display:inline-flex;gap:.35rem;margin-inline-start:.5rem;vertical-align:middle;font-size:.68rem;font-weight:500;letter-spacing:0;text-transform:none}
-.edge-summary-as-of{display:inline-flex;align-items:center;border:1px solid var(--color-border);border-radius:999px;padding:1px 6px;color:var(--color-text-muted);font-size:.68rem;font-weight:500;line-height:1.2;white-space:nowrap}
+.edge-summary-rail>h2{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;max-width:100%}
+.edge-summary-freshness{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;max-width:100%;flex:1 1 auto;min-width:0;vertical-align:middle;font-size:.68rem;font-weight:500;letter-spacing:0;text-transform:none}
+.edge-summary-as-of{display:inline-flex;align-items:center;max-width:100%;border:1px solid var(--color-border);border-radius:999px;padding:1px 6px;color:var(--color-text-muted);font-size:.68rem;font-weight:500;line-height:1.2;white-space:nowrap}
 .node-record-why {
   display: inline;
   margin: 0;
