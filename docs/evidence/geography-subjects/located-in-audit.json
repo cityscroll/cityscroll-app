@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.geography_located_in_audit.v1",
-  "polygon_memberships": 6665,
-  "unique_geography_pairs": 6665,
-  "public_edges": 7588,
+  "polygon_memberships": 6824,
+  "unique_geography_pairs": 6824,
+  "public_edges": 7748,
   "evidence_only_edges": 78,
   "reconciled": true,
   "by_lens": {
@@ -84,9 +84,9 @@
       }
     },
     "meetings": {
-      "polygon_memberships": 5397,
-      "unique_geography_pairs": 5397,
-      "public_edges": 6331,
+      "polygon_memberships": 5556,
+      "unique_geography_pairs": 5556,
+      "public_edges": 6491,
       "evidence_only_edges": 67,
       "reconciled": true,
       "by_method": {
@@ -96,29 +96,29 @@
           "total": 1838
         },
         "cd_intersects_council": {
-          "public": 3241,
+          "public": 3259,
           "evidence_only": 37,
-          "total": 3278
+          "total": 3296
         },
         "parcel_membership": {
-          "public": 1170,
+          "public": 1302,
           "evidence_only": 0,
-          "total": 1170
+          "total": 1302
         },
         "matter_body_borough": {
-          "public": 56,
+          "public": 61,
           "evidence_only": 0,
-          "total": 56
-        },
-        "venue_line": {
-          "public": 5,
-          "evidence_only": 0,
-          "total": 5
+          "total": 61
         },
         "matter_title_place": {
-          "public": 19,
+          "public": 25,
           "evidence_only": 0,
-          "total": 19
+          "total": 25
+        },
+        "venue_line": {
+          "public": 4,
+          "evidence_only": 0,
+          "total": 4
         },
         "stamped": {
           "public": 0,
@@ -137,8 +137,8 @@
         }
       },
       "by_tier": {
-        "strong": 6321,
-        "derived": 10,
+        "strong": 6482,
+        "derived": 9,
         "weak": 67
       }
     },
@@ -187,7 +187,7 @@
       "land": 3,
       "property": 0,
       "rules": 91,
-      "meetings": 12,
+      "meetings": 10,
       "money": 42
     },
     "virtual": {
@@ -201,7 +201,7 @@
       "land": 0,
       "property": 0,
       "rules": 0,
-      "meetings": 34,
+      "meetings": 16,
       "money": 212
     }
   },
