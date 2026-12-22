@@ -497,6 +497,7 @@ function missingRunId(sourceId, at) {
  * | --- | --- | --- |
  * | `monitor-missing` | the scheduler heartbeat is absent or older than the expected number of slots | unchanged by anything a contract declares — daily scheduler liveness is deliberately independent from source cadence, so a weekly source still requires the daily heartbeat to prove its next acquisition is intentionally not due |
  * | `acquisition-missing` | the contract declares an explicit owned acquisition cadence (`freshness_contract.acquisition_cadence_days`, or `acquisition_cadence_days`) and the evidence clock it is measured against is older than that cadence | the contract declares no acquisition cadence — publisher cadence prose is never read as one, because publisher-side freshness is judged by the live source-contract check against `max_stale_days` |
+ * | `active-release-unreadable` | the served release for a published acquisition could not be read | the served release was read, including a release served from a group head |
  *
  * The evidence clock for `acquisition-missing` is `acquired_at`. Other
  * `checked_acquired` contracts can also use a newer `checked_at`.
@@ -516,17 +517,22 @@ export function evaluateFreshnessWatchdog(contract, observation = {}, options = 
   const acquiredAt = acquisitionEvidenceAt(contract, observation);
   const acquisitionAgeDays = acquiredAt ? (Date.parse(now) - Date.parse(acquiredAt)) / 86_400_000 : Infinity;
   if (dueDays != null && acquisitionAgeDays > dueDays) reasons.push("acquisition-missing");
+  if (options.activeReleaseUnreadable) reasons.push("active-release-unreadable");
 
   const status = reasons.length ? "STALE" : "CURRENT";
   const missingReceipts = reasons.map((reason) => ({
     schema: ACQUISITION_RECEIPT_SCHEMA,
     source_contract_id: contract.id,
     observed_at: now,
-    status: reason === "monitor-missing" ? "failed" : "held",
+    status: reason === "acquisition-missing" ? "held" : "failed",
     run_id: missingRunId(contract.id, now),
     publisher_clock_basis: null,
     publisher_updated_at: null,
-    event_kind: reason === "monitor-missing" ? "scheduler-heartbeat" : "acquisition-cadence",
+    event_kind: reason === "monitor-missing"
+      ? "scheduler-heartbeat"
+      : reason === "active-release-unreadable"
+        ? "active-release-unreadable"
+        : "acquisition-cadence",
     state: reason,
   }));
   return {
@@ -702,6 +708,7 @@ export function buildSourceHealthObservations(registry, inputs = {}) {
       now: asOf,
       schedulerHeartbeat,
       expectedSchedulerSlots: inputs.expectedSchedulerSlots || 2,
+      activeReleaseUnreadable: (inputs.unreadablePublishedAcquisitions || []).includes(contract.id),
     });
     const row = {
       source_id: contract.id,
@@ -1227,6 +1234,7 @@ export async function loadWatchdogSourceHealthInputs(root, registry, options = {
   const inputs = loadSourceHealthInputs(root, registry, options);
   const artifacts = new Map((registry.first_class_artifacts || []).map((artifact) => [artifact.id, artifact]));
   const sources = new Set((registry.contracts || []).map(({ id }) => id));
+  const unreadablePublishedAcquisitions = [];
   const releases = await Promise.all(Object.entries(PUBLISHED_ACQUISITION_SOURCES)
     .filter(([sourceId]) => sources.has(sourceId) && (!options.sourceId || options.sourceId === sourceId))
     .map(async ([sourceId, { artifactId, datasetId }]) => {
@@ -1234,7 +1242,10 @@ export async function loadWatchdogSourceHealthInputs(root, registry, options = {
       if (artifact?.source_contract_id !== sourceId) return null;
       try {
         const active = await readPublishedAcquisition(artifact, datasetId, options);
-        if (!active?.receipt || (options.asOf && Date.parse(active.receipt.observed_at) > Date.parse(options.asOf))) return null;
+        if (!active?.receipt || (options.asOf && Date.parse(active.receipt.observed_at) > Date.parse(options.asOf))) {
+          unreadablePublishedAcquisitions.push(sourceId);
+          return null;
+        }
         return {
           ...active.receipt,
           adapter: "activated-r2-source-acquisition",
@@ -1242,11 +1253,13 @@ export async function loadWatchdogSourceHealthInputs(root, registry, options = {
           production_provenance: { release: active.release, sha256: active.digest },
         };
       } catch {
+        unreadablePublishedAcquisitions.push(sourceId);
         return null;
       }
     }));
   // Immutable build pins and warehouse proof copies may lag the active R2
-  // channel. A failed read leaves the watchdog without that acquisition.
+  // channel. A failed read is a watchdog failure, not a missing clock.
+  inputs.unreadablePublishedAcquisitions = unreadablePublishedAcquisitions;
   inputs.warehouseReceipts = [
     ...inputs.warehouseReceipts.filter(({ source_id }) => !Object.hasOwn(PUBLISHED_ACQUISITION_SOURCES, source_id)),
     ...releases.filter(Boolean),

@@ -346,7 +346,7 @@ test("the due producer and watchdog follow the active R2 acquisition proof acros
       const response = await fetchImpl(url);
       return url.endsWith("/oath_trial_calendar.json") ? new Response("{}", { headers: response.headers }) : response;
     });
-    assert.deepEqual(corrupt[oathId].freshness_watchdog.reason_codes, ["acquisition-missing"]);
+    assert.deepEqual(corrupt[oathId].freshness_watchdog.reason_codes, ["acquisition-missing", "active-release-unreadable"]);
     assert.ok(!corrupt[oathId].operator.acquisition_receipts.some(({ clock_kind }) => clock_kind === "acquisition"));
   });
 });

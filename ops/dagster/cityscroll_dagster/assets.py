@@ -1205,6 +1205,15 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
         acquisition_results = (read_json_if_exists(workspace / receipt_path) or {}).get("sources")
         if not isinstance(acquisition_results, list):
             raise RuntimeError("The source acquisition preparation receipt is missing")
+        preparation_failures = {
+            "active_release_unreadable",
+            "active_inputs_unreadable",
+            "refresh_failed",
+        }
+        failed = [row for row in acquisition_results if row.get("status") in preparation_failures]
+        if failed:
+            detail = ", ".join(f"{row.get('source_contract_id')} {row.get('status')}" for row in failed)
+            raise RuntimeError(f"Published source acquisition failed: {detail}")
         # The catalog pass excludes these three dataset IDs. Each acquired
         # dataset uses the same publisher and channel writer lock as the catalog.
         single_args = r2_args[r2_args.index("--r2-api-bucket"):]
@@ -1220,6 +1229,7 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
                 result = run_step(
                     [
                         node, "tools/publish_data_release.mjs", *single_args,
+                        "--advance-owned-group",
                         "--dataset", dataset, *paths,
                         "--expected-previous-release", source["active_release"].split("@", 1)[1],
                         "--observed-at", source["receipt"]["observed_at"],

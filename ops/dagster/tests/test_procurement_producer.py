@@ -333,6 +333,7 @@ class ProcurementProducerChainTest(unittest.TestCase):
         catalog, refresh, publish = chain.commands
         self.assertIn("--skip-published-source-acquisitions", catalog)
         self.assertEqual(_script(refresh), "tools/refresh_published_source_acquisitions.mjs")
+        self.assertIn("--advance-owned-group", publish)
         self.assertEqual(_flag(publish, "--dataset"), "oath-trial-calendar")
         self.assertEqual(_flag(publish, "--path"), fixture_path)
         self.assertEqual(_flag(publish, "--expected-previous-release"), "fixture-old-release")
@@ -341,6 +342,16 @@ class ProcurementProducerChainTest(unittest.TestCase):
             [row["status"] for row in result.metadata["source_acquisition_results"].value],
             ["acquisition_not_advanced", "published", "not_due"],
         )
+
+    def test_unreadable_active_release_fails_the_catalog_step(self) -> None:
+        os.environ["CITYSCROLL_R2_PUBLISH_CHANNEL"] = "production"
+        chain = RecordedChain(source_acquisitions=[
+            {"source_contract_id": "oath-trial-calendar", "status": "active_release_unreadable"},
+            {"source_contract_id": "sbs-certified-business-list", "status": "not_due"},
+        ])
+        with mock.patch.object(assets, "run_step", chain), self.assertRaisesRegex(RuntimeError, "active_release_unreadable"):
+            assets.r2_full_catalog_publish(build_asset_context())
+        self.assertEqual(len(chain.commands), 2)
 
     def test_reused_tree_never_stages_from_receipts_an_earlier_run_left(self) -> None:
         artifacts = self.workspace / ".artifacts"

@@ -16,6 +16,18 @@ import {
 
 const ROOT = resolve(import.meta.dirname, "..");
 
+// A missing active release used to be recorded and skipped. The civic job
+// then exited 0, so acquisition stopped with no signal.
+export const ACQUISITION_PREPARATION_FAILURES = new Set([
+  "active_release_unreadable",
+  "active_inputs_unreadable",
+  "refresh_failed",
+]);
+
+export function acquisitionPreparationFailure(rows) {
+  return rows.find((row) => ACQUISITION_PREPARATION_FAILURES.has(row.status)) || null;
+}
+
 function place(root, path, bytes) {
   mkdirSync(dirname(join(root, path)), { recursive: true });
   writeFileSync(join(root, path), bytes);
@@ -146,4 +158,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     procurementReceipt,
   });
   place(ROOT, receiptPath, `${JSON.stringify({ sources: rows }, null, 2)}\n`);
+  const failure = acquisitionPreparationFailure(rows);
+  if (failure) {
+    console.error(`published source acquisition failed: ${failure.source_contract_id} ${failure.status}`);
+    process.exitCode = 1;
+  }
 }

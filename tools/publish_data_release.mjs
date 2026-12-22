@@ -43,6 +43,7 @@ import {
   GroupReleaseError,
   promoteReleaseGroup,
   rollbackReleaseGroup,
+  stageGroupMemberAdvance,
   stageReleaseGroup,
 } from "./lib/data_release_group.mjs";
 import { withWriterLock } from "./lib/data_release_writer_lock.mjs";
@@ -714,6 +715,7 @@ function parseCli(argv) {
     verifyBytes: false,
     skipGroupMembers: false,
     skipPublishedSourceAcquisitions: false,
+    advanceOwnedGroup: false,
     expectedPreviousRelease: null,
     receiptOut: null,
     lockDir: null,
@@ -754,6 +756,7 @@ function parseCli(argv) {
       parsed.skipDatasets.push(datasetId);
     }
     else if (arg === "--skip-published-source-acquisitions") parsed.skipPublishedSourceAcquisitions = true;
+    else if (arg === "--advance-owned-group") parsed.advanceOwnedGroup = true;
     else if (arg === "--expected-previous-release") {
       parsed.expectedPreviousRelease = argv[++i];
       if (!parsed.expectedPreviousRelease || parsed.expectedPreviousRelease.startsWith("--")) {
@@ -921,6 +924,58 @@ async function main() {
 
   if (!opts.datasetId || !opts.paths.length) {
     throw new Error("specify --dataset <id> and at least one --path <file-or-dir>, or --registry <json>");
+  }
+  if (opts.advanceOwnedGroup) {
+    const channelDoc = await store.getJson(channelKeyFor(opts.channel));
+    const owner = activeGroupOwning(channelDoc, opts.datasetId);
+    if (owner) {
+      const producerCommit = opts.producerCommit
+        || spawnSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout.trim();
+      const staged = await stageGroupMemberAdvance({
+        store,
+        rootDir,
+        channel: opts.channel,
+        datasetId: opts.datasetId,
+        paths: opts.paths,
+        observedAt: opts.observedAt || new Date().toISOString(),
+        expectedPreviousRelease: opts.expectedPreviousRelease,
+        producerCommit,
+        runId: opts.runId,
+      });
+      if (!staged.changed) {
+        emit({
+          dataset_id: opts.datasetId,
+          release_id: staged.release_id,
+          group_name: staged.group_name,
+          group_id: staged.group_id,
+          changed: false,
+        }, opts.receiptOut);
+        return;
+      }
+      try {
+        const promoted = await promoteReleaseGroup({
+          ...groupSwitch,
+          groupName: staged.group_name,
+          groupId: staged.group_id,
+        });
+        emit({
+          dataset_id: opts.datasetId,
+          release_id: staged.release_id,
+          group_name: staged.group_name,
+          group_id: promoted.group_id,
+          changed: true,
+          status: promoted.status,
+        }, opts.receiptOut);
+      } catch (error) {
+        if (error instanceof GroupReleaseError && error.receipt) {
+          emit({ ...error.receipt, dataset_id: opts.datasetId }, opts.receiptOut);
+          process.exitCode = 1;
+          return;
+        }
+        throw error;
+      }
+      return;
+    }
   }
   const receipt = await underLock(() => publishDatasetRelease({
     datasetId: opts.datasetId,
