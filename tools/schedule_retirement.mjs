@@ -14,6 +14,23 @@ export const ROLLBACK_SCHEMA = "cityscroll.schedule_retirement_rollback.v1";
 export const JOURNAL_SCHEMA = "cityscroll.schedule_retirement_journal.v1";
 export const ROLLBACK_VERSION = 1;
 export const SUPERSEDED_TRIGGERS = Object.freeze(["hosted-all-tier", "warehouse-data-pr"]);
+// The environment variable each caller uses to name the decision file. The
+// hosted workflow fills it from a repository variable and the warehouse tail
+// from the orchestrator's environment. Unset keeps every schedule.
+export const DECISION_ENV = "CITYSCROLL_RETIREMENT_DECISION";
+// Each gate caller names its surface. A surface is skipped only when the plan
+// removes that surface's own trigger.
+export const SURFACE_TRIGGERS = Object.freeze({
+  hosted: "hosted-all-tier",
+  warehouse: "warehouse-data-pr",
+});
+const SURFACE_LABELS = Object.freeze({
+  hosted: "hosted refresh",
+  warehouse: "warehouse data pull request",
+});
+// Runner events that check out proposed code. A decision read under one of
+// them is evaluated as a pull-request workspace whatever the file declares.
+const PROPOSED_CODE_EVENTS = new Set(["pull_request", "pull_request_target", "merge_group"]);
 export const VERIFY_COMMANDS = Object.freeze([
   "node --test test/schedule_retirement.test.mjs",
   "node tools/schedule_retirement.mjs --verify",
@@ -209,6 +226,46 @@ function readJson(file) {
   return JSON.parse(readFileSync(file, "utf8"));
 }
 
+function flagValue(args, name) {
+  const index = args.indexOf(name);
+  if (index < 0) return undefined;
+  const value = args[index + 1];
+  return typeof value === "string" && !value.startsWith("--") ? value : "";
+}
+
+// Decide whether one surface's schedule is skipped. Every path that cannot
+// prove a verified deployed retirement returns deactivate false: no decision
+// named, a blank path, an unknown surface, an unreadable or malformed file, a
+// pull-request workspace, or a plan that does not remove this surface's
+// trigger. A warning is returned only when a named decision could not be
+// evaluated, so a quiet default stays quiet.
+export function evaluateWorkflowGate({ args = [], env = {}, read = readJson, root = ROOT } = {}) {
+  const requested = flagValue(args, "--surface");
+  const surface = requested === undefined ? "hosted" : requested;
+  const label = SURFACE_LABELS[surface] || "schedule";
+  const named = flagValue(args, "--decision");
+  const decisionPath = String(named === undefined ? env[DECISION_ENV] ?? "" : named).trim();
+  const retained = (extra = {}) => ({ deactivate: false, surface, plan: null, warning: null, ...extra });
+  if (!decisionPath) return retained();
+  const trigger = Object.hasOwn(SURFACE_TRIGGERS, surface) ? SURFACE_TRIGGERS[surface] : null;
+  if (!trigger) {
+    return retained({ warning: `unknown surface; ${label} stays scheduled (${surface || "none named"})` });
+  }
+  try {
+    const input = read(path.resolve(root, decisionPath));
+    if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("decision is not an object");
+    if (input.workspace == null || PROPOSED_CODE_EVENTS.has(env.GITHUB_EVENT_NAME)) input.workspace = "pull_request";
+    const plan = planRetirement(input);
+    return retained({
+      plan,
+      deactivate: plan.deactivate === true && Array.isArray(plan.removed) && plan.removed.includes(trigger),
+    });
+  } catch (error) {
+    const detail = error instanceof Error && error.message ? error.message : "invalid decision";
+    return retained({ warning: `evaluation failed; ${label} stays scheduled (${detail})` });
+  }
+}
+
 function emitDeactivate(value) {
   const line = `deactivate=${value ? "true" : "false"}`;
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${line}\n`);
@@ -234,24 +291,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   } else if (args.includes("--verify")) {
     for (const line of VERIFY_COMMANDS) console.log(line);
   } else if (args.includes("--workflow-gate")) {
-    const decisionFlag = args.indexOf("--decision");
-    const decisionPath = decisionFlag >= 0 ? args[decisionFlag + 1] : process.env.CITYSCROLL_RETIREMENT_DECISION;
-    if (!decisionPath) {
-      emitDeactivate(false);
-    } else {
-      try {
-        const input = readJson(path.resolve(ROOT, decisionPath));
-        if (input.workspace == null) input.workspace = "pull_request";
-        const plan = planRetirement(input);
-        console.error(JSON.stringify(journal(plan)));
-        emitDeactivate(plan.deactivate === true);
-      } catch (error) {
-        const detail = error instanceof Error && error.message ? error.message : "invalid decision";
-        warnEvaluation(`evaluation failed; hosted refresh stays scheduled (${detail})`);
-        emitDeactivate(false);
-        process.exitCode = 0;
-      }
-    }
+    const gate = evaluateWorkflowGate({ args, env: process.env });
+    if (gate.plan) console.error(JSON.stringify(journal(gate.plan)));
+    if (gate.warning) warnEvaluation(gate.warning);
+    emitDeactivate(gate.deactivate);
+    process.exitCode = 0;
   } else {
     console.log(JSON.stringify(shell({ status: "inert", readback: "operational" })));
   }

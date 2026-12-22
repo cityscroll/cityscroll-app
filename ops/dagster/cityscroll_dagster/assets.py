@@ -80,6 +80,10 @@ OPTIONAL_REFRESH_BUDGET_S = 120 * 60
 PROCUREMENT_START_MARGIN_S = 15 * 60
 OPTIONAL_REFRESH_CUTOFF_TAG = "cityscroll/optional_refresh_cutoff"
 WAREHOUSE_DATA_PR_DATE_TAG = "cityscroll/warehouse_data_pr_date"
+# The delivery tail's retirement gate reads its decision file from this variable.
+RETIREMENT_DECISION_ENV = "CITYSCROLL_RETIREMENT_DECISION"
+# The line the delivery tail prints when the gate verified a retirement.
+WAREHOUSE_DATA_PR_RETIRED_MARKER = "warehouse data PR trigger retired for proven cohorts"
 OPTIONAL_REFRESH_DATASETS = {
     "open-notice-document-listings": "open-notice-document-listings",
     "open-procurement-documents": "open-procurement-documents",
@@ -1478,6 +1482,23 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
         return MaterializeResult(metadata={"status": "gap", "step": command, "reason": type(error).__name__})
 
 
+def _forward_retirement_decision(env: dict[str, str]) -> str:
+    """Hand a configured retirement decision path to the delivery tail's gate.
+
+    The gate alone decides whether the decision is verified; this only settles
+    what it is asked to read. A blank value is removed so the tail keeps its
+    shipped default, and a home-relative path is expanded because an
+    environment file is not read by a shell. A path that is still relative is
+    resolved by the gate against the checkout it runs from.
+    """
+    configured = env.get(RETIREMENT_DECISION_ENV, "").strip()
+    if not configured:
+        env.pop(RETIREMENT_DECISION_ENV, None)
+        return "unset"
+    env[RETIREMENT_DECISION_ENV] = str(Path(configured).expanduser())
+    return "configured"
+
+
 @asset(
     group_name="publish",
     retry_policy=RetryPolicy(max_retries=0),
@@ -1497,6 +1518,7 @@ def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
             "CITYSCROLL_REPO": str(resolve_base_repo()),
             "FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS": str(75 * 60 * 1000),
         })
+        decision = _forward_retirement_decision(env)
         workspace = resolve_staging_workspace()
         _require_owner_epoch(workspace, env, "publish")
         result = run_step(
@@ -1509,9 +1531,16 @@ def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
         )
         if result.returncode:
             context.log.warning(f"Warehouse data pull request exited {result.returncode}: {result.stderr_tail}")
-            return MaterializeResult(metadata={"status": "gap", "exit_code": result.returncode})
+            return MaterializeResult(metadata={
+                "status": "gap", "exit_code": result.returncode, "retirement_decision": decision,
+            })
         context.log.info(result.stdout_tail)
-        return MaterializeResult(metadata={"status": "completed"})
+        retired = WAREHOUSE_DATA_PR_RETIRED_MARKER in result.stdout_tail.splitlines()
+        return MaterializeResult(metadata={
+            "status": "completed",
+            "retirement_decision": decision,
+            "retirement": "deactivated" if retired else "retained",
+        })
     except (OSError, ValueError, subprocess.TimeoutExpired) as error:
         context.log.warning(f"Warehouse data pull request stopped ({type(error).__name__})")
         return MaterializeResult(metadata={"status": "gap", "reason": type(error).__name__})

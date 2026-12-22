@@ -68,6 +68,12 @@ jobs:
         with:
           node-version: 22
       - id: gate
+        env:
+          # A repository variable names the retirement decision file on main.
+          # It is passed as environment, never spliced into the command. Unset,
+          # missing, unreadable, or unverified evidence reports
+          # deactivate=false and the refresh below runs on its schedule.
+          CITYSCROLL_RETIREMENT_DECISION: ${{ vars.CITYSCROLL_RETIREMENT_DECISION }}
         run: node tools/schedule_retirement.mjs --workflow-gate --surface hosted
 
   refresh:
