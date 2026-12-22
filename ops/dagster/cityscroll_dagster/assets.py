@@ -647,9 +647,9 @@ def _materialize_contract_performance_evidence(
 ) -> dict[str, Any]:
     """Leave the procurement_catalog performance-evidence document in the workspace.
 
-    A failure is reported and does not raise. The caller uses it only to skip
-    the procurement_catalog offer. The checkbook and procurement publishers,
-    and the asset result the catalog publication depends on, still proceed.
+    A failure is reported and does not raise. The procurement_catalog leaf
+    reads this result and skips its offer. The checkbook and procurement
+    publishers, and this asset, still proceed.
     """
     output = workspace / PERFORMANCE_EVIDENCE_OUTPUT
     if not (workspace / PERFORMANCE_EVIDENCE_BUILDER).is_file():
@@ -938,16 +938,10 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
 
     checkbook_delivery = _maybe_publish_checkbook_head(context, workspace, env, node)
     procurement_delivery = _maybe_publish_procurement_head(context, workspace, env, node)
-    # Same step on the 6h and 12h clocks. The catalog offer is the only
-    # publisher that reads this ignored document, so only that offer waits on it.
+    # The catalog offer is its own leaf. This step only leaves the ignored
+    # performance-evidence document for that leaf to read. A later refusal
+    # cannot fail this asset or skip the catalog publication that depends on it.
     performance_evidence = _materialize_contract_performance_evidence(context, workspace, env, node)
-    procurement_catalog_delivery = None
-    if summary["failed"] or not performance_evidence["ok"]:
-        context.log.warning(
-            "Skipping procurement_catalog fenced publisher because a catalog input was not materialized."
-        )
-    else:
-        procurement_catalog_delivery = _maybe_publish_cohort_head(context, workspace, env, node, "procurement_catalog")
 
     census_status = "not_applicable"
     passed = True
@@ -988,13 +982,13 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
         )],
         metadata={
             "builders_succeeded": MetadataValue.int(len(summary["succeeded"])),
+            "builders_failed": MetadataValue.int(len(summary["failed"])),
             "duration_s": MetadataValue.float(round(rebuild.duration_s + summary["duration_s"], 2)),
             "rebuilt_members": MetadataValue.json(rebuilt.get("members") or []),
             "replaced_consumer_input": MetadataValue.json(rebuilt.get("consumer_handoff") or {}),
             "promoted_group_id": MetadataValue.text(promoted_group_id or "dry-run"),
             "checkbook_delivery": MetadataValue.json(checkbook_delivery or {}),
             "procurement_delivery": MetadataValue.json(procurement_delivery or {}),
-            "procurement_catalog_delivery": MetadataValue.json(procurement_catalog_delivery or {}),
             "performance_evidence": MetadataValue.json(performance_evidence),
         }
     )
@@ -1319,6 +1313,15 @@ def _parcels_published(metadata: dict[str, Any]) -> str | None:
     return None
 
 
+def _procurement_catalog_inputs_ready(metadata: dict[str, Any]) -> str | None:
+    if metadata.get("builders_failed"):
+        return "cohort builders reported failures"
+    evidence = metadata.get("performance_evidence") or {}
+    if not isinstance(evidence, dict) or not evidence.get("ok"):
+        return "performance evidence was not materialized"
+    return None
+
+
 def _cohort_publish_asset(
     group: str,
     upstream: AssetsDefinition,
@@ -1368,11 +1371,17 @@ cohort_meetings_publish = _cohort_publish_asset("meetings", cohort_meetings, _bu
 cohort_entity_geo_publish = _cohort_publish_asset("entity_geo", cohort_entity_geo_lookup, _builders_clean)
 cohort_civic_publish = _cohort_publish_asset("civic", r2_full_catalog_publish, lambda metadata: None)
 cohort_land_use_publish = _cohort_publish_asset("land_use", r2_parcel_spines, _parcels_published)
+cohort_procurement_catalog_publish = _cohort_publish_asset(
+    "procurement_catalog",
+    cohort_procurement,
+    _procurement_catalog_inputs_ready,
+)
 COHORT_PUBLISH_ASSETS = [
     cohort_meetings_publish,
     cohort_entity_geo_publish,
     cohort_civic_publish,
     cohort_land_use_publish,
+    cohort_procurement_catalog_publish,
 ]
 
 

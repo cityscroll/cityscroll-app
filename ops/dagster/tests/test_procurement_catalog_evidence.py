@@ -2,7 +2,8 @@
 
 The performance-evidence document is ignored by Git. The step rebuilds it when
 the registered-contract projection is present and otherwise copies the release
-the data plane serves. A failure skips only the procurement_catalog offer.
+the data plane serves. cohort_procurement records that result and does not
+offer the group. The leaf step skips the offer when the document is absent.
 """
 from __future__ import annotations
 
@@ -177,24 +178,24 @@ class ProcurementCatalogEvidenceTests(unittest.TestCase):
         written = json.loads((self.workspace / OUTPUT).read_text())
         self.assertEqual(written["rows"][0]["prime_contract_id"], "BUILT-1")
         self.assertNotEqual((self.workspace / OUTPUT).read_bytes(), self.served)
-        catalog.assert_called_once()
-        self.assertTrue(self.catalog_offered)
-        missing = [alias for alias, present in self.present_at_offer.items() if not present]
-        self.assertEqual(missing, [])
-        self.assertEqual(self.present_at_offer["contracts-performance-evidence"], True)
+        catalog.assert_not_called()
+        self.assertFalse(self.catalog_offered)
+        self.assertTrue((self.workspace / OUTPUT).is_file())
+        for alias, path in PROCUREMENT_CATALOG_ALIASES.items():
+            self.assertTrue((self.workspace / path).is_file(), alias)
         checkbook.assert_called_once()
         procurement.assert_called_once()
-        self.assertEqual(result.metadata["procurement_catalog_delivery"].value["members"], 15)
+        self.assertNotIn("procurement_catalog_delivery", result.metadata)
+        self.assertEqual(result.metadata["builders_failed"].value, 0)
 
     def test_restores_the_served_release_when_contracts_are_absent(self) -> None:
         self._seed_other_aliases(include_contracts=False)
         result, checkbook, procurement, catalog = self._run()
         self.assertEqual(result.metadata["performance_evidence"].value["mode"], "restored")
         self.assertEqual((self.workspace / OUTPUT).read_bytes(), self.served)
-        catalog.assert_called_once()
-        self.assertTrue(self.present_at_offer["contracts-performance-evidence"])
-        absent = [alias for alias, present in self.present_at_offer.items() if not present]
-        self.assertEqual(absent, ["contracts-registered"])
+        catalog.assert_not_called()
+        self.assertTrue((self.workspace / OUTPUT).is_file())
+        self.assertFalse((self.workspace / PROCUREMENT_CATALOG_ALIASES["contracts-registered"]).is_file())
         checkbook.assert_called_once()
         procurement.assert_called_once()
 
@@ -209,7 +210,7 @@ class ProcurementCatalogEvidenceTests(unittest.TestCase):
         procurement.assert_called_once()
         self.assertEqual(result.metadata["checkbook_delivery"].value["status"], "noop")
         self.assertEqual(result.metadata["procurement_delivery"].value["status"], "noop")
-        self.assertEqual(result.metadata["procurement_catalog_delivery"].value, {})
+        self.assertFalse(result.metadata["performance_evidence"].value["ok"])
 
 
 if __name__ == "__main__":

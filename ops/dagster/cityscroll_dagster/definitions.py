@@ -32,6 +32,7 @@ from cityscroll_dagster.assets import (
     cohort_meetings,
     cohort_meetings_publish,
     cohort_procurement,
+    cohort_procurement_catalog_publish,
     r2_full_catalog_publish,
     r2_gap_refresh,
     r2_parcel_spines,
@@ -74,6 +75,8 @@ procurement_fast_refresh_job = define_asset_job(
         r2_pinned_inputs,
         warehouse_priority_acquire,
         cohort_procurement,
+        # A catalog refusal fails this leaf only. Nothing after cohort_procurement waits on it.
+        cohort_procurement_catalog_publish,
     ),
     description="High-cadence isolated procurement refresh + R2 release-group promotion (6h cadence).",
     tags=SINGLE_WRITER_RUN_TAGS,

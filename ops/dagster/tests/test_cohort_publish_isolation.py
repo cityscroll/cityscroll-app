@@ -41,11 +41,20 @@ def _flag(command: list[str], name: str) -> str | None:
 class FixtureCommands:
     """Stands in for `run_step` and plays every command of the full job."""
 
-    def __init__(self, publisher: Path, heads: Path, *, refuse: str | None = None, fail_builder: str | None = None):
+    def __init__(
+        self,
+        publisher: Path,
+        heads: Path,
+        *,
+        refuse: str | None = None,
+        fail_builder: str | None = None,
+        evidence_output: Path | None = None,
+    ):
         self.publisher = str(publisher)
         self.heads = heads
         self.refuse = refuse
         self.fail_builder = fail_builder
+        self.evidence_output = evidence_output
         self.commands: list[list[str]] = []
 
     def _result(self, command: list[str], returncode: int = 0, stdout: str = "") -> StepResult:
@@ -60,6 +69,10 @@ class FixtureCommands:
             return self._result(command, stdout="c" * 40)
         if script == self.publisher:
             return self._cohort_publish(command)
+        if script == assets.PERFORMANCE_EVIDENCE_BUILDER and self.evidence_output is not None:
+            self.evidence_output.parent.mkdir(parents=True, exist_ok=True)
+            self.evidence_output.write_text("{}\n", encoding="utf-8")
+            return self._result(command)
         if script == self.fail_builder:
             return self._result(command, returncode=1)
         if script == assets.PROCUREMENT_REBUILD_TOOL:
@@ -143,7 +156,7 @@ class CohortPublishIsolationTest(unittest.TestCase):
         ):
             os.environ.pop(name, None)
 
-    def _run(self, commands: FixtureCommands):
+    def _run_job(self, commands: FixtureCommands, job, schedule: str):
         head = {"group_id": "fixture"}
         descriptor = {"members": [{"dataset_id": "money-award-links", "observed_at": OBSERVED_AT}]}
         responses = [io.BytesIO(json.dumps(payload).encode("utf-8")) for payload in (head, descriptor)]
@@ -154,15 +167,18 @@ class CohortPublishIsolationTest(unittest.TestCase):
             mock.patch.object(assets, "assert_loaded_code_current"),
             mock.patch.object(assets.urllib.request, "urlopen", side_effect=responses),
         ):
-            result = defs.resolve_job_def(full_civic_refresh_job.name).execute_in_process(
+            result = defs.resolve_job_def(job.name).execute_in_process(
                 instance=instance,
                 raise_on_error=False,
                 tags={
                     assets.OPTIONAL_REFRESH_CUTOFF_TAG: CUTOFF,
-                    "dagster/schedule_name": "full_civic_12h_schedule",
+                    "dagster/schedule_name": schedule,
                 },
             )
         return instance, result
+
+    def _run(self, commands: FixtureCommands):
+        return self._run_job(commands, full_civic_refresh_job, "full_civic_12h_schedule")
 
     def _head(self, group: str) -> str:
         return json.loads((self.heads / f"{group}.json").read_text(encoding="utf-8"))["group_id"]
@@ -252,6 +268,63 @@ class CohortPublishIsolationTest(unittest.TestCase):
         for key in expected:
             self.assertTrue(full.graph.has_node_named(key))
             self.assertFalse(fast.graph.has_node_named(key))
+        catalog = "cohort_procurement_catalog_publish"
+        node = graph.get(AssetKey(catalog))
+        self.assertEqual({k.to_user_string() for k in node.parent_keys}, {"cohort_procurement"})
+        self.assertFalse(node.child_keys)
+        self.assertTrue(full.graph.has_node_named(catalog))
+        self.assertTrue(fast.graph.has_node_named(catalog))
+
+    def test_procurement_catalog_refusal_leaves_cohort_procurement_green(self) -> None:
+        """Arm procurement_catalog, force a refusal, and keep both clocks' dependents."""
+        builder = self.workspace / assets.PERFORMANCE_EVIDENCE_BUILDER
+        builder.parent.mkdir(parents=True, exist_ok=True)
+        builder.write_text("// fixture\n", encoding="utf-8")
+        os.environ["CITYSCROLL_COHORT_PUBLISHER_GROUPS"] = "procurement_catalog"
+        FixtureCommands._write(self.heads / "procurement_catalog.json", {"group_id": f"{INCUMBENT}-procurement_catalog"})
+        dependents = ("r2_full_catalog_publish", "r2_parcel_spines", "r2_gap_refresh")
+        clocks = (
+            (definitions.procurement_fast_refresh_job, "procurement_6h_schedule", ()),
+            (full_civic_refresh_job, "full_civic_12h_schedule", dependents),
+        )
+        for job, schedule, downstream in clocks:
+            with self.subTest(schedule=schedule):
+                FixtureCommands._write(
+                    self.heads / "procurement_catalog.json",
+                    {"group_id": f"{INCUMBENT}-procurement_catalog"},
+                )
+                evidence = self.workspace / assets.PERFORMANCE_EVIDENCE_OUTPUT
+                evidence.unlink(missing_ok=True)
+                commands = FixtureCommands(
+                    self.publisher,
+                    self.heads,
+                    refuse="procurement_catalog",
+                    evidence_output=evidence,
+                )
+                instance, result = self._run_job(commands, job, schedule)
+                self.assertFalse(result.success)
+                failures = result.get_step_failure_events()
+                self.assertEqual([e.step_key for e in failures], ["cohort_procurement_catalog_publish"])
+                self.assertIn(
+                    "procurement_catalog fenced publication refused: epoch_not_transferred",
+                    failures[0].step_failure_data.error.message,
+                )
+                self.assertEqual(commands.publisher_groups(), ["procurement_catalog"])
+                succeeded = {e.step_key for e in result.get_step_success_events()}
+                self.assertIn("cohort_procurement", succeeded)
+                for step in downstream:
+                    self.assertIn(step, succeeded)
+                self.assertEqual(self._head("procurement_catalog"), f"{INCUMBENT}-procurement_catalog")
+                sensor_context = build_run_status_sensor_context(
+                    sensor_name=notify_on_run_failure.name,
+                    dagster_event=result.get_run_failure_event(),
+                    dagster_instance=instance,
+                    dagster_run=result.dagster_run,
+                ).for_run_failure()
+                with mock.patch.object(definitions.subprocess, "run") as notify:
+                    notify_on_run_failure(sensor_context)
+                notify.assert_called_once()
+                self.assertIn(job.name, notify.call_args.args[0][-1])
 
 
 if __name__ == "__main__":

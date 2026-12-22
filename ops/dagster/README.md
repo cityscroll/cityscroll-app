@@ -102,18 +102,18 @@ schedules.
 
 The remaining five cohort release groups (`meetings`, `entity_geo`, `land_use`,
 `civic`, and `procurement_catalog`) share one opt-in hook
-(`_maybe_publish_cohort_head`). `procurement_catalog` is offered from
-`cohort_procurement`. Before that offer, the same step materializes
-`site/data/analytics_performance_evidence.json`. The file is not in Git. When
-the registered-contract projection is already in the workspace, the analytical
+(`_maybe_publish_cohort_head`). Each group is offered from its own leaf step.
+`cohort_procurement` materializes `site/data/analytics_performance_evidence.json`
+and records whether that document is usable. The file is not in Git. When the
+registered-contract projection is already in the workspace, the analytical
 performance-evidence builder writes a fresh document. Otherwise the builder
 copies the release the public data plane is serving and keeps it only when the
-response digest matches the body. If that document is not materialized, only
-the `procurement_catalog` offer is skipped. The checkbook publisher, the
-procurement publisher, and this step's own result still complete, so the
-incumbent catalog publication is unchanged. The procurement fast clock and the
-full civic clock both run this step. The other four groups are offered from
-their own leaf steps in
+response digest matches the body. If that document is not materialized, the
+`procurement_catalog` leaf skips its offer. The checkbook publisher, the
+procurement publisher, and `cohort_procurement` still complete, so a catalog
+refusal cannot fail that asset or skip the full catalog publication that
+depends on it. The procurement fast clock and the full civic clock both run
+the leaf. The other four groups are offered from their own leaf steps in
 `full_civic_refresh_job`, each after the asset whose output it publishes:
 
 | Step | Runs after | Offers the group only when |
@@ -122,6 +122,7 @@ their own leaf steps in
 | `cohort_entity_geo_publish` | `cohort_entity_geo_lookup` | its builders reported no failure in this run |
 | `cohort_civic_publish` | `r2_full_catalog_publish` | the catalog publication materialized in this run |
 | `cohort_land_use_publish` | `r2_parcel_spines` | the parcel directory was published in this run |
+| `cohort_procurement_catalog_publish` | `cohort_procurement` | this run's builders reported no failure and performance evidence was materialized |
 
 No asset depends on these steps. A refusal fails only that step, so the catalog,
 parcel and optional refresh publications still run, the run is reported as
@@ -146,7 +147,8 @@ publication with a non-scheduled run key without consuming any due slot. A
 scheduled run passes admission `scheduled` and the schedule name. Refusals raise a non-retryable
 `Failure`; `no_due_slot` no-ops succeed cleanly. [The cohort hook tests](tests/test_cohort_publisher.py)
 cover every group and refusal path, and [the isolation tests](tests/test_cohort_publish_isolation.py)
-run the full job with each of the four groups refusing in turn.
+run the full job with each of the four civic groups refusing in turn, and run
+both clocks with `procurement_catalog` armed and refusing.
 
 ## Producer commit
 
