@@ -8,6 +8,7 @@ The score is from the layout-shift API on a fixture, not from live data.
 from __future__ import annotations
 
 import json
+import sys
 import threading
 import time
 import unittest
@@ -15,9 +16,11 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-from playwright.sync_api import sync_playwright
-
 REPO = Path(__file__).resolve().parents[1]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
+from tools.cityscroll_browser import sync_playwright
 SITE = REPO / "site"
 CLS_LIMIT = 0.1
 VIEWPORTS = ((390, 844), (1280, 800))
