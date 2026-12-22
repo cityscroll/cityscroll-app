@@ -11,6 +11,8 @@
 // same objects as semantic XML, so the HTML and `?format=xml` cannot drift. The
 // pages run no script and make no browser request to a data host.
 
+import { PEOPLE_ORGANIZATIONS_READ_MODEL_SCHEMAS } from "../capabilities/people_organizations.mjs";
+import { organizationsBrowseFromModel } from "../capabilities/people_organizations_provider.mjs";
 import { serializeCapabilityXml, wantsSemanticXml } from "../capabilities/semantic_view_projection.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import {
@@ -32,6 +34,11 @@ export const VENDOR_DIRECTORY_SCHEMA = "cityscroll.vendor_directory.v1";
 export const VENDOR_DIRECTORY_PAGE_SIZE = 25;
 export const VENDOR_DIRECTORY_REGISTERED_SIZE = 10;
 const ORGANIZATIONS_READ_MODEL = "https://api.cityscroll.org/people-organizations";
+// Same published artifact the people directory reads. The HTTP browse adapter
+// reports unavailable when it cannot load this file; the directory then reads
+// the artifact itself so vendor rows still render.
+const ORGANIZATIONS_MODEL_PATH = "/data/people_organizations_read_model.json";
+const ORGANIZATIONS_MODEL_URL = `https://cityscroll.org${ORGANIZATIONS_MODEL_PATH}`;
 const ORGANIZATIONS_PAGE = 100;
 const ORGANIZATIONS_MAX_PAGES = 5;
 const QUERY_MAX = 80;
@@ -92,6 +99,10 @@ function organizationsUrl(env, params) {
   return url;
 }
 
+function browseUsable(result) {
+  return Boolean(result && result.availability !== "unavailable" && Array.isArray(result.results));
+}
+
 async function readVendorRows(env, query) {
   const rows = [];
   let cursor = "";
@@ -101,7 +112,70 @@ async function readVendorRows(env, query) {
       organizationsUrl(env, { kind: "vendor", q: query, limit: ORGANIZATIONS_PAGE, cursor }),
       "organizations.browse@1",
     );
-    if (!result || !Array.isArray(result.results)) return page === 0 ? null : { ...first, results: rows };
+    if (!browseUsable(result)) return page === 0 ? null : { ...first, results: rows };
+    first ||= result;
+    rows.push(...result.results);
+    cursor = clean(result.pagination?.next_cursor, 400);
+    if (!result.pagination?.truncated || !cursor) break;
+  }
+  return { ...first, results: rows };
+}
+
+async function parseOrganizationsModel(response) {
+  if (!response?.ok) return null;
+  const type = response.headers?.get?.("content-type") || "";
+  if (/\btext\/html\b/i.test(type)) return null;
+  try {
+    const model = await response.json();
+    if (!model || !Array.isArray(model.rows)) return null;
+    if (!PEOPLE_ORGANIZATIONS_READ_MODEL_SCHEMAS.includes(model.schema)) return null;
+    return model;
+  } catch {
+    return null;
+  }
+}
+
+async function loadOrganizationsModel(env, requestUrl) {
+  const origin = requestUrl ? new URL(requestUrl).origin : "https://cityscroll.org";
+  if (typeof env?.ASSETS?.fetch === "function") {
+    try {
+      const response = await env.ASSETS.fetch(new Request(`${origin}${ORGANIZATIONS_MODEL_PATH}`, {
+        headers: { Accept: "application/json" },
+      }));
+      const model = await parseOrganizationsModel(response);
+      if (model) return model;
+    } catch {
+      // The published file may still be reachable at its public URL.
+    }
+  }
+  try {
+    const response = await fetch(ORGANIZATIONS_MODEL_URL, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(6000),
+    });
+    return await parseOrganizationsModel(response);
+  } catch {
+    return null;
+  }
+}
+
+function browsePublishedModel(model, { kind, query = "" }) {
+  const rows = [];
+  let cursor = "";
+  let first = null;
+  for (let page = 0; page < ORGANIZATIONS_MAX_PAGES; page += 1) {
+    let result;
+    try {
+      result = organizationsBrowseFromModel(model, {
+        kind,
+        ...(query ? { query } : {}),
+        limit: ORGANIZATIONS_PAGE,
+        ...(cursor ? { cursor } : {}),
+      });
+    } catch {
+      return page === 0 ? null : { ...first, results: rows };
+    }
+    if (!browseUsable(result)) return page === 0 ? null : { ...first, results: rows };
     first ||= result;
     rows.push(...result.results);
     cursor = clean(result.pagination?.next_cursor, 400);
@@ -125,14 +199,25 @@ function analysisUrl(env) {
  * agency rows that name the agency filter, and, for the unfiltered directory,
  * the largest registered values.
  */
-export async function readVendorDirectory(env, { query = "", agency = "" } = {}) {
+export async function readVendorDirectory(env, { query = "", agency = "", requestUrl = "" } = {}) {
   const wantsRegistered = !query && !agency;
-  const [vendors, agencies, registered] = await Promise.all([
+  let [vendors, agencies] = [null, null];
+  const registeredPromise = wantsRegistered ? readJson(analysisUrl(env), "contracts.analysis@1") : Promise.resolve(null);
+  [vendors, agencies] = await Promise.all([
     readVendorRows(env, query),
     readJson(organizationsUrl(env, { kind: "agency", limit: ORGANIZATIONS_PAGE }), "organizations.browse@1"),
-    wantsRegistered ? readJson(analysisUrl(env), "contracts.analysis@1") : Promise.resolve(null),
   ]);
-  return { vendors, agencies, registered };
+  if (!browseUsable(vendors)) {
+    const model = await loadOrganizationsModel(env, requestUrl);
+    if (model) {
+      const modelVendors = browsePublishedModel(model, { kind: "vendor", query });
+      if (browseUsable(modelVendors)) {
+        vendors = modelVendors;
+        if (!browseUsable(agencies)) agencies = browsePublishedModel(model, { kind: "agency" });
+      }
+    }
+  }
+  return { vendors, agencies, registered: await registeredPromise };
 }
 
 // ── View ─────────────────────────────────────────────────────────────────
@@ -432,7 +517,7 @@ export async function handleVendorDirectory(request, env, ctx = null) {
   const query = clean(url.searchParams.get("q"), QUERY_MAX);
   const agency = clean(url.searchParams.get("agency"), 200);
   const page = Number.parseInt(url.searchParams.get("page") || "1", 10);
-  const reads = await readVendorDirectory(env, { query, agency });
+  const reads = await readVendorDirectory(env, { query, agency, requestUrl: request.url });
   const view = buildVendorDirectoryView({ query, agency, page }, reads);
   const response = respond(request, {
     unavailable: view.state === "unavailable",

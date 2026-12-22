@@ -225,6 +225,55 @@ test("a search reaches the capability as a query and the registered ranking is n
   });
 });
 
+test("the directory uses the published organizations model when the browse adapter is unavailable", async () => {
+  const model = {
+    schema: "cityscroll.people_organizations_read_model.v2",
+    generated_at: "2026-12-21T00:00:00Z",
+    row_kinds: ["vendor", "agency"],
+    relation_states: ["published"],
+    counts: { vendor: 1, agency: 1 },
+    rows: [
+      {
+        kind: "vendor",
+        id: "vendor:stem:ACME",
+        label: "Acme Supplies LLC",
+        href: "/vendors/ACME/",
+        entity_ref: "vendor:stem:ACME",
+        relation_state: "published",
+        award_count: 4,
+        agency_count: 1,
+        agency_ids: ["agency:id:parks"],
+        search_text: "acme supplies",
+      },
+      {
+        kind: "agency",
+        id: "agency:id:parks",
+        label: "Parks",
+        href: "/agencies/parks/",
+        relation_state: "published",
+        search_text: "parks",
+      },
+    ],
+  };
+  await withReads(async () => new Response("down", { status: 503 }), async () => {
+    const env = edgeEnv();
+    env.ASSETS = {
+      fetch: async (request) => {
+        const url = new URL(String(request.url));
+        if (url.pathname === "/data/people_organizations_read_model.json") return Response.json(model);
+        return new Response("<title>shell</title>", { status: 200, headers: { "content-type": "text/html" } });
+      },
+    };
+    const response = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/"), env);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /Acme Supplies LLC/);
+    assert.match(html, /href="\/vendors\/ACME\/"/);
+    assert.match(html, /data-vendor-directory-state="available"/);
+    assert.doesNotMatch(html, /could not be read/);
+  });
+});
+
 test("an unavailable read answers 503 uncached", async () => {
   await withReads(async () => new Response("down", { status: 503 }), async () => {
     const response = await edgeWorker.fetch(new Request("https://cityscroll.org/vendors/"), edgeEnv());
