@@ -1,0 +1,110 @@
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join, posix } from "node:path";
+import { gzipSync, gunzipSync } from "node:zlib";
+import { hasConfiguredCartoBasemapKey } from "../site/carto_basemap.mjs";
+import { codePrefix, stampDocument } from "../site/pages_edge.mjs";
+
+const marker = "__STATIC_CODE_ROOT__";
+const archive = "static-code-history.bin";
+const digest = value => createHash("sha256").update(value).digest("hex");
+const codePath = /^(?!data\/|wincitywork\/|_worker\.js$|pages_edge\.mjs$)(?:[\w.-]+\/)*[\w.-]+\.(?:m?js|css)$/i;
+
+// Relative imports inherit the version directory. Resolve root imports and
+// imports that climb above the original root against the unprefixed layout.
+function template(path, source, paths, cartoKey) {
+  if (cartoKey && /(^|\/)carto_basemap\.mjs$/.test(path)) {
+    if (!hasConfiguredCartoBasemapKey(cartoKey)) throw new Error("Invalid public basemap key");
+    const declaration = 'export const CARTO_BASEMAP_API_KEY = "";';
+    if (!source.includes(declaration)) throw new Error("Missing basemap declaration");
+    source = source.replace(declaration, `export const CARTO_BASEMAP_API_KEY = ${JSON.stringify(cartoKey)};`);
+  }
+  if (path === "i18n.js") {
+    if (!source.includes('const assetPath = "/" + path.replace')) throw new Error("Missing dictionary loader");
+    return source.replace('const assetPath = "/" + path.replace', `const assetPath = "${marker}/" + path.replace`);
+  }
+  if (path.startsWith("i18n/")) return source;
+  // Non-code resources resolved relative to import.meta.url stay at their
+  // original locations (including map glyphs and the data tree).
+  source = source.replace(/new URL\((["'])([./][\w./-]+)\1,\s*import\.meta\.url/g,
+    (whole, quote, url) => paths.has(posix.resolve("/", dirname(path), url).slice(1))
+      ? whole : `new URL(${quote}${posix.resolve("/", dirname(path), url)}${quote}, import.meta.url`);
+  return source.replace(/(["'`])((?!\/\/)[\w./-]+\.(?:m?js|css))\1/g, (whole, quote, url) => {
+    const target = posix.resolve("/", url.startsWith(".") ? dirname(path) : "", url);
+    if (!paths.has(target.slice(1))) return whole;
+    if (url.startsWith(".") && !posix.join(dirname(path), url).startsWith("../")) return whole;
+    return quote + marker + target + quote;
+  });
+}
+
+// Only the production deploy imports its predecessor. No publisher reads,
+// credentials or network dependency for local, preview or required CI builds.
+export async function previousCode(env = process.env, get = fetch) {
+  if (env.GITHUB_WORKFLOW !== "Deploy Cloudflare Pages" || env.GITHUB_REF !== "refs/heads/main"
+      || env.GITHUB_REPOSITORY !== "cityscroll/cityscroll-app") return null;
+  const response = await get(`https://cityscroll.pages.dev/${archive}`, {
+    redirect: "error", cache: "no-store", signal: AbortSignal.timeout(60000),
+  });
+  if (response.status !== 200) throw new Error(`Cannot retain previous code: HTTP ${response.status}`);
+  // Pre-versioning Pages serves the HTML shell for unknown paths.
+  if (response.headers.get("content-type")?.startsWith("text/html")) {
+    const shell = await response.text();
+    if (!shell.includes("app/main.mjs") || shell.includes(codePrefix)) throw new Error("Missing published code archive");
+    return null;
+  }
+  return Buffer.from(await response.arrayBuffer());
+}
+
+export function stampStaticAssets(root, { previous, now = 0, cartoKey } = {}) {
+  if (!Number.isFinite(now)) throw new Error("Invalid code retention clock");
+  const files = readdirSync(root, { recursive: true }).sort();
+  const paths = new Set(files.filter(path => codePath.test(path) && !path.includes("..")));
+  const blobs = new Map();
+  const manifest = {};
+  for (const path of paths) {
+    const body = template(path, readFileSync(join(root, path), "utf8"), paths, cartoKey);
+    manifest[path] = digest(body);
+    blobs.set(manifest[path], body);
+  }
+  const version = digest(JSON.stringify(manifest));
+  const prefix = codePrefix + version;
+  // Start the grace period on replacement, even for a long-lived deploy.
+  // Deduplicate unchanged source across all generations in the handoff.
+  const generations = [{ version, manifest }];
+  if (previous) {
+    const [older, bodies] = JSON.parse(gunzipSync(previous, { maxOutputLength: 128 << 20 }));
+    if (!older.length) throw new Error("Empty code archive");
+    for (const old of older) {
+      const until = old.until ?? now + 26 * 3600_000;
+      if (old.version === version || until <= now) continue;
+      if (digest(JSON.stringify(old.manifest)) !== old.version) throw new Error("Invalid code manifest");
+      generations.push({ ...old, until });
+      for (const hash of Object.values(old.manifest)) {
+        if (blobs.has(hash)) continue;
+        if (digest(bodies[hash]) !== hash) throw new Error("Invalid archived code");
+        blobs.set(hash, bodies[hash]);
+      }
+    }
+  }
+  for (const generation of generations) {
+    const base = codePrefix + generation.version;
+    for (const [path, hash] of Object.entries(generation.manifest)) {
+      if (!codePath.test(path) || path.includes("..")) throw new Error("Invalid code path");
+      const output = join(root, base, path);
+      mkdirSync(dirname(output), { recursive: true });
+      writeFileSync(output, blobs.get(hash).replaceAll(marker, base));
+    }
+  }
+  writeFileSync(join(root, archive), gzipSync(JSON.stringify([generations, Object.fromEntries(blobs)])));
+  const edge = join(root, "pages_edge.mjs");
+  const source = readFileSync(edge, "utf8");
+  if (!source.includes('"__STATIC_CODE_PATHS__"')) throw new Error("Missing edge code marker");
+  writeFileSync(edge, source.replace('"__STATIC_CODE_PATHS__"', JSON.stringify([prefix, ...paths])));
+  for (const path of files.filter(path => path.endsWith(".html"))) {
+    const file = join(root, path);
+    const html = readFileSync(file, "utf8");
+    const stamped = stampDocument(html, prefix, paths, "/" + path);
+    if (html !== stamped) writeFileSync(file, stamped);
+  }
+  return prefix;
+}
