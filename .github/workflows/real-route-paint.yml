@@ -1,0 +1,59 @@
+# Measures the deployed public routes on a throttled phone profile.
+# This job reports. It is not a pull-request or merge-queue check, so a miss
+# does not block merges. A median slower than the named baseline fails the job.
+
+name: Real route paint
+
+on:
+  schedule:
+    - cron: "43 6 * * *"
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Deploy Cloudflare Pages
+      - Deploy worker
+    types:
+      - completed
+
+permissions:
+  contents: read
+
+concurrency:
+  group: real-route-paint
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    name: Throttled phone paint
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - uses: ./.github/actions/setup-playwright
+      - name: Load six production routes
+        id: paint
+        run: node tools/real_route_paint.mjs --origin https://cityscroll.org --out artifacts/real-route-paint/report.json
+      - name: Publish the run summary
+        if: always()
+        run: |
+          if [ -f artifacts/real-route-paint/report.json ]; then
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            node -e 'const r=require("./artifacts/real-route-paint/report.json"); console.log(JSON.stringify({ok:r.ok,baseline:r.baseline,routes:r.routes.map(route=>({route:route.route,ttfbMs:route.ttfbMs,transferBytes:route.transferBytes,metrics:route.metrics}))},null,2))' >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No paint report was written." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload the paint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-route-paint-${{ github.run_id }}
+          path: artifacts/real-route-paint/report.json
+          if-no-files-found: ignore
+          retention-days: 30

@@ -101,3 +101,48 @@ independent reviewer rubric. Validate `cityscroll.invariant_check.v1` receipts
 offline with `node tools/validate_invariant_check.mjs <receipt.json>` (covered
 by `test/invariant_check_receipt.test.mjs` inside the `site-node` unit family).
 Do not commit a growing per-PR receipt log into public Git.
+
+## Real-route paint
+
+The pull-request performance job loads a local static server without network
+throttling, covers three journeys, and is skipped on `merge_group`. A lab
+first paint from that job is not what a phone on a slow network records.
+
+`Real route paint` (`.github/workflows/real-route-paint.yml`) is a separate
+workflow. It runs on a daily schedule at 06:43 UTC, on manual dispatch, and
+after a successful production Pages or Worker deploy. It does not run on
+`pull_request` or `merge_group`, and it is not a ruleset-required check, so
+the report does not block merges.
+
+Each run loads these deployed routes three times:
+
+- `/now/`
+- `/meetings/`
+- `/near-you/`
+- `/search/?q=housing`
+- `/browse/contracts/`
+- `/wincitywork/live`
+
+The browser is 390 CSS pixels wide, the network is 1.6 Mbps with 150 ms
+latency, and the CPU is slowed to 4x. Requests to the product telemetry
+endpoint and to third-party analytics hosts are blocked. The report records
+the median time to first byte, first contentful paint, largest contentful
+paint, cumulative layout shift, and transfer size.
+
+The goals are first contentful paint 1000 ms, largest contentful paint
+2500 ms, and cumulative layout shift 0.1. Routes that miss a goal on the
+2026-12-22 production sample are stored as the named baseline
+`real-route-paint-2026-12-22` in `tools/real_route_paint.mjs`. A later run
+fails when a median is slower than that baseline. Edits to the baseline may
+only lower a ceiling. The headroom above each measured median is 10 percent,
+and at least 50 ms or 0.02 cumulative layout shift, rounded upward to 50 ms
+or 0.01.
+
+| Route | Median that missed | Ceiling |
+| --- | --- | --- |
+| `/now/` | first paint 2716 ms, largest paint 2716 ms | 3000 ms, 3000 ms |
+| `/meetings/` | first paint 2684 ms, largest paint 2684 ms | 3000 ms, 3000 ms |
+| `/near-you/` | first paint 1128 ms, layout shift 0.258 | 1250 ms, 0.29 |
+| `/search/?q=housing` | first paint 1084 ms | 1200 ms |
+| `/browse/contracts/` | first paint 1064 ms | 1200 ms |
+| `/wincitywork/live` | layout shift 0.218 | 0.24 |
