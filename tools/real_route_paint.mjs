@@ -282,26 +282,34 @@ export function measureLive({ origin = ORIGIN, python = "python3" } = {}) {
   return fixture;
 }
 
+function metricsByKey(metrics) {
+  return Object.fromEntries(metrics.map((metric) => [metric.key, metric]));
+}
+
+function goalMissKeys(metrics) {
+  return metrics.filter((metric) => metric.missesGoal).map((metric) => metric.key);
+}
+
+function formatRouteLine(route) {
+  const byKey = metricsByKey(route.metrics);
+  const misses = goalMissKeys(route.metrics);
+  return [
+    route.route,
+    Math.round(route.ttfbMs),
+    Math.round(byKey.fcpMs.value),
+    Math.round(byKey.lcpMs.value),
+    byKey.cls.value.toFixed(3),
+    Math.round(route.transferBytes),
+    misses.join(",") || "none",
+  ].join(" | ");
+}
+
 function printReport(report) {
   const lines = [
     `baseline ${report.baseline} ok=${report.ok}`,
     "route | ttfb ms | fcp ms | lcp ms | cls | transfer bytes | goal misses",
   ];
-  for (const route of report.routes) {
-    const byKey = Object.fromEntries(route.metrics.map((metric) => [metric.key, metric]));
-    const misses = route.metrics.filter((metric) => metric.missesGoal).map((metric) => metric.key);
-    lines.push(
-      [
-        route.route,
-        Math.round(route.ttfbMs),
-        Math.round(byKey.fcpMs.value),
-        Math.round(byKey.lcpMs.value),
-        byKey.cls.value.toFixed(3),
-        Math.round(route.transferBytes),
-        misses.join(",") || "none",
-      ].join(" | "),
-    );
-  }
+  for (const route of report.routes) lines.push(formatRouteLine(route));
   return lines.join("\n");
 }
 
