@@ -56,6 +56,15 @@ en_block = re.search(r"en:\s*{(.*?)\n  },", lib, re.S)
 if not en_block:
     sys.exit("i18n_refs: could not parse the en dictionary block")
 dict_keys = set(re.findall(r"([A-Za-z0-9_.]+):", en_block.group(1)))
+# The deploy stamp moves non-shell English keys into a deferred script so the
+# parser-blocking file stays small. Source checkouts have no such file.
+deferred = ROOT / "i18n" / "en" / "deferred.js"
+if deferred.is_file():
+    import json
+    payload = re.search(r"^  var catalog = (\{.*\});$", deferred.read_text(), re.M)
+    if not payload:
+        sys.exit("i18n_refs: could not parse the deferred English catalog")
+    dict_keys |= set(json.loads(payload.group(1)))
 
 refs = set()
 for src in pages.values():
