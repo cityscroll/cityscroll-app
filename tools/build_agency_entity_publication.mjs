@@ -13,7 +13,7 @@ import { createHash, } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import {
   AGENCY_ENTITY_PUBLICATION_SCHEMA,
@@ -21,7 +21,7 @@ import {
 } from "../site/agency_entity_publication.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const INPUTS = {
+export const INPUTS = {
   crosswalk: "worker/src/data/agency_crosswalk.json",
   constellation: "site/data/agency_constellation_lookup.json",
   contractGraph: "worker/src/data/passport_ei_graph.json",
@@ -134,7 +134,9 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

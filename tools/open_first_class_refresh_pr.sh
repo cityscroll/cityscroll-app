@@ -98,12 +98,17 @@ const receipt = existsSync(".artifacts/first-class-rebuild-receipt.json")
   ? JSON.parse(readFileSync(".artifacts/first-class-rebuild-receipt.json", "utf8"))
   : null;
 const inputs = receipt?.deferred_pin_inputs || [];
+const rebuildInputs = receipt?.deferred_rebuild_inputs || [];
 const outputs = receipt?.deferred_pinned_outputs || [];
-if (!inputs.length && !outputs.length) process.exit(0);
+if (!inputs.length && !rebuildInputs.length && !outputs.length) process.exit(0);
 const lines = ["", "Deferred pinned-release work (warehouse data plane advances these pins):"];
 for (const row of inputs) {
   const feeds = (row.feeds || []).length ? ` → ${row.feeds.join(", ")}` : "";
   lines.push(`- withheld \`${row.artifact_id}\`${feeds}`);
+}
+for (const row of rebuildInputs) {
+  const feeds = (row.feeds || []).length ? ` → ${row.feeds.join(", ")}` : "";
+  lines.push(`- withheld rebuild input \`${row.path}\`${feeds}`);
 }
 for (const path of outputs) lines.push(`- restored pinned output \`${path}\``);
 process.stdout.write(`${lines.join("\n")}\n`);

@@ -6,6 +6,7 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { spawnSync } from "node:child_process";
 import { performance } from "node:perf_hooks";
 import { pathToFileURL } from "node:url";
+import { HOLD_PINNED_OUTPUTS, pinnedReleasePaths } from "./lib/gated_release_outputs.mjs";
 
 const SCHEMA = "cityscroll.derived_json_build_receipt.v1";
 const INCREMENTAL_CACHE_SCHEMA = "cityscroll.derived_json_incremental_cache.v1";
@@ -273,6 +274,27 @@ export function isFamilyRetiredToR2(sourceDir, family) {
  * skip path and content-addressed incremental caching without the warehouse
  * source-snapshot gate.
  */
+export function outputHeldByPins(outputPath, pinnedPaths) {
+  const path = String(outputPath || "");
+  if (!path || !pinnedPaths) return false;
+  if (typeof pinnedPaths.has === "function" && pinnedPaths.has(path)) return true;
+  for (const pinned of pinnedPaths) {
+    const prefix = String(pinned).endsWith("/") ? String(pinned) : `${pinned}/`;
+    const outputPrefix = path.endsWith("/") ? path : `${path}/`;
+    if (path.startsWith(prefix) || String(pinned).startsWith(outputPrefix)) return true;
+  }
+  return false;
+}
+
+export function familyHeldByPins(family, pinnedPaths) {
+  if (!pinnedPaths) return false;
+  const outputs = family?.output_paths || [];
+  for (let index = 0; index < outputs.length; index += 1) {
+    if (outputHeldByPins(outputs[index], pinnedPaths)) return true;
+  }
+  return false;
+}
+
 export function runGeneratedFamilies(
   sourceDir,
   families,
@@ -382,6 +404,47 @@ export function runGeneratedFamilies(
   return results;
 }
 
+// Keeps runGeneratedFamilies unchanged so the cold-build loop stays on its
+// existing compute exception. Held families never enter that loop.
+export function runFamiliesHoldingPins(sourceDir, families, options = {}) {
+  const pinned = options.holdPinnedPaths;
+  if (!pinned) return runGeneratedFamilies(sourceDir, families, options);
+  const open = [];
+  const held = [];
+  const list = families || [];
+  for (let index = 0; index < list.length; index += 1) {
+    const family = list[index];
+    if (!familyHeldByPins(family, pinned)) {
+      open.push(family);
+      continue;
+    }
+    console.log(`skip ${family.id}: pinned release output held at release bytes`);
+    held.push({
+      id: family.id,
+      generator: family.generator,
+      duration_ms: 0,
+      skipped: true,
+      skip_reason: "pinned_release_held",
+      source_hashes: {},
+      outputs: [],
+    });
+  }
+  const ran = runGeneratedFamilies(sourceDir, open, options);
+  const results = [];
+  let cursor = 0;
+  for (let index = 0; index < list.length; index += 1) {
+    if (familyHeldByPins(list[index], pinned)) {
+      const row = held[0];
+      held.shift();
+      results.push(row);
+    } else {
+      results.push(ran[cursor]);
+      cursor += 1;
+    }
+  }
+  return results;
+}
+
 function validateManifest(sourceDir, manifest) {
   if (manifest.schema !== "cityscroll.derived_json_build_manifest.v1") throw new Error("invalid derived JSON build manifest schema");
   if (manifest.delivery?.public_tree !== "site/data") throw new Error("derived JSON build boundary must publish site/data");
@@ -425,7 +488,13 @@ function main() {
   // Opt-in skip only for families whose --check --receipt-only proves current
   // inputs and outputs, or whose content-addressed incremental cache proves
   // identical input, generator code graph, and on-disk output hashes.
-  const families = runGeneratedFamilies(sourceDir, manifest.generated_families, { incrementalCachePath });
+  // The hosted Git-only rebuild sets HOLD_PINNED_OUTPUTS so families that emit
+  // a pinned output keep the hydrated release bytes for the whole run.
+  const holdPinnedPaths = process.env[HOLD_PINNED_OUTPUTS] === "1" ? pinnedReleasePaths(sourceDir) : null;
+  const families = runFamiliesHoldingPins(sourceDir, manifest.generated_families, {
+    incrementalCachePath,
+    holdPinnedPaths,
+  });
 
   const elapsedMs = performance.now() - startedAt;
   // This boundary runs only when generated artifacts are rebuilt. Its elapsed time

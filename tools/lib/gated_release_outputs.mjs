@@ -6,10 +6,12 @@
 // those pins declare). Tracked first-class inputs that feed any of those
 // outputs are deferred on the hosted rail: restore the prior bytes, record the
 // finding, and leave pin advancement to the warehouse publisher.
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { INPUTS as AGENCY_ENTITY_PUBLICATION_INPUTS } from "../build_agency_entity_publication.mjs";
 import { PINNED_R2_COHORTS } from "../hydrate_r2_inputs.mjs";
 import {
   DISTRICT_ACTIVITY_PIN_DATASET,
@@ -22,6 +24,18 @@ import {
 
 export const GATED_OUTPUT_PIN_OWNER = "tools/refresh_gated_output_pins.mjs";
 export const DEFER_GATED_PIN_INPUTS = "CITYSCROLL_DEFER_GATED_PIN_INPUTS";
+// Set on the Git-only hosted rebuild. The derived-JSON boundary holds every
+// family that emits a pinned output instead of rebuilding it from newer inputs.
+export const HOLD_PINNED_OUTPUTS = "CITYSCROLL_HOLD_PINNED_OUTPUTS";
+// Builders that publish a pinned output outside the derived-JSON manifest.
+// Their declared inputs are the same paths the builder reads. A Git-tracked
+// input the rebuild itself rewrites is deferred with the first-class inputs.
+const PINNED_BUILDER_INPUTS = Object.freeze([
+  Object.freeze({
+    dataset_id: "agency-entity-publication",
+    inputs: Object.freeze(Object.values(AGENCY_ENTITY_PUBLICATION_INPUTS)),
+  }),
+]);
 export const DERIVED_JSON_MANIFEST = "warehouse/derived_json_build_manifest.json";
 export const SOURCE_CONTRACTS_PATH = "site/data/source_contracts.json";
 
@@ -441,6 +455,104 @@ export function deriveGatedPinInputs(root = MODULE_ROOT) {
 
 export const GATED_PIN_INPUTS = deriveGatedPinInputs(MODULE_ROOT);
 
+function isGitTracked(root, rel) {
+  const result = spawnSync("git", ["-C", root, "cat-file", "-e", `HEAD:${rel}`], { stdio: "ignore" });
+  return result.status === 0;
+}
+
+function findInputRow(rows, path) {
+  for (let start = 0; start < rows.length; start += CATALOG_WINDOW) {
+    for (let index = 0; index < 16; index += 1) {
+      const row = rows[start + index];
+      if (!row) return null;
+      if (row.path === path) return row;
+    }
+  }
+  return null;
+}
+
+function rememberInput(rows, path, feeds) {
+  let row = findInputRow(rows, path);
+  if (!row) {
+    row = { path, feeds: [] };
+    rows.push(row);
+  }
+  appendUniqueSorted(row.feeds, feeds);
+}
+
+function rememberFamilyInputs(rows, family, pinnedPaths, datasets) {
+  const touched = touchedIds(family.output_paths, pinnedPaths, datasets);
+  if (!touched.length) return;
+  const sources = family.source_paths || [];
+  for (let start = 0; start < sources.length; start += CATALOG_WINDOW) {
+    for (let index = 0; index < 16; index += 1) {
+      const source = sources[start + index];
+      if (!source) return;
+      rememberInput(rows, source, touched);
+    }
+  }
+}
+
+function rememberDeclaredBuilderInputs(rows, datasets) {
+  for (let start = 0; start < PINNED_BUILDER_INPUTS.length; start += CATALOG_WINDOW) {
+    for (let index = 0; index < 16; index += 1) {
+      const declared = PINNED_BUILDER_INPUTS[start + index];
+      if (!declared) return;
+      const feeds = [];
+      for (let rowStart = 0; rowStart < datasets.length; rowStart += CATALOG_WINDOW) {
+        for (let rowIndex = 0; rowIndex < 16; rowIndex += 1) {
+          const dataset = datasets[rowStart + rowIndex];
+          if (!dataset) break;
+          if (dataset.dataset_id === declared.dataset_id) appendUniqueSorted(feeds, [dataset.dataset_id]);
+        }
+      }
+      if (!feeds.length) continue;
+      const sources = declared.inputs || [];
+      for (let sourceStart = 0; sourceStart < sources.length; sourceStart += CATALOG_WINDOW) {
+        for (let sourceIndex = 0; sourceIndex < 16; sourceIndex += 1) {
+          const source = sources[sourceStart + sourceIndex];
+          if (!source) break;
+          rememberInput(rows, source, feeds);
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Git-tracked inputs of a pinned output. The set is derived from pin manifests,
+ * derived-JSON source paths, and builder inputs declared beside those manifests.
+ * `worker/src/data/passport_ei_graph.json` is the known rebuild-written case:
+ * it is not a first-class refresh input, and the entity-intelligence step
+ * rewrites it from a newer procurement vintage.
+ */
+export function deriveRebuildPinnedInputs(root = MODULE_ROOT) {
+  const datasets = listPinnedReleaseDatasets(root);
+  const pinnedPaths = pathsFromDatasets(datasets);
+  const manifest = JSON.parse(readFileSync(join(root, DERIVED_JSON_MANIFEST), "utf8"));
+  const rows = [];
+  const families = manifest.generated_families || [];
+  for (let start = 0; start < families.length; start += CATALOG_WINDOW) {
+    for (let index = 0; index < 16; index += 1) {
+      const family = families[start + index];
+      if (!family) break;
+      rememberFamilyInputs(rows, family, pinnedPaths, datasets);
+    }
+  }
+  rememberDeclaredBuilderInputs(rows, datasets);
+  const kept = [];
+  for (let start = 0; start < rows.length; start += CATALOG_WINDOW) {
+    for (let index = 0; index < 16; index += 1) {
+      const row = rows[start + index];
+      if (!row) break;
+      if (pinnedPaths.has(row.path)) continue;
+      if (!isGitTracked(root, row.path)) continue;
+      kept.push(Object.freeze({ path: row.path, feeds: Object.freeze(row.feeds.slice()) }));
+    }
+  }
+  return Object.freeze(kept);
+}
+
 function rememberOutputChunk(publishers, rows, owner, start, overwrite) {
   for (let index = 0; index < 16; index += 1) {
     const row = rows[start + index];
@@ -483,6 +595,25 @@ export function deferredGatedInputFinding(artifactId, feeds = null) {
     ? ` (pinned outputs: ${affected.join(", ")})`
     : "";
   return `withheld ${artifactId}${suffix}: the warehouse data plane publishes the gated release and advances its pin before this input moves`;
+}
+
+export function snapshotDeclaredInputs(root, rows) {
+  const snaps = [];
+  const list = rows || [];
+  for (let start = 0; start < list.length; start += CATALOG_WINDOW) {
+    for (let index = 0; index < 16; index += 1) {
+      const row = list[start + index];
+      if (!row) break;
+      const file = join(root, row.path);
+      snaps.push({
+        artifact_id: row.path,
+        path: row.path,
+        feeds: row.feeds || [],
+        bytes: existsSync(file) ? readFileSync(file) : null,
+      });
+    }
+  }
+  return snaps;
 }
 
 export function gatedInputSnapshots(root, artifactIds) {
