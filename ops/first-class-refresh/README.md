@@ -505,8 +505,16 @@ The hosted Git refresh consumes pinned releases. It checks the input digests
 before acquisition, before rebuild and after verification. Pinned outputs stay
 at those release bytes for the whole rebuild: the derived-JSON step holds the
 families that emit them, and a Git-tracked file the rebuild itself writes is
-restored when it is an input of a pinned output. Verification then runs on
-that restored tree. A producer shared
+restored when it is an input of a pinned output. A rebuild step's
+`keeps_release_outputs` declaration does not apply on this path: the
+checkpoint restores those release bytes too, so later builders and the gates
+read the release that pull request checks hydrate. Verification then runs on
+that restored tree, after the derivations pull request CI runs between
+hydrating the releases and its unit families (`verification_preparation` in
+`committed-read-models.json`, kept in step with `ci.yml` by
+`test/first_class_refresh_committed_read_models.test.mjs`). Those derived bytes
+exist only for the tests; the release bytes are restored before publication.
+A producer shared
 with a pinned dataset belongs to the warehouse, even when only its tracked
 sibling is due. The acquisition receipt records retained generations as
 partial. The Land catalog also binds its Git defaults by digest. Updating

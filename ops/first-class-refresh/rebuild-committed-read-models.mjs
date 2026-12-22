@@ -85,6 +85,13 @@ export function readRegistry(root = ROOT) {
     if (!entry?.path) throw new Error("every published path needs a path");
     if (!entry.reason) throw new Error(`published path ${entry.path} needs a stated reason`);
   }
+  for (const entry of registry.verification_preparation || []) {
+    if (!Array.isArray(entry?.command) || !entry.command.length) throw new Error("every verification preparation needs a command");
+    if (!Array.isArray(entry.restores) || !entry.restores.length) {
+      throw new Error(`verification preparation ${entry.command[0]} must name the release bytes it restores`);
+    }
+    if (!entry.reason) throw new Error(`verification preparation ${entry.command[0]} needs a stated reason`);
+  }
   return registry;
 }
 
@@ -638,7 +645,14 @@ function takeRetainedRelease(step, { releasePins, root, env }) {
 // links that already used that list are joined again before the gate runs.
 // The file names stay in the snapshot's owner, which already publishes the links.
 
-export function hostedAdvanceableOutputs(registry, root = ROOT) {
+//
+// The Git-only rebuild (HOLD_PINNED_OUTPUTS) advances none of them. Its pull
+// request checks hydrate every pinned release, so a kept output only changes
+// what this run's later builders and verification read. The entity-intelligence
+// steps used to keep a restamped lookup here, and the held agency constellation
+// and process-conformance lookups then failed their freshness gates against it.
+export function hostedAdvanceableOutputs(registry, root = ROOT, env = {}) {
+  if (env?.[HOLD_PINNED_OUTPUTS] === "1") return [];
   const outputs = new Set(derivedReleaseOutputs(root));
   for (const step of registry?.rebuild_sequence || []) {
     for (const path of step.keeps_release_outputs || []) outputs.add(path);
@@ -661,7 +675,7 @@ export function derivedReleaseOutputs(root = ROOT) {
 export function runRebuildSequence(registry, root, env, { inputBlockers = new Map(), isolatePublication, checkpoint, releasePins, afterStep } = {}) {
   if (isolatePublication) {
     return withPublicationCheckpoint(root, publishedPaths(registry), finish =>
-      runRebuildSequence(registry, root, env, { inputBlockers, checkpoint: finish, releasePins, afterStep }), releasePins, hostedAdvanceableOutputs(registry, root));
+      runRebuildSequence(registry, root, env, { inputBlockers, checkpoint: finish, releasePins, afterStep }), releasePins, hostedAdvanceableOutputs(registry, root, env));
   }
   assertExecutables(registry, root);
   const before = dirtyPaths(root);
@@ -941,7 +955,40 @@ export function verificationSpawnArgs(args, env = process.env) {
   return [...args.slice(0, idx + 1), `--test-concurrency=${concurrency}`, ...args.slice(idx + 1)];
 }
 
+// Pull request CI hydrates the pinned releases and then re-derives some of
+// them from Git-tracked inputs before its test families run. Verification
+// runs the same commands, so it tests the tree those checks will test. The
+// derivation exists only for the tests: the hydrated bytes are put back
+// afterwards, so the publication still carries, and pin-checks, the release.
+export function prepareVerificationTree(registry, root, env) {
+  const steps = registry.verification_preparation || [];
+  const snaps = snapshotPinnedReleaseBytes(root, steps.flatMap((step) => step.restores || []));
+  for (const step of steps) {
+    const [tool, ...args] = step.command;
+    console.log(`preparing verification like pull request CI: ${tool} ${args.join(" ")}`.trimEnd());
+    const result = spawnSync(process.execPath, [join(root, tool), ...args], { cwd: root, stdio: "inherit", env });
+    if (result.error || result.status !== 0) {
+      const cause = result.error ? result.error.message : `exit code ${result.status}`;
+      return { snaps, failure: `verification preparation ${tool} failed (${cause})` };
+    }
+  }
+  return { snaps, failure: null };
+}
+
 export function verifyFreshnessTests(registry, root, env) {
+  const prepared = prepareVerificationTree(registry, root, env);
+  try {
+    if (prepared.failure) {
+      console.error(prepared.failure);
+      return verificationCommands(registry, root).map(({ family }) => ({ family, status: "failed", reason: prepared.failure }));
+    }
+    return runVerificationFamilies(registry, root, env);
+  } finally {
+    restorePinnedReleaseBytes(root, prepared.snaps);
+  }
+}
+
+function runVerificationFamilies(registry, root, env) {
   const results = [];
   for (const { family, cwd, args } of verificationCommands(registry, root)) {
     if (family === "site-node") {
@@ -1105,7 +1152,7 @@ async function main(argv) {
     noteRestoredInputs();
     // Restore undeclared pin advances before verification. The gates then
     // check the same tree the pull request will publish.
-    let resealed = resealAdvancedReleasePins(ROOT, releasePins, hostedAdvanceableOutputs(registry, ROOT));
+    let resealed = resealAdvancedReleasePins(ROOT, releasePins, hostedAdvanceableOutputs(registry, ROOT, env));
     advanced = advancedReleaseBlockers(registry, resealed);
     if (advanced.length && pinnedByteSnaps.length) {
       deferredPinnedOutputs = restorePinnedReleaseBytes(ROOT, pinnedByteSnaps, advanced);
@@ -1117,7 +1164,7 @@ async function main(argv) {
           `deferred pinned outputs restored for Git-only publication: ${deferredPinnedOutputs.join(", ")}`,
         );
       }
-      resealed = resealAdvancedReleasePins(ROOT, releasePins, hostedAdvanceableOutputs(registry, ROOT));
+      resealed = resealAdvancedReleasePins(ROOT, releasePins, hostedAdvanceableOutputs(registry, ROOT, env));
       advanced = advancedReleaseBlockers(registry, resealed);
     }
   }

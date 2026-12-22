@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -30,6 +31,8 @@ import {
   verifiedPublication,
   verificationCommands,
   verificationSpawnArgs,
+  verifyFreshnessTests,
+  hostedAdvanceableOutputs,
   describeRetirementViolations,
   retiredDatasetReaders,
   retiredDatasetsGatedOnTrackedCopy,
@@ -39,6 +42,8 @@ import {
 import { meetingPublicationFindings, missingAttachmentProof, unboundRollCalls } from "../ops/first-class-refresh/guard-publication.mjs";
 
 import { warehouseRebuildBlockers } from "../tools/first_class_refresh.mjs";
+import { HOLD_PINNED_OUTPUTS, pinnedReleasePaths } from "../tools/lib/gated_release_outputs.mjs";
+import { resealAdvancedReleasePins } from "../tools/lib/refresh_publication.mjs";
 import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -1241,4 +1246,132 @@ test("a failed or blocked builder withholds publication even when global checks 
   receipt.verification.families[0].status = "succeeded";
   receipt.steps[0].status = "failed";
   assert.equal(verifiedPublication(registry, receipt), false);
+});
+
+function pinnedKeepFixture() {
+  const root = mkdtempSync(path.join(tmpdir(), "first-class-rebuild-hold-"));
+  mkdirSync(path.join(root, "site/data"), { recursive: true });
+  const lookup = "site/data/lookup.json";
+  writeFileSync(path.join(root, lookup), "pinned\n");
+  writeFileSync(path.join(root, "tool.mjs"), `
+    import { readFileSync, writeFileSync } from "node:fs";
+    const id = process.argv[2];
+    if (id === "restamp") writeFileSync("${lookup}", "restamped\\n");
+    if (id === "reader") writeFileSync("site/reader.out", readFileSync("${lookup}"));
+  `);
+  const registry = {
+    schema: "cityscroll.committed_read_model_rebuild.v1",
+    published_paths: [{ path: "site", reason: "test fixture" }],
+    not_rebuilt: [],
+    rebuild_sequence: [
+      { id: "restamp", command: ["tool.mjs", "restamp"], after: [], keeps_release_outputs: [lookup] },
+      { id: "reader", command: ["tool.mjs", "reader"], after: ["restamp"] },
+    ],
+  };
+  const pins = new Map([[lookup, createHash("sha256").update("pinned\n").digest("hex")]]);
+  return { root, registry, pins, lookup };
+}
+
+test("a Git-only rebuild holding pinned outputs does not keep a restamped release a held output reads", () => {
+  // Regression for the first hosted refresh after pinned outputs were held for
+  // the whole rebuild: the entity-intelligence steps kept a restamped lookup,
+  // the held agency constellation and process-conformance lookups then failed
+  // their freshness gates against it, and the run opened no pull request.
+  const held = pinnedKeepFixture();
+  try {
+    assert.deepEqual(hostedAdvanceableOutputs(held.registry, held.root, { [HOLD_PINNED_OUTPUTS]: "1" }), []);
+    const env = { ...process.env, [HOLD_PINNED_OUTPUTS]: "1" };
+    const { results } = runRebuildSequence(held.registry, held.root, env, { isolatePublication: true, releasePins: held.pins });
+    assert.deepEqual(results.map((row) => row.status), ["succeeded", "succeeded"]);
+    assert.equal(readFileSync(path.join(held.root, held.lookup), "utf8"), "pinned\n");
+    assert.equal(readFileSync(path.join(held.root, "site/reader.out"), "utf8"), "pinned\n");
+    assert.deepEqual(resealAdvancedReleasePins(held.root, held.pins, hostedAdvanceableOutputs(held.registry, held.root, env)), []);
+  } finally {
+    rmSync(held.root, { recursive: true, force: true });
+  }
+  // Without the hold the declared keep still advances, as the warehouse rail expects.
+  const open = pinnedKeepFixture();
+  try {
+    const env = { ...process.env };
+    delete env[HOLD_PINNED_OUTPUTS];
+    assert.deepEqual(hostedAdvanceableOutputs(open.registry, open.root, env), [open.lookup]);
+    runRebuildSequence(open.registry, open.root, env, { isolatePublication: true, releasePins: open.pins });
+    assert.equal(readFileSync(path.join(open.root, "site/reader.out"), "utf8"), "restamped\n");
+  } finally {
+    rmSync(open.root, { recursive: true, force: true });
+  }
+});
+
+function verificationPreparationFixture(prepareExit = 0) {
+  const root = mkdtempSync(path.join(tmpdir(), "first-class-verify-prepare-"));
+  mkdirSync(path.join(root, "site/data"), { recursive: true });
+  mkdirSync(path.join(root, "test"));
+  const lookup = "site/data/activity.json";
+  writeFileSync(path.join(root, lookup), "pinned\n");
+  writeFileSync(path.join(root, "derive.mjs"), `
+    import { writeFileSync } from "node:fs";
+    writeFileSync("${lookup}", "derived\\n");
+    process.exit(${prepareExit});
+  `);
+  writeFileSync(path.join(root, "test/derived.test.mjs"), `
+    import assert from "node:assert/strict";
+    import { readFileSync } from "node:fs";
+    import test from "node:test";
+    test("reads the CI-derived lookup", () => {
+      assert.equal(readFileSync("${lookup}", "utf8"), "derived\\n");
+    });
+  `);
+  const registry = {
+    verification_preparation: [{ command: ["derive.mjs"], restores: [lookup], reason: "test fixture" }],
+    verification: [{ family: "fixture", directory: "test", pattern: ".test.mjs" }],
+  };
+  return { root, registry, lookup };
+}
+
+test("verification re-derives what pull request CI re-derives, then restores the pinned bytes", () => {
+  // Regression: pull request CI re-derives the pinned board activity lookup
+  // from committed land positions before its unit families run. Verification
+  // tested the hydrated bytes instead and failed a census CI would pass.
+  // A nested test run inherits the outer runner's context and then reports
+  // through it instead of its own exit status; run it as CI would.
+  const env = { ...process.env };
+  delete env.NODE_TEST_CONTEXT;
+  const fixture = verificationPreparationFixture();
+  try {
+    const results = verifyFreshnessTests(fixture.registry, fixture.root, env);
+    assert.deepEqual(results, [{ family: "fixture", status: "succeeded" }]);
+    assert.equal(readFileSync(path.join(fixture.root, fixture.lookup), "utf8"), "pinned\n");
+  } finally {
+    rmSync(fixture.root, { recursive: true, force: true });
+  }
+  const failing = verificationPreparationFixture(1);
+  try {
+    const results = verifyFreshnessTests(failing.registry, failing.root, env);
+    assert.deepEqual(results.map((row) => [row.family, row.status]), [["fixture", "failed"]]);
+    assert.match(results[0].reason, /verification preparation derive\.mjs failed/);
+    assert.equal(readFileSync(path.join(failing.root, failing.lookup), "utf8"), "pinned\n");
+  } finally {
+    rmSync(failing.root, { recursive: true, force: true });
+  }
+});
+
+test("verification preparation mirrors the derivations CI runs before its unit families", () => {
+  const filename = path.join(REPO_ROOT, ".github/workflows/ci.yml");
+  const [workflow] = parseWorkflowText(readFileSync(filename, "utf8"), { filename });
+  const { steps } = workflow.jobs["unit-family"];
+  const lastRestore = steps.findLastIndex((step) => /^\.\/\.github\/actions\/ensure-/.test(step.uses || ""));
+  const testsStart = steps.findIndex((step, index) => index > lastRestore && /check_temp_leaks\.mjs snapshot/.test(step.run || ""));
+  assert.ok(lastRestore >= 0 && testsStart > lastRestore);
+  const ciDerivations = steps.slice(lastRestore + 1, testsStart)
+    .filter((step) => /^node tools\//.test(step.run?.trim() || ""))
+    .map((step) => ({ name: step.name, run: step.run.trim() }));
+  const registry = readRegistry(REPO_ROOT);
+  assert.deepEqual(
+    (registry.verification_preparation || []).map((entry) => ({ name: entry.ci_step, run: `node ${entry.command.join(" ")}` })),
+    ciDerivations,
+  );
+  const pinned = pinnedReleasePaths(REPO_ROOT);
+  for (const entry of registry.verification_preparation) {
+    for (const restored of entry.restores) assert.ok(pinned.has(restored), `${restored} is a pinned release path`);
+  }
 });

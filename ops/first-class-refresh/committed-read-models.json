@@ -962,6 +962,18 @@
     "tools/render_committee_shared_members_fixtures.mjs",
     "worker/scripts/build_remote_mcp_evidence.mjs"
   ],
+  "verification_preparation": [
+    {
+      "command": [
+        "tools/build_community_board_activity_lookup.mjs"
+      ],
+      "restores": [
+        "site/data/community_board_activity_lookup.json"
+      ],
+      "ci_step": "Derive Near You board activity with current land positions",
+      "reason": "Pull request CI hydrates the pinned board activity lookup and then re-derives it from the committed land positions before the site-node and Worker families run. Verification derives it the same way, then restores the hydrated release bytes so the publication and its pin check still read the release."
+    }
+  ],
   "verification": [
     {
       "family": "site-node",
