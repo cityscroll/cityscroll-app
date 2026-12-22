@@ -79,7 +79,7 @@ test("masthead brand inventory: every public brand lockup is a home link", () =>
   assert.ok(lockups > 500, `inventory should find the brand lockups, found ${lockups}`);
 });
 
-for (const rel of ["index.html", "search/index.html"]) {
+for (const rel of ["index.html"]) {
   test(`${rel}: masthead brand lockup is a single home link wrapping mark and nameplate heading`, () => {
     const html = readSite(rel);
     const masthead = /<header class="masthead">[\s\S]*?<\/header>/.exec(html)?.[0];
@@ -102,7 +102,7 @@ for (const rel of ["index.html", "search/index.html"]) {
   });
 }
 
-for (const rel of ["following/index.html", "near-you/index.html"]) {
+for (const rel of ["following/index.html", "near-you/index.html", "search/index.html"]) {
   test(`${rel}: shared document-brand lockup links home with the CityScroll home name`, () => {
     const html = readSite(rel);
     const anchors = brandLockupAnchors(html).filter((a) =>

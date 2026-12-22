@@ -93,13 +93,15 @@ test("homepage control roles drop Georgia and share reading tokens", () => {
   );
 });
 
-test("search document mirrors the same control-role assignments", () => {
+test("search document uses the capability shell and search control fonts", () => {
   const search = read("site/search/index.html");
-  const shellCss = read("site/app-shell.css");
-  assert.match(search, /<link rel="stylesheet" href="\/app-shell\.css">/);
-  assert.match(shellCss, /select,input\[type=text\],input\[type=email\]\{[^}]*font:15px\/1\.3 var\(--font-body\)/);
-  assert.match(shellCss, /\.home-topic-form button\{[^}]*var\(--font-interface\)/);
-  assert.doesNotMatch(shellCss, /select,input\[type=text\],input\[type=email\]\{[^}]*Georgia/);
+  const searchCss = read("site/search.css");
+  assert.match(search, /data-capability-ui-shell=/);
+  assert.match(search, /<link rel="stylesheet" href="\/search\.css">/);
+  assert.doesNotMatch(search, /app-shell\.css|home-topic-form/);
+  assert.match(searchCss, /\.topic-search-form input\{[^}]*var\(--font-body\)/);
+  assert.match(searchCss, /\.topic-search-form button\{[^}]*ui-sans-serif,system-ui,sans-serif/);
+  assert.doesNotMatch(searchCss, /Georgia/);
 });
 
 test("civic documents inherit control fonts from the reading body role", () => {

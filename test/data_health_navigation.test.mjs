@@ -73,7 +73,9 @@ test("stats page points at Data health with one semantic-boundary sentence when 
 test("public navigation exposes Data health beside Stats only when the page is public", () => {
   for (const html of [indexHtml, searchHtml]) {
     assert.deepEqual(dataHealthNavigationFindings(html, "nav"), []);
-    assert.match(html, /data-i18n="footer_stats"/);
+  }
+  assert.match(indexHtml, /data-i18n="footer_stats"/);
+  for (const html of [indexHtml]) {
     if (DATA_HEALTH_PUBLIC) {
       assert.match(html, /data-i18n="footer_data_health"/);
       assert.match(html, /href="data-health\/"/);

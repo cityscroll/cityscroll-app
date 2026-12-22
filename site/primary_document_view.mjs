@@ -9,6 +9,7 @@ import { buildNowSurface } from "./now_surface.mjs";
 import { migrateLegacyUrl } from "./route_migration.mjs";
 import { BROWSE_CONCEPTS, buildBrowseConceptLanding, renderBrowseConceptLanding } from "./browse_concept_view.mjs";
 import { renderNodeBack } from "./civic_document_chrome.mjs";
+import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import { renderFollowDiscoveryForNow } from "./follow_discovery.mjs";
 import {
   projectNowInspection,
@@ -284,11 +285,11 @@ function searchLane(id, title, { description = "", semantic = false, titleKey = 
 export function renderSearchDocument() {
   return `<div class="topic-search-document" data-search-document>
     <p class="topic-search-kicker" data-i18n="search_label">Search</p>
-    <header class="topic-search-head"><h2 id="search-heading" data-i18n="topic_search_heading">What's happening in your city?</h2><p data-i18n="topic_search_intro">Search public records by topic, place, or agency. Results stay grouped by record type.</p></header>
+    <header class="topic-search-head" style="margin-bottom:10px"><h2 id="search-heading" data-i18n="topic_search_heading" style="margin:0 0 4px;font-size:1.35rem;line-height:1.2">What's happening in your city?</h2><p data-i18n="topic_search_intro">Search public records by topic, place, or agency. Results stay grouped by record type.</p></header>
     <form class="topic-search-form" method="get" action="/search/" data-search-form>
       <label for="search-query" class="sr-only" data-i18n="topic_search_query_label">Search public records</label>
       <div class="topic-search-form-row"><input id="search-query" name="q" type="search" maxlength="240" autocomplete="off" placeholder="Try a topic, place, or agency" data-i18n-placeholder="topic_search_placeholder"><button type="submit" data-i18n="search_label">Search</button></div>
-      <label class="topic-search-archive-toggle"><input type="checkbox" name="archive" value="1" data-search-archive><span data-i18n="search_include_historical">Include historical consultations</span></label>
+      <label class="topic-search-archive-toggle"><input type="checkbox" name="archive" value="1" data-search-archive style="flex:0 0 auto;width:1rem;height:1rem;min-height:1rem;margin:0 .4rem 0 0;padding:0;border-radius:2px"><span data-i18n="search_include_historical">Include historical consultations</span></label>
     </form>
     <div class="topic-search-context" data-search-place hidden></div>
     <div class="topic-search-scopebar" data-search-scope hidden></div>
@@ -345,35 +346,19 @@ export function renderSearchDocument() {
   </div>`;
 }
 
-export function buildSearchDocument(shell) {
-  let html = pageMetadata(shell, {
-    title: "Search NYC records · CityScroll",
+export function buildSearchDocument() {
+  // The Search route is its own document. It does not clone the home newspaper
+  // shell (stacked local/topic cards, Guide pill, and the rest of the SPA).
+  const bodyHtml = `${renderSearchDocument()}
+    <p class="topic-search-follow"><a id="homeCtaTopics" href="/following/?onboarding=1" data-i18n="home_cta_topics">Choose what to follow</a></p>`;
+  return renderCapabilityPageShell({
+    route: "/search/",
+    title: "Search NYC records",
     description: "Search NYC public records by topic before choosing a record type.",
-    canonical: canonicalRoute("/search/"),
-    primaryHref: "/browse/",
-    primaryContext: "search",
+    activeNav: "browse",
+    canonicalHref: "https://cityscroll.org/search/",
+    bodyHtml,
+    bodyAttributes: ' data-primary-context="search"',
+    extraHeadHtml: '\n  <link rel="stylesheet" href="/search.css">\n  <script type="module" src="/search_entry.mjs"></script>',
   });
-  html = activateTab(html, "browse");
-  html = addRouteStyles(html, ["search.css"]);
-  html = replaceElementContent(html, "browse-child-nav", "");
-  html = replaceElementContent(html, "browseview", renderSearchDocument());
-  // Search keeps a Following handoff in the masthead, not the Contracts weekly-default
-  // email form that now lives inside the Contracts intro on the home shell.
-  const homeCtaRange = findElementRange(html, "homeCta");
-  const homeCtaMarkup = html.slice(homeCtaRange.openingStart, homeCtaRange.closingEnd);
-  html = `${html.slice(0, homeCtaRange.openingStart)}${html.slice(homeCtaRange.closingEnd)}`;
-  let searchCta = homeCtaMarkup
-    .replace(/\s*data-cta-context="contracts"/, "")
-    .replace(/\s*name="source" value="contracts-intro"/, ' name="source" value="search-following"');
-  searchCta = removeElement(searchCta, "homeCtaForm");
-  searchCta = removeElement(searchCta, "homeCtaMsg");
-  searchCta = replaceElementContent(searchCta, "homeCtaPrompt", "Want email updates on this?")
-    .replace('id="homeCtaPrompt" data-i18n="home_cta_prompt"', 'id="homeCtaPrompt" data-i18n="browse_cta_prompt"');
-  html = html.replace(
-    '<div class="cr-rule cr-rule--mid"></div>',
-    `${searchCta}\n    <div class="cr-rule cr-rule--mid"></div>`,
-  );
-  return html
-    .replace(' data-i18n-title="index_title"', "")
-    .replace('<script type="module" src="app/main.mjs"></script>', '<script type="module" src="search_entry.mjs"></script>');
 }
