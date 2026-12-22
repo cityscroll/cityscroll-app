@@ -1754,44 +1754,44 @@
       "symbol": "renderAdminStatsPage",
       "owner": "product-desk",
       "input_scale": {
-        "max_rows": 2000,
-        "unit": "private desk aggregate rows"
+        "max_rows": 500,
+        "unit": "private desk aggregate rows, including owed subscribers"
       },
       "budget": {
         "value": 250,
         "unit": "ms"
       },
-      "rationale": "Render the operator-only Product Activity page from bounded aggregate rows; the panel sorts a handful of daily and channel keys before emitting static HTML, and runs behind the operator key with no public or resident read path.",
+      "rationale": "Render the operator-only Product Activity page from bounded aggregate rows. The panel sorts a handful of daily and channel keys and prints quarantined owed subscribers before emitting static HTML, behind the operator key with no public or resident read path.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "1bbd50b685218dcf2e7477f7dfd2b05daa73f091b2772e78ec1b662039cc5f4f",
+          "input_digest": "db0de563f449a65bf6e0171bfd8b6aff0557ee9e1d535d53d16d359cfbeea497",
           "revisions": {
-            "incumbent": "origin/main@63caab0fed4f727955a81e325870edf51f37da04",
-            "candidate": "convoy/bc-03-app-desk-search-session-timeline"
+            "incumbent": "b713ec828af48d7fd58f4e2a777b50f419faa2cb",
+            "candidate": "feat/owed-backlog-quarantine-status"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 56.305,
+          "peak_memory": 18.145,
           "samples": [
-            104.74425,
-            89.112792,
-            77.404166,
-            76.116667,
-            80.228083,
-            78.623042,
-            79.430958
+            40.2275,
+            47.340083,
+            43.881833,
+            40.08325,
+            41.519167,
+            34.507833,
+            34.990458
           ],
-          "median": 79.430958
+          "median": 40.2275
         }
       },
-      "evidence_digest": "29494b48032bf48171d32699fad5da7dc20ff46bb315b149e78a597a571e6417",
+      "evidence_digest": "c88de6c64ce5fe870edba89f4337a1fb9a82ab91109ddb3388dfe3aa13412ff2",
       "expires_at": "2027-12-31",
-      "code_digest": "3c685221e1d541e83aae49e28e7a11778ae241e272c4e969ecc353c491c17a1c"
+      "code_digest": "9b9295088eb7616f8c50d06aa109fe940d513e6d73443fad9e0ebf8c11d7faea"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2232,6 +2232,191 @@
       "path": "tools/publish_data_release.mjs",
       "symbol": "<module>",
       "code_digest": "237e621185691d5e5ec5bf1c88e8223ec3b50388f8d284585659c9f497e7e338"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "product-desk",
+      "expires_at": "2027-12-31",
+      "path": "worker/src/owed_backlog.mjs",
+      "symbol": "readDeliveryHoldMaps",
+      "input_scale": {
+        "max_operator_rows": 200,
+        "max_provider_rows": 100,
+        "unit": "active delivery-hold rows"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Load active operator holds and provider suppressions into two maps so the private owed desk can classify subscribers without a per-row query. The read is operator-only and bounded by the live hold tables.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e6ef006e8fb58db2a54203978e006b016c843c69106744b7032bd020a0f673bd",
+          "revisions": {
+            "incumbent": "b713ec828af48d7fd58f4e2a777b50f419faa2cb",
+            "candidate": "feat/owed-backlog-quarantine-status"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 7.162,
+          "samples": [
+            0.024625,
+            0.024125,
+            0.018291,
+            0.017,
+            0.016125,
+            0.015625,
+            0.015083
+          ],
+          "median": 0.017
+        }
+      },
+      "evidence_digest": "d320431b210cfbaa87c160d634bc965ddebf2b846a7c5459bbb4208d0c6eb3b2",
+      "code_digest": "268dc0bad4340ee4e03d8429c9877031b4e93dcb2e3e9417c32476a920f753dd"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "product-desk",
+      "expires_at": "2027-12-31",
+      "path": "worker/src/owed_backlog.mjs",
+      "symbol": "readOwedBacklog",
+      "input_scale": {
+        "max_subscribers": 500,
+        "max_operator_rows": 200,
+        "max_provider_rows": 100,
+        "unit": "owed subscribers joined to active delivery holds"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Join the owed-subscriber read model to preloaded delivery holds and hash only labels that look like addresses, so the private desk can separate quarantined owed items from eligible ones.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d9235a9ca9339267ab23412140a53c678ad01c2083459a958662da0714caf400",
+          "revisions": {
+            "incumbent": "b713ec828af48d7fd58f4e2a777b50f419faa2cb",
+            "candidate": "feat/owed-backlog-quarantine-status"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 10.178,
+          "samples": [
+            9.436042,
+            7.485083,
+            9.517875,
+            9.969958,
+            11.868125,
+            8.26475,
+            9.304792
+          ],
+          "median": 9.436042
+        }
+      },
+      "evidence_digest": "f6d303484f6744dc234bcff9306f1aaf1bba05981cbad9caaad898ffdf2b61c5",
+      "code_digest": "4a8fbb32bf5ab7a24fa34d66a4c2d2ddee0622346a3db1e13de9c21672838a30"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "product-desk",
+      "expires_at": "2027-12-31",
+      "path": "worker/src/admin.mjs",
+      "symbol": "previewSubscribers",
+      "input_scale": {
+        "max_subscribers": 500,
+        "unit": "digest preview subscribers"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Index owed subscribers with subscription metadata and sort one private next-digest preview list so quarantined rows stay visible beside eligible rows.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d9235a9ca9339267ab23412140a53c678ad01c2083459a958662da0714caf400",
+          "revisions": {
+            "incumbent": "b713ec828af48d7fd58f4e2a777b50f419faa2cb",
+            "candidate": "feat/owed-backlog-quarantine-status"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 11.299,
+          "samples": [
+            0.211625,
+            0.343,
+            0.1145,
+            0.103375,
+            0.112625,
+            0.102,
+            0.116083
+          ],
+          "median": 0.1145
+        }
+      },
+      "evidence_digest": "6ffb34e914dbd25d3add299cc381ace111e59b30c8846f6b2f8561c213738fe9",
+      "code_digest": "a31b9596cec2185ed6f54584886d53bf21a8fce75b259e2f3e2553e96bbad84d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "product-desk",
+      "expires_at": "2027-12-31",
+      "path": "worker/src/admin.mjs",
+      "symbol": "handleAdminNextDigestPreview",
+      "input_scale": {
+        "max_subscribers": 500,
+        "max_operator_rows": 200,
+        "max_provider_rows": 100,
+        "unit": "next-digest preview subscribers and active delivery holds"
+      },
+      "budget": {
+        "value": 80,
+        "unit": "ms"
+      },
+      "rationale": "Build the authenticated read-only next-digest index by reading owed rows, delivery holds, and subscription labels, then sorting one preview list. The route sends nothing and advances no delivery state.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "dcd1b4cc6d206c320b7a862c98c0bf3713582e7c22c1c8c3e88aa8ef771b46d0",
+          "revisions": {
+            "incumbent": "b713ec828af48d7fd58f4e2a777b50f419faa2cb",
+            "candidate": "feat/owed-backlog-quarantine-status"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 17.668,
+          "samples": [
+            19.662458,
+            17.95775,
+            36.084666,
+            24.849583,
+            29.003166,
+            19.855208,
+            25.411125
+          ],
+          "median": 24.849583
+        }
+      },
+      "evidence_digest": "c7f73851291bdba2415875f54870e380ced14e556002c5d342dc0d5a3d8f578b",
+      "code_digest": "652e57aac7c6a332bb0ba3821db405e4feac1e9ef7822d465189369ac6c2d463"
     }
   ]
 }

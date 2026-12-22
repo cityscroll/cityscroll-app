@@ -1,4 +1,5 @@
 import { ensureSubscriptionIdentity } from "./lib/subscriptions.mjs";
+import { recipientHash } from "./lib/recipient_suppression.mjs";
 
 export const OWED_BACKLOG_SCHEMA = "owed-backlog.v1";
 export const DIGEST_SCHEDULE_HOUR_UTC = 13;
@@ -129,15 +130,93 @@ export async function scanSubscriberMetadata(subs) {
   }
 }
 
-export function buildOwedBacklogBody(rows, { now = new Date(), subscriberMetadata = null } = {}) {
+/** Read active operator quarantine and provider suppression hashes in two read-only queries. */
+export async function readDeliveryHoldMaps(db) {
+  const operator = new Map();
+  const provider = new Map();
+  let operatorAvailable = false;
+  let providerAvailable = false;
+  if (!db?.prepare) {
+    return { operator, provider, available: false, operatorAvailable, providerAvailable };
+  }
+  try {
+    const res = await db.prepare(
+      "SELECT recipient_hash, reason, provenance, held_at FROM operator_recipient_holds WHERE lifted_at IS NULL",
+    ).all();
+    operatorAvailable = true;
+    for (const row of Array.isArray(res?.results) ? res.results : []) {
+      if (row?.recipient_hash) operator.set(row.recipient_hash, row);
+    }
+  } catch {
+    operatorAvailable = false;
+  }
+  try {
+    const res = await db.prepare(
+      "SELECT recipient_hash, reason, provenance, suppressed_at FROM recipient_suppressions WHERE lifted_at IS NULL",
+    ).all();
+    providerAvailable = true;
+    for (const row of Array.isArray(res?.results) ? res.results : []) {
+      if (row?.recipient_hash) provider.set(row.recipient_hash, row);
+    }
+  } catch {
+    providerAvailable = false;
+  }
+  return {
+    operator,
+    provider,
+    available: operatorAvailable || providerAvailable,
+    operatorAvailable,
+    providerAvailable,
+  };
+}
+
+/** Classify one subscriber label/email against preloaded active delivery hold maps. */
+export async function classifyBacklogHold(email, holdMaps) {
+  const clear = { quarantined: false, hold_classification: "eligible", hold_reason: null };
+  if (!email || typeof email !== "string" || !email.includes("@")) return clear;
+  if (!holdMaps || (!holdMaps.operator?.size && !holdMaps.provider?.size)) return clear;
+  const hash = await recipientHash(email);
+  const op = holdMaps.operator?.get(hash) || null;
+  const prov = holdMaps.provider?.get(hash) || null;
+  if (op && prov) {
+    return {
+      quarantined: true,
+      hold_classification: "combined",
+      hold_reason: op.reason || prov.reason || null,
+    };
+  }
+  if (op) {
+    return {
+      quarantined: true,
+      hold_classification: "operator-hold",
+      hold_reason: op.reason || null,
+    };
+  }
+  if (prov) {
+    return {
+      quarantined: true,
+      hold_classification: "provider-suppression",
+      hold_reason: prov.reason || null,
+    };
+  }
+  return clear;
+}
+
+export function buildOwedBacklogBody(rows, { now = new Date(), subscriberMetadata = null, holdBySubscriber = null } = {}) {
   const timing = scheduledTimes(now);
   const metadata = subscriberMetadata || { available: false, bySubscriber: new Map() };
+  const holds = holdBySubscriber instanceof Map ? holdBySubscriber : new Map();
   const previousBoundary = new Date(timing.previousScheduledAt).getTime();
   const subscribers = rows.map((row) => {
     const count = Number(row.owed_count) || 0;
     const oldestAgeSeconds = ageSeconds(row.oldest_owed_at, timing.now);
     const overdue = count > 0 && new Date(row.oldest_owed_at || "").getTime() < previousBoundary;
     const details = metadata.bySubscriber.get(row.subscriber_id);
+    const hold = holds.get(row.subscriber_id) || {
+      quarantined: false,
+      hold_classification: "eligible",
+      hold_reason: null,
+    };
     return {
       subscriber_id: row.subscriber_id,
       subscriber_label: details?.subscriber_label || row.subscriber_id,
@@ -153,8 +232,13 @@ export function buildOwedBacklogBody(rows, { now = new Date(), subscriberMetadat
       last_delivery_status: row.last_delivery_status || null,
       next_scheduled_at: timing.nextScheduledAt,
       overdue,
+      quarantined: Boolean(hold.quarantined),
+      hold_classification: hold.hold_classification || "eligible",
+      hold_reason: hold.hold_reason || null,
     };
   });
+  const eligible = subscribers.filter((row) => !row.quarantined);
+  const quarantined = subscribers.filter((row) => row.quarantined);
   return {
     schema: OWED_BACKLOG_SCHEMA,
     generated_at: timing.now.toISOString(),
@@ -165,6 +249,10 @@ export function buildOwedBacklogBody(rows, { now = new Date(), subscriberMetadat
       subscriber_count: subscribers.length,
       owed_count: subscribers.reduce((total, row) => total + row.owed_count, 0),
       overdue_subscriber_count: subscribers.filter((row) => row.overdue).length,
+      eligible_subscriber_count: eligible.length,
+      eligible_owed_count: eligible.reduce((total, row) => total + row.owed_count, 0),
+      quarantined_subscriber_count: quarantined.length,
+      quarantined_owed_count: quarantined.reduce((total, row) => total + row.owed_count, 0),
     },
     subscribers,
   };
@@ -174,8 +262,22 @@ export async function readOwedBacklog(env, options = {}) {
   if (!env?.DB) return { available: false, error: "no-store" };
   try {
     const rows = await readOwedBacklogRows(env.DB);
-    const metadata = await scanSubscriberMetadata(env.SUBS);
-    return { available: true, ...buildOwedBacklogBody(rows, { ...options, subscriberMetadata: metadata }) };
+    const metadata = options.subscriberMetadata || await scanSubscriberMetadata(env.SUBS);
+    const holdMaps = options.holdMaps || await readDeliveryHoldMaps(env.DB);
+    const holdBySubscriber = new Map();
+    if (holdMaps.operator.size || holdMaps.provider.size) {
+      for (const row of rows) {
+        const label = metadata.bySubscriber.get(row.subscriber_id)?.subscriber_label || "";
+        if (label.includes("@")) {
+          holdBySubscriber.set(row.subscriber_id, await classifyBacklogHold(label, holdMaps));
+        }
+      }
+    }
+    return {
+      available: true,
+      hold_metadata_available: holdMaps.available,
+      ...buildOwedBacklogBody(rows, { ...options, subscriberMetadata: metadata, holdBySubscriber }),
+    };
   } catch {
     return { available: false, error: "read-failed" };
   }

@@ -13,8 +13,11 @@ import {
 } from "../src/owed_backlog.mjs";
 import { handleAdminOwedBacklog, renderAdminStatsPage } from "../src/admin.mjs";
 import { deriveSubscriberId } from "../src/lib/subscriptions.mjs";
+import { recipientHash } from "../src/lib/recipient_suppression.mjs";
 
 const migration = readFileSync(new URL("../migrations/0018_digest_outbox.sql", import.meta.url), "utf8");
+const holdMigration = readFileSync(new URL("../migrations/0038_operator_recipient_holds.sql", import.meta.url), "utf8");
+const suppressionMigration = readFileSync(new URL("../migrations/0036_recipient_delivery_trust.sql", import.meta.url), "utf8");
 
 function d1FromSqlite(db) {
   return {
@@ -86,6 +89,18 @@ test("readOwedBacklog returns per-subscriber counts, oldest item, and latest del
     last_delivery_status: "failed",
     next_scheduled_at: "2026-08-11T13:00:00.000Z",
     overdue: true,
+    quarantined: false,
+    hold_classification: "eligible",
+    hold_reason: null,
+  });
+  assert.deepEqual(body.summary, {
+    subscriber_count: 2,
+    owed_count: 3,
+    overdue_subscriber_count: 2,
+    eligible_subscriber_count: 2,
+    eligible_owed_count: 3,
+    quarantined_subscriber_count: 0,
+    quarantined_owed_count: 0,
   });
   assert.equal(body.subscribers[1].subscriber_label, "subscriber:two");
   assert.equal(body.subscribers[1].active_watch_count, 0);
@@ -128,7 +143,15 @@ test("owed-backlog auth fails closed, allows GET only, and handles empty D1 tabl
   const response = await handleAdminOwedBacklog(new Request(url), { ADMIN_KEY: "secret", DB: d1FromSqlite(sqlite) });
   assert.equal(response.status, 200);
   const body = await response.json();
-  assert.deepEqual(body.summary, { subscriber_count: 0, owed_count: 0, overdue_subscriber_count: 0 });
+  assert.deepEqual(body.summary, {
+    subscriber_count: 0,
+    owed_count: 0,
+    overdue_subscriber_count: 0,
+    eligible_subscriber_count: 0,
+    eligible_owed_count: 0,
+    quarantined_subscriber_count: 0,
+    quarantined_owed_count: 0,
+  });
   assert.deepEqual(body.subscribers, []);
   sqlite.close();
 });
@@ -147,5 +170,50 @@ test("worker registers the route and the stats HTML card renders the overdue bad
   assert.match(html, /OVERDUE/);
   assert.match(html, /href="\/admin\/owed-backlog\?key=secret"/);
   assert.match(html, /person@example\.com/);
+  sqlite.close();
+});
+
+test("readOwedBacklog marks operator-quarantined and combined-held rows and separates summary counts", async () => {
+  const { DB, sqlite } = seedDb();
+  sqlite.exec(holdMigration);
+  sqlite.exec(suppressionMigration);
+  const spamHash = await recipientHash("spammer@example.com");
+  const cleanHash = await recipientHash("genuine@example.com");
+  assert.notEqual(spamHash, cleanHash);
+  sqlite.prepare(`INSERT INTO operator_recipient_holds (recipient_hash, reason, provenance, held_at, lifted_at)
+    VALUES (?, 'presumptive-spam-quarantine', 'manifest-test', '2026-08-01T00:00:00Z', NULL)`).run(spamHash);
+  sqlite.prepare(`INSERT INTO recipient_suppressions (recipient_hash, reason, provenance, suppressed_at, first_seen_at, lifted_at, reconciliation_id)
+    VALUES (?, 'bounced', 'provider-suppression-list', '2026-08-02T00:00:00Z', '2026-08-02T00:00:00Z', NULL, 'recon:1')`).run(spamHash);
+
+  const SUBS = new MockKV({
+    "sub:one": JSON.stringify({ subscriber_id: "subscriber:one", email: "genuine@example.com", paused: false }),
+    "sub:two": JSON.stringify({ subscriber_id: "subscriber:two", email: "spammer@example.com", paused: false }),
+  });
+  const body = await readOwedBacklog({ DB, SUBS }, { now: "2026-08-10T13:01:00Z" });
+  assert.equal(body.available, true);
+  assert.equal(body.hold_metadata_available, true);
+  assert.deepEqual(body.summary, {
+    subscriber_count: 2,
+    owed_count: 3,
+    overdue_subscriber_count: 2,
+    eligible_subscriber_count: 1,
+    eligible_owed_count: 2,
+    quarantined_subscriber_count: 1,
+    quarantined_owed_count: 1,
+  });
+  const one = body.subscribers.find((r) => r.subscriber_id === "subscriber:one");
+  const two = body.subscribers.find((r) => r.subscriber_id === "subscriber:two");
+  assert.equal(one.quarantined, false);
+  assert.equal(one.hold_classification, "eligible");
+  assert.equal(one.hold_reason, null);
+  assert.equal(two.quarantined, true);
+  assert.equal(two.hold_classification, "combined");
+  assert.equal(two.hold_reason, "presumptive-spam-quarantine");
+
+  const html = renderAdminStatsPage({ generated: "2026-08-10T13:01:00Z" }, body, "/admin/owed-backlog?key=secret");
+  assert.match(html, /1 eligible · 2 owed; 1 quarantined · 1 owed/);
+  assert.match(html, /QUARANTINED/);
+  assert.match(html, /presumptive-spam-quarantine/);
+  assert.match(html, /class="quarantined-row"/);
   sqlite.close();
 });
