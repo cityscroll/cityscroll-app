@@ -295,6 +295,134 @@ function exactObservationKeys(observation, expected) {
   }
 }
 
+// Coverage the daily drift reader is expected to keep. A surface listed here has
+// reported both readiness metrics from resident visits and from the scheduled
+// controlled page loads; when one of them goes quiet the daily job fails and
+// names it instead of reporting a smaller, still-green overlay. Add a surface
+// only once it reports in both groups, and remove one only as a reviewed change.
+export const PERFORMANCE_DRIFT_EXPECTED_COVERAGE = Object.freeze({
+  schema: "cityscroll.performance.drift_expected_coverage.v1",
+  max_silent_days: 3,
+  groups: Object.freeze(["resident", "lab"]),
+  surfaces: Object.freeze(
+    ["browse-contracts", "following", "near-you", "notice"].map((surfaceId) => Object.freeze({
+      surface_id: surfaceId,
+      metric_ids: Object.freeze(["content_ready_ms", "component_ready_ms"]),
+    })),
+  ),
+});
+
+const DAY_MS = 86400000;
+
+function groupEvidence(overlay, group) {
+  if (group === "resident") {
+    return { surfaces: overlay?.surfaces, queryStatus: overlay?.query_status, window: overlay?.window };
+  }
+  const section = overlay?.[group];
+  return { surfaces: section?.surfaces, queryStatus: section?.query_status, window: section?.window };
+}
+
+function windowDays(window) {
+  const span = Date.parse(window?.end) - Date.parse(window?.start);
+  return Number.isFinite(span) && span > 0 ? span / DAY_MS : null;
+}
+
+function coverageCell(overlay, group, surfaceId, metricId, nowMs, maxSilentDays) {
+  const { surfaces, queryStatus, window } = groupEvidence(overlay, group);
+  const cell = { group, surface_id: surfaceId, metric_id: metricId };
+  // A failed read says nothing about the page: it is reported, never counted as
+  // silence, so one analytics outage cannot be mistaken for a page that stopped.
+  if (!Array.isArray(surfaces) || !queryStatus || queryStatus === "unavailable") {
+    return { ...cell, state: "unread", silent_days: null, latest_observation_at: null };
+  }
+  const metric = surfaces.find((surface) => surface?.surface_id === surfaceId)?.metrics?.[metricId];
+  const latest = metric?.latest_observation_at || null;
+  const latestMs = latest ? Date.parse(latest) : NaN;
+  if (Number.isFinite(latestMs)) {
+    const silentDays = Math.max(0, (nowMs - latestMs) / DAY_MS);
+    return {
+      ...cell,
+      state: silentDays > maxSilentDays ? "silent" : "reporting",
+      silent_days: Math.round(silentDays * 100) / 100,
+      latest_observation_at: latest,
+    };
+  }
+  // No retained sample anywhere in a window the read did cover. Only a window at
+  // least as long as the allowance proves the silence; a shorter one is unread.
+  const covered = windowDays(window);
+  if (covered == null || covered < maxSilentDays) {
+    return { ...cell, state: "unread", silent_days: null, latest_observation_at: null };
+  }
+  return {
+    ...cell,
+    state: "silent",
+    silent_days: null,
+    silent_at_least_days: Math.round(covered * 100) / 100,
+    latest_observation_at: null,
+  };
+}
+
+function generationCheck(generation, required) {
+  const beacons = Array.isArray(generation?.beacons) ? generation.beacons.length : 0;
+  const verdict = generation?.verdict || "unavailable";
+  const produced = verdict === "GENERATED" && beacons > 0;
+  return {
+    required,
+    verdict,
+    upload_count: generation ? beacons : null,
+    state: produced ? "produced" : required ? "produced_nothing" : "not_required",
+  };
+}
+
+// Decide whether a drift overlay still covers every expected surface and metric.
+// Pure: the same overlay and clock always give the same result, so a saved
+// overlay can be replayed. `requireGeneration` is false only for a read that
+// was never asked to generate controlled samples.
+export function evaluateDriftCoverage(overlay, {
+  expected = PERFORMANCE_DRIFT_EXPECTED_COVERAGE,
+  now = overlay?.generated_at,
+  requireGeneration = true,
+} = {}) {
+  const nowMs = new Date(now).getTime();
+  if (!Number.isFinite(nowMs)) throw new TypeError("drift coverage needs a valid evaluation time");
+  const cells = [];
+  for (const group of expected.groups) {
+    for (const surface of expected.surfaces) {
+      for (const metricId of surface.metric_ids) {
+        cells.push(coverageCell(overlay, group, surface.surface_id, metricId, nowMs, expected.max_silent_days));
+      }
+    }
+  }
+  const silent = cells.filter((cell) => cell.state === "silent");
+  const generation = generationCheck(overlay?.generation, requireGeneration);
+  const failures = [];
+  for (const surfaceId of [...new Set(silent.map((cell) => cell.surface_id))].sort()) {
+    const detail = silent
+      .filter((cell) => cell.surface_id === surfaceId)
+      .map((cell) => `${cell.metric_id} (${cell.group}, ${cell.latest_observation_at
+        ? `last sample ${cell.latest_observation_at}`
+        : `no sample in the ${cell.silent_at_least_days}-day window`})`)
+      .join(", ");
+    failures.push(`${surfaceId} has reported no samples for more than ${expected.max_silent_days} days: ${detail}`);
+  }
+  if (generation.state === "produced_nothing") {
+    failures.push(`sample generation produced nothing (verdict ${generation.verdict}, ${generation.upload_count ?? "no record of"} uploads)`);
+  }
+  return {
+    schema: "cityscroll.performance.drift_coverage_gate.v1",
+    evaluated_at: new Date(nowMs).toISOString(),
+    status: failures.length ? "fail" : "pass",
+    max_silent_days: expected.max_silent_days,
+    expected_metric_count: cells.length,
+    reporting_metric_count: cells.filter((cell) => cell.state === "reporting").length,
+    unread_metric_count: cells.filter((cell) => cell.state === "unread").length,
+    silent_surfaces: [...new Set(silent.map((cell) => cell.surface_id))].sort(),
+    generation,
+    failures,
+    cells,
+  };
+}
+
 const invokedPath = process.argv[1] ? resolve(process.argv[1]) : null;
 if (invokedPath === fileURLToPath(import.meta.url)) {
   validatePerformanceMetricCatalog(loadPerformanceMetricCatalog());

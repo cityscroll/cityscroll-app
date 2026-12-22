@@ -15,6 +15,7 @@ import {
   buildDriftOverlay,
   unavailableSnapshot,
 } from "./lib/performance_drift.mjs";
+import { evaluateDriftCoverage } from "./performance_metric_catalog.mjs";
 import { readPerformanceAnalytics } from "../worker/src/lib/performance_query.mjs";
 import {
   buildQueueDocument,
@@ -31,7 +32,8 @@ function parseArgs(argv) {
     baseline: null,
     ledger: null,
     generation: null,
-    now: new Date(),
+    replay: null,
+    now: null,
     sourceRun: process.env.GITHUB_RUN_ID || null,
   };
   for (let i = 0; i < argv.length; i += 1) {
@@ -40,11 +42,17 @@ function parseArgs(argv) {
     else if (arg === "--baseline") args.baseline = resolve(argv[++i]);
     else if (arg === "--ledger") args.ledger = resolve(argv[++i]);
     else if (arg === "--generation") args.generation = resolve(argv[++i]);
+    else if (arg === "--replay") args.replay = resolve(argv[++i]);
     else if (arg === "--now") args.now = new Date(argv[++i]);
     else if (arg === "--source-run") args.sourceRun = argv[++i];
     else if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage: node tools/read_rum_drift.mjs [--out dir] [--baseline path] [--ledger path] [--now ISO]",
+        "       node tools/read_rum_drift.mjs --replay rum-status.json [--now ISO]",
+        "",
+        "Exits 1 when an expected surface metric has reported no samples for three days, or when",
+        "--generation was given and sample generation produced nothing. --replay re-checks a saved",
+        "rum-status.json against the committed expected coverage without reading or writing anything.",
         "",
         "Reads each retained measurement group separately and reports them separately.",
         "To read one group on its own, use tools/read_rum_measurement_group.mjs --group <resident|synthetic>.",
@@ -52,7 +60,7 @@ function parseArgs(argv) {
       process.exit(0);
     } else throw new Error(`unknown argument: ${arg}`);
   }
-  if (!Number.isFinite(args.now.getTime())) throw new Error("--now must be a valid ISO timestamp");
+  if (args.now && !Number.isFinite(args.now.getTime())) throw new Error("--now must be a valid ISO timestamp");
   return args;
 }
 
@@ -91,8 +99,32 @@ async function readSnapshot(now, trafficClass) {
   }
 }
 
+function reportCoverage(gate) {
+  for (const failure of gate.failures) {
+    console.error(`performance coverage: ${failure}`);
+    // Surfaces the named page on the workflow run summary.
+    if (process.env.GITHUB_ACTIONS) console.log(`::error title=Performance coverage::${failure}`);
+  }
+  if (gate.status === "fail") process.exitCode = 1;
+}
+
+function replay(args) {
+  const overlay = JSON.parse(readFileSync(args.replay, "utf8"));
+  const gate = evaluateDriftCoverage(overlay, { now: args.now || overlay.generated_at });
+  console.log(JSON.stringify({
+    replayed: overlay.generated_at,
+    coverage: gate.status,
+    reporting: `${gate.reporting_metric_count}/${gate.expected_metric_count}`,
+    silent_surfaces: gate.silent_surfaces,
+    generation: gate.generation.state,
+  }));
+  reportCoverage(gate);
+}
+
 async function main(argv = process.argv.slice(2)) {
   const args = parseArgs(argv);
+  if (args.replay) return replay(args);
+  args.now ||= new Date();
   mkdirSync(args.out, { recursive: true });
   const baseline = readJson(args.baseline, null);
   // Each measurement group is read on its own query, filtered to its own traffic
@@ -133,6 +165,12 @@ async function main(argv = process.argv.slice(2)) {
   });
   const nextLedger = updateLedger(ledger, reconciled.cards, { seen_at: overlay.generated_at });
   const nextBaseline = buildBaseline(overlay);
+  // Shrinking coverage is the one thing this run enforces: slow pages stay a
+  // human-review candidate, but a page that stopped reporting fails the job.
+  const coverageGate = evaluateDriftCoverage(overlay, {
+    now: args.now,
+    requireGeneration: Boolean(args.generation),
+  });
   const receipt = {
     schema: "cityscroll.performance.drift_receipt.v1",
     generated_at: overlay.generated_at,
@@ -149,11 +187,19 @@ async function main(argv = process.argv.slice(2)) {
     skipped_count: queue.stats.skipped,
     regressions: queue.stats.regressions,
     enforcement: overlay.enforcement,
+    coverage_gate: {
+      status: coverageGate.status,
+      reporting_metric_count: coverageGate.reporting_metric_count,
+      expected_metric_count: coverageGate.expected_metric_count,
+      silent_surfaces: coverageGate.silent_surfaces,
+      generation: coverageGate.generation.state,
+    },
   };
   writeJson(resolve(args.out, "rum-status.json"), overlay);
   writeFileSync(resolve(args.out, "rum-candidates.jsonl"), `${reconciled.cards.map((card) => JSON.stringify(card)).join("\n")}${reconciled.cards.length ? "\n" : ""}`);
   writeJson(resolve(args.out, "queue.json"), queue);
   writeJson(resolve(args.out, "receipt.json"), receipt);
+  writeJson(resolve(args.out, "coverage-gate.json"), coverageGate);
   writeJson(resolve(args.out, "baseline.json"), nextBaseline);
   if (args.ledger) writeJson(args.ledger, nextLedger);
   console.log(JSON.stringify({
@@ -161,11 +207,14 @@ async function main(argv = process.argv.slice(2)) {
     surfaces: overlay.surfaces.length,
     candidates: queue.stats.card_count,
     evidence_hash: overlay.evidence_hash,
+    coverage: coverageGate.status,
   }));
+  reportCoverage(coverageGate);
 }
 
 main().catch((error) => {
-  // Preserve the no-enforcement boundary for unexpected read/config failures.
+  // A read or configuration failure is not evidence that a page went quiet, so
+  // it stays non-fatal. A replay has no such excuse: an unreadable input fails.
   console.error(`performance drift unavailable: ${error.message}`);
-  process.exitCode = 0;
+  process.exitCode = process.argv.includes("--replay") ? 1 : 0;
 });
