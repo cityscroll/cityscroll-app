@@ -19,6 +19,7 @@ import {
   organizationsBrowseFromModel,
 } from "../../capabilities/people_organizations_provider.mjs";
 import { agencyLeadershipAnswer } from "./lib/published_agency_entity.mjs";
+import { readDataPlaneJson } from "./lib/data_plane_json.mjs";
 
 const MODEL_URL = "https://cityscroll.org/data/people_organizations_read_model.json";
 const CACHE = "public, max-age=60, s-maxage=300, stale-while-revalidate=3600";
@@ -32,9 +33,8 @@ function json(body, status = 200, cacheControl = "no-store") { return new Respon
 
 async function readModel(env) {
   if (env?.PEOPLE_ORGANIZATIONS_READ_MODEL && typeof env.PEOPLE_ORGANIZATIONS_READ_MODEL === "object") return env.PEOPLE_ORGANIZATIONS_READ_MODEL;
-  const response = await fetch(MODEL_URL, { headers: { Accept: "application/json" }, cf: { cacheTtl: 300, cacheEverything: true } });
-  if (!response.ok) throw new Error(`people organizations read model ${response.status}`);
-  return response.json();
+  const { payload } = await readDataPlaneJson(env, MODEL_URL);
+  return payload;
 }
 
 function freshness(model) { return { as_of: model.generated_at || "unknown", generated_at: model.generated_at || null }; }

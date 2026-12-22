@@ -29,6 +29,7 @@ import {
   vendorSubtitle,
 } from "./vendor_document.mjs";
 import { vendorStem } from "./vendor_stem.mjs";
+import { readDataPlaneJson } from "../worker/src/lib/data_plane_json.mjs";
 
 export const VENDOR_DIRECTORY_SCHEMA = "cityscroll.vendor_directory.v1";
 export const VENDOR_DIRECTORY_PAGE_SIZE = 25;
@@ -136,27 +137,26 @@ async function parseOrganizationsModel(response) {
 }
 
 async function loadOrganizationsModel(env, requestUrl) {
+  try {
+    const { payload } = await readDataPlaneJson(env, ORGANIZATIONS_MODEL_URL);
+    if (payload && Array.isArray(payload.rows) && PEOPLE_ORGANIZATIONS_READ_MODEL_SCHEMAS.includes(payload.schema)) {
+      return payload;
+    }
+  } catch {
+    // A missing data-store binding still allows an injected asset in tests.
+  }
   const origin = requestUrl ? new URL(requestUrl).origin : "https://cityscroll.org";
   if (typeof env?.ASSETS?.fetch === "function") {
     try {
       const response = await env.ASSETS.fetch(new Request(`${origin}${ORGANIZATIONS_MODEL_PATH}`, {
         headers: { Accept: "application/json" },
       }));
-      const model = await parseOrganizationsModel(response);
-      if (model) return model;
+      return await parseOrganizationsModel(response);
     } catch {
-      // The published file may still be reachable at its public URL.
+      return null;
     }
   }
-  try {
-    const response = await fetch(ORGANIZATIONS_MODEL_URL, {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(6000),
-    });
-    return await parseOrganizationsModel(response);
-  } catch {
-    return null;
-  }
+  return null;
 }
 
 async function browsePublishedModel(model, { kind, query = "" }) {
