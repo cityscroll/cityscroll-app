@@ -95,8 +95,21 @@ export function peopleCapabilityInput(state) {
     ...(state.q ? { query: state.q } : {}),
     ...(state.kind ? { kind: state.kind } : {}),
     ...(state.cursor ? { cursor: state.cursor } : {}),
-    limit: PEOPLE_PAGE_LIMIT,
+    limit: Number.isInteger(state.limit) ? state.limit : PEOPLE_PAGE_LIMIT,
   };
+}
+
+/**
+ * Run organizations.browse@1 against an already loaded published model.
+ * Callers that cannot reach the HTTP adapter use the same provider as
+ * /browse/people/, including its page size when they pass one.
+ */
+export async function browseLoadedOrganizations(model, { kind = "", query = "", cursor = "", limit = 100 } = {}) {
+  const loaded = await loadPeoplePage(
+    { kind, q: query, cursor, limit },
+    { readAsset: async () => Response.json(model) },
+  );
+  return loaded.result;
 }
 
 /** Natural order so "Community Board 2" precedes "Community Board 10". */
