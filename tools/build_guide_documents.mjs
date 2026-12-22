@@ -62,10 +62,17 @@ function generatedTables() {
  */
 const SERVED_ROUTES = new Set(ROUTE_INVENTORY.map((route) => route.path));
 
+const WORKER_SERVED_ROUTES = new Set(["/account"]);
+
 function servedFromSiteTree(path) {
+  if (WORKER_SERVED_ROUTES.has(path)) return true;
   const relative = path.replace(/^\/+/, "");
   if (!relative) return true;
-  return existsSync(join(SITE, relative)) || existsSync(join(SITE, relative, "index.html"));
+  return (
+    existsSync(join(SITE, relative)) ||
+    existsSync(join(SITE, `${relative}.html`)) ||
+    existsSync(join(SITE, relative, "index.html"))
+  );
 }
 
 /**

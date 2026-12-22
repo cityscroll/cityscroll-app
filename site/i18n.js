@@ -1074,6 +1074,12 @@ const STRINGS = {
     guide_text_892b9d8681095f1d: "Open [{control_h}]({link_a}) with {name_i} switched on. Under **{control_b}**, choose a topic such as **Contracts and RFPs**. Under **Where?**, choose a borough or **Any place**. Open **{control_c}** to add a keyword or agency. For contracts, open **{control_d}** to include any or all of a few words, treat an entry as an exact phrase, or exclude words. Example: from **Need a starting point?**, choose **{control_e}** under **Contracts and awards**, include software and exclude maintenance, then press **{control_f}**. Open **{control_g}** and tighten the exclusion if a useful record was removed only because its text mentions maintenance. Award previews show published awards, not currently open bids. The selected choices describe an unsaved watch. No account or password is needed. This is separate from the city's own account system.",
     guide_text_4a53dc50d899978c: "None of these is a zero. An agency section counted as **empty in this snapshot** means none were found in the sources {name_b} reads, and several agencies publish their awards somewhere those sources do not reach. The classification behind these states is [written down and kept as a document of its own]({link_a}).",
     guide_text_0d321b894b92d1b9: "Under the count, open **{control_a}**. It lists records dated after your chosen day, then linked records with no date, so its number can be larger than the later count in the summary. Compare the retained and later counts. Their values can change as records are added or corrected. An empty retained set means no dated records currently linked here meet the cutoff, not that the agency did nothing then.",
+    guide_text_a46b10d17d9218cf: "Open the manage link in a {name_b} email, or sign in with your email at [Sign in]({link_a})",
+    guide_text_502f4159c56c9533: "For what {name_c} stores and retains across visits, watches, and shared links, read the [privacy policy]({link_a}). For program parameters and feeds, use [the API page]({link_b}).",
+    guide_text_9fb7546ece3ef1d0: "Nothing. Recent searches stay in this browser when signed out, or in your account for up to 90 days when signed in at [Sign in]({link_a}). See the [privacy policy]({link_b}) for retention details",
+    guide_text_bc717b3ee399c634: "It is marked as a demo or an example, and is never a public record",
+    guide_text_52ffb4823b41fc5f: "Kept in this browser when signed out. Recognized email sessions signed in at [Sign in]({link_a}) can keep up to 25 recent searches for 90 days",
+    guide_text_2df5350ce71a6a38: "A running watch. No account is required to start one",
 // END GUIDE TRANSLATIONS
 
     as_of_date_control: "As of",
@@ -4381,7 +4387,7 @@ const STRINGS = {
     // about.html
     about_using_html: "Find a record, follow a topic, or check the proof behind a link with <a href=\"/guide/\">Using CityScroll</a>. The guide shows which sources we use. It explains gaps in the data, flags, and past patterns.",
     about_maintainers: "Maintainers",
-    about_team_html: "CityScroll is maintained by Anna Bao, James Carroll, Dev Doshi, and Michael Sheehan. Reach the team at <a href=\"mailto:team@cityscroll.org\">team@cityscroll.org</a>. The site is open source. <a href=\"https://github.com/cityscroll/cityscroll-app\">Read the code on GitHub</a> to see how it works or help make it better.",
+    about_team_html: "CityScroll is maintained by Anna Bao, James Carroll, and Michael Sheehan. Reach the team at <a href=\"mailto:team@cityscroll.org\">team@cityscroll.org</a>. The site is open source. <a href=\"https://github.com/cityscroll/cityscroll-app\">Read the code on GitHub</a> to see how it works or help make it better.",
     about_access_html: "CityScroll aims to meet <b>WCAG 2.2 Level AA</b>. If a page or a tool is hard to use, please tell us in the feedback form. We can then look into it.",
     about_destination_0: "Flags and thresholds",
     about_destination_1: "Historical patterns",
@@ -4393,7 +4399,7 @@ const STRINGS = {
     about_h_what: "What this is",
     about_p_what_html: "CityScroll helps you see what New York City government is doing and what you can do next. It brings related public records together and links to the official city sources behind them. CityScroll is independent. It is not part of city government. For dates, decisions, and instructions, check the official notice.",
     about_h_content: "About our content",
-    about_p_content_html: "CityScroll uses generative artificial intelligence (AI) to draft headings and plain-language explanations. A human reviews and edits this content before it goes live. AI does not create or change the official records shown on the site.",
+    about_p_content_html: "CityScroll uses generative artificial intelligence (AI) to draft headings and plain-language explanations. A human reviews and edits this content before it goes live. Optional on-demand notice translations are generated automatically with automated checks and are labeled as unofficial aids. AI does not create or change the official records shown on the site.",
     about_flag_method_html: "Our flag methods draw on the <a href=\"https://www.open-contracting.org/resources/red-flags-in-public-procurement-a-guide-to-using-data-to-detect-and-mitigate-risks/\" target=\"_blank\" rel=\"noopener noreferrer\">Open Contracting guide to red flags in public procurement<span class=\"sr-only\"> (opens in new tab)</span></a>.",
     about_h_feedback: "Send feedback",
     about_p_feedback: "Found a bug, want a feature, or have a thought? Send it here. We read everything. No account needed.",

@@ -924,6 +924,12 @@
     guide_text_30bfc0a5159c48ce: "New York City Public Design Commission 공개 회의",
     guide_text_879c1295309b1637: "New York City Board of Standards and Appeals 예정된 청문 정보",
     guide_text_130c6baaf59e8f50: "공무원 시험 응시 신청, Department of Citywide Administrative Services",
+    guide_text_a46b10d17d9218cf: "{name_b} 이메일의 관리 링크를 열거나 [로그인]({link_a})에서 이메일로 로그인하세요",
+    guide_text_502f4159c56c9533: "{name_c}이 방문, 알림, 공유 링크와 관련해 저장하고 보관하는 정보는 [개인정보 처리방침]({link_a})을 참고하세요. 프로그램 매개변수와 피드는 [API 페이지]({link_b})를 이용하세요.",
+    guide_text_9fb7546ece3ef1d0: "없습니다. 로그아웃 상태에서는 최근 검색이 이 브라우저에만 남으며, [로그인]({link_a})에서 로그인하면 계정에 최대 90일간 보관됩니다. 보관 기간의 자세한 내용은 [개인정보 처리방침]({link_b})을 확인하세요",
+    guide_text_bc717b3ee399c634: "데모 또는 예시로 표시되며 결코 공식 공공 기록이 아닙니다",
+    guide_text_52ffb4823b41fc5f: "로그아웃 상태에서는 이 브라우저에만 저장됩니다. [로그인]({link_a})에서 이메일로 로그인한 세션은 최대 25개의 최근 검색을 90일간 보관할 수 있습니다",
+    guide_text_2df5350ce71a6a38: "활성화된 알림 구독입니다. 시작하는 데 계정이 필요하지 않습니다",
 // END GUIDE TRANSLATIONS
     guide_text_c78eb973e4f540e5: "English source: Step 1 — Choose an observation experience",
     guide_text_18cef082052f7197: "공식 다음 단계: [Hart Island 방문 정보 읽기]({link_a}). 선정된 날짜와 정원은 해당 페이지의 등록 안내가 기준입니다.",
@@ -3696,7 +3702,7 @@
     data_page_h1: "데이터",
     about_using_html: "기록 찾기, 주제 팔로우, 연결의 근거 이해는 <a href=\"/guide/\">CityScroll 사용하기</a>에서 시작하세요. 가이드는 출처의 범위, 누락 정보, 표시, 과거 경향도 설명합니다.",
     about_maintainers: "관리자",
-    about_team_html: "CityScroll은 Anna Bao, James Carroll, Dev Doshi, Michael Sheehan이 관리합니다. 팀 연락처는 <a href=\"mailto:team@cityscroll.org\">team@cityscroll.org</a>입니다. 소프트웨어는 오픈 소스입니다. <a href=\"https://github.com/cityscroll/cityscroll-app\">GitHub에서 코드 보기</a>를 통해 사이트 작동 방식을 알아보거나 변경 사항을 기여할 수 있습니다.",
+    about_team_html: "CityScroll은 Anna Bao, James Carroll, Michael Sheehan이 관리합니다. 팀 연락처는 <a href=\"mailto:team@cityscroll.org\">team@cityscroll.org</a>입니다. 소프트웨어는 오픈 소스입니다. <a href=\"https://github.com/cityscroll/cityscroll-app\">GitHub에서 코드 보기</a>를 통해 사이트 작동 방식을 알아보거나 변경 사항을 기여할 수 있습니다.",
     about_access_html: "CityScroll은 <b>WCAG 2.2 AA 수준</b> 충족을 목표로 합니다. 페이지나 조작 요소가 접근을 막는다면 조사할 수 있도록 피드백 양식에 설명해 주세요.",
     about_destination_0: "표시와 기준값",
     about_destination_1: "과거 경향",
@@ -4076,7 +4082,7 @@
     map_marker_alt: "구역 재지정 프로젝트 위치",
     mt_disclaimer: "이 번역은 기계로 초벌 번역되었으며 아직 원어민의 검토를 거치지 않았습니다.",
     about_h_content: "이 사이트의 콘텐츠에 대하여",
-    about_p_content_html: "CityScroll는 생성형 인공지능(AI)을 사용해 제목과 쉬운 설명의 초안을 작성합니다. 게시 전 사람이 이 내용을 검토하고 편집합니다. AI는 사이트에 표시되는 공식 기록을 만들거나 바꾸지 않습니다.",
+    about_p_content_html: "CityScroll는 생성형 인공지능(AI)을 사용해 제목과 쉬운 설명의 초안을 작성합니다. 게시 전 사람이 이 내용을 검토하고 편집합니다. 요청 시 제공되는 선택적 공고 번역은 자동 검증을 거쳐 자동으로 생성되며 비공식 참고 자료로 표시됩니다. AI는 사이트에 표시되는 공식 기록을 만들거나 바꾸지 않습니다.",
     about_flag_method_html: "위험 신호를 표시하는 방법은 <a href=\"https://www.open-contracting.org/resources/red-flags-in-public-procurement-a-guide-to-using-data-to-detect-and-mitigate-risks/\" target=\"_blank\" rel=\"noopener noreferrer\">Open Contracting의 공공 조달 위험 신호 안내서<span class=\"sr-only\"> (새 탭에서 열림)</span></a>를 참고합니다.",
     // Pluralization note (tn() keys): Korean's CLDR plural rule set has only the "other"
     // category — Intl.PluralRules('ko').select(n) always returns "other", so the "_one"

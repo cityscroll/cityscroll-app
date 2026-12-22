@@ -3,7 +3,7 @@ title: Using CityScroll
 page_title: Using CityScroll · Guide
 description: Learn how to read New York City public records on CityScroll, do a task you came here for, understand what a record means, and look details up.
 purpose: Four ways in, depending on whether you want to learn, do something, understand something, or look something up.
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-22
 ---
 
 ## Orientation
@@ -50,4 +50,4 @@ by hand after the check. It does not move when the site is rebuilt.
 Choose a language to read the guide. Translations use the same control names as the rest of
 CityScroll. Official names, identifiers and quoted source text keep their original language.
 
-Something here wrong or missing? The [feedback form on the About page](/about.html) reaches the people who maintain it, and needs no account.
+Something here wrong or missing? The [feedback form on the About page](/about) reaches the people who maintain it, and needs no account.

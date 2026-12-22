@@ -7,14 +7,14 @@ url: /guide/reference/controls-and-outputs/
 reader_question: What can this control do, and what do I get back?
 purpose: Look up common controls, their effects and the files or links they produce.
 description: What each control on CityScroll does when you use it — searching, filtering, following, calendars, links and exports — and what state you are left in.
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-22
 return_to_task: Browse public records by type | /browse/
 related:
   - Glossary of terms used in this guide | /guide/reference/glossary/
   - Where the records come from | /guide/reference/sources-and-coverage/
   - What dates and blanks mean | /guide/understand/dates-and-missing-information/
 sources:
-  - CityScroll public endpoints and upstream data | /api.html
+  - CityScroll public endpoints and upstream data | /api
 ---
 
 ## Finding records
@@ -25,7 +25,7 @@ sources:
 | The result groups | Splits results into Contracts, People + organizations, Land, Rules, Meetings, Exams and Consultations, each with its own count | The kind of record is visible before you open anything |
 | Why it matched | Marks each result as a title match, a summary match, or a record text match | For a record text match, the passage itself, quoted from the record |
 | Scope | Shows **Scope: All sources**, with a **Contracts only** link that limits the search to contracts | A narrower search, kept in the address |
-| Recent searches | Lists what you have searched for, with a way to clear it | A list kept in this browser only |
+| Recent searches | Lists what you have searched for, with a way to clear it | Kept in this browser when signed out. Recognized email sessions signed in at [Sign in](/account) can keep up to 25 recent searches for 90 days |
 | Browse | Opens one kind of record on its own page, without searching | A listing you can filter |
 | Filters and More filters | Narrow a listing by the things that listing has — a keyword, an agency, a place, a stage, a date window, an amount | A narrower listing, kept in the address |
 | Follow this search | Takes you to Following with the watch builder open | Nothing is started. The watch is still yours to preview and confirm |
@@ -48,8 +48,8 @@ record pages, and every page of this guide, do not.
 | Choose a Community Board watch | Takes a borough and then a board number, in that order | A watch identified by both, because a board number alone names several boards |
 | Preview matches | Shows the records this watch would match, with a summary of what the watch is | Nothing is saved and no email is sent. A preview is not a subscription |
 | Email frequency | Daily when there are matches, or a weekly digest that sends on Monday | Which of the two you chose |
-| Create watch | Starts the watch, using the email address you type | A running watch. No account is created |
-| Your watches | Where existing watches are reached | A note that you open a CityScroll email to get to them, because there is no account to sign in to |
+| Create watch | Starts the watch, using the email address you type | A running watch. No account is required to start one |
+| Your watches | Where existing watches are reached | Open the manage link in a CityScroll email, or sign in with your email at [Sign in](/account) |
 
 Nothing on CityScroll subscribes you to anything as a side effect of reading. Starting a watch is
 always this last control, with your own email address typed into it.
@@ -97,4 +97,4 @@ In a signed-out visit, pins and notes stay in this browser. Recognized email ses
 across devices. A shared snapshot includes notes and is readable by anyone with its link for 90 days.
 Exports are fixed copies. Clearing the local list does not delete exported or shared copies.
 
-For program parameters and feeds, use [the API page](/api.html).
+For what CityScroll stores and retains across visits, watches, and shared links, read the [privacy policy](/privacy). For program parameters and feeds, use [the API page](/api).
