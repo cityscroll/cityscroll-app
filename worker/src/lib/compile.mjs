@@ -3,6 +3,7 @@
 // No model call — the filter was already compiled at subscribe time; this is deterministic replay.
 
 import { dateWindowEnd, hearingMatchesLocation } from "./hearings.mjs";
+import { readDataPlaneJson } from "./data_plane_json.mjs";
 // vendorStem lives in normalize.mjs (er-03); re-export for zero call-site churn.
 import { vendorStem } from "./normalize.mjs";
 import {
@@ -184,24 +185,19 @@ function requireLandProjectCatalogRows() {
 // channel for agency-scoped watches, and reuse decoded bytes for one ETag.
 const examCertificationCache = new WeakMap();
 
+const EXAM_CERTIFICATION_CONSTELLATION = "https://cityscroll.org/data/exam_certification_constellation.json";
+
 async function loadExamCertificationConstellation(env) {
-  const { handleDataPlaneRequest } = await import("./data_plane_origin.mjs");
   const binding = env?.DATA_PLANE;
   const channel = env?.DATA_PLANE_CHANNEL || "production";
   const cached = binding && examCertificationCache.get(binding);
-  const response = await handleDataPlaneRequest(
-    new Request("https://cityscroll.org/data/exam_certification_constellation.json", {
-      headers: cached?.channel === channel && cached.etag ? { "If-None-Match": cached.etag } : {},
-    }),
-    env,
-  );
-  if (response?.status === 304) return cached.payload;
-  if (!response?.ok) {
-    throw new Error(`exam certification constellation unavailable (${response?.status || "no data plane"})`);
-  }
-  const payload = await response.json();
+  const read = await readDataPlaneJson(env, EXAM_CERTIFICATION_CONSTELLATION, {
+    ifNoneMatch: cached?.channel === channel && cached.etag ? cached.etag : undefined,
+  });
+  if (read.status === 304) return cached.payload;
+  const payload = read.payload;
   if (!Array.isArray(payload?.edges)) throw new Error("invalid exam certification constellation");
-  examCertificationCache.set(binding, { channel, etag: response.headers.get("etag"), payload });
+  examCertificationCache.set(binding, { channel, etag: read.etag, payload });
   return payload;
 }
 
@@ -232,6 +228,11 @@ const DISTRICT_WEEKLY_DIGESTS = "https://cityscroll.org/data/district_weekly_dig
 const DISTRICT_ACTIVITY = "https://cityscroll.org/data/district_activity.json";
 const AGENCY_OBLIGATIONS = "https://cityscroll.org/data/agency_obligations_lookup.json";
 const CODE_PROVISION_WATCH_EVENTS = "https://cityscroll.org/data/code_provision_watch_events.json";
+// These two datasets left Git for the data store. A compiled query that still
+// has no in-process reader must not fetch their public addresses. District
+// geography and community-board queries carry routeReadModel and never reach
+// this set; mandate watches do, because they only have transformRows.
+const DATA_PLANE_JSON_URLS = new Set([AGENCY_OBLIGATIONS, DISTRICT_ACTIVITY]);
 // additional_description_1 is fetched so a digest item can show WHY a keyword matched when
 // the term isn't in the title (see matchEvidence() in lib/digest.mjs) -- not otherwise shown.
 // type_of_notice_description + address/method feed digest action rails (handoffs).
@@ -506,6 +507,9 @@ export async function rowsForCompiledQuery(q, env, fetchImpl = fetch) {
     const { record } = await loadStaffingExams(env);
     const certification = q.needsExamCertification ? await loadExamCertificationConstellation(env) : null;
     rows = typeof q.transformRows === "function" ? q.transformRows(record, certification) : (record.exams || []);
+  } else if (DATA_PLANE_JSON_URLS.has(q.url)) {
+    const { payload } = await readDataPlaneJson(env, q.url);
+    rows = typeof q.transformRows === "function" ? q.transformRows(payload) : payload;
   } else {
     const r = await fetchImpl(`${q.url}?${new URLSearchParams(q.params || {}).toString()}`);
     if (!r.ok) throw new Error(`open-data ${r.status}`);
