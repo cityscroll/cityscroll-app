@@ -556,6 +556,44 @@ test("a stale base revision does not widen the diff past the current base branch
   }
 });
 
+test("an exception for a thin caller of a heavy helper stays valid when that caller is unchanged", () => {
+  const root = makeRepo();
+  try {
+    put(root, "warehouse/lib/helper.mjs", HEAVY_JS);
+    const evidencePath = "architecture/compute-evidence/helper.json";
+    const evidenceDigest = writeEvidence(root, evidencePath, measurement());
+    put(root, "tools/thin_caller.mjs", `import { matchVendors } from "../warehouse/lib/helper.mjs";
+export function buildMatches(rows, candidates) {
+  return matchVendors(rows, candidates);
+}
+`);
+    commitAll(root, "add thin caller");
+    writeRegistry(root, [exceptionFor(root, {
+      path: "tools/thin_caller.mjs",
+      symbol: "buildMatches",
+      evidencePath,
+      evidenceDigest,
+    })]);
+    commitAll(root, "record caller exception");
+    const approved = git(root, "rev-parse", "HEAD");
+    put(root, "tools/unrelated.mjs", "export const ready = true;\n");
+    commitAll(root, "unrelated addition");
+    const report = auditComputePolicy({ root, base: approved, now: NOW });
+    assert.equal(report.ok, true, report.violations.map((violation) => violation.message).join("; "));
+
+    put(root, "tools/thin_caller.mjs", `export function buildMatches(rows, candidates) {
+  return candidates;
+}
+`);
+    commitAll(root, "drop helper call");
+    const stale = auditComputePolicy({ root, base: approved, now: NOW });
+    assert.equal(stale.ok, false);
+    assert.ok(stale.violations.some((violation) => /no longer contains a heavy slow-language construct/.test(violation.message)));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("the repository gate is green on this change and the mandatory CI path wires the policy check", () => {
   const report = auditComputePolicy({ root: ROOT, now: NOW });
   assert.equal(report.ok, true, report.violations.map((violation) => violation.message).join("; "));
