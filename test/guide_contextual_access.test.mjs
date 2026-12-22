@@ -99,12 +99,13 @@ test("Near You place query carries across timeline-and-action primary routes wit
   assert.doesNotMatch(mast, /href="\/guide\/"/);
 });
 
-test("the homepage and search document expose Guide in primary navigation and the footer", () => {
-  for (const [name, html] of [["home", home], ["search", search]]) {
-    assert.match(html, /<nav class="now-entry-row" aria-label="Primary">[\s\S]*href="\/guide\/"/, name);
-    assert.match(html, /href="\/guide\/"[^>]*data-i18n="footer_guide">Guide<\/a>/, `${name} footer`);
-    assert.doesNotMatch(html, /footer_changelog">Changelog/, `${name} does not revive the changelog`);
-  }
+test("the homepage and search document expose Guide without a second primary-nav pill on Search", () => {
+  assert.match(home, /<nav class="now-entry-row" aria-label="Primary">[\s\S]*href="\/guide\/"/);
+  assert.match(home, /href="\/guide\/"[^>]*data-i18n="footer_guide">Guide<\/a>/);
+  assert.doesNotMatch(home, /footer_changelog">Changelog/);
+  assert.doesNotMatch(search, /now-entry-row/);
+  assert.match(search, /<footer class="node-footer[^"]*">[\s\S]*<a href="\/guide\/">Guide<\/a>/);
+  assert.doesNotMatch(search, /footer_changelog">Changelog/);
   assert.match(i18n, /footer_guide:\s*"Guide"/);
   assert.match(i18n, /nav_guide:\s*"Guide"/);
 });

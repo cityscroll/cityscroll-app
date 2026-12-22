@@ -84,6 +84,8 @@ export function renderCapabilityPageShell({
   islandScript = "",
   assetPrefix = "/",
   mastScope = null,
+  extraHeadHtml = "",
+  bodyAttributes = "",
 } = {}) {
   const cleanRoute = String(route || "/").trim() || "/";
   const cleanTitle = String(title || "CityScroll").trim();
@@ -126,9 +128,9 @@ export function renderCapabilityPageShell({
   <title>${esc(fullTitle)}</title>${descTag}
   <link rel="canonical" href="${esc(canonical)}">${xmlLinkTag}
   ${renderCivicDocumentAssets(prefix)}
-  <link rel="stylesheet" href="${esc(`${prefix}capability-ui.css`)}">
+  <link rel="stylesheet" href="${esc(`${prefix}capability-ui.css`)}">${extraHeadHtml}
 </head>
-<body class="cap-shell">
+<body class="cap-shell"${bodyAttributes}>
   <a class="skip" href="#main">Skip to content</a>
   ${renderCivicDocumentMast({ current: activeNav, surfaceClass: "civic-object-mast", scope: mastScope })}
   <main id="main" class="cap-main" data-capability-ui-shell="${esc(CAPABILITY_UI_SHELL_SCHEMA)}" data-route="${esc(cleanRoute)}"${capabilityRef ? ` data-capability-ref="${esc(capabilityRef)}"` : ""}>

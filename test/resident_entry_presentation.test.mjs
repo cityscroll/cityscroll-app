@@ -253,13 +253,11 @@ test("search document keeps citizen wording and a Following handoff without the 
   assert.doesNotMatch(rendered, /civic object/i);
 
   const search = buildSearchDocument(index);
-  assert.match(search, /id="homeCtaPrompt" data-i18n="browse_cta_prompt">Want email updates on this\?</);
-  assert.match(search, /href="\/following\/\?onboarding=1"[^>]*id="homeCtaTopics"/);
-  assert.doesNotMatch(search, /id="homeCtaForm"|id="homeCtaEmail"|id="homeCtaMsg"/);
+  assert.match(search, /data-capability-ui-shell=/);
+  assert.doesNotMatch(search, /home-topic-entry|class="masthead"/);
+  assert.match(search, /id="homeCtaTopics"[^>]*href="\/following\/\?onboarding=1"/);
+  assert.doesNotMatch(search, /id="homeCtaForm"|id="homeCtaEmail"|id="homeCtaMsg"|id="homeCtaPrompt"/);
   assert.doesNotMatch(search, /data-cta-context="contracts"/);
-  // Contracts intro no longer carries the signup once Search relocates the handoff.
-  const money = search.match(/id="money-domain-intro"[\s\S]*?<\/div>\s*<div class="lens-toolbar/)?.[0] || "";
-  assert.doesNotMatch(money, /id="homeCta"/);
 });
 
 test("English catalog ships the citizen-entry keys", () => {
