@@ -39,3 +39,24 @@ Open `GET /admin/next-digest-preview` for the same subscribers. That page sends 
 ```
 
 `reviewed_matched` must equal a fresh count of that same scope. A mismatch is refused and the marker stays. On success the response is `marker: "cleared"` and includes the owed-cancel receipt. Read `GET /admin/digest-shadow` again and confirm the pending recovery is absent before the next scheduled delivery.
+
+## One-command operator CLI
+
+`tools/digest_recovery_hold.mjs` automates steps 1–4 using operator-supplied secret files (no hardcoded paths or secrets):
+
+```sh
+# Dry-run preview (read-only; separates eligible vs. quarantined subscribers)
+CITYSCROLL_ADMIN_KEY_FILE=<admin-key-file> \
+  node tools/digest_recovery_hold.mjs
+
+# Execute sanctioned ES256 DeskAssertion release and verify post-state
+CITYSCROLL_ADMIN_KEY_FILE=<admin-key-file> \
+CITYSCROLL_DESK_SIGNING_KEY_FILE=<signing-key-jwk> \
+CITYSCROLL_DESK_POLICY_FILE=<policy-json> \
+  node tools/digest_recovery_hold.mjs \
+    --choice no_catch_up \
+    --apply \
+    --confirm <decision_id>
+```
+
+When eligible owed subscribers exceed the 50-subscriber per-call cap, `no_catch_up` cancels earlier batches via `POST /admin/owed-cancel` and passes the final batch (≤ 50) to `POST /admin/desk/recovery-hold/release`. After clearing the marker, the CLI confirms `GET /admin/digest-shadow` returns `pending_catch_up_status: "absent"` and `GET /admin/desk/release/summary` returns `chain_intact: true`.
