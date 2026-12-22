@@ -690,7 +690,9 @@ const worker = {
     if (pathname === "/admin/watch-log/enrich") return handleAdminWatchLogEnrich(request, env);
     if (pathname === "/admin/recover-deprecated-opt-in") return handleAdminDeprecatedOptInRecovery(request, env);
     if (pathname === "/admin/feedback") return handleAdminFeedback(request, env);
-    if (pathname === "/admin/search-activity") return handleAdminSearchActivity(request, env);
+    if (pathname === "/admin/search-activity" || pathname === "/admin/search-activity/export.jsonl") {
+      return handleAdminSearchActivity(request, env);
+    }
     if (pathname === "/admin/report-adjudication") return handleAdminReportAdjudication(request, env);
     if (pathname === "/admin/possibly-same") return handleAdminPossiblySame(request, env);
     if (pathname === "/admin/pin-family-verify") return handleAdminPinFamilyVerify(request, env);
