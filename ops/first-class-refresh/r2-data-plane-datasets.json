@@ -572,6 +572,7 @@
         "tools/build_procurement_crosswalk.mjs",
         "tools/build_shared_procurement_read_model.mjs",
         "tools/check_institution_source_census.mjs",
+        "tools/contract_date_discrepancies.mjs",
         "tools/densify_passport_public_fields.mjs",
         "tools/lib/entity_intelligence_build.mjs",
         "tools/lib/organization_index_sources.mjs",
