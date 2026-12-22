@@ -116,6 +116,10 @@ export function renderCapabilityPageShell({
   const islandTag = islandScript
     ? `\n  <script type="module" src="${esc(islandScript)}"></script>`
     : "";
+  // Module scripts do not block first paint. Skip when a caller already loads the collector.
+  const collectorTag = String(extraHeadHtml).includes("analytics.js")
+    ? ""
+    : `\n  <script type="module" src="${esc(`${prefix}analytics.js?v=1.4.0`)}"></script>`;
   const descTag = description
     ? `\n  <meta name="description" content="${esc(description)}">`
     : "";
@@ -136,7 +140,7 @@ export function renderCapabilityPageShell({
   <main id="main" class="cap-main" data-capability-ui-shell="${esc(CAPABILITY_UI_SHELL_SCHEMA)}" data-route="${esc(cleanRoute)}"${capabilityRef ? ` data-capability-ref="${esc(capabilityRef)}"` : ""}>
     ${backHtml}${tabsHtml}${bodyHtml}${xmlUtility}
   </main>
-  ${renderNodeFooter({ extraClass: "civic-object-footer" })}${islandTag}
+  ${renderNodeFooter({ extraClass: "civic-object-footer" })}${islandTag}${collectorTag}
 </body>
 </html>
 `;

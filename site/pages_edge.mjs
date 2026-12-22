@@ -1364,6 +1364,26 @@ function noticeBackFallback(row, kind) {
   </div>`;
 }
 
+/** The directory document is a static file. Attach the collector when that file does not. */
+async function agencyDirectoryDocument(request, env) {
+  const snapshot = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  const asset = await staticAsset(env, snapshot, "/agencies/");
+  if (!asset.ok || request.method === "HEAD") {
+    return request.method === "HEAD"
+      ? new Response(null, { status: asset.status, headers: asset.headers })
+      : asset;
+  }
+  const html = await asset.text();
+  if (html.includes("analytics.js")) return new Response(html, { status: asset.status, headers: asset.headers });
+  const headers = new Headers(asset.headers);
+  headers.delete("content-length");
+  headers.set("content-type", "text/html; charset=utf-8");
+  const withCollector = html.includes("</body>")
+    ? html.replace("</body>", '<script type="module" src="/analytics.js?v=1.4.0"></script></body>')
+    : `${html}<script type="module" src="/analytics.js?v=1.4.0"></script>`;
+  return new Response(withCollector, { status: asset.status, headers });
+}
+
 function assetRequest(request, pathname) {
   const url = new URL(request.url);
   url.pathname = pathname;
@@ -1686,6 +1706,7 @@ ${renderCivicDocumentAssets("/")}
 <div id="noticeview">${bodyHtml}</div>
 </main>
 ${renderNodeFooter({})}
+<script type="module" src="/analytics.js?v=1.4.0"></script>
 <script>
 (() => {
   const root = document.getElementById("noticeview");
@@ -2651,6 +2672,9 @@ export default {
     if (bareRedirect) return bareRedirect;
     const retired = retiredFallbackResponse(request, url);
     if (retired) return retired;
+    if (url.pathname === "/agencies" || url.pathname === "/agencies/") {
+      return agencyDirectoryDocument(request, env);
+    }
     const asset = await env.ASSETS.fetch(request);
     // Cloudflare Pages serves the HTML app shell (200 text/html) for missing paths.
     // Never masquerade an HTML document as a missing script, stylesheet, or sourcemap.
