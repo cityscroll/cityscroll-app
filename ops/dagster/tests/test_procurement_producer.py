@@ -666,10 +666,58 @@ class ProcurementProducerRealRebuildTest(unittest.TestCase):
         cmd = recorded[0]
         self.assertIn("--installed", cmd)
         self.assertIn("cityscroll-dagster", cmd)
+        self.assertNotIn("--schedule", cmd)
         self.assertEqual(cmd[cmd.index("--revision") + 1], snapshot)
         self.assertIn(str((self.workspace / "site/data/analytics_payments.json").resolve()), cmd)
         self.assertEqual(configured.metadata["checkbook_delivery"].value["group_id"], "20261217T120000Z-fixture12345")
         self.assertEqual(configured.metadata["checkbook_delivery"].value["epoch"], 2)
+
+    def test_checkbook_scheduled_run_passes_schedule_name(self) -> None:
+        script = self.tmp / "checkbook-data" / "checkbook-publish.mjs"
+        script.parent.mkdir(exist_ok=True)
+        script.write_text("#!/usr/bin/env node\n", encoding="utf-8")
+        snapshot = commit_snapshot(script)
+        state_dir = self.tmp / "state"
+        state_dir.mkdir(exist_ok=True)
+        (state_dir / "ledger.sqlite").write_text("", encoding="utf-8")
+        recorded: list[list[str]] = []
+        real_run_step = assets.run_step
+
+        def intercept(command, **kwargs):
+            if len(command) >= 2 and Path(command[1]) == script:
+                recorded.append(list(command))
+                idx = command.index("--receipt-out") + 1
+                Path(command[idx]).write_text(json.dumps({
+                    "ok": True,
+                    "group_id": "20261222T231500Z-fixture12345",
+                    "generation": 2,
+                    "epoch": 3,
+                    "published_sha256": "c" * 64,
+                    "rows": 12,
+                    "vintage": RUN_AT,
+                    "run_key": "sched-dagster-test001",
+                    "admission": "scheduled",
+                }), encoding="utf-8")
+                return StepResult(command=list(command), returncode=0, duration_s=0.1, stdout_tail="", stderr_tail="")
+            return real_run_step(command, **kwargs)
+
+        with mock.patch.dict(
+            os.environ,
+            {
+                "PRODUCER_FIXTURE_RUN_AT": "2026-12-22T23:15:00.000Z",
+                "PRODUCER_FIXTURE_SERIAL": "4",
+                "CITYSCROLL_CHECKBOOK_PUBLISHER_SCRIPT": str(script),
+                "CITYSCROLL_DATA_STATE_DIR": str(state_dir),
+                "CITYSCROLL_DATA_REVISION": snapshot,
+            },
+        ), mock.patch.object(assets, "run_step", intercept):
+            ctx = build_asset_context(run_tags={"dagster/schedule_name": "procurement_6h_schedule"})
+            assets._maybe_publish_checkbook_head(ctx, self.workspace, dict(os.environ), "node")
+
+        self.assertEqual(len(recorded), 1)
+        cmd = recorded[0]
+        self.assertEqual(cmd[cmd.index("--admission") + 1], "scheduled")
+        self.assertEqual(cmd[cmd.index("--schedule") + 1], "procurement_6h_schedule")
 
     def _run_with_checkbook_exit(self, stdout: str) -> BaseException:
         script = self.tmp / "checkbook-data" / "checkbook-publish.mjs"
