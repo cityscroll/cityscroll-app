@@ -6,8 +6,10 @@ import { test } from "node:test";
 import worker from "../src/worker.mjs";
 import { handleAdminNextDigestPreview } from "../src/admin.mjs";
 import { processOneSub } from "../src/alerts.mjs";
+import { recipientHash } from "../src/lib/recipient_suppression.mjs";
 
 const migration = readFileSync(new URL("../migrations/0018_digest_outbox.sql", import.meta.url), "utf8");
+const holdMigration = readFileSync(new URL("../migrations/0038_operator_recipient_holds.sql", import.meta.url), "utf8");
 const NOW = new Date("2026-08-10T12:00:00.000Z");
 const SUBSCRIBER_ID = "subscriber:test";
 const WATCH_ID = "watch:sub:one";
@@ -211,5 +213,62 @@ test("worker registers the next digest preview route and stats links to its inde
   );
   assert.equal(stats.status, 200);
   assert.match(await stats.text(), /href="\/admin\/next-digest-preview\?key=secret"/);
+  fixture.sqlite.close();
+});
+
+test("next digest preview scans SUBS once and marks quarantined subscribers", async () => {
+  const fixture = makeEnv({ owed: true });
+  fixture.sqlite.exec(holdMigration);
+  const spamHash = await recipientHash("spam@example.com");
+  fixture.sqlite.prepare(`INSERT INTO operator_recipient_holds (recipient_hash, reason, provenance, held_at, lifted_at)
+    VALUES (?, 'presumptive-spam-quarantine', 'manifest-test', '2026-08-01T00:00:00Z', NULL)`).run(spamHash);
+
+  let listCalls = 0;
+  const origList = fixture.env.SUBS.list.bind(fixture.env.SUBS);
+  fixture.env.SUBS.list = async (opts) => {
+    listCalls += 1;
+    return origList(opts);
+  };
+  fixture.env.SUBS.values.set("sub:two", JSON.stringify({
+    email: "spam@example.com",
+    lens: "money",
+    filter: { status: "all" },
+    freq: "daily",
+    lang: "en",
+    subscriber_id: "subscriber:spam",
+    watch_id: "watch:sub:two",
+    createdAt: "2026-08-01T00:00:00.000Z",
+  }));
+
+  const index = await handleAdminNextDigestPreview(
+    new Request("https://w/admin/next-digest-preview?key=secret"),
+    fixture.env,
+    { now: NOW },
+  );
+  assert.equal(index.status, 200);
+  assert.equal(listCalls, 1, "SUBS.list must only be called once per request");
+  const body = await index.json();
+  assert.deepEqual(body.summary, {
+    subscriber_count: 2,
+    eligible_subscriber_count: 1,
+    quarantined_subscriber_count: 1,
+  });
+  const spam = body.subscribers.find((r) => r.subscriber_id === "subscriber:spam");
+  const genuine = body.subscribers.find((r) => r.subscriber_id === SUBSCRIBER_ID);
+  assert.equal(spam.quarantined, true);
+  assert.equal(spam.hold_classification, "operator-hold");
+  assert.equal(spam.hold_reason, "presumptive-spam-quarantine");
+  assert.equal(genuine.quarantined, false);
+  assert.equal(genuine.hold_classification, "eligible");
+
+  const htmlRes = await handleAdminNextDigestPreview(
+    new Request("https://w/admin/next-digest-preview?key=secret&view=html"),
+    fixture.env,
+    { now: NOW },
+  );
+  const html = await htmlRes.text();
+  assert.match(html, /1 eligible · 1 quarantined/);
+  assert.match(html, /QUARANTINED/);
+  assert.match(html, /presumptive-spam-quarantine/);
   fixture.sqlite.close();
 });
