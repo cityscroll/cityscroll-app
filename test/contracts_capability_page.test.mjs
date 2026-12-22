@@ -365,7 +365,7 @@ test("a stale open-solicitation snapshot is named and never reported as an empty
   // The post-deploy freshness smoke reads this marker; a stale page must carry it.
   assert.match(html, /data-contracts-freshness="stale"/);
   if (result.results.length) {
-    assert.match(visible(html), /Open-RFP data is out of date/);
+    assert.match(visible(html), /bounded extract, not a live citywide count/);
   } else {
     assert.match(visible(html), /cannot be confirmed|out of date/);
     assert.doesNotMatch(visible(html), /No open RFPs match/);

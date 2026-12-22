@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
 
-import { buildBrowseView, renderBrowseView } from "../site/browse_view.mjs";
+import { buildBrowseView, cleanSolicitationDisplayTitle, renderBrowseView } from "../site/browse_view.mjs";
 import { normalizeProcurementTitle } from "../site/procurement_title_normalizer.mjs";
 import { renderTraversalPath } from "../site/traversal_path.mjs";
 
@@ -40,7 +40,8 @@ test("static contract headings read through the shared procurement rules", () =>
   const plain = (value) => !/[&<>"']/.test(value);
   let checked = 0;
   for (const notice of payload.notices) {
-    const { display_title: display } = normalizeProcurementTitle(notice.short_title, { pin: notice.pin });
+    const { display_title: shared } = normalizeProcurementTitle(notice.short_title, { pin: notice.pin });
+    const display = cleanSolicitationDisplayTitle(shared);
     if (!display || !plain(display)) continue;
     assert.ok(text.includes(display), `the page renders the shared-rule heading for ${notice.pin || notice.short_title}`);
     checked += 1;

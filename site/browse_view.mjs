@@ -174,9 +174,6 @@ export const BROWSE_GROUPS = Object.freeze([
     children: [
       { id: "people-directory", route: PEOPLE_ORGANIZATIONS_SURFACE.canonicalRoute, label: "People + organizations", linkLabel: "Browse people and organizations" },
       { id: "staffing", facet: "staffing", label: "Staffing", linkLabel: "Browse appointments" },
-      { id: "community-boards", route: "/browse/people/#community-boards", label: "Community Boards", linkLabel: "Browse Community Boards" },
-      { id: "vendors", route: "/vendors/", label: "Vendors", linkLabel: "Browse vendors" },
-      { id: "committees", route: "/browse/people/?kind=committee", label: "City Council committees", linkLabel: "Browse committees" },
     ],
   },
   {
@@ -535,13 +532,133 @@ function rowId(facet, row) {
   return row.request_id || row.id || null;
 }
 
+// Contract codes and underscore-joined publisher labels are not headings.
+// A code is a single token of at least eight characters that mixes letters,
+// digits, and a hyphen. Known procurement initialisms stay uppercase.
+const SOLICITATION_ACRONYMS = new Set([
+  "SMD", "SMPD", "RFQ", "RFP", "RFPS", "RFI", "IDIQ", "JOC", "NYCHA", "PS",
+  "EPIN", "PIN", "USA", "FY", "WRRF", "JISH", "HVAC", "MWBE", "M/WBE", "NYC",
+]);
+
+function solicitationCharIsAlnum(code) {
+  return (code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
+function solicitationCharIsLetter(code) {
+  return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
+function solicitationTokenIsCode(core) {
+  let hyphens = 0;
+  let digit = false;
+  let letter = false;
+  for (let index = 0; index < core.length; index += 1) {
+    const code = core.charCodeAt(index);
+    if (core[index] === "-") hyphens += 1;
+    else if (code >= 48 && code <= 57) digit = true;
+    else if (solicitationCharIsLetter(code)) letter = true;
+  }
+  if (!digit || !letter || hyphens < 1) return false;
+  // A short single-hyphen pin such as 27-00042R stays; a multi-part contract
+  // code, or a long hyphenated code, is not a heading.
+  return hyphens >= 2 || core.length >= 14;
+}
+
+function solicitationTokenEdge(token) {
+  let start = 0;
+  let end = token.length;
+  while (start < end && !solicitationCharIsAlnum(token.charCodeAt(start))) start += 1;
+  while (end > start && !solicitationCharIsAlnum(token.charCodeAt(end - 1))) end -= 1;
+  return {
+    prefix: token.slice(0, start),
+    core: token.slice(start, end),
+    suffix: token.slice(end),
+    matched: start < end,
+  };
+}
+
+function solicitationLettersAreAmpersandUnit(letters) {
+  let partLength = 0;
+  let ampersands = 0;
+  for (let index = 0; index < letters.length; index += 1) {
+    if (letters[index] === "&") {
+      if (partLength === 0) return false;
+      ampersands += 1;
+      partLength = 0;
+      continue;
+    }
+    if (!solicitationCharIsLetter(letters.charCodeAt(index))) return false;
+    partLength += 1;
+  }
+  return ampersands >= 1 && partLength > 0;
+}
+
+function normalizeSolicitationText(value) {
+  let out = "";
+  let pendingSpace = false;
+  for (let index = 0; index < value.length; index += 1) {
+    const code = value.charCodeAt(index);
+    const ch = value[index];
+    if (code <= 31 || code === 127 || ch === "_" || ch === " " || ch === "\t") {
+      if (out) pendingSpace = true;
+      continue;
+    }
+    if (pendingSpace) out += " ";
+    out += ch;
+    pendingSpace = false;
+  }
+  return out;
+}
+
+function tightenSolicitationSpacing(text) {
+  let out = "";
+  let pendingSpace = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const ch = text[index];
+    if (ch === " ") {
+      if (out) pendingSpace = true;
+      continue;
+    }
+    if (pendingSpace && ",.;:".indexOf(ch) === -1) out += " ";
+    out += ch;
+    pendingSpace = false;
+  }
+  return out;
+}
+
+export function cleanSolicitationDisplayTitle(value) {
+  const text = normalizeSolicitationText(String(value ?? ""));
+  if (!text) return "";
+  const kept = [];
+  const possessiveMark = String.fromCharCode(39);
+  for (const token of text.split(" ")) {
+    const edge = solicitationTokenEdge(token);
+    if (!edge.matched) {
+      kept.push(token);
+      continue;
+    }
+    if (solicitationTokenIsCode(edge.core)) continue;
+    const tail = edge.core.slice(-2);
+    const possessive = tail.length === 2
+      && tail.charCodeAt(0) === 39
+      && (tail.charCodeAt(1) === 83 || tail.charCodeAt(1) === 115);
+    const letters = possessive ? edge.core.slice(0, -2) : edge.core;
+    if (SOLICITATION_ACRONYMS.has(letters.toUpperCase()) || solicitationLettersAreAmpersandUnit(letters)) {
+      kept.push(edge.prefix + letters.toUpperCase() + (possessive ? possessiveMark + "s" : "") + edge.suffix);
+    } else {
+      kept.push(token);
+    }
+  }
+  return tightenSolicitationSpacing(kept.join(" "));
+}
+
 function rowTitle(facet, row) {
   if (row?.civic_object?.label) return row.civic_object.label;
   if (facet === "zoning") return row.project_name || row.project_id;
   // A contract card reads the published title through the same rules as the
   // hydrated list, so the static and hydrated cards carry one heading.
   if (facet === "contracts" && (row.short_title || row.raw_title)) {
-    const shown = moneyCardDisplay(row).display_title;
+    const shown = cleanSolicitationDisplayTitle(moneyCardDisplay(row).display_title);
     if (shown) return shown;
   }
   const published = row.short_title || row.title || row.label || row.request_id;
@@ -1274,6 +1391,9 @@ export function buildBrowseView(facet, payload = {}, params = new URLSearchParam
       sourceVintage: contractsProjection.sourceVintage,
       freshnessState: contractsProjection.freshnessState,
       emptyStateEligible: contractsProjection.emptyStateEligible,
+      snapshotNoticeCount: Array.isArray(payload.notices) ? payload.notices.length : null,
+      stillOpenInSnapshot: contractsProjection.rows.length,
+      sourceName: "City Record default open list",
     } : null,
   };
 }
@@ -1460,7 +1580,13 @@ export function contractsFreshnessNoticeHtml(view) {
   if (freshness.freshnessState !== OPEN_CONTRACTS_FRESHNESS_STATES.STALE
     && freshness.freshnessState !== OPEN_CONTRACTS_FRESHNESS_STATES.UNAVAILABLE) return "";
   const dateLabel = isoDay(freshness.sourceVintage);
-  return `<p class="note warn browse-contracts-freshness" role="status" data-contracts-freshness="${esc(freshness.freshnessState)}">Open-RFP data is out of date. CityScroll cannot confirm the complete set currently accepting responses.${dateLabel ? ` Last updated ${esc(dateLabel)}.` : ""}</p>`;
+  const stillOpen = Number.isInteger(freshness.stillOpenInSnapshot) ? freshness.stillOpenInSnapshot : null;
+  const snapshotCount = Number.isInteger(freshness.snapshotNoticeCount) ? freshness.snapshotNoticeCount : null;
+  const sourceName = freshness.sourceName || "City Record default open list";
+  const remainder = stillOpen == null
+    ? ""
+    : ` ${stillOpen} ${stillOpen === 1 ? "solicitation is" : "solicitations are"} still before ${stillOpen === 1 ? "its" : "their"} deadline in that list${snapshotCount != null ? ` of ${snapshotCount}` : ""}.`;
+  return `<p class="note warn browse-contracts-freshness" role="status" data-contracts-freshness="${esc(freshness.freshnessState)}" data-contracts-source="city-record-default-open"${snapshotCount != null ? ` data-contracts-snapshot-count="${snapshotCount}"` : ""}${stillOpen != null ? ` data-contracts-still-open="${stillOpen}"` : ""}>This list is the ${esc(sourceName)}${dateLabel ? `, last updated ${esc(dateLabel)}` : ""}. It is a bounded extract, not a live citywide count of notices currently posted.${remainder} Notices published after that extract, and notices left out of the extract, are not included.</p>`;
 }
 
 export function renderBrowseView(view) {

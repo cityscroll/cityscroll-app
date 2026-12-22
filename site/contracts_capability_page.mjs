@@ -320,6 +320,121 @@ export function activeFilterChips(state) {
 
 const TITLE_LIMIT = 220;
 
+const SOLICITATION_ACRONYMS = new Set([
+  "SMD", "SMPD", "RFQ", "RFP", "RFPS", "RFI", "IDIQ", "JOC", "NYCHA", "PS",
+  "EPIN", "PIN", "USA", "FY", "WRRF", "JISH", "HVAC", "MWBE", "M/WBE", "NYC",
+]);
+
+function solicitationCharIsAlnum(code) {
+  return (code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
+function solicitationCharIsLetter(code) {
+  return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
+function solicitationTokenIsCode(core) {
+  let hyphens = 0;
+  let digit = false;
+  let letter = false;
+  for (let index = 0; index < core.length; index += 1) {
+    const code = core.charCodeAt(index);
+    if (core[index] === "-") hyphens += 1;
+    else if (code >= 48 && code <= 57) digit = true;
+    else if (solicitationCharIsLetter(code)) letter = true;
+  }
+  if (!digit || !letter || hyphens < 1) return false;
+  return hyphens >= 2 || core.length >= 14;
+}
+
+function solicitationTokenEdge(token) {
+  let start = 0;
+  let end = token.length;
+  while (start < end && !solicitationCharIsAlnum(token.charCodeAt(start))) start += 1;
+  while (end > start && !solicitationCharIsAlnum(token.charCodeAt(end - 1))) end -= 1;
+  return {
+    prefix: token.slice(0, start),
+    core: token.slice(start, end),
+    suffix: token.slice(end),
+    matched: start < end,
+  };
+}
+
+function solicitationLettersAreAmpersandUnit(letters) {
+  let partLength = 0;
+  let ampersands = 0;
+  for (let index = 0; index < letters.length; index += 1) {
+    if (letters[index] === "&") {
+      if (partLength === 0) return false;
+      ampersands += 1;
+      partLength = 0;
+      continue;
+    }
+    if (!solicitationCharIsLetter(letters.charCodeAt(index))) return false;
+    partLength += 1;
+  }
+  return ampersands >= 1 && partLength > 0;
+}
+
+function normalizeSolicitationText(value) {
+  let out = "";
+  let pendingSpace = false;
+  for (let index = 0; index < value.length; index += 1) {
+    const code = value.charCodeAt(index);
+    const ch = value[index];
+    if (code <= 31 || code === 127 || ch === "_" || ch === " " || ch === "\t") {
+      if (out) pendingSpace = true;
+      continue;
+    }
+    if (pendingSpace) out += " ";
+    out += ch;
+    pendingSpace = false;
+  }
+  return out;
+}
+
+function tightenSolicitationSpacing(text) {
+  let out = "";
+  let pendingSpace = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const ch = text[index];
+    if (ch === " ") {
+      if (out) pendingSpace = true;
+      continue;
+    }
+    if (pendingSpace && ",.;:".indexOf(ch) === -1) out += " ";
+    out += ch;
+    pendingSpace = false;
+  }
+  return out;
+}
+
+function cleanSolicitationDisplayTitle(value) {
+  const text = normalizeSolicitationText(String(value ?? ""));
+  if (!text) return "";
+  const kept = [];
+  const possessiveMark = String.fromCharCode(39);
+  for (const token of text.split(" ")) {
+    const edge = solicitationTokenEdge(token);
+    if (!edge.matched) {
+      kept.push(token);
+      continue;
+    }
+    if (solicitationTokenIsCode(edge.core)) continue;
+    const tail = edge.core.slice(-2);
+    const possessive = tail.length === 2
+      && tail.charCodeAt(0) === 39
+      && (tail.charCodeAt(1) === 83 || tail.charCodeAt(1) === 115);
+    const letters = possessive ? edge.core.slice(0, -2) : edge.core;
+    if (SOLICITATION_ACRONYMS.has(letters.toUpperCase()) || solicitationLettersAreAmpersandUnit(letters)) {
+      kept.push(edge.prefix + letters.toUpperCase() + (possessive ? possessiveMark + "s" : "") + edge.suffix);
+    } else {
+      kept.push(token);
+    }
+  }
+  return tightenSolicitationSpacing(kept.join(" "));
+}
+
 /** One bounded heading: a long publisher title cuts at a word and ends in an ellipsis. */
 function boundedTitle(value) {
   const text = clean(value, 1000);
@@ -345,7 +460,7 @@ function openRow(notice) {
     contract_id: identifiers.contract_id,
     request_id: requestId,
   });
-  const displayTitle = boundedTitle(normalized.display_title || notice.display_title || notice.short_title) || "Untitled solicitation";
+  const displayTitle = cleanSolicitationDisplayTitle(boundedTitle(normalized.display_title || notice.display_title || notice.short_title)) || "Untitled solicitation";
   const agency = agencyLink(notice.agency_name);
   return {
     id: requestId,
@@ -371,6 +486,36 @@ function openCorpus(row) {
     .filter(Boolean).join(" ").toLowerCase();
 }
 
+function rowHasEveryTerm(corpus, terms) {
+  let index = 0;
+  while (index < terms.length) {
+    if (!corpus.includes(terms[index])) return false;
+    index += 1;
+  }
+  return true;
+}
+
+function sortedUniqueLabels(values) {
+  const incoming = [];
+  for (const value of values) {
+    if (value && incoming.indexOf(value) === -1) incoming.push(value);
+  }
+  const sorted = [];
+  let placed = 0;
+  let scan = 0;
+  while (placed < incoming.length) {
+    const value = incoming[placed];
+    if (scan < sorted.length && sorted[scan].localeCompare(value) < 0) {
+      scan += 1;
+      continue;
+    }
+    sorted.splice(scan, 0, value);
+    placed += 1;
+    scan = 0;
+  }
+  return sorted;
+}
+
 function agencyMatchesState(rowAgency, wantedAgency) {
   if (!wantedAgency) return true;
   if (!rowAgency) return false;
@@ -392,9 +537,10 @@ export function buildOpenContractsResult(snapshot, state, { clock, agencies = []
   const terms = state.q.toLowerCase().split(" ").filter(Boolean);
   const nowMs = clock instanceof Date ? clock.valueOf() : Number(clock);
   const weekMs = 7 * 86_400_000;
+  const snapshotNoticeCount = Array.isArray(snapshot?.notices) ? snapshot.notices.length : null;
   const openRows = projection.rows.map(openRow).filter(Boolean);
   const matched = openRows.filter((row) => {
-    if (terms.length && !terms.every((term) => openCorpus(row).includes(term))) return false;
+    if (terms.length && !rowHasEveryTerm(openCorpus(row), terms)) return false;
     if (state.agency && !agencyMatchesState(row.agency, state.agency)) return false;
     if (state.closing) {
       const due = Date.parse(`${(row.due_date || "").slice(0, 19)}Z`);
@@ -402,11 +548,11 @@ export function buildOpenContractsResult(snapshot, state, { clock, agencies = []
     }
     return true;
   });
-  const mergedAgencies = [...new Set([
+  const mergedAgencies = sortedUniqueLabels([
     ...agencies,
     ...openRows.map((row) => row.agency).filter(Boolean),
     ...(state.agency ? [state.agency] : []),
-  ])].sort((a, b) => a.localeCompare(b));
+  ]);
   // A page number past the end answers the last page, never an empty list that
   // claims nothing matched.
   state.page = Math.max(1, Math.min(state.page, Math.ceil(matched.length / CONTRACTS_PAGE_LIMIT)));
@@ -432,6 +578,10 @@ export function buildOpenContractsResult(snapshot, state, { clock, agencies = []
         as_of: projection.sourceVintage,
         state: projection.freshnessState,
         empty_state_eligible: projection.emptyStateEligible,
+        source_name: "City Record default open list",
+        source_id: "city-record-default-open",
+        snapshot_notice_count: snapshotNoticeCount,
+        still_open_in_snapshot: openRows.length,
       },
       error: unavailable ? "unavailable" : null,
     },
@@ -766,7 +916,9 @@ function resultCount(state, result) {
   const total = result.total_matches.toLocaleString("en-US");
   const noun = state.mode === "award"
     ? (result.total_matches === 1 ? "registered contract" : "registered contracts")
-    : (result.total_matches === 1 ? "open RFP" : "open RFPs");
+    : result.freshness?.state === "stale"
+      ? (result.total_matches === 1 ? "solicitation still before its deadline in this extract" : "solicitations still before their deadline in this extract")
+      : (result.total_matches === 1 ? "open RFP" : "open RFPs");
   const shown = result.pagination?.returned || 0;
   const offset = state.mode === "open" ? (state.page - 1) * CONTRACTS_PAGE_LIMIT : 0;
   const range = result.total_matches > CONTRACTS_PAGE_LIMIT && shown
@@ -786,7 +938,14 @@ function renderProvenance(state, result) {
 function renderStaleNote(result) {
   if (result.mode !== "open" || result.freshness?.state !== "stale") return "";
   const label = contractsDay(result.freshness.as_of);
-  return `<p class="cap-note" role="status" data-contracts-freshness="stale">Open-RFP data is out of date. CityScroll cannot confirm the complete set currently accepting responses.${label ? ` Last updated ${esc(label)}.` : ""}</p>`;
+  const source = result.freshness.source_name || "City Record default open list";
+  const stillOpen = Number.isInteger(result.freshness.still_open_in_snapshot) ? result.freshness.still_open_in_snapshot : null;
+  const snapshotCount = Number.isInteger(result.freshness.snapshot_notice_count) ? result.freshness.snapshot_notice_count : null;
+  const remainder = stillOpen == null
+    ? ""
+    : ` ${stillOpen.toLocaleString("en-US")} ${stillOpen === 1 ? "solicitation is" : "solicitations are"} still before ${stillOpen === 1 ? "its" : "their"} deadline in that list${snapshotCount != null ? ` of ${snapshotCount.toLocaleString("en-US")}` : ""}.`;
+  const sourceId = result.freshness.source_id || "city-record-default-open";
+  return `<p class="cap-note" role="status" data-contracts-freshness="stale" data-contracts-source="${esc(sourceId)}"${snapshotCount != null ? ` data-contracts-snapshot-count="${snapshotCount}"` : ""}${stillOpen != null ? ` data-contracts-still-open="${stillOpen}"` : ""}>This list is the ${esc(source)}${label ? `, last updated ${esc(label)}` : ""}. It is a bounded extract, not a live citywide count of notices currently posted.${remainder} Notices published after that extract, and notices left out of the extract, are not included.</p>`;
 }
 
 /**
