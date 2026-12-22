@@ -70,14 +70,6 @@ function searchValue(row) {
 
 export { BROWSE_ABSENCE_NOTE };
 
-/**
- * Browse an already loaded published model. Callers page this; the match
- * stays in organizationsBrowseFromModel.
- */
-export function browseLoadedOrganizationsModel(model, input) {
-  return organizationsBrowseFromModel(model, input);
-}
-
 /** Execute the organizations.browse@1 provider against an already loaded model. */
 export function organizationsBrowseFromModel(model, input) {
   const rows = modelRows(model);

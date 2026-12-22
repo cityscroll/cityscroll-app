@@ -12,7 +12,7 @@
 // pages run no script and make no browser request to a data host.
 
 import { PEOPLE_ORGANIZATIONS_READ_MODEL_SCHEMAS } from "../capabilities/people_organizations.mjs";
-import { browseLoadedOrganizationsModel } from "../capabilities/people_organizations_provider.mjs";
+import { organizationsBrowseFromModel } from "../capabilities/people_organizations_provider.mjs";
 import { serializeCapabilityXml, wantsSemanticXml } from "../capabilities/semantic_view_projection.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import {
@@ -166,7 +166,7 @@ function browsePublishedModel(model, { kind, query = "" }) {
   for (let page = 0; page < ORGANIZATIONS_MAX_PAGES; page += 1) {
     let result;
     try {
-      result = browseLoadedOrganizationsModel(model, {
+      result = organizationsBrowseFromModel(model, {
         kind,
         ...(query ? { query } : {}),
         limit: ORGANIZATIONS_PAGE,
