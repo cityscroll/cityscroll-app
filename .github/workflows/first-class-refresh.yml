@@ -223,9 +223,9 @@ jobs:
           # pinned district-activity release is withheld. The warehouse data
           # pull request publishes that release and advances the pin.
           CITYSCROLL_RULES_FOLLOW_ACTIVITY_PIN: "1"
-          # Meetings, meeting outcomes, and the open-contracts family feed pinned
-          # releases. Hold those inputs until the warehouse publishes the release
-          # and advances the pin. The outputs stay untracked.
+          # Every first-class input that feeds a pinned release is held until the
+          # warehouse publishes that release and advances its pin. The set is
+          # derived from the pin manifests; the outputs stay untracked.
           CITYSCROLL_DEFER_GATED_PIN_INPUTS: "1"
         run: |
           set -o pipefail
@@ -371,6 +371,16 @@ jobs:
             if ((rebuild.stranded || []).length) {
               console.log(`\n### Rebuild wrote paths outside published_paths (${rebuild.stranded.length})\n`);
               for (const file of rebuild.stranded) console.log(`- \`${file}\``);
+            }
+            const deferredInputs = rebuild.deferred_pin_inputs || [];
+            const deferredOutputs = rebuild.deferred_pinned_outputs || [];
+            if (deferredInputs.length || deferredOutputs.length) {
+              console.log(`\n### Deferred pinned-release work\n`);
+              for (const row of deferredInputs) {
+                const feeds = (row.feeds || []).length ? ` → ${row.feeds.join(", ")}` : "";
+                console.log(`- withheld \`${row.artifact_id}\`${feeds}`);
+              }
+              for (const path of deferredOutputs) console.log(`- restored pinned output \`${path}\``);
             }
           } else {
             console.log("\n### Rebuild did not run to completion; no rebuild receipt was written\n");

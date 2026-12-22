@@ -35,6 +35,10 @@
 
 import { prefetchHistory } from "../../ops/unit_history/prefetch.mjs";
 import { hostedReleasePins, resealAdvancedReleasePins, verifyReleasePins, withPublicationCheckpoint } from "../../tools/lib/refresh_publication.mjs";
+import {
+  restorePinnedReleaseBytes,
+  snapshotPinnedReleaseBytes,
+} from "../../tools/lib/gated_release_outputs.mjs";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { spawn, spawnSync } from "node:child_process";
@@ -843,6 +847,8 @@ export function writeRebuildReceipt(root, results, options = {}) {
       families: verificationRows,
     };
   }
+  if (options.deferred_pin_inputs) receipt.deferred_pin_inputs = options.deferred_pin_inputs;
+  if (options.deferred_pinned_outputs) receipt.deferred_pinned_outputs = options.deferred_pinned_outputs;
   const output = join(root, options.receiptPath || REBUILD_RECEIPT_PATH);
   mkdirSync(dirname(output), { recursive: true });
   writeFileSync(output, `${JSON.stringify(receipt, null, 2)}\n`);
@@ -1019,6 +1025,11 @@ async function main(argv) {
     }
   }
   const releasePins = isolatePublication ? hostedReleasePins(ROOT) : undefined;
+  const pinnedByteSnaps = releasePins
+    ? snapshotPinnedReleaseBytes(ROOT, [...releasePins.keys()])
+    : [];
+  const originalPinDigests = releasePins ? new Map(releasePins) : null;
+  let deferredPinInputs = [];
   const rebuild = (inputBlockers) => runSequence(registry, ROOT, env, { concurrency, skipCaptures, inputBlockers, isolatePublication, releasePins });
   let receipt = null;
   if (!argv.includes("--verify-only") && refreshReceiptPaths.length) {
@@ -1030,10 +1041,12 @@ async function main(argv) {
       ...refreshReceipts[0],
       commands: refreshReceipts.flatMap((entry) => entry.commands || []),
     };
+    deferredPinInputs = refreshReceipts.flatMap((entry) => entry.deferred_pin_inputs || []);
     receipt = await withWarehouseRebuildInputs(ROOT, sourceContracts, refreshReceipt, registry.rebuild_sequence, rebuild);
   } else if (!argv.includes("--verify-only")) {
     receipt = await rebuild(new Map());
   }
+  let deferredPinnedOutputs = [];
   if (!argv.includes("--rebuild-only")) {
     const { realignHydratedNychaAwardLinks } = await import("../../tools/build_money_award_links.mjs");
     await realignHydratedNychaAwardLinks(ROOT);
@@ -1045,6 +1058,8 @@ async function main(argv) {
       now: receipt?.generated_at,
       stranded: receipt?.stranded || [],
       verification,
+      deferred_pin_inputs: deferredPinInputs,
+      deferred_pinned_outputs: deferredPinnedOutputs,
     });
     const failedFamilies = verification.filter((row) => row.status !== "succeeded").map((row) => row.family);
     if (failedFamilies.length) {
@@ -1054,8 +1069,31 @@ async function main(argv) {
   if (isolatePublication && verifiedPublication(registry, receipt) && rebuildProcessExitCode(receipt) === 0) {
     // The checkpoint keeps rebuilt derived outputs. Their pin was taken before
     // that rebuild, so authenticate the bytes this run actually produced.
-    const resealed = resealAdvancedReleasePins(ROOT, releasePins, hostedAdvanceableOutputs(registry, ROOT));
-    const advanced = advancedReleaseBlockers(registry, resealed);
+    let resealed = resealAdvancedReleasePins(ROOT, releasePins, hostedAdvanceableOutputs(registry, ROOT));
+    let advanced = advancedReleaseBlockers(registry, resealed);
+    // A Git-only publication cannot advance a pin. Restore any undeclared
+    // advance back to the hydrated release bytes, record it beside the deferred
+    // inputs, and leave the guard below to catch anything that still slips.
+    if (advanced.length && pinnedByteSnaps.length) {
+      deferredPinnedOutputs = restorePinnedReleaseBytes(ROOT, pinnedByteSnaps, advanced);
+      for (const path of deferredPinnedOutputs) {
+        if (originalPinDigests?.has(path)) releasePins.set(path, originalPinDigests.get(path));
+      }
+      if (deferredPinnedOutputs.length) {
+        console.log(
+          `deferred pinned outputs restored for Git-only publication: ${deferredPinnedOutputs.join(", ")}`,
+        );
+      }
+      resealed = resealAdvancedReleasePins(ROOT, releasePins, hostedAdvanceableOutputs(registry, ROOT));
+      advanced = advancedReleaseBlockers(registry, resealed);
+      receipt = writeRebuildReceipt(ROOT, receipt?.steps || [], {
+        now: receipt?.generated_at,
+        stranded: receipt?.stranded || [],
+        verification: receipt?.verification?.families || null,
+        deferred_pin_inputs: deferredPinInputs,
+        deferred_pinned_outputs: deferredPinnedOutputs,
+      });
+    }
     if (advanced.length) {
       // A Git-only publication cannot carry advanced release bytes: pull
       // request checks hydrate the pinned releases and re-derive every gated
