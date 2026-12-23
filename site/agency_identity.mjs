@@ -170,6 +170,68 @@ const STANDALONE_ROUTES = new Map([
   ["triborough-bridge-and-tunnel-authority", ["Triborough Bridge and Tunnel Authority", "legitimate_non_crosswalk_entity", "Triborough Bridge And Tunnel Authority"]],
 ]);
 
+// Short names printed in City Clerk filings. Keep these lookup aliases out
+// of the publisher spelling lists used for exact City Record queries.
+const AGENCY_SHORT_NAMES = new Map([
+  ["ACS", "Administration for Children's Services"],
+  ["BIC", "Business Integrity Commission"],
+  ["BOC", "Board of Correction"],
+  ["BOENY", "Board of Elections"],
+  ["CFB", "Campaign Finance Board"],
+  ["CPC", "City Planning Commission"],
+  ["DCA", "Consumer and Worker Protection"],
+  ["DCAS", "Citywide Administrative Services"],
+  ["DCLA", "Cultural Affairs"],
+  ["DCP", "City Planning"],
+  ["DCWP", "Consumer and Worker Protection"],
+  ["DDC", "Design and Construction"],
+  ["DEP", "Environmental Protection"],
+  ["DFTA", "Aging"],
+  ["DHS", "Homeless Services"],
+  ["DOB", "Buildings"],
+  ["DOC", "Correction"],
+  ["DOE", "Education"],
+  ["DOF", "Finance"],
+  ["DOHMH", "Health and Mental Hygiene"],
+  ["DOI", "Investigation"],
+  ["DOITT", "Information Technology and Telecommunications"],
+  ["DOITT OTI", "Information Technology and Telecommunications"],
+  ["DOP", "Probation"],
+  ["DPR", "Parks and Recreation"],
+  ["DSNY", "Sanitation"],
+  ["DSS", "Department of Social Services"],
+  ["DYCD", "Youth and Community Development"],
+  ["EDC", "Economic Development Corporation"],
+  ["FDNY", "Fire Department"],
+  ["H H", "NYC Health + Hospitals"],
+  ["HHC", "NYC Health + Hospitals"],
+  ["HPD", "Housing Preservation and Development"],
+  ["HRA", "Human Resources Administration"],
+  ["LAW", "Law Department"],
+  ["LPC", "Landmarks Preservation Commission"],
+  ["MOCJ", "Mayor's Office of Criminal Justice"],
+  ["MOCS", "Mayor's Office of Contract Services"],
+  ["NYCEDC", "Economic Development Corporation"],
+  ["NYCERS", "Employees' Retirement System"],
+  ["NYPD", "Police Department"],
+  ["OMB", "Management and Budget"],
+  ["OTI", "Information Technology and Telecommunications"],
+  ["OTM", "Office of the Mayor"],
+  ["SBS", "Small Business Services"],
+  ["SCA", "School Construction Authority"],
+  ["TLC", "Taxi and Limousine Commission"],
+  ["TRS", "Teachers' Retirement System"],
+]);
+
+// These canonical identities already appear in the agency crosswalk.
+const FILING_CROSSWALK_NAMES = new Set([
+  "City Planning Commission",
+  "Economic Development Corporation",
+  "Mayor's Office of Criminal Justice",
+  "NYC Health + Hospitals",
+  "School Construction Authority",
+]);
+
 function stripDisplaySuffix(value) {
   return String(value || "")
     .replace(/\s+\([A-Z][A-Z0-9+&./-]{1,15}\)\s*$/i, "")
@@ -260,13 +322,25 @@ function classifiedRouteIdentity(value, { includeSuperseded = false } = {}) {
   });
 }
 
-export function resolveAgencyIdentity(value) {
+export function resolveAgencyIdentity(value, { lobbyingShortNames = false } = {}) {
   const raw = stripDisplaySuffix(value);
   const classified = classifiedRouteIdentity(raw);
   if (classified) return classified;
   const routeId = raw.toLowerCase();
   if (GROUP_BY_ID.has(routeId)) return GROUP_BY_ID.get(routeId);
   const key = agencyComparisonKey(raw);
+  const shortName = lobbyingShortNames ? AGENCY_SHORT_NAMES.get(key) : null;
+  if (shortName) {
+    if (FILING_CROSSWALK_NAMES.has(shortName)) {
+      return Object.freeze({
+        canonical_id: agencyCanonicalId(shortName),
+        canonical_name: shortName,
+        variants: Object.freeze([shortName]),
+        matched: true,
+      });
+    }
+    return classifiedRouteIdentity(shortName) || PREFERRED_BY_KEY.get(agencyComparisonKey(shortName));
+  }
   let group = PREFERRED_BY_KEY.get(key);
   if (!group) {
     const withoutDepartment = key.replace(/^(?:NYC )?(?:DEPARTMENT|DEPT) OF /, "");

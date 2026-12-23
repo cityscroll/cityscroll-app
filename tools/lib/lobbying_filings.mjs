@@ -10,6 +10,8 @@ import { existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from "node:f
 import path from "node:path";
 
 import { orgKeyPreferringVendorStem } from "../../entity_resolution/officials/org_resolve.mjs";
+import { parseTypedLobbyTargets } from "../../entity_resolution/officials/lobby_targets.mjs";
+import { parseLobbySubjects } from "../../entity_resolution/officials/lobby_subjects.mjs";
 
 export const LOBBYING_FILINGS_DATASET_ID = "fmf3-knd8";
 export const LOBBYING_FILINGS_SODA = `https://data.cityofnewyork.us/resource/${LOBBYING_FILINGS_DATASET_ID}.json`;
@@ -291,6 +293,38 @@ function jsonBytes(value) {
   return Buffer.from(`${JSON.stringify(value)}\n`, "utf8");
 }
 
+// A registration's target and activity text can recur in many reporting
+// periods. Reuse its parsed result while keeping the cache bounded per build.
+function reuseParsedFields(parse) {
+  const cache = new Map();
+  return (value) => {
+    if (cache.has(value)) return cache.get(value);
+    const parsed = parse(value);
+    if (cache.size < 4096) cache.set(value, parsed);
+    return parsed;
+  };
+}
+
+function addFilingClassifications(record, client, year, coverage, parseTargets, parseSubjects) {
+  record.lobbyist_typed_targets = parseTargets(record.lobbyist_targets);
+  record.periodic_typed_targets = parseTargets(record.periodic_targets);
+  record.lobbyist_subjects = parseSubjects(record.lobbyist_activities);
+  record.periodic_subjects = parseSubjects(record.periodic_activities);
+  for (const target of [...record.lobbyist_typed_targets, ...record.periodic_typed_targets]) {
+    if (target.kind === "agency") {
+      client.agency_ids.add(target.agency.canonical_id);
+      coverage.agency_resolved += 1;
+    }
+    if (target.kind === "council_member" && target.person) client.council_members_named = true;
+    if (target.kind === "unresolved") coverage.unresolved += 1;
+    if (target.agency_shaped) coverage.agency_unresolved += 1;
+  }
+  if (!year) return;
+  const subjects = client.subjects_by_year.get(year) || new Set();
+  for (const { key } of [...record.lobbyist_subjects, ...record.periodic_subjects]) subjects.add(key);
+  if (subjects.size) client.subjects_by_year.set(year, subjects);
+}
+
 /**
  * Build the manifest, client index and shards from the rows read. Throws when
  * the rows read differ from the publisher's count or a file is too large.
@@ -319,6 +353,9 @@ export function buildLobbyingFilings({
   const { records, check } = resolveRepeatedFilings(rows.map(filingRecord));
   const clients = new Map();
   const rowsByYear = new Map();
+  const targetCoverage = { agency_resolved: 0, agency_unresolved: 0, unresolved: 0 };
+  const parseTargets = reuseParsedFields(parseTypedLobbyTargets);
+  const parseSubjects = reuseParsedFields(parseLobbySubjects);
   for (const record of records) {
     const year = clean(record.report_year);
     if (year) rowsByYear.set(year, (rowsByYear.get(year) || 0) + 1);
@@ -337,10 +374,14 @@ export function buildLobbyingFilings({
         cents_by_year: new Map(),
         filings_by_year: new Map(),
         filings_without_compensation: 0,
+        agency_ids: new Set(),
+        council_members_named: false,
+        subjects_by_year: new Map(),
         filings: [],
       };
       clients.set(orgKey, client);
     }
+    addFilingClassifications(record, client, year, targetCoverage, parseTargets, parseSubjects);
     client.filings.push(record);
     if (named.printed_name) client.names.set(named.printed_name, (client.names.get(named.printed_name) || 0) + 1);
     if (named.beneficiary_name) {
@@ -403,6 +444,11 @@ export function buildLobbyingFilings({
       filings_by_year: sortedKeys(client.filings_by_year),
       filing_count: client.filings.length,
       filings_without_compensation: client.filings_without_compensation,
+      agency_ids: [...client.agency_ids].sort(compare),
+      council_members_named: client.council_members_named,
+      subjects_by_year: sortedKeys(new Map(
+        [...client.subjects_by_year].map(([year, subjects]) => [year, [...subjects].sort(compare)]),
+      )),
       shard: `shards/${shardId}.json`,
     });
   }
@@ -443,6 +489,7 @@ export function buildLobbyingFilings({
   files.set(INDEX_FILE, indexBytes);
 
   const years = [...rowsByYear.keys()].sort(compare);
+  const agencyShaped = targetCoverage.agency_resolved + targetCoverage.agency_unresolved;
   const manifest = {
     schema: MANIFEST_SCHEMA,
     source: {
@@ -460,6 +507,11 @@ export function buildLobbyingFilings({
     report_year_range: { first: years[0] || null, last: years[years.length - 1] || null },
     filings_by_report_year: sortedKeys(rowsByYear),
     repeated_filing_check: check,
+    target_coverage: {
+      ...targetCoverage,
+      agency_shaped: agencyShaped,
+      agency_resolved_share: agencyShaped ? targetCoverage.agency_resolved / agencyShaped : null,
+    },
     client_count: indexRecords.length,
     index: { path: INDEX_FILE, sha256: sha256Hex(indexBytes), bytes: indexBytes.length },
     shard_key: "first two hex characters of sha256(org_key)",

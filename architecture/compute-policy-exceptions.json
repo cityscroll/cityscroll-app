@@ -169,7 +169,7 @@
       },
       "evidence_digest": "bd2fa835c2a0d41c3f91ca8d7843c3eadeca2e9abc0bac785104abb6e09fd2f4",
       "expires_at": "2027-12-31",
-      "code_digest": "1af54e13ec489925929e492980c74503b2bd3778b89e064c88484530be07e291"
+      "code_digest": "4b452f80125a745836b54731aa2eb95642c232bd568016ccd259c9ad43494a25"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -216,7 +216,7 @@
       },
       "evidence_digest": "865127b4adc885a9b952477ae755c8d42ec651c0bee3dc31ec3a765d43637e81",
       "expires_at": "2027-12-31",
-      "code_digest": "631f9c0eb96dba153f5f8397e9843d82e82fae428fc73a08eb0f81f167cfbaec"
+      "code_digest": "41bf0635d15dad9baae8a1487813104a2b29097d082b81da1f111eab1c3775ec"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -306,7 +306,7 @@
       },
       "evidence_digest": "816463b5707e5ba4080c384fe3b0d308f502dfc517b54282b3fcc43719b0bb3b",
       "expires_at": "2027-12-31",
-      "code_digest": "85c0347589254f1fcc280d3d58aac62dc9dbdec7ce7320335d4eba11894a3a15"
+      "code_digest": "2f2e5ba462ad49055af03e8e072f472575921bb3b421675325fe4113c67e1c5b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -349,7 +349,7 @@
       },
       "evidence_digest": "08b83abada0e06b4164282cfb07151b6645afac7129b0c8d1ef06eac4014ee01",
       "expires_at": "2027-12-31",
-      "code_digest": "897652683df37ca59813f196a3cc807a4178fd099c36ada46d69e81c69b90c89"
+      "code_digest": "7453d7b3009f6a1de68064a770bc730eaaf54eec7b381d366b84bc74a6ffc056"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -392,7 +392,7 @@
       },
       "evidence_digest": "15415d340f9eac7424488f57d6df6a19fd37db345c42c5a224859cfac806823c",
       "expires_at": "2027-12-31",
-      "code_digest": "9c65fa4c4fea76db41f58020fd3f2bbca75946584d88de709dcba2b27b0245c6"
+      "code_digest": "f6c72c0426327fb674630a10bad0e19bcb0c18424b233be36f042c17f8ff8d6f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -435,7 +435,7 @@
       },
       "evidence_digest": "ba4545d88ccf968c6657cce49e414dd296d2b4e47d7eafb6b4b6e8b37396af4a",
       "expires_at": "2027-12-31",
-      "code_digest": "4cf829fc4495198886149121642a4f14e554e47d34db1339f22ae5307ec2a9b2"
+      "code_digest": "8cc55a7188e80d6fc2905df4c7e0bdad4fd369ca0edff8408e8286d102001b57"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -566,7 +566,7 @@
       },
       "evidence_digest": "bc56ad33aaa37314d2439df9bd456a0790fc92102410eeed0d1b8447fce8c06f",
       "expires_at": "2027-12-31",
-      "code_digest": "1c57c0ce36dd351d4fa83c09fe932b0c81a1216de9a0adc29268e1cac68a3906"
+      "code_digest": "ce385eaae432406df851942cda0aa10e25e81b0ede7aa68b33e7ce85c2eed8f9"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -611,7 +611,7 @@
       },
       "evidence_digest": "1c88658540a3b1002f0fe447b0cb86c13b329dff07afddcced161030c3052983",
       "expires_at": "2027-12-31",
-      "code_digest": "56b3c1b4b4655e748bb67fcc60e4a975cd0db8a528b07e889ad178e86fca7e27"
+      "code_digest": "9fd21e84af8559dc3e319a06a90c3ac551b022c02b56718da7fdc700c95cfb9a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -656,7 +656,7 @@
       },
       "evidence_digest": "e9b4e3d0db9f9add4a62e15f7bd6868c147a6bed33b8a9972c3273a17f01d8de",
       "expires_at": "2027-12-31",
-      "code_digest": "ceb0e4f867b4b41b0919b05e5bf1beb700bc27787c1bb107c4de9a7a057204da"
+      "code_digest": "4d6163fc7442a16ebcdacf39e4dcae7c83bbad41882ae0ff9e18e70d07ff6d8d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -701,7 +701,7 @@
       },
       "evidence_digest": "ebfcc701b372e688f1c7ea89bd30323de520aa8be49a54af269e228a46fc7c46",
       "expires_at": "2027-12-31",
-      "code_digest": "dfae53c66e4405c80a24217f6446fb668cb9126f4fb32002d2a0ed0ab7218946"
+      "code_digest": "90f0f304fbb8bcd7d8ff986cf1ba4243601ec0b30a76748bcfcf179fdb03bf7c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -747,7 +747,7 @@
       },
       "evidence_digest": "5bf940940941c9e24c5dbffe0176e47f966e8026f000e1459546d049a41e1f32",
       "expires_at": "2027-12-31",
-      "code_digest": "436998575d7c910c953dd1c080281e74b55c96989b5fb62dfb2516c85074f9ae"
+      "code_digest": "731013cfc6c3399f2b3e29f45425793ade1b15cf7c0f2564090a03052a9ee995"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2110,7 +2110,7 @@
       },
       "evidence_digest": "8e1d8d091067f86f4ad82b12c734873bea868a1b6660006ff81f28e5c5a39842",
       "expires_at": "2027-12-31",
-      "code_digest": "b868e37c591209db718fbe11e48aa3b3f5c6da32d0d32d943ce5a5514e1d7968"
+      "code_digest": "bff1f81e5719f18e6cd3de482550701ae10b289a48fd0d31304077cdafceadae"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2787,7 +2787,7 @@
       },
       "rationale": "Read back the index and 256 shards once per weekly build to verify their hashes and filing counts.",
       "evidence_path": "docs/evidence/lobbying-filings-compute.json",
-      "evidence_digest": "92741291b299510ab40ccbd3fba1504a0c222dc2211fa241242cd24945f95257",
+      "evidence_digest": "05b729ec4d01ea2e2be25ee6cf48cdd32c24ea28ff5209f5cd81b209368c7130",
       "recheck_trigger": {
         "metric": "source_row_count",
         "threshold": 90000,
@@ -2795,7 +2795,7 @@
       },
       "path": "tools/build_lobbying_filings.mjs",
       "symbol": "checkLobbyingFilingsDir",
-      "code_digest": "30d784853a566f713fbe32b05742af0b36ad314ac6a63cb46a9e2e679f2cb4ca"
+      "code_digest": "d8f5b6b373b913a596f6d8671ec10a0bb8e791b5cb7954e7d59d8165258580cf"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2810,7 +2810,7 @@
       },
       "rationale": "Check publisher row IDs across pages in one pass before accepting the weekly snapshot.",
       "evidence_path": "docs/evidence/lobbying-filings-compute.json",
-      "evidence_digest": "92741291b299510ab40ccbd3fba1504a0c222dc2211fa241242cd24945f95257",
+      "evidence_digest": "05b729ec4d01ea2e2be25ee6cf48cdd32c24ea28ff5209f5cd81b209368c7130",
       "recheck_trigger": {
         "metric": "source_row_count",
         "threshold": 90000,
@@ -2818,7 +2818,7 @@
       },
       "path": "tools/lib/lobbying_filings.mjs",
       "symbol": "fetchAllFilingRows",
-      "code_digest": "2a7b5572389f00d6345feb4f0cd5632ef73a8531d541e5bb05a7c60b13674271"
+      "code_digest": "eea5495aa2938605b521bb53fb079d3cac772f0950ce1bdf280dff4e8663e7bc"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2833,7 +2833,7 @@
       },
       "rationale": "Group registration and period pairs once per snapshot to keep the latest filing and count repeats.",
       "evidence_path": "docs/evidence/lobbying-filings-compute.json",
-      "evidence_digest": "92741291b299510ab40ccbd3fba1504a0c222dc2211fa241242cd24945f95257",
+      "evidence_digest": "05b729ec4d01ea2e2be25ee6cf48cdd32c24ea28ff5209f5cd81b209368c7130",
       "recheck_trigger": {
         "metric": "source_row_count",
         "threshold": 90000,
@@ -2841,7 +2841,7 @@
       },
       "path": "tools/lib/lobbying_filings.mjs",
       "symbol": "resolveRepeatedFilings",
-      "code_digest": "8f25cb9f5fcda59dc48a1ba715194f01ff8719b0cde369b1b97725cef8fa86ae"
+      "code_digest": "e8d631b142abe15d6fb0b131bb01c653f3c90dddc3b6a05dba460f934945cb0b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2856,7 +2856,7 @@
       },
       "rationale": "Sort the report years for stable serialization of the weekly filing counts.",
       "evidence_path": "docs/evidence/lobbying-filings-compute.json",
-      "evidence_digest": "92741291b299510ab40ccbd3fba1504a0c222dc2211fa241242cd24945f95257",
+      "evidence_digest": "05b729ec4d01ea2e2be25ee6cf48cdd32c24ea28ff5209f5cd81b209368c7130",
       "recheck_trigger": {
         "metric": "source_row_count",
         "threshold": 90000,
@@ -2864,7 +2864,30 @@
       },
       "path": "tools/lib/lobbying_filings.mjs",
       "symbol": "sortedKeys",
-      "code_digest": "6478afe786b255ee0df7e345df17fa2b774cea1aec355feb6df430763fb6391b"
+      "code_digest": "0c809219e8cdc0dfe34b2fc81ca6c4ced6284590ed7bd82a0ddaafe859e29e76"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 90000,
+        "unit": "filing rows"
+      },
+      "budget": {
+        "value": 5000,
+        "unit": "ms"
+      },
+      "rationale": "Accumulate filing target counts and distinct subject categories during the weekly build. The offline refresh benchmark includes this pass.",
+      "evidence_path": "docs/evidence/lobbying-filings-compute.json",
+      "evidence_digest": "05b729ec4d01ea2e2be25ee6cf48cdd32c24ea28ff5209f5cd81b209368c7130",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 90000,
+        "action": "Repeat the offline benchmark if the source exceeds 90000 rows."
+      },
+      "path": "tools/lib/lobbying_filings.mjs",
+      "symbol": "addFilingClassifications",
+      "code_digest": "dfa51ffdea35bb39caffc613791225604558fa48e36eb708f933d61271d39e58"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2879,7 +2902,7 @@
       },
       "rationale": "Build the client index and organization shards together once per week. The full offline refresh and verification fit the measured budget.",
       "evidence_path": "docs/evidence/lobbying-filings-compute.json",
-      "evidence_digest": "92741291b299510ab40ccbd3fba1504a0c222dc2211fa241242cd24945f95257",
+      "evidence_digest": "05b729ec4d01ea2e2be25ee6cf48cdd32c24ea28ff5209f5cd81b209368c7130",
       "recheck_trigger": {
         "metric": "source_row_count",
         "threshold": 90000,
@@ -2887,7 +2910,7 @@
       },
       "path": "tools/lib/lobbying_filings.mjs",
       "symbol": "buildLobbyingFilings",
-      "code_digest": "afbd0addde64bff6192fa2e4f2243e635ce3ac66860e90d06d1b18ef83e00707"
+      "code_digest": "02471a48fb1fc88ab903db30f8989070f2fdbd168360794810c412feeacddd81"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
