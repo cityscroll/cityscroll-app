@@ -1,0 +1,13 @@
+{
+  "schema": "cityscroll.procurement_document_work_index.v1",
+  "version": 1,
+  "generated_at": "2026-12-23T18:24:30.529Z",
+  "coverage": {
+    "eligible": 0,
+    "indexed": 0,
+    "abstained": 0,
+    "fetch_failed": 0
+  },
+  "entries": [],
+  "abstentions": []
+}

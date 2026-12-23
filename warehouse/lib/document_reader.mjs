@@ -16,10 +16,11 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { DOCUMENT_READING_SCHEMA, validateDocumentReading } from "./document_reader_contract.mjs";
-import { resolveDocumentReader } from "./document_reader_provider.mjs";
+import { DOCUMENT_READING_SCHEMA, validateDocumentReading, validateReaderStatus } from "./document_reader_contract.mjs";
+import { BUILT_IN_READER_IDENTITY, resolveDocumentReader } from "./document_reader_provider.mjs";
 import {
   SELECTIVE_OCR_EXTRACTOR_SUFFIX,
+  assertOcrBinariesAvailable,
   ocrSinglePdfPage,
   readCacheFile,
   runSelectiveOcrOnPdf,
@@ -330,6 +331,31 @@ export function readingToExtraction(reading) {
 const BUILT_IN_ARGUMENTS = ["extractPdfImpl", "ocrPageImpl", "extractDocxImpl", "extractXlsxImpl", "pdfLibraryVersion"];
 const PROBLEMS_SHOWN = 10;
 let externalReaderNamed = false;
+
+/** The built-in reader's engines, as a reading made now would name them. */
+export function builtInReaderStatus() {
+  let ocr = SELECTIVE_OCR_EXTRACTOR_SUFFIX.slice(1);
+  try {
+    assertOcrBinariesAvailable();
+  } catch {
+    ocr = null;
+  }
+  return { text_layer: detectPdfLibraryVersionViaPython(), ocr };
+}
+
+/**
+ * Name, version and engines of the reader in use. A caller checks this before a
+ * run instead of looking for tools itself, because an external reader brings its own.
+ */
+export async function documentReaderStatus({ builtInStatus = builtInReaderStatus } = {}) {
+  const external = await resolveDocumentReader();
+  if (!external) return { ...BUILT_IN_READER_IDENTITY, source: "built-in", ...builtInStatus() };
+  const { name, version } = external.readerIdentity;
+  const status = await external.readerStatus();
+  const problems = validateReaderStatus(status);
+  if (problems.length) throw new Error(`document reader ${name} ${version} broke the contract: ${problems.join("; ")}`);
+  return { name, version, source: "external", text_layer: status.text_layer, ocr: status.ocr };
+}
 
 /** Read through an external reader, and accept only a reading that meets the contract. */
 async function readExternally(external, request) {

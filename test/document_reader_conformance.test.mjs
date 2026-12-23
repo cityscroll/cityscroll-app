@@ -7,7 +7,7 @@ import test, { after } from "node:test";
 import { pathToFileURL } from "node:url";
 
 import { findMissingOcrTools, runDocumentReaderConformance } from "../tools/document_reader_conformance.mjs";
-import { readDocument } from "../warehouse/lib/document_reader.mjs";
+import { builtInReaderStatus, readDocument } from "../warehouse/lib/document_reader.mjs";
 import { detectPdfLibraryVersionViaPython, pdfPageExtractorPython } from "../warehouse/lib/seqra_document_extraction.mjs";
 
 const ROOT = path.join(import.meta.dirname, "..");
@@ -33,8 +33,9 @@ function withFixedOcr(request) {
   if (!readings.has(key)) readings.set(key, read());
   return readings.get(key);
 }
+const readerStatus = async () => builtInReaderStatus();
 const runKit = (reader, options = {}) => runDocumentReaderConformance({
-  readDocument: reader, fixturesDir: FIXTURES, missingOcrTools: () => [], ...options,
+  readDocument: reader, readerStatus, fixturesDir: FIXTURES, missingOcrTools: () => [], ...options,
 });
 /** A reader that changes what the built-in reader returns. */
 const altered = (change) => async (request) => {
@@ -57,10 +58,11 @@ test("the fixtures are small and regenerate to the same bytes", () => {
 
 test("the built-in reader passes every case, and an OCR case without its tools is skipped", { skip: noPdfLibrary }, async () => {
   const missing = findMissingOcrTools();
-  const result = await runDocumentReaderConformance({ readDocument, fixturesDir: FIXTURES });
+  const result = await runDocumentReaderConformance({ readDocument, readerStatus, fixturesDir: FIXTURES });
   assert.deepEqual(result.failed, []);
   assert.deepEqual(result.skipped.map((item) => item.case), missing.length ? OCR_CASES : []);
-  assert.equal(result.passed.length + result.skipped.length, cases.length);
+  assert.equal(result.passed.length + result.skipped.length, cases.length + 1);
+  assert.ok(result.passed.includes("reader-status"));
 });
 
 test("missing OCR tools skip the OCR cases with the reason, or fail them when OCR is required", { skip: noPdfLibrary }, async () => {
@@ -151,6 +153,7 @@ test("the command runs copied elsewhere with only the contract module and the fi
   const reader = path.join(dir, "refuses.mjs");
   writeFileSync(reader, `export { DOCUMENT_READER_CONTRACT } from ${JSON.stringify(contract)};
     export const readerIdentity = { name: "refuses", version: "0" };
+    export async function readerStatus() { return { text_layer: "refuses 0", ocr: null }; }
     export async function readDocument() { throw new Error("reads nothing"); }`);
   const tool = path.join(copy, TOOL);
   for (const result of [cli(tool, ["--reader", "refuses.mjs", "--json"]), cli(tool, ["--json"], { CITYSCROLL_DOCUMENT_READER: reader })]) {
@@ -177,4 +180,17 @@ test("the command reads with the built-in reader by default, and refuses a bad r
   assert.match(cli(tool, ["--reader", "empty.mjs"]).stderr, /DOCUMENT_READER_CONTRACT/);
   assert.match(cli(tool, [], { CITYSCROLL_DOCUMENT_READER: "empty.mjs" }).stderr, /absolute path/);
   assert.match(cli(tool, ["--nope"]).stderr, /Usage/);
+});
+
+test("a reader whose status is missing, malformed, throwing or names another engine fails the status case", { skip: noPdfLibrary }, async () => {
+  for (const [status, expected] of [
+    [undefined, /no readerStatus function/],
+    [async () => ({ text_layer: "", ocr: null }), /text_layer must be a non-empty string/],
+    [async () => { throw new Error("no tools"); }, /threw: no tools/],
+    [async () => ({ text_layer: "some other library 9", ocr: null }), /some other library 9.*text-layer reading names/],
+  ]) {
+    const result = await runKit(withFixedOcr, { readerStatus: status });
+    assert.deepEqual(result.failed.map((item) => item.case), ["reader-status"]);
+    assert.match(problemsOf(result, "reader-status"), expected);
+  }
 });

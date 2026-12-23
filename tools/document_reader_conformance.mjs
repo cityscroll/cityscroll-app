@@ -15,7 +15,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 
-import { validateDocumentReading, validateReaderModule } from "../warehouse/lib/document_reader_contract.mjs";
+import { validateDocumentReading, validateReaderModule, validateReaderStatus } from "../warehouse/lib/document_reader_contract.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.join(HERE, "../test/fixtures/document-reader-conformance");
@@ -154,12 +154,15 @@ async function runCase({ readDocument, item, bytes, document }) {
  * OCR engine of its own can pass `missingOcrTools: () => []`.
  */
 export async function runDocumentReaderConformance({
-  readDocument, fixturesDir = FIXTURES, requireOcr = false, missingOcrTools = findMissingOcrTools,
+  readDocument, readerStatus, fixturesDir = FIXTURES, requireOcr = false, missingOcrTools = findMissingOcrTools,
 }) {
   const { documents, cases, files } = loadCases(fixturesDir);
   const missing = missingOcrTools();
   const reason = `needs ${missing.join(" and ")}, which cannot be run here`;
   const report = { passed: [], failed: [], skipped: [] };
+  const status = await statusProblems({ readDocument, readerStatus, files, documents });
+  if (status.length) report.failed.push({ case: STATUS_CASE, problems: status });
+  else report.passed.push(STATUS_CASE);
   for (const item of cases) {
     if (item.needs_ocr && missing.length) {
       if (requireOcr) report.failed.push({ case: item.id, problems: [reason] });
@@ -186,6 +189,29 @@ function parseArgs(argv) {
   return options;
 }
 
+const STATUS_CASE = "reader-status";
+const STATUS_DOCUMENT = "text-two-pages.pdf";
+
+/** `readerStatus()` meets the contract and names the engine a text-layer reading carries. */
+async function statusProblems({ readDocument, readerStatus, files, documents }) {
+  if (typeof readerStatus !== "function") return ["no readerStatus function was given"];
+  try {
+    const status = await readerStatus();
+    const problems = validateReaderStatus(status);
+    if (problems.length) return problems;
+    const reading = await readDocument({
+      bytes: Buffer.from(files.get(STATUS_DOCUMENT)), sha256: documents[STATUS_DOCUMENT].sha256, fileName: STATUS_DOCUMENT,
+      mediaType: null, label: null, cacheDir: null, ocr: { mode: "off" },
+    });
+    const named = reading?.reader?.text_layer;
+    return named === status.text_layer
+      ? []
+      : [`readerStatus().text_layer is ${JSON.stringify(status.text_layer)}, but a text-layer reading names ${JSON.stringify(named)}`];
+  } catch (error) {
+    return [`the reader threw: ${error?.message ?? error}`];
+  }
+}
+
 /** The reader named by --reader, else the configured one, else the built-in one. */
 async function chooseReader(named) {
   const configured = process.env[READER_VARIABLE];
@@ -195,12 +221,12 @@ async function chooseReader(named) {
     const mod = await import(pathToFileURL(file).href);
     const problems = validateReaderModule(mod);
     if (problems.length) throw new Error(`${file} is not a document reader: ${problems.join("; ")}`);
-    return { identity: mod.readerIdentity, readDocument: mod.readDocument };
+    return { identity: mod.readerIdentity, readDocument: mod.readDocument, readerStatus: mod.readerStatus };
   }
   if (!existsSync(BUILT_IN_READER)) throw new Error(`there is no built-in reader here; name one with --reader\n${USAGE}`);
-  const { readDocument } = await import(pathToFileURL(BUILT_IN_READER).href);
+  const { readDocument, builtInReaderStatus } = await import(pathToFileURL(BUILT_IN_READER).href);
   const { BUILT_IN_READER_IDENTITY: identity } = await import(pathToFileURL(READER_PROVIDER).href);
-  return { identity, readDocument };
+  return { identity, readDocument, readerStatus: async () => builtInReaderStatus() };
 }
 
 function printReport(identity, { passed, failed, skipped }) {
@@ -217,8 +243,8 @@ export async function main(argv = process.argv.slice(2)) {
     console.log(USAGE);
     return 0;
   }
-  const { identity, readDocument } = await chooseReader(options.reader);
-  const report = await runDocumentReaderConformance({ readDocument, requireOcr: options.requireOcr });
+  const { identity, readDocument, readerStatus } = await chooseReader(options.reader);
+  const report = await runDocumentReaderConformance({ readDocument, readerStatus, requireOcr: options.requireOcr });
   if (options.json) console.log(JSON.stringify({ reader: identity, ...report }, null, 2));
   else printReport(identity, report);
   return report.failed.length ? 1 : 0;

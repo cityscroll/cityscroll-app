@@ -5,7 +5,8 @@
  * A reader is an ES module that exports:
  *   - `DOCUMENT_READER_CONTRACT`, equal to the string below;
  *   - `readerIdentity`, `{ name, version }`, both non-empty strings;
- *   - `async readDocument(request)`, which returns a {@link DocumentReading}.
+ *   - `async readDocument(request)`, which returns a {@link DocumentReading};
+ *   - `async readerStatus()`, which returns a {@link ReaderStatus} and does not throw for a missing tool.
  *
  * A reader throws only when the request is wrong (a `sha256` that does not match
  * the bytes). A file it cannot read is a reading that says so.
@@ -32,6 +33,13 @@ export const DOCUMENT_READING_SCHEMA = "cityscroll.document_reading.v1";
  * @property {() => boolean} [shouldContinue] Asked before each new OCR page; false leaves the rest pending.
  * @property {boolean} [skipLowSignalLabels] Run no OCR on a document whose label names drawings, photographs,
  *   attendance sheets, vendor guides, presentations or survey reports, and set `ocr_label_skipped`.
+ */
+
+/**
+ * @typedef {object} ReaderStatus What a PDF read made now would name in `reading.reader`.
+ *   Callers use it to refuse to start a run and as a cache key, so it changes when an engine does.
+ * @property {string} text_layer The name a text-layer PDF reading carries, or `unavailable` when no PDF can be read now.
+ * @property {string|null} ocr The name a reading that used OCR carries, or null when OCR cannot run now.
  */
 
 /**
@@ -284,5 +292,15 @@ export function validateReaderModule(mod) {
       ? ["name", "version"].flatMap((name) => unless(isFilled(identity[name]), `readerIdentity.${name} must be a non-empty string`))
       : ["readerIdentity must be { name, version }"]),
     ...unless(typeof readDocument === "function", "readDocument must be a function"),
+    ...unless(typeof mod.readerStatus === "function", "readerStatus must be a function"),
+  ];
+}
+
+/** Problems with what `readerStatus()` returned; empty when it meets the contract. */
+export function validateReaderStatus(status) {
+  if (!isObject(status)) return ["readerStatus() must return { text_layer, ocr }"];
+  return [
+    ...unless(isFilled(status.text_layer), "readerStatus().text_layer must be a non-empty string"),
+    ...unless(status.ocr === null || isFilled(status.ocr), "readerStatus().ocr must be a non-empty string or null"),
   ];
 }

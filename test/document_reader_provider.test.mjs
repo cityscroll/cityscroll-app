@@ -21,10 +21,14 @@ const dir = mkdtempSync(path.join(os.tmpdir(), "document-reader-provider-"));
 after(() => rmSync(dir, { recursive: true, force: true }));
 
 /** Source of a reader that reports every file as unsupported and keeps the requests it was given. */
-const stub = ({ contract = DOCUMENT_READER_CONTRACT, identity = '{ name: "stub-reader", version: "2.1" }', change = "" } = {}) => `
+const stub = ({
+  contract = DOCUMENT_READER_CONTRACT, identity = '{ name: "stub-reader", version: "2.1" }', change = "",
+  status = 'export const readerStatus = async () => ({ text_layer: "stub-text 7", ocr: null });',
+} = {}) => `
 import { createHash } from "node:crypto";
 export const DOCUMENT_READER_CONTRACT = ${JSON.stringify(contract)};
 export const readerIdentity = ${identity};
+${status}
 export const requests = [];
 export async function readDocument(request) {
   requests.push(request);
@@ -88,6 +92,7 @@ test("a variable that names no usable reader is an error that says so, never the
     [dir, /no file/],
     [moduleFile(stub({ contract: "cityscroll.document_reader.v9" })), /DOCUMENT_READER_CONTRACT.*v9/],
     [moduleFile(stub({ identity: "undefined" })), /readerIdentity/],
+    [moduleFile(stub({ status: "" })), /readerStatus must be a function/],
     [moduleFile("export const nothing = 1;"), /readDocument/],
     [moduleFile("export const broken = ;"), /could not be imported/],
     [moduleFile('import "./not-there.mjs";'), /could not be imported/],
@@ -175,4 +180,23 @@ test("a process names its external reader once on stderr, and says nothing for t
   };
   assert.deepEqual(run(moduleFile(stub())), ["stub_reads_nothing\n".repeat(3), "document reader: stub-reader 2.1\n"]);
   assert.deepEqual(run(null), ["unknown_signature\n".repeat(3), ""]);
+});
+
+test("the status of the reader in use names its engines, and a status that breaks the contract is an error", async () => {
+  const { documentReaderStatus } = await import("../warehouse/lib/document_reader.mjs");
+  await withReader(moduleFile(stub()), async () => {
+    assert.deepEqual(await documentReaderStatus(), {
+      name: "stub-reader", version: "2.1", source: "external", text_layer: "stub-text 7", ocr: null,
+    });
+  });
+  const broken = moduleFile(stub({ status: 'export const readerStatus = async () => ({ text_layer: "", ocr: 3 });' }));
+  await withReader(broken, async () => {
+    await assert.rejects(documentReaderStatus(), /stub-reader 2\.1 broke the contract: .*text_layer.*ocr/);
+  });
+  await withReader("", async () => {
+    const builtIn = await documentReaderStatus({
+      builtInStatus: () => ({ text_layer: "library 1.2", ocr: null }),
+    });
+    assert.deepEqual(builtIn, { name: "built-in", version: "1", source: "built-in", text_layer: "library 1.2", ocr: null });
+  });
 });

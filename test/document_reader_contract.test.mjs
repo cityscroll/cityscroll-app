@@ -8,6 +8,7 @@ import {
   DOCUMENT_READING_SCHEMA,
   validateDocumentReading,
   validateReaderModule,
+  validateReaderStatus,
 } from "../warehouse/lib/document_reader_contract.mjs";
 import * as builtIn from "../warehouse/lib/document_reader.mjs";
 import { detectPdfLibraryVersionViaPython } from "../warehouse/lib/seqra_document_extraction.mjs";
@@ -205,8 +206,8 @@ test("what another implementation may vary is only checked for type", async () =
   assert.deepEqual(validateDocumentReading(reading), []);
 });
 
-test("a reader module needs the contract string, an identity and readDocument", () => {
-  const good = { DOCUMENT_READER_CONTRACT, readerIdentity: { name: "stub", version: "1" }, readDocument() {} };
+test("a reader module needs the contract string, an identity, readDocument and readerStatus", () => {
+  const good = { DOCUMENT_READER_CONTRACT, readerIdentity: { name: "stub", version: "1" }, readDocument() {}, readerStatus() {} };
   assert.deepEqual(validateReaderModule(good), []);
   for (const [change, expected] of [
     [{ DOCUMENT_READER_CONTRACT: "cityscroll.document_reader.v2" }, /DOCUMENT_READER_CONTRACT .*v1.*v2/],
@@ -215,10 +216,26 @@ test("a reader module needs the contract string, an identity and readDocument", 
     [{ readerIdentity: { name: "", version: "1" } }, /readerIdentity\.name/],
     [{ readerIdentity: { name: "stub", version: 1 } }, /readerIdentity\.version/],
     [{ readDocument: null }, /readDocument/],
+    [{ readerStatus: undefined }, /readerStatus must be a function/],
   ]) {
     const problems = validateReaderModule({ ...good, ...change });
     assert.equal(problems.length, 1);
     assert.match(problems[0], expected);
   }
   assert.notEqual(validateReaderModule(null).length, 0);
+});
+
+test("a reader status names a text-layer engine and an OCR engine or null", () => {
+  assert.deepEqual(validateReaderStatus({ text_layer: "library 1.2", ocr: null }), []);
+  assert.deepEqual(validateReaderStatus({ text_layer: "unavailable", ocr: "engine 5" }), []);
+  for (const [status, expected] of [
+    [null, /must return/],
+    [{ text_layer: "", ocr: null }, /text_layer/],
+    [{ text_layer: "library 1.2" }, /ocr/],
+    [{ text_layer: "library 1.2", ocr: "" }, /ocr/],
+  ]) {
+    const problems = validateReaderStatus(status);
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], expected);
+  }
 });

@@ -22,6 +22,7 @@ Set `CITYSCROLL_DOCUMENT_READER` to the absolute path of an ES module that expor
 | `DOCUMENT_READER_CONTRACT` | `"cityscroll.document_reader.v1"` |
 | `readerIdentity` | `{ name, version }`, both non-empty strings |
 | `readDocument` | An async function that takes a request and returns a reading |
+| `readerStatus` | An async function that returns `{ text_layer, ocr }`: the engine names a PDF read made now would carry. `text_layer` is `unavailable` when no PDF can be read, and `ocr` is null when OCR cannot run. It does not throw for a missing tool |
 
 Without the variable the built-in reader is used. A variable that names no usable reader stops the
 run; the built-in reader does not take over. Each reading from an external reader is checked, and
@@ -29,6 +30,11 @@ one that breaks the contract is an error. The process names the external reader 
 
 A caller that passes one of the built-in reader's own arguments (`extractPdfImpl`, `ocrPageImpl`,
 `extractDocxImpl`, `extractXlsxImpl` or `pdfLibraryVersion`) always gets the built-in reader.
+
+A caller asks `documentReaderStatus()` whether the reader in use can read PDFs and run OCR, and
+uses its `text_layer` as a cache key, instead of looking for tools itself. The bid-document refresh
+does this: with an external reader it passes only the request, counts the whole of a read that ran
+OCR against its OCR time allowance, and names the reader in its summary as `document_reader`.
 
 ## Request
 
