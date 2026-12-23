@@ -90,7 +90,7 @@ test("one exact-input seed runs before full-suite consumers fan out", () => {
     /needs\.procurement-read-model\.result == 'success'/,
   );
 
-  assert.match(unit, /needs:\s*\[changes, unit-family, merge-group-preflight, scheduler-tests\]/);
+  assert.match(unit, /needs:\s*\[changes, unit-family, merge-group-preflight, scheduler-tests, rust-modules\]/);
   assert.match(unit, /if:\s*always\(\)/);
   assert.match(unit, /needs\.unit-family\.result != 'success'[\s\S]*exit 1/);
   assert.doesNotMatch(unit, /cache-hit/);

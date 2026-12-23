@@ -46,6 +46,10 @@ jobs:
       # Scheduler orchestration, the release catalog it reads, and the refresh
       # tools its tests execute. Gates the Scheduler tests job only.
       scheduler: ${{ steps.filter.outputs.scheduler }}
+      # The two Worker Rust/WebAssembly modules, their pinned toolchain, lock
+      # files, committed binaries, manifest, and build tool. Gates the
+      # rust-modules job only.
+      rust_modules: ${{ steps.filter.outputs.rust_modules }}
       # true only when every changed path is the machine changelog data contract.
       # Used so required checks
       # still report SUCCESS on changelog-only PRs without running the full suite —
@@ -242,6 +246,18 @@ jobs:
               - 'site/data/dos_entities_vendor_lookup.json'
               - '.github/workflows/ci.yml'
               - '.node-version'
+            # The reproducible build recipe for the two Worker Rust/WebAssembly
+            # modules: sources, lock files, pinned toolchain, committed
+            # binaries, manifest, and the tool that rebuilds and compares them.
+            rust_modules:
+              - 'rust/cityscroll-search-index-wasm/**'
+              - 'worker/rust/keyword-matcher-wasm/**'
+              - 'rust/modules.json'
+              - 'rust-toolchain.toml'
+              - 'worker/src/lib/search_index_wasm.wasm'
+              - 'worker/src/lib/keyword_matcher_wasm.wasm'
+              - 'tools/rust_modules.mjs'
+              - 'test/rust_modules.test.mjs'
       - name: Classify path set (changelog_only / docs_only / unit_full)
         id: path_class
         env:
@@ -1050,9 +1066,37 @@ jobs:
           fi
           grep -E '^Ran [0-9]+ tests? in ' "$log" | tail -n 1 >> "$GITHUB_STEP_SUMMARY"
 
+  # The two Worker Rust/WebAssembly modules must rebuild byte for byte from
+  # their committed sources: pinned toolchain (rust-toolchain.toml), locked
+  # dependencies (Cargo.lock), and path remapping so the output is independent
+  # of the checkout or account. This job installs the pinned toolchain and
+  # reruns the recipe into a temporary directory; any drift between the fresh
+  # build and the committed binaries fails the check and names the module.
+  rust-modules:
+    name: Rust WebAssembly modules reproducible build
+    needs: changes
+    if: needs.changes.outputs.rust_modules == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # aarch64 rustc 1.100.1 matches the committed binaries. The same release
+    # on x86_64 emits different WebAssembly, so this job stays on the arm runner.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # rustup show installs the toolchain rust-toolchain.toml pins (channel,
+      # profile, and the wasm32-unknown-unknown target) when it is missing.
+      - name: Install the pinned Rust toolchain
+        run: rustup show
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Rebuild both modules and compare with the committed binaries
+        run: node tools/rust_modules.mjs check
+
   unit:
     name: Unit tests (site + worker)
-    needs: [changes, unit-family, merge-group-preflight, scheduler-tests]
+    needs: [changes, unit-family, merge-group-preflight, scheduler-tests, rust-modules]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -1135,6 +1179,14 @@ jobs:
         run: |
           echo "Scheduler tests are not green: ${{ needs.scheduler-tests.result }}"
           echo "See the 'Scheduler tests (ops/dagster)' job."
+          exit 1
+      # Skipped is the expected result when the rust_modules path filter did
+      # not match. Any other result than success fails this required context.
+      - name: Fail when the Rust modules check is not green
+        if: always() && needs.rust-modules.result != 'success' && (needs.rust-modules.result != 'skipped' || needs.changes.outputs.rust_modules == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: |
+          echo "Rust WebAssembly modules check is not green: ${{ needs.rust-modules.result }}"
+          echo "See the 'Rust WebAssembly modules reproducible build' job."
           exit 1
       - name: Report all Unit families green
         if: always() && needs.changes.outputs.unit_full == 'true' && needs.unit-family.result == 'success'

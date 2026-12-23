@@ -110,7 +110,7 @@ test("shared browser artifact starts with path detection while unit remains a re
   assert.match(unitFamily, /family: \[static-standards, site-node, contract, worker\]/);
   assert.match(unitFamily, /timing_id: site-node-1[\s\S]*?timing_id: site-node-4/);
   assert.match(unitFamily, /if: matrix\.family == 'site-node'[\s\S]*?node --test --test-concurrency=2 "\$\{shard_files\[@\]\}"/);
-  assert.match(unit, /needs: \[changes, unit-family, merge-group-preflight, scheduler-tests\]/);
+  assert.match(unit, /needs: \[changes, unit-family, merge-group-preflight, scheduler-tests, rust-modules\]/);
   assert.match(unit, /Fail when a Unit family fails or is missing[\s\S]*?needs\.unit-family\.result != 'success'[\s\S]*?exit 1/);
   // The merge-group preflight is folded into the required Unit verdict so a
   // branch that would poison the queue's combined tree turns red pre-queue.
