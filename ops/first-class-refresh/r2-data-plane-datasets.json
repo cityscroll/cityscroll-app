@@ -1593,6 +1593,7 @@
       ],
       "owner_files": [
         "tools/build_council_expense_funding.mjs",
+        "tools/build_official_influence.mjs",
         "tools/lib/council_expense_funding.mjs",
         "tools/lib/read_council_expense_funding.py",
         "tools/build_organization_index.mjs",
@@ -1614,6 +1615,7 @@
       "owner_files": [
         "tools/build_lobbying_filings.mjs",
         "tools/build_lobbying_vendor_links.mjs",
+        "tools/build_official_influence.mjs",
         "tools/lib/lobbying_filings.mjs"
       ],
       "served_reader_files": [

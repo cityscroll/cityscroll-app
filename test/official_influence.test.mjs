@@ -16,6 +16,7 @@ import {
   renderCfbInfluenceHTML,
   renderPersonHubFactsHTML,
   renderOfficialWalkHTML,
+  handleLobbyTableControl,
 } from "../site/official_influence_ui.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -34,6 +35,81 @@ const hub = buildPersonHubLookup(council, {
     ["7801", "7785", "5289", "7804", "7825", "7810", "7823", "7895"].map((id) => [id, {}]),
   ) },
   retrievedAt: "fixture",
+});
+
+test("official totals cover every retained report before the organization limit", () => {
+  const named = { kind: "council_member", person: "Christopher Marte", display: "Council Member Christopher Marte" };
+  const filing = (org_key, report_year, fields = {}) => ({
+    org_key,
+    display_name: org_key,
+    report_year,
+    lobbyist_name: "Example Firm",
+    lobbyist_typed_targets: [named],
+    periodic_typed_targets: [named, named],
+    lobbyist_subjects: [{ key: "local_legislation" }],
+    periodic_subjects: [{ key: "budget" }, { key: "procurement" }],
+    ...fields,
+  });
+  const lookup = buildLobbyInfluenceLookup({
+    lobbyRows: [
+      filing("ALPHA", "2025"),
+      filing("ZULU", "2026"),
+      filing("ZULU", "2026"),
+      filing("ZULU", "2025", { lobbyist_typed_targets: [], lobbyist_name: "Second Firm" }),
+      filing("BRAVO", "2025"),
+      filing("REGISTRATION ONLY", "2027", { periodic_typed_targets: [] }),
+      filing("STAFF TARGET", "2026", {
+        periodic_typed_targets: [{ ...named, kind: "council_staff" }],
+      }),
+    ],
+    personHubLookup: hub,
+    retrievedAt: "2026-12-01T00:00:00Z",
+    capPerOfficial: 2,
+    fundingByMember: [{ official_id: "official:7801", fiscal_year: 2027 }],
+    fundingRows: [
+      { org_key: "ZULU", sponsor_official_id: "official:7801", fiscal_year: 2027, amount: 1000.2 },
+      { org_key: "ZULU", sponsor_official_id: "official:7801", fiscal_year: 2027, amount: 10.01 },
+      { org_key: "ZULU", sponsor_official_id: "official:7801", fiscal_year: 2027, amount: null },
+      { org_key: "ZULU", sponsor_official_id: "official:7785", fiscal_year: 2027, amount: 99 },
+    ],
+    vendorLinks: [{ org_key: "ZULU", vendor_stem: "ZULU & CO" }],
+  });
+  const bag = lookup.by_person_id["7801"];
+  assert.equal(bag.organization_count, 3);
+  assert.equal(bag.report_count, 5);
+  assert.deepEqual(lookup.report_year_range, { first: "2025", last: "2026" });
+  assert.deepEqual(bag.organizations.map((row) => [row.display_name, row.report_count]),
+    [["ZULU", 3], ["ALPHA", 1]]);
+  assert.deepEqual(bag.organizations[0], {
+    org_key: "ZULU",
+    display_name: "ZULU",
+    report_count: 3,
+    report_years: ["2025", "2026"],
+    subjects: ["budget", "procurement"],
+    firms: ["Example Firm", "Second Firm"],
+    vendor_stem: "ZULU & CO",
+    sponsored_funding: [{ fiscal_year: 2027, awards: 3, awards_with_amount: 2, dollars: 1010.21 }],
+  });
+  assert.equal(bag.organizations[1].sponsored_funding, undefined);
+  assert.equal(lookup.by_person_id["7785"], undefined);
+});
+
+test("periodic target aliases resolve uniquely and ambiguous names stay unlinked", () => {
+  const personHubLookup = { by_person_id: {
+    1: { person_id: "1", person_name: "Alice Reed", names: ["Alicia Reed", "Alex Reed"] },
+    2: { person_id: "2", person_name: "Blake Reed", names: ["Alex Reed"] },
+  } };
+  const reports = ["Alicia Reed", "Alex Reed", "Alice Reed"].map((person) => ({
+    org_key: "TEST ORGANIZATION", display_name: "Test Organization", report_year: "2026",
+    periodic_typed_targets: [{ kind: "council_member", person }],
+    periodic_subjects: [],
+  }));
+  const lookup = buildLobbyInfluenceLookup({
+    lobbyRows: reports, personHubLookup, retrievedAt: "2026-12-01T00:00:00Z",
+  });
+  assert.equal(lookup.by_person_id[1].report_count, 2);
+  assert.equal(lookup.by_person_id[2], undefined);
+  assert.equal(lookup.measurement.joined_mentions, 2);
 });
 
 test("reviewPersonNameJoin accepts shared exact keys only", () => {
@@ -62,18 +138,6 @@ test("lobby kill sample usefulness and precision clear flywheel gates on fixture
   if (measured.joined_mentions > 0) {
     assert.ok(measured.usefulness >= 0.3, `usefulness ${measured.usefulness}`);
     assert.ok(measured.precision == null || measured.precision >= 0.95, `precision ${measured.precision}`);
-  }
-  const lookup = buildLobbyInfluenceLookup({
-    lobbyRows: lobby,
-    personHubLookup: hub,
-    measurement: measured,
-  });
-  if (measured.gate.promoted) {
-    assert.ok(lookup.edge_count > 0);
-    assert.equal(lookup.provenance.materialization, "public_edges");
-  } else {
-    assert.equal(lookup.edge_count, 0);
-    assert.equal(lookup.provenance.materialization, "stopped_below_gate");
   }
 });
 
@@ -126,7 +190,7 @@ test("influence panels omit empty bags and avoid methodology cruft", () => {
   assert.match(html, /data-lobby-status="linked"/);
   assert.match(html, /Example Org/);
   assert.doesNotMatch(html, /data-official-walk="1"|Published roll-call votes/);
-  assert.doesNotMatch(html, /usefulness|precision|gate|fmf3/i);
+  assert.doesNotMatch(html.replace(/<[^>]+>/g, " "), /usefulness|precision|gate|fmf3/i);
 
   const facts = renderPersonHubFactsHTML({
     person_id: "7801",
@@ -135,6 +199,76 @@ test("influence panels omit empty bags and avoid methodology cruft", () => {
   }, { escapeHtml: (v) => String(v) });
   assert.match(facts, /District 1/);
   assert.match(facts, /2026-01-01/);
+});
+
+test("the official lobbying table shows true totals, funding and only the first 25 rows", () => {
+  const rows = Array.from({ length: 27 }, (_, index) => ({
+    display_name: `Organization ${index + 1}`,
+    report_count: 27 - index,
+    report_years: ["2025", "2026"],
+    subjects: ["budget", "local_legislation"],
+  }));
+  rows[0].vendor_stem = "EXAMPLE & CO";
+  rows[0].sponsored_funding = [
+    { fiscal_year: 2027, awards: 2, awards_with_amount: 1, dollars: 1234.5 },
+    { fiscal_year: 2026, awards: 1, awards_with_amount: 0, dollars: null },
+  ];
+  assert.equal(renderLobbyInfluenceHTML({
+    organizations: rows, organization_count: 37, report_count: 421,
+    report_year_range: { first: "2025", last: "2026" },
+  }), "");
+  const html = renderCfbInfluenceHTML({ donors: [{ donor_display: "Example Donor", amount_total: 25 }] });
+  assert.match(html, /37 organizations reported lobbying this official in 421 reports \(2025–2026\)/);
+  assert.match(html, /Showing 25 of 27 listed organizations/);
+  assert.match(html, /aria-sort="descending">Reports/);
+  assert.match(html, /href="\/vendors\/EXAMPLE%20%26%20CO\/"[^>]*><span[^>]*>Organization 1<\/span>/);
+  assert.match(html, /<td>27<\/td>\s*<td>2025, 2026<\/td>\s*<td>Budget, Local legislation<\/td>/);
+  assert.match(html, /FY 2027 · 2 awards · \$1,234\.50 disclosed/);
+  assert.match(html, /FY 2026 · 1 award<\/div>/);
+  assert.match(html, /href="https:\/\/data.cityofnewyork.us\/d\/fmf3-knd8"/);
+  assert.match(html, /href="https:\/\/rnd.council.nyc.gov\/expense_funding\/"/);
+  assert.match(html, /<input type="checkbox" data-lobby-funding-filter> Sponsored funding/);
+  assert.match(html, /aria-expanded="false">Show all 27/);
+  assert.equal((html.match(/<tr hidden>/g) || []).length, 2);
+  assert.match(html, /Campaign contributions \(CFB sample\)/);
+  renderLobbyInfluenceHTML({ organizations: [] });
+  assert.equal(renderCfbInfluenceHTML(null), "");
+});
+
+test("the sponsored funding filter can reveal rows below the initial cutoff", () => {
+  const filter = {};
+  const button = {
+    getAttribute(name) { return this[name]; },
+    setAttribute(name, value) { this[name] = value; },
+  };
+  const status = {};
+  const rows = Array.from({ length: 27 }, (_, index) => ({
+    hidden: index >= 25,
+    hasAttribute: (name) => name === "data-sponsored-funding" && [0, 25].includes(index),
+  }));
+  const section = {
+    querySelector: (selector) => ({
+      "[data-lobby-funding-filter]": filter,
+      "[data-lobby-show-all]": button,
+      "[data-lobby-row-status]": status,
+    }[selector]),
+    querySelectorAll: () => rows,
+  };
+  for (const control of [filter, button]) {
+    control.closest = (selector) => selector === "#official-lobby" ? section : control;
+  }
+  handleLobbyTableControl({ type: "click", target: button });
+  assert.equal(rows.filter((row) => !row.hidden).length, 27);
+  assert.equal(button["aria-expanded"], "true");
+  filter.checked = true;
+  handleLobbyTableControl({ type: "change", target: filter });
+  assert.deepEqual(rows.flatMap((row, index) => row.hidden ? [] : [index]), [0, 25]);
+  assert.equal(button.hidden, true);
+  assert.equal(status.textContent, "Showing 2 of 2 listed organizations.");
+  filter.checked = false;
+  handleLobbyTableControl({ type: "change", target: filter });
+  assert.equal(rows.filter((row) => !row.hidden).length, 25);
+  assert.equal(button.textContent, "Show all 27");
 });
 
 test("renderOfficialWalkHTML links only sections that exist", () => {

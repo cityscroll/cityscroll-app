@@ -3381,7 +3381,7 @@
         },
         {
           "path": "tools/build_official_influence.mjs",
-          "contains": "LOBBY_SODA"
+          "contains": "fmf3-knd8"
         },
         {
           "path": "tools/build_lobbying_filings.mjs",

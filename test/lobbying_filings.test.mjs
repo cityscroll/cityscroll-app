@@ -1,16 +1,20 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
 import { orgKeyPreferringVendorStem } from "../entity_resolution/officials/org_resolve.mjs";
 import { checkLobbyingFilingsDir } from "../tools/build_lobbying_filings.mjs";
+import { buildVerifiedLinkArtifact } from "../tools/build_lobbying_vendor_links.mjs";
+import { buildCouncilExpenseFunding } from "../tools/lib/council_expense_funding.mjs";
 import {
   FILING_COLUMNS,
   INDEX_FILE,
   MANIFEST_FILE,
   RECEIPT_FILE,
   SHARD_COUNT,
+  bindClientVendorLinks,
   buildLobbyingFilings,
   clientOrgKey,
   compensationCents,
@@ -18,6 +22,7 @@ import {
   parseClientName,
   refreshLobbyingFilings,
   shardIdForOrgKey,
+  writeLobbyingFilings,
 } from "../tools/lib/lobbying_filings.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 import { validateAcquisitionReceipt } from "../tools/source_health_observations.mjs";
@@ -209,8 +214,63 @@ test("a count mismatch fails and leaves the previous output in place", async () 
   });
 });
 
-test("the official influence read pages in a stable order", () => {
-  const source = readFileSync(join(ROOT, "tools/build_official_influence.mjs"), "utf8");
-  assert.match(source, /order: "report_year DESC, :id"/);
-  assert.match(source, /order: "date DESC, :id"/);
+test("the official lobbying command reads and checks the retained filing, funding and vendor files offline", async () => {
+  await withTempDir("official-lobby-fixture", async (root) => {
+    const lobbyDir = join(root, "lobby");
+    const fundingDir = join(root, "funding");
+    const hubFile = join(root, "hub.json");
+    const output = join(root, "official_lobby_influence_lookup.json");
+    const person = {
+      person_id: "123",
+      person_name: "Jane Roe",
+      terms: [{ name: "Jane Roe", term_start: "2022-01-01", term_end: "2025-12-31" }],
+    };
+    const hub = { gate: { promoted: true }, by_person_id: { 123: person } };
+    writeFileSync(hubFile, JSON.stringify(hub));
+    const filings = build();
+    bindClientVendorLinks(filings, buildVerifiedLinkArtifact({
+      clients: filings.index, sources: { city_record: ["Acme Housing Corp"] },
+    }));
+    writeLobbyingFilings(lobbyDir, filings.files);
+    const funding = buildCouncilExpenseFunding({
+      workbooks: [2022, 2023, 2024, 2025, 2026, 2027].map((fiscalYear) => ({
+        fiscalYear, sha256: "a".repeat(64),
+        rows: [{
+          legal_name: "Acme Housing Corp", council_member: fiscalYear === 2025 ? "Roe" : null,
+          amount_cents: 12345, source_row: 2, fiscal_year: fiscalYear,
+        }],
+      })),
+      people: hub,
+      observedAt: AS_OF,
+    });
+    mkdirSync(fundingDir);
+    for (const [name, bytes] of funding.files) writeFileSync(join(fundingDir, name), bytes);
+    const run = (...flags) => spawnSync(process.execPath, [
+      join(ROOT, "tools/build_official_influence.mjs"), "--lobby-only",
+      "--lobby-dir", lobbyDir, "--funding-dir", fundingDir, "--hub", hubFile, "--out-dir", root, ...flags,
+    ], { encoding: "utf8" });
+    const built = run();
+    assert.equal(built.status, 0, built.stderr);
+    const bytes = readFileSync(output);
+    const lookup = JSON.parse(bytes);
+    assert.equal(lookup.measurement.retained_filings, 8);
+    const member = lookup.by_person_id[123];
+    assert.equal(member.report_count, 8);
+    assert.equal(member.organization_count, 4);
+    const lead = member.organizations[0];
+    assert.equal(lead.display_name, "Acme Housing Corp");
+    assert.equal(lead.report_count, 3);
+    assert.equal(lead.vendor_stem, "ACME HOUSING");
+    assert.deepEqual(lead.sponsored_funding, [{ fiscal_year: 2025, awards: 1, awards_with_amount: 1, dollars: 123.45 }]);
+    const checked = run("--check");
+    assert.equal(checked.status, 0, checked.stderr);
+    const replayed = run();
+    assert.equal(replayed.status, 0, replayed.stderr);
+    assert.deepEqual(readFileSync(output), bytes);
+    writeFileSync(join(lobbyDir, filings.index[0].shard), "{}");
+    const incomplete = run();
+    assert.equal(incomplete.status, 1);
+    assert.match(incomplete.stderr, /does not match the manifest/);
+    assert.deepEqual(readFileSync(output), bytes);
+  });
 });
