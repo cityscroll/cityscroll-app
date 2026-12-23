@@ -58,9 +58,10 @@ export const NON_COUNCIL_DECISION_ACTIONS = Object.freeze(["approved", "rejected
 export function gateNonCouncilOutcomeRow(payload, requestId) {
   const id = clean(requestId);
   const row = id ? payload?.notices?.[id] : null;
+  const scanMarked = row?.provenance?.text_source === "ocr" && row?.provenance?.text_status === "read_from_scan";
   if (
     payload?.schema !== NON_COUNCIL_OUTCOME_LOOKUP_SCHEMA
-    || payload?.coverage?.join_bridge_enabled !== true
+    || (!scanMarked && payload?.coverage?.join_bridge_enabled !== true)
     || payload?.coverage?.honest_absent !== true
     || !row
     || clean(row.request_id) !== id
@@ -85,7 +86,8 @@ export function gateNonCouncilOutcomeRow(payload, requestId) {
       || !clean(join.matter_token)
     ))
     || !meetingDate
-    || row.provenance?.text_status !== "ok"
+    || !["ok", "read_from_scan"].includes(row.provenance?.text_status)
+    || (row.provenance?.text_status === "read_from_scan" && row.provenance?.text_source !== "ocr")
     || !sourceJoinView
     || !minutesUrl
   ) return null;
@@ -101,6 +103,7 @@ export function gateNonCouncilOutcomeRow(payload, requestId) {
     action: outcome.explicit === true ? clean(outcome.action) : null,
     tally: validTally(outcome.tally),
     minutes_url: minutesUrl,
+    read_from_scan: row.provenance?.text_source === "ocr",
   };
 }
 
@@ -119,6 +122,7 @@ export function buildNonCouncilOutcomePanelView(payload, requestId) {
     action: gated.action,
     tally: gated.tally,
     minutes_url: gated.minutes_url,
+    read_from_scan: gated.read_from_scan === true,
   };
 }
 
@@ -188,6 +192,9 @@ export function nonCouncilOutcomePanelHTML(payloadOrView, requestId, opts = {}) 
         }))}</div>
       </div>`
     : "";
+  const scanNote = view.read_from_scan
+    ? `<p class="note" data-read-from-scan="1">${esc(t("non_council_outcome_scan_note"))}</p>`
+    : "";
 
   return `<section class="notice-fact-detail" data-non-council-outcome-panel="1" aria-label="${esc(t("non_council_outcome_heading"))}">
     <div class="chain-h">${esc(t("non_council_outcome_heading"))}</div>
@@ -207,6 +214,7 @@ export function nonCouncilOutcomePanelHTML(payloadOrView, requestId, opts = {}) 
           <div><time datetime="${esc(view.meeting_date)}">${esc(date(view.meeting_date))}</time> · ${officialSourceLink({ href: view.minutes_url, label: t("non_council_outcome_minutes_link"), className: "view meeting-source-link", escape: esc })}</div>
         </div>
         ${tally}
+        ${scanNote}
       </article>
     </div>
     <details class="inline-disclose lc-how">
@@ -292,38 +300,39 @@ const STRINGS = {
     non_council_outcome_action_rejected: "Rejected",
     non_council_outcome_action_held: "Held",
     non_council_outcome_minutes_link: "Official minutes",
+    non_council_outcome_scan_note: "This decision was read from a scanned page. The official minutes govern.",
     non_council_outcome_source_details_summary: "Where this meeting source comes from",
     non_council_outcome_source_details_body: "Published community board source records are joined to this City Record meeting only when the board, meeting date, and publisher event or matter identifier match exactly.",
   },
   es: {
-    non_council_outcome_heading: "Decisión de la junta comunitaria", non_council_outcome_decision_lbl: "Decisión", non_council_outcome_source_lbl: "Fuente de la reunión", non_council_outcome_date_lbl: "Reunión de la junta", non_council_outcome_vote_lbl: "Votación publicada", non_council_outcome_vote_tally: "{yes} a favor · {no} en contra · {abstain} abstenciones", non_council_outcome_action_approved: "Aprobado", non_council_outcome_action_rejected: "Rechazado", non_council_outcome_action_held: "Aplazado", non_council_outcome_minutes_link: "Acta oficial", non_council_outcome_source_details_summary: "De dónde proviene la fuente de esta reunión", non_council_outcome_source_details_body: "Actas publicadas de la junta comunitaria vinculadas a esta reunión del City Record por la junta, la fecha de reunión y el identificador del asunto exactos.",
+    non_council_outcome_heading: "Decisión de la junta comunitaria", non_council_outcome_decision_lbl: "Decisión", non_council_outcome_source_lbl: "Fuente de la reunión", non_council_outcome_date_lbl: "Reunión de la junta", non_council_outcome_vote_lbl: "Votación publicada", non_council_outcome_vote_tally: "{yes} a favor · {no} en contra · {abstain} abstenciones", non_council_outcome_action_approved: "Aprobado", non_council_outcome_action_rejected: "Rechazado", non_council_outcome_action_held: "Aplazado", non_council_outcome_minutes_link: "Acta oficial", non_council_outcome_scan_note: "Esta decisión se leyó de una página escaneada. Rige el acta oficial.", non_council_outcome_source_details_summary: "De dónde proviene la fuente de esta reunión", non_council_outcome_source_details_body: "Actas publicadas de la junta comunitaria vinculadas a esta reunión del City Record por la junta, la fecha de reunión y el identificador del asunto exactos.",
   },
   "zh-Hans": {
-    non_council_outcome_heading: "社区委员会决定", non_council_outcome_decision_lbl: "决定", non_council_outcome_source_lbl: "会议来源", non_council_outcome_date_lbl: "委员会会议", non_council_outcome_vote_lbl: "已公布表决", non_council_outcome_vote_tally: "{yes} 票赞成 · {no} 票反对 · {abstain} 票弃权", non_council_outcome_action_approved: "已批准", non_council_outcome_action_rejected: "已否决", non_council_outcome_action_held: "暂缓", non_council_outcome_minutes_link: "官方会议记录", non_council_outcome_source_details_summary: "此会议来源", non_council_outcome_source_details_body: "已公布的社区委员会会议记录按完全一致的委员会、会议日期和事项标识符与本 City Record 会议关联。",
+    non_council_outcome_heading: "社区委员会决定", non_council_outcome_decision_lbl: "决定", non_council_outcome_source_lbl: "会议来源", non_council_outcome_date_lbl: "委员会会议", non_council_outcome_vote_lbl: "已公布表决", non_council_outcome_vote_tally: "{yes} 票赞成 · {no} 票反对 · {abstain} 票弃权", non_council_outcome_action_approved: "已批准", non_council_outcome_action_rejected: "已否决", non_council_outcome_action_held: "暂缓", non_council_outcome_minutes_link: "官方会议记录", non_council_outcome_scan_note: "这项决定读自扫描页。以官方会议记录为准。", non_council_outcome_source_details_summary: "此会议来源", non_council_outcome_source_details_body: "已公布的社区委员会会议记录按完全一致的委员会、会议日期和事项标识符与本 City Record 会议关联。",
   },
   ru: {
-    non_council_outcome_heading: "Решение общественного совета", non_council_outcome_decision_lbl: "Решение", non_council_outcome_source_lbl: "Источник встречи", non_council_outcome_date_lbl: "Заседание совета", non_council_outcome_vote_lbl: "Опубликованное голосование", non_council_outcome_vote_tally: "{yes} за · {no} против · {abstain} воздержались", non_council_outcome_action_approved: "Одобрено", non_council_outcome_action_rejected: "Отклонено", non_council_outcome_action_held: "Отложено", non_council_outcome_minutes_link: "Официальный протокол", non_council_outcome_source_details_summary: "Источник этой встречи", non_council_outcome_source_details_body: "Опубликованный протокол общественного совета связан с этим заседанием City Record по точному совпадению совета, даты заседания и идентификатора вопроса.",
+    non_council_outcome_heading: "Решение общественного совета", non_council_outcome_decision_lbl: "Решение", non_council_outcome_source_lbl: "Источник встречи", non_council_outcome_date_lbl: "Заседание совета", non_council_outcome_vote_lbl: "Опубликованное голосование", non_council_outcome_vote_tally: "{yes} за · {no} против · {abstain} воздержались", non_council_outcome_action_approved: "Одобрено", non_council_outcome_action_rejected: "Отклонено", non_council_outcome_action_held: "Отложено", non_council_outcome_minutes_link: "Официальный протокол", non_council_outcome_scan_note: "Это решение прочитано со скана. Официальный протокол имеет силу.", non_council_outcome_source_details_summary: "Источник этой встречи", non_council_outcome_source_details_body: "Опубликованный протокол общественного совета связан с этим заседанием City Record по точному совпадению совета, даты заседания и идентификатора вопроса.",
   },
   bn: {
-    non_council_outcome_heading: "কমিউনিটি বোর্ডের সিদ্ধান্ত", non_council_outcome_decision_lbl: "সিদ্ধান্ত", non_council_outcome_source_lbl: "সভার উৎস", non_council_outcome_date_lbl: "বোর্ড সভা", non_council_outcome_vote_lbl: "প্রকাশিত ভোট", non_council_outcome_vote_tally: "{yes} পক্ষে · {no} বিপক্ষে · {abstain} বিরত", non_council_outcome_action_approved: "অনুমোদিত", non_council_outcome_action_rejected: "প্রত্যাখ্যাত", non_council_outcome_action_held: "স্থগিত", non_council_outcome_minutes_link: "সরকারি কার্যবিবরণী", non_council_outcome_source_details_summary: "এই সভার উৎস", non_council_outcome_source_details_body: "প্রকাশিত কমিউনিটি বোর্ডের কার্যবিবরণী সঠিক বোর্ড, সভার তারিখ ও বিষয় শনাক্তকারী দিয়ে এই City Record সভার সঙ্গে যুক্ত করা হয়েছে।",
+    non_council_outcome_heading: "কমিউনিটি বোর্ডের সিদ্ধান্ত", non_council_outcome_decision_lbl: "সিদ্ধান্ত", non_council_outcome_source_lbl: "সভার উৎস", non_council_outcome_date_lbl: "বোর্ড সভা", non_council_outcome_vote_lbl: "প্রকাশিত ভোট", non_council_outcome_vote_tally: "{yes} পক্ষে · {no} বিপক্ষে · {abstain} বিরত", non_council_outcome_action_approved: "অনুমোদিত", non_council_outcome_action_rejected: "প্রত্যাখ্যাত", non_council_outcome_action_held: "স্থগিত", non_council_outcome_minutes_link: "সরকারি কার্যবিবরণী", non_council_outcome_scan_note: "এই সিদ্ধান্তটি একটি স্ক্যান করা পৃষ্ঠা থেকে পড়া হয়েছে। সরকারি কার্যবিবরণীই চূড়ান্ত।", non_council_outcome_source_details_summary: "এই সভার উৎস", non_council_outcome_source_details_body: "প্রকাশিত কমিউনিটি বোর্ডের কার্যবিবরণী সঠিক বোর্ড, সভার তারিখ ও বিষয় শনাক্তকারী দিয়ে এই City Record সভার সঙ্গে যুক্ত করা হয়েছে।",
   },
   ht: {
-    non_council_outcome_heading: "Desizyon konsèy kominotè a", non_council_outcome_decision_lbl: "Desizyon", non_council_outcome_source_lbl: "Sous reyinyon an", non_council_outcome_date_lbl: "Reyinyon konsèy la", non_council_outcome_vote_lbl: "Vòt ki pibliye", non_council_outcome_vote_tally: "{yes} wi · {no} non · {abstain} abstansyon", non_council_outcome_action_approved: "Apwouve", non_council_outcome_action_rejected: "Rejte", non_council_outcome_action_held: "Ranvwaye", non_council_outcome_minutes_link: "Pwosè vèbal ofisyèl", non_council_outcome_source_details_summary: "Sous reyinyon sa a", non_council_outcome_source_details_body: "Pwosè vèbal konsèy kominotè ki pibliye a konekte ak reyinyon City Record sa a grasa menm konsèy la, menm dat reyinyon an ak menm idantifyan dosye a.",
+    non_council_outcome_heading: "Desizyon konsèy kominotè a", non_council_outcome_decision_lbl: "Desizyon", non_council_outcome_source_lbl: "Sous reyinyon an", non_council_outcome_date_lbl: "Reyinyon konsèy la", non_council_outcome_vote_lbl: "Vòt ki pibliye", non_council_outcome_vote_tally: "{yes} wi · {no} non · {abstain} abstansyon", non_council_outcome_action_approved: "Apwouve", non_council_outcome_action_rejected: "Rejte", non_council_outcome_action_held: "Ranvwaye", non_council_outcome_minutes_link: "Pwosè vèbal ofisyèl", non_council_outcome_scan_note: "Desizyon sa a te li sou yon paj ki te skane. Pwosè vèbal ofisyèl la ki gen fòs.", non_council_outcome_source_details_summary: "Sous reyinyon sa a", non_council_outcome_source_details_body: "Pwosè vèbal konsèy kominotè ki pibliye a konekte ak reyinyon City Record sa a grasa menm konsèy la, menm dat reyinyon an ak menm idantifyan dosye a.",
   },
   ko: {
-    non_council_outcome_heading: "커뮤니티 보드 결정", non_council_outcome_decision_lbl: "결정", non_council_outcome_source_lbl: "회의 출처", non_council_outcome_date_lbl: "보드 회의", non_council_outcome_vote_lbl: "공개된 표결", non_council_outcome_vote_tally: "찬성 {yes} · 반대 {no} · 기권 {abstain}", non_council_outcome_action_approved: "승인됨", non_council_outcome_action_rejected: "부결됨", non_council_outcome_action_held: "보류됨", non_council_outcome_minutes_link: "공식 회의록", non_council_outcome_source_details_summary: "이 회의의 출처", non_council_outcome_source_details_body: "공개된 커뮤니티 보드 회의록을 보드, 회의 날짜 및 안건 식별자의 정확한 일치로 이 City Record 회의와 연결했습니다.",
+    non_council_outcome_heading: "커뮤니티 보드 결정", non_council_outcome_decision_lbl: "결정", non_council_outcome_source_lbl: "회의 출처", non_council_outcome_date_lbl: "보드 회의", non_council_outcome_vote_lbl: "공개된 표결", non_council_outcome_vote_tally: "찬성 {yes} · 반대 {no} · 기권 {abstain}", non_council_outcome_action_approved: "승인됨", non_council_outcome_action_rejected: "부결됨", non_council_outcome_action_held: "보류됨", non_council_outcome_minutes_link: "공식 회의록", non_council_outcome_scan_note: "이 결정은 스캔한 페이지에서 읽었습니다. 공식 회의록이 우선합니다.", non_council_outcome_source_details_summary: "이 회의의 출처", non_council_outcome_source_details_body: "공개된 커뮤니티 보드 회의록을 보드, 회의 날짜 및 안건 식별자의 정확한 일치로 이 City Record 회의와 연결했습니다.",
   },
   fr: {
-    non_council_outcome_heading: "Décision du conseil communautaire", non_council_outcome_decision_lbl: "Décision", non_council_outcome_source_lbl: "Source de la réunion", non_council_outcome_date_lbl: "Réunion du conseil", non_council_outcome_vote_lbl: "Vote publié", non_council_outcome_vote_tally: "{yes} pour · {no} contre · {abstain} abstentions", non_council_outcome_action_approved: "Approuvé", non_council_outcome_action_rejected: "Rejeté", non_council_outcome_action_held: "Reporté", non_council_outcome_minutes_link: "Procès-verbal officiel", non_council_outcome_source_details_summary: "Source de cette réunion", non_council_outcome_source_details_body: "Le procès-verbal publié du conseil communautaire est relié à cette réunion du City Record par la correspondance exacte du conseil, de la date de réunion et de l’identifiant du dossier.",
+    non_council_outcome_heading: "Décision du conseil communautaire", non_council_outcome_decision_lbl: "Décision", non_council_outcome_source_lbl: "Source de la réunion", non_council_outcome_date_lbl: "Réunion du conseil", non_council_outcome_vote_lbl: "Vote publié", non_council_outcome_vote_tally: "{yes} pour · {no} contre · {abstain} abstentions", non_council_outcome_action_approved: "Approuvé", non_council_outcome_action_rejected: "Rejeté", non_council_outcome_action_held: "Reporté", non_council_outcome_minutes_link: "Procès-verbal officiel", non_council_outcome_scan_note: "Cette décision a été lue sur une page numérisée. Le procès-verbal officiel fait foi.", non_council_outcome_source_details_summary: "Source de cette réunion", non_council_outcome_source_details_body: "Le procès-verbal publié du conseil communautaire est relié à cette réunion du City Record par la correspondance exacte du conseil, de la date de réunion et de l’identifiant du dossier.",
   },
   pl: {
-    non_council_outcome_heading: "Decyzja rady społeczności", non_council_outcome_decision_lbl: "Decyzja", non_council_outcome_source_lbl: "Źródło posiedzenia", non_council_outcome_date_lbl: "Posiedzenie rady", non_council_outcome_vote_lbl: "Opublikowane głosowanie", non_council_outcome_vote_tally: "{yes} za · {no} przeciw · {abstain} wstrzymujących się", non_council_outcome_action_approved: "Zatwierdzono", non_council_outcome_action_rejected: "Odrzucono", non_council_outcome_action_held: "Odroczono", non_council_outcome_minutes_link: "Oficjalny protokół", non_council_outcome_source_details_summary: "Źródło tego posiedzenia", non_council_outcome_source_details_body: "Opublikowany protokół rady społeczności połączono z tym posiedzeniem City Record na podstawie dokładnej zgodności rady, daty posiedzenia i identyfikatora sprawy.",
+    non_council_outcome_heading: "Decyzja rady społeczności", non_council_outcome_decision_lbl: "Decyzja", non_council_outcome_source_lbl: "Źródło posiedzenia", non_council_outcome_date_lbl: "Posiedzenie rady", non_council_outcome_vote_lbl: "Opublikowane głosowanie", non_council_outcome_vote_tally: "{yes} za · {no} przeciw · {abstain} wstrzymujących się", non_council_outcome_action_approved: "Zatwierdzono", non_council_outcome_action_rejected: "Odrzucono", non_council_outcome_action_held: "Odroczono", non_council_outcome_minutes_link: "Oficjalny protokół", non_council_outcome_scan_note: "Ta decyzja została odczytana ze skanu. Obowiązuje oficjalny protokół.", non_council_outcome_source_details_summary: "Źródło tego posiedzenia", non_council_outcome_source_details_body: "Opublikowany protokół rady społeczności połączono z tym posiedzeniem City Record na podstawie dokładnej zgodności rady, daty posiedzenia i identyfikatora sprawy.",
   },
   ar: {
-    non_council_outcome_heading: "قرار مجلس المجتمع المحلي", non_council_outcome_decision_lbl: "القرار", non_council_outcome_source_lbl: "مصدر الاجتماع", non_council_outcome_date_lbl: "اجتماع المجلس", non_council_outcome_vote_lbl: "التصويت المنشور", non_council_outcome_vote_tally: "{yes} نعم · {no} لا · {abstain} امتناع", non_council_outcome_action_approved: "تمت الموافقة", non_council_outcome_action_rejected: "تم الرفض", non_council_outcome_action_held: "تم التأجيل", non_council_outcome_minutes_link: "المحضر الرسمي", non_council_outcome_source_details_summary: "مصدر هذا الاجتماع", non_council_outcome_source_details_body: "رُبط محضر مجلس المجتمع المحلي المنشور باجتماع City Record هذا من خلال التطابق الدقيق للمجلس وتاريخ الاجتماع ومعرّف المسألة.",
+    non_council_outcome_heading: "قرار مجلس المجتمع المحلي", non_council_outcome_decision_lbl: "القرار", non_council_outcome_source_lbl: "مصدر الاجتماع", non_council_outcome_date_lbl: "اجتماع المجلس", non_council_outcome_vote_lbl: "التصويت المنشور", non_council_outcome_vote_tally: "{yes} نعم · {no} لا · {abstain} امتناع", non_council_outcome_action_approved: "تمت الموافقة", non_council_outcome_action_rejected: "تم الرفض", non_council_outcome_action_held: "تم التأجيل", non_council_outcome_minutes_link: "المحضر الرسمي", non_council_outcome_scan_note: "قُرئ هذا القرار من صفحة ممسوحة ضوئيًا. المحضر الرسمي هو المعتمد.", non_council_outcome_source_details_summary: "مصدر هذا الاجتماع", non_council_outcome_source_details_body: "رُبط محضر مجلس المجتمع المحلي المنشور باجتماع City Record هذا من خلال التطابق الدقيق للمجلس وتاريخ الاجتماع ومعرّف المسألة.",
   },
   ur: {
-    non_council_outcome_heading: "کمیونٹی بورڈ کا فیصلہ", non_council_outcome_decision_lbl: "فیصلہ", non_council_outcome_source_lbl: "اجلاس کا ماخذ", non_council_outcome_date_lbl: "بورڈ اجلاس", non_council_outcome_vote_lbl: "شائع شدہ ووٹ", non_council_outcome_vote_tally: "{yes} حق میں · {no} مخالفت میں · {abstain} رائے سے گریز", non_council_outcome_action_approved: "منظور", non_council_outcome_action_rejected: "مسترد", non_council_outcome_action_held: "ملتوی", non_council_outcome_minutes_link: "سرکاری کارروائی", non_council_outcome_source_details_summary: "اس اجلاس کا ماخذ", non_council_outcome_source_details_body: "شائع شدہ کمیونٹی بورڈ کی کارروائی کو عین بورڈ، اجلاس کی تاریخ اور معاملے کے شناخت کنندہ کے ذریعے اس City Record اجلاس سے جوڑا گیا ہے۔",
+    non_council_outcome_heading: "کمیونٹی بورڈ کا فیصلہ", non_council_outcome_decision_lbl: "فیصلہ", non_council_outcome_source_lbl: "اجلاس کا ماخذ", non_council_outcome_date_lbl: "بورڈ اجلاس", non_council_outcome_vote_lbl: "شائع شدہ ووٹ", non_council_outcome_vote_tally: "{yes} حق میں · {no} مخالفت میں · {abstain} رائے سے گریز", non_council_outcome_action_approved: "منظور", non_council_outcome_action_rejected: "مسترد", non_council_outcome_action_held: "ملتوی", non_council_outcome_minutes_link: "سرکاری کارروائی", non_council_outcome_scan_note: "یہ فیصلہ ایک سکین شدہ صفحے سے پڑھا گیا۔ سرکاری کارروائی معتبر ہے۔", non_council_outcome_source_details_summary: "اس اجلاس کا ماخذ", non_council_outcome_source_details_body: "شائع شدہ کمیونٹی بورڈ کی کارروائی کو عین بورڈ، اجلاس کی تاریخ اور معاملے کے شناخت کنندہ کے ذریعے اس City Record اجلاس سے جوڑا گیا ہے۔",
   },
 };
 

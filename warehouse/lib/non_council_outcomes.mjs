@@ -372,10 +372,59 @@ export function joinBridgePromotionDecision(measurement, { joinBridgeEnabledOver
   };
 }
 
+/**
+ * A vote read only from OCR. It is shown marked as a scan and left out of the
+ * match total. The text-layer join above never sees these rows.
+ */
+export function scanMarkedOutcomes(notices = [], documents = []) {
+  const shown = [];
+  for (const notice of notices || []) {
+    const publisherTokens = publisherMatterTokens(notice?.matter_tokens);
+    if (!publisherTokens.length) continue;
+    const candidates = (documents || []).filter((document) => clean(document?.body_id) === clean(notice?.body_id));
+    for (const document of candidates) {
+      if (document?.text_status !== "read_from_scan" || document?.text_source !== "ocr") continue;
+      if (!isoDate(notice?.event_date) || isoDate(notice.event_date) !== isoDate(document?.meeting_date)) continue;
+      const matter = matterTokenMatch(publisherTokens, `${document?.title || ""}\n${document?.ocr_text || ""}`);
+      if (!matter.matched) continue;
+      const outcome = document.scan_outcome?.explicit ? document.scan_outcome : extractExplicitOutcome(document.ocr_text);
+      if (!outcome.explicit) continue;
+      shown.push({
+        request_id: clean(notice.request_id),
+        body_id: clean(notice.body_id),
+        borough: notice.borough || document.borough || null,
+        meeting_date: isoDate(document.meeting_date),
+        title: document.title || null,
+        outcome,
+        counts_toward_total: false,
+        join: {
+          method: JOIN_METHOD,
+          body_id: clean(notice.body_id),
+          event_date: isoDate(notice.event_date),
+          matter_token: matter.token,
+        },
+        provenance: {
+          page_url: document.page_url,
+          document_url: document.document_url,
+          document_id: document.document_id || null,
+          observed_at: document.observed_at || null,
+          text_status: "read_from_scan",
+          text_source: "ocr",
+          text_method: "ocr",
+          ocr_pages: document.ocr_pages || [],
+        },
+      });
+      break;
+    }
+  }
+  return shown.sort((a, b) => a.request_id.localeCompare(b.request_id));
+}
+
 export function materializeOutcomeLookup(notices = [], documents = [], {
   generatedAt = new Date().toISOString(),
 } = {}) {
   const matches = joinNonCouncilOutcomes(notices, documents);
+  const scans = scanMarkedOutcomes(notices, documents).filter((row) => !matches.some((match) => match.request_id === row.request_id));
   return {
     schema: OUTCOME_LOOKUP_SCHEMA,
     generated_at: generatedAt,
@@ -385,9 +434,10 @@ export function materializeOutcomeLookup(notices = [], documents = [], {
       notices_seen: notices.length,
       notices_matched: matches.length,
       match_rate: notices.length ? Number((matches.length / notices.length).toFixed(4)) : 0,
+      ocr_values_held_back: scans.length,
       honest_absent: true,
     },
-    notices: Object.fromEntries(matches.map((row) => [row.request_id, row])),
+    notices: Object.fromEntries([...matches, ...scans].map((row) => [row.request_id, row])),
   };
 }
 

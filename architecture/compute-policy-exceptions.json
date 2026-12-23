@@ -3,6 +3,90 @@
   "exceptions": [
     {
       "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "community-board-minutes",
+      "path": "warehouse/lib/non_council_document_read.mjs",
+      "symbol": "figuresHeldFromOcr",
+      "input_scale": {
+        "max_chars": 8000,
+        "unit": "characters of one document"
+      },
+      "budget": {
+        "value": 15,
+        "unit": "ms"
+      },
+      "rationale": "Scanning one minutes document for tallies, dates, and resolution numbers that appear only in OCR text. Five samples of 200 passes over an 8,000-character pair stayed under 15 ms.",
+      "expires_at": "2027-06-30",
+      "code_digest": "bac6d56a08cd820223018c46a9c77fd38e0a70048fbd897b23358d9707f80528",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "80852a43f950320723979fa1e8fe814d1c6ef195e04e95395d352add3170f927",
+          "revisions": {
+            "candidate": "convoy/rm-cb-minutes-resolutions"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 7.03,
+          "samples": [
+            4.888125000000002,
+            4.6761669999999995,
+            6.218457999999998,
+            6.144458,
+            4.657499999999999
+          ],
+          "median": 4.888125000000002
+        }
+      },
+      "evidence_digest": "0162a84bcb38af4d11f09886488b735cdc5576d264d111d811bd6a11ad2a0a15"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "community-board-minutes",
+      "path": "warehouse/scripts/non_council_outcomes.mjs",
+      "symbol": "collectLive",
+      "input_scale": {
+        "max_documents": 25,
+        "unit": "documents per run"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "The collector already walks at most 25 documents. Five samples of assembling 25 document rows, including the OCR figure scan, stayed under 20 ms. Fetch time is network, not this loop.",
+      "expires_at": "2027-06-30",
+      "code_digest": "99229484642dbd95b3f94e775d067ba16ee9e98bac087988a96f9e4286561994",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2c6905aa28f269bd7912b7206aec1d18185f8ae2367fa1881d2dc8eb2c173eda",
+          "revisions": {
+            "candidate": "convoy/rm-cb-minutes-resolutions"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 7.03,
+          "samples": [
+            0.7179579999999959,
+            0.794124999999994,
+            0.633749999999992,
+            0.6335419999999914,
+            0.7812919999999934
+          ],
+          "median": 0.7179579999999959
+        }
+      },
+      "evidence_digest": "b2c9461c54ad6da3a7116ccb443b190a74cdb8402a7411eb1d11e712ec2c3b4d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
       "owner": "data-plane",
       "input_scale": {
         "max_files": 8,

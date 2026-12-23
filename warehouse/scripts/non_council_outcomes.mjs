@@ -5,11 +5,15 @@
  * retries a 403, or retains downloaded binaries.
  */
 import { createHash, randomUUID } from "node:crypto";
-import { spawnSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, extname, resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 
 import { extractUlurpKeys } from "../../site/ulurp_tokens.mjs";
+import {
+  createOcrPageBudget,
+  documentFromReading,
+  readOutcomeDocument,
+} from "../lib/non_council_document_read.mjs";
 import {
   JOIN_METHOD,
   buildPrecisionReviewReceipt,
@@ -18,13 +22,14 @@ import {
   measureJoinBridge,
   parseSourceIndex,
 } from "../lib/non_council_outcomes.mjs";
+import { assertOcrBinariesAvailable } from "../lib/selective_ocr.mjs";
 
 const REPO = resolve(import.meta.dirname, "../..");
 const REGISTRY = resolve(REPO, "site/data/non_council_outcome_sources/source_registry.json");
 const NOTICES = resolve(REPO, "site/data/meetings_domain_observations.json");
 const FIXTURE = resolve(REPO, "warehouse/fixtures/non_council_outcomes.json");
-const EXTRACTOR = resolve(REPO, "warehouse/lib/attachment_text_extract.py");
 const DEFAULT_RAW = resolve(REPO, "warehouse/raw/non-council-outcomes/daily");
+const READER_CACHE = resolve(REPO, "warehouse/raw/non-council-outcomes/reader-cache");
 const DEFAULT_CHECKPOINT = resolve(REPO, "warehouse/raw/non-council-outcomes/checkpoint.json");
 const DEFAULT_RECEIPT = resolve(REPO, "warehouse/receipts/non_council_outcomes_latest.json");
 const USER_AGENT = "CityScroll non-Council minutes collector (cityscroll.org; civic-data refresh)";
@@ -140,22 +145,8 @@ function normalizeNotices(document) {
   })).filter((row) => row.request_id && row.body_id && row.event_date && row.matter_tokens.length);
 }
 
-function extractBinary(buffer, url) {
-  const extension = extname(new URL(url).pathname).toLowerCase().slice(1);
-  const kind = extension === "pdf" ? "pdf" : extension === "docx" ? "docx" : extension === "doc" ? "doc" : "unknown_high_value";
-  const result = spawnSync(process.env.CITYSCROLL_WAREHOUSE_PYTHON || "python3", [EXTRACTOR, "--kind", kind], {
-    input: buffer,
-    encoding: "buffer",
-    maxBuffer: MAX_EXTRACT_BYTES + 128_000,
-  });
-  if (result.status !== 0) {
-    return { status: "extract_failed", reason: result.stderr?.toString("utf8").slice(0, 240) || "extractor_failed", text: "" };
-  }
-  try { return JSON.parse(result.stdout.toString("utf8")); }
-  catch { return { status: "extract_failed", reason: "extractor_bad_json", text: "" }; }
-}
-
 async function collectLive(args, registry) {
+  const budget = createOcrPageBudget();
   const checkpoint = await readJson(args.checkpoint, { completed: {} });
   const previousDocuments = new Map((await readJsonl(args.documentsJsonl)).map((row) => [row.document_id, row]));
   const sources = registry.sources.filter((row) => row.status === "collect" && row.source_url).slice(0, args.limit);
@@ -194,17 +185,8 @@ async function collectLive(args, registry) {
         if (buffer.byteLength > MAX_EXTRACT_BYTES) {
           row = { ...item, bytes: buffer.byteLength, content_hash: null, text_status: "skipped", text_reason: "too_large", extracted_text: null };
         } else {
-          const extraction = extractBinary(buffer, item.document_url);
-          row = {
-            ...item,
-            bytes: buffer.byteLength,
-            content_hash: hash(buffer),
-            text_status: extraction.status,
-            text_reason: extraction.reason || null,
-            text_method: extraction.method || null,
-            text_chars: extraction.text?.length || 0,
-            extracted_text: extraction.status === "ok" ? extraction.text : null,
-          };
+          const reading = await readOutcomeDocument(buffer, { cacheDir: READER_CACHE, budget });
+          row = documentFromReading(item, buffer, reading);
         }
       }
       documents.push(row);
@@ -241,6 +223,7 @@ export async function main(argv = process.argv.slice(2)) {
   let documentFetches = 0;
   let reused = 0;
 
+  if (!args.fixture) assertOcrBinariesAvailable();
   if (args.fixture) {
     const fixture = await readJson(FIXTURE);
     sources = registry.sources.filter((row) => row.status === "collect").slice(0, args.limit);
@@ -264,6 +247,9 @@ export async function main(argv = process.argv.slice(2)) {
     joinBridgeEnabledOverride: policyEnabled ? null : false,
   });
   const joinBridgeEnabled = policyEnabled && promotion.usefulness_ok && promotion.precision_ok;
+  const scanNotices = Object.fromEntries(
+    Object.entries(candidatePayload.notices).filter(([, row]) => row.provenance?.text_source === "ocr"),
+  );
   const payload = joinBridgeEnabled
     ? { ...candidatePayload, coverage: { ...candidatePayload.coverage, join_bridge_enabled: true } }
     : {
@@ -274,7 +260,7 @@ export async function main(argv = process.argv.slice(2)) {
           match_rate: 0,
           join_bridge_enabled: false,
         },
-        notices: {},
+        notices: scanNotices,
       };
   const matches = Object.values(payload.notices);
   await writeJsonl(args.sourcesJsonl, sources);
