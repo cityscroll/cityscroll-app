@@ -1926,7 +1926,7 @@
       },
       "evidence_digest": "c88de6c64ce5fe870edba89f4337a1fb9a82ab91109ddb3388dfe3aa13412ff2",
       "expires_at": "2027-12-31",
-      "code_digest": "9b9295088eb7616f8c50d06aa109fe940d513e6d73443fad9e0ebf8c11d7faea"
+      "code_digest": "1fb3ea7fb032ba1113fc3eb1eb57025613bfef9bb6e57596e084b27510262e28"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2504,7 +2504,7 @@
         }
       },
       "evidence_digest": "6ffb34e914dbd25d3add299cc381ace111e59b30c8846f6b2f8561c213738fe9",
-      "code_digest": "a31b9596cec2185ed6f54584886d53bf21a8fce75b259e2f3e2553e96bbad84d"
+      "code_digest": "824938c60bcd4876e5ec06c8f87bcdab0a0e36cbd520f11f11d6dc949528aed6"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2551,7 +2551,7 @@
         }
       },
       "evidence_digest": "c7f73851291bdba2415875f54870e380ced14e556002c5d342dc0d5a3d8f578b",
-      "code_digest": "652e57aac7c6a332bb0ba3821db405e4feac1e9ef7822d465189369ac6c2d463"
+      "code_digest": "4d76b98732d901ed53e2eed1ccbaefcdf7d82b0c0ee75840ab97c1be19e288f7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5044,6 +5044,102 @@
         "action": "Remeasure a repository scan at or above this count when changing this observer."
       },
       "code_digest": "e65e98feeae295e0d1645176ea07205e2b7c80da215ffb63a64fc84a6d432290"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "product-desk",
+      "expires_at": "2027-12-31",
+      "path": "worker/src/lib/digest_queue_fanout.mjs",
+      "symbol": "advanceDigestQueueFanout",
+      "input_scale": {
+        "max_subscriptions": 40,
+        "unit": "subscription records read in one fan-out slice"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "One scheduled or queue slice reads at most 40 subscription records, groups them by account, and either queues a continuation or the account jobs already prepared. It does not render or send mail.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "8aa331bf80d6021ab666762b408d4391d6adbaa2ae1edc147ec50cd7b5f796f3",
+          "revisions": { "candidate": "convoy/app-digest-fanout-deadline" },
+          "engine_counts": { "javascript": 1 },
+          "errors": 0,
+          "peak_memory": 0.492,
+          "samples": [22.548125000000027, 4.895458000000019, 15.694666999999981, 12.010000000000048, 1.7414170000000126],
+          "median": 12.010000000000048
+        }
+      },
+      "evidence_digest": "9dc155304b53be4ac07fe01e1443d27faac82b83fff446c7077acd808642bf2c",
+      "code_digest": "77b76639fd8ae8900487d9aeb0966a22fb44b498a5d3ea98ec799fc598a6b16e"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "product-desk",
+      "expires_at": "2027-12-31",
+      "path": "worker/src/alerts.mjs",
+      "symbol": "continueDigestQueueFanout",
+      "input_scale": {
+        "max_subscriptions": 40,
+        "unit": "subscription records read by one continuation"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "A queue continuation resumes one checkpointed slice. The same hold filter and account job shape apply, and a finished checkpoint does not enqueue again.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "8aa331bf80d6021ab666762b408d4391d6adbaa2ae1edc147ec50cd7b5f796f3",
+          "revisions": { "candidate": "convoy/app-digest-fanout-deadline" },
+          "engine_counts": { "javascript": 1 },
+          "errors": 0,
+          "peak_memory": 0.438,
+          "samples": [0.9284999999999854, 0.31991699999997536, 0.17641699999995808, 0.4259999999999877, 0.34358399999996436],
+          "median": 0.34358399999996436
+        }
+      },
+      "evidence_digest": "f3d1f3252cc69ccf0ae7e54cc35406dd63ecf6742d6e99a50ded114706389743",
+      "code_digest": "2aaeb8a72b41e58f728947952468d191fdd1abd8a5d6958a13822241d394be05"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "product-desk",
+      "expires_at": "2027-12-31",
+      "path": "worker/src/alerts.mjs",
+      "symbol": "runAlerts",
+      "input_scale": {
+        "max_subscriptions": 40,
+        "unit": "subscription records prepared before the queue send in one scheduled slice"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "The daily digest entry now prepares at most one subscription slice before the queue send. Rendering and delivery stay on the existing per-account consumer, with the same caps, holds, and dedupe.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "8aa331bf80d6021ab666762b408d4391d6adbaa2ae1edc147ec50cd7b5f796f3",
+          "revisions": { "candidate": "convoy/app-digest-fanout-deadline" },
+          "engine_counts": { "javascript": 1 },
+          "errors": 0,
+          "peak_memory": 0.81,
+          "samples": [15.961792000000003, 1.9676249999999982, 2.770333999999991, 2.5483339999999544, 4.5017500000000155],
+          "median": 2.770333999999991
+        }
+      },
+      "evidence_digest": "528e35a248a3fe8176b755013fc8d99b0140b3a914bd4e0f53a47ee1e7d914b9",
+      "code_digest": "95a078bea0301e5e1268a62a0fa0318eca669d679a420d6b8992d73fc208a24f"
     }
   ]
 }
