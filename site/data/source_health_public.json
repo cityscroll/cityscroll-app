@@ -9,7 +9,7 @@
       "name": "NYS Authorities Budget Office — local authorities",
       "publisher": "NYS Authorities Budget Office",
       "official_url": "https://data.ny.gov/d/8w5p-k45m",
-      "expected_cadence": "Publisher cadence not stated in dataset metadata",
+      "expected_cadence": "Annually",
       "mode": "periodic",
       "health": {
         "status": "Delayed",
@@ -60,7 +60,7 @@
       "name": "NYS Authorities Budget Office — local development corporations",
       "publisher": "NYS Authorities Budget Office",
       "official_url": "https://data.ny.gov/d/d84c-dk28",
-      "expected_cadence": "Publisher cadence not stated in dataset metadata",
+      "expected_cadence": "Annually",
       "mode": "periodic",
       "health": {
         "status": "Delayed",
@@ -111,7 +111,7 @@
       "name": "NYS Authorities Budget Office — state authorities",
       "publisher": "NYS Authorities Budget Office",
       "official_url": "https://data.ny.gov/d/ehig-g5x3",
-      "expected_cadence": "Publisher cadence not stated in dataset metadata",
+      "expected_cadence": "Annually",
       "mode": "periodic",
       "health": {
         "status": "Healthy",

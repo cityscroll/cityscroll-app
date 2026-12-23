@@ -24,7 +24,7 @@
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
         "run_id": "warehouse/receipts/proof/abo_residual_2026-08-04.json"
       },
-      "expected_cadence": "Publisher cadence not stated in dataset metadata",
+      "expected_cadence": "Annually",
       "expected_lag_tolerance_days": 550,
       "current_lag": {
         "value": null,
@@ -55,7 +55,7 @@
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
         "run_id": "warehouse/receipts/proof/abo_residual_2026-08-04.json"
       },
-      "expected_cadence": "Publisher cadence not stated in dataset metadata",
+      "expected_cadence": "Annually",
       "expected_lag_tolerance_days": 550,
       "current_lag": {
         "value": null,
@@ -86,7 +86,7 @@
         "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
         "run_id": "warehouse/receipts/proof/abo_residual_2026-08-04.json"
       },
-      "expected_cadence": "Publisher cadence not stated in dataset metadata",
+      "expected_cadence": "Annually",
       "expected_lag_tolerance_days": 550,
       "current_lag": {
         "value": null,

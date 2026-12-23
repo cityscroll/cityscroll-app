@@ -233,7 +233,9 @@ async function loadLive(manifest, args) {
   for (const source of sources.values()) {
     const rows = await fetchAuthorityRows(source.dataset, source.authority, args, checkpoint);
     // The residual measurement reads dated awards only, as it always has.
-    awards.push(...rows.filter((row) => row.award_date));
+    for (const row of rows) {
+      if (row.award_date) awards.push(row);
+    }
     await wait(args.delayMs);
   }
   checkpoint.completed_at = new Date().toISOString();

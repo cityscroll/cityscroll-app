@@ -397,7 +397,7 @@
         "registry": {
           "status": "live",
           "delivery_tier": "edge-materialized",
-          "used_for": "Authority-scoped recent-award context for mapped local-authority profiles. RC-4 stopped the notice-level residual bridge below threshold."
+          "used_for": "Authority-scoped recent-award context for mapped local-authority profiles, and the per-authority fiscal-year award counts in authority_award_context.json. RC-4 stopped the notice-level residual bridge below threshold."
         }
       }
     },
@@ -410,7 +410,7 @@
         "registry": {
           "status": "live",
           "delivery_tier": "edge-materialized",
-          "used_for": "Authority-scoped recent-award context for mapped local-development-corporation profiles. RC-4 stopped the notice-level residual bridge below threshold."
+          "used_for": "Authority-scoped recent-award context for mapped local-development-corporation profiles, and the per-authority fiscal-year award counts in authority_award_context.json. RC-4 stopped the notice-level residual bridge below threshold."
         }
       }
     },
@@ -423,7 +423,7 @@
         "registry": {
           "status": "live",
           "delivery_tier": "edge-materialized",
-          "used_for": "Authority-scoped recent-award context for mapped state-authority profiles, including the MTA. RC-4 stopped the notice-level residual bridge below threshold."
+          "used_for": "Authority-scoped recent-award context for mapped state-authority profiles, including the MTA, and the per-authority fiscal-year award counts in authority_award_context.json. RC-4 stopped the notice-level residual bridge below threshold."
         }
       }
     },
