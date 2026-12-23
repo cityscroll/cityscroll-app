@@ -580,7 +580,7 @@
         "registry": {
           "status": "live",
           "delivery_tier": "edge-materialized",
-          "used_for": "Org → Lobbyist → Official influence edges on official profiles via person hub name keys (exact unique person-name join; no fuzzy public edges)."
+          "used_for": "Org → Lobbyist → Official influence edges on official profiles via person hub name keys (exact unique person-name join; no fuzzy public edges). The filings artifact also links lobbying clients to award vendors and keeps both printed names."
         }
       }
     },

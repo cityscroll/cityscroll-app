@@ -1,0 +1,42 @@
+{
+  "schema": "cityscroll.compute-policy-evidence.v1",
+  "scope": "One offline acquisition and matching run per sample on Node 22.23.3. Timed code includes City Record paging and counts, pinned contract readback and validation, automatic linking, manual-review candidate generation, coverage measurement, and fixed-seed review sampling. Network time is excluded.",
+  "input": {
+    "city_record_awards": 18067,
+    "registered_contracts": 30450,
+    "passport_contracts": 12795,
+    "checkbook_contracts": 10498,
+    "checkbook_nycha_contracts": 1,
+    "lobbying_client_keys": 4639,
+    "digest_basis": "JSON.stringify City Record award projection, pinned contract file digests, JSON.stringify client index rows"
+  },
+  "output": {
+    "links": 793,
+    "review_candidates": 38,
+    "link_file_bytes": 229453
+  },
+  "measurement": {
+    "method": "within_budget",
+    "unit": "ms",
+    "revisions": {
+      "candidate": "949d352e9fff3c230a56826ea1a1db58396bd3ec"
+    },
+    "engine_counts": {
+      "javascript": 1
+    },
+    "errors": 0,
+    "samples": [
+      607,
+      686,
+      697,
+      650,
+      698
+    ],
+    "median": 686,
+    "peak_memory": {
+      "value": 545088,
+      "unit": "KiB"
+    },
+    "input_digest": "8f1f98da9c9f1a290369aa626dbfd189c27ac87b88a22c9799a26f3342f3d84f"
+  }
+}

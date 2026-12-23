@@ -582,6 +582,12 @@ export function writeLobbyingFilings(outDir, files) {
   }
 }
 
+export function bindClientVendorLinks({ files, manifest }, { bytes, descriptor }) {
+  files.set(descriptor.path, bytes);
+  manifest.client_vendor_links = descriptor;
+  files.set(MANIFEST_FILE, Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, "utf8"));
+}
+
 /**
  * Count, read, compare, build, then write. Nothing is written until every
  * check has passed. Returns the manifest and the run's receipt; on failure the
@@ -594,6 +600,7 @@ export async function refreshLobbyingFilings({
   pageSize = DEFAULT_PAGE_SIZE,
   maxFileBytes = MAX_FILE_BYTES,
   runId = null,
+  buildVendorLinks,
 } = {}) {
   if (!outDir) throw new LobbyingFilingsError("usage", "an output directory is required");
   const observedAt = now();
@@ -603,6 +610,7 @@ export async function refreshLobbyingFilings({
     const sourceRowCount = await fetchSourceRowCount({ fetchImpl });
     const rows = await fetchAllFilingRows({ fetchImpl, pageSize });
     const built = buildLobbyingFilings({ rows, sourceRowCount, asOf: observedAt, publisherUpdatedAt, maxFileBytes });
+    if (buildVendorLinks) bindClientVendorLinks(built, await buildVendorLinks(built.index));
     const receipt = acquisitionReceipt({ observedAt, status: "succeeded", manifest: built.manifest, publisherUpdatedAt, runId });
     built.files.set(RECEIPT_FILE, Buffer.from(`${JSON.stringify(receipt, null, 2)}\n`, "utf8"));
     writeLobbyingFilings(outDir, built.files);

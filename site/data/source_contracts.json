@@ -3364,8 +3364,8 @@
       ],
       "max_stale_days": 30,
       "publisher_cadence": "Lobbying registrations and periodic reports",
-      "product_freshness": "Host-side kill sample + materialization into official_lobby_influence_lookup.json when usefulness and precision gates clear. Separately, a weekly build reads every filing row with all sixteen published columns, compares the rows read with the publisher row count, and keeps each filing under site/data/lobbying_filings.",
-      "used_for": "Org \u2192 Lobbyist \u2192 Official influence edges on official profiles via person hub name keys (exact unique person-name join; no fuzzy public edges).",
+      "product_freshness": "Host-side kill sample + materialization into official_lobby_influence_lookup.json when usefulness and precision gates clear. Separately, a weekly build reads every filing row with all sixteen published columns, compares the rows read with the publisher row count, and keeps each filing and its client-to-vendor links in the verified lobbying filings artifact.",
+      "used_for": "Org \u2192 Lobbyist \u2192 Official influence edges on official profiles via person hub name keys (exact unique person-name join; no fuzzy public edges). The filings artifact also links lobbying clients to award vendors and keeps both printed names.",
       "code_references": [
         {
           "path": "site/official_influence.mjs",
@@ -3419,7 +3419,48 @@
             "rate": 1
           }
         },
-        "verdict": "Ship lobby edges. Usefulness 96.17% and precision 100% clear 30%/95% gates."
+        "verdict": "Ship lobby edges. Usefulness 96.17% and precision 100% clear 30%/95% gates.",
+        "lobbying_client_vendor": {
+          "observed_on": "2026-12-23",
+          "universe": "City Record award notices with vendor names and start dates in 2021\u20132026, and all records in the pinned registered contracts and procurement spine releases. The registered contracts and Checkbook spine populations can overlap.",
+          "strategy": "Exact vendor_stem_v1 or order-preserving org_name_key_v1. reviewed_alias is used only for named accepted pairs. Refused pairs override all methods. Near-spelling candidates are reviewed separately. Rates count records with a linked vendor stem.",
+          "rates": {
+            "city_record": {
+              "joined": 4876,
+              "total": 18067,
+              "rate": 0.2699
+            },
+            "registered_contracts": {
+              "joined": 4825,
+              "total": 30450,
+              "rate": 0.1585
+            },
+            "passport_contracts": {
+              "joined": 3412,
+              "total": 12795,
+              "rate": 0.2667
+            },
+            "checkbook_contracts": {
+              "joined": 1514,
+              "total": 10498,
+              "rate": 0.1442
+            },
+            "checkbook_nycha_contracts": {
+              "joined": 0,
+              "total": 1,
+              "rate": 0
+            },
+            "reviewed_automatic_precision": {
+              "joined": 100,
+              "total": 100,
+              "rate": 1
+            }
+          },
+          "usefulness_threshold": 0.3,
+          "precision_floor": 0.95,
+          "verification_receipt": "site/data/city_clerk_elobbyist_sources/verification_receipts/client_vendor_links_v1.json",
+          "verdict": "Published by owner decision below the 0.30 usefulness figure. Show the link only where it exists."
+        }
       },
       "warehouse_snapshot": {
         "status": "materialized",

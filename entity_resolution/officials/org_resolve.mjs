@@ -69,7 +69,7 @@ function sequenceRatio(a, b) {
  * Returns { canon: Map<child, parent>, merges: Array<{merged, into_key, method}> }.
  *
  * @param {Iterable<string>} keys
- * @param {{ aliasSeed?: Array<[string,string]>, fuzzyMin?: number }} [opts]
+ * @param {{ aliasSeed?: Array<[string,string]>, fuzzyMin?: number, onFuzzyPair?: (a: string, b: string) => void }} [opts]
  */
 export function consolidateOrgKeys(keys, opts = {}) {
   const list = [...new Set([...keys].filter(Boolean))];
@@ -128,13 +128,15 @@ export function consolidateOrgKeys(keys, opts = {}) {
       for (let j = i + 1; j < ks.length; j += 1) {
         const a = ks[i];
         const b = ks[j];
-        if (a.length < 8 || b.length < 8 || find(a) === find(b)) continue;
-        if (sequenceRatio(a, b) < fuzzyMin) continue;
+        if (a.length < 8 || b.length < 8 || (!opts.onFuzzyPair && find(a) === find(b))) continue;
+        if (2 * Math.min(a.length, b.length) / (a.length + b.length) < fuzzyMin) continue;
         const aTok = new Set(a.split(" "));
         const bTok = new Set(b.split(" "));
         const diff = [...aTok].filter((t) => !bTok.has(t))
           .concat([...bTok].filter((t) => !aTok.has(t)));
         if (diff.some((t) => DISCRIM.has(t) || /^\d+$/.test(t))) continue;
+        if (sequenceRatio(a, b) < fuzzyMin) continue;
+        opts.onFuzzyPair?.(a, b);
         union(a, b, "fuzzy");
       }
     }

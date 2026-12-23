@@ -6,6 +6,7 @@
  *   node tools/build_lobbying_filings.mjs                 read the source and rebuild
  *   node tools/build_lobbying_filings.mjs --check         verify the files on disk
  *   node tools/build_lobbying_filings.mjs --out <dir>     write somewhere else
+ *   node tools/build_lobbying_filings.mjs --filings-only omit the award link companion
  *   node tools/build_lobbying_filings.mjs --receipt-out <file>
  *                                                         also write this run's
  *                                                         source-health observation
@@ -28,12 +29,19 @@ import {
   refreshLobbyingFilings,
 } from "./lib/lobbying_filings.mjs";
 
+import {
+  acquireVendorAwardNames,
+  buildVerifiedLinkArtifact,
+  LINKS_FILE,
+} from "./build_lobbying_vendor_links.mjs";
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function parseArgs(argv) {
   const out = { check: false, outDir: path.join(ROOT, LOBBYING_FILINGS_DIR), receiptOut: null };
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === "--check") out.check = true;
+    else if (argv[i] === "--filings-only") out.filingsOnly = true;
     else if (argv[i] === "--out") out.outDir = path.resolve(argv[++i]);
     else if (argv[i] === "--receipt-out") out.receiptOut = path.resolve(argv[++i]);
     else throw new Error(`unknown argument: ${argv[i]}`);
@@ -50,7 +58,13 @@ export function checkLobbyingFilingsDir(outDir) {
   if (manifest.schema !== MANIFEST_SCHEMA) findings.push(`unexpected manifest schema ${manifest.schema}`);
   if (manifest.rows_read !== manifest.source_row_count) findings.push("rows read differ from the source row count");
   let filings = 0;
-  for (const file of [manifest.index, ...(manifest.shards || [])]) {
+  const links = manifest.client_vendor_links;
+  if ((links && links.path !== LINKS_FILE) || (!links && existsSync(path.join(outDir, LINKS_FILE)))) {
+    findings.push("invalid client vendor link manifest entry");
+  }
+  const files = [manifest.index, ...(manifest.shards || [])];
+  if (links?.path === LINKS_FILE) files.push(links);
+  for (const file of files) {
     const target = path.join(outDir, file?.path || "");
     if (!file?.path || !existsSync(target)) {
       findings.push(`missing ${file?.path || "(unnamed file)"}`);
@@ -61,7 +75,7 @@ export function checkLobbyingFilingsDir(outDir) {
     if (bytes.length !== file.bytes || createHash("sha256").update(bytes).digest("hex") !== file.sha256) {
       findings.push(`${file.path} does not match the manifest`);
     }
-    if (file.path !== INDEX_FILE) filings += file.filings || 0;
+    if (file.path !== INDEX_FILE && file.path !== LINKS_FILE) filings += file.filings || 0;
   }
   if (filings !== manifest.filings_kept) findings.push("shard filing counts differ from the manifest total");
   const superseded = manifest.repeated_filing_check?.rows_superseded;
@@ -91,6 +105,8 @@ async function main() {
   try {
     const { manifest, receipt } = await refreshLobbyingFilings({
       outDir: args.outDir,
+      buildVendorLinks: args.filingsOnly ? undefined : async (clients) =>
+        buildVerifiedLinkArtifact({ clients, sources: await acquireVendorAwardNames() }),
       runId: process.env.GITHUB_RUN_ID ? `lobbying-filings-refresh:${process.env.GITHUB_RUN_ID}` : null,
     });
     writeReceipt(args.receiptOut, receipt);
@@ -102,6 +118,7 @@ async function main() {
       repeated_pairs: manifest.repeated_filing_check.repeated_pairs,
       rows_superseded: manifest.repeated_filing_check.rows_superseded,
       target_coverage: manifest.target_coverage,
+      client_vendor_links: manifest.client_vendor_links?.links,
       largest_file_bytes: Math.max(manifest.index.bytes, ...manifest.shards.map((shard) => shard.bytes)),
     }));
   } catch (error) {
