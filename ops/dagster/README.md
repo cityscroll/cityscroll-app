@@ -169,6 +169,10 @@ inputs is passed as `--app-revision`, separately from the publisher's revision.
 [The hook tests](tests/test_procurement_publisher.py) cover each state on both
 schedules.
 
+The optional refresh step records which document reader the bid-document refresh used
+as `document_reader` in its results: the built-in one, or the external one named by
+`CITYSCROLL_DOCUMENT_READER` ([contract](../../docs/document-reader-contract.md)).
+
 ## Fenced cohort publisher (opt-in)
 
 The remaining five cohort release groups (`meetings`, `entity_geo`, `land_use`,
