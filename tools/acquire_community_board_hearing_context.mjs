@@ -8,7 +8,7 @@
  * every test read the fixture written here, so a resident's read never depends
  * on a community board's web site being up on the day they look.
  *
- * Three rules make a replay safe to run unattended:
+ * Four rules make a replay safe to run unattended:
  *
  *  1. Every address is discovered, never typed. A document enters the reading
  *     only because the board's own index page links it, and the plan below
@@ -18,11 +18,20 @@
  *  2. A failed fetch never touches the retained fixture. The previous reading
  *     stands exactly as it was and the run writes a failure receipt naming the
  *     attempts and the error.
- *  3. Extraction is measured, not assumed. A document whose text layer yields
- *     nothing is retained as a document with that result recorded. It is never
- *     quoted, summarized, or described as read, and no optical character
- *     recognition is attempted here — a scanned document stays a scanned
- *     document this reading has not read.
+ *  3. Extraction is measured, not assumed. A PDF whose text layer is unusable
+ *     is a scan, and its pages are read by optical character recognition
+ *     through the shared document reader. What that yields is measured the
+ *     same way, recorded as recognized text, and quoted only from a letter,
+ *     paragraph by paragraph, where the paragraph is legible. No fact is parsed
+ *     out of recognized text. A scan that still yields too little is retained
+ *     as a document with that result recorded, and is never quoted, summarized
+ *     or described as read. A machine without the recognition tools stops
+ *     before the first request, so "not read" never means "not tried".
+ *  4. A hearing that has passed is not read again. A board takes down how to
+ *     register and testify once the evening is over, so a later reading of the
+ *     same page would erase what the board told people beforehand. The reading
+ *     already held stays, under the receipt of the day it was made. The
+ *     previous cycle's documents are still read on every run.
  */
 
 import { createHash } from "node:crypto";
@@ -33,6 +42,8 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { measureExtractionQuality } from "../warehouse/lib/document_processing.mjs";
+import { detectFileKind, readDocument } from "../warehouse/lib/document_reader.mjs";
+import { assertOcrBinariesAvailable } from "../warehouse/lib/selective_ocr.mjs";
 import {
   HEARING_CONTEXT_FIXTURE_MANIFEST_SCHEMA,
   HEARING_CONTEXT_OBSERVATION_SCHEMA,
@@ -41,6 +52,7 @@ import {
   hearingComparableText,
   parseHearingAgendaSegments,
   parseHearingParticipation,
+  parseLetterPassages,
   parseNeedsStatementPassages,
   parseRatifiedResolution,
   parseRegisterDocumentResponses,
@@ -51,6 +63,15 @@ export const FIXTURE_DIRECTORY = join(ROOT, "warehouse/fixtures/community-board-
 export const MANIFEST_PATH = join(FIXTURE_DIRECTORY, "manifest.json");
 export const RECEIPT_PATH = join(ROOT, "warehouse/receipts/proof/community_board_hearing_context_latest.json");
 export const ACQUISITION_RECEIPT_SCHEMA = "cityscroll.source_acquisition_receipt.v1";
+
+/** Recognized pages, kept between runs. An ignored directory, never part of the fixture. */
+export const OCR_CACHE_DIRECTORY = join(ROOT, ".artifacts/community-board-hearing-context");
+/**
+ * The most pages of one document a run reads by character recognition. A page
+ * takes a few seconds, so this bounds a run at minutes. A longer scan is
+ * recorded with the pages it still lacks, and the next run continues from them.
+ */
+export const HEARING_DOCUMENT_MAX_OCR_PAGES = 40;
 
 const MAX_ATTEMPTS = 3;
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
@@ -140,7 +161,7 @@ export const HEARING_CONTEXT_PLAN = Object.freeze([
           title: "Brooklyn Community Board 14 letter of comment on the Fiscal Year 2027 preliminary budget",
           index: "budget",
           pattern: "FY2027-BK-CB14-Ltr-of-Comment.pdf",
-          reads: null,
+          reads: "letter_passages",
         }),
         Object.freeze({
           id: "ratified-minutes",
@@ -173,9 +194,12 @@ export function acquisitionContext({
   fetchImpl = fetch,
   extractText = pdfText,
   extractWordBoxes = pdfWordBoxes,
+  readScan = readDocument,
+  ocrCacheDir = OCR_CACHE_DIRECTORY,
+  assertOcrTools = assertOcrBinariesAvailable,
   now = () => new Date(),
 } = {}) {
-  return { directory, receiptPath, fetchImpl, extractText, extractWordBoxes, now };
+  return { directory, receiptPath, fetchImpl, extractText, extractWordBoxes, readScan, ocrCacheDir, assertOcrTools, now };
 }
 
 /**
@@ -236,7 +260,7 @@ function runPoppler(command, bytes, args, outputSuffix) {
   }
 }
 
-/** The document's own text layer. No optical recognition is attempted. */
+/** The document's own text layer. */
 export function pdfText(bytes) {
   return runPoppler("pdftotext", bytes, ["-layout"], ".txt");
 }
@@ -267,6 +291,38 @@ function extractionResult(text, { attempted }) {
     quality_state: measured.quality_state,
     reasons: measured.reasons,
     ocr_attempted: false,
+  };
+}
+
+/**
+ * A PDF with no usable text layer, read by character recognition.
+ *
+ * The page counts are kept beside the text because a partly read scan is
+ * neither read nor unread, and only the counts say which pages are missing.
+ */
+async function readScannedDocument(bytes, planned, context) {
+  const reading = await context.readScan({
+    bytes,
+    label: planned.title,
+    cacheDir: context.ocrCacheDir,
+    ocr: { mode: "flagged", maxNewPages: HEARING_DOCUMENT_MAX_OCR_PAGES, skipLowSignalLabels: false },
+  });
+  // The reader failing to open a file is a fault in this run, not a finding about the document.
+  if (reading.status === "failed" || reading.status === "unsupported") {
+    throw new Error(`${planned.id} could not be opened to be read: ${reading.reason}`);
+  }
+  const measured = extractionResult(reading.pages.map((page) => page.text).join("\n\n"), { attempted: true });
+  return {
+    pages: reading.pages,
+    extraction: {
+      ...measured,
+      ocr_attempted: true,
+      method: reading.ocr_applied_pages.length ? "ocr" : "text_layer",
+      pages: reading.page_count,
+      pages_read_by_ocr: reading.ocr_applied_pages.length,
+      pages_without_text: reading.counts.pages_without_text,
+      pages_ocr_pending: reading.ocr_pending_pages.length,
+    },
   };
 }
 
@@ -328,8 +384,19 @@ async function acquirePreviousCycle(plan, context, observedAt) {
       continue;
     }
     const isPdf = /pdf/i.test(fetched.receipt.content_type || "") || url.toLowerCase().endsWith(".pdf");
+    // A sign-in page or a bot check answers a PDF address with a success status.
+    if (isPdf && detectFileKind(fetched.bytes) !== "pdf") {
+      throw new Error(`${url} answered with something that is not a PDF`);
+    }
     const text = isPdf ? context.extractText(fetched.bytes) : fetched.bytes.toString("utf8");
-    const extraction = extractionResult(text, { attempted: isPdf });
+    let extraction = extractionResult(text, { attempted: isPdf });
+    let pages = String(text ?? "").split("\f").map((page, index) => ({ page_number: index + 1, text: page, method: "text_layer" }));
+    if (isPdf && extraction.state !== "extracted") ({ extraction, pages } = await readScannedDocument(fetched.bytes, planned, context));
+
+    const letter = planned.reads === "letter_passages" && extraction.state === "extracted" ? parseLetterPassages(pages) : null;
+    if (letter && !letter.passages.length) {
+      extraction = { ...extraction, state: "not_extracted", reasons: [...extraction.reasons, "no legible paragraph"] };
+    }
 
     documents.push({
       id: planned.id,
@@ -341,9 +408,12 @@ async function acquirePreviousCycle(plan, context, observedAt) {
       ...(planned.meeting_date ? { meeting_date: planned.meeting_date } : {}),
       receipt: { ...fetched.receipt, observed_at: observedAt },
       extraction,
+      ...(letter?.passages.length ? { letter } : {}),
     });
 
-    if (extraction.state !== "extracted") continue;
+    // The parsers below read a publisher's own characters. A misread digit in a
+    // tally or a tracking code would become a fact with no visible symptom.
+    if (extraction.state !== "extracted" || extraction.method === "ocr") continue;
     if (planned.reads === "statement_passages") {
       statementPassages = parseNeedsStatementPassages(text);
     } else if (planned.reads === "register_responses") {
@@ -405,12 +475,7 @@ async function acquirePreviousCycle(plan, context, observedAt) {
 
 export async function acquireBoard(plan, context = acquisitionContext()) {
   const observedAt = context.now().toISOString();
-  const meeting = await fetchDocument(plan.hearing.source_url, context);
-  if (!meeting.ok) throw new Error(`hearing page could not be read: ${meeting.error}`);
-  const meetingHtml = meeting.bytes.toString("utf8");
-  const segments = parseHearingAgendaSegments(meetingHtml);
-  if (!segments.length) throw new Error("the hearing page carries no agenda this reading can parse");
-  const participation = parseHearingParticipation(meetingHtml, plan.hearing.source_url);
+  const hearing = passedHearing(plan, context) || await acquireHearing(plan, context, observedAt);
   const previousCycle = await acquirePreviousCycle(plan, context, observedAt);
 
   return {
@@ -420,14 +485,7 @@ export async function acquireBoard(plan, context = acquisitionContext()) {
     board_name: plan.board_name,
     publisher: plan.publisher,
     observed_at: observedAt,
-    hearing: {
-      meeting_date: plan.hearing.meeting_date,
-      time_zone: plan.time_zone,
-      source_url: plan.hearing.source_url,
-      receipt: { ...meeting.receipt, observed_at: observedAt },
-      segments,
-      participation,
-    },
+    hearing,
     ...(previousCycle ? { previous_cycle: previousCycle } : {}),
   };
 }
@@ -439,12 +497,53 @@ function fixturePath(planOrObservation, context) {
   return join(context.directory, name);
 }
 
+/**
+ * The manifest entries of retained readings this run did not acquire.
+ *
+ * A meeting can be admitted as retained data without an entry in the plan, and
+ * a run that wrote the manifest from its own readings alone would unpublish it.
+ */
+function retainedEntries(acquired, context) {
+  const path = join(context.directory, "manifest.json");
+  if (!existsSync(path)) return [];
+  return JSON.parse(readFileSync(path, "utf8")).boards
+    .filter((entry) => !acquired.includes(entry.meeting_key || entry.board_id));
+}
+
+/** The retained reading of a planned hearing whose day has passed where it was held, or null. */
+function passedHearing(plan, context) {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: plan.time_zone }).format(context.now());
+  const path = join(context.directory, fixtureNameFor(plan));
+  if (plan.hearing.meeting_date >= today || !existsSync(path)) return null;
+  const { hearing } = JSON.parse(readFileSync(path, "utf8"));
+  return hearing.source_url === plan.hearing.source_url ? hearing : null;
+}
+
+async function acquireHearing(plan, context, observedAt) {
+  const meeting = await fetchDocument(plan.hearing.source_url, context);
+  if (!meeting.ok) throw new Error(`hearing page could not be read: ${meeting.error}`);
+  const meetingHtml = meeting.bytes.toString("utf8");
+  const segments = parseHearingAgendaSegments(meetingHtml);
+  if (!segments.length) throw new Error("the hearing page carries no agenda this reading can parse");
+  return {
+    meeting_date: plan.hearing.meeting_date,
+    time_zone: plan.time_zone,
+    source_url: plan.hearing.source_url,
+    receipt: { ...meeting.receipt, observed_at: observedAt },
+    segments,
+    participation: parseHearingParticipation(meetingHtml, plan.hearing.source_url),
+  };
+}
+
 export async function acquireHearingContext(context = acquisitionContext()) {
   const startedAt = context.now().toISOString();
   const written = [];
   try {
+    context.assertOcrTools();
     const observations = [];
-    for (const plan of HEARING_CONTEXT_PLAN) observations.push(await acquireBoard(plan, context));
+    // A passed meeting with no documents of its own has nothing left to read.
+    const plans = HEARING_CONTEXT_PLAN.filter((plan) => plan.previous_cycle || !passedHearing(plan, context));
+    for (const plan of plans) observations.push(await acquireBoard(plan, context));
     mkdirSync(context.directory, { recursive: true });
     const boards = [];
     for (const observation of observations) {
@@ -467,7 +566,7 @@ export async function acquireHearingContext(context = acquisitionContext()) {
     const manifest = {
       schema: HEARING_CONTEXT_FIXTURE_MANIFEST_SCHEMA,
       observed_at: startedAt,
-      boards,
+      boards: [...boards, ...retainedEntries(written, context)],
     };
     writeFileSync(join(context.directory, "manifest.json"), serialize(manifest));
     const receipt = {
