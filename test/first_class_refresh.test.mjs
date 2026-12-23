@@ -1863,13 +1863,14 @@ test("payment evidence served from the Checkbook release group is judged by its 
 });
 
 test("a catalog dataset that still commits to Git is judged by the copy production serves", async () => {
+  // No catalog dataset commits to Git today. The bid documents did for three days,
+  // so their contract stands in for one that does.
   const registry = canonical();
-  const documents = registry.first_class_artifacts.find((row) => row.id === "open-procurement-documents");
+  const { freshness_source: _served, ...documents } = registry.first_class_artifacts
+    .find((row) => row.id === "open-procurement-documents");
   const r2Registry = JSON.parse(readFileSync(new URL("../ops/first-class-refresh/r2-data-plane-datasets.json", import.meta.url), "utf8"));
-  const contract = r2Registry.datasets.find((row) => row.dataset_id === documents.id);
-  assert.notEqual(contract.git_commit, false);
+  const contract = { ...r2Registry.datasets.find((row) => row.dataset_id === documents.id), git_commit: true };
   assert.ok(contract.paths.includes(documents.public_artifact_path));
-  assert.notEqual(documents.freshness_source, "served_release");
 
   await withTempDir("committed-served-vintage", async (root) => {
     // The checkout copy is twelve days old; the served release was built last night.

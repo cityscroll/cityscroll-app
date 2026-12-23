@@ -16,19 +16,27 @@ builds can use the verified seed for the former and report an unavailable
 corpus for the latter. Only the warehouse can check the retained population.
 
 The two open-document datasets and performance evidence are published to the
-data store. Notice listings and performance evidence set `git_commit: false`
-in their [release entries](../first-class-refresh/r2-data-plane-datasets.json).
-Procurement documents set `git_commit: true`.
-[Scheduled gap refresh](#scheduled-gap-refresh) publishes that mix. Both the
+data store. All three set `git_commit: false` in their
+[release entries](../first-class-refresh/r2-data-plane-datasets.json), and
+[scheduled gap refresh](#scheduled-gap-refresh) is their only publisher. Both the
 former runner and the [hosted PR script](../../tools/open_first_class_refresh_pr.sh)
 exclude a dataset from Git delivery only when its entry sets `git_commit: false`,
 through [the same exclusions](../first-class-refresh/rebuild-committed-read-models.mjs).
 [Pages](../../tools/build_cloudflare_pages.mjs) checks the
-[verified served vintage](../../tools/procurement_group_vintage.mjs) for listings
-and performance evidence. Publishing a listing needs no Git update.
-For procurement documents, which still commit to Git, Pages reads the same
-verified vintage and keeps the checkout copy's vintage when the served file
-does not verify.
+[verified served vintage](../../tools/procurement_group_vintage.mjs) for all
+three. Publishing one needs no Git update.
+
+Procurement documents were committed to Git again from 2026-12-19 to
+2026-12-22, because a builder that writes a committed file had started to read
+them from the checkout (the open solicitation population; the vendor product
+space reads them too). Nothing refreshed that tracked copy, so those
+builders read a manifest dated 2026-12-10 while the refresh went on publishing
+newer ones. Both builders now read the manifest of the release production
+serves through [one reader](../../tools/lib/served_procurement_documents.mjs)
+and write the release id and the manifest's SHA-256 into the file they build.
+The same bytes stay readable by that digest, so the file can be rebuilt from
+the input it records. The catalog lists such builders under
+`release_recording_reader_files`.
 
 ## Scheduled gap refresh
 
@@ -46,25 +54,26 @@ The nominal window between those ticks is 5 hours and 45 minutes. The new step
 uses at most 120 minutes, or the remaining time before cutoff if shorter. A
 run that no schedule started carries no cutoff tag and returns status
 `not_scheduled`. Workspace preparation is limited to 10 minutes, copying
-verified or tracked inputs to 5, the refresh command to 105, each child inside
+verified inputs to 5, the refresh command to 105, each child inside
 the refresh to 75, and publication to 15. All outer commands share the same
 deadline and the step has no retries.
 
 The runner writes its standard receipt in an isolated workspace. A partial
-receipt, a refresh deadline, a window that has already passed, or a dataset
-with no release contract is a gap. A gap leaves the published releases in
-place and fails this step. No asset depends on the step, so the publications
-before it have finished, the run is reported as failed, and the failure sensor
-notifies the operator.
+receipt, a refresh deadline, a window that has already passed, a dataset
+with no release contract, or one the catalog still commits to Git is a gap.
+A gap leaves the published releases in place and fails this step. No asset
+depends on the step, so the publications before it have finished, the run is
+reported as failed, and the failure sensor notifies the operator.
 
-The step publishes all three datasets whether or not Git still commits one of
-them. A dataset Git still commits (procurement documents, since 2026-12-19) has
-a second copy, the tracked one in the staging worktree, which only a merged pull
-request advances. The catalog pass skips that dataset, because publishing the
-tracked copy would put it back over the release this step verified. This step
-starts from the tracked copy when the host has no verified generation, or when
-the tracked copy is the newer of the two, and otherwise from its last verified
-generation. The tracked copy itself is not refreshed here. The existing
+The step is the only publisher of all three datasets, and each run starts from
+its last verified generation. On a host with no verified generation the
+documents refresh takes the active release as its prior. A dataset Git also
+commits would have a second copy, the tracked one in the staging worktree,
+which only a merged pull request advances and which the catalog pass would
+publish back over the release this step verified. The step therefore refuses
+to run, before any command, when the catalog commits one of the three to Git,
+and [a repository test](../../test/procurement_documents_git_retirement.test.mjs)
+fails the same catalog edit in continuous integration. The existing
 publisher receives only the three catalog entries after a successful refresh.
 If publication is interrupted, only complete releases whose objects passed the
 publisher's checks can have advanced. The last fully published workspace

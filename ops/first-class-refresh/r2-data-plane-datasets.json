@@ -159,7 +159,7 @@
     {
       "dataset_id": "open-procurement-documents",
       "tier": "wave2",
-      "git_commit": true,
+      "git_commit": false,
       "paths": [
         "site/data/procurement_documents.json",
         "site/data/procurement_documents"
@@ -179,7 +179,14 @@
       ],
       "served_reader_files": [
         "site/pages_edge.mjs",
+        "worker/src/lib/data_plane_production_head.mjs",
         "worker/src/search.mjs"
+      ],
+      "release_recording_reader_files": [
+        "tools/build_batch_precompute_snapshots.mjs",
+        "tools/enrich_vendor_product_space.mjs",
+        "tools/lib/open_notice_packet_pdf_site.mjs",
+        "tools/lib/served_procurement_documents.mjs"
       ]
     },
     {

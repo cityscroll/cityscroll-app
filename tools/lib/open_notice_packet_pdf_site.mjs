@@ -2,7 +2,9 @@
  * Bridge the bid-packet PDF work site into an open notice's `bidder_geography`.
  *
  * The procurement document read model publishes one compact digest per notice
- * (`procurement_documents.json` `subject_digests["notice:<request_id>"]`). Its
+ * (`procurement_documents.json` `subject_digests["notice:<request_id>"]`). The
+ * model is read from the release production serves, not from the checkout, and
+ * the coverage block records which release and which manifest bytes were read. Its
  * `work_site_boroughs`, `work_site_label` and `work_site_source_ref` come from a
  * verbatim work-site sentence on a cover or scope page. This module turns that
  * digest into a `packet_pdf_site` candidate and applies one deterministic
@@ -184,9 +186,13 @@ function zeroByBasis(bases) {
  * re-count coverage in precedence order and describe what the packet basis contributed.
  *
  * @param {{ notices: object[], coverage: object }} attached output of attachOpenNoticeBidderGeography
- * @param {{ subjectDigests?: object|null, generatedAt?: string|null, unavailableReason?: string|null }} packet
+ * @param {{ subjectDigests?: object|null, generatedAt?: string|null, unavailableReason?: string|null,
+ *   release?: { release_id?: string|null, manifest_sha256?: string|null }|null }} packet
  */
-export function applyPacketPdfSites(attached, { subjectDigests = null, generatedAt = null, unavailableReason = null } = {}) {
+export function applyPacketPdfSites(
+  attached,
+  { subjectDigests = null, generatedAt = null, unavailableReason = null, release = null } = {},
+) {
   const notices = Array.isArray(attached?.notices) ? attached.notices : [];
   const digests = subjectDigests && typeof subjectDigests === "object" ? subjectDigests : null;
   const byBasis = zeroByBasis(BIDDER_GEOGRAPHY_PRECEDENCE);
@@ -243,6 +249,10 @@ export function applyPacketPdfSites(attached, { subjectDigests = null, generated
         state: digests ? "measured" : "unavailable",
         unavailable_reason: digests ? null : (unavailableReason || "procurement_documents_unavailable"),
         digests_generated_at: digests ? generatedAt : null,
+        // The release and the manifest bytes these digests were read from. The digest
+        // is enough to read the same bytes again; a local file has no release id.
+        release_id: digests ? (release?.release_id ?? null) : null,
+        manifest_sha256: digests ? (release?.manifest_sha256 ?? null) : null,
         ...stats,
         displaced_by_basis: displaced,
       },
