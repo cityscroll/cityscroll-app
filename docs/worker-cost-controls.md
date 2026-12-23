@@ -204,21 +204,32 @@ canonical-only HTTP route cohorts in `routes`. Those fixtures are never
 production ticks, and enforcement stays inactive until the release gate
 prerequisites land.
 
-The route-scoped Worker candidate lives in
-`worker/src/lib/warehouse_route_scoped_shards.mjs`. It loads one versioned KV
-shard per lookup route (`zap-bbl`, `zap-project`, `doing-business`) on demand and
-caches it per isolate. Real warehouse lookup callers
+The route-scoped Worker lookup module lives in
+`worker/src/lib/warehouse_route_scoped_shards.mjs`. It loads one immutable KV
+shard per lookup route (`zap-bbl`, `zap-project`, `doing-business`) on demand
+and caches it per isolate. Real warehouse lookup callers
 (`worker/src/zap_outcomes.mjs`, `worker/src/vendor_profile.mjs`,
 `worker/src/land_projects.mjs`) call `resolveWarehouseRouteScopedLookup` and use
-the returned shard materialization only when the candidate is enabled; otherwise
-they keep the static JSON baseline. Revision identity is `env.GIT_COMMIT_SHA`
-(40-hex); a missing or invalid revision aborts to retain-baseline and never
-invents an identity. The static JSON imports in the three baseline lookup
-modules remain the default production path; the candidate path turns on only
-when `WAREHOUSE_ROUTE_SCOPED_SHARDS=enabled` (unrelated to
-`WORKER_COST_ENFORCEMENT`, which stays inactive). Health and browse stay control
-cohorts and never own warehouse shards. A controlled cache-reset / isolate-reuse
-rehearsal (`planWarehouseCacheResetReuseRehearsal` /
+the returned shard materialization when `WAREHOUSE_ROUTE_SCOPED_SHARDS=enabled`;
+otherwise they fall back to the static JSON baseline. Production deploys key
+each shard by the 64-hex SHA-256 of its canonical materialization payload
+(`warehouse:route-scoped:v1:{route}:sha256:{64-hex}`) and pass the three digests
+via deploy-time `--var` bindings (`WAREHOUSE_SHARD_SHA256_ZAP_BBL`,
+`WAREHOUSE_SHARD_SHA256_ZAP_PROJECT`, `WAREHOUSE_SHARD_SHA256_DOING_BUSINESS`),
+while keeping `deployed_revision` inside each shard document for provenance and
+retaining legacy 40-hex `GIT_COMMIT_SHA` revision-key lookup compatibility.
+Missing or invalid identity aborts to retain-baseline and never invents an
+identity. Production Worker deploys enable `WAREHOUSE_ROUTE_SCOPED_SHARDS=enabled`
+via `--var` once all three shards are confirmed present (unrelated to
+`WORKER_COST_ENFORCEMENT`, which stays inactive), with the static JSON imports
+kept as the flag-off, kill-switch, and abort-retain-baseline fallback. Every
+resolution emits a structured `warehouse_route_scoped:` diagnostic log
+(`event: "warehouse-route-scoped-lookup"`, `route`, `path`, `status`, `reason`,
+`cache_state`, `key_mode`, `kv_reads`) so requests served from shards and
+requests served from the baseline remain distinguishable without adding public
+response fields. Health and browse stay control cohorts and never own warehouse
+shards. A controlled cache-reset / isolate-reuse rehearsal
+(`planWarehouseCacheResetReuseRehearsal` /
 `validateWarehouseCacheResetReuseRehearsal`) labels samples only as
 `index-cold-reset` or `isolate-reuse-hit` — never semantic cold/warm or
 `startup_time_ms`. Absent, failed, or invalid shards abort to retain-baseline;
@@ -227,29 +238,46 @@ KV read failures stay distinct from absent keys (`failed` / `kv-read-error` vs
 `planWarehouseRollback` via `planWarehouseRouteScopedRollbackOrAbort`. This is a
 safe planned rehearsal, not induced harm, and never claims shipped savings.
 
-**Footprint honesty.** The candidate module itself does not statically import
-any `warehouse_lookup.json` payload. This change does **not** drop those static
-JSON files from the overall Worker dependency path: the three baseline lookup
-modules remain imported for flag-off and abort-retain-baseline fallback, so the
-Worker still constructs those indexes on the modules that import them. Do not
-treat route-scoped enablement as a shipped bundle-size or cold-start saving
-while that fallback path remains.
+**Footprint honesty.** The shard module itself does not statically import any
+`warehouse_lookup.json` payload. Enabling `WAREHOUSE_ROUTE_SCOPED_SHARDS` on
+deploy does **not** drop those static JSON files from the overall Worker
+dependency path: the three baseline lookup modules remain imported for flag-off,
+kill-switch, and abort-retain-baseline fallback, so the Worker still constructs
+those indexes on the modules that import them. No bundle-size or cold-start
+saving is claimed while those baseline imports remain.
 
 ### Route-scoped shard publication
 
-`tools/lib/warehouse_route_scoped_publication.mjs` and
-`tools/warehouse_route_scoped_publication.mjs` own bounded, revision-keyed shard
-publication and exact-value cleanup. Live provider writes run only from the
-`workflow_dispatch`-only GitHub Action
-`.github/workflows/warehouse-route-scoped-publication.yml`, using the existing
-repo `CLOUDFLARE_API_TOKEN` secret (the same secret `deploy-worker.yml` already
-uses for `ALERT_STATE` KV). Ordinary push/PR/schedule never publish. The Action
-accepts `dry-run`, `dry-run-readback`, `preflight-readonly`, `publish`, and
-`cleanup`. Publish and cleanup require `GO-cc06-A1-publish EXECUTE` /
-`GO-cc06-A1-cleanup EXECUTE` plus a one-time `C6-<8hex>` execute code. Dry-run
-and dry-run-readback confirm with `GO-cc06-A1-dry-run` /
-`GO-cc06-A1-dry-run-readback` and write no KV. Publishing shards does not enable
-`WAREHOUSE_ROUTE_SCOPED_SHARDS`.
+`tools/lib/warehouse_route_scoped_publication.mjs`,
+`tools/warehouse_route_scoped_deploy.mjs`, and
+`tools/warehouse_route_scoped_publication.mjs` own both deploy-time
+content-addressed shard publication (`deploy-ensure` / `deploy-cleanup`) and the
+manual revision-keyed workflow.
+
+- **Automatic deploy path (`.github/workflows/deploy-worker.yml`).** Before
+  `wrangler deploy`, the deploy job runs `deploy-ensure` with the existing
+  `CLOUDFLARE_API_TOKEN` secret, intent/ledger rules, and pre-write GET checks.
+  Each shard is keyed by the SHA-256 of its canonical materialization payload
+  (`warehouse:route-scoped:v1:{route}:sha256:{64-hex}`), checked against the
+  25 MiB KV value ceiling, and written only when absent; deploys whose lookup
+  payloads have not changed perform zero KV writes. Only when all three digests
+  are confirmed present (reused or newly published) does `Deploy` pass
+  `--var WAREHOUSE_ROUTE_SCOPED_SHARDS:enabled` and the three
+  `--var WAREHOUSE_SHARD_SHA256_*` bindings. If shard confirmation fails or the
+  single documented repository variable kill switch
+  `WAREHOUSE_ROUTE_SCOPED_SHARDS_DISABLED=true` is set, the deploy still
+  proceeds with `--var WAREHOUSE_ROUTE_SCOPED_SHARDS:disabled` and emits a
+  workflow warning — never blocking deploys and never enabling unconfirmed
+  shards. After a successful deploy, `deploy-cleanup` updates the small
+  `warehouse:route-scoped:v1:deploy-state` record only when a digest rotates and
+  deletes superseded owned shards under the exact-value rule while never
+  deleting active or retained rollback digests (unchanged deploys perform zero
+  writes and zero deletes).
+- **Manual workflow (`.github/workflows/warehouse-route-scoped-publication.yml`).**
+  Remains `workflow_dispatch`-only for `dry-run`, `dry-run-readback`,
+  `preflight-readonly`, `publish`, and `cleanup`. Its manual `publish` and
+  `cleanup` paths keep the confirmation phrase (`GO-cc06-A1-publish EXECUTE` /
+  `GO-cc06-A1-cleanup EXECUTE`) and one-time `C6-<8hex>` execute code.
 
 1. **Owner.** The publisher builds one immutable shard document per lookup route
    from the same materialization the baseline JSON currently embeds, using
@@ -278,17 +306,25 @@ and dry-run-readback confirm with `GO-cc06-A1-dry-run` /
    `intent_run_id` using `actions/download-artifact@v4` with `run-id` plus
    `github-token` (`permissions: actions: read`).
 3. **Keys.** Write only
-   `warehouse:route-scoped:v1:{zap-bbl|zap-project|doing-business}:{40-hex}` into
-   the existing `ALERT_STATE` binding. No whole-KV warehouse blob; health and
-   browse never receive shards.
-4. **Bounds.** At most three puts per deploy revision (one per lookup route).
-   Payload is the route materialization only. Refuse publish when revision is
-   missing/invalid. No runtime SODA fill-in for shard bodies. Receipts keep
-   planned, attempted, and confirmed KV op counts separate.
-5. **Activation.** Publishing shards does not change serving behavior until
-   `WAREHOUSE_ROUTE_SCOPED_SHARDS=enabled` on that same revision. Enabling the
-   flag and publishing shards are separate steps; live A1/A3 measurement still
-   needs its own GO.
+   `warehouse:route-scoped:v1:{zap-bbl|zap-project|doing-business}:sha256:{64-hex}`
+   (deploy-time content-addressed path, plus the small
+   `warehouse:route-scoped:v1:deploy-state` retention pointer updated only when
+   a payload digest changes) or
+   `warehouse:route-scoped:v1:{zap-bbl|zap-project|doing-business}:{40-hex}`
+   (manual revision-keyed path) into the existing `ALERT_STATE` binding. No
+   whole-KV warehouse blob; health and browse never receive shards.
+4. **Bounds.** At most three shard puts per payload refresh (zero shard puts on
+   unchanged deploys under SHA-256 content-addressed keys). Payload is the route
+   materialization only, guarded against KV's 25 MiB value limit. Refuse publish
+   when revision is missing/invalid. No runtime SODA fill-in for shard bodies.
+   Receipts keep planned, attempted, and confirmed KV op counts separate.
+5. **Activation.** On ordinary Worker deploys, `.github/workflows/deploy-worker.yml`
+   sets `WAREHOUSE_ROUTE_SCOPED_SHARDS=enabled` and the three
+   `WAREHOUSE_SHARD_SHA256_*` bindings via `wrangler deploy --var` only after
+   `deploy-ensure` confirms all three shards present and only when
+   `vars.WAREHOUSE_ROUTE_SCOPED_SHARDS_DISABLED` is unset. The manual workflow
+   still does not enable the flag by itself. Live A1/A3 measurement still needs
+   its own GO.
 6. **Cleanup.** Exact-value only: delete a key only when the live value equals
    the intent-/ledger-owned value. Foreign values abort as `leave-foreign`.
    Never delete the active serving revision or the retained rollback revision.
