@@ -50,14 +50,19 @@
  * either with the other would be a silent editorial decision about which
  * publisher to believe.
  *
- * Documents that did not extract
- * ------------------------------
- * A scanned document that yields no usable text is retained as a document, at
- * its published address, with the measured extraction result stated. It is
+ * Documents published as scans
+ * ----------------------------
+ * A scan is read by character recognition and stays marked as read that way,
+ * because recognized words can be wrong. A letter is quoted from it paragraph
+ * by paragraph, only where the paragraph is legible, and nothing is concluded
+ * from what it says. A scan that yields no usable text is retained as a
+ * document, at its published address, with the measured result stated, and is
  * never described as read, quoted from, or summarized. A vote recorded in
  * minutes to send a letter is evidence of the vote and of the letter's
- * existence — never evidence of what the letter says.
+ * existence — never evidence of what the letter says. Only the letter is.
  */
+
+import { measureExtractionQuality } from "./document_processing.mjs";
 
 export const HEARING_CONTEXT_OBSERVATION_SCHEMA = "cityscroll.community_board_hearing_context_observation.v1";
 export const HEARING_CONTEXT_FIXTURE_MANIFEST_SCHEMA = "cityscroll.community_board_hearing_context_fixtures.v1";
@@ -578,6 +583,110 @@ export function parseRegisterDocumentResponses(wordBoxMarkup, { columnTolerance 
   return [...collected.entries()]
     .map(([code, parts]) => ({ tracking_code: code, response: hearingClean(parts.join(" "), 8_000) }))
     .filter((row) => row.response);
+}
+
+/** The most of one letter this reading publishes, in paragraphs and in characters. */
+export const LETTER_MAX_PASSAGES = 80;
+export const LETTER_MAX_CHARACTERS = 24_000;
+/** The least share of a paragraph's words that must look like words for it to be quoted. */
+export const LETTER_MIN_WORD_SHARE = 0.9;
+
+const LETTER_CLOSING = /^\s*(?:sincerely(?: yours)?|respectfully(?: yours| submitted)?|(?:very )?truly yours|yours truly)\s*[,.]?\s*$/i;
+const LETTER_SALUTATION = /^\s*Dear\b.*[,:]\s*$/;
+const LETTER_HEADING = /^\s*[A-Z][^.!?]{0,60}:\s*$/;
+const LETTER_SENTENCE_END = /[.!?][)"'”’]*\s*$/;
+// A paragraph's last line stops short of the margin. A ragged right edge does not reach this far in.
+const LETTER_SHORT_LINE = 0.8;
+const LETTER_MIN_WORDS = 8;
+
+/**
+ * One page's lines, grouped into paragraphs.
+ *
+ * Character recognition reports lines and seldom reports the space between
+ * paragraphs, so a paragraph ends where a sentence ends on a short line. Where
+ * the last line happens to be full, two paragraphs stay joined; no word is lost.
+ */
+function letterBlocks(lines) {
+  const width = Math.max(0, ...lines.map((line) => line.trim().length));
+  const blocks = [[]];
+  for (const line of lines) {
+    if (!line.trim()) { blocks.push([]); continue; }
+    if (LETTER_HEADING.test(line)) blocks.push([]);
+    blocks.at(-1).push(line);
+    const short = line.trim().length < width * LETTER_SHORT_LINE;
+    if ((short && LETTER_SENTENCE_END.test(line)) || LETTER_SALUTATION.test(line)) blocks.push([]);
+  }
+  return blocks.map((block) => hearingClean(block.join(" "), Infinity)).filter(Boolean);
+}
+
+/** The words of a text, without the punctuation around them, addresses or lone marks such as a dash. */
+function letterWords(text) {
+  return text.split(" ")
+    .filter((token) => !/@|www\.|:\/\//i.test(token) && !/^[-–—&*•]+$/.test(token))
+    .map((token) => token.replace(/^[^A-Za-z0-9|]+|[^A-Za-z0-9|]+$/g, ""));
+}
+
+/** Whether a token has the shape of a word, an abbreviation, a number or a code such as FY2027. */
+function looksLikeWord(token) {
+  if (/^\d[\d,./:-]*(?:st|nd|rd|th|s)?$/.test(token) || /^\d+(?:-[a-z]+)+$/i.test(token)) return true;
+  if (/^[A-Z]+\d{1,4}$/.test(token)) return true;
+  return token.split(/[-–—/'’.]/).every((part) => (
+    /^[A-Z]*s?$/.test(part) || /^[A-Za-z]{0,2}$/.test(part) || (/^[A-Za-z]?[a-z]+$/.test(part) && /[aeiouy]/i.test(part))
+  ));
+}
+
+function legibleParagraph(text, words) {
+  const share = words.filter(looksLikeWord).length / words.length;
+  return share >= LETTER_MIN_WORD_SHARE && measureExtractionQuality(text).quality_state === "high";
+}
+
+/**
+ * A letter's paragraphs, whole, with the page each was read from.
+ *
+ * This quotes and does not interpret: no position, request or amount is taken
+ * out of the letter, and a misread word is left as it was read. A block whose
+ * words mostly begin in capitals is a letterhead, an address or a contact line
+ * rather than a paragraph. The letter ends at its closing line. What a board
+ * attaches after that is other people's letters and older ones, so those pages
+ * are counted and never quoted as this letter's words.
+ */
+export function parseLetterPassages(pages) {
+  const passages = [];
+  let illegible = 0;
+  let beyondCap = 0;
+  let characters = 0;
+  let pagesWithoutText = 0;
+  let pagesAfterLetter = 0;
+  for (const [index, page] of pages.entries()) {
+    const lines = String(page.text ?? "").split(/\r?\n/);
+    if (!lines.some((line) => line.trim())) pagesWithoutText += 1;
+    const closing = lines.findIndex((line) => LETTER_CLOSING.test(line));
+    for (const text of letterBlocks(closing < 0 ? lines : lines.slice(0, closing))) {
+      const words = letterWords(text);
+      if (words.length < LETTER_MIN_WORDS) continue;
+      if (!legibleParagraph(text, words)) {
+        illegible += 1;
+      } else if (words.filter((word) => /^[a-z]/.test(word)).length < words.length / 2) {
+        continue;
+      } else if (beyondCap || passages.length >= LETTER_MAX_PASSAGES || characters + text.length > LETTER_MAX_CHARACTERS) {
+        beyondCap += 1;
+      } else {
+        characters += text.length;
+        passages.push({ page_number: page.page_number, method: page.method, text });
+      }
+    }
+    if (closing >= 0) {
+      pagesAfterLetter = pages.length - index - 1;
+      break;
+    }
+  }
+  return {
+    passages,
+    passages_illegible: illegible,
+    passages_beyond_cap: beyondCap,
+    pages_without_text: pagesWithoutText,
+    pages_after_letter: pagesAfterLetter,
+  };
 }
 
 const RESOLVED_LINE = /RESOLVED\s*\((\d{1,3})\s*-\s*(\d{1,3})\s*-\s*(\d{1,3})\)\s*(?:to\s+)?(.*?)(?:\.|\s*\(Addendum|$)/i;

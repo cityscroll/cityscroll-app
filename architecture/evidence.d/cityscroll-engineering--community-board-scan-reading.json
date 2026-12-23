@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/community-board-scan-reading",
+  "status": "implemented",
+  "fingerprint": "community-board-scan-reading.v1",
+  "updated_at": "2026-12-22T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "community-board-scan-reading-acquirer",
+      "path": "tools/acquire_community_board_hearing_context.mjs"
+    },
+    {
+      "id": "community-board-scan-reading-letter",
+      "path": "warehouse/lib/community_board_hearing_context.mjs"
+    },
+    {
+      "id": "community-board-scan-reading-page",
+      "path": "site/community_board_hearing_context.mjs"
+    },
+    {
+      "id": "community-board-scan-reading-tests",
+      "path": "test/community_board_scan_reading.test.mjs"
+    }
+  ]
+}

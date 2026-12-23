@@ -26,9 +26,11 @@
  *     alone is ambiguous and that both requests still resolve separately
  *   - where the city's data publication and the board's own printing of the
  *     same publication disagree, both are retained and both are rendered
- *   - a document whose text layer yielded nothing is presented as a document,
- *     never as one that was read, and the recorded vote to send a letter is
- *     not treated as evidence of the letter's contents
+ *   - every document is presented as its measurement says: read, read from a
+ *     scan, or not read. The recorded vote to send a letter is not treated as
+ *     evidence of the letter's contents, whether or not the letter was read.
+ *     The scan and unread wording is covered in full, on doubles, by
+ *     test/community_board_scan_reading.test.mjs
  *   - the journey from a board request through the hearing context to the
  *     official participation action, and the fact that reading or inspecting
  *     submits nothing
@@ -329,25 +331,21 @@ test("the two publishers' renderings of one answer are both kept", () => {
   assert.ok(view.previous_cycle.responses_compared >= view.previous_cycle.disagreements.length);
 });
 
-test("a document with no readable text is presented as unread, never as read", () => {
-  const view = viewFor();
-  const documents = view.previous_cycle.documents;
+test("each document is presented as its own measurement says it was read", () => {
+  const documents = viewFor().previous_cycle.documents;
   assert.ok(documents.length >= 1);
-
-  const unread = documents.filter((document) => document.extraction_state !== "extracted");
-  assert.ok(unread.length >= 1, "the scanned letter of comment is retained without being read");
-  for (const document of unread) {
-    assert.equal(document.extracted_characters, 0);
-    assert.ok(document.source_url.startsWith("https://"), "an unread document is still linked where it was published");
-  }
-
   const html = renderFor();
-  for (const document of unread) {
-    assert.match(html, new RegExp(`data-document-id="${document.id}"[^>]*data-extraction-state="not_extracted"`));
+  for (const document of documents) {
+    const { extraction } = OBSERVATION.previous_cycle.documents.find((row) => row.id === document.id);
+    const row = html.split(`data-document-id="${document.id}"`)[1].split('class="node-record board-hearing-document"')[0];
+    assert.ok(row.includes(`data-extraction-state="${extraction.state}"`));
+    assert.ok(document.source_url.startsWith("https://"), "every document is linked where it was published");
+    const read = extraction.state === "extracted";
+    const said = (key) => textOf(row).includes(HEARING_CONTEXT_STRINGS.en[key]);
+    assert.equal(said("cbhc_document_read_scan"), read && extraction.method === "ocr");
+    assert.equal(said("cbhc_document_read"), read && extraction.method !== "ocr");
+    if (!read) assert.equal(document.letter, null, "nothing is quoted from a document that was not read");
   }
-  const text = textOf(html);
-  assert.ok(text.includes(HEARING_CONTEXT_STRINGS.en.cbhc_document_unread_zero));
-  assert.ok(!text.includes(HEARING_CONTEXT_STRINGS.en.cbhc_document_read.replace(/\.$/, "") + " " + "letter"));
 });
 
 test("the recorded vote is a vote, not the contents of the letter it sent", () => {
@@ -358,8 +356,9 @@ test("the recorded vote is a vote, not the contents of the letter it sent", () =
 
   const text = textOf(renderFor());
   assert.ok(text.includes("25-0-1"));
+  const letterRead = viewFor().previous_cycle.documents.some((document) => document.letter);
   assert.ok(
-    text.includes(HEARING_CONTEXT_STRINGS.en.cbhc_vote_boundary),
+    text.includes(HEARING_CONTEXT_STRINGS.en[letterRead ? "cbhc_vote_boundary_read" : "cbhc_vote_boundary"]),
     "the page must deny that the vote records what the letter says",
   );
 
