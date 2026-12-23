@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import {
-  CONFORMANCE_HONESTY,
+  CONFORMANCE_COPY,
   OBSERVATION_STATUS,
   PROCESS_CONFORMANCE_METHOD,
   PROCESS_CONFORMANCE_SCHEMA,
@@ -918,7 +918,7 @@ test("committed process_conformance lookup covers Parks", () => {
   assert.equal(lookup.schema, PROCESS_CONFORMANCE_SCHEMA);
   assert.ok(lookup.by_agency[PARKS]);
   assert.ok(lookup.by_agency[PARKS].counts.total >= 20);
-  assert.equal(lookup.copy?.lead || lookup.honesty?.lead, CONFORMANCE_HONESTY.lead);
+  assert.equal(lookup.copy?.lead || lookup.honesty?.lead, CONFORMANCE_COPY.lead);
   assert.equal(lookup.verified_demo, "agency:id:parks-and-recreation");
 });
 

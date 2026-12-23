@@ -464,11 +464,6 @@ export function residualPublisherText(line, artifact, allowances) {
   return { residual: line, changed: false };
 }
 
-/** @deprecated use residualPublisherText; kept for call-site clarity in tests */
-export function maskAllowedPublisherValues(line, artifact, allowances) {
-  return residualPublisherText(line, artifact, allowances).residual;
-}
-
 function contentHitCoveredByAllowance(line, hit, terms, artifact, allowances) {
   if (!artifact || !allowances?.length) return false;
   const termIndex = Number.parseInt(String(hit.term_ref).replace(/\D+/g, ""), 10) - 1;

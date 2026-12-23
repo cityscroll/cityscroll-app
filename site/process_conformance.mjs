@@ -139,9 +139,6 @@ export const CONFORMANCE_COPY = Object.freeze({
     "Mandates set by law, alongside public records that show a related filing when one is found.",
 });
 
-/** @deprecated use CONFORMANCE_COPY — kept as alias for older call sites. */
-export const CONFORMANCE_HONESTY = CONFORMANCE_COPY;
-
 const clean = (value, max = 500) => String(value ?? "")
   .replace(/[\u0000-\u001f\u007f]/g, " ")
   .replace(/\s+/g, " ")
