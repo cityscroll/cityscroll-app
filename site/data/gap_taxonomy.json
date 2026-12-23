@@ -594,6 +594,16 @@
       "delivery_tier": "inline-at-build"
     },
     {
+      "id": "council-expense-funding",
+      "name": "City Council expense funding awards",
+      "source_contract_id": "council-expense-funding",
+      "status": "landed",
+      "join_keys": [],
+      "join_coverage": {},
+      "landing_page": "https://rnd.council.nyc.gov/expense_funding/",
+      "delivery_tier": "inline-at-build"
+    },
+    {
       "id": "current-solicitations-ocp",
       "name": "Current Solicitations (OCP)",
       "source_contract_id": null,
@@ -4086,7 +4096,7 @@
   ],
   "depot_refresh": {
     "observed_on": "2026-12-23",
-    "source_contracts_fingerprint": "508ff3c6d0be28f803dd00d64c4100a88e1044efc1b8823798ec5af5f385eecc",
+    "source_contracts_fingerprint": "c2eff41241bee0030f2c8a0c1d3bda46e191088038246f9220dfc5d8042f4d9e",
     "materialized_crosswalks": 11,
     "candidate_crosswalks": 100,
     "class_changes": 0,

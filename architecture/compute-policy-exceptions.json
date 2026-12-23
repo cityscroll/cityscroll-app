@@ -88,6 +88,328 @@
     {
       "schema": "cityscroll.compute-policy-exception.v1",
       "owner": "data-plane",
+      "path": "tools/build_council_expense_funding.mjs",
+      "symbol": "publishBuild",
+      "input_scale": {
+        "max_rows": 70000,
+        "unit": "funding award rows"
+      },
+      "budget": {
+        "value": 16000,
+        "unit": "ms"
+      },
+      "rationale": "Verify every staged row shard and summary against the manifest before replacing the published directory.",
+      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 70000,
+        "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
+      },
+      "code_digest": "196d36d2b36edd239b22d3e848d2b76f06a40a8e9e4375be27dc52059a56cb4d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "path": "tools/build_council_expense_funding.mjs",
+      "symbol": "refreshCouncilExpenseFunding",
+      "input_scale": {
+        "max_rows": 70000,
+        "unit": "funding award rows"
+      },
+      "budget": {
+        "value": 16000,
+        "unit": "ms"
+      },
+      "rationale": "Read, check and aggregate each workbook once during the weekly source refresh.",
+      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 70000,
+        "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
+      },
+      "code_digest": "58279f1d5bc03e2e46c9593b9c4ef33df1aa4a6a67171f875e41c486f744fa93"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "path": "tools/build_council_expense_funding.mjs",
+      "symbol": "main",
+      "input_scale": {
+        "max_rows": 70000,
+        "unit": "funding award rows"
+      },
+      "budget": {
+        "value": 16000,
+        "unit": "ms"
+      },
+      "rationale": "Verify a local output and all listed workbook years in the offline check command.",
+      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 70000,
+        "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
+      },
+      "code_digest": "8874e03b37773405d7f05bd3edafd92dbff94e5ae5aaf8f5f13edec1cdf4352d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "path": "tools/build_council_expense_funding.mjs",
+      "symbol": "<module>",
+      "input_scale": {
+        "max_rows": 70000,
+        "unit": "funding award rows"
+      },
+      "budget": {
+        "value": 16000,
+        "unit": "ms"
+      },
+      "rationale": "Connect the scheduled acquisition and its offline verification to their measured batch builders.",
+      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 70000,
+        "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
+      },
+      "code_digest": "ca83ffbb184104b0586b9f3ab7948a8eb9cdc6f0f39f4b483e25e47c3594ef4d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "path": "tools/build_organization_index.mjs",
+      "symbol": "buildFromRepository",
+      "input_scale": {
+        "max_rows": 360000,
+        "unit": "organization index contributions"
+      },
+      "budget": {
+        "value": 16000,
+        "unit": "ms"
+      },
+      "rationale": "Read the verified funding rows alongside the retained engine and register inputs during organization index construction.",
+      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+      "recheck_trigger": {
+        "metric": "organization index contributions",
+        "threshold": 360000,
+        "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
+      },
+      "code_digest": "d4b16a15c3458f5db190ad3c544b490cd309148a1790298da2c5a126a0945782"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "path": "tools/lib/council_expense_funding.mjs",
+      "symbol": "indexSponsors",
+      "input_scale": {
+        "max_rows": 70000,
+        "unit": "funding award rows"
+      },
+      "budget": {
+        "value": 16000,
+        "unit": "ms"
+      },
+      "rationale": "Build a per-fiscal-year table of exact sponsor labels from overlapping Council terms.",
+      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 70000,
+        "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
+      },
+      "code_digest": "0dfce987631e493df9e601c2ee1f8b9d874b5b1f96d54e2ff3a0cd6ad6dc2deb"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "path": "tools/lib/council_expense_funding.mjs",
+      "symbol": "median",
+      "input_scale": {
+        "max_rows": 70000,
+        "unit": "funding award rows"
+      },
+      "budget": {
+        "value": 16000,
+        "unit": "ms"
+      },
+      "rationale": "Sort the amounts with a published value once per agency and fiscal year to find the exact median.",
+      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 70000,
+        "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
+      },
+      "code_digest": "a49d3784ce1c39b02bbe3c1ae49dfd129f2e661c282c69c38e52235a9f55544d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "path": "tools/lib/council_expense_funding.mjs",
+      "symbol": "buildCouncilExpenseFunding",
+      "input_scale": {
+        "max_rows": 70000,
+        "unit": "funding award rows"
+      },
+      "budget": {
+        "value": 16000,
+        "unit": "ms"
+      },
+      "rationale": "Keep all award rows in deterministic name-key shards and tally the published dollar amounts and identity gaps.",
+      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 70000,
+        "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
+      },
+      "code_digest": "5311e7fe397508e19e222dd8bef5145464ccc98a1630e5bd51602a3ef27778f6"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "path": "tools/lib/council_expense_funding.mjs",
+      "symbol": "readCouncilExpenseFunding",
+      "input_scale": {
+        "max_rows": 70000,
+        "unit": "funding award rows"
+      },
+      "budget": {
+        "value": 16000,
+        "unit": "ms"
+      },
+      "rationale": "Check shard hashes, fiscal totals and worksheet row uniqueness before handing data to the index.",
+      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 70000,
+        "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
+      },
+      "code_digest": "b043ffa73917b86b9dca3a09b9d547d6932563df4031640810ac1e6a375aaecc"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "path": "tools/lib/organization_index_build.mjs",
+      "symbol": "buildIndex",
+      "input_scale": {
+        "max_rows": 360000,
+        "unit": "organization index contributions"
+      },
+      "budget": {
+        "value": 16000,
+        "unit": "ms"
+      },
+      "rationale": "Add published funding tax IDs to the existing identifier shards during offline index construction.",
+      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+      "recheck_trigger": {
+        "metric": "organization index contributions",
+        "threshold": 360000,
+        "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
+      },
+      "code_digest": "0be91658098f988bb75e7c53e8e0f7ca56571e2b1f565d936e47f027983e19a0"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "path": "tools/lib/organization_index_build.mjs",
+      "symbol": "<module>",
+      "input_scale": {
+        "max_rows": 360000,
+        "unit": "organization index contributions"
+      },
+      "budget": {
+        "value": 16000,
+        "unit": "ms"
+      },
+      "rationale": "Connect the offline organization index build to its shared entry decoder and identifier lookup contract.",
+      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+      "recheck_trigger": {
+        "metric": "organization index contributions",
+        "threshold": 360000,
+        "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
+      },
+      "code_digest": "2e2c0f99fb9e7ece8e5a0088e507f8c7ebdc0abd0ed547d1b8d0b89f5a50fc4f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "path": "tools/lib/organization_index_sources.mjs",
+      "symbol": "councilExpenseFundingContributions",
+      "input_scale": {
+        "max_rows": 70000,
+        "unit": "funding award rows"
+      },
+      "budget": {
+        "value": 16000,
+        "unit": "ms"
+      },
+      "rationale": "Validate each recipient tax identifier as a search key while preserving the source's printed value.",
+      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 70000,
+        "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
+      },
+      "code_digest": "eba798f1657be854c1973ed9398c61cc3430b974b30f60b3115f9b650a17bf26"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "path": "warehouse/lib/xlsx_cells.py",
+      "symbol": "worksheet_rows",
+      "input_scale": {
+        "max_rows": 70000,
+        "unit": "funding award rows"
+      },
+      "budget": {
+        "value": 16000,
+        "unit": "ms"
+      },
+      "rationale": "Read the cells of the first worksheet and expand shared strings and printed zero masks.",
+      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 70000,
+        "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
+      },
+      "code_digest": "9562e6c73a3a31c0dac960e9d01ebee6dc1a9a4fbca6a95951312bf8ed81f1de"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "path": "tools/lib/read_council_expense_funding.py",
+      "symbol": "read_workbook",
+      "input_scale": {
+        "max_rows": 70000,
+        "unit": "funding award rows"
+      },
+      "budget": {
+        "value": 16000,
+        "unit": "ms"
+      },
+      "rationale": "Check the publisher columns and parse each award row once with exact decimal amounts.",
+      "evidence_path": "docs/evidence/council-expense-funding-compute.json",
+      "evidence_digest": "dc5baa3ea1b4f4425c3d3287d1fc6e96be7eccdeb91d055e8c334f444f63e70b",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 70000,
+        "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
+      },
+      "code_digest": "f16355da6b216bbfc413f45da5df5a762bdb19f95c2911a7acbea57d0dd38467"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
       "input_scale": {
         "max_files": 8,
         "unit": "dataset files"
@@ -4463,7 +4785,7 @@
       },
       "evidence_digest": "fd78d3a519db261cfdd81b2bea746d1a1936f4ded7166cf6ce83efa577e4f354",
       "expires_at": "2027-12-31",
-      "code_digest": "a538008fbf898bf6dde60a715d9c3a08e617ec8969989b44f62f94e34c83bb06"
+      "code_digest": "11991c8982c3303482b1b048d20a0d799e3c03b4a8860ce92e832819573ca8ba"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4511,7 +4833,7 @@
       },
       "evidence_digest": "96505d08870f18d7da0ec8139dae4accca9c9c9691d91cf13809a87ff373bc62",
       "expires_at": "2027-12-31",
-      "code_digest": "6caa9429ecd7ff2e6686b35f84b82dc7b6ee425407699680e243e9be7a11aec0"
+      "code_digest": "6bd1d84290a10f4b3bd8105ca790e82fde890b535f50d2f4830fbb3b4e1eaf86"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

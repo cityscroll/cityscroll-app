@@ -1,0 +1,87 @@
+name: City Council expense funding refresh
+
+on:
+  schedule:
+    - cron: "37 8 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: council-expense-funding-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore the last verified workbooks
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          run_id="$(gh api --method GET "repos/${GH_REPO}/actions/artifacts" \
+            -f name=council-expense-funding-workbooks -F per_page=1 \
+            --jq '.artifacts[0] | select(.expired == false) | .workflow_run.id')"
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --name council-expense-funding-workbooks \
+              --dir .artifacts/first-class-inputs/council-expense-funding
+          fi
+      - name: Acquire and verify the published workbooks
+        id: refresh
+        run: |
+          node tools/build_council_expense_funding.mjs --receipt-out .artifacts/council-expense-funding/acquisition_receipt.json
+          node tools/build_council_expense_funding.mjs --check
+          changed="$(git ls-files --modified --deleted --others --exclude-standard)"
+          if [ -n "$changed" ]; then
+            printf 'Unexpected generated files:\n%s\n' "$changed" >&2
+            exit 1
+          fi
+      - name: Record the source-health observation
+        if: always() && steps.refresh.outcome != 'skipped'
+        run: |
+          {
+            echo '### City Council expense funding'
+            echo
+            echo '```json'
+            cat .artifacts/council-expense-funding/acquisition_receipt.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the source-health observation
+        if: always() && steps.refresh.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: council-expense-funding-source-health
+          path: .artifacts/council-expense-funding/acquisition_receipt.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Keep the last verified workbooks
+        if: always() && steps.refresh.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: council-expense-funding-workbooks
+          path: .artifacts/first-class-inputs/council-expense-funding/*.xlsx
+          if-no-files-found: ignore
+          retention-days: 90
+      - name: Keep the verified build
+        uses: actions/upload-artifact@v4
+        with:
+          name: council-expense-funding
+          path: site/data/council_expense_funding
+          if-no-files-found: error
+          retention-days: 14

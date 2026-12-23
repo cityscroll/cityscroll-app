@@ -42,6 +42,7 @@ COMPACT_CALENDAR_HOST_IDS = (
 
 SNAKE_CASE = re.compile(r"\b[a-z]+(?:_[a-z0-9]+)+\b")
 PUBLIC_URL = re.compile(r"\bhttps?://[^\s<>\"\']+", re.I)
+PUBLIC_DATA_URL = re.compile(r"(?<![\w/])/data/[a-z0-9][a-z0-9_-]*\.json(?![\w/-]|\.\w)")
 LEAK_PATTERNS = (
     (
         "unavailable_debug_copy",
@@ -245,8 +246,8 @@ def matching_exception(finding: dict[str, str], entries: list[dict[str, Any]]) -
 
 def findings_for_text(text: str, surface: dict[str, str], entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
     findings: list[dict[str, Any]] = []
-    # Published URLs contain identifiers too; those are destinations, not UI schema labels.
-    schema_text = PUBLIC_URL.sub("", text)
+    # Public destinations include publisher URLs and same-site dataset files.
+    schema_text = PUBLIC_DATA_URL.sub(" ", PUBLIC_URL.sub(" ", text))
     for term in sorted(set(SNAKE_CASE.findall(schema_text))):
         finding: dict[str, Any] = {**surface, "category": "implementation_schema", "term": term}
         finding["exception_id"] = matching_exception(finding, entries)

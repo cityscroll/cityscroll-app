@@ -1188,6 +1188,27 @@ function boardMinutesAcquisitionReceipts(root) {
   }
 }
 
+function councilFundingAcquisitionReceipts(root) {
+  const sourceId = "council-expense-funding";
+  const paths = [
+    "docs/evidence/council-expense-funding-acquisition.json",
+    ".artifacts/council-expense-funding/acquisition_receipt.json",
+  ];
+  const receipts = new Map();
+  for (const path of paths) {
+    const file = join(root, path);
+    if (!existsSync(file)) continue;
+    const receipt = assertAcquisitionReceipt(readJson(file), { sourceIds: new Set([sourceId]) });
+    if (receipts.has(receipt.run_id)) continue;
+    receipts.set(receipt.run_id, {
+      ...receipt, source_id: sourceId, path,
+      adapter: "council-expense-funding-refresh",
+      exact_error: receipt.failure_message || null,
+    });
+  }
+  return [...receipts.values()];
+}
+
 function passportIngestMetaFile(root) {
   const path = join(root, "warehouse/receipts/proof/passport_d1_ingest_meta_latest.json");
   if (!existsSync(path)) return null;
@@ -1215,6 +1236,8 @@ export function loadSourceHealthInputs(root, registry, options = {}) {
       ...iboFiscalHistoryReceipts(root),
       ...aboRuntime.acquisitions,
       ...boardMinutesAcquisitionReceipts(root),
+      ...(registry.contracts?.some(({ id }) => id === "council-expense-funding")
+        ? councilFundingAcquisitionReceipts(root) : []),
     ],
     serveObservations: [
       ...serveObservations(root, registry),

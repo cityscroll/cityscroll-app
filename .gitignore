@@ -292,6 +292,8 @@ site/data/land_project_catalog.json
 site/data/legislative_matter_lookup.json
 site/data/lobbying_filings/
 site/data/.lobbying_filings.*
+site/data/council_expense_funding/
+site/data/.council_expense_funding.*
 site/data/mih_project_lookup.json
 site/data/mta_plan_holders.json
 site/data/notice_context_lookup.json

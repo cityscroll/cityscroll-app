@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.source_vintage_observations.v1",
   "generated_at": "2026-12-23T14:25:27.828Z",
-  "contract_count": 76,
+  "contract_count": 77,
   "observations": [
     {
       "source_id": "abo-local-authorities",
@@ -677,6 +677,37 @@
       },
       "expected_cadence": "Updated when community district lines are redrawn or geometry is corrected",
       "expected_lag_tolerance_days": 730,
+      "current_lag": {
+        "value": null,
+        "unit": null,
+        "basis": null
+      },
+      "downstream_consumer_ids": [],
+      "alternate_source_ids": []
+    },
+    {
+      "source_id": "council-expense-funding",
+      "source_family": null,
+      "observed_coverage": {
+        "max_fiscal_year": null,
+        "max_date": null,
+        "fiscal_year_count": null,
+        "row_count": null,
+        "basis": null
+      },
+      "publisher_vintage": null,
+      "publisher_vintage_basis": null,
+      "publisher_last_updated_at": null,
+      "publisher_last_update_basis": null,
+      "cityscroll_retrieval": {
+        "status": "succeeded",
+        "retrieved_at": "2026-12-23T12:13:06.148Z",
+        "receipt_ref": null,
+        "receipt_schema": "cityscroll.source_acquisition_receipt.v1",
+        "run_id": "council-expense-funding:2026-12-23T12:13:06.148Z"
+      },
+      "expected_cadence": "Workbooks by fiscal year, revised as the Council updates award disclosures",
+      "expected_lag_tolerance_days": 14,
       "current_lag": {
         "value": null,
         "unit": null,

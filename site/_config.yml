@@ -101,6 +101,7 @@ exclude:
   - data/land_project_catalog.json
   - data/legislative_matter_lookup.json
   - data/lobbying_filings
+  - data/council_expense_funding
   - data/mih_project_lookup.json
   - data/mta_plan_holders.json
   - data/notice_context_lookup.json

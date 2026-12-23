@@ -14,6 +14,7 @@ export const SOURCES = Object.freeze([
   { id: "irs_eo_bmf_ny", code: "irs", kind: "register", label: "IRS Exempt Organizations Business Master File, New York", url: "https://www.irs.gov/pub/irs-soi/eo_ny.csv", engine_artifact: "site/data/irs_eo_bmf_ny/manifest.json", has_amounts: false },
   { id: "nys_dol_contractor_registry", code: "dol", kind: "register", label: "NYS Department of Labor Contractor Registry (data.ny.gov i4jv-zkey)", url: "https://data.ny.gov/d/i4jv-zkey", engine_artifact: "site/data/nys_dol_contractor_registry/manifest.json", has_amounts: false },
   { id: "nyc_sca_prequalified_firms", code: "sca", kind: "register", label: "NYC School Construction Authority Prequalified Firms (NYC Open Data szkz-syh6)", url: "https://data.cityofnewyork.us/d/szkz-syh6", engine_artifact: "site/data/nyc_sca_prequalified_firms/manifest.json", has_amounts: false },
+  { id: "council_expense_funding", code: "cef", kind: "city_funding", label: "City Council expense funding", url: "https://rnd.council.nyc.gov/expense_funding/", engine_artifact: "site/data/council_expense_funding/manifest.json", has_amounts: true },
 ]);
 export const SOURCE_IDS = Object.freeze(SOURCES.map((s) => s.id));
 export const CITY_AWARD_SOURCES = Object.freeze(SOURCES.filter((s) => s.kind === "city_award").map((s) => s.id));
@@ -40,8 +41,15 @@ export const IDENTIFIER_SOURCES = Object.freeze({
   irs_eo_bmf_ny: "ein",
   nys_dol_contractor_registry: "dol",
   nyc_sca_prequalified_firms: "sca",
+  council_expense_funding: "tax_id",
 });
-export const IDENTIFIER_KINDS = Object.freeze(Object.values(IDENTIFIER_SOURCES));
+// Both published tax identifiers support the public EIN query. Entry fields
+// stay source-specific so an award ID never supplies an IRS record reference.
+export function identifierLookupKind(sourceId) {
+  const kind = IDENTIFIER_SOURCES[sourceId];
+  return kind === "tax_id" ? "ein" : kind;
+}
+export const IDENTIFIER_KINDS = Object.freeze([...new Set(Object.keys(IDENTIFIER_SOURCES).map(identifierLookupKind))]);
 
 /** Same FNV-1a 32-bit hash the engine uses for vendor-profile buckets (worker/src/vendor_profile.mjs:50). */
 export function fnv1a(text) {

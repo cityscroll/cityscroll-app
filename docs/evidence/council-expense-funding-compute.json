@@ -1,0 +1,40 @@
+{
+  "schema": "cityscroll.compute-policy-evidence.v1",
+  "scope": "Five offline runs on Node 22.23.3. Each run replays the six published workbooks from memory, extracts and validates the first worksheets in Python, rebuilds and verifies the funding files, then rebuilds the organization index with those files and the retained engine and register inputs. Network time is excluded. Peak memory is the Node process high-water mark.",
+  "input": "Fiscal years 2022 through 2027, captured December 23, 2026. The digest covers those workbooks in fiscal order, the retained Council person roster, and the engine snapshot files and register manifests in organization-index source order.",
+  "output": {
+    "funding_rows": 66621,
+    "workbooks": 6,
+    "roster_people": 215,
+    "funding_shards": 256,
+    "largest_funding_shard_bytes": 1086792,
+    "organization_index_contributions": 345801,
+    "organization_index_entries": 162527,
+    "organizations_in_funding_source": 3582
+  },
+  "measurement": {
+    "method": "within_budget",
+    "unit": "ms",
+    "revisions": {
+      "candidate_tree": "32be31b42374acd8ca4c5ab1ecc5850e0b18e7dd"
+    },
+    "engine_counts": {
+      "javascript": 1,
+      "python": 6
+    },
+    "errors": 0,
+    "samples": [
+      15071,
+      12065,
+      11092,
+      11843,
+      11196
+    ],
+    "median": 11843,
+    "peak_memory": {
+      "value": 1529712,
+      "unit": "KiB"
+    },
+    "input_digest": "2ec51388438365b0fa6bf8dc4c7fa9e5bef537974c0ff74d35dcf451f1797018"
+  }
+}
