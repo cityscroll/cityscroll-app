@@ -45,9 +45,9 @@ import { fileURLToPath } from "node:url";
 import { fetchAndStoreDocument } from "../warehouse/lib/seqra_document_fetcher.mjs";
 import {
   assessPageQuality,
-  extractHtmlText,
   summarizeDocumentExtractionQuality,
-} from "../warehouse/lib/seqra_document_extraction.mjs";
+} from "../warehouse/lib/document_processing.mjs";
+import { extractHtmlText } from "../warehouse/lib/seqra_document_extraction.mjs";
 import { classifyDocumentType, classifySupersession } from "../warehouse/lib/seqra_document_classifier.mjs";
 import { buildCoverageGapStatement, summarizeMissingOlderMaterial } from "../warehouse/lib/seqra_document_coverage_gaps.mjs";
 import { buildDiscoveredManifestEntry, buildReviewDocumentManifest, markManifestEntryFetched } from "../warehouse/lib/seqra_document_manifest.mjs";

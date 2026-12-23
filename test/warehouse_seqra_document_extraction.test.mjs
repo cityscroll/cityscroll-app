@@ -38,11 +38,11 @@ describe("seqra_document_extraction: measureExtractionQuality", () => {
 });
 
 describe("seqra_document_extraction: assessPageQuality", () => {
-  it("reports measured: false (never a fabricated score) when there is no text layer and no OCR engine", () => {
+  it("reports measured: false (never a fabricated score) when a page was not read", () => {
     const result = assessPageQuality({ text: "", ocrRequired: true, ocrAttempted: false, ocrEngineAvailable: false });
     assert.equal(result.measured, false);
     assert.equal(result.score, null);
-    assert.match(result.reasons[0], /no OCR engine is available/);
+    assert.match(result.reasons[0], /was not read/);
   });
 
   it("reports measured: true for a page with a real text layer", () => {

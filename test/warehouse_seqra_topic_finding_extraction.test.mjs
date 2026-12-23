@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { evaluateThresholdFinding, extractTopicFindingsFromDocument, extractTopicFindingsFromPage } from "../warehouse/lib/seqra_topic_finding_extraction.mjs";
+import { evaluateThresholdFinding, extractTopicFindingsFromDocument, extractTopicFindingsFromPage, holdBackOcrOnlyFigures } from "../warehouse/lib/seqra_topic_finding_extraction.mjs";
 import { TOPIC_DEIS_FIXTURE, TOPIC_EXTRACTION_REVIEW_KEY } from "../warehouse/fixtures/seqra-ceqr-access/sample_topic_extraction_fixtures.mjs";
 
 const CONTEXT = Object.freeze({
@@ -96,5 +96,29 @@ describe("seqra_topic_finding_extraction: low-quality page caps confidence (feed
     const airQuality = findings.find((f) => f.technical_topic === "air_quality");
     assert.ok(airQuality);
     assert.ok(airQuality.confidence < 0.6, `expected a low-quality-capped confidence, got ${airQuality.confidence}`);
+  });
+});
+
+describe("seqra_topic_finding_extraction: a figure read only from a scan is marked and not decided", () => {
+  it("publishes the OCR mark and holds the comparison back", () => {
+    const text = "Transportation. The intersection would see 48 seconds of delay, which exceeds the threshold.";
+    const findings = extractTopicFindingsFromPage({
+      pageNumber: 4,
+      text,
+      context: { ...CONTEXT, pageMethod: "ocr" },
+    });
+    const threshold = findings.find((f) => f.finding_type === "threshold_comparison" && f.normalized_value != null);
+    assert.ok(threshold);
+    assert.equal(threshold.reading_method, "ocr");
+    assert.equal(threshold.normalized_value, 48);
+    const evaluation = evaluateThresholdFinding(threshold);
+    assert.equal(evaluation.status, "ocr_only_held_back");
+    assert.equal(evaluation.exceeds_threshold, null);
+    const held = holdBackOcrOnlyFigures(findings);
+    assert.equal(held.held_back, 1);
+    const sameOnTextLayer = extractTopicFindingsFromPage({ pageNumber: 4, text, context: CONTEXT });
+    const released = holdBackOcrOnlyFigures(findings, sameOnTextLayer);
+    assert.equal(released.held_back, 0);
+    assert.equal(evaluateThresholdFinding({ ...threshold, reading_method: "text_layer" }).exceeds_threshold === null, false);
   });
 });

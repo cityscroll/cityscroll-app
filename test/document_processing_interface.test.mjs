@@ -290,13 +290,13 @@ describe("A6: SEQRA-04's binding reproduces its historical receipt shape through
 // A7: no optical-recognition engine; unreadable pages reported unreadable
 // ---------------------------------------------------------------------------
 
-describe("A7: the absent optical-recognition engine is explicit; unreadable pages are never scored as read", () => {
-  it("states the OCR-engine absence explicitly and never fabricates a score for an unreadable page", () => {
+describe("A7: a page that was not read is explicit; unreadable pages are never scored as read", () => {
+  it("states that the page was not read and never fabricates a score", () => {
     const result = assessPageQuality({ text: "", ocrRequired: true, ocrAttempted: false, ocrEngineAvailable: false });
     assert.equal(result.measured, false);
     assert.equal(result.score, null);
     assert.equal(result.quality_state, "unknown");
-    assert.match(result.reasons[0], /no OCR engine is available/);
+    assert.match(result.reasons[0], /was not read/);
   });
 
   it("distinguishes an unreadable page from a genuinely empty extraction with no OCR requirement", () => {

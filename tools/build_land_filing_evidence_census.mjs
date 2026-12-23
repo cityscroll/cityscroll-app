@@ -21,7 +21,6 @@
  */
 
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync, gzipSync } from "node:zlib";
 import path from "node:path";
@@ -36,6 +35,64 @@ import {
   ADMIN_CODE_25_118_SOURCE,
 } from "../warehouse/lib/land_filing_evidence_census.mjs";
 import { documentProxyUrl } from "../worker/src/lib/zap_outcomes.mjs";
+import { detectFileKind, readDocument } from "../warehouse/lib/document_reader.mjs";
+import { assertOcrBinariesAvailable } from "../warehouse/lib/selective_ocr.mjs";
+
+/** New OCR pages one refresh may run. Cached pages do not spend this budget. */
+export const LAND_FILING_MAX_OCR_PAGES = 40;
+
+/** Byte length of the text-layer layout, the same bytes `pdftotext -layout` prints. */
+export function textLayerLayoutBytes(reading) {
+  if (!reading || reading.kind !== "pdf" || reading.status === "failed" || reading.status === "unsupported") return null;
+  const parts = (reading.pages || []).map((page) => (typeof page.layout_text === "string" ? page.layout_text : ""));
+  let raw = parts.join("\f");
+  if (reading.layout_ends_with_form_feed) raw += "\f";
+  return Buffer.byteLength(raw, "utf8");
+}
+
+/**
+ * Read one filing PDF. Text-layer metrics stay the layout bytes. OCR pages
+ * are listed apart and never folded into those bytes.
+ */
+export async function measureLandFilingPdf(bytes, { cacheDir = null, budget = { remaining: LAND_FILING_MAX_OCR_PAGES }, readImpl = readDocument } = {}) {
+  const before = budget.remaining;
+  const reading = await readImpl({
+    bytes,
+    cacheDir,
+    ocr: {
+      mode: "flagged",
+      maxNewPages: Math.max(0, before),
+      shouldContinue: () => budget.remaining > 0,
+    },
+  });
+  const ran = reading.cache?.ocr_pages_run || 0;
+  budget.remaining = Math.max(0, before - ran);
+  const layoutBytes = textLayerLayoutBytes(reading);
+  if (layoutBytes == null) {
+    return {
+      pages: null,
+      extracted_text_bytes: null,
+      extracted_text_excerpt: null,
+      method: "not_read",
+      pages_read_by_ocr: [],
+      pages_ocr_pending: reading.ocr_pending_pages || [],
+      pages_without_text: reading.counts?.pages_without_text ?? null,
+      reason: reading.reason || reading.status || "not_read",
+    };
+  }
+  const ocrPages = reading.ocr_applied_pages || [];
+  const excerpt = (reading.pages || []).map((page) => (typeof page.layout_text === "string" ? page.layout_text : "")).join("\f").slice(0, 600);
+  return {
+    pages: reading.page_count,
+    extracted_text_bytes: layoutBytes,
+    extracted_text_excerpt: excerpt,
+    method: ocrPages.length ? "ocr" : "text_layer",
+    pages_read_by_ocr: ocrPages,
+    pages_ocr_pending: reading.ocr_pending_pages || [],
+    pages_without_text: reading.counts?.pages_without_text ?? 0,
+    reason: reading.reason || null,
+  };
+}
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OBSERVATION = path.join(ROOT, "warehouse/fixtures/land-filing-census/observation.v1.json.gz");
@@ -260,7 +317,7 @@ async function refreshSoda() {
   return soda;
 }
 
-async function refreshStatuteSources() {
+async function refreshStatuteSources(ocrBudget) {
   let attempts = 0;
   let failures = 0;
 
@@ -281,13 +338,19 @@ async function refreshStatuteSources() {
   await sleep(POLITE_DELAY_MS_SODA);
 
   let extractedExcerpt = null;
-  if (dcp.ok) {
-    try {
-      const text = execFileSync("pdftotext", ["-layout", path.join(ROOT, `${RAW_ROOT}/statute/rer-criteria.pdf`), "-"], { encoding: "utf8", maxBuffer: 10_000_000 });
-      extractedExcerpt = text.slice(0, 600);
-    } catch (error) {
-      extractedExcerpt = null;
-      dcp.fetch.warnings = [...(dcp.fetch.warnings || []), `pdftotext failed: ${String(error && error.message ? error.message : error)}`];
+  let criteriaReading = null;
+  if (dcp.ok && dcp.buf) {
+    if (detectFileKind(dcp.buf) !== "pdf") {
+      dcp.fetch.warnings = [...(dcp.fetch.warnings || []), "response was not a PDF"];
+    } else {
+      criteriaReading = await measureLandFilingPdf(dcp.buf, {
+        cacheDir: path.join(ROOT, RAW_ROOT, "reader-cache"),
+        budget: ocrBudget,
+      });
+      extractedExcerpt = criteriaReading.extracted_text_excerpt;
+      if (criteriaReading.method === "not_read") {
+        dcp.fetch.warnings = [...(dcp.fetch.warnings || []), `document not read: ${criteriaReading.reason}`];
+      }
     }
   }
 
@@ -307,6 +370,11 @@ async function refreshStatuteSources() {
       names_governing_law: DCP_RER_CRITERIA_SOURCE.names_governing_law,
       extracted_action_codes: RER_CRITERIA_ACTION_CODES,
       extracted_text_excerpt: extractedExcerpt,
+      ...(criteriaReading ? {
+        reading_method: criteriaReading.method,
+        pages_read_by_ocr: criteriaReading.pages_read_by_ocr,
+        pages_ocr_pending: criteriaReading.pages_ocr_pending,
+      } : {}),
     },
   };
 }
@@ -426,7 +494,7 @@ function selectDeepDiveDocuments(manifests) {
   return chosen.slice(0, DEEP_DIVE_DOC_CAP);
 }
 
-async function refreshDeepDive(manifests) {
+async function refreshDeepDive(manifests, ocrBudget) {
   const targets = selectDeepDiveDocuments(manifests);
   const documents = [];
   for (const doc of targets) {
@@ -441,22 +509,16 @@ async function refreshDeepDive(manifests) {
     await sleep(POLITE_DELAY_MS_DOC);
     let pages = null;
     let extractedTextBytes = null;
+    let reading = null;
     const contentType = fetchReceipt.content_type || "";
-    if (fetchReceipt.http_status === 200 && /pdf/i.test(contentType)) {
-      const absPath = path.join(ROOT, fetchReceipt.raw_object_path);
-      try {
-        const info = execFileSync("pdfinfo", [absPath], { encoding: "utf8" });
-        const m = info.match(/^Pages:\s+(\d+)/m);
-        pages = m ? Number(m[1]) : null;
-      } catch (error) {
-        // pdfinfo unavailable or file not a parseable PDF -- leave pages null.
-      }
-      try {
-        const text = execFileSync("pdftotext", ["-layout", absPath, "-"], { encoding: "utf8", maxBuffer: 50_000_000 });
-        extractedTextBytes = Buffer.byteLength(text, "utf8");
-      } catch (error) {
-        // scanned/encrypted/corrupt PDFs fail extraction -- leave null, not zero.
-      }
+    const looksLikePdf = contentType.toLowerCase().includes("pdf");
+    if (fetchReceipt.http_status === 200 && looksLikePdf && buf && detectFileKind(buf) === "pdf") {
+      reading = await measureLandFilingPdf(buf, {
+        cacheDir: path.join(ROOT, RAW_ROOT, "reader-cache"),
+        budget: ocrBudget,
+      });
+      pages = reading.pages;
+      extractedTextBytes = reading.extracted_text_bytes;
     }
     documents.push({
       project_id: doc.project_id,
@@ -468,20 +530,30 @@ async function refreshDeepDive(manifests) {
       http_status: fetchReceipt.http_status,
       content_type: contentType || null,
       byte_length: fetchReceipt.byte_count,
-      bytes_sha256: fetchReceipt.http_status === 200 ? fetchReceipt.content_hash.replace(/^sha256:/, "") : null,
+      bytes_sha256: fetchReceipt.http_status === 200 && fetchReceipt.content_hash.startsWith("sha256:")
+        ? fetchReceipt.content_hash.slice("sha256:".length)
+        : (fetchReceipt.http_status === 200 ? fetchReceipt.content_hash : null),
       pages,
       extracted_text_bytes: extractedTextBytes,
+      ...(reading ? {
+        reading_method: reading.method,
+        pages_read_by_ocr: reading.pages_read_by_ocr,
+        pages_ocr_pending: reading.pages_ocr_pending,
+        pages_without_text: reading.pages_without_text,
+      } : {}),
     });
   }
   return { documents };
 }
 
 async function refreshObservation() {
+  assertOcrBinariesAvailable();
+  const ocrBudget = { remaining: LAND_FILING_MAX_OCR_PAGES };
   const collectionStartedAt = new Date().toISOString();
   const soda = await refreshSoda();
-  const statuteSources = await refreshStatuteSources();
+  const statuteSources = await refreshStatuteSources(ocrBudget);
   const sample = await refreshSample();
-  const deepDive = await refreshDeepDive(sample.manifests);
+  const deepDive = await refreshDeepDive(sample.manifests, ocrBudget);
   const specimens = nominateSpecimens({
     manifests: sample.manifests,
     deepDiveDocs: deepDive.documents,
@@ -543,30 +615,33 @@ function build(observation) {
   return buildLandFilingEvidenceCensusReceipt(observation);
 }
 
-const args = new Set(process.argv.slice(2));
-const validFlags = new Set(["--refresh", "--check"]);
-for (const arg of args) {
-  if (!validFlags.has(arg)) throw new Error("Usage: node tools/build_land_filing_evidence_census.mjs [--refresh|--check]");
-}
-if (args.has("--check") && args.has("--refresh")) throw new Error("Choose --refresh or --check, not both");
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectRun) {
+  const args = new Set(process.argv.slice(2));
+  const validFlags = new Set(["--refresh", "--check"]);
+  for (const arg of args) {
+    if (!validFlags.has(arg)) throw new Error("Usage: node tools/build_land_filing_evidence_census.mjs [--refresh|--check]");
+  }
+  if (args.has("--check") && args.has("--refresh")) throw new Error("Choose --refresh or --check, not both");
 
-let observation;
-if (args.has("--refresh")) {
-  observation = await refreshObservation();
-  mkdirSync(path.dirname(OBSERVATION), { recursive: true });
-  writeFileSync(OBSERVATION, gzipSync(Buffer.from(stringify(observation), "utf8"), { level: 9 }));
-  console.log(`wrote ${path.relative(ROOT, OBSERVATION)}`);
-} else {
-  observation = JSON.parse(gunzipSync(readFileSync(OBSERVATION)).toString("utf8"));
-}
+  let observation;
+  if (args.has("--refresh")) {
+    observation = await refreshObservation();
+    mkdirSync(path.dirname(OBSERVATION), { recursive: true });
+    writeFileSync(OBSERVATION, gzipSync(Buffer.from(stringify(observation), "utf8"), { level: 9 }));
+    console.log(`wrote ${path.relative(ROOT, OBSERVATION)}`);
+  } else {
+    observation = JSON.parse(gunzipSync(readFileSync(OBSERVATION)).toString("utf8"));
+  }
 
-const next = stringify(build(observation));
-if (args.has("--check")) {
-  const current = readFileSync(RECEIPT, "utf8");
-  if (current !== next) throw new Error(`${path.relative(ROOT, RECEIPT)} is stale; run the builder`);
-  console.log("land filing evidence census receipt OK");
-} else {
-  mkdirSync(path.dirname(RECEIPT), { recursive: true });
-  writeFileSync(RECEIPT, next);
-  console.log(`wrote ${path.relative(ROOT, RECEIPT)}`);
+  const next = stringify(build(observation));
+  if (args.has("--check")) {
+    const current = readFileSync(RECEIPT, "utf8");
+    if (current !== next) throw new Error(`${path.relative(ROOT, RECEIPT)} is stale; run the builder`);
+    console.log("land filing evidence census receipt OK");
+  } else {
+    mkdirSync(path.dirname(RECEIPT), { recursive: true });
+    writeFileSync(RECEIPT, next);
+    console.log(`wrote ${path.relative(ROOT, RECEIPT)}`);
+  }
 }

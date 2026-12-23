@@ -26,10 +26,10 @@
  * namespace, parser version, receipt schema, document-type patterns,
  * supersession pairing) are parameters, not conditionals.
  *
- * No optical-recognition engine exists behind this interface: a page with no
- * usable text and no OCR engine available is reported `measured: false`,
- * never scored as though it had been read. Adding an OCR engine is a
- * separate decision and a separate card.
+ * A page with no usable text that this call did not read is reported
+ * `measured: false`, never scored as though it had been read. The shared
+ * document reader is what reads a scan. This interface only scores text
+ * it is given.
  */
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -319,7 +319,7 @@ export function measureExtractionQuality(text) {
 
 /**
  * Assess one extracted page, distinguishing "measured and clean/garbled"
- * from "not measured because no text and no OCR engine was available" -- the
+ * from "not measured because the page was not read" -- the
  * two must never be conflated: a low-quality extraction must be
  * identifiable downstream, which requires knowing *why* a page has no usable
  * text, not just that it doesn't.
@@ -334,7 +334,7 @@ export function assessPageQuality({ text, ocrRequired = false, ocrAttempted = fa
         method: null,
         quality_state: "unknown",
         score: null,
-        reasons: ["page has no PDF text layer and no OCR engine is available in this environment; this interface exposes the per-page contract, a separate decision and card would supply an engine"],
+        reasons: ["page has no text layer and was not read"],
       };
     }
     return { measured: true, ocr_used: ocrAttempted, method: ocrAttempted ? "ocr" : "pdf_text_layer", quality_state: "low", score: 0, reasons: ["extracted text is empty"] };
