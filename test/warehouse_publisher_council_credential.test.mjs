@@ -241,6 +241,12 @@ test("the scheduled publisher enables the estate file for the Council refresh on
       ].map(([id, public_artifact_path]) => ({ id, public_artifact_path })),
     }));
     put("tools/hydrate_r2_inputs.mjs", "");
+    // The delivery tail advances the served SBS pin before the rebuild; this
+    // checkout carries the tool and a pin it leaves unchanged.
+    put("tools/hydrate_org_entity_geo_release.mjs", `
+      if (!process.argv.includes("--advance-served-sbs-pin") || !process.argv.includes("--disposable-tree")) process.exit(2);
+    `);
+    put("ops/first-class-refresh/org-entity-geo-release-pin.json", '{"release":"current"}\n');
     put("tools/build_shared_procurement_read_model.mjs", "");
     put("ops/first-class-refresh/rebuild-committed-read-models.mjs", `
       import { writeFileSync } from "node:fs";

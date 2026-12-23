@@ -1,7 +1,5 @@
 #!/usr/bin/env node
-// Names every first-class artifact that has passed its declared warning age
-// but has not yet reached its hard maximum, so the owner alert rail can raise
-// something before that maximum breaks a production deploy.
+// Names first-class artifacts with unknown age or an age past the warning threshold.
 //
 // The scheduled first-class refresh already retries daily, and a broken
 // refresh loop already gets its own issue from tools/first_class_refresh_health.mjs.
@@ -29,21 +27,25 @@ export const WARNING_AGE_FINDINGS_PATH = ".artifacts/first-class-freshness-warni
  * Recomputed from age against the artifact's own declared warning_age_hours,
  * not read off freshness_state: "degraded" also covers a failed acquisition
  * or a degraded source-health status this run, which already raise their own
- * findings. This is specifically "has this artifact been aging past its
- * warning window", independent of why it might also be degraded today.
+ * findings. Keep the report's path order and surface missing age alongside
+ * measured ages between the warning and hard limits.
  */
 export function warningAgeFindings(report, registry) {
   const byId = new Map((registry?.first_class_artifacts || []).map((artifact) => [artifact.id, artifact]));
   return (report?.surfaces || [])
-    .filter((surface) => !["stale", "unavailable"].includes(surface.freshness_state))
-    .map((surface) => ({ surface, artifact: byId.get(surface.id) }))
-    .filter(({ artifact }) => artifact)
-    .filter(({ surface, artifact }) => surface.age_hours != null && surface.age_hours > Number(artifact.warning_age_hours))
-    .map(({ surface, artifact }) => (
-      `${surface.public_artifact_path}: age ${Math.round(surface.age_hours)}h has passed its ${artifact.warning_age_hours}h warning age ` +
-      `(hard maximum ${artifact.hard_maximum_age_hours}h; vintage ${surface.source_vintage || "unknown"})`
-    ))
-    .sort();
+    .flatMap((surface) => {
+      const artifact = byId.get(surface.id);
+      if (!artifact) return [];
+      if (surface.age_hours == null) {
+        return [`${surface.public_artifact_path}: freshness age could not be measured (vintage unknown)`];
+      }
+      if (["stale", "unavailable"].includes(surface.freshness_state)
+        || !(surface.age_hours > Number(artifact.warning_age_hours))) return [];
+      return [
+        `${surface.public_artifact_path}: age ${Math.round(surface.age_hours)}h has passed its ${artifact.warning_age_hours}h warning age ` +
+        `(hard maximum ${artifact.hard_maximum_age_hours}h; vintage ${surface.source_vintage || "unknown"})`,
+      ];
+    });
 }
 
 function readJson(path) {

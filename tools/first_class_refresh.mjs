@@ -502,7 +502,7 @@ export function buildFirstClassFreshnessReport(registry, options = {}) {
       owning_builder: artifact.owning_builder,
       production_evidence_field: artifact.production_evidence_field,
       production_freshness_gate: productionFreshnessGate(artifact),
-      source_health_status: sourceHealth,
+      source_health_status: ageHours == null && sourceHealth === "Healthy" ? "UNKNOWN" : sourceHealth,
       disclosure,
     };
   }).sort((left, right) => left.public_artifact_path.localeCompare(right.public_artifact_path));
@@ -587,13 +587,19 @@ export function dueSlackHours(cadenceHours) {
   return Math.min(DUE_SLACK_HOURS, Number(cadenceHours) * 0.1);
 }
 
-export function selectedArtifactsForRun(registry, root, now, all, tier = "all", datasetIds = null) {
+function planningSource(root, artifact, servedVintages) {
+  return servedVintages && artifact.freshness_source === "served_release"
+    ? effectiveArtifactSource(root, artifact, servedVintages)
+    : artifactSource(root, artifact);
+}
+
+export function selectedArtifactsForRun(registry, root, now, all, tier = "all", datasetIds = null, servedVintages = null) {
   const tier1Ids = tier === "all" ? null : loadTier1RefreshArtifactIds(root, registry);
   return (registry.first_class_artifacts || []).filter((artifact) => {
     if (datasetIds && !datasetIds.has(artifact.id)) return false;
     if (!matchesTier(artifact.id, tier, tier1Ids)) return false;
     if (all) return true;
-    const source = artifactSource(root, artifact);
+    const source = planningSource(root, artifact, servedVintages);
     if (!source.vintage) return true;
     const cadence = Number(artifact.normal_refresh_cadence_hours);
     return Date.parse(now) - Date.parse(source.vintage) >= (cadence - dueSlackHours(cadence)) * 3_600_000;
@@ -1269,6 +1275,8 @@ function main(argv = process.argv.slice(2)) {
   if (!FIRST_CLASS_REFRESH_TIERS.includes(tier)) {
     throw new Error(`unknown first-class refresh tier: ${tier}`);
   }
+  const servedVintagesPath = option(argv, "--served-vintages");
+  const servedVintages = servedVintagesPath ? readJson(resolve(root, servedVintagesPath)) : null;
   let datasetIds = null;
   if (argv.includes("--datasets")) {
     if ((!argv.includes("--run-due") && !argv.includes("--list-due")) || argv.includes("--run-all")) {
@@ -1284,7 +1292,7 @@ function main(argv = process.argv.slice(2)) {
     // Read-only rehearsal: report what a refresh run would select, run nothing.
     // determinism-lint: allow clock the due list is evaluated against the caller's production instant
     const now = validInstant(option(argv, "--now", new Date().toISOString()));
-    const due = selectedArtifactsForRun(registry, root, now, argv.includes("--run-all"), tier, datasetIds);
+    const due = selectedArtifactsForRun(registry, root, now, argv.includes("--run-all"), tier, datasetIds, servedVintages);
     console.log(JSON.stringify({
       schema: FIRST_CLASS_DUE_LIST_SCHEMA,
       generated_at: now,
@@ -1295,7 +1303,7 @@ function main(argv = process.argv.slice(2)) {
         id: artifact.id,
         public_artifact_path: artifact.public_artifact_path,
         source_contract_id: artifact.source_contract_id,
-        source_vintage: artifactSource(root, artifact).vintage,
+        source_vintage: planningSource(root, artifact, servedVintages).vintage,
         normal_refresh_cadence_hours: Number(artifact.normal_refresh_cadence_hours),
         acquisition_command: artifact.acquisition_command,
         builder_command: artifact.builder_command,
@@ -1321,13 +1329,20 @@ function main(argv = process.argv.slice(2)) {
     const isolatePaths = isolated
       ? readJson(join(root, "ops/first-class-refresh/committed-read-models.json")).published_paths.map(entry => entry.path)
       : null;
+    // determinism-lint: allow clock scheduled acquisition uses the same instant for planning and execution
+    const now = option(argv, "--now", new Date().toISOString());
+    let all = argv.includes("--run-all");
+    if (servedVintages && !all) {
+      const due = selectedArtifactsForRun(registry, root, now, false, tier, datasetIds, servedVintages);
+      datasetIds = new Set(due.map(({ id }) => id));
+      all = true;
+    }
     refreshReceipt = runRefreshCommands(registry, {
       isolatePaths,
       releasePins: isolated ? hostedReleasePins(root) : undefined,
       root,
-      // determinism-lint: allow clock scheduled acquisition receipts record the production run instant outside check-only mode
-      now: option(argv, "--now", new Date().toISOString()),
-      all: argv.includes("--run-all"),
+      now,
+      all,
       // The default rail runs every due artifact, which is what the
       // warehouse-backed refresh rail relies on. A caller on GitHub-hosted
       // runners passes `--rail hosted` so it never attempts an acquisition a
@@ -1355,9 +1370,6 @@ function main(argv = process.argv.slice(2)) {
       ? readJson(join(root, "site/data/source_health_observations.json")) : null;
     const receiptPath = resolve(root, option(argv, "--receipt", relative(root, RECEIPT_PATH)));
     if (!refreshReceipt && existsSync(receiptPath)) refreshReceipt = readJson(receiptPath);
-    const servedVintagesPath = option(argv, "--served-vintages", "");
-    const servedVintagesFile = servedVintagesPath ? resolve(root, servedVintagesPath) : "";
-    const servedVintages = servedVintagesFile && existsSync(servedVintagesFile) ? readJson(servedVintagesFile) : null;
     const report = buildFirstClassFreshnessReport(registry, {
       root,
       observations,

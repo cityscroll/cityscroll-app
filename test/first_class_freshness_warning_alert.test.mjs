@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { warningAgeFindings } from "../tools/first_class_freshness_warning_alert.mjs";
+import { buildFirstClassFreshnessReport } from "../tools/first_class_refresh.mjs";
 
 const REGISTRY = {
   first_class_artifacts: [
@@ -13,6 +14,26 @@ const REGISTRY = {
 function report(surfaces) {
   return { surfaces };
 }
+
+test("an unmeasurable served release raises a finding despite healthy source observations", () => {
+  const artifact = {
+    id: "certified-businesses",
+    public_artifact_path: "site/data/certified-businesses.json",
+    source_contract_id: "business-list",
+    freshness_source: "served_release",
+    normal_refresh_cadence_hours: 336,
+    warning_age_hours: 720,
+    hard_maximum_age_hours: 1440,
+  };
+  const registry = { first_class_artifacts: [artifact] };
+  const report = buildFirstClassFreshnessReport(registry, {
+    now: "2026-12-22T14:00:00.000Z",
+    observations: { observations: [{ source_id: "business-list", health: { status: "Healthy" } }] },
+  });
+  assert.equal(report.surfaces[0].age_hours, null);
+  assert.notEqual(report.surfaces[0].source_health_status, "Healthy");
+  assert.match(warningAgeFindings(report, registry)[0], /certified-businesses\.json: freshness age could not be measured/);
+});
 
 test("an artifact past its warning age but still under the hard maximum raises a finding", () => {
   const findings = warningAgeFindings(
@@ -34,9 +55,7 @@ test("an artifact inside its warning age raises nothing", () => {
   assert.deepEqual(findings, []);
 });
 
-test("an artifact that already reached stale or unavailable is not re-raised here", () => {
-  // Those states already have their own alarm: the production freshness gate
-  // itself, which this file exists to raise something before, not to repeat.
+test("unknown age raises a finding and measured stale surfaces are left to the production gate", () => {
   const findings = warningAgeFindings(
     report([
       { id: "public-consultations", public_artifact_path: "site/data/consultations.json", freshness_state: "stale", age_hours: 200 },
@@ -44,7 +63,7 @@ test("an artifact that already reached stale or unavailable is not re-raised her
     ]),
     REGISTRY,
   );
-  assert.deepEqual(findings, []);
+  assert.deepEqual(findings, ["site/data/other.json: freshness age could not be measured (vintage unknown)"]);
 });
 
 test("degraded from a failed acquisition, not from age, raises nothing here", () => {

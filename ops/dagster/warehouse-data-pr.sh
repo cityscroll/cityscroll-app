@@ -369,6 +369,12 @@ fi
 # verification families CI runs decide whether this tree is publishable: a
 # builder that fails, is skipped, or leaves a stale artifact withholds the pull
 # request instead of opening one that fails its own required checks.
+if "$node" tools/hydrate_org_entity_geo_release.mjs --advance-served-sbs-pin --disposable-tree; then
+  git add -u -- ops/first-class-refresh/org-entity-geo-release-pin.json
+else
+  failed=1
+  echo "The served SBS release could not be verified. Retaining the prior pin." >&2
+fi
 if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
   export CITYSCROLL_VERIFY_TEST_CONCURRENCY="${CITYSCROLL_VERIFY_TEST_CONCURRENCY:-2}"
   proof="$(mktemp .artifacts/warehouse-refresh-proof.XXXXXXXX)"

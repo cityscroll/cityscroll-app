@@ -7015,6 +7015,7 @@
       "dependent_materializers": [
         "tools/build_primary_documents.mjs"
       ],
+      "hosted_refresh_required": false,
       "normal_refresh_cadence_hours": 336,
       "cadence_justification": "The publisher refreshes the list every two weeks (Automation: No); a 14-day cadence matches it. An unchanged publisher clock rewrites only the manifest collected_at.",
       "warning_age_hours": 720,

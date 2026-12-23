@@ -126,7 +126,8 @@ export async function readActivatedDataFile(path, datasetId, {
     redirect: "error",
   });
   const release = response.headers.get("x-cityscroll-data-release");
-  if (!response.ok || !ACCEPTED_PLANES.has(response.headers.get("x-cityscroll-data-plane"))
+  const plane = response.headers.get("x-cityscroll-data-plane");
+  if (!response.ok || !ACCEPTED_PLANES.has(plane)
     || !releaseMatchesSource(path, datasetId, release)
     || (expectedRelease && release !== expectedRelease)) {
     await response.body?.cancel();
@@ -136,7 +137,33 @@ export async function readActivatedDataFile(path, datasetId, {
   const digest = digestOf(bytes);
   // Content encoding can weaken the ETag without changing the decoded bytes.
   if (response.headers.get("etag")?.replace(/^W\//, "") !== `"${digest}"`) return null;
-  return { bytes, release, digest };
+  return { bytes, release, digest, plane };
+}
+
+function sbsDirectoryMember(path, directory) {
+  return typeof path === "string" && path.startsWith(directory + "/")
+    && /^(?:rows-\d{3}|names|facets)\.json$/.test(path.slice(directory.length + 1));
+}
+
+export async function readVerifiedSbsDirectory(active, options) {
+  const { DIR, MANIFEST_PATH, serveGateFindings, verifyDirectoryFiles } =
+    await import("../../warehouse/lib/sbs_certified_business_directory.mjs");
+  if (!active.receipt || serveGateFindings(active.payload).length) {
+    throw new Error("SBS release manifest failed verification");
+  }
+  const datasetId = PUBLISHED_ACQUISITION_SOURCES["sbs-certified-business-list"].datasetId;
+  const entries = [[MANIFEST_PATH, active.bytes]];
+  for (const { path } of [...active.payload.shards, active.payload.names, active.payload.facets]) {
+    if (!sbsDirectoryMember(path, DIR)) throw new Error("invalid SBS release member");
+    const file = await readActivatedDataFile("site/" + path, datasetId, { ...options, expectedRelease: active.release });
+    if (!file) throw new Error("SBS release member is missing or moved");
+    entries.push([path, file.bytes]);
+  }
+  const files = new Map(entries);
+  if (files.size !== entries.length || verifyDirectoryFiles((path) => files.get(path)?.toString("utf8")).length) {
+    throw new Error("SBS release members failed integrity verification");
+  }
+  return files;
 }
 
 export async function readPublishedAcquisition(artifact, datasetId, options) {

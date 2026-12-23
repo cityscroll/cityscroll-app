@@ -133,10 +133,10 @@ async function readServedArtifact(target, origin, fetchImpl) {
   }
 }
 
-export async function collectServedVintages({ r2Registry, sourceContracts = null, origin = DEFAULT_ORIGIN, fetchImpl }) {
+export async function collectServedVintages({ r2Registry, sourceContracts = null, origin = DEFAULT_ORIGIN, fetchImpl, servedOnly = false }) {
   const overrides = {};
   let fetched = false;
-  if (retiredMemberPolicies(r2Registry).size > 0) {
+  if (!servedOnly && retiredMemberPolicies(r2Registry).size > 0) {
     try {
       const headUrl = new URL("/data/releases/procurement/head.json", origin).href;
       const head = await readJsonUrl(headUrl, fetchImpl);
@@ -156,7 +156,7 @@ export async function collectServedVintages({ r2Registry, sourceContracts = null
     const read = await readServedArtifact(target, origin, fetchImpl);
     if (read?.population != null) served.push([target.id, read]);
   }
-  for (const target of committedServedTargets(r2Registry, sourceContracts)) {
+  for (const target of servedOnly ? [] : committedServedTargets(r2Registry, sourceContracts)) {
     const read = await readServedArtifact(target, origin, fetchImpl);
     if (read) served.push([target.id, read.vintage]);
   }
@@ -194,6 +194,7 @@ async function main(argv = process.argv.slice(2)) {
     sourceContracts,
     origin: option(argv, "--origin") || DEFAULT_ORIGIN,
     fetchImpl: globalThis.fetch,
+    servedOnly: argv.includes("--served-only"),
   });
   writeOverrides(resolve(ROOT, outArg), collected.overrides);
   const count = Object.keys(collected.overrides).length;

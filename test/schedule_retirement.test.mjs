@@ -507,6 +507,13 @@ function warehouseFixture() {
     if (!process.argv.includes("--list-due")) process.exit(2);
     console.log(JSON.stringify({ due: [], due_count: 0 }));
   `);
+  // The delivery tail advances the served SBS pin before the due gate runs;
+  // this checkout carries the tool and a pin it leaves unchanged.
+  writeFileSync(path.join(work, "tools", "hydrate_org_entity_geo_release.mjs"), `
+    if (!process.argv.includes("--advance-served-sbs-pin") || !process.argv.includes("--disposable-tree")) process.exit(2);
+  `);
+  mkdirSync(path.join(work, "ops", "first-class-refresh"), { recursive: true });
+  writeFileSync(path.join(work, "ops", "first-class-refresh", "org-entity-geo-release-pin.json"), '{"release":"current"}\n');
   git(work, "add", "-A");
   git(work, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "--quiet", "-m", "Seed fixture");
   git(work, "push", "--quiet", "origin", "HEAD:main");

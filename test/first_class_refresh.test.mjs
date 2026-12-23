@@ -56,6 +56,20 @@ function artifact(id, path, sourceId = "source-a") {
   };
 }
 
+test("refresh selection uses the active release vintage even without checkout bytes", () => {
+  withTempDirSync("served-release-due", (root) => {
+    const sbs = canonical().first_class_artifacts.find(({ id }) => id === "sbs-certified-businesses");
+    const registry = { first_class_artifacts: [sbs] };
+    const now = "2026-12-22T14:00:00.000Z";
+    const served = (vintage) => ({ [sbs.id]: { vintage, population: 11772 } });
+    assert.deepEqual(selectedArtifactsForRun(registry, root, now, false, "all", null,
+      served("2026-12-21T13:53:11.670Z")), []);
+    assert.deepEqual(selectedArtifactsForRun(registry, root, now, false, "all", null,
+      served("2026-11-27T13:53:11.670Z")), [sbs]);
+    assert.deepEqual(selectedArtifactsForRun(registry, root, now, false), [sbs]);
+  });
+});
+
 test("listing every artifact in a tier does not launch a producer or write a receipt", () => {
   for (const tier of ["tier1", "tier2"]) {
     const now = "2026-12-15T00:00:00Z";
