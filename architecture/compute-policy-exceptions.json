@@ -3934,6 +3934,66 @@
       "evidence_digest": "c32378407c41104b609a3f2bcb259b9e7f73f6c1cea56d6929f1bb50b077c4da",
       "expires_at": "2027-12-31",
       "code_digest": "984aaa99ac1b8edaf6854f4f20cbb3eda628e054866e8961474bb3246bbe35bb"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_members": 4,
+        "max_schedules": 5,
+        "unit": "shipped manifest members and schedules"
+      },
+      "budget": {
+        "value": 10,
+        "unit": "ms"
+      },
+      "rationale": "Use the shared owner contract to validate the shipped manifest and both explicit transfers.",
+      "evidence_path": "docs/evidence/schedule-retirement-compute.json",
+      "evidence_digest": "608cf6adf7bede12910a368fcd2e9096abdc9b3e8db7030691c82e87e63ae551",
+      "expires_at": "2027-12-31",
+      "path": "tools/schedule_retirement.mjs",
+      "symbol": "transferredManifest",
+      "code_digest": "e91fbb26add5232993bda9539643d3d1f2e58d2b982f38b30ec8675cf6612522"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_executions": 9,
+        "max_cohorts": 1,
+        "unit": "fixture execution and cohort records"
+      },
+      "budget": {
+        "value": 10,
+        "unit": "ms"
+      },
+      "rationale": "Validate scheduled execution and public cohort fields before projecting them into the decision.",
+      "evidence_path": "docs/evidence/schedule-retirement-compute.json",
+      "evidence_digest": "608cf6adf7bede12910a368fcd2e9096abdc9b3e8db7030691c82e87e63ae551",
+      "expires_at": "2027-12-31",
+      "path": "tools/schedule_retirement.mjs",
+      "symbol": "validateDelivery",
+      "code_digest": "b1ac74df7c06302174daef0cef261d0ee0de27e5f30c935b0f026ea050edac17"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_receipts": 2,
+        "max_executions": 9,
+        "unit": "deployment receipts and scheduled execution records"
+      },
+      "budget": {
+        "value": 10,
+        "unit": "ms"
+      },
+      "rationale": "Use the shared production reconciliation contract for the Pages and Worker receipts and verify the same deployed revision.",
+      "evidence_path": "docs/evidence/schedule-retirement-compute.json",
+      "evidence_digest": "608cf6adf7bede12910a368fcd2e9096abdc9b3e8db7030691c82e87e63ae551",
+      "expires_at": "2027-12-31",
+      "path": "tools/schedule_retirement.mjs",
+      "symbol": "assembleRetirement",
+      "code_digest": "5b13fe7537e5016d8ab9166e0819fd75eba5cac0b10960d9012b73ae22fcfe39"
     }
   ]
 }

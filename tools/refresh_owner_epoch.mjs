@@ -329,11 +329,11 @@ function readManifest(file) {
   }
 }
 
-function main(argv) {
+async function main(argv) {
   let entry = null;
   let phase = "acquire";
   let manifestPath = DEFAULT_MANIFEST_PATH;
-  let groups = null;
+  let groupArgument = null;
   let tier = "all";
   let scope = "requested";
   let ticketFile = null;
@@ -344,7 +344,10 @@ function main(argv) {
     if (arg === "--entry") entry = argv[++i];
     else if (arg === "--phase") phase = argv[++i];
     else if (arg === "--manifest") manifestPath = path.resolve(argv[++i]);
-    else if (arg === "--groups") groups = argv[++i].split(",").filter(Boolean);
+    else if (arg === "--groups") {
+      groupArgument = argv[++i];
+      if (groupArgument === undefined) throw new Error("--groups requires a value");
+    }
     else if (arg === "--tier") tier = argv[++i];
     else if (arg === "--scope") scope = argv[++i];
     else if (arg === "--ticket-file") ticketFile = path.resolve(argv[++i]);
@@ -352,7 +355,14 @@ function main(argv) {
     else if (arg === "--attempt") attempt = Number(argv[++i]);
     else throw new Error(`unknown argument ${arg}`);
   }
-  const manifest = readManifest(manifestPath);
+  const groups = groupArgument === null ? null : groupArgument.split(",").filter(Boolean);
+  let manifest = readManifest(manifestPath);
+  if (manifest && manifestPath === DEFAULT_MANIFEST_PATH && process.env.CITYSCROLL_RETIREMENT_DECISION) {
+    // Both acquisition and publication recheck the decision, including expiry.
+    const { evaluateWorkflowGate } = await import("./schedule_retirement.mjs");
+    const gate = evaluateWorkflowGate({ env: process.env });
+    if (gate.deactivate) manifest = gate.owners;
+  }
   let ticket = null;
   if (ticketFile) {
     try {
@@ -370,10 +380,8 @@ function main(argv) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  try {
-    process.exitCode = main(process.argv.slice(2));
-  } catch (error) {
+  main(process.argv.slice(2)).then((code) => { process.exitCode = code; }).catch((error) => {
     console.error(error.message);
     process.exitCode = 4;
-  }
+  });
 }

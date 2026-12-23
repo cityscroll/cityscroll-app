@@ -37,7 +37,7 @@ OWNER_GATE = "tools/refresh_owner_epoch.mjs"
 DECISION = assets.RETIREMENT_DECISION_ENV
 RUN_AT = "2026-12-16T18:00:00+00:00"
 AS_OF = "2026-12-16T18:00:00.000Z"
-AUTHORIZED_UNTIL = "2026-12-17T18:00:00.000Z"
+AUTHORIZED_UNTIL = "2099-12-17T18:00:00.000Z"
 NOTHING_DUE = "No warehouse Git outputs are due.\n"
 # Variables a runner or an operator shell may carry. Each case names its own.
 AMBIENT = (DECISION, "CITYSCROLL_REFRESH_ENV_FILE", "GITHUB_EVENT_NAME", "GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY")
@@ -166,7 +166,14 @@ class ForwardedDecisionGateTest(unittest.TestCase):
             "console.log(JSON.stringify(applicablePairs(JSON.parse(readFileSync(DEFAULT_MANIFEST_PATH, 'utf8')))));"
         ))
         assert len(pairs) > 1, pairs
+        owners = _node_json(cls.node, (
+            'import { readFileSync } from "node:fs";'
+            'import { DEFAULT_MANIFEST_PATH } from "./tools/refresh_owner_epoch.mjs";'
+            'import { transferredManifest } from "./tools/schedule_retirement.mjs";'
+            "console.log(JSON.stringify(transferredManifest(JSON.parse(readFileSync(DEFAULT_MANIFEST_PATH, 'utf8')))));"
+        ))
         cls.verified = {
+            "owners": owners,
             "workspace": "deployed",
             "attempt": 1,
             "asOf": AS_OF,

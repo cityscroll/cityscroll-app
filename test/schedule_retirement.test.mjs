@@ -14,6 +14,8 @@ import {
   SUPERSEDED_TRIGGERS,
   SURFACE_TRIGGERS,
   applicablePairs,
+  assembleRetirement,
+  transferredManifest,
   evaluateWorkflowGate,
   journal,
   planRetirement,
@@ -23,7 +25,7 @@ import {
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const shipped = loadManifest(JSON.parse(readFileSync(DEFAULT_MANIFEST_PATH, "utf8")));
 const NOW = "2026-12-16T18:00:00.000Z";
-const UNTIL = "2026-12-17T18:00:00.000Z";
+const UNTIL = "2099-12-17T18:00:00.000Z";
 const TOOL = path.join(REPO, "tools/schedule_retirement.mjs");
 const WORKFLOW = path.join(REPO, ".github/workflows/first-class-refresh.yml");
 const DAILY = path.join(REPO, "ops/dagster/warehouse-data-pr.sh");
@@ -76,6 +78,7 @@ function ready(extra = {}) {
     workspace: "deployed",
     attempt: 1,
     asOf: NOW,
+    owners: transferredManifest(shipped),
     decision: decision(),
     executions: pairs.map((pair) => execution(pair.clock, pair.group)),
     cohorts: [{
@@ -573,5 +576,87 @@ test("the warehouse delivery tail retires only for a verified deployed decision"
     }
   } finally {
     rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+function installed() {
+  const delivery = ready();
+  delivery.production.revision = "a".repeat(40);
+  delete delivery.production.receiptsVerified;
+  const receipts = ["pages", "worker"].map((name) =>
+    JSON.parse(readFileSync(path.join(REPO, "test/fixtures/deployment-health", `cloudflare-${name}.json`))));
+  return { audit: { decision: decision(), privateNote: "discard" }, delivery, receipts, manifest: shipped, asOf: NOW };
+}
+
+test("installed assembly binds nine executions, both deployment receipts and both transfers", () => {
+  const input = assembleRetirement(installed());
+  assert.equal(input.executions.length, 9);
+  assert.doesNotMatch(JSON.stringify(input), /discard|deployment_reference/);
+  for (const id of ["contracts-payments", "resident-datasets"]) {
+    const member = input.owners.members.find((row) => row.id === id);
+    assert.equal(member.epoch, 2);
+    assert.equal(member.owner, "warehouse");
+    assert.deepEqual(member.transfer.entries, ["warehouse-job"]);
+  }
+  const gate = (now) => evaluateWorkflowGate({
+    env: { [DECISION_ENV]: "ops/first-class-refresh/retirement.v1.json" },
+    now: Date.parse(now), read: () => input,
+  });
+  assert.equal(gate(NOW).deactivate, true);
+  assert.equal(gate(UNTIL).deactivate, false);
+  input.owners.members.at(-1).epoch++;
+  assert.equal(gate(NOW).deactivate, false);
+});
+
+test("incomplete or contradictory installed receipts cannot produce a decision", () => {
+  for (const change of [
+    (x) => { x.audit.decision.resumed = false; },
+    (x) => x.receipts.pop(),
+    (x) => { x.delivery.production.revision = "b".repeat(40); },
+    (x) => { x.delivery.production.fires = 2; },
+    (x) => { x.delivery.executions[0].fixture = true; },
+    (x) => { x.delivery.executions[0].authorized_until = NOW; },
+    (x) => x.delivery.executions.pop(),
+    (x) => x.delivery.executions.push(x.delivery.executions[0]),
+    (x) => { x.delivery.cohorts[0].hook = "/private/file"; },
+    (x) => { delete x.delivery.cohorts[0].dataPrPath; },
+  ]) {
+    const evidence = installed();
+    change(evidence);
+    assert.throws(() => assembleRetirement(evidence), String(change));
+  }
+});
+
+test("the installed command writes only a verified handoff and admission uses both transfers", (t) => {
+  const root = mkdtempSync(path.join(tmpdir(), "schedule-assembly-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const { audit, delivery, receipts } = installed();
+  const output = path.join(root, "retirement.v1.json");
+  const env = cleanEnv();
+  delete env.CI;
+  delete env.GITHUB_ACTIONS;
+  const run = () => {
+    const args = [TOOL, "--installed", "--assemble", "--output", output];
+    for (const [key, value] of Object.entries({ audit, delivery, pages: receipts[0], worker: receipts[1] })) {
+      const file = path.join(root, key + ".json");
+      writeFileSync(file, JSON.stringify(value));
+      args.push("--" + key, file);
+    }
+    return spawnSync(process.execPath, args, { env, encoding: "utf8" });
+  };
+  audit.decision.resumed = false;
+  assert.equal(run().status, 1);
+  assert.equal(existsSync(output), false);
+  audit.decision.resumed = true;
+  const result = run();
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(run().status, 1);
+  for (const entry of ["legacy-hook", "hosted-all-tier", "warehouse-job"]) {
+    const done = spawnSync(process.execPath, [
+      path.join(REPO, "tools/refresh_owner_epoch.mjs"), "--entry", entry,
+      "--groups", "contracts-payments,resident-datasets",
+    ], { env: { ...env, [DECISION_ENV]: output }, encoding: "utf8" });
+    assert.equal(done.status, entry === "warehouse-job" ? 0 : 3, done.stderr);
+    assert.match(done.stdout, entry === "warehouse-job" ? /admitted=2/ : /refused=2/);
   }
 });
