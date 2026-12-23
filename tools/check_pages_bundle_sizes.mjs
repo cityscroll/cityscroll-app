@@ -23,6 +23,12 @@ export const MAX_PAGES_FILE_BYTES = 24 * 1024 * 1024;
 // so a sharded artifact satisfies it by construction.
 export const PAGES_FILE_HEADROOM_BYTES = 18 * 1024 * 1024;
 
+// Cloudflare Pages rejects deployments above 20,000 files on the current plan.
+// Hold every built artifact below 19,000 files (hard CI and deploy ceiling) and
+// warn above 18,000 files so retention or route growth is caught with headroom.
+export const MAX_PAGES_FILE_COUNT = 19_000;
+export const PAGES_FILE_COUNT_HEADROOM = 18_000;
+
 function filesUnder(root) {
   const files = [];
   const visit = (directory) => {
@@ -65,6 +71,35 @@ export function oversizedPublishedSourceFiles(sourceDir = ".", limit = MAX_PAGES
   return overLimit(publishedSourceFiles(sourceDir), limit);
 }
 
+export function topDirectoryFileCounts(files, root, topN = 8) {
+  const counts = new Map();
+  const base = resolve(root);
+  for (const file of files) {
+    const rel = (file.relativePath || relative(base, file.path)).replaceAll("\\", "/");
+    const parts = rel.split("/");
+    const bucket = parts.length <= 1 ? "(root)" : parts.slice(0, Math.min(2, parts.length - 1)).join("/");
+    counts.set(bucket, (counts.get(bucket) || 0) + 1);
+  }
+  return [...counts.entries()]
+    .sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0]))
+    .slice(0, topN)
+    .map(([directory, count]) => ({ directory, count }));
+}
+
+export function checkPagesFileCount(
+  files,
+  { limit = MAX_PAGES_FILE_COUNT, headroom = PAGES_FILE_COUNT_HEADROOM } = {},
+) {
+  const count = files.length;
+  return {
+    count,
+    limit,
+    headroom,
+    exceedsLimit: count > limit,
+    exceedsHeadroom: count > headroom,
+  };
+}
+
 function describe(finding) {
   const sizeMiB = (finding.bytes / (1024 * 1024)).toFixed(2);
   return `${relative(process.cwd(), finding.path)} (${finding.bytes} bytes, ${sizeMiB} MiB)`;
@@ -78,12 +113,14 @@ function parseFlag(argv, flag) {
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
   const argv = process.argv.slice(2);
   const sourceDir = parseFlag(argv, "--source-dir");
+  const siteDirArg = parseFlag(argv, "--site-dir") || "_site";
+  const measuredRoot = sourceDir ? publicSiteSourceRoot(resolve(sourceDir)) : resolve(siteDirArg);
   const files = sourceDir
     ? publishedSourceFiles(sourceDir)
-    : builtPagesFiles(parseFlag(argv, "--site-dir") || "_site");
+    : builtPagesFiles(siteDirArg);
   const scope = sourceDir
     ? `the published files in ${sourceDir}`
-    : `all files in ${parseFlag(argv, "--site-dir") || "_site"}`;
+    : `all files in ${siteDirArg}`;
 
   const findings = overLimit(files, MAX_PAGES_FILE_BYTES);
   for (const finding of findings) {
@@ -92,7 +129,25 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
       + "Pages rejects files over 25 MiB.",
     );
   }
-  if (findings.length) process.exitCode = 1;
+
+  const fileCount = checkPagesFileCount(files);
+  if (fileCount.exceedsLimit) {
+    const topDirs = topDirectoryFileCounts(files, measuredRoot)
+      .map(({ directory, count }) => `${directory}=${count}`)
+      .join(", ");
+    console.error(
+      `Cloudflare Pages file count exceeds the ${fileCount.limit} file guard: `
+      + `${fileCount.count} files in ${scope} (Pages rejects deployments over 20,000 files). `
+      + `Top directories: ${topDirs}`,
+    );
+  } else if (fileCount.exceedsHeadroom) {
+    console.warn(
+      `Cloudflare Pages file count is out of headroom: ${fileCount.count} files in ${scope} `
+      + `exceeds the ${fileCount.headroom} file headroom mark (hard ceiling ${fileCount.limit}).`,
+    );
+  }
+
+  if (findings.length || fileCount.exceedsLimit) process.exitCode = 1;
 
   for (const finding of overLimit(files, PAGES_FILE_HEADROOM_BYTES)) {
     if (findings.includes(finding)) continue;
@@ -102,7 +157,10 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
     );
   }
 
-  if (!findings.length) {
-    console.log(`Cloudflare Pages bundle size guard passed: ${scope} are at or below 24 MiB`);
+  if (!findings.length && !fileCount.exceedsLimit) {
+    console.log(
+      `Cloudflare Pages bundle size guard passed: ${scope} `
+      + `(${fileCount.count} files <= ${fileCount.limit}, all at or below 24 MiB)`,
+    );
   }
 }

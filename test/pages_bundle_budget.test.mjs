@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -6,9 +7,13 @@ import test from "node:test";
 
 import {
   MAX_PAGES_FILE_BYTES,
+  MAX_PAGES_FILE_COUNT,
+  PAGES_FILE_COUNT_HEADROOM,
   PAGES_FILE_HEADROOM_BYTES,
+  checkPagesFileCount,
   oversizedPublishedSourceFiles,
   publishedSourceFiles,
+  topDirectoryFileCounts,
 } from "../tools/check_pages_bundle_sizes.mjs";
 import {
   DEFAULT_ANALYTICAL_PROJECTION_SHARD_MAX_BYTES,
@@ -312,4 +317,41 @@ test("a Browse population too large for one shard is split, and an unsplittable 
     /above the 512-byte shard ceiling/,
     "a row larger than a whole shard fails the build with the path that cannot be split",
   );
+});
+
+test("Pages file-count guard enforces ceiling under 20,000 files and reports top directories", () => {
+  assert.ok(PAGES_FILE_COUNT_HEADROOM < MAX_PAGES_FILE_COUNT && MAX_PAGES_FILE_COUNT < 20_000);
+  const under = checkPagesFileCount(Array.from({ length: 14_946 }, (_, i) => ({ path: `/site/a/${i}.js` })));
+  assert.equal(under.exceedsLimit, false);
+  assert.equal(under.exceedsHeadroom, false);
+
+  const warned = checkPagesFileCount(Array.from({ length: PAGES_FILE_COUNT_HEADROOM + 1 }, (_, i) => ({ path: `/site/a/${i}.js` })));
+  assert.equal(warned.exceedsLimit, false);
+  assert.equal(warned.exceedsHeadroom, true);
+
+  const over = checkPagesFileCount(Array.from({ length: MAX_PAGES_FILE_COUNT + 1 }, (_, i) => ({ path: `/site/a/${i}.js` })));
+  assert.equal(over.exceedsLimit, true);
+
+  const dirs = topDirectoryFileCounts(
+    [
+      { path: "/tmp/s/_v/g1/a.js" },
+      { path: "/tmp/s/_v/g1/b.js" },
+      { path: "/tmp/s/data/x.json" },
+      { path: "/tmp/s/index.html" },
+    ],
+    "/tmp/s",
+  );
+  assert.deepEqual(dirs[0], { directory: "_v/g1", count: 2 });
+
+  const published = publishedSourceFiles(ROOT);
+  assert.equal(
+    checkPagesFileCount(published).exceedsLimit,
+    false,
+    `published source file count (${published.length}) must stay well below ${MAX_PAGES_FILE_COUNT}`,
+  );
+  // CLI exits 0 on the current source tree and prints the file count check.
+  const out = execFileSync(process.execPath, [join(ROOT, "tools/check_pages_bundle_sizes.mjs"), "--source-dir", ROOT], {
+    encoding: "utf8",
+  });
+  assert.match(out, /files <= 19000/);
 });
