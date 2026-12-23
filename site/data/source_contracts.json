@@ -6166,7 +6166,8 @@
         "--site-data-dir",
         "site/data",
         "--summary-out",
-        ".artifacts/open-procurement-documents-summary.json"
+        ".artifacts/open-procurement-documents-summary.json",
+        "--enable-ocr"
       ],
       "owning_builder": "tools/refresh_open_procurement_documents.mjs",
       "builder_command": [
@@ -6177,7 +6178,8 @@
         "--site-data-dir",
         "site/data",
         "--summary-out",
-        ".artifacts/open-procurement-documents-summary.json"
+        ".artifacts/open-procurement-documents-summary.json",
+        "--enable-ocr"
       ],
       "dependent_materializers": [
         "tools/build_source_health_observations.mjs"

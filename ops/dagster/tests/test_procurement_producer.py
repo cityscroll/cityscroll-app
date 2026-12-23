@@ -549,6 +549,50 @@ class OptionalRefreshTest(unittest.TestCase):
                 self.assertEqual(calls, [])
                 self.assertEqual(pointer.read_bytes(), verified)
 
+    def test_refresh_keeps_document_caches_outside_the_publication_slots(self) -> None:
+        variable = "CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR"
+        with tempfile.TemporaryDirectory() as directory:
+            workspace = Path(directory).resolve() / "staging"
+            catalog_path = workspace / assets.R2_CATALOG
+            catalog_path.parent.mkdir(parents=True)
+            # Own rows, so the test does not depend on the repository catalog.
+            catalog_path.write_text(json.dumps({"datasets": [
+                {"dataset_id": dataset_id, "git_commit": False, "paths": [f"site/data/{dataset_id}.json"]}
+                for dataset_id in assets.OPTIONAL_REFRESH_DATASETS.values()
+            ]}), encoding="utf-8")
+            env = {"CITYSCROLL_DAGSTER_WORKSPACE": str(workspace), "CITYSCROLL_R2_PUBLISH_BUCKET": "fixture"}
+            instant = dt.datetime.fromisoformat(RUN_AT).timestamp()
+            context = build_asset_context()
+            tagged_run = mock.Mock(tags={assets.OPTIONAL_REFRESH_CUTOFF_TAG: str(instant + 37)})
+            scratch = assets._optional_refresh_scratch(workspace)
+            cached_before = []
+
+            def execute(argv, *, cwd, timeout_s, **kwargs):
+                if argv[0] == "rsync":
+                    self.assertNotIn(variable, kwargs["env"])
+                    return run_step(argv, cwd=cwd, timeout_s=timeout_s, **kwargs)
+                staging = Path(kwargs["env"][variable])
+                self.assertEqual(staging, scratch / "procurement-documents-staging")
+                self.assertTrue({scratch / "a", scratch / "b"}.isdisjoint({staging, *staging.parents}))
+                self.assertTrue(staging.is_dir())
+                cached_before.append((staging / "cached.json").exists())
+                (staging / "cached.json").write_text("{}", encoding="utf-8")
+                Path(_flag(argv, "--receipt-out")).write_text(json.dumps({"status": "partial"}), encoding="utf-8")
+
+            with (
+                mock.patch.dict(os.environ, env, clear=True),
+                mock.patch.object(assets, "time", wraps=assets.time) as clock,
+                mock.patch.object(type(context), "run", new=mock.PropertyMock(return_value=tagged_run)),
+                mock.patch.object(assets, "run_step", side_effect=execute),
+            ):
+                clock.time.return_value = instant
+                clock.monotonic.return_value = 0
+                for _ in range(2):
+                    with self.assertRaises(Failure) as gap:
+                        assets.r2_gap_refresh(context)
+                    self.assertEqual(gap.exception.metadata["step"].value, "refresh")
+            self.assertEqual(cached_before, [False, True])
+
 
 @unittest.skipUnless(shutil.which("node"), "needs a Node runtime on PATH")
 class ProcurementProducerRealRebuildTest(unittest.TestCase):

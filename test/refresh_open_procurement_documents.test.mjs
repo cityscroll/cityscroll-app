@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,13 +10,16 @@ import { createLocalObjectStore, publishDatasetRelease } from "../tools/publish_
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 import { readProcurementDocumentPublication } from "../tools/publish_procurement_documents.mjs";
 import {
+  DEFAULT_OCR_RUN_SECONDS,
   hydrateActiveProcurementDocuments,
+  refreshSummaryLine,
   refreshOpenProcurementDocuments,
   selectCorroboratedOpenTargets,
   buildSubjectDigest,
   documentPrecedence,
   stageMergedProcurementPublication,
 } from "../tools/refresh_open_procurement_documents.mjs";
+import { buildProcurementWorkIndex } from "../warehouse/lib/navigator_rfx_work_index.mjs";
 import { buildOpenNoticeDocumentListings } from "../tools/lib/open_notice_document_listing.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -603,6 +606,7 @@ test("refresh publishes an approved scope extract and records an HTML 200 docume
     ])};\n`);
 
     let failApproved = false;
+    const recoveredPdf = Buffer.from("%PDF-1.4\n% recovered package\n%%EOF\n");
     const htmlBody = Buffer.from("<!doctype html><html><body>HTML fallback for the scope section index</body></html>");
     const httpGet = async (url, request) => {
       if (failApproved && String(url).endsWith("/51001")) {
@@ -618,7 +622,10 @@ test("refresh publishes an approved scope extract and records an HTML 200 docume
         return { ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: MINIMAL_PDF };
       }
       if (request.kind === "document" && String(url).includes("documentId=900200")) {
-        return { ok: true, status: 200, finalUrl: url, headers: { get: () => "text/html" }, bytes: htmlBody };
+        // One readable document in the second run, so that it is not a whole-run outage.
+        return failApproved
+          ? { ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: recoveredPdf }
+          : { ok: true, status: 200, finalUrl: url, headers: { get: () => "text/html" }, bytes: htmlBody };
       }
       return { ok: false, failure: { type: "http_error", status: 503, request_url: url } };
     };
@@ -629,7 +636,9 @@ test("refresh publishes an approved scope extract and records an HTML 200 docume
         reason: null,
         method: "pdf_text_layer_per_page",
         pdf_library: "test-pdf 1.0",
-        pages: approved.pages,
+        pages: recoveredPdf.equals(Buffer.from(bytes))
+          ? [{ page_number: 1, text: "Bids must be submitted via PASSPort.", ocr_required: false, ocr_attempted: false }]
+          : approved.pages,
       };
     };
     const first = await refreshOpenProcurementDocuments({
@@ -677,7 +686,7 @@ test("refresh publishes an approved scope extract and records an HTML 200 docume
       pdfLibraryVersion: "test-pdf 1.0",
       nowIso: () => "2026-12-12T16:00:00.000Z",
     });
-    assert.deepEqual(second.work, { eligible: 1, indexed: 1, abstained: 0, fetch_failed: 2 });
+    assert.deepEqual(second.work, { eligible: 1, indexed: 1, abstained: 0, fetch_failed: 1 });
     const carried = JSON.parse(readFileSync(servedPath, "utf8"));
     assert.equal(carried.entries[0].text, approvedText);
     assert.equal(carried.entries[0].page, 2);
@@ -1145,4 +1154,551 @@ test("postponement outranks addendum and booklet, and the channel is the extract
   assert.deepEqual(digest.work_site_boroughs, ["Brooklyn"]);
   assert.equal(digest.work_site_source_ref, `${notice}#page=1`);
   assert.ok(Buffer.byteLength(JSON.stringify(digest)) < 4000);
+});
+
+test("in the solicitation digest document precedence decides, and OCR only loses a tie", () => {
+  const booklet = "https://example.test/booklet.pdf";
+  const addendum = "https://example.test/addendum-1.pdf";
+  const ocr = { text_source: "ocr" };
+  const estimate = (minUsd, url, extra = {}) => ({
+    id: "explicit-cost-estimate", value: { min_usd: minUsd, max_usd: minUsd }, pdf_page: 1, source_ref: `${url}#page=1`, ...extra,
+  });
+  const doc = (id, label, url, channel, opening, extra = {}) => ({
+    document_id: id, label, official_url: url, page_count: 1,
+    facts: [{ id: "submission-channel", value: channel, pdf_page: 1, ...extra }],
+    events: [{ type: "bid_opening", local: opening, pdf_page: 1, ...extra }],
+    sections: [],
+  });
+  const digestOf = (...rows) => buildSubjectDigest({ subject: { rfp_id: "1" }, rows });
+
+  // A scanned addendum that moves the bid date supersedes the typed booklet, as a typed addendum would.
+  for (const extra of [{}, ocr]) {
+    const digest = digestOf(
+      doc("book", "Bid Booklet", booklet, "Paper / Mail", "2026-12-10T11:00:00"),
+      doc("add-1", "Addendum No. 1", addendum, "PASSPort", "2026-12-27T11:00:00", extra),
+    );
+    assert.equal(digest.bid_opening_local, "2026-12-27T11:00:00");
+    assert.equal(digest.bid_opening_source_ref, `${addendum}#page=1`);
+    assert.deepEqual(digest.superseded_events.map((event) => event.local), ["2026-12-10T11:00:00"]);
+    assert.equal(digest.submission_channel, "PASSPort");
+  }
+
+  // A scanned booklet never outranks a typed addendum.
+  const typedAddendum = digestOf(
+    doc("book", "Bid Booklet", booklet, "Paper / Mail", "2026-12-10T11:00:00", ocr),
+    doc("add-1", "Addendum No. 1", addendum, "PASSPort", "2026-12-27T11:00:00"),
+  );
+  assert.equal(typedAddendum.bid_opening_local, "2026-12-27T11:00:00");
+
+  // Equal precedence: the text layer wins whichever document is listed first.
+  for (const rows of [
+    [doc("a", "Spec Book A", booklet, "Paper / Mail", "2026-12-10T11:00:00", ocr), doc("b", "Spec Book B", addendum, "PASSPort", "2026-12-27T11:00:00")],
+    [doc("b", "Spec Book B", addendum, "PASSPort", "2026-12-27T11:00:00"), doc("a", "Spec Book A", booklet, "Paper / Mail", "2026-12-10T11:00:00", ocr)],
+  ]) {
+    const digest = digestOf(...rows);
+    assert.equal(digest.bid_opening_local, "2026-12-27T11:00:00");
+    assert.equal(digest.submission_channel, "PASSPort");
+  }
+
+  const pair = (first, second) => digestOf(
+    { document_id: "a", label: "Spec Book A", official_url: booklet, page_count: 1, facts: first, events: [], sections: [] },
+    { document_id: "b", label: "Spec Book B", official_url: addendum, page_count: 1, facts: second, events: [], sections: [] },
+  ).packet_estimate;
+  // Two typed estimates of equal precedence contest each other; an OCR one does not contest a typed one.
+  assert.equal(pair([estimate(100, booklet)], [estimate(900, addendum)]), null);
+  assert.equal(pair([estimate(100, booklet)], [estimate(900, addendum, ocr)]).min_usd, 100);
+  assert.equal(pair([estimate(900, booklet, ocr)], [estimate(100, addendum)]).min_usd, 100);
+  assert.equal(pair([estimate(900, booklet, ocr)], [estimate(700, addendum, ocr)]), null);
+  assert.equal(pair([], [estimate(900, addendum, ocr)]).min_usd, 900);
+});
+
+function scannedRefreshFixture(root) {
+  const requestId = "20261299555";
+  const docUrl = `https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=${requestId}&documentId=9955001`;
+  const listingsPath = path.join(root, "listings.json");
+  writeFileSync(listingsPath, JSON.stringify({
+    notices: [availableNotice(requestId, {
+      rfp_id: null,
+      official_notice_url: `https://a856-cityrecord.nyc.gov/RequestDetail/${requestId}`,
+      files: [{ document_id: "9955001", name: "GI-CONS-9 Spec Book", official_url: docUrl }],
+    }, "city_record_online")],
+  }));
+  const stagingDir = path.join(root, "staging");
+  const siteDataDir = path.join(root, "site-data");
+  const pdfBytes = Buffer.from("%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF\n");
+  const run = (options = {}) => refreshOpenProcurementDocuments({
+    listingsPath,
+    siteDataDir,
+    stagingDir,
+    summaryOut: path.join(root, "summary.json"),
+    pauseMs: 0,
+    httpGet: async (url) => ({ ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: pdfBytes }),
+    // Same shape as the Python page extractor: flags live on the pages only.
+    extractor: async () => ({
+      status: "ok",
+      reason: null,
+      method: "pdf_text_layer_per_page",
+      pdf_library: "test-pdf 1.0",
+      pages: [1, 2, 3].map((page) => ({ page_number: page, text: "", ocr_required: true, ocr_attempted: false })),
+    }),
+    pdfLibraryVersion: "test-pdf 1.0",
+    nowIso: () => "2026-12-16T15:00:00.000Z",
+    ...options,
+  });
+  const row = () => readProcurementDocumentPublication(siteDataDir)
+    .shards.find((item) => item.entry.rfp_id === `cr-${requestId}`).shard.rows[0];
+  const cached = (name) => readdirSync(path.join(stagingDir, name))
+    .map((file) => JSON.parse(readFileSync(path.join(stagingDir, name, file), "utf8")));
+  return { run, row, cached, stagingDir, siteDataDir, listingsPath };
+}
+
+const scannedPageText = ({ pageNumber }) => `The M/WBE goal for this project is 30%. Scanned page ${pageNumber}.`;
+
+test("a run with no PDF text library stops before any download", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-no-pdf-library-"));
+  try {
+    const { run } = scannedRefreshFixture(root);
+    let downloads = 0;
+    await assert.rejects(
+      run({
+        pdfLibraryVersion: "unavailable",
+        httpGet: async () => {
+          downloads += 1;
+          throw new Error("no download expected");
+        },
+      }),
+      /PDF text library is unavailable/,
+    );
+    assert.equal(downloads, 0);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("enabling OCR re-extracts a document that staging cached without OCR", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-ocr-cached-"));
+  try {
+    const { run, row } = scannedRefreshFixture(root);
+    await run();
+    assert.deepEqual(row().ocr_required_pages, [1, 2, 3]);
+
+    const summary = await run({ enableOcr: true, ocrPageImpl: scannedPageText });
+    assert.equal(summary.ocr_pages_run, 3);
+    assert.deepEqual(row().ocr_required_pages, []);
+    assert.ok(row().extraction_key.extractor.endsWith("+selective_ocr.v2"));
+    assert.ok(row().facts.some((fact) => fact.id === "mwbe-participation-goal"));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("pending OCR pages are retried next run and a completed document is then a cache hit", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-ocr-pending-"));
+  try {
+    const { run, row, cached } = scannedRefreshFixture(root);
+    let calls = 0;
+    const first = await run({
+      enableOcr: true,
+      ocrPageImpl: (page) => {
+        calls += 1;
+        if (page.pageNumber === 1) return "Scanned cover page with no solicitation clause.";
+        throw new Error("timeout");
+      },
+    });
+    assert.equal(first.ocr_pages_run, 1);
+    assert.equal(first.ocr_pages_failed, 2);
+    assert.equal(first.ocr_pages_deferred, 0);
+    assert.equal(first.ocr_documents_pending, 1);
+    assert.deepEqual(row().ocr_required_pages, [2, 3]);
+    assert.deepEqual(cached("extractions"), []);
+    assert.deepEqual(cached("readings"), []);
+
+    const second = await run({ enableOcr: true, ocrPageImpl: (page) => { calls += 1; return scannedPageText(page); } });
+    assert.equal(second.extraction_cache_misses, 1);
+    assert.equal(second.ocr_pages_run, 2);
+    assert.equal(second.ocr_documents_pending, 0);
+    assert.deepEqual(row().ocr_required_pages, []);
+    // The reading is computed from the completed text, not the pending run's.
+    assert.ok(row().facts.some((fact) => fact.id === "mwbe-participation-goal"));
+
+    const before = calls;
+    const third = await run({ enableOcr: true, ocrPageImpl: () => { calls += 1; return ""; } });
+    assert.equal(third.extraction_cache_misses, 0);
+    assert.equal(third.ocr_pages_run, 0);
+    assert.equal(calls, before);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("per-run OCR time budget and per-document page cap defer pages", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-ocr-budget-"));
+  try {
+    const { run } = scannedRefreshFixture(root);
+    let clock = 0;
+    const timed = await run({
+      enableOcr: true,
+      ocrRunSeconds: 1,
+      ocrNowMs: () => clock,
+      ocrPageImpl: (page) => { clock += 600; return scannedPageText(page); },
+    });
+    assert.equal(timed.ocr_pages_run, 2);
+    assert.equal(timed.ocr_pages_deferred, 1);
+    assert.equal(timed.ocr_documents_pending, 1);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+
+  const capped = mkdtempSync(path.join(tmpdir(), "refresh-ocr-cap-"));
+  try {
+    const { run } = scannedRefreshFixture(capped);
+    const summary = await run({ enableOcr: true, ocrMaxPages: 1, ocrPageImpl: scannedPageText });
+    assert.equal(summary.ocr_pages_run, 1);
+    assert.equal(summary.ocr_pages_deferred, 2);
+  } finally {
+    rmSync(capped, { recursive: true, force: true });
+  }
+});
+
+test("work index reads the extraction that produced the row, not an older one for the same bytes", () => {
+  const sha256 = "c".repeat(64);
+  const key = (extractor) => ({ sha256, extractor, pdf_library: "p", ontology_version: "o", rules_version: "r" });
+  const extraction = (extractor, page) => ({
+    extraction_key: key(extractor),
+    pages: [{ page_number: 1, content_hash: `sha256:${sha256}`, ...page }],
+  });
+  const index = buildProcurementWorkIndex({
+    generatedAt: "2026-12-16T15:00:00.000Z",
+    shards: [{
+      subject: { rfp_id: "39001" },
+      rows: [{
+        document_id: "1",
+        label: "Bid Booklet",
+        sha256,
+        page_count: 1,
+        extraction_key: key("x+ocr"),
+        sections: [{ id: "scope-specifications", label: "Scope", standing: "solicitation", pdf_pages: [1, 1] }],
+      }],
+    }],
+    extractions: [
+      extraction("x", { text: "", ocr_required: true }),
+      {
+        ...extraction("x+ocr", { text: "Scope of Work\nReplace the roof membrane and flashing.", ocr_required: false }),
+        ocr_applied_pages: [1],
+      },
+    ],
+  });
+  assert.equal(index.index.entries.length, 1);
+  assert.match(index.index.entries[0].text, /roof membrane/);
+  assert.equal(index.index.entries[0].text_source, "ocr");
+});
+
+test("the staging directory variable relocates the caches and a second run reuses them", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-ocr-staging-env-"));
+  const name = "CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR";
+  const previous = process.env[name];
+  try {
+    const { run, row } = scannedRefreshFixture(root);
+    const durable = path.join(root, "durable");
+    process.env[name] = durable;
+    let calls = 0;
+    const options = {
+      stagingDir: undefined,
+      enableOcr: true,
+      ocrPageImpl: (page) => { calls += 1; return scannedPageText(page); },
+    };
+    await run(options);
+    assert.equal(calls, 3);
+    assert.ok(readdirSync(path.join(durable, "extractions")).length);
+    assert.ok(readdirSync(path.join(durable, "ocr")).length);
+
+    const second = await run(options);
+    assert.equal(calls, 3);
+    assert.equal(second.extraction_cache_misses, 0);
+    assert.deepEqual(row().ocr_required_pages, []);
+
+    // An explicit staging directory wins over the variable.
+    await run({ ...options, stagingDir: path.join(root, "explicit") });
+    assert.ok(readdirSync(path.join(root, "explicit", "ocr")).length);
+
+    process.env[name] = "relative/staging";
+    await assert.rejects(run(options), /CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR must be an absolute path/);
+  } finally {
+    if (previous === undefined) delete process.env[name];
+    else process.env[name] = previous;
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+// One round with a booklet and an addendum that moves the bid opening.
+function packetFixture(root, kind) {
+  const requestId = "20261299777";
+  const rfpId = kind === "city" ? `cr-${requestId}` : "53011";
+  const docs = {
+    booklet: { id: "530001", label: "Bid Booklet", bytes: Buffer.from("%PDF-1.4\n% booklet\n%%EOF\n"), text: "Bid Opening Date: December 10, 2026 Time: 11:00 AM." },
+    addendum: { id: "530002", label: "Addendum No. 1", bytes: Buffer.from("%PDF-1.4\n% addendum\n%%EOF\n"), text: "Bid Opening Date: December 22, 2026 Time: 11:00 AM." },
+  };
+  const urlFor = (doc) => (kind === "city"
+    ? `https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=${requestId}&documentId=${doc.id}`
+    : `https://webserver-mocs-prd.lfr.cloud/c/public_document/download?documentId=${doc.id}`);
+  const siteDataDir = path.join(root, "site-data");
+  const listingsPath = path.join(root, "listings.json");
+  const rfxDumpPath = path.join(root, "rfxData.js");
+  writeFileSync(rfxDumpPath, rfxDump([
+    ["53011", "053011", "Construction", "Construction Services", "85027B5311", "Garage roof", "Department of Education", "Released", "12/01/2026", "01/20/2027 2:00:00 PM"],
+  ]));
+  const run = ({ listed = [docs.booklet, docs.addendum], failing = {} } = {}) => {
+    writeFileSync(listingsPath, JSON.stringify({
+      notices: [kind === "city"
+        ? availableNotice(requestId, {
+          rfp_id: null,
+          files: listed.map((doc) => ({ document_id: doc.id, name: doc.label, official_url: urlFor(doc) })),
+        }, "city_record_online")
+        : availableNotice(requestId, { rfp_id: rfpId, basis: ["pin_equals_epin"] })],
+    }));
+    return refreshOpenProcurementDocuments({
+      listingsPath,
+      siteDataDir,
+      stagingDir: path.join(root, "staging"),
+      summaryOut: path.join(root, "summary.json"),
+      rfxDumpPath,
+      pauseMs: 0,
+      pdfLibraryVersion: "test-pdf 1.0",
+      nowIso: () => "2026-12-16T15:00:00.000Z",
+      httpGet: async (url, request) => {
+        const ok = (contentType, bytes) => ({ ok: true, status: 200, finalUrl: url, headers: { get: () => contentType }, bytes });
+        if (request.kind === "navigator") return ok("text/html", Buffer.from(sampleNavigatorHtmlDocs("053011", listed)));
+        const doc = Object.values(docs).find((item) => String(url).endsWith(`documentId=${item.id}`));
+        return failing[doc.id]?.(url) ?? ok("application/pdf", doc.bytes);
+      },
+      extractor: async (bytes) => pdfPages(Object.values(docs).find((doc) => doc.bytes.equals(Buffer.from(bytes))).text),
+    });
+  };
+  const shardBytes = () => readFileSync(path.join(siteDataDir, `procurement_documents/${kind === "city" ? rfpId : `rfx-${rfpId}`}.json`));
+  const digest = () => readProcurementDocumentPublication(siteDataDir).manifest.subject_digests[`notice:${requestId}`];
+  return { docs, run, shardBytes, digest };
+}
+
+const FETCH_FAILURES = {
+  city: (url) => ({ ok: false, failure: { type: "http_error", status: null, reason: "network_error", request_url: url } }),
+  passport: (url) => ({ ok: true, status: 200, finalUrl: url, headers: { get: () => "text/html" }, bytes: Buffer.from("<!doctype html><html><body>Try later</body></html>") }),
+};
+
+for (const kind of ["city", "passport"]) {
+  test(`a failed download keeps the published shard, and a delisted document still leaves it (${kind})`, async () => {
+    const root = mkdtempSync(path.join(tmpdir(), "refresh-keep-shard-"));
+    try {
+      const { docs, run, shardBytes, digest } = packetFixture(root, kind);
+      const first = await run();
+      assert.equal(digest().bid_opening_local, "2026-12-22T11:00:00");
+      const published = shardBytes();
+
+      const second = await run({ failing: { [docs.addendum.id]: FETCH_FAILURES[kind] } });
+      assert.equal(digest().bid_opening_local, "2026-12-22T11:00:00");
+      assert.ok(shardBytes().equals(published));
+      assert.equal(first.shards_kept_after_fetch_failure, 0);
+      assert.equal(second.shards_kept_after_fetch_failure, 1);
+      assert.equal(second.shards_kept_after_ocr_regression, 0);
+      assert.equal(second.failure_count, 1);
+
+      // A file the source says is gone is not a reason to hold the solicitation back.
+      const gone = await run({ failing: { [docs.addendum.id]: (url) => ({ ok: false, failure: { type: "http_error", status: 404, request_url: url } }) } });
+      assert.equal(gone.shards_kept_after_fetch_failure, 0);
+      assert.deepEqual(JSON.parse(shardBytes()).rows.map((row) => row.document_id), [docs.booklet.id]);
+      await run();
+      assert.equal(JSON.parse(shardBytes()).rows.length, JSON.parse(published).rows.length);
+      assert.equal(digest().bid_opening_local, "2026-12-22T11:00:00");
+
+      const third = await run({ listed: [docs.booklet] });
+      assert.equal(third.shards_kept_after_fetch_failure, 0);
+      assert.deepEqual(JSON.parse(shardBytes()).rows.map((row) => row.document_id), [docs.booklet.id]);
+      assert.equal(digest().bid_opening_local, "2026-12-10T11:00:00");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+}
+
+test("losing the OCR cache never republishes a document with more unread pages", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-ocr-regression-"));
+  try {
+    const { run, row, stagingDir } = scannedRefreshFixture(root);
+    await run({ enableOcr: true, ocrPageImpl: scannedPageText });
+    const published = row();
+    assert.deepEqual(published.ocr_required_pages, []);
+
+    rmSync(stagingDir, { recursive: true });
+    const second = await run({ enableOcr: true, ocrPageImpl: () => { throw new Error("timeout"); } });
+    assert.deepEqual(row(), published);
+    assert.equal(second.shards_kept_after_ocr_regression, 1);
+    assert.equal(second.shards_kept_after_fetch_failure, 0);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a published row names the pages read by OCR and the pages still pending", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-ocr-row-"));
+  try {
+    const { run, row } = scannedRefreshFixture(root);
+    await run();
+    assert.deepEqual(row().ocr_applied_pages, []);
+    assert.deepEqual(row().ocr_pending_pages, []);
+    assert.equal(row().reading_receipt.ocr_pages_selected, 0);
+
+    await run({
+      enableOcr: true,
+      ocrPageImpl: (page) => {
+        if (page.pageNumber === 2) throw new Error("timeout");
+        return scannedPageText(page);
+      },
+    });
+    assert.deepEqual(row().ocr_applied_pages, [1, 3]);
+    assert.deepEqual(row().ocr_pending_pages, [2]);
+    assert.deepEqual(row().ocr_required_pages, [2]);
+    assert.equal(row().reading_receipt.ocr_pages_selected, 2);
+    assert.ok(row().facts.every((fact) => fact.text_source === "ocr"));
+    const summary = row().extractions.find((entry) => entry.extraction_key.extractor === row().extraction_key.extractor);
+    assert.deepEqual(summary.ocr_applied_pages, [1, 3]);
+    assert.deepEqual(summary.ocr_pending_pages, [2]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a page that keeps failing is given up, reported, and stops holding its document open", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-ocr-given-up-"));
+  try {
+    const { run, row, cached } = scannedRefreshFixture(root);
+    let calls = 0;
+    const options = {
+      enableOcr: true,
+      ocrPageImpl: (page) => {
+        calls += 1;
+        if (page.pageNumber === 2) throw new Error("timeout");
+        return scannedPageText(page);
+      },
+    };
+    const runs = [await run(options), await run(options), await run(options)];
+    assert.deepEqual(runs.map((summary) => summary.ocr_pages_given_up), [0, 0, 1]);
+    assert.deepEqual(runs.map((summary) => summary.ocr_documents_pending), [1, 1, 0]);
+    assert.deepEqual(row().ocr_required_pages, [2]);
+    assert.deepEqual(row().ocr_pending_pages, []);
+    assert.equal(cached("extractions").length, 1);
+    const before = calls;
+    await run(options);
+    assert.equal(calls, before);
+
+    const line = refreshSummaryLine(runs[2]);
+    assert.match(line, /ocr_run=0 ocr_failed=1 ocr_deferred=0 ocr_given_up=1 ocr_documents_pending=0/);
+    assert.equal(DEFAULT_OCR_RUN_SECONDS, 1200);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+function cacheFileIn(stagingDir, name) {
+  return path.join(stagingDir, name, readdirSync(path.join(stagingDir, name))[0]);
+}
+
+test("extraction and reading caches are replaced by rename, never rewritten in place", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-atomic-cache-"));
+  try {
+    const { run, stagingDir } = scannedRefreshFixture(root);
+    const options = { enableOcr: true, ocrPageImpl: scannedPageText };
+    await run(options);
+    const inodes = () => ["extractions", "readings"].map((name) => statSync(cacheFileIn(stagingDir, name)).ino);
+    const before = inodes();
+    await run(options);
+    inodes().forEach((inode, index) => assert.notEqual(inode, before[index]));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("truncated cache files are discarded, counted, and rebuilt", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-truncated-cache-"));
+  try {
+    const { run, row, cached, stagingDir } = scannedRefreshFixture(root);
+    const options = { enableOcr: true, ocrPageImpl: scannedPageText };
+    const names = ["extractions", "readings", "ocr"];
+    const first = await run(options);
+    const published = row();
+
+    for (const name of names) {
+      const file = cacheFileIn(stagingDir, name);
+      writeFileSync(file, readFileSync(file, "utf8").slice(0, 80));
+    }
+    const stray = path.join(stagingDir, "readings", "stray.json");
+    writeFileSync(stray, "{");
+    const repaired = await run(options);
+    assert.equal(first.cache_files_discarded, 0);
+    assert.equal(repaired.cache_files_discarded, 4);
+    assert.equal(repaired.ocr_pages_run, 3);
+    assert.equal(existsSync(stray), false);
+    for (const name of names) assert.equal(cached(name).length, 1);
+    assert.deepEqual(row().facts, published.facts);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a run in which every download fails leaves the publication untouched", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-outage-"));
+  try {
+    const { run, siteDataDir } = scannedRefreshFixture(root);
+    await run();
+    const files = () => readdirSync(siteDataDir, { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => path.join(entry.parentPath, entry.name))
+      .sort()
+      .map((file) => [file, readFileSync(file, "utf8")]);
+    const before = files();
+    await assert.rejects(
+      run({
+        nowIso: () => "2026-12-17T15:00:00.000Z",
+        httpGet: async (url) => ({ ok: false, failure: { type: "http_error", status: 503, request_url: url } }),
+      }),
+      /no solicitation document could be fetched/,
+    );
+    assert.deepEqual(files(), before);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("bytes first listed under a skipped label are read by OCR once a readable label lists them", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-ocr-relabelled-"));
+  try {
+    const { run, row, cached, listingsPath } = scannedRefreshFixture(root);
+    const listing = readFileSync(listingsPath, "utf8");
+    writeFileSync(listingsPath, listing.replace("GI-CONS-9 Spec Book", "Site Photos"));
+    const options = { enableOcr: true, ocrPageImpl: scannedPageText };
+    const first = await run(options);
+    assert.equal(first.ocr_pages_run, 0);
+    assert.deepEqual(row().ocr_required_pages, [1, 2, 3]);
+    assert.deepEqual(cached("extractions"), []);
+    assert.deepEqual(cached("readings"), []);
+
+    writeFileSync(listingsPath, listing.replace("GI-CONS-9 Spec Book", "Bid Booklet"));
+    const second = await run(options);
+    assert.equal(second.ocr_pages_run, 3);
+    assert.ok(row().facts.some((fact) => fact.id === "mwbe-participation-goal"));
+
+    // Both labels in one run: the skipped reading must not stand in for the booklet's.
+    const both = mkdtempSync(path.join(root, "both-"));
+    const fixture = scannedRefreshFixture(both);
+    const payload = JSON.parse(readFileSync(fixture.listingsPath, "utf8"));
+    const { data } = payload.notices[0].coverage.documents_listed;
+    const [file] = data.files;
+    data.files = [
+      { ...file, document_id: "9955000", name: "Site Photos", official_url: file.official_url.replace("9955001", "9955000") },
+      { ...file, name: "Bid Booklet" },
+    ];
+    writeFileSync(fixture.listingsPath, JSON.stringify(payload));
+    const together = await fixture.run(options);
+    assert.equal(together.ocr_pages_run, 3);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

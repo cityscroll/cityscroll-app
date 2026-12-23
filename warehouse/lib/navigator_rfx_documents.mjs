@@ -16,6 +16,7 @@ import {
   fetchAndStoreDocument,
 } from "./document_processing.mjs";
 import {
+  isProvisionalExtraction,
   projectNavigatorDocumentFacts,
   summarizeNavigatorDocumentFacts,
 } from "./navigator_rfx_document_facts.mjs";
@@ -352,16 +353,57 @@ export function parseNavigatorRfxHtml(html, { navigatorUrl = NAVIGATOR_BASE_URL 
   };
 }
 
+const RETRIED_CONNECTION_CODES = new Set([
+  "ECONNRESET", "EPIPE", "ECONNREFUSED", "ETIMEDOUT", "EAI_AGAIN", "UND_ERR_SOCKET",
+]);
+const TIMEOUT_CODES = new Set(["UND_ERR_HEADERS_TIMEOUT", "UND_ERR_BODY_TIMEOUT", "UND_ERR_CONNECT_TIMEOUT"]);
+
+/** Describe an error thrown by fetch or its body stream; null for any other error. */
+function fetchErrorDetails(error) {
+  const code = error?.cause?.code;
+  if (error?.name === "AbortError" || error?.name === "TimeoutError") return { reason: "timeout", retry: false };
+  // Fetch reports a drop while the body is read as "terminated".
+  if (!(error instanceof TypeError) || !/^(?:fetch failed|terminated)$/.test(error.message)) return null;
+  if (TIMEOUT_CODES.has(code)) return { reason: "timeout", code, retry: false };
+  return {
+    reason: "network_error",
+    ...(typeof code === "string" ? { code } : {}),
+    retry: error.cause == null || RETRIED_CONNECTION_CODES.has(code),
+  };
+}
+
 /**
- * Fetch one response without following redirects and stop reading as soon as
- * the declared or streamed byte limit is crossed.
+ * One bounded GET. A dropped connection is tried once more, then reported as a
+ * failure for that one request, so a single reset does not end a whole run. A
+ * timeout is reported without a retry, and any other error is thrown.
  */
 export async function boundedHttpGet(url, {
   fetchImpl = globalThis.fetch,
   maxBytes = MAX_DOCUMENT_BYTES,
   allowedUrl = () => true,
+  retryPauseMs = 2_000,
 } = {}) {
   if (!allowedUrl(url)) return { ok: false, failure: failure("host_rejected", { request_url: String(url) }) };
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await boundedHttpGetOnce(url, { fetchImpl, maxBytes });
+    } catch (error) {
+      const details = fetchErrorDetails(error);
+      if (!details) throw error;
+      const { retry, ...reported } = details;
+      if (!retry || attempt >= 2) {
+        return { ok: false, failure: failure("http_error", { status: null, ...reported, request_url: String(url) }) };
+      }
+      if (retryPauseMs > 0) await new Promise((resolve) => setTimeout(resolve, retryPauseMs));
+    }
+  }
+}
+
+/**
+ * Fetch one response without following redirects and stop reading as soon as
+ * the declared or streamed byte limit is crossed.
+ */
+async function boundedHttpGetOnce(url, { fetchImpl, maxBytes }) {
   const response = await fetchImpl(url, { redirect: "manual", credentials: "omit" });
   const finalUrl = response.url || String(url);
   if (response.status >= 300 && response.status < 400) {
@@ -448,12 +490,22 @@ function extractionKeyString(key) {
   ]);
 }
 
+/** Pages whose text came from OCR, and flagged pages a later run will still try. */
+function publicOcrPages(extraction) {
+  const sorted = (pages) => Object.freeze([...(pages || [])].sort((left, right) => left - right));
+  return {
+    ocr_applied_pages: sorted(extraction.ocr_applied_pages),
+    ocr_pending_pages: sorted(extraction.ocr_pending_pages),
+  };
+}
+
 function publicExtractionSummary(extraction) {
   return Object.freeze({
     extraction_key: extraction.extraction_key,
     page_count: extraction.page_count,
     pages_with_text: extraction.pages_with_text,
     ocr_required_pages: Object.freeze([...extraction.ocr_required_pages]),
+    ...publicOcrPages(extraction),
     extracted_at: extraction.extracted_at,
   });
 }
@@ -467,7 +519,8 @@ export function createNavigatorObservationState(existingExtractions = [], existi
     fact_cache_hits: 0,
   };
   for (const extraction of existingExtractions) {
-    if (!extraction?.extraction_key) continue;
+    // Unfinished or label-skipped OCR is retried, so it never satisfies a later run.
+    if (!extraction?.extraction_key || isProvisionalExtraction(extraction)) continue;
     state.extractions.set(extractionKeyString(extraction.extraction_key), extraction);
   }
   for (const entry of existingFactProjections) {
@@ -501,7 +554,8 @@ async function extractStoredDocument({
   const key = extractionKey({ sha256, extractorVersion, pdfLibraryVersion, ontologyVersion, rulesVersion });
   const cacheKey = extractionKeyString(key);
   const cached = state.extractions.get(cacheKey);
-  if (cached) return cached;
+  // The same bytes may be listed again under a label that lets OCR run.
+  if (cached && !cached.ocr_label_skipped) return cached;
 
   const result = await extractor(bytes, { sha256, label, documentId });
   if (result?.status !== "ok") {
@@ -536,6 +590,9 @@ async function extractStoredDocument({
     method: result.method || "pdf_text_layer_per_page",
     pages: receipt.pages,
     extraction_receipt: receipt,
+    ...(result.ocr_applied_pages ? { ocr_applied_pages: Object.freeze([...result.ocr_applied_pages]) } : {}),
+    ...(result.ocr_pending_pages ? { ocr_pending_pages: Object.freeze([...result.ocr_pending_pages]) } : {}),
+    ...(result.ocr_label_skipped ? { ocr_label_skipped: true } : {}),
   });
   state.extractions.set(cacheKey, extraction);
   state.extraction_runs += 1;
@@ -878,6 +935,7 @@ export async function observeNavigatorRfxDocuments({
         page_count: extraction.page_count,
         pages_with_text: extraction.pages_with_text,
         ocr_required_pages: extraction.ocr_required_pages,
+        ...publicOcrPages(extraction),
         extraction_key: extraction.extraction_key,
         extractions: Object.freeze(extractionsForSha(state, sha256).map(publicExtractionSummary)),
         recognized_template: reading.projection.recognized_template,
@@ -1145,6 +1203,7 @@ export async function observeCityRecordNoticeDocuments({
         page_count: extraction.page_count,
         pages_with_text: extraction.pages_with_text,
         ocr_required_pages: extraction.ocr_required_pages,
+        ...publicOcrPages(extraction),
         extraction_key: extraction.extraction_key,
         extractions: Object.freeze(extractionsForSha(state, sha256).map(publicExtractionSummary)),
         recognized_template: reading.projection.recognized_template,

@@ -705,3 +705,138 @@ test("page-cited channel, work site, estimate period, bond, M/WBE, events, and d
   assert.equal(events.get("questions_deadline")?.local, "2026-12-01T15:00:00");
   assert.equal(events.get("pre_bid_conference")?.pdf_page, 1);
 });
+
+const OCR_SOURCE = "https://example.test/packet.pdf";
+
+function readWithOcr(pages, { applied = [], label = "Bid Booklet", state = createNavigatorObservationState() } = {}) {
+  const document = { document_id: "ocr-1", label, official_url: OCR_SOURCE, page_count: pages.length, pages };
+  return projectNavigatorDocumentFacts({
+    document,
+    extraction: {
+      ...extractionFor(document, { sha256: "d".repeat(64), extractor: "page-extractor.v1+ocr" }),
+      ocr_applied_pages: applied,
+    },
+    state,
+  });
+}
+
+function textPage(page_number, text) {
+  return { page_number, text, ocr_required: false, ocr_attempted: false };
+}
+
+function ocrPage(page_number, text, text_layer_text = "") {
+  return { page_number, text, text_layer_text, ocr_required: false, ocr_attempted: true };
+}
+
+function textLayerOnly(pages) {
+  return readNavigatorDocumentFacts({
+    document: { document_id: "ocr-1", label: "Bid Booklet", official_url: OCR_SOURCE, page_count: pages.length },
+    pages: pages.map((page) => (page.ocr_attempted
+      ? { ...page, text: page.text_layer_text, ocr_required: true, ocr_attempted: false }
+      : page)),
+    pageCount: pages.length,
+    sha256: "d".repeat(64),
+  });
+}
+
+test("an OCR page adds a fact and an event, stamped as OCR, after the text-layer ones", () => {
+  const pages = [
+    textPage(1, "The M/WBE goal for this project is 30%."),
+    ocrPage(2, "A bid bond of 5% of the bid price is required. Site Visit: December 3, 2026 at 9:00 AM."),
+  ];
+  const { projection, receipt } = readWithOcr(pages, { applied: [2] });
+  assert.deepEqual(projection.facts.map((fact) => [fact.id, fact.text_source]), [
+    ["mwbe-participation-goal", undefined],
+    ["bid-bond", "ocr"],
+  ]);
+  assert.deepEqual(projection.facts[0], textLayerOnly(pages).facts[0]);
+  assert.deepEqual(projection.events.map((event) => [event.id, event.text_source]), [["site-visit", "ocr"]]);
+  assert.deepEqual([...projection.roles], ["bond_insurance", "event_notice", "participation_plan"]);
+  assert.equal(receipt.ocr_pages_selected, 1);
+  assert.equal(receipt.fact_count, 2);
+});
+
+test("a conflicting value on an OCR page never replaces the text-layer value", () => {
+  const pages = [
+    ocrPage(1, "The M/WBE goal for this project is 80%. Site Visit: December 3, 2026 at 9:00 AM."),
+    textPage(2, "The M/WBE goal for this project is 30%. Site Visit: December 9, 2026 at 9:00 AM."),
+  ];
+  const { projection } = readWithOcr(pages, { applied: [1] });
+  assert.deepEqual(projection.facts, textLayerOnly(pages).facts);
+  assert.equal(projection.facts[0].value, "30%");
+  assert.deepEqual(projection.events.map((event) => event.local), ["2026-12-09T09:00:00"]);
+});
+
+test("a second estimate on an OCR page does not remove the text-layer estimate", () => {
+  const pages = [
+    textPage(1, "Engineer's Estimate: $1,200,000"),
+    ocrPage(2, "Engineer's Estimate: $7,200,000"),
+  ];
+  const { projection } = readWithOcr(pages, { applied: [2] });
+  const estimate = projection.facts.find((fact) => fact.id === "explicit-cost-estimate");
+  assert.deepEqual(estimate?.value, { min_usd: 1200000, max_usd: 1200000 });
+  assert.equal(estimate.text_source, undefined);
+});
+
+test("text-layer sections keep their page ranges and an OCR section is added beside them", () => {
+  const filler = (number) => textPage(number, `Body page ${number}`);
+  const pages = [
+    textPage(1, "NOTICE TO BIDDERS: read this first."),
+    filler(2),
+    textPage(3, "SCHEDULE A TYPES OF INSURANCE"),
+    filler(4),
+    filler(5),
+    filler(6),
+    ocrPage(7, "GENERAL SPECIFICATIONS Scope of work details."),
+    filler(8),
+    filler(9),
+    filler(10),
+  ];
+  const { projection } = readWithOcr(pages, { applied: [7] });
+  assert.deepEqual(projection.sections.map((section) => [section.id, section.pdf_pages, section.text_source]), [
+    ["notice-to-bidders", [1, 2], undefined],
+    ["schedule-a", [3, 10], undefined],
+    ["scope-specifications", [7, 10], "ocr"],
+  ]);
+  assert.deepEqual(projection.unsectioned_pages, []);
+});
+
+test("a document readable only through OCR takes the full reading's template and drops the unrecognized note", () => {
+  const { projection } = readWithOcr([ocrPage(1, "The M/WBE goal for this project is 30%.")], { applied: [1] });
+  assert.equal(projection.recognized_template, "nyc_solicitation_clauses.v1");
+  assert.equal(projection.standing, "solicitation");
+  assert.deepEqual(projection.abstentions, []);
+  assert.deepEqual(projection.facts.map((fact) => [fact.id, fact.text_source]), [["mwbe-participation-goal", "ocr"]]);
+});
+
+test("the text-layer reading keeps a short header that sat on an OCR page", () => {
+  const { projection } = readWithOcr(
+    [ocrPage(1, "SCOPE OF WORK\nReplace the roof membrane and flashing.", "SCOPE OF WORK")],
+    { applied: [1] },
+  );
+  assert.deepEqual(projection.sections.map((section) => [section.id, section.text_source]), [["scope-specifications", undefined]]);
+});
+
+test("a document with no OCR-applied pages is read once, exactly as before", () => {
+  const countedReads = (read) => {
+    let reads = 0;
+    const page = { page_number: 1, ocr_required: false, get text() { reads += 1; return "The M/WBE goal for this project is 30%."; } };
+    return { value: read([page]), reads };
+  };
+  const direct = countedReads((pages) => readNavigatorDocumentFacts({
+    document: { document_id: "ocr-1", label: "Bid Booklet", official_url: OCR_SOURCE, page_count: 1 }, pages, pageCount: 1, sha256: "d".repeat(64),
+  }));
+  const projected = countedReads((pages) => readWithOcr(pages));
+  assert.deepEqual(projected.value.projection, direct.value);
+  assert.equal(projected.reads, direct.reads);
+  assert.equal(projected.value.receipt.ocr_pages_selected, 0);
+});
+
+test("a reading made while a label kept OCR from running is neither stored nor reused", () => {
+  const state = createNavigatorObservationState();
+  const document = { document_id: "ocr-2", label: "Site Photos", page_count: 1, pages: [{ page_number: 1, text: "", ocr_required: true }] };
+  const extraction = { ...extractionFor(document), ocr_label_skipped: true };
+  projectNavigatorDocumentFacts({ document, extraction, state });
+  assert.equal(state.fact_projections.size, 0);
+  assert.equal(createNavigatorObservationState([extraction]).extractions.size, 0);
+});
