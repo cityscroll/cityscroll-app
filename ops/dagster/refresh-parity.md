@@ -52,8 +52,8 @@ The latest safe cutoff is 15 minutes before the next scheduled six-hour
 procurement start, computed from the twice-daily run's original schedule tick.
 The nominal window between those ticks is 5 hours and 45 minutes. The new step
 uses at most 120 minutes, or the remaining time before cutoff if shorter. A
-run that no schedule started carries no cutoff tag and returns status
-`not_scheduled`. Workspace preparation is limited to 10 minutes, copying
+run started by hand carries no cutoff tag and returns status
+`not_scheduled`. A catch-up run carries one, described below. Workspace preparation is limited to 10 minutes, copying
 verified inputs to 5, the refresh command to 105, each child inside
 the refresh to 75, and publication to 15. All outer commands share the same
 deadline and the step has no retries.
@@ -80,6 +80,24 @@ publisher's checks can have advanced. The last fully published workspace
 supplies artifact vintages on the next run. The graph's dependent builders can
 run in scratch without delivering Git-tracked outputs or adding a scheduled
 read-model rebuild.
+
+## Catch-up after a failed full run
+
+When the latest twice-daily run failed, a sensor repeats it before the next
+tick. It starts once the code has changed, or 45 minutes after the last try. It
+runs `catalog_publish_refresh_job` when only that job's steps failed and
+`full_civic_refresh_job` otherwise.
+
+The catch-up run gets its own cutoff, 15 minutes before the next procurement
+start, so the gap refresh above runs in it. The sensor makes at most three
+tries. It never starts one while another single-writer run is queued or in
+progress, or without 30 minutes (90 for the full job) left before that cutoff.
+It ignores a failure older than the latest full tick.
+
+`CITYSCROLL_CATCH_UP_SENSOR=off` turns it off. Look for the run tags
+`cityscroll/catch_up_for` and `cityscroll/code_revision`. The
+[operations notes](README.md#catch-up-run-after-a-failed-full-refresh) list
+every condition.
 
 ## Reading the tables
 

@@ -2183,6 +2183,7 @@ worker/src/lib/digest_funnel.mjs
 worker/src/lib/digest_item_awareness.mjs
 worker/src/lib/digest_ops.mjs
 worker/src/lib/digest_outbox.mjs
+worker/src/lib/digest_queue_fanout.mjs
 worker/src/lib/digest_recovery_checkpoint.mjs
 worker/src/lib/digest_recovery_hold_release.mjs
 worker/src/lib/digest_recovery_preview.mjs

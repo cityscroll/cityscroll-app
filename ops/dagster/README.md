@@ -44,6 +44,46 @@ refused against the pinned procurement inputs is put back in the delivery tree
 as well as left out of the commit, so the tests read the generation that is
 kept.
 
+## Catch-up run after a failed full refresh
+
+The sensor `catch_up_after_failed_full_refresh` looks at the latest run of
+`full_civic_12h_schedule` every minute. When that run failed, the sensor starts
+a catch-up run in the same window instead of leaving the gap until the next
+tick. It is on by default.
+
+**When it starts.** At once when the code differs from what the last try
+recorded, otherwise 45 minutes after the last try ended. The code revision
+covers the installed `cityscroll_dagster` sources and the commit of the staging
+checkout, so any merge the host has synced counts as a change. The checkout is
+also synced by the refresh itself, so a failed run that moved it to a newer
+commit counts as well.
+
+**What it runs.** `catalog_publish_refresh_job` when only steps of that job
+failed. `full_civic_refresh_job` when any other step failed, or when the failed
+steps cannot be read.
+
+**What stops it.**
+
+- Three catch-up runs for one failed refresh, or one that succeeded.
+- Any `duckdb_write` run that is queued or in progress.
+- Too little time before the procurement margin (15 minutes before the next
+  procurement tick): 30 minutes for the publication job, 90 for the full job.
+- Less than 60 minutes before the next full tick.
+- A failure older than the latest full tick, or a run an operator canceled.
+
+The fenced publishers treat a catch-up run as a manual run and skip it, because
+no schedule started it. Their groups wait for the next scheduled run.
+
+To turn it off, set `CITYSCROLL_CATCH_UP_SENSOR=off` for the Dagster processes
+and restart them, or stop the sensor in the Dagster UI. Each skipped evaluation
+gives its reason there.
+
+| Run tag | Meaning |
+| --- | --- |
+| `cityscroll/catch_up_for` | The failed run this catch-up run repeats |
+| `cityscroll/code_revision` | The code when the run was requested, on full scheduled runs and catch-up runs |
+| `cityscroll/optional_refresh_cutoff` | The procurement margin that ends the optional refresh |
+
 ## Installed code sync
 
 The code location runs an installed copy of `ops/dagster` (by default
