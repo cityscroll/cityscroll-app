@@ -53,7 +53,7 @@ def materialize(sources_jsonl: Path, documents_jsonl: Path, matches_jsonl: Path)
             "meeting_date VARCHAR, title VARCHAR, page_url VARCHAR, document_url VARCHAR, "
             "document_format VARCHAR, observed_at VARCHAR, bytes BIGINT, content_hash VARCHAR, "
             "text_status VARCHAR, text_reason VARCHAR, text_method VARCHAR, text_chars BIGINT, "
-            "extracted_text VARCHAR",
+            "extracted_text VARCHAR, text_source VARCHAR, ocr_pages VARCHAR, ocr_text VARCHAR",
         )
         _table_from_jsonl(
             connection,

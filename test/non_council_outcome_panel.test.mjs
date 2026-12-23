@@ -68,6 +68,28 @@ const receiptPassedLookup = {
   },
 };
 
+test("a vote read only from a scan is shown as a scan in every shipped language", () => {
+  const payload = {
+    ...receiptPassedLookup,
+    coverage: { ...receiptPassedLookup.coverage, join_bridge_enabled: false },
+    notices: {
+      "20260102003": {
+        ...receiptPassedLookup.notices["20260102003"],
+        counts_toward_total: false,
+        provenance: { ...receiptPassedLookup.notices["20260102003"].provenance, text_status: "read_from_scan", text_source: "ocr" },
+      },
+    },
+  };
+  const langs = ["en", "es", "zh-Hans", "ru", "bn", "ht", "ko", "fr", "pl", "ar", "ur"];
+  for (const lang of langs) {
+    const html = nonCouncilOutcomePanelHTML(payload, "20260102003", { lang });
+    assert.match(html, /data-read-from-scan="1"/, lang);
+    assert.doesNotMatch(html, /non_council_outcome_scan_note/, lang);
+  }
+  assert.match(nonCouncilOutcomePanelHTML(payload, "20260102003"), /read from a scanned page/);
+  assert.equal(nonCouncilOutcomePanelHTML(receiptPassedLookup, "20260102003").includes("data-read-from-scan"), false);
+});
+
 test("committed killed bridge is verifiably inert", () => {
   assert.equal(committedLookup.coverage.join_bridge_enabled, false);
   assert.equal(nonCouncilOutcomePanelHTML(committedLookup, "20260102003"), "");

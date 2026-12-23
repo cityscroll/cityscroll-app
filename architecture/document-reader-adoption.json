@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.document_reader_adoption.v1",
-  "ceiling": 30,
+  "ceiling": 28,
   "entries": [
     {
       "path": "site/community_board_source_adapters.mjs",
@@ -363,24 +363,6 @@
       "order": 6
     },
     {
-      "path": "warehouse/experiments/semantic-layer-trial/build_corpus.mjs",
-      "symbol": "outcomeDocument",
-      "family": "community board minutes and resolutions",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "attachment_text_extract.py": 1
-      },
-      "drops": {
-        "scan": "No OCR. Empty PDF text fails the corpus build.",
-        "oversized": "A refusal from the extractor fails the corpus build.",
-        "word": "The experiment requests and expects PDF only."
-      },
-      "status": "to_move",
-      "order": 2
-    },
-    {
       "path": "warehouse/lib/attachment_tables_extract.py",
       "symbol": "extract_docx_tables",
       "family": "rule and City Record attachments",
@@ -669,25 +651,6 @@
         "refusal_reasons": [],
         "sheets": 0
       }
-    },
-    {
-      "path": "warehouse/scripts/non_council_outcomes.mjs",
-      "symbol": "extractBinary",
-      "family": "community board minutes and resolutions",
-      "reads": [
-        "pdf",
-        "word"
-      ],
-      "operations": {
-        "attachment_text_extract.py": 1
-      },
-      "drops": {
-        "scan": "No OCR. A scan with no usable text is recorded as not read.",
-        "oversized": "Records a too-large skip.",
-        "word": "Reads DOCX text and records a skip for legacy Word."
-      },
-      "status": "to_move",
-      "order": 2
     },
     {
       "path": "warehouse/scripts/procurement_plans_run.py",

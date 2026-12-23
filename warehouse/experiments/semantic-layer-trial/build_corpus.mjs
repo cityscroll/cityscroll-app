@@ -8,19 +8,19 @@
  */
 
 import { createHash } from "node:crypto";
-import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { cleanNoticeText } from "../../../site/text_clean.mjs";
+import { documentFromReading, readOutcomeDocument } from "../../lib/non_council_document_read.mjs";
+import { assertOcrBinariesAvailable } from "../../lib/selective_ocr.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "../../..");
 const MANIFEST_PATH = join(HERE, "source_manifest.json");
 const OUT_PATH = join(HERE, "corpus.json");
 const ATTACHMENT_PATH = join(ROOT, "site/data/attachment_metadata_lookup.json");
-const EXTRACTOR_PATH = join(ROOT, "warehouse/lib/attachment_text_extract.py");
 const SODA = "https://data.cityofnewyork.us/resource/dg92-zbpx.json";
 // Keep enough of long minutes to reach late agenda/outcome sections. The trial
 // harness chunks this text before embedding so model token limits do not erase
@@ -179,18 +179,12 @@ async function outcomeDocument(item) {
   });
   if (!response.ok) throw new Error(`outcome document HTTP ${response.status}`);
   const buffer = Buffer.from(await response.arrayBuffer());
-  const python = process.env.CITYSCROLL_WAREHOUSE_PYTHON || "python3";
-  const extraction = spawnSync(python, [EXTRACTOR_PATH, "--kind", "pdf"], {
-    input: buffer,
-    encoding: "buffer",
-    maxBuffer: 8_000_000,
-  });
-  if (extraction.status !== 0) {
-    throw new Error(extraction.stderr?.toString("utf8") || "outcome PDF extraction failed");
-  }
-  const parsed = JSON.parse(extraction.stdout.toString("utf8"));
-  if (parsed.status !== "ok") throw new Error(`outcome text unavailable: ${parsed.reason}`);
-  const content = compactText([item.title, parsed.text]);
+  const row = documentFromReading(item, buffer, await readOutcomeDocument(buffer, {
+    cacheDir: join(ROOT, "warehouse/raw/non-council-outcomes/reader-cache"),
+  }));
+  const parsedText = row.extracted_text || row.ocr_text;
+  if (!parsedText) throw new Error(`outcome text unavailable: ${row.text_reason || row.text_status}`);
+  const content = compactText([item.title, parsedText]);
   return {
     id: item.id,
     request_id: null,
@@ -208,7 +202,7 @@ async function outcomeDocument(item) {
     source: {
       system: "Queens Community Board 8",
       url: item.url,
-      extraction_method: parsed.method,
+      extraction_method: row.text_source === "ocr" ? "ocr" : row.text_method,
     },
   };
 }
@@ -283,6 +277,7 @@ async function main() {
     console.log(`semantic trial corpus ok documents=${corpus.documents.length}`);
     return;
   }
+  assertOcrBinariesAvailable();
   const residualById = new Map(
     manifest.non_council_residual.map((row) => [String(row.request_id), row]),
   );
