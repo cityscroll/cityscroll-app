@@ -356,12 +356,30 @@ export function parseNavigatorRfxHtml(html, { navigatorUrl = NAVIGATOR_BASE_URL 
  * Fetch one response without following redirects and stop reading as soon as
  * the declared or streamed byte limit is crossed.
  */
+/**
+ * One bounded GET. A dropped connection is tried once more, then reported as a
+ * failure for that one request, so a single reset does not end a whole run.
+ */
 export async function boundedHttpGet(url, {
   fetchImpl = globalThis.fetch,
   maxBytes = MAX_DOCUMENT_BYTES,
   allowedUrl = () => true,
+  retryPauseMs = 2_000,
 } = {}) {
   if (!allowedUrl(url)) return { ok: false, failure: failure("host_rejected", { request_url: String(url) }) };
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await boundedHttpGetOnce(url, { fetchImpl, maxBytes });
+    } catch {
+      if (attempt >= 2) {
+        return { ok: false, failure: failure("http_error", { status: null, reason: "network_error", request_url: String(url) }) };
+      }
+      if (retryPauseMs > 0) await new Promise((resolve) => setTimeout(resolve, retryPauseMs));
+    }
+  }
+}
+
+async function boundedHttpGetOnce(url, { fetchImpl, maxBytes }) {
   const response = await fetchImpl(url, { redirect: "manual", credentials: "omit" });
   const finalUrl = response.url || String(url);
   if (response.status >= 300 && response.status < 400) {
