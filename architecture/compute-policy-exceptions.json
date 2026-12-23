@@ -3011,7 +3011,7 @@
         "value": 150,
         "unit": "ms"
       },
-      "rationale": "Refreshes one cached document with the model disabled and rechecks a retained synthetic publication of 12 solicitations and 111 rows. Five fixture samples had a median of 89.31 ms on Node 22.23.3.",
+      "rationale": "Refreshes one cached document with the model disabled and rechecks a retained synthetic publication of 12 solicitations and 111 rows. The model pass writes review leads and does not add published facts or events. Five fixture samples had a median of 89.31 ms on Node 22.23.3.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
@@ -3041,7 +3041,7 @@
       },
       "evidence_digest": "a393f0d9644e0a457e88747fd0a673d05967e34538b9c810a81b65467285b1b3",
       "expires_at": "2027-12-31",
-      "code_digest": "3871633e55b76b1c1363bbfc9e247a124120ef0046873e5cdd0387a0f3f3ba32"
+      "code_digest": "0011a0dbb20b760423aef7611c808bd08286af30706d4093fdba881dcf5cd2b5"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3057,7 +3057,7 @@
         "value": 150,
         "unit": "ms"
       },
-      "rationale": "Refreshes one cached document with the model disabled and rechecks a retained synthetic publication of 12 solicitations and 111 rows. Five fixture samples had a median of 89.31 ms on Node 22.23.3.",
+      "rationale": "Refreshes one cached document with the model disabled and rechecks a retained synthetic publication of 12 solicitations and 111 rows. The model pass writes review leads and does not add published facts or events. Five fixture samples had a median of 89.31 ms on Node 22.23.3.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
@@ -3087,7 +3087,7 @@
       },
       "evidence_digest": "a393f0d9644e0a457e88747fd0a673d05967e34538b9c810a81b65467285b1b3",
       "expires_at": "2027-12-31",
-      "code_digest": "b7d5fd8a38fc4e1d728cbc1dc18246eda76683f53f9627d1228199fb715e446a"
+      "code_digest": "208816b3b107ba6c732197958127dff28ddc71cd3c6c1443d36ba2638d0a374e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3133,7 +3133,7 @@
       },
       "evidence_digest": "3698686a1c635a136e83604d5fba560b2f7cf65b5a288f568926ed7fea1a53b2",
       "expires_at": "2027-12-31",
-      "code_digest": "55ac5dcdc622a79a3f754879c92f16ad38a26ce7c2124b173182546b170ab503"
+      "code_digest": "86af3af69eea87ee3e9072cfcc49a9eef515452c4903885946b75e8a6eff4c73"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4079,7 +4079,7 @@
       },
       "evidence_digest": "843f5a28431827522b84476a4a01ea8422c890ab8cfe6a5ed90141771944d19b",
       "expires_at": "2027-12-31",
-      "code_digest": "aa229e85c63bae8f8b2de0abdb5fc24427d3f877c48aeb1f7fbd248986546a5f"
+      "code_digest": "347510db6026ef1e613018a97f318dd68a6c047870600a52dc4dfc32fa448a26"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

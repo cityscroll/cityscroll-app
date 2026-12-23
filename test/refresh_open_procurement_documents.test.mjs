@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -1923,6 +1924,7 @@ test("the model step reads a Word file's text and never a spreadsheet's cells", 
     const prompts = [];
     await mixedPacket(root).run([BID_SHEET, WORD_FILE], {
       tier2OllamaUrl: "http://127.0.0.1:9",
+      tier2LeadsOut: path.join(root, "leads.json"),
       fetchImpl: async (_url, init) => {
         prompts.push(String(init?.body));
         return new Response(JSON.stringify({ message: { content: "{}" }, response: "{}" }));
@@ -1944,6 +1946,81 @@ test("digest page counts take old rows as PDFs and leave other units out", () =>
     row({ page_count: 1, file_kind: "word", page_unit: "document" }),
   ] });
   assert.deepEqual([digest.documents_read, digest.pages_read, digest.sheets_read], [4, 10, 4]);
+});
+
+test("the model pass writes accepted and rejected leads and leaves published rows unchanged", async () => {
+  const quote = "The contractor shall pay liquidated damages of $100 per day for late completion of the work.";
+  const pageText = `${"A".repeat(320)} ${quote} ${"B".repeat(320)}`;
+  const rejectedQuote = "Prevailing wage under Labor Law section 220 is required for every worker on this job.";
+  const modelBody = JSON.stringify({
+    facts: [
+      { id: "liquidated-damages", applicability: "informational", value: "$100 per day", pdf_page: 1, excerpt: quote },
+      { id: "prevailing-wage", applicability: "required", value: "Labor Law 220", pdf_page: 1, excerpt: rejectedQuote },
+    ],
+    events: [],
+  });
+  const runOnce = async (root, model) => {
+    const packet = mixedPacket(root);
+    const summary = await packet.run([BOOKLET], model ? {
+      tier2OllamaUrl: "http://127.0.0.1:9",
+      tier2LeadsOut: path.join(root, "leads.json"),
+      extractor: async () => pdfPages(pageText),
+      fetchImpl: async () => new Response(JSON.stringify({ message: { content: modelBody } })),
+    } : {
+      extractor: async () => pdfPages(pageText),
+    });
+    return {
+      summary,
+      rows: JSON.parse(readFileSync(path.join(root, "site-data/procurement_documents/cr-20261299666.json"), "utf8")).rows,
+    };
+  };
+  const offRoot = mkdtempSync(path.join(tmpdir(), "refresh-tier2-off-"));
+  const onRoot = mkdtempSync(path.join(tmpdir(), "refresh-tier2-on-"));
+  try {
+    const off = await runOnce(offRoot, false);
+    const on = await runOnce(onRoot, true);
+    assert.deepEqual(withoutVolatile(on.rows), withoutVolatile(off.rows));
+    assert.deepEqual(on.rows.map((row) => row.facts), off.rows.map((row) => row.facts));
+    assert.deepEqual(on.rows.map((row) => row.events), off.rows.map((row) => row.events));
+    assert.equal(on.summary.tier2_leads_accepted, 1);
+    assert.equal(on.summary.tier2_leads_written, 2);
+    assert.equal(on.summary.tier2_facts_added, undefined);
+    assert.equal(on.summary.tier2_events_added, undefined);
+    const leads = JSON.parse(readFileSync(path.join(onRoot, "leads.json"), "utf8"));
+    assert.equal(leads.summary.documents_read, 1);
+    assert.equal(leads.summary.model_calls, 1);
+    assert.equal(leads.summary.candidates, 2);
+    assert.equal(leads.summary.accepted, 1);
+    assert.deepEqual(leads.summary.rejection_reasons, { excerpt_not_verbatim_on_page: 1 });
+    assert.equal(leads.documents[0].notice_id, "notice:20261299666");
+    assert.equal(leads.documents[0].label, "Bid Booklet");
+    const accepted = leads.documents[0].candidates.find((item) => item.outcome === "accepted");
+    const rejected = leads.documents[0].candidates.find((item) => item.outcome !== "accepted");
+    assert.equal(accepted.kind, "fact");
+    assert.equal(accepted.id, "liquidated-damages");
+    assert.equal(accepted.proposed_value, "$100 per day");
+    assert.equal(accepted.quote, quote);
+    assert.ok(accepted.context.includes(quote));
+    assert.ok(accepted.context.includes("A".repeat(40)));
+    assert.ok(accepted.context.includes("B".repeat(40)));
+    assert.ok(accepted.context.length <= quote.length + 600);
+    assert.equal(rejected.outcome, "excerpt_not_verbatim_on_page");
+    assert.equal(rejected.quote, rejectedQuote);
+    assert.equal(rejected.context, undefined);
+  } finally {
+    rmSync(offRoot, { recursive: true, force: true });
+    rmSync(onRoot, { recursive: true, force: true });
+  }
+});
+
+test("--tier2-ollama-url without --tier2-leads-out exits non-zero", () => {
+  const result = spawnSync(process.execPath, [
+    path.join(ROOT, "tools/refresh_open_procurement_documents.mjs"),
+    "--tier2-ollama-url",
+    "http://127.0.0.1:9",
+  ], { encoding: "utf8" });
+  assert.notEqual(result.status, 0);
+  assert.match(`${result.stderr}\n${result.stdout}`, /--tier2-ollama-url requires --tier2-leads-out/);
 });
 
 test("publication rechecks model excerpts in a kept shard with the model disabled", async () => {

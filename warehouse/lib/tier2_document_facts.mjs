@@ -1,8 +1,8 @@
 /**
- * Verbatim-verified Tier-2 offline solicitation fact & event extractor.
+ * Verbatim checker for an offline solicitation model pass.
  *
- * Every candidate fact or dated event
- * produced by an offline LLM pass is rejected unless:
+ * The refresh uses this pass only to write review leads. It does not copy
+ * accepted candidates onto published rows. Every candidate is still checked:
  *   1. Its id/type, role, and applicability belong to the closed vocabulary.
  *   2. Its excerpt (20-420 chars) matches verbatim (case-insensitive after
  *      whitespace normalization) inside the cited pdf_page's actual extracted text.
@@ -10,8 +10,10 @@
  *      directly corroborated inside that exact verbatim excerpt.
  *   4. Tier-1 deterministic facts always take precedence on duplicate ids.
  *
- * Runs strictly offline when explicitly enabled (--tier2-ollama-url) and caches
- * answers by file hash, schema, model and the exact prompt, including page text.
+ * Runs strictly offline when explicitly enabled (--tier2-ollama-url together
+ * with --tier2-leads-out) and caches answers by file hash, schema, model and
+ * the exact prompt, including page text. Publication still rechecks model
+ * items already stored on kept rows.
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -266,9 +268,50 @@ function amendmentEventProblem({ excerpt, day, issued }) {
     : null;
 }
 
+function pageContext(pageText, quote) {
+  if (!pageText || !quote) return null;
+  const page = normalizeSpace(pageText);
+  const needle = normalizeSpace(quote);
+  if (!needle) return null;
+  const index = page.toLowerCase().indexOf(needle.toLowerCase());
+  if (index < 0) return null;
+  return page.slice(Math.max(0, index - 300), Math.min(page.length, index + needle.length + 300));
+}
+
+function recordTier2Lead(leads, { kind, raw, pageText, outcome, quote, page, value, date, applicability }) {
+  const id = typeof raw?.id === "string" ? raw.id.trim() : "";
+  const type = typeof raw?.type === "string" ? raw.type.trim() : "";
+  const proposedValue = value !== undefined
+    ? value
+    : (typeof raw?.value === "string" && raw.value.trim() ? raw.value.trim().slice(0, 180) : null);
+  const proposedDate = date !== undefined
+    ? date
+    : (typeof raw?.local === "string" ? raw.local.trim() : null);
+  const parsedPage = page !== undefined
+    ? page
+    : (Number.isInteger(raw?.pdf_page) ? raw.pdf_page : Number.parseInt(String(raw?.pdf_page ?? ""), 10));
+  const quoteText = quote !== undefined ? quote : (typeof raw?.excerpt === "string" ? raw.excerpt : null);
+  const context = pageContext(pageText, quoteText);
+  const lead = {
+    kind,
+    ...(kind === "event" ? { type: type || null } : { id: id || null }),
+    ...(kind === "event" ? { proposed_date: proposedDate || null } : { proposed_value: proposedValue || null }),
+    applicability: applicability !== undefined
+      ? applicability
+      : (typeof raw?.applicability === "string" && raw.applicability.trim() ? raw.applicability.trim() : null),
+    page: Number.isInteger(parsedPage) ? parsedPage : null,
+    quote: quoteText || null,
+    outcome,
+  };
+  if (context) lead.context = context;
+  leads.push(lead);
+}
+
 /**
  * Deterministically verify LLM-proposed candidate facts and events against
  * the exact extracted PDF pages. Rejects anything not verbatim-grounded.
+ * Also records one review lead per candidate. Callers that publish rows
+ * must not copy accepted facts or events onto those rows.
  */
 export function verifyTier2Candidates({
   candidates = {},
@@ -297,36 +340,48 @@ export function verifyTier2Candidates({
   const facts = [];
   const events = [];
   const rejected = [];
+  const leads = [];
 
   for (const raw of Array.isArray(candidates?.facts) ? candidates.facts : []) {
     const id = typeof raw?.id === "string" ? raw.id.trim() : "";
     if (!Object.hasOwn(TIER2_FACT_VOCABULARY, id)) {
       rejected.push({ kind: "fact", id, reason: "unknown_fact_id" });
+      recordTier2Lead(leads, { kind: "fact", raw, outcome: "unknown_fact_id" });
       continue;
     }
     if (seenFactIds.has(id)) {
       rejected.push({ kind: "fact", id, reason: "already_extracted" });
+      recordTier2Lead(leads, { kind: "fact", raw, outcome: "already_extracted" });
       continue;
     }
     const applicability = typeof raw?.applicability === "string" ? raw.applicability.trim() : "";
     if (!ALLOWED_APPLICABILITY.has(applicability)) {
       rejected.push({ kind: "fact", id, reason: "invalid_applicability" });
+      recordTier2Lead(leads, { kind: "fact", raw, outcome: "invalid_applicability" });
       continue;
     }
     const pdfPage = Number.isInteger(raw?.pdf_page) ? raw.pdf_page : Number.parseInt(String(raw?.pdf_page ?? ""), 10);
-    if (!Number.isInteger(pdfPage) || !pageTextByNumber.has(pdfPage)) {
+    const pageText = pageTextByNumber.get(pdfPage);
+    if (!Number.isInteger(pdfPage) || pageText == null) {
       rejected.push({ kind: "fact", id, reason: "invalid_pdf_page" });
+      recordTier2Lead(leads, { kind: "fact", raw, outcome: "invalid_pdf_page", applicability, page: pdfPage });
       continue;
     }
-    const exactExcerpt = findVerbatimMatch(pageTextByNumber.get(pdfPage), raw?.excerpt);
+    const exactExcerpt = findVerbatimMatch(pageText, raw?.excerpt);
     if (!exactExcerpt) {
       rejected.push({ kind: "fact", id, reason: "excerpt_not_verbatim_on_page", pdf_page: pdfPage });
+      recordTier2Lead(leads, {
+        kind: "fact", raw, pageText, outcome: "excerpt_not_verbatim_on_page", applicability, page: pdfPage,
+      });
       continue;
     }
     const value = typeof raw?.value === "string" && raw.value.trim() ? raw.value.trim().slice(0, 180) : null;
     const valProblem = factExcerptProblem(id, applicability, value, exactExcerpt);
     if (valProblem) {
       rejected.push({ kind: "fact", id, reason: valProblem, pdf_page: pdfPage });
+      recordTier2Lead(leads, {
+        kind: "fact", raw, pageText, outcome: valProblem, quote: exactExcerpt, applicability, page: pdfPage, value,
+      });
       continue;
     }
     const vocab = TIER2_FACT_VOCABULARY[id];
@@ -344,37 +399,51 @@ export function verifyTier2Candidates({
       excerpt: exactExcerpt,
       excerpt_sha256: sha256Hex(exactExcerpt),
     });
+    recordTier2Lead(leads, {
+      kind: "fact", raw, pageText, outcome: "accepted", quote: exactExcerpt, applicability, page: pdfPage, value,
+    });
   }
 
   for (const raw of Array.isArray(candidates?.events) ? candidates.events : []) {
     const type = typeof raw?.type === "string" ? raw.type.trim() : "";
     if (!ALLOWED_EVENT_TYPES.has(type)) {
       rejected.push({ kind: "event", type, reason: "unknown_event_type" });
+      recordTier2Lead(leads, { kind: "event", raw, outcome: "unknown_event_type" });
       continue;
     }
     const proposedLocal = typeof raw?.local === "string" ? raw.local.trim() : "";
     if (!LOCAL_ISO_RE.test(proposedLocal)) {
       rejected.push({ kind: "event", type, reason: "invalid_local_timestamp" });
+      recordTier2Lead(leads, { kind: "event", raw, outcome: "invalid_local_timestamp", date: proposedLocal });
       continue;
     }
     if (withheldEventTypes.has(type)) {
       rejected.push({ kind: "event", type, reason: "date_withheld" });
+      recordTier2Lead(leads, { kind: "event", raw, outcome: "date_withheld", date: proposedLocal });
       continue;
     }
     const pdfPage = Number.isInteger(raw?.pdf_page) ? raw.pdf_page : Number.parseInt(String(raw?.pdf_page ?? ""), 10);
-    if (!Number.isInteger(pdfPage) || !pageTextByNumber.has(pdfPage)) {
+    const pageText = pageTextByNumber.get(pdfPage);
+    if (!Number.isInteger(pdfPage) || pageText == null) {
       rejected.push({ kind: "event", type, reason: "invalid_pdf_page" });
+      recordTier2Lead(leads, { kind: "event", raw, outcome: "invalid_pdf_page", date: proposedLocal, page: pdfPage });
       continue;
     }
-    const exactExcerpt = findVerbatimMatch(pageTextByNumber.get(pdfPage), raw?.excerpt);
+    const exactExcerpt = findVerbatimMatch(pageText, raw?.excerpt);
     if (!exactExcerpt) {
       rejected.push({ kind: "event", type, reason: "excerpt_not_verbatim_on_page", pdf_page: pdfPage });
+      recordTier2Lead(leads, {
+        kind: "event", raw, pageText, outcome: "excerpt_not_verbatim_on_page", date: proposedLocal, page: pdfPage,
+      });
       continue;
     }
     const problem = eventExcerptProblem(type, proposedLocal, exactExcerpt)
       ?? (isAmendment ? amendmentEventProblem({ excerpt: exactExcerpt, day: proposedLocal.slice(0, 10), issued }) : null);
     if (problem) {
       rejected.push({ kind: "event", type, reason: problem, pdf_page: pdfPage });
+      recordTier2Lead(leads, {
+        kind: "event", raw, pageText, outcome: problem, quote: exactExcerpt, date: proposedLocal, page: pdfPage,
+      });
       continue;
     }
     const local = corroboratedEventLocal(proposedLocal, exactExcerpt);
@@ -384,6 +453,9 @@ export function verifyTier2Candidates({
     if (seenEventKeys.has(key) || seenEventKeys.has(dayKey)
       || (local.length === 10 && [...seenEventKeys].some((seen) => seen.startsWith(`${dayKey}T`)))) {
       rejected.push({ kind: "event", type, reason: "already_extracted" });
+      recordTier2Lead(leads, {
+        kind: "event", raw, pageText, outcome: "already_extracted", quote: exactExcerpt, date: local, page: pdfPage,
+      });
       continue;
     }
     seenEventKeys.add(key);
@@ -400,12 +472,16 @@ export function verifyTier2Candidates({
       excerpt: exactExcerpt,
       excerpt_sha256: sha256Hex(exactExcerpt),
     });
+    recordTier2Lead(leads, {
+      kind: "event", raw, pageText, outcome: "accepted", quote: exactExcerpt, date: local, page: pdfPage,
+    });
   }
 
   return Object.freeze({
     facts: Object.freeze(facts),
     events: Object.freeze(events),
     rejected: Object.freeze(rejected),
+    leads: Object.freeze(leads),
   });
 }
 
@@ -481,14 +557,14 @@ export async function extractTier2VerifiedFromPages({
   fetchImpl = globalThis.fetch,
 }) {
   if (!ollamaUrl || !Array.isArray(pages) || pages.length === 0) {
-    return { facts: [], events: [], rejected: [], modelCalls: 0, cacheHit: false };
+    return { facts: [], events: [], rejected: [], leads: [], modelCalls: 0, cacheHit: false };
   }
   const existingFactIds = new Set((existingFacts || []).map((f) => f.id));
   const existingEventKeys = new Set((existingEvents || []).map((e) => `${e.type}|${e.local}`));
 
   const contextPages = selectTier2ContextPages(pages, { maxPages });
   if (contextPages.length === 0) {
-    return { facts: [], events: [], rejected: [], modelCalls: 0, cacheHit: false };
+    return { facts: [], events: [], rejected: [], leads: [], modelCalls: 0, cacheHit: false };
   }
   const prompt = buildTier2Prompt({ label, contextPages });
   const promptHash = sha256Hex(prompt);
@@ -565,6 +641,7 @@ export async function extractTier2VerifiedFromPages({
     facts: verified.facts,
     events: verified.events,
     rejected: verified.rejected,
+    leads: verified.leads,
     modelCalls,
     cacheHit,
   };

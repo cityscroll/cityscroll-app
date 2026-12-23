@@ -99,6 +99,26 @@ removes a fact read from the text layer in the same document. Between documents,
 for typed text: a scanned addendum that moves a bid date supersedes the
 booklet, and between documents of equal precedence the text-layer value is used.
 
+An optional model pass (`--tier2-ollama-url`) is a review aid for finding
+sentences that a later fixed rule might cover. It never adds facts or dates to
+published bid-document rows, and it is not part of the scheduled command. The
+flag requires `--tier2-leads-out <file>`; without that path the command exits
+with an error and writes nothing. `--tier2-model` names the offline model
+(the default is `qwen2.5:7b`). `--tier2-max-existing-facts` skips a solicitation
+whose rows already contain more than that many facts (the default is 4), and a
+single document that already has four facts is skipped as well. Spreadsheet
+cells are not sent to the model.
+
+The leads file is one JSON object. `documents` lists every file the pass read.
+Each entry has `notice_id`, `label`, `sha256`, and `candidates`. A candidate
+has `kind` (`fact` or `event`), `id` or `type`, `proposed_value` or
+`proposed_date`, `applicability`, `page`, `quote`, and `outcome` (`accepted`,
+or the rejection reason). `context` is present only when the quote occurs on
+that page: about 300 characters of page text on either side of the quote,
+including the quote. `summary` counts `documents_read`, `model_calls`,
+`candidates`, `accepted`, and `rejection_reasons`. Read `outcome` before
+treating a candidate as something a fixed rule should copy.
+
 A failed download keeps the prior publication: the published shard stays as it
 was when one of its documents cannot be fetched, or when the same file comes back
 with more unread pages. The summary counts these as
