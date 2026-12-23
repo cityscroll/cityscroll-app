@@ -1,18 +1,21 @@
-"""Binary → structured table extractors for T2 attachment tables.
+"""Structured table extraction for T2 attachment tables. No document reading.
 
-docx: native Word table XML (w:tbl / w:tr / w:tc) via stdlib zipfile.
-pdf:  text-layer row recovery only (pypdf when installed). No OCR, no layout
-      model. PDF "tables" are recovered only when consecutive lines share a
-      multi-column whitespace pattern; otherwise stamp an honest miss.
-doc:  legacy OLE unsupported (same as T1).
+The shared document reader (warehouse/lib/document_reader.mjs) reads every
+attachment; this module keeps only what the reader does not do — table
+extraction:
+
+docx: native Word table XML (w:tbl / w:tr / w:tc) parsed from the
+      parsed XML that the reader already uses for Word text.
+pdf:  text-layer row recovery only, over text lines the reader produced.
+      No OCR, no layout model. PDF "tables" are recovered only when
+      consecutive lines share a multi-column whitespace pattern; otherwise
+      stamp an honest miss.
 """
 
 from __future__ import annotations
 
-import io
 import re
-import zipfile
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 from xml.etree import ElementTree as ET
 
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -20,7 +23,6 @@ MAX_TABLES = 25
 MAX_ROWS = 200
 MAX_COLS = 40
 MAX_CELL_CHARS = 500
-MAX_BYTES = 5_000_000
 
 
 def _cell_text(node: ET.Element) -> str:
@@ -31,36 +33,8 @@ def _cell_text(node: ET.Element) -> str:
     return text
 
 
-def extract_docx_tables(data: bytes) -> Dict[str, Any]:
-    try:
-        with zipfile.ZipFile(io.BytesIO(data)) as archive:
-            try:
-                xml = archive.read("word/document.xml")
-            except KeyError:
-                return {
-                    "status": "extract_failed",
-                    "reason": "docx_missing_document_xml",
-                    "tables": [],
-                    "method": None,
-                }
-    except zipfile.BadZipFile:
-        return {
-            "status": "extract_failed",
-            "reason": "docx_not_zip",
-            "tables": [],
-            "method": None,
-        }
-
-    try:
-        root = ET.fromstring(xml)
-    except ET.ParseError:
-        return {
-            "status": "extract_failed",
-            "reason": "docx_xml_parse_error",
-            "tables": [],
-            "method": None,
-        }
-
+def tables_from_docx_xml(root: ET.Element) -> List[Dict[str, Any]]:
+    """Recover w:tbl tables from the reader’s parsed document XML."""
     tables: List[Dict[str, Any]] = []  # source: runtime accumulator (extractor state; not a published dataset)
     for index, tbl in enumerate(root.iter(f"{{{W_NS}}}tbl")):
         if index >= MAX_TABLES:
@@ -99,20 +73,7 @@ def extract_docx_tables(data: bytes) -> Dict[str, Any]:
                 "method": "docx_tbl",
             }
         )
-
-    if not tables:
-        return {
-            "status": "ok",
-            "reason": "no_tables",
-            "tables": [],
-            "method": "docx_tbl",
-        }
-    return {
-        "status": "ok",
-        "reason": None,
-        "tables": tables,
-        "method": "docx_tbl",
-    }
+    return tables
 
 
 def _split_columns(line: str) -> List[str] | None:
@@ -134,44 +95,15 @@ def _split_columns(line: str) -> List[str] | None:
     return [c[:MAX_CELL_CHARS] for c in cells]
 
 
-def extract_pdf_tables(data: bytes) -> Dict[str, Any]:
-    """Recover table-like row groups from the PDF text layer only.
+def pdf_tables_from_lines(lines: List[str]) -> Dict[str, Any]:
+    """Recover table-like row groups from reader-supplied text-layer lines.
 
     Limits (honest):
-    - Scanned / image-only PDFs yield empty text → no tables (no OCR at T2).
+    - No OCR: OCR text is not fed here; image-only pages yield no lines.
     - Floating layouts, merged cells, and multi-line cells often fail.
     - Recovery requires consecutive lines that share the same column count.
     """
-    try:
-        from pypdf import PdfReader  # type: ignore
-    except ImportError:
-        return {
-            "status": "skipped",
-            "reason": "pdf_lib_unavailable",
-            "tables": [],
-            "method": None,
-        }
-
-    try:
-        reader = PdfReader(io.BytesIO(data))
-        lines: List[str] = []  # source: runtime accumulator (extractor state; not a published dataset)
-        for page in reader.pages:
-            try:
-                text = page.extract_text() or ""
-            except Exception:
-                continue
-            for line in text.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
-                stripped = line.strip()
-                if stripped:
-                    lines.append(stripped)
-    except Exception as exc:  # noqa: BLE001 — bounded extractor
-        return {
-            "status": "extract_failed",
-            "reason": f"pdf_error:{type(exc).__name__}",
-            "tables": [],
-            "method": None,
-        }
-
+    lines = [line.strip() for line in lines if line and line.strip()]
     if not lines:
         return {
             "status": "ok",
@@ -233,63 +165,15 @@ def extract_pdf_tables(data: bytes) -> Dict[str, Any]:
     }
 
 
-def extract_tables_bytes(data: bytes, kind: Optional[str]) -> Dict[str, Any]:
-    """kind: docx | pdf | doc | unknown_high_value | None"""
-    if not data:
-        return {
-            "status": "extract_failed",
-            "reason": "empty_body",
-            "tables": [],
-            "method": None,
-        }
-    if len(data) > MAX_BYTES:
-        return {
-            "status": "skipped",
-            "reason": "too_large",
-            "tables": [],
-            "method": None,
-        }
-
-    kind = (kind or "").lower()
-    if kind in ("", "unknown_high_value", None):
-        if data[:2] == b"PK":
-            kind = "docx"
-        elif data[:4] == b"%PDF":
-            kind = "pdf"
-        elif data[:8] == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
-            kind = "doc"
-
-    if kind == "docx":
-        return extract_docx_tables(data)
-    if kind == "pdf":
-        return extract_pdf_tables(data)
-    if kind == "doc":
-        return {
-            "status": "skipped",
-            "reason": "legacy_doc_unsupported",
-            "tables": [],
-            "method": None,
-        }
-    return {
-        "status": "skipped",
-        "reason": "not_text_class",
-        "tables": [],
-        "method": None,
-    }
-
-
 if __name__ == "__main__":
     import argparse
     import json
     import sys
 
-    parser = argparse.ArgumentParser(description="Extract tables from one office attachment")
-    parser.add_argument("path", nargs="?", help="Path to binary; reads stdin when omitted")
-    parser.add_argument("--kind", default="", help="docx|pdf|doc|unknown_high_value")
-    args = parser.parse_args()
-    if args.path:
-        with open(args.path, "rb") as handle:
-            payload = handle.read()
-    else:
-        payload = sys.stdin.buffer.read()
-    print(json.dumps(extract_tables_bytes(payload, args.kind or None)))
+    parser = argparse.ArgumentParser(
+        description="Extract tables from reader-supplied input (never reads a document itself)",
+    )
+    parser.add_argument("--kind", required=True, choices=["pdf-lines"])
+    parser.parse_args()
+    text = sys.stdin.buffer.read().decode("utf-8", errors="replace")
+    print(json.dumps(pdf_tables_from_lines(re.split(r"\r\n|\r|\n", text))))

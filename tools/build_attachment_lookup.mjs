@@ -60,8 +60,15 @@ for (const row of jsonl(args.metadata)) {
   if (sourceBacked(row)) rows.set(key(row), { ...rows.get(key(row)), ...row });
 }
 for (const row of jsonl(args.text)) {
-  if (row.text_status === "ok" && row.extracted_text && rows.has(key(row))) {
-    rows.set(key(row), { ...rows.get(key(row)), ...row });
+  const usableText = row.text_status === "ok" && row.extracted_text;
+  const scanRead = row.text_status === "read_from_scan" && row.ocr_text;
+  if ((usableText || scanRead) && rows.has(key(row))) {
+    const previous = rows.get(key(row));
+    if (scanRead && previous.text_status === "ok" && previous.extracted_text) {
+      rows.set(key(row), { ...previous, text_source: "text_layer", ocr_text: row.ocr_text, ocr_pages: row.ocr_pages });
+    } else {
+      rows.set(key(row), { ...previous, ...row });
+    }
   }
 }
 for (const row of jsonl(args.tables)) {

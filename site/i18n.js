@@ -3128,6 +3128,8 @@ const STRINGS = {
     notice_attachment_chip_other: "{n} attachments: {title}",
     notice_attachment_title_fallback: "Official notice file",
     notice_attachment_extract_summary: "Read attachment text",
+    notice_attachment_scan_note: "This text was read from a scanned document. The official document governs.",
+    notice_attachment_scan_pages: "Scanned pages {pages}.",
     notice_attachment_tables_summary: "View attachment tables",
     notice_attachment_table_caption: "Table {n}",
     notice_attachment_related_heading: "Related by attachment content",

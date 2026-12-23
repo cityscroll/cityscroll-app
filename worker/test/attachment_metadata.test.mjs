@@ -3,6 +3,8 @@ import { test } from "node:test";
 import {
   bundledAttachments,
   handleAttachmentMetadata,
+  handleAdminAttachmentMetadata,
+  loadAttachmentMetadata,
   mergeAttachments,
   normalizeAttachment,
   refreshNoticeAttachmentHaystack,
@@ -140,4 +142,68 @@ test("receipt gate fails closed before the batch has materialized", async () => 
     { DB },
   );
   assert.equal(response.status, 503);
+});
+
+test("a scanned attachment keeps its pages through metadata merges without becoming searchable text", () => {
+  const scan = {
+    url: CANNONSVILLE_URL,
+    document_id: "37470",
+    source: "portal",
+    text_status: "read_from_scan",
+    text_method: "ocr",
+    text_source: "ocr",
+    ocr_text: "The amount is $370.",
+    ocr_pages: [2],
+  };
+  const normalized = normalizeAttachment({ ...scan, ocr_pages: JSON.stringify(scan.ocr_pages) }, "20260706041");
+  assert.equal(normalized.text_status, "read_from_scan");
+  assert.equal(normalized.ocr_text, scan.ocr_text);
+  assert.deepEqual(normalized.ocr_pages, [2]);
+  const [merged] = mergeAttachments("20260706041", [CANNONSVILLE_URL], [scan]);
+  assert.equal(merged.ocr_text, scan.ocr_text);
+  assert.equal(merged.extracted_text ?? null, null);
+  const record = toRecord({ request_id: "20260706041", document_urls: JSON.stringify([CANNONSVILLE_URL]) }, [merged]);
+  assert.equal(record.attachments[0].ocr_text, scan.ocr_text);
+  assert.doesNotMatch(record.attachment_text || "", /370/);
+});
+
+test("attachment publication persists scan text through metadata-only retries", { skip: !process.versions.sqlite }, async () => {
+  const { DatabaseSync } = await import("node:sqlite");
+  const sqlite = new DatabaseSync(":memory:");
+  try {
+    sqlite.exec("CREATE TABLE notices (request_id TEXT PRIMARY KEY, haystack TEXT)");
+    const DB = {
+      prepare(sql) {
+        const statement = sqlite.prepare(sql);
+        const bind = (...args) => ({
+          run: async () => statement.run(...args),
+          first: async () => statement.get(...args),
+          all: async () => ({ results: statement.all(...args) }),
+        });
+        return { ...bind(), bind };
+      },
+      async batch(statements) {
+        for (const statement of statements) await statement.run();
+      },
+    };
+    const requestId = "20260706041";
+    const official = { url: CANNONSVILLE_URL, document_id: "37470", source: "portal" };
+    const scan = { ...official, text_status: "read_from_scan", text_method: "ocr", ocr_text: "Hearing starts at noon.", ocr_pages: [2, 3] };
+    for (const attachment of [scan, official]) {
+      const payload = { receipt: { run_id: "fixture-publication" }, notices: [{ request_id: requestId, attachments: [attachment] }] };
+      const request = new Request("https://example.org/admin/attachment-metadata", {
+        method: "POST",
+        headers: { Authorization: "Bearer fixture" },
+        body: JSON.stringify(payload),
+      });
+      assert.equal((await handleAdminAttachmentMetadata(request, { DB, ADMIN_KEY: "fixture" })).status, 200);
+    }
+    const [row] = (await loadAttachmentMetadata(DB, [requestId])).get(requestId);
+    assert.equal(row.text_status, "read_from_scan");
+    assert.equal(row.ocr_text, scan.ocr_text);
+    assert.deepEqual(row.ocr_pages, scan.ocr_pages);
+    assert.equal(row.extracted_text ?? null, null);
+  } finally {
+    sqlite.close();
+  }
 });

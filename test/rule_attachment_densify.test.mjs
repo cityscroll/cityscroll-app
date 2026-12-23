@@ -96,6 +96,47 @@ test("attachment densify stamps clear mandate_rule publication for CWZ gold case
   assert.equal(obs.observed_record.request_id, "20260605008");
 });
 
+test("a scan-read attachment densifies with its OCR mark carried onto the row", () => {
+  const rulesDoc = {
+    schema_version: 2,
+    rows: [{
+      request_id: "20260701001",
+      agency_name: "Sanitation",
+      short_title: "DSNY Final Rule re Commercial Waste Zones",
+      type_of_notice_description: "Notice",
+      section_name: "Agency Rules",
+      rule_evidence: {
+        schema: "cityscroll.rule_evidence_stamp.v1",
+        topic_keys: ["waste"],
+        body_topic_keys: [],
+        citation_keys: [],
+        lifecycle_status: "adopted",
+        effective_date: null,
+        adoption_date: null,
+        negative_evidence: [],
+      },
+    }],
+  };
+  const textById = {
+    "20260701001": {
+      text: "Section 753 of the New York City Charter authorizes this rule about commercial waste zones. Effective on July 15, 2026.",
+      text_source: "ocr",
+      ocr_pages: [2],
+    },
+  };
+  const { doc, densified } = densifyRulesFromAttachmentText(rulesDoc, textById);
+  assert.equal(densified, 1);
+  assert.equal(doc.rows[0].rule_evidence_densify.text_source, "ocr");
+  assert.equal(doc.rows[0].rule_evidence_densify.method, "city_record_getfile_pdf_v1");
+  assert.deepEqual(doc.rows[0].rule_evidence, rulesDoc.rows[0].rule_evidence);
+  assert.ok(doc.rows[0].rule_evidence_densify.scan_evidence.body_topic_keys.includes("commercial"));
+  assert.equal(doc.rows[0].rule_evidence_densify.scan_evidence.effective_date, "2026-07-15");
+  assert.deepEqual(doc.rows[0].rule_evidence_densify.ocr_pages, [2]);
+  // Plain string entries carry no mark, as before.
+  const plain = densifyRulesFromAttachmentText(rulesDoc, { "20260701001": textById["20260701001"].text });
+  assert.equal("text_source" in plain.doc.rows[0].rule_evidence_densify, false);
+});
+
 test("weak section-only citation overlap does not publish", () => {
   const evidence = evaluateRuleEvidence({
     agency_id: "sanitation",

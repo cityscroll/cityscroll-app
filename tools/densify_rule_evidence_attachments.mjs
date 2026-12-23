@@ -4,21 +4,30 @@
  * SODA body fields are empty (modern Agency Rules common case).
  *
  * Re-stamps body_topic_keys + citation_keys only; never commits PDF prose.
+ * Attachments are read through the shared document reader; a rule attachment
+ * that exists only as a scan is read by bounded offline OCR and the densify
+ * mark names it, so scan-derived evidence is never taken for a text layer.
  *
  *   node tools/densify_rule_evidence_attachments.mjs --ids 20260708002,20260605008
  *   node tools/densify_rule_evidence_attachments.mjs --from-fixture
  *   node tools/densify_rule_evidence_attachments.mjs --limit 12
  */
-import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { tmpdir } from "node:os";
 
 import {
   extractRuleEvidenceStamp,
   RULE_EVIDENCE_STAMP_SCHEMA,
 } from "../site/rule_evidence_stamps.mjs";
+import {
+  assertAttachmentOcrReady,
+  attachmentReadFailure,
+  ocrTextFromReading,
+  createAttachmentOcrBudget,
+  readAttachmentDocument,
+  textLayerTextFromReading,
+} from "../warehouse/lib/attachment_document_read.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RULES = join(ROOT, "site/data/rules_domain_observations.json");
@@ -27,6 +36,7 @@ const RECEIPT = join(
   ROOT,
   "docs/evidence/mandate-rule-attachment-densify/receipt.json",
 );
+const DEFAULT_CACHE_DIR = join(ROOT, "warehouse/raw/attachment-reader-cache");
 const CITY_RECORD = "https://a856-cityrecord.nyc.gov";
 const UA = "CityScrollBot/1.0 (+https://cityscroll.org; rule-evidence densify)";
 
@@ -38,11 +48,13 @@ function parseArgs(argv) {
     delayMs: 1200,
     dryRun: false,
     force: false,
+    cacheDir: DEFAULT_CACHE_DIR,
   };
   for (let i = 2; i < argv.length; i++) {
     if (argv[i] === "--from-fixture") out.fromFixture = true;
     else if (argv[i] === "--dry-run") out.dryRun = true;
     else if (argv[i] === "--force") out.force = true;
+    else if (argv[i] === "--cache-dir") out.cacheDir = argv[++i];
     else if (argv[i] === "--limit") out.limit = Number(argv[++i]) || 16;
     else if (argv[i] === "--delay-ms") out.delayMs = Number(argv[++i]) || 1200;
     else if (argv[i] === "--ids") {
@@ -102,55 +114,65 @@ async function extractGetFileDocumentId(requestId) {
   };
 }
 
-async function fetchPdfBytes(requestId, meta) {
-  const url = `${CITY_RECORD}/Search/GetFile?sectionId=${encodeURIComponent(meta.sectionId)}`
+function attachmentUrl(requestId, meta) {
+  return `${CITY_RECORD}/Search/GetFile?sectionId=${encodeURIComponent(meta.sectionId)}`
     + `&requestId=${encodeURIComponent(requestId)}`
     + `&requestStatus=${encodeURIComponent(meta.requestStatus)}`
     + `&documentId=${encodeURIComponent(meta.documentId)}`;
-  const res = await fetch(url, {
-    headers: { "User-Agent": UA, Accept: "application/pdf,*/*" },
-  });
-  if (!res.ok) throw new Error(`GetFile HTTP ${res.status} for ${requestId}`);
-  const buf = Buffer.from(await res.arrayBuffer());
-  if (buf.length < 5 || buf.subarray(0, 4).toString("utf8") !== "%PDF") {
-    throw new Error(`GetFile did not return a PDF for ${requestId}`);
-  }
-  return buf;
 }
 
-function pdfToText(bytes, requestId) {
-  const path = join(tmpdir(), `crol-rule-${requestId}-${process.pid}.pdf`);
-  writeFileSync(path, bytes);
-  try {
-    return execFileSync("pdftotext", [path, "-"], {
-      encoding: "utf8",
-      maxBuffer: 8 * 1024 * 1024,
-    });
-  } finally {
-    try { unlinkSync(path); } catch { /* ignore */ }
-  }
+async function fetchAttachmentBytes(url, requestId) {
+  const res = await fetch(url, {
+    headers: { "User-Agent": UA, Accept: "*/*" },
+  });
+  if (!res.ok) throw new Error(`GetFile HTTP ${res.status} for ${requestId}`);
+  return Buffer.from(await res.arrayBuffer());
+}
+
+/** One id's read text: a plain string, or a scan read marked as OCR. */
+function attachmentText(value) {
+  if (typeof value === "string") return value ? { text: value, textSource: null } : null;
+  const text = String(value?.text || "");
+  if (!text) return null;
+  return {
+    text,
+    textSource: value.text_source === "ocr" ? "ocr" : null,
+    ocrPages: value.ocr_pages || [],
+    sourceUrl: value.source_url || null,
+    kind: value.kind,
+  };
 }
 
 export function densifyRulesFromAttachmentText(rulesDoc, textById = {}, { force = false } = {}) {
   const rows = Array.isArray(rulesDoc?.rows) ? rulesDoc.rows : [];
   let densified = 0;
+  let datesHeld = 0;
   const nextRows = rows.map((row) => {
     const id = String(row.request_id || "");
-    const text = textById[id];
-    if (!text) return row;
+    const read = attachmentText(textById[id]);
+    if (!read) return row;
     if (!force && !needsDensify(row.rule_evidence)) return row;
     const stamped = extractRuleEvidenceStamp({
       short_title: row.short_title,
       type_of_notice_description: row.type_of_notice_description,
-      additional_description_1: text.slice(0, 40_000),
+      additional_description_1: read.text.slice(0, 40_000),
     });
     densified += 1;
+    const scan = read.textSource === "ocr";
+    if (scan) {
+      const baseline = row.rule_evidence || {};
+      datesHeld += ["effective_date", "adoption_date"].filter((key) => stamped[key] && stamped[key] !== baseline[key]).length;
+    }
     return {
       ...row,
-      rule_evidence: force ? stamped : mergeStamp(row.rule_evidence, stamped),
+      ...(scan ? {} : { rule_evidence: force ? stamped : mergeStamp(row.rule_evidence, stamped) }),
       rule_evidence_densify: {
-        method: "city_record_getfile_pdf_v1",
+        method: read.kind === "docx" ? "city_record_getfile_docx" : "city_record_getfile_pdf_v1",
         source: "attachment_text",
+        ...(scan ? {
+          text_source: "ocr", text_method: "ocr", ocr_pages: read.ocrPages, scan_evidence: stamped,
+          ...(read.sourceUrl ? { source_url: read.sourceUrl } : {}),
+        } : {}),
       },
     };
   });
@@ -161,16 +183,21 @@ export function densifyRulesFromAttachmentText(rulesDoc, textById = {}, { force 
       rule_evidence_attachment_densified_at: new Date().toISOString(),
     },
     densified,
+    datesHeld,
   };
 }
 
-async function densifyLive(rulesDoc, { ids, limit, delayMs, force = false }) {
+async function densifyLive(rulesDoc, { ids, limit, delayMs, force = false, cacheDir = DEFAULT_CACHE_DIR }) {
+  // A missing OCR tool is a broken run, not an unread document: fail before any fetch.
+  assertAttachmentOcrReady();
   const targets = (rulesDoc.rows || [])
     .filter((row) => (!ids || ids.includes(String(row.request_id)))
       && (force || needsDensify(row.rule_evidence)))
     .slice(0, limit);
   const textById = Object.create(null);
   const failures = [];
+  let ocrReads = 0;
+  const budget = createAttachmentOcrBudget();
   for (const row of targets) {
     const id = String(row.request_id);
     try {
@@ -180,16 +207,30 @@ async function densifyLive(rulesDoc, { ids, limit, delayMs, force = false }) {
         await sleep(delayMs);
         continue;
       }
-      const pdf = await fetchPdfBytes(id, meta);
-      const text = pdfToText(pdf, id);
-      if (text && text.trim().length > 40) textById[id] = text;
-      else failures.push({ request_id: id, error: "empty_pdf_text" });
+      const sourceUrl = attachmentUrl(id, meta);
+      const bytes = await fetchAttachmentBytes(sourceUrl, id);
+      const reading = await readAttachmentDocument(bytes, {
+        cacheDir,
+        pdfTextMode: "poppler_reading_order",
+        ocr: budget.ocrOptions(),
+      });
+      budget.note(reading);
+      const layerText = textLayerTextFromReading(reading);
+      const scanText = ocrTextFromReading(reading);
+      if (layerText.trim().length > 40) {
+        textById[id] = reading.kind === "docx" ? { text: layerText, kind: "docx" } : layerText;
+      } else if (scanText.trim().length > 40) {
+        textById[id] = { text: scanText, text_source: "ocr", ocr_pages: reading.ocr_applied_pages, source_url: sourceUrl };
+        ocrReads += 1;
+      } else {
+        failures.push({ request_id: id, error: attachmentReadFailure(reading) || "empty_pdf_text" });
+      }
     } catch (err) {
       failures.push({ request_id: id, error: String(err?.message || err) });
     }
     await sleep(delayMs);
   }
-  return { textById, failures, attempted: targets.map((r) => r.request_id) };
+  return { textById, failures, attempted: targets.map((r) => r.request_id), ocrReads, ocrPagesRun: budget.pagesUsed() };
 }
 
 async function main() {
@@ -199,6 +240,8 @@ async function main() {
   let textById = Object.create(null);
   let failures = [];
   let attempted = [];
+  let ocrReads = 0;
+  let ocrPagesRun = 0;
 
   if (args.fromFixture) {
     if (!existsSync(FIXTURE)) throw new Error(`missing ${FIXTURE}`);
@@ -209,9 +252,11 @@ async function main() {
     textById = live.textById;
     failures = live.failures;
     attempted = live.attempted;
+    ocrReads = live.ocrReads;
+    ocrPagesRun = live.ocrPagesRun;
   }
 
-  const { doc, densified } = densifyRulesFromAttachmentText(rulesDoc, textById, {
+  const { doc, densified, datesHeld } = densifyRulesFromAttachmentText(rulesDoc, textById, {
     force: args.force,
   });
   if (!args.dryRun && densified > 0) {
@@ -222,9 +267,13 @@ async function main() {
     schema: "cityscroll.mandate_rule_attachment_densify.v1",
     built_at: new Date().toISOString(),
     method: args.fromFixture ? "fixture" : "city_record_getfile_pdf_v1",
+    reader: "document_reader",
     attempted_count: attempted.length,
     densified_count: densified,
     densified_ids: Object.keys(textById).sort(),
+    ocr_reads: ocrReads,
+    scan_dates_held: datesHeld,
+    ocr_pages_run: ocrPagesRun,
     failures,
   };
   writeFileSync(RECEIPT, `${JSON.stringify(receipt, null, 2)}\n`);

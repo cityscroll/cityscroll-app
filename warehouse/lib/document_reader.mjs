@@ -45,7 +45,13 @@ export const OFFICE_EXTRACTOR_VERSIONS = Object.freeze({
   docx: "attachment_text_extract.py.v1",
   xlsx: "xlsx_cells.py.v1",
 });
-const TIER_EXTRACTORS = Object.freeze({ text_layer: PDF_EXTRACTOR_VERSION, ...OFFICE_EXTRACTOR_VERSIONS });
+// The Word cache now includes native tables. Its published text extractor identity still
+// describes the same text bytes.
+const TIER_EXTRACTORS = Object.freeze({
+  text_layer: PDF_EXTRACTOR_VERSION,
+  ...OFFICE_EXTRACTOR_VERSIONS,
+  docx: "attachment_text_extract.py.v2",
+});
 // The DOCX script cuts its text at 50,000 characters and ends it with "…"
 // without saying so. Trailing whitespace is stripped before the mark, hence the
 // margin. A whole document of this length that ends in "…" reads as truncated.
@@ -88,7 +94,8 @@ export function detectFileKind(buf) {
   return "unknown";
 }
 
-let detectedPdfLibraryVersion;
+const PDF_TEXT_MODES = new Set(["layout", "poppler_reading_order", "pypdf_reading_order"]);
+const detectedPdfLibraryVersions = new Map();
 
 const UNSUPPORTED_REASONS = Object.freeze({
   doc: "legacy_office_file",
@@ -134,9 +141,9 @@ function deepFreeze(value) {
 
 /** Assemble the frozen reading and derive its page counts. */
 function buildReading({
-  sha256, length, kind, status, reason = null, pages = [], sheets = [],
+  sha256, length, kind, status, reason = null, pages = [], sheets = [], tables = [],
   pending = 0, failed = 0, ocrPages = {}, textLayer = null, ocr = null, cache,
-  layoutEndsWithFormFeed = false,
+  layoutEndsWithFormFeed = false, pdfTextMode = "layout",
 }) {
   const byMethod = (...methods) => pages.filter((page) => methods.includes(page.method)).length;
   return deepFreeze({
@@ -149,6 +156,8 @@ function buildReading({
     page_count: pages.length,
     pages,
     sheets,
+    // Native tables the tier recovered from the same read (DOCX only; empty elsewhere).
+    tables,
     // Pages OCR changed, pages a later read will try again, and pages it no longer tries.
     ocr_applied_pages: ocrPages.applied ?? [],
     ocr_pending_pages: ocrPages.pending ?? [],
@@ -164,24 +173,29 @@ function buildReading({
     },
     reader: { text_layer: textLayer, ocr },
     layout_ends_with_form_feed: layoutEndsWithFormFeed === true,
+    ...(pdfTextMode !== "layout" ? { pdf_text_mode: pdfTextMode } : {}),
     cache: { text_layer: "off", ocr_pages_reused: 0, ocr_pages_run: 0, files_discarded: 0, ...cache },
   });
 }
 
-async function readPdf({ buf, sha256, label, cacheDir, ocr, extractPdfImpl, ocrPageImpl, pdfLibraryVersion }) {
-  const base = { sha256, length: buf.length, kind: "pdf" };
+async function readPdf({ buf, sha256, label, cacheDir, ocr, extractPdfImpl, ocrPageImpl, pdfLibraryVersion, pdfTextMode }) {
+  const base = { sha256, length: buf.length, kind: "pdf", pdfTextMode };
   // Detection starts a subprocess, so it runs once per process, not once per document.
-  const version = pdfLibraryVersion ?? (detectedPdfLibraryVersion ??= detectPdfLibraryVersionViaPython());
+  if (pdfLibraryVersion == null && !detectedPdfLibraryVersions.has(pdfTextMode)) {
+    detectedPdfLibraryVersions.set(pdfTextMode, detectPdfLibraryVersionViaPython(pdfTextMode));
+  }
+  const version = pdfLibraryVersion ?? detectedPdfLibraryVersions.get(pdfTextMode);
+  const cacheVersion = pdfTextMode === "layout" ? version : `${version}:${pdfTextMode}`;
   // An undetected library has no version to key on, so nothing is cached.
   const layerFile = cacheDir && version !== "unavailable"
-    ? path.join(cacheDir, "text-layer", `${sha256}.${sha256Hex(version).slice(0, 12)}.json`)
+    ? path.join(cacheDir, "text-layer", `${sha256}.${sha256Hex(cacheVersion).slice(0, 12)}.json`)
     : null;
   const cache = { text_layer: "off", files_discarded: 0 };
   let extraction = readCache(layerFile, "text_layer", sha256, () => { cache.files_discarded += 1; });
   if (!Array.isArray(extraction?.pages)) extraction = null;
   if (cacheDir) cache.text_layer = extraction ? "hit" : "miss";
   if (!extraction) {
-    extraction = await extractPdfImpl(buf);
+    extraction = await extractPdfImpl(buf, pdfTextMode);
     const ok = extraction?.status === "ok" && extraction.pages?.length > 0;
     if (!ok) {
       const reason = extraction?.status === "ok" ? "pdf_no_pages" : extraction?.reason || "extract_failed";
@@ -270,6 +284,7 @@ async function readDocx({ buf, sha256, cacheDir, extractDocxImpl }) {
     status: truncated ? "partial" : "ok",
     reason: truncated ? "text_truncated" : null,
     pages: [{ page_number: 1, text: result.text, method: "docx_xml", ocr_required: false }],
+    tables: Array.isArray(result.tables) ? result.tables : [],
     cache,
   });
 }
@@ -364,6 +379,9 @@ async function readExternally(external, request) {
   externalReaderNamed = true;
   const reading = await external.readDocument(request);
   const problems = validateDocumentReading(reading, { bytes: request.bytes });
+  if (reading?.kind === "pdf" && request.pdfTextMode && reading.pdf_text_mode !== request.pdfTextMode) {
+    problems.push(`reader did not confirm PDF text mode ${request.pdfTextMode}`);
+  }
   if (problems.length) {
     const more = problems.length > PROBLEMS_SHOWN ? `; and ${problems.length - PROBLEMS_SHOWN} more` : "";
     throw new Error(`document reader ${name} ${version} broke the contract: ${problems.slice(0, PROBLEMS_SHOWN).join("; ")}${more}`);
@@ -385,6 +403,7 @@ export async function readDocument({
   label = null,
   cacheDir = null,
   ocr = { mode: "off" },
+  pdfTextMode = "layout",
   extractPdfImpl = extractPdfPagesViaPython,
   ocrPageImpl = ocrSinglePdfPage,
   extractDocxImpl = extractDocxViaPython,
@@ -392,6 +411,7 @@ export async function readDocument({
   pdfLibraryVersion,
 } = {}) {
   if (!(bytes instanceof Uint8Array)) throw new TypeError("bytes must be a Buffer or Uint8Array");
+  if (!PDF_TEXT_MODES.has(pdfTextMode)) throw new Error(`unknown pdfTextMode: ${pdfTextMode}`);
   const mode = ocr?.mode ?? "off";
   if (mode !== "off" && mode !== "flagged") throw new Error(`unknown ocr.mode: ${mode}`);
   const buf = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -401,12 +421,12 @@ export async function readDocument({
   }
   const external = BUILT_IN_ARGUMENTS.some((name) => arguments[0][name] !== undefined) ? null : await resolveDocumentReader();
   if (external) {
-    return readExternally(external, { bytes: buf, sha256: digest, fileName, mediaType, label, cacheDir, ocr: { ...ocr, mode } });
+    return readExternally(external, { bytes: buf, sha256: digest, fileName, mediaType, label, cacheDir, ocr: { ...ocr, mode }, ...(pdfTextMode !== "layout" ? { pdfTextMode } : {}) });
   }
   const kind = detectFileKind(buf);
   if (kind === "pdf") {
     return readPdf({
-      buf, sha256: digest, label, cacheDir, ocr: { ...ocr, mode }, extractPdfImpl, ocrPageImpl, pdfLibraryVersion,
+      buf, sha256: digest, label, cacheDir, ocr: { ...ocr, mode }, extractPdfImpl, ocrPageImpl, pdfLibraryVersion, pdfTextMode,
     });
   }
   if (kind === "docx") return readDocx({ buf, sha256: digest, cacheDir, extractDocxImpl });

@@ -122,8 +122,10 @@ jobs:
       # calendar/rule PDFs need pdftotext; pin by Ubuntu suite so apt drift cannot
       # silently change extraction. The open-notice document-listing measure uses
       # pdfinfo from the same pinned package for page counts.
-      - name: Install PDF text extraction for rule evidence
-        run: tools/install_pinned_poppler_utils.sh
+      - name: Install document reading tools for rule evidence
+        run: |
+          tools/install_pinned_poppler_utils.sh
+          sudo apt-get install -y tesseract-ocr
 
       # Record the job start so the retained run history can name started_at
       # separately from the finish instant written with the receipt.

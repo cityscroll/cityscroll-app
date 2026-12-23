@@ -220,21 +220,28 @@ function agencyExplanation(document, text) {
 
 export function normalizeRuleVersionDocument(document = {}, context = {}) {
   const source = sourceId(document);
-  const text = clean(document.text || document.extracted_text || document.source_text, 50_000);
   const declaredTextStatus = clean(document.text_status, 40).toLowerCase();
-  const textStatus = declaredTextStatus && declaredTextStatus !== "available"
-    ? declaredTextStatus
-    : text ? "available" : declaredTextStatus || "not_acquired";
-  const kind = versionKind(document, text);
+  // A scan read keeps its text visible with the OCR mark; the comparison
+  // builder refuses it for word-for-word work.
+  const scanSource = declaredTextStatus === "read_from_scan" || clean(document.text_source, 20).toLowerCase() === "ocr";
+  const text = clean((scanSource && document.ocr_text) || document.text || document.extracted_text || document.source_text, 50_000);
+  const scanRead = scanSource && Boolean(text);
+  const textStatus = scanRead
+    ? "available"
+    : declaredTextStatus && declaredTextStatus !== "available"
+      ? declaredTextStatus
+      : text ? "available" : declaredTextStatus || "not_acquired";
+  const kind = versionKind(document, scanRead ? "" : text);
   const rulemakingId = clean(document.rulemaking_id || context.rulemaking_id, 700) || null;
   const evidence = extractRuleEvidenceStamp({
     short_title: document.title || context.title,
     type_of_notice_description: document.document_type,
     additional_description_1: text,
   });
-  const effective = effectiveDateFor(document, evidence, { ...context, version_kind: kind });
-  const effects = explicitEffects(text);
-  const authority = authorityObservations(text, evidence);
+  const effective = effectiveDateFor(document, scanRead ? {} : evidence, { ...context, version_kind: kind });
+  const scanDate = scanRead && evidence.effective_date !== effective.value ? evidence.effective_date : null;
+  const effects = explicitEffects(scanRead ? "" : text);
+  const authority = scanRead ? [] : authorityObservations(text, evidence);
   const versionId = rulemakingId && source
     ? `rule-version:${rulemakingId}:${kind}:${slug(source)}`
     : null;
@@ -252,7 +259,7 @@ export function normalizeRuleVersionDocument(document = {}, context = {}) {
       downloaded_at: document.downloaded_at || null,
       document_identity: clean(document.document_identity || source, 300) || null,
       placement: clean(document.document_placement, 80) || null,
-      extraction_method: clean(document.extraction_method, 120) || null,
+      extraction_method: clean(scanRead ? document.text_method || "ocr" : document.extraction_method, 120) || null,
       extraction_version: clean(document.extraction_version, 80) || null,
     },
     published_at: isoDay(document.published_at || document.publication_date || document.notice_date),
@@ -260,6 +267,11 @@ export function normalizeRuleVersionDocument(document = {}, context = {}) {
     effective_date_basis: effective.basis,
     effective_date_source_field: effective.source_field,
     text_status: textStatus,
+    ...(scanRead ? {
+      text_source: "ocr",
+      ocr_pages: Array.isArray(document.ocr_pages) ? [...document.ocr_pages] : [],
+      ...(scanDate ? { scan_effective_date: scanDate } : {}),
+    } : {}),
     text: text || null,
     text_preview: text ? text.slice(0, 480).trim() + (text.length > 480 ? "…" : "") : null,
     authority,
@@ -383,6 +395,7 @@ export function buildRuleVersionsProjection(documents = [], context = {}) {
           available_versions: versions.filter((version) => version.text_status === "available").length,
           unavailable_versions: versions.filter((version) => version.text_status !== "available").length,
           non_text_failures: versions.filter((version) => /scan|non.?text|image|pdf/i.test(String(version.text_status || ""))).length,
+          scan_read_versions: versions.filter((version) => version.text_source === "ocr").length,
         },
         section_alignment: {
           deterministic_pairs: diffs.filter((diff) => diff.status === "available" && diff.alignment?.deterministic).length,
@@ -390,6 +403,8 @@ export function buildRuleVersionsProjection(documents = [], context = {}) {
           rate: pairs.length ? diffs.filter((diff) => diff.status === "available" && diff.alignment?.deterministic).length / pairs.length : null,
         },
         non_text_failures: diffs.filter((diff) => diff.reason_code?.startsWith("non_text_")).length,
+        scan_dates_held: versions.filter((version) => version.scan_effective_date).length,
+        scan_read_excluded: diffs.filter((diff) => /^scan_read_/.test(String(diff?.reason_code || ""))).length,
         changed_regions: diffs.reduce((sum, diff) => sum + (Number.isFinite(diff.changed_region_count) ? diff.changed_region_count : 0), 0),
         observed_comments: versions.filter((version) => version.comment_observation).length,
         published_agency_explanations: versions.filter((version) => version.agency_explanation).length,

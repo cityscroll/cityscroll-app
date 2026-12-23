@@ -147,6 +147,31 @@ function representative(rows) {
   })[0] || null;
 }
 
+function withAttachmentReading(document, attachments) {
+  if (document.text || document.extracted_text || document.source_text || document.ocr_text) return document;
+  const attachment = attachments?.find((item) => item.url === (document.source_url || document.url));
+  if (!attachment) return document;
+  if (attachment.extracted_text) {
+    return {
+      ...document,
+      text: attachment.extracted_text,
+      text_status: "available",
+      extraction_method: attachment.text_method,
+    };
+  }
+  if (attachment.text_status === "read_from_scan" && attachment.ocr_text) {
+    return {
+      ...document,
+      text_status: attachment.text_status,
+      text_source: "ocr",
+      text_method: attachment.text_method,
+      ocr_text: attachment.ocr_text,
+      ocr_pages: attachment.ocr_pages,
+    };
+  }
+  return document;
+}
+
 function ruleVersionDocuments(rows, options = {}) {
   const byRequestId = options.ruleVersionDocumentsByRequestId || {};
   return rows.flatMap((row) => {
@@ -157,7 +182,10 @@ function ruleVersionDocuments(rows, options = {}) {
       ...(Array.isArray(row.rule_documents) ? row.rule_documents : []),
       ...(Array.isArray(row.nyc_rules?.rule_version_documents) ? row.nyc_rules.rule_version_documents : []),
       ...(Array.isArray(configured) ? configured : []),
-    ].map((document) => ({ ...document, request_id: document.request_id || requestId }));
+    ].map((document) => {
+      const id = document.request_id || requestId;
+      return { ...withAttachmentReading(document, options.ruleAttachmentsByRequestId?.get(String(id))), request_id: id };
+    });
   });
 }
 
@@ -193,7 +221,7 @@ function petitionAgencyResolution(row) {
 }
 
 function objectForRows(rows, options = {}) {
-  const { now = null, ruleVersionDocumentsByRequestId = {} } = options;
+  const { now = null } = options;
   const ids = new Set(rows.map(recordRequestId).filter(Boolean));
   if (ids.size < 2 || !rows.every(isGrounded)) return null;
   const subject = clean(rows[0].rulemaking_subject_ref, 700);
@@ -206,7 +234,7 @@ function objectForRows(rows, options = {}) {
   const phaseView = buildRulesPhaseView({ ...stitched, events }, { skipStitch: true, now });
   const nycRules = stitched?.nyc_rules || rows.find((row) => row.nyc_rules)?.nyc_rules || null;
   const title = clean(nycRules?.title || primary?.title || primary?.city_record?.title) || "Rulemaking";
-  const versionProjection = buildRuleVersionsProjection(ruleVersionDocuments(rows, { ruleVersionDocumentsByRequestId }), {
+  const versionProjection = buildRuleVersionsProjection(ruleVersionDocuments(rows, options), {
     rulemaking_id: subject,
     title,
     effective_date: nycRules?.effective_date,
@@ -236,7 +264,7 @@ function objectForRows(rows, options = {}) {
   });
   const exceptionModes = buildRulesExceptionModesProjection({
     rulemaking_id: subject,
-    documents: exceptionSourceDocuments(rows, versionProjection.versions.map((version) => ({
+    documents: exceptionSourceDocuments(rows, versionProjection.versions.filter((version) => version.text_source !== "ocr").map((version) => ({
       source_id: version.source_id,
       source_system: version.source_system,
       source_url: version.source_url,
@@ -247,7 +275,7 @@ function objectForRows(rows, options = {}) {
       title: version.source_label,
     }))),
     events,
-    versions: versionProjection.versions,
+    versions: versionProjection.versions.filter((version) => version.text_source !== "ocr"),
   });
   const notices = rows
     .map((row) => {

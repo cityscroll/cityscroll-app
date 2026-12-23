@@ -44,11 +44,11 @@ export function pdfPageExtractorPython() {
 }
 
 /** Record the exact PDF library build used in extraction cache keys and receipts. */
-export function detectPdfLibraryVersionViaPython() {
+export function detectPdfLibraryVersionViaPython(textMode = "layout") {
   try {
     return execFileSync(
       pdfPageExtractorPython(),
-      [PAGE_EXTRACT_SCRIPT, "--version"],
+      [PAGE_EXTRACT_SCRIPT, "--version", "--text-mode", textMode],
       { encoding: "utf8" },
     ).trim() || "unavailable";
   } catch {
@@ -61,7 +61,8 @@ const EXTRACT_MAX_BUFFER_BYTES = 128 * 1024 * 1024;
 const EXTRACT_TIMEOUT_MS = 90_000;
 
 /** Invoke the Python page extractor as a subprocess. IO wrapper; not pure. */
-export function extractPdfPagesViaPython(bytes) {
+export function extractPdfPagesViaPython(bytes, textMode = "layout") {
+  const args = [PAGE_EXTRACT_SCRIPT, "--text-mode", textMode];
   let stdout;
   let tempPath = null;
   try {
@@ -69,12 +70,12 @@ export function extractPdfPagesViaPython(bytes) {
     if (buf.length > LARGE_PDF_TEMP_THRESHOLD_BYTES) {
       tempPath = path.join(tmpdir(), `cityscroll-pdf-extract-${randomUUID()}.pdf`);
       writeFileSync(tempPath, buf);
-      stdout = execFileSync(pdfPageExtractorPython(), [PAGE_EXTRACT_SCRIPT, tempPath], {
+      stdout = execFileSync(pdfPageExtractorPython(), [...args, tempPath], {
         maxBuffer: EXTRACT_MAX_BUFFER_BYTES,
         timeout: EXTRACT_TIMEOUT_MS,
       });
     } else {
-      stdout = execFileSync(pdfPageExtractorPython(), [PAGE_EXTRACT_SCRIPT], {
+      stdout = execFileSync(pdfPageExtractorPython(), args, {
         input: buf,
         maxBuffer: EXTRACT_MAX_BUFFER_BYTES,
         timeout: EXTRACT_TIMEOUT_MS,

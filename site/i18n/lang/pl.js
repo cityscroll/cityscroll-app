@@ -2541,6 +2541,8 @@
     notice_attachment_chip_other: "{n} załączniki: {title}",
     notice_attachment_title_fallback: "Oficjalny plik ogłoszenia",
     notice_attachment_extract_summary: "Tekst wyodrębniony z załącznika — rozwiń, by zobaczyć całość",
+    notice_attachment_scan_note: "Ten tekst odczytano ze skanu. Wiążący jest dokument urzędowy.",
+    notice_attachment_scan_pages: "Zeskanowane strony: {pages}.",
     notice_attachment_tables_summary: "Tabele wyodrębnione z załącznika — rozwiń, by zobaczyć dane ustrukturyzowane",
     notice_attachment_table_caption: "Tabela {n}",
     notice_attachment_related_heading: "Powiązane treścią załącznika",

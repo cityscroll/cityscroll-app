@@ -112,6 +112,34 @@ test("DOCX reads as one page, is cached, and truncation is partial", async () =>
   });
 });
 
+test("a DOCX reading carries the tables the tier recovered, cached with the text", async () => {
+  await withDir(async (cacheDir) => {
+    const bytes = zipWith("word/document.xml");
+    const tables = [{ index: 0, caption: null, headers: ["Species", "MBF"], rows: [["Red Oak", "91.6"]], n_rows: 1, n_cols: 2, method: "docx_tbl" }];
+    let calls = 0;
+    const extractDocxImpl = () => { calls += 1; return { status: "ok", reason: null, text: "Body text.", tables }; };
+    const first = await readDocument({ bytes, cacheDir, extractDocxImpl });
+    const second = await readDocument({ bytes, cacheDir, extractDocxImpl });
+    assert.equal(calls, 1);
+    assert.deepEqual(first.tables, tables);
+    assert.deepEqual(second.tables, tables);
+    const bare = await readDocument({ bytes, extractDocxImpl: () => ({ status: "ok", text: "Body text." }) });
+    assert.deepEqual(bare.tables, []);
+  });
+});
+
+test("the DOCX tier recovers native tables from the retained City Record attachment", async () => {
+  const fixture = path.join(import.meta.dirname, "../warehouse/fixtures/attachment_binaries/37470-cannonsville.docx");
+  const res = await readDocument({ bytes: readFileSync(fixture) });
+  assert.equal(res.status, "ok");
+  assert.equal(res.kind, "docx");
+  assert.match(res.pages[0].text, /187 MBF/);
+  assert.equal(res.tables.length, 2);
+  assert.deepEqual(res.tables[0].headers.slice(0, 2), ["Species", "Sawtimber (MBF)"]);
+  assert.equal(res.tables[0].rows[0][0], "Red Oak");
+  assert.equal(res.tables[1].headers[0], "Stand");
+});
+
 test("the second read takes the text layer from cache; a new library version does not", async () => {
   await withDir(async (cacheDir) => {
     const counter = { calls: 0 };
@@ -481,5 +509,21 @@ test("a text layer read by another library version is not kept under this one", 
     const res = await read([false], { cacheDir, pdfLibraryVersion: "pdftotext 0.9" });
     assert.equal(res.reader.text_layer, "pdftotext 1.0");
     assert.deepEqual(readdirSync(cacheDir), []);
+  });
+});
+
+test("a PDF reading can retain the publisher text order of the original Poppler extraction", async (t) => {
+  if (spawnSync("pdftotext", ["-v"]).error?.code === "ENOENT") return t.skip("Poppler unavailable");
+  const fixture = path.join(import.meta.dirname, "fixtures/document-reader-conformance/text-two-pages.pdf");
+  const expected = execFileSync("pdftotext", [fixture, "-"], { encoding: "utf8" });
+  await withDir(async (cacheDir) => {
+    const bytes = readFileSync(fixture);
+    const layout = await readDocument({ bytes, cacheDir });
+    const content = await readDocument({ bytes, cacheDir, pdfTextMode: "poppler_reading_order" });
+    const raw = content.pages.map((page) => page.layout_text).join("\f") + (content.layout_ends_with_form_feed ? "\f" : "");
+    assert.equal(raw, expected);
+    assert.equal(layout.cache.text_layer, "miss");
+    assert.equal(content.cache.text_layer, "miss");
+    assert.equal((await readDocument({ bytes, cacheDir, pdfTextMode: "poppler_reading_order" })).cache.text_layer, "hit");
   });
 });

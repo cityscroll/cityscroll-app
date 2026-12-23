@@ -123,9 +123,12 @@ function versionMarkup(version) {
   const source = version.source_url
     ? `<a class="ui-official-source-link" href="${esc(version.source_url)}" target="_blank" rel="noopener noreferrer">Open source document<span aria-hidden="true">↗</span></a>`
     : `<span class="muted">Source link not retained</span>`;
+  const scanNote = version.text_source === "ocr"
+    ? `<p class="rule-version-scan-note" data-text-source="ocr">This text was read from a scanned document. The official document governs.${version.ocr_pages?.length ? ` Scanned pages ${esc(version.ocr_pages.join(", "))}.` : ""}</p>`
+    : "";
   const text = version.text_status === "available"
     ? `<details class="rule-version-text"><summary>Read retained text</summary><p>${esc(version.text)}</p></details>`
-    : `<p class="muted">Version text not acquired; the source remains visible as an incomplete document record.</p>`;
+    : `<p class="muted">See the official document for the rule text.</p>`;
   const authority = (version.authority || []).map((item) => `<li>${esc(item.label)} <span class="muted">· source-stated</span></li>`).join("");
   const effects = (version.legal_effects || []).map((effect) => {
     const target = effect.target || {};
@@ -140,6 +143,8 @@ function versionMarkup(version) {
   return `<article id="${esc(versionAnchor(version))}" class="rule-version" data-version-kind="${esc(version.kind)}" data-text-status="${esc(version.text_status)}">
     <header><p class="node-kicker">${esc(VERSION_LABELS[version.kind] || "Rule version")}</p><h3>${esc(version.source_label || VERSION_LABELS[version.kind] || "Rule version")}</h3></header>
     <dl class="rule-version-facts"><div><dt>Published</dt><dd>${esc(version.published_at ? prettyDate(version.published_at) : "Date not stated")}</dd></div>${versionDateMarkup(version)}</dl>
+    ${scanNote}
+    ${version.scan_effective_date ? `<p>Effective date read from the scan: ${esc(prettyDate(version.scan_effective_date))}</p>` : ""}
     ${version.text_preview ? `<p class="rule-version-preview">${esc(version.text_preview)}</p>` : ""}
     ${text}
     ${authority ? `<section class="rule-version-authority"><h4>Authority stated in source</h4><ul>${authority}</ul></section>` : ""}
@@ -154,6 +159,8 @@ function diffReason(reason) {
     ambiguous_pairing: "More than one proposed or adopted document matched the pairing key, so the comparison is held.",
     non_text_proposed: "The proposed document is scanned or otherwise non-text; a text comparison is unavailable.",
     non_text_adopted: "The adopted document is scanned or otherwise non-text; a text comparison is unavailable.",
+    scan_read_proposed: "The proposed document was read from a scan, so a word-for-word comparison is not offered for it. The official document governs.",
+    scan_read_adopted: "The adopted document was read from a scan, so a word-for-word comparison is not offered for it. The official document governs.",
     text_unavailable_proposed: "The proposed document text was not acquired; a text comparison is unavailable.",
     text_unavailable_adopted: "The adopted document text was not acquired; a text comparison is unavailable.",
     ambiguous_section_alignment: "The retained sections could not be aligned deterministically; a text comparison is unavailable.",

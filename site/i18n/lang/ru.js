@@ -2533,6 +2533,8 @@
     notice_attachment_chip_other: "{n} вложений: {title}",
     notice_attachment_title_fallback: "Официальный файл извещения",
     notice_attachment_extract_summary: "Текст из вложения — разверните для полного текста",
+    notice_attachment_scan_note: "Этот текст прочитан со скан-копии. Официальный документ имеет преимущественную силу.",
+    notice_attachment_scan_pages: "Отсканированные страницы: {pages}.",
     notice_attachment_tables_summary: "Таблицы, извлечённые из вложения — разверните для структурированных данных",
     notice_attachment_table_caption: "Таблица {n}",
     notice_attachment_related_heading: "Связанные по содержанию вложения",

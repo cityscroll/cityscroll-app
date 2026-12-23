@@ -21,6 +21,7 @@ const fixtureDocx = new URL(
   import.meta.url,
 );
 const extractor = new URL("../warehouse/lib/attachment_tables_extract.py", import.meta.url);
+const textExtractor = new URL("../warehouse/lib/attachment_text_extract.py", import.meta.url);
 const runner = readFileSync(new URL("../warehouse/scripts/attachment_tables_run.py", import.meta.url), "utf8");
 const workflow = readFileSync(new URL("../.github/workflows/attachment-metadata.yml", import.meta.url), "utf8");
 const storageAdr = readFileSync(new URL("../docs/adr/attachment-tables-storage.md", import.meta.url), "utf8");
@@ -37,20 +38,39 @@ test("T2 reuses T1 office-class eligibility", () => {
   assert.equal(classifyAttachmentForTables({ content_type: "application/msword" }).eligible, false);
 });
 
-test("T2 extracts Cannonsville volume + stand tables from the docx fixture", () => {
+test("T2 recovers Cannonsville volume + stand tables from the reader's docx tier", () => {
   assert.ok(existsSync(fixtureDocx));
-  const result = spawnSync("python3", [extractor.pathname, fixtureDocx.pathname, "--kind", "docx"], {
+  // The reader's DOCX tier returns the native tables from the same Word read.
+  const tier = spawnSync("python3", [textExtractor.pathname, fixtureDocx.pathname, "--kind", "docx"], {
     encoding: "utf8",
   });
-  assert.equal(result.status, 0, result.stderr);
-  const payload = JSON.parse(result.stdout);
+  assert.equal(tier.status, 0, tier.stderr);
+  const payload = JSON.parse(tier.stdout);
   assert.equal(payload.status, "ok");
+  assert.match(payload.text, /187 MBF/);
   assert.equal(payload.tables.length, 2);
   assert.deepEqual(payload.tables[0].headers.slice(0, 2), ["Species", "Sawtimber (MBF)"]);
   assert.equal(payload.tables[0].rows[0][0], "Red Oak");
   assert.match(payload.tables[0].rows[0][1], /91\.6/);
   assert.equal(payload.tables[1].headers[0], "Stand");
   assert.match(JSON.stringify(payload.tables[1].rows), /Shelterwood/);
+});
+
+test("T2 pdf row recovery takes reader text lines, never the document", () => {
+  const lines = "Species  Sawtimber (MBF)\nRed Oak  91.6\nSugar Maple  40.1\nprose line\n";
+  const result = spawnSync("python3", [extractor.pathname, "--kind", "pdf-lines"], {
+    input: lines,
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, result.stderr);
+  const payload = JSON.parse(result.stdout);
+  assert.equal(payload.status, "ok");
+  assert.equal(payload.method, "pdf_text_layer_rows");
+  assert.equal(payload.tables.length, 1);
+  assert.deepEqual(payload.tables[0].headers, ["Species", "Sawtimber (MBF)"]);
+  assert.deepEqual(payload.tables[0].rows[0], ["Red Oak", "91.6"]);
+  const empty = spawnSync("python3", [extractor.pathname, "--kind", "pdf-lines"], { input: "\n", encoding: "utf8" });
+  assert.equal(JSON.parse(empty.stdout).reason, "pdf_empty_text_or_image_only");
 });
 
 test("T2 normalizes tables and builds progressive-disclosure preview", () => {

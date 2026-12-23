@@ -1,0 +1,66 @@
+{
+  "schema": "cityscroll.attachment_reader_replay.v1",
+  "pilot_method": "pinned-replay",
+  "command": "node tools/verify_attachment_reader_replay.mjs",
+  "incumbent": "a227fd238638ee47b879ea2e5590729f99da7170",
+  "outcomes": [
+    {
+      "file": "warehouse/fixtures/attachment_binaries/37470-cannonsville.docx",
+      "bytes": 2039,
+      "sha256": "4e39ebd56dac97fc1e6487636a7579b7383c945c8deecf88358f2296a3b3ef90",
+      "corpus": "retained City Record publication",
+      "pages": 1,
+      "text_before": "ok",
+      "text_before_reason": null,
+      "text_after": "ok",
+      "ocr_pages": [],
+      "tables": 2
+    },
+    {
+      "file": "test/fixtures/document-reader-conformance/text-two-pages.pdf",
+      "bytes": 1078,
+      "sha256": "f165e990ddb36150e0e16ef50a6a7e5182e225846c298fa8a6ed13efb8ff01aa",
+      "corpus": "synthetic PDF",
+      "pages": 2,
+      "text_before": "ok",
+      "text_before_reason": null,
+      "text_after": "ok",
+      "ocr_pages": [],
+      "tables": 0
+    },
+    {
+      "file": "test/fixtures/document-reader-conformance/mixed-text-and-scan.pdf",
+      "bytes": 26493,
+      "sha256": "f0a27911b2fef9f02beb59c520268dc779657c19d5230f724938eee73f61fb0d",
+      "corpus": "synthetic PDF",
+      "pages": 2,
+      "text_before": "ok",
+      "text_before_reason": null,
+      "text_after": "ok",
+      "ocr_pages": [
+        2
+      ],
+      "tables": 0
+    },
+    {
+      "file": "test/fixtures/document-reader-conformance/scanned-page.pdf",
+      "bytes": 26119,
+      "sha256": "cd43f9cfcc525f473f768d3b1c249c0d5ac9ed65880fcb0eb608802d6a257a7b",
+      "corpus": "synthetic PDF",
+      "pages": 1,
+      "text_before": "extract_failed",
+      "text_before_reason": "pdf_empty_text",
+      "text_after": "read_from_scan",
+      "ocr_pages": [
+        1
+      ],
+      "tables": 0
+    }
+  ],
+  "already_read_text_payloads_compared": 3,
+  "table_payloads_compared": 4,
+  "differences_in_preserved_payloads": 0,
+  "elapsed_ms": 1160,
+  "verdict": "pass",
+  "coverage": "One retained publisher file and three synthetic PDFs. Publisher availability and live scan prevalence were outside the replay."
+}

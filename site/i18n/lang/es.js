@@ -2527,6 +2527,8 @@
     notice_attachment_chip_other: "{n} archivos adjuntos: {title}",
     notice_attachment_title_fallback: "Archivo oficial del aviso",
     notice_attachment_extract_summary: "Leer texto adjunto",
+    notice_attachment_scan_note: "Este texto se leyó de un documento escaneado. El documento oficial prevalece.",
+    notice_attachment_scan_pages: "Páginas escaneadas: {pages}.",
     notice_attachment_tables_summary: "Ver tablas adjuntas",
     notice_attachment_table_caption: "Tabla {n}",
     notice_attachment_related_heading: "Relacionados por el contenido del adjunto",

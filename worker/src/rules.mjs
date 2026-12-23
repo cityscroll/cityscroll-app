@@ -14,6 +14,7 @@ import {
 } from "./lib/rules.mjs";
 import { linksFromRuleRecord } from "./lib/subject_registry.mjs";
 import { classifyCityRecordRuleStage } from "../../site/rule_stage.mjs";
+import { loadAttachmentMetadata, normalizeAttachment } from "./attachment_metadata.mjs";
 import { buildRulemakingObjects } from "./lib/rulemaking.mjs";
 import regulatoryAgenda from "../../site/data/regulatory_agenda.json" with { type: "json" };
 import ruleVersions from "../../site/data/rule_versions.json" with { type: "json" };
@@ -98,7 +99,7 @@ async function fetchCityRecordRules(fetchImpl, now) {
   return rows;
 }
 
-export async function buildRuleView(fetchImpl = fetch, now = new Date()) {
+export async function buildRuleView(fetchImpl = fetch, now = new Date(), { db = null } = {}) {
   let rssStatus = "ok";
   let rssError = null;
   let rules = [];
@@ -226,9 +227,14 @@ export async function buildRuleView(fetchImpl = fetch, now = new Date()) {
         return entries;
       }, new Map()),
   );
+  const attachmentNoticeIds = Object.entries(ruleVersionDocumentsByRequestId).filter(([id, documents]) =>
+    documents.some((document) => !document.text && normalizeAttachment({ url: document.source_url }, id)),
+  ).map(([id]) => id);
+  const ruleAttachmentsByRequestId = await loadAttachmentMetadata(db, attachmentNoticeIds);
   const rulemakings = buildRulemakingObjects(records, {
     now: now.toISOString().slice(0, 10),
     ruleVersionDocumentsByRequestId,
+    ruleAttachmentsByRequestId,
   });
 
   const byStage = {};
@@ -290,7 +296,7 @@ export async function buildRuleView(fetchImpl = fetch, now = new Date()) {
 
 export async function refreshRules(env, fetchImpl = fetch, now = new Date()) {
   if (!env.ALERT_STATE) return { status: "skipped", reason: "no-kv" };
-  const view = await buildRuleView(fetchImpl, now);
+  const view = await buildRuleView(fetchImpl, now, { db: env.DB });
   await env.ALERT_STATE.put(RULES_KV_KEY, JSON.stringify(view));
   return { status: "success", ...view.counts };
 }

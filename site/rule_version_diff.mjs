@@ -16,6 +16,9 @@ const clean = (value, max = 50_000) => String(value ?? "")
 
 const textAvailable = (version) => Boolean(version?.text && version.text_status === "available");
 const nonTextStatus = (status) => /scan|non.?text|image|pdf/i.test(String(status || ""));
+// Text read by OCR is shown as read from a scan, never redlined against a
+// text-layer version: a word-for-word comparison needs a certain text layer.
+const ocrRead = (version) => version?.text_source === "ocr";
 
 function normalized(value) {
   return clean(value, 50_000).toLowerCase().replace(/[^a-z0-9§]+/g, " ").trim();
@@ -296,6 +299,8 @@ export function buildRuleVersionDiff(proposed, adopted, pair = null) {
   if (!proposed || !adopted) return unavailable("unpaired_versions", proposed, adopted, { pair });
   if (!textAvailable(proposed)) return unavailable(nonTextStatus(proposed.text_status) ? "non_text_proposed" : "text_unavailable_proposed", proposed, adopted, { pair });
   if (!textAvailable(adopted)) return unavailable(nonTextStatus(adopted.text_status) ? "non_text_adopted" : "text_unavailable_adopted", proposed, adopted, { pair });
+  if (ocrRead(proposed)) return unavailable("scan_read_proposed", proposed, adopted, { pair });
+  if (ocrRead(adopted)) return unavailable("scan_read_adopted", proposed, adopted, { pair });
   const alignment = alignRuleVersionSections(proposed.text, adopted.text);
   if (alignment.status !== "aligned") {
     return unavailable(alignment.reason_code || "ambiguous_section_alignment", proposed, adopted, {

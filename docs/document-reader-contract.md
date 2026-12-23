@@ -45,6 +45,7 @@ OCR against its OCR time allowance, and names the reader in its summary as `docu
 | `fileName`, `mediaType` | Hints |
 | `label` | The publisher's title, used only to skip OCR on low-signal documents |
 | `cacheDir` | Where results may be kept, or null |
+| `pdfTextMode` | Optional. The default is `layout`. For retained readings that depend on a specific page order, use `poppler_reading_order` or `pypdf_reading_order` |
 | `ocr` | `mode` (`off` or `flagged`), and optionally `maxNewPages`, `shouldContinue`, `skipLowSignalLabels` |
 
 ## Reading
@@ -55,6 +56,8 @@ OCR against its OCR time allowance, and names the reader in its summary as `docu
 | `kind` | `pdf`, `docx`, `xlsx`, `doc` or `unknown` |
 | `status`, `reason` | `ok`, `partial`, `failed` or `unsupported`, and why |
 | `page_count`, `pages` | Each page's number, text, method and OCR state; a PDF page also has its text with columns kept |
+| `pdf_text_mode` | For an explicit PDF reading-order request, confirms the mode used. The original decoded text is in each page’s `layout_text`. These modes have separate text-layer cache entries |
+| `tables` | Native tables recovered during the Word read. Other file types can return an empty array |
 | `sheets` | Each worksheet's name, visibility, size and cells |
 | `ocr_applied_pages`, `ocr_pending_pages`, `ocr_given_up_pages`, `ocr_label_skipped` | What OCR read, has still to read, stopped trying, or skipped |
 | `counts` | Pages by method, OCR pages not read, and sheets |
