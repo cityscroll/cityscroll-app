@@ -110,11 +110,15 @@ test("shared browser artifact starts with path detection while unit remains a re
   assert.match(unitFamily, /family: \[static-standards, site-node, contract, worker\]/);
   assert.match(unitFamily, /timing_id: site-node-1[\s\S]*?timing_id: site-node-4/);
   assert.match(unitFamily, /if: matrix\.family == 'site-node'[\s\S]*?node --test --test-concurrency=2 "\$\{shard_files\[@\]\}"/);
-  assert.match(unit, /needs: \[changes, unit-family, merge-group-preflight\]/);
+  assert.match(unit, /needs: \[changes, unit-family, merge-group-preflight, scheduler-tests\]/);
   assert.match(unit, /Fail when a Unit family fails or is missing[\s\S]*?needs\.unit-family\.result != 'success'[\s\S]*?exit 1/);
   // The merge-group preflight is folded into the required Unit verdict so a
   // branch that would poison the queue's combined tree turns red pre-queue.
   assert.match(unit, /Fail when the merge-group preflight is not green[\s\S]*?needs\.merge-group-preflight\.result != 'success'[\s\S]*?exit 1/);
+
+  // The scheduler suite is path-gated, so a skipped job passes and any other
+  // result than success fails the required Unit verdict.
+  assert.match(unit, /Fail when the scheduler tests are not green[\s\S]*?needs\.scheduler-tests\.result != 'success'[\s\S]*?exit 1/);
 
   // Unit, Reading-level, and the functional aggregate remain required merge-queue
   // checks; Accessibility is PR/main-only after the merge-group trim. A passing
