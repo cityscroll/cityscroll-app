@@ -530,14 +530,20 @@ class OptionalRefreshTest(unittest.TestCase):
                     ("exhausted", "publish", "TimeoutError"),
                 ):
                     calls.clear()
-                    metadata = assets.r2_gap_refresh(context).metadata
+                    # A gap fails this step, so the run is reported and notified.
+                    with self.assertRaises(Failure) as gap:
+                        assets.r2_gap_refresh(context)
+                    metadata = {name: value.value for name, value in gap.exception.metadata.items()}
                     self.assertEqual(metadata, {"status": "gap", "step": step, "reason": reason})
+                    self.assertFalse(gap.exception.allow_retries)
                     self.assertNotIn("tools/publish_data_release.mjs", calls)
                     self.assertEqual(pointer.read_bytes(), verified)
                     self.assertEqual(tracked.read_text(encoding="utf-8"), "shared worktree")
                 tagged_run.tags[assets.OPTIONAL_REFRESH_CUTOFF_TAG] = str(instant)
                 calls.clear()
-                self.assertEqual(assets.r2_gap_refresh(context).metadata["status"], "gap")
+                with self.assertRaises(Failure) as gap:
+                    assets.r2_gap_refresh(context)
+                self.assertEqual(gap.exception.metadata["step"].value, "schedule window")
                 self.assertEqual(calls, [])
                 self.assertEqual(pointer.read_bytes(), verified)
 

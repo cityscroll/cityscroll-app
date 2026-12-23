@@ -49,12 +49,14 @@ class FixtureCommands:
         refuse: str | None = None,
         fail_builder: str | None = None,
         evidence_output: Path | None = None,
+        refresh_status: str = "succeeded",
     ):
         self.publisher = str(publisher)
         self.heads = heads
         self.refuse = refuse
         self.fail_builder = fail_builder
         self.evidence_output = evidence_output
+        self.refresh_status = refresh_status
         self.commands: list[list[str]] = []
 
     def _result(self, command: list[str], returncode: int = 0, stdout: str = "") -> StepResult:
@@ -80,7 +82,7 @@ class FixtureCommands:
         elif script == "tools/release_group_switches.mjs":
             return self._result(command, stdout="stage=0 activate=0\n")
         elif script == "tools/first_class_refresh.mjs":
-            self._write(Path(receipt), {"status": "succeeded", "commands": ["fixture"]})
+            self._write(Path(receipt), {"status": self.refresh_status, "commands": ["fixture"]})
         elif script == "tools/publish_data_release.mjs" and receipt:
             registry = json.loads(Path(_flag(command, "--registry")).read_text(encoding="utf-8"))
             self._write(Path(receipt), {"datasets": [{"dataset_id": row["dataset_id"]} for row in registry["datasets"]]})
@@ -234,6 +236,42 @@ class CohortPublishIsolationTest(unittest.TestCase):
                 argv = notify.call_args.args[0]
                 self.assertEqual(argv[0], str(self.notifier))
                 self.assertIn("full_civic_refresh_job", argv[-1])
+
+    def test_an_optional_refresh_gap_fails_only_its_step_and_notifies(self) -> None:
+        commands = FixtureCommands(self.publisher, self.heads, refresh_status="partial")
+        instance, result = self._run(commands)
+
+        self.assertFalse(result.success)
+        failures = result.get_step_failure_events()
+        self.assertEqual([e.step_key for e in failures], ["r2_gap_refresh"])
+        self.assertIn("Optional refresh gap at refresh", failures[0].step_failure_data.error.message)
+        # A gap is not retried, and it publishes nothing of its own.
+        self.assertEqual([c[1] for c in commands.commands].count("tools/first_class_refresh.mjs"), 1)
+        self.assertFalse(commands.ran(lambda c: "--skip-group-members" in c and "--receipt-out" in c))
+
+        # Everything else still publishes: the catalog, the parcels and every cohort group.
+        succeeded = {e.step_key for e in result.get_step_success_events()}
+        for step in ("cohort_procurement", "r2_full_catalog_publish", "r2_parcel_spines"):
+            self.assertIn(step, succeeded)
+        self.assertTrue(commands.ran(lambda c: "--skip-group-members" in c and "--receipt-out" not in c))
+        self.assertEqual(self._status(result, "r2_parcel_spines"), "published")
+        for group in GROUPS:
+            self.assertIn(f"cohort_{group}_publish", succeeded)
+            self.assertEqual(self._head(group), f"20261218T120000Z-{group}")
+
+        sensor_context = build_run_status_sensor_context(
+            sensor_name=notify_on_run_failure.name,
+            dagster_event=result.get_run_failure_event(),
+            dagster_instance=instance,
+            dagster_run=result.dagster_run,
+        ).for_run_failure()
+        with mock.patch.object(definitions.subprocess, "run") as notify:
+            notify_on_run_failure(sensor_context)
+        notify.assert_called_once()
+        argv = notify.call_args.args[0]
+        self.assertEqual(argv[0], str(self.notifier))
+        self.assertIn("full_civic_refresh_job", argv[-1])
+        self.assertIn("r2_gap_refresh", argv[-1])
 
     def test_publish_steps_wait_for_a_clean_upstream_in_the_same_run(self) -> None:
         builder = self.workspace / "tools/build_committee_graph.mjs"

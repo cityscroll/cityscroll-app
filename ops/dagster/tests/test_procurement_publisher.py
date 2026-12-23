@@ -121,6 +121,9 @@ class RecordedRun:
                 payload = {"group_id": STAGED_GROUP}
             elif "--promote-group" in command:
                 payload = {"status": "promoted", "group_id": _flag(command, "--group-id")}
+            elif command[1] == "tools/first_class_refresh.mjs":
+                # Nothing is due, so the optional refresh ends without a gap.
+                payload = {"status": "succeeded", "commands": []}
             Path(receipt).parent.mkdir(parents=True, exist_ok=True)
             Path(receipt).write_text(json.dumps(payload), encoding="utf-8")
         stdout = ""
@@ -150,6 +153,13 @@ class ProcurementPublisherHookTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
         self.workspace = self.tmp / "workspace"
         (self.workspace / "site/data").mkdir(parents=True)
+        # The scheduled full job reaches the optional refresh, which needs its release contracts.
+        catalog = self.workspace / assets.R2_CATALOG
+        catalog.parent.mkdir(parents=True)
+        catalog.write_text(json.dumps({"datasets": [
+            {"dataset_id": dataset_id, "git_commit": False, "paths": [f"site/data/{dataset_id}.json"]}
+            for dataset_id in assets.OPTIONAL_REFRESH_DATASETS.values()
+        ]}), encoding="utf-8")
         warehouse = self.tmp / "warehouse/duckdb"
         warehouse.mkdir(parents=True)
         (warehouse / "cityscroll.duckdb").write_bytes(b"")
