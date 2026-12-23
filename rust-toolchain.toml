@@ -1,0 +1,8 @@
+# Pinned toolchain for the Worker Rust/WebAssembly modules
+# (rust/cityscroll-search-index-wasm, worker/rust/keyword-matcher-wasm).
+# tools/rust_modules.mjs builds and verifies both crates with exactly this
+# release; bump it deliberately and rebuild both committed binaries.
+[toolchain]
+channel = "1.100.1"
+profile = "minimal"
+targets = ["wasm32-unknown-unknown"]
