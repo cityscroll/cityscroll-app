@@ -1,0 +1,87 @@
+# Weekly rebuild of every City Clerk lobbying filing (NYC Open Data fmf3-knd8).
+# The build reads the whole dataset at build time, compares the rows read with
+# the publisher's own count, and never runs on a resident request. The files
+# are not committed: this job proves the source still reads in full, records
+# one source-health observation per run, and keeps the verified build as a
+# run artifact. A failed run leaves the last published files untouched.
+name: Lobbying filings refresh
+
+on:
+  schedule:
+    # Weekly Tuesday 08:23 UTC. The publisher adds rows as periodic reports arrive.
+    - cron: "23 8 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lobbying-filings-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Rebuild lobbying filings from the source
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Rebuild from the source and compare with its row count
+        run: |
+          set -euo pipefail
+          node tools/build_lobbying_filings.mjs --receipt-out .artifacts/lobbying-filings/acquisition_receipt.json
+          node tools/build_lobbying_filings.mjs --check
+      - name: Guard generated changes
+        run: |
+          set -euo pipefail
+          changed="$(git ls-files --modified --deleted --others --exclude-standard | sort -u)"
+          if [ -n "$changed" ]; then
+            echo "Unexpected generated change outside the ignored lobbying filings directory:" >&2
+            echo "$changed" >&2
+            exit 1
+          fi
+      - name: Record the source-health observation
+        if: always()
+        run: |
+          set -euo pipefail
+          receipt=.artifacts/lobbying-filings/acquisition_receipt.json
+          if [ ! -f "$receipt" ]; then
+            echo "No observation was written; the build stopped before reading the source." >&2
+            exit 1
+          fi
+          {
+            echo "### City Clerk lobbying filings"
+            echo
+            echo '```json'
+            cat "$receipt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          node -e '
+            const receipt = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
+            if (receipt.status !== "succeeded") {
+              console.error(`source observation: ${receipt.status} (${receipt.failure_code})`);
+              process.exit(1);
+            }
+          ' "$receipt"
+      - name: Keep the source-health observation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lobbying-filings-source-health
+          path: .artifacts/lobbying-filings/acquisition_receipt.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Keep the verified build
+        uses: actions/upload-artifact@v4
+        with:
+          name: lobbying-filings
+          path: site/data/lobbying_filings
+          if-no-files-found: error
+          retention-days: 14

@@ -1046,6 +1046,7 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "land-project-catalog",
       "legal-code",
       "legislative-matter-lookup",
+      "lobbying-filings",
       "meeting-geography-backfill",
       "mih-project-lookup",
       "money-award-links",
@@ -1091,6 +1092,10 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "zap-projects-warehouse-lookup",
     ],
   );
+  const filings = live.datasets.find((dataset) => dataset.dataset_id === "lobbying-filings");
+  assert.equal(filings.tier, "staged");
+  assert.equal(filings.publish, false, "the weekly artifact has no published release yet");
+
   const pilot = live.datasets.find((dataset) => dataset.dataset_id === "shared-procurement-read-model");
   const bare = { datasets: [{ ...pilot, git_commit: false }] };
   const bareReaders = retiredDatasetReaders(bare, { root: REPO_ROOT });
