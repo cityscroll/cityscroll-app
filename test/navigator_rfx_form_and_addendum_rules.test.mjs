@@ -410,6 +410,64 @@ test("OCR text cannot supply a date the text layer contradicts", () => {
   assert.match(abstentionOf(projection, "response-deadline").reason, /notice's own date/);
 });
 
+test("a site visit sentence in an addendum keeps the weekday, the hour, and no attendance duty", () => {
+  const text = "Section 1: Site Visit Location and Time A site visit will be held on Wednesday, October 14, 2026, 9:00AM at 198 East 161st, Bronx NY 10451. All interested bidders are encouraged to attend.";
+  const event = eventOf(text, "site-visit", "Addendum 1 85626B0010");
+  assert.equal(event.type, "site_visit");
+  assert.equal(event.local, "2026-10-14T09:00:00");
+  assert.match(event.excerpt, /A site visit will be held on Wednesday, October 14, 2026, 9:00AM/);
+  assert.equal(event.mode, null);
+  assert.equal(factOf(text, "pre-bid-conference-attendance", "Addendum 1 85626B0010"), undefined);
+
+  const wrongDay = read("Date: October 1, 2026 A site visit will be held on Thursday, October 14, 2026, 9:00AM at 198 East 161st, Bronx NY 10451.", "Addendum 1 85626B0010");
+  assert.deepEqual(wrongDay.events, []);
+  assert.match(abstentionOf(wrongDay, "site-visit").reason, /weekday and date disagree/);
+
+  const early = read("Date: November 1, 2026 A site visit will be held on Wednesday, October 14, 2026, 9:00AM at 198 East 161st, Bronx NY 10451.", "Addendum 1 85626B0010");
+  assert.deepEqual(early.events, []);
+  assert.match(abstentionOf(early, "site-visit").reason, /earlier than the notice's own date/);
+});
+
+test("a Schedule A length on a pre-bid slide is the contract term and not a wage fact", () => {
+  const first = factOf("Schedule A – 1,641 consecutive calendar days (~4.5 years)", "period-of-performance", "NR-107 Pre-Bid Presentation Slides");
+  assert.equal(first.value, "1,641 consecutive calendar days");
+  assert.match(first.excerpt, /1,641 consecutive calendar days/);
+
+  const secondText = "Scope of Work – Schedule Prevailing Wage Schedule A – 1,137 consecutive calendar days (~ 4 years)";
+  const second = factOf(secondText, "period-of-performance", "PS-318 Pre-Bid Presentation Slides");
+  assert.equal(second.value, "1,137 consecutive calendar days");
+  assert.equal(factOf(secondText, "labor-law", "PS-318 Pre-Bid Presentation Slides"), undefined);
+});
+
+test("an obligation to comply with prevailing wage is required, and a rate used as a markup is not", () => {
+  const text = "For this contract, contractors and subcontractors are obligated to comply with prevailing wage requirements under the NYS Labor Law";
+  const fact = factOf(text, "labor-law");
+  assert.equal(fact.applicability, "required");
+  assert.match(fact.value, /prevailing wage/);
+  assert.match(fact.excerpt, /obligated to comply with prevailing wage requirements/);
+  assert.equal(factOf("The agreed upon amount may be expressed as a percentage markup over the relevant prevailing wage rate or any other clear, objective, and legal compensation arrangement.", "labor-law"), undefined);
+});
+
+test("questions due by a day name that day and the address, not the proposal date on the same line", () => {
+  const text = "Important Deadlines: Questions are due by 9/30/2026 – Please send all questions to name@dcas.nyc.gov Proposal Due Date is on 10/21/2026 at 11:00 AM";
+  const projection = read(text, "Pre-Bid Presentation Slides");
+  const questions = projection.events.find((event) => event.type === "questions_deadline");
+  assert.equal(questions.local, "2026-09-30");
+  assert.equal(questions.local.includes("T"), false);
+  assert.deepEqual(projection.events.map((event) => event.type), ["questions_deadline"]);
+  const channel = projection.facts.find((fact) => fact.id === "questions-channel");
+  assert.equal(channel.value, "name@dcas.nyc.gov");
+  assert.match(channel.excerpt, /name@dcas\.nyc\.gov/);
+});
+
+test("agreeing to Schedule B or filing its waiver is the participation-plan fact, and it is conditional", () => {
+  const text = "The bidder must submit the approved waiver determination or otherwise agree to the Participations Goals as stated in the Schedule B (Parts I and II) as part of a responsive bid submission.";
+  const fact = factOf(text, "mwbe-utilization-plan", "Sealed Subcontractors List (BIDS Form)");
+  assert.equal(fact.role, "participation_plan");
+  assert.equal(fact.applicability, "conditional");
+  assert.match(fact.excerpt, /Participations Goals as stated in the Schedule B/);
+});
+
 test("a contract term beside form underscores keeps all of its digits", () => {
   assert.equal(
     valueOf("Period of Performance (term of Article 6 of Agreement ____1095_____ Consecutive Calendar Days Contract) Material Length of warranty", "period-of-performance"),

@@ -154,10 +154,13 @@ function contractTermSentences(page) {
   const label = "Anticipated\\s+(?:Initial\\s+)?(?:Contract\\s+Term|(?:Period\\s*\\/\\s*)?Term\\s+of\\s+(?:the\\s+)?Contract)(?:\\s+is)?\\s*:\\s*";
   const lengths = matches(`${label}(\\d{1,4}|\\d,\\d{3})\\s+(Consecutive\\s+Calendar\\s+Days|Calendar\\s+Days|Years?|Months?)\\b`, page)
     .map((match) => hit(page, match, { applicability: "informational", value: `${match[1]} ${match[2]}` }));
+  const scheduleLengths = matches(`Schedule\\s+A\\s*[–—-]\\s*(\\d{1,3}(?:,\\d{3})+|\\d{1,4})\\s+(consecutive\\s+calendar\\s+days)\\b`, page)
+    .filter((match) => !isConditional(page.normalized_text, match.index) && !isInQuestion(page.normalized_text, match.index))
+    .map((match) => hit(page, match, { applicability: "informational", value: `${match[1]} ${match[2]}` }));
   const ranges = matches(`${label}(?:From:\\s*)?(${MONTH_DATE})\\s*(?:-|–|—|to:?|through)\\s*(${MONTH_DATE})`, page)
     .filter((match) => Date.parse(match[2]) > Date.parse(match[1]))
     .map((match) => hit(page, match, { applicability: "informational", value: `${match[1]} to ${match[2]}` }));
-  return [...lengths, ...ranges];
+  return [...lengths, ...scheduleLengths, ...ranges];
 }
 
 function countOf(word, digits) {
