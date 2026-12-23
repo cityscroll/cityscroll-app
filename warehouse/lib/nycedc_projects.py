@@ -12,12 +12,12 @@ import html
 import json
 import re
 import unicodedata
-import zipfile
 from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
-from xml.etree import ElementTree as ET
+
+from xlsx_cells import open_workbook
 
 
 SCHEMA = "cityscroll.nycedc_project_feed.v1"
@@ -159,41 +159,11 @@ def extract_index_documents(index_html: str, index_url: str, authority: str) -> 
 
 
 def _xlsx_sheets(path: Path) -> list[tuple[str, list[list[str]]]]:
-    ns = {"x": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
-    with zipfile.ZipFile(path) as archive:
-        shared: list[str] = []
-        if "xl/sharedStrings.xml" in archive.namelist():
-            root = ET.fromstring(archive.read("xl/sharedStrings.xml"))
-            shared = ["".join(t.text or "" for t in si.findall(".//x:t", ns)) for si in root]
-        workbook = ET.fromstring(archive.read("xl/workbook.xml"))
-        rels = ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
-        rel_map = {r.attrib["Id"]: r.attrib["Target"] for r in rels}
-        output: list[tuple[str, list[list[str]]]] = []
-        for sheet in workbook.findall(".//x:sheets/x:sheet", ns):
-            rel_id = sheet.attrib["{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"]
-            target = rel_map[rel_id].lstrip("/")
-            if not target.startswith("xl/"):
-                target = f"xl/{target}"
-            root = ET.fromstring(archive.read(target))
-            rows: list[list[str]] = []
-            for row in root.findall(".//x:sheetData/x:row", ns):
-                values: list[str] = []
-                for cell in row.findall("x:c", ns):
-                    ref = cell.attrib.get("r", "A1")
-                    column = 0
-                    for char in re.match(r"[A-Z]+", ref).group(0):  # type: ignore[union-attr]
-                        column = column * 26 + ord(char) - 64
-                    while len(values) < column:
-                        values.append("")
-                    value = cell.findtext("x:v", default="", namespaces=ns)
-                    if cell.attrib.get("t") == "s" and value.isdigit():
-                        value = shared[int(value)]
-                    elif cell.attrib.get("t") == "inlineStr":
-                        value = "".join(t.text or "" for t in cell.findall(".//x:t", ns))
-                    values[column - 1] = clean_text(value)
-                rows.append(values)
-            output.append((clean_text(sheet.attrib.get("name")) or "Sheet", rows))
-        return output
+    with open_workbook(path) as sheets:
+        return [
+            (clean_text(sheet.name) or "Sheet", [[clean_text(value) for value in values] for _, values in sheet.stored_rows()])
+            for sheet in sheets
+        ]
 
 
 def _xlsx_rows(path: Path) -> list[list[str]]:

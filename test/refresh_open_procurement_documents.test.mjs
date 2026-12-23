@@ -21,6 +21,7 @@ import {
 } from "../tools/refresh_open_procurement_documents.mjs";
 import { buildProcurementWorkIndex } from "../warehouse/lib/navigator_rfx_work_index.mjs";
 import { buildOpenNoticeDocumentListings } from "../tools/lib/open_notice_document_listing.mjs";
+import { textDocx, textXlsx } from "./helpers/office_files.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_DATA = path.join(ROOT, "test/fixtures/procurement_documents_publication");
@@ -1701,4 +1702,241 @@ test("bytes first listed under a skipped label are read by OCR once a readable l
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+// Rows this refresh published before it read files through the document reader,
+// captured from that code. Dates and timings are replaced.
+const ROWS_BEFORE_READER = JSON.parse(readFileSync(path.join(ROOT, "test/fixtures/refresh_pdf_row_before_reader.json"), "utf8"));
+const VOLATILE = new Set(["acquired_at", "extracted_at", "requested_at", "retrieved_at", "latency_ms"]);
+const withoutVolatile = (value) => JSON.parse(JSON.stringify(value, (key, item) => (VOLATILE.has(key) ? "<volatile>" : item)));
+
+test("a PDF row read through the document reader equals the row published before it", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-row-parity-"));
+  try {
+    const requestId = "20261299888";
+    const listingsPath = path.join(root, "listings.json");
+    writeFileSync(listingsPath, JSON.stringify({ notices: [availableNotice(requestId, {
+      rfp_id: null,
+      basis: [],
+      files: [{ document_id: "9988001", name: "Bid Booklet", official_url: `https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=${requestId}&documentId=9988001` }],
+    }, "city_record_online")] }));
+    const scanned = { status: "extract_failed", reason: "empty_text_layer", text: "", ocr_required: true, ocr_attempted: false };
+    const pages = [
+      { page_number: 1, status: "ok", reason: null, text: "BID BOOKLET\nThe M/WBE goal for this project is 30%. Bids must be submitted via PASSPort.", ocr_required: false, ocr_attempted: false },
+      { page_number: 2, status: "ok", reason: "image_attachment_with_header_only", text: "Attachment A", ocr_required: true, ocr_attempted: false },
+      ...[3, 4, 5].map((page) => ({ page_number: page, ...scanned })),
+    ];
+    const ocrText = {
+      2: "Bid Opening Date: December 22, 2026 Time: 11:00 AM.",
+      3: "SCOPE OF WORK\nThe M/WBE goal for this project is 12%. The contractor shall replace the roof membrane and flashing.",
+      5: "",
+    };
+    const siteDataDir = path.join(root, "site");
+    const run = (options = {}) => refreshOpenProcurementDocuments({
+      listingsPath,
+      siteDataDir,
+      stagingDir: path.join(root, "staging"),
+      summaryOut: path.join(root, "summary.json"),
+      pauseMs: 0,
+      httpGet: async (url) => ({ ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: Buffer.from("%PDF-1.7\n% row parity\n%%EOF\n") }),
+      extractor: async () => ({ status: "ok", reason: null, method: "pdf_text_layer_per_page", pdf_library: "test-pdf 1.0", pages }),
+      pdfLibraryVersion: "test-pdf 1.0",
+      nowIso: () => "2026-12-16T15:00:00.000Z",
+      ...options,
+    });
+    const row = () => withoutVolatile(JSON.parse(readFileSync(path.join(siteDataDir, `procurement_documents/cr-${requestId}.json`), "utf8")).rows[0]);
+    const expected = (name) => ({ ...ROWS_BEFORE_READER[name], file_kind: "pdf", page_unit: "pages" });
+    const ocr = {
+      enableOcr: true,
+      ocrPageImpl: ({ pageNumber }) => {
+        if (pageNumber === 4) throw new Error("timeout");
+        return ocrText[pageNumber];
+      },
+    };
+    const counters = (summary) => Object.fromEntries(Object.entries(summary).filter(([key]) => key.startsWith("ocr_")));
+
+    await run();
+    assert.deepEqual(row(), expected("without_ocr"));
+    const pending = await run(ocr);
+    assert.deepEqual(row(), expected("ocr_page_pending"));
+    assert.deepEqual(counters(pending), ROWS_BEFORE_READER.summaries.pending);
+    await run(ocr);
+    const givenUp = await run(ocr);
+    assert.deepEqual(row(), expected("ocr_page_given_up"));
+    assert.deepEqual(counters(givenUp), ROWS_BEFORE_READER.summaries.given_up);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+const XLSX_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+const DOCX_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+/** One City Record notice whose files are `{ id, label, bytes, type, response? }`. */
+function mixedPacket(root) {
+  const requestId = "20261299666";
+  const siteDataDir = path.join(root, "site-data");
+  const listingsPath = path.join(root, "listings.json");
+  const urlFor = (file) => `https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=${requestId}&documentId=${file.id}`;
+  const run = (files, options = {}) => {
+    writeFileSync(listingsPath, JSON.stringify({ notices: [availableNotice(requestId, {
+      rfp_id: null,
+      files: files.map((file) => ({ document_id: file.id, name: file.label, official_url: urlFor(file) })),
+    }, "city_record_online")] }));
+    return refreshOpenProcurementDocuments({
+      listingsPath,
+      siteDataDir,
+      stagingDir: path.join(root, "staging"),
+      summaryOut: path.join(root, "summary.json"),
+      pauseMs: 0,
+      pdfLibraryVersion: "test-pdf 1.0",
+      nowIso: () => "2026-12-16T15:00:00.000Z",
+      httpGet: async (url) => {
+        const file = files.find((item) => url === urlFor(item));
+        return file.response?.(url) ?? { ok: true, status: 200, finalUrl: url, headers: { get: () => file.type ?? null }, bytes: file.bytes };
+      },
+      extractor: async () => pdfPages("The M/WBE goal for this project is 30%."),
+      ...options,
+    });
+  };
+  const publication = () => readProcurementDocumentPublication(siteDataDir);
+  const shard = () => publication().shards[0].shard;
+  const digest = () => publication().manifest.subject_digests[`notice:${requestId}`];
+  return { run, shard, digest, publication };
+}
+
+const BOOKLET = { id: "660001", label: "Bid Booklet", type: "application/pdf", bytes: MINIMAL_PDF };
+const BID_SHEET = {
+  id: "660002",
+  label: "Bid Sheet",
+  type: XLSX_TYPE,
+  // Prose that would match clause rules if cells were treated as text.
+  bytes: textXlsx([
+    { name: "Prices", rows: [["Item", "Price"], ["The M/WBE goal for this project is 12%.", "42"]] },
+    { name: "Lookups", state: "hidden", rows: [["x"]] },
+  ]),
+};
+const WORD_FILE = {
+  id: "660003",
+  label: "Special Conditions",
+  type: DOCX_TYPE,
+  bytes: textDocx(["SPECIAL CONDITIONS", "Bids must be submitted via PASSPort."]),
+};
+
+test("a booklet, a bid sheet and a Word file publish three rows, each in its own unit", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-mixed-packet-"));
+  try {
+    const { run, shard, digest, publication } = mixedPacket(root);
+    const summary = await run([BOOKLET, BID_SHEET, WORD_FILE], { enableOcr: true, ocrPageImpl: () => { throw new Error("nothing to OCR"); } });
+    assert.equal(summary.failure_count, 0);
+    const [pdf, sheet, word] = shard().rows;
+    assert.deepEqual([pdf, sheet, word].map((row) => [row.file_kind, row.page_unit, row.page_count]), [
+      ["pdf", "pages", 1], ["spreadsheet", "sheets", 2], ["word", "document", 1],
+    ]);
+    assert.deepEqual(sheet.sheets, [
+      { index: 1, name: "Prices", hidden: false, row_count: 2, column_count: 2, truncated: false },
+      { index: 2, name: "Lookups", hidden: true, row_count: 1, column_count: 1, truncated: false },
+    ]);
+    assert.deepEqual([sheet.facts, sheet.events, sheet.sections, sheet.roles], [[], [], [], []]);
+    assert.deepEqual(sheet.abstentions.map((item) => [item.id, item.reason, item.creates_task]), [
+      ["spreadsheet-not-projected", "file is a spreadsheet; its cells were read and not interpreted", false],
+    ]);
+    assert.ok(!JSON.stringify(sheet).includes("M/WBE goal"), "cells stay out of the published row");
+    assert.deepEqual(word.facts.map((fact) => [fact.id, fact.value, fact.pdf_page]), [["submission-channel", "PASSPort", 1]]);
+    assert.equal("sheets" in word || "sheets" in pdf, false);
+    assert.deepEqual([sheet, word].map((row) => [row.extraction_key.extractor, row.extraction_key.pdf_library, row.capture_receipt.pdf_library_version]), [
+      ["xlsx_cells.py.v1", null, null], ["attachment_text_extract.py.v1", null, null],
+    ]);
+
+    const read = digest();
+    assert.deepEqual([read.documents_read, read.pages_read, read.sheets_read, read.facts_count], [3, 1, 2, 2]);
+    assert.equal(read.mwbe_goal_pct, 30);
+    const { coverage } = publication().manifest;
+    assert.deepEqual([coverage.documents, coverage.pages], [3, 1]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a legacy Office file is a failure that says so and does not hold back the others", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-legacy-file-"));
+  try {
+    const { run, shard } = mixedPacket(root);
+    const legacy = { id: "660004", label: "Price Form", bytes: Buffer.from("d0cf11e0a1b11ae100", "hex") };
+    const other = { id: "660005", label: "Notes", bytes: Buffer.from("plain words") };
+    const page = { id: "660006", label: "Page", type: "text/html", bytes: Buffer.from("<html><body>Try later</body></html>") };
+    const summary = await run([BOOKLET, legacy, BID_SHEET, other, page]);
+    assert.deepEqual(shard().rows.map((row) => row.document_id), [BOOKLET.id, BID_SHEET.id]);
+    assert.deepEqual(shard().failures.map((item) => [item.document_id, item.type, item.file_kind]), [
+      [legacy.id, "non_pdf_signature", "legacy_office_file"],
+      [other.id, "non_pdf_signature", "unknown"],
+      [page.id, "html_response", "html"],
+    ]);
+    assert.equal(summary.work.fetch_failed, 3);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a replacement spreadsheet is its own row, ranked above the one it replaces, and takes no PDF fact away", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-sheet-addendum-"));
+  try {
+    const { run, shard, digest } = mixedPacket(root);
+    const revised = { ...BID_SHEET, id: "660007", label: "Addendum No. 1 Bid Sheet", bytes: textXlsx([{ name: "Prices", rows: [["Item", "43"]] }]) };
+    await run([BOOKLET, BID_SHEET, revised]);
+    const [, first, second] = shard().rows;
+    assert.notEqual(first.sha256, second.sha256);
+    assert.deepEqual([first, second].map(documentPrecedence), [{ tier: 1, number: 0 }, { tier: 2, number: 1 }]);
+    assert.deepEqual([digest().mwbe_goal_pct, digest().addenda_count, digest().sheets_read], [30, 1, 3]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a failed spreadsheet download keeps the published shard until the file is back", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-sheet-failure-"));
+  try {
+    const { run, shard } = mixedPacket(root);
+    await run([BOOKLET, BID_SHEET]);
+    const published = shard();
+    const kept = await run([BOOKLET, { ...BID_SHEET, response: FETCH_FAILURES.city }]);
+    assert.equal(kept.shards_kept_after_fetch_failure, 1);
+    assert.deepEqual(shard(), published);
+    const changed = { ...BID_SHEET, bytes: textXlsx([{ name: "Prices", rows: [["Item", "44"]] }]) };
+    const recovered = await run([BOOKLET, changed]);
+    assert.equal(recovered.shards_kept_after_fetch_failure, 0);
+    assert.deepEqual(shard().rows.map((row) => row.page_count), [1, 1]);
+    assert.notEqual(shard().rows[1].sha256, published.rows[1].sha256);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("the model step reads a Word file's text and never a spreadsheet's cells", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-tier2-kinds-"));
+  try {
+    const prompts = [];
+    await mixedPacket(root).run([BID_SHEET, WORD_FILE], {
+      tier2OllamaUrl: "http://127.0.0.1:9",
+      fetchImpl: async (_url, init) => {
+        prompts.push(String(init?.body));
+        return new Response(JSON.stringify({ message: { content: "{}" }, response: "{}" }));
+      },
+    });
+    assert.ok(prompts.some((prompt) => prompt.includes("SPECIAL CONDITIONS")));
+    assert.ok(prompts.every((prompt) => !prompt.includes("M/WBE goal for this project is 12%")));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("digest page counts take old rows as PDFs and leave other units out", () => {
+  const row = (extra) => ({ facts: [], events: [], sections: [], ...extra });
+  const digest = buildSubjectDigest({ subject: { rfp_id: "1" }, rows: [
+    row({ page_count: 7 }),
+    row({ page_count: 3, file_kind: "pdf", page_unit: "pages" }),
+    row({ page_count: 4, file_kind: "spreadsheet", page_unit: "sheets" }),
+    row({ page_count: 1, file_kind: "word", page_unit: "document" }),
+  ] });
+  assert.deepEqual([digest.documents_read, digest.pages_read, digest.sheets_read], [4, 10, 4]);
 });

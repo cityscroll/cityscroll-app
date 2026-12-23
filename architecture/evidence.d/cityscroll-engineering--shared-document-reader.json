@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/shared-document-reader",
+  "status": "implemented",
+  "fingerprint": "shared-document-reader.v1",
+  "updated_at": "2026-12-22T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "shared-document-reader-source",
+      "path": "warehouse/lib/document_reader.mjs"
+    },
+    {
+      "id": "shared-document-reader-workbook-cells",
+      "path": "warehouse/lib/xlsx_cells.py"
+    },
+    {
+      "id": "shared-document-reader-census",
+      "path": "tools/document_reading_census.mjs"
+    },
+    {
+      "id": "shared-document-reader-tests",
+      "path": "test/document_reader.test.mjs"
+    }
+  ]
+}
