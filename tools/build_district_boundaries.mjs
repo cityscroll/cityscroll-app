@@ -39,7 +39,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_UNIFIED = join(ROOT, "site/data/district_boundaries.json");
 const WORKER_UNIFIED = join(ROOT, "worker/src/data/district_boundaries.json");
 const SITE_COUNCIL = join(ROOT, "site/data/council_district_boundaries.json");
-const WORKER_COUNCIL = join(ROOT, "worker/src/data/council_district_boundaries.json");
 const SITE_REGISTRY = join(ROOT, "site/data/geography/layer_registry.json");
 const WORKER_REGISTRY = join(ROOT, "worker/src/data/geography/layer_registry.json");
 
@@ -196,7 +195,7 @@ export function compatibilityDistrictLayer(layers, builtAt) {
   };
 }
 
-/** Council-only v0 twin retained for older request paths. */
+/** Council-only v0 document retained at its public address. */
 export function councilOnlyLayer(unified) {
   const source = unified.sources?.council_district || {};
   return {
@@ -313,7 +312,6 @@ export function writeLayer(unified) {
   writeJson(SITE_UNIFIED, unified);
   writeJson(WORKER_UNIFIED, unified);
   writeJson(SITE_COUNCIL, council);
-  writeJson(WORKER_COUNCIL, council);
   return { unified, council };
 }
 
@@ -438,8 +436,10 @@ function checkLayer() {
   if (!existsSync(WORKER_UNIFIED) || readFileSync(WORKER_UNIFIED, "utf8") !== readFileSync(SITE_UNIFIED, "utf8")) {
     errors.push("worker unified twin drift");
   }
-  if (!existsSync(SITE_COUNCIL) || !existsSync(WORKER_COUNCIL)) errors.push("council-only twin missing");
-  else if (readFileSync(SITE_COUNCIL, "utf8") !== readFileSync(WORKER_COUNCIL, "utf8")) errors.push("council-only twin drift");
+  if (!existsSync(SITE_COUNCIL)) errors.push("public council-only document missing");
+  else if (readFileSync(SITE_COUNCIL, "utf8") !== jsonText(councilOnlyLayer(committed))) {
+    errors.push("public council-only document drift");
+  }
 
   if (!existsSync(SITE_REGISTRY)) return { errors: [...errors, "missing geography layer registry"], committed };
   const registryText = readFileSync(SITE_REGISTRY, "utf8");
@@ -477,7 +477,7 @@ function checkLayer() {
     registry.layers?.find((row) => row.type === "council_district")?.boundary_vintage,
   );
   if (committed.boundary_vintage !== expectedCompatVintage) errors.push("compatibility vintage view drift");
-  return { errors: errors.sort(), committed, registry };
+  return { errors, committed, registry };
 }
 
 async function main(argv = process.argv.slice(2)) {
