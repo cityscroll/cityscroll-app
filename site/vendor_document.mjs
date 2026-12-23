@@ -476,22 +476,28 @@ export function renderVendorLobbyingFilings(view) {
   });
 }
 
+function councilAwardItem(award) {
+  const parts = [`FY${award.fiscal_year}`];
+  if (award.sponsor) parts.push(award.sponsor);
+  if (award.amount != null) parts.push(vendorMoney(award.amount));
+  if (award.agency) parts.push(award.agency);
+  if (award.program) parts.push(award.program);
+  return `<li class="node-record"><span>${esc(parts.join(" · "))}</span></li>`;
+}
+
+function councilYearBlock(year) {
+  if (!year?.awards?.length) return "";
+  const total = year.total != null ? ` · ${vendorMoney(year.total)}` : "";
+  const awards = year.awards.map(councilAwardItem).join("");
+  return `<h3>FY${esc(year.fiscal_year)}${esc(total)}</h3><ul class="node-record-list">${awards}</ul>`;
+}
+
 export function renderVendorCouncilFunding(view) {
   const record = view?.council_funding;
-  const years = Array.isArray(record?.years) ? record.years.filter((year) => year.awards?.length) : [];
+  const years = Array.isArray(record?.years) ? record.years : [];
   if (!years.length) return "";
-  const groups = years.map((year) => {
-    const total = year.total != null ? ` · ${vendorMoney(year.total)}` : "";
-    const awards = year.awards.map((award) => {
-      const parts = [`FY${award.fiscal_year}`];
-      if (award.sponsor) parts.push(award.sponsor);
-      if (award.amount != null) parts.push(vendorMoney(award.amount));
-      if (award.agency) parts.push(award.agency);
-      if (award.program) parts.push(award.program);
-      return `<li class="node-record"><span>${esc(parts.join(" · "))}</span></li>`;
-    }).join("");
-    return `<h3>FY${esc(year.fiscal_year)}${esc(total)}</h3><ul class="node-record-list">${awards}</ul>`;
-  }).join("");
+  const groups = years.map(councilYearBlock).join("");
+  if (!groups) return "";
   const older = record.older_year_count > 0
     ? factLine(`${countLabel(record.older_award_count)} awards in ${countLabel(record.older_year_count)} earlier fiscal years`)
     : "";
