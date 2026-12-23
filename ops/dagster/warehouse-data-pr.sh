@@ -78,9 +78,16 @@ due_count="$("$node" -p 'JSON.parse(require("node:fs").readFileSync(0)).due_coun
 mkdir -p .artifacts
 owner_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 "$node" "$owner_root/tools/refresh_owner_epoch.mjs" --entry warehouse-job --phase acquire --scope owned --write-ticket .artifacts/refresh-owner-epoch-ticket.json
-retirement="$("$node" "$owner_root/tools/schedule_retirement.mjs" --workflow-gate --surface warehouse)"
+# The orchestrator may name a retirement decision file in
+# CITYSCROLL_RETIREMENT_DECISION. Only a decision the gate verifies for the
+# deployed service retires this tail. Unset, missing, unreadable, or unverified
+# evidence, or a gate that cannot run at all, keeps the delivery below.
+retirement_decision="${CITYSCROLL_RETIREMENT_DECISION:-}"
+retirement="$(CITYSCROLL_RETIREMENT_DECISION="$retirement_decision" \
+  "$node" "$owner_root/tools/schedule_retirement.mjs" --workflow-gate --surface warehouse)" \
+  || retirement="deactivate=false"
 case "$retirement" in
-  deactivate=true*)
+  deactivate=true)
     echo "warehouse data PR trigger retired for proven cohorts"
     exit 0
     ;;
