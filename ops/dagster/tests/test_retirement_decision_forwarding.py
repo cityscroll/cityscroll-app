@@ -86,16 +86,17 @@ class RetirementDecisionForwardingTest(unittest.TestCase):
                 self.assertEqual(result.metadata["retirement"], "retained")
 
     def test_a_configured_decision_reaches_the_tail(self) -> None:
-        home = str(Path("~").expanduser())
+        relative = "state/retirement-decision.json"
+        home = Path("/fixture/home")
         for configured, forwarded in [
             ("/fixture/state/retirement-decision.json", "/fixture/state/retirement-decision.json"),
             ("  /fixture/state/retirement-decision.json\n", "/fixture/state/retirement-decision.json"),
-            ("~/state/retirement-decision.json", f"{home}/state/retirement-decision.json"),
+            (str(Path("~") / relative), str(home / relative)),
             # The gate resolves a relative path against the checkout it runs from.
-            ("state/retirement-decision.json", "state/retirement-decision.json"),
+            (relative, relative),
         ]:
             with self.subTest(configured=configured):
-                result, env = _materialize({DECISION: configured})
+                result, env = _materialize({"HOME": str(home), DECISION: configured})
                 self.assertEqual(env[DECISION], forwarded)
                 self.assertEqual(result.metadata["retirement_decision"], "configured")
                 # Configuring a decision does not by itself retire anything.
