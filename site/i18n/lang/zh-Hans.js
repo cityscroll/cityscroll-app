@@ -2527,6 +2527,8 @@
     notice_attachment_chip_other: "{n} 个附件：{title}",
     notice_attachment_title_fallback: "官方公告文件",
     notice_attachment_extract_summary: "从附件提取的文本 — 展开查看全文",
+    notice_attachment_scan_note: "\u672c\u6587\u5b57\u8bfb\u53d6\u81ea\u626b\u63cf\u4ef6\u3002\u4ee5\u6b63\u5f0f\u6587\u4ef6\u4e3a\u51c6\u3002",
+    notice_attachment_scan_pages: "\u626b\u63cf\u9875\u7801\uff1a{pages}\u3002",
     notice_attachment_tables_summary: "从附件提取的表格 — 展开查看结构化数据",
     notice_attachment_table_caption: "表 {n}",
     notice_attachment_related_heading: "按附件内容相关",

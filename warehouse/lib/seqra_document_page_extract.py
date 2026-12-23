@@ -1,9 +1,7 @@
 """SEQRA-04: per-page PDF text extraction for CEQR Access & procurement documents.
 
-Sibling to warehouse/lib/attachment_text_extract.py, not a fork of it: that
-module flattens a PDF to one text blob for the T1 attachment-search tier and
-explicitly puts OCR out of scope. This module emits page-level text so every
-technical or procurement citation points to an exact 1-based page number.
+The shared document reader uses this to retain page boundaries and the raw
+text layer. Explicit text modes preserve historical publisher projections.
 
 Extraction order:
 1. Prefer `pdftotext -layout` (poppler) when installed — ~9x faster than pure
@@ -84,11 +82,12 @@ def _detect_pdftotext_library() -> str | None:
     return "pdftotext"
 
 
-def detect_pdf_library() -> str:
+def detect_pdf_library(text_mode: str = "layout") -> str:
     """Return the exact library identifier used by extract_pdf_pages."""
-    pft = _detect_pdftotext_library()
-    if pft:
-        return pft
+    if text_mode != "pypdf_reading_order":
+        pft = _detect_pdftotext_library()
+        if pft or text_mode == "poppler_reading_order":
+            return pft or "unavailable"
     try:
         import pypdf  # noqa: F401
     except ImportError:
@@ -242,20 +241,21 @@ def _inspect_image_pages_via_pdfimages(data: bytes) -> dict[int, int] | None:
                 pass
 
 
-def _extract_via_pdftotext(data: bytes) -> tuple[str, list[str], bool] | None:
+def _extract_via_pdftotext(data: bytes, *, layout: bool) -> tuple[str, list[str], bool] | None:
     pdf_library = _detect_pdftotext_library()
     if not pdf_library:
         return None
     import os
     import tempfile
     tmp_path = None
+    command = ["pdftotext", "-layout"] if layout else ["pdftotext"]
     try:
         if len(data) > 8 * 1024 * 1024:
             with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tf:
                 tf.write(data)
                 tmp_path = tf.name
             proc = subprocess.run(
-                ["pdftotext", "-layout", tmp_path, "-"],
+                [*command, tmp_path, "-"],
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 check=False,
@@ -263,7 +263,7 @@ def _extract_via_pdftotext(data: bytes) -> tuple[str, list[str], bool] | None:
             )
         else:
             proc = subprocess.run(
-                ["pdftotext", "-layout", "-", "-"],
+                [*command, "-", "-"],
                 input=data,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
@@ -312,10 +312,10 @@ def _build_page_entry(page_number: int, text: str, image_count: int, layout_text
     }
 
 
-def extract_pdf_pages(data: bytes) -> dict[str, Any]:
+def extract_pdf_pages(data: bytes, text_mode: str = "layout") -> dict[str, Any]:
     images_by_page = _inspect_image_pages(data)
 
-    pft = _extract_via_pdftotext(data)
+    pft = None if text_mode == "pypdf_reading_order" else _extract_via_pdftotext(data, layout=text_mode == "layout")
     if pft is not None:
         pdf_library, raw_pages, layout_ends_with_form_feed = pft
         pages = [
@@ -330,6 +330,9 @@ def extract_pdf_pages(data: bytes) -> dict[str, Any]:
             "pdf_library": pdf_library,
             "layout_ends_with_form_feed": layout_ends_with_form_feed,
         }
+
+    if text_mode == "poppler_reading_order":
+        return {"status": "extract_failed", "reason": "poppler_pdf_read_failed", "pages": []}
 
     try:
         from pypdf import PdfReader  # type: ignore
@@ -382,14 +385,15 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="Extract per-page plain text from one PDF")
     parser.add_argument("--version", action="store_true", help="Print the active PDF extraction library identifier")
+    parser.add_argument("--text-mode", choices=["layout", "poppler_reading_order", "pypdf_reading_order"], default="layout")
     parser.add_argument("path", nargs="?", help="Path to a PDF file; reads stdin when omitted")
     args = parser.parse_args()
     if args.version:
-        print(detect_pdf_library())
+        print(detect_pdf_library(args.text_mode))
         sys.exit(0)
     if args.path:
         with open(args.path, "rb") as handle:
             payload = handle.read()
     else:
         payload = sys.stdin.buffer.read()
-    print(json.dumps(extract_pdf_pages(payload)))
+    print(json.dumps(extract_pdf_pages(payload, args.text_mode)))

@@ -445,17 +445,18 @@ export function buildRulesObservationRows(rawRows, previousDoc = null) {
     if (!row) return null;
     const previous = previousById.get(row.request_id);
     const receipt = previous?.rule_evidence_densify;
-    const stamp = previous?.rule_evidence;
+    const scan = receipt?.text_source === "ocr";
+    const stamp = scan ? receipt.scan_evidence : previous?.rule_evidence;
     const vintage = receipt?.retained_from_snapshot || previousDoc?.retrieved_at;
     // Contact fields are stripped from snapshots but are not replacement rule prose.
     const hasPublisherProse = SNAPSHOT_BODY_FIELDS.some((key) =>
       key !== "email" && key !== "phone" && String(raw[key] || "").trim());
     if (hasPublisherProse
-      || receipt?.method !== "city_record_getfile_pdf_v1"
+      || !["city_record_getfile_pdf_v1", "city_record_getfile_docx"].includes(receipt?.method)
       || receipt?.source !== "attachment_text"
       || stamp?.schema !== RULE_EVIDENCE_STAMP_SCHEMA
       || !Array.isArray(stamp.body_topic_keys) || !stamp.body_topic_keys.length
-      || !Array.isArray(stamp.citation_keys) || !stamp.citation_keys.length
+      || (!scan && (!Array.isArray(stamp.citation_keys) || !stamp.citation_keys.length))
       || typeof vintage !== "string" || !Number.isFinite(Date.parse(vintage))
       || !identityFields.every((key) => row[key] === previous[key])
       || !["source_links", "document_links"].every((key) =>
@@ -464,7 +465,7 @@ export function buildRulesObservationRows(rawRows, previousDoc = null) {
     }
     return {
       ...row,
-      rule_evidence: structuredClone(stamp),
+      ...(scan ? {} : { rule_evidence: structuredClone(stamp) }),
       rule_evidence_densify: { ...receipt, retained_from_snapshot: vintage },
     };
   }).filter(Boolean);

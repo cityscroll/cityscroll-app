@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.document_reader_adoption.v1",
-  "ceiling": 25,
+  "ceiling": 18,
   "entries": [
     {
       "path": "site/community_board_source_adapters.mjs",
@@ -214,62 +214,6 @@
       "order": 6
     },
     {
-      "path": "tools/build_regulatory_agenda.mjs",
-      "symbol": "pdfText",
-      "family": "rule and City Record attachments",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "pdftotext": 1
-      },
-      "drops": {
-        "scan": "A fetched scan can be marked available while yielding no agenda items.",
-        "oversized": "No input cap. Output above the buffer limit is recorded as a retrieval failure.",
-        "word": "A non-PDF that reaches the extractor is recorded as a retrieval failure."
-      },
-      "status": "to_move",
-      "order": 4,
-      "measured_loss": {
-        "corpus": "The retained City Record attachment fixture, a publisher DOCX.",
-        "documents": 1,
-        "pages": 1,
-        "pages_text_layer": 1,
-        "pages_needing_ocr": 0,
-        "files_refused": 0,
-        "refusal_reasons": [],
-        "sheets": 0
-      }
-    },
-    {
-      "path": "tools/densify_rule_evidence_attachments.mjs",
-      "symbol": "pdfToText",
-      "family": "rule and City Record attachments",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "pdftotext": 1
-      },
-      "drops": {
-        "scan": "Empty or very short PDF text is recorded as an extraction failure.",
-        "oversized": "No input cap. Output above the buffer limit becomes a failure.",
-        "word": "A non-PDF that reaches the extractor becomes a failure."
-      },
-      "status": "to_move",
-      "order": 4,
-      "measured_loss": {
-        "corpus": "The retained City Record attachment fixture, a publisher DOCX.",
-        "documents": 1,
-        "pages": 1,
-        "pages_text_layer": 1,
-        "pages_needing_ocr": 0,
-        "files_refused": 0,
-        "refusal_reasons": [],
-        "sheets": 0
-      }
-    },
-    {
       "path": "tools/law_mandates/fetch_enacted_laws.mjs",
       "symbol": "decodeAttachmentBytes",
       "family": "enacted laws",
@@ -306,90 +250,6 @@
       },
       "status": "to_move",
       "order": 6
-    },
-    {
-      "path": "warehouse/lib/attachment_tables_extract.py",
-      "symbol": "extract_docx_tables",
-      "family": "rule and City Record attachments",
-      "reads": [
-        "word"
-      ],
-      "operations": {
-        "word-xml": 1
-      },
-      "drops": {
-        "scan": "Images in Word are not read.",
-        "oversized": "The dispatcher refuses over-limit inputs and table dimensions are capped.",
-        "word": "Reads DOCX tables; missing or malformed XML fails and legacy Word is skipped."
-      },
-      "status": "to_move",
-      "order": 4,
-      "measured_loss": {
-        "corpus": "The retained City Record attachment fixture, a publisher DOCX.",
-        "documents": 1,
-        "pages": 1,
-        "pages_text_layer": 1,
-        "pages_needing_ocr": 0,
-        "files_refused": 0,
-        "refusal_reasons": [],
-        "sheets": 0
-      }
-    },
-    {
-      "path": "warehouse/lib/attachment_tables_extract.py",
-      "symbol": "extract_pdf_tables",
-      "family": "rule and City Record attachments",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "PdfReader": 1
-      },
-      "drops": {
-        "scan": "Image-only and empty PDFs return a no-text reason with no tables.",
-        "oversized": "The dispatcher refuses over-limit inputs.",
-        "word": "Word is dispatched separately."
-      },
-      "status": "to_move",
-      "order": 4,
-      "measured_loss": {
-        "corpus": "The retained City Record attachment fixture, a publisher DOCX.",
-        "documents": 1,
-        "pages": 1,
-        "pages_text_layer": 1,
-        "pages_needing_ocr": 0,
-        "files_refused": 0,
-        "refusal_reasons": [],
-        "sheets": 0
-      }
-    },
-    {
-      "path": "warehouse/lib/attachment_text_extract.py",
-      "symbol": "extract_pdf_bytes",
-      "family": "rule and City Record attachments",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "PdfReader": 1
-      },
-      "drops": {
-        "scan": "No OCR. A scan with no usable text is recorded as not read.",
-        "oversized": "The dispatcher skips over-limit inputs and extracted text is capped.",
-        "word": "Word is dispatched separately."
-      },
-      "status": "to_move",
-      "order": 4,
-      "measured_loss": {
-        "corpus": "The retained City Record attachment fixture, a publisher DOCX.",
-        "documents": 1,
-        "pages": 1,
-        "pages_text_layer": 1,
-        "pages_needing_ocr": 0,
-        "files_refused": 0,
-        "refusal_reasons": [],
-        "sheets": 0
-      }
     },
     {
       "path": "warehouse/lib/ibo_fiscal_history.py",
@@ -540,64 +400,6 @@
       "order": 6
     },
     {
-      "path": "warehouse/scripts/attachment_tables.mjs",
-      "symbol": "runExtractor",
-      "family": "rule and City Record attachments",
-      "reads": [
-        "pdf",
-        "word"
-      ],
-      "operations": {
-        "attachment_tables_extract.py": 1
-      },
-      "drops": {
-        "scan": "No OCR. Image-only PDFs record a no-text reason and empty tables.",
-        "oversized": "Records a too-large skip before extraction.",
-        "word": "Reads DOCX tables and records a skip for legacy Word."
-      },
-      "status": "to_move",
-      "order": 4,
-      "measured_loss": {
-        "corpus": "The retained City Record attachment fixture, a publisher DOCX.",
-        "documents": 1,
-        "pages": 1,
-        "pages_text_layer": 1,
-        "pages_needing_ocr": 0,
-        "files_refused": 0,
-        "refusal_reasons": [],
-        "sheets": 0
-      }
-    },
-    {
-      "path": "warehouse/scripts/attachment_text.mjs",
-      "symbol": "runExtractor",
-      "family": "rule and City Record attachments",
-      "reads": [
-        "pdf",
-        "word"
-      ],
-      "operations": {
-        "attachment_text_extract.py": 1
-      },
-      "drops": {
-        "scan": "No OCR. A scan with no usable text is recorded as not read.",
-        "oversized": "Records a too-large skip before extraction.",
-        "word": "Reads DOCX text and records a skip for legacy Word."
-      },
-      "status": "to_move",
-      "order": 4,
-      "measured_loss": {
-        "corpus": "The retained City Record attachment fixture, a publisher DOCX.",
-        "documents": 1,
-        "pages": 1,
-        "pages_text_layer": 1,
-        "pages_needing_ocr": 0,
-        "files_refused": 0,
-        "refusal_reasons": [],
-        "sheets": 0
-      }
-    },
-    {
       "path": "warehouse/scripts/procurement_plans_run.py",
       "symbol": "workbook_plan_rows",
       "family": "other",
@@ -623,6 +425,36 @@
         "files_refused": 0,
         "refusal_reasons": [],
         "sheets": 8
+      }
+    },
+    {
+      "path": "warehouse/scripts/attachment_tables.mjs",
+      "symbol": "runExtractor",
+      "family": "rule and City Record attachments",
+      "reads": [
+        "pdf",
+        "word"
+      ],
+      "operations": {
+        "attachment_tables_extract.py": 1
+      },
+      "drops": {
+        "scan": "Only reader text-layer lines reach the extractor; OCR text is never a table source, so a scan yields the honest no-tables reason.",
+        "oversized": "The caller enforces the attachment byte limit before the document is read.",
+        "word": "Word tables come from the reader's DOCX tier; this extractor never opens a document."
+      },
+      "status": "stays",
+      "order": 4,
+      "reason": "The shared reader does not recover table rows. This kept extractor only groups the reader's text-layer lines into tables and never opens the document itself.",
+      "measured_loss": {
+        "corpus": "The retained City Record attachment fixture, a publisher DOCX.",
+        "documents": 1,
+        "pages": 1,
+        "pages_text_layer": 1,
+        "pages_needing_ocr": 0,
+        "files_refused": 0,
+        "refusal_reasons": [],
+        "sheets": 0
       }
     }
   ]

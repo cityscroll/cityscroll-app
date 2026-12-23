@@ -47,6 +47,15 @@ function parseTablesField(value) {
   return [];
 }
 
+function scanPages(value) {
+  try {
+    const pages = typeof value === "string" ? JSON.parse(value) : value;
+    return Array.isArray(pages) ? [...new Set(pages.filter((page) => Number.isSafeInteger(page) && page > 0))] : [];
+  } catch {
+    return [];
+  }
+}
+
 export function normalizeAttachment(value, requestId = null) {
   if (!value || typeof value !== "object") return null;
   let parsed;
@@ -65,6 +74,9 @@ export function normalizeAttachment(value, requestId = null) {
     text_reason: value.text_reason,
     text_method: value.text_method,
     text_preview: value.text_preview,
+    text_source: value.ocr_text ? (value.extracted_text ? "text_layer" : "ocr") : undefined,
+    ocr_text: value.ocr_text,
+    ocr_pages: scanPages(value.ocr_pages),
   });
   const tableSource = {
     extracted_tables: parseTablesField(value.extracted_tables),
@@ -90,6 +102,11 @@ export function normalizeAttachment(value, requestId = null) {
 function richerText(current, next) {
   const cur = current?.extracted_text || "";
   const nxt = next?.extracted_text || "";
+  if (!cur && !nxt) {
+    if (next?.ocr_text) return next;
+    if (current?.ocr_text) return current;
+    return next;
+  }
   if (!cur) return next;
   if (!nxt) return current;
   return nxt.length >= cur.length ? next : current;
@@ -116,11 +133,17 @@ function preferRicher(current, next) {
   }
   const textSrc = richerText(current, next);
   const tableSrc = richerTables(current, next);
+  const scanSrc = next.ocr_text ? next : current.ocr_text ? current : null;
   return {
     ...base,
     title: next.title || current.title,
     source: next.source === "portal" || current.source === "portal" ? (next.source === "portal" ? next.source : current.source) : (next.source || current.source),
     extracted_text: textSrc.extracted_text || null,
+    ...(scanSrc ? {
+      text_source: textSrc.extracted_text ? "text_layer" : "ocr",
+      ocr_text: scanSrc.ocr_text,
+      ocr_pages: scanSrc.ocr_pages,
+    } : {}),
     text_status: textSrc.text_status || base.text_status || null,
     text_reason: textSrc.text_reason ?? base.text_reason ?? null,
     text_method: textSrc.text_method || base.text_method || null,
@@ -193,6 +216,7 @@ async function ensureSchema(db) {
     content_type TEXT, bytes INTEGER, source TEXT NOT NULL, observed_at TEXT NOT NULL,
     text_status TEXT, text_reason TEXT, text_method TEXT, text_chars INTEGER,
     text_preview TEXT, extracted_text TEXT, text_extracted_at TEXT,
+    ocr_text TEXT, ocr_pages TEXT,
     tables_status TEXT, tables_reason TEXT, tables_method TEXT, tables_count INTEGER,
     tables_preview TEXT, extracted_tables TEXT, tables_extracted_at TEXT,
     PRIMARY KEY (request_id, document_id))`).run();
@@ -205,6 +229,8 @@ async function ensureSchema(db) {
     "text_preview TEXT",
     "extracted_text TEXT",
     "text_extracted_at TEXT",
+    "ocr_text TEXT",
+    "ocr_pages TEXT",
     "tables_status TEXT",
     "tables_reason TEXT",
     "tables_method TEXT",
@@ -253,11 +279,7 @@ export async function loadAttachmentMetadata(db, requestIds) {
   try {
     const placeholders = ids.map(() => "?").join(",");
     const { results = [] } = await db.prepare(
-      `SELECT request_id, document_id, title, url, content_type, bytes, source,
-              text_status, text_reason, text_method, text_chars, text_preview,
-              extracted_text, text_extracted_at,
-              tables_status, tables_reason, tables_method, tables_count,
-              tables_preview, extracted_tables, tables_extracted_at
+      `SELECT *
        FROM notice_attachments WHERE request_id IN (${placeholders}) ORDER BY request_id, document_id`,
     ).bind(...ids).all();
     const grouped = new Map();
@@ -363,8 +385,8 @@ export async function handleAdminAttachmentMetadata(request, env) {
       statements.push(env.DB.prepare(`INSERT INTO notice_attachments
         (request_id, document_id, title, url, content_type, bytes, source, observed_at,
          text_status, text_reason, text_method, text_chars, text_preview, extracted_text, text_extracted_at,
-         tables_status, tables_reason, tables_method, tables_count, tables_preview, extracted_tables, tables_extracted_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+         ocr_text, ocr_pages, tables_status, tables_reason, tables_method, tables_count, tables_preview, extracted_tables, tables_extracted_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
         .bind(
           item.request_id,
           item.document_id,
@@ -380,7 +402,9 @@ export async function handleAdminAttachmentMetadata(request, env) {
           item.text_chars ?? null,
           item.text_preview || null,
           cleanLongText(item.extracted_text),
-          item.text_extracted_at || (item.extracted_text ? observedAt : null),
+          item.text_extracted_at || (item.extracted_text || item.ocr_text ? observedAt : null),
+          cleanLongText(item.ocr_text),
+          item.ocr_text ? JSON.stringify(item.ocr_pages || []) : null,
           item.tables_status || null,
           item.tables_reason || null,
           item.tables_method || null,

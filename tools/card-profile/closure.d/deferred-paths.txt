@@ -218,6 +218,7 @@ warehouse/fixtures/zap-bbl/product_seed.csv
 warehouse/fixtures/zap-bbl/sample.csv
 warehouse/fixtures/zap-projects/product_seed.csv
 warehouse/fixtures/zap-projects/sample.csv
+warehouse/lib/attachment_document_read.mjs
 warehouse/lib/attachment_tables_extract.py
 warehouse/lib/attachment_text_extract.py
 warehouse/lib/checkbook_census_acquisition.mjs

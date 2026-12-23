@@ -2,8 +2,10 @@
 /**
  * T1: extract inline text from high-value T0 attachments (docx/pdf).
  * Budget-bounded; polite download cadence; text only (no binaries stored).
+ * Documents are read through the shared document reader; scanned pages are
+ * read by bounded offline OCR and stamped read_from_scan, never merged
+ * silently into text-layer text.
  */
-import { spawnSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
@@ -13,6 +15,12 @@ import {
   MAX_EXTRACT_BYTES,
   stampAttachmentText,
 } from "../lib/attachment_text.mjs";
+import {
+  assertAttachmentOcrReady,
+  attachmentTextFromReading,
+  createAttachmentOcrBudget,
+  readAttachmentDocument,
+} from "../lib/attachment_document_read.mjs";
 
 const REPO = resolve(import.meta.dirname, "../..");
 const FIXTURE_META = resolve(REPO, "warehouse/fixtures/attachment_metadata.json");
@@ -21,7 +29,7 @@ const DEFAULT_INVENTORY = resolve(REPO, "warehouse/raw/attachment-metadata/attac
 const DEFAULT_JSONL = resolve(REPO, "warehouse/raw/attachment-text/attachments_with_text.jsonl");
 const DEFAULT_RECEIPT = resolve(REPO, "warehouse/receipts/attachment_text_latest.json");
 const DEFAULT_CHECKPOINT = resolve(REPO, "warehouse/raw/attachment-text/checkpoint.json");
-const EXTRACTOR = resolve(REPO, "warehouse/lib/attachment_text_extract.py");
+const DEFAULT_CACHE_DIR = resolve(REPO, "warehouse/raw/attachment-reader-cache");
 const USER_AGENT = "CityScroll attachment text collector (cityscroll.org; daily civic-data refresh)";
 
 function parseArgs(argv) {
@@ -33,6 +41,8 @@ function parseArgs(argv) {
     jsonl: DEFAULT_JSONL,
     receipt: DEFAULT_RECEIPT,
     checkpoint: DEFAULT_CHECKPOINT,
+    cacheDir: DEFAULT_CACHE_DIR,
+    ocr: true,
     pushUrl: process.env.CITYSCROLL_ATTACHMENT_ENDPOINT || "",
   };
   for (let i = 0; i < argv.length; i++) {
@@ -44,10 +54,13 @@ function parseArgs(argv) {
     else if (arg === "--jsonl") out.jsonl = resolve(argv[++i]);
     else if (arg === "--receipt") out.receipt = resolve(argv[++i]);
     else if (arg === "--checkpoint") out.checkpoint = resolve(argv[++i]);
+    else if (arg === "--cache-dir") out.cacheDir = resolve(argv[++i]);
     else if (arg === "--push-url") out.pushUrl = argv[++i];
     else if (arg === "--help" || arg === "-h") out.help = true;
     else throw new Error(`unknown argument: ${arg}`);
   }
+  // Fixture runs are deterministic and never OCR.
+  if (out.fixture) out.ocr = false;
   if (!out.fixture && out.delayMs < 1200) throw new Error("live portal cadence must be at least 1200 ms");
   if (!Number.isInteger(out.limit) || out.limit < 1 || out.limit > MAX_DOCS_PER_RUN) {
     throw new Error(`--limit must be 1..${MAX_DOCS_PER_RUN}`);
@@ -106,23 +119,6 @@ async function loadInventory(args) {
     .map((line) => JSON.parse(line));
 }
 
-function runExtractor(buffer, kind) {
-  const result = spawnSync("python3", [EXTRACTOR, "--kind", kind || ""], {
-    input: buffer,
-    encoding: "buffer",
-    maxBuffer: MAX_EXTRACT_BYTES + 64_000,
-  });
-  if (result.status !== 0) {
-    const err = result.stderr?.toString?.() || result.error?.message || "extractor failed";
-    return { status: "extract_failed", reason: err.slice(0, 200), text: "" };
-  }
-  try {
-    return JSON.parse(result.stdout.toString("utf8"));
-  } catch {
-    return { status: "extract_failed", reason: "extractor_bad_json", text: "" };
-  }
-}
-
 async function loadBinary(attachment, args) {
   if (args.fixture) {
     const local = resolve(FIXTURE_BIN, `${attachment.document_id}-cannonsville.docx`);
@@ -171,23 +167,28 @@ async function pushBatches(url, notices, receipt) {
 export async function main(argv = process.argv.slice(2)) {
   const args = parseArgs(argv);
   if (args.help) {
-    console.log("Usage: attachment_text.mjs [--from-fixture] [--limit 25] [--push-url URL]");
+    console.log("Usage: attachment_text.mjs [--from-fixture] [--limit 25] [--no-ocr] [--push-url URL]");
     return;
   }
+  // A missing OCR tool is a broken run, not an unread document: fail before any fetch.
+  if (args.ocr) assertAttachmentOcrReady();
   const startedAt = new Date().toISOString();
   const runId = `att-t1-${new Date().toISOString().slice(0, 10)}-${randomUUID()}`;
   const inventory = await loadInventory(args);
   const checkpoint = await readCheckpoint(args.checkpoint);
+  const budget = createAttachmentOcrBudget();
   const stamped = [];
   let attempted = 0;
   let extracted = 0;
   let skipped = 0;
   let failed = 0;
+  let readFromScan = 0;
 
   for (const item of inventory) {
     if (attempted >= args.limit) break;
     const key = `${item.request_id}:${item.document_id}`;
-    if (checkpoint.completed[key]?.text_status === "ok" && !args.fixture) {
+    const done = checkpoint.completed[key];
+    if (!args.fixture && done && !done.ocr_pending && ["ok", "read_from_scan"].includes(done.text_status)) {
       skipped += 1;
       continue;
     }
@@ -230,19 +231,28 @@ export async function main(argv = process.argv.slice(2)) {
       bytes: item.bytes ?? binary.bytes ?? null,
     };
     const kind = classifyAttachmentForText(withMeta).class || classification.class;
-    const extract = runExtractor(binary.buffer, kind);
+    const reading = await readAttachmentDocument(binary.buffer, {
+      cacheDir: args.cacheDir,
+      ocr: args.ocr ? budget.ocrOptions() : { mode: "off" },
+    });
+    budget.note(reading);
+    const extract = attachmentTextFromReading(reading, { kind });
     const row = stampAttachmentText(withMeta, {
       ...extract,
       extracted_at: new Date().toISOString(),
     });
     stamped.push(row);
     if (row.text_status === "ok") extracted += 1;
-    else if (row.text_status === "skipped") skipped += 1;
+    else if (row.text_status === "read_from_scan") {
+      extracted += 1;
+      readFromScan += 1;
+    } else if (row.text_status === "skipped") skipped += 1;
     else failed += 1;
     checkpoint.completed[key] = {
       observed_at: new Date().toISOString(),
       text_status: row.text_status,
       text_chars: row.text_chars,
+      ocr_pending: (reading.ocr_pending_pages || []).length || 0,
     };
     await writeJson(args.checkpoint, checkpoint);
     if (!args.fixture) await wait(args.delayMs);
@@ -277,6 +287,7 @@ export async function main(argv = process.argv.slice(2)) {
     docs_extracted: extracted,
     docs_skipped: skipped,
     docs_failed: failed,
+    docs_read_from_scan: readFromScan,
     attempted,
     extracted,
     skipped,
@@ -284,7 +295,14 @@ export async function main(argv = process.argv.slice(2)) {
     max_docs_per_run: MAX_DOCS_PER_RUN,
     max_extract_bytes: MAX_EXTRACT_BYTES,
     binaries_stored: false,
-    images_ocr: false,
+    reader: "document_reader",
+    ocr: {
+      enabled: args.ocr,
+      mode: args.ocr ? "flagged" : "off",
+      pages_run: budget.pagesUsed(),
+      per_document_limit: budget.perDocument,
+      per_run_limit: budget.perRun,
+    },
     polite_delay_s: args.fixture ? 0 : args.delayMs / 1000,
     checkpoint: true,
     later_tiers: {

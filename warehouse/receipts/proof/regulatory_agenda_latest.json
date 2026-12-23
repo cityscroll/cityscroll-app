@@ -24,6 +24,8 @@
       }
     ]
   },
+  "reader": "document_reader",
+  "ocr_pages_run": 0,
   "checks": {
     "schema": "cityscroll.regulatory_agenda_extraction_checks.v1",
     "agencies_represented": [
@@ -110,6 +112,9 @@
     "documents": {
       "indexed": 2,
       "retrieval_failures": 0,
+      "read_from_scan": 0,
+      "items_read_from_scan": 0,
+      "scan_schedules_held": 0,
       "index_retrieved_at": "2026-08-28T00:00:00Z",
       "source_vintages": [
         "2026-05-01",

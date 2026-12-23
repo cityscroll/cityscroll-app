@@ -165,6 +165,70 @@ test("non-text and ambiguous or unpaired versions stay explicitly unavailable", 
   assert.equal(unpaired.diffs[0].reason_code, "unpaired_versions");
 });
 
+test("scan-read rule text is shown with its mark but never redlined", () => {
+  const scanProposed = normalizeRuleVersionDocument({
+    source_id: "scan-proposed",
+    version_kind: "proposed",
+    source_url: "https://a856-cityrecord.nyc.gov/RequestDetail/20260701001",
+    text: "Definitions. The agency may issue permits.",
+    text_source: "ocr",
+  }, { rulemaking_id: RULEMAKING });
+  assert.equal(scanProposed.text_status, "available", "scan-read text stays visible");
+  assert.equal(scanProposed.text_source, "ocr");
+  const layerAdopted = normalizeRuleVersionDocument({
+    source_id: "adopted-layer",
+    version_kind: "adopted",
+    source_url: "https://a856-cityrecord.nyc.gov/RequestDetail/20260701002",
+    text: "Definitions. The agency shall issue permits.",
+  }, { rulemaking_id: RULEMAKING });
+  assert.equal("text_source" in layerAdopted, false, "text-layer versions carry no mark");
+
+  const excluded = buildRuleVersionDiff(scanProposed, layerAdopted, { basis: "shared_source_pairing_key" });
+  assert.equal(excluded.status, "unavailable");
+  assert.equal(excluded.reason_code, "scan_read_proposed");
+  assert.ok(excluded.source_links.every((link) => link.href), "the official documents stay linked");
+  const reverse = buildRuleVersionDiff(layerAdopted, scanProposed);
+  assert.equal(reverse.reason_code, "scan_read_adopted");
+
+  // A text-layer-vs-text-layer pair still compares, and the exclusion is counted.
+  const projection = buildRuleVersionsProjection([
+    { source_id: "scan-p", version_kind: "proposed", pairing_key: "k", text: "A proposal.", text_source: "ocr" },
+    { source_id: "layer-a", version_kind: "adopted", pairing_key: "k", text: "A final rule." },
+  ], { rulemaking_id: RULEMAKING });
+  assert.equal(projection.diffs[0].reason_code, "scan_read_proposed");
+  assert.equal(projection.coverage.version_diff.scan_read_excluded, 1);
+  assert.equal(projection.coverage.version_diff.text_extraction.scan_read_versions, 1);
+
+  const [object] = buildRulemakingObjects([
+    {
+      request_id: "20260317026",
+      agency: "DOT",
+      title: "DOT Proposed Rules Relating to City-Owned Bicycle Racks",
+      notice_date: "2026-03-25",
+      stage: "proposed",
+      rulemaking_subject_ref: RULEMAKING,
+      rulemaking_join: { matched: true, confidence: "high", notice_count: 2 },
+      nyc_rules: { url: proposed.source_url, title: "City-Owned Bicycle Racks" },
+      rule_version_documents: [{ ...proposed, text_source: "ocr" }],
+    },
+    {
+      request_id: "20260706041",
+      agency: "DOT",
+      title: "Notice of Adoption: City-Owned Bicycle Racks",
+      notice_date: "2026-07-14",
+      stage: "adopted",
+      rulemaking_subject_ref: RULEMAKING,
+      rulemaking_join: { matched: true, confidence: "high", notice_count: 2 },
+      rule_version_documents: [adopted],
+    },
+  ], { now: "2026-08-20" });
+  const page = renderRulemakingDocument(object, { now: "2026-08-20" });
+  assert.match(page, /data-diff-state="unavailable"/);
+  assert.match(page, /read from a scan, so a word-for-word comparison is not offered/);
+  assert.match(page, /data-text-source="ocr"/);
+  assert.match(page, /read from a scanned document\. The official document governs\./);
+});
+
 test("comments and agency explanations are separate source observations", () => {
   const projection = buildRuleVersionsProjection([
     {
@@ -225,4 +289,54 @@ test("committed Tier-2 receipt keeps characterization and bridge metrics separat
   assert.equal(new Set(materialization.projections[0].versions.map((version) => version.id)).size, materialization.projections[0].versions.length);
   const external = materialization.projections[0].versions.find((version) => version.source_id === "city_record:singleton-external");
   assert.equal(external.legal_effects.length, 0);
+});
+
+test("an OCR-only effective date is visible as scan evidence and stays out of the effective date field", () => {
+  const scan = {
+    ...adopted,
+    effective_date: null,
+    text_status: "read_from_scan",
+    text_source: "ocr",
+    text_method: "ocr",
+    text: undefined,
+    ocr_text: "Notice of Adoption. The rule is effective on August 13, 2026.",
+    ocr_pages: [2],
+  };
+  const projection = buildRuleVersionsProjection([proposed, scan], { rulemaking_id: RULEMAKING });
+  const version = projection.versions.find((row) => row.kind === "adopted");
+  assert.equal(version.effective_date, null);
+  assert.equal(version.scan_effective_date, "2026-08-13");
+  assert.equal(version.source_document.extraction_method, "ocr");
+  assert.deepEqual(version.ocr_pages, [2]);
+  assert.equal(projection.coverage.version_diff.scan_read_excluded, 1);
+  assert.equal(projection.coverage.version_diff.scan_dates_held, 1);
+  const corroborated = normalizeRuleVersionDocument(scan, {
+    rulemaking_id: RULEMAKING,
+    effective_date: "2026-08-13",
+  });
+  assert.equal(corroborated.effective_date, "2026-08-13");
+  assert.equal(corroborated.scan_effective_date, undefined);
+});
+
+test("rule comparison uses a materialized attachment only for its exact version link", () => {
+  const sourceUrl = "https://a856-cityrecord.nyc.gov/Search/GetFile?requestId=20260706041&documentId=3";
+  const join = { matched: true, confidence: "high", notice_count: 2 };
+  const rows = [
+    { request_id: "20260317026", stage: "proposed", rulemaking_subject_ref: RULEMAKING, rulemaking_join: join, rule_version_documents: [proposed] },
+    { request_id: "20260706041", stage: "adopted", rulemaking_subject_ref: RULEMAKING, rulemaking_join: join, rule_version_documents: [
+      { ...adopted, text: null, text_status: "not_acquired", source_url: sourceUrl },
+    ] },
+  ];
+  const attachment = {
+    url: sourceUrl, text_status: "read_from_scan", text_source: "ocr", text_method: "ocr",
+    ocr_pages: [1], ocr_text: "The official scan contains the adopted rule.",
+  };
+  const object = buildRulemakingObjects(rows, {
+    ruleAttachmentsByRequestId: new Map([["20260706041", [
+      { ...attachment, url: sourceUrl.replace("documentId=3", "documentId=4"), ocr_text: "A different attachment" },
+      attachment,
+    ]]]),
+  })[0];
+  assert.equal(object.versions.find((version) => version.kind === "adopted").text, attachment.ocr_text);
+  assert.equal(object.diffs[0].reason_code, "scan_read_adopted");
 });

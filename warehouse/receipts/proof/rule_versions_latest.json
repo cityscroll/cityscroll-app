@@ -175,7 +175,8 @@
       "text_extraction": {
         "available_versions": 5,
         "unavailable_versions": 5,
-        "non_text_failures": 1
+        "non_text_failures": 1,
+        "scan_read_versions": 0
       },
       "section_alignment": {
         "deterministic_pairs": 1,
@@ -183,6 +184,8 @@
         "rate": 1
       },
       "non_text_failures": 0,
+      "scan_dates_held": 0,
+      "scan_read_excluded": 0,
       "changed_regions": 4,
       "observed_comments": 0,
       "published_agency_explanations": 0

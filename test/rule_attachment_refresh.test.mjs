@@ -103,3 +103,15 @@ test("a shorter attested meetings extract does not replace the roll-call people 
   assert.equal(unattested.keep, true);
   assert.deepEqual(unattested.unattested, ["99999"]);
 });
+
+test("metadata refresh retains marked scan evidence separately from established rule evidence", () => {
+  const baseline = buildRulesObservationRows([raw]);
+  const { doc } = densifyRulesFromAttachmentText({ retrieved_at: enriched.retrieved_at, rows: baseline }, {
+    [raw.request_id]: { text: textById[raw.request_id], text_source: "ocr", ocr_pages: [1] },
+  });
+  const [refreshed] = buildRulesObservationRows([raw], doc);
+  assert.equal(refreshed.rule_evidence_densify.text_source, "ocr");
+  assert.deepEqual(refreshed.rule_evidence_densify.ocr_pages, [1]);
+  assert.deepEqual(refreshed.rule_evidence, baseline[0].rule_evidence);
+  assert.equal(observation([refreshed]).status, "evidence_only");
+});

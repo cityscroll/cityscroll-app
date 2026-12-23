@@ -9,6 +9,7 @@
 
 export const REGULATORY_AGENDA_SCHEMA = "cityscroll.regulatory_agenda.v1";
 export const REGULATORY_AGENDA_ITEM_SCHEMA = "cityscroll.regulatory_agenda_item.v1";
+export const REGULATORY_AGENDA_SCAN_NOTE = "This item was read from a scanned agenda. The official agenda document governs.";
 export const REGULATORY_AGENDA_INDEX_URL = "https://rules.cityofnewyork.us/view-agency-regulatory-agendas/";
 export const REGULATORY_AGENDA_FIELDS = Object.freeze([
   "subject",
@@ -336,6 +337,54 @@ export function extractRegulatoryAgendaItems(text, document = {}) {
   }).filter((item) => item.subject || item.publisher_document);
 }
 
+function agendaItemKey(item) {
+  return `${norm(item?.agency)}|${norm(item?.subject)}`;
+}
+
+/**
+ * Keep text-layer items as they are. An item found only in OCR text is marked
+ * read from a scan with its pages named; it never displaces a text-layer item.
+ */
+export function partitionRegulatoryAgendaItems(layerItems = [], ocrItems = [], { ocrPages = [] } = {}) {
+  const items = [...layerItems];
+  const layerByKey = new Map(items.map((item, index) => [agendaItemKey(item), index]));
+  const layerIds = new Set(items.map((item) => item.id));
+  const ocrOnly = [];
+  const seen = new Set();
+  for (const item of ocrItems) {
+    const key = agendaItemKey(item);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const scanFields = {
+      text_method: "ocr",
+      scan_note: REGULATORY_AGENDA_SCAN_NOTE,
+      ocr_pages: [...ocrPages],
+    };
+    const index = layerByKey.get(key);
+    if (index != null) {
+      const layer = items[index];
+      if (item.approximate_schedule && norm(item.approximate_schedule) !== norm(layer.approximate_schedule)) {
+        items[index] = { ...layer, ...scanFields, scan_approximate_schedule: item.approximate_schedule };
+      }
+      continue;
+    }
+    const collision = layerIds.has(item.id);
+    const publisherItemId = collision ? `${item.source.publisher_item_id}-scan` : item.source.publisher_item_id;
+    const id = collision ? itemId({ ...item, publisher_item_id: publisherItemId }) : item.id;
+    ocrOnly.push({
+      ...item,
+      ...scanFields,
+      id,
+      canonical_href: agendaItemHref(id),
+      source: { ...item.source, publisher_item_id: publisherItemId },
+      text_source: "ocr",
+      approximate_schedule: null,
+      ...(item.approximate_schedule ? { scan_approximate_schedule: item.approximate_schedule } : {}),
+    });
+  }
+  return { items: [...items, ...ocrOnly], ocr_only: ocrOnly };
+}
+
 export function agendaFieldAvailability(items = []) {
   return Object.fromEntries(REGULATORY_AGENDA_FIELDS.map((field) => [field, Object.fromEntries(
     ["published", "source_not_published", "not_yet_acquired", "parse_failed", "empty"].map((state) => [
@@ -378,6 +427,9 @@ export function agendaExtractionChecks({ documents = [], items = [], index = nul
     documents: {
       indexed: documents.length,
       retrieval_failures: retrievalFailures,
+      read_from_scan: documents.filter((document) => document.ocr_pages?.length || items.some((item) => item.ocr_pages?.length && item.publisher_document === document.publisher_document)).length,
+      items_read_from_scan: items.filter((item) => item.text_source === "ocr").length,
+      scan_schedules_held: items.filter((item) => item.scan_approximate_schedule).length,
       index_retrieved_at: index?.retrieved_at || null,
       source_vintages: [...new Set(documents.map((document) => document.publish_date).filter(Boolean))].sort(),
       index_url: index?.index_url || REGULATORY_AGENDA_INDEX_URL,
@@ -432,6 +484,7 @@ export function evaluateAgendaRulemakingLink(item, rulemaking) {
 export function buildAgendaRulemakingBridge(items = [], rulemakings = []) {
   const candidates = [];
   for (const item of items) {
+    if (item.text_source === "ocr") continue;
     for (const rulemaking of rulemakings) {
       const link = evaluateAgendaRulemakingLink(item, rulemaking);
       if (link.exact_agency && (link.status === "accepted" || distinctiveOverlap(item.subject, rulemaking.title || rulemaking.subject))) candidates.push(link);
@@ -470,6 +523,9 @@ export function buildRegulatoryAgendaMaterialization({ index = {}, documents = [
         url: document.publisher_document,
         publish_date: document.publish_date || null,
         retrieval_status: document.retrieval_status || "unknown",
+        ...(document.reading_reason ? { reading_reason: document.reading_reason } : {}),
+        ...(document.text_source ? { text_source: document.text_source } : {}),
+        ...(Array.isArray(document.ocr_pages) && document.ocr_pages.length ? { ocr_pages: [...document.ocr_pages] } : {}),
       })),
     },
     counts: {

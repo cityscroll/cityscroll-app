@@ -35,6 +35,10 @@ jobs:
           python-version: "3.12"
       - name: Install warehouse dependency
         run: python -m pip install -r warehouse/requirements.txt
+      - name: Install document reading tools
+        run: |
+          tools/install_pinned_poppler_utils.sh
+          sudo apt-get install -y tesseract-ocr
       - name: Run bounded attachment metadata delta (T0)
         env:
           CITYSCROLL_ADMIN_KEY: ${{ secrets.ADMIN_KEY }}

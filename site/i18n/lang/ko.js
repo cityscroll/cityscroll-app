@@ -2527,6 +2527,8 @@
     notice_attachment_chip_other: "첨부 파일 {n}개: {title}",
     notice_attachment_title_fallback: "공식 공고 파일",
     notice_attachment_extract_summary: "첨부 파일에서 추출한 텍스트 — 전체 텍스트를 보려면 펼치세요",
+    notice_attachment_scan_note: "이 텍스트는 스캔 문서에서 읽은 내용입니다. 공식 문서가 우선합니다.",
+    notice_attachment_scan_pages: "스캔 페이지: {pages}.",
     notice_attachment_tables_summary: "첨부 파일에서 추출한 표 — 구조화된 데이터를 보려면 펼치세요",
     notice_attachment_table_caption: "표 {n}",
     notice_attachment_related_heading: "첨부 내용으로 관련된 공고",

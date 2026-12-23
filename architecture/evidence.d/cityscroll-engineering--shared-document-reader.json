@@ -3,7 +3,7 @@
   "id": "cityscroll-engineering/shared-document-reader",
   "status": "implemented",
   "fingerprint": "shared-document-reader.v1",
-  "updated_at": "2026-12-22T00:00:00.000Z",
+  "updated_at": "2026-12-23T00:00:00.000Z",
   "projections": [
     {
       "id": "shared-document-reader-source",
@@ -28,6 +28,10 @@
     {
       "id": "shared-document-reader-provider",
       "path": "warehouse/lib/document_reader_provider.mjs"
+    },
+    {
+      "id": "shared-document-reader-notice-attachments",
+      "path": "test/attachment_document_read.test.mjs"
     },
     {
       "id": "shared-document-reader-conformance",

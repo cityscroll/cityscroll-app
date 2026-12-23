@@ -2,6 +2,9 @@
 /**
  * T2: extract structured tables from high-value T0 attachments (docx/pdf).
  * Budget-bounded; polite download cadence; tables as JSON (see ADR).
+ * Documents are read through the shared document reader; the kept table
+ * extractor only groups the reader's text-layer lines and parses the Word
+ * tables from the reader's DOCX read.
  * Storage judgment: docs/adr/attachment-tables-storage.md
  */
 import { spawnSync } from "node:child_process";
@@ -16,15 +19,23 @@ import {
   stampAttachmentTables,
   tablesToSearchText,
 } from "../lib/attachment_tables.mjs";
+import {
+  assertAttachmentOcrReady,
+  attachmentTablesFromReading,
+  readAttachmentDocument,
+} from "../lib/attachment_document_read.mjs";
+
+import { pdfPageExtractorPython } from "../lib/seqra_document_extraction.mjs";
 
 const REPO = resolve(import.meta.dirname, "../..");
+const EXTRACTOR = resolve(REPO, "warehouse/lib/attachment_tables_extract.py");
 const FIXTURE_META = resolve(REPO, "warehouse/fixtures/attachment_metadata.json");
 const FIXTURE_BIN = resolve(REPO, "warehouse/fixtures/attachment_binaries");
 const DEFAULT_INVENTORY = resolve(REPO, "warehouse/raw/attachment-metadata/attachments.jsonl");
 const DEFAULT_JSONL = resolve(REPO, "warehouse/raw/attachment-tables/attachments_with_tables.jsonl");
 const DEFAULT_RECEIPT = resolve(REPO, "warehouse/receipts/attachment_tables_latest.json");
 const DEFAULT_CHECKPOINT = resolve(REPO, "warehouse/raw/attachment-tables/checkpoint.json");
-const EXTRACTOR = resolve(REPO, "warehouse/lib/attachment_tables_extract.py");
+const DEFAULT_CACHE_DIR = resolve(REPO, "warehouse/raw/attachment-reader-cache");
 const USER_AGENT = "CityScroll attachment tables collector (cityscroll.org; daily civic-data refresh)";
 
 function parseArgs(argv) {
@@ -36,6 +47,7 @@ function parseArgs(argv) {
     jsonl: DEFAULT_JSONL,
     receipt: DEFAULT_RECEIPT,
     checkpoint: DEFAULT_CHECKPOINT,
+    cacheDir: DEFAULT_CACHE_DIR,
     pushUrl: process.env.CITYSCROLL_ATTACHMENT_ENDPOINT || "",
   };
   for (let i = 0; i < argv.length; i++) {
@@ -47,6 +59,7 @@ function parseArgs(argv) {
     else if (arg === "--jsonl") out.jsonl = resolve(argv[++i]);
     else if (arg === "--receipt") out.receipt = resolve(argv[++i]);
     else if (arg === "--checkpoint") out.checkpoint = resolve(argv[++i]);
+    else if (arg === "--cache-dir") out.cacheDir = resolve(argv[++i]);
     else if (arg === "--push-url") out.pushUrl = argv[++i];
     else if (arg === "--help" || arg === "-h") out.help = true;
     else throw new Error(`unknown argument: ${arg}`);
@@ -108,18 +121,18 @@ async function loadInventory(args) {
     .map((line) => JSON.parse(line));
 }
 
-function runExtractor(buffer, kind) {
-  const result = spawnSync("python3", [EXTRACTOR, "--kind", kind || ""], {
-    input: buffer,
-    encoding: "buffer",
+export function runExtractor(lines) {
+  const result = spawnSync(pdfPageExtractorPython(), [EXTRACTOR, "--kind", "pdf-lines"], {
+    input: lines.join("\n"),
+    encoding: "utf8",
     maxBuffer: MAX_EXTRACT_BYTES + 64_000,
   });
   if (result.status !== 0) {
-    const err = result.stderr?.toString?.() || result.error?.message || "extractor failed";
+    const err = result.stderr || result.error?.message || "extractor failed";
     return { status: "extract_failed", reason: err.slice(0, 200), tables: [] };
   }
   try {
-    return JSON.parse(result.stdout.toString("utf8"));
+    return JSON.parse(result.stdout);
   } catch {
     return { status: "extract_failed", reason: "extractor_bad_json", tables: [] };
   }
@@ -175,6 +188,7 @@ export async function main(argv = process.argv.slice(2)) {
     console.log("Usage: attachment_tables.mjs [--from-fixture] [--limit 25] [--push-url URL]");
     return;
   }
+  if (!args.fixture) assertAttachmentOcrReady();
   const startedAt = new Date().toISOString();
   const runId = `att-t2-${new Date().toISOString().slice(0, 10)}-${randomUUID()}`;
   const inventory = await loadInventory(args);
@@ -233,7 +247,12 @@ export async function main(argv = process.argv.slice(2)) {
       bytes: item.bytes ?? binary.bytes ?? null,
     };
     const kind = classifyAttachmentForTables(withMeta).class || classification.class;
-    const extract = runExtractor(binary.buffer, kind);
+    // Tables come from the text layer alone; OCR text is never a table source.
+    const reading = await readAttachmentDocument(binary.buffer, {
+      cacheDir: args.cacheDir,
+      ocr: { mode: "off" },
+    });
+    const extract = attachmentTablesFromReading(reading, { kind, extractPdfTables: runExtractor });
     const row = stampAttachmentTables(withMeta, {
       ...extract,
       extracted_at: new Date().toISOString(),
@@ -304,6 +323,7 @@ export async function main(argv = process.argv.slice(2)) {
     max_extract_bytes: MAX_EXTRACT_BYTES,
     binaries_stored: false,
     images_ocr: false,
+    reader: "document_reader",
     pdf_limits: "text_layer_row_recovery_only",
     storage_decision: storage,
     storage_adr: "docs/adr/attachment-tables-storage.md",

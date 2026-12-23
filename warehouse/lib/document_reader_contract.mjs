@@ -25,6 +25,9 @@ export const DOCUMENT_READING_SCHEMA = "cityscroll.document_reading.v1";
  * @property {string|null} label The publisher's title for the document. Used only with `ocr.skipLowSignalLabels`.
  * @property {string|null} cacheDir Directory the reader may keep results in, or null to keep nothing.
  *   A cached result must not depend on what was asked: a read made without OCR never stands in for one made with it.
+ * @property {"layout"|"poppler_reading_order"|"pypdf_reading_order"} [pdfTextMode] Defaults to layout.
+ *   A reading-order mode preserves the named engine’s original text in PDF pages' `layout_text` fields.
+ *   An external reader handling a PDF with an explicit reading-order mode must confirm it in `pdf_text_mode`.
  * @property {OcrRequest} ocr
  *
  * @typedef {object} OcrRequest

@@ -1,9 +1,15 @@
-"""Binary → plain text extractors for T1 attachment inline text.
+"""The shared document reader's DOCX tier: binary → plain text + native tables.
 
-docx: stdlib zipfile + XML (no third-party dependency).
-pdf:  pypdf when installed (warehouse requirements); honest skip otherwise.
-doc:  legacy OLE — not extracted at T1 (no antiword); caller stamps skip.
+docx: stdlib zipfile + XML (no third-party dependency). The single
+      word/document.xml read yields the page text and, through
+      attachment_tables_extract.tables_from_docx_xml, the native tables, so
+      T1 text and T2 tables share one read of the Word file.
+doc:  legacy OLE — unsupported by the reader; the caller stamps the skip.
 Images / OCR are out of scope for this tier.
+
+The reader spawns this script with --kind docx. Its standalone PDF and kind
+dispatch paths are retired: PDFs are read by the reader's PDF tier
+(seqra_document_page_extract.py).
 """
 
 from __future__ import annotations
@@ -13,6 +19,8 @@ import re
 import zipfile
 from typing import Any
 from xml.etree import ElementTree as ET
+
+from attachment_tables_extract import tables_from_docx_xml
 
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 MAX_CHARS = 50_000
@@ -54,58 +62,23 @@ def extract_docx_bytes(data: bytes) -> dict[str, Any]:
         if line:
             paragraphs.append(line)
     text = _clean("\n".join(paragraphs))
-    if not text:
+    tables = tables_from_docx_xml(root)
+    if not text and not tables:
         return {"status": "extract_failed", "reason": "docx_empty_text", "text": ""}
-    return {"status": "ok", "reason": None, "text": text, "method": "docx_xml"}
+    # A tables-only Word file is an ok read with empty page text: T1 still
+    # stamps docx_empty_text while T2 recovers the tables, as before.
+    return {"status": "ok", "reason": None, "text": text, "method": "docx_xml", "tables": tables}
 
 
-def extract_pdf_bytes(data: bytes) -> dict[str, Any]:
-    try:
-        from pypdf import PdfReader  # type: ignore
-    except ImportError:
-        return {"status": "skipped", "reason": "pdf_lib_unavailable", "text": ""}
-
-    try:
-        reader = PdfReader(io.BytesIO(data))
-        pages: list[str] = []
-        for page in reader.pages:
-            try:
-                pages.append(page.extract_text() or "")
-            except Exception:
-                continue
-        text = _clean("\n".join(pages))
-    except Exception as exc:  # noqa: BLE001 — bounded extractor; stamp failure
-        return {"status": "extract_failed", "reason": f"pdf_error:{type(exc).__name__}", "text": ""}
-
-    if not text:
-        return {"status": "extract_failed", "reason": "pdf_empty_text", "text": ""}
-    return {"status": "ok", "reason": None, "text": text, "method": "pdf_text"}
-
-
-def extract_bytes(data: bytes, kind: str | None) -> dict[str, Any]:
-    """kind: docx | pdf | doc | unknown_high_value | None"""
+def extract_bytes(data: bytes, kind: str | None = "docx") -> dict[str, Any]:
+    """The reader's DOCX tier only; other kinds retired to the reader's own tiers."""
     if not data:
         return {"status": "extract_failed", "reason": "empty_body", "text": ""}
     if len(data) > 5_000_000:
         return {"status": "skipped", "reason": "too_large", "text": ""}
-
-    kind = (kind or "").lower()
-    # Sniff OOXML / PDF magic when class is unknown.
-    if kind in ("", "unknown_high_value", None):
-        if data[:2] == b"PK":
-            kind = "docx"
-        elif data[:4] == b"%PDF":
-            kind = "pdf"
-        elif data[:8] == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
-            kind = "doc"
-
-    if kind == "docx":
-        return extract_docx_bytes(data)
-    if kind == "pdf":
-        return extract_pdf_bytes(data)
-    if kind == "doc":
-        return {"status": "skipped", "reason": "legacy_doc_unsupported", "text": ""}
-    return {"status": "skipped", "reason": "not_text_class", "text": ""}
+    if (kind or "").lower() != "docx":
+        return {"status": "skipped", "reason": "not_text_class", "text": ""}
+    return extract_docx_bytes(data)
 
 
 if __name__ == "__main__":
@@ -113,9 +86,9 @@ if __name__ == "__main__":
     import json
     import sys
 
-    parser = argparse.ArgumentParser(description="Extract plain text from one office attachment")
+    parser = argparse.ArgumentParser(description="Extract plain text and native tables from one DOCX attachment")
     parser.add_argument("path", nargs="?", help="Path to binary; reads stdin when omitted")
-    parser.add_argument("--kind", default="", help="docx|pdf|doc|unknown_high_value")
+    parser.add_argument("--kind", default="docx", help="docx")
     args = parser.parse_args()
     if args.path:
         with open(args.path, "rb") as handle:

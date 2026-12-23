@@ -101,6 +101,8 @@ export function previewFromText(text, {
 /**
  * Attach T1 text fields onto a T0 metadata row (or stamp a skip).
  * Never invents content — empty extract is an honest skip.
+ * OCR text is marked: a scan-only read stamps `read_from_scan` with its pages,
+ * and a mixed read keeps text-layer text primary with the OCR pages named.
  */
 export function stampAttachmentText(attachment, extract = {}) {
   const base = attachment && typeof attachment === "object" ? { ...attachment } : {};
@@ -109,18 +111,24 @@ export function stampAttachmentText(attachment, extract = {}) {
   const reason = extract.reason || classification.reason || null;
   const method = extract.method || null;
   const raw = extract.text != null ? extract.text : extract.extracted_text;
+  const scan = status === "read_from_scan";
   const text = status === "ok" ? cleanExtractedText(raw) : "";
+  const ocrText = cleanExtractedText(extract.ocr_text || "");
   const preview = text ? previewFromText(text) : (extract.preview || extract.text_preview || null);
 
   return {
     ...base,
     text_status: text ? "ok" : status,
-    text_reason: text ? null : reason,
+    text_reason: text || scan ? null : reason,
     text_method: text ? (method || classification.class || null) : method,
-    text_chars: text ? text.length : null,
-    text_preview: text ? preview : null,
+    text_chars: text ? text.length : (scan && ocrText ? ocrText.length : null),
+    text_preview: text ? preview : (scan && ocrText ? previewFromText(ocrText) : null),
     extracted_text: text || null,
-    text_extracted_at: extract.extracted_at || (text ? new Date().toISOString() : null),
+    text_extracted_at: extract.extracted_at || (text || (scan && ocrText) ? new Date().toISOString() : null),
+    // Scan marks appear only when OCR contributed; text-layer rows stay as before.
+    ...(extract.text_source ? { text_source: extract.text_source } : {}),
+    ...(ocrText ? { ocr_text: ocrText } : {}),
+    ...(ocrText && Array.isArray(extract.ocr_pages) ? { ocr_pages: [...extract.ocr_pages] } : {}),
   };
 }
 
@@ -193,6 +201,20 @@ export function joinAttachmentTexts(attachments = []) {
 export function publicAttachmentTextFields(attachment = {}) {
   if (!attachment || typeof attachment !== "object") return {};
   const text = cleanExtractedText(attachment.extracted_text || "");
+  const ocrText = cleanExtractedText(attachment.ocr_text || "");
+  if (!text && attachment.text_status === "read_from_scan" && ocrText) {
+    // A scan read is published with its mark and pages, never as text-layer text.
+    return {
+      text_status: "read_from_scan",
+      text_reason: null,
+      text_method: attachment.text_method || "ocr",
+      text_chars: ocrText.length,
+      text_preview: previewFromText(ocrText),
+      text_source: "ocr",
+      ocr_text: ocrText,
+      ocr_pages: Array.isArray(attachment.ocr_pages) ? [...attachment.ocr_pages] : [],
+    };
+  }
   if (!text && attachment.text_status !== "ok") {
     return {
       text_status: attachment.text_status || null,
@@ -211,5 +233,8 @@ export function publicAttachmentTextFields(attachment = {}) {
     text_chars: text.length,
     text_preview: previewFromText(text),
     extracted_text: text,
+    ...(attachment.text_source ? { text_source: attachment.text_source } : {}),
+    ...(ocrText ? { ocr_text: ocrText } : {}),
+    ...(ocrText && Array.isArray(attachment.ocr_pages) ? { ocr_pages: [...attachment.ocr_pages] } : {}),
   };
 }

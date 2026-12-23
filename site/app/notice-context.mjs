@@ -78,7 +78,26 @@ async function fillAddressLinks(r,el){
   if(!document.contains(el))return;if(geo&&geo.bbl&&/^\d{10}$/.test(geo.bbl)){const tools=await propertyLocationTools();if(!document.contains(el))return;const links=tools.parcelLinksFromBbl(geo.bbl);if(links){el.innerHTML=parcelLinksHTML(links,"parcel_via_pad_snapshot",tools.bblReaderLabel(geo.bbl));return;}}
   if(r.section_name!=="Property Disposition")return;const tools=await propertyLocationTools();if(!document.contains(el))return;const location=tools.propertyLocationFromRow(r),bbl=tools.primaryPropertyBbl(location),links=tools.parcelLinksFromBbl(bbl);if(!links||location.scope!=="local")return;el.innerHTML=`${propertyPlaceChips(location)}${parcelLinksHTML(links,"parcel_via_notice_tax_lot",tools.bblReaderLabel(bbl))}`;
 }
-function attachmentExtractHTML(attachment){const text=String(attachment?.extracted_text||"").trim();if(!text||attachment.text_status&&attachment.text_status!=="ok")return "";const preview=String(attachment.text_preview||text.split(/\n+/).filter(Boolean).slice(0,4).join(" · ")).trim(),previewShort=preview.length>280?preview.slice(0,277).trimEnd()+"…":preview;return `<details class="attachment-extract inline-disclose" style="margin:6px 0 2px"><summary class="attachment-extract-summary" style="font:12px/1.55 ui-sans-serif,system-ui,sans-serif;color:var(--muted);cursor:pointer"><span class="attachment-extract-label">${escUiHtml(t("notice_attachment_extract_summary"))}</span><span class="attachment-extract-preview" lang="en" dir="ltr" style="display:block;margin-top:2px;color:var(--ink)">“${escUiHtml(previewShort)}”</span></summary><div class="attachment-extract-body inline-disclose-body scope" lang="en" dir="ltr" style="margin-top:8px;white-space:pre-wrap;font:13px/1.55 ui-sans-serif,system-ui,sans-serif;max-height:22rem;overflow:auto">${escUiHtml(text.slice(0,50000))}${text.length>50000?"…":""}</div></details>`;}
+function attachmentExtractHTML(attachment){
+  const scanOnly = attachment?.text_status === "read_from_scan";
+  const scan = String(attachment?.ocr_text || "").trim();
+  const text = String(scanOnly ? scan : attachment?.extracted_text || "").trim();
+  if(!text || attachment.text_status && attachment.text_status !== "ok" && !scanOnly) return "";
+  const preview = String(attachment.text_preview || text.split(/\n+/).filter(Boolean).slice(0,4).join(" · ")).trim();
+  const previewShort = preview.length > 280 ? preview.slice(0,277).trimEnd()+"…" : preview;
+  const scanPages = (Array.isArray(attachment.ocr_pages) ? attachment.ocr_pages : []).join(", ");
+  const scanNote = scan ? `<span class="attachment-extract-scan-note" data-text-source="ocr">${escUiHtml(t("notice_attachment_scan_note"))}${scanPages ? ` ${escUiHtml(t("notice_attachment_scan_pages", { pages: scanPages }))}` : ""}</span>` : "";
+  const extractBody = (content) => `<div class="attachment-extract-body inline-disclose-body scope" lang="en" dir="ltr" style="margin-top:8px;white-space:pre-wrap;font:13px/1.55 ui-sans-serif,system-ui,sans-serif;max-height:22rem;overflow:auto">${escUiHtml(content.slice(0,50000))}${content.length>50000?"…":""}</div>`;
+  return `<details class="attachment-extract inline-disclose" style="margin:6px 0 2px">
+    <summary class="attachment-extract-summary" style="font:12px/1.55 ui-sans-serif,system-ui,sans-serif;color:var(--muted);cursor:pointer">
+      <span class="attachment-extract-label">${escUiHtml(t("notice_attachment_extract_summary"))}</span>
+      ${scanOnly ? scanNote : ""}
+      <span class="attachment-extract-preview" lang="en" dir="ltr" style="display:block;margin-top:2px;color:var(--ink)">“${escUiHtml(previewShort)}”</span>
+    </summary>
+    ${extractBody(text)}
+    ${scan && !scanOnly ? `<div>${scanNote}${extractBody(scan)}</div>` : ""}
+  </details>`;
+}
 let attachmentTablesToolsPromise=null;
 async function attachmentTablesTools(){if(!attachmentTablesToolsPromise)attachmentTablesToolsPromise=import("../attachment_tables_ui.mjs").catch(()=>null);return attachmentTablesToolsPromise;}
 function attachmentHasTablesHint(attachment){const tables=Array.isArray(attachment?.extracted_tables)?attachment.extracted_tables:[];return tables.length>0&&(!attachment.tables_status||attachment.tables_status==="ok");}

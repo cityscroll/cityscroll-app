@@ -37,6 +37,12 @@ export function renderRegulatoryAgendaDocument(item, { currentHref = "" } = {}) 
   const source = item.publisher_document || item.source?.document_url || null;
   const actionItems = source ? [{ kind: "source", href: source, label: "Open agenda PDF" }] : [];
   const follow = item.follow_href || "/following/";
+  const scanNote = item.text_method === "ocr"
+    ? `<p class="regulatory-agenda-scan-note" data-text-source="ocr">${esc(item.text_source === "ocr" ? item.scan_note : "Part of this item was read from a scanned agenda. The official agenda document governs.")}${item.ocr_pages?.length ? ` Scanned pages ${esc(item.ocr_pages.join(", "))}.` : ""}</p>`
+    : "";
+  const scanSchedule = item.scan_approximate_schedule
+    ? `<p data-text-source="ocr">Approximate schedule read from the scan: ${esc(item.scan_approximate_schedule)}</p>`
+    : "";
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · Regulatory agenda · CityScroll</title>
@@ -45,7 +51,7 @@ export function renderRegulatoryAgendaDocument(item, { currentHref = "" } = {}) 
 ${renderNodeBack({ href: "/browse/rules/", label: "Back to Rules", currentHref })}
 <header class="node-hero civic-object-hero" data-export-class="object_identity"><p class="node-kicker civic-object-kicker">Regulatory agenda · ${esc(item.fiscal_year || "Fiscal year not stated")}</p><h1>${esc(title)}</h1><p class="node-lede">${esc(item.agency || "Agency not stated")}</p><p class="node-lede">Anticipated planning signal — not a formal rulemaking proceeding.</p></header>
 ${renderNodeActions([{ kind: "link", href: follow, label: "Follow anticipated topic", primary: true }, ...actionItems], { ariaLabel: "Agenda actions", extraClass: "civic-object-actions" })}
-${renderNodeSection({ heading: "What the agenda says", body: rows ? `<dl class="regulatory-agenda-fields">${rows}</dl>` : `<p class="muted">The published agenda does not state structured details for this item.</p>` })}
+${renderNodeSection({ heading: "What the agenda says", body: `${scanNote}${scanSchedule}${rows ? `<dl class="regulatory-agenda-fields">${rows}</dl>` : `<p class="muted">The published agenda does not state structured details for this item.</p>`}` })}
 ${renderNodeSection({ heading: "Source provenance", body: `<dl class="regulatory-agenda-provenance"><div><dt>Agency</dt><dd>${esc(item.agency || "Not stated")}</dd></div><div><dt>Fiscal year</dt><dd>${esc(item.fiscal_year || "Not stated")}</dd></div><div><dt>Lifecycle stage</dt><dd>Anticipated</dd></div>${item.source?.published_at ? `<div><dt>Published</dt><dd>${esc(item.source.published_at)}</dd></div>` : ""}</dl>` })}
 ${renderNodeFooter({})}</main></body></html>`;
   return gateNodePageRender(html);

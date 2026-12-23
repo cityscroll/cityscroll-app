@@ -8,6 +8,7 @@ import {
   buildAgendaRulemakingBridge,
   extractRegulatoryAgendaItems,
   parseRegulatoryAgendaIndex,
+  partitionRegulatoryAgendaItems,
 } from "../site/regulatory_agenda.mjs";
 import { renderRegulatoryAgendaDocument } from "../site/regulatory_agenda_document.mjs";
 import pagesEdge, { edgeRequestKind } from "../site/pages_edge.mjs";
@@ -116,6 +117,37 @@ test("topic similarity never publishes an agenda-to-rulemaking edge", () => {
   assert.equal(bridge.candidates.length, 1);
   assert.equal(bridge.candidates[0].public_edge, false);
   assert.equal(bridge.metrics.unlinked_but_plausible_count, 1);
+});
+
+test("an agenda item found only on a scanned page is marked and the page says so", () => {
+  const index = parseRegulatoryAgendaIndex(INDEX);
+  const layerItems = extractRegulatoryAgendaItems(PDF_TEXT, index.documents[0]);
+  const scanText = `SUBJECT: Scan Only Topic About Bus Lane Hours
+A. Anticipated contents: Set hours for bus lanes.
+G. Approximate schedule: October 20, 2026.
+`;
+  const ocrItems = extractRegulatoryAgendaItems(`${PDF_TEXT}${scanText}`, index.documents[0]);
+  const { items, ocr_only } = partitionRegulatoryAgendaItems(layerItems, ocrItems, { ocrPages: [3] });
+  assert.equal(items.length, 2);
+  assert.equal(ocr_only.length, 1);
+  assert.equal(ocr_only[0].text_source, "ocr");
+  assert.deepEqual(ocr_only[0].ocr_pages, [3]);
+  assert.equal(ocr_only[0].approximate_schedule, null);
+  assert.equal(ocr_only[0].scan_approximate_schedule, "October 20, 2026.");
+  assert.equal(ocr_only[0].text_method, "ocr");
+  assert.match(ocr_only[0].scan_note, /scanned agenda/);
+  assert.equal("text_source" in items[0], false, "text-layer items stay unmarked");
+
+  const html = renderRegulatoryAgendaDocument(ocr_only[0]);
+  assert.match(html, /data-text-source="ocr"/);
+  assert.match(html, /read from a scanned agenda/i);
+  assert.match(html, /October 20, 2026/);
+  const layerHtml = renderRegulatoryAgendaDocument(items[0]);
+  assert.doesNotMatch(layerHtml, /data-text-source="ocr"/);
+  // The checks count scan-read items without changing text-layer counts.
+  const checks = agendaExtractionChecks({ documents: index.documents, items, index });
+  assert.equal(checks.documents.items_read_from_scan, 1);
+  assert.equal(checks.documents.scan_schedules_held, 1);
 });
 
 test("agenda items have a canonical document route separate from rulemaking", async () => {
