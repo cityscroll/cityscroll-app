@@ -340,6 +340,9 @@ test("the command verifies the release, writes stable exports and replays byte f
   assert.equal(scoped.status, 0, scoped.stderr);
   const scopedName = readdirSync(directory).find((name) => /^source-date-comparison\.scope-[0-9a-f]{12}\.json$/.test(name));
   assert.equal(readSourceDateComparison(read(scopedName)).records.length, 2);
+  const amounts = cli("--input", release, "--output", reports, "--amount-comparison", "incomplete");
+  assert.equal(amounts.status, 0, amounts.stderr);
+  assert.deepEqual(JSON.parse(amounts.stdout).in_scope, { pairs: document.records.length, unmatched: 0 });
   assert.equal(read("source-date-comparison.json"), jsonText, "a filtered run never replaces the full export");
 });
 
@@ -423,4 +426,56 @@ test("a later release is computed without code changes and keeps the earlier rec
   ]);
   assert.equal(superseded.observations[0].passport.stated.end, "06/30/2026", "the earlier observation is retained as stated");
   assert.match(history.resolution, /no release is chosen as correct/);
+});
+
+test("registered amounts, source dates and observed labels stay independent of date tests", () => {
+  const ids = ["A", "B", "C", "D"];
+  const rows = {
+    checkbook_contracts: ids.map((id) => checkbookRow(id, "2025-01-01", "2025-12-31", "2025-01-01", {
+      original: "$1,200.10", current: id === "A" ? 0 : 12.34, award_method: id === "D" ? "=Other" : "Bid",
+    })),
+    passport_contracts: ids.map((id) => passportRow(id, "01/01/2025", "12/31/2025", id === "A" ? "01/02/2025" : "01/01/2025", {
+      award_amount: id === "C" ? null : 1200.1, current_amount: id === "B" ? "12.35" : id === "C" ? 12.34 : "0.00",
+      status: id === "D" ? "In Progress" : "Registered", procurement_method: "Public bid",
+    })),
+  };
+  const { document, csv, coverage } = compare(rows);
+  const [a, b, c, d] = document.records;
+  assert.equal(a.comparison, "differ");
+  assert.equal(a.amounts.original_vs_award.comparison, "same");
+  assert.equal(a.amounts.original_vs_award.checkbook_cents, 120010);
+  assert.equal(a.amounts.current.comparison, "same");
+  assert.equal(a.amounts.current.checkbook_cents, 0);
+  assert.equal(b.comparison, "agree");
+  assert.deepEqual(b.changed_tests, []);
+  assert.deepEqual(b.amounts.current, {
+    comparison: "different", checkbook_cents: 1234, passport_cents: 1235,
+    checkbook_observed_at: document.sources.checkbook.observed_at, passport_observed_at: document.sources.passport.observed_at,
+    reasons: ["sources_observed_on_different_dates"],
+  });
+  assert.equal(c.amounts.original_vs_award.passport_cents, null);
+  assert.equal(c.amounts.original_vs_award.comparison, "incomplete");
+  assert.equal(c.amounts.current.comparison, "same");
+  assert.equal(d.amounts.current.passport_cents, 0);
+  for (const amount of Object.values(d.amounts)) {
+    assert.equal(amount.comparison, "incomplete");
+    assert.ok(amount.reasons.includes("passport_not_registered"));
+  }
+  assert.deepEqual(coverage.amounts, {
+    original_vs_award: { same: 2, different: 0, incomplete: 2 },
+    current: { same: 2, different: 1, incomplete: 1 },
+  });
+  assert.deepEqual(document.method_pairs, [
+    { checkbook_award_method: "=Other", passport_procurement_method: "Public bid", pairs: 1 },
+    { checkbook_award_method: "Bid", passport_procurement_method: "Public bid", pairs: 3 },
+  ]);
+  const table = parseCsv(csv);
+  assert.equal(table[1].passport_current_cents, "1235");
+  assert.equal(table[2].passport_award_cents, "");
+  assert.equal(table[3].checkbook_award_method, "'=Other");
+  const filtered = compare(rows, { scope: { amount_comparisons: ["different"] } });
+  assert.deepEqual(filtered.document.records, [b]);
+  assert.deepEqual(filtered.coverage.amounts, coverage.amounts);
+  assert.equal(filtered.document.method_pairs[0].pairs, 1);
+  assert.throws(() => compare(rows, { scope: { amount_comparisons: ["maybe"] } }), { code: "invalid_scope" });
 });
