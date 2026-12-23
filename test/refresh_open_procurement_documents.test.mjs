@@ -1156,46 +1156,60 @@ test("postponement outranks addendum and booklet, and the channel is the extract
   assert.ok(Buffer.byteLength(JSON.stringify(digest)) < 4000);
 });
 
-test("a value read by OCR never replaces a text-layer value in the solicitation digest", () => {
+test("in the solicitation digest document precedence decides, and OCR only loses a tie", () => {
   const booklet = "https://example.test/booklet.pdf";
   const addendum = "https://example.test/addendum-1.pdf";
+  const ocr = { text_source: "ocr" };
   const estimate = (minUsd, url, extra = {}) => ({
     id: "explicit-cost-estimate", value: { min_usd: minUsd, max_usd: minUsd }, pdf_page: 1, source_ref: `${url}#page=1`, ...extra,
   });
-  const rows = (addendumExtra) => [
-    {
-      document_id: "book", label: "Bid Booklet", official_url: booklet, page_count: 2,
-      facts: [{ id: "submission-channel", value: "Paper / Mail", pdf_page: 1 }],
-      events: [{ type: "bid_opening", local: "2026-12-10T11:00:00", pdf_page: 1 }],
-      sections: [],
-    },
-    {
-      document_id: "add-1", label: "Addendum No. 1", official_url: addendum, page_count: 1,
-      facts: [{ id: "submission-channel", value: "PASSPort", pdf_page: 1, ...addendumExtra }],
-      events: [{ type: "bid_opening", local: "2026-12-27T11:00:00", pdf_page: 1, ...addendumExtra }],
-      sections: [],
-    },
-  ];
-  const typed = buildSubjectDigest({ subject: { rfp_id: "1" }, rows: rows({}) });
-  assert.equal(typed.bid_opening_local, "2026-12-27T11:00:00");
-  assert.equal(typed.submission_channel, "PASSPort");
+  const doc = (id, label, url, channel, opening, extra = {}) => ({
+    document_id: id, label, official_url: url, page_count: 1,
+    facts: [{ id: "submission-channel", value: channel, pdf_page: 1, ...extra }],
+    events: [{ type: "bid_opening", local: opening, pdf_page: 1, ...extra }],
+    sections: [],
+  });
+  const digestOf = (...rows) => buildSubjectDigest({ subject: { rfp_id: "1" }, rows });
 
-  const scanned = buildSubjectDigest({ subject: { rfp_id: "1" }, rows: rows({ text_source: "ocr" }) });
-  assert.equal(scanned.bid_opening_local, "2026-12-10T11:00:00");
-  assert.equal(scanned.submission_channel, "Paper / Mail");
-  assert.equal(scanned.events_count, 2);
+  // A scanned addendum that moves the bid date supersedes the typed booklet, as a typed addendum would.
+  for (const extra of [{}, ocr]) {
+    const digest = digestOf(
+      doc("book", "Bid Booklet", booklet, "Paper / Mail", "2026-12-10T11:00:00"),
+      doc("add-1", "Addendum No. 1", addendum, "PASSPort", "2026-12-27T11:00:00", extra),
+    );
+    assert.equal(digest.bid_opening_local, "2026-12-27T11:00:00");
+    assert.equal(digest.bid_opening_source_ref, `${addendum}#page=1`);
+    assert.deepEqual(digest.superseded_events.map((event) => event.local), ["2026-12-10T11:00:00"]);
+    assert.equal(digest.submission_channel, "PASSPort");
+  }
 
-  // A text-layer estimate is not blanked by an OCR estimate of the same rank; an OCR-only one is used.
-  const pair = (second) => buildSubjectDigest({ subject: { rfp_id: "1" }, rows: [
-    { document_id: "a", label: "Spec Book A", official_url: booklet, page_count: 1, facts: [estimate(100, booklet)], events: [], sections: [] },
+  // A scanned booklet never outranks a typed addendum.
+  const typedAddendum = digestOf(
+    doc("book", "Bid Booklet", booklet, "Paper / Mail", "2026-12-10T11:00:00", ocr),
+    doc("add-1", "Addendum No. 1", addendum, "PASSPort", "2026-12-27T11:00:00"),
+  );
+  assert.equal(typedAddendum.bid_opening_local, "2026-12-27T11:00:00");
+
+  // Equal precedence: the text layer wins whichever document is listed first.
+  for (const rows of [
+    [doc("a", "Spec Book A", booklet, "Paper / Mail", "2026-12-10T11:00:00", ocr), doc("b", "Spec Book B", addendum, "PASSPort", "2026-12-27T11:00:00")],
+    [doc("b", "Spec Book B", addendum, "PASSPort", "2026-12-27T11:00:00"), doc("a", "Spec Book A", booklet, "Paper / Mail", "2026-12-10T11:00:00", ocr)],
+  ]) {
+    const digest = digestOf(...rows);
+    assert.equal(digest.bid_opening_local, "2026-12-27T11:00:00");
+    assert.equal(digest.submission_channel, "PASSPort");
+  }
+
+  const pair = (first, second) => digestOf(
+    { document_id: "a", label: "Spec Book A", official_url: booklet, page_count: 1, facts: first, events: [], sections: [] },
     { document_id: "b", label: "Spec Book B", official_url: addendum, page_count: 1, facts: second, events: [], sections: [] },
-  ] });
-  assert.equal(pair([estimate(900, addendum)]).packet_estimate, null);
-  assert.equal(pair([estimate(900, addendum, { text_source: "ocr" })]).packet_estimate.min_usd, 100);
-  const ocrOnly = buildSubjectDigest({ subject: { rfp_id: "1" }, rows: [
-    { document_id: "b", label: "Spec Book B", official_url: addendum, page_count: 1, facts: [estimate(900, addendum, { text_source: "ocr" })], events: [], sections: [] },
-  ] });
-  assert.equal(ocrOnly.packet_estimate.min_usd, 900);
+  ).packet_estimate;
+  // Two typed estimates of equal precedence contest each other; an OCR one does not contest a typed one.
+  assert.equal(pair([estimate(100, booklet)], [estimate(900, addendum)]), null);
+  assert.equal(pair([estimate(100, booklet)], [estimate(900, addendum, ocr)]).min_usd, 100);
+  assert.equal(pair([estimate(900, booklet, ocr)], [estimate(100, addendum)]).min_usd, 100);
+  assert.equal(pair([estimate(900, booklet, ocr)], [estimate(700, addendum, ocr)]), null);
+  assert.equal(pair([], [estimate(900, addendum, ocr)]).min_usd, 900);
 });
 
 function scannedRefreshFixture(root) {

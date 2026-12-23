@@ -95,7 +95,9 @@ between runs by pointing `CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR` outside
 its rebuilt checkout. Drawings, plans, photos, sign-in and attendance sheets,
 survey reports, vendor guides and presentations are deliberately not read. OCR
 text only adds facts, each marked `text_source: "ocr"`; it never changes or
-removes a fact read from the text layer.
+removes a fact read from the text layer in the same document. Between documents, precedence decides as it does
+for typed text: a scanned addendum that moves a bid date supersedes the
+booklet, and between documents of equal precedence the text-layer value is used.
 
 A failed download keeps the prior publication: the published shard stays as it
 was when one of its documents cannot be fetched, or when the same file comes back
