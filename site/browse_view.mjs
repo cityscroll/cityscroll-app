@@ -1428,15 +1428,10 @@ export function buildBrowseLanding(payloads = {}, options = {}) {
     };
   });
   const dated = cards.map((card) => card.asOf).filter(Boolean).sort();
-  const requestedDay = isoDay(options.today || options.asOf);
   return {
     cards,
     oldestSnapshot: dated[0] || null,
     newestSnapshot: dated.at(-1) || null,
-    // Static documents have no live clock. Freshness is measured against an
-    // injected day when the caller has one, otherwise the newest snapshot on
-    // the page, so a rebuild does not change with the wall clock.
-    referenceDay: requestedDay || dated.at(-1) || null,
   };
 }
 
@@ -1533,7 +1528,10 @@ function browseFreshnessFooter(landing) {
 }
 
 export function renderBrowseLanding(landing, options = {}) {
-  const referenceDay = isoDay(options.today || options.asOf) || landing?.referenceDay || landing?.newestSnapshot || "";
+  // Static documents have no live clock. Freshness is measured against an
+  // injected day when the caller has one, otherwise the newest snapshot on
+  // the page, so a rebuild does not change with the wall clock.
+  const referenceDay = isoDay(options.today || options.asOf) || landing?.newestSnapshot || "";
   const cards = (landing?.cards || []).filter(browseObjectIsReady).map((card) => {
     const facts = Array.isArray(card.facts) && card.facts.length
       ? card.facts

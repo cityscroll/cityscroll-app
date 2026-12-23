@@ -173,6 +173,53 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/browse_view.mjs",
+      "symbol": "renderBrowseLanding",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_cards": 6,
+        "max_facts_per_card": 3,
+        "max_links_per_card": 2,
+        "unit": "record-family cards on the Browse landing, each with its count facts and collection links"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Render the static Browse landing once per document build from the fixed list of six record families. Each card joins at most three count facts and two collection links, so the inner loops are bounded by that list rather than by any dataset. Measured over the landing built from the tracked collection payloads with the published family counts: the first call, which includes one-time number-format setup, took 19.5 ms and later calls stay under 0.1 ms. The 25 ms budget covers that single cold call, the only one a build pays.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "7a43e1c90e11b2d71c03d4dcaea635066351ed91764bcfeaee53b105d8834e15",
+          "revisions": {
+            "incumbent": "origin/main@7f99194de8be279cdaffd812cf0507d8bc5947c4",
+            "candidate": "convoy/classic-m1-browse-card-polish"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 11.491,
+          "samples": [
+            19.454625,
+            0.09525,
+            0.034166,
+            0.058209,
+            0.037,
+            0.026292,
+            0.026541
+          ],
+          "median": 0.037
+        }
+      },
+      "evidence_digest": "865127b4adc885a9b952477ae755c8d42ec651c0bee3dc31ec3a765d43637e81",
+      "expires_at": "2027-12-31",
+      "code_digest": "631f9c0eb96dba153f5f8397e9843d82e82fae428fc73a08eb0f81f167cfbaec"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
       "path": "warehouse/lib/navigator_rfx_documents.mjs",
       "symbol": "readDetailInputValue",
       "owner": "procurement-records",
