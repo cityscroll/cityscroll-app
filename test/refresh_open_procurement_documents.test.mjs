@@ -2067,3 +2067,135 @@ test("publication rechecks model excerpts in a kept shard with the model disable
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+/** A listing with one corroborated City Record notice and one PDF. */
+function oneCityRecordNotice(listingsPath, docUrl) {
+  writeFileSync(listingsPath, JSON.stringify({
+    notices: [{
+      request_id: "20261299077",
+      notice_id: "notice:20261299077",
+      coverage: {
+        documents_listed: {
+          state: "available",
+          source: { name: "city_record_online" },
+          data: {
+            binding: "corroborated",
+            rfp_id: null,
+            navigator_url: null,
+            official_notice_url: "https://a856-cityrecord.nyc.gov/RequestDetail/20261299077",
+            basis: ["city_record_request_page_observed", "city_record_attachment_request_id_matches"],
+            files: [{
+              document_id: "9944777", name: "Synthetic City Record Package", file_kind: "pdf", size_bytes: 1024,
+              page_state: "measured", page_count: 1, official_url: docUrl,
+            }],
+          },
+        },
+      },
+    }],
+  }));
+}
+
+/**
+ * Source of an external reader: the built-in reader with a fixed page, which an
+ * injected extractor selects, so the call does not come back to this module.
+ */
+const externalReaderSource = ({ ocr = "null", ranOcr = 0 } = {}) => `
+import { readDocument as builtIn } from ${JSON.stringify(path.join(ROOT, "warehouse/lib/document_reader.mjs"))};
+export { DOCUMENT_READER_CONTRACT } from ${JSON.stringify(path.join(ROOT, "warehouse/lib/document_reader_contract.mjs"))};
+export const readerIdentity = { name: "outside-reader", version: "4" };
+export const readerStatus = async () => ({ text_layer: "outside-text 9", ocr: ${ocr} });
+export const requests = [];
+export const allowed = [];
+const PAGE = "The M/WBE goal for this project is 20%. Bids must be submitted via PASSPort.";
+export async function readDocument(request) {
+  requests.push(request);
+  if (request.ocr.shouldContinue) allowed.push(request.ocr.shouldContinue());
+  const reading = structuredClone(await builtIn({
+    bytes: request.bytes, label: request.label, ocr: { mode: "off" }, pdfLibraryVersion: "outside-text 9",
+    extractPdfImpl: async () => ({
+      status: "ok", reason: null, method: "pdf_text_layer_per_page", pdf_library: "outside-text 9",
+      pages: [{ page_number: 1, text: PAGE, layout_text: PAGE, ocr_required: false, ocr_attempted: false }],
+    }),
+  }));
+  reading.cache.ocr_pages_run = ${ranOcr};
+  return reading;
+}
+`;
+
+async function withExternalReader(source, run) {
+  await withTempDir("refresh-external-reader-", async (root) => {
+    const readerFile = path.join(root, "outside-reader.mjs");
+    writeFileSync(readerFile, source);
+    const siteDataDir = path.join(root, "site-data");
+    cpSync(path.join(PUBLIC_DATA, "procurement_documents.json"), path.join(siteDataDir, "procurement_documents.json"));
+    cpSync(path.join(PUBLIC_DATA, "procurement_documents"), path.join(siteDataDir, "procurement_documents"), { recursive: true });
+    const docUrl = "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261299077&documentId=9944777";
+    const listingsPath = path.join(root, "listings.json");
+    oneCityRecordNotice(listingsPath, docUrl);
+    const before = process.env.CITYSCROLL_DOCUMENT_READER;
+    process.env.CITYSCROLL_DOCUMENT_READER = readerFile;
+    try {
+      await run({
+        reader: await import(readerFile),
+        siteDataDir,
+        options: {
+          listingsPath, siteDataDir, stagingDir: path.join(root, "staging"), summaryOut: path.join(root, "summary.json"), pauseMs: 0,
+          httpGet: async (url) => ({ ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: MINIMAL_PDF }),
+          nowIso: () => "2026-12-08T21:30:00.000Z",
+        },
+      });
+    } finally {
+      if (before === undefined) delete process.env.CITYSCROLL_DOCUMENT_READER;
+      else process.env.CITYSCROLL_DOCUMENT_READER = before;
+    }
+  });
+}
+
+test("a configured external reader reads the bid documents and is named in the summary", async () => {
+  await withExternalReader(externalReaderSource(), async ({ reader, siteDataDir, options }) => {
+    const summary = await refreshOpenProcurementDocuments(options);
+    assert.deepEqual(summary.document_reader, { name: "outside-reader", version: "4", source: "external" });
+    assert.equal(reader.requests.length, 1);
+    assert.deepEqual(Object.keys(reader.requests[0]).sort(), ["bytes", "cacheDir", "fileName", "label", "mediaType", "ocr", "sha256"]);
+    assert.equal(reader.requests[0].ocr.mode, "off");
+    const pub = readProcurementDocumentPublication(siteDataDir);
+    const shard = pub.shards.find((item) => item.entry.rfp_id === "cr-20261299077");
+    assert.deepEqual(shard.shard.rows[0].facts.map((fact) => fact.id), ["mwbe-participation-goal", "submission-channel"]);
+    assert.match(JSON.stringify(shard.shard), /outside-text 9/);
+  });
+});
+
+test("without an external reader the summary names the built-in reader", async () => {
+  await withTempDir("refresh-built-in-reader-", async (root) => {
+    const listingsPath = path.join(root, "listings.json");
+    writeFileSync(listingsPath, JSON.stringify({ notices: [] }));
+    const siteDataDir = path.join(root, "site-data");
+    cpSync(PUBLIC_DATA, siteDataDir, { recursive: true });
+    const summary = await refreshOpenProcurementDocuments({
+      listingsPath, siteDataDir, stagingDir: path.join(root, "staging"), summaryOut: path.join(root, "summary.json"),
+    });
+    assert.deepEqual(summary.document_reader, { name: "built-in", version: "1", source: "built-in" });
+  });
+});
+
+test("OCR through an external reader needs that reader's OCR, and its read time counts against the allowance", async () => {
+  await withExternalReader(externalReaderSource(), async ({ options }) => {
+    await assert.rejects(
+      refreshOpenProcurementDocuments({ ...options, enableOcr: true }),
+      /OCR was asked for, but document reader outside-reader 4 cannot run it now/,
+    );
+  });
+  await withExternalReader(externalReaderSource({ ocr: '"outside-ocr 2"', ranOcr: 1 }), async ({ reader, options }) => {
+    // The clock moves 40 seconds each time it is read, and the allowance is 60 seconds.
+    let now = 0;
+    const summary = await refreshOpenProcurementDocuments({
+      ...options, enableOcr: true, ocrRunSeconds: 60, ocrNowMs: () => (now += 40_000),
+    });
+    assert.equal(reader.requests[0].ocr.mode, "flagged");
+    assert.equal(reader.requests[0].ocr.skipLowSignalLabels, true);
+    // Asked 40 seconds into the read: still inside the allowance.
+    assert.deepEqual(reader.allowed, [true]);
+    assert.equal(summary.ocr_pages_run, 1);
+    assert.equal(reader.requests[0].ocr.shouldContinue(), false);
+  });
+});

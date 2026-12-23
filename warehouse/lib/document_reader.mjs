@@ -5,6 +5,10 @@
  * Each tier (text layer, OCR, DOCX, XLSX) has its own cache under the file's SHA-256.
  * A cache key never encodes what a caller asked for, so a read made without
  * OCR is reused by, and never stands in for, a later read made with it.
+ *
+ * This file is the entry point for every read and also holds the built-in
+ * reader, one implementation of document_reader_contract.mjs. When an external
+ * reader is configured, `readDocument` hands the document to it instead.
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -12,8 +16,11 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { DOCUMENT_READING_SCHEMA, validateDocumentReading, validateReaderStatus } from "./document_reader_contract.mjs";
+import { BUILT_IN_READER_IDENTITY, resolveDocumentReader } from "./document_reader_provider.mjs";
 import {
   SELECTIVE_OCR_EXTRACTOR_SUFFIX,
+  assertOcrBinariesAvailable,
   ocrSinglePdfPage,
   readCacheFile,
   runSelectiveOcrOnPdf,
@@ -25,7 +32,7 @@ import {
   pdfPageExtractorPython,
 } from "./seqra_document_extraction.mjs";
 
-export const DOCUMENT_READING_SCHEMA = "cityscroll.document_reading.v1";
+export { DOCUMENT_READING_SCHEMA };
 const CACHE_SCHEMA = "cityscroll.document_reading_cache.v1";
 
 const LIB = path.dirname(fileURLToPath(import.meta.url));
@@ -320,9 +327,55 @@ export function readingToExtraction(reading) {
   };
 }
 
+// Arguments that replace part of the built-in reader, and so always select it.
+const BUILT_IN_ARGUMENTS = ["extractPdfImpl", "ocrPageImpl", "extractDocxImpl", "extractXlsxImpl", "pdfLibraryVersion"];
+const PROBLEMS_SHOWN = 10;
+let externalReaderNamed = false;
+
+/** The built-in reader's engines, as a reading made now would name them. */
+export function builtInReaderStatus() {
+  let ocr = SELECTIVE_OCR_EXTRACTOR_SUFFIX.slice(1);
+  try {
+    assertOcrBinariesAvailable();
+  } catch {
+    ocr = null;
+  }
+  return { text_layer: detectPdfLibraryVersionViaPython(), ocr };
+}
+
+/**
+ * Name, version and engines of the reader in use. A caller checks this before a
+ * run instead of looking for tools itself, because an external reader brings its own.
+ */
+export async function documentReaderStatus({ builtInStatus = builtInReaderStatus } = {}) {
+  const external = await resolveDocumentReader();
+  if (!external) return { ...BUILT_IN_READER_IDENTITY, source: "built-in", ...builtInStatus() };
+  const { name, version } = external.readerIdentity;
+  const status = await external.readerStatus();
+  const problems = validateReaderStatus(status);
+  if (problems.length) throw new Error(`document reader ${name} ${version} broke the contract: ${problems.join("; ")}`);
+  return { name, version, source: "external", text_layer: status.text_layer, ocr: status.ocr };
+}
+
+/** Read through an external reader, and accept only a reading that meets the contract. */
+async function readExternally(external, request) {
+  const { name, version } = external.readerIdentity;
+  if (!externalReaderNamed) process.stderr.write(`document reader: ${name} ${version}\n`);
+  externalReaderNamed = true;
+  const reading = await external.readDocument(request);
+  const problems = validateDocumentReading(reading, { bytes: request.bytes });
+  if (problems.length) {
+    const more = problems.length > PROBLEMS_SHOWN ? `; and ${problems.length - PROBLEMS_SHOWN} more` : "";
+    throw new Error(`document reader ${name} ${version} broke the contract: ${problems.slice(0, PROBLEMS_SHOWN).join("; ")}${more}`);
+  }
+  return deepFreeze(reading);
+}
+
 /**
  * Read one document. `fileName` and `mediaType` are accepted as hints; the byte
- * signature decides the kind, and nothing here overrides it.
+ * signature decides the kind, and nothing here overrides it. The arguments and
+ * the reading are described in document_reader_contract.mjs; the `Impl` and
+ * `pdfLibraryVersion` arguments belong to the built-in reader and select it.
  */
 export async function readDocument({
   bytes,
@@ -345,6 +398,10 @@ export async function readDocument({
   const digest = sha256Hex(buf);
   if (sha256 && String(sha256).toLowerCase() !== digest) {
     throw new Error(`sha256 does not match the bytes: given ${sha256}, computed ${digest}`);
+  }
+  const external = BUILT_IN_ARGUMENTS.some((name) => arguments[0][name] !== undefined) ? null : await resolveDocumentReader();
+  if (external) {
+    return readExternally(external, { bytes: buf, sha256: digest, fileName, mediaType, label, cacheDir, ocr: { ...ocr, mode } });
   }
   const kind = detectFileKind(buf);
   if (kind === "pdf") {
