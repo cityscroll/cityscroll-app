@@ -72,6 +72,7 @@ class OptionalRefreshContractTest(unittest.TestCase):
         self.published: list[set[str]] = []
         self.commands: list[list[str]] = []
         self.receipt = {"status": "succeeded", "commands": [{"status": "succeeded"}]}
+        self.document_summary: dict | None = None
 
     def _execute(self, argv, *, cwd, timeout_s, **kwargs):
         self.commands.append(list(argv))
@@ -85,6 +86,8 @@ class OptionalRefreshContractTest(unittest.TestCase):
             })
             _write_documents(cwd, RUN_AT, f"refreshed-{len(self.seeds)}")
             Path(_flag(argv, "--receipt-out")).write_text(json.dumps(self.receipt), encoding="utf-8")
+            if self.document_summary is not None:
+                (cwd / assets.DOCUMENT_REFRESH_SUMMARY).write_text(json.dumps(self.document_summary), encoding="utf-8")
         elif argv[1] == "tools/publish_data_release.mjs":
             registry = json.loads(Path(_flag(argv, "--registry")).read_text(encoding="utf-8"))
             ids = {row["dataset_id"] for row in registry["datasets"]}
@@ -183,6 +186,17 @@ class OptionalRefreshContractTest(unittest.TestCase):
         self.assertEqual(raised.exception.metadata["step"].value, "refresh")
         self.assertEqual(self.published, [])
         self.assertFalse((self.scratch / "active").exists())
+
+    def test_the_published_step_names_the_document_reader_the_refresh_used(self) -> None:
+        self.document_summary = {"document_reader": {"name": "outside-reader", "version": "4", "source": "external"}}
+        self.assertEqual(self._refresh().metadata["document_reader"], "outside-reader 4 (external)")
+
+    def test_a_summary_left_by_an_earlier_run_is_not_reported(self) -> None:
+        # The candidate is copied from the worktree, old artifacts included.
+        stale = self.workspace / assets.DOCUMENT_REFRESH_SUMMARY
+        stale.parent.mkdir(parents=True, exist_ok=True)
+        stale.write_text(json.dumps({"document_reader": {"name": "old-reader", "version": "0", "source": "external"}}), encoding="utf-8")
+        self.assertEqual(self._refresh().metadata["document_reader"], "not recorded")
 
     def test_a_run_no_schedule_started_promises_no_refresh(self) -> None:
         self.tags = {}

@@ -144,6 +144,8 @@ R2_CATALOG = "ops/first-class-refresh/r2-data-plane-datasets.json"
 OPTIONAL_REFRESH_SCRATCH_SUFFIX = "-optional-refresh"
 PROCUREMENT_NOTICE_LISTINGS = "site/data/open_notice_document_listings.json"
 PROCUREMENT_DOCUMENTS = "site/data/procurement_documents.json"
+# Where the bid-document refresh writes its run summary, inside its checkout.
+DOCUMENT_REFRESH_SUMMARY = ".artifacts/open-procurement-documents-summary.json"
 
 
 def _optional_refresh_scratch(workspace: Path) -> Path:
@@ -1549,6 +1551,9 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
         artifacts.mkdir(exist_ok=True)
         receipt_path = artifacts / "optional-first-class-refresh.json"
         receipt_path.unlink(missing_ok=True)
+        # Copied from the worktree with the rest; only this run's summary may be read below.
+        document_summary = candidate / DOCUMENT_REFRESH_SUMMARY
+        document_summary.unlink(missing_ok=True)
         node = _node_bin(env)
         # Document and OCR caches must outlive the slot that rsync rebuilds.
         documents_staging = scratch / "procurement-documents-staging"
@@ -1578,7 +1583,7 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
         next_active.unlink(missing_ok=True)
         next_active.symlink_to(slot)
         next_active.replace(active)
-        return MaterializeResult(metadata={"status": "published"})
+        return MaterializeResult(metadata={"status": "published", "document_reader": _document_reader_used(document_summary)})
     except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
         # A warning in the step log reached nobody. Nothing depends on this
         # step, so failing it reports the run as failed after the publications
@@ -1591,6 +1596,14 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
             metadata={"status": "gap", "step": command, "reason": reason},
             allow_retries=False,
         ) from error
+
+
+def _document_reader_used(summary_path: Path) -> str:
+    """Which document reader the bid-document refresh says it read with."""
+    reader = (read_json_if_exists(summary_path) or {}).get("document_reader") or {}
+    if not reader.get("name"):
+        return "not recorded"
+    return f'{reader["name"]} {reader.get("version")} ({reader.get("source")})'
 
 
 def _forward_retirement_decision(env: dict[str, str]) -> str:
