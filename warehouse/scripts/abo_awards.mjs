@@ -1,10 +1,15 @@
 #!/usr/bin/env node
 // RC-4: checkpointed host-side collection and measured City Record -> ABO residual bridge.
+//
+// --registry-sources collects every authority the award-source registry maps into the same
+// per-authority cache, without running the residual measurement. The authority award context
+// builder (tools/build_authority_award_context.mjs) reads that cache; it has no fetch of its own.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { aboSources } from "../../worker/src/lib/external_award.mjs";
 import {
   buildAboResidualPayload,
   measureAboResidualJoin,
@@ -12,7 +17,7 @@ import {
 
 const REPO = resolve(import.meta.dirname, "../..");
 const DEFAULT_FIXTURE = resolve(REPO, "warehouse/fixtures/abo-awards-residual/labeled_sample.json");
-const DEFAULT_STAGE = resolve(REPO, "warehouse/raw/abo-awards-residual/latest");
+export const ABO_STAGE_DIR = resolve(REPO, "warehouse/raw/abo-awards-residual/latest");
 const DEFAULT_RECEIPT = resolve(REPO, "warehouse/receipts/abo_residual_latest.json");
 const DEFAULT_PAYLOAD = resolve(REPO, "site/data/abo_award_residual_lookup.json");
 const DEFAULT_WORKER_PAYLOAD = resolve(REPO, "worker/src/data/abo_award_residual_lookup.json");
@@ -20,17 +25,32 @@ const CITY_RECORD = "https://data.cityofnewyork.us/resource/dg92-zbpx.json";
 const ABO_RESOURCE = "https://data.ny.gov/resource/";
 const USER_AGENT = "CityScrollWarehouse/0.3 (+https://cityscroll.org; RC-4 ABO residual measurement)";
 const PAGE_SIZE = 1000;
+const REQUEST_TIMEOUT_MS = 60000;
+const BASE_FIELDS = Object.freeze([
+  "authority_name", "vendor_name", "procurement_description", "procurements",
+  "award_date", "contract_amount", "fiscal_year_end_date", "award_process", "type_of_procurement",
+]);
+// Only the state-authority report prints these columns; asking the other two for them is an error.
+const STATE_ONLY_FIELDS = Object.freeze([
+  "transaction_number", "number_of_bids_or_proposals_received", "vendor_is_a_mwbe",
+]);
+
+export function aboSourceFields(dataset) {
+  return dataset === "ehig-g5x3" ? [...BASE_FIELDS, ...STATE_ONLY_FIELDS] : [...BASE_FIELDS];
+}
 
 function parseArgs(argv) {
   const out = {
     fixture: false,
     fixturePath: DEFAULT_FIXTURE,
-    stageDir: DEFAULT_STAGE,
+    stageDir: ABO_STAGE_DIR,
     receipt: DEFAULT_RECEIPT,
     payload: DEFAULT_PAYLOAD,
     workerPayload: DEFAULT_WORKER_PAYLOAD,
     checkpoint: null,
     delayMs: 300,
+    registrySources: false,
+    refresh: false,
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -42,6 +62,8 @@ function parseArgs(argv) {
     else if (arg === "--worker-payload") out.workerPayload = resolve(argv[++i]);
     else if (arg === "--checkpoint") out.checkpoint = resolve(argv[++i]);
     else if (arg === "--polite-delay-ms") out.delayMs = Number(argv[++i]);
+    else if (arg === "--registry-sources") out.registrySources = true;
+    else if (arg === "--refresh") out.refresh = true;
     else if (arg === "--help" || arg === "-h") out.help = true;
     else throw new Error(`unknown argument: ${arg}`);
   }
@@ -75,6 +97,7 @@ async function readJson(path, fallback = null) {
 async function fetchJson(url) {
   const response = await fetch(url, {
     headers: { Accept: "application/json", "User-Agent": USER_AGENT },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
   if (response.status === 403) {
     throw new Error(`unattended collector refused (HTTP 403); stopped without retry: ${url}`);
@@ -87,7 +110,7 @@ function sq(value) {
   return String(value || "").replaceAll("'", "''");
 }
 
-function sourceSlug(dataset, authority) {
+export function sourceSlug(dataset, authority) {
   return `${dataset}-${String(authority).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 }
 
@@ -117,38 +140,86 @@ async function fetchFixedNotices(manifest, args, checkpoint) {
   });
 }
 
-async function fetchAuthorityRows(dataset, authority, args, checkpoint) {
+// Every report row for one authority, cached per source. Rows without an award date (purchases
+// made without a contract) are kept; callers that need dated awards filter them.
+export async function fetchAuthorityRows(dataset, authority, args, checkpoint) {
   const slug = sourceSlug(dataset, authority);
   const cachePath = resolve(args.stageDir, "source-cache", `${slug}.json`);
-  if (checkpoint.sources?.[slug]?.complete) {
+  const fields = aboSourceFields(dataset);
+  const fieldKey = fields.join(",");
+  const prior = checkpoint.sources?.[slug];
+  if (!args.refresh && prior?.complete && prior.fields === fieldKey && prior.undated_rows === true) {
     const cached = await readJson(cachePath);
     if (Array.isArray(cached)) return cached;
   }
 
-  const fields = [
-    "authority_name", "vendor_name", "procurement_description", "procurements",
-    "award_date", "contract_amount", "fiscal_year_end_date",
-  ];
-  if (dataset === "ehig-g5x3") fields.push("transaction_number");
   const rows = [];
   for (let offset = 0; ; offset += PAGE_SIZE) {
     const query = new URLSearchParams({
-      "$select": fields.join(","),
-      "$where": `authority_name='${sq(authority)}' AND award_date IS NOT NULL`,
-      "$order": "award_date DESC",
+      "$select": fieldKey,
+      "$where": `authority_name='${sq(authority)}'`,
+      "$order": "award_date DESC, :id",
       "$limit": String(PAGE_SIZE),
       "$offset": String(offset),
     });
     const page = await fetchJson(`${ABO_RESOURCE}${dataset}.json?${query}`);
+    if (!Array.isArray(page)) throw new Error(`source returned no row list: ${dataset} ${authority}`);
     rows.push(...page.map((row) => ({ ...row, dataset })));
+    const complete = page.length < PAGE_SIZE;
     checkpoint.sources ||= {};
-    checkpoint.sources[slug] = { rows: rows.length, next_offset: offset + page.length, complete: page.length < PAGE_SIZE };
+    checkpoint.sources[slug] = {
+      dataset,
+      authority,
+      rows: rows.length,
+      next_offset: offset + page.length,
+      complete,
+      fields: fieldKey,
+      undated_rows: true,
+      retrieved_at: complete ? new Date().toISOString() : null,
+    };
     await writeJson(cachePath, rows);
     await writeJson(args.checkpoint, checkpoint);
-    if (page.length < PAGE_SIZE) break;
+    if (complete) break;
     await wait(args.delayMs);
   }
   return rows;
+}
+
+// Collect every registry-mapped authority into the cache. A failure stops the run with the
+// failed source left incomplete in the checkpoint, so a reader never takes a partial pull as whole.
+export async function collectRegistrySources(args) {
+  const checkpoint = await readJson(args.checkpoint, { schema: "cityscroll.abo_award_checkpoint.v1", sources: {} });
+  const collected = [];
+  for (const source of aboSources()) {
+    const rows = await fetchAuthorityRows(source.dataset, source.authority, args, checkpoint);
+    collected.push({ dataset: source.dataset, authority: source.authority, rows: rows.length });
+    await wait(args.delayMs);
+  }
+  checkpoint.registry_sources_completed_at = new Date().toISOString();
+  await writeJson(args.checkpoint, checkpoint);
+  return { completed_at: checkpoint.registry_sources_completed_at, sources: collected };
+}
+
+// The cache as the collector left it, for every registry-mapped authority. Throws when a mapped
+// source was never collected in full, so a builder keeps its last good file.
+export async function readCachedRegistrySources({ stageDir = ABO_STAGE_DIR, checkpoint: checkpointPath } = {}) {
+  const checkpoint = await readJson(checkpointPath || resolve(stageDir, "checkpoint.json"));
+  if (!checkpoint?.sources) throw new Error("no collector checkpoint; run abo_awards.mjs --registry-sources first");
+  const sources = [];
+  for (const source of aboSources()) {
+    const slug = sourceSlug(source.dataset, source.authority);
+    const entry = checkpoint.sources[slug];
+    if (!entry?.complete || !entry.retrieved_at || entry.undated_rows !== true
+        || entry.fields !== aboSourceFields(source.dataset).join(",")) {
+      throw new Error(`collector cache is not complete for ${source.dataset} ${source.authority}`);
+    }
+    const rows = await readJson(resolve(stageDir, "source-cache", `${slug}.json`));
+    if (!Array.isArray(rows) || rows.length !== entry.rows) {
+      throw new Error(`collector cache does not match its checkpoint for ${source.dataset} ${source.authority}`);
+    }
+    sources.push({ dataset: source.dataset, authority: source.authority, retrieved_at: entry.retrieved_at, rows });
+  }
+  return sources;
 }
 
 async function loadLive(manifest, args) {
@@ -160,7 +231,11 @@ async function loadLive(manifest, args) {
   ]));
   const awards = [];
   for (const source of sources.values()) {
-    awards.push(...await fetchAuthorityRows(source.dataset, source.authority, args, checkpoint));
+    const rows = await fetchAuthorityRows(source.dataset, source.authority, args, checkpoint);
+    // The residual measurement reads dated awards only, as it always has.
+    for (const row of rows) {
+      if (row.award_date) awards.push(row);
+    }
     await wait(args.delayMs);
   }
   checkpoint.completed_at = new Date().toISOString();
@@ -302,7 +377,14 @@ function makeReceipt(input, measurement, args, inventory) {
 export async function main(argv = process.argv.slice(2)) {
   const args = parseArgs(argv);
   if (args.help) {
-    console.log("Usage: abo_awards.mjs [--from-fixture] [--stage-dir DIR] [--checkpoint FILE] [--polite-delay-ms 300]");
+    console.log("Usage: abo_awards.mjs [--from-fixture | --registry-sources] [--refresh] [--stage-dir DIR] [--checkpoint FILE] [--polite-delay-ms 300]");
+    return;
+  }
+  if (args.registrySources) {
+    if (args.fixture) throw new Error("--registry-sources collects live rows; it has no fixture mode");
+    // A scheduled collection always reads the source again rather than trusting an old cache.
+    const collected = await collectRegistrySources({ ...args, refresh: true });
+    console.log(JSON.stringify({ mode: "registry-sources", ...collected }));
     return;
   }
   const manifest = JSON.parse(await readFile(args.fixturePath, "utf8"));
