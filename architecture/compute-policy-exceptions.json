@@ -2629,6 +2629,100 @@
       "evidence_digest": "634129ffb873110dc12d1e654058d7edfd0f06cfdd0e293e26f12d0344bf5f91",
       "expires_at": "2027-12-31",
       "code_digest": "0c1548c6375cc821a64cce13504e100ca8dee0cff82b3edc6f39c20f09e783b7"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/stamp_static_assets.mjs",
+      "symbol": "stampStaticAssets",
+      "owner": "deployment-release",
+      "input_scale": {
+        "max_generations": 22,
+        "max_files": 1536,
+        "unit": "script and style files per code version, across the current and retained versions in one build"
+      },
+      "budget": {
+        "value": 10000,
+        "unit": "ms"
+      },
+      "rationale": "The stamp runs once per Pages build. It rewrites each script and style file once, then writes one copy for the current code version and for each version kept through the 26-hour grace period. Five samples used the built site tree (1,284 script and style files, 906 documents) and 21 earlier versions replayed from the busiest 26 hours on main between 2026-12-08 and 2026-12-22 (2026-12-15 to 2026-12-16). They wrote 27,989 files across 22 versions with a median of 4.9 s, under the 10 s budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "85dc0834857b53b70f69bd773e82f83dace3489bd86fae5c71f3f5b94317e8ed",
+          "revisions": {
+            "base": "origin/main@4142b16054d960204919ab4ab04d4156608cab6c",
+            "candidate": "convoy/fpl-app-versioned-static-files"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 457.328125,
+            "unit": "MiB"
+          },
+          "samples": [
+            4133.4349999999995,
+            4866.541959,
+            4517.563583,
+            5478.167082999999,
+            4927.5380000000005
+          ],
+          "median": 4866.541959
+        }
+      },
+      "evidence_digest": "f248dd2af3f8a7581b4daae43688a231173bdfc52e0e50cefefecdaf8d405661",
+      "expires_at": "2027-12-31",
+      "code_digest": "0cc86058cdbf523c638b6a58de793eb314d1264bc92674c856a577db2c7a1ebe"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_cloudflare_pages.mjs",
+      "symbol": "<module>",
+      "owner": "deployment-release",
+      "input_scale": {
+        "max_generations": 22,
+        "max_files": 1536,
+        "unit": "script and style files per code version, across the current and retained versions in one build"
+      },
+      "budget": {
+        "value": 10000,
+        "unit": "ms"
+      },
+      "rationale": "The build module calls the stamp once per build, after the site tree is assembled, and does not loop over files itself. Five further samples of that one call, on the same built tree and the same 21 earlier versions, had a median of 5.5 s, under the 10 s budget. The other build steps run as separate commands and are not counted.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "85dc0834857b53b70f69bd773e82f83dace3489bd86fae5c71f3f5b94317e8ed",
+          "revisions": {
+            "base": "origin/main@4142b16054d960204919ab4ab04d4156608cab6c",
+            "candidate": "convoy/fpl-app-versioned-static-files"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 455.78125,
+            "unit": "MiB"
+          },
+          "samples": [
+            5754.740124999999,
+            5524.231625,
+            6504.461625,
+            5244.549083,
+            3984.170708
+          ],
+          "median": 5524.231625
+        }
+      },
+      "evidence_digest": "dd27882504d29642527751d711a58aeaea6bf9b6c836ec67a567356c0a761a43",
+      "expires_at": "2027-12-31",
+      "code_digest": "2fac2dad4d46e47bb2e74417c96896e3579eacf33ccc30e6fce1e7552f87b32b"
     }
   ]
 }
