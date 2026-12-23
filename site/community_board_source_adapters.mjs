@@ -1570,13 +1570,64 @@ export function parsePdfCalendarSource(text, source = {}, options = {}) {
   return found;
 }
 
+function calendarExtract(value) {
+  if (value && typeof value === "object" && typeof value.text === "string") {
+    return {
+      text: value.text,
+      ocr_text: typeof value.ocr_text === "string" ? value.ocr_text : "",
+      ocr_pages: Array.isArray(value.ocr_pages) ? value.ocr_pages : [],
+    };
+  }
+  return { text: typeof value === "string" ? value : "", ocr_text: "", ocr_pages: [] };
+}
+
+const SCANNED_CALENDAR_NOTE = "This date was read from a scanned calendar. The official calendar governs.";
+
+function calendarMeetingKey(record) {
+  return `${record?.date || ""}|${String(record?.title || "").trim().toLowerCase()}`;
+}
+
+function markScannedCalendarMeetings(layerRecords, ocrRecords, { sourceUrl, ocrPages, textLayerEmpty }) {
+  const seen = new Set(layerRecords.map(calendarMeetingKey));
+  const marked = [];
+  for (const record of ocrRecords) {
+    if (seen.has(calendarMeetingKey(record))) continue;
+    seen.add(calendarMeetingKey(record));
+    marked.push({
+      ...record,
+      text_source: "ocr",
+      ocr_pages: [...ocrPages],
+      reminder_eligible: false,
+      calendar_text_layer_empty: textLayerEmpty,
+      scan_reading: {
+        text_source: "ocr",
+        ocr_pages: [...ocrPages],
+        source_url: sourceUrl,
+        note: SCANNED_CALENDAR_NOTE,
+      },
+    });
+  }
+  return [...layerRecords, ...marked];
+}
+
 async function harvestPdfCalendarRecords(payload, contentType, source, { fetchImpl, observedAt, receipt, limit, extractPdfText, committeeRegistry } = {}) {
   const extract = typeof extractPdfText === "function" ? extractPdfText : extractPdfTextFromBytes;
   const records = [];
   const ingest = async (bytes, recordUrl) => {
-    const text = await extract(bytes);
-    if (!clean(text, 80)) return;
-    records.push(...parsePdfCalendarSource(text, { ...source, record_url: recordUrl }, { observedAt, receipt, committeeRegistry }));
+    const extracted = calendarExtract(await extract(bytes));
+    const textLayerEmpty = !clean(extracted.text, 80);
+    if (textLayerEmpty && !clean(extracted.ocr_text, 80)) return;
+    const descriptor = { ...source, record_url: recordUrl };
+    const options = { observedAt, receipt, committeeRegistry };
+    const layer = textLayerEmpty ? [] : parsePdfCalendarSource(extracted.text, descriptor, options);
+    const scanned = clean(extracted.ocr_text, 80)
+      ? parsePdfCalendarSource(extracted.ocr_text, descriptor, options)
+      : [];
+    records.push(...markScannedCalendarMeetings(layer, scanned, {
+      sourceUrl: recordUrl,
+      ocrPages: extracted.ocr_pages,
+      textLayerEmpty,
+    }));
   };
   if (looksLikePdfBytes(payload, contentType)) {
     const bytes = typeof payload === "string" ? new TextEncoder().encode(payload) : payload;

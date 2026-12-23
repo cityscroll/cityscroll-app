@@ -16,7 +16,7 @@
       },
       "rationale": "Scanning one minutes document for tallies, dates, and resolution numbers that appear only in OCR text. Five samples of 200 passes over an 8,000-character pair stayed under 15 ms.",
       "expires_at": "2027-06-30",
-      "code_digest": "bac6d56a08cd820223018c46a9c77fd38e0a70048fbd897b23358d9707f80528",
+      "code_digest": "5eb96ff035489153c4f1bd632c9d4f8a5bb0de5d0c55ba19ba1783681e67dd72",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
@@ -669,7 +669,7 @@
       },
       "evidence_digest": "c82c1321f86d0e14e0562eedf62f582574122bca5c0ab6d0bdc3395b720d75c9",
       "expires_at": "2027-12-31",
-      "code_digest": "91595c59402380d5c4e8a329a628212a3996771825f02ab7cd8d67d82920cc67"
+      "code_digest": "46c8100c291c02aa0b94cbd35e8f9cd4e8b9f39cb36757f9494825b7e9b1c958"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3363,7 +3363,7 @@
       },
       "evidence_digest": "a393f0d9644e0a457e88747fd0a673d05967e34538b9c810a81b65467285b1b3",
       "expires_at": "2027-12-31",
-      "code_digest": "0011a0dbb20b760423aef7611c808bd08286af30706d4093fdba881dcf5cd2b5"
+      "code_digest": "9231d7419d593787157a621acd58d0bf1437e23973e2174e51ffe1dc278d1370"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3409,7 +3409,7 @@
       },
       "evidence_digest": "a393f0d9644e0a457e88747fd0a673d05967e34538b9c810a81b65467285b1b3",
       "expires_at": "2027-12-31",
-      "code_digest": "208816b3b107ba6c732197958127dff28ddc71cd3c6c1443d36ba2638d0a374e"
+      "code_digest": "d8cbc383093e09cebcc7dccfffc17f26e182e334aaeaf1c5916cd4859b98de57"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3455,7 +3455,7 @@
       },
       "evidence_digest": "3698686a1c635a136e83604d5fba560b2f7cf65b5a288f568926ed7fea1a53b2",
       "expires_at": "2027-12-31",
-      "code_digest": "86af3af69eea87ee3e9072cfcc49a9eef515452c4903885946b75e8a6eff4c73"
+      "code_digest": "1b81af63e4cbe6db861a3935f4c6aa18585d35d2bb60a978d20ff2baa8fa15c6"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3502,7 +3502,7 @@
       },
       "evidence_digest": "b288af9e2ed8ca564183c7cc05ec13a0d81dc578e53c3b3a1d43776b65d21328",
       "expires_at": "2027-12-31",
-      "code_digest": "23ea5e5e4e4ac997f5a19270f636ce63924bc9627d625a6fd3fae7d513f5982e"
+      "code_digest": "8d08c7534681177ca13728a8c1ea22d5da311ecf0d65dfa7942f42a5e7f38cdf"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3549,7 +3549,7 @@
       },
       "evidence_digest": "be7a3215667194d22ea5f2f13bcae000b237894e295b5456626fc795faa3f607",
       "expires_at": "2027-12-31",
-      "code_digest": "8231eb411e76d756c261983910d353ce5aa9173bd9380f9a683f1a5b4c7a8f03"
+      "code_digest": "1cacf2102d6e19fe22ea46c18eb2f148a2440fe70056c7963d16183d868c9070"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3596,7 +3596,7 @@
       },
       "evidence_digest": "b1ec035ba006f15d04bfd8f7d2565cc20a6e1df60e6d13de27bde1c4a0f75cdb",
       "expires_at": "2027-12-31",
-      "code_digest": "b54e6413d38975ce258b5a11d2979fad276ae318d92ab657b8473f34c26e7134"
+      "code_digest": "aedf38a3b7fc1272be3be9bdb46069485a985c95db7c84875f45f2fd7bdef664"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4449,7 +4449,7 @@
       },
       "evidence_digest": "3fc2c5c742c04861276eeecbdd528d180b3336764f777e4ebb319cb104fe9789",
       "expires_at": "2027-12-31",
-      "code_digest": "23076f259ba043bbaca1a40e956034990917d33ea59974f06331fc423cd4abf6"
+      "code_digest": "7fdef41e274bf51619a777f20b0fb71c5afe9828d7c00cba05b9fa13051dffd3"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4497,7 +4497,7 @@
       },
       "evidence_digest": "7cbe8f3f78493e72be33c72b38aa5276b98778fa305d022517fef4e3a8a10676",
       "expires_at": "2027-12-31",
-      "code_digest": "df64c4455a96b0750db099b59eca254cbd772d4cbf6124d9a92314e101f44cd4"
+      "code_digest": "126cc05e480308ecd4e4d5106d311523bb878c22d7140118d9bb86ec5860ad0b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4545,7 +4545,7 @@
       },
       "evidence_digest": "e3ac95902edd3670d1ccdcf3d6fcd803873598ae34ef12711db479d396019ba6",
       "expires_at": "2027-12-31",
-      "code_digest": "4c15d38ceecab22d0e02d3b661afb5f0daeee0ad226843c0986dfaf21eff49fe"
+      "code_digest": "7c702b101f0e2a7ec1579e56a98894cc94158aef8aae7e8fc96bc35e2efab95a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4593,7 +4593,7 @@
       },
       "evidence_digest": "b33803f75778ff7b5ffa55e003bcb9f0bdb2f286502d2ef0dd85c606c87da9cb",
       "expires_at": "2027-12-31",
-      "code_digest": "af5a75ccee6c9d7d37c6ec6abbbad0c1eb720af8e42d66dad340bccc2306e6f7"
+      "code_digest": "6160596f5212d1310d961968ed23f3de45d9d0d8c967751e553be75be5e38539"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4641,7 +4641,7 @@
       },
       "evidence_digest": "5365c794700dae2e688eec17385fbb505a268012a959b7042152203bb8c470d6",
       "expires_at": "2027-12-31",
-      "code_digest": "c482b99400f63a7156ed900128e3f9efb2996804e5e7dd2b02cf78bcb14a6206"
+      "code_digest": "cfe7d45a9aa2bae1ef8ea20a60ee088180275d86046ceba37bc60a803cf6b0a1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4689,7 +4689,7 @@
       },
       "evidence_digest": "f3fca71458a8039b5d871bc577b9b351650d789611abb581da62cfeee7191d86",
       "expires_at": "2027-12-31",
-      "code_digest": "b403df5d714a1af41d6ee636d287dd3efcecff1a0fb5aa5b1ef2d26697afd353"
+      "code_digest": "83ca61d94ac8f0571baa9af1fa8e6eae50f31dd6bb26b8dcf82047dcc12c625a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5546,6 +5546,141 @@
         }
       },
       "evidence_digest": "1719f4188d6716005def1a804112e530b9cf8b274d0467bf3925ccaaa57e1c67"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/pdf_calendar_text.mjs",
+      "symbol": "summarizeScannedCalendarReads",
+      "owner": "community-boards",
+      "input_scale": {
+        "max_records": 2000,
+        "unit": "scanned calendar meeting rows"
+      },
+      "budget": {
+        "value": 3,
+        "unit": "ms"
+      },
+      "rationale": "Counting scanned calendar meetings walks one already-built list of a few thousand rows during the offline calendar build. Five samples of 2,000 rows stayed well under the budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "bf5a9612fbeda797d2a86d95349572945a61440ba57bb6fd1d348debca455d6e",
+          "revisions": {
+            "candidate": "convoy/rm-cb-calendars uncommitted, bound by code_digest"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 31756656,
+            "unit": "bytes rss"
+          },
+          "samples": [
+            0.16454099999998562,
+            0.17708399999997937,
+            0.18383399999999028,
+            0.5415419999999926,
+            1.6498750000000086
+          ],
+          "median": 0.18383399999999028
+        }
+      },
+      "evidence_digest": "e60c7d124fba84efdbeab7e4c396a9bbbe16c20b6fbee0424e4eb11a80df229d",
+      "expires_at": "2027-12-31",
+      "code_digest": "9033bb064e67c540453a692df6ef2d60e1a921cf926bef1e2173d2311005bbf9"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_community_board_meeting_index.mjs",
+      "symbol": "extractExplicitCommitteeFromTitle",
+      "owner": "community-boards",
+      "input_scale": {
+        "max_titles": 2000,
+        "unit": "meeting titles"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "The meeting-index file is one compute unit to the policy scanner because a brace in a regular expression extends the unit. The callable title parser was measured over 2,000 titles. It runs only while building the meeting index.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "a77e81cdab033b2b9e0bfd24beba6a1a8760dff17179833c0ebafcb9d9a2d2e4",
+          "revisions": {
+            "candidate": "convoy/rm-cb-calendars uncommitted, bound by code_digest"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 33755744,
+            "unit": "bytes rss"
+          },
+          "samples": [
+            2.8256250000000023,
+            1.8500419999999735,
+            2.268292000000031,
+            2.2613339999999766,
+            1.1434580000000096
+          ],
+          "median": 2.2613339999999766
+        }
+      },
+      "evidence_digest": "d0ccb0ee67e4edbefe81f8428a301fdc8c9692b044a1ae01ee1444b117fe0e2f",
+      "expires_at": "2027-12-31",
+      "code_digest": "a2cc60cdcef1f71183dce1f458b114018b4dcb1fa34542bc28f6573900559892"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/community_board_source_adapters.mjs",
+      "symbol": "htmlDocumentRecords",
+      "owner": "community-boards",
+      "input_scale": {
+        "max_documents": 1,
+        "unit": "one community-board HTML page"
+      },
+      "budget": {
+        "value": 15,
+        "unit": "ms"
+      },
+      "rationale": "The source-adapter file is one compute unit to the policy scanner because a brace in a regular expression extends the unit. The public page fetch that contains the calendar harvest was measured on one small HTML page with no PDF body. It runs during the offline board refresh, not on a resident read.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "39eae795182d87daf84ae6d1c83097378fe7522add6e99ef9eaf31f78243eba9",
+          "revisions": {
+            "candidate": "convoy/rm-cb-calendars uncommitted, bound by code_digest"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 34771600,
+            "unit": "bytes rss"
+          },
+          "samples": [
+            1.956124999999986,
+            6.456874999999968,
+            9.635333000000003,
+            6.8865410000000224,
+            4.5618330000000356
+          ],
+          "median": 6.456874999999968
+        }
+      },
+      "evidence_digest": "1b5d5aa5264ecfac61a0d6d58743a4a9d037189901573f30414104e4378b9f09",
+      "expires_at": "2027-12-31",
+      "code_digest": "68615706f16561bbb9a1ed7dc2cbcbd5d842933d8ed36776a70c4f23572744d9"
     }
   ]
 }

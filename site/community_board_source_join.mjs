@@ -344,6 +344,12 @@ export function promoteCommunityBoardHostsMeetingEdge(observation = {}, options 
         : [...COMMUNITY_BOARD_HOSTS_MEETING_CONTRACT.required_evidence])
       : [],
     publication_basis: native ? COMMUNITY_BOARD_NATIVE_PUBLICATION_BASIS : null,
+    ...(record?.text_source === "ocr" ? {
+      text_source: "ocr",
+      ocr_pages: record.ocr_pages || [],
+      scan_reading: record.scan_reading || null,
+      reminder_eligible: false,
+    } : {}),
   };
 }
 
