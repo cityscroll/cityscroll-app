@@ -1,0 +1,35 @@
+{
+  "schema": "cityscroll.compute-policy-evidence.v1",
+  "scope": "One offline weekly refresh and directory verification per sample on Node 22.23.3. Timed from refreshLobbyingFilings through checkLobbyingFilingsDir, including page parsing, writing and hashing. Each run started with an empty output directory and a fixed clock at 2026-12-23T00:00:00.000Z. No network time included.",
+  "input": "Clone the first test/fixtures/lobbying_filings/source_rows.json row for i = 0 through 89999. Set :id, registration_id and periodic_id to String(i), client_id to String(i % 5000), client_name to Acme Housing followed by a space and client_id, report_year to String(2021 + floor(i / 15000)), and repeat lobbyist_targets 32 times. Hash the concatenated JSON.stringify page arrays of 5000 rows each, excluding the empty terminal page.",
+  "output": {
+    "filings": 90000,
+    "clients": 5000,
+    "shards": 256,
+    "index_and_shard_bytes": 220279773
+  },
+  "measurement": {
+    "method": "within_budget",
+    "unit": "ms",
+    "revisions": {
+      "candidate": "e965c4c74835f2b1c2556cd7535aa99a68db78a6"
+    },
+    "engine_counts": {
+      "javascript": 1
+    },
+    "errors": 0,
+    "samples": [
+      3734.546,
+      3587.02,
+      4364.745,
+      4104.166,
+      3243.626
+    ],
+    "median": 3734.546,
+    "peak_memory": {
+      "value": 908336,
+      "unit": "KiB"
+    },
+    "input_digest": "f6d589d25ddaf1e4e0878b2eefe753fee46cb87c56f3305a6993bad35d1b4bc3"
+  }
+}
