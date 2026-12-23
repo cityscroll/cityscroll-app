@@ -276,7 +276,10 @@
         "vendor_name",
         "procurement_description",
         "award_date",
-        "contract_amount"
+        "contract_amount",
+        "fiscal_year_end_date",
+        "award_process",
+        "type_of_procurement"
       ]
     },
     {
@@ -290,7 +293,10 @@
         "vendor_name",
         "procurement_description",
         "award_date",
-        "contract_amount"
+        "contract_amount",
+        "fiscal_year_end_date",
+        "award_process",
+        "type_of_procurement"
       ]
     },
     {
@@ -304,7 +310,12 @@
         "vendor_name",
         "procurement_description",
         "award_date",
-        "contract_amount"
+        "contract_amount",
+        "fiscal_year_end_date",
+        "award_process",
+        "type_of_procurement",
+        "number_of_bids_or_proposals_received",
+        "vendor_is_a_mwbe"
       ]
     },
     {

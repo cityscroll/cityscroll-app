@@ -881,12 +881,15 @@
         "vendor_name",
         "procurement_description",
         "award_date",
-        "contract_amount"
+        "contract_amount",
+        "fiscal_year_end_date",
+        "award_process",
+        "type_of_procurement"
       ],
       "max_stale_days": 550,
-      "publisher_cadence": "Publisher cadence not stated in dataset metadata",
-      "product_freshness": "Checked weekly; the last good cache is retained if the upstream request fails.",
-      "used_for": "Authority-scoped recent-award context for mapped local-authority profiles. RC-4 stopped the notice-level residual bridge below threshold.",
+      "publisher_cadence": "Annually",
+      "product_freshness": "Checked weekly; the last good cache is retained if the upstream request fails. The per-authority award context file is rebuilt weekly from a full read of each mapped authority's report rows and keeps its last good copy when a read fails; the State posts each fiscal year once, so its newest year can be more than a year old.",
+      "used_for": "Authority-scoped recent-award context for mapped local-authority profiles, and the per-authority fiscal-year award counts in authority_award_context.json. RC-4 stopped the notice-level residual bridge below threshold.",
       "join_measurement": {
         "observed_on": "2026-08-04",
         "bridge_scope": "Aggregate across the three ABO procurement tables and 50 authority-stratified City Record residual notices.",
@@ -910,6 +913,14 @@
         "receipt": "site/data/abo_award_sources/verification_receipts/abo_residual_2026-08-04.json"
       },
       "code_references": [
+        {
+          "path": "warehouse/scripts/abo_awards.mjs",
+          "contains": "collectRegistrySources"
+        },
+        {
+          "path": "tools/lib/authority_award_context.mjs",
+          "contains": "8w5p-k45m"
+        },
         {
           "path": "external_awards.js",
           "contains": "8w5p-k45m"
@@ -952,12 +963,15 @@
         "vendor_name",
         "procurement_description",
         "award_date",
-        "contract_amount"
+        "contract_amount",
+        "fiscal_year_end_date",
+        "award_process",
+        "type_of_procurement"
       ],
       "max_stale_days": 550,
-      "publisher_cadence": "Publisher cadence not stated in dataset metadata",
-      "product_freshness": "Checked weekly; the last good cache is retained if the upstream request fails.",
-      "used_for": "Authority-scoped recent-award context for mapped local-development-corporation profiles. RC-4 stopped the notice-level residual bridge below threshold.",
+      "publisher_cadence": "Annually",
+      "product_freshness": "Checked weekly; the last good cache is retained if the upstream request fails. The per-authority award context file is rebuilt weekly from a full read of each mapped authority's report rows and keeps its last good copy when a read fails; the State posts each fiscal year once, so its newest year can be more than a year old.",
+      "used_for": "Authority-scoped recent-award context for mapped local-development-corporation profiles, and the per-authority fiscal-year award counts in authority_award_context.json. RC-4 stopped the notice-level residual bridge below threshold.",
       "join_measurement": {
         "observed_on": "2026-08-04",
         "bridge_scope": "Aggregate across the three ABO procurement tables and 50 authority-stratified City Record residual notices.",
@@ -981,6 +995,14 @@
         "receipt": "site/data/abo_award_sources/verification_receipts/abo_residual_2026-08-04.json"
       },
       "code_references": [
+        {
+          "path": "warehouse/scripts/abo_awards.mjs",
+          "contains": "collectRegistrySources"
+        },
+        {
+          "path": "tools/lib/authority_award_context.mjs",
+          "contains": "d84c-dk28"
+        },
         {
           "path": "external_awards.js",
           "contains": "d84c-dk28"
@@ -1023,12 +1045,17 @@
         "vendor_name",
         "procurement_description",
         "award_date",
-        "contract_amount"
+        "contract_amount",
+        "fiscal_year_end_date",
+        "award_process",
+        "type_of_procurement",
+        "number_of_bids_or_proposals_received",
+        "vendor_is_a_mwbe"
       ],
       "max_stale_days": 550,
-      "publisher_cadence": "Publisher cadence not stated in dataset metadata",
-      "product_freshness": "Checked weekly; the last good cache is retained if the upstream request fails.",
-      "used_for": "Authority-scoped recent-award context for mapped state-authority profiles, including the MTA. RC-4 stopped the notice-level residual bridge below threshold.",
+      "publisher_cadence": "Annually",
+      "product_freshness": "Checked weekly; the last good cache is retained if the upstream request fails. The per-authority award context file is rebuilt weekly from a full read of each mapped authority's report rows and keeps its last good copy when a read fails; the State posts each fiscal year once, so its newest year can be more than a year old.",
+      "used_for": "Authority-scoped recent-award context for mapped state-authority profiles, including the MTA, and the per-authority fiscal-year award counts in authority_award_context.json. RC-4 stopped the notice-level residual bridge below threshold.",
       "join_measurement": {
         "observed_on": "2026-08-04",
         "bridge_scope": "Aggregate across the three ABO procurement tables and 50 authority-stratified City Record residual notices.",
@@ -1052,6 +1079,14 @@
         "receipt": "site/data/abo_award_sources/verification_receipts/abo_residual_2026-08-04.json"
       },
       "code_references": [
+        {
+          "path": "warehouse/scripts/abo_awards.mjs",
+          "contains": "collectRegistrySources"
+        },
+        {
+          "path": "tools/lib/authority_award_context.mjs",
+          "contains": "ehig-g5x3"
+        },
         {
           "path": "external_awards.js",
           "contains": "ehig-g5x3"
@@ -7255,6 +7290,44 @@
       "resident_stale_behavior": "Do not present solicitation counts, response windows or registered-contract medians as current after the hard maximum age.",
       "resident_unavailable_behavior": "Show each figure as unavailable with its reason. Never read a missing file or a missing agency as zero notices or zero contracts.",
       "production_evidence_field": "first_class.agency_procurement_history_by_agency"
+    },
+    {
+      "id": "authority-award-context",
+      "public_artifact_path": "site/data/authority_award_context.json",
+      "primary_routes": [
+        "/browse/",
+        "/browse/contracts/"
+      ],
+      "source_contract_id": "abo-local-authorities",
+      "acquisition_command": [
+        "node",
+        "warehouse/scripts/abo_awards.mjs",
+        "--registry-sources"
+      ],
+      "owning_builder": "tools/build_authority_award_context.mjs",
+      "builder_command": [
+        "node",
+        "tools/build_authority_award_context.mjs"
+      ],
+      "dependent_materializers": [
+        "tools/build_source_health_observations.mjs"
+      ],
+      "normal_refresh_cadence_hours": 168,
+      "cadence_justification": "The State posts each authority's procurement report once a year, after its fiscal year closes. A weekly full read picks up the new year within days of posting and stays far inside the publisher's cadence.",
+      "warning_age_hours": 2160,
+      "hard_maximum_age_hours": 4320,
+      "vintage_fields": [
+        "retrieved_at",
+        "generated_at"
+      ],
+      "population_fields": [
+        "count",
+        "authorities"
+      ],
+      "last_known_good_behavior": "A read that fails, stops part-way, finds no mapped authority, or would write a file over its byte bound exits before anything is written, so the last good file stays.",
+      "resident_stale_behavior": "After the hard maximum age do not present the award counts as the State's latest report; each block keeps its own fiscal year end date and retrieval time.",
+      "resident_unavailable_behavior": "Leave authority award context out. Never read a missing file or a missing authority as no awards, and never attach a row to a City Record listing.",
+      "production_evidence_field": "first_class.authority_award_context"
     },
     {
       "id": "agency-demand-hierarchy",
