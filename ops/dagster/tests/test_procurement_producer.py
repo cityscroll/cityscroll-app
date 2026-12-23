@@ -258,7 +258,11 @@ class ProcurementProducerChainTest(unittest.TestCase):
         points = next(index for index, row in enumerate(joined) if "build_land_project_map_points.mjs" in row)
         self.assertLess(land, points)
         catalog = next(command for command in chain.commands if "--skip-group-members" in command)
-        for dataset_id in (*assets.LAND_LINKED_DATASET_IDS, *assets.WORKTREE_RETAINED_DATASET_IDS):
+        for dataset_id in (
+            *assets.LAND_LINKED_DATASET_IDS,
+            *assets.WORKTREE_RETAINED_DATASET_IDS,
+            *assets.CIVIC_UNBUILT_DATASET_IDS,
+        ):
             self.assertIn(dataset_id, catalog)
         self.assertIn("person-votes-lookup", assets.WORKTREE_RETAINED_DATASET_IDS)
 
@@ -343,6 +347,10 @@ class ProcurementProducerChainTest(unittest.TestCase):
         self.assertEqual(
             [row["status"] for row in result.metadata["source_acquisition_results"].value],
             ["acquisition_not_advanced", "published", "not_due"],
+        )
+        self.assertEqual(
+            result.metadata["skipped_unbuilt_datasets"].value,
+            list(assets.CIVIC_UNBUILT_DATASET_IDS),
         )
 
     def test_unreadable_active_release_fails_the_catalog_step(self) -> None:

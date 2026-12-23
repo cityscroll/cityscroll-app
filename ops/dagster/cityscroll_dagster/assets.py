@@ -127,6 +127,12 @@ WORKTREE_RETAINED_DATASET_IDS = (
     "staffing-exams",
     "exam-sources",
 )
+# Registered datasets this job never writes. The hosted and warehouse refresh
+# build them. Publishing from this staging tree finds no input and stops the
+# catalog, so later datasets and the source-acquisition step never run.
+CIVIC_UNBUILT_DATASET_IDS = (
+    "agency-mwbe-contract-share",
+)
 R2_CATALOG = "ops/first-class-refresh/r2-data-plane-datasets.json"
 # The optional refresh builds beside the staging worktree. Its `active` link
 # names the last generation whose publication was verified.
@@ -1241,8 +1247,11 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
                 node, "tools/publish_data_release.mjs", *r2_args,
                 "--skip-group-members",
                 "--skip-dataset", PARCEL_DATASET,
-                *[arg for dataset_id in (*LAND_LINKED_DATASET_IDS, *WORKTREE_RETAINED_DATASET_IDS)
-                  for arg in ("--skip-dataset", dataset_id)],
+                *[arg for dataset_id in (
+                    *LAND_LINKED_DATASET_IDS,
+                    *WORKTREE_RETAINED_DATASET_IDS,
+                    *CIVIC_UNBUILT_DATASET_IDS,
+                ) for arg in ("--skip-dataset", dataset_id)],
                 *(["--skip-published-source-acquisitions"] if production else []),
             ],
             cwd=workspace,
@@ -1312,6 +1321,7 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
             "r2_published": MetadataValue.bool(published),
             "duration_s": MetadataValue.float(duration_s),
             "source_acquisition_results": MetadataValue.json(acquisition_results),
+            "skipped_unbuilt_datasets": MetadataValue.json(list(CIVIC_UNBUILT_DATASET_IDS)),
         }
     )
 
