@@ -3,8 +3,8 @@
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
   "rule_version": "agency-demand-hierarchy-v1",
-  "generated_at": "2026-12-22T16:06:56.790Z",
-  "as_of": "2026-12-22",
+  "generated_at": "2026-12-23T14:25:23.563Z",
+  "as_of": "2026-12-23",
   "discipline_names": [
     "Tech & IT",
     "Design, Creative & Media",
@@ -65,9 +65,9 @@
     "open_city_record": {
       "path": "site/data/money_open_solicitations.json",
       "schema": "cityscroll.money_open_solicitations.v1",
-      "as_of": "2026-12-22",
-      "generated_at": "2026-12-22T16:06:56.790Z",
-      "count": 206,
+      "as_of": "2026-12-23",
+      "generated_at": "2026-12-23T14:25:23.563Z",
+      "count": 205,
       "state": "available"
     },
     "open_passport": {
@@ -98,12 +98,12 @@
     "history_24m": {
       "path": "site/data/agency_procurement_history_by_agency.json",
       "schema": "cityscroll.agency_procurement_history_by_agency.v1",
-      "as_of": "2026-12-22",
-      "generated_at": "2026-12-22T16:00:11.908Z",
+      "as_of": "2026-12-23",
+      "generated_at": "2026-12-23T14:19:39.304Z",
       "window": {
         "months": 24,
-        "start_inclusive": "2024-12-22",
-        "end_exclusive": "2026-12-22"
+        "start_inclusive": "2024-12-23",
+        "end_exclusive": "2026-12-23"
       },
       "agencies": 86,
       "state": "available"
@@ -131,14 +131,14 @@
   },
   "totals": {
     "agencies": 88,
-    "open_cr": 206,
+    "open_cr": 205,
     "open_pp": 49,
-    "open_total": 255,
+    "open_total": 254,
     "disciplines": {
       "Construction & Trades": 130,
       "Consulting & Prof. Services": 21,
       "Design, Creative & Media": 4,
-      "Goods & Equipment": 32,
+      "Goods & Equipment": 31,
       "Human Services": 51,
       "Tech & IT": 17
     },
@@ -147,7 +147,7 @@
       "ll63": 9035,
       "ll1_mwbe": 2832
     },
-    "notices_24m": 1881,
+    "notices_24m": 1886,
     "history_agencies": 86,
     "agencies_with_open": 39,
     "agencies_with_planned": 43
@@ -161,12 +161,12 @@
         "ADMINISTRATION FOR CHILDREN'S SERVICES",
         "Administration for Children's Services"
       ],
-      "open_cr": 1,
+      "open_cr": 2,
       "open_pp": 1,
-      "open_total": 2,
+      "open_total": 3,
       "disciplines": {
         "Construction & Trades": 0,
-        "Consulting & Prof. Services": 1,
+        "Consulting & Prof. Services": 2,
         "Design, Creative & Media": 0,
         "Goods & Equipment": 0,
         "Human Services": 0,
@@ -1077,8 +1077,8 @@
         "ll63": 43,
         "ll1_mwbe": 31
       },
-      "notices_24m": 18,
-      "median_window_days": 36.5,
+      "notices_24m": 19,
+      "median_window_days": 35,
       "pay_median_days": 122,
       "pay_state": "measured",
       "pay_n": 111,
@@ -1454,12 +1454,12 @@
         "Department of Environmental Protection",
         "Environmental Protection"
       ],
-      "open_cr": 11,
+      "open_cr": 9,
       "open_pp": 1,
-      "open_total": 12,
+      "open_total": 10,
       "disciplines": {
-        "Construction & Trades": 11,
-        "Consulting & Prof. Services": 1,
+        "Construction & Trades": 10,
+        "Consulting & Prof. Services": 0,
         "Design, Creative & Media": 0,
         "Goods & Equipment": 0,
         "Human Services": 0,
@@ -1470,7 +1470,7 @@
         "ll63": 260,
         "ll1_mwbe": 133
       },
-      "notices_24m": 171,
+      "notices_24m": 172,
       "median_window_days": 36,
       "pay_median_days": null,
       "pay_state": "over_6_months",
@@ -1641,14 +1641,14 @@
       "aliases": [
         "Housing Authority"
       ],
-      "open_cr": 14,
+      "open_cr": 13,
       "open_pp": 0,
-      "open_total": 14,
+      "open_total": 13,
       "disciplines": {
         "Construction & Trades": 7,
         "Consulting & Prof. Services": 4,
         "Design, Creative & Media": 0,
-        "Goods & Equipment": 3,
+        "Goods & Equipment": 2,
         "Human Services": 0,
         "Tech & IT": 0
       },
@@ -1657,7 +1657,7 @@
         "ll63": 0,
         "ll1_mwbe": 0
       },
-      "notices_24m": 267,
+      "notices_24m": 268,
       "median_window_days": 34,
       "pay_median_days": null,
       "pay_state": "unavailable",
@@ -2124,11 +2124,11 @@
         "Health and Hospitals Corporation",
         "NYC Health + Hospitals"
       ],
-      "open_cr": 14,
+      "open_cr": 15,
       "open_pp": 0,
-      "open_total": 14,
+      "open_total": 15,
       "disciplines": {
-        "Construction & Trades": 9,
+        "Construction & Trades": 10,
         "Consulting & Prof. Services": 3,
         "Design, Creative & Media": 0,
         "Goods & Equipment": 0,
@@ -2389,7 +2389,7 @@
         "ll63": 1824,
         "ll1_mwbe": 32
       },
-      "notices_24m": 46,
+      "notices_24m": 47,
       "median_window_days": 35,
       "pay_median_days": 93,
       "pay_state": "measured",
@@ -2599,7 +2599,7 @@
         "ll63": 0,
         "ll1_mwbe": 0
       },
-      "notices_24m": 130,
+      "notices_24m": 131,
       "median_window_days": 12,
       "pay_median_days": null,
       "pay_state": "unavailable",

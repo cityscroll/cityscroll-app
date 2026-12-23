@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.public_source_health.v1",
-  "generated_at": "2026-12-19T11:59:45.428Z",
+  "generated_at": "2026-12-23T14:25:27.828Z",
   "available": true,
   "source_count": 71,
   "sources": [
@@ -418,8 +418,10 @@
       "expected_cadence": "CFB disclosure deadlines: January/July outside election years, more frequent near elections; Open Data republication is as needed",
       "mode": "periodic",
       "health": {
-        "status": "Healthy",
-        "reason_codes": [],
+        "status": "Delayed",
+        "reason_codes": [
+          "publisher-clock-stale"
+        ],
         "clocks": {
           "publisher_updated": {
             "at": "2025-12-19T15:24:13.000Z",
@@ -838,7 +840,7 @@
             "basis": "cityscroll_acquisition"
           },
           "cityscroll_serving": {
-            "at": "2026-12-16T03:17:54.142Z",
+            "at": "2026-12-23T14:25:27.828Z",
             "state": "KNOWN",
             "basis": "cityscroll_materialization"
           }
