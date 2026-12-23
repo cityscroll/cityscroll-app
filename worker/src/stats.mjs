@@ -40,6 +40,7 @@ import {
   unavailablePublicSearchUsage,
 } from "./lib/public_search_usage.mjs";
 import { isTestSubscriber, signupChannelFromRecord, SIGNUP_CHANNELS } from "./lib/subscriptions.mjs";
+import { meterKey } from "./lib/usage.mjs";
 import servedCoverage from "../../site/data/served_coverage_snapshot.json" with { type: "json" };
 
 // Same key as alerts.mjs DIGEST_RUN_LATEST_KEY — kept local so /stats does not import the
@@ -368,7 +369,7 @@ export async function handlePrivateStats(req, env, options = {}) {
       sumStat(env.ALERT_STATE, "feed", WINDOW_DAYS, now),
       sumStat(env.ALERT_STATE, "batch", WINDOW_DAYS, now),
       sumStat(env.ALERT_STATE, "share", WINDOW_DAYS, now),
-      readInt(env.NL_METER, `nl:${today}`),
+      readInt(env.NL_METER, meterKey(today)),
       readStatAllTime(env.ALERT_STATE, "digest"),
       readAllCategoryStats(env.ALERT_STATE, "digest"),
       readStatAllTime(env.NL_METER, "nl_search"),

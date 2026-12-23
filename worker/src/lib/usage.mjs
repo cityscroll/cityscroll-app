@@ -3,7 +3,7 @@
 //
 // /usage reports cityscroll-worker's Anthropic (Claude Haiku) spend by reading the NL_METER
 // KV day-counters that /nl already increments — shared surface-cap key format
-// `m:nl:<YYYY-MM-DD>`, with a legacy `nl:<YYYY-MM-DD>` fallback during migration.
+// `m:nl:<YYYY-MM-DD>`.
 // Cost is an ESTIMATE: call count × a fixed per-call token
 // estimate × current Haiku per-token prices. It is NOT billed usage.
 
@@ -50,12 +50,6 @@ function dayStr(d) {
 // The NL_METER key for a UTC day string.
 export function meterKey(day) {
   return `m:nl:${day}`;
-}
-
-// /nl used this private key before it adopted the shared meter primitive. Keep reads
-// compatible with counters written immediately before the migration.
-export function legacyMeterKey(day) {
-  return `nl:${day}`;
 }
 
 // The N most-recent UTC day strings ending at `now` (index 0 = today).

@@ -34,12 +34,11 @@ test("401 with wrong key", async () => {
   assert.equal(r.status, 401);
 });
 
-test("correct counts + estimate with a seeded NL_METER (?key=)", async () => {
-  const now = new Date();
-  const [today, yday] = lastNDays(now, 2);
+test("correct counts + estimate with a seeded NL_METER (?key=)", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-07-02T15:00:00Z") });
   const env = {
     USAGE_KEY: SECRET,
-    NL_METER: kv({ [`nl:${today}`]: "10", [`nl:${yday}`]: "5" }),
+    NL_METER: kv({ "m:nl:2026-07-02": "10", "m:nl:2026-07-01": "5" }),
   };
   const r = await handleUsage(get(`https://w/usage?key=${SECRET}`), env);
   assert.equal(r.status, 200);

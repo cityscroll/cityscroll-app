@@ -1380,7 +1380,7 @@
       "binding": "NL_METER",
       "prefixes": [
         {
-          "prefix": "nl:",
+          "prefix": "m:nl:",
           "semantics": "Per-day natural-language search call counts."
         },
         {

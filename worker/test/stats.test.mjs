@@ -220,13 +220,15 @@ test("private stats preserve all-time totals and category breakdowns", async () 
     "stats:cat:digest:land": "12",
   });
   const nlMeter = fakeKV({
+    "m:nl:2026-07-02": "7",
     "stats:alltime:nl_search": "9",
     "stats:cat:nl_search:money": "9",
   });
   const env = { ALERT_STATE: alertState, NL_METER: nlMeter, SUBS: fakeKV() };
-  const res = await handlePrivateStats(new Request("https://api.cityscroll.org/admin/stats"), env);
+  const res = await handlePrivateStats(new Request("https://api.cityscroll.org/admin/stats"), env, { now: NOW });
   assert.equal(res.status, 200);
   const body = await res.json();
+  assert.equal(body.nl_search.calls_today, 7);
 
   // Existing 7-day/today shape is untouched — additive only (last_run is the cron receipt).
   assert.deepEqual(Object.keys(body.digests).sort(), ["by_category", "catch_up_last_run", "catch_up_sent_all_time", "catch_up_sent_today", "lagging_subs", "last_run", "sent_all_time", "sent_last7d", "sent_today"]);
