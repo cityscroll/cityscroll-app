@@ -124,11 +124,6 @@ function normalizeGovernedPath(raw) {
   return null;
 }
 
-/** @deprecated Prefer normalizeGovernedPath; kept for callers that import the old name. */
-function normalizeSiteDataPath(raw) {
-  return normalizeGovernedPath(raw);
-}
-
 function lineNumberAt(source, index) {
   let line = 1;
   for (let i = 0; i < index && i < source.length; i += 1) {
@@ -233,11 +228,6 @@ function extractGovernedPaths(text) {
     out.push(`site/data/${match[1]}`);
   }
   return out;
-}
-
-/** @deprecated Prefer extractGovernedPaths. */
-function extractSiteDataPaths(text) {
-  return extractGovernedPaths(text);
 }
 
 /**
@@ -512,11 +502,6 @@ export function empiricalProvenanceFiles(policy, rootDir = ROOT) {
     absolute: resolve(rootDir, rel),
     relative: rel.replaceAll("\\", "/"),
   }));
-}
-
-/** @deprecated Prefer discoverGovernedTestFiles; kept as alias for callers. */
-export function scopedTestFiles(policy, rootDir = ROOT) {
-  return defaultScanTargets(policy, rootDir);
 }
 
 export function defaultScanTargets(policy, rootDir = ROOT) {
