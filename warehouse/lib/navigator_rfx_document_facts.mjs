@@ -1307,7 +1307,10 @@ export function projectNavigatorDocumentFacts({
   ensureFactsState(state);
   const cacheKey = projectionCacheKey(extraction.extraction_key);
   const started = nowMilliseconds();
-  const cached = state.fact_projections.get(cacheKey);
+  // Pending OCR shares its key with the finished extraction, so that reading
+  // is neither reused nor stored.
+  const pending = Boolean(extraction.ocr_pending_pages?.length);
+  const cached = pending ? undefined : state.fact_projections.get(cacheKey);
   const projection = cached?.projection || readNavigatorDocumentFacts({
     document,
     pages: extraction.pages,
@@ -1318,7 +1321,7 @@ export function projectNavigatorDocumentFacts({
   if (cacheHit) state.fact_cache_hits += 1;
   else state.fact_projection_runs += 1;
   const storedBytes = cached?.stored_bytes ?? Buffer.byteLength(JSON.stringify(projection));
-  if (!cached) state.fact_projections.set(cacheKey, Object.freeze({ cache_key: cacheKey, projection, stored_bytes: storedBytes }));
+  if (!cached && !pending) state.fact_projections.set(cacheKey, Object.freeze({ cache_key: cacheKey, projection, stored_bytes: storedBytes }));
   const latencyMs = Math.max(0, nowMilliseconds() - started);
   const receipt = Object.freeze({
     rules_version: NAVIGATOR_DOCUMENT_FACTS_VERSION,
