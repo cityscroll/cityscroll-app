@@ -129,6 +129,7 @@ function parseArgs(argv) {
     tier2OllamaUrl: null,
     tier2Model: DEFAULT_TIER2_MODEL,
     tier2MaxExistingFacts: 4,
+    tier2LeadsOut: null,
   };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
@@ -161,6 +162,9 @@ function parseArgs(argv) {
         throw new Error(`--tier2-max-existing-facts must be a non-negative integer, got ${JSON.stringify(value)}`);
       }
       options.tier2MaxExistingFacts = parsed;
+      index += 1;
+    } else if (arg === "--tier2-leads-out" && value) {
+      options.tier2LeadsOut = path.resolve(value);
       index += 1;
     } else if (arg === "--listings" && value) {
       options.listingsPath = path.resolve(value);
@@ -203,6 +207,9 @@ function parseArgs(argv) {
     }
   }
   options.stagingDir ??= defaultStagingDir();
+  if (options.tier2OllamaUrl && !options.tier2LeadsOut) {
+    throw new Error("--tier2-ollama-url requires --tier2-leads-out <file>. The model pass only writes review leads and does not change published bid-document rows.");
+  }
   return options;
 }
 
@@ -969,12 +976,16 @@ export async function refreshOpenProcurementDocuments({
   tier2OllamaUrl = null,
   tier2Model = DEFAULT_TIER2_MODEL,
   tier2MaxExistingFacts = 4,
+  tier2LeadsOut = null,
   fetchImpl = globalThis.fetch,
   httpGet = null,
   extractor = null,
   pdfLibraryVersion = null,
   nowIso = () => new Date().toISOString(),
 } = {}) {
+  if (tier2OllamaUrl && !tier2LeadsOut) {
+    throw new Error("--tier2-ollama-url requires --tier2-leads-out <file>. The model pass only writes review leads and does not change published bid-document rows.");
+  }
   if (enableOcr && !ocrPageImpl) assertOcrBinariesAvailable();
   const listingsArtifact = JSON.parse(readFileSync(listingsPath, "utf8"));
   const { rfpIds, cityRecordTargets, subjectsByNoticeId } = selectCorroboratedOpenTargets(listingsArtifact, { maxTargets });
@@ -1012,8 +1023,8 @@ export async function refreshOpenProcurementDocuments({
   const totalTargets = rfpIds.length + cityRecordTargets.length;
   let ocrPagesRun = 0;
   let tier2ModelCalls = 0;
-  let tier2FactsAdded = 0;
-  let tier2EventsAdded = 0;
+  let tier2LeadsAccepted = 0;
+  let tier2LeadsWritten = 0;
 
   const extractorVersion = enableOcr
     ? `${PDF_EXTRACTOR_VERSION}${SELECTIVE_OCR_EXTRACTOR_SUFFIX}`
@@ -1126,7 +1137,13 @@ export async function refreshOpenProcurementDocuments({
       }
     }
 
+    const tier2LeadDocuments = [];
+    const tier2RejectionReasons = {};
     if (tier2OllamaUrl && observedShards.size > 0) {
+      const noticeIdByShard = new Map();
+      for (const [noticeId, subject] of subjectsByNoticeId) {
+        noticeIdByShard.set(String(subject.rfp_id), noticeId);
+      }
       const pagesBySha = new Map();
       for (const extraction of state.extractions.values()) {
         if (extraction?.extraction_key?.sha256 && Array.isArray(extraction.pages)) {
@@ -1136,14 +1153,10 @@ export async function refreshOpenProcurementDocuments({
       for (const [shardId, shard] of observedShards.entries()) {
         const shardFactsCount = (shard.rows || []).reduce((acc, r) => acc + (r.facts || []).length, 0);
         if (shardFactsCount > tier2MaxExistingFacts) continue;
-        const updatedRows = [];
         for (const row of shard.rows || []) {
           // Cells are not prose, so the model never sees a spreadsheet.
           const pages = row.file_kind === "spreadsheet" ? null : pagesBySha.get(row.sha256);
-          if (!pages || (row.facts || []).length >= 4) {
-            updatedRows.push(row);
-            continue;
-          }
+          if (!pages || (row.facts || []).length >= 4) continue;
           const t2 = await extractTier2VerifiedFromPages({
             sha256: row.sha256,
             label: row.label,
@@ -1157,20 +1170,34 @@ export async function refreshOpenProcurementDocuments({
             fetchImpl,
           });
           tier2ModelCalls += t2.modelCalls;
-          tier2FactsAdded += t2.facts.length;
-          tier2EventsAdded += t2.events.length;
-          if (t2.facts.length || t2.events.length) {
-            updatedRows.push({
-              ...row,
-              facts: [...(row.facts || []), ...t2.facts],
-              events: [...(row.events || []), ...t2.events],
-            });
-          } else {
-            updatedRows.push(row);
+          const candidates = t2.leads || [];
+          tier2LeadsWritten += candidates.length;
+          for (const lead of candidates) {
+            if (lead.outcome === "accepted") tier2LeadsAccepted += 1;
+            else tier2RejectionReasons[lead.outcome] = (tier2RejectionReasons[lead.outcome] || 0) + 1;
           }
+          tier2LeadDocuments.push({
+            notice_id: noticeIdByShard.get(String(shardId)) || null,
+            label: row.label || null,
+            sha256: row.sha256 || null,
+            candidates,
+          });
         }
-        observedShards.set(shardId, { ...shard, rows: updatedRows });
       }
+    }
+    if (tier2OllamaUrl) {
+      mkdirSync(path.dirname(path.resolve(tier2LeadsOut)), { recursive: true });
+      writeFileSync(path.resolve(tier2LeadsOut), stableJson({
+        schema: "cityscroll.tier2_document_leads.v1",
+        documents: tier2LeadDocuments,
+        summary: {
+          documents_read: tier2LeadDocuments.length,
+          model_calls: tier2ModelCalls,
+          candidates: tier2LeadsWritten,
+          accepted: tier2LeadsAccepted,
+          rejection_reasons: tier2RejectionReasons,
+        },
+      }));
     }
 
     for (const extraction of state.extractions.values()) {
@@ -1238,8 +1265,8 @@ export async function refreshOpenProcurementDocuments({
     ocr_pages_given_up: ocrPagesGivenUp,
     ocr_documents_pending: ocrDocumentsPending,
     tier2_model_calls: tier2ModelCalls,
-    tier2_facts_added: tier2FactsAdded,
-    tier2_events_added: tier2EventsAdded,
+    tier2_leads_accepted: tier2LeadsAccepted,
+    tier2_leads_written: tier2LeadsWritten,
     cache_files_discarded: cacheFilesDiscarded,
     shards_kept_after_fetch_failure: shardsKept.fetch_failure,
     shards_kept_after_ocr_regression: shardsKept.ocr_regression,
