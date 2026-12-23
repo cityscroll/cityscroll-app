@@ -221,6 +221,7 @@ warehouse/fixtures/zap-projects/sample.csv
 warehouse/lib/attachment_tables_extract.py
 warehouse/lib/attachment_text_extract.py
 warehouse/lib/checkbook_census_acquisition.mjs
+warehouse/lib/checkbook_http.mjs
 warehouse/lib/document_processing.mjs
 warehouse/lib/navigator_rfx_document_facts.mjs
 warehouse/lib/navigator_rfx_documents.mjs
