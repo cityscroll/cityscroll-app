@@ -101,6 +101,7 @@ async function main() {
       client_count: manifest.client_count,
       repeated_pairs: manifest.repeated_filing_check.repeated_pairs,
       rows_superseded: manifest.repeated_filing_check.rows_superseded,
+      target_coverage: manifest.target_coverage,
       largest_file_bytes: Math.max(manifest.index.bytes, ...manifest.shards.map((shard) => shard.bytes)),
     }));
   } catch (error) {
