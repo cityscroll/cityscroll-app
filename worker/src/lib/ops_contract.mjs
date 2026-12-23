@@ -806,7 +806,7 @@ export const KV_NAMESPACES = Object.freeze([
   {
     binding: "NL_METER",
     prefixes: [
-      { prefix: "nl:", semantics: "Per-day natural-language search call counts." },
+      { prefix: "m:nl:", semantics: "Per-day natural-language search call counts." },
       { prefix: "stats:", semantics: "All-time / category NL search counters when used." },
     ],
   },
