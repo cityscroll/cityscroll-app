@@ -1057,6 +1057,7 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "community-board-minutes-scorecard",
       "community-board-money-comparison",
       "community-board-payment-actuals",
+      "council-expense-funding",
       "district-activity",
       "dob-cofo-lookup",
       "doing-business-warehouse-lookup",
@@ -1123,6 +1124,9 @@ test("a release-group member may stop its Git commits; other derived datasets ma
   const filings = live.datasets.find((dataset) => dataset.dataset_id === "lobbying-filings");
   assert.equal(filings.tier, "staged");
   assert.equal(filings.publish, false, "the weekly artifact has no published release yet");
+  const funding = live.datasets.find((dataset) => dataset.dataset_id === "council-expense-funding");
+  assert.equal(funding.tier, "staged");
+  assert.equal(funding.publish, false, "the weekly funding build is retained as an artifact");
 
   const pilot = live.datasets.find((dataset) => dataset.dataset_id === "shared-procurement-read-model");
   const bare = { datasets: [{ ...pilot, git_commit: false }] };

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the organization index (site/data/organization_index.json + site/data/organization_index/)
-// from committed artifacts only: the engine's vendor-bearing read models, the SBS certified business
+// from retained artifacts only: the engine's vendor-bearing read models, the SBS certified business
 // directory and the bulk register shards (IRS EO BMF NY, NYS DOL contractor registry, SCA prequalified
 // firms). No network.
 //
@@ -9,7 +9,8 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readEngineSources, readSbsDirectory, registerContributions } from "./lib/organization_index_sources.mjs";
+import { councilExpenseFundingContributions, readEngineSources, readSbsDirectory, registerContributions } from "./lib/organization_index_sources.mjs";
+import { FUNDING_DIR, readCouncilExpenseFunding } from "./lib/council_expense_funding.mjs";
 import { buildIndex, checkFiles, MANIFEST_PATH, DIR, STEMS_PATH } from "./lib/organization_index_build.mjs";
 import { vendorStem } from "../entity_resolution/normalizers/vendor_stem.mjs";
 import { isRegisterIdShard, recordsFromRegisterShard } from "../entity_resolution/registers/shard_records.mjs";
@@ -53,6 +54,14 @@ export function buildFromRepository(root = ROOT) {
     const r = readRegisterRecords(site, reg);
     for (const c of registerContributions(r.records)) contributions.push(c);
     receipts[reg] = r.receipt;
+  }
+  const funding = join(root, FUNDING_DIR);
+  if (existsSync(funding)) {
+    const { manifest, rows } = readCouncilExpenseFunding(funding);
+    for (const contribution of councilExpenseFundingContributions(rows)) contributions.push(contribution);
+    receipts.council_expense_funding = {
+      path: `${FUNDING_DIR}/manifest.json`, rows: manifest.rows, collected_at: manifest.observed_at,
+    };
   }
   const built = buildIndex(contributions, {
     built_from: "committed artifacts",

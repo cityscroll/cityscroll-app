@@ -4918,6 +4918,66 @@
       }
     },
     {
+      "id": "council-expense-funding",
+      "name": "City Council expense funding awards",
+      "owner": "New York City Council",
+      "status": "live",
+      "scope": "warehouse",
+      "kind": "xlsx",
+      "landing_page": "https://rnd.council.nyc.gov/expense_funding/",
+      "endpoint": "https://rnd.council.nyc.gov/src/assets/excelFund/funded_disclosure_FY2027.xlsx",
+      "required_fields": [
+        "fiscal_year",
+        "mocs_id",
+        "source",
+        "council_member",
+        "legal_name",
+        "tax_id",
+        "status",
+        "amount",
+        "agency",
+        "program_name",
+        "purpose",
+        "fiscal_conduit",
+        "fiscal_conduit_tax_id"
+      ],
+      "publisher_cadence": "Workbooks by fiscal year, revised as the Council updates award disclosures",
+      "product_freshness": "A weekly refresh checks the workbooks for fiscal 2022 through the latest year listed here. The manifest lists every workbook read. If a workbook fails validation or cannot be downloaded, the refresh preserves the last verified copy and records the failure.",
+      "used_for": "Award totals by fiscal year, sponsor and agency, and organization lookup by published tax ID.",
+      "code_references": [
+        {
+          "path": "tools/build_council_expense_funding.mjs",
+          "contains": "refreshCouncilExpenseFunding"
+        },
+        {
+          "path": "tools/lib/read_council_expense_funding.py",
+          "contains": "read_workbook"
+        },
+        {
+          "path": "tools/build_organization_index.mjs",
+          "contains": "councilExpenseFundingContributions"
+        },
+        {
+          "path": ".github/workflows/council-expense-funding-refresh.yml",
+          "contains": "council-expense-funding-source-health"
+        }
+      ],
+      "delivery_tier": "inline-at-build",
+      "freshness_contract": {
+        "mode": "periodic",
+        "max_stale_days": 14,
+        "clock_basis": "checked_acquired",
+        "acquisition_cadence_days": 7,
+        "serving_max_age_days": null,
+        "serve_contract_id": null
+      },
+      "health_policy": {
+        "public_visibility": "backstage-only",
+        "backstage_detail": "receipts-and-errors",
+        "relationship_coverage": "separate"
+      }
+    },
+    {
       "id": "procurement-codes-nyc-commodity-directory",
       "name": "NYC commodity classification directory",
       "owner": "NYC Mayor's Office of Contract Services",

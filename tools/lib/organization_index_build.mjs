@@ -15,7 +15,7 @@ import { vendorStem } from "../../entity_resolution/normalizers/vendor_stem.mjs"
 import {
   SOURCES, SOURCE_IDS, SOURCE_BY_ID, SOURCE_BY_CODE,
   INDEX_SCHEMA, ENTRY_SHARD_SCHEMA, ID_SHARD_SCHEMA, STEMS_SCHEMA, MANIFEST_PATH, DIR, STEMS_PATH, DEFAULT_LIMITS,
-  IDENTIFIER_SOURCES, keyBucket, stemTokens, decodeEntry, sourceMask,
+  IDENTIFIER_SOURCES, identifierLookupKind, keyBucket, stemTokens, decodeEntry, sourceMask,
 } from "../../site/organization_index_contract.mjs";
 import { withheldNameNote } from "./organization_name_withholding.mjs";
 
@@ -143,7 +143,7 @@ export function buildIndex(contributions, meta = {}, limits = DEFAULT_LIMITS) {
   let idCount = 0;
   entries.forEach((e, ordinal) => {
     for (const [code, b] of Object.entries(e.x)) {
-      const kind = IDENTIFIER_SOURCES[SOURCE_BY_CODE[code].id];
+      const kind = identifierLookupKind(SOURCE_BY_CODE[code].id);
       if (!kind) continue;
       for (const id of b.i || []) {
         const key = `${kind}:${id}`;

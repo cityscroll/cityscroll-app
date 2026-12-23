@@ -178,3 +178,17 @@ export function registerContributions(records) {
   }
   return out;
 }
+
+/** Index the recipient's published tax ID as a lookup. Name stems remain the grouping key. */
+export function councilExpenseFundingContributions(rows) {
+  return rows.map((row) => {
+    const taxId = text(row.tax_id).trim();
+    const ein = /^(?:\d{9}|\d{2}-\d{7})$/.test(taxId) ? taxId.replace("-", "") : null;
+    return contribution("council_expense_funding", {
+      name: row.legal_name,
+      ref: ein,
+      amount: row.amount,
+      agency: row.agency_id,
+    });
+  });
+}

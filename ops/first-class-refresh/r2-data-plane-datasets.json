@@ -1584,6 +1584,23 @@
       ]
     },
     {
+      "dataset_id": "council-expense-funding",
+      "tier": "staged",
+      "git_commit": false,
+      "publish": false,
+      "paths": [
+        "site/data/council_expense_funding"
+      ],
+      "owner_files": [
+        "tools/build_council_expense_funding.mjs",
+        "tools/lib/council_expense_funding.mjs",
+        "tools/lib/read_council_expense_funding.py",
+        "tools/build_organization_index.mjs",
+        "tools/lib/organization_index_sources.mjs",
+        "site/organization_index_contract.mjs"
+      ]
+    },
+    {
       "dataset_id": "lobbying-filings",
       "tier": "staged",
       "git_commit": false,

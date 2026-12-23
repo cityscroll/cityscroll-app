@@ -114,7 +114,7 @@ function observation(overrides = {}) {
 
 test("canonical contracts declare structured freshness and public/backstage health policy", () => {
   const registry = loadSourceContracts();
-  assert.equal(registry.contracts.length, 76);
+  assert.equal(registry.contracts.length, 77);
   assert.deepEqual(validateSourceContracts(registry), []);
   for (const source of registry.contracts) {
     assert.ok(source.freshness_contract, source.id);
@@ -390,16 +390,27 @@ test("shared observations retain credential-safe backstage run detail", () => {
   }]);
 });
 
-test("committed observations are canonical, complete, and generated from receipts", () => {
+test("committed observations and the staged funding receipt cover every registered source", () => {
   const registry = loadSourceContracts();
   const projection = JSON.parse(readFileSync(
     new URL("../site/data/source_health_observations.json", import.meta.url),
     "utf8",
   ));
   assert.deepEqual(validateSourceHealthProjection(registry, projection), []);
-  assert.equal(projection.observations.length, registry.contracts.length);
+  const root = fileURLToPath(new URL("../", import.meta.url));
+  const fundingId = "council-expense-funding";
+  const fundingPath = "docs/evidence/council-expense-funding-acquisition.json";
+  const inputs = loadSourceHealthInputs(root, registry);
+  const funding = inputs.warehouseReceipts.find((row) => row.source_id === fundingId && row.path === fundingPath);
+  assert.ok(funding, "the staged source has a verified acquisition receipt");
+  const rebuilt = buildSourceHealthObservations(registry, { ...inputs, asOf: funding.observed_at });
+  const observation = rebuilt.observations.find((row) => row.source_id === fundingId);
+  assert.ok(observation.operator.acquisition_receipts.some((receipt) =>
+    receipt.status === "succeeded" && receipt.content_hash === funding.content_hash));
+  const covered = new Set(projection.observations.map((row) => row.source_id));
+  covered.add(funding.source_id);
   assert.deepEqual(
-    projection.observations.map((row) => row.source_id),
+    [...covered].sort(),
     [...registry.contracts.map((source) => source.id)].sort(),
   );
   assert.ok(projection.observations.some((row) => row.evidence.length > 0));

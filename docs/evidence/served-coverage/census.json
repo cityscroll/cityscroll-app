@@ -2,8 +2,8 @@
   "schema": "cityscroll.served_coverage_census.v1",
   "purpose": "Disposition of every registered source contract against the served product, and the served-population evidence behind each published coverage unit. Not a served artifact: this is the receipt the public snapshot is derived from.",
   "registry": {
-    "reviewed_registry_size": 76,
-    "observed_registry_size": 76,
+    "reviewed_registry_size": 77,
+    "observed_registry_size": 77,
     "changed": false
   },
   "disposition_vocabulary": [
@@ -15,7 +15,7 @@
   "disposition_counts": {
     "publicly_represented": 19,
     "context_only": 37,
-    "not_served": 9,
+    "not_served": 10,
     "unresolved": 11
   },
   "served_units": [
@@ -710,6 +710,19 @@
             "evidence_vintage": "2026-05-26T00:00:00.000Z"
           }
         ]
+      }
+    },
+    {
+      "source_id": "council-expense-funding",
+      "name": "City Council expense funding awards",
+      "disposition": "not_served",
+      "reason": "The weekly workflow retains Council funding awards as build artifacts for downstream materialization.",
+      "evidence": {
+        "registry": {
+          "status": "live",
+          "delivery_tier": "inline-at-build",
+          "used_for": "Award totals by fiscal year, sponsor and agency, and organization lookup by published tax ID."
+        }
       }
     },
     {

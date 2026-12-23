@@ -518,6 +518,7 @@ test("committed historical and pointer sources never inherit another source's ag
   const publicProjection = JSON.parse(readFileSync(new URL("../site/data/source_health_public.json", import.meta.url)));
   const byId = new Map(observations.observations.map((row) => [row.source_id, row]));
   for (const source of registry.contracts) {
+    if (!["historical", "pointer"].includes(source.freshness_contract.mode)) continue;
     const row = byId.get(source.id);
     assert.ok(row, source.id);
     if (source.freshness_contract.mode === "historical") {

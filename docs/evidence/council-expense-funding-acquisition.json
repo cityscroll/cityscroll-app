@@ -1,0 +1,15 @@
+{
+  "schema": "cityscroll.source_acquisition_receipt.v1",
+  "source_id": "council-expense-funding",
+  "source_contract_id": "council-expense-funding",
+  "run_id": "council-expense-funding:2026-12-23T12:13:06.148Z",
+  "observed_at": "2026-12-23T12:13:06.148Z",
+  "status": "succeeded",
+  "clock_kind": "acquisition",
+  "publisher_clock_basis": null,
+  "publisher_updated_at": null,
+  "content_hash": "2c394e79f6584b04d1ec98c39bead5a7d6f40212f1aed6e788f5916cfa66a307",
+  "retained_fiscal_years": [],
+  "failed_fiscal_years": [],
+  "source_row_count": 66621
+}

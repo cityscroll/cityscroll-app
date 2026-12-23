@@ -1088,6 +1088,48 @@
       ]
     },
     {
+      "id": "council-expense-funding",
+      "kind": "xlsx",
+      "identifier": "src/assets/excelFund/funded_disclosure_FY2027.xlsx",
+      "response_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "observed_on": "2026-12-23",
+      "headers": [
+        "MOCS ID#",
+        "Fiscal Year",
+        "Source",
+        "Council Member",
+        "Legal Name",
+        "Tax ID",
+        "Status",
+        "Amount",
+        "Agency",
+        "Program Name",
+        "Grantee Street Address 1",
+        "Grantee Street Address 2",
+        "City",
+        "State",
+        "Postal Code",
+        "Purpose of Funds",
+        "Fiscal Conduit",
+        "Fiscal Conduit EIN"
+      ],
+      "fields": [
+        "fiscal_year",
+        "mocs_id",
+        "source",
+        "council_member",
+        "legal_name",
+        "tax_id",
+        "status",
+        "amount",
+        "agency",
+        "program_name",
+        "purpose",
+        "fiscal_conduit",
+        "fiscal_conduit_tax_id"
+      ]
+    },
+    {
       "id": "procurement-codes-nyc-commodity-directory",
       "kind": "xlsx",
       "identifier": "assets/mocs/downloads/PASSPort/learning-to-use-passport/NYCCommodityClassificationDirectory.xlsx",

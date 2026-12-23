@@ -42,7 +42,7 @@ export const SNAPSHOT_SCHEMA = "cityscroll.served_coverage_snapshot.v1";
 export const CENSUS_SCHEMA = "cityscroll.served_coverage_census.v1";
 
 /** The registry size this census was reviewed against. A change is reported, never absorbed. */
-export const REVIEWED_REGISTRY_SIZE = 76;
+export const REVIEWED_REGISTRY_SIZE = 77;
 
 export { SERVED_UNITS, DECLARED_DISPOSITIONS };
 
@@ -262,6 +262,7 @@ const DECLARED_DISPOSITIONS = Object.freeze({
   "city-council-meetings-open-data": ["not_served", "Registry status is disabled and the contract records no current product output for modern notice detail."],
   "oath-trial-calendar": ["publicly_represented", "OATH trial sessions are served through the shared meetings calendar, detail, and search surfaces."],
   "citywide-payroll": ["unresolved", "Serves title and pay history in the staffing experience, but no first-class served-population artifact declares this contract as its source, so no served count is established."],
+  "council-expense-funding": ["not_served", "The weekly workflow retains Council funding awards as build artifacts for downstream materialization."],
   "civil-service-list-certification": ["context_only", "Certification edges between exams and agency identities; exams are counted once as their own record unit."],
   "civil-service-titles": ["context_only", "Canonical title-code identities backing the alias registry; an identity registry is not a served record unit."],
   "dcas-annual-exam-outcomes": ["context_only", "Aggregate post-cycle outcomes joined onto exam cards; exams are counted once as their own record unit."],
