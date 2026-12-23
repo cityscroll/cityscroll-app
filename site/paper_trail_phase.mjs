@@ -11,6 +11,8 @@
  * chainHTML / paperTrailPhaseHTML.
  */
 
+import { phaseStates } from "./phase_state_kernel.mjs";
+
 export const PAPER_TRAIL_PHASE_SCHEMA_VERSION = 1;
 
 /**
@@ -220,6 +222,15 @@ export function buildPaperTrailPhaseView(chain, opened, opts = {}) {
   }
   if (!currentPhaseId) currentPhaseId = "solicitation";
   const currentIdx = phaseOrder.indexOf(currentPhaseId);
+  const materialPhaseIds = phaseOrder.filter((id) => (byPhase.get(id) || []).length);
+  const phaseStateById = Object.fromEntries(
+    phaseStates({
+      order: phaseOrder,
+      current: currentPhaseId,
+      material: materialPhaseIds,
+      rule: "strict",
+    }).map((row) => [row.id, row.state]),
+  );
 
   const phases = phaseOrder.map((id) => {
     const meta = PAPER_TRAIL_PHASE_META[id];
@@ -229,15 +240,7 @@ export function buildPaperTrailPhaseView(chain, opened, opts = {}) {
       .map((n) => isoDate(n.start_date))
       .filter(Boolean)
       .sort();
-    let state = "future";
-    const idx = phaseOrder.indexOf(id);
-    if (notices.length) {
-      if (id === currentPhaseId) state = "current";
-      else if (idx < currentIdx) state = "passed";
-      else state = "future";
-    } else if (idx < currentIdx) {
-      state = "passed";
-    }
+    const state = phaseStateById[id];
     return {
       id,
       short: meta.short,
