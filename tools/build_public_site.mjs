@@ -5,10 +5,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import {
-  discoverClientModuleGraph,
-  repositoryRelativePath,
-} from "./client_module_graph.mjs";
+import { discoverClientModuleGraph } from "./client_module_graph.mjs";
 import { assertGeneratedOutputs } from "./generation_output_guard.mjs";
 import { publicSiteSourceRoot, walkPublicSitePayload } from "./lib/public_site_payload.mjs";
 
@@ -67,10 +64,9 @@ function publishClientCapabilityModules(sourceDir, siteSource, siteDir) {
     throw new Error(`Client module graph has missing source modules: ${graph.missing.join(", ")}`);
   }
 
-  for (const { sourcePath } of graph.modules.values()) {
-    const repositoryPath = repositoryRelativePath(sourcePath, sourceDir);
-    if (!repositoryPath?.startsWith("capabilities/") && !repositoryPath?.startsWith("site/")) continue;
-    const destinationPath = join(siteDir, repositoryPath);
+  for (const [urlPath, { sourcePath }] of graph.modules.entries()) {
+    if (!urlPath.startsWith("/capabilities/") && !urlPath.startsWith("/site/")) continue;
+    const destinationPath = join(siteDir, ...urlPath.slice(1).split("/"));
     mkdirSync(dirname(destinationPath), { recursive: true });
     cpSync(sourcePath, destinationPath);
   }

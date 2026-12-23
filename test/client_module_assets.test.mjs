@@ -39,6 +39,11 @@ test("public site build publishes capability modules reached by client code", as
     ], { cwd: REPOSITORY_ROOT, encoding: "utf8" });
     assert.equal(result.status, 0, result.stderr);
     assert.ok(existsSync(join(siteDir, "capabilities/federated_search.mjs")));
+    assert.equal(
+      existsSync(join(siteDir, "site/official_influence.mjs")),
+      false,
+      "top-level site/*.mjs modules already served at /<file> must not be duplicated under _site/site/",
+    );
     const graph = discoverClientModuleGraph({ rootDir: siteDir });
     assert.ok(graph.modules.has("/capabilities/federated_search.mjs"));
     assert.deepEqual(graph.missing, []);
