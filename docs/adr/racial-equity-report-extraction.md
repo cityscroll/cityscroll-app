@@ -88,10 +88,9 @@ real per-field schema, an extraction pipeline, and page/span/region evidence.
      via `buildExtractedField({ abstained: true, abstention_reason })`,
      always naming why.
    Page/table quality is assessed via LDP-33's `assessPageQuality`
-   (`warehouse/lib/document_processing.mjs`) -- this card adds no OCR engine
-   of its own; a page with no text layer and no OCR engine available is
-   reported `measured: false` and its fields abstain, exactly as LDP-33
-   already documents.
+   (`warehouse/lib/document_processing.mjs`). A page the reader did not
+   read is reported `measured: false` and its fields abstain. Text read
+   from a scan stays marked as a scan.
 
 7. **One envelope per document, always.** `assembleRacialEquityReportEnvelope`
    builds a full envelope from one `land_use_filing_document` record and one

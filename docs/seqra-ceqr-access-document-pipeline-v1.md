@@ -70,12 +70,13 @@ flattens a PDF's text into one blob for the T1 attachment-search tier and
 explicitly puts OCR out of scope. This card needs per-page text, because a
 citation has to point at one page, so this module keeps the same
 pypdf-when-available / honest-skip convention but preserves page boundaries.
-No OCR engine (tesseract or otherwise) exists anywhere in this repository's
-dependency set; a page with no PDF text layer is reported
-`ocr_required: true, ocr_attempted: false`, and
-`warehouse/lib/seqra_document_extraction.mjs#assessPageQuality` reports
-`measured: false` with an explicit reason rather than fabricating a quality
-score for a page nothing has actually read (card acceptance A3).
+Environmental review PDFs are read by the shared document reader. A page
+with no text layer is read by OCR when the run's page budget allows it, and
+that page is marked as read from a scan. A page the reader could not read
+stays not read, with the reason, and is not given a quality score
+(card acceptance A3). A number taken only from a scanned page is published
+with that mark and is not a threshold decision unless the same value also
+appears in a text-layer page.
 
 For a page that does have text -- from a real text layer today, or from OCR
 once a later card wires an engine -- `measureExtractionQuality` scores it on

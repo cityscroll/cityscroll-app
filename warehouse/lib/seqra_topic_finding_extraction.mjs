@@ -137,7 +137,7 @@ function extractorConfidence({ headingMatchesTopic, pageQualityState }) {
 export function extractTopicFindingsFromPage({ pageNumber, text, context } = {}) {
   if (!Number.isInteger(pageNumber) || pageNumber < 1) throw new Error(`pageNumber must be a positive integer, got ${JSON.stringify(pageNumber)}`);
   requireNonEmptyString(text, "text");
-  const { documentKey, documentType, reviewKey, fetchId, contentHash, rawObjectPath, manualVintageId = null, pageQualityState = "high", observedAt, extractorVersion = SEQRA_TOPIC_EXTRACTOR_VERSION } = context ?? {};
+  const { documentKey, documentType, reviewKey, fetchId, contentHash, rawObjectPath, manualVintageId = null, pageQualityState = "high", pageMethod = "text_layer", observedAt, extractorVersion = SEQRA_TOPIC_EXTRACTOR_VERSION } = context ?? {};
   requireNonEmptyString(documentKey, "context.documentKey");
   requireNonEmptyString(documentType, "context.documentType");
   requireNonEmptyString(reviewKey, "context.reviewKey");
@@ -169,8 +169,7 @@ export function extractTopicFindingsFromPage({ pageNumber, text, context } = {})
           const numericMatch = thresholdPatterns.map((cfg) => ({ cfg, match: cfg.pattern.exec(sentence) })).find((entry) => entry.match);
           if (numericMatch && manualVintageId) {
             const normalizedValue = normalizedThresholdValue(numericMatch.match, numericMatch.cfg);
-            findings.push(
-              buildTopicFinding({
+            const finding = buildTopicFinding({
                 reviewKey,
                 documentKey,
                 documentType,
@@ -191,8 +190,8 @@ export function extractTopicFindingsFromPage({ pageNumber, text, context } = {})
                 extractorVersion,
                 confidence,
                 observedAt,
-              }),
-            );
+              });
+            findings.push(pageMethod === "ocr" ? { ...finding, reading_method: "ocr" } : finding);
             continue;
           }
           // A threshold cue with no resolvable numeric fact under the
@@ -201,27 +200,26 @@ export function extractTopicFindingsFromPage({ pageNumber, text, context } = {})
           // never filled in from a different vintage's definition.
         }
 
-        findings.push(
-          buildTopicFinding({
-            reviewKey,
-            documentKey,
-            documentType,
-            findingType,
-            technicalTopic: topic,
-            pageNumber,
-            sectionHeading: heading,
-            tableOrFigureId,
-            evidenceExcerpt,
-            fetchId,
-            contentHash,
-            rawObjectPath,
-            manualVintageId: findingType === "threshold_comparison" ? manualVintageId : null,
-            extractorType: SEQRA_TOPIC_EXTRACTOR_TYPE,
-            extractorVersion,
-            confidence,
-            observedAt,
-          }),
-        );
+        const finding = buildTopicFinding({
+          reviewKey,
+          documentKey,
+          documentType,
+          findingType,
+          technicalTopic: topic,
+          pageNumber,
+          sectionHeading: heading,
+          tableOrFigureId,
+          evidenceExcerpt,
+          fetchId,
+          contentHash,
+          rawObjectPath,
+          manualVintageId: findingType === "threshold_comparison" ? manualVintageId : null,
+          extractorType: SEQRA_TOPIC_EXTRACTOR_TYPE,
+          extractorVersion,
+          confidence,
+          observedAt,
+        });
+        findings.push(pageMethod === "ocr" ? { ...finding, reading_method: "ocr" } : finding);
       }
     }
   }
@@ -230,7 +228,37 @@ export function extractTopicFindingsFromPage({ pageNumber, text, context } = {})
 
 /** Extract findings across every page of one document. */
 export function extractTopicFindingsFromDocument({ pages = [], context } = {}) {
-  return pages.flatMap((page) => extractTopicFindingsFromPage({ pageNumber: page.page_number, text: page.text, context: { ...context, pageQualityState: page.quality_state ?? context?.pageQualityState ?? "high" } }));
+  return pages.flatMap((page) => extractTopicFindingsFromPage({
+    pageNumber: page.page_number,
+    text: page.text,
+    context: {
+      ...context,
+      pageQualityState: page.quality_state ?? context?.pageQualityState ?? "high",
+      pageMethod: page.method === "ocr" ? "ocr" : (context?.pageMethod ?? "text_layer"),
+    },
+  }));
+}
+
+/**
+ * A number or date taken only from OCR is published with its mark and is not
+ * a decision. The same value on a text-layer finding for the record is.
+ * @returns {{ held_back: number, findings: object[] }}
+ */
+export function holdBackOcrOnlyFigures(findings, textLayerFindings = []) {
+  const corroborated = new Set(
+    textLayerFindings
+      .filter((finding) => finding.reading_method !== "ocr" && finding.normalized_value != null)
+      .map((finding) => `${finding.technical_topic}:${finding.fact_type}:${finding.normalized_value}`),
+  );
+  let heldBack = 0;
+  const marked = findings.map((finding) => {
+    if (finding.reading_method !== "ocr" || finding.normalized_value == null) return finding;
+    const key = `${finding.technical_topic}:${finding.fact_type}:${finding.normalized_value}`;
+    if (corroborated.has(key)) return { ...finding, reading_method: "text_layer" };
+    heldBack += 1;
+    return finding;
+  });
+  return { held_back: heldBack, findings: marked };
 }
 
 /**
@@ -241,6 +269,9 @@ export function extractTopicFindingsFromDocument({ pages = [], context } = {}) {
  * only vintage this ever compares against.
  */
 export function evaluateThresholdFinding(finding) {
+  if (finding.reading_method === "ocr") {
+    return { status: "ocr_only_held_back", exceeds_threshold: null, reading_method: "ocr" };
+  }
   if (finding.finding_type !== "threshold_comparison" || finding.normalized_value == null) {
     return { status: "not_a_numeric_threshold_finding", exceeds_threshold: null };
   }

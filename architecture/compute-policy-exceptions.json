@@ -676,7 +676,7 @@
       },
       "evidence_digest": "0f1666cccac2046ecf9883e787d67f32975ea248a883dcd3bc4136760202a6d3",
       "expires_at": "2027-12-31",
-      "code_digest": "6641b87f05ab423181e021fd9f31b69d6482b02c98855bc8190fd762b896b78a"
+      "code_digest": "dc13bfacc662fe96b04b3fd4e6d9c6a704ec573a4d87ac9a404df2f25049936c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3524,7 +3524,7 @@
       },
       "evidence_digest": "f70267e4fa2d685de6eb1048f430af28d46c43ab3e9da9667d70a17654425107",
       "expires_at": "2027-12-31",
-      "code_digest": "d7075d7d5f16ab91ab352a49924923d3ea6ecbae53965a7e11d0c093aa10aafa"
+      "code_digest": "0befac058bf3503574d9e06059c0ff9531da84ee8d036b550411552df62ca131"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3572,7 +3572,7 @@
       },
       "evidence_digest": "4fce8676be43f50334d1db7454157a5bbb0ee9b2f02aa0adb362c52d5f725b19",
       "expires_at": "2027-12-31",
-      "code_digest": "a3f4b51b24742b72c060f393ceb5b8e905686222039aaf7d19090156da1f7525"
+      "code_digest": "8e5a02eb9a1f8af012f140910e8a0363bc18a06b3798b9031ef2b35b0f7f8aef"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3620,7 +3620,7 @@
       },
       "evidence_digest": "563d91434e36b71fad7df788c8a10631dd608bc4270a55913640b3a316464375",
       "expires_at": "2027-12-31",
-      "code_digest": "cbbf55ef15fc7b0e67e58b60922edc6b02a3862c797f6729086ac7be0b7b55d6"
+      "code_digest": "e5d1f4d37589146200dae3396c72a790fc70616b8075b3918ad4cfb61fb1927f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6569,7 +6569,7 @@
       },
       "evidence_digest": "9f624f40d8790f7aeb2363213d2c91f80e53c7fc84ec578874bb8b43bb3f7d67",
       "expires_at": "2027-12-31",
-      "code_digest": "9427125f6a6f82789332eef4f5c0bc004b6c6273727c90dda9b3ad4a656c122e"
+      "code_digest": "a1a119d56e82a4b909390b9b16c6a5a9b824a2a5cf074cdfea010bf1fd94dd77"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6619,7 +6619,147 @@
       },
       "evidence_digest": "79678d02dd735c4c33e0a56a4b8493475838197151ad5267cea2324ae764f116",
       "expires_at": "2027-12-31",
-      "code_digest": "3f544041c85dc2a8e0b5b13008264aa2e5f35fa48a68bb511bf293f2aa6d871e"
+      "code_digest": "6e684593d9df98b526c4c9c1a86607ee5d5c308379766f124a4fe544a4d8e0ce"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/seqra_topic_finding_extraction.mjs",
+      "symbol": "extractTopicFindingsFromPage",
+      "owner": "land-filings-environmental-review",
+      "input_scale": {
+        "max_chars": 2000,
+        "unit": "characters of one environmental review page"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "One page is matched against a fixed topic list. Five timed calls on a two-sentence page stayed under 5 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "warehouse/fixtures/seqra-ceqr-access/sample_topic_extraction_fixtures.mjs",
+        "sampling": "One warm-up call, then five calls timed with performance.now.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d7c6e3b29252d42aa218e5ace1b7dfe55eecaf36df288e9b98bbba41b6c8b7f9",
+          "revisions": {
+            "caller": "b83f3727ed337d7ccc3a1b7f183bc92a46aa223b717efe163d2b607c1035699e"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 16947,
+            "unit": "KiB process high-water RSS"
+          },
+          "samples": [
+            0.7951,
+            0.0437,
+            0.0416,
+            0.0708,
+            0.0337
+          ],
+          "median": 0.0437
+        }
+      },
+      "evidence_digest": "f86ba2cea6d1a2395ec10931e6513865a328089b7bdc49b5525d87e3d56954e3",
+      "expires_at": "2027-06-30",
+      "code_digest": "b83f3727ed337d7ccc3a1b7f183bc92a46aa223b717efe163d2b607c1035699e"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/seqra_topic_finding_extraction.mjs",
+      "symbol": "<module>",
+      "owner": "land-filings-environmental-review",
+      "input_scale": {
+        "max_topics": 22,
+        "unit": "fixed technical topics"
+      },
+      "budget": {
+        "value": 15,
+        "unit": "ms"
+      },
+      "rationale": "Module startup compiles one heading pattern per fixed topic. Five fresh imports after a warm-up stayed under 15 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "One warm-up process, then five fresh imports timed with performance.now.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "5449f07c3aac820b5530d17f727d19fd759a0c56983821af619a00ff26890e32",
+          "revisions": {
+            "caller": "9a891634920bec31f04cd40220400a44142328cbfbccf2e7fa90aa716cfdca39"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 14451,
+            "unit": "KiB process high-water RSS"
+          },
+          "samples": [
+            2.8495,
+            2.807,
+            2.8258,
+            2.8638,
+            2.8683
+          ],
+          "median": 2.8495
+        }
+      },
+      "evidence_digest": "d71c9b8580b3876233a12be78ff34749f1fed7924f43f53469076f5992a324bd",
+      "expires_at": "2027-06-30",
+      "code_digest": "9a891634920bec31f04cd40220400a44142328cbfbccf2e7fa90aa716cfdca39"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/check_seqra_document_pipeline.mjs",
+      "symbol": "<module>",
+      "owner": "land-filings-environmental-review",
+      "input_scale": {
+        "max_documents": 2,
+        "unit": "synthetic environmental review fixtures"
+      },
+      "budget": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "rationale": "The pipeline check reads two synthetic fixtures and one coverage statement. Five runs after a warm-up stayed under 200 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "warehouse/fixtures/seqra-ceqr-access/sample_review_documents.mjs",
+        "sampling": "One warm-up run, then five imports with --check timed with performance.now.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e254c3056b6970da40d95facad0f345b2305ab1c27d65831eebbf08b0b93c152",
+          "revisions": {
+            "caller": "570e7d912b2b00d209b217c6da76c71f4a9add3b8cf09df964260197f66fb3e9"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 19587,
+            "unit": "KiB process high-water RSS"
+          },
+          "samples": [
+            76.18,
+            78.7943,
+            83.9969,
+            86.1844,
+            73.6665
+          ],
+          "median": 78.7943
+        }
+      },
+      "evidence_digest": "71ff95556263ace874987bd6d8f712d63ccf03e29cf79b4fb102e4d213f1a6b8",
+      "expires_at": "2027-06-30",
+      "code_digest": "570e7d912b2b00d209b217c6da76c71f4a9add3b8cf09df964260197f66fb3e9"
     }
   ]
 }

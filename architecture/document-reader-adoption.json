@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.document_reader_adoption.v1",
-  "ceiling": 18,
+  "ceiling": 16,
   "entries": [
     {
       "path": "site/community_board_source_adapters.mjs",
@@ -75,43 +75,6 @@
       },
       "status": "to_move",
       "order": 2
-    },
-    {
-      "path": "tools/build_land_filing_evidence_census.mjs",
-      "symbol": "refreshDeepDive",
-      "family": "land filings and environmental review",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "pdfinfo": 1,
-        "pdftotext": 1
-      },
-      "drops": {
-        "scan": "Records page count and counts extracted text bytes as a scan heuristic. On extraction error the metric stays null.",
-        "oversized": "Fetch records bytes. Text output above the buffer limit leaves the text count null.",
-        "word": "A non-PDF retains fetch metadata only."
-      },
-      "status": "to_move",
-      "order": 5
-    },
-    {
-      "path": "tools/build_land_filing_evidence_census.mjs",
-      "symbol": "refreshStatuteSources",
-      "family": "land filings and environmental review",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "pdftotext": 1
-      },
-      "drops": {
-        "scan": "No OCR. A successful empty extraction can leave an empty excerpt.",
-        "oversized": "No input cap. Text output above the buffer limit is recorded as an extraction warning.",
-        "word": "No Word input is selected."
-      },
-      "status": "to_move",
-      "order": 5
     },
     {
       "path": "tools/build_mta_plan_holders.mjs",
