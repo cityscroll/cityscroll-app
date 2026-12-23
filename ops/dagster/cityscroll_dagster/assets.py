@@ -10,7 +10,6 @@ import datetime as _dt
 import json
 import math
 import os
-import shutil
 import subprocess
 import time
 import urllib.request
@@ -129,24 +128,6 @@ def _optional_refresh_contracts(workspace: Path) -> list[dict[str, Any]]:
     catalog = read_json_if_exists(workspace / R2_CATALOG) or {}
     release_ids = set(OPTIONAL_REFRESH_DATASETS.values())
     return [row for row in catalog.get("datasets", []) if row.get("dataset_id") in release_ids]
-
-
-def _commits_to_git(contract: dict[str, Any]) -> bool:
-    return contract.get("git_commit") is not False
-
-
-def _generated_at(root: Path, paths: list[str]) -> Optional[_dt.datetime]:
-    """When the dataset under `root` was generated, read from its JSON document."""
-    for path in paths:
-        if not path.endswith(".json"):
-            continue
-        try:
-            document = read_json_if_exists(root / path)
-            stamp = _dt.datetime.fromisoformat(str(document["generated_at"]).replace("Z", "+00:00"))
-        except (OSError, ValueError, KeyError, TypeError):
-            return None
-        return stamp if stamp.tzinfo else stamp.replace(tzinfo=_dt.timezone.utc)
-    return None
 
 
 def _node_bin(env: dict[str, str]) -> str:
@@ -1210,13 +1191,6 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
                 "--skip-dataset", PARCEL_DATASET,
                 *[arg for dataset_id in (*LAND_LINKED_DATASET_IDS, *WORKTREE_RETAINED_DATASET_IDS)
                   for arg in ("--skip-dataset", dataset_id)],
-                # The optional refresh publishes its datasets from its own
-                # generation. One that Git still commits also has a tracked copy
-                # in this worktree, which only a merged pull request advances.
-                # Publishing that copy here would put it back over the release
-                # the optional refresh verified.
-                *[arg for contract in _optional_refresh_contracts(workspace) if _commits_to_git(contract)
-                  for arg in ("--skip-dataset", contract["dataset_id"])],
                 *(["--skip-published-source-acquisitions"] if production else []),
             ],
             cwd=workspace,
@@ -1464,6 +1438,13 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
         catalog["datasets"] = _optional_refresh_contracts(workspace)
         if {row["dataset_id"] for row in catalog["datasets"]} != release_ids:
             raise ValueError("every optional refresh dataset needs a release contract")
+        # This step is the only publisher of these datasets, from the generation
+        # it verified. One that Git also commits has a second copy in the
+        # worktree, which the catalog pass would publish back over that
+        # generation. Refuse the whole refresh until the catalog is corrected.
+        committed = sorted(row["dataset_id"] for row in catalog["datasets"] if row.get("git_commit") is not False)
+        if committed:
+            raise ValueError(f"optional refresh datasets must be data-store-only: {', '.join(committed)}")
         paths = [path for row in catalog["datasets"] for path in row["paths"]]
 
         # The graph can write a candidate before exiting nonzero and also runs
@@ -1485,24 +1466,6 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
             prior_paths = [path for path in paths if (verified / path).exists()]
             if prior_paths:
                 run("copy verified inputs", ["rsync", "-aR", *prior_paths, f"{candidate}/"], 5 * 60, verified, env)
-        # A dataset Git still commits has a second copy: the tracked one in the
-        # worktree. The catalog pass leaves that copy alone, so this step is its
-        # only publisher. Start from the tracked copy when this host has no
-        # verified generation yet, or when a merged pull request has advanced
-        # the tracked copy past it. Otherwise the verified generation is newer.
-        for row in catalog["datasets"]:
-            tracked_at = _generated_at(workspace, row["paths"]) if _commits_to_git(row) else None
-            verified_at = _generated_at(candidate, row["paths"])
-            if tracked_at is None or (verified_at is not None and verified_at >= tracked_at):
-                continue
-            for path in row["paths"]:
-                stale = candidate / path
-                if stale.is_dir() and not stale.is_symlink():
-                    shutil.rmtree(stale)
-                else:
-                    stale.unlink(missing_ok=True)
-            tracked_paths = [path for path in row["paths"] if (workspace / path).exists()]
-            run("copy tracked inputs", ["rsync", "-aR", *tracked_paths, f"{candidate}/"], 5 * 60, workspace, env)
 
         artifacts = candidate / ".artifacts"
         artifacts.mkdir(exist_ok=True)

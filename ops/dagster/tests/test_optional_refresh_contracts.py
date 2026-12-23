@@ -1,10 +1,12 @@
-"""The optional refresh serves its three datasets whether or not Git still
-commits one of them, and a gap fails its own step.
+"""The optional refresh is the only publisher of its three datasets, and a gap
+fails its own step.
 
-A dataset Git still commits has two copies: the tracked one in the staging
-worktree and the generation the optional refresh last published. These checks
-run the asset functions against a temporary tree with every command recorded;
-nothing contacts a publisher, a catalog or a bucket.
+None of the three is committed to Git. Each run starts from the generation the
+last run verified, never from a copy in the staging worktree. A catalog that
+sends one of them back to Git commits gives it a second copy, so the step
+refuses to run until the catalog is corrected. These checks run the asset
+functions against a temporary tree with every command recorded; nothing
+contacts a publisher, a catalog or a bucket.
 """
 from __future__ import annotations
 
@@ -25,7 +27,7 @@ from cityscroll_dagster.runner import StepResult, run_step
 
 REPO = Path(__file__).resolve().parents[3]
 RUN_AT = "2026-12-22T23:30:00.000Z"
-COMMITTED = "open-procurement-documents"
+DOCUMENTS = "open-procurement-documents"
 MANIFEST = assets.PROCUREMENT_DOCUMENTS
 SHARDS = MANIFEST.removesuffix(".json")
 SHARD = f"{SHARDS}/rfx-1.json"
@@ -35,11 +37,11 @@ def _flag(command: list[str], name: str) -> str | None:
     return command[command.index(name) + 1] if name in command else None
 
 
-def _catalog(committed: tuple[str, ...] = (COMMITTED,)) -> dict:
+def _catalog(committed: tuple[str, ...] = ()) -> dict:
     rows = []
     for dataset_id in assets.OPTIONAL_REFRESH_DATASETS.values():
         paths = [f"site/data/{dataset_id}.json"]
-        if dataset_id == COMMITTED:
+        if dataset_id == DOCUMENTS:
             paths = [MANIFEST, SHARDS]
         rows.append({"dataset_id": dataset_id, "git_commit": dataset_id in committed, "paths": paths})
     return {"datasets": rows}
@@ -106,8 +108,8 @@ class OptionalRefreshContractTest(unittest.TestCase):
             return assets.r2_gap_refresh(context)
 
     def test_the_repository_catalog_is_refreshed_as_it_stands(self) -> None:
-        # The contract that stopped every run from 2026-12-19: one of the three
-        # datasets went back to Git commits and the step refused all of them.
+        # From 2026-12-19 to 2026-12-22 one of the three datasets was back in
+        # Git commits and no run published. The catalog as committed must run.
         shutil.copyfile(REPO / assets.R2_CATALOG, self.catalog_path)
         rows = {row["dataset_id"]: row for row in json.loads(self.catalog_path.read_text(encoding="utf-8"))["datasets"]}
         self.assertEqual(
@@ -117,48 +119,52 @@ class OptionalRefreshContractTest(unittest.TestCase):
         self.assertEqual(self._refresh().metadata["status"], "published")
         self.assertEqual(self.published, [set(assets.OPTIONAL_REFRESH_DATASETS.values())])
 
-    def test_a_committed_dataset_is_refreshed_and_published_with_the_others(self) -> None:
+    def test_the_three_datasets_are_refreshed_and_published_together(self) -> None:
         self.assertEqual(self._refresh().metadata["status"], "published")
         self.assertEqual(self.published, [set(assets.OPTIONAL_REFRESH_DATASETS.values())])
         active = self.scratch / "active"
         self.assertEqual(json.loads((active / MANIFEST).read_text(encoding="utf-8"))["marker"], "refreshed-1")
 
-    def test_the_tracked_copy_seeds_the_first_generation(self) -> None:
-        # Reviewed shards are carried forward from the prior publication. With
-        # no verified generation on the host, the tracked copy is that prior.
-        _write_documents(self.workspace, "2026-12-10T23:15:44.628Z", "tracked")
+    def test_the_first_run_on_a_host_starts_without_a_local_copy(self) -> None:
+        # The refresh tool then takes the active release as its prior.
         self._refresh()
-        self.assertEqual(self.seeds[0]["manifest"]["marker"], "tracked")
-        self.assertEqual(self.seeds[0]["shard"], {"marker": "tracked"})
+        self.assertEqual(self.seeds[0], {"manifest": None, "shard": None})
 
-    def test_the_verified_generation_outranks_an_older_tracked_copy(self) -> None:
-        _write_documents(self.workspace, "2026-12-10T23:15:44.628Z", "tracked")
+    def test_the_verified_generation_seeds_the_next_run(self) -> None:
+        # Reviewed shards are carried forward from the prior publication.
         self._refresh()
         self._refresh()
         self.assertEqual(self.seeds[1]["manifest"]["marker"], "refreshed-1")
         self.assertEqual(self.seeds[1]["shard"], {"marker": "refreshed-1"})
 
-    def test_a_newer_tracked_copy_replaces_the_verified_generation(self) -> None:
-        # A merged pull request can advance the tracked copy past the last
-        # generation this step published. Neither writer's work is dropped.
-        self._refresh()
-        _write_documents(self.workspace, "2026-12-23T04:00:00.000Z", "merged")
-        stale = self.scratch / "a" / SHARDS / "rfx-closed.json"
-        stale.write_text("{}", encoding="utf-8")
-        self._refresh()
-        self.assertEqual(self.seeds[1]["manifest"]["marker"], "merged")
-        self.assertEqual(self.seeds[1]["shard"], {"marker": "merged"})
-        self.assertFalse((self.scratch / "b" / SHARDS / "rfx-closed.json").exists())
-
-    def test_a_data_store_only_dataset_never_takes_a_worktree_copy(self) -> None:
-        self.catalog_path.write_text(json.dumps(_catalog(committed=())), encoding="utf-8")
-        _write_documents(self.workspace, "2026-12-23T04:00:00.000Z", "hydrated")
+    def test_a_copy_left_in_the_worktree_is_never_taken(self) -> None:
+        # Neither on the first run nor once it claims to be newer than the
+        # verified generation: only this step's own publications are a prior.
+        _write_documents(self.workspace, "2026-12-23T04:00:00.000Z", "worktree")
         self._refresh()
         self.assertIsNone(self.seeds[0]["manifest"])
+        _write_documents(self.workspace, "2026-12-24T04:00:00.000Z", "worktree")
+        self._refresh()
+        self.assertEqual(self.seeds[1]["manifest"]["marker"], "refreshed-1")
+
+    def test_a_dataset_git_still_commits_is_a_gap_before_any_command(self) -> None:
+        # Two copies, two publishers. On 2026-12-19 the catalog pass put a
+        # twelve-day-old tracked manifest back over the served release.
+        self.catalog_path.write_text(json.dumps(_catalog(committed=(DOCUMENTS,))), encoding="utf-8")
+        _write_documents(self.workspace, "2026-12-10T23:15:44.628Z", "tracked")
+        with self.assertRaises(Failure) as raised:
+            self._refresh()
+        self.assertEqual(
+            {name: value.value for name, value in raised.exception.metadata.items()},
+            {"status": "gap", "step": "schedule window", "reason": "ValueError"},
+        )
+        self.assertFalse(raised.exception.allow_retries)
+        self.assertEqual(self.commands, [])
+        self.assertEqual(self.published, [])
 
     def test_a_dataset_without_a_release_contract_is_a_gap(self) -> None:
         catalog = _catalog()
-        catalog["datasets"] = [row for row in catalog["datasets"] if row["dataset_id"] != COMMITTED]
+        catalog["datasets"] = [row for row in catalog["datasets"] if row["dataset_id"] != DOCUMENTS]
         self.catalog_path.write_text(json.dumps(catalog), encoding="utf-8")
         with self.assertRaises(Failure) as raised:
             self._refresh()
@@ -211,24 +217,22 @@ class CatalogPassTest(unittest.TestCase):
     def _skipped(self, command: list[str]) -> set[str]:
         return {command[index + 1] for index, arg in enumerate(command) if arg == "--skip-dataset"}
 
-    def test_it_leaves_a_committed_optional_dataset_to_the_optional_refresh(self) -> None:
-        # Its worktree copy is the tracked one. Publishing that copy put a
-        # twelve-day-old manifest back over the served release on 2026-12-19.
-        self.assertIn(COMMITTED, self._skipped(self._catalog_command(_catalog())))
-
-    def test_it_still_publishes_data_store_only_optional_datasets(self) -> None:
+    def test_it_names_no_optional_dataset_to_skip(self) -> None:
+        # None of the three has a worktree copy, so the publisher finds no
+        # source for them and leaves their releases alone. The optional refresh
+        # refuses to run when the catalog gives one a second copy.
         optional = set(assets.OPTIONAL_REFRESH_DATASETS.values())
-        self.assertEqual(self._skipped(self._catalog_command(_catalog())) & optional, {COMMITTED})
-        self.assertEqual(self._skipped(self._catalog_command(_catalog(committed=()))) & optional, set())
-        self.assertEqual(self._skipped(self._catalog_command(None)) & optional, set())
+        catalog = json.loads((REPO / assets.R2_CATALOG).read_text(encoding="utf-8"))
+        for case in (catalog, _catalog(), None):
+            self.assertEqual(self._skipped(self._catalog_command(case)) & optional, set())
 
-    def test_the_repository_catalog_keeps_the_committed_copy_out_of_the_pass(self) -> None:
+    def test_the_repository_catalog_commits_no_optional_dataset(self) -> None:
         catalog = json.loads((REPO / assets.R2_CATALOG).read_text(encoding="utf-8"))
         committed = {
             row["dataset_id"] for row in catalog["datasets"]
             if row["dataset_id"] in assets.OPTIONAL_REFRESH_DATASETS.values() and row.get("git_commit") is not False
         }
-        self.assertEqual(self._skipped(self._catalog_command(catalog)) & committed, committed)
+        self.assertEqual(committed, set())
 
 
 if __name__ == "__main__":
