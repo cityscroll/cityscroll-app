@@ -26,6 +26,7 @@ import {
   checkbookHttpError,
   checkbookRetryDelayMs,
   isRetryableCheckbookError,
+  takePageRetriesArg,
 } from "../lib/checkbook_http.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -63,7 +64,6 @@ function parseArgs(argv) {
     fiscalYears: DEFAULT_YEARS,
     pageSize: 500,
     delayMs: MIN_DELAY_MS,
-    pageRetries: null,
     graphCap: null,
     stageDir: DEFAULT_STAGE,
     receipt: DEFAULT_RECEIPT,
@@ -80,7 +80,6 @@ function parseArgs(argv) {
     else if (arg === "--fiscal-years") args.fiscalYears = String(argv[++index]).split(",").map(Number);
     else if (arg === "--page-size") args.pageSize = Number(argv[++index]);
     else if (arg === "--delay-ms") args.delayMs = Number(argv[++index]);
-    else if (arg === "--page-retries") args.pageRetries = Number(argv[++index]);
     else if (arg === "--graph-cap") args.graphCap = Number(argv[++index]);
     else if (arg === "--stage-dir") args.stageDir = resolve(argv[++index]);
     else if (arg === "--receipt") args.receipt = resolve(argv[++index]);
@@ -99,9 +98,6 @@ function parseArgs(argv) {
   }
   if (!args.fromFixture && args.delayMs < MIN_DELAY_MS) {
     throw new Error(`live collection delay must be at least ${MIN_DELAY_MS} ms`);
-  }
-  if (args.pageRetries != null && (!Number.isInteger(args.pageRetries) || args.pageRetries < 1 || args.pageRetries > 10)) {
-    throw new Error("--page-retries must be 1..10");
   }
   if (args.graphCap != null && (!Number.isInteger(args.graphCap) || args.graphCap < 1)) {
     throw new Error("--graph-cap is an optional test bound and must be a positive integer when set");
@@ -536,7 +532,9 @@ export async function runCheckbookContractsCollector(args) {
 async function main() {
   let args;
   try {
-    args = parseArgs(process.argv.slice(2));
+    const cli = takePageRetriesArg(process.argv.slice(2));
+    args = parseArgs(cli.argv);
+    args.pageRetries = cli.pageRetries;
     if (args.help) {
       console.log("Usage: node warehouse/scripts/checkbook_contracts.mjs [--from-fixture] [--publish] [--check] [--resume|--refresh] [--fiscal-years 2025,2026,2027]");
       return;

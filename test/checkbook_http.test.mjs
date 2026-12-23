@@ -10,6 +10,8 @@ import {
   isAntiBotChallenge,
   isRetryableCheckbookError,
   parseRetryAfterMs,
+  retryingCheckbookFetch,
+  takePageRetriesArg,
 } from "../warehouse/lib/checkbook_http.mjs";
 
 describe("Checkbook HTTP resilience helper", () => {
@@ -113,5 +115,76 @@ describe("Checkbook HTTP resilience helper", () => {
     assert.equal(checkbookRetryDelayMs({ attempt: 3, baseDelayMs: 1_200 }), 4_800);
     assert.equal(checkbookRetryDelayMs({ attempt: 1, baseDelayMs: 1_200, retryAfterMs: 7_000 }), 7_000);
     assert.equal(checkbookRetryDelayMs({ attempt: 10, baseDelayMs: 5_000, retryAfterMs: 90_000 }), DEFAULT_MAX_BACKOFF_MS);
+  });
+
+  it("retries one request on a transient 403 and returns the eventual success untouched", async () => {
+    const calls = [];
+    const sleeps = [];
+    const warnings = [];
+    const responses = [
+      new Response("temporarily blocked", { status: 403 }),
+      new Response("<response/>", { status: 200 }),
+    ];
+    const fetchWithRetry = retryingCheckbookFetch({
+      fetchImpl: async (url, init) => { calls.push([url, init]); return responses.shift(); },
+      sleep: async (ms) => { sleeps.push(ms); },
+      now: () => Date.UTC(2026, 11, 22),
+      baseDelayMs: 1_200,
+      warn: (message) => warnings.push(message),
+    });
+    const init = { method: "POST", body: "<request/>" };
+    const response = await fetchWithRetry("https://example.test/api", init);
+    assert.equal(response.status, 200);
+    assert.equal(await response.text(), "<response/>");
+    assert.deepEqual(calls, [["https://example.test/api", init], ["https://example.test/api", init]]);
+    assert.deepEqual(sleeps, [1_200]);
+    assert.match(warnings[0], /Checkbook HTTP 403 \(attempt 1\/3\)/);
+  });
+
+  it("fails closed on an anti-bot challenge, a non-retryable status, and exhausted attempts", async () => {
+    const run = async (makeResponse, options = {}) => {
+      let calls = 0;
+      const sleeps = [];
+      const fetchWithRetry = retryingCheckbookFetch({
+        fetchImpl: async () => { calls += 1; return makeResponse(); },
+        sleep: async (ms) => { sleeps.push(ms); },
+        now: () => Date.UTC(2026, 11, 22),
+        warn: () => {},
+        ...options,
+      });
+      const error = await fetchWithRetry("https://example.test/api", {}).then(() => null, (caught) => caught);
+      return { error, calls, sleeps };
+    };
+
+    const challenge = await run(() => new Response("<script src='/_Incapsula_Resource'></script>", { status: 403 }));
+    assert.equal(challenge.calls, 1);
+    assert.equal(challenge.error.antiBotChallenge, true);
+    assert.match(challenge.error.message, /refusing to retry/);
+
+    const notFound = await run(() => new Response("missing", { status: 404 }));
+    assert.equal(notFound.calls, 1);
+    assert.equal(notFound.error.httpStatus, 404);
+
+    const persistent = await run(() => new Response("busy", { status: 429, headers: { "retry-after": "5" } }));
+    assert.equal(persistent.calls, DEFAULT_CHECKBOOK_ATTEMPTS);
+    assert.deepEqual(persistent.sleeps, [5_000, 5_000]);
+    assert.equal(persistent.error.httpStatus, 429);
+
+    const transport = await run(() => { throw new TypeError("fetch failed"); }, { maxAttempts: 2, baseDelayMs: 10 });
+    assert.equal(transport.calls, 2);
+    assert.ok(transport.error instanceof TypeError);
+
+    assert.throws(() => retryingCheckbookFetch({ maxAttempts: 0 }), /positive integer/);
+  });
+
+  it("splits --page-retries out of a CLI argument list and validates its range", () => {
+    assert.deepEqual(takePageRetriesArg(["--refresh", "--publish"]), { argv: ["--refresh", "--publish"], pageRetries: null });
+    assert.deepEqual(
+      takePageRetriesArg(["--refresh", "--page-retries", "5", "--publish"]),
+      { argv: ["--refresh", "--publish"], pageRetries: 5 },
+    );
+    for (const bad of [["--page-retries"], ["--page-retries", "0"], ["--page-retries", "11"], ["--page-retries", "2.5"]]) {
+      assert.throws(() => takePageRetriesArg(bad), /--page-retries must be 1\.\.10/);
+    }
   });
 });

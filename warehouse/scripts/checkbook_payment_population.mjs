@@ -27,6 +27,7 @@ import {
   checkbookHttpError,
   checkbookRetryDelayMs,
   isRetryableCheckbookError,
+  takePageRetriesArg,
 } from "../lib/checkbook_http.mjs";
 import { beginSharedPaymentRefresh, resolveSharedPaymentInput } from "../lib/shared_payment_input.mjs";
 
@@ -68,7 +69,6 @@ function parseArgs(argv) {
     receipt: DEFAULT_RECEIPT,
     output: DEFAULT_OUTPUT,
     fixture: DEFAULT_FIXTURE,
-    pageRetries: null,
     reusePages: false,
     refresh: false,
   };
@@ -78,7 +78,6 @@ function parseArgs(argv) {
     else if (arg === "--fiscal-years") args.fiscalYears = String(argv[++index]).split(",").map(Number);
     else if (arg === "--page-size") args.pageSize = Number(argv[++index]);
     else if (arg === "--delay-ms") args.delayMs = Number(argv[++index]);
-    else if (arg === "--page-retries") args.pageRetries = Number(argv[++index]);
     else if (arg === "--stage-dir") args.stageDir = resolve(argv[++index]);
     else if (arg === "--receipt") args.receipt = resolve(argv[++index]);
     else if (arg === "--output") args.output = resolve(argv[++index]);
@@ -97,9 +96,6 @@ function parseArgs(argv) {
   }
   if (!args.fromFixture && args.delayMs < MIN_DELAY_MS) {
     throw new Error(`live collection delay must be at least ${MIN_DELAY_MS} ms`);
-  }
-  if (args.pageRetries != null && (!Number.isInteger(args.pageRetries) || args.pageRetries < 1 || args.pageRetries > 10)) {
-    throw new Error("--page-retries must be 1..10");
   }
   if (args.fromFixture && (args.stageDir === DEFAULT_STAGE
     || args.output === DEFAULT_OUTPUT || args.receipt === DEFAULT_RECEIPT)) {
@@ -463,7 +459,9 @@ export async function runPaymentPopulation(args) {
 }
 
 async function main() {
-  const args = parseArgs(process.argv.slice(2));
+  const cli = takePageRetriesArg(process.argv.slice(2));
+  const args = parseArgs(cli.argv);
+  args.pageRetries = cli.pageRetries;
   if (args.help) {
     console.log("Usage: node warehouse/scripts/checkbook_payment_population.mjs [--from-fixture] [--fiscal-years 2026] [--page-size 20000] [--refresh]");
     return;
