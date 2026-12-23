@@ -18,12 +18,22 @@ import {
   loadObservationsFromArtifact,
   loadPriorObservations,
   observeListedFiles,
+  resolveDefaultObservationCachePath,
 } from "../tools/measure_open_notice_document_listings.mjs";
 import { OFFLINE_MAX_DOCUMENT_BYTES } from "../warehouse/lib/navigator_rfx_documents.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TOOL = path.join(ROOT, "tools", "measure_open_notice_document_listings.mjs");
+
+// Every CLI run below measures fixtures. A host that names a retained
+// warehouse would lend these runs its observation cache, so a fixture file
+// measured once is never measured again, and would take fixture rows back.
+delete process.env.CITYSCROLL_WAREHOUSE_ROOT;
+
+test("fixture runs resolve no host observation cache", () => {
+  assert.equal(resolveDefaultObservationCachePath(), null);
+});
 const NAVIGATOR_FIXTURE = path.join(ROOT, "test", "fixtures", "open_notice_document_listing", "navigator-typed.html");
 
 // One strictly bound open notice: the PIN equals the round's EPIN, the title,

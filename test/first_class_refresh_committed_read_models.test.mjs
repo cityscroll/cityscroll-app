@@ -30,6 +30,7 @@ import {
   writeRebuildReceipt,
   verifiedPublication,
   verificationCommands,
+  verificationEnv,
   verificationSpawnArgs,
   verifyFreshnessTests,
   hostedAdvanceableOutputs,
@@ -920,6 +921,13 @@ test("async DAG rebuild runs independent waves concurrently, isolates failures, 
   } finally {
     rmSync(fixture.root, { recursive: true, force: true });
   }
+});
+
+test("the test families run without the host's retained warehouse, as pull request CI does", () => {
+  const host = { PATH: "/usr/bin", CITYSCROLL_WAREHOUSE_ROOT: "/srv/retained-warehouse", GH_TOKEN: "fixture" };
+  assert.deepEqual(verificationEnv(host), { PATH: "/usr/bin", GH_TOKEN: "fixture", CS10_SKIP_LIVE_CANARY: "true" });
+  assert.equal(host.CITYSCROLL_WAREHOUSE_ROOT, "/srv/retained-warehouse", "the rebuild's own environment is left alone");
+  assert.deepEqual(verificationEnv({}), { CS10_SKIP_LIVE_CANARY: "true" });
 });
 
 test("verificationSpawnArgs bounds node --test worker concurrency when CITYSCROLL_VERIFY_TEST_CONCURRENCY is set", () => {

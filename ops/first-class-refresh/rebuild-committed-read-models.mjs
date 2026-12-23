@@ -1015,6 +1015,15 @@ export function verificationSpawnArgs(args, env = process.env) {
   return [...args.slice(0, idx + 1), `--test-concurrency=${concurrency}`, ...args.slice(idx + 1)];
 }
 
+// The test families stand in for pull request CI, which has no retained
+// warehouse. A fixture run that inherits a host's warehouse root reads that
+// host's caches and writes fixture rows into them, so the families start
+// without it. The rebuild and the check gates keep the environment they have.
+export function verificationEnv(env = process.env) {
+  const { CITYSCROLL_WAREHOUSE_ROOT: _retainedWarehouse, ...rest } = env;
+  return { ...rest, CS10_SKIP_LIVE_CANARY: "true" };
+}
+
 // A copy of `paths` outside the checkout, so a tree prepared only for checks
 // can be put back exactly: files the preparation rewrote, added or removed.
 export function snapshotTree(root, paths) {
@@ -1163,7 +1172,7 @@ function runVerificationFamilies(registry, root, env) {
     }
     console.log(`Verifying ${family} freshness gates before publication`);
     const spawnArgs = verificationSpawnArgs(args, env);
-    const result = spawnSync(process.execPath, spawnArgs, { cwd, stdio: "inherit", env: { ...env, CS10_SKIP_LIVE_CANARY: "true" } });
+    const result = spawnSync(process.execPath, spawnArgs, { cwd, stdio: "inherit", env: verificationEnv(env) });
     if (result.error) {
       results.push({ family, status: "failed", reason: result.error.message });
       continue;

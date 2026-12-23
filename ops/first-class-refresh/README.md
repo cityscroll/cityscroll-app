@@ -367,6 +367,9 @@ opened. This includes in-process freshness comparisons that never invoke a build
 with `--check`. The registry test verifies the same site glob and Worker discovery
 command as CI, so a newly added freshness test is executed automatically and can
 stop an incomplete refresh. Static-standards builder parity remains checked too.
+The test families start without `CITYSCROLL_WAREHOUSE_ROOT`, as pull request CI
+does, so a fixture run on a host with a retained warehouse neither reads that
+warehouse's caches nor writes fixture rows into them.
 
 ```sh
 node ops/first-class-refresh/rebuild-committed-read-models.mjs
