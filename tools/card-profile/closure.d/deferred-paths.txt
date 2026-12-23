@@ -224,6 +224,8 @@ warehouse/lib/checkbook_census_acquisition.mjs
 warehouse/lib/checkbook_http.mjs
 warehouse/lib/document_processing.mjs
 warehouse/lib/document_reader.mjs
+warehouse/lib/document_reader_contract.mjs
+warehouse/lib/document_reader_provider.mjs
 warehouse/lib/navigator_rfx_document_facts.mjs
 warehouse/lib/navigator_rfx_documents.mjs
 warehouse/lib/non_council_document_read.mjs

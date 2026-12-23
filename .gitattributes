@@ -12,3 +12,6 @@ docs/evidence/calendar-contract/**/*.ics whitespace=cr-at-eol
 # disagreement there is a real disagreement about policy.
 tools/card-profile/card-work.sparse merge=union
 tools/card-profile/closure.d/*.txt merge=union
+
+# Synthetic PDFs whose cross-reference lines end in a space, as the format requires.
+test/fixtures/document-reader-conformance/*.pdf binary

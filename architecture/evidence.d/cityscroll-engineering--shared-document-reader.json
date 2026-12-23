@@ -20,6 +20,18 @@
     {
       "id": "shared-document-reader-tests",
       "path": "test/document_reader.test.mjs"
+    },
+    {
+      "id": "shared-document-reader-contract",
+      "path": "warehouse/lib/document_reader_contract.mjs"
+    },
+    {
+      "id": "shared-document-reader-provider",
+      "path": "warehouse/lib/document_reader_provider.mjs"
+    },
+    {
+      "id": "shared-document-reader-conformance",
+      "path": "tools/document_reader_conformance.mjs"
     }
   ]
 }

@@ -1,0 +1,370 @@
+{
+  "schema": "cityscroll.document_reader_conformance.v1",
+  "documents": {
+    "document.docx": {"sha256": "e9e1a15751c97204ab4d71de81ab999f93e9e5ccbc202397782caed818493252", "bytes": 1351},
+    "legacy-office.doc": {"sha256": "a899fb4496afa7230c378d5be03cf3461990994993110fd2dad3257111081275", "bytes": 512},
+    "mixed-text-and-scan.pdf": {"sha256": "f0a27911b2fef9f02beb59c520268dc779657c19d5230f724938eee73f61fb0d", "bytes": 26493},
+    "plain-text.txt": {"sha256": "f35c154fac82d0b1f06d2874083dfbc3809a656e57bf0a90a379e21c3d32025b", "bytes": 29},
+    "scanned-page.pdf": {"sha256": "cd43f9cfcc525f473f768d3b1c249c0d5ac9ed65880fcb0eb608802d6a257a7b", "bytes": 26119},
+    "text-two-pages.pdf": {"sha256": "f165e990ddb36150e0e16ef50a6a7e5182e225846c298fa8a6ed13efb8ff01aa", "bytes": 1078},
+    "truncated.pdf": {"sha256": "4e924fa2e87480cda26831dbee3bd64776753d3807b179fee58c162ac6fba709", "bytes": 60},
+    "workbook.xlsx": {"sha256": "1bd8df95434cb7bb77c40966f8e7477dc9b742d23d6fa33755f80fb1a7f9dfa5", "bytes": 3251}
+  },
+  "cases": [
+    {
+      "id": "text-pdf",
+      "document": "text-two-pages.pdf",
+      "expect": {
+        "kind": "pdf",
+        "status": "ok",
+        "reason": null,
+        "page_count": 2,
+        "pages": [
+          {
+            "page_number": 1,
+            "methods": ["text_layer"],
+            "words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"],
+            "layout_words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"],
+            "absent": ["OMEGA"],
+            "ocr_required": false
+          },
+          {
+            "page_number": 2,
+            "methods": ["text_layer"],
+            "words": ["CONFORMANCE", "PAGE", "TWO", "OMEGA"],
+            "layout_words": ["CONFORMANCE", "PAGE", "TWO", "OMEGA"],
+            "absent": ["ALPHA"],
+            "ocr_required": false
+          }
+        ],
+        "ocr_applied_pages": [],
+        "ocr_pending_pages": []
+      }
+    },
+    {
+      "id": "text-pdf-with-ocr-on",
+      "document": "text-two-pages.pdf",
+      "request": {"ocr": {"mode": "flagged"}},
+      "expect": {
+        "kind": "pdf",
+        "status": "ok",
+        "reason": null,
+        "page_count": 2,
+        "pages": [
+          {
+            "page_number": 1,
+            "methods": ["text_layer"],
+            "words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"],
+            "layout_words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"],
+            "absent": ["OMEGA"],
+            "ocr_required": false
+          },
+          {
+            "page_number": 2,
+            "methods": ["text_layer"],
+            "words": ["CONFORMANCE", "PAGE", "TWO", "OMEGA"],
+            "layout_words": ["CONFORMANCE", "PAGE", "TWO", "OMEGA"],
+            "absent": ["ALPHA"],
+            "ocr_required": false
+          }
+        ],
+        "ocr_applied_pages": [],
+        "ocr_pending_pages": []
+      }
+    },
+    {
+      "id": "scan-with-ocr-off",
+      "document": "scanned-page.pdf",
+      "request": {"ocr": {"mode": "off"}},
+      "expect": {
+        "kind": "pdf",
+        "status": "ok",
+        "page_count": 1,
+        "pages": [{"page_number": 1, "methods": ["none"], "empty": true, "ocr_required": true}],
+        "ocr_applied_pages": [],
+        "ocr_pending_pages": []
+      }
+    },
+    {
+      "id": "scan-with-ocr-on",
+      "document": "scanned-page.pdf",
+      "needs_ocr": true,
+      "request": {"ocr": {"mode": "flagged"}},
+      "expect": {
+        "kind": "pdf",
+        "status": "ok",
+        "reason": null,
+        "page_count": 1,
+        "pages": [
+          {
+            "page_number": 1,
+            "methods": ["ocr"],
+            "words": ["PICTURE", "TIGER", "LETTER", "TOTAL"],
+            "absent": ["ALPHA"]
+          }
+        ],
+        "ocr_applied_pages": [1],
+        "ocr_pending_pages": []
+      }
+    },
+    {
+      "id": "scan-with-no-ocr-pages-left",
+      "document": "scanned-page.pdf",
+      "request": {"ocr": {"mode": "flagged", "maxNewPages": 0}},
+      "expect": {
+        "kind": "pdf",
+        "status": "partial",
+        "reason": "stated",
+        "page_count": 1,
+        "pages": [{"page_number": 1, "methods": ["none"], "empty": true, "ocr_required": true}],
+        "ocr_applied_pages": [],
+        "ocr_pending_pages": [1]
+      }
+    },
+    {
+      "id": "mixed-pdf-with-ocr-off",
+      "document": "mixed-text-and-scan.pdf",
+      "expect": {
+        "kind": "pdf",
+        "status": "ok",
+        "page_count": 2,
+        "pages": [
+          {
+            "page_number": 1,
+            "methods": ["text_layer"],
+            "words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"],
+            "layout_words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"],
+            "absent": ["PICTURE"],
+            "ocr_required": false
+          },
+          {"page_number": 2, "methods": ["none"], "empty": true, "ocr_required": true}
+        ],
+        "ocr_applied_pages": [],
+        "ocr_pending_pages": []
+      }
+    },
+    {
+      "id": "mixed-pdf-with-ocr-on",
+      "document": "mixed-text-and-scan.pdf",
+      "needs_ocr": true,
+      "request": {"ocr": {"mode": "flagged"}},
+      "expect": {
+        "kind": "pdf",
+        "status": "ok",
+        "reason": null,
+        "page_count": 2,
+        "pages": [
+          {
+            "page_number": 1,
+            "methods": ["text_layer"],
+            "words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"],
+            "layout_words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"],
+            "absent": ["PICTURE"],
+            "ocr_required": false
+          },
+          {
+            "page_number": 2,
+            "methods": ["ocr"],
+            "words": ["PICTURE", "TIGER", "LETTER", "TOTAL"],
+            "absent": ["ALPHA"]
+          }
+        ],
+        "ocr_applied_pages": [2],
+        "ocr_pending_pages": [],
+        "same_pages_as_without_ocr": [1]
+      }
+    },
+    {
+      "id": "word-document",
+      "document": "document.docx",
+      "expect": {
+        "kind": "docx",
+        "status": "ok",
+        "reason": null,
+        "page_count": 1,
+        "pages": [
+          {
+            "page_number": 1,
+            "methods": ["docx_xml"],
+            "words": ["CONFORMANCE", "WORD", "DELTA", "ECHO"],
+            "ocr_required": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "workbook",
+      "document": "workbook.xlsx",
+      "expect": {
+        "kind": "xlsx",
+        "status": "ok",
+        "reason": null,
+        "page_count": 2,
+        "pages": [
+          {"page_number": 1, "methods": ["xlsx_cells"], "words": ["FOXTROT", "42", "GOLF", "7"]},
+          {"page_number": 2, "methods": ["xlsx_cells"], "words": ["HOTEL"]}
+        ],
+        "sheets": [
+          {"name": "Items", "hidden": false, "rows": [["Item", "Quantity"], ["FOXTROT", "42"], ["GOLF", "7"]]},
+          {"name": "Notes", "hidden": true, "rows": [["Remark"], ["HOTEL"]]}
+        ]
+      }
+    },
+    {
+      "id": "unsupported-file",
+      "document": "plain-text.txt",
+      "expect": {"kind": "unknown", "status": "unsupported", "reason": "stated", "page_count": 0}
+    },
+    {
+      "id": "legacy-office-file",
+      "document": "legacy-office.doc",
+      "expect": {"kind": "doc", "status": "unsupported", "reason": "stated", "page_count": 0}
+    },
+    {
+      "id": "truncated-pdf",
+      "document": "truncated.pdf",
+      "expect": {"kind": "pdf", "status": "failed", "reason": "stated", "page_count": 0}
+    },
+    {
+      "id": "wrong-sha256",
+      "document": "text-two-pages.pdf",
+      "request": {"sha256": "0000000000000000000000000000000000000000000000000000000000000000"},
+      "expect": {"throws": true}
+    },
+    {
+      "id": "pdf-named-as-word",
+      "document": "text-two-pages.pdf",
+      "request": {
+        "fileName": "report.docx",
+        "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      },
+      "expect": {
+        "kind": "pdf",
+        "status": "ok",
+        "reason": null,
+        "page_count": 2,
+        "pages": [
+          {
+            "page_number": 1,
+            "methods": ["text_layer"],
+            "words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"],
+            "layout_words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"],
+            "absent": ["OMEGA"],
+            "ocr_required": false
+          },
+          {
+            "page_number": 2,
+            "methods": ["text_layer"],
+            "words": ["CONFORMANCE", "PAGE", "TWO", "OMEGA"],
+            "layout_words": ["CONFORMANCE", "PAGE", "TWO", "OMEGA"],
+            "absent": ["ALPHA"],
+            "ocr_required": false
+          }
+        ],
+        "ocr_applied_pages": [],
+        "ocr_pending_pages": []
+      }
+    },
+    {
+      "id": "plain-text-named-as-pdf",
+      "document": "plain-text.txt",
+      "request": {"fileName": "report.pdf", "mediaType": "application/pdf"},
+      "expect": {"kind": "unknown", "status": "unsupported", "reason": "stated", "page_count": 0}
+    },
+    {
+      "id": "two-reads-agree",
+      "document": "text-two-pages.pdf",
+      "read_twice": "without_cache",
+      "expect": {
+        "kind": "pdf",
+        "status": "ok",
+        "reason": null,
+        "page_count": 2,
+        "pages": [
+          {
+            "page_number": 1,
+            "methods": ["text_layer"],
+            "words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"],
+            "layout_words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"],
+            "absent": ["OMEGA"],
+            "ocr_required": false
+          },
+          {
+            "page_number": 2,
+            "methods": ["text_layer"],
+            "words": ["CONFORMANCE", "PAGE", "TWO", "OMEGA"],
+            "layout_words": ["CONFORMANCE", "PAGE", "TWO", "OMEGA"],
+            "absent": ["ALPHA"],
+            "ocr_required": false
+          }
+        ],
+        "ocr_applied_pages": [],
+        "ocr_pending_pages": []
+      }
+    },
+    {
+      "id": "workbook-two-reads-agree",
+      "document": "workbook.xlsx",
+      "read_twice": "without_cache",
+      "expect": {"kind": "xlsx", "status": "ok", "page_count": 2}
+    },
+    {
+      "id": "second-read-from-cache",
+      "document": "text-two-pages.pdf",
+      "read_twice": "with_cache",
+      "expect": {
+        "kind": "pdf",
+        "status": "ok",
+        "reason": null,
+        "page_count": 2,
+        "pages": [
+          {
+            "page_number": 1,
+            "methods": ["text_layer"],
+            "words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"],
+            "layout_words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"],
+            "absent": ["OMEGA"],
+            "ocr_required": false
+          },
+          {
+            "page_number": 2,
+            "methods": ["text_layer"],
+            "words": ["CONFORMANCE", "PAGE", "TWO", "OMEGA"],
+            "layout_words": ["CONFORMANCE", "PAGE", "TWO", "OMEGA"],
+            "absent": ["ALPHA"],
+            "ocr_required": false
+          }
+        ],
+        "ocr_applied_pages": [],
+        "ocr_pending_pages": []
+      }
+    },
+    {
+      "id": "word-second-read-from-cache",
+      "document": "document.docx",
+      "read_twice": "with_cache",
+      "expect": {"kind": "docx", "status": "ok", "page_count": 1}
+    },
+    {
+      "id": "scan-second-read-from-cache",
+      "document": "scanned-page.pdf",
+      "needs_ocr": true,
+      "request": {"ocr": {"mode": "flagged"}},
+      "read_twice": "with_cache",
+      "expect": {
+        "kind": "pdf",
+        "status": "ok",
+        "page_count": 1,
+        "pages": [
+          {
+            "page_number": 1,
+            "methods": ["ocr"],
+            "words": ["PICTURE", "TIGER", "LETTER", "TOTAL"],
+            "absent": ["ALPHA"]
+          }
+        ],
+        "ocr_applied_pages": [1]
+      }
+    }
+  ]
+}
