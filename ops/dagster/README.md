@@ -34,6 +34,16 @@ anything, the step checks that the shared browser Python environment
 once when it cannot. The rebuild and its verification then run with that
 environment first on `PATH`.
 
+The same test families need two more things from the host, and the delivery
+supplies both. It installs the root lockfile's packages in its own tree with
+`npm ci`, again only when the lockfile moves, and stops before acquiring
+anything when that install fails. It completes the source checkout's history
+when the checkout was provisioned with a truncated one, because the gate asks
+whether retained evidence names commits on `main`. An agency history that is
+refused against the pinned procurement inputs is put back in the delivery tree
+as well as left out of the commit, so the tests read the generation that is
+kept.
+
 ## Installed code sync
 
 The code location runs an installed copy of `ops/dagster` (by default
