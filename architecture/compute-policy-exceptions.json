@@ -3105,7 +3105,7 @@
       "symbol": "stampStaticAssets",
       "owner": "deployment-release",
       "input_scale": {
-        "max_generations": 22,
+        "max_generations": 8,
         "max_files": 1536,
         "unit": "script and style files per code version, across the current and retained versions in one build"
       },
@@ -3113,7 +3113,7 @@
         "value": 10000,
         "unit": "ms"
       },
-      "rationale": "The stamp runs once per Pages build. It rewrites each script and style file once, then writes one copy for the current code version and for each version kept through the 26-hour grace period. Five samples used the built site tree (1,284 script and style files, 906 documents) and 21 earlier versions replayed from the busiest 26 hours on main between 2026-12-08 and 2026-12-22 (2026-12-15 to 2026-12-16). They wrote 27,989 files across 22 versions with a median of 4.9 s, under the 10 s budget.",
+      "rationale": "The stamp runs once per Pages build. It rewrites each script and style file once, then writes one copy for the current code version and for each version kept inside the 26-hour window, capped at 8 generations and trimmed further when the site would exceed 18,000 files. Five earlier samples of the same stamp on 22 versions (1,284 script and style files) had a median of 4.9 s, under the 10 s budget; the smaller cap stays inside that measurement.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
@@ -3144,7 +3144,7 @@
       },
       "evidence_digest": "f248dd2af3f8a7581b4daae43688a231173bdfc52e0e50cefefecdaf8d405661",
       "expires_at": "2027-12-31",
-      "code_digest": "0cc86058cdbf523c638b6a58de793eb314d1264bc92674c856a577db2c7a1ebe"
+      "code_digest": "7318e6549ae11023eda879484bf1b1c7d80055e6f711a8a294472b6031da8984"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3152,7 +3152,7 @@
       "symbol": "<module>",
       "owner": "deployment-release",
       "input_scale": {
-        "max_generations": 22,
+        "max_generations": 8,
         "max_files": 1536,
         "unit": "script and style files per code version, across the current and retained versions in one build"
       },
@@ -3160,7 +3160,7 @@
         "value": 10000,
         "unit": "ms"
       },
-      "rationale": "The build module calls the stamp once per build, after the site tree is assembled, and does not loop over files itself. Five further samples of that one call, on the same built tree and the same 21 earlier versions, had a median of 5.5 s, under the 10 s budget. The other build steps run as separate commands and are not counted.",
+      "rationale": "The build module calls the stamp once per build, after the site tree is assembled, then counts the files once. It does not loop over files itself. Five samples of that stamp call on 22 versions had a median of 5.5 s, under the 10 s budget. Production now keeps at most 8 generations, which is inside that measurement. The other build steps run as separate commands and are not counted.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
@@ -3191,7 +3191,52 @@
       },
       "evidence_digest": "dd27882504d29642527751d711a58aeaea6bf9b6c836ec67a567356c0a761a43",
       "expires_at": "2027-12-31",
-      "code_digest": "2fac2dad4d46e47bb2e74417c96896e3579eacf33ccc30e6fce1e7552f87b32b"
+      "code_digest": "bf8e708ad9ea5d8b84e12e382a1dea44436dff9c535379ea9451612f9d7e8c04"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/check_pages_bundle_sizes.mjs",
+      "symbol": "topDirectoryFileCounts",
+      "owner": "deployment-release",
+      "input_scale": {
+        "max_files": 19000,
+        "unit": "built Pages files grouped into at most eight directory buckets for one deploy error"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "The file-count guard groups the built Pages tree once when a deploy would exceed 19,000 files, so the error names the directories that grew. Five samples over 19,000 paths grouped into eight generations had a median of 3.9 ms, under the 250 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "cc279563f4f34c124345fa0bae322af6836545289a4193524407fe26bc3707ff",
+          "revisions": {
+            "candidate": "convoy/pages-file-limit-1223"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 19.114662170410156,
+            "unit": "MiB"
+          },
+          "samples": [
+            3.6984999999999957,
+            3.7815829999999977,
+            3.8502909999999986,
+            3.8746670000000023,
+            4.093125000000001
+          ],
+          "median": 3.8502909999999986
+        }
+      },
+      "evidence_digest": "1d811bffd407aa533cbabffffb979225abc269817e9553369794968f7d717f1e",
+      "expires_at": "2027-12-31",
+      "code_digest": "6375073cf6d09801b97ebd291d5a73dce6a8a7f66bbc8e04750c63e6a9fce862"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
