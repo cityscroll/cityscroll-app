@@ -344,8 +344,16 @@ fi
 if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
   export CITYSCROLL_VERIFY_TEST_CONCURRENCY="${CITYSCROLL_VERIFY_TEST_CONCURRENCY:-2}"
   proof="$(mktemp .artifacts/warehouse-refresh-proof.XXXXXXXX)"
+  # The rebuild's capture steps and the site test family start `python3` and
+  # open Chromium. The orchestrator names a directory whose interpreter it has
+  # just seen do that. Only this command starts from it: acquisition above
+  # keeps the interpreter the host gives it.
+  rebuild_path="$PATH"
+  if [ -n "${CITYSCROLL_REBUILD_PYTHON_BIN:-}" ]; then
+    rebuild_path="$CITYSCROLL_REBUILD_PYTHON_BIN:$PATH"
+  fi
   set +e
-  WAREHOUSE_REFRESH_PROOF="$proof" "$node" ops/first-class-refresh/rebuild-committed-read-models.mjs \
+  PATH="$rebuild_path" WAREHOUSE_REFRESH_PROOF="$proof" "$node" ops/first-class-refresh/rebuild-committed-read-models.mjs \
     ${receipt_args[@]+"${receipt_args[@]}"}
   rebuild_status=$?
   set -e

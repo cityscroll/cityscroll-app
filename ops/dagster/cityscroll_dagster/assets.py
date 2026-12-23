@@ -78,6 +78,13 @@ DOE_CENSUS_CHECK = "doe_census_acceptance"
 # outer bound only stops a run that no longer makes progress at all.
 PROCUREMENT_REBUILD_TIMEOUT_S = 4 * 60 * 60
 OPTIONAL_REFRESH_BUDGET_S = 120 * 60
+# The Git delivery acquires five datasets, rebuilds every committed read model
+# and runs the pull request test families before it pushes. Measured on
+# 2026-12-22 that was 73 minutes of acquisition, 7 of rebuild and 34 of
+# verification before the capture steps and the push, so the two hours it
+# shared with the optional refresh stopped it on a slow night. The procurement
+# margin still ends the run before the next procurement tick.
+WAREHOUSE_DATA_PR_BUDGET_S = 4 * 60 * 60
 PROCUREMENT_START_MARGIN_S = 15 * 60
 OPTIONAL_REFRESH_CUTOFF_TAG = "cityscroll/optional_refresh_cutoff"
 WAREHOUSE_DATA_PR_DATE_TAG = "cityscroll/warehouse_data_pr_date"
@@ -85,6 +92,15 @@ WAREHOUSE_DATA_PR_DATE_TAG = "cityscroll/warehouse_data_pr_date"
 RETIREMENT_DECISION_ENV = "CITYSCROLL_RETIREMENT_DECISION"
 # The line the delivery tail prints when the gate verified a retirement.
 WAREHOUSE_DATA_PR_RETIRED_MARKER = "warehouse data PR trigger retired for proven cohorts"
+# The delivery tail puts this directory first on PATH for the read-model rebuild
+# and its verification, whose capture steps and tests start `python3`.
+REBUILD_PYTHON_BIN_ENV = "CITYSCROLL_REBUILD_PYTHON_BIN"
+# What the capture steps do first: start the browser driver and open Chromium.
+BROWSER_RUNTIME_PROBE = (
+    "from playwright.sync_api import sync_playwright\n"
+    "with sync_playwright() as playwright:\n"
+    "    playwright.chromium.launch().close()\n"
+)
 OPTIONAL_REFRESH_DATASETS = {
     "open-notice-document-listings": "open-notice-document-listings",
     "open-procurement-documents": "open-procurement-documents",
@@ -1566,6 +1582,48 @@ def _forward_retirement_decision(env: dict[str, str]) -> str:
     return "configured"
 
 
+def _browser_python_home(env: dict[str, str]) -> Path:
+    """Where `make setup-a11y` installs the shared browser Python environment."""
+    configured = env.get("CROL_A11Y_VENV", "").strip()
+    if configured:
+        return Path(configured).expanduser()
+    data_home = env.get("XDG_DATA_HOME", "").strip() or str(Path(env.get("HOME", "~")).expanduser() / ".local/share")
+    return Path(data_home) / "cityscroll/a11y-python"
+
+
+def _browser_python_bin(env: dict[str, str], workspace: Path) -> Path:
+    """Return the directory of a `python3` that can open the capture browser.
+
+    The rebuild's capture steps and the site test family start `python3`. On a
+    host whose first `python3` has no browser driver they fail after the whole
+    acquisition has run, so the delivery checks the shared environment first.
+    """
+    bin_dir = _browser_python_home(env) / "bin"
+    python = bin_dir / "python3"
+    if not python.is_file():
+        raise RuntimeError(f"the shared browser Python environment is not installed at {bin_dir.parent}")
+    try:
+        probe = run_step([str(python), "-c", BROWSER_RUNTIME_PROBE], cwd=workspace, env=env, timeout_s=120, check=False)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise RuntimeError(f"{python} could not be started ({type(error).__name__})") from error
+    if probe.returncode:
+        lines = probe.stderr_tail.strip().splitlines()
+        raise RuntimeError(f"{python} cannot open Chromium: {lines[-1] if lines else f'exit {probe.returncode}'}")
+    return bin_dir
+
+
+def _missed_delivery(context, description: str, metadata: dict[str, Any]) -> Failure:
+    """A scheduled delivery that opened no complete data pull request.
+
+    A warning in the step log reached nobody: five nights passed without a
+    delivery while every run was recorded as a success. This job holds only
+    this step, so failing it fails only this run, and the run failure sensor
+    notifies.
+    """
+    context.log.error(description)
+    return Failure(description=description, metadata=metadata, allow_retries=False)
+
+
 @asset(
     group_name="publish",
     retry_policy=RetryPolicy(max_retries=0),
@@ -1577,40 +1635,65 @@ def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
     if not date:
         return MaterializeResult(metadata={"status": "not_scheduled"})
     try:
-        cutoff = float(tags.get(OPTIONAL_REFRESH_CUTOFF_TAG, "0"))
-        remaining = cutoff - time.time()
-        if not math.isfinite(remaining) or remaining <= 0:
-            return MaterializeResult(metadata={"status": "window_expired"})
+        remaining = float(tags.get(OPTIONAL_REFRESH_CUTOFF_TAG, "0")) - time.time()
+    except ValueError:
+        remaining = 0.0
+    if not math.isfinite(remaining) or remaining <= 0:
+        raise _missed_delivery(
+            context,
+            f"The {date} warehouse data pull request started after its window closed.",
+            {"status": "window_expired"},
+        )
+    decision = "unset"
+    try:
         env = build_refresh_env({
             "CITYSCROLL_REPO": str(resolve_base_repo()),
             "FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS": str(75 * 60 * 1000),
         })
         decision = _forward_retirement_decision(env)
         workspace = resolve_staging_workspace()
+        try:
+            env[REBUILD_PYTHON_BIN_ENV] = str(_browser_python_bin(env, workspace))
+        except RuntimeError as error:
+            raise _missed_delivery(
+                context,
+                f"The warehouse data pull request did not start: {error}. "
+                "Run 'make setup-a11y' on the scheduler host.",
+                {"status": "gap", "reason": "browser_runtime_unavailable", "retirement_decision": decision},
+            ) from error
         _require_owner_epoch(workspace, env, "publish")
         result = run_step(
             ["bash", "ops/dagster/warehouse-data-pr.sh", date, str(workspace.with_name(workspace.name + "-data-pr"))],
             cwd=workspace,
             env=env,
-            timeout_s=min(OPTIONAL_REFRESH_BUDGET_S, remaining),
+            timeout_s=min(WAREHOUSE_DATA_PR_BUDGET_S, remaining),
             kill_process_group=True,
             check=False,
         )
-        if result.returncode:
-            context.log.warning(f"Warehouse data pull request exited {result.returncode}: {result.stderr_tail}")
-            return MaterializeResult(metadata={
-                "status": "gap", "exit_code": result.returncode, "retirement_decision": decision,
-            })
-        context.log.info(result.stdout_tail)
-        retired = WAREHOUSE_DATA_PR_RETIRED_MARKER in result.stdout_tail.splitlines()
-        return MaterializeResult(metadata={
-            "status": "completed",
-            "retirement_decision": decision,
-            "retirement": "deactivated" if retired else "retained",
-        })
     except (OSError, ValueError, subprocess.TimeoutExpired) as error:
-        context.log.warning(f"Warehouse data pull request stopped ({type(error).__name__})")
-        return MaterializeResult(metadata={"status": "gap", "reason": type(error).__name__})
+        reason = type(error).__name__
+        raise _missed_delivery(
+            context,
+            f"Warehouse data pull request stopped ({reason})",
+            {"status": "gap", "reason": reason, "retirement_decision": decision},
+        ) from error
+    if result.returncode:
+        # The tail also exits nonzero after opening a pull request that leaves
+        # a dataset on its prior generation. Either way a due output is missing.
+        context.log.error(f"Warehouse data pull request exited {result.returncode}: {result.stderr_tail}")
+        lines = result.stderr_tail.strip().splitlines()
+        raise _missed_delivery(
+            context,
+            f"Warehouse data pull request exited {result.returncode}: {lines[-1] if lines else 'no error output'}",
+            {"status": "gap", "exit_code": result.returncode, "retirement_decision": decision},
+        )
+    context.log.info(result.stdout_tail)
+    retired = WAREHOUSE_DATA_PR_RETIRED_MARKER in result.stdout_tail.splitlines()
+    return MaterializeResult(metadata={
+        "status": "completed",
+        "retirement_decision": decision,
+        "retirement": "deactivated" if retired else "retained",
+    })
 
 
 @asset_check(

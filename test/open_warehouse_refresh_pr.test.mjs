@@ -728,7 +728,10 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     put("ops/first-class-refresh/rebuild-committed-read-models.mjs", `
       import { writeFileSync } from "node:fs";
       export function readRegistry() { return { rebuild_sequence: [] }; }
-      if (process.env.WAREHOUSE_REFRESH_PROOF) writeFileSync(process.env.WAREHOUSE_REFRESH_PROOF, "verified\\n");
+      if (process.env.WAREHOUSE_REFRESH_PROOF) {
+        writeFileSync(process.env.FIXTURE_REBUILD_PATH, process.env.PATH);
+        writeFileSync(process.env.WAREHOUSE_REFRESH_PROOF, "verified\\n");
+      }
     `);
     put("tools/check_refresh_mergeability.sh", "exit 0\n");
     put("tools/check_unmerged_refresh_pr.mjs", "");
@@ -770,6 +773,7 @@ test("the daily tail commits only scoped complete outputs and retains the replac
           writeFileSync(${JSON.stringify(pinWorker)}, JSON.stringify({ vintage: process.env.FIXTURE_VINTAGE }));
         }
         writeFileSync(${JSON.stringify(hostedHistory)}, "incidental write");
+        writeFileSync(process.env.FIXTURE_ACQUISITION_PATH, process.env.PATH);
         writeFileSync(args[args.indexOf("--receipt-out") + 1], JSON.stringify({ status: "partial", commands }));
       }
     `);
@@ -781,11 +785,20 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     const warehouse = join(f.root, "retained-warehouse");
     mkdirSync(join(warehouse, "duckdb"), { recursive: true });
     writeFileSync(join(warehouse, "duckdb", "cityscroll.duckdb"), "");
+    // The orchestrator names a checked directory whose python3 can open the
+    // capture browser. Only the rebuild and its verification start from it.
+    const hostPath = `${f.binDir}:${process.env.PATH}`;
+    const browserPython = join(f.root, "browser-python", "bin");
+    const rebuildPath = join(f.root, "rebuild-path.txt");
+    const acquisitionPath = join(f.root, "acquisition-path.txt");
     const invokeDaily = (vintage) => run("bash", [daily, "20260907", join(f.root, "daily")], f.work, {
-      PATH: `${f.binDir}:${process.env.PATH}`,
+      PATH: hostPath,
       CITYSCROLL_REPO: f.work,
       CITYSCROLL_WAREHOUSE_ROOT: warehouse,
       CITYSCROLL_NODE_BIN: process.execPath,
+      CITYSCROLL_REBUILD_PYTHON_BIN: browserPython,
+      FIXTURE_REBUILD_PATH: rebuildPath,
+      FIXTURE_ACQUISITION_PATH: acquisitionPath,
       GH_TOKEN: "fixture-credential",
       GH_OLDER_PRS: "14",
       FIXTURE_VINTAGE: vintage,
@@ -804,6 +817,8 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     const first = invokeDaily("first");
     assert.equal(first.status, 1, first.stderr);
     assert.match(first.stderr, /incomplete for agency-procurement-history/);
+    assert.equal(readFileSync(rebuildPath, "utf8"), `${browserPython}:${hostPath}`);
+    assert.equal(readFileSync(acquisitionPath, "utf8"), hostPath);
     const dataCommit = `origin/${branch}`;
     assert.deepEqual(git(f.work, "diff", "--name-only", "origin/main", dataCommit).split("\n"), [
       artifacts[4][1], history, pinWorker,
