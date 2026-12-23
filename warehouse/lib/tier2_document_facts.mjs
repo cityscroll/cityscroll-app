@@ -17,6 +17,9 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
+import { noticeDate, noticeDateProblem, printedDates, standingPage } from "./navigator_rfx_addendum_dates.mjs";
+import { isAmendmentLabel, parseLocalDate } from "./navigator_rfx_document_facts.mjs";
+
 export const TIER2_SCHEMA_VERSION = "tier2_verbatim_facts.v1";
 export const DEFAULT_TIER2_MODEL = "qwen2.5:7b";
 
@@ -181,6 +184,16 @@ function valueCorroboratedByExcerpt(id, applicability, value, excerpt) {
   return null;
 }
 
+/** Why an addendum's proposed date cannot be published: the checks every other addendum date gets. */
+function amendmentEventProblem({ excerpt, day, issued }) {
+  const printed = printedDates(excerpt, day, parseLocalDate);
+  // The page prints a full date and the model answered another year.
+  if (printed.any && !printed.onDay.length) return "event_date_not_in_excerpt";
+  return printed.onDay.some((raw) => noticeDateProblem({ statement: excerpt, raw, issued, parseLocalDate }))
+    ? "event_date_contradicted"
+    : null;
+}
+
 /**
  * Deterministically verify LLM-proposed candidate facts and events against
  * the exact extracted PDF pages. Rejects anything not verbatim-grounded.
@@ -190,13 +203,23 @@ export function verifyTier2Candidates({
   pages = [],
   existingFactIds = new Set(),
   existingEventKeys = new Set(),
+  withheldEventTypes = new Set(),
+  isAmendment = false,
 } = {}) {
   const pageTextByNumber = new Map();
   for (const page of Array.isArray(pages) ? pages : []) {
     if (Number.isInteger(page?.page_number) && typeof page.text === "string") {
-      pageTextByNumber.set(page.page_number, page.text);
+      pageTextByNumber.set(page.page_number, isAmendment
+        ? standingPage({ normalized_text: page.text }).normalized_text
+        : page.text);
     }
   }
+  const issued = isAmendment
+    ? noticeDate(
+      [...pageTextByNumber].sort(([left], [right]) => left - right).map(([, text]) => ({ normalized_text: normalizeSpace(text) })),
+      parseLocalDate,
+    )
+    : null;
   const seenFactIds = new Set(existingFactIds);
   const seenEventKeys = new Set(existingEventKeys);
   const facts = [];
@@ -275,7 +298,12 @@ export function verifyTier2Candidates({
       continue;
     }
     const key = `${type}|${local}`;
-    if (seenEventKeys.has(key)) {
+    if (withheldEventTypes.has(type)) {
+      rejected.push({ kind: "event", type, reason: "date_withheld" });
+      continue;
+    }
+    // An event read as a day with no time answers for that whole day.
+    if (seenEventKeys.has(key) || seenEventKeys.has(`${type}|${local.slice(0, 10)}`)) {
       rejected.push({ kind: "event", type, reason: "already_extracted" });
       continue;
     }
@@ -291,6 +319,11 @@ export function verifyTier2Candidates({
     }
     if (!excerptMentionsDate(exactExcerpt, local)) {
       rejected.push({ kind: "event", type, reason: "event_date_not_in_excerpt", pdf_page: pdfPage });
+      continue;
+    }
+    const problem = isAmendment ? amendmentEventProblem({ excerpt: exactExcerpt, day: local.slice(0, 10), issued }) : null;
+    if (problem) {
+      rejected.push({ kind: "event", type, reason: problem, pdf_page: pdfPage });
       continue;
     }
     if (EVENT_KEYWORD_RE[type] && !EVENT_KEYWORD_RE[type].test(exactExcerpt)) {
@@ -387,6 +420,7 @@ export async function extractTier2VerifiedFromPages({
   pages,
   existingFacts = [],
   existingEvents = [],
+  existingAbstentions = [],
   ollamaUrl,
   model = DEFAULT_TIER2_MODEL,
   cacheDir = null,
@@ -469,6 +503,10 @@ export async function extractTier2VerifiedFromPages({
     pages,
     existingFactIds,
     existingEventKeys,
+    withheldEventTypes: new Set((existingAbstentions || [])
+      .map((item) => /^(.+)-changed-date$/.exec(item?.id || "")?.[1].replaceAll("-", "_"))
+      .filter(Boolean)),
+    isAmendment: isAmendmentLabel(label),
   });
   return {
     facts: verified.facts,

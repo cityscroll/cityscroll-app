@@ -8,8 +8,11 @@
  */
 import { EVIDENCE_ROLES, STANDING_LABELS } from "../../site/procurement_contract_substance_contract.mjs";
 import { sha256Hex } from "./document_processing.mjs";
+import { firstReadableMatch, isOcrPage } from "./form_marks.mjs";
+import { settleNoticeDates, standingPage } from "./navigator_rfx_addendum_dates.mjs";
+import { readRequirementStatements } from "./navigator_rfx_requirement_rules.mjs";
 
-export const NAVIGATOR_DOCUMENT_FACTS_VERSION = "navigator_rfx_document_facts.v5";
+export const NAVIGATOR_DOCUMENT_FACTS_VERSION = "navigator_rfx_document_facts.v6";
 export const NAVIGATOR_DOCUMENT_FACTS_ONTOLOGY_VERSION = "procurement_document_facts.v1";
 
 const CONTRACT_TEMPLATE = "parks_supply_service_contract.v7-3-25";
@@ -17,6 +20,10 @@ const OPENING_TEMPLATE = "parks_bid_opening_notice.v1";
 export const GENERIC_SOLICITATION_TEMPLATE = "nyc_solicitation_clauses.v1";
 const ADDENDUM_LABEL = /\baddendum\s*#?\s*([1-9]\d{0,3})\b/i;
 const AMENDMENT_LABEL = /\b(?:addendum|postponement|question\s*(?:and|&|-)\s*answer|question\s+responses?|q\s*&\s*a)\b/i;
+/** An addendum, postponement or answers notice, by its published label. */
+export function isAmendmentLabel(label) {
+  return ADDENDUM_LABEL.test(String(label || "")) || AMENDMENT_LABEL.test(String(label || ""));
+}
 const TOC_LEADER = /(?:\.{4,}|(?:\.\s){4,})/;
 
 const MONTHS = Object.freeze({
@@ -25,7 +32,7 @@ const MONTHS = Object.freeze({
   september: 9, sep: 9, sept: 9, october: 10, oct: 10, november: 11, nov: 11, december: 12, dec: 12,
 });
 
-function parseLocalDate(raw) {
+export function parseLocalDate(raw) {
   const text = String(raw || "").trim();
   const slash = /^(\d{1,2})\/(\d{1,2})\/(20\d{2})$/.exec(text);
   if (slash) {
@@ -462,7 +469,7 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     applicability: "required",
     basis: "verbatim contract performance period clause",
     condition: null,
-    pattern: /(?:(?:THE\s+)?PERFORMANCE\s+PERIOD\s+OF\s+(?:THIS\s+)?CONTRACT\s+SHALL\s+BE:\s*FROM:\s*([A-Z]+\s+\d{1,2},\s+\d{4})\s+TO:\s*([A-Z]+\s+\d{1,2},\s+\d{4})|Period\s+of\s+Performance\s*\(term\s+of[^)]{0,40}\)?[^0-9\n]{0,40}[_\s]*(\d{1,4})[_\s]+(Consecutive\s+Calendar\s+Days|Calendar\s+Days|Year\(?s?\)?)|Contract\s+(?:duration|term)\s+(?:shall\s+be|is|:)\s*(\d{1,4})\s+(consecutive\s+calendar\s+days|calendar\s+days|years?|months?)\b[^.\n]{0,40}\.)/i,
+    pattern: /(?:(?:THE\s+)?PERFORMANCE\s+PERIOD\s+OF\s+(?:THIS\s+)?CONTRACT\s+SHALL\s+BE:\s*FROM:\s*([A-Z]+\s+\d{1,2},\s+\d{4})\s+TO:\s*([A-Z]+\s+\d{1,2},\s+\d{4})|Period\s+of\s+Performance\s*\(term\s+of[^)]{0,40}\)?[^0-9\n]{0,40}[_\s]*(?<!\d)(\d{1,4})[_\s]+(Consecutive\s+Calendar\s+Days|Calendar\s+Days|Year\(?s?\)?)|Contract\s+(?:duration|term)\s+(?:shall\s+be|is|:)\s*(\d{1,4})\s+(consecutive\s+calendar\s+days|calendar\s+days|years?|months?)\b[^.\n]{0,40}\.)/i,
     valueOf(match) {
       if (match[1] && match[2]) return `${match[1]} to ${match[2]}`;
       if (match[3] && match[4]) return `${match[3]} ${match[4].trim()}`;
@@ -619,6 +626,11 @@ const ABSTENTION_ROLES = Object.freeze({
   "site-visit": "solicitation_instructions",
   "bid-security-toc": "bond_insurance",
   "performance-bond-toc": "bond_insurance",
+  "response-deadline-changed-date": "event_notice",
+  "bid-opening-changed-date": "event_notice",
+  "questions-deadline-changed-date": "event_notice",
+  "pre-bid-conference-changed-date": "event_notice",
+  "site-visit-changed-date": "event_notice",
 });
 
 function normalizedText(value) {
@@ -846,8 +858,9 @@ function firstCaptured(match, groups) {
   return null;
 }
 
-function extractGenericEvents(orderedPages) {
-  const events = [];
+/** What the general event rules read, with the page, match and printed date each came from. */
+function genericEventReadings(orderedPages) {
+  const readings = [];
   const seenIds = new Set();
   for (const rule of GENERIC_EVENT_RULES) {
     if (seenIds.has(rule.id)) continue;
@@ -856,10 +869,11 @@ function extractGenericEvents(orderedPages) {
       if (!match) continue;
       const excerpt = match[0].trim();
       if (!excerpt || TOC_LEADER.test(excerpt)) continue;
-      const local = toLocalStamp(firstCaptured(match, rule.dateGroup), firstCaptured(match, rule.timeGroup));
+      const raw = firstCaptured(match, rule.dateGroup);
+      const local = toLocalStamp(raw, firstCaptured(match, rule.timeGroup));
       if (!local) continue;
       seenIds.add(rule.id);
-      events.push(Object.freeze({
+      const event = Object.freeze({
         id: rule.id,
         type: rule.type,
         local,
@@ -867,11 +881,19 @@ function extractGenericEvents(orderedPages) {
         mode: rule.modeOf ? rule.modeOf(match) : null,
         pdf_page: page.page_number,
         ...citation(excerpt),
-      }));
+      });
+      readings.push({ event, page, match, raw });
       break;
     }
   }
-  return events;
+  return readings;
+}
+
+/** Dates in an addendum: deleted wording is not read, and a text-layer page is read before an OCR one. */
+function amendmentDates(orderedPages) {
+  const pages = orderedPages.map(standingPage);
+  const typedFirst = [...pages].sort((left, right) => Number(isOcrPage(left)) - Number(isOcrPage(right)));
+  return settleNoticeDates(pages, genericEventReadings(typedFirst), { parseLocalDate, parseLocalTime });
 }
 
 const EXPLICIT_SCOPE_HEADING = /^(?:SECTION\s+[A-Z0-9]+[:.\-]+\s*)?SCOPE\s+OF\s+(?:WORK|SERVICES)\b/i;
@@ -947,7 +969,7 @@ function genericSolicitationProjection({ document = {}, index, pageCount }) {
   for (const rule of GENERIC_CLAUSE_RULES) {
     if (seenIds.has(rule.id)) continue;
     for (const page of orderedPages) {
-      const match = rule.pattern.exec(page.normalized_text);
+      const match = firstReadableMatch(rule.pattern, page, { markedRow: rule.id.startsWith("insurance-") });
       if (!match) continue;
       const excerpt = match[0].trim();
       if (!excerpt || TOC_LEADER.test(excerpt)) continue;
@@ -969,17 +991,33 @@ function genericSolicitationProjection({ document = {}, index, pageCount }) {
       break;
     }
   }
-  const events = extractGenericEvents(orderedPages);
+  for (const { excerpt, ...statement } of readRequirementStatements(orderedPages, seenIds)) {
+    facts.push(Object.freeze({
+      ...statement,
+      condition: null,
+      locator: `generic_${statement.id.replaceAll("-", "_")}`,
+      ...citation(excerpt),
+    }));
+  }
+  const label = String(document?.label || "");
+  const addendumMatch = ADDENDUM_LABEL.exec(label);
+  const isAmendment = isAmendmentLabel(label);
+  const dates = isAmendment
+    ? amendmentDates(orderedPages)
+    : { events: genericEventReadings(orderedPages).map(({ event }) => event), changes: [], abstentions: [] };
+  const events = dates.events;
+  for (const { excerpt, pdf_page, ...event } of dates.changes) {
+    events.push(Object.freeze({ ...event, timezone: "America/New_York", mode: null, pdf_page, ...citation(excerpt) }));
+  }
+  const abstentions = dates.abstentions
+    .map(({ excerpt, ...item }) => Object.freeze({ ...item, creates_task: false, ...citation(excerpt) }));
   const totalPages = Number.isInteger(pageCount) && pageCount > 0 ? pageCount : orderedPages.length;
   const sections = withExplicitScopeSection(
     extractGenericSections(orderedPages, totalPages),
     allPages,
   );
-  if (!facts.length && !events.length && !sections.length) return null;
+  if (!facts.length && !events.length && !sections.length && !abstentions.length) return null;
 
-  const label = String(document?.label || "");
-  const addendumMatch = ADDENDUM_LABEL.exec(label);
-  const isAmendment = Boolean(addendumMatch) || AMENDMENT_LABEL.test(label);
   const template = addendumMatch
     ? `nyc_solicitation_addendum_${addendumMatch[1]}.v1`
     : GENERIC_SOLICITATION_TEMPLATE;
@@ -1001,7 +1039,7 @@ function genericSolicitationProjection({ document = {}, index, pageCount }) {
     sections: Object.freeze(sections),
     events: Object.freeze(events),
     facts: Object.freeze(facts),
-    abstentions: Object.freeze([]),
+    abstentions: Object.freeze(abstentions),
   };
 }
 
