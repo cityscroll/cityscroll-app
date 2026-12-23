@@ -10,9 +10,9 @@ import { EVIDENCE_ROLES, STANDING_LABELS } from "../../site/procurement_contract
 import { sha256Hex } from "./document_processing.mjs";
 import { firstReadableMatch, isOcrPage } from "./form_marks.mjs";
 import { settleNoticeDates, standingPage } from "./navigator_rfx_addendum_dates.mjs";
-import { readRequirementStatements } from "./navigator_rfx_requirement_rules.mjs";
+import { isInQuestion, readRequirementStatements } from "./navigator_rfx_requirement_rules.mjs";
 
-export const NAVIGATOR_DOCUMENT_FACTS_VERSION = "navigator_rfx_document_facts.v6";
+export const NAVIGATOR_DOCUMENT_FACTS_VERSION = "navigator_rfx_document_facts.v7";
 export const NAVIGATOR_DOCUMENT_FACTS_ONTOLOGY_VERSION = "procurement_document_facts.v1";
 
 const CONTRACT_TEMPLATE = "parks_supply_service_contract.v7-3-25";
@@ -69,8 +69,11 @@ function parseLocalTime(raw) {
 
 function toLocalStamp(dateRaw, timeRaw) {
   const day = parseLocalDate(dateRaw);
+  if (!day) return null;
+  // A sentence that prints no hour publishes the day alone.
+  if (timeRaw == null || String(timeRaw).trim() === "") return day;
   const time = parseLocalTime(timeRaw);
-  return day && time ? `${day}T${time}` : null;
+  return time ? `${day}T${time}` : null;
 }
 
 const DATE_TOKEN = "(?:\\d{1,2}\\/\\d{1,2}\\/20\\d{2}|(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+20\\d{2})";
@@ -95,7 +98,7 @@ const GENERIC_EVENT_RULES = Object.freeze([
   {
     id: "site-visit",
     type: "site_visit",
-    pattern: new RegExp(`(?:A\\s+)?(?:mandatory\\s+|optional\\s+)?Site\\s+Visit\\s+(?:will\\s+take\\s+place|will\\s+be\\s+held|is\\s+scheduled)[^.\\n]{0,80}?\\bon\\s+(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})[^.\\n]{0,120}\\.?|Site\\s+Visit\\s*:\\s*(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})`, "i"),
+    pattern: new RegExp(`(?:A\\s+)?(?:mandatory\\s+|optional\\s+)?Site\\s+Visit\\s+(?:will\\s+take\\s+place|will\\s+be\\s+held|is\\s+scheduled)[^.\\n]{0,80}?\\bon\\s+(?:(?:Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday),?\\s+)?(${DATE_TOKEN})(?:\\s+at\\s+|\\s*,\\s*)(${TIME_TOKEN})[^.\\n]{0,160}\\.?|Site\\s+Visit\\s*:\\s*(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})`, "i"),
     dateGroup: [1, 3],
     timeGroup: [2, 4],
     modeOf(match) {
@@ -108,8 +111,8 @@ const GENERIC_EVENT_RULES = Object.freeze([
   {
     id: "questions-deadline",
     type: "questions_deadline",
-    pattern: new RegExp(`(?:Questions|RFIs?)\\s+(?:must\\s+be\\s+(?:submitted|received)|are\\s+due)[^.\\n]{0,60}?(?:by|on|before)\\s+(${DATE_TOKEN})\\s+(?:at|by)\\s+(${TIME_TOKEN})[^.\\n]{0,80}\\.?|Questions\\s+due\\s*:\\s*(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})`, "i"),
-    dateGroup: [1, 3],
+    pattern: new RegExp(`(?:Questions|RFIs?)\\s+(?:must\\s+be\\s+(?:submitted|received)|are\\s+due)(?:(?!${DATE_TOKEN})[^.\\n]){0,60}?(?:by|on|before)\\s+(${DATE_TOKEN})\\s+(?:at|by)\\s+(${TIME_TOKEN})[^.\\n]{0,80}\\.?|Questions\\s+due\\s*:\\s*(${DATE_TOKEN})\\s+at\\s+(${TIME_TOKEN})|Questions\\s+are\\s+due\\s+by\\s+(${DATE_TOKEN})(?!\\s*(?:at|by)\\s+${TIME_TOKEN})`, "i"),
+    dateGroup: [1, 3, 5],
     timeGroup: [2, 4],
     modeOf: () => null,
   },
@@ -173,7 +176,10 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     applicability: "required",
     basis: "verbatim Schedule B submission clause",
     condition: null,
-    pattern: /(?:proposers?|bidders?|respondents?|vendors?|contractors?)\s+(?:must|shall|(?:is|are|will be)\s+required to)\s+(?:complete|submit)\s+(?:a\s+completed\s+|the\s+)?Schedule\s+B\b[^.\n]{0,160}\.?/i,
+    applicabilityOf(match) {
+      return /\b(?:waiver\s+determination|otherwise\s+agree)\b/i.test(match[0]) ? "conditional" : "required";
+    },
+    pattern: /(?:proposers?|bidders?|respondents?|vendors?|contractors?)\s+(?:must|shall|(?:is|are|will be)\s+required to)\s+(?:complete|submit)\s+(?:a\s+completed\s+|the\s+)?Schedule\s+B\b[^.\n]{0,160}\.?|(?:The\s+)?bidders?\s+must\s+submit\s+the\s+approved\s+waiver\s+determination\s+or\s+otherwise\s+agree\s+to\s+the\s+Participations?\s+Goals?\s+as\s+stated\s+in\s+the\s+Schedule\s+B\b[^.\n]*\./i,
     valueOf: () => "Complete and submit Schedule B (M/WBE Utilization Plan)",
   },
   {
@@ -218,8 +224,9 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     applicability: "informational",
     basis: "verbatim PASSPort Discussion with Buyer instruction",
     condition: null,
-    pattern: /(?:All\s+questions\s+must\s+be\s+submitted\s+in\s+the\s+[“"]?Discussion\s+with\s+Buyer[”"]?\s+forum\s+in\s+PASSPort\.|Request\s+for\s+Information\s+\(RFI\)\s+should\s+be\s+submitted\s+electronically\s+via\s+Discussion\s+with\s+Buyer[^.\n]{0,80}\.)/i,
-    valueOf: () => "PASSPort “Discussion with Buyer” forum",
+    pattern: /(?:All\s+questions\s+must\s+be\s+submitted\s+in\s+the\s+[“"]?Discussion\s+with\s+Buyer[”"]?\s+forum\s+in\s+PASSPort\.|Request\s+for\s+Information\s+\(RFI\)\s+should\s+be\s+submitted\s+electronically\s+via\s+Discussion\s+with\s+Buyer[^.\n]{0,80}\.|Please\s+send\s+all\s+questions\s+to\s+([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})\b)/i,
+    valueOf: (match) => match[1] || "PASSPort “Discussion with Buyer” forum",
+    basisOf: (match) => (match[1] ? "verbatim question email instruction" : "verbatim PASSPort Discussion with Buyer instruction"),
   },
   {
     id: "questions-deadline",
@@ -414,11 +421,12 @@ const GENERIC_CLAUSE_RULES = Object.freeze([
     applicabilityOf: (match) => (/not\s+subject\s+to\s+prevailing\s+wage/i.test(match[0]) ? "not_applicable" : "required"),
     basis: "verbatim Labor Law / prevailing wage clause",
     condition: null,
-    pattern: /(?:this\s+contract\s+is\s+not\s+subject\s+to\s+prevailing\s+wage\.|[^.\n]{0,80}\b(?:subject to|must comply with|governed by|shall pay|required under|pursuant to)\b[^.\n]{0,80}\b(?:New York\s+(?:State\s+)?)?Labor\s+Law\s*(?:§|Section)\s*(220|230)\b[^.\n]{0,100}\.|LABOR\s+LAW\s+ARTICLE\s+8\s*[-–—]\s*NYC\s+PUBLIC\s+WORKS)/i,
+    pattern: /(?:this\s+contract\s+is\s+not\s+subject\s+to\s+prevailing\s+wage\.|[^.\n]{0,80}\b(?:subject to|must comply with|governed by|shall pay|required under|pursuant to)\b[^.\n]{0,80}\b(?:New York\s+(?:State\s+)?)?Labor\s+Law\s*(?:§|Section)\s*(220|230)\b[^.\n]{0,100}\.|LABOR\s+LAW\s+ARTICLE\s+8\s*[-–—]\s*NYC\s+PUBLIC\s+WORKS|[^.\n]*\b(?:are|is)\s+obligated\s+to\s+comply\s+with\s+prevailing\s+wage\s+requirements\s+under\s+the\s+NYS\s+Labor\s+Law\b[^.\n]*\.?)/i,
     valueOf(match) {
       if (/not\s+subject\s+to\s+prevailing\s+wage/i.test(match[0])) return "Not subject to prevailing wage";
       if (/ARTICLE\s+8/i.test(match[0])) return "New York Labor Law Article 8 / § 220 (prevailing wage)";
-      return `New York Labor Law § ${match[1]} (prevailing wage)`;
+      if (match[1]) return `New York Labor Law § ${match[1]} (prevailing wage)`;
+      return "New York Labor Law (prevailing wage)";
     },
   },
   {
@@ -866,7 +874,7 @@ function genericEventReadings(orderedPages) {
     if (seenIds.has(rule.id)) continue;
     for (const page of orderedPages) {
       const match = rule.pattern.exec(page.normalized_text);
-      if (!match) continue;
+      if (!match || isInQuestion(page.normalized_text, match.index)) continue;
       const excerpt = match[0].trim();
       if (!excerpt || TOC_LEADER.test(excerpt)) continue;
       const raw = firstCaptured(match, rule.dateGroup);
@@ -970,7 +978,7 @@ function genericSolicitationProjection({ document = {}, index, pageCount }) {
     if (seenIds.has(rule.id)) continue;
     for (const page of orderedPages) {
       const match = firstReadableMatch(rule.pattern, page, { markedRow: rule.id.startsWith("insurance-") });
-      if (!match) continue;
+      if (!match || isInQuestion(page.normalized_text, match.index)) continue;
       const excerpt = match[0].trim();
       if (!excerpt || TOC_LEADER.test(excerpt)) continue;
       const value = rule.valueOf(match);
@@ -982,7 +990,7 @@ function genericSolicitationProjection({ document = {}, index, pageCount }) {
         subject: rule.subject,
         applicability: typeof rule.applicabilityOf === "function" ? rule.applicabilityOf(match) : rule.applicability,
         value,
-        basis: rule.basis,
+        basis: typeof rule.basisOf === "function" ? rule.basisOf(match) : rule.basis,
         condition: rule.condition,
         pdf_page: page.page_number,
         locator: `generic_${rule.id.replaceAll("-", "_")}`,

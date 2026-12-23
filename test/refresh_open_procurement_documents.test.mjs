@@ -19,6 +19,7 @@ import {
   documentPrecedence,
   stageMergedProcurementPublication,
 } from "../tools/refresh_open_procurement_documents.mjs";
+import { NAVIGATOR_DOCUMENT_FACTS_VERSION } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
 import { buildProcurementWorkIndex } from "../warehouse/lib/navigator_rfx_work_index.mjs";
 import { buildOpenNoticeDocumentListings } from "../tools/lib/open_notice_document_listing.mjs";
 import { textDocx, textXlsx } from "./helpers/office_files.mjs";
@@ -1705,8 +1706,12 @@ test("bytes first listed under a skipped label are read by OCR once a readable l
 });
 
 // Rows this refresh published before it read files through the document reader,
-// captured from that code. Dates and timings are replaced.
-const ROWS_BEFORE_READER = JSON.parse(readFileSync(path.join(ROOT, "test/fixtures/refresh_pdf_row_before_reader.json"), "utf8"));
+// captured from that code. Dates and timings are replaced. Use the current
+// rules version in the expected provenance and cache keys.
+const ROWS_BEFORE_READER = JSON.parse(
+  readFileSync(path.join(ROOT, "test/fixtures/refresh_pdf_row_before_reader.json"), "utf8")
+    .replaceAll("navigator_rfx_document_facts.v6", NAVIGATOR_DOCUMENT_FACTS_VERSION),
+);
 const VOLATILE = new Set(["acquired_at", "extracted_at", "requested_at", "retrieved_at", "latency_ms"]);
 const withoutVolatile = (value) => JSON.parse(JSON.stringify(value, (key, item) => (VOLATILE.has(key) ? "<volatile>" : item)));
 
