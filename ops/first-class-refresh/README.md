@@ -84,10 +84,20 @@ via `publishProcurementDocuments`.
 Scanned pages are read by offline OCR (`pdftoppm` and `tesseract`) on the
 warehouse-backed run, and results are cached per file hash in the staging
 directory. Pages that fail or run past the time or page limit are retried on the
-next run that keeps that directory. The scheduled run keeps it between runs by
-pointing `CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR` at a directory outside
-its rebuilt checkout. Drawings, photos, sign-in sheets, vendor
-guides and slides are deliberately not read.
+next run that keeps that directory, and a page that has failed three times is
+given up and stays listed as unread. The scheduled run keeps the directory
+between runs by pointing `CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR` outside
+its rebuilt checkout. Drawings, plans, photos, sign-in and attendance sheets,
+survey reports, vendor guides and presentations are deliberately not read. OCR
+text only adds facts, each marked `text_source: "ocr"`; it never changes or
+removes a fact read from the text layer.
+
+A failed download keeps the prior publication: the published shard stays as it
+was when one of its documents cannot be fetched, or when the same file comes back
+with more unread pages. The summary counts these as
+`shards_kept_after_fetch_failure` and `shards_kept_after_ocr_regression`. If no
+document can be fetched in the whole run, the command fails and publishes
+nothing.
 
 ## Why the refresh pull request needs its own token
 

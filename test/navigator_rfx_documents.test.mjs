@@ -338,33 +338,67 @@ test("bounded HTTP rejects declared and streamed oversize bodies before admissio
   assert.equal(streamed.failure.type, "oversize_streamed");
 });
 
-test("bounded HTTP retries a dropped connection once and reports a second drop as a failure", async () => {
-  let calls = 0;
-  const recovered = await boundedHttpGet("https://public.example/document", {
-    retryPauseMs: 0,
-    fetchImpl: async () => {
-      calls += 1;
-      if (calls === 1) throw new TypeError("fetch failed");
-      return new Response("%PDF");
-    },
-  });
-  assert.equal(calls, 2);
-  assert.equal(recovered.ok, true);
-  assert.equal(recovered.bytes.toString("utf8"), "%PDF");
+function fetchFailed(code, message = "fetch failed") {
+  return new TypeError(message, code ? { cause: Object.assign(new Error(code), { code }) } : undefined);
+}
 
+async function failingGet(error, failures = Infinity) {
   let attempts = 0;
-  const dropped = await boundedHttpGet("https://public.example/document", {
+  const result = await boundedHttpGet("https://public.example/document", {
     retryPauseMs: 0,
     fetchImpl: async () => {
       attempts += 1;
-      throw new TypeError("fetch failed");
+      if (attempts <= failures) throw error;
+      return new Response("%PDF");
     },
   });
-  assert.equal(attempts, 2);
-  assert.equal(dropped.ok, false);
-  assert.equal(dropped.failure.type, "http_error");
-  assert.equal(dropped.failure.status, null);
-  assert.equal(dropped.failure.reason, "network_error");
+  return { result, attempts };
+}
+
+test("bounded HTTP retries a dropped connection once and reports a second drop as a failure", async () => {
+  for (const error of [fetchFailed("ECONNRESET"), fetchFailed(null), fetchFailed("UND_ERR_SOCKET", "terminated")]) {
+    const recovered = await failingGet(error, 1);
+    assert.equal(recovered.attempts, 2);
+    assert.equal(recovered.result.ok, true);
+    assert.equal(recovered.result.bytes.toString("utf8"), "%PDF");
+  }
+
+  const dropped = await failingGet(fetchFailed("ECONNRESET"));
+  assert.equal(dropped.attempts, 2);
+  assert.equal(dropped.result.ok, false);
+  assert.deepEqual({ ...dropped.result.failure }, {
+    type: "http_error",
+    status: null,
+    reason: "network_error",
+    code: "ECONNRESET",
+    request_url: "https://public.example/document",
+  });
+  const uncoded = await failingGet(fetchFailed(null));
+  assert.equal(uncoded.result.failure.reason, "network_error");
+  assert.equal(Object.hasOwn(uncoded.result.failure, "code"), false);
+});
+
+test("bounded HTTP does not retry a timeout or an unreachable name", async () => {
+  for (const error of [
+    fetchFailed("UND_ERR_HEADERS_TIMEOUT"),
+    fetchFailed("UND_ERR_BODY_TIMEOUT", "terminated"),
+    new DOMException("aborted", "AbortError"),
+    new DOMException("timed out", "TimeoutError"),
+  ]) {
+    const { result, attempts } = await failingGet(error);
+    assert.equal(attempts, 1, error.name);
+    assert.equal(result.failure.type, "http_error");
+    assert.equal(result.failure.reason, "timeout");
+  }
+  const unknownHost = await failingGet(fetchFailed("ENOTFOUND"));
+  assert.equal(unknownHost.attempts, 1);
+  assert.equal(unknownHost.result.failure.reason, "network_error");
+  assert.equal(unknownHost.result.failure.code, "ENOTFOUND");
+});
+
+test("bounded HTTP rethrows an error that did not come from the network", async () => {
+  await assert.rejects(failingGet(new RangeError("programming error")), RangeError);
+  await assert.rejects(failingGet(new TypeError("x is not a function")), /not a function/);
 });
 
 test("an unknown rfp_id fails before any request and produces no shard", async () => {
