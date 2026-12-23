@@ -358,6 +358,14 @@ function firstWantedFact(row, wanted) {
   return null;
 }
 
+/**
+ * Document precedence decides between documents. Between two of equal
+ * precedence, a text-layer value is preferred to one read by OCR.
+ */
+function typedBeatsOcr(candidate, held) {
+  return candidate?.text_source !== "ocr" && held?.text_source === "ocr";
+}
+
 function selectFact(rows, ids) {
   const wanted = new Set(ids);
   let selected = { fact: null, row: null };
@@ -366,7 +374,7 @@ function selectFact(rows, ids) {
     const rank = precedenceRank(row);
     const fact = firstWantedFact(row, wanted);
     if (!fact) continue;
-    if (selectedRank == null || rank > selectedRank) {
+    if (selectedRank == null || rank > selectedRank || (rank === selectedRank && typedBeatsOcr(fact, selected.fact))) {
       selected = { fact, row };
       selectedRank = rank;
     }
@@ -391,7 +399,9 @@ function selectEvent(rows, type) {
   if (!matches.length) return { current: null, superseded: [] };
   let currentIndex = 0;
   for (let index = 1; index < matches.length; index += 1) {
-    if (matches[index].rank > matches[currentIndex].rank) currentIndex = index;
+    const best = matches[currentIndex];
+    if (matches[index].rank > best.rank
+      || (matches[index].rank === best.rank && typedBeatsOcr(matches[index].event, best.event))) currentIndex = index;
   }
   const current = matches[currentIndex];
   const superseded = matches
@@ -424,11 +434,13 @@ function applyPacketEstimate(row, rank, state) {
     if (!Number.isSafeInteger(page) || page < 1 || !sourceRef) continue;
     const period = fact.value?.period === "per_year" ? "per_year" : null;
     const next = { min_usd: minUsd, max_usd: maxUsd, ...(period ? { period } : {}), page, source_ref: sourceRef };
-    if (state.rank == null || rank > state.rank) {
+    const fromOcr = fact.text_source === "ocr";
+    if (state.rank == null || rank > state.rank || (rank === state.rank && state.fromOcr && !fromOcr)) {
       state.estimate = next;
       state.rank = rank;
+      state.fromOcr = fromOcr;
       state.conflict = false;
-    } else if (rank === state.rank) {
+    } else if (rank === state.rank && state.fromOcr === fromOcr) {
       state.conflict = true;
     }
   }
@@ -449,16 +461,8 @@ export function buildSubjectDigest(shard) {
   const addendaCount = rows.filter(isAddendumRow).length;
   const hasPostponement = rows.some(isPostponementRow);
 
-  // A value read by OCR fills a gap; it never replaces or contests a text-layer value.
-  const typedRows = textLayerRows(rows);
-  const factPick = (ids) => {
-    const typed = selectFact(typedRows, ids);
-    return typed.fact || typedRows === rows ? typed : selectFact(rows, ids);
-  };
-  const eventPick = (type) => {
-    const typed = selectEvent(typedRows, type);
-    return typed.current || typedRows === rows ? typed : selectEvent(rows, type);
-  };
+  const factPick = (ids) => selectFact(rows, ids);
+  const eventPick = (type) => selectEvent(rows, type);
   const pickedFact = (...ids) => factPick(ids).fact;
   const mwbeGoalPick = factPick(["mwbe-participation-goal", "mwbe-goals"]);
   const mwbeGoalFact = mwbeGoalPick.fact;
@@ -525,10 +529,7 @@ export function buildSubjectDigest(shard) {
     : null;
 
   const packet = { estimate: null, rank: null, conflict: false };
-  for (const row of typedRows) applyPacketEstimate(row, precedenceRank(row), packet);
-  if (typedRows !== rows && packet.estimate == null && !packet.conflict) {
-    for (const row of rows) applyPacketEstimate(row, precedenceRank(row), packet);
-  }
+  for (const row of rows) applyPacketEstimate(row, precedenceRank(row), packet);
   const packetEstimate = packet.conflict ? null : packet.estimate;
 
   return {
@@ -656,13 +657,6 @@ const TRANSPORT_FAILURE_TYPES = new Set(["http_error", "empty_response", "html_r
 /** The source answered that the file is not there; waiting will not bring it back. */
 function sourceSaysGone(failure) {
   return failure?.type === "http_error" && [401, 403, 404, 410].includes(failure.status);
-}
-
-/** The same rows without anything read by OCR; the same array when nothing was. */
-function textLayerRows(rows) {
-  const typed = (items) => (items || []).filter((item) => item?.text_source !== "ocr");
-  const hasOcr = rows.some((row) => [...(row?.facts || []), ...(row?.events || [])].some((item) => item?.text_source === "ocr"));
-  return hasOcr ? rows.map((row) => ({ ...row, facts: typed(row?.facts), events: typed(row?.events) })) : rows;
 }
 
 /**
