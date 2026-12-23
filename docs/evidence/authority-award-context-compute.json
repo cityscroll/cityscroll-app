@@ -1,0 +1,34 @@
+{
+  "schema": "cityscroll.compute-policy-evidence.v1",
+  "scope": "Five cold, offline runs on Node 22.23.3 (macOS arm64). Each sample includes paged acquisition through mocked JSON responses, checkpoint and cache writes, the cache-only builder CLI, and the residual CLI with that warm cache and mocked fixed City Record notices. Registry pacing was set to zero for the mock. The residual CLI retained its 250 ms pacing. Peak memory is the collector and residual process high-water RSS. No publisher network time is included.",
+  "input": "In aboSources() order, synthesize 120,000 rows for the first authority, 5,000 for the second, and 4,500 for each remaining authority. For zero-based row i, alternate fiscal years 2025 and 2024. Use June 30 for fiscal year end and March day (i mod 28) + 1 for awards, leaving the date blank when i is divisible by 11. Set authority_name from the registry and procurements to Yes. Use Example Vendor, a space and i as the vendor. For the description repeat Example procurement, a space, i and a trailing space five times, and report 17 times i as the amount. Set the process to Competitive Bid and the type to Services. For state-only fields use i as transaction number, i mod 40 bids (blank when i is divisible by 13), and Yes for MWBE when i is divisible by 3, No otherwise. Use the collector field order, mock 1,000-row pages, and use the committed residual fixture notices. Hash the serialized notice array followed by the serialized ABO page arrays in request order, including empty terminal pages.",
+  "output": {
+    "report_rows": 170000,
+    "authorities": 12,
+    "authority_context_bytes": 258707
+  },
+  "measurement": {
+    "method": "within_budget",
+    "unit": "ms",
+    "revisions": {
+      "candidate": "dbd76b064a63ddbb8699edc13dc600b63e3acb00"
+    },
+    "engine_counts": {
+      "javascript": 1
+    },
+    "errors": 0,
+    "samples": [
+      35672,
+      36299,
+      26284,
+      32940,
+      25365
+    ],
+    "median": 32940,
+    "peak_memory": {
+      "value": 907608064,
+      "unit": "bytes"
+    },
+    "input_digest": "95be854205cd54efb9a3a2282332412487137cb66ece42a85c49d70b8902a4e0"
+  }
+}

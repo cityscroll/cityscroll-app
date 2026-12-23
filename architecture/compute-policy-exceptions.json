@@ -3302,6 +3302,259 @@
       "evidence_digest": "da43673d0b444f8d4cd4d0e85e1c415d3892040691228f083053af4e08402449",
       "expires_at": "2027-12-31",
       "code_digest": "8e0a15da8d1986b880ba99836344792c64d61d69c563a18d3e9136ccf9fb9f06"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 170000,
+        "unit": "authority report rows across the configured sources"
+      },
+      "budget": {
+        "value": 45000,
+        "unit": "ms"
+      },
+      "rationale": "Build and serialize the weekly authority summary from the collector cache under the measured offline batch budget.",
+      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 170000,
+        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
+      },
+      "path": "tools/build_authority_award_context.mjs",
+      "symbol": "main",
+      "code_digest": "522befc99f58709823e08bb98d48426c480446c0c3c35735245450f17a41b3aa"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 170000,
+        "unit": "authority report rows across the configured sources"
+      },
+      "budget": {
+        "value": 45000,
+        "unit": "ms"
+      },
+      "rationale": "The CLI entry point invokes the measured weekly batch and keeps imported modules free of acquisition side effects.",
+      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 170000,
+        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
+      },
+      "path": "tools/build_authority_award_context.mjs",
+      "symbol": "<module>",
+      "code_digest": "fe2e020a6b69f92da364d95b7fad9f3cd8ccb892d758501b3d0dfb2f7fe97ae4"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 170000,
+        "unit": "authority report rows across the configured sources"
+      },
+      "budget": {
+        "value": 45000,
+        "unit": "ms"
+      },
+      "rationale": "Sort disclosed bid counts once per fiscal year to publish median and quartiles with the published denominator.",
+      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 170000,
+        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
+      },
+      "path": "tools/lib/authority_award_context.mjs",
+      "symbol": "quartiles",
+      "code_digest": "d57e02f4fe886fa69d0eb04fe3b8463296a08dec7cbf1bd525a656ee4b6a3fbe"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 170000,
+        "unit": "authority report rows across the configured sources"
+      },
+      "budget": {
+        "value": 45000,
+        "unit": "ms"
+      },
+      "rationale": "Count publisher labels and sort distinct labels for stable output in the measured weekly batch.",
+      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 170000,
+        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
+      },
+      "path": "tools/lib/authority_award_context.mjs",
+      "symbol": "countsAsPrinted",
+      "code_digest": "7dbc493a02eec6008bd61c00d6031ddfe89bd683d5b45ae2541cd4fab6974564"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 170000,
+        "unit": "authority report rows across the configured sources"
+      },
+      "budget": {
+        "value": 45000,
+        "unit": "ms"
+      },
+      "rationale": "Summarize one authority fiscal year and select its newest 25 awards under the measured offline batch budget.",
+      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 170000,
+        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
+      },
+      "path": "tools/lib/authority_award_context.mjs",
+      "symbol": "fiscalYearBlock",
+      "code_digest": "358c2abd25b0b4a89aa93d009ed410c85bc9cee909381ae361d134ea8612027c"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 170000,
+        "unit": "authority report rows across the configured sources"
+      },
+      "budget": {
+        "value": 45000,
+        "unit": "ms"
+      },
+      "rationale": "Deduplicate the configured authority aliases before aggregating the weekly award summary.",
+      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 170000,
+        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
+      },
+      "path": "tools/lib/authority_award_context.mjs",
+      "symbol": "mappedAuthorities",
+      "code_digest": "c729857b3e9b00ecc30bb70a7b768db82e84bb9fb14294614b8a4a2a6d518f8a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 170000,
+        "unit": "authority report rows across the configured sources"
+      },
+      "budget": {
+        "value": 45000,
+        "unit": "ms"
+      },
+      "rationale": "Group the cached rows by authority and fiscal year and reduce the two newest years within the measured offline batch.",
+      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 170000,
+        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
+      },
+      "path": "tools/lib/authority_award_context.mjs",
+      "symbol": "buildAuthorityAwardContext",
+      "code_digest": "4f1c219de7ea881ea4ac16ff1e5e8468a33b3f8a4639f0f72b9881d2b9293f68"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 170000,
+        "unit": "authority report rows across the configured sources"
+      },
+      "budget": {
+        "value": 45000,
+        "unit": "ms"
+      },
+      "rationale": "Decode and normalize each 1,000-row publisher page while keeping the latest checkpoint for the authority.",
+      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 170000,
+        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
+      },
+      "path": "warehouse/scripts/abo_awards.mjs",
+      "symbol": "fetchAuthorityRows",
+      "code_digest": "8a4e42478baff5e42e61cc6c154c75bfecbb8d69b82b42f407f36cb3e63e584d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 170000,
+        "unit": "authority report rows across the configured sources"
+      },
+      "budget": {
+        "value": 45000,
+        "unit": "ms"
+      },
+      "rationale": "Iterate the configured authority population once per weekly refresh and record which sources completed.",
+      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 170000,
+        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
+      },
+      "path": "warehouse/scripts/abo_awards.mjs",
+      "symbol": "collectRegistrySources",
+      "code_digest": "0775b08dd67099deb43324fe6c9ccc3bbbf3f040a1d02407f6f8ee9f6cabc4bf"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 170000,
+        "unit": "authority report rows across the configured sources"
+      },
+      "budget": {
+        "value": 45000,
+        "unit": "ms"
+      },
+      "rationale": "Verify the completed cache for each configured authority before giving the weekly builder its source rows.",
+      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 170000,
+        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
+      },
+      "path": "warehouse/scripts/abo_awards.mjs",
+      "symbol": "readCachedRegistrySources",
+      "code_digest": "b580dd894b0aadbc82a0d66849c663d3392b796af3ee1cf6b79289d67f3ecdc2"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 170000,
+        "unit": "authority report rows across the configured sources"
+      },
+      "budget": {
+        "value": 45000,
+        "unit": "ms"
+      },
+      "rationale": "Keep dated rows for the fixed residual measurement using a bounded-stack append measured with the warm cache.",
+      "evidence_path": "docs/evidence/authority-award-context-compute.json",
+      "evidence_digest": "2a07b870ba675970165d900674e4f631a940f5e47b91b87b155ddc31c31d3da9",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 170000,
+        "action": "Repeat the offline benchmark if the registry-wide authority report population exceeds 170000 rows."
+      },
+      "path": "warehouse/scripts/abo_awards.mjs",
+      "symbol": "loadLive",
+      "code_digest": "d111338b76e99f30b1aefb45904e318415b55bebb4230192812747f3fbe2d92b"
     }
   ]
 }
