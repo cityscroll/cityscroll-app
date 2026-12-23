@@ -5,6 +5,12 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  DEFAULT_CHECKBOOK_ATTEMPTS,
+  checkbookHttpError,
+  checkbookRetryDelayMs,
+  isRetryableCheckbookError,
+} from "../lib/checkbook_http.mjs";
+import {
   CHECKBOOK_NYCHA_DATASET,
   CHECKBOOK_NYCHA_ENDPOINT,
   CHECKBOOK_NYCHA_MIN_DELAY_MS,
@@ -67,8 +73,11 @@ export async function collectNychaPages({
   sleep = wait,
   now = () => Date.now(),
   rawDir = RAW_DIR,
+  delayMs = CHECKBOOK_NYCHA_MIN_DELAY_MS,
+  maxAttempts = DEFAULT_CHECKBOOK_ATTEMPTS,
 } = {}) {
   if (!Number.isInteger(pageSize) || pageSize < 1) throw new Error("pageSize must be a positive integer");
+  if (!Number.isInteger(maxAttempts) || maxAttempts < 1) throw new Error("maxAttempts must be a positive integer");
   let lastResponseAt = null;
   let expectedCount = null;
   const pages = [];
@@ -79,18 +88,37 @@ export async function collectNychaPages({
     if (expectedCount != null && from > expectedCount) break;
     if (!firstRequest && lastResponseAt != null) {
       const elapsed = now() - lastResponseAt;
-      if (elapsed < CHECKBOOK_NYCHA_MIN_DELAY_MS) await sleep(CHECKBOOK_NYCHA_MIN_DELAY_MS - elapsed);
+      if (elapsed < delayMs) await sleep(delayMs - elapsed);
     }
-    const retrievedAt = new Date(now()).toISOString();
-    const response = await fetchImpl(CHECKBOOK_NYCHA_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/xml", "User-Agent": USER_AGENT },
-      body: contractsNychaRequestXml({ from, maxRecords: pageSize, contractId }),
-    });
-    firstRequest = false;
-    const xml = await response.text();
-    lastResponseAt = now();
-    if (!response.ok) throw new Error(`Checkbook HTTP ${response.status} at records_from ${from}`);
+    let retrievedAt = null;
+    let xml = null;
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      retrievedAt = new Date(now()).toISOString();
+      try {
+        const response = await fetchImpl(CHECKBOOK_NYCHA_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/xml", "User-Agent": USER_AGENT },
+          body: contractsNychaRequestXml({ from, maxRecords: pageSize, contractId }),
+        });
+        firstRequest = false;
+        xml = await response.text();
+        lastResponseAt = now();
+        if (!response.ok) {
+          throw checkbookHttpError(
+            `Checkbook HTTP ${response.status} at records_from ${from}`,
+            response,
+            xml,
+            { nowMs: lastResponseAt },
+          );
+        }
+        break;
+      } catch (error) {
+        firstRequest = false;
+        if (attempt >= maxAttempts || !isRetryableCheckbookError(error)) throw error;
+        console.warn(`${error.message} (attempt ${attempt}/${maxAttempts}); retrying the same page`);
+        await sleep(checkbookRetryDelayMs({ attempt, baseDelayMs: delayMs, retryAfterMs: error.retryAfterMs }));
+      }
+    }
     if (!checkbookNychaSuccess(xml)) throw new Error(`Checkbook returned failure at records_from ${from}`);
     const recordCount = responseRecordCount(xml);
     if (!Number.isInteger(recordCount)) throw new Error(`Checkbook omitted record_count at records_from ${from}`);

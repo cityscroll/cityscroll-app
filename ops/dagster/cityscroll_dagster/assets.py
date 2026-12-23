@@ -842,6 +842,29 @@ def warehouse_priority_acquire(context: AssetExecutionContext) -> MaterializeRes
     )
 
 
+def _procurement_cohort_in_run(context: AssetExecutionContext) -> bool:
+    """Return True when cohort_procurement is already part of this Dagster run.
+
+    In full_civic_refresh_job, cohort_procurement runs rebuild_procurement_release_group.mjs
+    (which acquires fresh Checkbook contracts and payments). Running checkbook_contracts.mjs
+    again in cohort_contracts_awards just seconds earlier doubles Checkbook API load and
+    triggers Imperva HTTP 403 rate limiting without feeding any downstream builder.
+    """
+    try:
+        run = context.run
+    except Exception:
+        return False
+    if run is None:
+        return False
+    asset_selection = getattr(run, "asset_selection", None)
+    if asset_selection is not None:
+        return any(
+            getattr(key, "to_user_string", lambda: str(key))() == "cohort_procurement"
+            for key in asset_selection
+        )
+    return getattr(run, "job_name", None) == "full_civic_refresh_job"
+
+
 @asset(
     group_name="procurement",
     deps=[warehouse_priority_acquire],
@@ -1034,15 +1057,23 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
 def cohort_contracts_awards(context: AssetExecutionContext) -> MaterializeResult:
     env = build_refresh_env()
     workspace = resolve_staging_workspace()
+    commands: list[list[str]] = []
+    if _procurement_cohort_in_run(context):
+        context.log.info(
+            "Skipping redundant checkbook_contracts.mjs in cohort_contracts_awards; "
+            "cohort_procurement owns Checkbook refresh in this run."
+        )
+    else:
+        commands.append(["warehouse/scripts/checkbook_contracts.mjs", "--refresh", "--publish"])
+    commands.extend([
+        ["tools/build_agency_obligations.mjs"],
+        ["tools/build_first_payment_timing.mjs"],
+    ])
     summary = _run_cohort_builders(
         context,
         workspace,
         env,
-        [
-            ["warehouse/scripts/checkbook_contracts.mjs", "--refresh", "--publish"],
-            ["tools/build_agency_obligations.mjs"],
-            ["tools/build_first_payment_timing.mjs"],
-        ],
+        commands,
         continue_on_optional_failure=True,
     )
     return MaterializeResult(

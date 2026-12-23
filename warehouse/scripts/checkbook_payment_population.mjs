@@ -23,6 +23,11 @@ import {
   sha256Json,
 } from "../lib/checkbook_payment_population.mjs";
 
+import {
+  checkbookHttpError,
+  checkbookRetryDelayMs,
+  isRetryableCheckbookError,
+} from "../lib/checkbook_http.mjs";
 import { beginSharedPaymentRefresh, resolveSharedPaymentInput } from "../lib/shared_payment_input.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -63,6 +68,7 @@ function parseArgs(argv) {
     receipt: DEFAULT_RECEIPT,
     output: DEFAULT_OUTPUT,
     fixture: DEFAULT_FIXTURE,
+    pageRetries: null,
     reusePages: false,
     refresh: false,
   };
@@ -72,6 +78,7 @@ function parseArgs(argv) {
     else if (arg === "--fiscal-years") args.fiscalYears = String(argv[++index]).split(",").map(Number);
     else if (arg === "--page-size") args.pageSize = Number(argv[++index]);
     else if (arg === "--delay-ms") args.delayMs = Number(argv[++index]);
+    else if (arg === "--page-retries") args.pageRetries = Number(argv[++index]);
     else if (arg === "--stage-dir") args.stageDir = resolve(argv[++index]);
     else if (arg === "--receipt") args.receipt = resolve(argv[++index]);
     else if (arg === "--output") args.output = resolve(argv[++index]);
@@ -90,6 +97,9 @@ function parseArgs(argv) {
   }
   if (!args.fromFixture && args.delayMs < MIN_DELAY_MS) {
     throw new Error(`live collection delay must be at least ${MIN_DELAY_MS} ms`);
+  }
+  if (args.pageRetries != null && (!Number.isInteger(args.pageRetries) || args.pageRetries < 1 || args.pageRetries > 10)) {
+    throw new Error("--page-retries must be 1..10");
   }
   if (args.fromFixture && (args.stageDir === DEFAULT_STAGE
     || args.output === DEFAULT_OUTPUT || args.receipt === DEFAULT_RECEIPT)) {
@@ -172,7 +182,12 @@ function liveFetcher(args) {
       lastRequestAt = Date.now();
       const xml = await response.text();
       if (!response.ok) {
-        throw Object.assign(new Error(`Checkbook HTTP ${response.status} for FY${year} offset ${offset}`), { httpStatus: response.status });
+        throw checkbookHttpError(
+          `Checkbook HTTP ${response.status} for FY${year} offset ${offset}`,
+          response,
+          xml,
+          { nowMs: Date.now() },
+        );
       }
       return { xml, fetchedAt: new Date().toISOString(), httpStatus: response.status };
     } finally {
@@ -253,9 +268,9 @@ async function collectPartitions(args) {
             ? { xml: readFileSync(pagePath, "utf8"), fetchedAt: null, httpStatus: null }
             : await fetchPage({ year, offset });
         } catch (error) {
-          if (attempt >= maxAttempts || ![500, 502, 503, 504].includes(error.httpStatus)) throw error;
+          if (attempt >= maxAttempts || !isRetryableCheckbookError(error)) throw error;
           console.warn(`${error.message} (attempt ${attempt}/${maxAttempts}); retrying the same page`);
-          await wait(args.delayMs * attempt);
+          await wait(checkbookRetryDelayMs({ attempt, baseDelayMs: args.delayMs, retryAfterMs: error.retryAfterMs }));
           continue;
         }
         xml = page.xml;

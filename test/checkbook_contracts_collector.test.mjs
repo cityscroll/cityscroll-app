@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { describe, it } from "node:test";
@@ -113,6 +113,115 @@ describe("Checkbook Contracts fixture collector", () => {
       assert.equal(resumed.paging.fetched_pages, 0);
       assert.equal(resumed.paging.checkpoint_hits, 2);
       assert.equal(resumed.checksums.normalized_contracts_sha256, firstReceipt.checksums.normalized_contracts_sha256);
+    });
+  });
+
+  it("retries transient HTTP 403/429/503 responses and fails closed on persistent or anti-bot 403", async () => {
+    await withTempDir("checkbook-contracts-http-retry", async (stage) => {
+      const mockPublisher = join(stage, "mock-contracts.mjs");
+      writeFileSync(mockPublisher, `
+        import { readFileSync } from "node:fs";
+        const fixture = JSON.parse(readFileSync(process.env.MOCK_CONTRACTS_FIXTURE, "utf8"));
+        const calls = new Map();
+        globalThis.fetch = async (_url, init) => {
+          const body = String(init.body);
+          const year = body.match(/<name>fiscal_year<\\/name>[\\s\\S]*?<value>(\\d+)<\\/value>/)[1];
+          const from = Number(body.match(/<records_from>(\\d+)<\\/records_from>/)[1]);
+          const key = \`\${year}:\${from}\`;
+          const n = (calls.get(key) || 0) + 1;
+          calls.set(key, n);
+          const failOffset = Number(process.env.MOCK_HTTP_OFFSET || 0);
+          const failAttempts = Number(process.env.MOCK_HTTP_ATTEMPTS || 0);
+          if (from === failOffset && n <= failAttempts) {
+            return {
+              ok: false,
+              status: Number(process.env.MOCK_HTTP_STATUS),
+              headers: new Headers(),
+              text: async () => process.env.MOCK_HTTP_BODY || "",
+            };
+          }
+          const xml = fixture.pages[key];
+          if (!xml) throw new Error("missing fixture page " + key);
+          return { ok: true, status: 200, headers: new Headers(), text: async () => xml };
+        };
+      `);
+      const runCase = (name, envOverrides) => {
+        const dir = join(stage, name);
+        const receipt = join(dir, "receipt.json");
+        const snapshot = join(dir, "normalized.json");
+        const result = spawnSync(process.execPath, [
+          "--import", mockPublisher,
+          "warehouse/scripts/checkbook_contracts.mjs",
+          "--refresh",
+          "--fiscal-years", "2026",
+          "--page-size", "2",
+          "--delay-ms", "1200",
+          "--graph-cap", "2",
+          "--stage-dir", dir,
+          "--receipt", receipt,
+          "--snapshot", snapshot,
+        ], {
+          cwd: ROOT,
+          encoding: "utf8",
+          env: {
+            ...process.env,
+            MOCK_CONTRACTS_FIXTURE: FIXTURE,
+            ...envOverrides,
+          },
+        });
+        return { result, receipt: JSON.parse(readFileSync(receipt, "utf8")) };
+      };
+
+      const transient403Offset3 = runCase("transient-403-offset3", {
+        MOCK_HTTP_OFFSET: "3",
+        MOCK_HTTP_STATUS: "403",
+        MOCK_HTTP_ATTEMPTS: "1",
+      });
+      assert.equal(transient403Offset3.result.status, 0, transient403Offset3.result.stderr);
+      assert.match(transient403Offset3.result.stderr, /Checkbook HTTP 403 for FY2026 offset 3 \(attempt 1\/3\)/);
+      assert.equal(transient403Offset3.receipt.status, "complete");
+      assert.equal(transient403Offset3.receipt.paging.fetched_pages, 2);
+
+      for (const status of ["429", "503"]) {
+        const transient = runCase(`transient-${status}`, {
+          MOCK_HTTP_OFFSET: "1",
+          MOCK_HTTP_STATUS: status,
+          MOCK_HTTP_ATTEMPTS: "1",
+        });
+        assert.equal(transient.result.status, 0, transient.result.stderr);
+        assert.match(transient.result.stderr, new RegExp(`Checkbook HTTP ${status} for FY2026 offset 1 \\(attempt 1/3\\)`));
+        assert.equal(transient.receipt.status, "complete");
+      }
+
+      const persistent403 = runCase("persistent-403", {
+        MOCK_HTTP_OFFSET: "1",
+        MOCK_HTTP_STATUS: "403",
+        MOCK_HTTP_ATTEMPTS: "3",
+      });
+      assert.notEqual(persistent403.result.status, 0);
+      assert.match(persistent403.result.stderr, /Checkbook HTTP 403 for FY2026 offset 1/);
+      assert.equal(persistent403.receipt.status, "failed");
+
+      const badRequest400 = runCase("bad-request-400", {
+        MOCK_HTTP_OFFSET: "1",
+        MOCK_HTTP_STATUS: "400",
+        MOCK_HTTP_ATTEMPTS: "1",
+      });
+      assert.notEqual(badRequest400.result.status, 0);
+      assert.match(badRequest400.result.stderr, /Checkbook HTTP 400 for FY2026 offset 1/);
+      assert.doesNotMatch(badRequest400.result.stderr, /retrying the same page/);
+      assert.equal(badRequest400.receipt.status, "failed");
+
+      const antiBot403 = runCase("antibot-403", {
+        MOCK_HTTP_OFFSET: "1",
+        MOCK_HTTP_STATUS: "403",
+        MOCK_HTTP_ATTEMPTS: "3",
+        MOCK_HTTP_BODY: "<html>Incapsula incident ID: 999</html>",
+      });
+      assert.notEqual(antiBot403.result.status, 0);
+      assert.match(antiBot403.result.stderr, /anti-bot challenge; refusing to retry/);
+      assert.doesNotMatch(antiBot403.result.stderr, /retrying the same page/);
+      assert.equal(antiBot403.receipt.status, "failed");
     });
   });
 });
