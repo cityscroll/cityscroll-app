@@ -378,6 +378,7 @@ stampStaticAssets(siteDir, {
   now: Date.parse(process.env.DESK_PUBLICATION_STARTED_AT || "1970-01-01T00:00:00Z"),
   cartoKey: process.env.CARTO_BASEMAP_API_KEY,
 });
+runNode(sourceDir, "check_pages_bundle_sizes.mjs", ["--site-dir", siteDir]);
 runPython(sourceDir, "verify_public_artifact.py", ["--site-root", siteDir]);
 writeTimingReceipt("pass");
 console.log(`Cloudflare Pages artifact ready at ${siteDir}`);

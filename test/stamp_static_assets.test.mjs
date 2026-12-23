@@ -5,11 +5,16 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
+import { gunzipSync } from "node:zlib";
 import { MAPLIBRE_PIN } from "../site/geography_navigation_map.mjs";
 import pages, { renderNoticeDocument, stampDocument } from "../site/pages_edge.mjs";
-import { stampStaticAssets, previousCode } from "../tools/stamp_static_assets.mjs";
+import {
+  MAX_RETAINED_CODE_GENERATIONS,
+  stampStaticAssets,
+  previousCode,
+} from "../tools/stamp_static_assets.mjs";
 
-function build(t, leaf, previous, now = 0) {
+function build(t, leaf, previous, now = 0, extra = {}) {
   const root = mkdtempSync(join(tmpdir(), "code-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const put = (path, body) => {
@@ -33,7 +38,7 @@ function build(t, leaf, previous, now = 0) {
   put("brand.css", "body {}");
   put("data/file.json", "{}");
   put("wincitywork/app.js", "");
-  const prefix = stampStaticAssets(root, { previous, now });
+  const prefix = stampStaticAssets(root, { previous, now, ...extra });
   const read = path => readFileSync(join(root, path), "utf8");
   const ASSETS = {
     async fetch(req) {
@@ -46,7 +51,7 @@ function build(t, leaf, previous, now = 0) {
     },
   };
   const request = path => pages.fetch(new Request("https://example.org" + path), { ASSETS });
-  return { prefix, read, request, previous: readFileSync(join(root, "static-code-history.bin")) };
+  return { root, prefix, read, request, previous: readFileSync(join(root, "static-code-history.bin")) };
 }
 
 test("nested edits invalidate the complete graph and retain exact code through rapid deployments", async t => {
@@ -178,4 +183,40 @@ test("the versioned map module loads its pinned library, styles and worker from 
   const library = await module.importPinnedMapLibre({ documentRef });
   assert.deepEqual([...added, library.workerUrl].map(url => new URL(url).pathname).sort(),
     pinned.map(path => prefix + "/" + path).sort());
+});
+
+test("rapid deployments cap retained code generations and stay within the Pages file budget", async t => {
+  let prev = null;
+  const deploys = [];
+  for (let i = 1; i <= MAX_RETAINED_CODE_GENERATIONS + 4; i += 1) {
+    const built = build(t, `export default ${i}`, prev, i * 600_000);
+    deploys.push(built);
+    prev = built.previous;
+  }
+  const latest = deploys.at(-1);
+  const [generations, bodies] = JSON.parse(gunzipSync(latest.previous));
+  assert.equal(generations.length, MAX_RETAINED_CODE_GENERATIONS);
+  // Newest retained prior generation is still served immutably; evicted oldest generation returns 404.
+  const keptPrev = deploys.at(-2);
+  const evictedOldest = deploys[0];
+  assert.equal((await latest.request(`${keptPrev.prefix}/app/leaf.mjs`)).status, 200);
+  assert.equal((await latest.request(`${evictedOldest.prefix}/app/leaf.mjs`)).status, 404);
+  // Evicted blobs are not kept in static-code-history.bin.
+  const referenced = new Set(generations.flatMap(g => Object.values(g.manifest)));
+  assert.deepEqual(Object.keys(bodies).sort(), [...referenced].sort());
+
+  // Dynamic file-count budget trims older generations before total files exceed maxFiles:
+  // fixture has 11 base files + 1 archive + 7 files per generation -> 19 for 1 gen, 26 for 2 gens.
+  const tightTwo = build(t, "export default 99", latest.previous, (deploys.length + 1) * 600_000, { maxFiles: 26 });
+  const [tightTwoGens] = JSON.parse(gunzipSync(tightTwo.previous));
+  assert.equal(tightTwoGens.length, 2, "budget of 26 files fits 11 base + archive + 2 generations");
+  assert.equal((await tightTwo.request(`${tightTwo.prefix}/app/leaf.mjs`)).status, 200);
+  assert.equal((await tightTwo.request(`${latest.prefix}/app/leaf.mjs`)).status, 200);
+  assert.equal((await tightTwo.request(`${keptPrev.prefix}/app/leaf.mjs`)).status, 404);
+
+  const tightOne = build(t, "export default 100", latest.previous, (deploys.length + 2) * 600_000, { maxFiles: 25 });
+  const [tightOneGens] = JSON.parse(gunzipSync(tightOne.previous));
+  assert.equal(tightOneGens.length, 1, "budget of 25 files keeps only the current generation");
+  assert.equal((await tightOne.request(`${tightOne.prefix}/app/leaf.mjs`)).status, 200);
+  assert.equal((await tightOne.request(`${latest.prefix}/app/leaf.mjs`)).status, 404);
 });

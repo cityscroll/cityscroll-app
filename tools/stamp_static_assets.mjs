@@ -1,12 +1,17 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, posix } from "node:path";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { hasConfiguredCartoBasemapKey } from "../site/carto_basemap.mjs";
 import { codePrefix, stampDocument } from "../site/pages_edge.mjs";
+import { PAGES_FILE_COUNT_HEADROOM } from "./check_pages_bundle_sizes.mjs";
 
 const marker = "__STATIC_CODE_ROOT__";
 const archive = "static-code-history.bin";
+// Bound retained immutable code generations so rapid merges cannot accumulate
+// enough versioned copies to cross Cloudflare Pages' 20,000-file plan limit.
+export const MAX_RETAINED_CODE_GENERATIONS = 8;
+export const DEFAULT_MAX_PAGES_FILES = PAGES_FILE_COUNT_HEADROOM;
 const digest = value => createHash("sha256").update(value).digest("hex");
 const codePath = /^(?!data\/|wincitywork\/|_worker\.js$|pages_edge\.mjs$)(?:[\w.-]+\/)*[\w.-]+\.(?:m?js|css)$/i;
 
@@ -59,9 +64,19 @@ export async function previousCode(env = process.env, get = fetch) {
   return Buffer.from(await response.arrayBuffer());
 }
 
-export function stampStaticAssets(root, { previous, now = 0, cartoKey } = {}) {
+export function stampStaticAssets(
+  root,
+  {
+    previous,
+    now = 0,
+    cartoKey,
+    maxGenerations = MAX_RETAINED_CODE_GENERATIONS,
+    maxFiles = DEFAULT_MAX_PAGES_FILES,
+  } = {},
+) {
   if (!Number.isFinite(now)) throw new Error("Invalid code retention clock");
-  const files = readdirSync(root, { recursive: true }).sort();
+  const allEntries = readdirSync(root, { recursive: true }).sort();
+  const files = allEntries.filter(path => statSync(join(root, path)).isFile());
   const paths = new Set(files.filter(path => codePath.test(path) && !path.includes("..")));
   const blobs = new Map();
   const manifest = {};
@@ -73,7 +88,14 @@ export function stampStaticAssets(root, { previous, now = 0, cartoKey } = {}) {
   const version = digest(JSON.stringify(manifest));
   const prefix = codePrefix + version;
   // Start the grace period on replacement, even for a long-lived deploy.
-  // Deduplicate unchanged source across all generations in the handoff.
+  // Deduplicate unchanged source across all generations in the handoff, and
+  // keep retained generations bounded by both generation count and total
+  // Cloudflare Pages file budget so rapid merges cannot exceed 20,000 files.
+  const generationLimit = Math.max(1, Number(maxGenerations) || 1);
+  const fileLimit = Number.isFinite(maxFiles) ? maxFiles : Infinity;
+  const codeRootName = codePrefix.replace(/^\/+/, "");
+  const existingBaseFiles = files.filter(path => !path.startsWith(codeRootName) && path !== archive).length;
+  let projectedFiles = existingBaseFiles + paths.size + 1; // +1 for static-code-history.bin
   const generations = [{ version, manifest }];
   if (previous) {
     const [older, bodies] = JSON.parse(gunzipSync(previous, { maxOutputLength: 128 << 20 }));
@@ -82,7 +104,11 @@ export function stampStaticAssets(root, { previous, now = 0, cartoKey } = {}) {
       const until = old.until ?? now + 26 * 3600_000;
       if (old.version === version || until <= now) continue;
       if (digest(JSON.stringify(old.manifest)) !== old.version) throw new Error("Invalid code manifest");
+      const oldFileCount = Object.keys(old.manifest).length;
+      if (generations.length >= generationLimit) break;
+      if (projectedFiles + oldFileCount > fileLimit) continue;
       generations.push({ ...old, until });
+      projectedFiles += oldFileCount;
       for (const hash of Object.values(old.manifest)) {
         if (blobs.has(hash)) continue;
         if (digest(bodies[hash]) !== hash) throw new Error("Invalid archived code");

@@ -40,6 +40,23 @@
 # repository. No browser route or Pages handler fetches it, and a scheduled
 # Council session refresh grew it past the Pages refresh-headroom mark, so it
 # remains a repository builder input rather than a published file.
+# Verification/depot receipts, retained source-record snapshots (*_sources),
+# repository-internal markdown notes, and JSON schemas under data/ have no
+# browser, Pages handler, or Worker route readers and are excluded from Pages.
+# Additional R2-backed datasets live-served from the Worker data plane
+# (including procurement_digest_snapshot.json, dob_cofo_lookup.json,
+# tax_lien_sale_bbl.json, money_award_links.json,
+# award_registration_dwell_observations.json, community_board_payment_actuals.json,
+# analytics_first_payment_timing, procurement_project_history.json,
+# procurement_site_evidence.json, procurement_planning_payload, legal_code
+# search/shards, parcel-geography, address-index, parcel-spines, irs_eo_bmf_ny,
+# nys_dol_contractor_registry, nyc_sca_prequalified_firms, and
+# historical_project_context) are excluded so hydrated copies never ship to Pages.
+# data/dos_entities_vendor_lookup.json stays included while
+# site/vendor_document.mjs statically imports it.
+# data/agency_mwbe_contract_share.json remains included until live R2 serves it.
+# data/shared_procurement_read_model and data/organization_index stay included
+# while the local functional test site copies them without a Worker.
 #
 # The list below is parsed as consecutive "  - value" lines. A comment inside
 # either list ends it, so keep prose here.
@@ -141,6 +158,45 @@ exclude:
   - data/source_health_observations.json
   - data/source_vintage_observations.json
   - data/source_vintage_alternates.json
+  - data/depot_receipts
+  - data/procurement_plan_sources
+  - data/connected_history_sources
+  - data/ulurp_recommendation_sources
+  - data/person_hub_sources
+  - data/checkbook_spending_sources
+  - data/abo_award_sources
+  - data/nycedc_sources
+  - data/agency_sources
+  - data/rules_sources
+  - data/zap_project_sources
+  - data/city_clerk_elobbyist_sources
+  - data/franchise_concession_sources
+  - data/TITLE_MAPPING.md
+  - data/PEOPLE_EXAMPLES.md
+  - data/TASK_FIRST_EXAMPLES.md
+  - data/procurement_planning_payload.schema.json
+  - data/procurement_planning_manifest.schema.json
+  - data/procurement_digest_snapshot.json
+  - data/dob_cofo_lookup.json
+  - data/tax_lien_sale_bbl.json
+  - data/award_registration_dwell_observations.json
+  - data/community_board_payment_actuals.json
+  - data/money_award_links.json
+  - data/analytics_first_payment_timing.json
+  - data/analytics_first_payment_timing
+  - data/procurement_project_history.json
+  - data/procurement_site_evidence.json
+  - data/procurement_planning_payload.json
+  - data/procurement_planning_payload
+  - data/legal_code/search.json
+  - data/legal_code/shards
+  - data/parcel-geography
+  - data/address-index
+  - data/parcel-spines
+  - data/irs_eo_bmf_ny
+  - data/nys_dol_contractor_registry
+  - data/nyc_sca_prequalified_firms
+  - data/historical_project_context
   - experimental
   - internal
   - node_modules
