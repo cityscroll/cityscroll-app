@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,6 +17,7 @@ import {
   documentPrecedence,
   stageMergedProcurementPublication,
 } from "../tools/refresh_open_procurement_documents.mjs";
+import { buildProcurementWorkIndex } from "../warehouse/lib/navigator_rfx_work_index.mjs";
 import { buildOpenNoticeDocumentListings } from "../tools/lib/open_notice_document_listing.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -1145,4 +1146,218 @@ test("postponement outranks addendum and booklet, and the channel is the extract
   assert.deepEqual(digest.work_site_boroughs, ["Brooklyn"]);
   assert.equal(digest.work_site_source_ref, `${notice}#page=1`);
   assert.ok(Buffer.byteLength(JSON.stringify(digest)) < 4000);
+});
+
+function scannedRefreshFixture(root) {
+  const requestId = "20261299555";
+  const docUrl = `https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=${requestId}&documentId=9955001`;
+  const listingsPath = path.join(root, "listings.json");
+  writeFileSync(listingsPath, JSON.stringify({
+    notices: [availableNotice(requestId, {
+      rfp_id: null,
+      official_notice_url: `https://a856-cityrecord.nyc.gov/RequestDetail/${requestId}`,
+      files: [{ document_id: "9955001", name: "GI-CONS-9 Spec Book", official_url: docUrl }],
+    }, "city_record_online")],
+  }));
+  const stagingDir = path.join(root, "staging");
+  const siteDataDir = path.join(root, "site-data");
+  const pdfBytes = Buffer.from("%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF\n");
+  const run = (options = {}) => refreshOpenProcurementDocuments({
+    listingsPath,
+    siteDataDir,
+    stagingDir,
+    summaryOut: path.join(root, "summary.json"),
+    pauseMs: 0,
+    httpGet: async (url) => ({ ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: pdfBytes }),
+    // Same shape as the Python page extractor: flags live on the pages only.
+    extractor: async () => ({
+      status: "ok",
+      reason: null,
+      method: "pdf_text_layer_per_page",
+      pdf_library: "test-pdf 1.0",
+      pages: [1, 2, 3].map((page) => ({ page_number: page, text: "", ocr_required: true, ocr_attempted: false })),
+    }),
+    pdfLibraryVersion: "test-pdf 1.0",
+    nowIso: () => "2026-12-16T15:00:00.000Z",
+    ...options,
+  });
+  const row = () => readProcurementDocumentPublication(siteDataDir)
+    .shards.find((item) => item.entry.rfp_id === `cr-${requestId}`).shard.rows[0];
+  const cached = (name) => readdirSync(path.join(stagingDir, name))
+    .map((file) => JSON.parse(readFileSync(path.join(stagingDir, name, file), "utf8")));
+  return { run, row, cached };
+}
+
+const scannedPageText = ({ pageNumber }) => `The M/WBE goal for this project is 30%. Scanned page ${pageNumber}.`;
+
+test("a run with no PDF text library stops before any download", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-no-pdf-library-"));
+  try {
+    const { run } = scannedRefreshFixture(root);
+    let downloads = 0;
+    await assert.rejects(
+      run({
+        pdfLibraryVersion: "unavailable",
+        httpGet: async () => {
+          downloads += 1;
+          throw new Error("no download expected");
+        },
+      }),
+      /PDF text library is unavailable/,
+    );
+    assert.equal(downloads, 0);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("enabling OCR re-extracts a document that staging cached without OCR", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-ocr-cached-"));
+  try {
+    const { run, row } = scannedRefreshFixture(root);
+    await run();
+    assert.deepEqual(row().ocr_required_pages, [1, 2, 3]);
+
+    const summary = await run({ enableOcr: true, ocrPageImpl: scannedPageText });
+    assert.equal(summary.ocr_pages_run, 3);
+    assert.deepEqual(row().ocr_required_pages, []);
+    assert.ok(row().extraction_key.extractor.endsWith("+selective_ocr.v2"));
+    assert.ok(row().facts.some((fact) => fact.id === "mwbe-participation-goal"));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("pending OCR pages are retried next run and a completed document is then a cache hit", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-ocr-pending-"));
+  try {
+    const { run, row, cached } = scannedRefreshFixture(root);
+    let calls = 0;
+    const first = await run({
+      enableOcr: true,
+      ocrPageImpl: (page) => {
+        calls += 1;
+        if (page.pageNumber === 1) return "Scanned cover page with no solicitation clause.";
+        throw new Error("timeout");
+      },
+    });
+    assert.equal(first.ocr_pages_run, 1);
+    assert.equal(first.ocr_pages_failed, 2);
+    assert.equal(first.ocr_pages_deferred, 0);
+    assert.equal(first.ocr_documents_pending, 1);
+    assert.deepEqual(row().ocr_required_pages, [2, 3]);
+    assert.deepEqual(cached("extractions"), []);
+    assert.deepEqual(cached("readings"), []);
+
+    const second = await run({ enableOcr: true, ocrPageImpl: (page) => { calls += 1; return scannedPageText(page); } });
+    assert.equal(second.extraction_cache_misses, 1);
+    assert.equal(second.ocr_pages_run, 2);
+    assert.equal(second.ocr_documents_pending, 0);
+    assert.deepEqual(row().ocr_required_pages, []);
+    // The reading is computed from the completed text, not the pending run's.
+    assert.ok(row().facts.some((fact) => fact.id === "mwbe-participation-goal"));
+
+    const before = calls;
+    const third = await run({ enableOcr: true, ocrPageImpl: () => { calls += 1; return ""; } });
+    assert.equal(third.extraction_cache_misses, 0);
+    assert.equal(third.ocr_pages_run, 0);
+    assert.equal(calls, before);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("per-run OCR time budget and per-document page cap defer pages", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-ocr-budget-"));
+  try {
+    const { run } = scannedRefreshFixture(root);
+    let clock = 0;
+    const timed = await run({
+      enableOcr: true,
+      ocrRunSeconds: 1,
+      ocrNowMs: () => clock,
+      ocrPageImpl: (page) => { clock += 600; return scannedPageText(page); },
+    });
+    assert.equal(timed.ocr_pages_run, 2);
+    assert.equal(timed.ocr_pages_deferred, 1);
+    assert.equal(timed.ocr_documents_pending, 1);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+
+  const capped = mkdtempSync(path.join(tmpdir(), "refresh-ocr-cap-"));
+  try {
+    const { run } = scannedRefreshFixture(capped);
+    const summary = await run({ enableOcr: true, ocrMaxPages: 1, ocrPageImpl: scannedPageText });
+    assert.equal(summary.ocr_pages_run, 1);
+    assert.equal(summary.ocr_pages_deferred, 2);
+  } finally {
+    rmSync(capped, { recursive: true, force: true });
+  }
+});
+
+test("work index reads the extraction that produced the row, not an older one for the same bytes", () => {
+  const sha256 = "c".repeat(64);
+  const key = (extractor) => ({ sha256, extractor, pdf_library: "p", ontology_version: "o", rules_version: "r" });
+  const extraction = (extractor, page) => ({
+    extraction_key: key(extractor),
+    pages: [{ page_number: 1, content_hash: `sha256:${sha256}`, ...page }],
+  });
+  const index = buildProcurementWorkIndex({
+    generatedAt: "2026-12-16T15:00:00.000Z",
+    shards: [{
+      subject: { rfp_id: "39001" },
+      rows: [{
+        document_id: "1",
+        label: "Bid Booklet",
+        sha256,
+        page_count: 1,
+        extraction_key: key("x+ocr"),
+        sections: [{ id: "scope-specifications", label: "Scope", standing: "solicitation", pdf_pages: [1, 1] }],
+      }],
+    }],
+    extractions: [
+      extraction("x", { text: "", ocr_required: true }),
+      extraction("x+ocr", { text: "Scope of Work\nReplace the roof membrane and flashing.", ocr_required: false }),
+    ],
+  });
+  assert.equal(index.index.entries.length, 1);
+  assert.match(index.index.entries[0].text, /roof membrane/);
+});
+
+test("the staging directory variable relocates the caches and a second run reuses them", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-ocr-staging-env-"));
+  const name = "CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR";
+  const previous = process.env[name];
+  try {
+    const { run, row } = scannedRefreshFixture(root);
+    const durable = path.join(root, "durable");
+    process.env[name] = durable;
+    let calls = 0;
+    const options = {
+      stagingDir: undefined,
+      enableOcr: true,
+      ocrPageImpl: (page) => { calls += 1; return scannedPageText(page); },
+    };
+    await run(options);
+    assert.equal(calls, 3);
+    assert.ok(readdirSync(path.join(durable, "extractions")).length);
+    assert.ok(readdirSync(path.join(durable, "ocr")).length);
+
+    const second = await run(options);
+    assert.equal(calls, 3);
+    assert.equal(second.extraction_cache_misses, 0);
+    assert.deepEqual(row().ocr_required_pages, []);
+
+    // An explicit staging directory wins over the variable.
+    await run({ ...options, stagingDir: path.join(root, "explicit") });
+    assert.ok(readdirSync(path.join(root, "explicit", "ocr")).length);
+
+    process.env[name] = "relative/staging";
+    await assert.rejects(run(options), /CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR must be an absolute path/);
+  } finally {
+    if (previous === undefined) delete process.env[name];
+    else process.env[name] = previous;
+    rmSync(root, { recursive: true, force: true });
+  }
 });

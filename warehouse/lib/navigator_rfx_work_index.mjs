@@ -133,7 +133,11 @@ function pageSpan(section, row) {
 function extractionFor(row, extractions) {
   const wanted = hexDigest(row?.sha256);
   if (!/^[a-f0-9]{64}$/.test(wanted)) return null;
-  return extractions.find((extraction) => hexDigest(extraction?.extraction_key?.sha256) === wanted) || null;
+  const sameBytes = extractions.filter((extraction) => hexDigest(extraction?.extraction_key?.sha256) === wanted);
+  // Staging can hold older extractions of the same bytes, for example pre-OCR.
+  return sameBytes.find((extraction) => ["extractor", "pdf_library", "ontology_version", "rules_version"]
+    .every((field) => extraction.extraction_key[field] === row.extraction_key?.[field]))
+    || sameBytes[0] || null;
 }
 
 function abstention(row, section, reason, rfpId) {

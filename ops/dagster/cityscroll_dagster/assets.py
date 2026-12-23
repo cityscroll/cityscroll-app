@@ -1556,10 +1556,13 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
         receipt_path = artifacts / "optional-first-class-refresh.json"
         receipt_path.unlink(missing_ok=True)
         node = _node_bin(env)
+        # Document and OCR caches must outlive the slot that rsync rebuilds.
+        documents_staging = scratch / "procurement-documents-staging"
+        documents_staging.mkdir(exist_ok=True)
         run("refresh", [
             node, "tools/first_class_refresh.mjs", "--run-due",
             "--datasets", ",".join(OPTIONAL_REFRESH_DATASETS), "--receipt-out", str(receipt_path),
-        ], 105 * 60, candidate, env)
+        ], 105 * 60, candidate, {**env, "CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR": str(documents_staging)})
         receipt = read_json_if_exists(receipt_path) or {}
         if receipt.get("status") != "succeeded":
             raise ValueError("refresh incomplete, see the first-class refresh receipt")

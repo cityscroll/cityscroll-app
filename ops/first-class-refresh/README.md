@@ -81,6 +81,14 @@ run into a persistent staging cache, extracts deterministic clause facts via
 NYC solicitation clauses), and publishes the merged index and shards atomically
 via `publishProcurementDocuments`.
 
+Scanned pages are read by offline OCR (`pdftoppm` and `tesseract`) on the
+warehouse-backed run, and results are cached per file hash in the staging
+directory. Pages that fail or run past the time or page limit are retried on the
+next run that keeps that directory. The scheduled run keeps it between runs by
+pointing `CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR` at a directory outside
+its rebuilt checkout. Drawings, photos, sign-in sheets, vendor
+guides and slides are deliberately not read.
+
 ## Why the refresh pull request needs its own token
 
 GitHub deliberately does not start workflows for pushes or pull requests made
