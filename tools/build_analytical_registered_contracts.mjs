@@ -281,6 +281,7 @@ async function build(args) {
         ? "acquisition receipt pulled_at"
         : "reproducible input observation timestamp",
       normalized_unique_contracts: rows.length,
+      ambiguous_mwbe_category_contracts: normalized.blocked.ambiguous_mwbe_category_contracts ?? null,
       source_fiscal_years: sourceReceipt?.source?.fiscal_years || [...new Set(raw.flatMap((row) => row.source_fiscal_years || []))].sort(),
       normalized_receipt: "embedded source_receipt envelope in the committed analytical population receipt",
     },

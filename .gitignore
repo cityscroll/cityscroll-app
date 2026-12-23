@@ -75,6 +75,7 @@ site/data/community_board_budget_register/
 # Contracts and awards cohort (registered-contract projection, acquisition spine,
 # awards lookup, and payment projection) is served from pinned R2 releases;
 # never commit those trees back to Git.
+site/data/agency_mwbe_contract_share.json
 site/data/analytics_registered_contracts.json
 site/data/analytics_registered_contracts/
 site/data/procurement_spine_sources.json

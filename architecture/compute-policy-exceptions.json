@@ -3675,7 +3675,7 @@
         }
       },
       "evidence_digest": "00aa9bfc02c149a0f03453d433768480b3f5a90f088b25e3ef85e97cb0c96b1e",
-      "code_digest": "7baeadd4dddd0a8b74a1c73136f9df730e710c5e1e75b3bd80cf3a5c1bd8c5cf",
+      "code_digest": "a7787c466dd1d297e6db0ee96a296d3852717662d99ad0e935f96184ee1e0d2d",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 61,
@@ -4699,6 +4699,159 @@
         "action": "Repeat the offline benchmark if the filing source exceeds 90000 rows."
       },
       "code_digest": "ab2e0bd402ae32c0ef315bf2bade8dbef0bc470ada3d0c946e6599da504ea07d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_agency_mwbe_contract_share.mjs",
+      "symbol": "grouped",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 30450,
+        "unit": "registered contracts"
+      },
+      "budget": {
+        "value": 60,
+        "unit": "ms"
+      },
+      "rationale": "Sort distinct summary keys for stable publication. Five runs of the complete share builder on the pinned registered-contract projection include every summary-key sort.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "6b656bbb980088d866cc5227f01bc0fd12763a9ded092eee348b15ad077ac0d2",
+          "revisions": {
+            "candidate": "bb7636980a50",
+            "input_snapshot": "2026-12-10",
+            "node": "22.23.3"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 411.703125,
+            "unit": "MiB"
+          },
+          "samples": [
+            55.103,
+            34.29,
+            30.445,
+            52.85,
+            43.627
+          ],
+          "median": 43.627
+        }
+      },
+      "evidence_digest": "335d480e684df005a99ce578705502c46adcc5fcbff9bc3c8969a760287e2e9c",
+      "recheck_trigger": {
+        "metric": "registered contract input rows",
+        "threshold": 30450,
+        "action": "Repeat the benchmark when the input exceeds the measured row count."
+      },
+      "code_digest": "fb134c26d4bcfcdc99fcb65faa0c8fe1d15b2f40373710edbb74d0bd7d64bac1"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_agency_mwbe_contract_share.mjs",
+      "symbol": "buildShare",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 30450,
+        "unit": "registered contracts"
+      },
+      "budget": {
+        "value": 60,
+        "unit": "ms"
+      },
+      "rationale": "Rank agency summaries by contract count with a stable name tie-break. The complete share builder was measured five times on the pinned registered-contract projection.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "6b656bbb980088d866cc5227f01bc0fd12763a9ded092eee348b15ad077ac0d2",
+          "revisions": {
+            "candidate": "bb7636980a50",
+            "input_snapshot": "2026-12-10",
+            "node": "22.23.3"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 411.703125,
+            "unit": "MiB"
+          },
+          "samples": [
+            55.103,
+            34.29,
+            30.445,
+            52.85,
+            43.627
+          ],
+          "median": 43.627
+        }
+      },
+      "evidence_digest": "335d480e684df005a99ce578705502c46adcc5fcbff9bc3c8969a760287e2e9c",
+      "recheck_trigger": {
+        "metric": "registered contract input rows",
+        "threshold": 30450,
+        "action": "Repeat the benchmark when the input exceeds the measured row count."
+      },
+      "code_digest": "13ec6edaed3db4c96d0ca86f6e954f814bea73f9d9263223f299d31dab4ac39e"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_analytical_registered_contracts.mjs",
+      "symbol": "build",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 30450,
+        "unit": "registered contracts"
+      },
+      "budget": {
+        "value": 2600,
+        "unit": "ms"
+      },
+      "rationale": "The existing fallback sorts distinct fiscal-year labels when the acquisition receipt is absent. Five end-to-end CLI runs used a normalized-shaped fixture derived from the pinned projection, with its fiscal-year labels supplied on each row and the acquisition receipt omitted.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "589e51562a70c04b970866b5ad3b61a7a6fa660f790dccb1b47a692c255a543a",
+          "revisions": {
+            "candidate": "bb7636980a50",
+            "input_snapshot": "2026-12-10",
+            "node": "22.23.3"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 635.625,
+            "unit": "MiB"
+          },
+          "samples": [
+            1698.56,
+            1425.895,
+            1526.535,
+            2465.088,
+            1724.516
+          ],
+          "median": 1698.56
+        }
+      },
+      "evidence_digest": "3bb3ac52a7a13fafd07c3e17aaec545b9f10ace6a28947cefa72ca4ef092f747",
+      "recheck_trigger": {
+        "metric": "registered contract input rows",
+        "threshold": 30450,
+        "action": "Repeat the benchmark when the input exceeds the measured row count."
+      },
+      "code_digest": "dbf7e6877c20d5abbddd21ca45f84d58688d854277c0bfa6c037bf688bcb1273"
     }
   ]
 }

@@ -1934,3 +1934,28 @@ test("a catalog dataset that still commits to Git is judged by the copy producti
     }
   });
 });
+
+test("agency M/WBE shares follow one successful registered-contract build without another pull", () => {
+  const share = "tools/build_agency_mwbe_contract_share.mjs";
+  for (const fail of [false, true]) {
+    withTempDirSync("share-refresh", (root) => {
+      fixtureJson(root, SPINE, seed);
+      fixtureJson(root, AWARDS_INPUT, { rows: [] });
+      fixtureJson(root, EXAMS_INPUT, {});
+      const calls = [];
+      const receipt = runRefreshCommands(canonical(), {
+        artifactIds: ["agency-mwbe-contract-share", "contracts-registered"],
+        root, now: WAREHOUSE_RUN_AT, deliveryOwners: new Map(), dependentMaterializers: false,
+        spawn(_executable, [file]) {
+          const tool = file.slice(root.length + 1);
+          calls.push(tool);
+          if (tool === CHECKBOOK) fixtureJson(root, SPINE, published);
+          if (tool === REGISTERED && !fail) fixtureJson(root, REGISTERED_INPUT, { rows: [] });
+          return { status: fail && tool === REGISTERED ? 1 : 0 };
+        },
+      });
+      assert.deepEqual(calls, fail ? [CHECKBOOK, REGISTERED] : [CHECKBOOK, REGISTERED, share]);
+      if (fail) assert.equal(receipt.commands.find(row => row.command[1] === share).blocked_by, "contracts-registered");
+    });
+  }
+});
