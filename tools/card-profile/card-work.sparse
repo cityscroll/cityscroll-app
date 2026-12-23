@@ -1042,7 +1042,6 @@
 /warehouse/lib/catalog.mjs
 /warehouse/lib/ceqr_project_milestone_reconciliation.mjs
 /warehouse/lib/checkbook_contracts.mjs
-/warehouse/lib/checkbook_http.mjs
 /warehouse/lib/checkbook_nycha_contracts.mjs
 /warehouse/lib/checkbook_payment_population.mjs
 /warehouse/lib/checkbook_spending.mjs
