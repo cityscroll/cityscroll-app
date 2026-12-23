@@ -364,11 +364,18 @@ test("a stale open-solicitation snapshot is named and never reported as an empty
   const stale = { ...SNAPSHOT, generated_at: "2026-11-01T00:00:00.000Z", open_as_of: "2026-11-01" };
   const state = parseContractsQuery("");
   const { result, options } = buildOpenContractsResult(stale, state, { clock: CLOCK, agencies: AGENCIES });
-  const html = renderContractsCapabilityPage(result, { state, options });
+  const standalone = renderContractsCapabilityPage(result, { state, options });
+  assert.match(standalone, /data-contracts-freshness="stale"/);
+  assert.doesNotMatch(standalone, /Open all live bids/);
+  const html = renderContractsCapabilityPage(result, {
+    state, options, externalBridge: { basePath: "/partner/", label: "Bids & Offers" },
+  });
+  assert.match(html, /href="\/partner\/live#discover">Open all live bids in Bids &amp; Offers -&gt;/);
   // The post-deploy freshness smoke reads this marker; a stale page must carry it.
   assert.match(html, /data-contracts-freshness="stale"/);
   if (result.results.length) {
-    assert.match(visible(html), /bounded extract, not a live citywide count/);
+    assert.match(visible(html), /updated Nov 1, 2026/);
+    assert.doesNotMatch(visible(html), /bounded extract, not a live citywide count/);
   } else {
     assert.match(visible(html), /cannot be confirmed|out of date/);
     assert.doesNotMatch(visible(html), /No open RFPs match/);
