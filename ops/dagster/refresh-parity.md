@@ -60,10 +60,10 @@ deadline and the step has no retries.
 
 The runner writes its standard receipt in an isolated workspace. A partial
 receipt, a refresh deadline, a window that has already passed, a dataset
-with no release contract, or one the catalog still commits to Git is a gap. A gap leaves the published releases in
-place and fails this step. No asset depends on the step, so the publications
-before it have finished, the run is reported as failed, and the failure sensor
-notifies the operator.
+with no release contract, or one the catalog still commits to Git is a gap.
+A gap leaves the published releases in place and fails this step. No asset
+depends on the step, so the publications before it have finished, the run is
+reported as failed, and the failure sensor notifies the operator.
 
 The step is the only publisher of all three datasets, and each run starts from
 its last verified generation. On a host with no verified generation the
