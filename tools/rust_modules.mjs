@@ -102,6 +102,29 @@ export function toolchainVersion(root = ROOT) {
   return match[1];
 }
 
+/**
+ * Host triple of the pinned rustc. WebAssembly from this recipe matches across
+ * aarch64 macOS and aarch64 Linux, and differs on x86_64.
+ */
+export function toolchainHost(root = ROOT) {
+  const rustc = toolchainTool(root, "rustc");
+  const output = execFileSync(rustc, ["-vV"], { encoding: "utf8" });
+  const match = output.match(/^host:\s*(\S+)/m);
+  if (!match) fail(`could not parse rustc host from: ${output.trim()}`);
+  return match[1];
+}
+
+export function assertReproducibleHost(root = ROOT) {
+  const host = toolchainHost(root);
+  if (!host.startsWith("aarch64-")) {
+    fail(
+      `pinned rustc host ${host} does not reproduce the committed WebAssembly binaries; ` +
+        `use an aarch64 toolchain (macOS arm64 or Linux arm64). CI runs this check on ubuntu-24.04-arm`,
+    );
+  }
+  return host;
+}
+
 function resolveReal(filePath) {
   if (!filePath) return "";
   try {
@@ -116,10 +139,13 @@ function resolveReal(filePath) {
  * ordered from least to most specific: the registry source root must stay
  * last so it wins over the home-directory and cargo-home mappings.
  *
- * Each prefix also emits its canonical realpath when it differs (for example
- * /home/runner/.cargo -> /usr/share/rust/.cargo on GitHub-hosted Ubuntu
- * runners, or /var -> /private/var on macOS), so cargo-canonicalized paths
- * remap identically across macOS and Linux.
+ * Each prefix also emits its canonical realpath when it differs (a cargo
+ * home that is a symlink, or /var versus /private/var on macOS), so
+ * cargo-canonicalized paths remap identically.
+ *
+ * Byte-identical wasm requires an aarch64 rustc host. The same 1.100.1
+ * release on x86_64 emits different code, so `build` and `check` refuse any
+ * other host. CI runs this on ubuntu-24.04-arm.
  */
 export function remapFlags(root = ROOT, env = process.env, targetDir = "") {
   const home = env.HOME || os.homedir();
@@ -153,6 +179,7 @@ export function remapFlags(root = ROOT, env = process.env, targetDir = "") {
  * the build/check behaviour without a Rust toolchain.
  */
 export function buildCrate({ root = ROOT, module, targetDir, env = process.env }) {
+  assertReproducibleHost(root);
   const cargo = toolchainTool(root, "cargo");
   const rustc = toolchainTool(root, "rustc");
   const crateDir = path.join(root, module.crate);

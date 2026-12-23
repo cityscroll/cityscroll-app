@@ -41,11 +41,14 @@ this tool change.
 ## What the check proves
 
 Given the same `rust-toolchain.toml` channel and the same `Cargo.lock`, a
-fresh rebuild on any machine (macOS arm64 or the Linux CI runner) produces
-exactly the committed bytes. So a reviewer can confirm that
+fresh rebuild on an aarch64 host (macOS arm64 or Linux arm64) produces exactly
+the committed bytes. An x86_64 rustc of that same release emits different
+WebAssembly, so `build` and `check` refuse any other host, and CI runs the
+check on `ubuntu-24.04-arm`. A reviewer can confirm that
 `worker/src/lib/*.wasm` really came from the Rust sources beside it, with no
-hidden build inputs: the compiler version, every dependency version, and every
-path that could leak into the binary are all pinned or remapped.
+hidden build inputs: the compiler version, the compiler host architecture,
+every dependency version, and every path that could leak into the binary are
+all pinned or remapped.
 
 ## Updating the toolchain or dependencies
 

@@ -1076,7 +1076,9 @@ jobs:
     name: Rust WebAssembly modules reproducible build
     needs: changes
     if: needs.changes.outputs.rust_modules == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-24.04
+    # aarch64 rustc 1.100.1 matches the committed binaries. The same release
+    # on x86_64 emits different WebAssembly, so this job stays on the arm runner.
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
