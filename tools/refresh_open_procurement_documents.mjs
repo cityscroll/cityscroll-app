@@ -48,7 +48,13 @@ import {
   composeProcurementWorkIndex,
 } from "../warehouse/lib/navigator_rfx_work_index.mjs";
 import { extractPdfPagesViaPython, detectPdfLibraryVersionViaPython } from "../warehouse/lib/seqra_document_extraction.mjs";
-import { DEFAULT_OCR_MAX_PAGES, runSelectiveOcrOnPdf } from "../warehouse/lib/selective_ocr.mjs";
+import {
+  DEFAULT_OCR_MAX_NEW_PAGES_PER_DOCUMENT,
+  SELECTIVE_OCR_EXTRACTOR_SUFFIX,
+  assertOcrBinariesAvailable,
+  ocrSinglePdfPage,
+  runSelectiveOcrOnPdf,
+} from "../warehouse/lib/selective_ocr.mjs";
 import { DEFAULT_TIER2_MODEL, extractTier2VerifiedFromPages } from "../warehouse/lib/tier2_document_facts.mjs";
 import { PASSPORT_FETCH_HEADERS } from "../worker/src/passport.mjs";
 import { RFX_DATA_URL, parseRfxDump } from "../worker/src/lib/passport_parse.mjs";
@@ -75,6 +81,19 @@ const DEFAULT_RULES_VERSION = NAVIGATOR_DOCUMENT_FACTS_VERSION;
 const DEFAULT_MAX_TARGETS = 1000;
 const DEFAULT_PAUSE_MS = 400;
 export const DEFAULT_OFFLINE_MAX_DOCUMENT_BYTES = OFFLINE_MAX_DOCUMENT_BYTES;
+export const DEFAULT_OCR_RUN_SECONDS = 2400;
+
+const STAGING_DIR_ENV = "CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR";
+
+// Lets a scheduler whose checkout is rebuilt keep the caches somewhere durable.
+function defaultStagingDir() {
+  const configured = process.env[STAGING_DIR_ENV];
+  if (!configured) return DEFAULT_STAGING_DIR;
+  if (!path.isAbsolute(configured)) {
+    throw new Error(`${STAGING_DIR_ENV} must be an absolute path, got ${JSON.stringify(configured)}`);
+  }
+  return configured;
+}
 
 function stableJson(value) {
   return `${JSON.stringify(value, null, 2)}\n`;
@@ -92,14 +111,15 @@ function parseArgs(argv) {
   const options = {
     listingsPath: DEFAULT_LISTINGS,
     siteDataDir: DEFAULT_SITE_DATA_DIR,
-    stagingDir: DEFAULT_STAGING_DIR,
+    stagingDir: null,
     summaryOut: DEFAULT_SUMMARY_OUT,
     maxTargets: DEFAULT_MAX_TARGETS,
     pauseMs: DEFAULT_PAUSE_MS,
     maxDocumentBytes: DEFAULT_OFFLINE_MAX_DOCUMENT_BYTES,
     rfxDumpPath: null,
     enableOcr: false,
-    ocrMaxPages: DEFAULT_OCR_MAX_PAGES,
+    ocrMaxPages: DEFAULT_OCR_MAX_NEW_PAGES_PER_DOCUMENT,
+    ocrRunSeconds: DEFAULT_OCR_RUN_SECONDS,
     tier2OllamaUrl: null,
     tier2Model: DEFAULT_TIER2_MODEL,
     tier2MaxExistingFacts: 4,
@@ -115,6 +135,13 @@ function parseArgs(argv) {
         throw new Error(`--ocr-max-pages must be a positive integer, got ${JSON.stringify(value)}`);
       }
       options.ocrMaxPages = parsed;
+      index += 1;
+    } else if (arg === "--ocr-run-seconds" && value) {
+      const parsed = Number.parseInt(value, 10);
+      if (!Number.isInteger(parsed) || parsed < 1) {
+        throw new Error(`--ocr-run-seconds must be a positive integer, got ${JSON.stringify(value)}`);
+      }
+      options.ocrRunSeconds = parsed;
       index += 1;
     } else if (arg === "--tier2-ollama-url" && value) {
       options.tier2OllamaUrl = value;
@@ -169,6 +196,7 @@ function parseArgs(argv) {
       throw new Error(`unknown or incomplete argument: ${arg}`);
     }
   }
+  options.stagingDir ??= defaultStagingDir();
   return options;
 }
 
@@ -852,14 +880,17 @@ export async function refreshOpenProcurementDocuments({
   listingsPath = DEFAULT_LISTINGS,
   siteDataDir = DEFAULT_SITE_DATA_DIR,
   previousSiteDataDir = siteDataDir,
-  stagingDir = DEFAULT_STAGING_DIR,
+  stagingDir = defaultStagingDir(),
   summaryOut = DEFAULT_SUMMARY_OUT,
   rfxDumpPath = null,
   maxTargets = DEFAULT_MAX_TARGETS,
   pauseMs = DEFAULT_PAUSE_MS,
   maxDocumentBytes = DEFAULT_OFFLINE_MAX_DOCUMENT_BYTES,
   enableOcr = false,
-  ocrMaxPages = DEFAULT_OCR_MAX_PAGES,
+  ocrMaxPages = DEFAULT_OCR_MAX_NEW_PAGES_PER_DOCUMENT,
+  ocrRunSeconds = DEFAULT_OCR_RUN_SECONDS,
+  ocrPageImpl = null,
+  ocrNowMs = () => performance.now(),
   tier2OllamaUrl = null,
   tier2Model = DEFAULT_TIER2_MODEL,
   tier2MaxExistingFacts = 4,
@@ -869,6 +900,7 @@ export async function refreshOpenProcurementDocuments({
   pdfLibraryVersion = null,
   nowIso = () => new Date().toISOString(),
 } = {}) {
+  if (enableOcr && !ocrPageImpl) assertOcrBinariesAvailable();
   const listingsArtifact = JSON.parse(readFileSync(listingsPath, "utf8"));
   const { rfpIds, cityRecordTargets, subjectsByNoticeId } = selectCorroboratedOpenTargets(listingsArtifact, { maxTargets });
 
@@ -900,25 +932,49 @@ export async function refreshOpenProcurementDocuments({
   let tier2EventsAdded = 0;
 
   const baseExtractor = extractor || ((input) => extractPdfPagesViaPython(input));
+  const extractorVersion = enableOcr
+    ? `${DEFAULT_EXTRACTOR_VERSION}${SELECTIVE_OCR_EXTRACTOR_SUFFIX}`
+    : DEFAULT_EXTRACTOR_VERSION;
+  let ocrPagesFailed = 0;
+  let ocrPagesDeferred = 0;
+  let ocrDocumentsPending = 0;
+  let ocrElapsedMs = 0;
+  const timedOcrPage = (page) => {
+    const started = ocrNowMs();
+    try {
+      return (ocrPageImpl || ocrSinglePdfPage)(page);
+    } finally {
+      ocrElapsedMs += ocrNowMs() - started;
+    }
+  };
   const effectiveExtractor = enableOcr
-    ? (input, meta = {}) => {
+    ? async (input, meta = {}) => {
       const pdfBytes = Buffer.isBuffer(input) || input instanceof Uint8Array ? input : input?.pdfBytes;
-      const extracted = baseExtractor(input);
+      const extracted = await baseExtractor(input);
       const ocrResult = runSelectiveOcrOnPdf({
         pdfBytes,
         sha256: meta?.sha256 || input?.sha256 || "",
         label: meta?.label || input?.label || input?.document?.label || "",
         extraction: extracted,
         cacheDir: ocrCacheDir,
-        maxPages: ocrMaxPages,
+        maxNewPages: ocrMaxPages,
+        shouldContinue: () => ocrElapsedMs < ocrRunSeconds * 1000,
+        ocrPageImpl: timedOcrPage,
       });
       ocrPagesRun += ocrResult.ocrPagesExecuted;
+      ocrPagesFailed += ocrResult.ocrPagesFailed.length;
+      ocrPagesDeferred += ocrResult.ocrPagesDeferred.length;
+      if (ocrResult.extraction?.ocr_pending_pages?.length) ocrDocumentsPending += 1;
       return ocrResult.extraction;
     }
     : extractor;
 
   if (totalTargets > 0) {
     const resolvedPdfLibraryVersion = pdfLibraryVersion || detectPdfLibraryVersionViaPython();
+    // Without it every document is skipped and the run would only carry old readings forward.
+    if (resolvedPdfLibraryVersion === "unavailable") {
+      throw new Error("the PDF text library is unavailable; no solicitation document can be read");
+    }
     const getter = httpGet || ((url, request) => boundedHttpGet(url, {
       fetchImpl: (target, init) => fetchImpl(target, {
         ...init,
@@ -946,7 +1002,7 @@ export async function refreshOpenProcurementDocuments({
           ...(effectiveExtractor ? { extractor: effectiveExtractor } : {}),
           projectRoot: ROOT,
           state,
-          extractorVersion: DEFAULT_EXTRACTOR_VERSION,
+          extractorVersion,
           pdfLibraryVersion: resolvedPdfLibraryVersion,
           ontologyVersion: DEFAULT_ONTOLOGY_VERSION,
           rulesVersion: DEFAULT_RULES_VERSION,
@@ -971,7 +1027,7 @@ export async function refreshOpenProcurementDocuments({
           ...(effectiveExtractor ? { extractor: effectiveExtractor } : {}),
           projectRoot: ROOT,
           state,
-          extractorVersion: DEFAULT_EXTRACTOR_VERSION,
+          extractorVersion,
           pdfLibraryVersion: resolvedPdfLibraryVersion,
           ontologyVersion: DEFAULT_ONTOLOGY_VERSION,
           rulesVersion: DEFAULT_RULES_VERSION,
@@ -1033,6 +1089,7 @@ export async function refreshOpenProcurementDocuments({
     }
 
     for (const extraction of state.extractions.values()) {
+      if (extraction.ocr_pending_pages?.length) continue;
       const digest = extraction.extraction_key.sha256;
       const keyDigest = sha256Hex(JSON.stringify(extraction.extraction_key));
       writeFileSync(path.join(extractionDir, `${digest}--${keyDigest}.json`), stableJson(extraction));
@@ -1086,6 +1143,9 @@ export async function refreshOpenProcurementDocuments({
     fact_cache_hits: state.fact_cache_hits ?? 0,
     fact_cache_misses: state.fact_projection_runs ?? 0,
     ocr_pages_run: ocrPagesRun,
+    ocr_pages_failed: ocrPagesFailed,
+    ocr_pages_deferred: ocrPagesDeferred,
+    ocr_documents_pending: ocrDocumentsPending,
     tier2_model_calls: tier2ModelCalls,
     tier2_facts_added: tier2FactsAdded,
     tier2_events_added: tier2EventsAdded,
@@ -1134,6 +1194,8 @@ export async function hydrateActiveProcurementDocuments({ store, channel, destin
 }
 
 async function runRefresh(options) {
+  // Checked here too so a missing tool fails before the release hydration below.
+  if (options.enableOcr) assertOcrBinariesAvailable();
   if (options.siteDataDir !== DEFAULT_SITE_DATA_DIR || !isDatasetGitRetired("open-procurement-documents")) {
     return refreshOpenProcurementDocuments(options);
   }

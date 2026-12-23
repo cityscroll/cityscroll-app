@@ -1,0 +1,21 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/solicitation-scanned-page-ocr",
+  "status": "implemented",
+  "fingerprint": "solicitation-scanned-page-ocr.v1",
+  "updated_at": "2026-12-22T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "scanned-page-ocr-source",
+      "path": "warehouse/lib/selective_ocr.mjs"
+    },
+    {
+      "id": "scanned-page-ocr-command",
+      "path": "tools/refresh_open_procurement_documents.mjs"
+    },
+    {
+      "id": "scanned-page-ocr-tests",
+      "path": "test/selective_ocr.test.mjs"
+    }
+  ]
+}

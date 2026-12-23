@@ -467,7 +467,8 @@ export function createNavigatorObservationState(existingExtractions = [], existi
     fact_cache_hits: 0,
   };
   for (const extraction of existingExtractions) {
-    if (!extraction?.extraction_key) continue;
+    // Unfinished OCR is retried, so it never satisfies a later run.
+    if (!extraction?.extraction_key || extraction.ocr_pending_pages?.length) continue;
     state.extractions.set(extractionKeyString(extraction.extraction_key), extraction);
   }
   for (const entry of existingFactProjections) {
@@ -536,6 +537,8 @@ async function extractStoredDocument({
     method: result.method || "pdf_text_layer_per_page",
     pages: receipt.pages,
     extraction_receipt: receipt,
+    ...(result.ocr_applied_pages ? { ocr_applied_pages: Object.freeze([...result.ocr_applied_pages]) } : {}),
+    ...(result.ocr_pending_pages ? { ocr_pending_pages: Object.freeze([...result.ocr_pending_pages]) } : {}),
   });
   state.extractions.set(cacheKey, extraction);
   state.extraction_runs += 1;
