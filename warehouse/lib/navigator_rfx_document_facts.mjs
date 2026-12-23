@@ -8,8 +8,11 @@
  */
 import { EVIDENCE_ROLES, STANDING_LABELS } from "../../site/procurement_contract_substance_contract.mjs";
 import { sha256Hex } from "./document_processing.mjs";
+import { firstReadableMatch } from "./form_marks.mjs";
+import { readAddendumDateChanges } from "./navigator_rfx_addendum_dates.mjs";
+import { readRequirementStatements } from "./navigator_rfx_requirement_rules.mjs";
 
-export const NAVIGATOR_DOCUMENT_FACTS_VERSION = "navigator_rfx_document_facts.v5";
+export const NAVIGATOR_DOCUMENT_FACTS_VERSION = "navigator_rfx_document_facts.v6";
 export const NAVIGATOR_DOCUMENT_FACTS_ONTOLOGY_VERSION = "procurement_document_facts.v1";
 
 const CONTRACT_TEMPLATE = "parks_supply_service_contract.v7-3-25";
@@ -619,6 +622,11 @@ const ABSTENTION_ROLES = Object.freeze({
   "site-visit": "solicitation_instructions",
   "bid-security-toc": "bond_insurance",
   "performance-bond-toc": "bond_insurance",
+  "response-deadline-changed-date": "event_notice",
+  "bid-opening-changed-date": "event_notice",
+  "questions-deadline-changed-date": "event_notice",
+  "pre-bid-conference-changed-date": "event_notice",
+  "site-visit-changed-date": "event_notice",
 });
 
 function normalizedText(value) {
@@ -947,7 +955,7 @@ function genericSolicitationProjection({ document = {}, index, pageCount }) {
   for (const rule of GENERIC_CLAUSE_RULES) {
     if (seenIds.has(rule.id)) continue;
     for (const page of orderedPages) {
-      const match = rule.pattern.exec(page.normalized_text);
+      const match = firstReadableMatch(rule.pattern, page, { markedRow: rule.id.startsWith("insurance-") });
       if (!match) continue;
       const excerpt = match[0].trim();
       if (!excerpt || TOC_LEADER.test(excerpt)) continue;
@@ -969,17 +977,37 @@ function genericSolicitationProjection({ document = {}, index, pageCount }) {
       break;
     }
   }
+  for (const { excerpt, ...statement } of readRequirementStatements(orderedPages, seenIds)) {
+    facts.push(Object.freeze({
+      ...statement,
+      condition: null,
+      locator: `generic_${statement.id.replaceAll("-", "_")}`,
+      ...citation(excerpt),
+    }));
+  }
+  const label = String(document?.label || "");
+  const addendumMatch = ADDENDUM_LABEL.exec(label);
+  const isAmendment = Boolean(addendumMatch) || AMENDMENT_LABEL.test(label);
   const events = extractGenericEvents(orderedPages);
+  const changes = isAmendment
+    ? readAddendumDateChanges(orderedPages, {
+      answeredIds: new Set(events.map((event) => event.id)),
+      parseLocalDate,
+      parseLocalTime,
+    })
+    : { events: [], abstentions: [] };
+  for (const { excerpt, pdf_page, ...event } of changes.events) {
+    events.push(Object.freeze({ ...event, timezone: "America/New_York", mode: null, pdf_page, ...citation(excerpt) }));
+  }
+  const abstentions = changes.abstentions
+    .map(({ excerpt, ...item }) => Object.freeze({ ...item, creates_task: false, ...citation(excerpt) }));
   const totalPages = Number.isInteger(pageCount) && pageCount > 0 ? pageCount : orderedPages.length;
   const sections = withExplicitScopeSection(
     extractGenericSections(orderedPages, totalPages),
     allPages,
   );
-  if (!facts.length && !events.length && !sections.length) return null;
+  if (!facts.length && !events.length && !sections.length && !abstentions.length) return null;
 
-  const label = String(document?.label || "");
-  const addendumMatch = ADDENDUM_LABEL.exec(label);
-  const isAmendment = Boolean(addendumMatch) || AMENDMENT_LABEL.test(label);
   const template = addendumMatch
     ? `nyc_solicitation_addendum_${addendumMatch[1]}.v1`
     : GENERIC_SOLICITATION_TEMPLATE;
@@ -1001,7 +1029,7 @@ function genericSolicitationProjection({ document = {}, index, pageCount }) {
     sections: Object.freeze(sections),
     events: Object.freeze(events),
     facts: Object.freeze(facts),
-    abstentions: Object.freeze([]),
+    abstentions: Object.freeze(abstentions),
   };
 }
 
