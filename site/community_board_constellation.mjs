@@ -854,7 +854,10 @@ function meetingRecordMarkup(row) {
   const form = proceedingFormLabel(row);
   const host = meetingHostLabel(row);
   const date = row.date ? ` · ${esc(row.date)}` : "";
-  const sourceUrl = row.source_url || row.provenance?.source_url || null;
+  const scanNote = row.text_source === "ocr" || row.scan_reading?.text_source === "ocr"
+    ? " · Read from a scanned calendar"
+    : "";
+  const sourceUrl = row.source_url || row.scan_reading?.source_url || row.provenance?.source_url || null;
   const sourceLink = sourceUrl
     ? officialSourceLink({ href: sourceUrl, label: "Open official source", className: "board-source-link", escape: esc })
     : "";
@@ -864,7 +867,10 @@ function meetingRecordMarkup(row) {
     sourceLink ? `<p>${sourceLink}</p>` : "",
     checked ? `<p>Source checked ${esc(residentDate(String(checked).slice(0, 10)))}</p>` : "",
   ].filter(Boolean).join("");
-  return `<li class="node-record" data-semantic-object="meeting" data-meeting-id="${esc(row.target_id || row.to || row.source_record_id)}" data-meeting-state="${accepted ? "accepted" : "held"}"><div class="node-record-main"><strong>${label}</strong></div><span class="muted node-muted">${esc(host)}${form ? ` · ${esc(form)}` : ""}${date} · ${accepted ? "Published event" : "Connection not published"}</span>${details ? `<details class="inline-disclose board-meeting-source-details"><summary>Source details</summary><div class="inline-disclose-body">${details}</div></details>` : ""}</li>`;
+  const scanDetail = scanNote
+    ? `<p>Read from a scanned calendar. The official calendar governs.</p>`
+    : "";
+  return `<li class="node-record" data-semantic-object="meeting" data-meeting-id="${esc(row.target_id || row.to || row.source_record_id)}" data-meeting-state="${accepted ? "accepted" : "held"}"${scanNote ? ` data-calendar-text-source="ocr"` : ""}><div class="node-record-main"><strong>${label}</strong></div><span class="muted node-muted">${esc(host)}${form ? ` · ${esc(form)}` : ""}${date}${scanNote} · ${accepted ? "Published event" : "Connection not published"}</span>${details || scanDetail ? `<details class="inline-disclose board-meeting-source-details"><summary>Source details</summary><div class="inline-disclose-body">${scanDetail}${details}</div></details>` : ""}</li>`;
 }
 
 function committeeRecordMarkup(row) {

@@ -11,7 +11,7 @@ import {
   communityBoardSourceAdapterId,
   evaluateBoardSourceAcquisitionInvariants,
 } from "../site/community_board_source_adapters.mjs";
-import { extractPdfCalendarText } from "./lib/pdf_calendar_text.mjs";
+import { assertCalendarReaderReady, readCalendarPdf, summarizeScannedCalendarReads } from "./lib/pdf_calendar_text.mjs";
 import { normalizeCommunityBoardMeeting } from "../site/meeting_object_contract.mjs";
 import {
   attachMeetingDocuments,
@@ -603,6 +603,10 @@ export function materializeCommunityBoardMeetingRow(record, board, observedAt, o
     ...(record.detail_retention ? { detail_retention: record.detail_retention } : {}),
     ...(record.collection_visibility ? { collection_visibility: record.collection_visibility } : {}),
     ...(record.timing_status ? { timing_status: record.timing_status } : {}),
+    ...(record.text_source ? { text_source: record.text_source } : {}),
+    ...(record.ocr_pages ? { ocr_pages: record.ocr_pages } : {}),
+    ...(record.scan_reading ? { scan_reading: record.scan_reading } : {}),
+    ...(record.reminder_eligible === false ? { reminder_eligible: false } : {}),
     ...(Array.isArray(geographyMemberships) && geographyMemberships.length
       ? { location_memberships: geographyMemberships }
       : {}),
@@ -794,7 +798,7 @@ export async function buildCommunityBoardMeetingIndex({
       ? await fetchCommunityBoardSource(descriptor, {
         fetchImpl,
         observedAt,
-        extractPdfText: extractPdfCalendarText,
+        extractPdfText: readCalendarPdf,
         committeeRegistry,
       })
       : { records: [], receipt: sourceReceipt(descriptor, observedAt) });
@@ -974,6 +978,7 @@ export function assembleCommunityBoardMeetingIndex({
     institution_edges: institutionEdges,
     receipts,
     root_cause_receipts: rootCause,
+    scanned_calendar_reads: summarizeScannedCalendarReads(allRecords),
     source_records_by_board: sourceRecordsByBoard,
     meeting_documents: documentJoin.documents,
     by_board: Object.fromEntries(Object.keys(byBoard).map((boardId) => [
@@ -1108,6 +1113,7 @@ if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
     }
     console.log(`checked ${index.coverage.records_indexed} indexed meetings across ${index.coverage.boards_indexed} boards`);
   } else {
+    if (!rematerialize) assertCalendarReaderReady();
     const index = rematerialize
       ? rematerializeCommunityBoardMeetingIndex()
       : await buildCommunityBoardMeetingIndex();

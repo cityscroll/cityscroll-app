@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { parseBsaAgendaPages } from "../site/bsa_calendar.mjs";
-import { extractPdfCalendarText } from "./lib/pdf_calendar_text.mjs";
+import { assertCalendarReaderReady, readCalendarPdf } from "./lib/pdf_calendar_text.mjs";
 
 const ROOT = join(fileURLToPath(new URL("..", import.meta.url)));
 const OUT = join(ROOT, "site/data/bsa_calendar.json");
@@ -31,30 +31,50 @@ async function fetchResponse(url, accept) {
 }
 
 async function refresh() {
+  assertCalendarReaderReady();
   const pageResponse = await fetchResponse(UPCOMING_URL, "text/html");
   const pageHtml = await pageResponse.text();
   const agendaMatch = pageHtml.match(/(?:https?:\/\/[^\s"'<>]+)?\/assets\/bsa\/downloads\/pdf\/lineup\/[^\s"'<>]+\.pdf/i);
   if (!agendaMatch) throw new Error("BSA upcoming-hearing page did not publish an agenda PDF");
   const agendaUrl = new URL(agendaMatch[0].replaceAll("&amp;", "&"), UPCOMING_URL).href;
   const pdfResponse = await fetchResponse(agendaUrl, "application/pdf");
-  const text = extractPdfCalendarText(new Uint8Array(await pdfResponse.arrayBuffer()));
-  if (!text.trim()) {
+  const reading = await readCalendarPdf(new Uint8Array(await pdfResponse.arrayBuffer()));
+  const text = reading.text;
+  if (!text.trim() && !reading.ocr_text.trim()) {
     throw new Error(
-      "BSA agenda PDF produced no extractable text (FlateDecode streams need pdftotext/poppler-utils; do not invent OCR text)",
+      "BSA agenda PDF produced no extractable text (the document was not read; the official agenda still governs)",
     );
   }
   const registrationLinks = uniqueRegistrationLinks(pageHtml);
-  const pages = text.split("\f").map((pageText, index) => ({
+  const pagesFrom = (body) => body.split("\f").map((pageText, index) => ({
     page: index + 1,
     text: pageText,
     remote_registration_url: registrationLinks[index] || null,
     source_url: agendaUrl,
   }));
-  const sessions = parseBsaAgendaPages({
-    pages,
+  const layerSessions = text.trim() ? parseBsaAgendaPages({
+    pages: pagesFrom(text),
     notice: { source_url: UPCOMING_URL, agenda_url: agendaUrl },
     publication_date: new Date().toISOString().slice(0, 10),
-  });
+  }) : [];
+  const scannedSessions = reading.ocr_text.trim() ? parseBsaAgendaPages({
+    pages: pagesFrom(reading.ocr_text).map((page) => ({ ...page, page: reading.ocr_pages[0] || page.page })),
+    notice: { source_url: UPCOMING_URL, agenda_url: agendaUrl },
+    publication_date: new Date().toISOString().slice(0, 10),
+  }).filter((session) => !layerSessions.some((existing) => existing.event_date === session.event_date))
+    .map((session) => ({
+      ...session,
+      text_source: "ocr",
+      ocr_pages: reading.ocr_pages,
+      reminder_eligible: false,
+      scan_reading: {
+        text_source: "ocr",
+        ocr_pages: reading.ocr_pages,
+        source_url: agendaUrl,
+        note: "This date was read from a scanned calendar. The official calendar governs.",
+      },
+    })) : [];
+  const sessions = [...layerSessions, ...scannedSessions];
   if (!sessions.length) throw new Error("BSA agenda PDF contained no dated sessions");
   return {
     schema: "cityscroll.bsa_calendar_materialization.v1",

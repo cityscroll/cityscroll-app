@@ -242,7 +242,7 @@ def _inspect_image_pages_via_pdfimages(data: bytes) -> dict[int, int] | None:
                 pass
 
 
-def _extract_via_pdftotext(data: bytes) -> tuple[str, list[str]] | None:
+def _extract_via_pdftotext(data: bytes) -> tuple[str, list[str], bool] | None:
     pdf_library = _detect_pdftotext_library()
     if not pdf_library:
         return None
@@ -281,15 +281,18 @@ def _extract_via_pdftotext(data: bytes) -> tuple[str, list[str]] | None:
     if proc.returncode != 0:
         return None
     raw = proc.stdout.decode("utf-8", errors="replace")
+    # Keep the raw page strings. Callers that depend on column positions
+    # rejoin these with a form feed; `text` stays the cleaned reading.
+    ended = raw.endswith("\x0c")
     parts = raw.split("\x0c")
-    if parts and parts[-1].strip() == "":
+    if parts and parts[-1] == "":
         parts = parts[:-1]
     if not parts:
         return None
-    return pdf_library, parts
+    return pdf_library, parts, ended
 
 
-def _build_page_entry(page_number: int, text: str, image_count: int) -> dict[str, Any]:
+def _build_page_entry(page_number: int, text: str, image_count: int, layout_text: str | None = None) -> dict[str, Any]:
     has_text = bool(text)
     image_only_header = image_count > 0 and len(text) < 100
     ocr_required = (not has_text) or image_only_header
@@ -303,6 +306,7 @@ def _build_page_entry(page_number: int, text: str, image_count: int) -> dict[str
         "status": "ok" if has_text else "extract_failed",
         "reason": reason,
         "text": text,
+        "layout_text": layout_text if layout_text is not None else text,
         "ocr_required": ocr_required,
         "ocr_attempted": False,
     }
@@ -313,9 +317,9 @@ def extract_pdf_pages(data: bytes) -> dict[str, Any]:
 
     pft = _extract_via_pdftotext(data)
     if pft is not None:
-        pdf_library, raw_pages = pft
+        pdf_library, raw_pages, layout_ends_with_form_feed = pft
         pages = [
-            _build_page_entry(idx, _clean(raw_text), images_by_page.get(idx, 0))
+            _build_page_entry(idx, _clean(raw_text), images_by_page.get(idx, 0), raw_text)
             for idx, raw_text in enumerate(raw_pages, 1)
         ]
         return {
@@ -324,6 +328,7 @@ def extract_pdf_pages(data: bytes) -> dict[str, Any]:
             "pages": pages,
             "method": "pdf_text_layer_per_page",
             "pdf_library": pdf_library,
+            "layout_ends_with_form_feed": layout_ends_with_form_feed,
         }
 
     try:
@@ -357,11 +362,18 @@ def extract_pdf_pages(data: bytes) -> dict[str, Any]:
             })
             continue
         text = _clean(raw_text)
-        pages.append(_build_page_entry(page_number, text, images_by_page.get(page_number, 0)))
+        pages.append(_build_page_entry(page_number, text, images_by_page.get(page_number, 0), raw_text))
 
     if not pages:
         return {"status": "extract_failed", "reason": "pdf_no_pages", "pages": [], "pdf_library": pdf_library}
-    return {"status": "ok", "reason": None, "pages": pages, "method": "pdf_text_layer_per_page", "pdf_library": pdf_library}
+    return {
+        "status": "ok",
+        "reason": None,
+        "pages": pages,
+        "method": "pdf_text_layer_per_page",
+        "pdf_library": pdf_library,
+        "layout_ends_with_form_feed": False,
+    }
 
 
 if __name__ == "__main__":

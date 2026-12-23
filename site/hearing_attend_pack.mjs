@@ -28,6 +28,7 @@ function localParts(value) {
 
 /** Whether the calendar contract has a concrete clock time for this event. */
 export function meetingCalendarHasEventTime(record = {}) {
+  if (record?.text_source === "ocr" || record?.reminder_eligible === false) return false;
   const start = localParts(record?.event_date || record?.deadline);
   return Boolean(start && !start.dateOnly);
 }

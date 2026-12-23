@@ -50,7 +50,7 @@ export function pdcCalendarOccurrences(records = []) {
 }
 
 export function bsaCalendarOccurrences(sessions = []) {
-  return (Array.isArray(sessions) ? sessions : []).map((session) => createCalendarOccurrence({
+  return (Array.isArray(sessions) ? sessions : []).filter((session) => session?.text_source !== "ocr" && session?.reminder_eligible !== false).map((session) => createCalendarOccurrence({
     uid: session.meeting_id,
     object_ref: session.meeting_id,
     kind: "event",

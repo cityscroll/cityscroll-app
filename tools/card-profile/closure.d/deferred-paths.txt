@@ -231,6 +231,8 @@ warehouse/lib/ocp_catalog_freshness.mjs
 warehouse/lib/procurement_parcel_relations.mjs
 warehouse/lib/sbs_certified_business_directory.mjs
 warehouse/lib/selective_ocr.mjs
+warehouse/lib/seqra_document_extraction.mjs
+warehouse/lib/xlsx_cells.py
 warehouse/lib/zap_board_dispositions.mjs
 warehouse/receipts/proof/analytics_registered_contracts_population_latest.json
 warehouse/receipts/proof/att01_attachment_metadata_latest.json

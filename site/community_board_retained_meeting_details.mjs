@@ -202,6 +202,9 @@ export function unionRetainedMeetingDetailRecords({
 
 export function upcomingCollectionRecords(records = [], { asOfDay = null } = {}) {
   return (Array.isArray(records) ? records : []).filter((record) => {
+    // A meeting read only from a scanned calendar stays on the board page.
+    // Upcoming collections are what reminders and other summaries read.
+    if (record?.text_source === "ocr" || record?.reminder_eligible === false) return false;
     const present = !record?.detail_retention?.omitted_from_upcoming;
     const visibility = upcomingCollectionVisibilityFor(record, {
       asOfDay,

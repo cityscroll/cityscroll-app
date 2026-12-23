@@ -129,6 +129,7 @@ function deepFreeze(value) {
 function buildReading({
   sha256, length, kind, status, reason = null, pages = [], sheets = [],
   pending = 0, failed = 0, ocrPages = {}, textLayer = null, ocr = null, cache,
+  layoutEndsWithFormFeed = false,
 }) {
   const byMethod = (...methods) => pages.filter((page) => methods.includes(page.method)).length;
   return deepFreeze({
@@ -155,6 +156,7 @@ function buildReading({
       sheets: sheets.length,
     },
     reader: { text_layer: textLayer, ocr },
+    layout_ends_with_form_feed: layoutEndsWithFormFeed === true,
     cache: { text_layer: "off", ocr_pages_reused: 0, ocr_pages_run: 0, files_discarded: 0, ...cache },
   });
 }
@@ -190,8 +192,11 @@ async function readPdf({ buf, sha256, label, cacheDir, ocr, extractPdfImpl, ocrP
     ocr_required: page.ocr_required === true,
     ocr_attempted: page.ocr_attempted === true,
   }));
+  const layoutEndsWithFormFeed = extraction.layout_ends_with_form_feed === true;
   if (ocr.mode === "off") {
-    return buildReading({ ...base, status: "ok", pages: toPages(extraction.pages), textLayer, cache });
+    return buildReading({
+      ...base, status: "ok", pages: toPages(extraction.pages), textLayer, cache, layoutEndsWithFormFeed,
+    });
   }
 
   const result = runSelectiveOcrOnPdf({
@@ -221,6 +226,7 @@ async function readPdf({ buf, sha256, label, cacheDir, ocr, extractPdfImpl, ocrP
     failed: ocrPagesFailed.length,
     ocrPages: { applied, pending: result.extraction.ocr_pending_pages, givenUp: ocrPagesGivenUp, labelSkipped },
     textLayer,
+    layoutEndsWithFormFeed,
     ocr: labelSkipped ? null : SELECTIVE_OCR_EXTRACTOR_SUFFIX.slice(1),
     cache: {
       ...cache,

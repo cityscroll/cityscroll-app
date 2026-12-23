@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.document_reader_adoption.v1",
-  "ceiling": 28,
+  "ceiling": 25,
   "entries": [
     {
       "path": "site/community_board_source_adapters.mjs",
@@ -75,42 +75,6 @@
       },
       "status": "to_move",
       "order": 2
-    },
-    {
-      "path": "tools/build_bsa_calendar.mjs",
-      "symbol": "refresh",
-      "family": "calendars",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "extractPdfCalendarText": 1
-      },
-      "drops": {
-        "scan": "Empty PDF text fails the refresh.",
-        "oversized": "No input cap. The PDF extractor has a timeout and fallback.",
-        "word": "Only a PDF link is selected."
-      },
-      "status": "to_move",
-      "order": 3
-    },
-    {
-      "path": "tools/build_community_board_meeting_index.mjs",
-      "symbol": "buildCommunityBoardMeetingIndex",
-      "family": "calendars",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "extractPdfCalendarText": 1
-      },
-      "drops": {
-        "scan": "No calendar records are created from unreadable PDF text.",
-        "oversized": "The source adapter skips over-limit PDFs.",
-        "word": "No Word input is selected."
-      },
-      "status": "to_move",
-      "order": 3
     },
     {
       "path": "tools/build_land_filing_evidence_census.mjs",
@@ -324,25 +288,6 @@
       },
       "status": "to_move",
       "order": 6
-    },
-    {
-      "path": "tools/lib/pdf_calendar_text.mjs",
-      "symbol": "extractPdfCalendarText",
-      "family": "calendars",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "extractPdfTextFromBytes": 1,
-        "pdftotext": 1
-      },
-      "drops": {
-        "scan": "Falls back to PDF byte parsing and returns empty text if that also reads nothing.",
-        "oversized": "No input cap. The subprocess has a timeout.",
-        "word": "Returns empty text for a non-PDF signature."
-      },
-      "status": "to_move",
-      "order": 3
     },
     {
       "path": "tools/measure_open_notice_document_listings.mjs",
