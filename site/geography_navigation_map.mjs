@@ -145,8 +145,10 @@ function prefersForcedColors(matchMedia = globalThis.matchMedia) {
   }
 }
 
-function vendorUrl(relativePath, baseUrl = import.meta.url) {
-  return new URL(`./${relativePath}`, baseUrl).href;
+// Resolve the pin as a URL reference, not a path suffix: a production build may
+// replace it with a root-absolute path inside this module's code version.
+function vendorUrl(path, baseUrl = import.meta.url) {
+  return new URL(path, baseUrl).href;
 }
 
 /** Resolve the committed simplified site artifact URL for a navigation layer. */
@@ -588,7 +590,9 @@ function buildBaseStyle({ forcedColors = false } = {}) {
     version: 8,
     // MapLibre requires a glyph atlas for symbol layers. The atlas is only for
     // local civic labels; basemap tiles and their labels remain decorative.
-    glyphs: new URL("./vendor/map-fonts/", import.meta.url).href + "{fontstack}/{range}.pbf",
+    // Name the directory without a trailing slash: a production build resolves
+    // this reference as a path and would otherwise drop the separator.
+    glyphs: new URL("./vendor/map-fonts", import.meta.url).href + "/{fontstack}/{range}.pbf",
     sources: {
       [GEOGRAPHY_MAP_SOURCE_IDS.basemap]: {
         type: "raster",

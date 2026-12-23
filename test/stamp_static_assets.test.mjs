@@ -4,6 +4,8 @@ import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, wri
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
+import { pathToFileURL } from "node:url";
+import { MAPLIBRE_PIN } from "../site/geography_navigation_map.mjs";
 import pages, { renderNoticeDocument, stampDocument } from "../site/pages_edge.mjs";
 import { stampStaticAssets, previousCode } from "../tools/stamp_static_assets.mjs";
 
@@ -25,6 +27,7 @@ function build(t, leaf, previous, now = 0) {
     'import("../data/file.json", { with: { type: "json" } });',
     'new URL(\n  "../data/file.json",\n  import.meta.url,\n);',
     'fetch("./data/file.json");',
+    'new URL("../data/glyphs", import.meta.url).href + "/{range}.pbf";',
   ].join("\n"));
   put("beta_flags.js", "");
   put("brand.css", "body {}");
@@ -75,6 +78,8 @@ test("versioned modules resolve JSON imports and module-relative data outside th
   assert.ok(model.includes('import("/data/file.json", { with: { type: "json" } })'));
   assert.match(model, /new URL\(\s*"\/data\/file.json",\s*import\.meta\.url/);
   assert.ok(model.includes('fetch("./data/file.json")'));
+  // A directory is named without a trailing slash; the separator travels with the appended name.
+  assert.ok(model.includes('new URL("/data/glyphs", import.meta.url).href + "/{range}.pbf"'));
 });
 
 test("legacy queries bypass immutable caching and the app shell cannot masquerade as code", async t => {
@@ -125,4 +130,52 @@ test("the public shell, runtime styles and deferred English dictionary share the
   assert.ok(read(prefix + "/i18n.js").includes('const assetPath = "' + prefix + '/"'));
   assert.equal(read(prefix + "/i18n/en/deferred.js"), read("i18n/en/deferred.js"));
   assert.equal(read(prefix + "/i18n/lang/es.js"), read("i18n/lang/es.js"));
+});
+
+test("the versioned map module loads its pinned library, styles and worker from its own code version", async t => {
+  const root = mkdtempSync(join(tmpdir(), "map-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const pending = ["geography_navigation_map.mjs", "pages_edge.mjs"];
+  const copied = new Set();
+  while (pending.length) {
+    const path = pending.pop();
+    if (copied.has(path)) continue;
+    copied.add(path);
+    mkdirSync(dirname(join(root, path)), { recursive: true });
+    copyFileSync(join("site", path), join(root, path));
+    // The edge module only supplies the marker the build step fills in.
+    if (path === "pages_edge.mjs") continue;
+    for (const [, target] of readFileSync(join("site", path), "utf8").matchAll(/\bfrom\s+["'](\.{1,2}\/[\w./-]+\.mjs)["']/g)) {
+      pending.push(join(dirname(path), target));
+    }
+  }
+  const pinned = [MAPLIBRE_PIN.js, MAPLIBRE_PIN.css, MAPLIBRE_PIN.worker];
+  for (const path of pinned) {
+    mkdirSync(dirname(join(root, path)), { recursive: true });
+    writeFileSync(join(root, path), "");
+  }
+  const prefix = stampStaticAssets(root);
+  const module = await import(pathToFileURL(join(root, prefix, "geography_navigation_map.mjs")).href);
+  const added = [];
+  t.after(() => { delete globalThis.maplibregl; });
+  const documentRef = {
+    querySelector: () => null,
+    createElement: () => ({ dataset: {} }),
+    head: {
+      querySelector: () => null,
+      appendChild(node) {
+        added.push(node.src || node.href);
+        if (node.src) {
+          globalThis.maplibregl = {};
+          node.onload();
+        }
+      },
+    },
+  };
+  // Map fonts stay in their published directory; each font name is appended beneath it.
+  assert.ok(readFileSync(join(root, prefix, "geography_navigation_map.mjs"), "utf8")
+    .includes('new URL("/vendor/map-fonts", import.meta.url).href + "/{fontstack}/{range}.pbf"'));
+  const library = await module.importPinnedMapLibre({ documentRef });
+  assert.deepEqual([...added, library.workerUrl].map(url => new URL(url).pathname).sort(),
+    pinned.map(path => prefix + "/" + path).sort());
 });
