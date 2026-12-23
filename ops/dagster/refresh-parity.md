@@ -36,15 +36,27 @@ and builder. The original cadences and hard ages still apply.
 The latest safe cutoff is 15 minutes before the next scheduled six-hour
 procurement start, computed from the twice-daily run's original schedule tick.
 The nominal window between those ticks is 5 hours and 45 minutes. The new step
-uses at most 120 minutes, or the remaining time before cutoff if shorter. It
-skips late and unscheduled runs. Workspace preparation is limited to 10 minutes,
-copying verified inputs to 5, the refresh command to 105, each child inside the
-refresh to 75, and publication to 15. All outer commands share the same deadline
-and the step has no retries.
+uses at most 120 minutes, or the remaining time before cutoff if shorter. A
+run that no schedule started carries no window and skips the step. Workspace
+preparation is limited to 10 minutes, copying verified inputs to 5, the refresh
+command to 105, each child inside the refresh to 75, and publication to 15. All
+outer commands share the same deadline and the step has no retries.
 
 The runner writes its standard receipt in an isolated workspace. A partial
-receipt or refresh deadline records a gap in orchestration and leaves the
-published releases in place. The existing publisher receives only the three
+receipt, a refresh deadline, a window that has already passed, or a dataset
+with no release contract is a gap. A gap leaves the published releases in
+place and fails this step. No asset depends on the step, so the publications
+before it have finished, the run is reported as failed, and the failure sensor
+notifies the operator.
+
+The step publishes all three datasets whether or not Git still commits one of
+them. A dataset Git still commits (procurement documents, since 2026-12-19) has
+a second copy, the tracked one in the staging worktree, which only a merged pull
+request advances. The catalog pass skips that dataset, because publishing the
+tracked copy would put it back over the release this step verified. This step
+starts from the tracked copy when the host has no verified generation, or when
+the tracked copy is the newer of the two, and otherwise from its last verified
+generation. The tracked copy itself is not refreshed here. The existing publisher receives only the three
 catalog entries after a successful refresh. If publication is interrupted,
 only complete releases whose objects passed the publisher's checks can have
 advanced. The last fully published workspace supplies artifact vintages on the
