@@ -1,0 +1,30 @@
+{
+  "schema": "cityscroll.compute-policy-evidence.v1",
+  "fixture": "Installed assembly fixture in test/schedule_retirement.test.mjs. Times cover one complete in-memory assembly without file I/O.",
+  "runtime": "v22.24.0",
+  "measurement": {
+    "method": "within_budget",
+    "unit": "ms",
+    "input_digest": "966ab85e4b5668fccd2b69f1919184e215629ea557c1b6e1e70e65e55b7316ae",
+    "revisions": {
+      "candidate": "d7a38a764a938770e27a06c6bfb172c933b44430"
+    },
+    "engine_counts": {
+      "javascript": 9
+    },
+    "errors": 0,
+    "peak_memory": 41.15625,
+    "samples": [
+      8.733625000000018,
+      0.2275419999999997,
+      0.15570900000000165,
+      0.23679200000000833,
+      0.18679199999999696,
+      0.06658400000000597,
+      0.062083999999998696,
+      0.11600000000001387,
+      0.12608299999999417
+    ],
+    "median": 0.15570900000000165
+  }
+}
