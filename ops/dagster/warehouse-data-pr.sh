@@ -39,18 +39,43 @@ export FIRST_CLASS_REFRESH_STARTED_AT
 # Reuse just this worktree. A killed run is safe to reset on the next tick.
 # Exclude the linked toolchains from pruning and reuse the prepared checkout's
 # dependencies. The base checkout need only supply the Git worktree.
-git -C "$CITYSCROLL_REPO" fetch --quiet origin "+refs/heads/$base:refs/remotes/origin/$base"
+# The publication gate checks that retained evidence names commits on the base
+# branch. A checkout that was provisioned with a truncated history cannot
+# answer that, so complete it once here.
+base_refspec="+refs/heads/$base:refs/remotes/origin/$base"
+if [ "$(git -C "$CITYSCROLL_REPO" rev-parse --is-shallow-repository)" = true ]; then
+  git -C "$CITYSCROLL_REPO" fetch --quiet --unshallow origin "$base_refspec"
+else
+  git -C "$CITYSCROLL_REPO" fetch --quiet origin "$base_refspec"
+fi
 if [ ! -f "$worktree/.git" ]; then
   git -C "$CITYSCROLL_REPO" worktree add --quiet --force --detach "$worktree" "origin/$base"
 fi
 cd "$worktree"
 git checkout --quiet --detach --force "origin/$base"
 git clean -ffdxq -e /node_modules -e /worker/node_modules -e /warehouse/.venv
-for directory in node_modules worker/node_modules warehouse/.venv; do
+for directory in worker/node_modules warehouse/.venv; do
   if [ ! -e "$directory" ] && [ -d "$source_checkout/$directory" ]; then
     ln -s "$source_checkout/$directory" "$directory"
   fi
 done
+
+# The site test family imports the root lockfile's packages. They belong to
+# this tree's lockfile, not to the prepared checkout, so install them here and
+# again only when the lockfile moves. A tree that cannot be verified cannot be
+# delivered: stop before any acquisition starts.
+if [ -f package-lock.json ]; then
+  root_lock="$(git hash-object package-lock.json)"
+  root_stamp=node_modules/.root-lockfile
+  if [ -L node_modules ] || [ "$(cat "$root_stamp" 2>/dev/null || true)" != "$root_lock" ]; then
+    rm -rf node_modules
+    if ! "${CITYSCROLL_NPM_BIN:-npm}" ci --ignore-scripts --no-audit --no-fund >&2; then
+      echo "The root packages could not be installed from the lockfile; refusing to start this refresh." >&2
+      exit 1
+    fi
+    printf '%s\n' "$root_lock" > "$root_stamp"
+  fi
+fi
 
 # The producer advanced the spine and awards pin rows to the cohort its
 # promoted group seals. Carry those rows into this tree before anything reads
@@ -170,6 +195,9 @@ NODE
            ! "$node" warehouse/scripts/checkbook_contracts.mjs --check ||
            ! "$node" tools/build_procurement_evidence.mjs --check; then
           echo "Warehouse verification failed for $agency against pinned releases. Retaining the prior generation." >&2
+          # The rebuild's test families read this tree, not the index. Put the
+          # refused outputs back so they see the generation that is retained.
+          git checkout --quiet -- "$@"
           failed=1
           return 0
         fi
@@ -344,8 +372,16 @@ fi
 if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
   export CITYSCROLL_VERIFY_TEST_CONCURRENCY="${CITYSCROLL_VERIFY_TEST_CONCURRENCY:-2}"
   proof="$(mktemp .artifacts/warehouse-refresh-proof.XXXXXXXX)"
+  # The rebuild's capture steps and the site test family start `python3` and
+  # open Chromium. The orchestrator names a directory whose interpreter it has
+  # just seen do that. Only this command starts from it: acquisition above
+  # keeps the interpreter the host gives it.
+  rebuild_path="$PATH"
+  if [ -n "${CITYSCROLL_REBUILD_PYTHON_BIN:-}" ]; then
+    rebuild_path="$CITYSCROLL_REBUILD_PYTHON_BIN:$PATH"
+  fi
   set +e
-  WAREHOUSE_REFRESH_PROOF="$proof" "$node" ops/first-class-refresh/rebuild-committed-read-models.mjs \
+  PATH="$rebuild_path" WAREHOUSE_REFRESH_PROOF="$proof" "$node" ops/first-class-refresh/rebuild-committed-read-models.mjs \
     ${receipt_args[@]+"${receipt_args[@]}"}
   rebuild_status=$?
   set -e

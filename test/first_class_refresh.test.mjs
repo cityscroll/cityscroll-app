@@ -61,7 +61,7 @@ test("listing every artifact in a tier does not launch a producer or write a rec
     const now = "2026-12-15T00:00:00Z";
     // Deny writes and child processes even if the read-only branch regresses.
     const listed = spawnSync(process.execPath, [
-      "--experimental-permission", "--allow-fs-read=*", join(ROOT, "tools/first_class_refresh.mjs"),
+      "--permission", "--allow-fs-read=*", join(ROOT, "tools/first_class_refresh.mjs"),
       "--list-due", "--run-all", "--tier", tier, "--now", now,
     ], { encoding: "utf8", cwd: ROOT });
     assert.equal(listed.status, 0, listed.stderr);
@@ -75,7 +75,7 @@ test("listing every artifact in a tier does not launch a producer or write a rec
 test("a refresh preview cannot silently bypass a requested check or write", () => {
   for (const flag of ["--check-production", "--write-report", "--run-due", "--write-plan", "--check-registry"]) {
     const result = spawnSync(process.execPath, [
-      "--experimental-permission", "--allow-fs-read=*", join(ROOT, "tools/first_class_refresh.mjs"),
+      "--permission", "--allow-fs-read=*", join(ROOT, "tools/first_class_refresh.mjs"),
       "--list-due", flag,
     ], { encoding: "utf8", cwd: ROOT });
     assert.equal(result.status, 1);

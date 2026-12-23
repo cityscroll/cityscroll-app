@@ -480,6 +480,19 @@
       ]
     },
     {
+      "id": "depot-registry",
+      "command": [
+        "tools/depot_rederive.mjs"
+      ],
+      "covers": [
+        "tools/depot_rederive.mjs"
+      ],
+      "note": "Re-derives the join graph from the refreshed source-contract measurements and gap taxonomy. It stamps the day into the gap taxonomy, which the data-source graph records by digest, so it runs before that graph is built.",
+      "after": [
+        "source-contract-docs"
+      ]
+    },
+    {
       "id": "data-source-graph",
       "command": [
         "tools/data_source_graph.mjs"
@@ -487,9 +500,10 @@
       "covers": [
         "tools/data_source_graph.mjs"
       ],
-      "note": "Projects the source-contract documentation the previous step regenerates.",
+      "note": "Projects the source-contract documentation and the gap taxonomy the previous steps regenerate.",
       "after": [
-        "source-contract-docs"
+        "source-contract-docs",
+        "depot-registry"
       ]
     },
     {
@@ -709,19 +723,6 @@
       "after": [
         "integration-client",
         "agency-entity-records"
-      ]
-    },
-    {
-      "id": "depot-registry",
-      "command": [
-        "tools/depot_rederive.mjs"
-      ],
-      "covers": [
-        "tools/depot_rederive.mjs"
-      ],
-      "note": "Re-derives the join graph from the refreshed source-contract measurements and gap taxonomy.",
-      "after": [
-        "data-source-graph"
       ]
     },
     {

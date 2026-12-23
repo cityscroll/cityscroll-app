@@ -44,6 +44,8 @@ import {
 import { meetingPublicationFindings, missingAttachmentProof, unboundRollCalls } from "../ops/first-class-refresh/guard-publication.mjs";
 
 import { warehouseRebuildBlockers } from "../tools/first_class_refresh.mjs";
+import { declaredInputPaths } from "../tools/data_source_graph.mjs";
+import { GAP_TAXONOMY_PATH } from "../tools/depot.mjs";
 import { HOLD_PINNED_OUTPUTS, pinnedReleasePaths } from "../tools/lib/gated_release_outputs.mjs";
 import { resealAdvancedReleasePins } from "../tools/lib/refresh_publication.mjs";
 import { INPUT_RECEIPT_PATH } from "../tools/lib/procurement_release_input.mjs";
@@ -666,6 +668,22 @@ test("the rebuild's dependency order includes all required predecessors", () => 
     for (const dependency of step.after || []) assert.ok(complete.has(dependency), `${step.id} precedes ${dependency}`);
     complete.add(step.id);
   }
+});
+
+test("the data-source graph is built after the depot step restamps one of its declared inputs", () => {
+  // The graph records a digest of every declared input, and its check gate
+  // compares the generated files with those inputs as they are when
+  // verification runs. The depot step stamps the day into the gap taxonomy, so
+  // a graph built before it fails that gate on the first refresh of each day.
+  const taxonomy = path.relative(REPO_ROOT, GAP_TAXONOMY_PATH);
+  assert.ok(declaredInputPaths().includes(taxonomy), `${taxonomy} is no longer a declared graph input`);
+  assert.match(readFileSync(path.join(REPO_ROOT, "tools/depot_rederive.mjs"), "utf8"), /writeFileSync\(GAP_TAXONOMY_PATH,/);
+  const sequence = readRegistry(REPO_ROOT).rebuild_sequence;
+  const graph = sequence.find((step) => step.command[0] === "tools/data_source_graph.mjs");
+  const depot = sequence.find((step) => step.command[0] === "tools/depot_rederive.mjs");
+  assert.ok(graph.after.includes(depot.id), `${graph.id} must run after ${depot.id}`);
+  assert.ok(sequence.indexOf(depot) < sequence.indexOf(graph));
+  assert.ok(!(depot.after || []).includes(graph.id));
 });
 
 test("publication retains a previously covered board after HTTP failure or unexplained empty extraction", () => {
