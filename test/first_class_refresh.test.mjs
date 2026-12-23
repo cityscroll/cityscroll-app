@@ -1861,3 +1861,61 @@ test("payment evidence served from the Checkbook release group is judged by its 
   const tampered = await judge(async () => new Response(body, { headers: { ...groupHeaders, etag: `"${"0".repeat(64)}"` } }));
   assert.equal(tampered.overrides["contracts-payments"], undefined);
 });
+
+test("a catalog dataset that still commits to Git is judged by the copy production serves", async () => {
+  const registry = canonical();
+  const documents = registry.first_class_artifacts.find((row) => row.id === "open-procurement-documents");
+  const r2Registry = JSON.parse(readFileSync(new URL("../ops/first-class-refresh/r2-data-plane-datasets.json", import.meta.url), "utf8"));
+  const contract = r2Registry.datasets.find((row) => row.dataset_id === documents.id);
+  assert.notEqual(contract.git_commit, false);
+  assert.ok(contract.paths.includes(documents.public_artifact_path));
+  assert.notEqual(documents.freshness_source, "served_release");
+
+  await withTempDir("committed-served-vintage", async (root) => {
+    // The checkout copy is twelve days old; the served release was built last night.
+    const tracked = { generated_at: "2026-12-10T23:15:44.000Z", shards: [{}, {}] };
+    mkdirSync(join(root, dirname(documents.public_artifact_path)), { recursive: true });
+    writeFileSync(join(root, documents.public_artifact_path), JSON.stringify(tracked));
+    const body = JSON.stringify({ generated_at: "2026-12-22T11:40:00.000Z", shards: [{}, {}, {}] });
+    const digest = createHash("sha256").update(body).digest("hex");
+    const now = "2026-12-22T23:50:00.000Z";
+    const judge = async (fetchImpl) => {
+      const requested = [];
+      const { overrides } = await collectServedVintages({
+        r2Registry: { datasets: [contract] },
+        sourceContracts: { first_class_artifacts: [documents] },
+        fetchImpl: async (url, init) => { requested.push(String(url)); return fetchImpl(url, init); },
+      });
+      const report = buildFirstClassFreshnessReport({ first_class_artifacts: [documents] }, {
+        root, now, servedVintages: overrides,
+      });
+      return { requested, surface: report.surfaces[0] };
+    };
+    const served = (headers) => async () => new Response(body, { headers: {
+      etag: `"${digest}"`,
+      "x-cityscroll-data-plane": "r2",
+      "x-cityscroll-data-release": `${documents.id}@20261222T114000Z-0123456789ab`,
+      ...headers,
+    } });
+
+    const live = await judge(served({}));
+    assert.deepEqual(live.requested, ["https://api.cityscroll.org/data/procurement_documents.json"]);
+    assert.equal(live.surface.source_vintage, "2026-12-22T11:40:00.000Z");
+    assert.equal(live.surface.freshness_state, "fresh");
+    // The count still comes from the checkout the build publishes pages from.
+    assert.equal(live.surface.population_count, 2);
+
+    // Anything that is not this dataset's verified release leaves the checkout copy's vintage.
+    for (const refused of [
+      served({ "x-cityscroll-data-plane": "pages" }),
+      served({ "x-cityscroll-data-release": "another-dataset@20261222T114000Z-0123456789ab" }),
+      served({ etag: `"${"0".repeat(64)}"` }),
+      async () => new Response("missing", { status: 404 }),
+      async () => { throw new Error("unreachable"); },
+    ]) {
+      const kept = await judge(refused);
+      assert.equal(kept.surface.source_vintage, tracked.generated_at);
+      assert.equal(kept.surface.freshness_state, "stale");
+    }
+  });
+});
