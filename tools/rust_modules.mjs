@@ -28,6 +28,7 @@ import {
   existsSync,
   mkdtempSync,
   readFileSync,
+  realpathSync,
   rmSync,
   statSync,
   writeFileSync,
@@ -101,26 +102,47 @@ export function toolchainVersion(root = ROOT) {
   return match[1];
 }
 
+function resolveReal(filePath) {
+  if (!filePath) return "";
+  try {
+    return realpathSync(filePath);
+  } catch {
+    return "";
+  }
+}
+
 /*
  * rustc applies the LAST matching --remap-path-prefix, so the flags are
  * ordered from least to most specific: the registry source root must stay
  * last so it wins over the home-directory and cargo-home mappings.
+ *
+ * Each prefix also emits its canonical realpath when it differs (for example
+ * /home/runner/.cargo -> /usr/share/rust/.cargo on GitHub-hosted Ubuntu
+ * runners, or /var -> /private/var on macOS), so cargo-canonicalized paths
+ * remap identically across macOS and Linux.
  */
-export function remapFlags(root = ROOT, env = process.env) {
+export function remapFlags(root = ROOT, env = process.env, targetDir = "") {
   const home = env.HOME || os.homedir();
   const cargoHome = env.CARGO_HOME || path.join(home, ".cargo");
-  const mappings = [
+  const registrySrc = path.join(cargoHome, "registry", "src");
+  const baseMappings = [
     [home, "/home"],
     [cargoHome, "/cargo-home"],
     [root, "/cityscroll-app"],
-    [path.join(cargoHome, "registry", "src"), "/cargo/registry/src"],
+    ...(targetDir ? [[targetDir, "/build"]] : []),
+    [registrySrc, "/cargo/registry/src"],
   ];
   const seen = new Set();
   const flags = [];
-  for (const [from, to] of mappings) {
-    if (!from || from === to || seen.has(from)) continue;
+  const pushMapping = (from, to) => {
+    if (!from || from === to || seen.has(from)) return;
     seen.add(from);
     flags.push(`--remap-path-prefix=${from}=${to}`);
+  };
+  for (const [from, to] of baseMappings) {
+    pushMapping(from, to);
+    const real = resolveReal(from);
+    if (real && real !== from) pushMapping(real, to);
   }
   return flags;
 }
@@ -137,17 +159,17 @@ export function buildCrate({ root = ROOT, module, targetDir, env = process.env }
   if (!existsSync(path.join(crateDir, "Cargo.lock"))) {
     fail(`${module.name}: ${module.crate}/Cargo.lock is missing; run \`build\` to create it`);
   }
+  const childEnv = { ...env };
+  delete childEnv.RUSTFLAGS;
+  childEnv.RUSTC = rustc;
+  childEnv.CARGO_ENCODED_RUSTFLAGS = remapFlags(root, env, targetDir).join("\x1f");
   execFileSync(
     cargo,
     ["build", "--release", "--locked", "--target", WASM_TARGET, "--target-dir", targetDir],
     {
       cwd: crateDir,
       stdio: "inherit",
-      env: {
-        ...env,
-        RUSTC: rustc,
-        RUSTFLAGS: remapFlags(root, env).join(" "),
-      },
+      env: childEnv,
     },
   );
   const wasmPath = path.join(targetDir, WASM_TARGET, "release", module.wasmFile);

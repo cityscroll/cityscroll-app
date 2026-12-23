@@ -123,6 +123,7 @@
 /docs/research-response-bounds.md
 /docs/research/
 /docs/runbooks/
+/docs/rust-modules.md
 /docs/screenshots/community-board-money/
 /docs/seqra-ceqr-access-document-pipeline-v1.md
 /docs/seqra-ceqr-process-ontology-v1.md
@@ -197,6 +198,7 @@
 /package-lock.json
 /package.json
 /performance-budgets.json
+/rust-toolchain.toml
 /site/CNAME
 /site/_config.yml
 /site/_routes.json

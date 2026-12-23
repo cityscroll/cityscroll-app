@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -123,4 +123,21 @@ test("loadManifest rejects a missing or schema-foreign manifest", (t) => {
   mkdirSync(path.join(root, "rust"), { recursive: true });
   writeFileSync(path.join(root, "rust", "modules.json"), '{"schema":"other","modules":[]}\n');
   assert.throws(() => loadManifest(root), new RegExp(`not a ${MANIFEST_SCHEMA} document`));
+});
+
+test("remapFlags resolves symlinked CARGO_HOME so canonical registry paths remap too", (t) => {
+  const scratch = mkdtempSync(path.join(os.tmpdir(), "rust-modules-symlink-"));
+  t.after(() => rmSync(scratch, { recursive: true, force: true }));
+  const realCargo = path.join(scratch, "usr-share-rust", ".cargo");
+  const realRegistry = path.join(realCargo, "registry", "src");
+  mkdirSync(realRegistry, { recursive: true });
+  const home = path.join(scratch, "home-runner");
+  mkdirSync(home, { recursive: true });
+  const linkCargo = path.join(home, ".cargo");
+  symlinkSync(realCargo, linkCargo);
+  const flags = remapFlags(REPO_ROOT, { HOME: home, CARGO_HOME: linkCargo });
+  const canonicalRegistry = realpathSync(realRegistry);
+  assert.ok(flags.includes(`--remap-path-prefix=${path.join(linkCargo, "registry", "src")}=/cargo/registry/src`));
+  assert.ok(flags.includes(`--remap-path-prefix=${canonicalRegistry}=/cargo/registry/src`));
+  assert.ok(flags.at(-1).endsWith("=/cargo/registry/src"));
 });
