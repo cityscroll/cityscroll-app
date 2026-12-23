@@ -237,29 +237,32 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "c8d49af31c2300675b2f5d92eca8389fb63c38e7e8f762d20a95e96e0f873856",
+          "input_digest": "7567a3fafe1e45bd5ab8e11e7cafde0deec4c29e333952304ec1bb063f0d3b34",
           "revisions": {
-            "incumbent": "origin/main@3b8f9e6d64b34cdd60faa56ed2ce2a67788b57fe",
-            "candidate": "convoy/oculus-05-app-contract-size-signals"
+            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
+            "candidate": "procurement-ocr-backfill"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 61,
+          "peak_memory": {
+            "value": 28.3,
+            "unit": "MB RSS"
+          },
           "samples": [
-            0.034444,
-            0.024206,
-            0.023983,
-            0.025107,
-            0.023677
+            0.09345900000005258,
+            0.0050420000000030996,
+            0.003457999999909589,
+            0.0031669999999621723,
+            0.0029580000000350992
           ],
-          "median": 0.024206
+          "median": 0.003457999999909589
         }
       },
-      "evidence_digest": "de5a978ee1a49640c8e93e9d0935f7f6fab19e615e183686f5922b0027a4d53e",
+      "evidence_digest": "6389486ef86f711f9c9a4b0343ae7772e2b366377824083bacb4e79b647564fe",
       "expires_at": "2027-12-31",
-      "code_digest": "c66c412b300fb8a3e976fd992fec0e3b66c79378ead23773c465d9bc35e1642d"
+      "code_digest": "66ece4430aabe7946fe5933bcdeab8f4f77c171877c6fc7b8e802b528fd20053"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2885,6 +2888,466 @@
       "path": "tools/lib/lobbying_filings.mjs",
       "symbol": "buildLobbyingFilings",
       "code_digest": "afbd0addde64bff6192fa2e4f2243e635ce3ac66860e90d06d1b18ef83e00707"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/refresh_open_procurement_documents.mjs",
+      "symbol": "textLayerRows",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 300,
+        "unit": "document rows in one notice shard, 30 facts and events each"
+      },
+      "budget": {
+        "value": 2,
+        "unit": "ms"
+      },
+      "rationale": "Dropping OCR-read items from one shard's rows is a single pass over that shard before the comparison with the published copy. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 300 rows of 30 items had a median near 0.2 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "296fb9c7e2ed79234f1236a328dcbe0e87867e07ea2668dcd2f5ceafd4cf9de9",
+          "revisions": {
+            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
+            "candidate": "procurement-ocr-backfill"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 28.535,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            0.2396249999999327,
+            0.5832500000000209,
+            0.2007090000000744,
+            0.19279200000005403,
+            0.19787499999995362
+          ],
+          "median": 0.2007090000000744
+        }
+      },
+      "evidence_digest": "d707330578a2a0abded52e25ee946a1e1d86a960b9fad514ac4c0c294017ce69",
+      "expires_at": "2027-12-31",
+      "code_digest": "24a83ad58a22ea3d50240eb7c458d1a8a6fd8094e1254294ae8046ff77984c52"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/refresh_open_procurement_documents.mjs",
+      "symbol": "refreshOpenProcurementDocuments",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_notices": 10,
+        "unit": "open notices in one run, one 20-page scanned document each, with injected transport, extractor and page reader"
+      },
+      "budget": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "rationale": "The refresh orchestrates download, extraction, OCR and publication for a capped list of open notices; its loops walk that list and each notice's documents. It runs in the scheduled offline document refresh, never on a resident read. Five cold-staging samples over 10 notices and 200 scanned pages had a median near 34 ms; download, PDF text and OCR engine time are external and not counted.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ab3d12cafaf3e4f40048bcfb30ff1a596b72c494c2ba947b1ed2d6bc321710af",
+          "revisions": {
+            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
+            "candidate": "procurement-ocr-backfill"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 69.821,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            34.41520800000001,
+            34.24370799999997,
+            33.30479199999991,
+            36.07616699999994,
+            34.77316599999995
+          ],
+          "median": 34.41520800000001
+        }
+      },
+      "evidence_digest": "02d34a62788cd67e6180d5284163c6f857d61953a1931310654bf752e131ef38",
+      "expires_at": "2027-12-31",
+      "code_digest": "be66619809f4b64f132b042b4cba4a08942d54e36e5708101f85e3ae0c453bc9"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/refresh_open_procurement_documents.mjs",
+      "symbol": "<module>",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_notices": 10,
+        "unit": "open notices in one run, one 20-page scanned document each, with injected transport, extractor and page reader"
+      },
+      "budget": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "rationale": "The refresh command reaches the selective OCR helper once per scanned document, bounded by the per-document page cap and the per-run OCR time budget. It runs in the scheduled offline document refresh, never on a resident read. Five cold-staging samples of the whole refresh with OCR enabled over 10 notices and 200 scanned pages had a median near 34 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "0c56e9ac3fbd2014674938022a8b7cb8bff5a8d981891c666cd4f3f62260a281",
+          "revisions": {
+            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
+            "candidate": "procurement-ocr-backfill"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 70.04,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            34.19466700000021,
+            33.94987500000002,
+            34.84620799999993,
+            33.91579200000001,
+            34.93895900000007
+          ],
+          "median": 34.19466700000021
+        }
+      },
+      "evidence_digest": "c03beff6bd7f0c5855c289a669bd952d79100137060677d9d0f5692bd9d5b0c2",
+      "expires_at": "2027-12-31",
+      "code_digest": "37e687295be8b9a2873b94d92947d1a112a7a206baa3cc138abf7a71323da7cc"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/navigator_rfx_documents.mjs",
+      "symbol": "publicOcrPages",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_pages": 1000,
+        "unit": "page numbers across the applied and pending lists of one document"
+      },
+      "budget": {
+        "value": 1,
+        "unit": "ms"
+      },
+      "rationale": "Sorting the OCR-applied and OCR-pending page numbers of one document keeps the published row deterministic. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 500 applied and 500 pending pages had a median under 0.05 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "0777afaf846900147fa96ea69bdefabd3f728fc80380bb5be9970eea9ef2dbb3",
+          "revisions": {
+            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
+            "candidate": "procurement-ocr-backfill"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 28.269,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            0.01587500000005093,
+            0.015792000000033113,
+            0.024499999999989086,
+            0.016916000000037457,
+            0.014832999999953245
+          ],
+          "median": 0.01587500000005093
+        }
+      },
+      "evidence_digest": "e0a1dbc35be56009aa7a6fd16ccfc7d7abdcc6d81f2da4adf4d1581d5b146f85",
+      "expires_at": "2027-12-31",
+      "code_digest": "1ca7235a0f0051fefcf06d0d287b3c6fe36989d286eff48e3a532594716116ec"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/navigator_rfx_documents.mjs",
+      "symbol": "observeNavigatorRfxDocuments",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_targets": 10,
+        "unit": "RFx rounds per call, five 20-page documents each, with injected transport and extractor"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "One observation call is capped at ten RFx rounds and walks each round's listed documents and extracted pages once. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 10 rounds, 50 documents and 1,000 pages had a median near 27 ms; download and PDF text time are external and not counted.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "0ace46114be1656c2ff157d17c0cb05a391f12c85cf6a8853f2711cbf4eca400",
+          "revisions": {
+            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
+            "candidate": "procurement-ocr-backfill"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 48.193,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            28.632665999999972,
+            26.697000000000003,
+            26.741667000000007,
+            26.41179199999999,
+            25.644750000000045
+          ],
+          "median": 26.697000000000003
+        }
+      },
+      "evidence_digest": "832076393f102a5e8487fe494df39fa9741fd8706c84bd605588758013a76857",
+      "expires_at": "2027-12-31",
+      "code_digest": "ef39c28186fa329737dc05c26988141ff47d2eaef68ae13d84113a066b24adaa"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/navigator_rfx_documents.mjs",
+      "symbol": "observeCityRecordNoticeDocuments",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_targets": 10,
+        "unit": "City Record notices per call, five 20-page attachments each, with injected transport and extractor"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "One observation call walks each notice's listed attachments and extracted pages once, and the refresh passes one notice per call. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 10 notices, 50 attachments and 1,000 pages had a median near 26 ms; download and PDF text time are external and not counted.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2501858a7c452f05566a72ff877f9263ab910ea2daa0ec9c74709cf8f7302243",
+          "revisions": {
+            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
+            "candidate": "procurement-ocr-backfill"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 67.181,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            26.45662500000003,
+            25.969875000000002,
+            25.69054200000005,
+            25.63758400000006,
+            24.81758400000001
+          ],
+          "median": 25.69054200000005
+        }
+      },
+      "evidence_digest": "daefef14aa35619cbaa00a11ed1958cc5e1ef1d2541b36777c514cf890ab1385",
+      "expires_at": "2027-12-31",
+      "code_digest": "4f5ce17b8c59d1ce1c326d3c63db077f96f2349e90cb31c1b6dc4bac8630cfdd"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/navigator_rfx_work_index.mjs",
+      "symbol": "extractionFor",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_extractions": 500,
+        "unit": "staged extractions scanned for one document row"
+      },
+      "budget": {
+        "value": 1,
+        "unit": "ms"
+      },
+      "rationale": "Choosing the extraction that produced a row filters the staged extractions by content hash and then matches the extraction key. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 500 staged extractions had a median under 0.1 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "3c3508dd33f3f6fef6ad5764eb99f0611e35d1018baa1040ad214943c4209cca",
+          "revisions": {
+            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
+            "candidate": "procurement-ocr-backfill"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 28.488,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            0.05529100000001108,
+            0.04475000000002183,
+            0.043124999999918145,
+            0.04416700000001583,
+            0.04275000000006912
+          ],
+          "median": 0.04416700000001583
+        }
+      },
+      "evidence_digest": "8bd40fcb8c49d137a67be1d90bdb3dcaf2ea3b4fc8a1bcb3f4377d5bd4c572df",
+      "expires_at": "2027-12-31",
+      "code_digest": "92ba88d3bea1d43442dbb8c39da51ca5a1c74657b109b482eb8c781fb341da34"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/selective_ocr.mjs",
+      "symbol": "selectOcrCandidatePages",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_pages": 500,
+        "unit": "flagged pages of one document"
+      },
+      "budget": {
+        "value": 1,
+        "unit": "ms"
+      },
+      "rationale": "The page gate de-duplicates and sorts the flagged page numbers of one document. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 500 flagged pages had a median under 0.05 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e5430a6a2f99370e7e41475209b2f331db7e09d4165182ea5ab3249ac4441c10",
+          "revisions": {
+            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
+            "candidate": "procurement-ocr-backfill"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 21.19,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            0.14049999999999585,
+            0.0277499999999975,
+            0.02520900000000381,
+            0.0254589999999979,
+            0.02629100000000051
+          ],
+          "median": 0.02629100000000051
+        }
+      },
+      "evidence_digest": "2c1431f880fd24aba5be6cf116dd839dc3cdc2eb95e2527bc1eeaf1ded0aba84",
+      "expires_at": "2027-12-31",
+      "code_digest": "abf1e10a2062e15951905d24cbe2f67a92da542a01a4944a675e0dcac62a6ba4"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/selective_ocr.mjs",
+      "symbol": "mergeOcrPagesIntoExtraction",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_pages": 500,
+        "unit": "pages of one document extraction"
+      },
+      "budget": {
+        "value": 2,
+        "unit": "ms"
+      },
+      "rationale": "Merging OCR text into one document's extraction is a single pass over its pages plus a sort of the applied page numbers. It runs in the scheduled offline document refresh, never on a resident read. Five samples over a 500-page extraction with OCR text for every page had a median under 0.1 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "93682776b2919bf011bb24ecadebf0284f2de65d4ef80452b394ee69c03df2f5",
+          "revisions": {
+            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
+            "candidate": "procurement-ocr-backfill"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 22.754,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            0.08037500000000364,
+            0.07912499999999767,
+            0.39262500000000244,
+            0.07645800000000236,
+            0.07554100000000119
+          ],
+          "median": 0.07912499999999767
+        }
+      },
+      "evidence_digest": "89a196b88d59a5a99bff8d5f9a33a957163c0ca9bc0d07916ab7b7b8660309f1",
+      "expires_at": "2027-12-31",
+      "code_digest": "28113fcbb39556a92a0833893be976a3903631e1e74fe5a1ab53955e1c06fb5a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/selective_ocr.mjs",
+      "symbol": "runSelectiveOcrOnPdf",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_pages": 500,
+        "unit": "pages read in one call for one document, with an injected page reader and a cold cache"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "One call reads at most the per-document page cap, orders pages by earlier failures, and rewrites the document's cache file as pages finish. It runs in the scheduled offline document refresh, never on a resident read. Five cold-cache samples over 500 pages had a median near 85 ms; page rendering and OCR engine time are external and not counted.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "51b1c9ae51d8e5a70982c3485c2a08476b61fa0a4bd4f098a51dc31c8c6aee5d",
+          "revisions": {
+            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
+            "candidate": "procurement-ocr-backfill"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 28.269,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            97.27791699999997,
+            85.36775,
+            81.97420800000003,
+            87.60529100000002,
+            84.43058300000007
+          ],
+          "median": 85.36775
+        }
+      },
+      "evidence_digest": "da43673d0b444f8d4cd4d0e85e1c415d3892040691228f083053af4e08402449",
+      "expires_at": "2027-12-31",
+      "code_digest": "8e0a15da8d1986b880ba99836344792c64d61d69c563a18d3e9136ccf9fb9f06"
     }
   ]
 }
