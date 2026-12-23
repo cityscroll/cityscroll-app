@@ -9,6 +9,7 @@ const indexSource = SITE_SOURCE;
 const {
   bindLocationControl,
   coarseLandFilter,
+  loadDistrictBoundaries,
   resetCouncilBoundariesCache,
   resolveLandEntryLocation,
 } = require("../site/location_awareness.js");
@@ -53,6 +54,35 @@ const UNIFIED_LAYER = {
 };
 // Compat alias for older test call sites.
 const COUNCIL_LAYER = UNIFIED_LAYER;
+
+test("the boundary loader requests the unified document and loads both district kinds", async () => {
+  resetCouncilBoundariesCache();
+  const requests = [];
+  const layer = await loadDistrictBoundaries({
+    async fetchImpl(url) {
+      requests.push(url);
+      return { ok: true, async json() { return UNIFIED_LAYER; } };
+    },
+  });
+
+  assert.deepEqual(requests, ["data/district_boundaries.json"]);
+  assert.deepEqual(layer.community_districts.map(({ id }) => id), ["Q04"]);
+  assert.deepEqual(layer.council_districts.map(({ id }) => id), ["25"]);
+});
+
+test("the boundary loader returns null after a failed unified request", async () => {
+  resetCouncilBoundariesCache();
+  const requests = [];
+  const layer = await loadDistrictBoundaries({
+    async fetchImpl(url) {
+      requests.push(url);
+      return { ok: false };
+    },
+  });
+
+  assert.equal(layer, null);
+  assert.deepEqual(requests, ["data/district_boundaries.json"]);
+});
 
 function locationOptions(extra) {
   return {

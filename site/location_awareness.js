@@ -8,8 +8,6 @@ var GEOSEARCH_REVERSE = "https://geosearch.planninglabs.nyc/v2/reverse";
 // uses the committed boundary layer (no per-BBL CD round-trip).
 var MAPPLUTO_QUERY = "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/MAPPLUTO/FeatureServer/0/query";
 var DISTRICT_BOUNDARIES_URL = "data/district_boundaries.json";
-// Legacy council-only path (compat when unified artifact is missing).
-var COUNCIL_BOUNDARIES_URL = "data/council_district_boundaries.json";
 var districtBoundariesCache = null;
 var districtLookupModulePromise = null;
 
@@ -87,13 +85,9 @@ async function loadDistrictBoundaries(settings) {
   if (districtBoundariesCache) return districtBoundariesCache;
   var fetchImpl = options.fetchImpl;
   if (typeof fetchImpl !== "function") return null;
-  var primaryUrl = options.districtBoundariesUrl || DISTRICT_BOUNDARIES_URL;
-  var fallbackUrl = options.councilBoundariesUrl || COUNCIL_BOUNDARIES_URL;
+  var url = options.districtBoundariesUrl || DISTRICT_BOUNDARIES_URL;
   try {
-    var response = await fetchImpl(primaryUrl);
-    if (!response || response.ok === false) {
-      response = await fetchImpl(fallbackUrl);
-    }
+    var response = await fetchImpl(url);
     if (!response || response.ok === false) return null;
     var doc = await response.json();
     var lookup = await loadDistrictLookupModule();
