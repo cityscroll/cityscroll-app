@@ -26,6 +26,9 @@ through [the same exclusions](../first-class-refresh/rebuild-committed-read-mode
 [Pages](../../tools/build_cloudflare_pages.mjs) checks the
 [verified served vintage](../../tools/procurement_group_vintage.mjs) for listings
 and performance evidence. Publishing a listing needs no Git update.
+For procurement documents, which still commit to Git, Pages reads the same
+verified vintage and keeps the checkout copy's vintage when the served file
+does not verify.
 
 ## Scheduled gap refresh
 
