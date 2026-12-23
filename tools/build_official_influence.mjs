@@ -156,7 +156,7 @@ async function main() {
       {
         where: "report_year>='2020' AND lobbyist_targets IS NOT NULL",
         select: "client_name,lobbyist_name,lobbyist_targets,compensation_total,report_year,registration_id",
-        order: "report_year DESC",
+        order: "report_year DESC, :id",
       },
       LOBBY_MATERIALIZE_LIMIT,
     );
@@ -165,7 +165,7 @@ async function main() {
       {
         where: "election>='2021' AND officecd='5'",
         select: "name,recipid,recipname,candfirst,amnt,election,date,officecd",
-        order: "date DESC",
+        order: "date DESC, :id",
       },
       CFB_MATERIALIZE_LIMIT,
     );

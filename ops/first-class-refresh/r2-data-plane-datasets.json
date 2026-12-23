@@ -1561,6 +1561,19 @@
       ]
     },
     {
+      "dataset_id": "lobbying-filings",
+      "tier": "wave4",
+      "git_commit": false,
+      "publish": false,
+      "paths": [
+        "site/data/lobbying_filings"
+      ],
+      "owner_files": [
+        "tools/build_lobbying_filings.mjs",
+        "tools/lib/lobbying_filings.mjs"
+      ]
+    },
+    {
       "dataset_id": "mih-project-lookup",
       "tier": "wave4",
       "git_commit": false,

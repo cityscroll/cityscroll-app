@@ -3310,14 +3310,26 @@
       "dataset_id": "fmf3-knd8",
       "landing_page": "https://data.cityofnewyork.us/d/fmf3-knd8",
       "required_fields": [
+        "client_id",
         "client_name",
+        "client_industry",
+        "lobbyist_id",
         "lobbyist_name",
+        "report_year",
+        "period",
+        "registration_id",
+        "periodic_id",
+        "compensation_total",
+        "lobbyist_activities",
         "lobbyist_targets",
-        "report_year"
+        "periodic_activities",
+        "periodic_targets",
+        "start_date",
+        "end_date"
       ],
       "max_stale_days": 30,
       "publisher_cadence": "Lobbying registrations and periodic reports",
-      "product_freshness": "Host-side kill sample + materialization into official_lobby_influence_lookup.json when usefulness and precision gates clear.",
+      "product_freshness": "Host-side kill sample + materialization into official_lobby_influence_lookup.json when usefulness and precision gates clear. Separately, a weekly build reads every filing row with all sixteen published columns, compares the rows read with the publisher row count, and keeps each filing under site/data/lobbying_filings.",
       "used_for": "Org \u2192 Lobbyist \u2192 Official influence edges on official profiles via person hub name keys (exact unique person-name join; no fuzzy public edges).",
       "code_references": [
         {
@@ -3331,12 +3343,31 @@
         {
           "path": "tools/build_official_influence.mjs",
           "contains": "LOBBY_SODA"
+        },
+        {
+          "path": "tools/build_lobbying_filings.mjs",
+          "contains": "refreshLobbyingFilings"
+        },
+        {
+          "path": "tools/lib/lobbying_filings.mjs",
+          "contains": "fmf3-knd8"
         }
       ],
       "join_keys": [
         "lobbyist_targets",
         "person_name_key"
       ],
+      "source_population": {
+        "observed_on": "2026-12-23",
+        "source_rows": 84853,
+        "rows_read": 84853,
+        "report_year_first": "2021",
+        "report_year_last": "2026",
+        "grain": "One row per registration and reporting period",
+        "repeated_registration_period_pairs": 0,
+        "rows_without_registration_or_period": 29,
+        "method": "Publisher count(*) compared with a full read ordered by :id"
+      },
       "join_measurement": {
         "observed_on": "2026-08-11",
         "universe": "Person-shaped lobbyist_targets mentions in a 2,000-row 2020+ kill sample",
