@@ -44,14 +44,16 @@
 # repository-internal markdown notes, and JSON schemas under data/ have no
 # browser, Pages handler, or Worker route readers and are excluded from Pages.
 # Additional R2-backed datasets live-served from the Worker data plane
-# (including dos_entities_vendor_lookup.json, procurement_digest_snapshot.json,
-# dob_cofo_lookup.json, tax_lien_sale_bbl.json, money_award_links.json,
+# (including procurement_digest_snapshot.json, dob_cofo_lookup.json,
+# tax_lien_sale_bbl.json, money_award_links.json,
 # award_registration_dwell_observations.json, community_board_payment_actuals.json,
 # analytics_first_payment_timing, procurement_project_history.json,
 # procurement_site_evidence.json, procurement_planning_payload, legal_code
 # search/shards, parcel-geography, address-index, parcel-spines, irs_eo_bmf_ny,
 # nys_dol_contractor_registry, nyc_sca_prequalified_firms, and
 # historical_project_context) are excluded so hydrated copies never ship to Pages.
+# data/dos_entities_vendor_lookup.json stays included while
+# site/vendor_document.mjs statically imports it.
 # data/agency_mwbe_contract_share.json remains included until live R2 serves it.
 # data/shared_procurement_read_model and data/organization_index stay included
 # while the local functional test site copies them without a Worker.
@@ -174,7 +176,6 @@ exclude:
   - data/TASK_FIRST_EXAMPLES.md
   - data/procurement_planning_payload.schema.json
   - data/procurement_planning_manifest.schema.json
-  - data/dos_entities_vendor_lookup.json
   - data/procurement_digest_snapshot.json
   - data/dob_cofo_lookup.json
   - data/tax_lien_sale_bbl.json
