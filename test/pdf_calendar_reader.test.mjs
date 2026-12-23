@@ -40,7 +40,9 @@ function layoutPdf() {
   ]);
 }
 
-test("layout text from the document reader matches pdftotext for a text-layer calendar", async () => {
+const hasPdftotext = spawnSync("pdftotext", ["-v"]).status === 0;
+
+test("layout text from the document reader matches pdftotext for a text-layer calendar", { skip: hasPdftotext ? false : "pdftotext (poppler-utils) is not installed" }, async () => {
   const bytes = layoutPdf();
   const direct = spawnSync("pdftotext", ["-layout", "-", "-"], { input: bytes, encoding: "utf8" });
   assert.equal(direct.status, 0);
