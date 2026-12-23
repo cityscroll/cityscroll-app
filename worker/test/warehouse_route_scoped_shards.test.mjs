@@ -10,6 +10,8 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
+  WAREHOUSE_ROUTE_SCOPED_DIAGNOSTIC_TAG,
+  WAREHOUSE_ROUTE_SCOPED_DIGEST_ENV_VARS,
   WAREHOUSE_ROUTE_SCOPED_ENABLED,
   WAREHOUSE_ROUTE_SCOPED_FLAG,
   WAREHOUSE_ROUTE_SCOPED_KEY_PREFIX,
@@ -20,6 +22,9 @@ import {
   parseWarehouseRouteScopedShardRecord,
   resetWarehouseRouteScopedShardCache,
   resolveWarehouseRouteScopedLookup,
+  warehouseRouteScopedCanonicalPayload,
+  warehouseRouteScopedDigestFromEnv,
+  warehouseRouteScopedDigestKey,
   warehouseRouteScopedRevisionFromEnv,
   warehouseRouteScopedShardCacheSnapshot,
   warehouseRouteScopedShardKey,
@@ -421,4 +426,101 @@ test("completeLandProjectPopulation uses zap-project shard when enabled", async 
     false,
     "flag-off baseline must not invent the shard-only project",
   );
+});
+
+test("content-addressed SHA-256 shard keys resolve, cache per isolate, and distinguish diagnostics", async () => {
+  resetWarehouseRouteScopedShardCache();
+  const DIGEST = "a".repeat(64);
+  const OTHER_DIGEST = "b".repeat(64);
+
+  assert.equal(
+    warehouseRouteScopedDigestKey("zap-bbl", DIGEST),
+    `${WAREHOUSE_ROUTE_SCOPED_KEY_PREFIX}:zap-bbl:sha256:${DIGEST}`,
+  );
+  assert.throws(() => warehouseRouteScopedDigestKey("health", DIGEST), /zap-bbl, zap-project, doing-business/);
+  assert.throws(() => warehouseRouteScopedDigestKey("zap-bbl", "not-a-digest"), /64-hex/);
+
+  const envWithDigest = {
+    [WAREHOUSE_ROUTE_SCOPED_FLAG]: WAREHOUSE_ROUTE_SCOPED_ENABLED,
+    [WAREHOUSE_ROUTE_SCOPED_DIGEST_ENV_VARS["zap-bbl"]]: DIGEST.toUpperCase(),
+    GIT_COMMIT_SHA: REVISION,
+  };
+  assert.equal(warehouseRouteScopedDigestFromEnv(envWithDigest, "zap-bbl"), DIGEST);
+  assert.equal(warehouseRouteScopedDigestFromEnv(envWithDigest, "zap-project"), null);
+
+  const canonical = warehouseRouteScopedCanonicalPayload({
+    schema_version: 1,
+    mode: "fixture",
+    materialized_at: "2026-12-23T00:00:00.000Z",
+    rows: [ZAP_BBL_ROW],
+  });
+  assert.equal(canonical.rows.length, 1);
+
+  const kv = mockKv();
+  const shard = buildWarehouseRouteScopedShardDocument("zap-bbl", {
+    schema_version: 1,
+    mode: "fixture",
+    materialized_at: "2026-12-23T00:00:00.000Z",
+    rows: [ZAP_BBL_ROW],
+  }, { deployed_revision: REVISION, payload_sha256: DIGEST });
+  await kv.put(warehouseRouteScopedDigestKey("zap-bbl", DIGEST), JSON.stringify(shard));
+
+  const logs = [];
+  const captureLog = (...args) => logs.push(args);
+
+  const first = await resolveWarehouseRouteScopedLookup({ ...envWithDigest, ALERT_STATE: kv }, {
+    route: "zap-bbl",
+    log: captureLog,
+  });
+  assert.equal(first.path, "route-scoped-shards");
+  assert.equal(first.status, "ok");
+  assert.equal(first.key_mode, "sha256");
+  assert.equal(first.cache_state, "index-cold-reset");
+  assert.equal(first.kv_reads, 1);
+  assert.equal(first.doc.deployed_revision, REVISION);
+  assert.equal(first.doc.payload_sha256, DIGEST);
+
+  const second = await resolveWarehouseRouteScopedLookup({ ...envWithDigest, ALERT_STATE: kv }, {
+    route: "zap-bbl",
+    log: captureLog,
+  });
+  assert.equal(second.path, "route-scoped-shards");
+  assert.equal(second.cache_state, "isolate-reuse-hit");
+  assert.equal(second.kv_reads, 0);
+
+  // Digest mismatch in KV payload aborts cleanly to retain-baseline.
+  const mismatchKv = mockKv();
+  await mismatchKv.put(warehouseRouteScopedDigestKey("zap-bbl", OTHER_DIGEST), JSON.stringify(shard));
+  const mismatched = await resolveWarehouseRouteScopedLookup({
+    [WAREHOUSE_ROUTE_SCOPED_FLAG]: WAREHOUSE_ROUTE_SCOPED_ENABLED,
+    [WAREHOUSE_ROUTE_SCOPED_DIGEST_ENV_VARS["zap-bbl"]]: OTHER_DIGEST,
+    GIT_COMMIT_SHA: REVISION,
+    ALERT_STATE: mismatchKv,
+  }, { route: "zap-bbl", log: captureLog });
+  assert.equal(mismatched.path, "abort-retain-baseline");
+  assert.equal(mismatched.status, "invalid");
+  assert.equal(mismatched.reason, "digest-mismatch");
+
+  // Flag-off baseline emits distinct static-baseline diagnostic.
+  const baselineRes = await resolveWarehouseRouteScopedLookup({ ALERT_STATE: kv }, {
+    route: "zap-bbl",
+    log: captureLog,
+  });
+  assert.equal(baselineRes.path, "static-baseline");
+  assert.equal(baselineRes.kv_reads, 0);
+
+  assert.equal(logs.length, 4);
+  for (const entry of logs) {
+    assert.equal(entry[0], `${WAREHOUSE_ROUTE_SCOPED_DIAGNOSTIC_TAG}:`);
+  }
+  const parsedLogs = logs.map(([, payload]) => JSON.parse(payload));
+  assert.equal(parsedLogs[0].event, "warehouse-route-scoped-lookup");
+  assert.equal(parsedLogs[0].path, "route-scoped-shards");
+  assert.equal(parsedLogs[0].key_mode, "sha256");
+  assert.equal(parsedLogs[0].cache_state, "index-cold-reset");
+  assert.equal(parsedLogs[1].path, "route-scoped-shards");
+  assert.equal(parsedLogs[1].cache_state, "isolate-reuse-hit");
+  assert.equal(parsedLogs[2].path, "abort-retain-baseline");
+  assert.equal(parsedLogs[2].reason, "digest-mismatch");
+  assert.equal(parsedLogs[3].path, "static-baseline");
 });

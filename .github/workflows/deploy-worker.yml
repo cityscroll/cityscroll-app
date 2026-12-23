@@ -818,6 +818,30 @@ jobs:
         run: |
           node tools/worker_deploy_fence.mjs live-assert
           node tools/worker_route_publication.mjs publish --route-dir "$RUNNER_TEMP/cityscroll-worker-route-read-models"
+      # Publish (or confirm already present) the three SHA-256 content-addressed
+      # warehouse lookup shards before deploying the Worker. Unchanged payloads
+      # reuse existing KV values with zero writes. If confirmation fails or the
+      # WAREHOUSE_ROUTE_SCOPED_SHARDS_DISABLED kill switch is set, Deploy runs
+      # with WAREHOUSE_ROUTE_SCOPED_SHARDS=disabled rather than blocking deploys
+      # or enabling unconfirmed shards.
+      - name: Ensure route-scoped warehouse shards
+        id: warehouse_shards
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WAREHOUSE_ROUTE_SCOPED_SHARDS_DISABLED: ${{ vars.WAREHOUSE_ROUTE_SCOPED_SHARDS_DISABLED }}
+        run: |
+          set -euo pipefail
+          mkdir -p .artifacts/warehouse-shards
+          node tools/worker_deploy_fence.mjs live-assert
+          node tools/warehouse_route_scoped_deploy.mjs deploy-ensure \
+            --revision "$GITHUB_SHA" \
+            --attempt-id "deploy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --intent .artifacts/warehouse-shards/intent.json \
+            --ledger .artifacts/warehouse-shards/ledger.json \
+            --checkpoint-dir .artifacts/warehouse-shards/checkpoints \
+            --disabled-env WAREHOUSE_ROUTE_SCOPED_SHARDS_DISABLED \
+            --github-output "$GITHUB_OUTPUT" \
+            --out .artifacts/warehouse-shards/ensure-receipt.json
       # Wrangler rewrites Cron Trigger configuration on every deploy. Cloudflare says
       # trigger changes can take up to 15 minutes to propagate, so a deploy immediately
       # before 13:00 UTC can suppress that day's digest invocation.
@@ -832,9 +856,22 @@ jobs:
           if [ "${{ steps.cost_enforcement.outputs.mode }}" = "inactive" ]; then
             log="$RUNNER_TEMP/cityscroll-worker-deploy.log"
             node tools/worker_deploy_fence.mjs live-assert
+            shard_vars=(--var "WAREHOUSE_ROUTE_SCOPED_SHARDS:disabled")
+            if [ "${{ steps.warehouse_shards.outputs.enable_flag }}" = "true" ] \
+              && [ -n "${{ steps.warehouse_shards.outputs.WAREHOUSE_SHARD_SHA256_ZAP_BBL }}" ] \
+              && [ -n "${{ steps.warehouse_shards.outputs.WAREHOUSE_SHARD_SHA256_ZAP_PROJECT }}" ] \
+              && [ -n "${{ steps.warehouse_shards.outputs.WAREHOUSE_SHARD_SHA256_DOING_BUSINESS }}" ]; then
+              shard_vars=(
+                --var "WAREHOUSE_ROUTE_SCOPED_SHARDS:enabled"
+                --var "WAREHOUSE_SHARD_SHA256_ZAP_BBL:${{ steps.warehouse_shards.outputs.WAREHOUSE_SHARD_SHA256_ZAP_BBL }}"
+                --var "WAREHOUSE_SHARD_SHA256_ZAP_PROJECT:${{ steps.warehouse_shards.outputs.WAREHOUSE_SHARD_SHA256_ZAP_PROJECT }}"
+                --var "WAREHOUSE_SHARD_SHA256_DOING_BUSINESS:${{ steps.warehouse_shards.outputs.WAREHOUSE_SHARD_SHA256_DOING_BUSINESS }}"
+              )
+            fi
             if ! (cd worker && npx wrangler@4.126.0 deploy \
               --var "GIT_COMMIT_SHA:$GITHUB_SHA" \
-              --var WRANGLER_ENV:production) > "$log" 2>&1; then
+              --var WRANGLER_ENV:production \
+              "${shard_vars[@]}") > "$log" 2>&1; then
               mkdir -p .artifacts
               if ! node tools/cloudflare_error_summary.mjs \
                   --log "$log" \
@@ -892,6 +929,19 @@ jobs:
             echo "Cloudflare rejected the Worker trigger update." >&2
             exit 1
           fi
+
+      - name: Clean up superseded route-scoped warehouse shards
+        id: warehouse_shards_cleanup
+        if: ${{ steps.worker_deploy.outcome == 'success' && steps.warehouse_shards.outputs.enable_flag == 'true' }}
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          node tools/worker_deploy_fence.mjs live-assert
+          node tools/warehouse_route_scoped_deploy.mjs deploy-cleanup \
+            --ensure-receipt .artifacts/warehouse-shards/ensure-receipt.json \
+            --out .artifacts/warehouse-shards/cleanup-receipt.json
 
       - name: Refuse incomplete route-data publication after independent code deployment
         if: ${{ steps.route_publication.outcome == 'failure' }}
@@ -961,6 +1011,7 @@ jobs:
             .artifacts/d1-missing-snapshot-recovery/
             .artifacts/deployment-health/cloudflare-worker.json
             .artifacts/cloudflare-worker-deploy-error.json
+            .artifacts/warehouse-shards/
           if-no-files-found: warn
 
       # The RUM query is intentionally separate from the write binding. Reuse the existing
