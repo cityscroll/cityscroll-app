@@ -3848,6 +3848,106 @@
       "evidence_digest": "bcd0464cfd63f52da222fc838f0991d15151c49f995b28a452dbfaabd6738df0",
       "expires_at": "2027-12-31",
       "code_digest": "7bb3721e445325cd51a4dc546797cad0c132cb2f203dde178d0654aa28c4d93f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/acquire_community_board_hearing_context.mjs",
+      "symbol": "linkedAddresses",
+      "owner": "community-boards",
+      "input_scale": {
+        "max_bytes": 1200000,
+        "unit": "bytes of one board page's HTML"
+      },
+      "budget": {
+        "value": 10,
+        "unit": "ms"
+      },
+      "rationale": "One pass over a page the acquirer has just fetched, collecting the addresses it links. It runs in the offline acquirer, never on a resident read. Nine samples over 1,241,189 bytes, the retained budget page repeated three times, had a median near 0.5 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "4b1caada2d9290b32c92ab50a8fbce8ce5fd92263b8dae014d7bdcc4ddf753dc",
+          "revisions": {
+            "incumbent": "origin/main@676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
+            "candidate": "community-board-scan-reading@406ad13139bec97506dc6f4445931fc9f7d06207 with uncommitted changes, bound by code_digest"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 80.1,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            0.7546250000000043,
+            0.9489590000000021,
+            0.5658749999999912,
+            0.51400000000001,
+            0.5139170000000064,
+            1.0003749999999911,
+            0.5391670000000204,
+            0.5063749999999914,
+            0.4886669999999924
+          ],
+          "median": 0.5391670000000204
+        }
+      },
+      "evidence_digest": "3e5726363f42645f9958dbf0a028031018b1ebbdf1ebb2546cb744bef81ea6a1",
+      "expires_at": "2027-12-31",
+      "code_digest": "a27f90f46d49fedb958216cee72334c9e54d6e6fa0a956f6acbf1a165bdbe475"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/community_board_hearing_context.mjs",
+      "symbol": "parseHearingParticipation",
+      "owner": "community-boards",
+      "input_scale": {
+        "max_bytes": 3700000,
+        "unit": "bytes of one hearing's pages, document text and word boxes"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "The policy reads this module's parsers as one unit, so the sample runs all of them: the hearing page, the needs statement, two registers' word boxes, the resolution, and a 40-page scanned document. It runs in the offline acquirer, never on a resident read. Nine samples over 3,782,616 bytes had a median near 27 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "507296fb2f5d8adb6e24d86a079550d3f47cbdf73605dd8daab334aed8c96eac",
+          "revisions": {
+            "incumbent": "origin/main@676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
+            "candidate": "community-board-scan-reading@406ad13139bec97506dc6f4445931fc9f7d06207 with uncommitted changes, bound by code_digest"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 111.7,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            27.019082999999966,
+            27.934792000000016,
+            26.57108299999993,
+            27.534332999999947,
+            27.56166600000006,
+            27.294125000000008,
+            28.435291000000007,
+            26.57091700000001,
+            26.454250000000002
+          ],
+          "median": 27.294125000000008
+        }
+      },
+      "evidence_digest": "79678d02dd735c4c33e0a56a4b8493475838197151ad5267cea2324ae764f116",
+      "expires_at": "2027-12-31",
+      "code_digest": "3f544041c85dc2a8e0b5b13008264aa2e5f35fa48a68bb511bf293f2aa6d871e"
     }
   ]
 }

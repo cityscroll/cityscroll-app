@@ -1,13 +1,13 @@
 {
   "schema": "cityscroll.community_board_hearing_context_fixtures.v1",
-  "observed_at": "2026-09-23T05:09:59.711Z",
+  "observed_at": "2026-12-23T03:17:27.750Z",
   "boards": [
     {
       "meeting_key": "m1",
       "board_id": "brooklyn-cb-14",
       "fixture": "brooklyn-cb-14.json",
-      "sha256": "08759c84e03814145611f0c8bebbe8a321a3197feb4cfa60246da82e80cc76f7",
-      "observed_at": "2026-09-07T18:12:14.250Z",
+      "sha256": "226e71e292b1ae9bce6eb5b78103fd41826b3deaf8d6e3e33582a8e56fbc2a73",
+      "observed_at": "2026-12-23T03:17:27.827Z",
       "hearing_date": "2026-09-14",
       "segment_count": 3,
       "document_count": 5,

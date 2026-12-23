@@ -1,9 +1,10 @@
 {
   "schema": "cityscroll.community_board_hearing_context_observation.v1",
+  "meeting_key": "m1",
   "board_id": "brooklyn-cb-14",
   "board_name": "Brooklyn Community Board 14",
   "publisher": "Brooklyn Community Board 14",
-  "observed_at": "2026-09-07T18:12:14.250Z",
+  "observed_at": "2026-12-23T03:17:27.827Z",
   "hearing": {
     "meeting_date": "2026-09-14",
     "time_zone": "America/New_York",
@@ -84,7 +85,7 @@
           "content_type": "application/pdf",
           "content_length": 2524096,
           "content_sha256": "db69d0d72545ddb43d847dbeba71ee2a5bc918aa0af3f39e1e0c1225a818e5c3",
-          "observed_at": "2026-09-07T18:12:14.250Z"
+          "observed_at": "2026-12-23T03:17:27.827Z"
         },
         "extraction": {
           "state": "extracted",
@@ -107,7 +108,7 @@
           "content_type": "application/pdf",
           "content_length": 398525,
           "content_sha256": "19709769a4410e4239e8f0570b6a289fc1a1cc0524deee43ea0426f676021f5c",
-          "observed_at": "2026-09-07T18:12:14.250Z"
+          "observed_at": "2026-12-23T03:17:27.827Z"
         },
         "extraction": {
           "state": "extracted",
@@ -130,7 +131,7 @@
           "content_type": "application/pdf",
           "content_length": 351662,
           "content_sha256": "529f8256e2b56608577ebef8674cc219a4ad53674815901b622412ddbe8e344b",
-          "observed_at": "2026-09-07T18:12:14.250Z"
+          "observed_at": "2026-12-23T03:17:27.827Z"
         },
         "extraction": {
           "state": "extracted",
@@ -153,16 +154,97 @@
           "content_type": "application/pdf",
           "content_length": 19077351,
           "content_sha256": "a1e96ce19284a3590fd5bdbc7259311eedd2c14e8aae53fe37868003000e2e10",
-          "observed_at": "2026-09-07T18:12:14.250Z"
+          "observed_at": "2026-12-23T03:17:27.827Z"
         },
         "extraction": {
-          "state": "not_extracted",
-          "characters": 0,
-          "quality_state": "low",
-          "reasons": [
-            "extracted text is empty"
+          "state": "extracted",
+          "characters": 58084,
+          "quality_state": "high",
+          "reasons": [],
+          "ocr_attempted": true,
+          "method": "ocr",
+          "pages": 26,
+          "pages_read_by_ocr": 25,
+          "pages_without_text": 1,
+          "pages_ocr_pending": 0
+        },
+        "letter": {
+          "passages": [
+            {
+              "page_number": 1,
+              "method": "ocr",
+              "text": "Pursuant to Section 238 of the New York City Charter, | am writing on behalf of Brooklyn Community Board 14 members and members of our community in reference to the FY 2027 budget register and agency responses."
+            },
+            {
+              "page_number": 1,
+              "method": "ocr",
+              "text": "Before I begin, let me offer you sincere congratulations on your new roles, respectively. We are optimistic that this can be a new beginning for a process that has been deeply flawed and indifferent to community input, requests and civic participation in general."
+            },
+            {
+              "page_number": 1,
+              "method": "ocr",
+              "text": "If you have not reviewed the most recent Community District Needs Statements (CDNS) and their related budget requests, the main concern is procedural. Community boards and their district offices spend countless hours composing the CDNS and deriving from that their budget priorities. These requests are based on direct community input, on service delivery data, on public hearings, and consultations with at least 20 city agencies across all 59 boards. The amount of time and effort that goes into each agency budget request is met with responses from agencies that fail to address the identified needs and are often dismissive of the very communities each agency is meant to serve."
+            },
+            {
+              "page_number": 1,
+              "method": "ocr",
+              "text": "The platform for the CDNS was developed by DCP in 2016. Every year since then there has been an effort to make the input process easier (in terms of using the DCP platform) and both OMB and DCP staff have committed to trying to garner better responses from city agencies. However, improvement in agency answers has not come to fruition. This past year was about the worst, with agency responses varying from absurdly claiming that affordable housing has already been accomplished, to a rather insulting suggestion that community boards contact the agencies directly, as if that’s not sewn into the process itself. Part of the problem is that the agencies are allowed to use drop-down menus that provide them with silly options. That’s an easy fix. What might be more challenging, but where this board is optimistic with the change in administration, is a more genuine collaboration with community boards to develop a process by which agencies are held accountable to the very real requests rising from the lived experience of community members citywide. We hope to engage with you and your departments to develop a community-based approach and meaningful agency interactions. In the meantime, below are some of CD 14’s outstanding requests and documentation as to our efforts to “contact the agency” to resolve, chronic, urgent and decades-long issues that our community continues to bear."
+            },
+            {
+              "page_number": 2,
+              "method": "ocr",
+              "text": "DPR: CD14 is one of the most park-poor communities in the city. With one of the highest percentages of residents who must walk more than a 4 mile to a public green space, the need for park maintenance and development of potential assets is an important investment in the recreation and all related benefits such as health benefits that are well documented. CB14 has been in support of baselining the DPR budget to 1% of the city budget (addendum A). We also believe that Parks should have its own capital budget. The reliance on City Council member funding presents equity issues in our Community District, which overlaps with five council members."
+            },
+            {
+              "page_number": 2,
+              "method": "ocr",
+              "text": "As a community with nearly 10,000 trees, many of which are old growth, we annually advocate for more robust tree pruning contracts, both for the cycling maintenance contracts and for emergency response. This is a well-established request throughout the year, not just at budget time."
+            },
+            {
+              "page_number": 2,
+              "method": "ocr",
+              "text": "DEP: Five chronic flooding locations have been brought to the attention of DEP over the last decade at least. CB14 has hosted many committee meetings with DEP and with science and advocacy organizations. The board has co-sponsored town halls, and retained a planning fellow for two research projects focused on flooding issues (addendum B). The district office has sadly, and very much to the point, assisted many residents and businesses with filing claims against the city for flood damage."
+            },
+            {
+              "page_number": 2,
+              "method": "ocr",
+              "text": "DOT and MTA/NYCT: Engagement by the CB14 District Office with DOT is nearly daily. The portfolio of this Department is vast and community requests in relation to assets already in place (roadways, streetlights, sidewalk conditions, signage requests, etc.) are met with slow or no response and require repeated follow-up. This makes it all the more challenging when DOT presents a plan for new assets, especially when there has been little to no meaningful community engagement. Attached is a letter requesting a better process as it relates to recent plans. The District Office can provide data as to the number of outstanding service delivery request to DOT in general. We believe that there is an easy path to better collaboration in general and that will result in a more meaningful budget process annually (addendum C)."
+            },
+            {
+              "page_number": 2,
+              "method": "ocr",
+              "text": "Another decades long matter relates to purview issues over Newkirk Plaza. NYC Transit refers to requests to DOT and DOT refers them to Transit. The attached correspondence demonstrates the resulting issues (addendum D)."
+            },
+            {
+              "page_number": 2,
+              "method": "ocr",
+              "text": "DSNY: This is another agency with which the CB14 District Office interacts nearly daily. The BK14 garage is extremely responsive and helpful and greatly appreciated. However, department policy in the last administration abandoned the practice of cultural sensitivity. New set out times, the imposition of costs on residents, businesses and organizations (such as BIDs) were not only insensitive but inefficient. Our most ardent request is the return of manual litter patrol (MLP) to the baseline budget for DSNY. This would mitigate a lot of the requests for service delivery that we receive in the office. In the last fiscal year, City Council members provided $87 million dollars to garages for “cleaning.” That’s an inefficient and inequitable provision of a baseline city service. Again, CD14 has five overlapping councilmembers; two provide “cleaning” allocations to BK14. Not only has this been a budget priority for CB14 since Covid, but we have also written directly to the department several times (addendum E)."
+            },
+            {
+              "page_number": 3,
+              "method": "ocr",
+              "text": "HPD and HRA: It’s hard to know what to write about HPD’s policy statements in lieu of responses to requests to address the affordable housing crisis experienced at the local community level. HRA takes the same approach. Statements that ongoing issues have been addressed, or a recitation of policy are not appropriate responses and should not be a part of DCP’s CDNS platform."
+            },
+            {
+              "page_number": 3,
+              "method": "ocr",
+              "text": "NYPD: For over 30 years, the need for a new precinct house for the 70th precinct has been recognized by the City of New York. Attached are some recent letters of request with greater detail. DCP must maintain this need in the Citywide Statement of Needs; OMB must fund a site search and review of specs for a new building. NYPD should be much better at advocating for this needed resource. The leaking, flooding, mold, scaffolding, and technology problems at this 100-year-old, undersized building where closets are offices and the highest concentration of multiply handicapped residents must navigate their wheelchairs among police cars, is a stain on a usually proud department. Attached are recent letters, but we can go into the archives if you’re interested in anything from 1982, 1993, 2006, etc. (addenda F, G, H). Citywide, Community Boards advocate every year for an increase in crossing guards. NY PD’s response that they do not support this request is inexplicable."
+            },
+            {
+              "page_number": 3,
+              "method": "ocr",
+              "text": "OMB: Last but not least, Community Boards have not had a significant budget increase in two decades. Over that time there’s been a 1.5% average annual increase while inflation was 2.4% over the same period. Yet there are more responsibilities and increased technological needs. Attached is CB14’s most recent budget testimony on this urgent need (addendum I)."
+            },
+            {
+              "page_number": 3,
+              "method": "ocr",
+              "text": "Thank you for accepting Brooklyn Community Board 14’s Letter of Comment. While these examples are not exhaustive, I hope they provide perspective on the work we do throughout the year to engage our community members and agency colleagues alike to address community needs and determine resource needs in the budget process. We trust that we can work together to improve the only charter mandated, local community member role in the citywide budget for the years ahead."
+            }
           ],
-          "ocr_attempted": false
+          "passages_illegible": 0,
+          "passages_beyond_cap": 0,
+          "pages_without_text": 0,
+          "pages_after_letter": 23
         }
       },
       {
@@ -179,7 +261,7 @@
           "content_type": "application/pdf",
           "content_length": 1792845,
           "content_sha256": "8db1f725552dc2087b18cf7041568b587078b29280735a9763afb18eb0f0c710",
-          "observed_at": "2026-09-07T18:12:14.250Z"
+          "observed_at": "2026-12-23T03:17:27.827Z"
         },
         "extraction": {
           "state": "extracted",
@@ -1351,6 +1433,5 @@
       "tally_text": "25-0-1",
       "action": "to send a Letter of Comment to the Department of City Planning and the Office of Management and Budget similar to the letter sent for FY2026"
     }
-  },
-  "meeting_key": "m1"
+  }
 }

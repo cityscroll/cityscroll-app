@@ -1,0 +1,213 @@
+{
+  "schema": "cityscroll.community_board_hearing_context_observation.v1",
+  "meeting_key": "m1",
+  "board_id": "brooklyn-cb-14",
+  "board_name": "Brooklyn Community Board 14",
+  "publisher": "Brooklyn Community Board 14",
+  "observed_at": "2026-12-22T12:00:00.000Z",
+  "hearing": {
+    "meeting_date": "2026-09-14",
+    "time_zone": "America/New_York",
+    "source_url": "https://cb14brooklyn.com/meeting/september-2026-board-meeting/",
+    "receipt": {
+      "source_url": "https://cb14brooklyn.com/meeting/september-2026-board-meeting/",
+      "fetch_status": "200",
+      "content_type": "text/html",
+      "content_length": 138,
+      "content_sha256": "4e7f3310cac5e512dad6a4b5508cc58226e118aa4238b5527bacbb71cff6c431",
+      "observed_at": "2026-12-22T12:00:00.000Z"
+    },
+    "segments": [
+      {
+        "order": 1,
+        "start_time": "18:45",
+        "kind": "public_hearing",
+        "title": "Public Hearing on Budgets for Fiscal Year 2028",
+        "fiscal_year": 2028,
+        "budget_classes": [],
+        "detail": []
+      }
+    ],
+    "participation": {
+      "speaking_registration_url": null,
+      "speaking_registration_heading": null,
+      "speaking_passages": [],
+      "written_testimony_passage": null,
+      "watch_urls": [],
+      "watch_heading": null
+    }
+  },
+  "previous_cycle": {
+    "fiscal_year": 2027,
+    "worked_example_tracking_code": "214202702C",
+    "register_request_count": 59,
+    "documents": [
+      {
+        "id": "needs-statement",
+        "kind": "needs_statement",
+        "title": "Statement of Community District Needs and Community Board Budget Requests, Fiscal Year 2027",
+        "fiscal_year": 2027,
+        "source_url": "https://cb14brooklyn.com/files/FY2027_Statement-of-Community-District-Needs-and-CB-Requests_BK14.pdf",
+        "index_url": "https://cb14brooklyn.com/city-budget/",
+        "receipt": {
+          "source_url": "https://cb14brooklyn.com/files/FY2027_Statement-of-Community-District-Needs-and-CB-Requests_BK14.pdf",
+          "fetch_status": "200",
+          "content_type": "application/pdf",
+          "content_length": 24,
+          "content_sha256": "a064facf9b188c4ff5bccf765c4432e083577d45ad7ae74ff500993050cd0cf3",
+          "observed_at": "2026-12-22T12:00:00.000Z"
+        },
+        "extraction": {
+          "state": "extracted",
+          "characters": 306,
+          "quality_state": "high",
+          "reasons": [],
+          "ocr_attempted": false
+        }
+      },
+      {
+        "id": "preliminary-register",
+        "kind": "budget_register",
+        "title": "Register of Community Board Budget Requests for the Preliminary Budget, Fiscal Year 2027",
+        "fiscal_year": 2027,
+        "source_url": "https://cb14brooklyn.com/files/CB14-Register-of-Budget-Requests-for-Preliminary-Budget-FY2027.pdf",
+        "index_url": "https://cb14brooklyn.com/city-budget/",
+        "receipt": {
+          "source_url": "https://cb14brooklyn.com/files/CB14-Register-of-Budget-Requests-for-Preliminary-Budget-FY2027.pdf",
+          "fetch_status": "200",
+          "content_type": "application/pdf",
+          "content_length": 29,
+          "content_sha256": "07dfa86e72583edabe01cedde2ae34dd5fcb1f3db4a1e0375c2f1dfafd8387ad",
+          "observed_at": "2026-12-22T12:00:00.000Z"
+        },
+        "extraction": {
+          "state": "extracted",
+          "characters": 94,
+          "quality_state": "high",
+          "reasons": [],
+          "ocr_attempted": false
+        }
+      },
+      {
+        "id": "adopted-register",
+        "kind": "budget_register",
+        "title": "Register of Community Board Budget Requests for the Adopted Budget, Fiscal Year 2027",
+        "fiscal_year": 2027,
+        "source_url": "https://cb14brooklyn.com/files/FY2027_CB14-Adopted-Budget-Register-CB14.pdf",
+        "index_url": "https://cb14brooklyn.com/city-budget/",
+        "receipt": {
+          "source_url": "https://cb14brooklyn.com/files/FY2027_CB14-Adopted-Budget-Register-CB14.pdf",
+          "fetch_status": "200",
+          "content_type": "application/pdf",
+          "content_length": 25,
+          "content_sha256": "734360cafb3deceeff375a4b1eb598358fa846d52dee81f3995168ee13311cfd",
+          "observed_at": "2026-12-22T12:00:00.000Z"
+        },
+        "extraction": {
+          "state": "extracted",
+          "characters": 90,
+          "quality_state": "high",
+          "reasons": [],
+          "ocr_attempted": false
+        }
+      },
+      {
+        "id": "comment-letter",
+        "kind": "comment_letter",
+        "title": "Brooklyn Community Board 14 letter of comment on the Fiscal Year 2027 preliminary budget",
+        "fiscal_year": 2027,
+        "source_url": "https://cb14brooklyn.com/files/FY2027-BK-CB14-Ltr-of-Comment.pdf",
+        "index_url": "https://cb14brooklyn.com/city-budget/",
+        "receipt": {
+          "source_url": "https://cb14brooklyn.com/files/FY2027-BK-CB14-Ltr-of-Comment.pdf",
+          "fetch_status": "200",
+          "content_type": "application/pdf",
+          "content_length": 23,
+          "content_sha256": "15da8da4f6099496656f47ceb58fb8b3d2ee97bd3d4205189d2c8726615610df",
+          "observed_at": "2026-12-22T12:00:00.000Z"
+        },
+        "extraction": {
+          "state": "not_extracted",
+          "characters": 0,
+          "quality_state": "low",
+          "reasons": [
+            "extracted text is empty"
+          ],
+          "ocr_attempted": false
+        }
+      },
+      {
+        "id": "ratified-minutes",
+        "kind": "minutes",
+        "title": "Ratified minutes of the March 9, 2026 board meeting",
+        "fiscal_year": 2027,
+        "source_url": "https://cb14brooklyn.com/files/2026-03-09_Board-Meeting-Minutes_Addendum-ratified.pdf",
+        "index_url": "https://cb14brooklyn.com/meeting/march-2026-board-meeting/",
+        "meeting_date": "2026-03-09",
+        "receipt": {
+          "source_url": "https://cb14brooklyn.com/files/2026-03-09_Board-Meeting-Minutes_Addendum-ratified.pdf",
+          "fetch_status": "200",
+          "content_type": "application/pdf",
+          "content_length": 25,
+          "content_sha256": "a05228a2b1f9bffbcfccc41c0f4be045dc9ac62054ea789c2d72e44ab501fb89",
+          "observed_at": "2026-12-22T12:00:00.000Z"
+        },
+        "extraction": {
+          "state": "extracted",
+          "characters": 97,
+          "quality_state": "high",
+          "reasons": [],
+          "ocr_attempted": false
+        }
+      }
+    ],
+    "document_failures": [],
+    "statement_passages": [
+      {
+        "budget_class": "capital",
+        "statement_agency_label": "Brooklyn Public Library",
+        "agency_abbreviation": "BPL",
+        "rank_value": "02",
+        "rank_of": 2,
+        "title": "Create a new library",
+        "request_class_label": "Create a new, or renovate or upgrade an existing public library",
+        "passage": "The Cortelyou branch is the busiest small branch in the borough and the board asks that it be expanded.",
+        "tracking_code": "214202702C",
+        "fiscal_year": 2027,
+        "agency_label": "Brooklyn Public Library",
+        "identity_keys": [
+          "board_id",
+          "fiscal_year",
+          "responsible_agency",
+          "budget_class",
+          "board_priority"
+        ]
+      }
+    ],
+    "statement_passages_unattached": [],
+    "board_document_responses": {
+      "preliminary-register": 1,
+      "adopted-register": 1
+    },
+    "responses_compared": 1,
+    "response_source_disagreements": [
+      {
+        "tracking_code": "214202702C",
+        "publication": "20260630",
+        "board_document_id": "adopted-register",
+        "board_document_response": "Contact your officials.",
+        "register_response": "It is recommended that this request be brought to the attention of your Elected Officials."
+      }
+    ],
+    "ratified_resolution": {
+      "document_id": "ratified-minutes",
+      "tally": {
+        "in_favor": 25,
+        "opposed": 0,
+        "abstaining": 1
+      },
+      "tally_text": "25-0-1",
+      "action": "to send a Letter of Comment to the city"
+    }
+  }
+}

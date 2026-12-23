@@ -2,12 +2,10 @@
   "schema": "cityscroll.source_acquisition_receipt.v1",
   "source_contract_id": "non-council-board-minutes",
   "status": "succeeded",
-  "started_at": "2026-09-23T05:09:59.711Z",
-  "observed_at": "2026-09-23T05:09:59.711Z",
+  "started_at": "2026-12-23T03:17:27.750Z",
+  "observed_at": "2026-12-23T03:17:27.750Z",
   "boards": [
-    "m1",
-    "m2",
-    "m3"
+    "m1"
   ],
   "error": null
 }

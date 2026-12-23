@@ -90,6 +90,7 @@ export function buildBoard(observation, { registerDocument, meetingIndex }) {
       meeting_date: observation.hearing.meeting_date,
       time_zone: observation.hearing.time_zone,
       source_url: observation.hearing.source_url,
+      observed_at: observation.hearing.receipt.observed_at,
       source_sha256: observation.hearing.receipt.content_sha256,
       segments: observation.hearing.segments,
       participation: observation.hearing.participation,
@@ -124,6 +125,7 @@ export function buildBoard(observation, { registerDocument, meetingIndex }) {
         content_sha256: document.receipt.content_sha256,
         content_length: document.receipt.content_length,
         extraction: document.extraction,
+        ...(document.letter ? { letter: document.letter } : {}),
       })),
       document_failures: previous.document_failures,
       statement_passages: passages,
@@ -168,7 +170,7 @@ export function buildArtifact({ root = ROOT } = {}) {
   return {
     schema: HEARING_CONTEXT_SCHEMA,
     method: "published_agenda_with_optional_previous_cycle_context_v1",
-    negative_rule: "A previous-cycle request and its published answer are the record of an earlier fiscal year. Neither is an item on the coming agenda, a commitment that the board will raise it again, funding, or delivery. A document retained here without usable extracted text has not been read, and a recorded vote to send a letter is not evidence of what the letter says. An agenda-only reading carries no previous-cycle claim.",
+    negative_rule: "A previous-cycle request and its published answer are the record of an earlier fiscal year. Neither is an item on the coming agenda, a commitment that the board will raise it again, funding, or delivery. A document retained here without usable extracted text has not been read. A document read from a scan is marked so, and its words may be misread: the published document governs. A recorded vote to send a letter is not evidence of what the letter says. An agenda-only reading carries no previous-cycle claim.",
     observed_at: manifest.observed_at,
     boards,
   };

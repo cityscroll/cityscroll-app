@@ -28,11 +28,12 @@
  *    is board, fiscal year, agency, budget type and the board's own priority,
  *    and the page says so where a reader could otherwise assume the words did
  *    the work.
- *  - a document with no readable text has not been read. The board's letter of
- *    comment is published as a scan; it is linked as the board published it,
- *    with the measured result, and nothing on this page reports its contents.
- *    The minutes record a vote to send that letter, which is evidence of the
- *    vote and of the letter, and of nothing inside it.
+ *  - a document read from a scan is not the document. The board's letter of
+ *    comment is published as a scan; its paragraphs are shown as character
+ *    recognition read them, each marked with its page, and the page says the
+ *    published letter governs. A scan that yielded nothing has not been read,
+ *    and the page says that instead. The minutes record a vote to send the
+ *    letter, which is evidence of the vote and never of what the letter says.
  *  - where the city's data publication and the board's own printing of the
  *    same publication do not read the same, both are shown. Picking one would
  *    be this site deciding which publisher to believe.
@@ -188,6 +189,26 @@ function hearingContextSegment(segment) {
   });
 }
 
+/** A read letter's paragraphs and the counts of what they leave out, or null when none was read. */
+function hearingContextLetter(letter) {
+  const passages = (Array.isArray(letter?.passages) ? letter.passages : [])
+    .map((passage) => Object.freeze({
+      page_number: Number.isInteger(passage?.page_number) ? passage.page_number : null,
+      from_scan: passage?.method === "ocr",
+      text: hearingContextClean(passage?.text, HEARING_CONTEXT_TEXT_LIMIT),
+    }))
+    .filter((passage) => passage.text && passage.page_number !== null);
+  if (!passages.length) return null;
+  const count = (value) => (Number.isInteger(value) && value > 0 ? value : 0);
+  return Object.freeze({
+    passages: Object.freeze(passages),
+    illegible: count(letter.passages_illegible),
+    beyond_cap: count(letter.passages_beyond_cap),
+    pages_unread: count(letter.pages_without_text),
+    after: count(letter.pages_after_letter),
+  });
+}
+
 function hearingContextDocument(document) {
   const url = hearingContextClean(document?.source_url, 600);
   const title = hearingContextClean(document?.title, 300);
@@ -197,6 +218,8 @@ function hearingContextDocument(document) {
     : "not_attempted";
   return Object.freeze({
     id: hearingContextClean(document?.id, 80),
+    read_from_scan: state === "extracted" && document.extraction.method === "ocr",
+    letter: state === "extracted" ? hearingContextLetter(document.letter) : null,
     kind: hearingContextClean(document?.kind, 40),
     title,
     source_url: url,
@@ -285,6 +308,8 @@ export function communityBoardHearingContextForBoard(artifact, bodyId, { budgetR
     state: HEARING_CONTEXT_STATES.UNAVAILABLE,
     publisher: hearingContextClean(entry?.publisher, 200) || null,
     observed_at: hearingContextDay(String(artifact?.observed_at || "").slice(0, 10)),
+    // A passed evening's page is not read again, so its reading can be older than the documents'.
+    hearing_observed_at: hearingContextDay(String(entry?.hearing?.observed_at || "").slice(0, 10)),
   };
   if (failed || !entry) return Object.freeze({ ...base });
 
@@ -376,13 +401,23 @@ const HEARING_CONTEXT_STRINGS = {
     cbhc_example_question: "So the question this evidence supports is about the route the answer names, not about whether the work was funded. The answer does not say that it was.",
     cbhc_documents_heading: "The documents this reading is built on",
     cbhc_document_read: "This site read this document's published text.",
+    cbhc_document_read_scan: "This document is published as a scan. This site read it with character recognition, so some words may be misread. The published document governs.",
     cbhc_document_unread: "This document is published as a scan. Its text yielded {count} usable characters, so this site has not read it and reports nothing from inside it.",
     cbhc_document_unread_zero: "This document is published as a scan. Its text yielded no usable characters, so this site has not read it and reports nothing from inside it.",
     cbhc_document_not_attempted: "This site did not read this document's text.",
+    cbhc_letter_open: "Read the letter's text",
+    cbhc_letter_scope: "These are the letter's paragraphs as this site read them, not a summary. Letterhead, addresses and signatures are left out.",
+    cbhc_letter_page: "Page {page}",
+    cbhc_letter_page_scan: "Page {page}, read from a scan",
+    cbhc_letter_illegible: "Paragraphs left out because they could not be read clearly: {count}.",
+    cbhc_letter_beyond_cap: "Later paragraphs not shown here: {count}.",
+    cbhc_letter_pages_unread: "Pages of the letter this site got no text from: {count}.",
+    cbhc_letter_after: "Pages in the document after the letter, not shown here: {count}.",
     cbhc_open_document: "Open the published document",
     cbhc_vote_heading: "A vote the ratified minutes record",
     cbhc_vote: "At its meeting on {date} the board voted {tally} {action}.",
     cbhc_vote_boundary: "That records the vote, and that the letter was sent. It is not a record of what the letter says: the letter is the scanned document above, which this site has not read.",
+    cbhc_vote_boundary_read: "That records the vote, and that the letter was sent. It is not a record of what the letter says: the letter's own text, as this site read it, is with the document above.",
     cbhc_disagreement_heading: "Where the two publishers do not print the same answer",
     cbhc_disagreement_lede: "{compared} answers were compared between the city's data publication and the board's own printing of that same publication. {count} of them read differently.",
     cbhc_disagreement_lede_one: "{compared} answers were compared between the city's data publication and the board's own printing of that same publication. One of them reads differently.",
@@ -422,13 +457,23 @@ const HEARING_CONTEXT_STRINGS = {
     cbhc_example_question: "Por eso la pregunta que esta evidencia respalda trata sobre la vía que nombra la respuesta, no sobre si la obra se financió. La respuesta no dice que se financiara.",
     cbhc_documents_heading: "Los documentos en los que se basa esta lectura",
     cbhc_document_read: "Este sitio leyó el texto publicado de este documento.",
+    cbhc_document_read_scan: "Este documento se publica como una imagen escaneada. Este sitio lo leyó con reconocimiento de caracteres, así que algunas palabras pueden estar mal leídas. Prevalece el documento publicado.",
     cbhc_document_unread: "Este documento se publica como una imagen escaneada. Su texto dio {count} caracteres utilizables, así que este sitio no lo ha leído y no informa nada de su contenido.",
     cbhc_document_unread_zero: "Este documento se publica como una imagen escaneada. Su texto no dio ningún carácter utilizable, así que este sitio no lo ha leído y no informa nada de su contenido.",
     cbhc_document_not_attempted: "Este sitio no leyó el texto de este documento.",
+    cbhc_letter_open: "Leer el texto de la carta",
+    cbhc_letter_scope: "Estos son los párrafos de la carta tal como los leyó este sitio, no un resumen. Se omiten el membrete, las direcciones y las firmas.",
+    cbhc_letter_page: "Página {page}",
+    cbhc_letter_page_scan: "Página {page}, leída de una imagen escaneada",
+    cbhc_letter_illegible: "Párrafos omitidos porque no se pudieron leer con claridad: {count}.",
+    cbhc_letter_beyond_cap: "Párrafos posteriores que no se muestran aquí: {count}.",
+    cbhc_letter_pages_unread: "Páginas de la carta de las que este sitio no obtuvo texto: {count}.",
+    cbhc_letter_after: "Páginas del documento posteriores a la carta que no se muestran aquí: {count}.",
     cbhc_open_document: "Abrir el documento publicado",
     cbhc_vote_heading: "Una votación que registran las actas ratificadas",
     cbhc_vote: "En su reunión del {date}, la junta votó {tally} {action}.",
     cbhc_vote_boundary: "Eso registra la votación y que la carta se envió. No es un registro de lo que dice la carta: la carta es el documento escaneado de arriba, que este sitio no ha leído.",
+    cbhc_vote_boundary_read: "Eso registra la votación y que la carta se envió. No es un registro de lo que dice la carta: el texto de la propia carta, tal como lo leyó este sitio, está junto al documento de arriba.",
     cbhc_disagreement_heading: "Donde los dos editores no imprimen la misma respuesta",
     cbhc_disagreement_lede: "Se compararon {compared} respuestas entre la publicación de datos de la ciudad y la impresión de esa misma publicación hecha por la junta. {count} de ellas se leen de manera distinta.",
     cbhc_disagreement_lede_one: "Se compararon {compared} respuestas entre la publicación de datos de la ciudad y la impresión de esa misma publicación hecha por la junta. Una de ellas se lee de manera distinta.",
@@ -468,13 +513,23 @@ const HEARING_CONTEXT_STRINGS = {
     cbhc_example_question: "La question que ces éléments permettent de poser porte donc sur la voie que la réponse indique, et non sur le financement des travaux. La réponse ne dit pas qu'ils l'ont été.",
     cbhc_documents_heading: "Les documents sur lesquels cette lecture repose",
     cbhc_document_read: "Ce site a lu le texte publié de ce document.",
+    cbhc_document_read_scan: "Ce document est publié sous forme numérisée. Ce site l'a lu par reconnaissance de caractères : certains mots peuvent donc être mal lus. Le document publié fait foi.",
     cbhc_document_unread: "Ce document est publié sous forme numérisée. Son texte n'a donné que {count} caractères exploitables : ce site ne l'a donc pas lu et ne rapporte rien de son contenu.",
     cbhc_document_unread_zero: "Ce document est publié sous forme numérisée. Son texte n'a donné aucun caractère exploitable : ce site ne l'a donc pas lu et ne rapporte rien de son contenu.",
     cbhc_document_not_attempted: "Ce site n'a pas lu le texte de ce document.",
+    cbhc_letter_open: "Lire le texte de la lettre",
+    cbhc_letter_scope: "Voici les paragraphes de la lettre tels que ce site les a lus, et non un résumé. L'en-tête, les adresses et les signatures sont omis.",
+    cbhc_letter_page: "Page {page}",
+    cbhc_letter_page_scan: "Page {page}, lue sur un document numérisé",
+    cbhc_letter_illegible: "Paragraphes omis parce qu'ils n'ont pas pu être lus clairement : {count}.",
+    cbhc_letter_beyond_cap: "Paragraphes suivants non affichés ici : {count}.",
+    cbhc_letter_pages_unread: "Pages de la lettre dont ce site n'a tiré aucun texte : {count}.",
+    cbhc_letter_after: "Pages du document après la lettre, non affichées ici : {count}.",
     cbhc_open_document: "Ouvrir le document publié",
     cbhc_vote_heading: "Un vote consigné par le procès-verbal ratifié",
     cbhc_vote: "À sa réunion du {date}, le conseil a voté {tally} {action}.",
     cbhc_vote_boundary: "Cela consigne le vote et l'envoi de la lettre. Ce n'est pas un compte rendu de son contenu : la lettre est le document numérisé ci-dessus, que ce site n'a pas lu.",
+    cbhc_vote_boundary_read: "Cela consigne le vote et l'envoi de la lettre. Ce n'est pas un compte rendu de son contenu : le texte de la lettre elle-même, tel que ce site l'a lu, se trouve avec le document ci-dessus.",
     cbhc_disagreement_heading: "Là où les deux éditeurs n'impriment pas la même réponse",
     cbhc_disagreement_lede: "{compared} réponses ont été comparées entre la publication de données de la ville et l'impression de cette même publication par le conseil. {count} d'entre elles se lisent différemment.",
     cbhc_disagreement_lede_one: "{compared} réponses ont été comparées entre la publication de données de la ville et l'impression de cette même publication par le conseil. L'une d'elles se lit différemment.",
@@ -514,13 +569,23 @@ const HEARING_CONTEXT_STRINGS = {
     cbhc_example_question: "Se poutèt sa kesyon prèv sa a sipòte a konsène wout repons lan site a, pa si travay la te finanse. Repons lan pa di sa.",
     cbhc_documents_heading: "Dokiman sa yo lekti sa a chita sou yo",
     cbhc_document_read: "Sit sa a li tèks dokiman sa a pibliye a.",
+    cbhc_document_read_scan: "Dokiman sa a pibliye kòm yon imaj eskane. Sit sa a li l ak rekonesans karaktè, kidonk kèk mo ka mal li. Se dokiman ki pibliye a ki fè otorite.",
     cbhc_document_unread: "Dokiman sa a pibliye kòm yon imaj eskane. Tèks li a bay {count} karaktè itilizab, kidonk sit sa a pa li l e li pa rapòte anyen ki ladan l.",
     cbhc_document_unread_zero: "Dokiman sa a pibliye kòm yon imaj eskane. Tèks li a pa bay okenn karaktè itilizab, kidonk sit sa a pa li l e li pa rapòte anyen ki ladan l.",
     cbhc_document_not_attempted: "Sit sa a pa li tèks dokiman sa a.",
+    cbhc_letter_open: "Li tèks lèt la",
+    cbhc_letter_scope: "Sa yo se paragraf lèt la jan sit sa a li yo, se pa yon rezime. Antèt la, adrès yo ak siyati yo pa ladan.",
+    cbhc_letter_page: "Paj {page}",
+    cbhc_letter_page_scan: "Paj {page}, li apati yon imaj eskane",
+    cbhc_letter_illegible: "Paragraf ki pa ladan paske yo pa t ka li klè: {count}.",
+    cbhc_letter_beyond_cap: "Lòt paragraf apre ki pa parèt isit la: {count}.",
+    cbhc_letter_pages_unread: "Paj nan lèt la kote sit sa a pa jwenn okenn tèks: {count}.",
+    cbhc_letter_after: "Paj nan dokiman an apre lèt la, ki pa parèt isit la: {count}.",
     cbhc_open_document: "Ouvri dokiman yo pibliye a",
     cbhc_vote_heading: "Yon vòt minit ratifye yo anrejistre",
     cbhc_vote: "Nan reyinyon li nan dat {date}, konsèy la te vote {tally} {action}.",
     cbhc_vote_boundary: "Sa anrejistre vòt la ak lefèt ke lèt la te voye. Se pa yon dosye sou sa lèt la di: lèt la se dokiman eskane anwo a, ke sit sa a pa li.",
+    cbhc_vote_boundary_read: "Sa anrejistre vòt la ak lefèt ke lèt la te voye. Se pa yon dosye sou sa lèt la di: tèks lèt la menm, jan sit sa a li l, avèk dokiman ki anwo a.",
     cbhc_disagreement_heading: "Kote de piblikatè yo pa enprime menm repons lan",
     cbhc_disagreement_lede: "{compared} repons te konpare ant piblikasyon done vil la ak enprime konsèy la fè pou menm piblikasyon an. {count} nan yo li diferan.",
     cbhc_disagreement_lede_one: "{compared} repons te konpare ant piblikasyon done vil la ak enprime konsèy la fè pou menm piblikasyon an. Youn nan yo li diferan.",
@@ -560,13 +625,23 @@ const HEARING_CONTEXT_STRINGS = {
     cbhc_example_question: "Поэтому вопрос, который эти данные поддерживают, касается пути, названного в ответе, а не того, были ли работы профинансированы. Ответ этого не утверждает.",
     cbhc_documents_heading: "Документы, на которых построено это чтение",
     cbhc_document_read: "Этот сайт прочитал опубликованный текст этого документа.",
+    cbhc_document_read_scan: "Этот документ опубликован как скан. Сайт прочитал его с помощью распознавания символов, поэтому некоторые слова могут быть прочитаны неверно. Определяющим является опубликованный документ.",
     cbhc_document_unread: "Этот документ опубликован как скан. Из его текста получено {count} пригодных символов, поэтому сайт его не прочитал и ничего из него не сообщает.",
     cbhc_document_unread_zero: "Этот документ опубликован как скан. Из его текста не получено ни одного пригодного символа, поэтому сайт его не прочитал и ничего из него не сообщает.",
     cbhc_document_not_attempted: "Этот сайт не читал текст этого документа.",
+    cbhc_letter_open: "Читать текст письма",
+    cbhc_letter_scope: "Это абзацы письма в том виде, в каком их прочитал сайт, а не краткое изложение. Бланк, адреса и подписи опущены.",
+    cbhc_letter_page: "Страница {page}",
+    cbhc_letter_page_scan: "Страница {page}, прочитана со скана",
+    cbhc_letter_illegible: "Абзацы, опущенные из-за того, что их не удалось чётко прочитать: {count}.",
+    cbhc_letter_beyond_cap: "Последующие абзацы, не показанные здесь: {count}.",
+    cbhc_letter_pages_unread: "Страницы письма, с которых сайт не получил текста: {count}.",
+    cbhc_letter_after: "Страницы документа после письма, не показанные здесь: {count}.",
     cbhc_open_document: "Открыть опубликованный документ",
     cbhc_vote_heading: "Голосование, зафиксированное в утверждённом протоколе",
     cbhc_vote: "На заседании {date} совет проголосовал {tally} {action}.",
     cbhc_vote_boundary: "Это фиксирует голосование и то, что письмо было отправлено. Это не запись о содержании письма: письмо — это отсканированный документ выше, который сайт не прочитал.",
+    cbhc_vote_boundary_read: "Это фиксирует голосование и то, что письмо было отправлено. Это не запись о содержании письма: собственный текст письма, как его прочитал сайт, приведён при документе выше.",
     cbhc_disagreement_heading: "Там, где два издателя печатают ответ по-разному",
     cbhc_disagreement_lede: "Сопоставлено {compared} ответов между городской публикацией данных и печатью той же публикации самим советом. {count} из них читаются иначе.",
     cbhc_disagreement_lede_one: "Сопоставлено {compared} ответов между городской публикацией данных и печатью той же публикации самим советом. Один из них читается иначе.",
@@ -606,13 +681,23 @@ const HEARING_CONTEXT_STRINGS = {
     cbhc_example_question: "তাই এই প্রমাণ যে প্রশ্নটি সমর্থন করে তা উত্তরে উল্লেখ করা পথ নিয়ে, কাজটি অর্থায়ন পেয়েছিল কিনা তা নিয়ে নয়। উত্তর তা বলে না।",
     cbhc_documents_heading: "এই পাঠ যে নথিগুলির উপর দাঁড়িয়ে",
     cbhc_document_read: "এই সাইট এই নথির প্রকাশিত লেখা পড়েছে।",
+    cbhc_document_read_scan: "এই নথিটি স্ক্যান হিসেবে প্রকাশিত। এই সাইট অক্ষর শনাক্তকরণের মাধ্যমে এটি পড়েছে, তাই কিছু শব্দ ভুল পড়া হতে পারে। প্রকাশিত নথিটিই চূড়ান্ত।",
     cbhc_document_unread: "এই নথিটি স্ক্যান হিসেবে প্রকাশিত। এর লেখা থেকে {count}টি ব্যবহারযোগ্য অক্ষর পাওয়া গেছে, তাই এই সাইট এটি পড়েনি এবং এর ভিতর থেকে কিছুই জানায় না।",
     cbhc_document_unread_zero: "এই নথিটি স্ক্যান হিসেবে প্রকাশিত। এর লেখা থেকে কোনো ব্যবহারযোগ্য অক্ষর পাওয়া যায়নি, তাই এই সাইট এটি পড়েনি এবং এর ভিতর থেকে কিছুই জানায় না।",
     cbhc_document_not_attempted: "এই সাইট এই নথির লেখা পড়েনি।",
+    cbhc_letter_open: "চিঠির লেখা পড়ুন",
+    cbhc_letter_scope: "এগুলো চিঠির অনুচ্ছেদ, এই সাইট যেভাবে পড়েছে; এটি সারাংশ নয়। লেটারহেড, ঠিকানা ও স্বাক্ষর বাদ দেওয়া হয়েছে।",
+    cbhc_letter_page: "পৃষ্ঠা {page}",
+    cbhc_letter_page_scan: "পৃষ্ঠা {page}, স্ক্যান থেকে পড়া",
+    cbhc_letter_illegible: "স্পষ্টভাবে পড়া যায়নি বলে বাদ দেওয়া অনুচ্ছেদ: {count}।",
+    cbhc_letter_beyond_cap: "পরের যে অনুচ্ছেদগুলো এখানে দেখানো হয়নি: {count}।",
+    cbhc_letter_pages_unread: "চিঠির যে পৃষ্ঠাগুলো থেকে এই সাইট কোনো লেখা পায়নি: {count}।",
+    cbhc_letter_after: "নথিতে চিঠির পরের পৃষ্ঠা, যা এখানে দেখানো হয়নি: {count}।",
     cbhc_open_document: "প্রকাশিত নথি খুলুন",
     cbhc_vote_heading: "অনুমোদিত কার্যবিবরণীতে লিপিবদ্ধ একটি ভোট",
     cbhc_vote: "{date} তারিখের সভায় বোর্ড {tally} ভোটে {action}।",
     cbhc_vote_boundary: "এটি ভোটটি এবং চিঠি পাঠানোর বিষয়টি লিপিবদ্ধ করে। এটি চিঠিতে কী আছে তার নথি নয়: চিঠিটি উপরের স্ক্যান করা নথি, যা এই সাইট পড়েনি।",
+    cbhc_vote_boundary_read: "এটি ভোটটি এবং চিঠি পাঠানোর বিষয়টি লিপিবদ্ধ করে। এটি চিঠিতে কী আছে তার নথি নয়: চিঠির নিজের লেখা, এই সাইট যেভাবে পড়েছে, উপরের নথির সঙ্গে আছে।",
     cbhc_disagreement_heading: "যেখানে দুই প্রকাশক একই উত্তর ছাপায় না",
     cbhc_disagreement_lede: "শহরের তথ্য প্রকাশনা এবং বোর্ডের নিজস্ব ছাপার মধ্যে {compared}টি উত্তর তুলনা করা হয়েছে। এর মধ্যে {count}টি ভিন্নভাবে পড়া যায়।",
     cbhc_disagreement_lede_one: "শহরের তথ্য প্রকাশনা এবং বোর্ডের নিজস্ব ছাপার মধ্যে {compared}টি উত্তর তুলনা করা হয়েছে। এর মধ্যে একটি ভিন্নভাবে পড়া যায়।",
@@ -652,13 +737,23 @@ const HEARING_CONTEXT_STRINGS = {
     cbhc_example_question: "因此这些证据支持的问题，是答复所指出的途径，而不是这项工作是否获得拨款。答复并未这样说。",
     cbhc_documents_heading: "本次解读所依据的文件",
     cbhc_document_read: "本站读取了该文件公布的文本。",
+    cbhc_document_read_scan: "该文件以扫描件形式公布。本站通过字符识别读取，因此个别文字可能识别有误。以公布的文件为准。",
     cbhc_document_unread: "该文件以扫描件形式公布。其文本仅得到 {count} 个可用字符，因此本站未曾读取，也不报告其中的任何内容。",
     cbhc_document_unread_zero: "该文件以扫描件形式公布。其文本未得到任何可用字符，因此本站未曾读取，也不报告其中的任何内容。",
     cbhc_document_not_attempted: "本站未读取该文件的文本。",
+    cbhc_letter_open: "阅读函件正文",
+    cbhc_letter_scope: "以下是本站读取到的函件段落，并非摘要。信头、地址和签名已略去。",
+    cbhc_letter_page: "第 {page} 页",
+    cbhc_letter_page_scan: "第 {page} 页，读取自扫描件",
+    cbhc_letter_illegible: "因无法清晰识别而略去的段落：{count}。",
+    cbhc_letter_beyond_cap: "后续未在此显示的段落：{count}。",
+    cbhc_letter_pages_unread: "本站未能从中得到文本的函件页数：{count}。",
+    cbhc_letter_after: "文件中函件之后未在此显示的页数：{count}。",
     cbhc_open_document: "打开已公布的文件",
     cbhc_vote_heading: "已批准会议记录所载的一次表决",
     cbhc_vote: "在 {date} 的会议上，委员会以 {tally} 表决{action}。",
     cbhc_vote_boundary: "这记录了表决本身，以及该函件已发出。它不是该函件内容的记录：函件是上方的扫描文件，本站并未读取。",
+    cbhc_vote_boundary_read: "这记录了表决本身，以及该函件已发出。它不是该函件内容的记录：函件本身的文字，按本站读取的结果，列在上方的文件处。",
     cbhc_disagreement_heading: "两个发布方印出的答复不一致之处",
     cbhc_disagreement_lede: "在市级数据发布与委员会对同一次发布的自行印制之间，比对了 {compared} 条答复，其中 {count} 条读起来不同。",
     cbhc_disagreement_lede_one: "在市级数据发布与委员会对同一次发布的自行印制之间，比对了 {compared} 条答复，其中一条读起来不同。",
@@ -698,13 +793,23 @@ const HEARING_CONTEXT_STRINGS = {
     cbhc_example_question: "그래서 이 근거가 뒷받침하는 질문은 답변이 가리키는 경로에 관한 것이지, 그 사업에 예산이 배정되었는지에 관한 것이 아닙니다. 답변은 그렇게 말하지 않습니다.",
     cbhc_documents_heading: "이 읽기가 근거로 삼은 문서",
     cbhc_document_read: "이 사이트는 이 문서의 공표된 본문을 읽었습니다.",
+    cbhc_document_read_scan: "이 문서는 스캔본으로 공개되어 있습니다. 이 사이트는 문자 인식으로 이를 읽었으므로 일부 단어가 잘못 읽혔을 수 있습니다. 공표된 문서가 기준입니다.",
     cbhc_document_unread: "이 문서는 스캔본으로 공개되어 있습니다. 본문에서 사용 가능한 문자가 {count}자만 나와, 이 사이트는 이를 읽지 않았고 그 내용에 대해 아무것도 전하지 않습니다.",
     cbhc_document_unread_zero: "이 문서는 스캔본으로 공개되어 있습니다. 본문에서 사용 가능한 문자가 전혀 나오지 않아, 이 사이트는 이를 읽지 않았고 그 내용에 대해 아무것도 전하지 않습니다.",
     cbhc_document_not_attempted: "이 사이트는 이 문서의 본문을 읽지 않았습니다.",
+    cbhc_letter_open: "서한 본문 읽기",
+    cbhc_letter_scope: "이 사이트가 읽은 그대로의 서한 단락이며 요약이 아닙니다. 편지지 머리글, 주소, 서명은 제외했습니다.",
+    cbhc_letter_page: "{page}쪽",
+    cbhc_letter_page_scan: "{page}쪽, 스캔본에서 읽음",
+    cbhc_letter_illegible: "또렷하게 읽을 수 없어 제외한 단락: {count}개.",
+    cbhc_letter_beyond_cap: "여기에 표시하지 않은 이후 단락: {count}개.",
+    cbhc_letter_pages_unread: "이 사이트가 본문을 얻지 못한 서한 쪽수: {count}쪽.",
+    cbhc_letter_after: "문서에서 서한 뒤에 이어지며 여기에 표시하지 않은 쪽수: {count}쪽.",
     cbhc_open_document: "공표된 문서 열기",
     cbhc_vote_heading: "승인된 회의록에 기록된 표결",
     cbhc_vote: "{date} 회의에서 위원회는 {tally}로 {action} 의결했습니다.",
     cbhc_vote_boundary: "이는 표결과 서한이 발송되었다는 사실을 기록합니다. 서한의 내용에 대한 기록은 아닙니다. 그 서한은 위의 스캔 문서이며, 이 사이트는 읽지 않았습니다.",
+    cbhc_vote_boundary_read: "이는 표결과 서한이 발송되었다는 사실을 기록합니다. 서한의 내용에 대한 기록은 아닙니다. 이 사이트가 읽은 서한 자체의 본문은 위 문서와 함께 있습니다.",
     cbhc_disagreement_heading: "두 발행 주체의 답변 인쇄가 다른 지점",
     cbhc_disagreement_lede: "시의 데이터 공표와 위원회가 같은 공표를 자체 인쇄한 것 사이에서 답변 {compared}건을 비교했습니다. 그중 {count}건이 다르게 읽힙니다.",
     cbhc_disagreement_lede_one: "시의 데이터 공표와 위원회가 같은 공표를 자체 인쇄한 것 사이에서 답변 {compared}건을 비교했습니다. 그중 한 건이 다르게 읽힙니다.",
@@ -744,13 +849,23 @@ const HEARING_CONTEXT_STRINGS = {
     cbhc_example_question: "لذا فالسؤال الذي تدعمه هذه الأدلة يخص المسار الذي يسميه الرد، لا ما إذا كان العمل قد مُوِّل. الرد لا يقول ذلك.",
     cbhc_documents_heading: "الوثائق التي تقوم عليها هذه القراءة",
     cbhc_document_read: "قرأ هذا الموقع النص المنشور لهذه الوثيقة.",
+    cbhc_document_read_scan: "نُشرت هذه الوثيقة كصورة ممسوحة ضوئيًا. قرأها هذا الموقع بالتعرف على الحروف، لذا قد تكون بعض الكلمات قد قُرئت خطأً. المرجع هو الوثيقة المنشورة.",
     cbhc_document_unread: "نُشرت هذه الوثيقة كصورة ممسوحة ضوئيًا. لم يعطِ نصها سوى {count} حرفًا صالحًا، فلم يقرأها هذا الموقع ولا ينقل شيئًا من داخلها.",
     cbhc_document_unread_zero: "نُشرت هذه الوثيقة كصورة ممسوحة ضوئيًا. لم يعطِ نصها أي حرف صالح، فلم يقرأها هذا الموقع ولا ينقل شيئًا من داخلها.",
     cbhc_document_not_attempted: "لم يقرأ هذا الموقع نص هذه الوثيقة.",
+    cbhc_letter_open: "قراءة نص الرسالة",
+    cbhc_letter_scope: "هذه فقرات الرسالة كما قرأها هذا الموقع، وليست ملخصًا. حُذفت الترويسة والعناوين والتوقيعات.",
+    cbhc_letter_page: "صفحة {page}",
+    cbhc_letter_page_scan: "صفحة {page}، مقروءة من صورة ممسوحة ضوئيًا",
+    cbhc_letter_illegible: "فقرات حُذفت لأنه تعذّرت قراءتها بوضوح: {count}.",
+    cbhc_letter_beyond_cap: "فقرات لاحقة غير معروضة هنا: {count}.",
+    cbhc_letter_pages_unread: "صفحات من الرسالة لم يحصل منها هذا الموقع على نص: {count}.",
+    cbhc_letter_after: "صفحات في الوثيقة بعد الرسالة، غير معروضة هنا: {count}.",
     cbhc_open_document: "افتح الوثيقة المنشورة",
     cbhc_vote_heading: "تصويت يسجله المحضر المصدَّق",
     cbhc_vote: "في اجتماعه بتاريخ {date} صوّت المجلس {tally} {action}.",
     cbhc_vote_boundary: "هذا يسجل التصويت وأن الرسالة أُرسلت. وهو ليس سجلًا لما تقوله الرسالة: الرسالة هي الوثيقة الممسوحة أعلاه، ولم يقرأها هذا الموقع.",
+    cbhc_vote_boundary_read: "هذا يسجل التصويت وأن الرسالة أُرسلت. وهو ليس سجلًا لما تقوله الرسالة: نص الرسالة نفسها، كما قرأه هذا الموقع، موجود مع الوثيقة أعلاه.",
     cbhc_disagreement_heading: "حيث لا يطبع الناشران الرد نفسه",
     cbhc_disagreement_lede: "قورن {compared} ردًا بين نشرة بيانات المدينة وطباعة المجلس نفسه للنشرة ذاتها. {count} منها تُقرأ على نحو مختلف.",
     cbhc_disagreement_lede_one: "قورن {compared} ردًا بين نشرة بيانات المدينة وطباعة المجلس نفسه للنشرة ذاتها. واحد منها يُقرأ على نحو مختلف.",
@@ -790,13 +905,23 @@ const HEARING_CONTEXT_STRINGS = {
     cbhc_example_question: "چنانچہ یہ شہادت جس سوال کو سہارا دیتی ہے وہ اُس راستے کے بارے میں ہے جو جواب میں بتایا گیا، اس بارے میں نہیں کہ کام کے لیے رقم دی گئی یا نہیں۔ جواب ایسا نہیں کہتا۔",
     cbhc_documents_heading: "وہ دستاویزات جن پر یہ مطالعہ کھڑا ہے",
     cbhc_document_read: "اس سائٹ نے اس دستاویز کا شائع شدہ متن پڑھا۔",
+    cbhc_document_read_scan: "یہ دستاویز اسکین کے طور پر شائع ہوئی ہے۔ اس سائٹ نے اسے حروف کی شناخت کے ذریعے پڑھا، اس لیے کچھ الفاظ غلط پڑھے گئے ہو سکتے ہیں۔ شائع شدہ دستاویز ہی معتبر ہے۔",
     cbhc_document_unread: "یہ دستاویز اسکین کے طور پر شائع ہوئی ہے۔ اس کے متن سے صرف {count} قابلِ استعمال حروف ملے، اس لیے اس سائٹ نے اسے نہیں پڑھا اور اس کے اندر سے کچھ بیان نہیں کرتی۔",
     cbhc_document_unread_zero: "یہ دستاویز اسکین کے طور پر شائع ہوئی ہے۔ اس کے متن سے کوئی قابلِ استعمال حرف نہیں ملا، اس لیے اس سائٹ نے اسے نہیں پڑھا اور اس کے اندر سے کچھ بیان نہیں کرتی۔",
     cbhc_document_not_attempted: "اس سائٹ نے اس دستاویز کا متن نہیں پڑھا۔",
+    cbhc_letter_open: "خط کا متن پڑھیں",
+    cbhc_letter_scope: "یہ خط کے پیراگراف ہیں جیسے اس سائٹ نے پڑھے، خلاصہ نہیں۔ لیٹر ہیڈ، پتے اور دستخط شامل نہیں کیے گئے۔",
+    cbhc_letter_page: "صفحہ {page}",
+    cbhc_letter_page_scan: "صفحہ {page}، اسکین سے پڑھا گیا",
+    cbhc_letter_illegible: "وہ پیراگراف جو صاف نہ پڑھے جا سکنے کی وجہ سے چھوڑ دیے گئے: {count}۔",
+    cbhc_letter_beyond_cap: "بعد کے پیراگراف جو یہاں نہیں دکھائے گئے: {count}۔",
+    cbhc_letter_pages_unread: "خط کے وہ صفحات جن سے اس سائٹ کو کوئی متن نہیں ملا: {count}۔",
+    cbhc_letter_after: "دستاویز میں خط کے بعد کے صفحات جو یہاں نہیں دکھائے گئے: {count}۔",
     cbhc_open_document: "شائع شدہ دستاویز کھولیں",
     cbhc_vote_heading: "توثیق شدہ کارروائی میں درج ایک ووٹ",
     cbhc_vote: "{date} کے اجلاس میں بورڈ نے {tally} سے {action} ووٹ دیا۔",
     cbhc_vote_boundary: "یہ ووٹ کو اور خط بھیجے جانے کو درج کرتا ہے۔ یہ اس کا ریکارڈ نہیں کہ خط میں کیا لکھا ہے: خط اوپر والی اسکین شدہ دستاویز ہے، جسے اس سائٹ نے نہیں پڑھا۔",
+    cbhc_vote_boundary_read: "یہ ووٹ کو اور خط بھیجے جانے کو درج کرتا ہے۔ یہ اس کا ریکارڈ نہیں کہ خط میں کیا لکھا ہے: خط کا اپنا متن، جیسے اس سائٹ نے پڑھا، اوپر والی دستاویز کے ساتھ ہے۔",
     cbhc_disagreement_heading: "جہاں دونوں ناشر ایک ہی جواب نہیں چھاپتے",
     cbhc_disagreement_lede: "شہر کی ڈیٹا اشاعت اور اسی اشاعت کی بورڈ کی اپنی طباعت کے درمیان {compared} جوابوں کا موازنہ کیا گیا۔ ان میں سے {count} مختلف پڑھے جاتے ہیں۔",
     cbhc_disagreement_lede_one: "شہر کی ڈیٹا اشاعت اور اسی اشاعت کی بورڈ کی اپنی طباعت کے درمیان {compared} جوابوں کا موازنہ کیا گیا۔ ان میں سے ایک مختلف پڑھا جاتا ہے۔",
@@ -836,13 +961,23 @@ const HEARING_CONTEXT_STRINGS = {
     cbhc_example_question: "Dlatego pytanie, które te dowody uzasadniają, dotyczy drogi wskazanej w odpowiedzi, a nie tego, czy prace sfinansowano. Odpowiedź tego nie mówi.",
     cbhc_documents_heading: "Dokumenty, na których opiera się ten odczyt",
     cbhc_document_read: "Ta witryna przeczytała opublikowany tekst tego dokumentu.",
+    cbhc_document_read_scan: "Ten dokument opublikowano jako skan. Ta witryna odczytała go za pomocą rozpoznawania znaków, więc niektóre słowa mogą być błędnie odczytane. Rozstrzyga opublikowany dokument.",
     cbhc_document_unread: "Ten dokument opublikowano jako skan. Jego tekst dał {count} użytecznych znaków, więc ta witryna go nie przeczytała i niczego z jego wnętrza nie relacjonuje.",
     cbhc_document_unread_zero: "Ten dokument opublikowano jako skan. Jego tekst nie dał żadnego użytecznego znaku, więc ta witryna go nie przeczytała i niczego z jego wnętrza nie relacjonuje.",
     cbhc_document_not_attempted: "Ta witryna nie czytała tekstu tego dokumentu.",
+    cbhc_letter_open: "Przeczytaj tekst pisma",
+    cbhc_letter_scope: "To akapity pisma w postaci odczytanej przez tę witrynę, a nie streszczenie. Pominięto nagłówek firmowy, adresy i podpisy.",
+    cbhc_letter_page: "Strona {page}",
+    cbhc_letter_page_scan: "Strona {page}, odczytana ze skanu",
+    cbhc_letter_illegible: "Akapity pominięte, bo nie dało się ich wyraźnie odczytać: {count}.",
+    cbhc_letter_beyond_cap: "Dalsze akapity, których tu nie pokazano: {count}.",
+    cbhc_letter_pages_unread: "Strony pisma, z których ta witryna nie uzyskała tekstu: {count}.",
+    cbhc_letter_after: "Strony dokumentu po piśmie, których tu nie pokazano: {count}.",
     cbhc_open_document: "Otwórz opublikowany dokument",
     cbhc_vote_heading: "Głosowanie odnotowane w zatwierdzonym protokole",
     cbhc_vote: "Na posiedzeniu {date} rada zagłosowała {tally} {action}.",
     cbhc_vote_boundary: "To odnotowuje głosowanie i to, że pismo wysłano. Nie jest to zapis treści pisma: pismem jest zeskanowany dokument powyżej, którego ta witryna nie przeczytała.",
+    cbhc_vote_boundary_read: "To odnotowuje głosowanie i to, że pismo wysłano. Nie jest to zapis treści pisma: własny tekst pisma, tak jak odczytała go ta witryna, znajduje się przy dokumencie powyżej.",
     cbhc_disagreement_heading: "Tam, gdzie obaj wydawcy nie drukują tej samej odpowiedzi",
     cbhc_disagreement_lede: "Porównano {compared} odpowiedzi między miejską publikacją danych a własnym wydrukiem tej samej publikacji przez radę. {count} z nich brzmi inaczej.",
     cbhc_disagreement_lede_one: "Porównano {compared} odpowiedzi między miejską publikacją danych a własnym wydrukiem tej samej publikacji przez radę. Jedna z nich brzmi inaczej.",
@@ -972,11 +1107,35 @@ function hearingContextExampleMarkup(view, t, lang) {
 }
 
 function hearingContextDocumentState(document, t, lang) {
-  if (document.extraction_state === "extracted") return t("cbhc_document_read");
+  if (document.extraction_state === "extracted") return t(document.read_from_scan ? "cbhc_document_read_scan" : "cbhc_document_read");
   if (document.extraction_state === "not_attempted") return t("cbhc_document_not_attempted");
   return document.extracted_characters === 0
     ? t("cbhc_document_unread_zero")
     : t("cbhc_document_unread", { count: hearingContextFormatCount(document.extracted_characters, lang) });
+}
+
+/**
+ * What a letter says, in its own words and nothing else.
+ *
+ * It opens on request because a letter runs to pages. Every paragraph names
+ * the page it came from and whether it was read from a scan, so one that is
+ * copied elsewhere can still be checked against the published letter.
+ */
+function hearingContextLetterMarkup(letter, t, lang) {
+  if (!letter) return "";
+  const passages = letter.passages.map((passage) => (
+    `<li class="board-hearing-letter-passage" data-letter-page="${passage.page_number}" data-letter-from-scan="${passage.from_scan ? 1 : 0}">`
+    + `<p class="muted node-muted board-hearing-letter-page">`
+    + `${hearingContextEsc(t(passage.from_scan ? "cbhc_letter_page_scan" : "cbhc_letter_page", { page: hearingContextFormatCount(passage.page_number, lang) }))}</p>`
+    + `<blockquote class="board-hearing-letter-text"><p>${hearingContextSourceText(passage.text)}</p></blockquote></li>`
+  )).join("");
+  const left = ["illegible", "beyond_cap", "pages_unread", "after"]
+    .filter((key) => letter[key])
+    .map((key) => `<p class="muted node-muted">${hearingContextEsc(t(`cbhc_letter_${key}`, { count: hearingContextFormatCount(letter[key], lang) }))}</p>`)
+    .join("");
+  return `<details class="inline-disclose board-hearing-letter"><summary>${hearingContextEsc(t("cbhc_letter_open"))}</summary>`
+    + `<div class="inline-disclose-body"><p class="muted node-muted">${hearingContextEsc(t("cbhc_letter_scope"))}</p>`
+    + `<ol class="board-hearing-letter-passages">${passages}</ol>${left}</div></details>`;
 }
 
 function hearingContextDocumentsMarkup(view, t, lang) {
@@ -988,11 +1147,13 @@ function hearingContextDocumentsMarkup(view, t, lang) {
     + ` data-extracted-characters="${hearingContextEsc(String(document.extracted_characters))}">`
     + `<div class="node-record-main"><strong class="board-hearing-document-title">${hearingContextSourceText(document.title)}</strong></div>`
     + `<p class="muted node-muted board-hearing-document-state">${hearingContextEsc(hearingContextDocumentState(document, t, lang))}</p>`
+    + hearingContextLetterMarkup(document.letter, t, lang)
     + `<p class="board-hearing-document-link"><a class="ui-constellation-link" href="${hearingContextEsc(document.source_url)}" rel="noopener">`
     + `${hearingContextEsc(t("cbhc_open_document"))}</a></p>`
     + `</li>`
   )).join("");
 
+  const letterRead = documents.some((document) => document.kind === "comment_letter" && document.letter);
   const resolution = view.previous_cycle.ratified_resolution;
   const vote = resolution?.tally_text && resolution.action && resolution.meeting_date
     ? `<h3 class="board-hearing-vote-heading">${hearingContextEsc(t("cbhc_vote_heading"))}</h3>`
@@ -1003,7 +1164,7 @@ function hearingContextDocumentsMarkup(view, t, lang) {
         action: HEARING_CONTEXT_SENTINEL,
       })).replace(HEARING_CONTEXT_SENTINEL, hearingContextSourceText(resolution.action))
       + `</p>`
-      + `<p class="muted node-muted board-hearing-vote-boundary">${hearingContextEsc(t("cbhc_vote_boundary"))}</p>`
+      + `<p class="muted node-muted board-hearing-vote-boundary">${hearingContextEsc(t(letterRead ? "cbhc_vote_boundary_read" : "cbhc_vote_boundary"))}</p>`
     : "";
 
   return `<h3 class="board-hearing-documents-heading">${hearingContextEsc(t("cbhc_documents_heading"))}</h3>`
@@ -1039,9 +1200,21 @@ function hearingContextDisagreementMarkup(view, t, lang) {
     + (rows ? `<p class="muted node-muted board-hearing-disagreement-boundary">${hearingContextEsc(t("cbhc_disagreement_boundary"))}</p>` : "");
 }
 
+/** The day the reading was made, or the first and last day when it was made on two. */
+function hearingContextReadDays(view, lang) {
+  const [first, last] = [view.hearing_observed_at, view.observed_at];
+  if (!first || !last || first >= last) return hearingContextFormatDay(last, lang);
+  try {
+    return new Intl.DateTimeFormat(lang, { dateStyle: "long", timeZone: "UTC" })
+      .formatRange(new Date(`${first}T00:00:00Z`), new Date(`${last}T00:00:00Z`));
+  } catch {
+    return `${first} – ${last}`;
+  }
+}
+
 function hearingContextSourceMarkup(view, t, lang) {
   if (!view.publisher) return "";
-  const read = hearingContextFormatDay(view.observed_at, lang);
+  const read = hearingContextReadDays(view, lang);
   const sentence = hearingContextSentence(t, "cbhc_source", "publisher", view.publisher)
     .replace("{date}", hearingContextEsc(read || ""));
   return `<p class="muted node-muted board-hearing-source-line">${sentence}</p>`;
