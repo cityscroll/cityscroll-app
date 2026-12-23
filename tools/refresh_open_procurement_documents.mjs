@@ -39,7 +39,11 @@ import {
   observeCityRecordNoticeDocuments,
   observeNavigatorRfxDocuments,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
-import { classifySubmissionChannel, NAVIGATOR_DOCUMENT_FACTS_VERSION } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
+import {
+  NAVIGATOR_DOCUMENT_FACTS_VERSION,
+  classifySubmissionChannel,
+  isProvisionalExtraction,
+} from "../warehouse/lib/navigator_rfx_document_facts.mjs";
 import {
   WORK_INDEX_RELATIVE_PATH,
   WORK_INDEX_SCHEMA,
@@ -53,7 +57,9 @@ import {
   SELECTIVE_OCR_EXTRACTOR_SUFFIX,
   assertOcrBinariesAvailable,
   ocrSinglePdfPage,
+  readCacheFile,
   runSelectiveOcrOnPdf,
+  writeCacheFile,
 } from "../warehouse/lib/selective_ocr.mjs";
 import { DEFAULT_TIER2_MODEL, extractTier2VerifiedFromPages } from "../warehouse/lib/tier2_document_facts.mjs";
 import { PASSPORT_FETCH_HEADERS } from "../worker/src/passport.mjs";
@@ -81,7 +87,7 @@ const DEFAULT_RULES_VERSION = NAVIGATOR_DOCUMENT_FACTS_VERSION;
 const DEFAULT_MAX_TARGETS = 1000;
 const DEFAULT_PAUSE_MS = 400;
 export const DEFAULT_OFFLINE_MAX_DOCUMENT_BYTES = OFFLINE_MAX_DOCUMENT_BYTES;
-export const DEFAULT_OCR_RUN_SECONDS = 2400;
+export const DEFAULT_OCR_RUN_SECONDS = 1200;
 
 const STAGING_DIR_ENV = "CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR";
 
@@ -309,11 +315,12 @@ export function selectCorroboratedOpenTargets(listingsArtifact, { maxTargets = D
   });
 }
 
-function readCachedJsonFiles(directory) {
+function readCachedJsonFiles(directory, onDiscard) {
   if (!existsSync(directory)) return [];
   return readdirSync(directory, { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
-    .map((entry) => JSON.parse(readFileSync(path.join(directory, entry.name), "utf8")));
+    .map((entry) => readCacheFile(path.join(directory, entry.name), { onDiscard }))
+    .filter((entry) => entry !== null);
 }
 
 /**
@@ -442,8 +449,18 @@ export function buildSubjectDigest(shard) {
   const addendaCount = rows.filter(isAddendumRow).length;
   const hasPostponement = rows.some(isPostponementRow);
 
-  const pickedFact = (...ids) => selectFact(rows, ids).fact;
-  const mwbeGoalPick = selectFact(rows, ["mwbe-participation-goal", "mwbe-goals"]);
+  // A value read by OCR fills a gap; it never replaces or contests a text-layer value.
+  const typedRows = textLayerRows(rows);
+  const factPick = (ids) => {
+    const typed = selectFact(typedRows, ids);
+    return typed.fact || typedRows === rows ? typed : selectFact(rows, ids);
+  };
+  const eventPick = (type) => {
+    const typed = selectEvent(typedRows, type);
+    return typed.current || typedRows === rows ? typed : selectEvent(rows, type);
+  };
+  const pickedFact = (...ids) => factPick(ids).fact;
+  const mwbeGoalPick = factPick(["mwbe-participation-goal", "mwbe-goals"]);
   const mwbeGoalFact = mwbeGoalPick.fact;
   let mwbeGoalPct = null;
   if (mwbeGoalFact && typeof mwbeGoalFact.value === "string") {
@@ -452,9 +469,9 @@ export function buildSubjectDigest(shard) {
   }
   const laborFact = pickedFact("labor-law", "prevailing-wage");
   const prevailingWage = laborFact ? laborFact.applicability !== "not_applicable" : null;
-  const bidBondPick = selectFact(rows, ["bid-bond"]);
+  const bidBondPick = factPick(["bid-bond"]);
   const bidBondFact = bidBondPick.fact;
-  const cglPick = selectFact(rows, ["insurance-commercial-general-liability", "cgl-insurance"]);
+  const cglPick = factPick(["insurance-commercial-general-liability", "cgl-insurance"]);
   const cglFact = cglPick.fact;
   let cglPerOccurrence = null;
   if (cglFact) {
@@ -463,12 +480,12 @@ export function buildSubjectDigest(shard) {
     if (m) cglPerOccurrence = m[0].replace(/\s+/g, "");
   }
   const ldFact = pickedFact("liquidated-damages");
-  const subChannelPick = selectFact(rows, ["submission-channel"]);
+  const subChannelPick = factPick(["submission-channel"]);
   const subChannelFact = subChannelPick.fact;
-  const preBidPick = selectEvent(rows, "pre_bid_conference");
-  const siteVisitPick = selectEvent(rows, "site_visit");
-  const questionsPick = selectEvent(rows, "questions_deadline");
-  const bidOpeningPick = selectEvent(rows, "bid_opening");
+  const preBidPick = eventPick("pre_bid_conference");
+  const siteVisitPick = eventPick("site_visit");
+  const questionsPick = eventPick("questions_deadline");
+  const bidOpeningPick = eventPick("bid_opening");
   const preBid = preBidPick.current?.event ?? null;
   const siteVisit = siteVisitPick.current?.event ?? null;
   const questionsDue = questionsPick.current?.event ?? null;
@@ -480,7 +497,7 @@ export function buildSubjectDigest(shard) {
     ...bidOpeningPick.superseded,
   ];
   const durationFact = pickedFact("period-of-performance");
-  const workSitePick = selectFact(rows, ["work-site"]);
+  const workSitePick = factPick(["work-site"]);
   const workSite = workSitePick.fact;
   const workBoroughs = Array.isArray(workSite?.value?.boroughs)
     ? workSite.value.boroughs.filter((name) => typeof name === "string" && name)
@@ -508,7 +525,10 @@ export function buildSubjectDigest(shard) {
     : null;
 
   const packet = { estimate: null, rank: null, conflict: false };
-  for (const row of rows) applyPacketEstimate(row, precedenceRank(row), packet);
+  for (const row of typedRows) applyPacketEstimate(row, precedenceRank(row), packet);
+  if (typedRows !== rows && packet.estimate == null && !packet.conflict) {
+    for (const row of rows) applyPacketEstimate(row, precedenceRank(row), packet);
+  }
   const packetEstimate = packet.conflict ? null : packet.estimate;
 
   return {
@@ -550,7 +570,7 @@ export function buildSubjectDigest(shard) {
     superseded_events: supersededEvents,
     contract_duration: typeof durationFact?.value === "string" && durationFact.value.trim() ? durationFact.value.trim() : null,
     contract_duration_source_ref: typeof durationFact?.value === "string" && durationFact.value.trim()
-      ? itemSourceRef(selectFact(rows, ["period-of-performance"]).row, durationFact)
+      ? itemSourceRef(factPick(["period-of-performance"]).row, durationFact)
       : null,
     work_site_boroughs: workBoroughs.length ? workBoroughs : null,
     work_site_label: typeof workSite?.value?.label === "string" && workSite.value.label.trim() ? workSite.value.label.trim() : null,
@@ -629,6 +649,43 @@ function observedShardReplacesPrior(shard) {
   if (!Array.isArray(shard?.rows)) return false;
   if (shard.rows.length > 0) return true;
   return Number(shard.observation?.verified_fetches) > 0;
+}
+
+const TRANSPORT_FAILURE_TYPES = new Set(["http_error", "empty_response", "html_response", "access_required"]);
+
+/** The source answered that the file is not there; waiting will not bring it back. */
+function sourceSaysGone(failure) {
+  return failure?.type === "http_error" && [401, 403, 404, 410].includes(failure.status);
+}
+
+/** The same rows without anything read by OCR; the same array when nothing was. */
+function textLayerRows(rows) {
+  const typed = (items) => (items || []).filter((item) => item?.text_source !== "ocr");
+  const hasOcr = rows.some((row) => [...(row?.facts || []), ...(row?.events || [])].some((item) => item?.text_source === "ocr"));
+  return hasOcr ? rows.map((row) => ({ ...row, facts: typed(row?.facts), events: typed(row?.events) })) : rows;
+}
+
+/**
+ * Why a new shard must not replace the published one: a document it lost only
+ * because the download failed, or the same file read with more unread pages.
+ */
+function priorShardKeptReason(prior, shard) {
+  const priorRows = Array.isArray(prior?.rows) ? prior.rows : [];
+  const nextById = new Map((shard?.rows || []).map((row) => [String(row.document_id), row]));
+  const notFetched = new Set((shard?.failures || [])
+    .filter((item) => TRANSPORT_FAILURE_TYPES.has(item?.type) && !sourceSaysGone(item))
+    .map((item) => String(item.document_id)));
+  if (priorRows.some((row) => !nextById.has(String(row.document_id)) && notFetched.has(String(row.document_id)))) {
+    return "fetch_failure";
+  }
+  const lostOcr = priorRows.some((row) => {
+    const next = nextById.get(String(row.document_id));
+    return next
+      && hexDigest(next.sha256) === hexDigest(row.sha256)
+      && next.extraction_key?.extractor === row.extraction_key?.extractor
+      && (next.ocr_required_pages?.length ?? 0) > (row.ocr_required_pages?.length ?? 0);
+  });
+  return lostOcr ? "ocr_regression" : null;
 }
 
 function unchangedVerifiedShard(existingItem, replacement, retainedIds) {
@@ -913,9 +970,11 @@ export async function refreshOpenProcurementDocuments({
   mkdirSync(extractionDir, { recursive: true });
   mkdirSync(readingDir, { recursive: true });
 
+  let cacheFilesDiscarded = 0;
+  const countDiscardedCacheFile = () => { cacheFilesDiscarded += 1; };
   const state = createNavigatorObservationState(
-    readCachedJsonFiles(extractionDir),
-    readCachedJsonFiles(readingDir),
+    readCachedJsonFiles(extractionDir, countDiscardedCacheFile),
+    readCachedJsonFiles(readingDir, countDiscardedCacheFile),
   );
   const priorPublication = previousSiteDataDir && existsSync(path.join(previousSiteDataDir, "procurement_documents.json"))
     ? readProcurementDocumentPublication(previousSiteDataDir)
@@ -925,6 +984,14 @@ export async function refreshOpenProcurementDocuments({
   const observedShards = new Map();
   const failures = [];
   const retained = [];
+  const shardsKept = { fetch_failure: 0, ocr_regression: 0 };
+  let documentsVerified = 0;
+  const admitObservedShard = (shardId, shard) => {
+    documentsVerified += Number(shard.observation?.verified_fetches) || 0;
+    const keptReason = priorShardKeptReason(priorShards.get(String(shardId)), shard);
+    if (keptReason) shardsKept[keptReason] += 1;
+    else if (observedShardReplacesPrior(shard)) observedShards.set(String(shardId), shard);
+  };
   const totalTargets = rfpIds.length + cityRecordTargets.length;
   let ocrPagesRun = 0;
   let tier2ModelCalls = 0;
@@ -937,6 +1004,7 @@ export async function refreshOpenProcurementDocuments({
     : DEFAULT_EXTRACTOR_VERSION;
   let ocrPagesFailed = 0;
   let ocrPagesDeferred = 0;
+  let ocrPagesGivenUp = 0;
   let ocrDocumentsPending = 0;
   let ocrElapsedMs = 0;
   const timedOcrPage = (page) => {
@@ -964,6 +1032,8 @@ export async function refreshOpenProcurementDocuments({
       ocrPagesRun += ocrResult.ocrPagesExecuted;
       ocrPagesFailed += ocrResult.ocrPagesFailed.length;
       ocrPagesDeferred += ocrResult.ocrPagesDeferred.length;
+      ocrPagesGivenUp += ocrResult.ocrPagesGivenUp.length;
+      cacheFilesDiscarded += ocrResult.cacheFilesDiscarded;
       if (ocrResult.extraction?.ocr_pending_pages?.length) ocrDocumentsPending += 1;
       return ocrResult.extraction;
     }
@@ -1009,9 +1079,7 @@ export async function refreshOpenProcurementDocuments({
           maxDocumentBytes,
           priorShards,
         });
-        for (const [rfpId, shard] of batchResult.shards) {
-          if (observedShardReplacesPrior(shard)) observedShards.set(String(rfpId), shard);
-        }
+        for (const [rfpId, shard] of batchResult.shards) admitObservedShard(rfpId, shard);
         for (const item of batchResult.retained || []) retained.push(item);
         for (const item of batchResult.failures) failures.push(item);
         if (offset + MAX_TARGET_RFX_IDS < rfpIds.length) await sleep(pauseMs);
@@ -1034,9 +1102,7 @@ export async function refreshOpenProcurementDocuments({
           maxDocumentBytes,
           priorShards,
         });
-        for (const [shardId, shard] of crResult.shards) {
-          if (observedShardReplacesPrior(shard)) observedShards.set(String(shardId), shard);
-        }
+        for (const [shardId, shard] of crResult.shards) admitObservedShard(shardId, shard);
         for (const item of crResult.retained || []) retained.push(item);
         for (const item of crResult.failures) failures.push(item);
         if (index + 1 < cityRecordTargets.length) await sleep(Math.min(pauseMs, 250));
@@ -1089,14 +1155,19 @@ export async function refreshOpenProcurementDocuments({
     }
 
     for (const extraction of state.extractions.values()) {
-      if (extraction.ocr_pending_pages?.length) continue;
+      if (isProvisionalExtraction(extraction)) continue;
       const digest = extraction.extraction_key.sha256;
       const keyDigest = sha256Hex(JSON.stringify(extraction.extraction_key));
-      writeFileSync(path.join(extractionDir, `${digest}--${keyDigest}.json`), stableJson(extraction));
+      writeCacheFile(path.join(extractionDir, `${digest}--${keyDigest}.json`), stableJson(extraction));
     }
     for (const reading of state.fact_projections.values()) {
       const keyDigest = sha256Hex(reading.cache_key);
-      writeFileSync(path.join(readingDir, `${keyDigest}.json`), stableJson(reading));
+      writeCacheFile(path.join(readingDir, `${keyDigest}.json`), stableJson(reading));
+    }
+
+    // Publishing now would only stamp the old readings with a new date.
+    if (!documentsVerified && !retained.length && failures.length) {
+      throw new Error(`no solicitation document could be fetched: ${failures.length} failure(s) across ${totalTargets} target(s)`);
     }
   }
 
@@ -1145,10 +1216,14 @@ export async function refreshOpenProcurementDocuments({
     ocr_pages_run: ocrPagesRun,
     ocr_pages_failed: ocrPagesFailed,
     ocr_pages_deferred: ocrPagesDeferred,
+    ocr_pages_given_up: ocrPagesGivenUp,
     ocr_documents_pending: ocrDocumentsPending,
     tier2_model_calls: tier2ModelCalls,
     tier2_facts_added: tier2FactsAdded,
     tier2_events_added: tier2EventsAdded,
+    cache_files_discarded: cacheFilesDiscarded,
+    shards_kept_after_fetch_failure: shardsKept.fetch_failure,
+    shards_kept_after_ocr_regression: shardsKept.ocr_regression,
     failure_count: failures.length,
     retained_documents: retained.length,
     retained,
@@ -1214,16 +1289,20 @@ async function runRefresh(options) {
   });
 }
 
-async function main() {
-  const options = parseArgs(process.argv.slice(2));
-  const summary = await runRefresh(options);
-  console.log(
-    `open procurement documents refresh: targets=${summary.targets_selected} `
+export function refreshSummaryLine(summary) {
+  return `open procurement documents refresh: targets=${summary.targets_selected} `
     + `observed=${summary.observed_shards} added=${summary.added_shards} `
     + `preserved=${summary.preserved_shards} subjects=${summary.total_subjects} `
     + `documents=${summary.coverage.documents} facts=${summary.coverage.facts} `
-    + `failures=${summary.failure_count}`,
-  );
+    + `ocr_run=${summary.ocr_pages_run} ocr_failed=${summary.ocr_pages_failed} `
+    + `ocr_deferred=${summary.ocr_pages_deferred} ocr_given_up=${summary.ocr_pages_given_up} `
+    + `ocr_documents_pending=${summary.ocr_documents_pending} `
+    + `failures=${summary.failure_count}`;
+}
+
+async function main() {
+  const options = parseArgs(process.argv.slice(2));
+  console.log(refreshSummaryLine(await runRefresh(options)));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

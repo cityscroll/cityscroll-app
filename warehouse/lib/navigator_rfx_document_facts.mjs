@@ -1259,6 +1259,64 @@ export function readNavigatorDocumentFacts({ document = {}, pages = [], pageCoun
   return Object.freeze(attachWorkSite(attachExplicitCostEstimate(projection, document, pages), document, pages));
 }
 
+/** Items matched by id: every text-layer item as it was, then the ones only OCR text yields. */
+function withOcrOnlyItems(textLayer = [], full = []) {
+  const known = new Set(textLayer.map((item) => item.id));
+  const added = full.filter((item) => !known.has(item.id))
+    .map((item) => Object.freeze({ ...item, text_source: "ocr" }));
+  return { added, items: added.length ? Object.freeze([...textLayer, ...added]) : textLayer };
+}
+
+/**
+ * Read a document that has OCR-applied pages twice, with and without the OCR
+ * text, so that OCR adds items and never changes or removes a text-layer one.
+ */
+function readWithOcrAdditions({ pages, ocrAppliedPages, ...input }) {
+  const applied = new Set(ocrAppliedPages);
+  const textLayer = readNavigatorDocumentFacts({
+    ...input,
+    pages: pages.map((page) => (applied.has(page.page_number)
+      ? { ...page, text: page.text_layer_text ?? "", ocr_required: true, ocr_attempted: false }
+      : page)),
+  });
+  const full = readNavigatorDocumentFacts({ ...input, pages });
+  const facts = withOcrOnlyItems(textLayer.facts, full.facts);
+  const events = withOcrOnlyItems(textLayer.events, full.events);
+  const sections = withOcrOnlyItems(textLayer.sections, full.sections);
+  // The document-level labels come from the text layer whenever it recognized the document.
+  const labels = textLayer.recognized_template ? textLayer : full;
+  const abstentions = withOcrOnlyItems(textLayer.abstentions, full.abstentions).items
+    .filter((item) => item.id !== "unrecognized-template" || !labels.recognized_template);
+  const roles = new Set([
+    ...textLayer.roles,
+    ...facts.added.map((fact) => fact.role),
+    ...sections.added.flatMap((section) => section.roles),
+    ...(events.added.length ? ["event_notice"] : []),
+  ]);
+  return Object.freeze({
+    ...labels,
+    roles: roles.size > textLayer.roles.length ? Object.freeze([...roles].sort()) : textLayer.roles,
+    container: textLayer.container || full.container,
+    unsectioned_pages: Object.freeze(labels.unsectioned_pages.filter((page) => (
+      !sections.added.some(({ pdf_pages: [first, last] }) => first <= page && page <= last)
+    ))),
+    sections: sections.added.length
+      ? Object.freeze([...sections.items].sort((left, right) => left.pdf_pages[0] - right.pdf_pages[0]))
+      : sections.items,
+    events: events.items,
+    facts: facts.items,
+    abstentions: Object.freeze(abstentions),
+  });
+}
+
+/**
+ * An extraction with OCR still to run, or whose label kept OCR from running,
+ * shares its key with the finished one, so neither it nor its reading is kept.
+ */
+export function isProvisionalExtraction(extraction) {
+  return Boolean(extraction?.ocr_pending_pages?.length || extraction?.ocr_label_skipped);
+}
+
 function projectionCacheKey(extractionKey = {}) {
   return JSON.stringify([
     extractionKey.sha256,
@@ -1307,21 +1365,23 @@ export function projectNavigatorDocumentFacts({
   ensureFactsState(state);
   const cacheKey = projectionCacheKey(extraction.extraction_key);
   const started = nowMilliseconds();
-  // Pending OCR shares its key with the finished extraction, so that reading
-  // is neither reused nor stored.
-  const pending = Boolean(extraction.ocr_pending_pages?.length);
-  const cached = pending ? undefined : state.fact_projections.get(cacheKey);
-  const projection = cached?.projection || readNavigatorDocumentFacts({
+  const provisional = isProvisionalExtraction(extraction);
+  const cached = provisional ? undefined : state.fact_projections.get(cacheKey);
+  const ocrAppliedPages = extraction.ocr_applied_pages || [];
+  const input = {
     document,
     pages: extraction.pages,
     pageCount: extraction.page_count,
     sha256: extraction.extraction_key.sha256,
-  });
+  };
+  const projection = cached?.projection || (ocrAppliedPages.length
+    ? readWithOcrAdditions({ ...input, ocrAppliedPages })
+    : readNavigatorDocumentFacts(input));
   const cacheHit = Boolean(cached);
   if (cacheHit) state.fact_cache_hits += 1;
   else state.fact_projection_runs += 1;
   const storedBytes = cached?.stored_bytes ?? Buffer.byteLength(JSON.stringify(projection));
-  if (!cached && !pending) state.fact_projections.set(cacheKey, Object.freeze({ cache_key: cacheKey, projection, stored_bytes: storedBytes }));
+  if (!cached && !provisional) state.fact_projections.set(cacheKey, Object.freeze({ cache_key: cacheKey, projection, stored_bytes: storedBytes }));
   const latencyMs = Math.max(0, nowMilliseconds() - started);
   const receipt = Object.freeze({
     rules_version: NAVIGATOR_DOCUMENT_FACTS_VERSION,
@@ -1332,7 +1392,7 @@ export function projectNavigatorDocumentFacts({
     stored_bytes: cacheHit ? 0 : storedBytes,
     projection_bytes: storedBytes,
     model_calls: 0,
-    ocr_pages_selected: 0,
+    ocr_pages_selected: ocrAppliedPages.length,
     section_count: projection.sections.length,
     event_count: projection.events.length,
     fact_count: projection.facts.length,

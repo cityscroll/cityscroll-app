@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -8,6 +8,7 @@ import {
   SELECTIVE_OCR_SCHEMA,
   assertOcrBinariesAvailable,
   mergeOcrPagesIntoExtraction,
+  ocrSinglePdfPage,
   runSelectiveOcrOnPdf,
   selectOcrCandidatePages,
 } from "../warehouse/lib/selective_ocr.mjs";
@@ -23,6 +24,10 @@ test("selectOcrCandidatePages skips drawings, photos, sign-in sheets, and generi
     "Round Addendum Job Aid updated",
     "ACM LBP Survey Report 85624B0007",
     "OB-144A Pre-Bid Presentation Slides",
+    "GI-CONS-9 Bid Package Drawings_All Sites",
+    "GI-CONS-4_6_7_8_9 Pre-Bid Presentation",
+    "Vendor Guide Transfer Data Between RFx Rounds",
+    "Site_Photos_Building 4",
   ]) {
     const res = selectOcrCandidatePages({ label, ocrRequiredPages: [1, 2, 3] });
     assert.equal(res.eligible, false, `expected ${label} to be skipped`);
@@ -255,4 +260,142 @@ test("assertOcrBinariesAvailable names the missing tool", () => {
     /pdftoppm/,
   );
   assertOcrBinariesAvailable({ pdftoppmBin: "pdftoppm", tesseractBin: "tesseract", execImpl });
+});
+
+test("a page is given up after three failed runs and is then neither attempted nor pending", () => {
+  withCacheDir((cacheDir) => {
+    const attempts = [];
+    const failPageTwo = ({ pageNumber }) => {
+      attempts.push(pageNumber);
+      if (pageNumber === 2) throw new Error("timeout");
+      return OCR_TEXT(pageNumber);
+    };
+    const runs = [1, 2, 3].map(() => runOcr(cacheDir, 2, { ocrPageImpl: failPageTwo }));
+    assert.deepEqual(attempts, [1, 2, 2, 2]);
+    assert.deepEqual(runs.map((run) => run.ocrPagesGivenUp), [[], [], [2]]);
+    assert.deepEqual(runs.map((run) => run.extraction.ocr_pending_pages), [[2], [2], []]);
+    assert.deepEqual(runs[2].ocrPagesFailed, [2]);
+
+    const fourth = runOcr(cacheDir, 2, { ocrPageImpl: failPageTwo });
+    assert.equal(attempts.length, 4);
+    assert.deepEqual(fourth.ocrPagesGivenUp, [2]);
+    assert.deepEqual(fourth.ocrPagesFailed, []);
+    assert.deepEqual(fourth.extraction.ocr_pending_pages, []);
+    assert.deepEqual(fourth.extraction.ocr_required_pages, [2]);
+
+    const cached = JSON.parse(readFileSync(path.join(cacheDir, `${"b".repeat(64)}.ocr.json`), "utf8"));
+    assert.equal(cached.schema, SELECTIVE_OCR_SCHEMA);
+    assert.deepEqual(cached.failed_attempts, { 2: 3 });
+  });
+});
+
+test("a cache file without failure counts stays valid, and a page that recovers drops its count", () => {
+  withCacheDir((cacheDir) => {
+    const cacheFile = path.join(cacheDir, `${"b".repeat(64)}.ocr.json`);
+    writeFileSync(cacheFile, JSON.stringify({ schema: SELECTIVE_OCR_SCHEMA, pages: { 1: OCR_TEXT(1) } }));
+    const first = runOcr(cacheDir, 2, { ocrPageImpl: () => { throw new Error("timeout"); } });
+    assert.deepEqual(first.ocrPagesFailed, [2]);
+    assert.deepEqual(first.extraction.ocr_applied_pages, [1]);
+    assert.deepEqual(JSON.parse(readFileSync(cacheFile, "utf8")).failed_attempts, { 2: 1 });
+
+    runOcr(cacheDir, 2);
+    assert.equal(Object.hasOwn(JSON.parse(readFileSync(cacheFile, "utf8")), "failed_attempts"), false);
+  });
+});
+
+test("three failures in a row end a document's run, and untried pages come first next time", () => {
+  withCacheDir((cacheDir) => {
+    const attempts = [];
+    const failing = ({ pageNumber }) => {
+      attempts.push(pageNumber);
+      throw new Error("timeout");
+    };
+    const first = runOcr(cacheDir, 5, { ocrPageImpl: failing });
+    assert.deepEqual(attempts, [1, 2, 3]);
+    assert.deepEqual(first.ocrPagesFailed, [1, 2, 3]);
+    assert.deepEqual(first.ocrPagesDeferred, [4, 5]);
+
+    attempts.length = 0;
+    const second = runOcr(cacheDir, 5, {
+      ocrPageImpl: ({ pageNumber }) => { attempts.push(pageNumber); return OCR_TEXT(pageNumber); },
+    });
+    assert.deepEqual(attempts, [4, 5, 1, 2, 3]);
+    assert.deepEqual(second.extraction.ocr_pending_pages, []);
+  });
+});
+
+test("a success between failures resets the consecutive-failure stop", () => {
+  withCacheDir((cacheDir) => {
+    const res = runOcr(cacheDir, 6, {
+      ocrPageImpl: ({ pageNumber }) => {
+        if (pageNumber !== 3) throw new Error("timeout");
+        return OCR_TEXT(pageNumber);
+      },
+    });
+    assert.deepEqual(res.ocrPagesFailed, [1, 2, 4, 5, 6]);
+    assert.deepEqual(res.ocrPagesDeferred, []);
+  });
+});
+
+test("a truncated OCR cache file is discarded and rebuilt", () => {
+  withCacheDir((cacheDir) => {
+    const cacheFile = path.join(cacheDir, `${"b".repeat(64)}.ocr.json`);
+    runOcr(cacheDir, 2);
+    writeFileSync(cacheFile, readFileSync(cacheFile, "utf8").slice(0, 60));
+    const deferred = runOcr(cacheDir, 2, { shouldContinue: () => false });
+    assert.equal(deferred.cacheFilesDiscarded, 1);
+    assert.equal(existsSync(cacheFile), false);
+    const rebuilt = runOcr(cacheDir, 2);
+    assert.equal(rebuilt.cacheFilesDiscarded, 0);
+    assert.equal(rebuilt.ocrPagesExecuted, 2);
+  });
+});
+
+test("the OCR cache is replaced by rename, never rewritten in place", () => {
+  withCacheDir((cacheDir) => {
+    const cacheFile = path.join(cacheDir, `${"b".repeat(64)}.ocr.json`);
+    runOcr(cacheDir, 2, { maxNewPages: 1 });
+    const before = statSync(cacheFile).ino;
+    runOcr(cacheDir, 2, { maxNewPages: 1 });
+    assert.notEqual(statSync(cacheFile).ino, before);
+    assert.deepEqual(readdirSync(cacheDir), [path.basename(cacheFile)]);
+  });
+});
+
+test("a document skipped by its label is marked, and an unflagged one is not", () => {
+  withCacheDir((cacheDir) => {
+    const skipped = runOcr(cacheDir, 1, { label: "Site Photos" });
+    assert.equal(skipped.extraction.ocr_label_skipped, true);
+    const clean = runOcr(cacheDir, 1, {
+      label: "Site Photos",
+      extraction: { status: "ok", pages: [{ page_number: 1, text: "Readable page.", ocr_required: false }] },
+    });
+    assert.equal(clean.extraction.ocr_label_skipped, undefined);
+  });
+});
+
+test("only a page whose text came from OCR counts as OCR-applied", () => {
+  const header = "Attachment A: existing conditions";
+  const { extraction } = mergeOcrPagesIntoExtraction({
+    pages: [
+      { page_number: 1, text: "", ocr_required: true },
+      { page_number: 2, text: header, ocr_required: true },
+      { page_number: 3, text: header, ocr_required: true },
+    ],
+  }, { 1: "", 2: "", 3: "Existing conditions report for the garage roof." });
+  assert.deepEqual(extraction.ocr_applied_pages, [3]);
+  assert.deepEqual(extraction.ocr_required_pages, [1, 2]);
+  assert.equal(extraction.pages[1].text, header);
+  assert.equal(extraction.pages[2].text_layer_text, header);
+});
+
+test("a render that exits cleanly without an image is an error, not an empty page", () => {
+  withCacheDir((dir) => {
+    const noImage = path.join(dir, "pdftoppm");
+    writeFileSync(noImage, "#!/bin/sh\nexit 0\n", { mode: 0o755 });
+    assert.throws(
+      () => ocrSinglePdfPage({ pdfPath: path.join(dir, "source.pdf"), pageNumber: 4, pdftoppmBin: noImage, tesseractBin: noImage }),
+      /no image for page 4/,
+    );
+  });
 });
