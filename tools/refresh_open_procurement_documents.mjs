@@ -389,6 +389,12 @@ function firstEventOfType(row, type) {
   return null;
 }
 
+/** Two `local` values name different dates. A day with no stated time covers every time on that day. */
+function isAnotherDate(left, right) {
+  if (left.slice(0, 10) !== right.slice(0, 10)) return true;
+  return left.length > 10 && right.length > 10 && left !== right;
+}
+
 function selectEvent(rows, type) {
   const matches = [];
   for (const row of rows) {
@@ -405,7 +411,7 @@ function selectEvent(rows, type) {
   }
   const current = matches[currentIndex];
   const superseded = matches
-    .filter((item, index) => index !== currentIndex && item.event.local !== current.event.local)
+    .filter((item, index) => index !== currentIndex && isAnotherDate(item.event.local, current.event.local))
     .map((item) => ({
       type,
       local: item.event.local,
@@ -1126,6 +1132,7 @@ export async function refreshOpenProcurementDocuments({
             pages,
             existingFacts: row.facts || [],
             existingEvents: row.events || [],
+            existingAbstentions: row.abstentions || [],
             ollamaUrl: tier2OllamaUrl,
             model: tier2Model,
             cacheDir: tier2CacheDir,
