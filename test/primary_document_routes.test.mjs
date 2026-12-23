@@ -1399,7 +1399,8 @@ test("Browse landing counts are labeled with source dates without coverage cavea
   assert.equal(people.children[0].route, "/browse/people/");
   assert.equal(people.children[1].route, "/browse/staffing/");
   const html = renderBrowseLanding(landing);
-  assert.match(html, /Updated 2026-08-03/);
+  assert.match(html, /datetime="2026-08-03"/);
+  assert.match(html, /Aug 3/);
   assert.match(html, /class="browse-source-action" href="\/browse\/contracts\/"/);
   assert.match(html, /class="browse-source-pill"/);
   assert.doesNotMatch(html, /◆|Official data from|Update date unavailable|data-browse-explore-connections/);

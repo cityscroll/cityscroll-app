@@ -1453,13 +1453,55 @@ export function browseObjectIsReady(card) {
   return typeof card?.count === "number" && Number.isFinite(card.count) && card.count > 0;
 }
 
-function browseSourceTrail(sources) {
-  const parts = String(sources || "").split(" · ").map((part) => part.trim()).filter(Boolean);
+const MONTH_DAY_LABELS = Object.freeze(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]);
+// Grey chips that only restate the card (or a sibling already named by it).
+const REDUNDANT_SOURCE_PILLS = new Set(["agency records", "property records", "agency rules"]);
+const STALE_COLLECTION_DAYS = 3;
+
+function sourcePillRepeatsCard(part, card) {
+  const pill = String(part || "").trim().toLowerCase();
+  const label = String(card?.label || "").trim().toLowerCase();
+  if (!pill) return true;
+  if (REDUNDANT_SOURCE_PILLS.has(pill)) return true;
+  if (!label) return false;
+  return pill === label || pill === `${label} records` || pill === `${label} rules`;
+}
+
+function browseSourceTrail(sources, card) {
+  const parts = String(sources || "").split(" · ").map((part) => part.trim()).filter((part) => part && !sourcePillRepeatsCard(part, card));
   if (!parts.length) return "";
   const pills = parts
     .map((part) => `<span class="browse-source-pill">${esc(part)}</span>`)
     .join("");
   return `<p class="browse-source-trail" data-browse-source-trail>${pills}</p>`;
+}
+
+function calendarDaySpan(earlier, later) {
+  const start = Date.parse(`${earlier}T00:00:00Z`);
+  const end = Date.parse(`${later}T00:00:00Z`);
+  if (!Number.isFinite(start) || !Number.isFinite(end)) return null;
+  return Math.round((end - start) / 86400000);
+}
+
+function monthDayLabel(value) {
+  const day = isoDay(value);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day || "");
+  if (!match) return "";
+  const month = MONTH_DAY_LABELS[Number(match[2]) - 1];
+  if (!month) return "";
+  return `${month} ${Number(match[3])}`;
+}
+
+function browseCardDateHtml(asOf, referenceDay) {
+  const day = isoDay(asOf);
+  const label = monthDayLabel(day);
+  if (!label) return "";
+  const age = referenceDay ? calendarDaySpan(day, referenceDay) : 0;
+  const stale = age != null && age > STALE_COLLECTION_DAYS;
+  if (stale) {
+    return `<p class="browse-source-asof" style="margin:0 0 5px"><time class="browse-card-date browse-card-date-stale" datetime="${esc(day)}" data-browse-stale="true" style="display:inline-block;padding:1px 7px;border-radius:999px;background:#f6e2b3;color:#6a4b12;font-weight:700">${esc(label)}</time></p>`;
+  }
+  return `<p class="browse-source-asof" style="margin:0 0 5px"><time class="browse-card-date" datetime="${esc(day)}" style="color:var(--muted);font-weight:500">${esc(label)}</time></p>`;
 }
 
 function browseLandingAction(child) {
@@ -1486,6 +1528,10 @@ function browseFreshnessFooter(landing) {
 }
 
 export function renderBrowseLanding(landing, options = {}) {
+  // Static documents have no live clock. Freshness is measured against an
+  // injected day when the caller has one, otherwise the newest snapshot on
+  // the page, so a rebuild does not change with the wall clock.
+  const referenceDay = isoDay(options.today || options.asOf) || landing?.newestSnapshot || "";
   const cards = (landing?.cards || []).filter(browseObjectIsReady).map((card) => {
     const facts = Array.isArray(card.facts) && card.facts.length
       ? card.facts
@@ -1497,14 +1543,17 @@ export function renderBrowseLanding(landing, options = {}) {
       .map((fact) => `${Number(fact.value).toLocaleString("en-US")} ${fact.label}${fact.asOf ? ` as of ${esc(fact.asOf)}` : ""}`)
       .join(" · ");
     const childLinks = (card.children || []).map((child) => browseLandingAction(child)).join("");
-    return `<article class="browse-source-card" id="source-${esc(card.facet)}">
+    const dateHtml = browseCardDateHtml(card.asOf, referenceDay);
+    return `<article class="browse-source-card" id="source-${esc(card.facet)}" style="display:flex;flex-direction:column;height:100%">
       ${primary ? `<p class="browse-source-count">${esc(primary)}</p>` : ""}
       <h3>${esc(card.label)}</h3>
       <p class="browse-source-description">${esc(card.description)}</p>
-      ${browseSourceTrail(card.sources)}
+      ${browseSourceTrail(card.sources, card)}
       ${card.filters ? `<p class="browse-source-filters" data-browse-family-filters="${esc(card.id)}">${esc(card.filters)}</p>` : ""}
-      ${card.asOf ? `<p class="browse-source-asof">${staticFact({ label: `Updated ${card.asOf}`, className: "browse-card-date", escape: esc })}</p>` : ""}
-      <div class="browse-source-actions">${childLinks}</div>
+      <div class="browse-source-foot" style="margin-top:auto">
+        ${dateHtml}
+        <div class="browse-source-actions">${childLinks}</div>
+      </div>
     </article>`;
   }).join("");
   const cardGrid = cards ? `<div class="browse-source-grid">${cards}</div>` : "";
