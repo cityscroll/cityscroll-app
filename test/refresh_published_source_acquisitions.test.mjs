@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { loadSourceContracts } from "../tools/source_contracts.mjs";
+import { advanceServedSbsPin, PIN_SCHEMA } from "../tools/hydrate_org_entity_geo_release.mjs";
+import { buildDirectory, MANIFEST_PATH, SBS_MIN_ROWS } from "../warehouse/lib/sbs_certified_business_directory.mjs";
 import {
   acquisitionPreparationFailure,
   preparePublishedSourceAcquisitions,
@@ -18,6 +20,85 @@ const FETCHED_AT = "2026-12-22T05:24:37.041Z";
 const NOW = "2026-12-22T10:30:00.000Z";
 const RELEASE = "contracts-nycha-awarded-contracts@20261222T000000Z-d0ff2994b683";
 const YEAR_SHA = "d0ff2994b683".padEnd(64, "0");
+
+test("a due fenced SBS release is rebuilt once and the pin follows the verified served generation", async () => {
+  const artifact = loadSourceContracts().first_class_artifacts.find(({ id }) => id === "sbs-certified-businesses");
+  const registry = loadSourceContracts();
+  const r2Registry = JSON.parse(readFileSync(join(ROOT, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
+  const previous = "2026-11-27T13:53:11.670Z";
+  const rows = Array.from({ length: SBS_MIN_ROWS }, (_, index) => ({
+    account_number: String(index + 1),
+    vendor_formal_name: "Fixture Company",
+    certification: index % 2 === 0 ? "MBE" : "WBE",
+  }));
+  const built = buildDirectory(rows, {
+    collected_at: previous, rows_updated_at: previous, publisher_row_count: rows.length,
+  });
+  const digest = (body) => createHash("sha256").update(body).digest("hex");
+  const release = "sbs-certified-businesses@previous";
+  const nextRelease = "sbs-certified-businesses@next";
+  const nextManifest = { ...built.manifest, collected_at: NOW };
+  const oldManifest = built.files.get(MANIFEST_PATH);
+  let servedRelease = release;
+  let moveShard = false;
+  const fetchImpl = async (url) => {
+    const path = new URL(url).pathname.slice(1);
+    const oldObject = path === "data/objects/" + digest(oldManifest);
+    const body = oldObject ? oldManifest
+      : path === MANIFEST_PATH && servedRelease === nextRelease ? JSON.stringify(nextManifest)
+        : built.files.get(path);
+    if (!body) return new Response(null, { status: 404 });
+    return new Response(body, { headers: {
+      "x-cityscroll-data-plane": "r2-group-head",
+      "x-cityscroll-data-release": moveShard && path.endsWith("rows-000.json") ? release : servedRelease,
+      etag: '"' + digest(body) + '"',
+    } });
+  };
+  await withTempDir("served-sbs-refresh", async (root) => {
+    const manifestFile = join(root, artifact.public_artifact_path);
+    assert.equal(existsSync(manifestFile), false);
+    let acquisitions = 0;
+    const options = {
+      root, now: NOW, registry, r2Registry, fetchImpl,
+      run(_registry, { artifactIds }) {
+        acquisitions += 1;
+        assert.deepEqual(artifactIds, [artifact.id]);
+        assert.equal(JSON.parse(readFileSync(manifestFile, "utf8")).collected_at, previous);
+        writeFileSync(manifestFile, JSON.stringify(nextManifest));
+        return { status: "succeeded", commands: [{ status: "succeeded" }] };
+      },
+    };
+    const prepared = await preparePublishedSourceAcquisitions({ ...options, entityGeo: true });
+    assert.equal(prepared[0].status, "ready");
+    const catalog = await preparePublishedSourceAcquisitions({ ...options, skipFencedSbs: true });
+    assert.equal(catalog.find(({ dataset_id }) => dataset_id === artifact.id).status, "owned_by_other_publisher");
+    assert.equal(acquisitions, 1);
+
+    const pinPath = join(root, "pin.json");
+    const oldPin = JSON.stringify({ schema: PIN_SCHEMA, datasets: [{
+      dataset_id: artifact.id,
+      release_id: "previous",
+      files: [{ path: artifact.public_artifact_path, sha256: digest(oldManifest), bytes: Buffer.byteLength(oldManifest) }],
+    }] });
+    writeFileSync(pinPath, oldPin);
+    const pinOptions = { root, pinPath, fetchImpl };
+    assert.equal(await advanceServedSbsPin(pinOptions), false, "a local rebuild alone cannot move the pin");
+    servedRelease = nextRelease;
+    moveShard = true;
+    await assert.rejects(advanceServedSbsPin(pinOptions), /SBS release member is missing or moved/);
+    assert.equal(readFileSync(pinPath, "utf8"), oldPin);
+    moveShard = false;
+    assert.equal(await advanceServedSbsPin(pinOptions), true);
+    const [pin] = JSON.parse(readFileSync(pinPath, "utf8")).datasets;
+    assert.equal(pin.release_id, "next");
+    assert.equal(pin.files.length, built.files.size);
+    assert.equal(pin.files[0].sha256, digest(JSON.stringify(nextManifest)));
+    assert.equal(await advanceServedSbsPin(pinOptions), false, "verified pin adoption is idempotent");
+    const withinCadence = await preparePublishedSourceAcquisitions({ ...options, entityGeo: true });
+    assert.equal(withinCadence[0].status, "not_due");
+    assert.equal(acquisitions, 1);
+  });
+});
 
 test("a group-head-served active release is read", async () => {
   const payload = {

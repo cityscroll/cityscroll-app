@@ -743,6 +743,15 @@ test("the daily tail commits only scoped complete outputs and retains the replac
       if (!process.argv.includes("--disposable-tree")) process.exit(1);
       console.log("hydrated for Git verification");
     `);
+    const sbsPin = "ops/first-class-refresh/org-entity-geo-release-pin.json";
+    put(sbsPin, '{"release":"previous"}');
+    put("tools/hydrate_org_entity_geo_release.mjs", `
+      import { writeFileSync } from "node:fs";
+      if (!process.argv.includes("--advance-served-sbs-pin") || !process.argv.includes("--disposable-tree")) process.exit(2);
+      if (process.env.FIXTURE_VINTAGE === "second") {
+        writeFileSync(${JSON.stringify(sbsPin)}, '{"release":"current"}');
+      }
+    `);
     put("warehouse/scripts/checkbook_contracts.mjs", `
       if (process.argv.includes("--check")) console.error("graph mismatch on pinned input");
       process.exit(1);
@@ -860,6 +869,7 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     assert.equal(secondReceipt.published_count, 1);
     assert.deepEqual(secondReceipt.prior_runs.map(({ run_id }) => run_id), [firstReceipt.run.run_id]);
     assert.equal(JSON.parse(git(f.work, "show", `${dataCommit}:${pinWorker}`)).vintage, "second");
+    assert.equal(JSON.parse(git(f.work, "show", `${dataCommit}:${sbsPin}`)).release, "current");
     // A refused agency generation is put back before the rebuild's test
     // families read the tree, and an unchanged lockfile is not reinstalled.
     assert.equal(readFileSync(rebuildAgency, "utf8"), '{"vintage":"same"}');
@@ -932,6 +942,10 @@ test("a partial warehouse refresh stages generated source-health dependents and 
       put(path, "stale-dependent\n");
     }
     put("tools/hydrate_r2_inputs.mjs", "");
+    put("ops/first-class-refresh/org-entity-geo-release-pin.json", '{"release":"current"}');
+    put("tools/hydrate_org_entity_geo_release.mjs", `
+      if (!process.argv.includes("--advance-served-sbs-pin") || !process.argv.includes("--disposable-tree")) process.exit(2);
+    `);
     put("tools/build_shared_procurement_read_model.mjs", "");
     // The agency cohort is accepted only after the pinned-release checks. This
     // fixture's partial gap is in source health, so those checks stay healthy.

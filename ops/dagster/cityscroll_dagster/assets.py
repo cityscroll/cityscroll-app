@@ -1161,6 +1161,11 @@ def cohort_land_use(context: AssetExecutionContext) -> MaterializeResult:
 # is therefore present before it runs.
 ENTITY_GEO_COHORT_BUILDERS: list[list[str]] = [
     [
+        "tools/refresh_published_source_acquisitions.mjs",
+        ".artifacts/dagster-entity-geo-source-acquisitions.json",
+        "--entity-geo",
+    ],
+    [
         "tools/hydrate_served_register_release.mjs",
         "--disposable-tree",
         "--register", "irs_eo_bmf_ny",
@@ -1250,7 +1255,7 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
         receipt_path = ".artifacts/dagster-published-source-acquisitions.json"
         (workspace / receipt_path).unlink(missing_ok=True)
         prepared = run_step(
-            [node, "tools/refresh_published_source_acquisitions.mjs", receipt_path],
+            [node, "tools/refresh_published_source_acquisitions.mjs", receipt_path, "--catalog"],
             cwd=workspace,
             env=env,
         )

@@ -82,10 +82,11 @@ jobs:
         with:
           node-version: 22
       - name: Compute the current first-class freshness report
-        # Read-only against whatever main already has committed: no acquisition
-        # runs here, only the age math against the declared registry.
-        run: node tools/first_class_refresh.mjs --write-report
-      - name: Name every artifact past its warning age but not yet stale
+        # Read published artifacts without running publisher acquisition.
+        run: |
+          node tools/procurement_group_vintage.mjs --served-only --write .artifacts/served-vintages.json
+          node tools/first_class_refresh.mjs --write-report --served-vintages .artifacts/served-vintages.json
+      - name: Find unknown ages and artifacts approaching their freshness limit
         run: node tools/first_class_freshness_warning_alert.mjs --write-findings
       - name: Deliver the owner alert
         env:

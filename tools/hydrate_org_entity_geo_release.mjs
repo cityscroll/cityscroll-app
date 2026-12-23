@@ -7,6 +7,12 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  PUBLISHED_ACQUISITION_SOURCES,
+  readPublishedAcquisition,
+  readVerifiedSbsDirectory,
+} from "./lib/published_source_acquisition.mjs";
+import { splicePinDataset } from "./lib/linked_release_generation.mjs";
 
 export const PIN_SCHEMA = "cityscroll.org_entity_geo_release_pin.v1";
 export const RECEIPT_SCHEMA = "cityscroll.org_entity_geo_release_input_receipt.v1";
@@ -128,6 +134,44 @@ async function readPinnedFile(fetchImpl, origin, dataset, file) {
   return { path, bytes: pathHit.body, source: "path", sha256: expected };
 }
 
+// The scheduled publication is authoritative. Adopt a newer SBS generation
+// only after its served manifest and every member verify against one release.
+export async function advanceServedSbsPin({ root, pinPath = DEFAULT_PIN, origin, fetchImpl = globalThis.fetch }) {
+  const { datasetId } = PUBLISHED_ACQUISITION_SOURCES["sbs-certified-business-list"];
+  const { MANIFEST_PATH } = await import("../warehouse/lib/sbs_certified_business_directory.mjs");
+  const publicPath = "site/" + MANIFEST_PATH;
+  const path = resolve(root, pinPath);
+  const pinText = readFileSync(path, "utf8");
+  const pin = JSON.parse(pinText);
+  const prior = pin.datasets?.find((dataset) => dataset.dataset_id === datasetId);
+  const priorFile = prior?.files.find((file) => file.path === publicPath);
+  if (pin.schema !== PIN_SCHEMA || !priorFile) throw dataError("missing SBS release pin");
+  const base = origin || pin.origin || "https://cityscroll.org";
+  const active = await readPublishedAcquisition({
+    public_artifact_path: publicPath,
+    source_contract_id: "sbs-certified-business-list",
+  }, datasetId, { origin: base, fetchImpl });
+  if (!active?.receipt) throw dataError("could not verify the served SBS release");
+  if (active.digest === priorFile.sha256) return false;
+  const baseline = await readPinnedFile(fetchImpl, base.replace(/\/$/, ""), prior, priorFile);
+  const priorCollected = Date.parse(JSON.parse(baseline.bytes.toString("utf8")).collected_at);
+  if (!Number.isFinite(priorCollected)) throw dataError("SBS pin has no collection timestamp");
+  if (Date.parse(active.receipt.observed_at) <= priorCollected) return false;
+
+  const files = await readVerifiedSbsDirectory(active, { origin: base, fetchImpl });
+  const next = splicePinDataset(pinText, datasetId, {
+    ...prior,
+    release_id: active.release.slice(datasetId.length + 1),
+    files: [...files].map(([member, bytes]) => ({
+      path: "site/" + member, sha256: sha256(bytes), bytes: bytes.length,
+    })),
+  });
+  if (!next) throw dataError("could not replace the SBS pin row");
+  for (const [member, bytes] of files) writeBytes(root, "site/" + member, bytes);
+  writeFileSync(path, next);
+  return true;
+}
+
 export async function hydrateOrgEntityGeoRelease({
   root,
   pinPath = DEFAULT_PIN,
@@ -233,6 +277,7 @@ function parseArgs(argv) {
     const token = argv[i];
     if (token === "--fixtures") args.fixtures = true;
     else if (token === "--disposable-tree") args.disposableTree = true;
+    else if (token === "--advance-served-sbs-pin") args.advanceSbsPin = true;
     else if (token === "--source-dir") args.sourceDir = argv[++i];
     else if (token === "--pin") args.pin = argv[++i];
     else if (token === "--origin") args.origin = argv[++i];
@@ -247,6 +292,12 @@ function parseArgs(argv) {
 async function main(argv = process.argv.slice(2)) {
   const args = parseArgs(argv);
   const root = resolve(args.sourceDir || ROOT);
+  if (args.advanceSbsPin) {
+    if (!args.disposableTree || args.fixtures) throw usageError("SBS pin advancement requires a disposable release checkout");
+    const advanced = await advanceServedSbsPin({ root, pinPath: args.pin, origin: args.origin });
+    console.log(advanced ? "Advanced the SBS pin to the verified served release." : "The SBS pin is current.");
+    return;
+  }
   const receipt = await hydrateOrgEntityGeoRelease({
     root,
     pinPath: args.pin || DEFAULT_PIN,

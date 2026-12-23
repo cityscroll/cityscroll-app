@@ -2239,7 +2239,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/publish_data_release.mjs",
       "symbol": "main",
-      "code_digest": "596b5f582b2d0e469cf0abc9d7c5cb83ba54ff476bfeb70d6e123496957ec087"
+      "code_digest": "e23aade3a7f7284eb310a4593cb7d096c20db01d38efb72d4ffbd93557e51f01"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2281,7 +2281,7 @@
       "expires_at": "2027-12-31",
       "path": "tools/publish_data_release.mjs",
       "symbol": "<module>",
-      "code_digest": "237e621185691d5e5ec5bf1c88e8223ec3b50388f8d284585659c9f497e7e338"
+      "code_digest": "f957d63b81c02d930002c9e71be86d6834587c085053336437deab9b176a4b25"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3555,6 +3555,53 @@
       "path": "warehouse/scripts/abo_awards.mjs",
       "symbol": "loadLive",
       "code_digest": "d111338b76e99f30b1aefb45904e318415b55bebb4230192812747f3fbe2d92b"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/first_class_refresh.mjs",
+      "symbol": "buildFirstClassFreshnessReport",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_artifacts": 61,
+        "unit": "declared first-class artifact records per report"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "The report orders the fixed contract registry by artifact path for stable output. Five runs over the full registry and hydrated inputs had a median below 30 ms, including reading the local artifacts.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "f31c3225c1613da12d5b1ed012e74528d5bee089cfdb272e49a667a045c206a9",
+          "revisions": {
+            "incumbent": "676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
+            "candidate": "SBS served refresh"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 112.953125,
+          "samples": [
+            45.99708299999999,
+            29.587457999999998,
+            32.92791600000001,
+            26.916832999999997,
+            26.04845800000001
+          ],
+          "median": 29.587457999999998
+        }
+      },
+      "evidence_digest": "00aa9bfc02c149a0f03453d433768480b3f5a90f088b25e3ef85e97cb0c96b1e",
+      "code_digest": "7baeadd4dddd0a8b74a1c73136f9df730e710c5e1e75b3bd80cf3a5c1bd8c5cf",
+      "recheck_trigger": {
+        "metric": "first-class registry artifact count",
+        "threshold": 61,
+        "action": "Measure again when the registry exceeds this count."
+      }
     }
   ]
 }

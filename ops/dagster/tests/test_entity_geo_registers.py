@@ -206,6 +206,13 @@ class EntityGeoRegisterTests(unittest.TestCase):
         missing = [alias for alias, present in self.offered.items() if not present]
         self.assertEqual(missing, [], f"entity_geo aliases absent when the publisher ran: {missing}")
 
+    def test_cohort_prepares_the_served_sbs_directory_before_offering_it(self) -> None:
+        self._seed_checkout_inputs()
+        result = self._run_cohort()
+        self.assertIn("tools/refresh_published_source_acquisitions.mjs", [argv[0] for argv in self.commands])
+        _, publish = self._run_publish(result.metadata)
+        publish.assert_called_once()
+
     def test_irs_register_equals_the_served_release(self) -> None:
         self._seed_checkout_inputs()
         self._run_cohort()
