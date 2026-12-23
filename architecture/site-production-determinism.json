@@ -790,6 +790,7 @@
     "site/vendor_capability_page.mjs",
     "site/vendor_document.mjs",
     "site/vendor_footprint.mjs",
+    "site/vendor_lobbying_sections.mjs",
     "site/vendor_phase_spine.mjs",
     "site/vendor_search_producer.mjs",
     "site/vendor_stem.mjs",

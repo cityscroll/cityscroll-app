@@ -23,6 +23,7 @@ import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
 import { procurementVendorFollowHref } from "./procurement_document.mjs";
 import { vendorFootprintScopeHref } from "./vendor_footprint.mjs";
 import { vendorStem, vendorStemMatchKey } from "./vendor_stem.mjs";
+import { renderVendorCouncilFunding, renderVendorLobbyingFilings } from "./vendor_lobbying_sections.mjs";
 import defaultDosVendorLookup from "./data/dos_entities_vendor_lookup.json" with { type: "json" };
 
 export const VENDOR_DOCUMENT_SCHEMA = "cityscroll.vendor_document.v1";
@@ -203,6 +204,11 @@ function withVendorEvidence(view, evidence) {
     } } : {}),
     ...(evidence.doing_business ? { doing_business: evidence.doing_business } : {}),
     ...(evidence.campaign_finance ? { campaign_finance: evidence.campaign_finance } : {}),
+    ...(evidence.lobbying ? {
+      lobbying: evidence.lobbying,
+      ...(evidence.lobbying.match_label ? { name_match: evidence.lobbying.match_label } : {}),
+    } : {}),
+    ...(evidence.council_funding ? { council_funding: evidence.council_funding } : {}),
   };
 }
 
@@ -388,7 +394,8 @@ export function renderVendorHero(view) {
     }], { ariaLabel: "Vendor actions", extraClass: "civic-object-actions" })
     : "";
   const lede = view.state === "available" ? `<p class="node-lede">${esc(vendorSubtitle(view))}</p>` : "";
-  return `<header class="node-hero civic-object-hero vendor-hero"><p class="node-kicker civic-object-kicker">Vendor</p><h1>${esc(view.name)}</h1>${lede}${actions}</header>`;
+  const match = view.name_match ? `<p class="vendor-name-match">${esc(view.name_match)}</p>` : "";
+  return `<header class="node-hero civic-object-hero vendor-hero"><p class="node-kicker civic-object-kicker">Vendor</p><h1>${esc(view.name)}</h1>${match}${lede}${actions}</header>`;
 }
 
 export function renderVendorKpis(view) {
@@ -465,7 +472,7 @@ export function renderVendorEvidence(view) {
     exportClass: "vendor_public_filings",
     body: `<ul class="node-record-list">${mwbe}${doing}${cfb}</ul>`,
   }) : "";
-  return money + sources;
+  return money + sources + renderVendorLobbyingFilings(view) + renderVendorCouncilFunding(view);
 }
 
 export function renderVendorContracts(view) {

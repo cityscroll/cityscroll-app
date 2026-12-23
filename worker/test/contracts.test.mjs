@@ -3,6 +3,11 @@ import { test } from "node:test";
 
 import { buildAnalyticalProjectionShardArtifacts } from "../../site/analytical_projection_shards.mjs";
 import { handleContractsBrowse } from "../src/contracts.mjs";
+import {
+  councilFundingShardPath,
+  LOBBYING_LINKS_PATH,
+  lobbyingShardPath,
+} from "../src/lib/vendor_document_evidence.mjs";
 
 const request = (query) => new Request(`https://api.cityscroll.org/contracts?${query}`);
 const asOf = "2026-12-15";
@@ -89,7 +94,13 @@ test("vendor-specific Contracts HTTP adds exact fallback facts and independent p
   assert.equal(evidence.doing_business.start_date, "2020-02-01");
   assert.equal(new URL(evidence.doing_business.source_url).searchParams.get("organization_name"), "North Coast LLC");
   assert.equal(new URL(evidence.campaign_finance.source_url).searchParams.get("c_code"), "LLC");
-  assert.deepEqual(reads.sort(), Object.keys(documents).sort());
+  assert.equal(evidence.lobbying, null);
+  assert.equal(evidence.council_funding, null);
+  assert.deepEqual(reads.sort(), [
+    ...Object.keys(documents),
+    LOBBYING_LINKS_PATH,
+    councilFundingShardPath("NORTH COAST"),
+  ].sort());
 });
 
 test("regular browse skips enrichment and vendor reads survive missing or ambiguous evidence", async () => {
@@ -112,6 +123,8 @@ test("regular browse skips enrichment and vendor reads survive missing or ambigu
   assert.equal(body.vendor_evidence.payments, null);
   assert.equal(body.vendor_evidence.doing_business, null);
   assert.equal(body.vendor_evidence.campaign_finance, null);
+  assert.equal(body.vendor_evidence.lobbying, null);
+  assert.equal(body.vendor_evidence.council_funding, null);
 });
 
 test("vendor fallback reads each published registration shard and refuses an incomplete snapshot", async (t) => {
@@ -142,4 +155,89 @@ test("vendor fallback reads each published registration shard and refuses an inc
   assert.equal(body.registered_fallback, null);
   assert.equal(body.registered_fallback_unavailable, true);
   assert.ok(body.vendor_evidence.payments, "the independent spending snapshot can still be read");
+});
+
+test("vendor evidence reads a linked lobbying record and the Council funding shard", async () => {
+  const stem = "NORTH COAST";
+  const links = {
+    schema: "cityscroll.lobbying_client_vendor_links.v1",
+    links: [{
+      org_key: "HARBOR ARTS CTR",
+      vendor_stem: stem,
+      method: "org_name_key_v1",
+      lobbying_client_name: "Common Ground Management d/b/a Breaking Ground Management",
+      vendor_name: "North Coast LLC",
+    }],
+  };
+  const shard = {
+    schema: "cityscroll.lobbying_filings_shard.v1",
+    organizations: {
+      "HARBOR ARTS CTR": [
+        {
+          report_year: "2024",
+          compensation_total: "100.50",
+          lobbyist_name: "Harbor Strategies LLC",
+          lobbyist_typed_targets: [
+            { kind: "agency", agency: { canonical_id: "parks", canonical_name: "Department of Parks and Recreation" } },
+            { kind: "council_member", person: { key: "ADA" } },
+          ],
+          periodic_typed_targets: [],
+          lobbyist_subjects: [{ key: "local_legislation" }],
+          periodic_subjects: [{ key: "budget" }],
+        },
+        {
+          report_year: "2024",
+          compensation_total: "10",
+          lobbyist_name: "North Advisors",
+          lobbyist_typed_targets: [],
+          periodic_typed_targets: [],
+          lobbyist_subjects: [],
+          periodic_subjects: [],
+        },
+        {
+          report_year: "2021",
+          compensation_total: null,
+          lobbyist_name: "Harbor Strategies LLC",
+          lobbyist_typed_targets: [],
+          periodic_typed_targets: [],
+          lobbyist_subjects: [],
+          periodic_subjects: [],
+        },
+      ],
+      "OTHER ORG": [{ report_year: "2024", compensation_total: "9", lobbyist_name: "Elsewhere" }],
+    },
+  };
+  const funding = [
+    { org_key: "OTHER", fiscal_year: 2026, amount: 9, council_member: "Other", agency: "Parks", program_name: "Other", source_row: 1 },
+    { org_key: stem, fiscal_year: 2026, amount: 1000, council_member: "Rivera", agency_name: "Department of Youth and Community Development", agency: "DYCD", program_name: "Youth services", source_row: 2 },
+    { org_key: stem, fiscal_year: 2023, amount: 5, council_member: "Adams", agency: "Parks", program_name: "Trees", source_row: 1 },
+    { org_key: stem, fiscal_year: 2022, amount: 7, council_member: "Adams", agency: "Parks", program_name: "Trees", source_row: 1 },
+    { org_key: stem, fiscal_year: 2021, amount: 8, council_member: "Adams", agency: "Parks", program_name: "Trees", source_row: 1 },
+    { org_key: stem, fiscal_year: 2024, amount: null, council_member: "  ", agency: "UNLISTED", program_name: "Arts", source_row: 4 },
+  ];
+  const { env } = fixture({
+    [LOBBYING_LINKS_PATH]: links,
+    [lobbyingShardPath("HARBOR ARTS CTR")]: shard,
+    [councilFundingShardPath(stem)]: funding,
+  });
+  const body = await (await handleContractsBrowse(request("vendor=NORTH+COAST&vendor_document=1"), env)).json();
+  const lobbying = body.vendor_evidence.lobbying;
+  assert.equal(lobbying.match_label, "matched by name: Common Ground Management d/b/a Breaking Ground Management");
+  assert.equal(lobbying.first_year, "2021");
+  assert.equal(lobbying.last_year, "2024");
+  assert.equal(lobbying.council_members_named, true);
+  assert.deepEqual(lobbying.agencies, ["Department of Parks and Recreation"]);
+  assert.deepEqual(lobbying.subjects, ["Budget", "Local legislation"]);
+  assert.deepEqual(lobbying.years, [
+    { year: "2024", compensation: 110.5, firms: ["Harbor Strategies LLC", "North Advisors"] },
+    { year: "2021", compensation: null, firms: ["Harbor Strategies LLC"] },
+  ]);
+  const fundingView = body.vendor_evidence.council_funding;
+  assert.deepEqual(fundingView.years.map((year) => year.fiscal_year), [2026, 2024, 2023]);
+  assert.equal(fundingView.years[0].awards[0].agency, "Department of Youth and Community Development");
+  assert.equal(fundingView.years[0].total, 1000);
+  assert.equal(fundingView.years[1].awards[0].sponsor, null);
+  assert.equal(fundingView.years[1].total, null);
+  assert.equal(fundingView.older_award_count, 2);
+  assert.equal(fundingView.older_year_count, 2);
 });
