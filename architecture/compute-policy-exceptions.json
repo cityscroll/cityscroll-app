@@ -4852,6 +4852,114 @@
         "action": "Repeat the benchmark when the input exceeds the measured row count."
       },
       "code_digest": "dbf7e6877c20d5abbddd21ca45f84d58688d854277c0bfa6c037bf688bcb1273"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/document_reader_adoption.mjs",
+      "symbol": "observeJavaScript",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_files": 650,
+        "unit": "JavaScript and HTML candidate files per check"
+      },
+      "budget": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "rationale": "The offline adoption check uses the pinned JavaScript parser to distinguish calls, imports and string literals in candidate source. The budget covers all JavaScript observer calls across one checkout.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "a3f920ef23886ffcef48bc2ce52190eb245634003b214760a05cff36eca28495",
+          "revisions": {
+            "base": "7dc8418e11a3b07401b62ba068e725b925c4402c",
+            "candidate": "90407da15eede9709f94062ddca55025f57e51e7",
+            "node": "v22.23.3"
+          },
+          "engine_counts": {
+            "candidate_files": 650,
+            "scans_per_sample": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 340048,
+            "unit": "KiB process RSS"
+          },
+          "samples": [
+            355.155,
+            315.636,
+            345.886,
+            310.087,
+            300.523,
+            277.391,
+            339.084
+          ],
+          "median": 315.636
+        }
+      },
+      "evidence_digest": "4d7f2c56b1081afcf0568bb2c6e42b1cdbf98449e072d656a9888e9ba76b1264",
+      "recheck_trigger": {
+        "metric": "JavaScript and HTML candidate files per check",
+        "threshold": 651,
+        "action": "Remeasure a repository scan at or above this count when changing this observer."
+      },
+      "code_digest": "5b92d4cf7f10909b2f5d365f617d2be3d62a719967f8b1afb7f0baf1862da146"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/document_reader_adoption.mjs",
+      "symbol": "observeShell",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_files": 3,
+        "unit": "shell and workflow candidate files per check"
+      },
+      "budget": {
+        "value": 0.8,
+        "unit": "ms"
+      },
+      "rationale": "The offline adoption check scans candidate command lines and skips version probes. The budget covers all shell observer calls across one checkout.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "a3f920ef23886ffcef48bc2ce52190eb245634003b214760a05cff36eca28495",
+          "revisions": {
+            "base": "7dc8418e11a3b07401b62ba068e725b925c4402c",
+            "candidate": "90407da15eede9709f94062ddca55025f57e51e7",
+            "node": "v22.23.3"
+          },
+          "engine_counts": {
+            "candidate_files": 3,
+            "scans_per_sample": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 340048,
+            "unit": "KiB process RSS"
+          },
+          "samples": [
+            0.726,
+            0.672,
+            0.689,
+            0.449,
+            0.427,
+            0.545,
+            0.713
+          ],
+          "median": 0.672
+        }
+      },
+      "evidence_digest": "f11b72299ac9f884c9ee90104b59d1d0cd42741cfb201459e71066f97aa3394a",
+      "recheck_trigger": {
+        "metric": "shell and workflow candidate files per check",
+        "threshold": 4,
+        "action": "Remeasure a repository scan at or above this count when changing this observer."
+      },
+      "code_digest": "e65e98feeae295e0d1645176ea07205e2b7c80da215ffb63a64fc84a6d432290"
     }
   ]
 }
