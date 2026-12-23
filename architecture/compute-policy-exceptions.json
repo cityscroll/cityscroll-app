@@ -231,37 +231,39 @@
         "value": 25,
         "unit": "ms"
       },
-      "rationale": "Reads one named control from a bounded public PASSPort detail response. Five local fixture samples had a median of 5.77 ms.",
+      "rationale": "The scheduled PASSPort detail parser reads a bounded 20 MiB HTML fixture with the expected value control near the end. Seven local samples had a median of 2.795 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "329c282206e1695e41c7187e308e48b57dbf2e2e517b4cfd40a23ad999ab9da1",
+          "input_digest": "f1f1d234e8b07e848df76aaa9752c972f59d3a98d96216d2bcc246a80510a772",
           "revisions": {
-            "candidate": "e3fea0454cb7077ee377931b9fe6be77089be2f7"
+            "candidate": "98270ec0ce12b30d07e96ff4fb46df60df208736"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 218896,
+            "value": 124816,
             "unit": "KiB process peak"
           },
           "samples": [
-            9.164790999999923,
-            3.092540999999983,
-            5.76629099999991,
-            6.041625000000067,
-            5.287000000000035
+            11.155749999999898,
+            3.0741659999998774,
+            2.644125000000031,
+            2.838416000000052,
+            2.794540999999981,
+            2.555708000000095,
+            2.7289169999999103
           ],
-          "median": 5.76629099999991
+          "median": 2.794540999999981
         }
       },
-      "evidence_digest": "1b2b3b8a22879c5d1cee4f193cbde204242809081962da49c9e239c765075795",
+      "evidence_digest": "c82c1321f86d0e14e0562eedf62f582574122bca5c0ab6d0bdc3395b720d75c9",
       "expires_at": "2027-12-31",
-      "code_digest": "28f807d9063c04d791904dc78f2aa6538d1e0fd7e47396801c95d7c4a625a311"
+      "code_digest": "d622d7535fe52c7a2ca8d6f4c66ccff2c15afbaa0caa02353655bde6ea7e453b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2921,40 +2923,42 @@
         "unit": "open notices in one run, one 20-page scanned document each, with injected transport, extractor and page reader"
       },
       "budget": {
-        "value": 209,
+        "value": 150,
         "unit": "ms"
       },
-      "rationale": "Runs the offline refresh over ten notices with a twenty-page scanned attachment each. The fixture supplies transport, PDF text extraction and OCR text. Five local fixture samples had a median of 174 ms.",
+      "rationale": "The offline refresh reads and publishes ten notices with one twenty-page scanned document each from cold staging. The fixture supplies transport, PDF extraction and OCR text. Seven local samples had a median of 56.961 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "d0f40fcab5dd3b8ca8867c563c04fb6a2d673e8d0c6bcbb3631565a1fcb423f7",
+          "input_digest": "9883064666fa2e2c5ad631cf44e32766a7bf8286e9ccd88c78e55041d87c095e",
           "revisions": {
-            "candidate": "e3fea0454cb7077ee377931b9fe6be77089be2f7"
+            "candidate": "98270ec0ce12b30d07e96ff4fb46df60df208736"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 220144,
+            "value": 104800,
             "unit": "KiB process peak"
           },
           "samples": [
-            199.16304199999968,
-            112.37129200000027,
-            105.37137500000017,
-            208.457625,
-            174.08670800000027
+            87.88208400000008,
+            58.90408400000001,
+            58.40775000000008,
+            53.377291000000014,
+            50.8955840000001,
+            50.47333299999991,
+            56.96133299999997
           ],
-          "median": 174.08670800000027
+          "median": 56.96133299999997
         }
       },
-      "evidence_digest": "c20445dfe2875298dbfb7f2ea4ef0e54d906a2645652d81c46d4b542d9ee2383",
+      "evidence_digest": "54771a68239a68668bb3b4141c49c4dcdf44cabc642cded8dd978e6f567106d7",
       "expires_at": "2027-12-31",
-      "code_digest": "c11dd4eb7fda6d3b6055a7f11291e0d6d28299cdb68ff624b0bdb813d8bbf694"
+      "code_digest": "dce97f07014cfc079510933c09663c567e71bba2a662779e976a83938ab19454"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2966,40 +2970,42 @@
         "unit": "open notices in one run, one 20-page scanned document each, with injected transport, extractor and page reader"
       },
       "budget": {
-        "value": 209,
+        "value": 150,
         "unit": "ms"
       },
-      "rationale": "Runs the offline refresh over ten notices with a twenty-page scanned attachment each. The fixture supplies transport, PDF text extraction and OCR text. Five local fixture samples had a median of 174 ms.",
+      "rationale": "The offline refresh reads and publishes ten notices with one twenty-page scanned document each from cold staging. The fixture supplies transport, PDF extraction and OCR text. Seven local samples had a median of 56.961 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "d0f40fcab5dd3b8ca8867c563c04fb6a2d673e8d0c6bcbb3631565a1fcb423f7",
+          "input_digest": "9883064666fa2e2c5ad631cf44e32766a7bf8286e9ccd88c78e55041d87c095e",
           "revisions": {
-            "candidate": "e3fea0454cb7077ee377931b9fe6be77089be2f7"
+            "candidate": "98270ec0ce12b30d07e96ff4fb46df60df208736"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 220144,
+            "value": 104800,
             "unit": "KiB process peak"
           },
           "samples": [
-            199.16304199999968,
-            112.37129200000027,
-            105.37137500000017,
-            208.457625,
-            174.08670800000027
+            87.88208400000008,
+            58.90408400000001,
+            58.40775000000008,
+            53.377291000000014,
+            50.8955840000001,
+            50.47333299999991,
+            56.96133299999997
           ],
-          "median": 174.08670800000027
+          "median": 56.96133299999997
         }
       },
-      "evidence_digest": "c20445dfe2875298dbfb7f2ea4ef0e54d906a2645652d81c46d4b542d9ee2383",
+      "evidence_digest": "54771a68239a68668bb3b4141c49c4dcdf44cabc642cded8dd978e6f567106d7",
       "expires_at": "2027-12-31",
-      "code_digest": "f557279e9cca00ad428af70d54a74ea43de639357c277d15cc5e4d614631a11e"
+      "code_digest": "87d6ecf1f7042ca5219a1d65643c61b1dc7a4b0943cdb01ba7332af6eb839e28"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3014,37 +3020,39 @@
         "value": 1,
         "unit": "ms"
       },
-      "rationale": "Sorts the two bounded page-number lists for one document. Five local fixture samples had a median of 0.257 ms.",
+      "rationale": "The offline observer sorts 500 applied and 500 pending OCR page numbers to keep publication deterministic. Seven local samples had a median of 0.02 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "f3de6f171f184c2b62bcc5ce938b926f56222272e887a0def3bcc9bcb57abecf",
+          "input_digest": "85654ee7f52099200b9646b07b3977810629be19fe6e8bcfeb9705fc1e5be943",
           "revisions": {
-            "candidate": "e3fea0454cb7077ee377931b9fe6be77089be2f7"
+            "candidate": "98270ec0ce12b30d07e96ff4fb46df60df208736"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 218944,
+            "value": 216224,
             "unit": "KiB process peak"
           },
           "samples": [
-            0.2697080000000369,
-            0.36754100000007384,
-            0.25720899999987523,
-            0.1477500000000873,
-            0.15104199999996126
+            0.10458300000004783,
+            0.020083000000113316,
+            0.01741700000002311,
+            0.046958000000131506,
+            0.027291999999988548,
+            0.01720799999998235,
+            0.015999999999849024
           ],
-          "median": 0.25720899999987523
+          "median": 0.020083000000113316
         }
       },
-      "evidence_digest": "cc82e46d9dfd9b0424d629519e397bcd2c472ac7207eb0754102d9d152f24842",
+      "evidence_digest": "b288af9e2ed8ca564183c7cc05ec13a0d81dc578e53c3b3a1d43776b65d21328",
       "expires_at": "2027-12-31",
-      "code_digest": "83a1583250ad5204f10136642fbd89e20ef9f695675b171bc5934d6a85244b97"
+      "code_digest": "9e136038f72492893863006d077bf529ecb9d79352cbdeb659e53b7af697e841"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3053,43 +3061,45 @@
       "owner": "procurement-records",
       "input_scale": {
         "max_targets": 10,
-        "unit": "RFx rounds per call, five 20-page documents each, with injected transport and extractor"
+        "unit": "RFx rounds per call, five 20-page documents each, about 110 characters of text a page, with injected transport and extractor"
       },
       "budget": {
-        "value": 194,
+        "value": 100,
         "unit": "ms"
       },
-      "rationale": "Runs the offline observation over ten RFx rounds with five twenty-page documents each. The fixture supplies transport and page text. Five local fixture samples had a median of 162 ms.",
+      "rationale": "The scheduled offline observer walks ten PASSPort rounds with five twenty-page documents each. The fixture supplies transport and about 100 characters of extracted text per page. Seven local samples had a median of 42.512 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "ccc8c1738767c0c9aaf4e2333f1256b49931fa5b74909bf7d953eb8d60ae4947",
+          "input_digest": "35f2482b7d9f9af5f4eea1427b06592fede2d6803b667bfcf2405cbf7422b01e",
           "revisions": {
-            "candidate": "e3fea0454cb7077ee377931b9fe6be77089be2f7"
+            "candidate": "98270ec0ce12b30d07e96ff4fb46df60df208736"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 220144,
+            "value": 90928,
             "unit": "KiB process peak"
           },
           "samples": [
-            168.36687499999994,
-            161.51604199999997,
-            106.24950000000013,
-            111.1115420000001,
-            170.2510830000001
+            48.760084000000006,
+            48.66716700000006,
+            42.33062499999994,
+            37.719749999999976,
+            79.57708300000002,
+            42.512333000000126,
+            39.935457999999926
           ],
-          "median": 161.51604199999997
+          "median": 42.512333000000126
         }
       },
-      "evidence_digest": "bf9c7efaf3fff56b72c5f769b6d7de832f2e32e8789dc721b26d31fd56b6e391",
+      "evidence_digest": "be7a3215667194d22ea5f2f13bcae000b237894e295b5456626fc795faa3f607",
       "expires_at": "2027-12-31",
-      "code_digest": "252e54dd29bd61792daf92ba3b32d7ec052b0d72e576d55e02315fb05fc26fb8"
+      "code_digest": "ba046cd1477e4cdffd8c5b832afb006d388030445f0a04bcf339b1d9ca578483"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3098,43 +3108,45 @@
       "owner": "procurement-records",
       "input_scale": {
         "max_targets": 10,
-        "unit": "City Record notices per call, five 20-page attachments each, with injected transport and extractor"
+        "unit": "City Record notices per call, five 20-page attachments each, about 110 characters of text a page, with injected transport and extractor"
       },
       "budget": {
-        "value": 167,
+        "value": 100,
         "unit": "ms"
       },
-      "rationale": "Runs the offline observation over ten notices with five twenty-page attachments each. The fixture supplies transport and page text. Five local fixture samples had a median of 139 ms.",
+      "rationale": "The scheduled offline observer walks ten City Record notices with five twenty-page attachments each. The fixture supplies transport and about 100 characters of extracted text per page. Seven local samples had a median of 46.371 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "4f2f17fb68f98d26c57298fb7e229745dadc069826b9e0fa74f8049987fba394",
+          "input_digest": "a1021d9d611b196461720f181b1049e0e14ebffa2600f79657cb742fdda7056c",
           "revisions": {
-            "candidate": "e3fea0454cb7077ee377931b9fe6be77089be2f7"
+            "candidate": "98270ec0ce12b30d07e96ff4fb46df60df208736"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 220144,
+            "value": 81696,
             "unit": "KiB process peak"
           },
           "samples": [
-            160.67125000000033,
-            113.04770899999994,
-            141.82733300000018,
-            138.9052499999998,
-            104.296875
+            86.65212500000001,
+            49.54237499999999,
+            45.07625000000007,
+            41.55279100000007,
+            46.37129200000004,
+            49.35799999999995,
+            45.43120899999997
           ],
-          "median": 138.9052499999998
+          "median": 46.37129200000004
         }
       },
-      "evidence_digest": "b225fb922146449d22100b2883e05928e162b1a2df4435b59558bb69918711bd",
+      "evidence_digest": "b1ec035ba006f15d04bfd8f7d2565cc20a6e1df60e6d13de27bde1c4a0f75cdb",
       "expires_at": "2027-12-31",
-      "code_digest": "3dfb247f677a8c937b2afe6e3c9e41a25a5a099b56d15b415558e70f9d93ab06"
+      "code_digest": "4bf09295caebe408237907f5ec6257f9b90814e165ed6c56a9753aba5fd3dc24"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3195,38 +3207,40 @@
         "value": 1,
         "unit": "ms"
       },
-      "rationale": "The page gate de-duplicates and sorts the flagged page numbers of one document. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 500 flagged pages had a median under 0.05 ms.",
+      "rationale": "The page gate de-duplicates and sorts the flagged page numbers of one document. It runs in the scheduled offline document refresh, never on a resident read. Seven samples over 500 flagged pages had a median near 0.03 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "e5430a6a2f99370e7e41475209b2f331db7e09d4165182ea5ab3249ac4441c10",
+          "input_digest": "7a17b56af9a55a4f30532a6813f7831af898dc4dbeddb1a1bbc357ab320e1268",
           "revisions": {
-            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
-            "candidate": "procurement-ocr-backfill"
+            "incumbent": "origin/main@65978045fa4503ea6dd989d3d81fb4ffbe08514d",
+            "candidate": "shared-document-reader@4773ba0cba2e9ec5428f8f55efe897014181d1a6 with uncommitted changes, bound by code_digest"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 21.19,
+            "value": 45.063,
             "unit": "MB RSS"
           },
           "samples": [
-            0.14049999999999585,
-            0.0277499999999975,
-            0.02520900000000381,
-            0.0254589999999979,
-            0.02629100000000051
+            1.321333999999979,
+            0.036291000000005624,
+            0.030917000000016515,
+            0.030082999999990534,
+            0.038374999999973625,
+            0.030875000000008868,
+            0.02908299999998576
           ],
-          "median": 0.02629100000000051
+          "median": 0.030917000000016515
         }
       },
-      "evidence_digest": "2c1431f880fd24aba5be6cf116dd839dc3cdc2eb95e2527bc1eeaf1ded0aba84",
+      "evidence_digest": "36e9c8871c5d2a765872164cb7734769bc863a36fcc65511eed5797992349e4f",
       "expires_at": "2027-12-31",
-      "code_digest": "abf1e10a2062e15951905d24cbe2f67a92da542a01a4944a675e0dcac62a6ba4"
+      "code_digest": "aa8eb9b4f57de9380030253d1e72818c1651e49be6d845855fc8b6d635c626a4"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3241,38 +3255,40 @@
         "value": 2,
         "unit": "ms"
       },
-      "rationale": "Merging OCR text into one document's extraction is a single pass over its pages plus a sort of the applied page numbers. It runs in the scheduled offline document refresh, never on a resident read. Five samples over a 500-page extraction with OCR text for every page had a median under 0.1 ms.",
+      "rationale": "Merging OCR text into one document's extraction is a single pass over its pages plus a sort of the applied page numbers. It runs in the scheduled offline document refresh, never on a resident read. Seven samples over a 500-page extraction with OCR text for every page had a median near 0.05 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "93682776b2919bf011bb24ecadebf0284f2de65d4ef80452b394ee69c03df2f5",
+          "input_digest": "9eb0cfc82db845334bd3fc50c1d79d0f70794b5d85a6eb754f52550e3028bd3b",
           "revisions": {
-            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
-            "candidate": "procurement-ocr-backfill"
+            "incumbent": "origin/main@65978045fa4503ea6dd989d3d81fb4ffbe08514d",
+            "candidate": "shared-document-reader@4773ba0cba2e9ec5428f8f55efe897014181d1a6 with uncommitted changes, bound by code_digest"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 22.754,
+            "value": 45.719,
             "unit": "MB RSS"
           },
           "samples": [
-            0.08037500000000364,
-            0.07912499999999767,
-            0.39262500000000244,
-            0.07645800000000236,
-            0.07554100000000119
+            0.09708299999999781,
+            0.07325000000000159,
+            0.046791999999999945,
+            0.22329099999999968,
+            0.03654200000000074,
+            0.03420799999999957,
+            0.034458000000000766
           ],
-          "median": 0.07912499999999767
+          "median": 0.046791999999999945
         }
       },
-      "evidence_digest": "89a196b88d59a5a99bff8d5f9a33a957163c0ca9bc0d07916ab7b7b8660309f1",
+      "evidence_digest": "37e491adb568921bfa0a5566cbc063f0be589507a4efffbfc7a3ba2e6a9ba928",
       "expires_at": "2027-12-31",
-      "code_digest": "28113fcbb39556a92a0833893be976a3903631e1e74fe5a1ab53955e1c06fb5a"
+      "code_digest": "38dc9f31f69c8d44dfbd8a9da9d7e13c4a077ad6da0c00f9321923551855a3e1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3281,44 +3297,46 @@
       "owner": "procurement-records",
       "input_scale": {
         "max_pages": 500,
-        "unit": "pages read in one call for one document, with an injected page reader and a cold cache"
+        "unit": "pages read in one call for one document, about 110 characters of text a page, with an injected page reader and a cold cache"
       },
       "budget": {
         "value": 250,
         "unit": "ms"
       },
-      "rationale": "One call reads at most the per-document page cap, orders pages by earlier failures, and rewrites the document's cache file as pages finish. It runs in the scheduled offline document refresh, never on a resident read. Five cold-cache samples over 500 pages had a median near 85 ms; page rendering and OCR engine time are external and not counted.",
+      "rationale": "One call reads at most the per-document page cap, orders pages by earlier failures, and rewrites the document's cache file as pages finish. It runs in the scheduled offline document refresh, never on a resident read. Seven cold-cache samples over 500 pages had a median near 92 ms on a loaded machine; page rendering and OCR engine time are external and not counted.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "51b1c9ae51d8e5a70982c3485c2a08476b61fa0a4bd4f098a51dc31c8c6aee5d",
+          "input_digest": "9eb0cfc82db845334bd3fc50c1d79d0f70794b5d85a6eb754f52550e3028bd3b",
           "revisions": {
-            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
-            "candidate": "procurement-ocr-backfill"
+            "incumbent": "origin/main@65978045fa4503ea6dd989d3d81fb4ffbe08514d",
+            "candidate": "shared-document-reader@4773ba0cba2e9ec5428f8f55efe897014181d1a6 with uncommitted changes, bound by code_digest"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 28.269,
+            "value": 52.797,
             "unit": "MB RSS"
           },
           "samples": [
-            97.27791699999997,
-            85.36775,
-            81.97420800000003,
-            87.60529100000002,
-            84.43058300000007
+            87.347583,
+            97.47125000000003,
+            90.231583,
+            86.68041699999998,
+            92.10725000000002,
+            92.4236249999999,
+            94.49670800000001
           ],
-          "median": 85.36775
+          "median": 92.10725000000002
         }
       },
-      "evidence_digest": "da43673d0b444f8d4cd4d0e85e1c415d3892040691228f083053af4e08402449",
+      "evidence_digest": "3806c17620d2617411e17cfb65ffb06150e6d98412ed35ae711d5d00ab92fdf0",
       "expires_at": "2027-12-31",
-      "code_digest": "8e0a15da8d1986b880ba99836344792c64d61d69c563a18d3e9136ccf9fb9f06"
+      "code_digest": "a5d7594ea8f87f331f3b652e70207f46b02df0122bbd5b4f5f15b76488fd8706"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3903,37 +3921,567 @@
         "value": 250,
         "unit": "ms"
       },
-      "rationale": "Checks twenty proposed events against a synthetic addendum with 3,956 pages. Model generation is external. Five local fixture samples had a median of 6.87 ms.",
+      "rationale": "The offline verifier checks twenty proposed events against a synthetic addendum with 3,956 pages. Model generation is external. Seven local samples had a median of 3.241 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "2c4ce32ac3b4f8777193f36f3a1e56a060a5215f3b1f7c85ec7c7937c0d9a4c7",
+          "input_digest": "311b6ed3f9b4bc409a04c76ce604c81e5ad5bba943105229e8a46c9798f21b21",
           "revisions": {
-            "candidate": "e3fea0454cb7077ee377931b9fe6be77089be2f7"
+            "candidate": "98270ec0ce12b30d07e96ff4fb46df60df208736"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 107952,
+            "value": 216384,
             "unit": "KiB process peak"
           },
           "samples": [
-            14.187999999999874,
-            6.735291999999845,
-            6.866874999999936,
-            8.993999999999915,
-            5.752207999999882
+            7.0452909999999065,
+            3.56308399999989,
+            3.14320900000007,
+            2.37824999999998,
+            3.4052079999999023,
+            2.619374999999991,
+            3.240916999999854
           ],
-          "median": 6.866874999999936
+          "median": 3.240916999999854
         }
       },
-      "evidence_digest": "c32378407c41104b609a3f2bcb259b9e7f73f6c1cea56d6929f1bb50b077c4da",
+      "evidence_digest": "201ed17ef4ed4a24310498a93ee6dd45721d292f236b1b93410d0e5e5337b3ac",
       "expires_at": "2027-12-31",
-      "code_digest": "984aaa99ac1b8edaf6854f4f20cbb3eda628e054866e8961474bb3246bbe35bb"
+      "code_digest": "c676968cadca686142d552fb67a0b63d841179dcaf79fb60feccd50a78ef4a35"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/document_reader.mjs",
+      "symbol": "readPdf",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_pages": 500,
+        "unit": "flagged pages of one PDF, about 110 characters of text a page, with an injected extractor and page reader and a cold cache"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "Reading one PDF maps its pages once and hands the flagged ones to the selective OCR helper, which is where the time goes. It runs in offline document reads, never on a resident read. Seven cold-cache samples over 500 flagged pages had a median near 93 ms on a loaded machine; PDF text and OCR engine time are external and not counted.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "9eb0cfc82db845334bd3fc50c1d79d0f70794b5d85a6eb754f52550e3028bd3b",
+          "revisions": {
+            "incumbent": "origin/main@65978045fa4503ea6dd989d3d81fb4ffbe08514d",
+            "candidate": "shared-document-reader@4773ba0cba2e9ec5428f8f55efe897014181d1a6 with uncommitted changes, bound by code_digest"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 57.703,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            91.678833,
+            92.88883299999998,
+            99.59279200000003,
+            93.13599999999997,
+            97.47141599999998,
+            92.407375,
+            97.39420800000005
+          ],
+          "median": 93.13599999999997
+        }
+      },
+      "evidence_digest": "3fc2c5c742c04861276eeecbdd528d180b3336764f777e4ebb319cb104fe9789",
+      "expires_at": "2027-12-31",
+      "code_digest": "23076f259ba043bbaca1a40e956034990917d33ea59974f06331fc423cd4abf6"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/document_reader.mjs",
+      "symbol": "<module>",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_pages": 500,
+        "unit": "flagged pages of one PDF, about 110 characters of text a page, with an injected extractor and page reader and a cold cache"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "The document reader reaches the selective OCR helper once per PDF. It runs in offline document reads, never on a resident read. Seven cold-cache samples of one whole read over 500 flagged pages had a median near 90 ms on a loaded machine; PDF text and OCR engine time are external and not counted.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "9eb0cfc82db845334bd3fc50c1d79d0f70794b5d85a6eb754f52550e3028bd3b",
+          "revisions": {
+            "incumbent": "origin/main@65978045fa4503ea6dd989d3d81fb4ffbe08514d",
+            "candidate": "shared-document-reader@4773ba0cba2e9ec5428f8f55efe897014181d1a6 with uncommitted changes, bound by code_digest"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 57.922,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            132.10470800000002,
+            86.65679200000002,
+            122.88745799999998,
+            92.63770899999997,
+            86.99920799999995,
+            90.0335,
+            88.350459
+          ],
+          "median": 90.0335
+        }
+      },
+      "evidence_digest": "7cbe8f3f78493e72be33c72b38aa5276b98778fa305d022517fef4e3a8a10676",
+      "expires_at": "2027-12-31",
+      "code_digest": "df64c4455a96b0750db099b59eca254cbd772d4cbf6124d9a92314e101f44cd4"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/document_reader.mjs",
+      "symbol": "readXlsx",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_cells": 1950000,
+        "unit": "cells of one workbook, 50,000 rows of 39, already extracted"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "Joining a workbook's cells into page text is one pass over cells the extractor has already capped at 2,000,000. It runs in offline document reads, never on a resident read; published bid sheets are 12 to 70 KB. Seven samples over 1,950,000 cells had a median near 48 ms. Peak memory includes the test's own copies of those cells.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "49e1c1cb79fabdfcc2e8444c6071b8166b33d63145cdb1eddcf3accd7f38cba3",
+          "revisions": {
+            "incumbent": "origin/main@65978045fa4503ea6dd989d3d81fb4ffbe08514d",
+            "candidate": "shared-document-reader@4773ba0cba2e9ec5428f8f55efe897014181d1a6 with uncommitted changes, bound by code_digest"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 569.5,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            50.185125,
+            47.72479200000001,
+            47.99674999999996,
+            51.311666,
+            47.24795799999998,
+            48.221749999999986,
+            48.209374999999966
+          ],
+          "median": 48.209374999999966
+        }
+      },
+      "evidence_digest": "e3ac95902edd3670d1ccdcf3d6fcd803873598ae34ef12711db479d396019ba6",
+      "expires_at": "2027-12-31",
+      "code_digest": "4c15d38ceecab22d0e02d3b661afb5f0daeee0ad226843c0986dfaf21eff49fe"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/document_reading_census.mjs",
+      "symbol": "summarizeReadings",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_documents": 1000,
+        "unit": "readings of 100 pages each"
+      },
+      "budget": {
+        "value": 10,
+        "unit": "ms"
+      },
+      "rationale": "The census adds up counts already on each reading and sorts the documents with flagged pages. It runs only when someone runs the census command on local files, never on a resident read. Seven samples over 1,000 readings and 100,000 pages had a median near 0.8 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e2b93da946edec6e3d4f84163b8e5beb493d7469db0efc7f680e1a7c8fc81f6d",
+          "revisions": {
+            "incumbent": "origin/main@65978045fa4503ea6dd989d3d81fb4ffbe08514d",
+            "candidate": "shared-document-reader@4773ba0cba2e9ec5428f8f55efe897014181d1a6 with uncommitted changes, bound by code_digest"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 77.297,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            0.944790999999995,
+            0.9113340000000036,
+            0.8238329999999934,
+            0.7837499999999977,
+            0.7861249999999984,
+            1.4876250000000013,
+            0.24933300000000003
+          ],
+          "median": 0.8238329999999934
+        }
+      },
+      "evidence_digest": "b33803f75778ff7b5ffa55e003bcb9f0bdb2f286502d2ef0dd85c606c87da9cb",
+      "expires_at": "2027-12-31",
+      "code_digest": "af5a75ccee6c9d7d37c6ec6abbbad0c1eb720af8e42d66dad340bccc2306e6f7"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/document_reading_census.mjs",
+      "symbol": "listFiles",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_files": 1000,
+        "unit": "files in 20 directories"
+      },
+      "budget": {
+        "value": 10,
+        "unit": "ms"
+      },
+      "rationale": "Listing walks one directory tree and sorts the paths so the census is reproducible. It runs only when someone runs the census command on local files, never on a resident read. Seven samples over 1,000 files had a median near 0.7 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "afc7c4a570d715e652b18e7478c380f7f7255e78e8342eb637fe2c9bc1f4e0e7",
+          "revisions": {
+            "incumbent": "origin/main@65978045fa4503ea6dd989d3d81fb4ffbe08514d",
+            "candidate": "shared-document-reader@4773ba0cba2e9ec5428f8f55efe897014181d1a6 with uncommitted changes, bound by code_digest"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 50.75,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            0.7264590000000055,
+            0.6887079999999912,
+            0.7037920000000071,
+            0.6747089999999929,
+            0.7302080000000046,
+            0.656958000000003,
+            0.7287079999999975
+          ],
+          "median": 0.7037920000000071
+        }
+      },
+      "evidence_digest": "5365c794700dae2e688eec17385fbb505a268012a959b7042152203bb8c470d6",
+      "expires_at": "2027-12-31",
+      "code_digest": "c482b99400f63a7156ed900128e3f9efb2996804e5e7dd2b02cf78bcb14a6206"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/document_reading_census.mjs",
+      "symbol": "censusDirectory",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_files": 1000,
+        "unit": "files, each with a 20-page reading from an injected reader"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "The census reads each local file in turn and keeps one flag per page. It runs only when someone runs the census command on local files, never on a resident read. Seven samples over 1,000 files and 20,000 pages had a median near 14 ms; the document reads themselves are external and not counted.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "afc7c4a570d715e652b18e7478c380f7f7255e78e8342eb637fe2c9bc1f4e0e7",
+          "revisions": {
+            "incumbent": "origin/main@65978045fa4503ea6dd989d3d81fb4ffbe08514d",
+            "candidate": "shared-document-reader@4773ba0cba2e9ec5428f8f55efe897014181d1a6 with uncommitted changes, bound by code_digest"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 59.688,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            15.101124999999996,
+            15.028917000000007,
+            14.410500000000013,
+            14.411000000000001,
+            14.961708000000016,
+            14.40433299999998,
+            14.040750000000003
+          ],
+          "median": 14.411000000000001
+        }
+      },
+      "evidence_digest": "f3fca71458a8039b5d871bc577b9b351650d789611abb581da62cfeee7191d86",
+      "expires_at": "2027-12-31",
+      "code_digest": "b403df5d714a1af41d6ee636d287dd3efcecff1a0fb5aa5b1ef2d26697afd353"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/publish_procurement_documents.mjs",
+      "symbol": "readProcurementDocumentPublication",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_shards": 500,
+        "unit": "solicitation shards of ten document rows each"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Validation parses and hashes each declared shard once and checks each row's file kind once. It runs when the offline refresh stages or publishes, never on a resident read. Seven samples over 500 shards and 5,000 rows had a median near 14 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e61f58c9cb21ebabac88245f76e361ee67a04bc3b113099884e0ebe7b01cdc3e",
+          "revisions": {
+            "incumbent": "origin/main@65978045fa4503ea6dd989d3d81fb4ffbe08514d",
+            "candidate": "shared-document-reader@4773ba0cba2e9ec5428f8f55efe897014181d1a6 with uncommitted changes, bound by code_digest"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 77.609,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            14.812291000000009,
+            13.475250000000003,
+            14.025082999999995,
+            13.179708000000005,
+            13.863541999999995,
+            13.876000000000005,
+            13.454291999999981
+          ],
+          "median": 13.863541999999995
+        }
+      },
+      "evidence_digest": "fb422e4154d1d9a2a1711144cf1fa4df31809884732fefc5caece54a742b37fe",
+      "expires_at": "2027-12-31",
+      "code_digest": "197185c714f42fb9f2ee0ecc87302a3fcb02159f208e7497acd83c324c693296"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/xlsx_cells.py",
+      "symbol": "_stored_rows",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_cells": 1000000,
+        "unit": "cells of one worksheet, 50,000 rows of 20"
+      },
+      "budget": {
+        "value": 4000,
+        "unit": "ms"
+      },
+      "rationale": "The standard-library XML parser streams one worksheet and each stored cell is read once, so memory stays flat. It runs in an offline subprocess with a 90-second timeout, never on a resident read; published bid sheets are 12 to 70 KB. Seven samples over a full-length sheet of 1,000,000 cells had a median near 2035 ms; the workbook limit is twice that many cells.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2da058616dbfb82f2249b7a124fceffce3308200f0fc743a4d6aacd3de617f33",
+          "revisions": {
+            "incumbent": "origin/main@65978045fa4503ea6dd989d3d81fb4ffbe08514d",
+            "candidate": "shared-document-reader@4773ba0cba2e9ec5428f8f55efe897014181d1a6 with uncommitted changes, bound by code_digest"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 33.438,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            2296.111000003293,
+            2058.199082966894,
+            1921.8977499986067,
+            2035.0178750231862,
+            2026.0557079454884,
+            2009.16524999775,
+            2035.51104106009
+          ],
+          "median": 2035.0178750231862
+        }
+      },
+      "evidence_digest": "fd78d3a519db261cfdd81b2bea746d1a1936f4ded7166cf6ce83efa577e4f354",
+      "expires_at": "2027-12-31",
+      "code_digest": "a538008fbf898bf6dde60a715d9c3a08e617ec8969989b44f62f94e34c83bb06"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/xlsx_cells.py",
+      "symbol": "_sheet_grid",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_cells": 1000000,
+        "unit": "cells of one worksheet, 50,000 rows of 20, already parsed"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Placing rows by position and trimming blank ends is one pass over the parsed rows, capped by row, cell and workbook limits. It runs in an offline subprocess, never on a resident read. Seven samples over 1,000,000 cells had a median near 11 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d5d0932e3f8b8ce3abe4b54fa7be60898bb337335d55f48bfc4682387885043f",
+          "revisions": {
+            "incumbent": "origin/main@65978045fa4503ea6dd989d3d81fb4ffbe08514d",
+            "candidate": "shared-document-reader@4773ba0cba2e9ec5428f8f55efe897014181d1a6 with uncommitted changes, bound by code_digest"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 47.5,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            10.870583006180823,
+            10.784707963466644,
+            10.77308296225965,
+            11.129625025205314,
+            14.496249961666763,
+            13.224584050476551,
+            13.690417050383985
+          ],
+          "median": 11.129625025205314
+        }
+      },
+      "evidence_digest": "96505d08870f18d7da0ec8139dae4accca9c9c9691d91cf13809a87ff373bc62",
+      "expires_at": "2027-12-31",
+      "code_digest": "6caa9429ecd7ff2e6686b35f84b82dc7b6ee425407699680e243e9be7a11aec0"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/nycedc_projects.py",
+      "symbol": "<module>",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 12000,
+        "unit": "rows across the sheets of one published workbook"
+      },
+      "budget": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "rationale": "The project feed reads small published workbooks through the shared cell reader and trims each value. It runs in the offline project refresh, never on a resident read. Seven samples over a retained agency procurement-plan workbook of about 11,800 rows had a median near 121 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "fe907d5c5eddf179267080b42f6a03e7b3083a415333983f9057b9bdaf9c5228",
+          "revisions": {
+            "incumbent": "origin/main@65978045fa4503ea6dd989d3d81fb4ffbe08514d",
+            "candidate": "shared-document-reader@4773ba0cba2e9ec5428f8f55efe897014181d1a6 with uncommitted changes, bound by code_digest"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 31.094,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            109.96045800857246,
+            128.19366692565382,
+            131.74287497531623,
+            125.62045897357166,
+            121.43391696736217,
+            116.91704206168652,
+            116.05566705111414
+          ],
+          "median": 121.43391696736217
+        }
+      },
+      "evidence_digest": "5a1031daa380b387beb066a63329335e2b0132a4bb17c5f8eff32654de11c385",
+      "expires_at": "2027-12-31",
+      "code_digest": "f7e7882b1c21d5d1e47140070fee03920cb2f419e6209b40757b561793542e96"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/attachment_text_extract.py",
+      "symbol": "extract_docx_bytes",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_paragraphs": 20000,
+        "unit": "paragraphs of one Word file"
+      },
+      "budget": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "rationale": "Word text extraction parses one bounded XML part and joins its paragraphs once. It runs in offline document reads, never on a resident read. Seven samples over 20,000 paragraphs had a median near 40 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "7d4dbac0b4c28acc4b0ad0156b6a7f3d52b257995920818a4ba361b82f7a23ef",
+          "revisions": {
+            "incumbent": "origin/main@65978045fa4503ea6dd989d3d81fb4ffbe08514d",
+            "candidate": "shared-document-reader@4773ba0cba2e9ec5428f8f55efe897014181d1a6 with uncommitted changes, bound by code_digest"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 41.906,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            42.57091705221683,
+            39.76983390748501,
+            39.953208062797785,
+            39.57283403724432,
+            38.651624927297235,
+            41.686124983243644,
+            40.85487499833107
+          ],
+          "median": 39.953208062797785
+        }
+      },
+      "evidence_digest": "bcd0464cfd63f52da222fc838f0991d15151c49f995b28a452dbfaabd6738df0",
+      "expires_at": "2027-12-31",
+      "code_digest": "7bb3721e445325cd51a4dc546797cad0c132cb2f203dde178d0654aa28c4d93f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

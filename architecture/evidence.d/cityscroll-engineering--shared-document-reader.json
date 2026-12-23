@@ -10,6 +10,10 @@
       "path": "warehouse/lib/document_reader.mjs"
     },
     {
+      "id": "shared-document-reader-workbook-cells",
+      "path": "warehouse/lib/xlsx_cells.py"
+    },
+    {
       "id": "shared-document-reader-census",
       "path": "tools/document_reading_census.mjs"
     },

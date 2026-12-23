@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-/** Print how one local file reads: kind, per-page method, and what is missing. */
+/** Print how one local file reads: kind, per-page method or sheet sizes, and what is missing. */
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { readDocument } from "../warehouse/lib/document_reader.mjs";
+import { readDocument, sheetSummaries } from "../warehouse/lib/document_reader.mjs";
 import { assertOcrBinariesAvailable } from "../warehouse/lib/selective_ocr.mjs";
 
 const USAGE = "Usage: read_document.mjs <file> [--cache-dir <dir>] [--ocr] [--ocr-max-pages N] "
-  + "[--label <text>] [--text]\n--label also applies the low-signal label skip list to OCR.";
+  + "[--label <text>] [--text]\n--text adds page text and workbook cells.\n--label also applies the low-signal label skip list to OCR.";
 
 const EXIT_CODES = Object.freeze({ ok: 0, partial: 0, unsupported: 2, failed: 1 });
 
@@ -52,8 +52,12 @@ export async function main(argv = process.argv.slice(2)) {
       skipLowSignalLabels: options.label !== null,
     },
   });
-  const pages = options.text ? reading.pages : reading.pages.map(({ text, ...page }) => page);
-  console.log(JSON.stringify({ ...reading, pages }, null, 2));
+  const shown = options.text ? reading : {
+    ...reading,
+    pages: reading.pages.map(({ text, text_layer_text: _textLayer, ...page }) => page),
+    sheets: sheetSummaries(reading),
+  };
+  console.log(JSON.stringify(shown, null, 2));
   return EXIT_CODES[reading.status];
 }
 

@@ -21,6 +21,7 @@ import {
   parseNavigatorRfxHtml,
   solicitationBudgetFact,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
+import { textDocx, textXlsx } from "./helpers/office_files.mjs";
 import { buildRfxPackageDocumentSurface } from "../worker/src/lib/rfx_documents_join.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -77,7 +78,8 @@ async function runObservation({
   targets = [BASE_ROW.rfp_id],
   documentResponse = response(PDF_A),
   state = createNavigatorObservationState(),
-  extractor = extractorWithPages(),
+  useDefaultExtractor = false,
+  extractor = useDefaultExtractor ? undefined : extractorWithPages(),
   extractorVersion = "page-extractor.v1",
   pdfLibraryVersion = "pypdf 5.9.0",
   maxDocumentBytes = MAX_DOCUMENT_BYTES,
@@ -1005,4 +1007,44 @@ test("observeOpenPassportRfxDetails fails closed on displayed_id_mismatch and en
   assert.equal(result.failed_count, 1);
   assert.equal(result.failures[0].type, "displayed_id_mismatch");
   assert.equal(result.failures[0].rfx_id, "rfx:85027Y0201:39201");
+});
+
+test("the observer reads spreadsheets and Word files with its default extractor", async () => {
+  const cases = [
+    [textXlsx([{ name: "Prices", rows: [["Item", "42"]] }]), ["spreadsheet", "sheets", 1, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"]],
+    [textDocx(["Bids must be submitted via PASSPort."]), ["word", "document", 1, "application/vnd.openxmlformats-officedocument.wordprocessingml.document"]],
+  ];
+  for (const [bytes, expected] of cases) {
+    // Navigator sends no content type here; the row falls back to the one the bytes show.
+    const documentResponse = { ...response(bytes), headers: headers() };
+    const run = await runObservation({ documentResponse, useDefaultExtractor: true });
+    try {
+      const [row] = run.result.shards.get(BASE_ROW.rfp_id).rows;
+      assert.deepEqual([row.file_kind, row.page_unit, row.page_count, row.content_type], expected);
+      assert.equal(run.result.metrics.pages, 0);
+      assert.equal(run.result.manifest.coverage.pages, 0);
+    } finally {
+      cleanup(run);
+    }
+  }
+});
+
+test("a spreadsheet row is carried when the same bytes fail to read again; changed bytes are not", async () => {
+  const bytes = textXlsx([{ name: "Prices", rows: [["Item", "42"]] }]);
+  const first = await runObservation({ documentResponse: response(bytes), useDefaultExtractor: true });
+  const failing = async () => ({ status: "error", reason: "timeout" });
+  const again = await runObservation({ documentResponse: response(bytes), extractor: failing, priorShards: first.result.shards });
+  const changed = await runObservation({
+    documentResponse: response(textXlsx([{ name: "Prices", rows: [["Item", "43"]] }])),
+    extractor: failing,
+    priorShards: first.result.shards,
+  });
+  try {
+    assert.equal(again.result.retained.length, 1);
+    const [row] = again.result.shards.get(BASE_ROW.rfp_id).rows;
+    assert.deepEqual([row.file_kind, row.sheets.length], ["spreadsheet", 1]);
+    assert.equal(changed.result.shards.get(BASE_ROW.rfp_id).rows.length, 0);
+  } finally {
+    for (const run of [first, again, changed]) cleanup(run);
+  }
 });

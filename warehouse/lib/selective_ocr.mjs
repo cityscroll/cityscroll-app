@@ -220,7 +220,7 @@ export function runSelectiveOcrOnPdf({
   let cacheFilesDiscarded = 0;
   if (cacheFile && existsSync(cacheFile)) {
     const parsed = readCacheFile(cacheFile, { onDiscard: () => { cacheFilesDiscarded += 1; } });
-    if (parsed?.schema === SELECTIVE_OCR_SCHEMA && parsed.pages && typeof parsed.pages === "object") {
+    if (parsed?.schema === SELECTIVE_OCR_SCHEMA && (parsed.sha256 ?? sha256) === sha256 && parsed.pages && typeof parsed.pages === "object") {
       cachedPages = { ...parsed.pages };
       failedAttempts = { ...parsed.failed_attempts };
     }

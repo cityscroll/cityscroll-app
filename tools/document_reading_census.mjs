@@ -23,6 +23,7 @@ export function summarizeReadings(readings) {
     by_kind: {},
     by_status: {},
     pages: 0,
+    sheets: 0,
     pages_text_layer: 0,
     pages_ocr: 0,
     pages_without_text: 0,
@@ -37,7 +38,9 @@ export function summarizeReadings(readings) {
     const { file, sha256, kind, status, reason, page_count: pageCount, pages, counts } = reading;
     summary.by_kind[kind] = (summary.by_kind[kind] || 0) + 1;
     summary.by_status[status] = (summary.by_status[status] || 0) + 1;
-    summary.pages += pageCount;
+    // A workbook's reading has one page per sheet; those are sheets, not pages.
+    summary.pages += pageCount - counts.sheets;
+    summary.sheets += counts.sheets;
     summary.pages_text_layer += counts.pages_text_layer;
     summary.pages_ocr += counts.pages_ocr;
     summary.pages_without_text += counts.pages_without_text;
@@ -89,12 +92,12 @@ export async function censusDirectory({
     } catch (error) {
       reading = {
         sha256: null, kind: "unknown", status: "failed", reason: `read_error:${error.code || error.name}`,
-        page_count: 0, pages: [], counts: { pages_text_layer: 0, pages_ocr: 0, pages_without_text: 0 },
+        page_count: 0, pages: [], counts: { pages_text_layer: 0, pages_ocr: 0, pages_without_text: 0, sheets: 0 },
       };
     }
-    // Keep only whether a page has text, so a large family does not sit in memory.
+    // Keep only whether a page has text, and no cells, so a large family does not sit in memory.
     const pages = reading.pages.map(({ method, ocr_required, text }) => ({ method, ocr_required, text: text ? "+" : "" }));
-    readings.push({ ...reading, pages, file });
+    readings.push({ ...reading, pages, sheets: [], file });
     if (readings.length % HEARTBEAT_EVERY === 0) heartbeat(`census ${family}: ${readings.length}/${files.length} documents`);
   }
   return {

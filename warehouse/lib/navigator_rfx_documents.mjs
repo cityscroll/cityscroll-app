@@ -6,7 +6,7 @@
  * for content-addressed storage and extraction receipts. Recognized public
  * templates pass through the bounded deterministic fact reader; every other
  * template records an abstention. This module does not crawl, follow redirects,
- * authenticate, write PDF bytes to D1, invoke a model, or run OCR.
+ * authenticate, write document bytes to D1, invoke a model, or run OCR.
  */
 import { createHash } from "node:crypto";
 
@@ -16,11 +16,16 @@ import {
   fetchAndStoreDocument,
 } from "./document_processing.mjs";
 import {
+  OFFICE_EXTRACTOR_VERSIONS,
+  detectFileKind,
+  readDocument,
+  readingToExtraction,
+} from "./document_reader.mjs";
+import {
   isProvisionalExtraction,
   projectNavigatorDocumentFacts,
   summarizeNavigatorDocumentFacts,
 } from "./navigator_rfx_document_facts.mjs";
-import { extractPdfPagesViaPython } from "./seqra_document_extraction.mjs";
 
 export const NAVIGATOR_DOCUMENT_SCHEMA = "cityscroll.procurement_document_read_model_shard.v1";
 export const NAVIGATOR_MANIFEST_SCHEMA = "cityscroll.procurement_document_read_model.v1";
@@ -39,7 +44,22 @@ export const MAX_TARGET_RFX_IDS = 10;
 export const MAX_DOCUMENT_BYTES = 20 * 1024 * 1024;
 export const OFFLINE_MAX_DOCUMENT_BYTES = 300 * 1024 * 1024;
 
-const PDF_SIGNATURE = Buffer.from("%PDF-");
+/** What a published row says about each kind of file the document reader reads. */
+const READ_KINDS = Object.freeze({
+  pdf: { file_kind: "pdf", page_unit: "pages", content_type: "application/pdf" },
+  docx: {
+    file_kind: "word",
+    page_unit: "document",
+    content_type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  },
+  xlsx: {
+    file_kind: "spreadsheet",
+    page_unit: "sheets",
+    content_type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  },
+});
+
+const readStoredBytes = async (bytes, { label } = {}) => readingToExtraction(await readDocument({ bytes, label }));
 
 function sha256Hex(value) {
   return createHash("sha256").update(value).digest("hex");
@@ -287,13 +307,14 @@ function documentBytesFailure(response) {
   const bytes = response?.bytes;
   if (!bytes || !bytes.length) return failure("empty_response", { status: response?.status ?? null });
   if (looksLikeLoginHtml(bytes.toString("utf8"))) return failure("access_required");
-  const isPdf = bytes.length >= PDF_SIGNATURE.length && bytes.subarray(0, PDF_SIGNATURE.length).equals(PDF_SIGNATURE);
-  if (isPdf) return null;
+  const kind = detectFileKind(bytes);
+  if (READ_KINDS[kind]) return null;
   const contentType = headerValue(response?.headers, "content-type") || "";
   if (response?.status === 200 && (looksLikeHtmlDocument(bytes) || /text\/html/i.test(contentType))) {
-    return failure("html_response", { status: 200 });
+    return failure("html_response", { status: 200, file_kind: "html" });
   }
-  return failure("non_pdf_signature");
+  // The type name predates the other readable kinds and is kept for its consumers.
+  return failure("non_pdf_signature", { file_kind: kind === "doc" ? "legacy_office_file" : "unknown" });
 }
 
 export function looksLikeLoginHtml(html) {
@@ -499,6 +520,17 @@ function publicOcrPages(extraction) {
   };
 }
 
+/** The file's kind, the unit its page count is in, and sheet sizes without their cells. */
+function publicFileShape(bytes, extraction) {
+  const { file_kind, page_unit } = READ_KINDS[detectFileKind(bytes)];
+  return {
+    file_kind,
+    page_unit,
+    ...(extraction.sheets ? { sheets: extraction.sheets } : {}),
+    ...(extraction.text_truncated ? { text_truncated: true } : {}),
+  };
+}
+
 function publicExtractionSummary(extraction) {
   return Object.freeze({
     extraction_key: extraction.extraction_key,
@@ -551,7 +583,15 @@ async function extractStoredDocument({
   extractedAt,
 }) {
   const sha256 = contentHash.replace(/^sha256:/, "");
-  const key = extractionKey({ sha256, extractorVersion, pdfLibraryVersion, ontologyVersion, rulesVersion });
+  const kind = detectFileKind(bytes);
+  const officeExtractor = OFFICE_EXTRACTOR_VERSIONS[kind];
+  const key = extractionKey({
+    sha256,
+    extractorVersion: officeExtractor ?? extractorVersion,
+    pdfLibraryVersion: officeExtractor ? null : pdfLibraryVersion,
+    ontologyVersion,
+    rulesVersion,
+  });
   const cacheKey = extractionKeyString(key);
   const cached = state.extractions.get(cacheKey);
   // The same bytes may be listed again under a label that lets OCR run.
@@ -593,6 +633,9 @@ async function extractStoredDocument({
     ...(result.ocr_applied_pages ? { ocr_applied_pages: Object.freeze([...result.ocr_applied_pages]) } : {}),
     ...(result.ocr_pending_pages ? { ocr_pending_pages: Object.freeze([...result.ocr_pending_pages]) } : {}),
     ...(result.ocr_label_skipped ? { ocr_label_skipped: true } : {}),
+    ...(officeExtractor ? { file_kind: READ_KINDS[kind].file_kind } : {}),
+    ...(result.sheets ? { sheets: result.sheets } : {}),
+    ...(result.text_truncated ? { text_truncated: true } : {}),
   });
   state.extractions.set(cacheKey, extraction);
   state.extraction_runs += 1;
@@ -680,6 +723,10 @@ function sameNoticeIdentity(subject, notice) {
 }
 
 function evidenceCompatible(row, label) {
+  if (row?.file_kind === "spreadsheet") {
+    // Its evidence is the sheets it lists; it never has a standing or facts.
+    return Array.isArray(row.sheets) && row.sheets.length > 0 && hasReadingProvenance(row);
+  }
   if (row?.standing !== "solicitation") return false;
   const amendment = addendumNumber(label) != null || /\bamendment\b/i.test(String(label || ""));
   if (amendment) {
@@ -690,10 +737,14 @@ function evidenceCompatible(row, label) {
   const facts = Array.isArray(row.facts) ? row.facts.length : 0;
   const sections = Array.isArray(row.sections) ? row.sections.length : 0;
   const events = Array.isArray(row.events) ? row.events.length : 0;
-  if (facts + sections + events === 0) return false;
+  return facts + sections + events > 0 && hasReadingProvenance(row);
+}
+
+function hasReadingProvenance(row) {
   const key = row.extraction_key;
   if (!key || typeof key !== "object") return false;
-  for (const field of ["extractor", "pdf_library", "ontology_version", "rules_version"]) {
+  const pdf = (row.file_kind ?? "pdf") === "pdf";
+  for (const field of ["extractor", ...(pdf ? ["pdf_library"] : []), "ontology_version", "rules_version"]) {
     if (typeof key[field] !== "string" || !key[field].trim()) return false;
   }
   return typeof row.acquired_at === "string" && row.acquired_at.trim().length > 0;
@@ -708,7 +759,7 @@ function priorShardFor(priorShards, id) {
 
 /**
  * Keep one prior verified reading when a new fetch of the same notice, round,
- * and document fails extraction but the PDF hash is unchanged. This is not a
+ * and document fails extraction but the file hash is unchanged. This is not a
  * new extraction: provenance and acquisition age stay on the prior row.
  * Changed bytes, a withdrawn or superseded document, a bad hash, or a reading
  * without compatible standing and evidence are not carried.
@@ -769,7 +820,7 @@ export async function observeNavigatorRfxDocuments({
   httpGet,
   projectRoot,
   state = createNavigatorObservationState(),
-  extractor = extractPdfPagesViaPython,
+  extractor = readStoredBytes,
   extractorVersion,
   pdfLibraryVersion,
   ontologyVersion,
@@ -853,7 +904,7 @@ export async function observeNavigatorRfxDocuments({
       }
       const bodyFailure = documentBytesFailure(response);
       if (bodyFailure) {
-        rowFailures.push(failure(bodyFailure.type, { document_id: document.document_id, status: bodyFailure.status }));
+        rowFailures.push(failure(bodyFailure.type, { document_id: document.document_id, status: bodyFailure.status, file_kind: bodyFailure.file_kind }));
         continue;
       }
 
@@ -928,10 +979,11 @@ export async function observeNavigatorRfxDocuments({
         official_url: document.official_url,
         sha256,
         bytes: stored.bytes.length,
-        content_type: headerValue(response.headers, "content-type") || "application/pdf",
+        content_type: headerValue(response.headers, "content-type") || READ_KINDS[detectFileKind(stored.bytes)].content_type,
         acquired_at: documentRetrievedAt,
         access_mode: "anonymous-direct-http",
         raw_object_path: stored.rawObjectPath,
+        ...publicFileShape(stored.bytes, extraction),
         page_count: extraction.page_count,
         pages_with_text: extraction.pages_with_text,
         ocr_required_pages: extraction.ocr_required_pages,
@@ -956,7 +1008,7 @@ export async function observeNavigatorRfxDocuments({
           requestedAt: documentRequestedAt,
           retrievedAt: documentRetrievedAt,
           accessMode: "anonymous-direct-http",
-          pdfLibraryVersion,
+          pdfLibraryVersion: extraction.extraction_key.pdf_library,
         }),
       }));
     }
@@ -1055,7 +1107,7 @@ export async function observeCityRecordNoticeDocuments({
   httpGet,
   projectRoot,
   state = createNavigatorObservationState(),
-  extractor = extractPdfPagesViaPython,
+  extractor = readStoredBytes,
   extractorVersion,
   pdfLibraryVersion,
   ontologyVersion,
@@ -1120,7 +1172,7 @@ export async function observeCityRecordNoticeDocuments({
       }
       const bodyFailure = documentBytesFailure(response);
       if (bodyFailure) {
-        rowFailures.push(failure(bodyFailure.type, { document_id: documentId, status: bodyFailure.status }));
+        rowFailures.push(failure(bodyFailure.type, { document_id: documentId, status: bodyFailure.status, file_kind: bodyFailure.file_kind }));
         continue;
       }
 
@@ -1196,10 +1248,11 @@ export async function observeCityRecordNoticeDocuments({
         official_url: officialUrl,
         sha256,
         bytes: stored.bytes.length,
-        content_type: headerValue(response.headers, "content-type") || "application/pdf",
+        content_type: headerValue(response.headers, "content-type") || READ_KINDS[detectFileKind(stored.bytes)].content_type,
         acquired_at: documentRetrievedAt,
         access_mode: "anonymous-direct-http",
         raw_object_path: stored.rawObjectPath,
+        ...publicFileShape(stored.bytes, extraction),
         page_count: extraction.page_count,
         pages_with_text: extraction.pages_with_text,
         ocr_required_pages: extraction.ocr_required_pages,
@@ -1224,7 +1277,7 @@ export async function observeCityRecordNoticeDocuments({
           requestedAt: documentRequestedAt,
           retrievedAt: documentRetrievedAt,
           accessMode: "anonymous-direct-http",
-          pdfLibraryVersion,
+          pdfLibraryVersion: extraction.extraction_key.pdf_library,
         }),
       }));
     }

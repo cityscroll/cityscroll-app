@@ -485,3 +485,74 @@ test("a work index entry for a document that is not in its parent shard is rejec
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("a publication admits spreadsheet and Word rows and rejects ones that say something else", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "procurement-document-kinds-"));
+  const word = {
+    document_id: "2",
+    label: "Scope.docx",
+    sha256: "b".repeat(64),
+    file_kind: "word",
+    page_unit: "document",
+    page_count: 1,
+    extraction_key: { sha256: "b".repeat(64), extractor: "attachment_text_extract.py.v1", pdf_library: null, ontology_version: "o", rules_version: "r" },
+    facts: [],
+    events: [],
+    sections: [{ id: "scope-specifications", label: "Scope of work", standing: "solicitation", pdf_pages: [1, 1], anchor: "SCOPE OF WORK" }],
+  };
+  const sheet = {
+    document_id: "1",
+    label: "Bid Sheet",
+    sha256: "a".repeat(64),
+    file_kind: "spreadsheet",
+    page_unit: "sheets",
+    page_count: 1,
+    sheets: [{ index: 1, name: "Prices", hidden: false, row_count: 1, column_count: 2, truncated: false }],
+    facts: [],
+    events: [],
+    sections: [],
+  };
+  const publish = (...rows) => {
+    const shard = { schema: NAVIGATOR_DOCUMENT_SCHEMA, subject: { rfp_id: "40001", round_label: "1" }, observation: {}, rows, failures: [] };
+    const workIndex = buildProcurementWorkIndex({
+      shards: [shard],
+      extractions: [
+        { extraction_key: word.extraction_key, pages: [{ page_number: 1, text: "SCOPE OF WORK\nReplace the roof membrane and flashing.", ocr_required: false }] },
+        { extraction_key: { sha256: sheet.sha256 }, pages: [{ page_number: 1, text: "SCOPE OF WORK\t42" }] },
+      ],
+      generatedAt: "2026-12-16T15:00:00.000Z",
+    });
+    const publicationDir = path.join(root, "staged");
+    stageMergedProcurementPublication({
+      existingSiteDataDir: null,
+      observedShards: new Map([["40001", shard]]),
+      observedSubjects: new Map([["notice:20261200001", { rfp_id: "40001" }]]),
+      publicationDir,
+      generatedAt: "2026-12-16T15:00:00.000Z",
+      workIndex,
+    });
+    return readProcurementDocumentPublication(publicationDir);
+  };
+  try {
+    const { workIndex, manifest } = publish(sheet, word);
+    // Only the Word file has prose to quote; the spreadsheet adds nothing to the work index.
+    assert.deepEqual(workIndex.index.entries.map((entry) => [entry.document_id, entry.pdf_pages, entry.text]), [
+      ["2", [1, 1], "SCOPE OF WORK\nReplace the roof membrane and flashing."],
+    ]);
+    assert.deepEqual(workIndex.index.abstentions, []);
+    assert.equal(manifest.coverage.pages, 0);
+    // A row from before file kinds were recorded is a PDF.
+    publish({ ...sheet, file_kind: undefined, page_unit: undefined, sheets: undefined });
+
+    for (const [bad, message] of [
+      [{ ...sheet, file_kind: "slides" }, /unknown file_kind/],
+      [{ ...sheet, page_unit: "pages" }, /page_unit must be sheets/],
+      [{ ...sheet, page_count: 2 }, /page_count must equal its sheets/],
+      [{ ...sheet, sheets: [{ ...sheet.sheets[0], rows: [["42"]] }] }, /must not publish cells/],
+      [{ ...sheet, facts: [{ id: "x" }] }, /must not carry facts/],
+      [{ ...word, page_count: 3 }, /page_count must be 1/],
+    ]) assert.throws(() => publish(bad), message);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

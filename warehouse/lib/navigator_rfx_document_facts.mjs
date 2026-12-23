@@ -1264,6 +1264,37 @@ function attachExplicitCostEstimate(projection, document, pages) {
   });
 }
 
+const EMPTY_PROJECTION = Object.freeze({
+  recognized_template: null,
+  roles: Object.freeze([]),
+  standing: null,
+  evidence_role: null,
+  standing_label: null,
+  container: false,
+  unsectioned_pages: Object.freeze([]),
+  sections: Object.freeze([]),
+  events: Object.freeze([]),
+  facts: Object.freeze([]),
+});
+
+function emptyProjection(id, reason) {
+  return {
+    ...EMPTY_PROJECTION,
+    abstentions: Object.freeze([Object.freeze({ id, pdf_page: null, reason, creates_task: false, ...citation(null) })]),
+  };
+}
+
+// A price cell can match a clause pattern, so the clause rules never see cells.
+const SPREADSHEET_PROJECTION = Object.freeze(emptyProjection(
+  "spreadsheet-not-projected",
+  "file is a spreadsheet; its cells were read and not interpreted",
+));
+
+/** Pages in one published row. A row without a unit is an older PDF row; sheets and Word files are not pages. */
+export function pagesInRow(row) {
+  return (row?.page_unit ?? "pages") === "pages" && Number.isInteger(row?.page_count) ? row.page_count : 0;
+}
+
 /** Read one extracted document without OCR, models, or publisher requests. */
 export function readNavigatorDocumentFacts({ document = {}, pages = [], pageCount = document.page_count ?? null, sha256 = document.sha256 } = {}) {
   const index = pageIndex(pages);
@@ -1275,25 +1306,7 @@ export function readNavigatorDocumentFacts({ document = {}, pages = [], pageCoun
     : recognizedTemplate === OPENING_TEMPLATE
       ? openingProjection(index)
       : genericSolicitationProjection({ document, index, pageCount })
-        || {
-          recognized_template: null,
-          roles: Object.freeze([]),
-          standing: null,
-          evidence_role: null,
-          standing_label: null,
-          container: false,
-          unsectioned_pages: Object.freeze([]),
-          sections: Object.freeze([]),
-          events: Object.freeze([]),
-          facts: Object.freeze([]),
-          abstentions: Object.freeze([Object.freeze({
-            id: "unrecognized-template",
-            pdf_page: null,
-            reason: "document template is not recognized; no positive facts emitted",
-            creates_task: false,
-            ...citation(null),
-          })]),
-        };
+        || emptyProjection("unrecognized-template", "document template is not recognized; no positive facts emitted");
   return Object.freeze(attachWorkSite(attachExplicitCostEstimate(projection, document, pages), document, pages));
 }
 
@@ -1412,9 +1425,11 @@ export function projectNavigatorDocumentFacts({
     pageCount: extraction.page_count,
     sha256: extraction.extraction_key.sha256,
   };
-  const projection = cached?.projection || (ocrAppliedPages.length
-    ? readWithOcrAdditions({ ...input, ocrAppliedPages })
-    : readNavigatorDocumentFacts(input));
+  const read = () => {
+    if (extraction.file_kind === "spreadsheet") return SPREADSHEET_PROJECTION;
+    return ocrAppliedPages.length ? readWithOcrAdditions({ ...input, ocrAppliedPages }) : readNavigatorDocumentFacts(input);
+  };
+  const projection = cached?.projection || read();
   const cacheHit = Boolean(cached);
   if (cacheHit) state.fact_cache_hits += 1;
   else state.fact_projection_runs += 1;
@@ -1453,9 +1468,9 @@ export function summarizeNavigatorDocumentFacts(rows = []) {
   }
   return Object.freeze({
     documents: rows.length,
-    pages: rows.reduce((sum, row) => sum + (row.page_count || 0), 0),
+    pages: rows.reduce((sum, row) => sum + pagesInRow(row), 0),
     sectioned_pages: rows.reduce((sum, row) => (
-      sum + (row.sections?.length && row.unsectioned_pages?.length === 0 ? (row.page_count || 0) : 0)
+      sum + (row.sections?.length && row.unsectioned_pages?.length === 0 ? pagesInRow(row) : 0)
     ), 0),
     sections: rows.reduce((sum, row) => sum + (row.sections?.length || 0), 0),
     events: rows.reduce((sum, row) => sum + (row.events?.length || 0), 0),
