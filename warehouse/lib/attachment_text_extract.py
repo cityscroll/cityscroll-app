@@ -16,6 +16,8 @@ from xml.etree import ElementTree as ET
 
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 MAX_CHARS = 50_000
+# A few kilobytes of archive can unpack to gigabytes, so the stated size is checked first.
+MAX_DOCX_XML_BYTES = 64 * 1024 * 1024
 
 
 def _clean(text: str, max_chars: int = MAX_CHARS) -> str:
@@ -32,6 +34,8 @@ def extract_docx_bytes(data: bytes) -> dict[str, Any]:
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             try:
+                if archive.getinfo("word/document.xml").file_size > MAX_DOCX_XML_BYTES:
+                    return {"status": "extract_failed", "reason": "docx_unpacked_size_exceeded", "text": ""}
                 xml = archive.read("word/document.xml")
             except KeyError:
                 return {"status": "extract_failed", "reason": "docx_missing_document_xml", "text": ""}

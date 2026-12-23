@@ -5,10 +5,10 @@
  *
  * Reads site/data/open_notice_document_listings.json to find every currently open
  * City Record solicitation whose PASSPort Navigator round is strictly bound,
- * observes its public PDFs in bounded batches (reusing persistent extraction and
+ * observes its public files in bounded batches (reusing persistent extraction and
  * fact-projection caches under --staging-dir), preserves existing pinned shards
  * and optional section-text indexes (e.g. rfx-37728, rfx-38439), keeps a prior
- * verified reading when the same PDF is fetched again and extraction fails,
+ * verified reading when the same file is fetched again and extraction fails,
  * and atomically validates and publishes the merged read model via
  * publishProcurementDocuments.
  */
@@ -43,6 +43,7 @@ import {
   NAVIGATOR_DOCUMENT_FACTS_VERSION,
   classifySubmissionChannel,
   isProvisionalExtraction,
+  pagesInRow,
 } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
 import {
   WORK_INDEX_RELATIVE_PATH,
@@ -51,14 +52,14 @@ import {
   buildProcurementWorkIndex,
   composeProcurementWorkIndex,
 } from "../warehouse/lib/navigator_rfx_work_index.mjs";
-import { extractPdfPagesViaPython, detectPdfLibraryVersionViaPython } from "../warehouse/lib/seqra_document_extraction.mjs";
+import { PDF_EXTRACTOR_VERSION, readDocument, readingToExtraction } from "../warehouse/lib/document_reader.mjs";
+import { detectPdfLibraryVersionViaPython } from "../warehouse/lib/seqra_document_extraction.mjs";
 import {
   DEFAULT_OCR_MAX_NEW_PAGES_PER_DOCUMENT,
   SELECTIVE_OCR_EXTRACTOR_SUFFIX,
   assertOcrBinariesAvailable,
   ocrSinglePdfPage,
   readCacheFile,
-  runSelectiveOcrOnPdf,
   writeCacheFile,
 } from "../warehouse/lib/selective_ocr.mjs";
 import { DEFAULT_TIER2_MODEL, extractTier2VerifiedFromPages } from "../warehouse/lib/tier2_document_facts.mjs";
@@ -81,7 +82,6 @@ const DEFAULT_LISTINGS = path.join(ROOT, "site/data/open_notice_document_listing
 const DEFAULT_SITE_DATA_DIR = path.join(ROOT, "site/data");
 const DEFAULT_STAGING_DIR = path.join(ROOT, ".artifacts/procurement-documents-staging");
 const DEFAULT_SUMMARY_OUT = path.join(ROOT, ".artifacts/open-procurement-documents-summary.json");
-const DEFAULT_EXTRACTOR_VERSION = "seqra_document_page_extract.py.v1";
 const DEFAULT_ONTOLOGY_VERSION = "procurement-documents.v1";
 const DEFAULT_RULES_VERSION = NAVIGATOR_DOCUMENT_FACTS_VERSION;
 const DEFAULT_MAX_TARGETS = 1000;
@@ -457,7 +457,8 @@ export function buildSubjectDigest(shard) {
   const allFacts = rows.flatMap((row) => row?.facts || []);
   const allEvents = rows.flatMap((row) => row?.events || []);
   const sectionsCount = rows.reduce((sum, row) => sum + (Array.isArray(row?.sections) ? row.sections.length : 0), 0);
-  const pagesRead = rows.reduce((sum, row) => sum + (Number.isInteger(row?.page_count) ? row.page_count : 0), 0);
+  const pagesRead = rows.reduce((sum, row) => sum + pagesInRow(row), 0);
+  const sheetsRead = rows.reduce((sum, row) => sum + (row?.page_unit === "sheets" ? row.page_count : 0), 0);
   const addendaCount = rows.filter(isAddendumRow).length;
   const hasPostponement = rows.some(isPostponementRow);
 
@@ -539,6 +540,7 @@ export function buildSubjectDigest(shard) {
     packet_estimate: packetEstimate,
     documents_read: rows.length,
     pages_read: pagesRead,
+    sheets_read: sheetsRead,
     facts_count: allFacts.length,
     events_count: allEvents.length,
     sections_count: sectionsCount,
@@ -589,7 +591,7 @@ function summarizeShardCoverage(shard) {
   let events = 0;
   let abstentions = 0;
   for (const row of rows) {
-    const pageCount = Number.isInteger(row?.page_count) ? row.page_count : 0;
+    const pageCount = pagesInRow(row);
     pages += pageCount;
     if (Array.isArray(row?.sections) && row.sections.length && (!Array.isArray(row?.unsectioned_pages) || row.unsectioned_pages.length === 0)) {
       sectionedPages += pageCount;
@@ -958,7 +960,6 @@ export async function refreshOpenProcurementDocuments({
   const resolvedStaging = path.resolve(stagingDir);
   const extractionDir = path.join(resolvedStaging, "extractions");
   const readingDir = path.join(resolvedStaging, "readings");
-  const ocrCacheDir = path.join(resolvedStaging, "ocr");
   const tier2CacheDir = path.join(resolvedStaging, "tier2");
   const publicationDir = path.join(resolvedStaging, "publication");
   mkdirSync(extractionDir, { recursive: true });
@@ -992,10 +993,9 @@ export async function refreshOpenProcurementDocuments({
   let tier2FactsAdded = 0;
   let tier2EventsAdded = 0;
 
-  const baseExtractor = extractor || ((input) => extractPdfPagesViaPython(input));
   const extractorVersion = enableOcr
-    ? `${DEFAULT_EXTRACTOR_VERSION}${SELECTIVE_OCR_EXTRACTOR_SUFFIX}`
-    : DEFAULT_EXTRACTOR_VERSION;
+    ? `${PDF_EXTRACTOR_VERSION}${SELECTIVE_OCR_EXTRACTOR_SUFFIX}`
+    : PDF_EXTRACTOR_VERSION;
   let ocrPagesFailed = 0;
   let ocrPagesDeferred = 0;
   let ocrPagesGivenUp = 0;
@@ -1009,36 +1009,37 @@ export async function refreshOpenProcurementDocuments({
       ocrElapsedMs += ocrNowMs() - started;
     }
   };
-  const effectiveExtractor = enableOcr
-    ? async (input, meta = {}) => {
-      const pdfBytes = Buffer.isBuffer(input) || input instanceof Uint8Array ? input : input?.pdfBytes;
-      const extracted = await baseExtractor(input);
-      const ocrResult = runSelectiveOcrOnPdf({
-        pdfBytes,
-        sha256: meta?.sha256 || input?.sha256 || "",
-        label: meta?.label || input?.label || input?.document?.label || "",
-        extraction: extracted,
-        cacheDir: ocrCacheDir,
-        maxNewPages: ocrMaxPages,
-        shouldContinue: () => ocrElapsedMs < ocrRunSeconds * 1000,
-        ocrPageImpl: timedOcrPage,
-      });
-      ocrPagesRun += ocrResult.ocrPagesExecuted;
-      ocrPagesFailed += ocrResult.ocrPagesFailed.length;
-      ocrPagesDeferred += ocrResult.ocrPagesDeferred.length;
-      ocrPagesGivenUp += ocrResult.ocrPagesGivenUp.length;
-      cacheFilesDiscarded += ocrResult.cacheFilesDiscarded;
-      if (ocrResult.extraction?.ocr_pending_pages?.length) ocrDocumentsPending += 1;
-      return ocrResult.extraction;
-    }
-    : extractor;
-
   if (totalTargets > 0) {
     const resolvedPdfLibraryVersion = pdfLibraryVersion || detectPdfLibraryVersionViaPython();
     // Without it every document is skipped and the run would only carry old readings forward.
     if (resolvedPdfLibraryVersion === "unavailable") {
       throw new Error("the PDF text library is unavailable; no solicitation document can be read");
     }
+    const ocr = enableOcr ? {
+      mode: "flagged",
+      maxNewPages: ocrMaxPages,
+      shouldContinue: () => ocrElapsedMs < ocrRunSeconds * 1000,
+      skipLowSignalLabels: true,
+    } : { mode: "off" };
+    // The staging directory is the reader's cache, so OCR text from earlier runs is reused.
+    const readStoredBytes = async (bytes, meta) => {
+      const reading = await readDocument({
+        bytes,
+        label: meta.label,
+        cacheDir: resolvedStaging,
+        ocr,
+        ...(extractor ? { extractPdfImpl: (pdfBytes) => extractor(pdfBytes, meta) } : {}),
+        ocrPageImpl: timedOcrPage,
+        pdfLibraryVersion: resolvedPdfLibraryVersion,
+      });
+      ocrPagesRun += reading.cache.ocr_pages_run;
+      ocrPagesFailed += reading.counts.pages_ocr_failed;
+      ocrPagesDeferred += reading.counts.pages_ocr_pending;
+      ocrPagesGivenUp += reading.ocr_given_up_pages.length;
+      cacheFilesDiscarded += reading.cache.files_discarded;
+      if (reading.ocr_pending_pages.length) ocrDocumentsPending += 1;
+      return readingToExtraction(reading);
+    };
     const getter = httpGet || ((url, request) => boundedHttpGet(url, {
       fetchImpl: (target, init) => fetchImpl(target, {
         ...init,
@@ -1063,7 +1064,7 @@ export async function refreshOpenProcurementDocuments({
           targetRfpIds: batch,
           rfxRows,
           httpGet: getter,
-          ...(effectiveExtractor ? { extractor: effectiveExtractor } : {}),
+          extractor: readStoredBytes,
           projectRoot: ROOT,
           state,
           extractorVersion,
@@ -1086,7 +1087,7 @@ export async function refreshOpenProcurementDocuments({
         const crResult = await observeCityRecordNoticeDocuments({
           targets: [target],
           httpGet: getter,
-          ...(effectiveExtractor ? { extractor: effectiveExtractor } : {}),
+          extractor: readStoredBytes,
           projectRoot: ROOT,
           state,
           extractorVersion,
@@ -1115,7 +1116,8 @@ export async function refreshOpenProcurementDocuments({
         if (shardFactsCount > tier2MaxExistingFacts) continue;
         const updatedRows = [];
         for (const row of shard.rows || []) {
-          const pages = pagesBySha.get(row.sha256);
+          // Cells are not prose, so the model never sees a spreadsheet.
+          const pages = row.file_kind === "spreadsheet" ? null : pagesBySha.get(row.sha256);
           if (!pages || (row.facts || []).length >= 4) {
             updatedRows.push(row);
             continue;

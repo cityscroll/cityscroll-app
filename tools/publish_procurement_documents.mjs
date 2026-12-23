@@ -88,6 +88,23 @@ export function shardPathForId(rfpId) {
   return null;
 }
 
+/** Reject a row whose unit or contents contradict its file kind. A row without a kind is an older PDF row. */
+function assertRowFileKind(row, label) {
+  const kind = row.file_kind ?? "pdf";
+  const unit = { pdf: "pages", word: "document", spreadsheet: "sheets" }[kind];
+  if (!unit) throw new Error(`${label} has an unknown file_kind ${JSON.stringify(kind)}`);
+  if ((row.page_unit ?? "pages") !== unit) throw new Error(`${label} page_unit must be ${unit}`);
+  if (kind === "word" && row.page_count !== 1) throw new Error(`${label} page_count must be 1 for a Word file`);
+  if (kind !== "spreadsheet") return;
+  if (!Array.isArray(row.sheets) || row.sheets.length === 0 || row.sheets.length !== row.page_count) {
+    throw new Error(`${label} page_count must equal its sheets`);
+  }
+  if (row.sheets.some((sheet) => "rows" in sheet)) throw new Error(`${label} must not publish cells`);
+  if (["facts", "events", "sections"].some((field) => row[field]?.length)) {
+    throw new Error(`${label} is a spreadsheet and must not carry facts, events or sections`);
+  }
+}
+
 /** Read and validate the complete staged publication without mutating output. */
 export function readProcurementDocumentPublication(generatedDir) {
   const sourceDir = path.resolve(generatedDir);
@@ -145,6 +162,7 @@ export function readProcurementDocumentPublication(generatedDir) {
     if (!Array.isArray(shard.rows) || shard.rows.length !== entry.row_count) {
       throw new Error(`${entry.path} row count does not match its manifest entry`);
     }
+    for (const row of shard.rows) assertRowFileKind(row, `${entry.path} document ${row?.document_id}`);
     const sectionText = readOptionalSectionText(sourceDir, rfpId, shard);
     return Object.freeze({ entry, sourcePath, bytes, shard, sectionText });
   });

@@ -1,0 +1,539 @@
+{
+  "without_ocr": {
+    "document_id": "9988001",
+    "label": "Bid Booklet",
+    "official_url": "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261299888&documentId=9988001",
+    "sha256": "2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc",
+    "bytes": 28,
+    "content_type": "application/pdf",
+    "acquired_at": "<volatile>",
+    "access_mode": "anonymous-direct-http",
+    "raw_object_path": "warehouse/raw/city-record-online/documents/2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc.pdf",
+    "page_count": 5,
+    "pages_with_text": 2,
+    "ocr_required_pages": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "ocr_applied_pages": [],
+    "ocr_pending_pages": [],
+    "extraction_key": {
+      "sha256": "2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc",
+      "extractor": "seqra_document_page_extract.py.v1",
+      "pdf_library": "test-pdf 1.0",
+      "ontology_version": "procurement-documents.v1",
+      "rules_version": "navigator_rfx_document_facts.v5"
+    },
+    "extractions": [
+      {
+        "extraction_key": {
+          "sha256": "2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc",
+          "extractor": "seqra_document_page_extract.py.v1",
+          "pdf_library": "test-pdf 1.0",
+          "ontology_version": "procurement-documents.v1",
+          "rules_version": "navigator_rfx_document_facts.v5"
+        },
+        "page_count": 5,
+        "pages_with_text": 2,
+        "ocr_required_pages": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "ocr_applied_pages": [],
+        "ocr_pending_pages": [],
+        "extracted_at": "<volatile>"
+      }
+    ],
+    "recognized_template": "nyc_solicitation_clauses.v1",
+    "roles": [
+      "participation_plan",
+      "solicitation_instructions"
+    ],
+    "standing": "solicitation",
+    "evidence_role": "solicitation_scope",
+    "standing_label": "advertised",
+    "container": false,
+    "unsectioned_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "sections": [],
+    "events": [],
+    "facts": [
+      {
+        "id": "mwbe-participation-goal",
+        "role": "participation_plan",
+        "subject": "Project M/WBE participation goal",
+        "applicability": "required",
+        "value": "30%",
+        "basis": "verbatim M/WBE participation goal clause",
+        "condition": null,
+        "pdf_page": 1,
+        "locator": "generic_mwbe_participation_goal",
+        "excerpt": "The M/WBE goal for this project is 30%.",
+        "excerpt_sha256": "a60d4509d3466e1faae194922d9dc2cb929d57c3e9dcba426089cd91a564518f"
+      },
+      {
+        "id": "submission-channel",
+        "role": "solicitation_instructions",
+        "subject": "How to submit",
+        "applicability": "required",
+        "value": "PASSPort",
+        "basis": "verbatim PASSPort submission instruction",
+        "condition": null,
+        "pdf_page": 1,
+        "locator": "generic_submission_channel",
+        "excerpt": "Bids must be submitted via PASSPort.",
+        "excerpt_sha256": "c7245d0c0ec770a527472b3962ca17a4d1901fe9d0fd70117b35198234e9042a"
+      }
+    ],
+    "abstentions": [],
+    "reading_receipt": {
+      "rules_version": "navigator_rfx_document_facts.v5",
+      "ontology_version": "procurement_document_facts.v1",
+      "cache_key": "[\"2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc\",\"seqra_document_page_extract.py.v1\",\"test-pdf 1.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v5\"]",
+      "cache_hit": false,
+      "latency_ms": "<volatile>",
+      "stored_bytes": 1104,
+      "projection_bytes": 1104,
+      "model_calls": 0,
+      "ocr_pages_selected": 0,
+      "section_count": 0,
+      "event_count": 0,
+      "fact_count": 2,
+      "abstention_count": 0,
+      "per_role": [
+        {
+          "role": "participation_plan",
+          "fact_count": 1,
+          "required_count": 1,
+          "abstention_count": 0,
+          "denominator": 1
+        },
+        {
+          "role": "solicitation_instructions",
+          "fact_count": 1,
+          "required_count": 1,
+          "abstention_count": 0,
+          "denominator": 1
+        }
+      ]
+    },
+    "capture_receipt": {
+      "access_mode": "anonymous-direct-http",
+      "request_url": "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261299888&documentId=9988001",
+      "final_url": "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261299888&documentId=9988001",
+      "status": 200,
+      "bytes": 28,
+      "sha256": "2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc",
+      "requested_at": "<volatile>",
+      "retrieved_at": "<volatile>",
+      "pdf_library_version": "test-pdf 1.0"
+    }
+  },
+  "ocr_page_pending": {
+    "document_id": "9988001",
+    "label": "Bid Booklet",
+    "official_url": "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261299888&documentId=9988001",
+    "sha256": "2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc",
+    "bytes": 28,
+    "content_type": "application/pdf",
+    "acquired_at": "<volatile>",
+    "access_mode": "anonymous-direct-http",
+    "raw_object_path": "warehouse/raw/city-record-online/documents/2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc.pdf",
+    "page_count": 5,
+    "pages_with_text": 3,
+    "ocr_required_pages": [
+      4,
+      5
+    ],
+    "ocr_applied_pages": [
+      2,
+      3
+    ],
+    "ocr_pending_pages": [
+      4
+    ],
+    "extraction_key": {
+      "sha256": "2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc",
+      "extractor": "seqra_document_page_extract.py.v1+selective_ocr.v2",
+      "pdf_library": "test-pdf 1.0",
+      "ontology_version": "procurement-documents.v1",
+      "rules_version": "navigator_rfx_document_facts.v5"
+    },
+    "extractions": [
+      {
+        "extraction_key": {
+          "sha256": "2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc",
+          "extractor": "seqra_document_page_extract.py.v1",
+          "pdf_library": "test-pdf 1.0",
+          "ontology_version": "procurement-documents.v1",
+          "rules_version": "navigator_rfx_document_facts.v5"
+        },
+        "page_count": 5,
+        "pages_with_text": 2,
+        "ocr_required_pages": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "ocr_applied_pages": [],
+        "ocr_pending_pages": [],
+        "extracted_at": "<volatile>"
+      },
+      {
+        "extraction_key": {
+          "sha256": "2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc",
+          "extractor": "seqra_document_page_extract.py.v1+selective_ocr.v2",
+          "pdf_library": "test-pdf 1.0",
+          "ontology_version": "procurement-documents.v1",
+          "rules_version": "navigator_rfx_document_facts.v5"
+        },
+        "page_count": 5,
+        "pages_with_text": 3,
+        "ocr_required_pages": [
+          4,
+          5
+        ],
+        "ocr_applied_pages": [
+          2,
+          3
+        ],
+        "ocr_pending_pages": [
+          4
+        ],
+        "extracted_at": "<volatile>"
+      }
+    ],
+    "recognized_template": "nyc_solicitation_clauses.v1",
+    "roles": [
+      "event_notice",
+      "participation_plan",
+      "scope_specification",
+      "solicitation_instructions"
+    ],
+    "standing": "solicitation",
+    "evidence_role": "solicitation_scope",
+    "standing_label": "advertised",
+    "container": true,
+    "unsectioned_pages": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "sections": [
+      {
+        "id": "scope-specifications",
+        "label": "Specifications and scope of work",
+        "roles": [
+          "scope_specification"
+        ],
+        "standing": "solicitation",
+        "pdf_pages": [
+          3,
+          3
+        ],
+        "anchor": "SCOPE OF WORK",
+        "text_source": "ocr"
+      }
+    ],
+    "events": [
+      {
+        "id": "bid-opening",
+        "type": "bid_opening",
+        "local": "2026-12-22T11:00:00",
+        "timezone": "America/New_York",
+        "mode": null,
+        "pdf_page": 2,
+        "excerpt": "Bid Opening Date: December 22, 2026 Time: 11:00 AM.",
+        "excerpt_sha256": "f14a6ac2f2a88866abb43302f0713122a04f3634203e0defdfdb74c92a9fadb3",
+        "text_source": "ocr"
+      }
+    ],
+    "facts": [
+      {
+        "id": "mwbe-participation-goal",
+        "role": "participation_plan",
+        "subject": "Project M/WBE participation goal",
+        "applicability": "required",
+        "value": "30%",
+        "basis": "verbatim M/WBE participation goal clause",
+        "condition": null,
+        "pdf_page": 1,
+        "locator": "generic_mwbe_participation_goal",
+        "excerpt": "The M/WBE goal for this project is 30%.",
+        "excerpt_sha256": "a60d4509d3466e1faae194922d9dc2cb929d57c3e9dcba426089cd91a564518f"
+      },
+      {
+        "id": "submission-channel",
+        "role": "solicitation_instructions",
+        "subject": "How to submit",
+        "applicability": "required",
+        "value": "PASSPort",
+        "basis": "verbatim PASSPort submission instruction",
+        "condition": null,
+        "pdf_page": 1,
+        "locator": "generic_submission_channel",
+        "excerpt": "Bids must be submitted via PASSPort.",
+        "excerpt_sha256": "c7245d0c0ec770a527472b3962ca17a4d1901fe9d0fd70117b35198234e9042a"
+      }
+    ],
+    "abstentions": [],
+    "reading_receipt": {
+      "rules_version": "navigator_rfx_document_facts.v5",
+      "ontology_version": "procurement_document_facts.v1",
+      "cache_key": "[\"2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc\",\"seqra_document_page_extract.py.v1+selective_ocr.v2\",\"test-pdf 1.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v5\"]",
+      "cache_hit": false,
+      "latency_ms": "<volatile>",
+      "stored_bytes": 1625,
+      "projection_bytes": 1625,
+      "model_calls": 0,
+      "ocr_pages_selected": 2,
+      "section_count": 1,
+      "event_count": 1,
+      "fact_count": 2,
+      "abstention_count": 0,
+      "per_role": [
+        {
+          "role": "participation_plan",
+          "fact_count": 1,
+          "required_count": 1,
+          "abstention_count": 0,
+          "denominator": 1
+        },
+        {
+          "role": "solicitation_instructions",
+          "fact_count": 1,
+          "required_count": 1,
+          "abstention_count": 0,
+          "denominator": 1
+        }
+      ]
+    },
+    "capture_receipt": {
+      "access_mode": "anonymous-direct-http",
+      "request_url": "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261299888&documentId=9988001",
+      "final_url": "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261299888&documentId=9988001",
+      "status": 200,
+      "bytes": 28,
+      "sha256": "2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc",
+      "requested_at": "<volatile>",
+      "retrieved_at": "<volatile>",
+      "pdf_library_version": "test-pdf 1.0"
+    }
+  },
+  "ocr_page_given_up": {
+    "document_id": "9988001",
+    "label": "Bid Booklet",
+    "official_url": "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261299888&documentId=9988001",
+    "sha256": "2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc",
+    "bytes": 28,
+    "content_type": "application/pdf",
+    "acquired_at": "<volatile>",
+    "access_mode": "anonymous-direct-http",
+    "raw_object_path": "warehouse/raw/city-record-online/documents/2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc.pdf",
+    "page_count": 5,
+    "pages_with_text": 3,
+    "ocr_required_pages": [
+      4,
+      5
+    ],
+    "ocr_applied_pages": [
+      2,
+      3
+    ],
+    "ocr_pending_pages": [],
+    "extraction_key": {
+      "sha256": "2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc",
+      "extractor": "seqra_document_page_extract.py.v1+selective_ocr.v2",
+      "pdf_library": "test-pdf 1.0",
+      "ontology_version": "procurement-documents.v1",
+      "rules_version": "navigator_rfx_document_facts.v5"
+    },
+    "extractions": [
+      {
+        "extraction_key": {
+          "sha256": "2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc",
+          "extractor": "seqra_document_page_extract.py.v1",
+          "pdf_library": "test-pdf 1.0",
+          "ontology_version": "procurement-documents.v1",
+          "rules_version": "navigator_rfx_document_facts.v5"
+        },
+        "page_count": 5,
+        "pages_with_text": 2,
+        "ocr_required_pages": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "ocr_applied_pages": [],
+        "ocr_pending_pages": [],
+        "extracted_at": "<volatile>"
+      },
+      {
+        "extraction_key": {
+          "sha256": "2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc",
+          "extractor": "seqra_document_page_extract.py.v1+selective_ocr.v2",
+          "pdf_library": "test-pdf 1.0",
+          "ontology_version": "procurement-documents.v1",
+          "rules_version": "navigator_rfx_document_facts.v5"
+        },
+        "page_count": 5,
+        "pages_with_text": 3,
+        "ocr_required_pages": [
+          4,
+          5
+        ],
+        "ocr_applied_pages": [
+          2,
+          3
+        ],
+        "ocr_pending_pages": [],
+        "extracted_at": "<volatile>"
+      }
+    ],
+    "recognized_template": "nyc_solicitation_clauses.v1",
+    "roles": [
+      "event_notice",
+      "participation_plan",
+      "scope_specification",
+      "solicitation_instructions"
+    ],
+    "standing": "solicitation",
+    "evidence_role": "solicitation_scope",
+    "standing_label": "advertised",
+    "container": true,
+    "unsectioned_pages": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "sections": [
+      {
+        "id": "scope-specifications",
+        "label": "Specifications and scope of work",
+        "roles": [
+          "scope_specification"
+        ],
+        "standing": "solicitation",
+        "pdf_pages": [
+          3,
+          3
+        ],
+        "anchor": "SCOPE OF WORK",
+        "text_source": "ocr"
+      }
+    ],
+    "events": [
+      {
+        "id": "bid-opening",
+        "type": "bid_opening",
+        "local": "2026-12-22T11:00:00",
+        "timezone": "America/New_York",
+        "mode": null,
+        "pdf_page": 2,
+        "excerpt": "Bid Opening Date: December 22, 2026 Time: 11:00 AM.",
+        "excerpt_sha256": "f14a6ac2f2a88866abb43302f0713122a04f3634203e0defdfdb74c92a9fadb3",
+        "text_source": "ocr"
+      }
+    ],
+    "facts": [
+      {
+        "id": "mwbe-participation-goal",
+        "role": "participation_plan",
+        "subject": "Project M/WBE participation goal",
+        "applicability": "required",
+        "value": "30%",
+        "basis": "verbatim M/WBE participation goal clause",
+        "condition": null,
+        "pdf_page": 1,
+        "locator": "generic_mwbe_participation_goal",
+        "excerpt": "The M/WBE goal for this project is 30%.",
+        "excerpt_sha256": "a60d4509d3466e1faae194922d9dc2cb929d57c3e9dcba426089cd91a564518f"
+      },
+      {
+        "id": "submission-channel",
+        "role": "solicitation_instructions",
+        "subject": "How to submit",
+        "applicability": "required",
+        "value": "PASSPort",
+        "basis": "verbatim PASSPort submission instruction",
+        "condition": null,
+        "pdf_page": 1,
+        "locator": "generic_submission_channel",
+        "excerpt": "Bids must be submitted via PASSPort.",
+        "excerpt_sha256": "c7245d0c0ec770a527472b3962ca17a4d1901fe9d0fd70117b35198234e9042a"
+      }
+    ],
+    "abstentions": [],
+    "reading_receipt": {
+      "rules_version": "navigator_rfx_document_facts.v5",
+      "ontology_version": "procurement_document_facts.v1",
+      "cache_key": "[\"2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc\",\"seqra_document_page_extract.py.v1+selective_ocr.v2\",\"test-pdf 1.0\",\"procurement-documents.v1\",\"procurement_document_facts.v1\",\"navigator_rfx_document_facts.v5\"]",
+      "cache_hit": false,
+      "latency_ms": "<volatile>",
+      "stored_bytes": 1625,
+      "projection_bytes": 1625,
+      "model_calls": 0,
+      "ocr_pages_selected": 2,
+      "section_count": 1,
+      "event_count": 1,
+      "fact_count": 2,
+      "abstention_count": 0,
+      "per_role": [
+        {
+          "role": "participation_plan",
+          "fact_count": 1,
+          "required_count": 1,
+          "abstention_count": 0,
+          "denominator": 1
+        },
+        {
+          "role": "solicitation_instructions",
+          "fact_count": 1,
+          "required_count": 1,
+          "abstention_count": 0,
+          "denominator": 1
+        }
+      ]
+    },
+    "capture_receipt": {
+      "access_mode": "anonymous-direct-http",
+      "request_url": "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261299888&documentId=9988001",
+      "final_url": "https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=20261299888&documentId=9988001",
+      "status": 200,
+      "bytes": 28,
+      "sha256": "2fc6ee6555df5ae56fde494d1a74282c9612c217d9cdc5a930fba38ca83aeabc",
+      "requested_at": "<volatile>",
+      "retrieved_at": "<volatile>",
+      "pdf_library_version": "test-pdf 1.0"
+    }
+  },
+  "summaries": {
+    "pending": {
+      "ocr_pages_run": 3,
+      "ocr_pages_failed": 1,
+      "ocr_pages_deferred": 0,
+      "ocr_pages_given_up": 0,
+      "ocr_documents_pending": 1
+    },
+    "given_up": {
+      "ocr_pages_run": 0,
+      "ocr_pages_failed": 1,
+      "ocr_pages_deferred": 0,
+      "ocr_pages_given_up": 1,
+      "ocr_documents_pending": 0
+    }
+  }
+}
