@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import * as checkpoint from "../src/lib/digest_recovery_checkpoint.mjs";
+import { DIGEST_FANOUT_CHUNK_TYPE, isDigestFanoutChunk } from "../src/lib/digest_queue_fanout.mjs";
 import vm from "node:vm";
 import { readPendingDarkHold } from "../src/digest_shadow_hold.mjs";
 
@@ -330,7 +331,7 @@ test("the digest queue checkpoints a recovery job and never hands it to the send
       ALERT_STATE: { get: async () => raw, put: async (key) => writes.push(key), delete: async (key) => writes.push(key) } };
     const settled = [];
     const body = { type: DIGEST_RECOVERY_JOB_TYPE, run_id: RUN, subscriber_id: "acct-a" };
-    const harness = queueWorker({ isDigestRecoveryJob, consumeRecoveryJob, readPendingDarkHold });
+    const harness = queueWorker({ isDigestRecoveryJob, consumeRecoveryJob, readPendingDarkHold, isDigestFanoutChunk });
     await harness.runQueue({ queue: "crol-digests",
       messages: [{ body, ack: () => settled.push("ack"), retry: () => settled.push("retry") }] }, env);
     assert.deepEqual(settled, ["ack"], "the job is settled by the checkpoint, not redelivered into the dead-letter queue");
@@ -340,10 +341,14 @@ test("the digest queue checkpoints a recovery job and never hands it to the send
     assert.deepEqual(statusOf(sqlite, "acct-a"), { status: "pending", attempt_count: 0, error_code: null,
       outcome_reason: null, result_digest: null });
 
-    // An ordinary digest job still takes the existing path.
+    // Ordinary jobs and fan-out continuations take their own paths on the same queue.
     await harness.runQueue({ queue: "crol-digests",
-      messages: [{ body: { type: "sub", key: "synthetic" }, ack() {}, retry() {} }] }, env);
-    assert.deepEqual(harness.calls, ["consumeDigestJob"]);
+      messages: [
+        { body: { type: "sub", key: "synthetic" }, ack: () => settled.push("sub ack"), retry: () => settled.push("sub retry") },
+        { body: { type: DIGEST_FANOUT_CHUNK_TYPE, day: EDITION }, ack: () => settled.push("fan-out ack"), retry: () => settled.push("fan-out retry") },
+      ] }, env);
+    assert.deepEqual(harness.calls, ["consumeDigestJob", "continueDigestQueueFanout"]);
+    assert.deepEqual(settled, ["ack", "sub ack", "fan-out ack"]);
     sqlite.close();
   }
 });
