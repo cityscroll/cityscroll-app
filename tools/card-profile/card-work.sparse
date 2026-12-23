@@ -169,7 +169,10 @@
 /entity_resolution/leaders/
 /entity_resolution/matchers/
 /entity_resolution/normalizers/
-/entity_resolution/officials/
+/entity_resolution/officials/index.mjs
+/entity_resolution/officials/lobby_targets.mjs
+/entity_resolution/officials/org_resolve.mjs
+/entity_resolution/officials/person_name.mjs
 /entity_resolution/policies/
 /entity_resolution/provenance.mjs
 /entity_resolution/provenance_graph.mjs
