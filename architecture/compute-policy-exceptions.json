@@ -237,32 +237,32 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "7567a3fafe1e45bd5ab8e11e7cafde0deec4c29e333952304ec1bb063f0d3b34",
+          "input_digest": "2469a1382582435a3237d542b62d68e9f370127e3796f856a9119986addfa1c1",
           "revisions": {
-            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
-            "candidate": "procurement-ocr-backfill"
+            "incumbent": "origin/main@676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
+            "candidate": "bid-document-form-and-addendum-rules@4da3e254edcf276ceaadc453171f3c71c585c32d"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 28.3,
+            "value": 92,
             "unit": "MB RSS"
           },
           "samples": [
-            0.09345900000005258,
-            0.0050420000000030996,
-            0.003457999999909589,
-            0.0031669999999621723,
-            0.0029580000000350992
+            17.217082999999995,
+            15.457,
+            14.689625000000007,
+            14.595875000000007,
+            14.531999999999996
           ],
-          "median": 0.003457999999909589
+          "median": 14.689625000000007
         }
       },
-      "evidence_digest": "6389486ef86f711f9c9a4b0343ae7772e2b366377824083bacb4e79b647564fe",
+      "evidence_digest": "221b2176584dddf2476b9f58f858f36e820ac1b27650cfb853ff1290d1716702",
       "expires_at": "2027-12-31",
-      "code_digest": "66ece4430aabe7946fe5933bcdeab8f4f77c171877c6fc7b8e802b528fd20053"
+      "code_digest": "7bdac44f2e57ceda358bf888f4384c9e66f763cf1781475eaab36a1d5cb76527"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2902,38 +2902,38 @@
         "value": 150,
         "unit": "ms"
       },
-      "rationale": "The refresh orchestrates download, extraction, OCR and publication for a capped list of open notices; its loops walk that list and each notice's documents. It runs in the scheduled offline document refresh, never on a resident read. Five cold-staging samples over 10 notices and 200 scanned pages had a median near 74 ms on a loaded machine; download, PDF text and OCR engine time are external and not counted.",
+      "rationale": "The refresh orchestrates download, extraction, OCR and publication for a capped list of open notices; its loops walk that list and each notice's documents. It runs in the scheduled offline document refresh, never on a resident read. Five cold-staging samples over 10 notices and 200 scanned pages had a median near 46 ms; download, PDF text and OCR engine time are external and not counted. The workload uses short pages. With full-length public bid pages the same run takes about 192 ms, against about 179 ms before the form and addendum rules.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "b43859a36504d64137dfe92e4d81dff1ce7c850e3db370629f96cd5e81f58509",
+          "input_digest": "1968dd906ceb93e22a1270952884752d39f654f8abb591773628a599f4a3e4bc",
           "revisions": {
-            "incumbent": "origin/main@fd4560a2df5ca1e997973960f64cf3f5b4d2b40a",
-            "candidate": "procurement-ocr-backfill@c63508436025bff63afb844059ae65aef7fb7f49"
+            "incumbent": "origin/main@676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
+            "candidate": "bid-document-form-and-addendum-rules@4da3e254edcf276ceaadc453171f3c71c585c32d"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 65.141,
+            "value": 239.922,
             "unit": "MB RSS"
           },
           "samples": [
-            49.21858400000002,
-            53.64491700000002,
-            96.71425000000005,
-            83.36824999999999,
-            74.17054099999996
+            78.239708,
+            47.850291999999996,
+            44.21558400000001,
+            46.450084000000004,
+            43.98866700000002
           ],
-          "median": 74.17054099999996
+          "median": 46.450084000000004
         }
       },
-      "evidence_digest": "02e80bc759f76dee03a5e83ff3982d84eedc3277c4778fe0d654a1cf1b82adb8",
+      "evidence_digest": "f1b7dc4c13364baaca20387e3e57ba5c80c1bb80766d55a421ec20afec6617e5",
       "expires_at": "2027-12-31",
-      "code_digest": "0af6e88883c81ca6c218ced05435c488d76d408366216bc1f9dcce3fa91da800"
+      "code_digest": "779e1f38a8e8873ec73666bc4bcac3b0b1aaff3b5b9b49cfda47b5f67946bf58"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2948,38 +2948,38 @@
         "value": 150,
         "unit": "ms"
       },
-      "rationale": "The refresh command reaches the selective OCR helper once per scanned document, bounded by the per-document page cap and the per-run OCR time budget. It runs in the scheduled offline document refresh, never on a resident read. Five cold-staging samples of the whole refresh with OCR enabled over 10 notices and 200 scanned pages had a median near 52 ms on a loaded machine.",
+      "rationale": "The refresh command reaches the selective OCR helper once per scanned document, bounded by the per-document page cap and the per-run OCR time budget. It runs in the scheduled offline document refresh, never on a resident read. Five cold-staging samples of the whole refresh with OCR enabled over 10 notices and 200 scanned pages had a median near 46 ms. The workload uses short pages. With full-length public bid pages the same run takes about 192 ms, against about 179 ms before the form and addendum rules.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "b43859a36504d64137dfe92e4d81dff1ce7c850e3db370629f96cd5e81f58509",
+          "input_digest": "1968dd906ceb93e22a1270952884752d39f654f8abb591773628a599f4a3e4bc",
           "revisions": {
-            "incumbent": "origin/main@fd4560a2df5ca1e997973960f64cf3f5b4d2b40a",
-            "candidate": "procurement-ocr-backfill@c63508436025bff63afb844059ae65aef7fb7f49"
+            "incumbent": "origin/main@676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
+            "candidate": "bid-document-form-and-addendum-rules@4da3e254edcf276ceaadc453171f3c71c585c32d"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 65,
+            "value": 239.922,
             "unit": "MB RSS"
           },
           "samples": [
-            52.206458999999995,
-            53.10887499999998,
-            53.44120799999996,
-            48.75645800000001,
-            45.55404200000004
+            78.239708,
+            47.850291999999996,
+            44.21558400000001,
+            46.450084000000004,
+            43.98866700000002
           ],
-          "median": 52.206458999999995
+          "median": 46.450084000000004
         }
       },
-      "evidence_digest": "343e160774afa15a5418647894f421946d2e1ffa22e7b129a91430fe00557192",
+      "evidence_digest": "f1b7dc4c13364baaca20387e3e57ba5c80c1bb80766d55a421ec20afec6617e5",
       "expires_at": "2027-12-31",
-      "code_digest": "3b449bb9c984063cbc367bfe32ace2e90b098e9213739f4c6667be0df1deef07"
+      "code_digest": "7acbd41cf766cff9ca1415819a69c1cc05d67252889e9b81274d94ab6f3396fa"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2994,38 +2994,38 @@
         "value": 1,
         "unit": "ms"
       },
-      "rationale": "Sorting the OCR-applied and OCR-pending page numbers of one document keeps the published row deterministic. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 500 applied and 500 pending pages had a median under 0.05 ms.",
+      "rationale": "Sorting the OCR-applied and OCR-pending page numbers of one document keeps the published row deterministic. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 500 applied and 500 pending pages had a median under 0.1 ms.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "0777afaf846900147fa96ea69bdefabd3f728fc80380bb5be9970eea9ef2dbb3",
+          "input_digest": "061b220c8686b8ae1cb465c9a006ecf51eb4f3f8ce77acc16733880586f1e288",
           "revisions": {
-            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
-            "candidate": "procurement-ocr-backfill"
+            "incumbent": "origin/main@676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
+            "candidate": "bid-document-form-and-addendum-rules@4da3e254edcf276ceaadc453171f3c71c585c32d"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 28.269,
+            "value": 52.234,
             "unit": "MB RSS"
           },
           "samples": [
-            0.01587500000005093,
-            0.015792000000033113,
-            0.024499999999989086,
-            0.016916000000037457,
-            0.014832999999953245
+            0.12524999999999764,
+            0.07508400000000037,
+            0.060291999999996904,
+            0.06500000000000128,
+            0.08120800000000017
           ],
-          "median": 0.01587500000005093
+          "median": 0.07508400000000037
         }
       },
-      "evidence_digest": "e0a1dbc35be56009aa7a6fd16ccfc7d7abdcc6d81f2da4adf4d1581d5b146f85",
+      "evidence_digest": "c44910ed62127813e4a69ac1ed38e984d25c287750c6ff187afc917118287bce",
       "expires_at": "2027-12-31",
-      "code_digest": "1ca7235a0f0051fefcf06d0d287b3c6fe36989d286eff48e3a532594716116ec"
+      "code_digest": "a80d0f01f820081d3c2f67ae27b175ab7b0ac24a3a4ec486b1bd1b0163db276a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3040,38 +3040,38 @@
         "value": 100,
         "unit": "ms"
       },
-      "rationale": "One observation call is capped at ten RFx rounds and walks each round's listed documents and extracted pages once. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 10 rounds, 50 documents and 1,000 pages had a median near 27 ms; download and PDF text time are external and not counted.",
+      "rationale": "One observation call is capped at ten RFx rounds and walks each round's listed documents and extracted pages once. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 10 rounds, 50 documents and 1,000 pages had a median near 38 ms; download and PDF text time are external and not counted. The workload uses short pages. With full-length public bid pages the same call takes about 598 ms, against about 638 ms before the form and addendum rules.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "0ace46114be1656c2ff157d17c0cb05a391f12c85cf6a8853f2711cbf4eca400",
+          "input_digest": "e79b6f0d6828ae24131244ba58f6b46a438e3e87e543aff603d8c396dd5c1688",
           "revisions": {
-            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
-            "candidate": "procurement-ocr-backfill"
+            "incumbent": "origin/main@676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
+            "candidate": "bid-document-form-and-addendum-rules@4da3e254edcf276ceaadc453171f3c71c585c32d"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 48.193,
+            "value": 239.109,
             "unit": "MB RSS"
           },
           "samples": [
-            28.632665999999972,
-            26.697000000000003,
-            26.741667000000007,
-            26.41179199999999,
-            25.644750000000045
+            67.27024999999999,
+            39.199625,
+            37.880832999999996,
+            37.07387499999999,
+            37.22870899999998
           ],
-          "median": 26.697000000000003
+          "median": 37.880832999999996
         }
       },
-      "evidence_digest": "832076393f102a5e8487fe494df39fa9741fd8706c84bd605588758013a76857",
+      "evidence_digest": "8f86c1918606f397c52f950af295124873a251d6804610d671eeb84d37a2eb46",
       "expires_at": "2027-12-31",
-      "code_digest": "ef39c28186fa329737dc05c26988141ff47d2eaef68ae13d84113a066b24adaa"
+      "code_digest": "a6f0cc14ed3c476013fb725dd4345cf20ebb35bf7291e416487d2880c995e352"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3086,38 +3086,38 @@
         "value": 100,
         "unit": "ms"
       },
-      "rationale": "One observation call walks each notice's listed attachments and extracted pages once, and the refresh passes one notice per call. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 10 notices, 50 attachments and 1,000 pages had a median near 26 ms; download and PDF text time are external and not counted.",
+      "rationale": "One observation call walks each notice's listed attachments and extracted pages once, and the refresh passes one notice per call. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 10 notices, 50 attachments and 1,000 pages had a median near 37 ms; download and PDF text time are external and not counted. The workload uses short pages. With full-length public bid pages the same call takes about 544 ms, against about 465 ms before the form and addendum rules.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "2501858a7c452f05566a72ff877f9263ab910ea2daa0ec9c74709cf8f7302243",
+          "input_digest": "e79b6f0d6828ae24131244ba58f6b46a438e3e87e543aff603d8c396dd5c1688",
           "revisions": {
-            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
-            "candidate": "procurement-ocr-backfill"
+            "incumbent": "origin/main@676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
+            "candidate": "bid-document-form-and-addendum-rules@4da3e254edcf276ceaadc453171f3c71c585c32d"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 67.181,
+            "value": 238.344,
             "unit": "MB RSS"
           },
           "samples": [
-            26.45662500000003,
-            25.969875000000002,
-            25.69054200000005,
-            25.63758400000006,
-            24.81758400000001
+            68.394708,
+            38.487415999999996,
+            36.411707999999976,
+            36.45641600000002,
+            36.57108299999999
           ],
-          "median": 25.69054200000005
+          "median": 36.57108299999999
         }
       },
-      "evidence_digest": "daefef14aa35619cbaa00a11ed1958cc5e1ef1d2541b36777c514cf890ab1385",
+      "evidence_digest": "44477a3d7da80ee490713b3afadcc4cecb0ec07ea639682413b172ff2c268a1e",
       "expires_at": "2027-12-31",
-      "code_digest": "4f5ce17b8c59d1ce1c326d3c63db077f96f2349e90cb31c1b6dc4bac8630cfdd"
+      "code_digest": "c58fcb256303e19d82f661ac368a0b229598538a1abfea76b0f8f2afe9e0d395"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3302,6 +3302,236 @@
       "evidence_digest": "da43673d0b444f8d4cd4d0e85e1c415d3892040691228f083053af4e08402449",
       "expires_at": "2027-12-31",
       "code_digest": "8e0a15da8d1986b880ba99836344792c64d61d69c563a18d3e9136ccf9fb9f06"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/form_marks.mjs",
+      "symbol": "formTokens",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_chars": 10400,
+        "unit": "characters of consecutive marks and option labels"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "Reads the marks and option labels after one form heading and stops at the first other word. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 800 consecutive options had a median near 0.43 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ba9b2541ab8538641e8f78956c8dcc9442d3660c03f9a19c63f8bbb6901c7253",
+          "revisions": {
+            "incumbent": "origin/main@676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
+            "candidate": "bid-document-form-and-addendum-rules@4da3e254edcf276ceaadc453171f3c71c585c32d"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 51.984,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            2.4527920000000165,
+            0.3812499999999943,
+            0.8997920000000192,
+            0.34720799999999485,
+            0.4298339999999996
+          ],
+          "median": 0.4298339999999996
+        }
+      },
+      "evidence_digest": "61279528098e1c71251380141bbdf3ea6e7609015f0e54215b97441107feb21c",
+      "expires_at": "2027-12-31",
+      "code_digest": "21adb2b4c3cd38ca49cdabd9035fdd132f670136e0933f22f7eb249c9bf73240"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/form_marks.mjs",
+      "symbol": "firstReadableMatch",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_chars": 100500,
+        "unit": "characters on one page, 1,500 rows with an unchecked box"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "Walks one clause pattern's matches on one page until a row with a usable box. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 1,500 rejected rows had a median near 0.28 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "bbee2359fcf9750956cd898b010d958e93e5057e7b2ddac707c7eacac9cbee8b",
+          "revisions": {
+            "incumbent": "origin/main@676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
+            "candidate": "bid-document-form-and-addendum-rules@4da3e254edcf276ceaadc453171f3c71c585c32d"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 52.188,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            1.7300830000000005,
+            0.3637500000000031,
+            0.22691599999999923,
+            0.21262499999999918,
+            0.27970900000000043
+          ],
+          "median": 0.27970900000000043
+        }
+      },
+      "evidence_digest": "cb2d8e6beb1954d40eccd06f9b427a28e0117e33fedf5dd389d2e6b82907483d",
+      "expires_at": "2027-12-31",
+      "code_digest": "0d981445c020fe1890b7ccd1cae358179a2f998b482f02f57ddc1507b6af530b"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/navigator_rfx_addendum_dates.mjs",
+      "symbol": "readingsOnPage",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_pages": 3956,
+        "unit": "text pages of the longest retained bid document"
+      },
+      "budget": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "rationale": "One pass of the changed-date pattern over each page of an addendum. It runs in the scheduled offline document refresh, never on a resident read. Five samples over every page of a 3,956-page document had a median near 31 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "bc8a1338335fc7478e7676dbb3c28351c5cc05de4a7ffce8649faffec98b9c3a",
+          "revisions": {
+            "incumbent": "origin/main@676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
+            "candidate": "bid-document-form-and-addendum-rules@4da3e254edcf276ceaadc453171f3c71c585c32d"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 311.734,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            35.935666999999995,
+            31.809042000000005,
+            31.219916999999953,
+            31.21750000000003,
+            31.136541999999963
+          ],
+          "median": 31.219916999999953
+        }
+      },
+      "evidence_digest": "db7d7a2ae898d8cca9f686db92a26c78e0c22bdeb9067ac39aca40a8e5dcc224",
+      "expires_at": "2027-12-31",
+      "code_digest": "07723ddc8678b2fa37624df5490403221eb7e8499036c5e54232f61b8328cdc6"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/navigator_rfx_requirement_rules.mjs",
+      "symbol": "formReadings",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_pages": 3956,
+        "unit": "text pages of the longest retained bid document"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "One pass of a form heading over each text-layer page. It runs in the scheduled offline document refresh, never on a resident read. Five samples over every page of a 3,956-page document had a median near 6 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "bc8a1338335fc7478e7676dbb3c28351c5cc05de4a7ffce8649faffec98b9c3a",
+          "revisions": {
+            "incumbent": "origin/main@676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
+            "candidate": "bid-document-form-and-addendum-rules@4da3e254edcf276ceaadc453171f3c71c585c32d"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 310.703,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            6.612209000000007,
+            5.933709000000022,
+            6.434875000000005,
+            6.4922909999999945,
+            5.917332999999985
+          ],
+          "median": 6.434875000000005
+        }
+      },
+      "evidence_digest": "e7f581626e813038948b90c9f70f8d5d47ef3cf4a3625e14faa1b1183827aee6",
+      "expires_at": "2027-12-31",
+      "code_digest": "171cc90b4aaa810d22a3a8231a46d2ba14a794e5890429c7a9851c1fea8fbcca"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/navigator_rfx_requirement_rules.mjs",
+      "symbol": "mwbeGoalSentences",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_pages": 3956,
+        "unit": "text pages of the longest retained bid document"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Five sentence patterns over each page. It runs in the scheduled offline document refresh, never on a resident read. Five samples over every page of a 3,956-page document had a median near 26 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "bc8a1338335fc7478e7676dbb3c28351c5cc05de4a7ffce8649faffec98b9c3a",
+          "revisions": {
+            "incumbent": "origin/main@676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
+            "candidate": "bid-document-form-and-addendum-rules@4da3e254edcf276ceaadc453171f3c71c585c32d"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 314.344,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            27.794792,
+            25.529584,
+            25.215874999999983,
+            26.007832999999977,
+            26.939166999999998
+          ],
+          "median": 26.007832999999977
+        }
+      },
+      "evidence_digest": "d5fd7a2b62b0c451aaabd18ecc4e270db66f7a17bb5495c3cf78a84545b76a24",
+      "expires_at": "2027-12-31",
+      "code_digest": "d8d02f8cc17cbf738545c29f9e70ef896f2759e60b605f29c32e077ed4420ca7"
     }
   ]
 }
