@@ -108,10 +108,29 @@ import { readProcurementBrowsePopulation } from "./lib/procurement_browse_popula
 // Mandate predictions are timed against the obligations lookup's own vintage.
 // Reading the ambient clock here would make every committed document differ the
 // next day, so a rebuild could never reproduce a commit.
+function lobbyingFundingStamp(document) {
+  const agencies = document?.agencies || {};
+  let id = "";
+  for (const key of Object.keys(agencies)) {
+    if (!id || key < id) id = key;
+  }
+  const entry = id ? agencies[id] : null;
+  if (!entry?.as_of) return "";
+  return `lobbying-funding=${entry.as_of.lobbying || ""}|${entry.as_of.council_funding || ""}|${entry.as_of.awards || ""}`;
+}
+
 function mandateVintage(sources) {
   const obligations = sources?.obligations;
   const stamp = obligations?.as_of || obligations?.generated_at || null;
   return typeof stamp === "string" && stamp.length >= 10 ? stamp.slice(0, 10) : null;
+}
+
+function readLobbyingVendorStems() {
+  const path = join(SITE, "data/lobbying_filings/client_vendor_links.json");
+  if (!existsSync(path)) return [];
+  const links = readJson(path).links;
+  if (!Array.isArray(links)) return [];
+  return links.map((link) => link?.vendor_stem).filter(Boolean);
 }
 
 function loadSources() {
@@ -654,6 +673,9 @@ export function buildAgencyConstellationMaterialization(sources = loadSources())
   // `name=vintage` tokens via tools/lib/keyed_watermark.mjs; the legacy anonymous
   // sorted join remains valid and is treated as a source-set change when stamps
   // appear or disappear without a shared-source regression.
+  const agencyLobbyingFunding = existsSync(join(SITE, "data/agency_lobbying_funding_by_agency.json"))
+    ? readJson(join(SITE, "data/agency_lobbying_funding_by_agency.json"))
+    : null;
   const generatedAt = [
     sources.intelligence?.generated_at,
     sources.certification?.generated_at,
@@ -668,6 +690,7 @@ export function buildAgencyConstellationMaterialization(sources = loadSources())
     sources.passport_graph?.published_graph?.selected_rows,
     sources.fiscal_context?.generated_at,
     sources.authority_procurement?.generated_at,
+    lobbyingFundingStamp(agencyLobbyingFunding),
   ].filter(Boolean).sort().join("|") || "unknown";
   const publisherRows = publisherAgencyRows(sources.publisher_crosswalk);
   const vendorRollups = buildAgencyVendorRollups(sources.ocp_awards?.rows || [], {
@@ -675,6 +698,7 @@ export function buildAgencyConstellationMaterialization(sources = loadSources())
     publisherRows,
     limit: 8,
   });
+  vendorRollups.lobbying_vendor_stems = readLobbyingVendorStems();
   const identityReport = buildAgencyRouteIdentityReport(sources, publisherRows, generatedAt);
   const reconciledSources = reconcileAgencyConstellationSources(sources, publisherRows);
   const previouslyPublished = previouslyPublishedAgencyIds();
@@ -693,6 +717,8 @@ export function buildAgencyConstellationMaterialization(sources = loadSources())
       todayISO: mandateVintage(sources),
     });
     if (!view) continue;
+    const fundingEntry = agencyLobbyingFunding?.agencies?.[id];
+    if (fundingEntry) view.lobbying_funding = fundingEntry;
     const budgetRequests = agencyBudgetRequestsForAgency(
       sources.budget_register?.index,
       sources.budget_register?.documents,

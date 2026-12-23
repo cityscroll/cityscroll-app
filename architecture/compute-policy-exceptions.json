@@ -6805,6 +6805,321 @@
       "evidence_digest": "71ff95556263ace874987bd6d8f712d63ccf03e29cf79b4fb102e4d213f1a6b8",
       "expires_at": "2027-06-30",
       "code_digest": "570e7d912b2b00d209b217c6da76c71f4a9add3b8cf09df964260197f66fb3e9"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/agency_constellation_section_registry.mjs",
+      "symbol": "<module>",
+      "owner": "agency-pages",
+      "input_scale": {
+        "max_sections": 40,
+        "unit": "registered agency page sections"
+      },
+      "budget": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "rationale": "The registry sorts a fixed list of agency page sections once when the module loads. Five cold module loads stayed under 200 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "3ce2aad896f2ad83cefc1a87ca5936ea795c62be840d302fad58fe4d0c18f6b4",
+          "revisions": {
+            "candidate": "5f4e463ecee391b55be3a9b0142e3d4dfe15b53e"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 85963,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            96.053791,
+            78.136625,
+            64.039458,
+            56.157083,
+            61.54754200000001
+          ],
+          "median": 64.039458
+        }
+      },
+      "evidence_digest": "7f0a7038153132b16eda1a182c90bd78036a6b6ac654fa7d4ba372efa417e3fe",
+      "expires_at": "2027-06-30",
+      "code_digest": "73da1a689195a953351ee7a49bf4278779df91e9f90168e17bc88990408990ec"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_agency_constellation_documents.mjs",
+      "symbol": "buildAgencyConstellationMaterialization",
+      "owner": "agency-pages",
+      "input_scale": {
+        "max_agencies": 80,
+        "unit": "agencies in one offline materialization"
+      },
+      "budget": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "rationale": "One offline materialization walks the known agency list and attaches the lobbying summary when that file is present. Five runs on an empty publisher crosswalk stayed under 200 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "74c95746212708f87a9ed57964900c769642fa1091f07972ba558bc131bcb045",
+          "revisions": {
+            "candidate": "5f4e463ecee391b55be3a9b0142e3d4dfe15b53e"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 85883,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            79.12412499999999,
+            70.4375,
+            62.35504100000003,
+            80.26779199999999,
+            59.68012500000009
+          ],
+          "median": 70.4375
+        }
+      },
+      "evidence_digest": "62c594ca12bc7eb42001ebb1ddda28b4f37274068d0fb3af56236d99c9af945c",
+      "expires_at": "2027-06-30",
+      "code_digest": "96d2db32cb0ed52628c9371e313c8331e3caf4516b0c71b84faa89bcd531fa02"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_agency_lobbying_funding.mjs",
+      "symbol": "agencyIdsOnFiling",
+      "owner": "agency-pages",
+      "input_scale": {
+        "max_targets": 64,
+        "unit": "typed targets on one filing"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "Each filing names a bounded list of targets. Five reads of one filing stayed under 5 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "83a541712f93f6c02c9454d37954b7670bd09c61d6d2708f3a75715e19e5a112",
+          "revisions": {
+            "candidate": "5f4e463ecee391b55be3a9b0142e3d4dfe15b53e"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 46166,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.01824999999999477,
+            0.0018749999999840838,
+            0.0012080000000196378,
+            0.0010839999999916472,
+            0.0030830000000037217
+          ],
+          "median": 0.0018749999999840838
+        }
+      },
+      "evidence_digest": "0afd292c1da118409313544f52ec304c025c8f91bce7578cf02071e7e8b8151c",
+      "expires_at": "2027-06-30",
+      "code_digest": "522920ac531086411c1b7d865df858026adb17ed96b694779aeb60a729aadc3f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_agency_lobbying_funding.mjs",
+      "symbol": "subjectKeysOnFiling",
+      "owner": "agency-pages",
+      "input_scale": {
+        "max_subjects": 16,
+        "unit": "subjects on one filing"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "Each filing names a bounded list of subjects. Five reads of one filing stayed under 5 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "83a541712f93f6c02c9454d37954b7670bd09c61d6d2708f3a75715e19e5a112",
+          "revisions": {
+            "candidate": "5f4e463ecee391b55be3a9b0142e3d4dfe15b53e"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 46230,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.000916999999986956,
+            0.0005840000000034706,
+            0.0004999999999881766,
+            0.0018340000000023338,
+            0.0036670000000071923
+          ],
+          "median": 0.000916999999986956
+        }
+      },
+      "evidence_digest": "7c81d9f5d90b4cdcd1afe9f28f0ad5934e68eda2746d4f1fcaae798be6b5be76",
+      "expires_at": "2027-06-30",
+      "code_digest": "a8d85efa9078674457a4fa9e3797d87a6be34619a81ce6d428f755721745b96f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_agency_lobbying_funding.mjs",
+      "symbol": "lobbyingWindow",
+      "owner": "agency-pages",
+      "input_scale": {
+        "max_organizations": 5000,
+        "unit": "lobbying organizations"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "The window is the three newest report years across the filing index. Five passes over 200 organizations stayed under 20 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "f19a753958112475541e03de33325191b368c07978751ee5916995cd2d68ab14",
+          "revisions": {
+            "candidate": "5f4e463ecee391b55be3a9b0142e3d4dfe15b53e"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 46566,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.044083999999998014,
+            0.04612499999998931,
+            0.038040999999992664,
+            0.03820899999999483,
+            0.056958000000008724
+          ],
+          "median": 0.044083999999998014
+        }
+      },
+      "evidence_digest": "195071ac03c4df8951488a4ac1c7df4681afe3712d836bd02105c00d1a5bfb8f",
+      "expires_at": "2027-06-30",
+      "code_digest": "d851ea94733a7edeb94c7492523675d3779dcb805147066c67c601c2ac51d25c"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_agency_lobbying_funding.mjs",
+      "symbol": "councilForAgency",
+      "owner": "agency-pages",
+      "input_scale": {
+        "max_years": 12,
+        "unit": "fiscal years for one agency"
+      },
+      "budget": {
+        "value": 10,
+        "unit": "ms"
+      },
+      "rationale": "Council rows for one agency keep the three newest years and five programs. Five runs of one year stayed under 10 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "7cd37ad403be7e00556fb1af232bbb1def3b28604ea63bbadbd5a5b53678e052",
+          "revisions": {
+            "candidate": "5f4e463ecee391b55be3a9b0142e3d4dfe15b53e"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 46678,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.004375000000010232,
+            0.0035829999999918982,
+            0.002415999999982432,
+            0.0022499999999752163,
+            0.0025829999999871234
+          ],
+          "median": 0.0025829999999871234
+        }
+      },
+      "evidence_digest": "55b5d0d58c52f069417ce260f56a890fc5aa2a51bf067997074151ddc4aa222f",
+      "expires_at": "2027-06-30",
+      "code_digest": "247387727936f2ba84ba42c82aa9fe6877a377c3dd9cf20991ac769d57dc477a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_agency_lobbying_funding.mjs",
+      "symbol": "buildAgencyLobbyingFunding",
+      "owner": "agency-pages",
+      "input_scale": {
+        "max_organizations": 5000,
+        "unit": "lobbying organizations"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "The summary walks filings, award rows, and Council rows once and writes one file under 1 MiB. Five runs of 200 organizations stayed under 50 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "44015efa76ac541cdb44107070de7c1daf6b6debb0a92f55008b755847306013",
+          "revisions": {
+            "candidate": "5f4e463ecee391b55be3a9b0142e3d4dfe15b53e"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 49558,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.25774999999998727,
+            0.2053340000000219,
+            0.19920799999999872,
+            0.2094590000000096,
+            0.32533300000000054
+          ],
+          "median": 0.2094590000000096
+        }
+      },
+      "evidence_digest": "b3dfff2755fb76dbad355ad647d1f6b382a0b9046c3e72ce4691b6f9fd6429bc",
+      "expires_at": "2027-06-30",
+      "code_digest": "c009c903f71cfff2f824ad2b307f67758ffaa06f43c917fc57f9a6ecd586d94a"
     }
   ]
 }

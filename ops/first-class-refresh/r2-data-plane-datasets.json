@@ -618,6 +618,7 @@
         "tools/build_money_domain_observations.mjs",
         "tools/build_money_resident_snapshot.mjs",
         "tools/build_notice_mandate_backlinks.mjs",
+        "tools/build_agency_lobbying_funding.mjs",
         "tools/build_ocp_warehouse_lookup.mjs",
         "tools/build_primary_documents.mjs",
         "tools/build_process_conformance.mjs",
@@ -1598,7 +1599,8 @@
         "tools/lib/read_council_expense_funding.py",
         "tools/build_organization_index.mjs",
         "tools/lib/organization_index_sources.mjs",
-        "site/organization_index_contract.mjs"
+        "site/organization_index_contract.mjs",
+        "tools/build_agency_lobbying_funding.mjs"
       ],
       "served_reader_files": [
         "site/vendor_document.mjs"
@@ -1616,10 +1618,31 @@
         "tools/build_lobbying_filings.mjs",
         "tools/build_lobbying_vendor_links.mjs",
         "tools/build_official_influence.mjs",
-        "tools/lib/lobbying_filings.mjs"
+        "tools/lib/lobbying_filings.mjs",
+        "tools/build_agency_lobbying_funding.mjs",
+        "tools/build_agency_constellation_documents.mjs"
       ],
       "served_reader_files": [
         "site/vendor_document.mjs"
+      ]
+    },
+    {
+      "dataset_id": "agency-lobbying-funding",
+      "tier": "staged",
+      "git_commit": false,
+      "publish": false,
+      "paths": [
+        "site/data/agency_lobbying_funding_by_agency.json"
+      ],
+      "owner_files": [
+        "tools/build_agency_lobbying_funding.mjs",
+        "tools/build_lobbying_filings.mjs",
+        "tools/build_council_expense_funding.mjs"
+      ],
+      "served_reader_files": [
+        "site/agency_constellation_sections/lobbying_funding.mjs",
+        "site/agency_constellation_model.mjs",
+        "tools/build_agency_constellation_documents.mjs"
       ]
     },
     {
