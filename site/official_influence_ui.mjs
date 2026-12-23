@@ -7,9 +7,26 @@
  */
 
 import { officialProfileSectionHref } from "./official_profile_navigation.mjs";
+import { constellationLink, officialSourceLink } from "./affordance_grammar.mjs";
 
 const clean = (value, max = 400) =>
   String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+const LOBBY_VISIBLE_ROWS = 25;
+const SUBJECT_LABELS = new Map([
+  ["budget", "Budget"],
+  ["procurement", "Procurement"],
+  ["local_legislation", "Local legislation"],
+  ["real_property", "Real property"],
+  ["board_or_commission", "Board or commission"],
+  ["rule", "Rule"],
+  ["resolution", "Resolution"],
+  ["state_issue", "State issue"],
+  ["oversight_hearing", "City Council oversight hearing"],
+]);
+const countText = (number) => number.toLocaleString("en-US");
+const escapeText = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+})[char]);
 
 /** Compact district/term line for official profiles. */
 export function renderPersonHubFactsHTML(hubBag, { escapeHtml } = {}) {
@@ -67,36 +84,137 @@ export function renderOfficialInfluenceChrome({
   escapeHtml,
   translate,
 } = {}) {
-  const hasLobby = Array.isArray(lobbyBag?.edges) && lobbyBag.edges.length > 0;
+  const lobby = lobbySectionHTML(lobbyBag, { escapeHtml, translate });
   const hasCfb = Array.isArray(cfbBag?.donors) && cfbBag.donors.length > 0
     || Number(cfbBag?.contribution_count) > 0;
   return (
-    renderOfficialWalkHTML({ hasLobby, hasCfb, hasVotes, officialId })
-    + lobbySectionHTML(lobbyBag, { escapeHtml, translate })
+    renderOfficialWalkHTML({ hasLobby: Boolean(lobby), hasCfb, hasVotes, officialId })
+    + lobby
     + cfbSectionHTML(cfbBag, { escapeHtml })
   );
 }
 
-/** Lobby body only (no walk). */
-function lobbySectionHTML(bag, { escapeHtml } = {}) {
-  const esc = typeof escapeHtml === "function" ? escapeHtml : (v) => String(v ?? "");
-  const edges = Array.isArray(bag?.edges) ? bag.edges : [];
-  if (!edges.length) return "";
-  const items = edges.slice(0, 12).map((e) => {
-    const org = esc(e.from_org_display || e.from_org_key || "—");
-    const lob = e.lobbyist_name ? ` · ${esc(e.lobbyist_name)}` : "";
-    const yr = e.report_year ? ` · ${esc(e.report_year)}` : "";
-    return `<li><strong>${org}</strong>${lob}${yr}</li>`;
+// A cached earlier lookup contains a capped set of client–firm–year edges.
+// Keep the named organizations and years readable without treating edges as reports.
+function earlierLobbyOrganizations(edges) {
+  const organizations = new Map();
+  for (const { from_org_key, from_org_display, report_year } of edges) {
+    const key = from_org_key || from_org_display;
+    if (!key) continue;
+    if (!organizations.has(key)) organizations.set(key, {
+      display_name: from_org_display || from_org_key, report_years: [],
+    });
+    const { report_years } = organizations.get(key);
+    if (report_year && !report_years.includes(report_year)) report_years.push(report_year);
+  }
+  return [...organizations.values()];
+}
+
+function fundingCellHTML(funding, esc) {
+  if (!funding?.length) return "—";
+  return funding.map(({ fiscal_year, awards, awards_with_amount, dollars }) => {
+    const awardText = `${countText(awards)} ${awards === 1 ? "award" : "awards"}`;
+    const amount = Number.isFinite(dollars) ? dollars.toLocaleString("en-US", {
+      style: "currency", currency: "USD", minimumFractionDigits: Number.isInteger(dollars) ? 0 : 2,
+    }) : "";
+    const label = awards_with_amount < awards ? " disclosed" : "";
+    return `<div>FY ${esc(fiscal_year)} · ${awardText}${amount ? ` · ${amount}${label}` : ""}</div>`;
   }).join("");
-  const more = edges.length > 12
-    ? `<p class="note">${edges.length - 12} more recorded filings</p>`
-    : "";
-  return `<section class="official-lobby-influence" id="official-lobby" data-lobby-status="linked" aria-label="Lobbying clients">
-    <div class="chain-h" id="official-lobby-heading">Lobbying clients (City Clerk eLobbyist)</div>
-    <ul aria-labelledby="official-lobby-heading">${items}</ul>
-    ${more}
+}
+
+function lobbyRowHTML(row, index, esc) {
+  const name = row.display_name || "Unnamed organization";
+  const organization = row.vendor_stem
+    ? constellationLink({ href: `/vendors/${encodeURIComponent(row.vendor_stem)}/`, label: name, escape: esc })
+    : esc(name);
+  const subjects = (row.subjects || []).map((key) => SUBJECT_LABELS.get(key)).filter(Boolean);
+  return `<tr${row.sponsored_funding?.length ? " data-sponsored-funding" : ""}${index >= LOBBY_VISIBLE_ROWS ? " hidden" : ""}>
+    <th scope="row">${organization}</th>
+    <td>${row.report_count == null ? "—" : countText(row.report_count)}</td>
+    <td>${esc(row.report_years.join(", ")) || "—"}</td>
+    <td>${esc(subjects.join(", ")) || "—"}</td>
+    <td>${fundingCellHTML(row.sponsored_funding, esc)}</td>
+  </tr>`;
+}
+
+function lobbyRowStatus(shown, total) {
+  return `Showing ${countText(shown)} of ${countText(total)} listed ${total === 1 ? "organization" : "organizations"}.`;
+}
+
+/** Lobby body only (no walk). */
+function lobbySectionHTML(bag, { escapeHtml: esc = escapeText } = {}) {
+  const current = Array.isArray(bag?.organizations);
+  const rows = current ? bag.organizations : earlierLobbyOrganizations(bag?.edges || []);
+  if (!rows.length) return "";
+  const { first, last } = bag.report_year_range || {};
+  const window = first && last ? (first === last ? first : `${first}–${last}`) : "";
+  const organizationCount = bag.organization_count;
+  const reportCount = bag.report_count;
+  const lead = current
+    ? `${countText(organizationCount)} ${organizationCount === 1 ? "organization" : "organizations"} reported lobbying this official in ${countText(reportCount)} ${reportCount === 1 ? "report" : "reports"}${window ? ` (${esc(window)})` : ""}.`
+    : "Organizations in an earlier City Clerk filing sample.";
+  const funded = rows.some((row) => row.sponsored_funding?.length);
+  const sources = [officialSourceLink({
+    href: "https://data.cityofnewyork.us/d/fmf3-knd8", label: "City Clerk lobbying reports",
+    newTabLabel: "(opens in new tab)", escape: esc,
+  })];
+  if (funded) sources.push(officialSourceLink({
+    href: "https://rnd.council.nyc.gov/expense_funding/", label: "City Council expense funding",
+    newTabLabel: "(opens in new tab)", escape: esc,
+  }));
+  const items = rows.map((row, index) => lobbyRowHTML(row, index, esc)).join("");
+  const expandable = rows.length > LOBBY_VISIBLE_ROWS;
+  return `<section class="official-lobby-influence" id="official-lobby" data-lobby-status="linked" aria-labelledby="official-lobby-heading" lang="en" dir="ltr">
+    <h3 class="chain-h" id="official-lobby-heading">Lobbying clients</h3>
+    <p>${lead} ${sources.join(" · ")}</p>
+    ${organizationCount > rows.length ? `<p>The table lists the ${countText(rows.length)} organizations with the most reports.</p>` : ""}
+    ${funded || expandable ? `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+      ${funded ? '<label><input type="checkbox" data-lobby-funding-filter> Sponsored funding</label>' : ""}
+      ${expandable ? `<button type="button" class="act" data-lobby-show-all aria-controls="official-lobby-table" aria-expanded="false">Show all ${countText(rows.length)}</button>` : ""}
+    </div>
+    <p data-lobby-row-status role="status">${lobbyRowStatus(Math.min(rows.length, LOBBY_VISIBLE_ROWS), rows.length)}</p>` : ""}
+    <div role="region" aria-label="Lobbying reports table" tabindex="0" style="overflow-x:auto">
+      <table class="official-vote-table" id="official-lobby-table" style="min-width:32rem;overflow-wrap:anywhere">
+        <thead><tr>
+          <th scope="col">Organization</th>
+          <th scope="col"${current ? ' aria-sort="descending"' : ""}>Reports</th>
+          <th scope="col">Years</th>
+          <th scope="col">Subjects</th>
+          <th scope="col">Council funding sponsored</th>
+        </tr></thead>
+        <tbody>${items}</tbody>
+      </table>
+    </div>
   </section>`;
 }
+
+// Profile content is replaced during navigation. The handlers resolve their
+// controls from the current section, so there are no listeners on retired rows.
+export function handleLobbyTableControl(event) {
+  const control = event.target?.closest?.(
+    event.type === "change" ? "[data-lobby-funding-filter]" : "[data-lobby-show-all]",
+  );
+  if (!control) return;
+  const section = control.closest("#official-lobby");
+  const filter = section.querySelector("[data-lobby-funding-filter]");
+  const showAll = section.querySelector("[data-lobby-show-all]");
+  const expanded = control === showAll && showAll.getAttribute("aria-expanded") !== "true";
+  let matches = 0;
+  for (const row of section.querySelectorAll("tbody tr")) {
+    const match = !filter?.checked || row.hasAttribute("data-sponsored-funding");
+    if (match) matches += 1;
+    row.hidden = !match || (!expanded && matches > LOBBY_VISIBLE_ROWS);
+  }
+  const status = section.querySelector("[data-lobby-row-status]");
+  status.textContent = lobbyRowStatus(expanded ? matches : Math.min(matches, LOBBY_VISIBLE_ROWS), matches);
+  if (!showAll) return;
+  showAll.hidden = matches <= LOBBY_VISIBLE_ROWS;
+  showAll.setAttribute("aria-expanded", String(expanded));
+  showAll.textContent = expanded ? `Show first ${LOBBY_VISIBLE_ROWS}` : `Show all ${countText(matches)}`;
+}
+
+globalThis.document?.addEventListener("change", handleLobbyTableControl);
+globalThis.document?.addEventListener("click", handleLobbyTableControl);
 
 /** CFB body only (no walk). */
 function cfbSectionHTML(bag, { escapeHtml } = {}) {
@@ -126,7 +244,7 @@ function cfbSectionHTML(bag, { escapeHtml } = {}) {
 // Stage lobby so CFB can emit walk+lobby+cfb without growing the cold island.
 let _lobbyStage = null;
 
-/** Lobby client list — stages for CFB flush (returns empty; CFB emits both). */
+/** Lobby client table stages for the CFB flush, which emits both sections. */
 export function renderLobbyInfluenceHTML(bag, opts = {}) {
   _lobbyStage = { bag, opts };
   return "";
@@ -142,18 +260,18 @@ export function renderCfbInfluenceHTML(bag, opts = {}) {
   const lobbyBag = staged?.bag;
   const escapeHtml = opts.escapeHtml || staged?.opts?.escapeHtml;
   const translate = opts.translate || staged?.opts?.translate;
-  const hasLobby = Array.isArray(lobbyBag?.edges) && lobbyBag.edges.length > 0;
+  const lobby = lobbySectionHTML(lobbyBag, { escapeHtml, translate });
   const hasCfb = Array.isArray(bag?.donors) && bag.donors.length > 0
     || Number(bag?.contribution_count) > 0;
   // Votes panel root id is already on the official card (#official-skim).
   const walk = renderOfficialWalkHTML({
-    hasLobby,
+    hasLobby: Boolean(lobby),
     hasCfb,
     hasVotes: opts.hasVotes === true,
     officialId: opts.officialId,
   });
   return walk
-    + lobbySectionHTML(lobbyBag, { escapeHtml, translate })
+    + lobby
     + cfbSectionHTML(bag, { escapeHtml });
 }
 

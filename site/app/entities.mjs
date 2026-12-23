@@ -50,7 +50,7 @@ function loadPersonHubLookup(){
 let lobbyInfluenceLookupPromise = null;
 function loadLobbyInfluenceLookup(){
   if(!lobbyInfluenceLookupPromise){
-    lobbyInfluenceLookupPromise = fetch("data/official_lobby_influence_lookup.json", { cache: "force-cache", credentials: "omit" })
+    lobbyInfluenceLookupPromise = fetch("/data/official_lobby_influence_lookup.json", { cache: "force-cache", credentials: "omit" })
       .then(r => (r && r.ok ? r.json() : null))
       .catch(() => null);
   }

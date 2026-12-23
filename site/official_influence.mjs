@@ -6,8 +6,10 @@
  * Only exact unique person-name keys become public edges. Source-null stays null.
  */
 
+import { DatabaseSync } from "node:sqlite";
 import {
   parseLobbyTargets,
+  parseTypedLobbyTargets,
   isPersonShapedLobbyTarget,
 } from "../entity_resolution/officials/lobby_targets.mjs";
 import {
@@ -16,7 +18,6 @@ import {
 } from "../entity_resolution/officials/person_name.mjs";
 import {
   orgKeyPreferringVendorStem,
-  consolidateOrgKeys,
 } from "../entity_resolution/officials/org_resolve.mjs";
 import { personHubNameIndex } from "./person_hub.mjs";
 import { officialEntityId } from "../entity_resolution/officials/index.mjs";
@@ -24,8 +25,12 @@ import { officialEntityId } from "../entity_resolution/officials/index.mjs";
 export const LOBBY_SOURCE = "fmf3-knd8";
 export const CFB_SOURCE = "rjkp-yttg";
 export const INFLUENCE_SCHEMA_VERSION = 1;
+export const LOBBY_SCHEMA_VERSION = 2;
+export const LOBBY_ORGANIZATION_LIMIT = 200;
 export const INFLUENCE_USEFULNESS_THRESHOLD = 0.3;
 export const INFLUENCE_PRECISION_FLOOR = 0.95;
+
+export { parseTypedLobbyTargets };
 
 const clean = (value, max = 400) =>
   String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
@@ -181,138 +186,228 @@ export function measureLobbyTargetJoin(lobbyRows = [], personHubLookup = {}) {
   };
 }
 
+// Run corpus joins, counts and ranking offline in SQLite. One filing can name
+// several officials and the same official can appear under several exact names.
+const LOBBY_FILING_SCHEMA = `
+  CREATE TABLE filing (
+    row_id INTEGER PRIMARY KEY, org_key TEXT NOT NULL, display_name TEXT, report_year TEXT,
+    periodic_id TEXT, firm TEXT, targets TEXT NOT NULL, subjects TEXT NOT NULL
+  );
+`;
+
+// Keep the same ordered name keys as the person hub, and retain only keys
+// that identify exactly one official across all primary and alternate names.
+const LOBBY_OFFICIAL_KEYS_SQL = `
+  CREATE TABLE official_key AS
+    WITH people AS (
+      SELECT CAST(value ->> '$.person_id' AS TEXT) AS person_id, value AS person FROM json_each(:people)
+    ), names AS (
+      SELECT person_id, person ->> '$.person_name' AS name FROM people
+      UNION ALL
+      SELECT person_id, alias.value FROM people, json_each(person, '$.names') alias
+    )
+    SELECT k.value AS name_key, min(person_id) AS person_id, min(name) AS hub_name
+    FROM names, json_each(person_keys(name)) k
+    WHERE person_id <> '' AND person_id NOT GLOB '*[^0-9]*'
+    GROUP BY name_key HAVING count(DISTINCT person_id) = 1
+`;
+
+const LOBBY_REPORTS_SQL = `
+  CREATE TABLE target AS
+    SELECT DISTINCT filing.row_id, part.value ->> '$.person' AS name
+    FROM filing, json_each(filing.targets) part
+    WHERE part.value ->> '$.kind' IN ('council_member', 'other_official')
+      AND coalesce(part.value ->> '$.person', '') <> '';
+  CREATE TABLE name_lookup AS
+    WITH names AS (SELECT DISTINCT name FROM target), candidates AS (
+      SELECT names.name, p.person_id, p.name_key AS match_key, p.hub_name,
+        row_number() OVER (PARTITION BY names.name ORDER BY k.key) AS priority
+      FROM names, json_each(person_keys(names.name)) k JOIN official_key p ON p.name_key = k.value
+    )
+    SELECT names.name, person_id, match_key, hub_name
+    FROM names LEFT JOIN candidates ON names.name = candidates.name AND priority = 1;
+  CREATE UNIQUE INDEX name_lookup_by_name ON name_lookup(name);
+
+  CREATE TABLE report AS
+    SELECT resolved.person_id, filing.*
+    FROM (
+      SELECT DISTINCT row_id, person_id
+      FROM target JOIN name_lookup USING (name) WHERE person_id IS NOT NULL
+    ) resolved JOIN filing USING (row_id);
+  CREATE INDEX report_by_organization ON report(person_id, org_key);
+
+  CREATE TABLE ranked AS
+    SELECT *,
+      sum(report_count) OVER (PARTITION BY person_id) AS total_reports,
+      count(*) OVER (PARTITION BY person_id) AS total_organizations,
+      row_number() OVER (PARTITION BY person_id ORDER BY report_count DESC,
+        display_name COLLATE NOCASE, org_key) AS rank
+    FROM (
+      SELECT person_id, org_key, max(display_name) AS display_name, count(*) AS report_count
+      FROM report GROUP BY person_id, org_key
+    );
+`;
+
+const ADD_FILINGS_SQL = `
+  INSERT INTO filing (org_key, display_name, report_year, periodic_id, firm, targets, subjects)
+  SELECT :org_key, :display_name,
+    CASE WHEN trim(value ->> '$.report_year') GLOB '[0-9][0-9][0-9][0-9]' THEN trim(value ->> '$.report_year') END,
+    nullif(trim(value ->> '$.periodic_id'), ''), nullif(trim(value ->> '$.lobbyist_name'), ''),
+    value -> '$.periodic_typed_targets', value -> '$.periodic_subjects'
+  FROM json_each(:filings)
+`;
+
+// The member summary confirms sponsor and year. Award rows supply the exact
+// organization key, award count and disclosed dollars for each of those years.
+const SPONSOR_YEAR_SQL = `
+  CREATE TABLE sponsor_year AS SELECT value ->> '$.official_id' AS official_id,
+    value ->> '$.fiscal_year' AS year FROM json_each(:members);
+`;
+
+const SPONSORED_FUNDING_SQL = `
+  CREATE TABLE funding AS
+    WITH award AS (
+      SELECT value ->> '$.sponsor_official_id' AS official_id, value ->> '$.org_key' AS org_key,
+        value ->> '$.fiscal_year' AS year, value ->> '$.amount' AS amount FROM json_each(:awards)
+    )
+    SELECT official_id, org_key, year, count(*) AS awards,
+      count(amount) AS awards_with_amount, sum(round(amount * 100)) / 100.0 AS dollars
+    FROM award JOIN sponsor_year USING (official_id, year)
+    WHERE org_key IS NOT NULL AND org_key <> '' GROUP BY official_id, org_key, year;
+`;
+
+const LOBBY_ORGANIZATIONS_SQL = `
+  WITH vendor AS (
+    SELECT value ->> '$.org_key' AS org_key,
+      CASE WHEN max((value ->> '$.vendor_stem') = (value ->> '$.org_key'))
+        THEN value ->> '$.org_key'
+        WHEN count(DISTINCT value ->> '$.vendor_stem') = 1 THEN min(value ->> '$.vendor_stem')
+      END AS vendor_stem
+    FROM json_each(:links) GROUP BY org_key
+  ), row_detail AS (
+    SELECT r.*, vendor_stem,
+      (SELECT json_group_array(DISTINCT f.report_year ORDER BY f.report_year)
+        FILTER (WHERE f.report_year IS NOT NULL) FROM report f
+        WHERE f.person_id = r.person_id AND f.org_key = r.org_key) AS years,
+      (SELECT json_group_array(DISTINCT f.firm ORDER BY f.firm)
+        FILTER (WHERE f.firm IS NOT NULL) FROM report f
+        WHERE f.person_id = r.person_id AND f.org_key = r.org_key) AS firms,
+      (SELECT json_group_array(DISTINCT subject.value ->> '$.key' ORDER BY subject.value ->> '$.key')
+        FROM report f, json_each(f.subjects) subject
+        WHERE f.person_id = r.person_id AND f.org_key = r.org_key) AS subjects,
+      (SELECT json_group_array(json_object(
+          'fiscal_year', year, 'awards', awards, 'awards_with_amount', awards_with_amount, 'dollars', dollars
+        ) ORDER BY year DESC)
+        FROM funding WHERE official_id = official_entity_id(r.person_id) AND org_key = r.org_key
+        HAVING count(*) > 0) AS sponsored
+    FROM ranked r LEFT JOIN vendor USING (org_key) WHERE r.rank <= :limit
+  )
+  SELECT person_id, total_organizations AS organization_count, total_reports AS report_count,
+    json_group_array(json_patch(json_object(
+      'org_key', org_key, 'display_name', display_name, 'report_count', report_count,
+      'report_years', json(years), 'firms', json(firms), 'subjects', json(subjects)
+    ), json_object('vendor_stem', vendor_stem, 'sponsored_funding', json(sponsored))) ORDER BY rank) AS organizations
+  FROM row_detail GROUP BY person_id
+`;
+
 /**
- * Materialize Org → Lobbyist → Official edges when measurement clears gates.
+ * Project periodic reports onto the officials named in their typed targets.
+ * Registration targets describe planned lobbying.
  */
 export function buildLobbyInfluenceLookup({
   lobbyRows = [],
+  lobbyGroups = [],
   personHubLookup = {},
-  measurement = null,
+  fundingByMember = [],
+  fundingRows = [],
+  vendorLinks = [],
   retrievedAt = null,
-  capPerOfficial = 40,
+  capPerOfficial = LOBBY_ORGANIZATION_LIMIT,
 } = {}) {
-  const measured = measurement || measureLobbyTargetJoin(lobbyRows, personHubLookup);
-  const index = personHubNameIndex(personHubLookup);
-  const byPerson = new Map();
-  const orgKeys = [];
+  if (!Number.isInteger(capPerOfficial) || capPerOfficial < 1) throw new Error("invalid lobbying organization limit");
+  const db = new DatabaseSync(":memory:");
+  try {
+    db.function("person_keys", { deterministic: true }, (name) => JSON.stringify(personNameKeys(name)));
+    db.function("official_entity_id", { deterministic: true }, (personId) => officialEntityId({ personId }));
+    db.prepare(LOBBY_OFFICIAL_KEYS_SQL).run({ people: JSON.stringify(personHubLookup.by_person_id || {}) });
+    db.exec("CREATE UNIQUE INDEX official_key_by_name ON official_key(name_key)");
+    db.exec(LOBBY_FILING_SCHEMA);
+    const insert = db.prepare(ADD_FILINGS_SQL);
+    db.exec("BEGIN");
+    for (const row of lobbyRows) {
+      insert.run({ org_key: row.org_key, display_name: clean(row.display_name) || null, filings: JSON.stringify([row]) });
+    }
+    for (const { org_key, display_name, filings } of lobbyGroups) {
+      insert.run({ org_key, display_name: clean(display_name) || null, filings: JSON.stringify(filings) });
+    }
+    db.exec("COMMIT");
+    db.exec(LOBBY_REPORTS_SQL);
+    const { first, last } = db.prepare(`
+      SELECT min(report_year) AS first, max(report_year) AS last FROM filing
+      WHERE periodic_id IS NOT NULL OR json_array_length(targets) > 0
+    `).get();
+    const report_year_range = { first, last };
+    const { retained_filings } = db.prepare("SELECT count(*) AS retained_filings FROM filing").get();
+    const measurement = db.prepare(`
+      SELECT count(*) AS person_shaped_mentions, count(person_id) AS joined_mentions,
+        count(DISTINCT person_id) AS distinct_officials_joined FROM target JOIN name_lookup USING (name)
+    `).get();
+    const sample = db.prepare(`
+      SELECT name, person_id, match_key, hub_name FROM target JOIN name_lookup USING (name)
+      WHERE person_id IS NOT NULL ORDER BY row_id, name LIMIT 40
+    `).all();
+    const reviewed = sample.filter(({ name, hub_name, match_key }) => reviewPersonNameJoin({
+      target_display: name, hub_name, match_key,
+    }).label === "same").length;
+    const usefulness = measurement.person_shaped_mentions
+      ? Number((measurement.joined_mentions / measurement.person_shaped_mentions).toFixed(4)) : null;
+    const precision = sample.length ? Number((reviewed / sample.length).toFixed(4)) : null;
+    const gate = {
+      usefulness_threshold: INFLUENCE_USEFULNESS_THRESHOLD,
+      precision_floor: INFLUENCE_PRECISION_FLOOR,
+      usefulness, precision,
+      usefulness_pass: usefulness != null && usefulness >= INFLUENCE_USEFULNESS_THRESHOLD,
+      precision_pass: precision != null && precision >= INFLUENCE_PRECISION_FLOOR,
+    };
+    gate.promoted = gate.usefulness_pass && gate.precision_pass;
 
-  if (!measured.gate?.promoted) {
+    let edge_count = 0;
+    let by_person_id = {};
+    if (gate.promoted) {
+      db.prepare(SPONSOR_YEAR_SQL).run({ members: JSON.stringify(fundingByMember) });
+      db.exec("CREATE UNIQUE INDEX sponsor_year_key ON sponsor_year(official_id, year)");
+      db.prepare(SPONSORED_FUNDING_SQL).run({ awards: JSON.stringify(fundingRows) });
+      db.exec("CREATE INDEX funding_by_organization ON funding(official_id, org_key)");
+      const profiles = db.prepare(LOBBY_ORGANIZATIONS_SQL).all({ links: JSON.stringify(vendorLinks), limit: capPerOfficial });
+      by_person_id = Object.fromEntries(profiles.map(({ person_id, organizations, ...totals }) => {
+        const rows = JSON.parse(organizations);
+        edge_count += rows.length;
+        return [person_id, {
+          ...totals, person_id, person_name: personHubLookup.by_person_id[person_id].person_name,
+          official_id: officialEntityId({ personId: person_id }), report_year_range, organizations: rows,
+        }];
+      }));
+    }
     return {
-      schema_version: INFLUENCE_SCHEMA_VERSION,
-      title: "eLobbyist official targets (gated)",
+      schema_version: LOBBY_SCHEMA_VERSION,
+      title: "Lobbying reports that name officials",
       source_contract: LOBBY_SOURCE,
       retrieved_at: retrievedAt || new Date().toISOString(),
-      gate: measured.gate,
-      measurement: {
-        person_shaped_mentions: measured.person_shaped_mentions,
-        joined_mentions: measured.joined_mentions,
-        usefulness: measured.usefulness,
-        precision: measured.precision,
-        distinct_officials_joined: measured.distinct_officials_joined,
-      },
-      by_person_id: {},
-      edge_count: 0,
+      report_year_range,
+      gate,
+      measurement: { ...measurement, usefulness, precision, retained_filings, reviewed_sample_size: sample.length },
+      by_person_id,
+      edge_count,
+      person_count: Object.keys(by_person_id).length,
       provenance: {
-        method: "exact_unique_person_name_key",
+        method: "typed_target_exact_unique_person_name_key",
         weak_joins_rendered: false,
-        materialization: "stopped_below_gate",
+        materialization: gate.promoted ? "public_edges" : "stopped_below_gate",
       },
     };
+  } finally {
+    db.close();
   }
-
-  for (const row of lobbyRows) {
-    const client = clean(row.client_name);
-    const org = orgKeyPreferringVendorStem(client);
-    if (org) orgKeys.push(org);
-    const lobbyist = clean(row.lobbyist_name) || null;
-    const year = clean(row.report_year) || null;
-    const compensation = money(row.compensation_total);
-    for (const t of parseLobbyTargets(row.lobbyist_targets)) {
-      if (!isPersonShapedLobbyTarget(t.display)) continue;
-      const hit = resolvePersonName(t.display, index) || resolvePersonName(t.key, index);
-      if (!hit) continue;
-      const hub = personHubLookup.by_person_id?.[hit.person_id];
-      if (!hub) continue;
-      if (!byPerson.has(hit.person_id)) {
-        byPerson.set(hit.person_id, {
-          person_id: hit.person_id,
-          person_name: hub.person_name,
-          official_id: officialEntityId({ personId: hit.person_id }),
-          edges: [],
-          client_keys: new Set(),
-        });
-      }
-      const bag = byPerson.get(hit.person_id);
-      const edgeKey = `${org || client}\0${lobbyist || ""}\0${year || ""}`;
-      if (bag.client_keys.has(edgeKey)) continue;
-      bag.client_keys.add(edgeKey);
-      bag.edges.push({
-        type: "lobbied_by",
-        from_org_key: org || null,
-        from_org_display: client || null,
-        lobbyist_name: lobbyist,
-        target_display: t.display,
-        match_key: hit.match_key,
-        report_year: year,
-        compensation_total: compensation,
-        registration_id: clean(row.registration_id) || null,
-        provenance: {
-          source: LOBBY_SOURCE,
-          join_method: hit.method,
-          match_key: hit.match_key,
-        },
-      });
-    }
-  }
-
-  const { canon, merges } = consolidateOrgKeys(orgKeys);
-  let edgeCount = 0;
-  const by_person_id = {};
-  for (const [id, bag] of byPerson) {
-    for (const edge of bag.edges) {
-      if (edge.from_org_key && canon.has(edge.from_org_key)) {
-        edge.from_org_key = canon.get(edge.from_org_key);
-      }
-    }
-    bag.edges.sort((a, b) =>
-      clean(b.report_year).localeCompare(clean(a.report_year))
-      || clean(a.from_org_display).localeCompare(clean(b.from_org_display))
-    );
-    const edges = bag.edges.slice(0, capPerOfficial);
-    edgeCount += edges.length;
-    by_person_id[id] = {
-      person_id: id,
-      person_name: bag.person_name,
-      official_id: bag.official_id,
-      edge_count: bag.edges.length,
-      edges,
-    };
-  }
-
-  return {
-    schema_version: INFLUENCE_SCHEMA_VERSION,
-    title: "eLobbyist official targets bound to person hub",
-    source_contract: LOBBY_SOURCE,
-    retrieved_at: retrievedAt || new Date().toISOString(),
-    gate: measured.gate,
-    measurement: {
-      person_shaped_mentions: measured.person_shaped_mentions,
-      joined_mentions: measured.joined_mentions,
-      usefulness: measured.usefulness,
-      precision: measured.precision,
-      distinct_officials_joined: measured.distinct_officials_joined,
-      org_merges: merges.length,
-    },
-    by_person_id,
-    edge_count: edgeCount,
-    person_count: Object.keys(by_person_id).length,
-    provenance: {
-      method: "exact_unique_person_name_key",
-      weak_joins_rendered: false,
-      materialization: "public_edges",
-      org_er: "org_consolidate_v1",
-    },
-  };
 }
 
 /**
