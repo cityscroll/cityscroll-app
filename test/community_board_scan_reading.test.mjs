@@ -298,13 +298,18 @@ function pageWith(letterState, lang = "en") {
   documents[index] = { ...document, ...letterState };
   return renderCommunityBoardHearingContextSection(communityBoardHearingContextForBoard(artifact, board.board_id), { lang });
 }
-const includes = (html, text) => html.includes(text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"));
+const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const includes = (html, text) => html.includes(escapeHtml(text));
 
 test("the page shows a scanned letter's paragraphs, each marked as read from a scan", () => {
   const html = pageWith(READ_SCAN);
   assert.ok(includes(html, EN.cbhc_document_read_scan));
   for (const passage of READ_SCAN.letter.passages) {
     assert.ok(includes(html, passage.text), "the paragraph is shown whole and escaped");
+    assert.ok(
+      html.includes(`<!-- no-disclaimer-slop: ignore — official letter quoted as read -->\n<blockquote class="board-hearing-letter-text"><p><span lang="en" dir="ltr">${escapeHtml(passage.text)}</span></p></blockquote>`),
+      "the quotation is marked so the language gate reviews CityScroll's frame, not the letter",
+    );
     assert.ok(includes(html, EN.cbhc_letter_page_scan.replace("{page}", String(passage.page_number))));
   }
   for (const [key, count] of [["illegible", 3], ["beyond_cap", 4], ["pages_unread", 1], ["after", 2]]) {

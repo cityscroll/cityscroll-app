@@ -1127,7 +1127,10 @@ function hearingContextLetterMarkup(letter, t, lang) {
     `<li class="board-hearing-letter-passage" data-letter-page="${passage.page_number}" data-letter-from-scan="${passage.from_scan ? 1 : 0}">`
     + `<p class="muted node-muted board-hearing-letter-page">`
     + `${hearingContextEsc(t(passage.from_scan ? "cbhc_letter_page_scan" : "cbhc_letter_page", { page: hearingContextFormatCount(passage.page_number, lang) }))}</p>`
-    + `<blockquote class="board-hearing-letter-text"><p>${hearingContextSourceText(passage.text)}</p></blockquote></li>`
+    // The letter is quoted as read. Its own sentences are not CityScroll copy,
+    // so the language gate reviews the frame around them and not the quotation.
+    + `\n<!-- no-disclaimer-slop: ignore — official letter quoted as read -->\n`
+    + `<blockquote class="board-hearing-letter-text"><p>${hearingContextSourceText(passage.text)}</p></blockquote>\n</li>`
   )).join("");
   const left = ["illegible", "beyond_cap", "pages_unread", "after"]
     .filter((key) => letter[key])
