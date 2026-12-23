@@ -2503,6 +2503,132 @@
       "expires_at": "2027-12-31",
       "code_digest": "8b1de61180a8b92998af9c5322346b2d573788417dc702abb649f22eb7517eb1",
       "evidence_digest": "ef94a13ceb71cfe9f405824044de12624e9a413bb4afa5be18a73305bfb2ed0a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/performance_metric_catalog.mjs",
+      "symbol": "evaluateDriftCoverage",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_cells": 16,
+        "unit": "expected surface metrics checked per daily run (2 groups, 4 surfaces, 2 metrics)"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "The coverage check walks the committed expected list, 16 surface metrics, once per daily run and sorts at most four silent surface names. Five samples on the recorded 2026-12-22 run had a median of 0.04 ms, under the 5 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "f4ffd13a0766777989420603456db659419842090f1deda235fccbe2f654f017",
+          "revisions": {
+            "candidate": "convoy/fpl-app-drift-reports-missing-metrics"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 0.276123046875,
+          "samples": [
+            0.7771249999999998,
+            0.042208000000002244,
+            0.027583000000003466,
+            0.017666999999999433,
+            0.9251670000000018
+          ],
+          "median": 0.042208000000002244
+        }
+      },
+      "evidence_digest": "f22acc8788629245301e29c2b02526f62bc1c25121b966690c3ad12af1c5c6dc",
+      "expires_at": "2027-12-31",
+      "code_digest": "c5e75bfed034a168cd4e46c7e689f425eb715152f75f0b12716c1b6abb25fc33"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/read_rum_drift.mjs",
+      "symbol": "replay",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_cells": 16,
+        "unit": "expected surface metrics checked in one saved daily overlay"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "Replay reads one saved daily overlay and runs the 16-metric coverage check on it once. Five whole-command samples on the recorded 2026-11-27 run, process start included, had a median of 58 ms, under the 250 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "9ad330c394b091ef0abf5a1c52ac1558c7938ac581fbbb0c8133c15ba30e052f",
+          "revisions": {
+            "candidate": "convoy/fpl-app-drift-reports-missing-metrics"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 46.84375,
+          "samples": [
+            57.854417000000005,
+            59.59895900000001,
+            57.453958,
+            57.469749999999976,
+            57.948499999999996
+          ],
+          "median": 57.854417000000005
+        }
+      },
+      "evidence_digest": "6ae02344b89d7eac38acd113e938d1e4480fe0160e17d28a7d66540266242107",
+      "expires_at": "2027-12-31",
+      "code_digest": "5224b61cdd4cf4e6baf2176d281df790402af45a9d80452fe2c9bfcdf3c7fd2e"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/read_rum_drift.mjs",
+      "symbol": "main",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_surfaces": 100,
+        "unit": "catalog surfaces in one daily overlay, with 16 expected surface metrics checked"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "The daily read builds one overlay per run and runs the 16-metric coverage check on it once. Five whole-command samples with no analytics credentials and a fixed clock, building the 41-surface unavailable overlay, had a median of 65 ms, under the 250 ms budget; live query time is network wait and is not counted.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "25a75e96efc494eb2fe4703a69d7611cc05c5ffef3f4ea9afda82f9b147af942",
+          "revisions": {
+            "candidate": "convoy/fpl-app-drift-reports-missing-metrics"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 51.71875,
+          "samples": [
+            65.49799999999999,
+            65.53083299999997,
+            65.45583299999998,
+            64.72979099999998,
+            64.39604100000008
+          ],
+          "median": 65.45583299999998
+        }
+      },
+      "evidence_digest": "634129ffb873110dc12d1e654058d7edfd0f06cfdd0e293e26f12d0344bf5f91",
+      "expires_at": "2027-12-31",
+      "code_digest": "0c1548c6375cc821a64cce13504e100ca8dee0cff82b3edc6f39c20f09e783b7"
     }
   ]
 }

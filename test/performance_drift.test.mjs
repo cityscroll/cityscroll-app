@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -11,6 +11,10 @@ import {
   buildDriftOverlay,
   PERFORMANCE_DRIFT_SCHEMA,
 } from "../tools/lib/performance_drift.mjs";
+import {
+  evaluateDriftCoverage,
+  PERFORMANCE_DRIFT_EXPECTED_COVERAGE,
+} from "../tools/performance_metric_catalog.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 
 const TEST_DIR = dirname(fileURLToPath(import.meta.url));
@@ -199,6 +203,183 @@ test("the scheduled probe group is reported beside the resident group, never ins
   assert.equal(buildCandidates(overlay).length, 0);
 });
 
+// Reduced copies of two overlays the daily job really published: sampled counts
+// and latest-sample times per instrumented surface, as [content, component]
+// pairs, plus what the generation step recorded. Everything else is dropped.
+const RECORDED_RUNS = {
+  "2026-11-27": {
+    generated_at: "2026-11-27T19:10:10.630Z",
+    window: { start: "2026-11-20T19:10:10.000Z", end: "2026-11-27T19:10:10.000Z", status: "complete", fraction: 1 },
+    generation: { verdict: "GENERATED", uploads: 100 },
+    resident: {
+      agency: [[null, null], [null, null]],
+      "browse-contracts": [[265, "2026-11-27T18:47:13.000Z"], [265, "2026-11-27T18:47:13.000Z"]],
+      following: [[57, "2026-11-26T13:38:14.000Z"], [51, "2026-11-26T13:38:14.000Z"]],
+      home: [[6, "2026-11-27T07:58:18.000Z"], [6, "2026-11-27T07:58:18.000Z"]],
+      "near-you": [[2251, "2026-11-27T18:44:58.000Z"], [4101, "2026-11-27T18:44:58.000Z"]],
+      notice: [[144, "2026-11-27T18:47:21.000Z"], [145, "2026-11-27T18:47:21.000Z"]],
+    },
+    lab: {
+      agency: [[null, null], [null, null]],
+      "browse-contracts": [[64, "2026-11-27T19:09:04.000Z"], [64, "2026-11-27T19:09:04.000Z"]],
+      following: [[68, "2026-11-27T19:09:21.000Z"], [63, "2026-11-27T19:09:21.000Z"]],
+      home: [[null, null], [null, null]],
+      "near-you": [[67, "2026-11-27T19:08:57.000Z"], [134, "2026-11-27T19:08:57.000Z"]],
+      notice: [[68, "2026-11-27T19:09:27.000Z"], [67, "2026-11-27T19:09:27.000Z"]],
+    },
+  },
+  "2026-12-22": {
+    generated_at: "2026-12-22T17:04:44.743Z",
+    window: { start: "2026-12-15T17:04:44.000Z", end: "2026-12-22T17:04:44.000Z", status: "complete", fraction: 1 },
+    generation: null,
+    resident: {
+      agency: [[null, null], [null, null]],
+      "browse-contracts": [[null, null], [null, null]],
+      following: [[55, "2026-12-22T08:31:01.000Z"], [51, "2026-12-22T08:31:01.000Z"]],
+      home: [[null, null], [null, null]],
+      "near-you": [[704, "2026-12-22T15:59:25.000Z"], [1201, "2026-12-22T15:59:25.000Z"]],
+      notice: [[null, null], [null, null]],
+    },
+    lab: {
+      agency: [[null, null], [null, null]],
+      "browse-contracts": [[null, null], [null, null]],
+      following: [[62, "2026-12-22T17:03:37.000Z"], [62, "2026-12-22T17:03:37.000Z"]],
+      home: [[null, null], [null, null]],
+      "near-you": [[62, "2026-12-22T17:03:32.000Z"], [125, "2026-12-22T17:03:59.000Z"]],
+      notice: [[null, null], [null, null]],
+    },
+  },
+};
+
+function recordedSurfaces(table) {
+  return Object.entries(table).map(([surfaceId, pairs]) => ({
+    surface_id: surfaceId,
+    lifecycle_state: "instrumented",
+    metrics: Object.fromEntries(["content_ready_ms", "component_ready_ms"].map((metricId, index) => {
+      const [sampled, latest] = pairs[index];
+      return [metricId, {
+        surface_id: surfaceId,
+        metric_id: metricId,
+        data_status: sampled == null ? "no_data" : sampled >= 30 ? "flowing" : "insufficient_sample",
+        sampled_count: sampled,
+        latest_observation_at: latest,
+      }];
+    })),
+  }));
+}
+
+function recordedOverlay(day) {
+  const run = RECORDED_RUNS[day];
+  return {
+    schema: PERFORMANCE_DRIFT_SCHEMA,
+    generated_at: run.generated_at,
+    query_status: "available",
+    window: run.window,
+    surfaces: recordedSurfaces(run.resident),
+    lab: { query_status: "available", window: run.window, surfaces: recordedSurfaces(run.lab) },
+    generation: run.generation && {
+      mode: "generate",
+      verdict: run.generation.verdict,
+      beacons: Array.from({ length: run.generation.uploads }, () => ({ method: "POST" })),
+    },
+  };
+}
+
+test("the expected coverage is a committed list of surfaces and metrics", () => {
+  assert.equal(PERFORMANCE_DRIFT_EXPECTED_COVERAGE.max_silent_days, 3);
+  assert.deepEqual(PERFORMANCE_DRIFT_EXPECTED_COVERAGE.groups, ["resident", "lab"]);
+  assert.deepEqual(
+    PERFORMANCE_DRIFT_EXPECTED_COVERAGE.surfaces.map((surface) => surface.surface_id),
+    ["browse-contracts", "following", "near-you", "notice"],
+  );
+  for (const surface of PERFORMANCE_DRIFT_EXPECTED_COVERAGE.surfaces) {
+    assert.deepEqual(surface.metric_ids, ["content_ready_ms", "component_ready_ms"]);
+  }
+});
+
+test("the 2026-11-27 run covers every expected metric and passes", () => {
+  const gate = evaluateDriftCoverage(recordedOverlay("2026-11-27"));
+  assert.equal(gate.status, "pass");
+  assert.equal(gate.reporting_metric_count, 16);
+  assert.equal(gate.expected_metric_count, 16);
+  assert.deepEqual(gate.failures, []);
+  assert.equal(gate.generation.state, "produced");
+});
+
+test("the 2026-12-22 run fails and names browse-contracts and notice", () => {
+  const gate = evaluateDriftCoverage(recordedOverlay("2026-12-22"));
+  assert.equal(gate.status, "fail");
+  assert.deepEqual(gate.silent_surfaces, ["browse-contracts", "notice"]);
+  assert.equal(gate.reporting_metric_count, 8);
+  assert.equal(gate.failures.length, 3);
+  assert.match(gate.failures[0], /^browse-contracts has reported no samples for more than 3 days/);
+  assert.match(gate.failures[1], /^notice has reported no samples for more than 3 days/);
+  assert.match(gate.failures[2], /^sample generation produced nothing/);
+  // Surfaces that still report are never named.
+  assert.doesNotMatch(gate.failures.join("\n"), /near-you|following/);
+});
+
+test("replaying the recorded inputs through the CLI fails 2026-12-22 and passes 2026-11-27", async () => {
+  await withTempDir("performance-drift-replay", async (dir) => {
+    const replay = (day) => {
+      const input = join(dir, `${day}.json`);
+      writeFileSync(input, JSON.stringify(recordedOverlay(day)));
+      return spawnSync(process.execPath, ["tools/read_rum_drift.mjs", "--replay", input], {
+        cwd: join(TEST_DIR, ".."),
+        encoding: "utf8",
+      });
+    };
+    const passing = replay("2026-11-27");
+    assert.equal(passing.status, 0, passing.stderr);
+    assert.equal(passing.stderr, "");
+
+    const failing = replay("2026-12-22");
+    assert.equal(failing.status, 1);
+    assert.match(failing.stderr, /performance coverage: browse-contracts has reported no samples/);
+    assert.match(failing.stderr, /performance coverage: notice has reported no samples/);
+    assert.match(failing.stderr, /performance coverage: sample generation produced nothing/);
+
+    const unreadable = spawnSync(process.execPath, ["tools/read_rum_drift.mjs", "--replay", join(dir, "absent.json")], {
+      cwd: join(TEST_DIR, ".."),
+      encoding: "utf8",
+    });
+    assert.equal(unreadable.status, 1);
+  });
+});
+
+test("a metric is silent only after three full days without a sample", () => {
+  const overlay = recordedOverlay("2026-11-27");
+  const at = (iso) => evaluateDriftCoverage(overlay, { now: new Date(iso) });
+  // following last reported from residents at 2026-11-26T13:38:14Z.
+  assert.equal(at("2026-11-29T13:38:14.000Z").status, "pass");
+  assert.equal(at("2026-11-29T13:38:15.000Z").status, "fail");
+  const breached = at("2026-11-29T19:10:10.000Z");
+  assert.deepEqual(breached.silent_surfaces, ["following"]);
+  assert.match(breached.failures[0], /following .*resident, last sample 2026-11-26T13:38:14\.000Z/);
+});
+
+test("generation that produced nothing fails on its own, and a failed read is not silence", () => {
+  const empty = recordedOverlay("2026-11-27");
+  empty.generation = { mode: "generate", verdict: "UNAVAILABLE", beacons: [] };
+  const gate = evaluateDriftCoverage(empty);
+  assert.equal(gate.status, "fail");
+  assert.deepEqual(gate.silent_surfaces, []);
+  assert.deepEqual(gate.failures, ["sample generation produced nothing (verdict UNAVAILABLE, 0 uploads)"]);
+
+  const unread = recordedOverlay("2026-12-22");
+  unread.query_status = "unavailable";
+  unread.lab.query_status = "unavailable";
+  const unreadGate = evaluateDriftCoverage(unread, { requireGeneration: false });
+  assert.equal(unreadGate.status, "pass");
+  assert.equal(unreadGate.unread_metric_count, 16);
+
+  // A window shorter than the allowance cannot prove three days of silence.
+  const short = recordedOverlay("2026-12-22");
+  short.window = { start: "2026-12-20T17:04:44.000Z", end: "2026-12-22T17:04:44.000Z" };
+  short.lab.window = short.window;
+  assert.deepEqual(evaluateDriftCoverage(short, { requireGeneration: false }).silent_surfaces, []);
+});
+
 test("the live CLI stays successful on an unavailable read and the workflow is once daily", async () => {
   await withTempDir("performance-drift", async (out) => {
     const env = { ...process.env };
@@ -214,6 +395,11 @@ test("the live CLI stays successful on an unavailable read and the workflow is o
     const overlay = JSON.parse(readFileSync(join(out, "rum-status.json"), "utf8"));
     assert.equal(overlay.query_status, "unavailable");
     assert.equal(overlay.enforcement.ci_gate, false);
+    // A failed read is reported as unread, never as a page that went quiet.
+    const gate = JSON.parse(readFileSync(join(out, "coverage-gate.json"), "utf8"));
+    assert.equal(gate.status, "pass");
+    assert.equal(gate.unread_metric_count, gate.expected_metric_count);
+    assert.equal(gate.generation.state, "not_required");
 
     const workflow = readFileSync(join(TEST_DIR, "../.github/workflows/performance-drift-daily.yml"), "utf8");
     assert.match(workflow, /cron: "31 9 \* \* \*"/);
@@ -221,5 +407,12 @@ test("the live CLI stays successful on an unavailable read and the workflow is o
     assert.doesNotMatch(workflow, /exit 1/);
     assert.match(workflow, /Generate controlled RUM observations[\s\S]*CROL_RUM_E2E_GENERATE: "1"[\s\S]*python3 test\/functional\/rum_performance_e2e\.py[\s\S]*Read field and lab RUM/);
     assert.match(workflow, /--generation artifacts\/performance-drift\/rum-generation\/chain\.json/);
+    // A failed step must turn the run red, and the evidence must still be
+    // read, stored and uploaded afterwards.
+    assert.doesNotMatch(workflow, /continue-on-error/);
+    // Generation must fit this check's 2500-request allowance (about 650 a pass).
+    assert.match(workflow, /CROL_RUM_E2E_REPEATS: "3"/);
+    assert.equal(workflow.match(/if: \$\{\{ !cancelled\(\) \}\}/g)?.length, 3);
+    assert.match(workflow, /\|\| coverage_status=\$\?[\s\S]*exit "\$\{coverage_status\}"/);
   });
 });

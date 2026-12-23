@@ -32,18 +32,26 @@ jobs:
           restore-keys: performance-drift-state-
       - name: Generate controlled RUM observations from real page loads
         id: generate
-        continue-on-error: true
         env:
           CITYSCROLL_LIVE_CHECK: performance-drift
           CROL_RUM_E2E: "1"
           CROL_RUM_E2E_GENERATE: "1"
           CROL_RUM_E2E_OUTPUT: artifacts/performance-drift/rum-generation
-          CROL_RUM_E2E_REPEATS: "5"
+          # One pass over the six pages at both viewports makes about 650
+          # external requests, and this check is capped at 2500 per run. Five
+          # passes needed about 3300, so the cap cut every run short before it
+          # could write its record. Three passes use about 2000 and still give
+          # each surface 42 controlled loads per seven-day window, above the
+          # 30-sample floor.
+          CROL_RUM_E2E_REPEATS: "3"
           CROL_RUM_E2E_SETTLE_MS: "3000"
         run: |
           mkdir -p artifacts/performance-drift/rum-generation
           python3 test/functional/rum_performance_e2e.py
+      # The remaining steps run after a failed generation too, so the evidence
+      # is still read, stored and uploaded while the job itself stays red.
       - name: Read field and lab RUM and build evidence overlay
+        if: ${{ !cancelled() }}
         env:
           ANALYTICS_ACCOUNT_ID: "8162581cb1d97e20a172031adb8a13af"
           ANALYTICS_READ_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -52,19 +60,26 @@ jobs:
           RUM_MIN_SAMPLED_ROWS: "30"
         run: |
           mkdir -p .performance-drift-state artifacts/performance-drift
+          # The reader fails when an expected surface metric has gone three days
+          # without a sample or generation produced nothing. Keep its baseline
+          # for tomorrow either way, then report its status.
+          coverage_status=0
           node tools/read_rum_drift.mjs \
             --out artifacts/performance-drift \
             --baseline .performance-drift-state/baseline.json \
             --ledger .performance-drift-state/ledger.json \
             --generation artifacts/performance-drift/rum-generation/chain.json \
-            --source-run "${GITHUB_RUN_ID}"
+            --source-run "${GITHUB_RUN_ID}" || coverage_status=$?
           cp artifacts/performance-drift/baseline.json .performance-drift-state/baseline.json
+          exit "${coverage_status}"
       - name: Store this run as the next daily baseline
+        if: ${{ !cancelled() }}
         uses: actions/cache/save@v4
         with:
           path: .performance-drift-state
           key: performance-drift-state-${{ github.run_id }}
       - name: Upload RUM evidence and human-review queue
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: performance-drift-${{ github.run_id }}
