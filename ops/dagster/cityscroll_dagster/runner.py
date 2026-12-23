@@ -155,6 +155,44 @@ def package_digests(package_dir: Path) -> dict[str, str]:
     }
 
 
+def _read_ref(git_dir: Path, ref: str) -> str:
+    """Return the commit a branch names, from its own file or the packed list."""
+    common = git_dir / "commondir"
+    shared_dir = git_dir / common.read_text(encoding="utf-8").strip() if common.is_file() else git_dir
+    loose = shared_dir / ref
+    if loose.is_file():
+        return loose.read_text(encoding="utf-8").strip()
+    packed = (shared_dir / "packed-refs").read_text(encoding="utf-8").splitlines()
+    return next((line.split(" ", 1)[0] for line in packed if line.endswith(f" {ref}")), "")
+
+
+def checkout_head(checkout: Path) -> str:
+    """Return the checked-out commit without starting Git, or "" when there is none to read."""
+    try:
+        git_dir = checkout / ".git"
+        if git_dir.is_file():
+            # A linked worktree holds a pointer to its Git directory.
+            git_dir = checkout / git_dir.read_text(encoding="utf-8").removeprefix("gitdir:").strip()
+        head = (git_dir / "HEAD").read_text(encoding="utf-8").strip()
+        return _read_ref(git_dir, head.removeprefix("ref:").strip()) if head.startswith("ref:") else head
+    except (OSError, ValueError):
+        return ""
+
+
+def current_code_revision() -> str:
+    """Name the code a run started now would use: the installed package and the checkout.
+
+    A run records it so a later look can tell whether anything changed since. An
+    unreadable part is left empty, because this must never stop a schedule tick.
+    """
+    try:
+        sources = json.dumps(package_digests(PACKAGE_DIR), sort_keys=True)
+        package = hashlib.sha256(sources.encode("utf-8")).hexdigest()
+    except OSError:
+        package = ""
+    return f"{package[:12]}-{checkout_head(resolve_staging_workspace())[:12]}"
+
+
 def code_drift(workspace: Path, loaded_dir: Path | None = None) -> list[str]:
     """List how the loaded orchestration code differs from the synced checkout.
 

@@ -16,6 +16,7 @@ from cityscroll_dagster.assets import (
 
 from cityscroll_dagster.definitions import (
     ALL_ASSETS,
+    CODE_REVISION_TAG,
     SINGLE_WRITER_RUN_TAGS,
     catalog_publish_refresh_job,
     civic_meetings_refresh_job,
@@ -90,7 +91,8 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
 
         # Tick direction and timezone match Dagster's scheduler, including
         # the spring and fall clock changes. full_civic_12h_schedule carries
-        # only the cutoff tag; warehouse_data_pr_daily_schedule carries both.
+        # the cutoff and the code revision; warehouse_data_pr_daily_schedule
+        # carries the cutoff and its date.
         year = datetime.fromisoformat("2026-01-01T00:00:00+00:00")
         full_ticks = cron_string_iterator(
             year.timestamp(), full_civic_12h_schedule.cron_schedule, full_civic_12h_schedule.execution_timezone,
@@ -107,6 +109,7 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
                 scheduled_execution_time=tick,
             ))
             self.assertEqual(float(evaluation.run_requests[0].tags[OPTIONAL_REFRESH_CUTOFF_TAG]), cutoff)
+            self.assertIn(CODE_REVISION_TAG, evaluation.run_requests[0].tags)
             self.assertNotIn(WAREHOUSE_DATA_PR_DATE_TAG, evaluation.run_requests[0].tags)
 
         self.assertEqual(warehouse_data_pr_daily_schedule.default_status, DefaultScheduleStatus.RUNNING)
@@ -131,6 +134,7 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
             self.assertEqual(float(tags[OPTIONAL_REFRESH_CUTOFF_TAG]), cutoff)
             date_tag = tags.get(WAREHOUSE_DATA_PR_DATE_TAG)
             self.assertEqual(date_tag, tick.strftime("%Y%m%d"))
+            self.assertNotIn(CODE_REVISION_TAG, tags)
             dates.append(date_tag)
         self.assertEqual(len(dates), 366)
         self.assertEqual(len(dates), len(set(dates)))

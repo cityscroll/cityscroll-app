@@ -2,20 +2,32 @@
 import os
 import shutil
 import subprocess
+import time
 from pathlib import Path
 from typing import Optional
 from zoneinfo import ZoneInfo
 
 from dagster import (
     AssetSelection,
+    DagsterInstance,
+    DagsterRunStatus,
     DefaultScheduleStatus,
+    DefaultSensorStatus,
     Definitions,
     RunFailureSensorContext,
+    RunRecord,
+    RunRequest,
+    RunsFilter,
     ScheduleDefinition,
+    SensorEvaluationContext,
+    SkipReason,
     define_asset_job,
     run_failure_sensor,
+    sensor,
 )
-from dagster._utils.schedules import cron_string_iterator
+from dagster._core.execution.stats import StepEventStatus
+from dagster._core.storage.dagster_run import NOT_FINISHED_STATUSES
+from dagster._utils.schedules import cron_string_iterator, reverse_cron_string_iterator
 
 from cityscroll_dagster.assets import (
     COHORT_PUBLISH_ASSETS,
@@ -40,6 +52,7 @@ from cityscroll_dagster.assets import (
     warehouse_data_pr,
     warehouse_priority_acquire,
 )
+from cityscroll_dagster.runner import current_code_revision
 
 ALL_ASSETS = [
     r2_pinned_inputs,
@@ -123,15 +136,17 @@ land_entity_geo_refresh_job = define_asset_job(
     config=SINGLE_WRITER_EXECUTION,
 )
 
+CATALOG_PUBLISH_ASSETS = [
+    r2_full_catalog_publish,
+    r2_parcel_spines,
+    r2_gap_refresh,
+    cohort_civic_publish,
+    cohort_land_use_publish,
+]
+
 catalog_publish_refresh_job = define_asset_job(
     name="catalog_publish_refresh_job",
-    selection=AssetSelection.assets(
-        r2_full_catalog_publish,
-        r2_parcel_spines,
-        r2_gap_refresh,
-        cohort_civic_publish,
-        cohort_land_use_publish,
-    ),
+    selection=AssetSelection.assets(*CATALOG_PUBLISH_ASSETS),
     description="Isolated R2 full-catalog publish, parcel spines, gap refresh, and civic/land-use cohort publish.",
     tags=SINGLE_WRITER_RUN_TAGS,
     config=SINGLE_WRITER_EXECUTION,
@@ -154,13 +169,26 @@ procurement_6h_schedule = ScheduleDefinition(
 )
 
 
+# What a full refresh ran with, so the catch-up sensor can tell a repaired host
+# from an unchanged one.
+CODE_REVISION_TAG = "cityscroll/code_revision"
+
+
+def _next_tick(schedule: ScheduleDefinition, after: float) -> float:
+    ticks = cron_string_iterator(after + 1, schedule.cron_schedule, schedule.execution_timezone)
+    return next(ticks).timestamp()
+
+
+def _optional_refresh_cutoff(after: float) -> float:
+    return _next_tick(procurement_6h_schedule, after) - PROCUREMENT_START_MARGIN_S
+
+
 def _optional_refresh_cutoff_tags(context) -> dict[str, str]:
-    scheduled = context.scheduled_execution_time.astimezone(ZoneInfo(procurement_6h_schedule.execution_timezone))
-    tick = scheduled.timestamp()
-    next_procurement = next(cron_string_iterator(
-        tick + 1, procurement_6h_schedule.cron_schedule, procurement_6h_schedule.execution_timezone,
-    ))
-    return {OPTIONAL_REFRESH_CUTOFF_TAG: str(next_procurement.timestamp() - PROCUREMENT_START_MARGIN_S)}
+    return {OPTIONAL_REFRESH_CUTOFF_TAG: str(_optional_refresh_cutoff(context.scheduled_execution_time.timestamp()))}
+
+
+def _full_refresh_tags(context) -> dict[str, str]:
+    return {**_optional_refresh_cutoff_tags(context), CODE_REVISION_TAG: current_code_revision()}
 
 
 def _warehouse_data_pr_tags(context) -> dict[str, str]:
@@ -175,7 +203,7 @@ full_civic_12h_schedule = ScheduleDefinition(
     job=full_civic_refresh_job,
     cron_schedule="30 6,18 * * *",
     execution_timezone="America/New_York",
-    tags_fn=_optional_refresh_cutoff_tags,
+    tags_fn=_full_refresh_tags,
     description="Refresh all CityScroll civic cohorts twice daily with isolated per-cohort asset retries.",
 )
 
@@ -188,6 +216,158 @@ warehouse_data_pr_daily_schedule = ScheduleDefinition(
     default_status=DefaultScheduleStatus.RUNNING,
     description="Deliver due Git-tracked warehouse outputs nightly, decoupled from full_civic_refresh_job.",
 )
+
+
+# A full refresh that fails is caught up inside the same window instead of
+# waiting twelve hours for the next tick.
+CATCH_UP_SWITCH_ENV = "CITYSCROLL_CATCH_UP_SENSOR"
+CATCH_UP_FOR_TAG = "cityscroll/catch_up_for"
+CATCH_UP_MAX_ATTEMPTS = 3
+# Unchanged code is retried after this wait, for a failure that was not in the code.
+CATCH_UP_RETRY_WAIT_S = 45 * 60
+# Changed code is retried sooner, but the host syncs every merge, so a change
+# alone must not spend the attempts in a burst.
+CATCH_UP_CHANGED_CODE_WAIT_S = 10 * 60
+# Least time each job needs before the procurement margin.
+CATCH_UP_TIME_NEEDED_S = {
+    catalog_publish_refresh_job.name: 30 * 60,
+    full_civic_refresh_job.name: 90 * 60,
+}
+CATCH_UP_NEXT_FULL_TICK_S = 60 * 60
+# A run starts after its tick. This only absorbs clock rounding.
+FULL_TICK_TOLERANCE_S = 60
+CATALOG_PUBLISH_STEPS = {asset.key.to_user_string() for asset in CATALOG_PUBLISH_ASSETS}
+
+
+def _now() -> float:
+    return time.time()
+
+
+def _latest_slot_run(instance: DagsterInstance) -> RunRecord | None:
+    filters = RunsFilter(tags={"dagster/schedule_name": full_civic_12h_schedule.name})
+    return next(iter(instance.get_run_records(filters, limit=1)), None)
+
+
+def _failed_step_keys(instance: DagsterInstance, run_id: str) -> set[str]:
+    """Name the steps that failed, or none when the run's events cannot tell."""
+    try:
+        stats = instance.get_run_step_stats(run_id)
+    except Exception:  # an unreadable event log only widens the catch-up to the full job
+        return set()
+    return {step.step_key for step in stats if step.status == StepEventStatus.FAILURE}
+
+
+def _slot_run_block(slot: RunRecord | None, now: float) -> str | None:
+    """Say why the latest scheduled full refresh needs no catch-up, if it does not."""
+    if slot is None:
+        return "There is no scheduled full refresh to catch up."
+    run = slot.dagster_run
+    if run.status != DagsterRunStatus.FAILURE:
+        return f"The latest scheduled full refresh {run.run_id} is {run.status.value}, not a failure."
+    latest_tick = next(reverse_cron_string_iterator(
+        now, full_civic_12h_schedule.cron_schedule, full_civic_12h_schedule.execution_timezone,
+    )).timestamp()
+    # A run that failed before it started has only its creation time.
+    started = slot.start_time or slot.create_timestamp.timestamp()
+    if started < latest_tick - FULL_TICK_TOLERANCE_S:
+        return f"The failed full refresh {run.run_id} is older than the latest full refresh tick."
+    return None
+
+
+def _attempts_block(slot_run_id: str, attempts: list[RunRecord]) -> str | None:
+    """Say why the attempts made so far rule out another one, if they do."""
+    by_status = {attempt.dagster_run.status: attempt.dagster_run.run_id for attempt in attempts}
+    recovered_by = by_status.get(DagsterRunStatus.SUCCESS)
+    if recovered_by:
+        return f"Catch-up run {recovered_by} recovered the failed full refresh {slot_run_id}."
+    unfinished = next((by_status[status] for status in NOT_FINISHED_STATUSES if status in by_status), None)
+    if unfinished:
+        return f"Catch-up run {unfinished} for the failed full refresh {slot_run_id} is in progress."
+    if len(attempts) >= CATCH_UP_MAX_ATTEMPTS:
+        return f"The failed full refresh {slot_run_id} already had {len(attempts)} catch-up runs."
+    return None
+
+
+def _writer_block(instance: DagsterInstance) -> str | None:
+    filters = RunsFilter(tags=SINGLE_WRITER_RUN_TAGS, statuses=NOT_FINISHED_STATUSES)
+    writers = instance.get_runs(filters, limit=1)
+    return f"Another single-writer run {writers[0].run_id} is queued or in progress." if writers else None
+
+
+def _trigger_block(last: RunRecord, revision: str, now: float) -> str | None:
+    """Hold until the code changed since the last try, or the retry wait passed."""
+    recorded = last.dagster_run.tags.get(CODE_REVISION_TAG)
+    waited = now - (last.end_time or last.update_timestamp.timestamp())
+    run_id = last.dagster_run.run_id
+    if recorded and recorded != revision:
+        if waited >= CATCH_UP_CHANGED_CODE_WAIT_S:
+            return None
+        return f"Run {run_id} ended less than {CATCH_UP_CHANGED_CODE_WAIT_S // 60} minutes ago."
+    if waited >= CATCH_UP_RETRY_WAIT_S:
+        return None
+    why = "The code has not changed since" if recorded else "There is no code revision on"
+    return f"{why} run {run_id}, which ended less than {CATCH_UP_RETRY_WAIT_S // 60} minutes ago."
+
+
+def _time_block(job_name: str, cutoff: float, now: float) -> str | None:
+    needed = CATCH_UP_TIME_NEEDED_S[job_name]
+    if cutoff - now < needed:
+        return f"{job_name} needs {needed // 60} minutes before the next procurement start margin."
+    if _next_tick(full_civic_12h_schedule, now) - now < CATCH_UP_NEXT_FULL_TICK_S:
+        return "The next full refresh starts too soon for a catch-up run."
+    return None
+
+
+def _catch_up_job_name(instance: DagsterInstance, slot_run_id: str) -> str:
+    """Repeat only the publication tail when nothing before it failed."""
+    failed = _failed_step_keys(instance, slot_run_id)
+    tail_only = bool(failed) and failed <= CATALOG_PUBLISH_STEPS
+    return catalog_publish_refresh_job.name if tail_only else full_civic_refresh_job.name
+
+
+@sensor(
+    name="catch_up_after_failed_full_refresh",
+    jobs=[catalog_publish_refresh_job, full_civic_refresh_job],
+    minimum_interval_seconds=60,
+    default_status=DefaultSensorStatus.RUNNING,
+    description="Repeat a failed scheduled full refresh 10 minutes after a code change or 45 minutes after the last try, up to three times.",
+)
+def catch_up_after_failed_full_refresh(context: SensorEvaluationContext) -> RunRequest | SkipReason:
+    # Every evaluation reads the run history afresh and keeps no cursor, so a
+    # daemon restart or a missed evaluation cannot lose or repeat a catch-up.
+    if os.environ.get(CATCH_UP_SWITCH_ENV, "").strip().lower() == "off":
+        return SkipReason(f"{CATCH_UP_SWITCH_ENV} is off.")
+    instance, now = context.instance, _now()
+    slot = _latest_slot_run(instance)
+    blocked = _slot_run_block(slot, now)
+    if blocked:
+        return SkipReason(blocked)
+
+    slot_run_id = slot.dagster_run.run_id
+    attempts = list(instance.get_run_records(RunsFilter(tags={CATCH_UP_FOR_TAG: slot_run_id})))
+    revision = current_code_revision()
+    blocked = (
+        _attempts_block(slot_run_id, attempts)
+        or _writer_block(instance)
+        or _trigger_block(attempts[0] if attempts else slot, revision, now)
+    )
+    if blocked:
+        return SkipReason(blocked)
+
+    job_name = _catch_up_job_name(instance, slot_run_id)
+    cutoff = _optional_refresh_cutoff(now)
+    blocked = _time_block(job_name, cutoff, now)
+    if blocked:
+        return SkipReason(blocked)
+    return RunRequest(
+        job_name=job_name,
+        run_key=f"catch-up:{slot_run_id}:{len(attempts) + 1}",
+        tags={
+            OPTIONAL_REFRESH_CUTOFF_TAG: str(cutoff),
+            CATCH_UP_FOR_TAG: slot_run_id,
+            CODE_REVISION_TAG: revision,
+        },
+    )
 
 
 def _find_failure_notifier() -> str | None:
@@ -249,5 +429,5 @@ defs = Definitions(
         full_civic_12h_schedule,
         warehouse_data_pr_daily_schedule,
     ],
-    sensors=[notify_on_run_failure],
+    sensors=[notify_on_run_failure, catch_up_after_failed_full_refresh],
 )
