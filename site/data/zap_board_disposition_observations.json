@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.zap_board_disposition_observations.v1",
-  "observed_at": "2026-12-22T00:00:00.000Z",
+  "observed_at": "2026-12-23T00:00:00.000Z",
   "source": {
     "publisher": "NYC Department of City Planning, Zoning Application Portal",
     "api": "https://zap-api-production.herokuapp.com/projects"
@@ -1058,7 +1058,7 @@
       "status": "observed",
       "reason": null,
       "project_name": "Bogart Street Demapping",
-      "public_status": "Noticed",
+      "public_status": "In Public Review",
       "portal_url": "https://zap.planning.nyc.gov/projects/2021K0420",
       "dispositions": [
         {
@@ -1548,7 +1548,7 @@
       "status": "observed",
       "reason": null,
       "project_name": "7502 New Utrecht Avenue Rezoning",
-      "public_status": "Noticed",
+      "public_status": "In Public Review",
       "portal_url": "https://zap.planning.nyc.gov/projects/2022K0419",
       "dispositions": [
         {
@@ -1802,7 +1802,7 @@
       "status": "observed",
       "reason": null,
       "project_name": "43-02 Ditmars Boulevard Rezoning",
-      "public_status": "Noticed",
+      "public_status": "In Public Review",
       "portal_url": "https://zap.planning.nyc.gov/projects/2022Q0214",
       "dispositions": [
         {
@@ -2044,7 +2044,7 @@
       "status": "observed",
       "reason": null,
       "project_name": "110 East 138th Street/63 Exterior Street",
-      "public_status": "In Public Review",
+      "public_status": "Completed",
       "portal_url": "https://zap.planning.nyc.gov/projects/2022X0393",
       "dispositions": [
         {
@@ -3148,7 +3148,7 @@
       "status": "observed",
       "reason": null,
       "project_name": "31-10 & 31-16 Hunters Point Ave Rezoning",
-      "public_status": "Noticed",
+      "public_status": "In Public Review",
       "portal_url": "https://zap.planning.nyc.gov/projects/2023Q0364",
       "dispositions": [
         {
@@ -7954,7 +7954,7 @@
       "project_id": "2025X0296",
       "status": "observed",
       "reason": null,
-      "project_name": "Lambert Parcel 3 Non-ULURP Modifications",
+      "project_name": "Lambert Parcel 3 Non-ULURP Modification",
       "public_status": "Filed",
       "portal_url": "https://zap.planning.nyc.gov/projects/2025X0296",
       "dispositions": [
@@ -9728,7 +9728,7 @@
       "status": "observed",
       "reason": null,
       "project_name": "FRESHKILLS PARK",
-      "public_status": "Filed",
+      "public_status": "Completed",
       "portal_url": "https://zap.planning.nyc.gov/projects/P2012R0043",
       "dispositions": []
     },

@@ -2,8 +2,8 @@
   "schema": "cityscroll.money_open_solicitations.v1",
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-22T16:06:56.790Z",
-  "open_as_of": "2026-12-22",
+  "generated_at": "2026-12-23T14:25:23.563Z",
+  "open_as_of": "2026-12-23",
   "source": {
     "name": "City Record Online",
     "dataset": "dg92-zbpx",
@@ -11,7 +11,7 @@
   },
   "query": {
     "$select": "request_id,start_date,agency_name,type_of_notice_description,category_description,short_title,pin,contract_amount,vendor_name,due_date,selection_method_description",
-    "$where": "type_of_notice_description='Solicitation' AND due_date > '2026-12-22'",
+    "$where": "type_of_notice_description='Solicitation' AND due_date > '2026-12-23'",
     "$order": "due_date ASC, request_id ASC",
     "$limit": "501",
     "note": "Every open solicitation (same predicate as money_default_open, without its 40-row strip limit). Contact fields stay on the notice detail read."
@@ -23,300 +23,14 @@
   "population": {
     "state": "complete",
     "reasons": [],
-    "source_count": 206,
-    "published_count": 206,
+    "source_count": 205,
+    "published_count": 205,
     "rejected_rows": 0,
     "distinct_pins": 146,
-    "rows_without_pin": 6
+    "rows_without_pin": 5
   },
-  "count": 206,
+  "count": 205,
   "notices": [
-    {
-      "request_id": "20260706027",
-      "start_date": "2026-07-13T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "Bid Extension: 82626B0055-BEDC-C547B: SHAFT EQUPMENT INSTALLATION & RETROFIT TUNNEL ACTIVATION",
-      "pin": "82626B0055",
-      "due_date": "2026-12-22T10:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids/Pre-Qualified List",
-      "raw_title": "Bid Extension: 82626B0055-BEDC-C547B: SHAFT EQUPMENT INSTALLATION & RETROFIT TUNNEL ACTIVATION",
-      "display_title": "Bid Extension: 82626b0055-Bedc-C547b: Shaft Equpment Installation & Retrofit Tunnel Activation",
-      "identifiers": {
-        "pin": "82626B0055",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20260706027"
-      },
-      "main_commodity_category": {
-        "status": "matched",
-        "code": "110",
-        "label": "General Contractor/Construction Services",
-        "level": 3,
-        "parents": [
-          "2",
-          "16"
-        ],
-        "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-        "state": "available",
-        "reason": "joined_l3",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-22",
-        "join": {
-          "method": "exact",
-          "epin": "82626B0055"
-        }
-      },
-      "coverage": {
-        "category": {
-          "state": "available",
-          "reason": "joined_l3",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-22"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "no_place_named",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      },
-      "bidder_geography": {
-        "service_boroughs": [],
-        "is_citywide": false,
-        "basis": "unspecified",
-        "evidence": ""
-      },
-      "participation": {
-        "state": "no_goal_published",
-        "published": {
-          "goal_cited": false
-        },
-        "register": 0
-      }
-    },
-    {
-      "request_id": "20261030019",
-      "start_date": "2026-11-10T00:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Correction: SMD_A&CM_ RFQ'S 523158 & 523159 - IDIQ CONTRACT FOR JOC ENVIRONMENTAL SERVICES CITYWIDE",
-      "due_date": "2026-12-22T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Correction: SMD_A&CM_ RFQ'S 523158 & 523159 - IDIQ CONTRACT FOR JOC ENVIRONMENTAL SERVICES CITYWIDE",
-      "display_title": "Correction: Smd_a&Cm_ RFQ'S 523158 & 523159 - IDIQ Contract for JOC Environmental Services Citywide",
-      "identifiers": {
-        "pin": null,
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261030019"
-      },
-      "main_commodity_category": {
-        "status": "not_published",
-        "state": "missing",
-        "reason": "no_pin",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-22"
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "no_pin",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-22"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "broad_scope",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      },
-      "bidder_geography": {
-        "service_boroughs": [
-          "Manhattan",
-          "Bronx",
-          "Brooklyn",
-          "Queens",
-          "Staten Island"
-        ],
-        "is_citywide": true,
-        "basis": "citywide_scope",
-        "evidence": "Title: CITYWIDE"
-      },
-      "participation": {
-        "state": "no_goal_published",
-        "published": {
-          "goal_cited": false
-        },
-        "register": 1
-      }
-    },
-    {
-      "request_id": "20261119035",
-      "start_date": "2026-12-02T00:00:00.000",
-      "agency_name": "Housing Authority",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods",
-      "short_title": "Bid Extension: SMPD_Materials_Tee (Pipes & Reducing Made In the USA)",
-      "pin": "528551",
-      "due_date": "2026-12-22T12:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: SMPD_Materials_Tee (Pipes & Reducing Made In the USA)",
-      "display_title": "Bid Extension: SMPD_Materials_Tee (Pipes & Reducing Made In the USA)",
-      "identifiers": {
-        "pin": "528551",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261119035"
-      },
-      "main_commodity_category": {
-        "status": "not_published",
-        "state": "missing",
-        "reason": "pin_not_joined",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-22"
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "pin_not_joined",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-22"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "no_place_named",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      },
-      "bidder_geography": {
-        "service_boroughs": [],
-        "is_citywide": false,
-        "basis": "unspecified",
-        "evidence": ""
-      },
-      "participation": {
-        "state": "no_goal_published",
-        "published": {
-          "goal_cited": false
-        },
-        "register": 2
-      }
-    },
-    {
-      "request_id": "20261117023",
-      "start_date": "2026-11-24T00:00:00.000",
-      "agency_name": "Environmental Protection",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Services (other than human services)",
-      "short_title": "BCR Flood Forecasting",
-      "pin": "82627Z0004",
-      "due_date": "2026-12-22T14:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals/Pre-Qualified List",
-      "raw_title": "BCR Flood Forecasting",
-      "display_title": "BCR Flood Forecasting",
-      "identifiers": {
-        "pin": "82627Z0004",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261117023"
-      },
-      "main_commodity_category": {
-        "status": "unmatched",
-        "state": "missing",
-        "reason": "joined_unmatched",
-        "raw_label": "Educational Services, Alternative",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-22",
-        "join": {
-          "method": "exact",
-          "epin": "82627Z0004"
-        }
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "joined_unmatched",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-22"
-        },
-        "work_site": {
-          "state": "missing",
-          "reason": "no_place_named",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
-        }
-      },
-      "work_sites": [],
-      "work_site_scan": {
-        "addresses_found": 0,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 0,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 0,
-        "sites_placed": 0
-      },
-      "bidder_geography": {
-        "service_boroughs": [],
-        "is_citywide": false,
-        "basis": "unspecified",
-        "evidence": ""
-      },
-      "participation": {
-        "state": "no_goal_published",
-        "published": {
-          "goal_cited": false
-        },
-        "register": 3
-      }
-    },
     {
       "request_id": "20261016008",
       "start_date": "2026-10-22T00:00:00.000",
@@ -365,7 +79,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -394,7 +108,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -433,7 +147,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -460,7 +174,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -511,7 +225,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -538,7 +252,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -589,7 +303,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -616,7 +330,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -655,7 +369,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -688,7 +402,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -726,7 +440,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -759,7 +473,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -810,7 +524,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -837,7 +551,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -888,7 +602,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -915,7 +629,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 2
+        "register": 3
       }
     },
     {
@@ -966,7 +680,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -1003,7 +717,7 @@
           ],
           "quote": "This Procurement is subject to: Section 6-129 of the New York City Administrative Code. Technical Qualification Bid Submissions must be submitted in PASSPort. Bid Op"
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -1054,7 +768,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -1091,7 +805,7 @@
           ],
           "quote": "This Procurement is subject to: Section 6-129 of the New York City Administrative Code. Technical Qualification Bid Submissions must be submitted in PASSPort. Bid Op"
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -1142,7 +856,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -1179,7 +893,7 @@
           ],
           "quote": "This Procurement is subject to: Section 6-129 of the New York City Administrative Code. Technical Qualification Bid Submissions must be submitted in PASSPort. Bid Op"
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -1230,7 +944,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -1267,7 +981,7 @@
           ],
           "quote": "This Procurement is subject to Section 6-129 of the New York City Administrative Code. Technical Qualification bid submissions must be submitted in PASSPort. Bid Op"
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -1306,7 +1020,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -1333,7 +1047,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -1372,7 +1086,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -1399,7 +1113,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -1438,7 +1152,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -1467,7 +1181,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -1518,7 +1232,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -1555,7 +1269,7 @@
           ],
           "quote": "This Procurement is subject to: Section 6-129 of the New York City Administrative Code. Technical Qualification Bid Submissions must be submitted in PASSPort. Bid Op"
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -1606,7 +1320,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -1643,7 +1357,7 @@
           ],
           "quote": "This Procurement is subject to: Section 6-129 of the New York City Administrative Code. Technical Qualification Bid Submissions must be submitted in PASSPort. Bid Op"
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -1694,7 +1408,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -1731,7 +1445,7 @@
           ],
           "quote": "This Procurement is subject to: Section 6-129 of the New York City Administrative Code. Technical Qualification Bid Submissions must be submitted in PASSPort. Bid Op"
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -1755,14 +1469,14 @@
       "main_commodity_category": {
         "status": "not_published",
         "state": "missing",
-        "reason": "pin_not_joined",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
         "as_of": "2026-12-22"
       },
       "coverage": {
         "category": {
           "state": "missing",
-          "reason": "pin_not_joined",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
           "as_of": "2026-12-22"
         },
@@ -1770,7 +1484,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -1797,7 +1511,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 0
+        "register": 5
       }
     },
     {
@@ -1848,7 +1562,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -1875,7 +1589,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -1926,7 +1640,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -1953,7 +1667,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -1977,14 +1691,14 @@
       "main_commodity_category": {
         "status": "not_published",
         "state": "missing",
-        "reason": "pin_not_joined",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
         "as_of": "2026-12-22"
       },
       "coverage": {
         "category": {
           "state": "missing",
-          "reason": "pin_not_joined",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
           "as_of": "2026-12-22"
         },
@@ -1992,7 +1706,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -2019,7 +1733,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 2
+        "register": 3
       }
     },
     {
@@ -2058,7 +1772,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -2089,7 +1803,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -2128,7 +1842,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [
@@ -2179,7 +1893,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -2218,7 +1932,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [
@@ -2267,7 +1981,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -2306,7 +2020,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -2333,7 +2047,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -2372,7 +2086,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -2401,7 +2115,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -2440,7 +2154,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -2467,7 +2181,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -2518,7 +2232,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -2551,7 +2265,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -2602,7 +2316,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -2629,7 +2343,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -2680,7 +2394,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -2713,7 +2427,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -2764,7 +2478,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -2801,7 +2515,7 @@
           ],
           "quote": "rticipation goals for Minority-Owned Business Enterprises (MBEs) as required by Section 6-129 of the New York Administrative Code. The M/WBE goal for this project is 30%. A Pre-Proposal Conference (Optional) has b"
         },
-        "register": 0
+        "register": 5
       }
     },
     {
@@ -2852,7 +2566,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [
@@ -2901,7 +2615,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -2940,7 +2654,7 @@
           "state": "missing",
           "reason": "only_meeting_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -2969,7 +2683,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -3008,7 +2722,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -3037,7 +2751,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -3076,7 +2790,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -3105,7 +2819,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -3144,7 +2858,95 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
+          "as_of": "2026-12-23"
+        }
+      },
+      "work_sites": [
+        {
+          "role": "work_site",
+          "label": "Work site",
+          "address": "1400 Pelham Parkway South, Bronx, NY 10461",
+          "quote": "LOCATION : Jacobi Medical Center, 1400 Pelham Parkway South, Bronx, NY 10461",
+          "quote_field": "additional_description_1",
+          "basis": "location_label",
+          "bbl": "2042050001",
+          "zip": "10461",
+          "borough": "Bronx",
+          "community_district": {
+            "key": "geography:community_district:X11",
+            "id": "X11",
+            "label": "Bronx Community District 11",
+            "area_kind": "community_district",
+            "boundary_vintage": "2026-11-02"
+          },
+          "located_by": "point_containment"
+        }
+      ],
+      "work_site_scan": {
+        "addresses_found": 2,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 1,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 1,
+        "sites_placed": 1
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Bronx"
+        ],
+        "is_citywide": false,
+        "basis": "exact_site",
+        "evidence": "Resolved work site: 1400 Pelham Parkway South, Bronx, NY 10461"
+      },
+      "participation": {
+        "state": "no_goal_published",
+        "published": {
+          "goal_cited": false
+        },
+        "register": 5
+      }
+    },
+    {
+      "request_id": "20261106020",
+      "start_date": "2026-11-13T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Correction: Jacobi Building 1 Roof 2",
+      "pin": "21202604",
+      "due_date": "2027-01-07T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Correction: Jacobi Building 1 Roof 2",
+      "display_title": "Correction: Jacobi Building 1 Roof 2",
+      "identifiers": {
+        "pin": "21202604",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261106020"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "pin_not_joined",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-22"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "pin_not_joined",
+          "source": "passport_public_rfx",
           "as_of": "2026-12-22"
+        },
+        "work_site": {
+          "state": "available",
+          "reason": "resolved",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [
@@ -3194,94 +2996,6 @@
           "goal_cited": false
         },
         "register": 0
-      }
-    },
-    {
-      "request_id": "20261106020",
-      "start_date": "2026-11-13T00:00:00.000",
-      "agency_name": "NYC Health + Hospitals",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Correction: Jacobi Building 1 Roof 2",
-      "pin": "21202604",
-      "due_date": "2027-01-07T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Correction: Jacobi Building 1 Roof 2",
-      "display_title": "Correction: Jacobi Building 1 Roof 2",
-      "identifiers": {
-        "pin": "21202604",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261106020"
-      },
-      "main_commodity_category": {
-        "status": "not_published",
-        "state": "missing",
-        "reason": "pin_not_joined",
-        "source": "passport_public_rfx",
-        "as_of": "2026-12-22"
-      },
-      "coverage": {
-        "category": {
-          "state": "missing",
-          "reason": "pin_not_joined",
-          "source": "passport_public_rfx",
-          "as_of": "2026-12-22"
-        },
-        "work_site": {
-          "state": "available",
-          "reason": "resolved",
-          "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
-        }
-      },
-      "work_sites": [
-        {
-          "role": "work_site",
-          "label": "Work site",
-          "address": "1400 Pelham Parkway South, Bronx, NY 10461",
-          "quote": "LOCATION : Jacobi Medical Center, 1400 Pelham Parkway South, Bronx, NY 10461",
-          "quote_field": "additional_description_1",
-          "basis": "location_label",
-          "bbl": "2042050001",
-          "zip": "10461",
-          "borough": "Bronx",
-          "community_district": {
-            "key": "geography:community_district:X11",
-            "id": "X11",
-            "label": "Bronx Community District 11",
-            "area_kind": "community_district",
-            "boundary_vintage": "2026-11-02"
-          },
-          "located_by": "point_containment"
-        }
-      ],
-      "work_site_scan": {
-        "addresses_found": 2,
-        "rejected": {
-          "bid_drop": 0,
-          "meeting": 1,
-          "agency_office": 0,
-          "unclear": 0
-        },
-        "boroughs_named": [],
-        "sites_named": 1,
-        "sites_placed": 1
-      },
-      "bidder_geography": {
-        "service_boroughs": [
-          "Bronx"
-        ],
-        "is_citywide": false,
-        "basis": "exact_site",
-        "evidence": "Resolved work site: 1400 Pelham Parkway South, Bronx, NY 10461"
-      },
-      "participation": {
-        "state": "no_goal_published",
-        "published": {
-          "goal_cited": false
-        },
-        "register": 1
       }
     },
     {
@@ -3332,7 +3046,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -3359,7 +3073,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -3398,7 +3112,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -3425,7 +3139,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -3476,7 +3190,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -3503,7 +3217,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 2
+        "register": 3
       }
     },
     {
@@ -3554,7 +3268,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -3581,7 +3295,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 2
+        "register": 3
       }
     },
     {
@@ -3632,7 +3346,7 @@
           "state": "missing",
           "reason": "address_not_resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -3668,7 +3382,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -3707,7 +3421,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -3738,7 +3452,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -3777,7 +3491,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -3806,7 +3520,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -3845,7 +3559,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -3874,7 +3588,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -3925,7 +3639,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -3958,7 +3672,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -4009,7 +3723,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [
@@ -4058,7 +3772,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -4109,7 +3823,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -4136,7 +3850,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -4187,7 +3901,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -4214,7 +3928,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 2
+        "register": 3
       }
     },
     {
@@ -4253,7 +3967,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -4282,7 +3996,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -4333,7 +4047,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -4370,7 +4084,7 @@
           ],
           "quote": "rticipation goals for Minority-Owned Business Enterprises (MBEs) as required by Section 6-129 of the New York Administrative Code. The M/WBE goal for this project is 30%. A Pre-Proposal Conference (Optional) has b"
         },
-        "register": 0
+        "register": 5
       }
     },
     {
@@ -4421,7 +4135,7 @@
           "state": "missing",
           "reason": "address_not_resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -4457,7 +4171,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -4495,7 +4209,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -4528,7 +4242,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 0
+        "register": 5
       }
     },
     {
@@ -4567,7 +4281,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -4600,7 +4314,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 0
+        "register": 5
       }
     },
     {
@@ -4639,7 +4353,7 @@
           "state": "missing",
           "reason": "address_role_unclear",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -4668,7 +4382,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 0
+        "register": 5
       }
     },
     {
@@ -4719,7 +4433,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -4746,7 +4460,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -4785,7 +4499,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -4812,7 +4526,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -4863,7 +4577,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -4890,7 +4604,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 2
+        "register": 3
       }
     },
     {
@@ -4929,7 +4643,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -4958,7 +4672,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -4997,7 +4711,7 @@
           "state": "missing",
           "reason": "address_role_unclear",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -5028,7 +4742,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 0
+        "register": 5
       }
     },
     {
@@ -5067,7 +4781,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -5098,7 +4812,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -5137,7 +4851,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -5164,7 +4878,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -5215,7 +4929,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -5242,7 +4956,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -5293,7 +5007,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -5324,7 +5038,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -5363,7 +5077,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -5394,7 +5108,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 0
+        "register": 5
       }
     },
     {
@@ -5433,7 +5147,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -5460,7 +5174,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -5511,7 +5225,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [
@@ -5560,7 +5274,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -5611,7 +5325,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -5638,7 +5352,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 2
+        "register": 3
       }
     },
     {
@@ -5677,7 +5391,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -5706,7 +5420,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -5757,7 +5471,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -5784,7 +5498,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -5835,7 +5549,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -5868,7 +5582,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -5907,7 +5621,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -5940,7 +5654,79 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
+      }
+    },
+    {
+      "request_id": "20261216016",
+      "start_date": "2026-12-23T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods and Services",
+      "short_title": "SMD_Services_IDIQ Contract for Electrical Work: Medium Voltage Equipment Maintenance, Service and Repair (Technical Resources) at Various NYCHA Developments Citywide",
+      "pin": "528581",
+      "due_date": "2027-01-21T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "SMD_Services_IDIQ Contract for Electrical Work: Medium Voltage Equipment Maintenance, Service and Repair (Technical Resources) at Various NYCHA Developments Citywide",
+      "display_title": "SMD_Services_IDIQ Contract for Electrical Work: Medium Voltage Equipment Maintenance, Service and Repair (Technical Resources) at Various NYCHA Developments Citywide",
+      "identifiers": {
+        "pin": "528581",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261216016"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "rfx_unavailable",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-22"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "rfx_unavailable",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-22"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "broad_scope",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-23"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Manhattan",
+          "Bronx",
+          "Brooklyn",
+          "Queens",
+          "Staten Island"
+        ],
+        "is_citywide": true,
+        "basis": "citywide_scope",
+        "evidence": "Title: Citywide"
+      },
+      "participation": {
+        "state": "no_goal_published",
+        "published": {
+          "goal_cited": false
+        },
+        "register": 2
       }
     },
     {
@@ -5979,7 +5765,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -6008,7 +5794,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -6032,14 +5818,14 @@
       "main_commodity_category": {
         "status": "not_published",
         "state": "missing",
-        "reason": "pin_not_joined",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
         "as_of": "2026-12-22"
       },
       "coverage": {
         "category": {
           "state": "missing",
-          "reason": "pin_not_joined",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
           "as_of": "2026-12-22"
         },
@@ -6047,7 +5833,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -6074,7 +5860,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -6113,7 +5899,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -6140,7 +5926,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -6179,7 +5965,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -6206,7 +5992,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -6257,7 +6043,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -6288,7 +6074,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -6327,7 +6113,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -6360,7 +6146,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -6411,7 +6197,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -6444,7 +6230,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -6453,11 +6239,11 @@
       "agency_name": "Housing Authority",
       "type_of_notice_description": "Solicitation",
       "category_description": "Construction/Construction Services",
-      "short_title": "Carpenter Services Time & Material at Various NYCHA Developments Citywide with Borough Focus",
+      "short_title": "Correction: Carpenter Services Time & Material at Various NYCHA Developments Citywide with Borough Focus",
       "due_date": "2027-01-28T10:00:00.000",
       "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Carpenter Services Time & Material at Various NYCHA Developments Citywide with Borough Focus",
-      "display_title": "Carpenter Services Time & Material at Various NYCHA Developments Citywide with Borough Focus",
+      "raw_title": "Correction: Carpenter Services Time & Material at Various NYCHA Developments Citywide with Borough Focus",
+      "display_title": "Correction: Carpenter Services Time & Material at Various NYCHA Developments Citywide with Borough Focus",
       "identifiers": {
         "pin": null,
         "epin": null,
@@ -6482,7 +6268,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -6515,7 +6301,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -6554,7 +6340,7 @@
           "state": "missing",
           "reason": "only_meeting_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -6581,7 +6367,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -6632,7 +6418,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -6661,7 +6447,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -6685,14 +6471,14 @@
       "main_commodity_category": {
         "status": "not_published",
         "state": "missing",
-        "reason": "pin_not_joined",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
         "as_of": "2026-12-22"
       },
       "coverage": {
         "category": {
           "state": "missing",
-          "reason": "pin_not_joined",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
           "as_of": "2026-12-22"
         },
@@ -6700,7 +6486,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -6727,7 +6513,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -6766,7 +6552,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -6793,7 +6579,88 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
+      }
+    },
+    {
+      "request_id": "20261217010",
+      "start_date": "2026-12-23T00:00:00.000",
+      "agency_name": "Administration for Children's Services",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Vendor Management and Engineering Consulting Services",
+      "pin": "06826B0004",
+      "due_date": "2027-01-29T14:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Vendor Management and Engineering Consulting Services",
+      "display_title": "Vendor Management and Engineering Consulting Services",
+      "identifiers": {
+        "pin": "06826B0004",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261217010"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "rfx_unavailable",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-22"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "rfx_unavailable",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-22"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "address_not_resolved",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-23"
+        }
+      },
+      "work_sites": [],
+      "work_sites_unplaced": [
+        {
+          "address": "560 Brook Avenue, Bronx, NY",
+          "state": "unresolved",
+          "reason": "not_covered"
+        },
+        {
+          "address": "17 Bristol Street, Brooklyn, NY",
+          "state": "unresolved",
+          "reason": "snapshot_unavailable"
+        }
+      ],
+      "work_site_scan": {
+        "addresses_found": 2,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 2,
+        "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [
+          "Bronx",
+          "Brooklyn"
+        ],
+        "is_citywide": false,
+        "basis": "named_borough",
+        "evidence": "Description names Bronx, Brooklyn"
+      },
+      "participation": {
+        "state": "no_goal_published",
+        "published": {
+          "goal_cited": false
+        },
+        "register": 1
       }
     },
     {
@@ -6832,7 +6699,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -6861,7 +6728,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -6900,7 +6767,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -6927,7 +6794,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -6978,7 +6845,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -7015,7 +6882,7 @@
           ],
           "quote": "rticipation goals for Minority-Owned Business Enterprises (MBEs) as required by Section 6-129 of the New York Administrative Code. The M/WBE goal for this project is 30%. A Pre-Proposal Conference (Optional) has b"
         },
-        "register": 0
+        "register": 5
       }
     },
     {
@@ -7039,14 +6906,14 @@
       "main_commodity_category": {
         "status": "not_published",
         "state": "missing",
-        "reason": "pin_not_joined",
+        "reason": "rfx_unavailable",
         "source": "passport_public_rfx",
         "as_of": "2026-12-22"
       },
       "coverage": {
         "category": {
           "state": "missing",
-          "reason": "pin_not_joined",
+          "reason": "rfx_unavailable",
           "source": "passport_public_rfx",
           "as_of": "2026-12-22"
         },
@@ -7054,7 +6921,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -7081,7 +6948,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -7132,7 +6999,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -7159,7 +7026,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 0
+        "register": 5
       }
     },
     {
@@ -7198,7 +7065,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -7225,7 +7092,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -7264,7 +7131,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -7295,7 +7162,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -7334,7 +7201,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -7361,7 +7228,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -7400,7 +7267,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -7429,7 +7296,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
       }
     },
     {
@@ -7468,7 +7335,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -7495,7 +7362,73 @@
         "published": {
           "goal_cited": false
         },
-        "register": 3
+        "register": 1
+      }
+    },
+    {
+      "request_id": "20261209009",
+      "start_date": "2026-12-23T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Services (other than human services)",
+      "short_title": "Elevator Maintenance Services",
+      "pin": "2887",
+      "due_date": "2027-02-24T17:00:00.000",
+      "selection_method_description": "Request for Proposals",
+      "raw_title": "Elevator Maintenance Services",
+      "display_title": "Elevator Maintenance Services",
+      "identifiers": {
+        "pin": "2887",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261209009"
+      },
+      "main_commodity_category": {
+        "status": "not_published",
+        "state": "missing",
+        "reason": "rfx_unavailable",
+        "source": "passport_public_rfx",
+        "as_of": "2026-12-22"
+      },
+      "coverage": {
+        "category": {
+          "state": "missing",
+          "reason": "rfx_unavailable",
+          "source": "passport_public_rfx",
+          "as_of": "2026-12-22"
+        },
+        "work_site": {
+          "state": "missing",
+          "reason": "no_place_named",
+          "source": "city_record_notice_text",
+          "as_of": "2026-12-23"
+        }
+      },
+      "work_sites": [],
+      "work_site_scan": {
+        "addresses_found": 0,
+        "rejected": {
+          "bid_drop": 0,
+          "meeting": 0,
+          "agency_office": 0,
+          "unclear": 0
+        },
+        "boroughs_named": [],
+        "sites_named": 0,
+        "sites_placed": 0
+      },
+      "bidder_geography": {
+        "service_boroughs": [],
+        "is_citywide": false,
+        "basis": "unspecified",
+        "evidence": ""
+      },
+      "participation": {
+        "state": "no_goal_published",
+        "published": {
+          "goal_cited": false
+        },
+        "register": 1
       }
     },
     {
@@ -7546,7 +7479,7 @@
           "state": "available",
           "reason": "resolved",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [
@@ -7602,7 +7535,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -7641,7 +7574,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -7674,7 +7607,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -7713,7 +7646,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -7746,7 +7679,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -7785,7 +7718,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -7818,7 +7751,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -7857,7 +7790,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -7890,7 +7823,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -7928,7 +7861,7 @@
           "state": "missing",
           "reason": "address_role_unclear",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -7959,7 +7892,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 0
+        "register": 5
       }
     },
     {
@@ -7998,7 +7931,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -8025,7 +7958,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -8064,7 +7997,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -8093,7 +8026,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 0
+        "register": 5
       }
     },
     {
@@ -8132,7 +8065,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -8161,7 +8094,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 0
+        "register": 5
       }
     },
     {
@@ -8200,7 +8133,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -8227,7 +8160,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -8266,7 +8199,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -8293,7 +8226,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -8344,7 +8277,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -8371,7 +8304,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -8422,7 +8355,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -8449,7 +8382,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -8500,7 +8433,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -8527,7 +8460,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -8578,7 +8511,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -8605,7 +8538,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -8644,7 +8577,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -8677,7 +8610,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -8716,7 +8649,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -8743,7 +8676,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -8782,7 +8715,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -8815,7 +8748,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -8854,7 +8787,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -8887,7 +8820,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -8938,7 +8871,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -8965,7 +8898,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -9016,7 +8949,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -9043,7 +8976,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -9082,7 +9015,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -9115,7 +9048,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -9154,7 +9087,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -9187,7 +9120,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -9226,7 +9159,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -9259,7 +9192,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -9298,7 +9231,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -9331,7 +9264,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -9370,7 +9303,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -9403,7 +9336,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -9442,7 +9375,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -9475,7 +9408,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -9514,7 +9447,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -9547,7 +9480,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -9586,7 +9519,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -9619,7 +9552,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -9658,7 +9591,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -9685,7 +9618,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -9724,7 +9657,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -9751,7 +9684,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -9790,7 +9723,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -9817,7 +9750,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -9856,7 +9789,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -9883,7 +9816,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -9922,7 +9855,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -9949,7 +9882,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -9988,7 +9921,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -10015,7 +9948,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -10054,7 +9987,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -10122,7 +10055,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -10188,7 +10121,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -10254,7 +10187,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -10320,7 +10253,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -10392,7 +10325,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -10425,7 +10358,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -10464,7 +10397,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -10497,7 +10430,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -10536,7 +10469,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -10569,7 +10502,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -10608,7 +10541,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -10674,7 +10607,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -10740,7 +10673,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -10805,7 +10738,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -10871,7 +10804,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -10949,7 +10882,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -11027,7 +10960,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -11105,7 +11038,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -11183,7 +11116,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -11261,7 +11194,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -11288,7 +11221,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -11339,7 +11272,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -11366,7 +11299,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -11417,7 +11350,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -11444,7 +11377,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -11495,7 +11428,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -11522,7 +11455,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -11573,7 +11506,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -11600,7 +11533,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -11651,7 +11584,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -11678,7 +11611,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -11729,7 +11662,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -11756,7 +11689,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -11807,7 +11740,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -11834,7 +11767,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -11885,7 +11818,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -11912,7 +11845,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -11951,7 +11884,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -12029,7 +11962,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -12056,7 +11989,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -12107,7 +12040,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -12134,7 +12067,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -12185,7 +12118,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -12212,7 +12145,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -12263,7 +12196,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -12290,7 +12223,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -12341,7 +12274,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -12368,7 +12301,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -12407,7 +12340,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -12473,7 +12406,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -12539,7 +12472,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -12572,7 +12505,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -12611,7 +12544,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -12644,7 +12577,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -12683,7 +12616,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -12716,7 +12649,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -12755,7 +12688,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -12788,7 +12721,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -12827,7 +12760,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -12860,7 +12793,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -12899,7 +12832,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -12932,7 +12865,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -12971,7 +12904,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -13004,7 +12937,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -13043,7 +12976,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -13076,7 +13009,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -13115,7 +13048,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -13148,7 +13081,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -13187,7 +13120,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -13220,7 +13153,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -13259,7 +13192,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -13292,7 +13225,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -13331,7 +13264,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -13364,7 +13297,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -13403,7 +13336,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -13436,7 +13369,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 1
+        "register": 0
       }
     },
     {
@@ -13475,7 +13408,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -13541,7 +13474,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -13619,7 +13552,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -13646,7 +13579,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -13697,7 +13630,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -13724,7 +13657,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -13775,7 +13708,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -13802,7 +13735,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -13853,7 +13786,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -13880,7 +13813,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 5
+        "register": 4
       }
     },
     {
@@ -13919,7 +13852,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -13989,7 +13922,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -14059,7 +13992,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -14086,7 +14019,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -14125,7 +14058,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -14154,7 +14087,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -14193,7 +14126,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -14220,7 +14153,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -14259,7 +14192,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -14286,7 +14219,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -14325,7 +14258,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -14352,7 +14285,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -14391,7 +14324,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -14457,7 +14390,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -14523,7 +14456,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -14589,7 +14522,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -14655,7 +14588,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -14721,7 +14654,7 @@
           "state": "missing",
           "reason": "address_role_unclear",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -14791,7 +14724,7 @@
           "state": "missing",
           "reason": "borough_only",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -14868,7 +14801,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -14940,7 +14873,7 @@
           "state": "missing",
           "reason": "broad_scope",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -15012,7 +14945,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -15078,7 +15011,7 @@
           "state": "missing",
           "reason": "only_bid_drop_address",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -15105,7 +15038,7 @@
         "published": {
           "goal_cited": false
         },
-        "register": 4
+        "register": 2
       }
     },
     {
@@ -15144,7 +15077,7 @@
           "state": "missing",
           "reason": "no_place_named",
           "source": "city_record_notice_text",
-          "as_of": "2026-12-22"
+          "as_of": "2026-12-23"
         }
       },
       "work_sites": [],
@@ -15185,32 +15118,33 @@
     "as_of": "2026-12-22",
     "observed_at": "2026-12-22T16:06:57.383Z",
     "catalog_version": "snapshot-2026-11-11-6325fbf06b26",
-    "open_notices": 206,
-    "available": 72,
+    "open_notices": 205,
+    "available": 71,
     "missing": 134,
     "by_reason": {
-      "joined_l3": 72,
-      "no_pin": 6,
-      "pin_not_joined": 127,
-      "joined_unmatched": 1,
+      "joined_l3": 71,
+      "no_pin": 5,
+      "pin_not_joined": 121,
+      "joined_unmatched": 0,
       "joined_no_label": 0,
       "ambiguous_epin": 0,
       "category_index_unavailable": 0,
-      "rfx_unavailable": 0,
+      "rfx_unavailable": 8,
       "rfx_empty": 0
     },
     "by_join_method": {
-      "exact": 72,
+      "exact": 71,
       "pin_strip_suffix": 0,
       "pin_prefix_of_epin": 0,
       "epin_prefix_of_pin": 0
     },
-    "rfx_rows": 12753,
+    "rfx_rows": 11413,
     "rfx_epins": 11413,
     "rfx_read": {
-      "mode": "live",
+      "mode": "committed_slice",
       "observed_at": "2026-12-22T16:06:57.383Z",
-      "as_of": "2026-12-22"
+      "as_of": "2026-12-22",
+      "live_failure": "rfx-http-403"
     }
   },
   "work_site_coverage": {
@@ -15221,20 +15155,20 @@
     "rule": "A street address in the notice text is a work site only when the notice presents it as the place of the work: it is in the notice title, it follows a LOCATION label that is not part of a pre-bid meeting block, or its sentence says the work, project or facility is located at it. Addresses where bids are delivered or opened, where documents are collected, where a pre-bid meeting or site tour is held, where an agency office sits, or whose role the sentence does not say are never work sites. A work-site address is geocoded in the City Planning Property Address Directory snapshot, placed on its tax-lot point, and joined to the community district whose boundary contains the point. No vendor field, agency name or bare borough is used. Nothing is guessed. Each placed address is labelled from the typed role that sentence supports: \"Work site\", \"Delivery site\", or \"Property in this solicitation\". When a LOCATION line names a facility the notice title already names, the quote is the street address as written.",
     "source": "city_record_notice_text",
     "source_url": "https://data.cityofnewyork.us/d/dg92-zbpx",
-    "as_of": "2026-12-22",
-    "observed_at": "2026-12-22T16:06:56.790Z",
-    "open_notices": 206,
+    "as_of": "2026-12-23",
+    "observed_at": "2026-12-23T14:25:23.563Z",
+    "open_notices": 205,
     "available": 8,
-    "missing": 198,
+    "missing": 197,
     "by_reason": {
       "resolved": 8,
-      "no_place_named": 119,
+      "no_place_named": 117,
       "borough_only": 21,
       "broad_scope": 23,
       "only_bid_drop_address": 27,
       "only_meeting_address": 2,
       "address_role_unclear": 4,
-      "address_not_resolved": 2,
+      "address_not_resolved": 3,
       "ambiguous": 0,
       "notice_text_missing": 0,
       "text_unavailable": 0
@@ -15274,19 +15208,19 @@
     "rule": "Bidder service geography is derived in precedence order: exact_site from resolved work_sites; packet_pdf_site from the bid packet's verbatim work-site sentence (procurement document digest), kept only for boroughs that sentence itself names and rejected when it names an agency HQ or bid-drop address or reads as submission, pickup, meeting or contact boilerplate; named_borough from the notice title and boilerplate-stripped description after removing agency HQ and bid-drop addresses; agency_or_code from single-borough agencies, DDC borough prefixes and Parks borough prefixes; facility_gazetteer from a curated NYC facility map; citywide_scope from explicit citywide, five boroughs, all boroughs, various locations, When & Where phrasing without a borough list, and citywide prequalified-list codes (PQL); otherwise unspecified. Nothing is guessed from a bare agency name, a vendor field, or an address where bids are delivered or opened.",
     "source": "city_record_notice_title_description_agency_code",
     "source_url": "https://data.cityofnewyork.us/d/dg92-zbpx",
-    "as_of": "2026-12-22",
-    "observed_at": "2026-12-22T16:06:56.790Z",
-    "open_notices": 206,
-    "available": 100,
-    "missing": 106,
+    "as_of": "2026-12-23",
+    "observed_at": "2026-12-23T14:25:23.563Z",
+    "open_notices": 205,
+    "available": 101,
+    "missing": 104,
     "by_basis": {
       "exact_site": 8,
       "packet_pdf_site": 0,
-      "named_borough": 31,
+      "named_borough": 32,
       "agency_or_code": 3,
       "facility_gazetteer": 15,
       "citywide_scope": 43,
-      "unspecified": 106
+      "unspecified": 104
     },
     "precedence": [
       "exact_site",
@@ -15302,8 +15236,10 @@
       "served_path": "data/procurement_documents.json",
       "state": "measured",
       "unavailable_reason": null,
-      "digests_generated_at": "2026-12-10T23:15:44.628Z",
-      "notices_with_digest": 20,
+      "digests_generated_at": "2026-12-19T12:43:02.658Z",
+      "release_id": "20261219T124302Z-1c28abfec05c",
+      "manifest_sha256": "c056e3adc13f8939027f3bbad0ea07422e3d0d5fb4ae258e4072cfb5192be1d2",
+      "notices_with_digest": 37,
       "notices_with_packet_site": 0,
       "contributed": 0,
       "net_gain": 0,
@@ -15338,8 +15274,8 @@
       "printout_2",
       "printout_3"
     ],
-    "as_of": "2026-12-22",
-    "observed_at": "2026-12-22T16:06:56.790Z",
+    "as_of": "2026-12-23",
+    "observed_at": "2026-12-23T14:25:23.563Z",
     "reader_states": [
       "goal_published",
       "goal_published_requirement_not_applicable",
@@ -15347,13 +15283,13 @@
       "needs_checking",
       "no_goal_published"
     ],
-    "open_notices": 206,
+    "open_notices": 205,
     "by_state": {
       "goal_published": 11,
       "goal_published_requirement_not_applicable": 0,
       "requirement_not_applicable": 29,
       "needs_checking": 31,
-      "no_goal_published": 135
+      "no_goal_published": 134
     },
     "state_not_derived": 0,
     "state_not_derived_by_reason": {
@@ -15366,64 +15302,12 @@
         "category": {
           "state": "resolved",
           "source": "category_description",
-          "label": "Construction Related Services",
-          "candidates": [
-            "construction",
-            "professional_services",
-            "standard_services"
-          ],
-          "mapping_rule": {
-            "rule_id": "app.city_record.category_label.construction_related_services",
-            "record_version": 1,
-            "section": "City Record category_description vocabulary (publisher label)",
-            "instrument": "none",
-            "review_status": "unreviewed"
-          }
-        },
-        "awardee_legal_form": null,
-        "requirement": {
-          "value": "not_ruled_out",
-          "reason": "no_exemption_on_available_facts",
-          "rule_ids": [],
-          "rules": [],
-          "review_status": null
-        }
-      },
-      {
-        "category": {
-          "state": "resolved",
-          "source": "category_description",
           "label": "Construction/Construction Services",
           "candidates": [
             "construction"
           ],
           "mapping_rule": {
             "rule_id": "app.city_record.category_label.construction",
-            "record_version": 1,
-            "section": "City Record category_description vocabulary (publisher label)",
-            "instrument": "none",
-            "review_status": "unreviewed"
-          }
-        },
-        "awardee_legal_form": null,
-        "requirement": {
-          "value": "not_ruled_out",
-          "reason": "no_exemption_on_available_facts",
-          "rule_ids": [],
-          "rules": [],
-          "review_status": null
-        }
-      },
-      {
-        "category": {
-          "state": "resolved",
-          "source": "category_description",
-          "label": "Goods",
-          "candidates": [
-            "goods"
-          ],
-          "mapping_rule": {
-            "rule_id": "app.city_record.category_label.goods",
             "record_version": 1,
             "section": "City Record category_description vocabulary (publisher label)",
             "instrument": "none",
@@ -15496,6 +15380,31 @@
         "category": {
           "state": "resolved",
           "source": "category_description",
+          "label": "Goods",
+          "candidates": [
+            "goods"
+          ],
+          "mapping_rule": {
+            "rule_id": "app.city_record.category_label.goods",
+            "record_version": 1,
+            "section": "City Record category_description vocabulary (publisher label)",
+            "instrument": "none",
+            "review_status": "unreviewed"
+          }
+        },
+        "awardee_legal_form": null,
+        "requirement": {
+          "value": "not_ruled_out",
+          "reason": "no_exemption_on_available_facts",
+          "rule_ids": [],
+          "rules": [],
+          "review_status": null
+        }
+      },
+      {
+        "category": {
+          "state": "resolved",
+          "source": "category_description",
           "label": "Human Services/Client Services",
           "candidates": [
             "human_services"
@@ -15525,6 +15434,33 @@
             }
           ],
           "review_status": "source_checked"
+        }
+      },
+      {
+        "category": {
+          "state": "resolved",
+          "source": "category_description",
+          "label": "Construction Related Services",
+          "candidates": [
+            "construction",
+            "professional_services",
+            "standard_services"
+          ],
+          "mapping_rule": {
+            "rule_id": "app.city_record.category_label.construction_related_services",
+            "record_version": 1,
+            "section": "City Record category_description vocabulary (publisher label)",
+            "instrument": "none",
+            "review_status": "unreviewed"
+          }
+        },
+        "awardee_legal_form": null,
+        "requirement": {
+          "value": "not_ruled_out",
+          "reason": "no_exemption_on_available_facts",
+          "rule_ids": [],
+          "rules": [],
+          "review_status": null
         }
       },
       {
