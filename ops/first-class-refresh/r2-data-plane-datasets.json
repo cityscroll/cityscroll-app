@@ -1598,6 +1598,9 @@
         "tools/build_organization_index.mjs",
         "tools/lib/organization_index_sources.mjs",
         "site/organization_index_contract.mjs"
+      ],
+      "served_reader_files": [
+        "site/vendor_document.mjs"
       ]
     },
     {
@@ -1612,6 +1615,9 @@
         "tools/build_lobbying_filings.mjs",
         "tools/build_lobbying_vendor_links.mjs",
         "tools/lib/lobbying_filings.mjs"
+      ],
+      "served_reader_files": [
+        "site/vendor_document.mjs"
       ]
     },
     {

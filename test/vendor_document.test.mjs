@@ -3,10 +3,15 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import edgeWorker from "../site/pages_edge.mjs";
-import { renderVendorCapabilityPage } from "../site/vendor_capability_page.mjs";
+import { renderVendorCapabilityPage, vendorPageXmlPayload } from "../site/vendor_capability_page.mjs";
+import { serializeCapabilityXml } from "../capabilities/semantic_view_projection.mjs";
 import {
+  LOBBYING_LINKS_PATH,
   VENDOR_DOCUMENT_INLINE_LIMIT,
   buildVendorDocumentView,
+  councilFundingShardPath,
+  lobbyingShardPath,
+  readVendorPublicRecords,
   vendorContractsFilter,
   vendorDate,
   vendorMoney,
@@ -422,4 +427,165 @@ test("vendor HTML and XML show Checkbook spending, registration facts and verifi
   assert.equal(view.checkbook_spending.agencies.find((row) => row.agency === "Parks").registered_amount, null);
   assert.equal(view.rows[0].paid_amount, undefined);
   assert.equal(buildVendorDocumentView("ABM INDUSTRY GROUPS", { ...detail, vendor_evidence: responseBody.vendor_evidence }).checkbook_spending, undefined);
+});
+
+const lobbyingEvidence = {
+  source_url: "https://data.cityofnewyork.us/d/fmf3-knd8",
+  match_label: "matched by name: Common Ground Management d/b/a Breaking Ground Management",
+  first_year: "2022",
+  last_year: "2024",
+  council_members_named: true,
+  agencies: ["Department of Parks and Recreation", "Law Department"],
+  subjects: ["Budget", "Local legislation"],
+  years: [
+    { year: "2024", compensation: 12500, firms: ["Harbor Strategies LLC", "North Advisors"] },
+    { year: "2022", compensation: null, firms: ["Harbor Strategies LLC"] },
+  ],
+};
+
+const councilEvidence = {
+  source_url: "https://rnd.council.nyc.gov/expense_funding/",
+  older_award_count: 2,
+  older_year_count: 2,
+  years: [
+    {
+      fiscal_year: 2026,
+      total: 1500,
+      awards: [
+        { fiscal_year: 2026, sponsor: "Rivera", amount: 1000, agency: "Department of Youth and Community Development", program: "Youth services" },
+        { fiscal_year: 2026, sponsor: "Rivera", amount: 500, agency: "Department of Youth and Community Development", program: "Food" },
+      ],
+    },
+    {
+      fiscal_year: 2025,
+      total: 250,
+      awards: [{ fiscal_year: 2025, sponsor: "Brooks-Powers", amount: 250, agency: "Department of Parks and Recreation", program: "Gardens" }],
+    },
+    {
+      fiscal_year: 2024,
+      total: null,
+      awards: [{ fiscal_year: 2024, sponsor: "Unlisted", amount: null, agency: "UNLISTED", program: "Arts" }],
+    },
+  ],
+};
+
+function evidenceBrowse(stem, evidence) {
+  return {
+    capability_reference: "contracts.browse@1",
+    availability: "available",
+    freshness: { as_of: "2026-12-02T00:00:00Z" },
+    total_matches: 1,
+    results: [{
+      procurement_id: "procurement:contract:CT-1",
+      fields: {
+        vendor_name: `${stem} LLC`,
+        agency_name: "Law Department",
+        short_title: "Maintenance",
+        contract_amount: 1000,
+      },
+      lifecycle_stages: [{ stage: "award", status: "observed", amount: 1000, date: "2026-11-01" }],
+    }],
+    vendor_evidence: { schema: "cityscroll.vendor_evidence.v1", stem, ...evidence },
+  };
+}
+
+test("a vendor with lobbying filings and Council funding shows both records", () => {
+  const view = buildVendorDocumentView("COMMON GROUND", evidenceBrowse("COMMON GROUND", {
+    lobbying: lobbyingEvidence,
+    council_funding: councilEvidence,
+  }));
+  const html = renderVendorCapabilityPage(view);
+  const xml = serializeCapabilityXml("contracts.browse@1", vendorPageXmlPayload(view), { route: view.canonical_href });
+  assert.match(html, /<h1>COMMON GROUND LLC<\/h1><p class="vendor-name-match">matched by name: Common Ground Management d\/b\/a Breaking Ground Management<\/p>/);
+  assert.match(html, /Lobbying filings/);
+  assert.match(html, /2024 · Reported compensation \$12,500 · Harbor Strategies LLC; North Advisors/);
+  assert.match(html, /2022 · Harbor Strategies LLC/);
+  assert.match(html, /Agencies named in filings: Department of Parks and Recreation, Law Department/);
+  assert.match(html, /Council members named in filings/);
+  assert.match(html, /Subjects: Budget, Local legislation/);
+  assert.match(html, /Report years 2022–2024/);
+  assert.match(html, /Reported to the City Clerk/);
+  assert.match(html, /https:\/\/data\.cityofnewyork\.us\/d\/fmf3-knd8/);
+  assert.match(html, /City Council funding/);
+  assert.match(html, /FY2026 · \$1,500/);
+  assert.match(html, /FY2026 · Rivera · \$1,000 · Department of Youth and Community Development · Youth services/);
+  assert.match(html, /FY2024 · Unlisted · UNLISTED · Arts/);
+  assert.match(html, /2 awards in 2 earlier fiscal years/);
+  assert.match(html, /https:\/\/rnd\.council\.nyc\.gov\/expense_funding\//);
+  assert.doesNotMatch(html, /met with|influenced|won because/i);
+  assert.match(xml, /<name_match>matched by name: Common Ground Management d\/b\/a Breaking Ground Management<\/name_match>/);
+  assert.match(xml, /<compensation type="number">12500<\/compensation>/);
+  assert.match(xml, /<older_award_count type="number">2<\/older_award_count>/);
+});
+
+test("a vendor with only Council funding omits lobbying filings", () => {
+  const html = renderVendorCapabilityPage(buildVendorDocumentView("NORTH SHELTER", evidenceBrowse("NORTH SHELTER", {
+    council_funding: { ...councilEvidence, older_award_count: 0, older_year_count: 0 },
+  })));
+  assert.match(html, /City Council funding/);
+  assert.match(html, /FY2026 · \$1,500/);
+  assert.doesNotMatch(html, /Lobbying filings|vendor-name-match|earlier fiscal years|Reported to the City Clerk/);
+  assert.doesNotMatch(html, /met with|influenced|won because/i);
+});
+
+test("the vendor record reader keeps a filing link and a Council shard, and ignores a missing file", async () => {
+  const stem = "NORTH COAST";
+  const reads = [];
+  const readFile = async (path) => {
+    reads.push(path);
+    if (path === LOBBYING_LINKS_PATH) {
+      return {
+        schema: "cityscroll.lobbying_client_vendor_links.v1",
+        links: [{
+          org_key: "HARBOR ARTS CTR",
+          vendor_stem: stem,
+          method: "org_name_key_v1",
+          lobbying_client_name: "Common Ground Management d/b/a Breaking Ground Management",
+        }],
+      };
+    }
+    if (path === lobbyingShardPath("HARBOR ARTS CTR")) {
+      return {
+        schema: "cityscroll.lobbying_filings_shard.v1",
+        organizations: {
+          "HARBOR ARTS CTR": [{
+            report_year: "2024",
+            compensation_total: "100.50",
+            lobbyist_name: "Harbor Strategies LLC",
+            lobbyist_typed_targets: [
+              { kind: "agency", agency: { canonical_name: "Department of Parks and Recreation" } },
+              { kind: "council_member", person: { key: "ADA" } },
+            ],
+            periodic_typed_targets: [],
+            lobbyist_subjects: [{ key: "budget" }],
+            periodic_subjects: [],
+          }],
+        },
+      };
+    }
+    if (path === councilFundingShardPath(stem)) {
+      return [
+        { org_key: stem, fiscal_year: 2026, amount: 40, council_member: "Rivera", agency_name: "Department of Youth and Community Development", program_name: "Youth services", source_row: 1 },
+        { org_key: "OTHER", fiscal_year: 2026, amount: 9, council_member: "Other", agency: "Parks", program_name: "Other", source_row: 1 },
+      ];
+    }
+    throw new Error("missing");
+  };
+  const records = await readVendorPublicRecords(readFile, stem);
+  assert.equal(records.lobbying.match_label, "matched by name: Common Ground Management d/b/a Breaking Ground Management");
+  assert.equal(records.lobbying.years[0].compensation, 100.5);
+  assert.deepEqual(records.lobbying.subjects, ["Budget"]);
+  assert.equal(records.council_funding.years[0].awards[0].sponsor, "Rivera");
+  assert.equal(records.council_funding.older_award_count, 0);
+  const absent = await readVendorPublicRecords(async () => { throw new Error("missing"); }, stem);
+  assert.equal(absent, null);
+  assert.ok(reads.includes(LOBBYING_LINKS_PATH));
+  assert.ok(reads.includes(councilFundingShardPath(stem)));
+});
+
+test("a vendor with neither lobbying filings nor Council funding matches the page from before those sections", () => {
+  const html = renderVendorCapabilityPage(buildVendorDocumentView("ABM INDUSTRY GROUPS", browse));
+  const previous = readFileSync(new URL("./fixtures/vendor_document/abm_page.html", import.meta.url), "utf8");
+  assert.equal(html, previous);
+  assert.doesNotMatch(html, /Lobbying filings|City Council funding|vendor-name-match/);
 });

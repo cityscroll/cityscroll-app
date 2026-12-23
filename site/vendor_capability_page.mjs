@@ -348,6 +348,9 @@ export function vendorPageXmlPayload(view) {
     ...(view.checkbook_mwbe ? { checkbook_mwbe: view.checkbook_mwbe } : {}),
     ...(view.doing_business ? { doing_business: view.doing_business } : {}),
     ...(view.campaign_finance ? { campaign_finance: view.campaign_finance } : {}),
+    ...(view.name_match ? { name_match: view.name_match } : {}),
+    ...(view.lobbying ? { lobbying: view.lobbying } : {}),
+    ...(view.council_funding ? { council_funding: view.council_funding } : {}),
     agencies: (view.agencies || []).map((entry) => ({ name: entry.name, count: entry.count })),
     items: view.rows.map((row) => ({
       id: row.id,

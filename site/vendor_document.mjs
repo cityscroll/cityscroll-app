@@ -15,6 +15,7 @@
 //
 // The page runs no script and makes no network request in the browser.
 
+import { sha256Hex } from "../worker/src/lib/civic_time.mjs";
 import { resolveAgencyIdentity } from "./agency_identity.mjs";
 import { constellationLink, officialSourceLink } from "./affordance_grammar.mjs";
 import { renderNodeActions, renderNodeSection } from "./civic_document_chrome.mjs";
@@ -203,6 +204,11 @@ function withVendorEvidence(view, evidence) {
     } } : {}),
     ...(evidence.doing_business ? { doing_business: evidence.doing_business } : {}),
     ...(evidence.campaign_finance ? { campaign_finance: evidence.campaign_finance } : {}),
+    ...(evidence.lobbying ? {
+      lobbying: evidence.lobbying,
+      ...(evidence.lobbying.match_label ? { name_match: evidence.lobbying.match_label } : {}),
+    } : {}),
+    ...(evidence.council_funding ? { council_funding: evidence.council_funding } : {}),
   };
 }
 
@@ -388,7 +394,8 @@ export function renderVendorHero(view) {
     }], { ariaLabel: "Vendor actions", extraClass: "civic-object-actions" })
     : "";
   const lede = view.state === "available" ? `<p class="node-lede">${esc(vendorSubtitle(view))}</p>` : "";
-  return `<header class="node-hero civic-object-hero vendor-hero"><p class="node-kicker civic-object-kicker">Vendor</p><h1>${esc(view.name)}</h1>${lede}${actions}</header>`;
+  const match = view.name_match ? `<p class="vendor-name-match">${esc(view.name_match)}</p>` : "";
+  return `<header class="node-hero civic-object-hero vendor-hero"><p class="node-kicker civic-object-kicker">Vendor</p><h1>${esc(view.name)}</h1>${match}${lede}${actions}</header>`;
 }
 
 export function renderVendorKpis(view) {
@@ -433,6 +440,77 @@ function vendorSource(record, label) {
   return officialSourceLink({ href: record.source_url, label, className: "node-source-link", escape: esc });
 }
 
+function countLabel(value) {
+  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function factLine(text) {
+  return text ? `<p>${esc(text)}</p>` : "";
+}
+
+export function renderVendorLobbyingFilings(view) {
+  const record = view?.lobbying;
+  const years = Array.isArray(record?.years) ? record.years : [];
+  if (!years.length) return "";
+  const rows = years.map((year) => {
+    const parts = [year.year];
+    if (year.compensation != null) parts.push(`Reported compensation ${vendorMoney(year.compensation)}`);
+    if (year.firms?.length) parts.push(year.firms.join("; "));
+    return `<li class="node-record"><span>${esc(parts.join(" · "))}</span></li>`;
+  }).join("");
+  const agencies = record.agencies?.length ? `Agencies named in filings: ${record.agencies.join(", ")}` : "";
+  const council = record.council_members_named ? "Council members named in filings" : "Council members not named in filings";
+  const subjects = record.subjects?.length ? `Subjects: ${record.subjects.join(", ")}` : "";
+  const span = record.first_year && record.last_year
+    ? (record.first_year === record.last_year
+      ? `Report year ${record.first_year}`
+      : `Report years ${record.first_year}–${record.last_year}`)
+    : "";
+  return renderNodeSection({
+    heading: "Lobbying filings",
+    headingId: "vendor-lobbying-filings",
+    extraClass: "vendor-lobbying-filings",
+    exportClass: "vendor_lobbying_filings",
+    attrs: { "data-vendor-lobbying": "1" },
+    body: `<ul class="node-record-list">${rows}</ul>${factLine(agencies)}${factLine(council)}${factLine(subjects)}${factLine(span)}<p>${vendorSource(record, "Reported to the City Clerk")}</p>`,
+  });
+}
+
+function councilAwardItem(award) {
+  const parts = [`FY${award.fiscal_year}`];
+  if (award.sponsor) parts.push(award.sponsor);
+  if (award.amount != null) parts.push(vendorMoney(award.amount));
+  if (award.agency) parts.push(award.agency);
+  if (award.program) parts.push(award.program);
+  return `<li class="node-record"><span>${esc(parts.join(" · "))}</span></li>`;
+}
+
+function councilYearBlock(year) {
+  if (!year?.awards?.length) return "";
+  const total = year.total != null ? ` · ${vendorMoney(year.total)}` : "";
+  const awards = year.awards.map(councilAwardItem).join("");
+  return `<h3>FY${esc(year.fiscal_year)}${esc(total)}</h3><ul class="node-record-list">${awards}</ul>`;
+}
+
+export function renderVendorCouncilFunding(view) {
+  const record = view?.council_funding;
+  const years = Array.isArray(record?.years) ? record.years : [];
+  if (!years.length) return "";
+  const groups = years.map(councilYearBlock).join("");
+  if (!groups) return "";
+  const older = record.older_year_count > 0
+    ? factLine(`${countLabel(record.older_award_count)} awards in ${countLabel(record.older_year_count)} earlier fiscal years`)
+    : "";
+  return renderNodeSection({
+    heading: "City Council funding",
+    headingId: "vendor-council-funding",
+    extraClass: "vendor-council-funding",
+    exportClass: "vendor_council_funding",
+    attrs: { "data-vendor-council-funding": "1" },
+    body: `${groups}${older}<p>${vendorSource(record, "City Council expense funding")}</p>`,
+  });
+}
+
 export function renderVendorEvidence(view) {
   const spending = view.checkbook_spending;
   const years = spending?.fiscal_years.map((year) => `FY${year}`).join(", ");
@@ -465,7 +543,7 @@ export function renderVendorEvidence(view) {
     exportClass: "vendor_public_filings",
     body: `<ul class="node-record-list">${mwbe}${doing}${cfb}</ul>`,
   }) : "";
-  return money + sources;
+  return money + sources + renderVendorLobbyingFilings(view) + renderVendorCouncilFunding(view);
 }
 
 export function renderVendorContracts(view) {
@@ -556,6 +634,309 @@ function registeredFallbackGroup(raw, matchKey) {
   };
 }
 
+// Lobbying-filing and City Council expense-funding sections for the canonical vendor
+// document. All reads are supplied by the caller and resolve CityScroll-owned
+// published files under site/data/; a missing file or shard leaves the section off.
+export const LOBBYING_LINKS_PATH = "data/lobbying_filings/client_vendor_links.json";
+export const LOBBYING_LINKS_SCHEMA = "cityscroll.lobbying_client_vendor_links.v1";
+export const LOBBYING_SHARD_SCHEMA = "cityscroll.lobbying_filings_shard.v1";
+export const LOBBYING_SOURCE_URL = "https://data.cityofnewyork.us/d/fmf3-knd8";
+export const COUNCIL_FUNDING_SOURCE_URL = "https://rnd.council.nyc.gov/expense_funding/";
+export const COUNCIL_FUNDING_VISIBLE_YEARS = 3;
+const EXACT_VENDOR_STEM_METHOD = "vendor_stem_v1";
+const SUBJECT_LABEL = Object.freeze({
+  budget: "Budget",
+  procurement: "Procurement",
+  local_legislation: "Local legislation",
+  real_property: "Real property",
+  board_or_commission: "Board or commission",
+  rule: "Rule",
+  resolution: "Resolution",
+  state_issue: "State issue",
+  oversight_hearing: "Oversight hearing",
+});
+
+function shardHex(value) {
+  return sha256Hex(String(value ?? "")).slice(0, 2);
+}
+
+export function lobbyingShardPath(orgKey) {
+  return `data/lobbying_filings/shards/${shardHex(orgKey)}.json`;
+}
+
+export function councilFundingShardPath(stem) {
+  return `data/council_expense_funding/org-${shardHex(stem)}.json`;
+}
+
+function text(value) {
+  return typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
+}
+
+function compensationCents(value) {
+  const raw = text(value).replace(/[$,\s]/g, "");
+  if (!raw || !/^-?\d+(?:\.\d+)?$/.test(raw)) return null;
+  return Math.round(Number(raw) * 100);
+}
+
+function dollars(cents) {
+  return Math.round(cents) / 100;
+}
+
+function compareText(left, right) {
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
+function rememberToken(bag, name, value) {
+  const token = `|${value}|`;
+  if (!value || bag[name].includes(token)) return;
+  bag[name] += token;
+}
+
+function collectToken(names, name) {
+  if (name && !names.includes(name)) names.push(name);
+}
+
+function sortedTokens(packed) {
+  const names = [];
+  for (const name of packed.split("|")) collectToken(names, name);
+  names.sort(compareText);
+  return names;
+}
+
+function encodeFiling(filing) {
+  const bag = { agencies: "", subjects: "", council: "" };
+  const targets = filing?.lobbyist_typed_targets || [];
+  const periodicTargets = filing?.periodic_typed_targets || [];
+  const subjects = filing?.lobbyist_subjects || [];
+  const periodicSubjects = filing?.periodic_subjects || [];
+  for (const target of targets) noteTarget(bag, target);
+  for (const target of periodicTargets) noteTarget(bag, target);
+  for (const subject of subjects) noteSubject(bag, subject);
+  for (const subject of periodicSubjects) noteSubject(bag, subject);
+  const cents = compensationCents(filing?.compensation_total);
+  return [
+    text(filing?.report_year),
+    cents == null ? "" : String(cents),
+    text(filing?.lobbyist_name),
+    bag.agencies,
+    bag.subjects,
+    bag.council ? "1" : "0",
+  ].join("\t");
+}
+
+function noteTarget(bag, target) {
+  if (target?.kind === "agency") rememberToken(bag, "agencies", text(target.agency?.canonical_name));
+  if (target?.kind === "council_member" && target.person) bag.council = "1";
+}
+
+function noteSubject(bag, subject) {
+  rememberToken(bag, "subjects", SUBJECT_LABEL[subject?.key] || "");
+}
+
+function collectClientName(names, link) {
+  if (link?.method === EXACT_VENDOR_STEM_METHOD && link.org_key === link.vendor_stem) return;
+  const name = text(link?.lobbying_client_name);
+  if (name && !names.includes(name)) names.push(name);
+}
+
+function matchLabel(links) {
+  const names = [];
+  for (const link of links) collectClientName(names, link);
+  names.sort(compareText);
+  return names.length ? `matched by name: ${names.join("; ")}` : null;
+}
+
+function mergeFilingLine(yearOrder, bag, line) {
+  const [year, centsRaw, firm, agencies, subjects, council] = String(line || "").split("\t");
+  if (!year) return;
+  if (council === "1") bag.council = true;
+  for (const agency of agencies.split("|")) rememberToken(bag, "agencies", agency);
+  for (const subject of subjects.split("|")) rememberToken(bag, "subjects", subject);
+  let entry = null;
+  for (const candidate of yearOrder) {
+    if (candidate.year === year) entry = candidate;
+  }
+  if (!entry) {
+    entry = { year, cents: null, firms: [] };
+    yearOrder.push(entry);
+    if (!bag.first || compareText(year, bag.first) < 0) bag.first = year;
+    if (!bag.last || compareText(year, bag.last) > 0) bag.last = year;
+  }
+  if (centsRaw) entry.cents = (entry.cents ?? 0) + Number(centsRaw);
+  if (firm && !entry.firms.includes(firm)) entry.firms.push(firm);
+}
+
+function lobbyingFromFilings(filings, links) {
+  const encoded = [];
+  for (const filing of filings) encoded.push(encodeFiling(filing));
+  return assembleLobbying(encoded, links);
+}
+
+function assembleLobbying(encoded, links) {
+  const yearOrder = [];
+  const bag = { agencies: "", subjects: "", council: false, first: "", last: "" };
+  for (const line of encoded) mergeFilingLine(yearOrder, bag, line);
+  if (!yearOrder.length) return null;
+  yearOrder.sort((left, right) => compareText(right.year, left.year));
+  return {
+    source_url: LOBBYING_SOURCE_URL,
+    match_label: matchLabel(links),
+    first_year: bag.first,
+    last_year: bag.last,
+    council_members_named: bag.council,
+    agencies: sortedTokens(bag.agencies),
+    subjects: sortedTokens(bag.subjects),
+    years: yearOrder.map((row) => ({
+      year: row.year,
+      compensation: row.cents == null ? null : dollars(row.cents),
+      firms: row.firms,
+    })),
+  };
+}
+
+async function appendOrgFilings(readFile, filings, seen, link) {
+  const orgKey = text(link?.org_key);
+  if (!orgKey || seen.includes(orgKey)) return;
+  seen.push(orgKey);
+  const shard = await readFile(lobbyingShardPath(orgKey)).catch(() => null);
+  const rows = shard?.schema === LOBBYING_SHARD_SCHEMA ? shard.organizations?.[orgKey] : null;
+  if (!Array.isArray(rows)) return;
+  for (const row of rows) filings.push(row);
+}
+
+async function lobbyingForVendor(readFile, stem) {
+  const linksDoc = await readFile(LOBBYING_LINKS_PATH).catch(() => null);
+  if (linksDoc?.schema !== LOBBYING_LINKS_SCHEMA || !Array.isArray(linksDoc.links)) return null;
+  const links = linksDoc.links.filter((link) => link?.vendor_stem === stem && text(link.org_key));
+  if (!links.length) return null;
+  const filings = [];
+  const seen = [];
+  for (const link of links) await appendOrgFilings(readFile, filings, seen, link);
+  return lobbyingFromFilings(filings, links);
+}
+
+function emptyFundingYear(year) {
+  return { fiscal_year: year, awards: [], cents: null };
+}
+
+function fundingAward(row) {
+  return {
+    fiscal_year: row.fiscal_year,
+    sponsor: text(row.council_member) || null,
+    amount: typeof row.amount === "number" && Number.isFinite(row.amount) ? row.amount : null,
+    agency: text(row.agency_name) || text(row.agency) || null,
+    program: text(row.program_name) || null,
+  };
+}
+
+function addFundingAward(bucket, row) {
+  const award = fundingAward(row);
+  bucket.awards.push(award);
+  if (award.amount != null) bucket.cents = (bucket.cents ?? 0) + Math.round(award.amount * 100);
+}
+
+function rememberOlderYear(state, year, awardCount) {
+  const token = `|${year}|`;
+  if (!state.olderYears.includes(token)) state.olderYears += token;
+  state.olderAwardCount += awardCount;
+}
+
+function oldestFundingSlot(state) {
+  let which = "a";
+  let year = state.a.fiscal_year;
+  if (state.b && state.b.fiscal_year < year) {
+    which = "b";
+    year = state.b.fiscal_year;
+  }
+  if (state.c && state.c.fiscal_year < year) {
+    which = "c";
+  }
+  return which;
+}
+
+function considerFundingRow(state, row) {
+  const year = row.fiscal_year;
+  if (state.a?.fiscal_year === year) return addFundingAward(state.a, row);
+  if (state.b?.fiscal_year === year) return addFundingAward(state.b, row);
+  if (state.c?.fiscal_year === year) return addFundingAward(state.c, row);
+  if (!state.a) {
+    state.a = emptyFundingYear(year);
+    return addFundingAward(state.a, row);
+  }
+  if (!state.b) {
+    state.b = emptyFundingYear(year);
+    return addFundingAward(state.b, row);
+  }
+  if (!state.c) {
+    state.c = emptyFundingYear(year);
+    return addFundingAward(state.c, row);
+  }
+  const which = oldestFundingSlot(state);
+  const oldest = state[which];
+  if (year < oldest.fiscal_year) return rememberOlderYear(state, year, 1);
+  rememberOlderYear(state, oldest.fiscal_year, oldest.awards.length);
+  state[which] = emptyFundingYear(year);
+  return addFundingAward(state[which], row);
+}
+
+function finishFundingYear(bucket) {
+  return {
+    fiscal_year: bucket.fiscal_year,
+    total: bucket.cents == null ? null : dollars(bucket.cents),
+    awards: bucket.awards,
+  };
+}
+
+function councilFundingForRows(rows) {
+  const state = { a: null, b: null, c: null, olderAwardCount: 0, olderYears: "" };
+  for (const row of rows) considerFundingRow(state, row);
+  const shown = [state.a, state.b, state.c].filter(Boolean).sort((left, right) => right.fiscal_year - left.fiscal_year);
+  if (!shown.length) return null;
+  return {
+    source_url: COUNCIL_FUNDING_SOURCE_URL,
+    older_award_count: state.olderAwardCount,
+    older_year_count: state.olderYears.split("|").filter(Boolean).length,
+    years: shown.map(finishFundingYear),
+  };
+}
+
+async function councilFundingForVendor(readFile, stem) {
+  const rows = await readFile(councilFundingShardPath(stem)).catch(() => null);
+  if (!Array.isArray(rows)) return null;
+  const mine = rows.filter((row) => row?.org_key === stem && Number.isInteger(row.fiscal_year));
+  return mine.length ? councilFundingForRows(mine) : null;
+}
+
+export async function readVendorPublicRecords(readFile, stem) {
+  const [lobbying, councilFunding] = await Promise.all([
+    lobbyingForVendor(readFile, stem),
+    councilFundingForVendor(readFile, stem),
+  ]);
+  if (!lobbying && !councilFunding) return null;
+  return { lobbying, council_funding: councilFunding };
+}
+
+async function attachVendorPublicRecords(body, stem, env) {
+  if (typeof env?.ASSETS?.fetch !== "function") return;
+  const readFile = async (path) => {
+    const response = await env.ASSETS.fetch(new Request(`https://cityscroll.org/${path}`, {
+      headers: { Accept: "application/json" },
+    }));
+    if (!response?.ok) throw new Error(`public record ${response?.status || "missing"}`);
+    return response.json();
+  };
+  const records = await readVendorPublicRecords(readFile, stem).catch(() => null);
+  if (!records) return;
+  const evidence = body.vendor_evidence && typeof body.vendor_evidence === "object" ? body.vendor_evidence : {};
+  body.vendor_evidence = {
+    schema: evidence.schema || "cityscroll.vendor_evidence.v1",
+    stem,
+    ...evidence,
+    lobbying: records.lobbying,
+    council_funding: records.council_funding,
+  };
+}
+
 async function readVendorRegisteredFallback(origin, stem) {
   const url = new URL(`${origin}/analysis`);
   url.searchParams.set("group_by", "vendor");
@@ -598,6 +979,7 @@ export async function readVendorContracts(env, stem) {
     if (!response.ok) return null;
     const body = await response.json();
     if (body?.capability_reference !== "contracts.browse@1") return null;
+    await attachVendorPublicRecords(body, stem, env);
     const matchKey = vendorStemMatchKey(stem);
     const hasDetailMatch = Array.isArray(body.results)
       && body.results.some((result) => vendorStemMatchKey(clean(result?.fields?.vendor_name, 200)) === matchKey);
