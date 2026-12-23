@@ -58,9 +58,9 @@ checkout, so any merge the host has synced counts as a change. The checkout is
 also synced by the refresh itself, so a failed run that moved it to a newer
 commit counts as well.
 
-**What it runs.** `catalog_publish_refresh_job` when only steps of that job
-failed. `full_civic_refresh_job` when any other step failed, or when the failed
-steps cannot be read.
+**What it runs.** `catalog_publish_refresh_job` when only the optional refresh
+step (`r2_gap_refresh`) failed. `full_civic_refresh_job` when any other step
+failed, or when the failed steps cannot be read.
 
 **What stops it.**
 
@@ -71,8 +71,14 @@ steps cannot be read.
 - Less than 60 minutes before the next full tick.
 - A failure older than the latest full tick, or a run an operator canceled.
 
-The fenced publishers treat a catch-up run as a manual run and skip it, because
-no schedule started it. Their groups wait for the next scheduled run.
+**Cohort groups.** A full catch-up run stands in for the scheduled run it
+repeats: it carries `cityscroll/catch_up_schedule`, and the fenced publishers
+are offered each group as that schedule's current tick. Their ledger still
+publishes a tick once, so a group the failed run already published is a no-op.
+The publication-only catch-up run carries no schedule and is skipped by the
+cohort publishers as a manual run. It rebuilds no cohort, some cohort files are
+tracked in Git, and the staging checkout is reset to the default branch between
+runs, so offering a group from it could publish an older copy.
 
 To turn it off, set `CITYSCROLL_CATCH_UP_SENSOR=off` for the Dagster processes
 and restart them, or stop the sensor in the Dagster UI. Each skipped evaluation
@@ -81,6 +87,7 @@ gives its reason there.
 | Run tag | Meaning |
 | --- | --- |
 | `cityscroll/catch_up_for` | The failed run this catch-up run repeats |
+| `cityscroll/catch_up_schedule` | The schedule a full catch-up run stands in for at the fenced publishers |
 | `cityscroll/code_revision` | The code when the run was requested, on full scheduled runs and catch-up runs |
 | `cityscroll/optional_refresh_cutoff` | The procurement margin that ends the optional refresh |
 

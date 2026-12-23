@@ -30,6 +30,8 @@ from dagster._core.storage.dagster_run import NOT_FINISHED_STATUSES
 from dagster._utils.schedules import cron_string_iterator, reverse_cron_string_iterator
 
 from cityscroll_dagster.assets import (
+    CATCH_UP_FOR_TAG,
+    CATCH_UP_SCHEDULE_TAG,
     COHORT_PUBLISH_ASSETS,
     OPTIONAL_REFRESH_CUTOFF_TAG,
     PROCUREMENT_START_MARGIN_S,
@@ -221,7 +223,6 @@ warehouse_data_pr_daily_schedule = ScheduleDefinition(
 # A full refresh that fails is caught up inside the same window instead of
 # waiting twelve hours for the next tick.
 CATCH_UP_SWITCH_ENV = "CITYSCROLL_CATCH_UP_SENSOR"
-CATCH_UP_FOR_TAG = "cityscroll/catch_up_for"
 CATCH_UP_MAX_ATTEMPTS = 3
 # Unchanged code is retried after this wait, for a failure that was not in the code.
 CATCH_UP_RETRY_WAIT_S = 45 * 60
@@ -236,7 +237,7 @@ CATCH_UP_TIME_NEEDED_S = {
 CATCH_UP_NEXT_FULL_TICK_S = 60 * 60
 # A run starts after its tick. This only absorbs clock rounding.
 FULL_TICK_TOLERANCE_S = 60
-CATALOG_PUBLISH_STEPS = {asset.key.to_user_string() for asset in CATALOG_PUBLISH_ASSETS}
+OPTIONAL_REFRESH_ONLY_STEPS = {r2_gap_refresh.key.to_user_string()}
 
 
 def _now() -> float:
@@ -319,10 +320,29 @@ def _time_block(job_name: str, cutoff: float, now: float) -> str | None:
 
 
 def _catch_up_job_name(instance: DagsterInstance, slot_run_id: str) -> str:
-    """Repeat only the publication tail when nothing before it failed."""
+    """Repeat only the publication tail when the optional refresh alone failed.
+
+    Some cohort files are tracked in Git, and the staging checkout is reset to
+    the default branch between runs. A cohort group may therefore be published
+    only from a run that rebuilt its files, which is the full job. When any
+    other step failed, a cohort group may still be owed, so the full job runs.
+    """
     failed = _failed_step_keys(instance, slot_run_id)
-    tail_only = bool(failed) and failed <= CATALOG_PUBLISH_STEPS
+    tail_only = bool(failed) and failed <= OPTIONAL_REFRESH_ONLY_STEPS
     return catalog_publish_refresh_job.name if tail_only else full_civic_refresh_job.name
+
+
+def _catch_up_tags(job_name: str, slot_run_id: str, cutoff: float, revision: str) -> dict[str, str]:
+    tags = {
+        OPTIONAL_REFRESH_CUTOFF_TAG: str(cutoff),
+        CATCH_UP_FOR_TAG: slot_run_id,
+        CODE_REVISION_TAG: revision,
+    }
+    # Only the full job rebuilds the cohorts, so only it stands in for the
+    # scheduled run at the cohort publishers.
+    if job_name == full_civic_refresh_job.name:
+        tags[CATCH_UP_SCHEDULE_TAG] = full_civic_12h_schedule.name
+    return tags
 
 
 @sensor(
@@ -362,11 +382,7 @@ def catch_up_after_failed_full_refresh(context: SensorEvaluationContext) -> RunR
     return RunRequest(
         job_name=job_name,
         run_key=f"catch-up:{slot_run_id}:{len(attempts) + 1}",
-        tags={
-            OPTIONAL_REFRESH_CUTOFF_TAG: str(cutoff),
-            CATCH_UP_FOR_TAG: slot_run_id,
-            CODE_REVISION_TAG: revision,
-        },
+        tags=_catch_up_tags(job_name, slot_run_id, cutoff, revision),
     )
 
 

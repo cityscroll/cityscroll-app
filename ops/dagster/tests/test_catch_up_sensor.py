@@ -48,6 +48,7 @@ from cityscroll_dagster.definitions import (
 
 SENSOR = "catch_up_after_failed_full_refresh"
 CATCH_UP_FOR = "cityscroll/catch_up_for"
+CATCH_UP_SCHEDULE = "cityscroll/catch_up_schedule"
 REVISION = "cityscroll/code_revision"
 SCHEDULE = "dagster/schedule_name"
 TAIL_JOB = catalog_publish_refresh_job.name
@@ -110,7 +111,7 @@ class CatchUpSensorTest(unittest.TestCase):
             TAIL_JOB, status, tags={CATCH_UP_FOR: slot, REVISION: revision}, start=at(start), end=at(end),
         )
 
-    def evaluate(self, now, *, revision="old", failed=("r2_full_catalog_publish",)):
+    def evaluate(self, now, *, revision="old", failed=("r2_gap_refresh",)):
         with (
             mock.patch.object(definitions, "_now", return_value=at(now)),
             mock.patch.object(definitions, "current_code_revision", return_value=revision),
@@ -167,19 +168,32 @@ class CatchUpSensorTest(unittest.TestCase):
 
     # What it starts.
 
-    def test_every_tail_step_may_fail_and_still_need_only_the_tail(self) -> None:
+    def test_only_a_failed_optional_refresh_needs_only_the_tail(self) -> None:
+        self.add_slot()
+        request = self.assert_requests(self.evaluate("07:40", revision="new", failed={"r2_gap_refresh"}), TAIL_JOB)
+        # The tail rebuilds no cohort, so the cohort publishers must not admit it.
+        self.assertNotIn(CATCH_UP_SCHEDULE, request.tags)
+
+    def test_any_other_failed_publication_step_needs_the_full_job(self) -> None:
+        # A cohort group is published only from a run that rebuilt its files,
+        # and only the full job rebuilds them.
         self.add_slot()
         tail = {node.name for node in defs.resolve_job_def(TAIL_JOB).graph.nodes}
         self.assertEqual(tail, {
             "r2_full_catalog_publish", "r2_parcel_spines", "r2_gap_refresh",
             "cohort_civic_publish", "cohort_land_use_publish",
         })
-        self.assert_requests(self.evaluate("07:40", revision="new", failed=tail), TAIL_JOB)
+        for step in sorted(tail - {"r2_gap_refresh"}):
+            with self.subTest(step=step):
+                failed = {step, "r2_gap_refresh"}
+                request = self.assert_requests(self.evaluate("07:40", revision="new", failed=failed), FULL_JOB)
+                self.assertEqual(request.tags[CATCH_UP_SCHEDULE], full_civic_12h_schedule.name)
 
     def test_a_failed_cohort_build_needs_the_full_job(self) -> None:
         self.add_slot()
         failed = {"cohort_meetings", "r2_full_catalog_publish"}
-        self.assert_requests(self.evaluate("07:40", revision="new", failed=failed), FULL_JOB)
+        request = self.assert_requests(self.evaluate("07:40", revision="new", failed=failed), FULL_JOB)
+        self.assertEqual(request.tags[CATCH_UP_SCHEDULE], full_civic_12h_schedule.name)
 
     def test_unknown_failed_steps_need_the_full_job(self) -> None:
         self.add_slot()
