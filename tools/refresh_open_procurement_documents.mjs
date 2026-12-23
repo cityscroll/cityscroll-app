@@ -62,7 +62,7 @@ import {
   readCacheFile,
   writeCacheFile,
 } from "../warehouse/lib/selective_ocr.mjs";
-import { DEFAULT_TIER2_MODEL, extractTier2VerifiedFromPages } from "../warehouse/lib/tier2_document_facts.mjs";
+import { DEFAULT_TIER2_MODEL, extractTier2VerifiedFromPages, recheckPublishedTier2Row } from "../warehouse/lib/tier2_document_facts.mjs";
 import { PASSPORT_FETCH_HEADERS } from "../worker/src/passport.mjs";
 import { RFX_DATA_URL, parseRfxDump } from "../worker/src/lib/passport_parse.mjs";
 import {
@@ -721,6 +721,11 @@ function unchangedVerifiedShard(existingItem, replacement, retainedIds) {
   return true;
 }
 
+function recheckShardModelReadings(shard) {
+  const rows = shard.rows.map(recheckPublishedTier2Row);
+  return rows.some((row, i) => row !== shard.rows[i]) ? { ...shard, rows } : shard;
+}
+
 export function stageMergedProcurementPublication({
   existingSiteDataDir = null,
   observedShards = new Map(),
@@ -747,6 +752,7 @@ export function stageMergedProcurementPublication({
   const mergedShards = [];
   const mergedRfpIds = new Set();
   const preservedIds = [];
+  const priorWorkShardIds = [];
   const updatedIds = [];
 
   if (existing) {
@@ -755,7 +761,8 @@ export function stageMergedProcurementPublication({
       const relPath = shardPathForId(rfpId);
       if (!relPath) continue;
       mergedRfpIds.add(rfpId);
-      const replacement = observedShards.get(rfpId);
+      const observed = observedShards.get(rfpId);
+      const replacement = observed && recheckShardModelReadings(observed);
       if (replacement && !item.sectionText && !unchangedVerifiedShard(item, replacement, retainedIdsFor(rfpId))) {
         const bytes = Buffer.from(stableJson(replacement));
         const dest = path.join(publicationDir, ...relPath.split("/"));
@@ -772,16 +779,24 @@ export function stageMergedProcurementPublication({
         });
         updatedIds.push(rfpId);
       } else {
-        // Preserve existing reviewed shards (and any shard carrying companion section text) verbatim.
+        // Keep the reviewed shard and companion sections, refreshing any stale model readings.
+        const shard = recheckShardModelReadings(item.shard);
+        const bytes = shard === item.shard ? item.bytes : Buffer.from(stableJson(shard));
         const dest = path.join(publicationDir, ...relPath.split("/"));
-        writeFileSync(dest, item.bytes);
+        writeFileSync(dest, bytes);
         if (item.sectionText) {
           const srcSectionDir = path.join(path.dirname(item.sourcePath), `rfx-${rfpId}`);
           const dstSectionDir = path.join(shardDir, `rfx-${rfpId}`);
           if (existsSync(srcSectionDir)) cpSync(srcSectionDir, dstSectionDir, { recursive: true });
         }
-        mergedShards.push({ entry: item.entry, shard: item.shard });
-        preservedIds.push(rfpId);
+        const entry = bytes === item.bytes
+          ? item.entry
+          : { ...item.entry, bytes: bytes.length, sha256: sha256Hex(bytes) };
+        mergedShards.push({ entry, shard });
+        // Keep the prior work index for this shard even if its facts changed.
+        priorWorkShardIds.push(rfpId);
+        if (bytes === item.bytes) preservedIds.push(rfpId);
+        else updatedIds.push(rfpId);
       }
     }
   }
@@ -799,9 +814,10 @@ export function stageMergedProcurementPublication({
     });
 
   for (const rfpId of newRfpIds) {
-    const shard = observedShards.get(rfpId);
+    const observed = observedShards.get(rfpId);
     const relPath = shardPathForId(rfpId);
-    if (!relPath || !shard || !Array.isArray(shard.rows) || shard.rows.length === 0) continue;
+    if (!relPath || !Array.isArray(observed?.rows) || observed.rows.length === 0) continue;
+    const shard = recheckShardModelReadings(observed);
     const bytes = Buffer.from(stableJson(shard));
     writeFileSync(path.join(publicationDir, ...relPath.split("/")), bytes);
     mergedShards.push({
@@ -871,7 +887,7 @@ export function stageMergedProcurementPublication({
       const retainedDoc = retainedDocumentKeys.has(`${item.rfp_id}:${item.document_id}`);
       return !(retainedDoc && item.reason === "missing_bytes");
     });
-    const carried = carryPriorWork(existing?.workIndex, preservedIds, mergedShards, workIndex.index, retainedDocumentKeys);
+    const carried = carryPriorWork(existing?.workIndex, priorWorkShardIds, mergedShards, workIndex.index, retainedDocumentKeys);
     const workChanged = carried.entries.length || carried.abstentions.length
       || freshAbstentions.length !== (workIndex.index.abstentions || []).length;
     publishedWork = workChanged

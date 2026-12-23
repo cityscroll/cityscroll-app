@@ -1,17 +1,17 @@
 /**
  * Verbatim-verified Tier-2 offline solicitation fact & event extractor.
  *
- * Guarantees zero hallucinated requirements: every candidate fact or dated event
+ * Every candidate fact or dated event
  * produced by an offline LLM pass is rejected unless:
  *   1. Its id/type, role, and applicability belong to the closed vocabulary.
  *   2. Its excerpt (20-420 chars) matches verbatim (case-insensitive after
  *      whitespace normalization) inside the cited pdf_page's actual extracted text.
- *   3. Numeric goals / dollar values / negative applicability / event dates are
+ *   3. Requirement wording, values, applicability and event dates are
  *      directly corroborated inside that exact verbatim excerpt.
  *   4. Tier-1 deterministic facts always take precedence on duplicate ids.
  *
  * Runs strictly offline when explicitly enabled (--tier2-ollama-url) and caches
- * results permanently by (sha256, TIER2_SCHEMA_VERSION, model).
+ * answers by file hash, schema, model and the exact prompt, including page text.
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -116,7 +116,15 @@ const ALLOWED_EVENT_TYPES = new Set([
   "bid_opening",
 ]);
 const NEGATIVE_EXCERPT_RE = /\b(?:0\s*%|n\/a|not\s+applicable|not\s+required|no\s+(?:bid\s+|performance\s+|payment\s+)?bond|not\s+subject|waived|none\s+required|no\s+m\/?wbe\s+goal|0\s+percent)\b/i;
-const LOCAL_ISO_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})$/;
+const LOCAL_ISO_RE = /^(\d{4})-(\d{2})-(\d{2})(?:T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d)?$/;
+const REQUIREMENT_IDS = new Set([
+  "prevailing-wage", "bid-bond", "performance-bond", "payment-bond", "pre-bid-attendance",
+  "experience-requirement", "cgl-insurance", "mwbe-goals",
+]);
+const REQUIREMENT_RE = /\b(?:must|shall|required|mandatory|obligated)\b/i;
+const QUALIFIED_REQUIREMENT_RE = /\b(?:if|elects?|may|invited|encouraged|welcome|optional|not|unless)\b/i;
+const MANDATORY_ATTENDANCE_RE = /\b(?:(?:must|shall|required to)\s+attend|(?:attendance|(?:pre[-\s]*(?:bid|proposal)\s+(?:conference|meeting))|site visit)\b[^.!?]*\b(?:is|are)\s+(?:required|mandatory)|(?:mandatory|required)\s+(?:(?:pre[-\s]*(?:bid|proposal)\s+)?(?:conference|meeting)|site visit|walk[-\s]*through|attendance))\b/i;
+const PRINTED_TIME_RE = /\b(\d{1,2})(?::([0-5]\d)(?::([0-5]\d))?)?\s*([ap]\.?m)\b|\b(\d{1,2}):([0-5]\d)(?::([0-5]\d))?\b/gi;
 const MONTHS = [
   ["january", "jan"],
   ["february", "feb"],
@@ -161,6 +169,70 @@ function excerptMentionsDate(excerpt, localIso) {
   const hasSlashDate = new RegExp(`\\b0?${monthNum}[/-]0?${dayNum}[/-](?:${year}|${year.slice(2)})\\b`).test(lower);
   const hasIsoDate = lower.includes(`${year}-${m[2]}-${m[3]}`);
   return hasMonthWord || hasSlashDate || hasIsoDate;
+}
+
+function corroboratedEventLocal(local, excerpt) {
+  const day = local.slice(0, 10);
+  if (local === day) return day;
+  const proposedHour = Number(local.slice(11, 13));
+  const proposedMinute = Number(local.slice(14, 16));
+  const proposedSecond = Number(local.slice(17, 19));
+  const printedTimes = excerpt.matchAll(PRINTED_TIME_RE);
+  for (const [, hour, minute, second, meridiem, clockHour, clockMinute, clockSecond] of printedTimes) {
+    let hours = Number(hour ?? clockHour);
+    if (meridiem) {
+      if (hours < 1 || hours > 12) continue;
+      hours = hours % 12 + (meridiem.toLowerCase().startsWith("p") ? 12 : 0);
+    }
+    if (hours === proposedHour && Number(minute ?? clockMinute ?? 0) === proposedMinute
+      && Number(second ?? clockSecond ?? 0) === proposedSecond) return local;
+  }
+  return day;
+}
+
+function factExcerptProblem(id, applicability, value, excerpt) {
+  const vocab = TIER2_FACT_VOCABULARY[id];
+  if (EXAMPLE_OR_TEMPLATE_RE.test(excerpt)) return "example_or_template_text";
+  if (!vocab.keywordRe.test(excerpt)) return "domain_keyword_not_in_excerpt";
+  if (applicability === "required" && REQUIREMENT_IDS.has(id)) {
+    const wording = id === "pre-bid-attendance" ? MANDATORY_ATTENDANCE_RE : REQUIREMENT_RE;
+    if (!wording.test(excerpt) || QUALIFIED_REQUIREMENT_RE.test(excerpt)) {
+      return id === "pre-bid-attendance" ? "mandatory_attendance_not_in_excerpt" : "requirement_not_in_excerpt";
+    }
+  }
+  if (id === "experience-requirement" && !/\d/.test(excerpt)) return "experience_quantity_not_in_excerpt";
+  if (vocab.requireValueSignalRe && !vocab.requireValueSignalRe.test(excerpt)) return "value_signal_not_in_excerpt";
+  return valueCorroboratedByExcerpt(id, applicability, value, excerpt);
+}
+
+function eventExcerptProblem(type, local, excerpt) {
+  if (!excerptMentionsDate(excerpt, local)) return "event_date_not_in_excerpt";
+  if (!EVENT_KEYWORD_RE[type].test(excerpt)) return "event_keyword_not_in_excerpt";
+  return null;
+}
+
+function isPublishedModelEvent(event) {
+  return /-t2-p\d+$/.test(event.id);
+}
+
+export function recheckPublishedTier2Row(row) {
+  const facts = (row.facts || []).filter((fact) =>
+    !fact.locator?.startsWith("tier2_verified_")
+    || (Object.hasOwn(TIER2_FACT_VOCABULARY, fact.id) && ALLOWED_APPLICABILITY.has(fact.applicability)
+      && fact.excerpt && !factExcerptProblem(fact.id, fact.applicability, fact.value, fact.excerpt)));
+  let eventsChanged = false;
+  const events = (row.events || []).flatMap((event) => {
+    if (!isPublishedModelEvent(event)) return [event];
+    if (!ALLOWED_EVENT_TYPES.has(event.type) || !event.excerpt || eventExcerptProblem(event.type, event.local, event.excerpt)) {
+      eventsChanged = true;
+      return [];
+    }
+    const local = corroboratedEventLocal(event.local, event.excerpt);
+    if (local === event.local) return [event];
+    eventsChanged = true;
+    return [{ ...event, local }];
+  });
+  return facts.length !== (row.facts || []).length || eventsChanged ? { ...row, facts, events } : row;
 }
 
 function valueCorroboratedByExcerpt(id, applicability, value, excerpt) {
@@ -228,8 +300,7 @@ export function verifyTier2Candidates({
 
   for (const raw of Array.isArray(candidates?.facts) ? candidates.facts : []) {
     const id = typeof raw?.id === "string" ? raw.id.trim() : "";
-    const vocab = TIER2_FACT_VOCABULARY[id];
-    if (!vocab) {
+    if (!Object.hasOwn(TIER2_FACT_VOCABULARY, id)) {
       rejected.push({ kind: "fact", id, reason: "unknown_fact_id" });
       continue;
     }
@@ -252,24 +323,13 @@ export function verifyTier2Candidates({
       rejected.push({ kind: "fact", id, reason: "excerpt_not_verbatim_on_page", pdf_page: pdfPage });
       continue;
     }
-    if (EXAMPLE_OR_TEMPLATE_RE.test(exactExcerpt)) {
-      rejected.push({ kind: "fact", id, reason: "example_or_template_text", pdf_page: pdfPage });
-      continue;
-    }
-    if (vocab.keywordRe && !vocab.keywordRe.test(exactExcerpt)) {
-      rejected.push({ kind: "fact", id, reason: "domain_keyword_not_in_excerpt", pdf_page: pdfPage });
-      continue;
-    }
-    if (vocab.requireValueSignalRe && !vocab.requireValueSignalRe.test(exactExcerpt)) {
-      rejected.push({ kind: "fact", id, reason: "value_signal_not_in_excerpt", pdf_page: pdfPage });
-      continue;
-    }
     const value = typeof raw?.value === "string" && raw.value.trim() ? raw.value.trim().slice(0, 180) : null;
-    const valProblem = valueCorroboratedByExcerpt(id, applicability, value, exactExcerpt);
+    const valProblem = factExcerptProblem(id, applicability, value, exactExcerpt);
     if (valProblem) {
       rejected.push({ kind: "fact", id, reason: valProblem, pdf_page: pdfPage });
       continue;
     }
+    const vocab = TIER2_FACT_VOCABULARY[id];
     seenFactIds.add(id);
     facts.push({
       id,
@@ -292,19 +352,13 @@ export function verifyTier2Candidates({
       rejected.push({ kind: "event", type, reason: "unknown_event_type" });
       continue;
     }
-    const local = typeof raw?.local === "string" ? raw.local.trim() : "";
-    if (!LOCAL_ISO_RE.test(local)) {
+    const proposedLocal = typeof raw?.local === "string" ? raw.local.trim() : "";
+    if (!LOCAL_ISO_RE.test(proposedLocal)) {
       rejected.push({ kind: "event", type, reason: "invalid_local_timestamp" });
       continue;
     }
-    const key = `${type}|${local}`;
     if (withheldEventTypes.has(type)) {
       rejected.push({ kind: "event", type, reason: "date_withheld" });
-      continue;
-    }
-    // An event read as a day with no time answers for that whole day.
-    if (seenEventKeys.has(key) || seenEventKeys.has(`${type}|${local.slice(0, 10)}`)) {
-      rejected.push({ kind: "event", type, reason: "already_extracted" });
       continue;
     }
     const pdfPage = Number.isInteger(raw?.pdf_page) ? raw.pdf_page : Number.parseInt(String(raw?.pdf_page ?? ""), 10);
@@ -317,21 +371,19 @@ export function verifyTier2Candidates({
       rejected.push({ kind: "event", type, reason: "excerpt_not_verbatim_on_page", pdf_page: pdfPage });
       continue;
     }
-    if (!excerptMentionsDate(exactExcerpt, local)) {
-      rejected.push({ kind: "event", type, reason: "event_date_not_in_excerpt", pdf_page: pdfPage });
-      continue;
-    }
-    const problem = isAmendment ? amendmentEventProblem({ excerpt: exactExcerpt, day: local.slice(0, 10), issued }) : null;
+    const problem = eventExcerptProblem(type, proposedLocal, exactExcerpt)
+      ?? (isAmendment ? amendmentEventProblem({ excerpt: exactExcerpt, day: proposedLocal.slice(0, 10), issued }) : null);
     if (problem) {
       rejected.push({ kind: "event", type, reason: problem, pdf_page: pdfPage });
       continue;
     }
-    if (EVENT_KEYWORD_RE[type] && !EVENT_KEYWORD_RE[type].test(exactExcerpt)) {
-      rejected.push({ kind: "event", type, reason: "event_keyword_not_in_excerpt", pdf_page: pdfPage });
-      continue;
-    }
-    if (local.endsWith("T23:59:59") && !/\b(?:11:59|23:59|midnight)\b/i.test(exactExcerpt)) {
-      rejected.push({ kind: "event", type, reason: "fabricated_end_of_day_time", pdf_page: pdfPage });
+    const local = corroboratedEventLocal(proposedLocal, exactExcerpt);
+    const key = `${type}|${local}`;
+    const dayKey = `${type}|${local.slice(0, 10)}`;
+    // A day-only event duplicates any existing reading for that day.
+    if (seenEventKeys.has(key) || seenEventKeys.has(dayKey)
+      || (local.length === 10 && [...seenEventKeys].some((seen) => seen.startsWith(`${dayKey}T`)))) {
+      rejected.push({ kind: "event", type, reason: "already_extracted" });
       continue;
     }
     seenEventKeys.add(key);
@@ -400,7 +452,7 @@ function buildTier2Prompt({ label, contextPages }) {
     "2. Only emit a fact when the page states an actual requirement, value, or explicit non-applicability (skip table of contents entries and blank form labels).",
     `3. Allowed fact ids: ${allowedIds}.`,
     "4. Allowed applicability: required, not_applicable, conditional, informational.",
-    "5. Allowed event types: pre_bid_conference, site_visit, questions_deadline, response_deadline, bid_opening. Event \"local\" MUST be YYYY-MM-DDTHH:MM:SS (24-hour Eastern time) and its date MUST appear inside \"excerpt\".",
+    "5. Allowed event types: pre_bid_conference, site_visit, questions_deadline, response_deadline, bid_opening. Event \"local\" MUST be YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS (24-hour Eastern time). Include a time only if printed in \"excerpt\" and always quote the date.",
     "6. Schema for each fact: {\"id\", \"applicability\", \"value\", \"basis\", \"pdf_page\", \"excerpt\"}.",
     "7. Schema for each event: {\"type\", \"local\", \"mode\", \"pdf_page\", \"excerpt\"}.",
     "",
@@ -434,8 +486,14 @@ export async function extractTier2VerifiedFromPages({
   const existingFactIds = new Set((existingFacts || []).map((f) => f.id));
   const existingEventKeys = new Set((existingEvents || []).map((e) => `${e.type}|${e.local}`));
 
+  const contextPages = selectTier2ContextPages(pages, { maxPages });
+  if (contextPages.length === 0) {
+    return { facts: [], events: [], rejected: [], modelCalls: 0, cacheHit: false };
+  }
+  const prompt = buildTier2Prompt({ label, contextPages });
+  const promptHash = sha256Hex(prompt);
   const cacheFile = cacheDir && sha256
-    ? path.join(cacheDir, `${sha256}.${model.replace(/[^a-zA-Z0-9._-]+/g, "_")}.tier2.json`)
+    ? path.join(cacheDir, `${sha256}.${sha256Hex(model)}.${promptHash}.tier2.json`)
     : null;
 
   let rawCandidates = null;
@@ -445,7 +503,7 @@ export async function extractTier2VerifiedFromPages({
   if (cacheFile && existsSync(cacheFile)) {
     try {
       const parsed = JSON.parse(readFileSync(cacheFile, "utf8"));
-      if (parsed?.schema === TIER2_SCHEMA_VERSION && parsed.candidates) {
+      if (parsed?.schema === TIER2_SCHEMA_VERSION && parsed.model === model && parsed.prompt_hash === promptHash && parsed.candidates) {
         rawCandidates = parsed.candidates;
         cacheHit = true;
       }
@@ -455,11 +513,6 @@ export async function extractTier2VerifiedFromPages({
   }
 
   if (!rawCandidates) {
-    const contextPages = selectTier2ContextPages(pages, { maxPages });
-    if (contextPages.length === 0) {
-      return { facts: [], events: [], rejected: [], modelCalls: 0, cacheHit: false };
-    }
-    const prompt = buildTier2Prompt({ label, contextPages });
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -493,7 +546,7 @@ export async function extractTier2VerifiedFromPages({
       mkdirSync(path.dirname(cacheFile), { recursive: true });
       writeFileSync(
         cacheFile,
-        `${JSON.stringify({ schema: TIER2_SCHEMA_VERSION, sha256, model, candidates: rawCandidates }, null, 2)}\n`,
+        `${JSON.stringify({ schema: TIER2_SCHEMA_VERSION, sha256, model, prompt_hash: promptHash, candidates: rawCandidates }, null, 2)}\n`,
       );
     }
   }
