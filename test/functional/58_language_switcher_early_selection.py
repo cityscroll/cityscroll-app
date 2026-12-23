@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -56,7 +57,11 @@ def build_slow_boot_clone(destination: pathlib.Path) -> None:
         )
     clone = destination / "site"
     shutil.copytree(SOURCE_SITE, clone)
-    main_mjs = clone / "app" / "main.mjs"
+    # Delay the entry the SPA actually loads, including its versioned copy.
+    html = (clone / "app" / "index.html").read_text(encoding="utf-8")
+    entry = re.search(r'src="((?:/browse/_code/[0-9a-f]{64}/|/)?app/main\.mjs)"', html)
+    assert entry, "missing SPA module entry"
+    main_mjs = clone / entry.group(1).lstrip("/")
     original = main_mjs.read_text(encoding="utf-8")
     occurrences = original.count(IMPORT_MARKER)
     if occurrences != 1:

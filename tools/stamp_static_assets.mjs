@@ -24,9 +24,13 @@ function template(path, source, paths, cartoKey) {
     return source.replace('const assetPath = "/" + path.replace', `const assetPath = "${marker}/" + path.replace`);
   }
   if (path.startsWith("i18n/")) return source;
+  // JSON module specifiers resolve against the importing script, unlike
+  // document-relative fetch calls. Keep the original published data paths.
+  source = source.replace(/(\b(?:from\s+|import\s*(?:\(\s*)?))(["'])(\.{1,2}\/[\w./-]+\.json)\2/g,
+    (_, start, quote, url) => start + quote + posix.resolve("/", dirname(path), url) + quote);
   // Non-code resources resolved relative to import.meta.url stay at their
   // original locations (including map glyphs and the data tree).
-  source = source.replace(/new URL\((["'])([./][\w./-]+)\1,\s*import\.meta\.url/g,
+  source = source.replace(/new URL\(\s*(["'])([./][\w./-]+)\1,\s*import\.meta\.url/g,
     (whole, quote, url) => paths.has(posix.resolve("/", dirname(path), url).slice(1))
       ? whole : `new URL(${quote}${posix.resolve("/", dirname(path), url)}${quote}, import.meta.url`);
   return source.replace(/(["'`])((?!\/\/)[\w./-]+\.(?:m?js|css))\1/g, (whole, quote, url) => {

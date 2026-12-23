@@ -20,6 +20,12 @@ function build(t, leaf, previous, now = 0) {
   put("rum.mjs", 'import "./app/leaf.mjs";');
   put("app/main.mjs", 'import("./leaf.mjs"); new URL("../data/file.json", import.meta.url);');
   put("app/leaf.mjs", leaf);
+  put("app/model.mjs", [
+    'import data from "../data/file.json" with { type: "json" };',
+    'import("../data/file.json", { with: { type: "json" } });',
+    'new URL(\n  "../data/file.json",\n  import.meta.url,\n);',
+    'fetch("./data/file.json");',
+  ].join("\n"));
   put("beta_flags.js", "");
   put("brand.css", "body {}");
   put("data/file.json", "{}");
@@ -60,6 +66,15 @@ test("nested edits invalidate the complete graph and retain exact code through r
   }
   assert.equal(second.read("app/leaf.mjs"), "export default 2");
   assert.equal(second.read(first.prefix + "/app/leaf.mjs"), "export default 1");
+});
+
+test("versioned modules resolve JSON imports and module-relative data outside the code tree", t => {
+  const { prefix, read } = build(t, "export default 1");
+  const model = read(prefix + "/app/model.mjs");
+  assert.ok(model.includes('from "/data/file.json" with { type: "json" }'));
+  assert.ok(model.includes('import("/data/file.json", { with: { type: "json" } })'));
+  assert.match(model, /new URL\(\s*"\/data\/file.json",\s*import\.meta\.url/);
+  assert.ok(model.includes('fetch("./data/file.json")'));
 });
 
 test("legacy queries bypass immutable caching and the app shell cannot masquerade as code", async t => {

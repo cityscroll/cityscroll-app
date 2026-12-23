@@ -186,6 +186,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
         return False
 
     def do_GET(self):
+        if self.path.startswith("/browse/_code/"):
+            return super().do_GET()
         # Pages supplies the shared shell for edge-rendered notice documents. Local browser
         # gates exercise the enhancement island against that shell; response HTML is tested
         # separately against the edge renderer.
