@@ -4,6 +4,7 @@
  *
  *   node tools/enrich_vendor_product_space.mjs [--passport-open file] [--passport-planned file]
  *   node tools/enrich_vendor_product_space.mjs --fetch-passport [--passport-snapshot-dir dir]
+ *   node tools/enrich_vendor_product_space.mjs [--documents file | --documents-sha256 digest]
  *   node tools/enrich_vendor_product_space.mjs --check
  *
  * Runs after tools/build_vendor_product_space.mjs. It reads the product-space artifact (either the
@@ -20,14 +21,18 @@
  *     rows in site/data/agency_demand_hierarchy.json;
  *   - incremental compliance hurdles: structured notice flags (Pre-Qualified List selection method,
  *     published M/WBE participation state) and bid-packet subject digests
- *     (site/data/procurement_documents.json) for B compared with the same evidence for A.
+ *     (the procurement_documents.json manifest) for B compared with the same evidence for A.
  * An edge with open_total 0 and fy27_planned_count 0 is a dead end: it leaves `edges` and is kept,
  * unchanged, under the seed's `zero_demand_edges`. An unavailable source is null, never zero, so it
  * never prunes. No title or keyword substring match is used anywhere.
  *
- * The relational joins run in SQLite (node:sqlite). Inputs are local materializations; the only
- * network path is the opt-in --fetch-passport acquisition from the CityScroll PASSPort discovery
- * read model, never a publisher.
+ * The relational joins run in SQLite (node:sqlite). Inputs are local materializations, with two
+ * reads of CityScroll's own published data and none of a publisher: the opt-in --fetch-passport
+ * acquisition from the PASSPort discovery read model, and the bid-document manifest. The bid
+ * documents are not committed to Git, so the manifest is read from the release production serves
+ * and the artifact records that release id and the manifest SHA-256 under
+ * sources.packet_digests. --documents-sha256 reads those recorded bytes again; --documents reads
+ * a named file. A manifest that cannot be read stops the run.
  */
 import { DatabaseSync } from "node:sqlite";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
@@ -37,6 +42,7 @@ import { ARTIFACT_PATH, SCHEMA_VERSION, canonicalJson } from "./build_vendor_pro
 import { fetchPassportDiscovery } from "./build_agency_demand_hierarchy.mjs";
 import { normalizeCommodityLabel } from "../site/procurement_code_catalog.mjs";
 import { agencyComparisonKey } from "../site/agency_identity.mjs";
+import { describeProcurementDocuments, readServedProcurementDocuments } from "./lib/served_procurement_documents.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -52,6 +58,7 @@ export const INPUT_PATHS = Object.freeze({
   taxonomy: "site/data/procurement_codes/nyc-commodity-categories.json",
   open: "site/data/money_open_solicitations.json",
   hierarchy: "site/data/agency_demand_hierarchy.json",
+  // The dataset's catalog path. It is served from the data store; there is no checkout copy.
   documents: "site/data/procurement_documents.json",
 });
 
@@ -506,6 +513,7 @@ function discoveryMeta(doc, lane) {
  */
 export function enrichProductSpace({
   doc, taxonomy, openSolicitations, passportOpen = null, passportPlanned = null, hierarchy, procurementDocuments,
+  procurementDocumentsRelease = null,
 }) {
   if (doc?.schema_version !== SCHEMA_VERSION) throw new Error(`product space must be ${SCHEMA_VERSION}`);
   if (!Array.isArray(openSolicitations?.notices)) throw new Error("open solicitations need notices");
@@ -603,6 +611,8 @@ export function enrichProductSpace({
           path: INPUT_PATHS.documents,
           schema: procurementDocuments.schema ?? null,
           generated_at: isoOrNull(procurementDocuments.generated_at),
+          release_id: procurementDocumentsRelease?.release_id ?? null,
+          manifest_sha256: procurementDocumentsRelease?.manifest_sha256 ?? null,
           ...coverage.packet_digests,
         },
       },
@@ -668,14 +678,29 @@ export function loadEnrichmentInputs(root = ROOT, { artifactPath = null, passpor
     taxonomy: readJson(join(root, INPUT_PATHS.taxonomy)),
     openSolicitations: readJson(join(root, INPUT_PATHS.open)),
     hierarchy: readJson(join(root, INPUT_PATHS.hierarchy)),
-    procurementDocuments: readJson(join(root, INPUT_PATHS.documents)),
     passportOpen: readOptionalJson(passportOpenPath),
     passportPlanned: readOptionalJson(passportPlannedPath),
   };
 }
 
+/**
+ * The bid-document manifest for one run: a named file, the recorded bytes of an earlier run, or
+ * the release production serves. Throws when it cannot be read, because a hurdle that is unknown
+ * for lack of evidence must not be confused with a read that failed.
+ */
+export async function resolveProcurementDocuments({ documentsPath = null, documentsSha256 = null, fetchImpl = fetch } = {}) {
+  const read = documentsPath
+    ? describeProcurementDocuments(readFileSync(documentsPath))
+    : await readServedProcurementDocuments({ fetchImpl, sha256: documentsSha256 });
+  if (read.unavailableReason) throw new Error(`procurement documents unavailable: ${read.unavailableReason}`);
+  return { procurementDocuments: read.manifest, procurementDocumentsRelease: read.release };
+}
+
 function parseArgs(argv) {
-  const out = { check: false, out: null, passportOpen: null, passportPlanned: null, fetchPassport: false, snapshotDir: null };
+  const out = {
+    check: false, out: null, passportOpen: null, passportPlanned: null, fetchPassport: false, snapshotDir: null,
+    documents: null, documentsSha256: null,
+  };
   for (let i = 0; i < argv.length; i += 1) {
     const token = argv[i];
     if (token === "--check") out.check = true;
@@ -684,6 +709,8 @@ function parseArgs(argv) {
     else if (token === "--passport-planned") out.passportPlanned = resolve(argv[++i]);
     else if (token === "--fetch-passport") out.fetchPassport = true;
     else if (token === "--passport-snapshot-dir") out.snapshotDir = resolve(argv[++i]);
+    else if (token === "--documents") out.documents = resolve(argv[++i]);
+    else if (token === "--documents-sha256") out.documentsSha256 = argv[++i];
     else throw new Error(`unknown argument ${token}`);
   }
   return out;
@@ -710,6 +737,10 @@ export async function main(argv = process.argv.slice(2)) {
     passportOpenPath: args.passportOpen,
     passportPlannedPath: args.passportPlanned,
   });
+  Object.assign(inputs, await resolveProcurementDocuments({
+    documentsPath: args.documents,
+    documentsSha256: args.documentsSha256,
+  }));
   if (args.fetchPassport) {
     inputs.passportOpen = await fetchPassportDiscovery({ baseUrl: DISCOVERY_URL });
     inputs.passportPlanned = await fetchPassportDiscovery({ baseUrl: `${DISCOVERY_URL}?status=planned` });

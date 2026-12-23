@@ -15,6 +15,10 @@
 //        # a street address the notice presents as the place of the work, placed in a
 //        # community district from the committed address, tax-lot and boundary snapshots.
 //        # A failed text read is recorded and does not drop the City Record rows.
+//        # Bid-packet work sites come from the bid-document release production serves.
+//        # The artifact records that release id and the manifest SHA-256. To rebuild from
+//        # the same bytes pass --procurement-documents-sha256 <digest>; to read a file
+//        # instead pass --procurement-documents <file>.
 //        # A missing address index records a stable reason and still measures participation
 //        # from the notice text. Publication never stores the missing file's machine path.
 //
@@ -56,6 +60,7 @@ import {
   workSiteResolverSources,
 } from "./lib/open_notice_work_site_resolver.mjs";
 import { packetSiteDigestsFromManifest } from "./lib/open_notice_packet_pdf_site.mjs";
+import { describeProcurementDocuments, readServedProcurementDocuments } from "./lib/served_procurement_documents.mjs";
 
 // The snapshot reader classifies a missing local file. This builder publishes
 // that stable reason and does not keep the runner path.
@@ -72,10 +77,18 @@ const MONEY_AGENCIES_OUT = path.join(DATA_DIR, "money_procurement_agencies.json"
 const STAFFING_HIRES_OUT = path.join(DATA_DIR, "staffing_default_hires.json");
 const RFX_COMMODITY_SLICE_OUT = path.join(ROOT, PASSPORT_RFX_COMMODITY_SLICE_PATH);
 const FIXTURE_DIR = path.join(ROOT, "test", "fixtures", "batch-precompute");
-// The committed procurement document read model carries subject digests for the resident refresh;
-// the fixture is a small manifest bound to captured notice ids.
-const PROCUREMENT_DOCUMENTS_MANIFEST = path.join(DATA_DIR, "procurement_documents.json");
+// The bid documents are published to the data store and are not committed to Git.
+// The resident refresh reads the manifest of the release production serves; the
+// fixture is a small manifest bound to captured notice ids.
 const PROCUREMENT_DOCUMENTS_FIXTURE = path.join(FIXTURE_DIR, "procurement_documents_subject_digests.json");
+
+function optionValue(argv, name) {
+  const index = argv.indexOf(name);
+  if (index === -1) return null;
+  const value = argv[index + 1];
+  if (!value || value.startsWith("--")) throw new Error(`${name} needs a value`);
+  return value;
+}
 
 function parseArgs(argv) {
   return {
@@ -86,6 +99,8 @@ function parseArgs(argv) {
     moneyOnly: argv.includes("--money-only"),
     moneyOpenSolicitationsOnly: argv.includes("--money-open-solicitations-only"),
     staffingOnly: argv.includes("--staffing-only"),
+    procurementDocumentsPath: optionValue(argv, "--procurement-documents"),
+    procurementDocumentsSha256: optionValue(argv, "--procurement-documents-sha256"),
   };
 }
 
@@ -94,22 +109,41 @@ async function loadFixture(name) {
 }
 
 /**
- * Read packet work-site digests from a local procurement document manifest. Never
- * fetches: an absent or unreadable manifest becomes a stated unavailable reason.
+ * Read packet work-site digests from a named local procurement document manifest.
+ * Never fetches: an absent or unreadable manifest becomes a stated unavailable reason.
  */
 export async function readPacketSiteDigests(filePath) {
-  let text;
+  let bytes;
   try {
-    text = await readFile(filePath, "utf8");
+    bytes = await readFile(filePath);
   } catch (error) {
     if (error?.code === "ENOENT") return packetSiteDigestsFromManifest(null);
     return { subjectDigests: null, generatedAt: null, unavailableReason: "procurement_documents_unreadable" };
   }
-  try {
-    return packetSiteDigestsFromManifest(JSON.parse(text));
-  } catch {
-    return packetSiteDigestsFromManifest({});
+  const read = describeProcurementDocuments(bytes);
+  if (read.unavailableReason) return packetSiteDigestsFromManifest({});
+  return { ...packetSiteDigestsFromManifest(read.manifest), release: read.release };
+}
+
+/**
+ * Packet work-site digests for one build. A fixture build and a named file read
+ * locally. Every other build reads the release production serves, or the recorded
+ * bytes of an earlier build when `pinnedSha256` names them. A read that fails
+ * returns its reason, and the notice-text projection publishes without the packet.
+ */
+export async function resolvePacketSiteDigests({
+  fixture = false,
+  procurementDocumentsPath = null,
+  pinnedSha256 = null,
+  fetchImpl = fetch,
+} = {}) {
+  if (procurementDocumentsPath) return readPacketSiteDigests(procurementDocumentsPath);
+  if (fixture) return readPacketSiteDigests(PROCUREMENT_DOCUMENTS_FIXTURE);
+  const served = await readServedProcurementDocuments({ fetchImpl, sha256: pinnedSha256 });
+  if (served.unavailableReason) {
+    return { subjectDigests: null, generatedAt: null, unavailableReason: served.unavailableReason };
   }
+  return { ...packetSiteDigestsFromManifest(served.manifest), release: served.release };
 }
 
 function stableStringify(value) {
@@ -161,6 +195,7 @@ export async function buildAll({
   log = null,
   createGeocoder = createCommittedAddressGeocoder,
   procurementDocumentsPath = null,
+  procurementDocumentsSha256 = null,
 } = {}) {
   const args = { dataOnly, landOnly, moneyOnly, staffingOnly, moneyOpenSolicitationsOnly };
   const results = {};
@@ -287,9 +322,12 @@ export async function buildAll({
         });
       }
     }
-    const packetSites = await readPacketSiteDigests(
-      procurementDocumentsPath || (fixture ? PROCUREMENT_DOCUMENTS_FIXTURE : PROCUREMENT_DOCUMENTS_MANIFEST),
-    );
+    const packetSites = await resolvePacketSiteDigests({
+      fixture,
+      procurementDocumentsPath,
+      pinnedSha256: procurementDocumentsSha256,
+      fetchImpl,
+    });
     results.money_open_solicitations = buildMoneyOpenSolicitationsSnapshot(
       { ...population, commodity, workSite, packetSites },
       { now },
@@ -318,6 +356,8 @@ async function main() {
     moneyOnly: args.moneyOnly,
     staffingOnly: args.staffingOnly,
     moneyOpenSolicitationsOnly: args.moneyOpenSolicitationsOnly,
+    procurementDocumentsPath: args.procurementDocumentsPath,
+    procurementDocumentsSha256: args.procurementDocumentsSha256,
   });
   const out = [];
   if (built.data_page) {

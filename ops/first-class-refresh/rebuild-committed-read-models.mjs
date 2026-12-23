@@ -182,6 +182,12 @@ export function retiredPathViolations(changedPaths, r2Registry) {
 // only publish or measure the dataset and derive nothing committed from it.
 // `served_reader_files` lists reviewed callers that read the published release
 // over HTTP without consuming the checkout copy or writing tracked outputs.
+// `release_recording_reader_files` lists reviewed builders that do write a tracked
+// output from the dataset. Each reads one published release, never a checkout
+// copy, and writes that release's id and the SHA-256 of the bytes it read into
+// the output. The output's input is then fixed by what the output records and
+// stays readable by that digest, so no tracked copy exists for continuous
+// integration to disagree with.
 const READER_SCAN_EXTENSIONS = /\.(?:mjs|js|py|sh)$/;
 const READER_SCAN_EXCLUDED = /^(?:test|worker\/test|ops\/dagster\/tests|docs|site\/data|warehouse\/fixtures)\//;
 
@@ -206,7 +212,11 @@ export function retiredDatasetReaders(r2Registry, { root = ROOT, files = null } 
     if (excused.has(entry.dataset_id)) continue;
     // Reviewed served readers use published URLs only and never derive a
     // committed artifact from the bytes the registry is retiring.
-    const owners = new Set([...(entry.owner_files || []), ...(entry.served_reader_files || [])]);
+    const owners = new Set([
+      ...(entry.owner_files || []),
+      ...(entry.served_reader_files || []),
+      ...(entry.release_recording_reader_files || []),
+    ]);
     const names = new Set(
       (entry.paths || [])
         .map((rel) => {

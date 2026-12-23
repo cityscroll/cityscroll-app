@@ -6196,7 +6196,8 @@
       "resident_unavailable_behavior": "Show solicitation documents as unread and link directly to the official City Record notice.",
       "production_evidence_field": "first_class.open_procurement_documents",
       "production_freshness_gate": "report_only",
-      "hosted_refresh_required": false
+      "hosted_refresh_required": false,
+      "freshness_source": "served_release"
     },
     {
       "id": "contracts-nycha-awarded-contracts",
