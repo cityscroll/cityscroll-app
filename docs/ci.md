@@ -47,6 +47,8 @@ not ruleset-required contexts:
   [`docs/release/cloudflare-native-builds.md`](release/cloudflare-native-builds.md#homepage-copy-changes)
 - every Time-travel shifted family (`Time-travel (…)` matrix)
 - `Merge-group inventory preflight`
+- `Scheduler tests (ops/dagster)` when the scheduler paths changed (see
+  [Scheduler tests](#scheduler-tests))
 - `Shared browser site artifact`
 - every required Functional browser shard and the `Functional browser tests` aggregator
 - Architecture reconciliation (`Reconcile architecture evidence`)
@@ -91,6 +93,35 @@ Four changes, approved by the site owner, address this:
 - **Home path leak guard pushes are main-only.** Its `push` trigger is scoped
   to `main`, so branch churn from automation and merge-queue bookkeeping
   branches no longer spawns single-job runs.
+
+## Scheduler tests
+
+`Scheduler tests (ops/dagster)` runs the unittest suite in `ops/dagster/tests`
+on Python 3.12 with the dagster version pinned in
+[`ops/dagster/tests/requirements.txt`](../ops/dagster/tests/requirements.txt).
+That pin is the version the scheduler host runs; `ops/dagster/pyproject.toml`
+only sets a lower bound, so change the pin when the host is upgraded.
+
+The job runs on `pull_request` and `merge_group` when the `scheduler` path
+filter in `ci.yml` matches, and on every daily scheduled run. The filter covers
+`ops/dagster/**`, the release catalog under `ops/first-class-refresh/`, the
+refresh tools and fixtures the tests execute, and the tool and warehouse
+libraries those tools import. The browser modules those tools import are not in
+the filter; a break that arrives only through one of them shows on the next
+scheduled run. When the filter does not match, the job is skipped and starts no
+runner.
+
+It is not a ruleset-required context. The required `Unit tests (site + worker)`
+aggregate fails when the job ran and did not succeed, so a failing scheduler
+test blocks the pull request and the merge queue without a ruleset change. A
+skipped test also fails the job: several tests skip themselves when Node or
+rsync is missing, and a runner image change must not drop them silently.
+
+To run the suite locally, from `ops/dagster` with that runtime installed:
+
+```bash
+python -m unittest $(ls tests/test_*.py | sed -e 's#/#.#' -e 's#\.py$##')
+```
 
 ## Invariant-driven verification
 

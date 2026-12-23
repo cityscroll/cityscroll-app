@@ -182,7 +182,7 @@ cp -R ops/dagster/. "$CITYSCROLL_DAGSTER_INSTALL_DIR/"
 uv venv "$DAGSTER_HOME/../venv" --python 3.12
 uv pip install --python "$DAGSTER_HOME/../venv/bin/python" -e "$CITYSCROLL_DAGSTER_INSTALL_DIR"
 
-# Run tests
+# Run tests (CI runs the same suite; see docs/ci.md#scheduler-tests)
 "$DAGSTER_HOME/../venv/bin/python" -m unittest discover -s ops/dagster/tests
 
 # Start webserver + daemon
