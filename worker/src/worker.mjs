@@ -74,7 +74,8 @@ import { handlePerformanceEvents, normalizeRumBatch } from "./performance_events
 import { handleWorkerHealth } from "./lib/worker_health.mjs";
 import { snapshotHistDay, ensureHistEra } from "./lib/stats.mjs";
 import { handleRedirect } from "./redirect.mjs";
-import { enqueueDigestJobs, runAlerts, consumeDigestJob } from "./alerts.mjs";
+import { enqueueDigestJobs, runAlerts, consumeDigestJob, continueDigestQueueFanout } from "./alerts.mjs";
+import { isDigestFanoutChunk } from "./lib/digest_queue_fanout.mjs";
 import { consumeRecoveryJob, isDigestRecoveryJob } from "./lib/digest_recovery_checkpoint.mjs";
 import {
   DESK_RELEASE_ROUTES, DESK_RELEASE_SUMMARY_ROUTE, handleDeskReleaseOwnerRoute,
@@ -1328,6 +1329,11 @@ const worker = {
           await consumeRecoveryJob({
             db: env.DB, job: msg.body, pendingHold: await readPendingDarkHold(env.ALERT_STATE),
           });
+          msg.ack();
+          continue;
+        }
+        if (isDigestFanoutChunk(msg.body)) {
+          await continueDigestQueueFanout(env, msg.body);
           msg.ack();
           continue;
         }

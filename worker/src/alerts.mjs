@@ -76,7 +76,6 @@ import { normalizeTally, tally, verdictOf } from "./lib/watch_verdict.mjs";
 import {
   groupSubsByEmail,
   shouldRollup,
-  buildDigestJobsStream,
   isWatchActive,
   rollupSendDecision,
   rollupSubject,
@@ -127,10 +126,10 @@ import {
   announceDigestShadowDegrade,
   readPendingDarkHold,
   digestShadowId,
-  eligibleDigestJobsByHold,
   isDigestHeld,
   resolveDigestShadowHold,
 } from "./digest_shadow_hold.mjs";
+import { advanceDigestQueueFanout, isDigestFanoutChunk } from "./lib/digest_queue_fanout.mjs";
 
 let alertHearingRefresh = null;
 
@@ -200,6 +199,58 @@ export async function enqueueDigestJobs(env, jobs, { signal, onBatch } = {}) {
     }
   }
   return enqueued;
+}
+
+/** Queue continuation: one more bounded slice, then the same account jobs. */
+export async function continueDigestQueueFanout(env, body, options = {}) {
+  if (!isDigestFanoutChunk(body)) return { continued: false, enqueued: 0, ignored: true };
+  const day = body.day;
+  const shadowHold = options.shadowHoldState || await resolveDigestShadowHold(env.DB, {
+    now: options.now == null ? new Date() : new Date(options.now),
+    persist: true,
+    receiptStore: env.ALERT_STATE,
+    darkDays: env.DIGEST_SHADOW_DARK_DAYS,
+    alertEnv: env,
+  });
+  const held = [];
+  const outcome = await advanceDigestQueueFanout(env, {
+    day,
+    readOnly: options.readOnly === true,
+    readLimit: options.fanoutReadLimit,
+    budgetMs: options.fanoutBudgetMs,
+    shadowHold,
+    nowMs: options.nowMs,
+    onHeld: ({ job }) => {
+      held.push(job);
+    },
+    enqueue: (jobs, enqueueOptions) => enqueueDigestJobs(env, jobs, enqueueOptions),
+  });
+  if (outcome.emitted) {
+    await patchDigestFanoutReceipt(env, day, outcome.enqueued, held.length);
+    for (const job of held) {
+      await recordQueueJobOutcome(env, day, {
+        sub: "digest:held",
+        kind: job.type === "rollup" ? "rollup" : "subscription",
+        skipped: "shadow-hold",
+        action: "none",
+        sent: false,
+      });
+    }
+  }
+  return outcome;
+}
+
+async function patchDigestFanoutReceipt(env, day, enqueued, heldCount) {
+  const current = await readDigestRunReceiptForDay(env, day);
+  if (!current) return;
+  const next = {
+    ...current,
+    enqueued: Number(enqueued) || 0,
+    tallies: { ...(current.tallies || {}), enqueued: Number(enqueued) || 0 },
+  };
+  if ((Number(enqueued) || 0) > 0 && !next.sent) next.skipped_reason = "queue_pending";
+  else if ((Number(enqueued) || 0) === 0 && heldCount > 0 && !next.sent) next.skipped_reason = "shadow_hold";
+  await writeDigestRunReceipt(env, next);
 }
 
 // A sent digest's category breakdown for the all-time stats: one bump per distinct City
@@ -282,8 +333,10 @@ export function summarizeDigestRun({ ranAt, day, live, mode, sentThisRun, sentTo
   const sent = Number.isFinite(sentThisRun) ? sentThisRun : tallies.sent;
   const matched = tallies.matched;
   let skipped_reason = null;
-  if (mode === "queue" && tallies.enqueued > 0 && sent === 0 && tallies.errors === 0 && tallies.matched === 0) {
-    // Cron only enqueued — consumers have not reported final outcomes yet.
+  const fanoutContinued = results.some((result) => result?.continued === true);
+  if (mode === "queue" && (tallies.enqueued > 0 || fanoutContinued) && sent === 0 && tallies.errors === 0 && tallies.matched === 0) {
+    // Cron only enqueued, or handed the rest of the scan to a continuation —
+    // consumers have not reported final outcomes yet.
     skipped_reason = "queue_pending";
   } else if (sent > 0) {
     skipped_reason = null;
@@ -730,18 +783,6 @@ export async function runAlerts(env, watches = cfg.watches || [], options = {}) 
   await reportProgress({ phase: "account_builds", evaluated_count: results.length });
   if (!options.skipSubscriptions && !options.forceInline && env.QUEUE_DIGESTS === "true" && env.DIGEST_QUEUE) {
     mode = "queue";
-    const subscriptionRows = iterateDigestSubscriptions(env, { readOnly: options.capturePreviews === true });
-    const jobs = buildDigestJobsStream(subscriptionRows);
-    const eligibleJobs = eligibleDigestJobsByHold(jobs, shadowHold, ({ job }) => {
-      results.push({
-        sub: "digest:held",
-        kind: job.type === "rollup" ? "rollup" : "subscription",
-        skipped: "shadow-hold",
-        action: "none",
-        sent: false,
-        holdContract: shadowHold.contract,
-      });
-    });
     const enqueue = options.enqueueJobs || ((eligible, enqueueOptions) => enqueueDigestJobs(env, eligible, {
       ...enqueueOptions,
       onBatch: (progress) => reportProgress({
@@ -750,8 +791,31 @@ export async function runAlerts(env, watches = cfg.watches || [], options = {}) 
         enqueued: progress.enqueued,
       }),
     }));
-    enqueued = await enqueue(eligibleJobs, { signal: options.signal });
-    results.push({ mode: "queue", enqueued });
+    // Subscription reads stay outside the queue-send deadline. A slice that
+    // cannot finish the inventory queues one continuation instead of holding
+    // the scheduled step open for every subscriber.
+    const fanout = await advanceDigestQueueFanout(env, {
+      day: today,
+      readOnly: options.capturePreviews === true,
+      readLimit: options.fanoutReadLimit,
+      budgetMs: options.fanoutBudgetMs,
+      shadowHold,
+      signal: options.signal,
+      nowMs: options.nowMs,
+      onHeld: ({ job }) => {
+        results.push({
+          sub: "digest:held",
+          kind: job.type === "rollup" ? "rollup" : "subscription",
+          skipped: "shadow-hold",
+          action: "none",
+          sent: false,
+          holdContract: shadowHold.contract,
+        });
+      },
+      enqueue,
+    });
+    enqueued = fanout.enqueued;
+    results.push({ mode: "queue", enqueued, ...(fanout.continued ? { continued: true } : {}) });
   } else {
     const allSubs = options.skipSubscriptions ? [] : await listDigestSubscriptions(env, { readOnly: options.capturePreviews === true });
     const byEmail = groupSubsByEmail(allSubs);
