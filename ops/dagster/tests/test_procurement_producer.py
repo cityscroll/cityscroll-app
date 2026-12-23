@@ -555,7 +555,7 @@ class OptionalRefreshTest(unittest.TestCase):
             workspace = Path(directory).resolve() / "staging"
             catalog_path = workspace / assets.R2_CATALOG
             catalog_path.parent.mkdir(parents=True)
-            # Own rows: the step is only reached when every dataset is data-store-only.
+            # Own rows, so the test does not depend on the repository catalog.
             catalog_path.write_text(json.dumps({"datasets": [
                 {"dataset_id": dataset_id, "git_commit": False, "paths": [f"site/data/{dataset_id}.json"]}
                 for dataset_id in assets.OPTIONAL_REFRESH_DATASETS.values()
@@ -588,7 +588,9 @@ class OptionalRefreshTest(unittest.TestCase):
                 clock.time.return_value = instant
                 clock.monotonic.return_value = 0
                 for _ in range(2):
-                    self.assertEqual(assets.r2_gap_refresh(context).metadata["step"], "refresh")
+                    with self.assertRaises(Failure) as gap:
+                        assets.r2_gap_refresh(context)
+                    self.assertEqual(gap.exception.metadata["step"].value, "refresh")
             self.assertEqual(cached_before, [False, True])
 
 
