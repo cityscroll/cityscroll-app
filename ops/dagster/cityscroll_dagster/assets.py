@@ -13,7 +13,7 @@ import os
 import subprocess
 import time
 import urllib.request
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 from pathlib import Path
 from typing import Any, Optional
 
@@ -87,6 +87,11 @@ WAREHOUSE_DATA_PR_BUDGET_S = 4 * 60 * 60
 PROCUREMENT_START_MARGIN_S = 15 * 60
 OPTIONAL_REFRESH_CUTOFF_TAG = "cityscroll/optional_refresh_cutoff"
 WAREHOUSE_DATA_PR_DATE_TAG = "cityscroll/warehouse_data_pr_date"
+# A catch-up run repeats a failed scheduled run. When it also rebuilds the
+# cohorts it names that schedule, so the publishers that keep one due slot per
+# schedule tick admit it as that tick. Their own ledger still publishes a tick once.
+CATCH_UP_FOR_TAG = "cityscroll/catch_up_for"
+CATCH_UP_SCHEDULE_TAG = "cityscroll/catch_up_schedule"
 # The delivery tail's retirement gate reads its decision file from this variable.
 RETIREMENT_DECISION_ENV = "CITYSCROLL_RETIREMENT_DECISION"
 # The line the delivery tail prints when the gate verified a retirement.
@@ -282,6 +287,17 @@ def _raise_checkbook_publisher_failure(result: StepResult) -> None:
     _raise_fenced_publisher_failure(result, "Checkbook")
 
 
+def _run_schedule_name(tags: Mapping[str, str]) -> str | None:
+    """Name the schedule a run answers to: its own, or the one a catch-up run repeats."""
+    own = tags.get("dagster/schedule_name")
+    if own:
+        return own
+    # Both halves are needed: which failed run it repeats, and on which clock.
+    if tags.get(CATCH_UP_FOR_TAG):
+        return tags.get(CATCH_UP_SCHEDULE_TAG) or None
+    return None
+
+
 def _maybe_publish_checkbook_head(
     context: AssetExecutionContext,
     workspace: Path,
@@ -304,7 +320,7 @@ def _maybe_publish_checkbook_head(
         tags = context.run.tags or {}
     except Exception:
         tags = getattr(context, "run_tags", None) or {}
-    schedule_name = tags.get("dagster/schedule_name")
+    schedule_name = _run_schedule_name(tags)
     admission = tags.get("cityscroll/admission") or ("scheduled" if schedule_name else "manual")
     run_prefix = "opv" if admission == "operator_verified" else "manual"
     run_key = (
@@ -388,7 +404,7 @@ def _maybe_publish_land_head(
         tags = context.run.tags or {}
     except Exception:
         tags = getattr(context, "run_tags", None) or {}
-    schedule_name = tags.get("dagster/schedule_name")
+    schedule_name = _run_schedule_name(tags)
     admission = tags.get("cityscroll/admission") or ("scheduled" if schedule_name else "manual")
     run_prefix = "opv" if admission == "operator_verified" else "manual"
     run_key = (
@@ -494,7 +510,7 @@ def _maybe_publish_procurement_head(
         tags = context.run.tags or {}
     except Exception:
         tags = getattr(context, "run_tags", None) or {}
-    schedule_name = tags.get("dagster/schedule_name")
+    schedule_name = _run_schedule_name(tags)
     admission = tags.get("cityscroll/admission") or ("scheduled" if schedule_name else "manual")
     run_prefix = "opv" if admission == "operator_verified" else "manual"
     run_key = (
@@ -603,7 +619,7 @@ def _maybe_publish_cohort_head(
         tags = context.run.tags or {}
     except Exception:
         tags = getattr(context, "run_tags", None) or {}
-    schedule_name = tags.get("dagster/schedule_name")
+    schedule_name = _run_schedule_name(tags)
     admission = tags.get("cityscroll/admission") or ("scheduled" if schedule_name else "manual")
     is_operator_verified = admission == "operator_verified"
     if not is_operator_verified and (not schedule_name or admission != "scheduled"):

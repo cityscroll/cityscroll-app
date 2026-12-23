@@ -129,9 +129,9 @@ class CohortPublishScheduledOnlyTest(unittest.TestCase):
         ):
             os.environ.pop(name, None)
 
-    def _run(self, job, *, scheduled: bool):
+    def _run(self, job, *, scheduled: bool, extra_tags: dict[str, str] | None = None):
         stub = StubPublisher(str(self.publisher))
-        tags = {assets.OPTIONAL_REFRESH_CUTOFF_TAG: CUTOFF}
+        tags = {assets.OPTIONAL_REFRESH_CUTOFF_TAG: CUTOFF, **(extra_tags or {})}
         if scheduled:
             tags["dagster/schedule_name"] = SCHEDULE
         with (
@@ -175,6 +175,30 @@ class CohortPublishScheduledOnlyTest(unittest.TestCase):
                         next(_flag(call, "--group") for call in calls if _flag(call, "--group") == group),
                         group,
                     )
+
+    def test_a_catch_up_run_is_offered_as_the_schedule_it_repeats(self) -> None:
+        catch_up = {assets.CATCH_UP_FOR_TAG: "failed-run", assets.CATCH_UP_SCHEDULE_TAG: SCHEDULE}
+        for job, steps in SUBGROUP_JOBS:
+            with self.subTest(job=job.name):
+                stub, result = self._run(job, scheduled=False, extra_tags=catch_up)
+                self.assertTrue(result.success, result.get_step_failure_events())
+                calls = stub.cohort_calls()
+                self.assertEqual(sorted(_flag(call, "--group") for call in calls), sorted(group for _, group in steps))
+                for call in calls:
+                    self.assertEqual(_flag(call, "--admission"), "scheduled")
+                    self.assertEqual(_flag(call, "--schedule"), SCHEDULE)
+
+    def test_half_a_catch_up_claim_stays_a_manual_run(self) -> None:
+        job, steps = SUBGROUP_JOBS[0]
+        for name, tags in (
+            ("no failed run named", {assets.CATCH_UP_SCHEDULE_TAG: SCHEDULE}),
+            ("no schedule named", {assets.CATCH_UP_FOR_TAG: "failed-run"}),
+        ):
+            with self.subTest(name):
+                stub, result = self._run(job, scheduled=False, extra_tags=tags)
+                self.assertTrue(result.success, result.get_step_failure_events())
+                self.assertEqual(stub.cohort_calls(), [])
+                self.assertEqual(self._meta(result, steps[0][0])["reason"], "manual run")
 
 
 if __name__ == "__main__":

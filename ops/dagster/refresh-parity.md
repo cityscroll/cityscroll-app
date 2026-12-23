@@ -85,8 +85,10 @@ read-model rebuild.
 
 When the latest twice-daily run failed, a sensor repeats it before the next
 tick. It starts 10 minutes after the last try when the code has changed, or 45 minutes after it otherwise. It
-runs `catalog_publish_refresh_job` when only that job's steps failed and
-`full_civic_refresh_job` otherwise.
+runs `catalog_publish_refresh_job` when only the gap refresh failed and
+`full_civic_refresh_job` otherwise. The full catch-up run is offered to the
+fenced cohort publishers as the schedule it repeats; the publication-only one
+is not, because it rebuilds no cohort.
 
 The catch-up run gets its own cutoff, 15 minutes before the next procurement
 start, so the gap refresh above runs in it. The sensor makes at most three
