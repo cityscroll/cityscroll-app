@@ -84,7 +84,7 @@ read-model rebuild.
 ## Catch-up after a failed full run
 
 When the latest twice-daily run failed, a sensor repeats it before the next
-tick. It starts once the code has changed, or 45 minutes after the last try. It
+tick. It starts 10 minutes after the last try when the code has changed, or 45 minutes after it otherwise. It
 runs `catalog_publish_refresh_job` when only that job's steps failed and
 `full_civic_refresh_job` otherwise.
 

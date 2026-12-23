@@ -225,6 +225,9 @@ CATCH_UP_FOR_TAG = "cityscroll/catch_up_for"
 CATCH_UP_MAX_ATTEMPTS = 3
 # Unchanged code is retried after this wait, for a failure that was not in the code.
 CATCH_UP_RETRY_WAIT_S = 45 * 60
+# Changed code is retried sooner, but the host syncs every merge, so a change
+# alone must not spend the attempts in a burst.
+CATCH_UP_CHANGED_CODE_WAIT_S = 10 * 60
 # Least time each job needs before the procurement margin.
 CATCH_UP_TIME_NEEDED_S = {
     catalog_publish_refresh_job.name: 30 * 60,
@@ -294,13 +297,16 @@ def _writer_block(instance: DagsterInstance) -> str | None:
 def _trigger_block(last: RunRecord, revision: str, now: float) -> str | None:
     """Hold until the code changed since the last try, or the retry wait passed."""
     recorded = last.dagster_run.tags.get(CODE_REVISION_TAG)
+    waited = now - (last.end_time or last.update_timestamp.timestamp())
+    run_id = last.dagster_run.run_id
     if recorded and recorded != revision:
-        return None
-    ended = last.end_time or last.update_timestamp.timestamp()
-    if now - ended >= CATCH_UP_RETRY_WAIT_S:
+        if waited >= CATCH_UP_CHANGED_CODE_WAIT_S:
+            return None
+        return f"Run {run_id} ended less than {CATCH_UP_CHANGED_CODE_WAIT_S // 60} minutes ago."
+    if waited >= CATCH_UP_RETRY_WAIT_S:
         return None
     why = "The code has not changed since" if recorded else "There is no code revision on"
-    return f"{why} run {last.dagster_run.run_id}, which ended less than {CATCH_UP_RETRY_WAIT_S // 60} minutes ago."
+    return f"{why} run {run_id}, which ended less than {CATCH_UP_RETRY_WAIT_S // 60} minutes ago."
 
 
 def _time_block(job_name: str, cutoff: float, now: float) -> str | None:
@@ -324,7 +330,7 @@ def _catch_up_job_name(instance: DagsterInstance, slot_run_id: str) -> str:
     jobs=[catalog_publish_refresh_job, full_civic_refresh_job],
     minimum_interval_seconds=60,
     default_status=DefaultSensorStatus.RUNNING,
-    description="Repeat a failed scheduled full refresh once the code changed or 45 minutes passed, up to three times.",
+    description="Repeat a failed scheduled full refresh 10 minutes after a code change or 45 minutes after the last try, up to three times.",
 )
 def catch_up_after_failed_full_refresh(context: SensorEvaluationContext) -> RunRequest | SkipReason:
     # Every evaluation reads the run history afresh and keeps no cursor, so a

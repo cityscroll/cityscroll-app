@@ -132,7 +132,7 @@ class CatchUpSensorTest(unittest.TestCase):
         self.add_slot()
         self.assert_skips(self.evaluate("07:40"), "code has not changed")
 
-    def test_changed_code_starts_the_publication_tail_at_once(self) -> None:
+    def test_changed_code_starts_the_publication_tail_after_ten_minutes(self) -> None:
         slot = self.add_slot()
         request = self.assert_requests(self.evaluate("07:40", revision="new"), TAIL_JOB)
         self.assertEqual(request.run_key, f"catch-up:{slot}:1")
@@ -141,6 +141,12 @@ class CatchUpSensorTest(unittest.TestCase):
         self.assertEqual(
             float(request.tags[OPTIONAL_REFRESH_CUTOFF_TAG]), at("12:15") - PROCUREMENT_START_MARGIN_S,
         )
+
+    def test_changed_code_still_waits_ten_minutes_after_the_last_try(self) -> None:
+        # The host syncs every merge, so a change alone must not spend the attempts in a burst.
+        self.add_slot()
+        self.assert_skips(self.evaluate("07:39:59", revision="new"), "less than 10 minutes ago")
+        self.assert_requests(self.evaluate("07:40", revision="new"), TAIL_JOB)
 
     def test_same_code_is_retried_after_45_minutes(self) -> None:
         self.add_slot()

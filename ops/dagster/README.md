@@ -51,8 +51,8 @@ The sensor `catch_up_after_failed_full_refresh` looks at the latest run of
 a catch-up run in the same window instead of leaving the gap until the next
 tick. It is on by default.
 
-**When it starts.** At once when the code differs from what the last try
-recorded, otherwise 45 minutes after the last try ended. The code revision
+**When it starts.** Ten minutes after the last try ended when the code differs
+from what that try recorded, otherwise 45 minutes after it ended. The code revision
 covers the installed `cityscroll_dagster` sources and the commit of the staging
 checkout, so any merge the host has synced counts as a change. The checkout is
 also synced by the refresh itself, so a failed run that moved it to a newer
