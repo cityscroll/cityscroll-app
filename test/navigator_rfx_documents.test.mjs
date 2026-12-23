@@ -338,6 +338,35 @@ test("bounded HTTP rejects declared and streamed oversize bodies before admissio
   assert.equal(streamed.failure.type, "oversize_streamed");
 });
 
+test("bounded HTTP retries a dropped connection once and reports a second drop as a failure", async () => {
+  let calls = 0;
+  const recovered = await boundedHttpGet("https://public.example/document", {
+    retryPauseMs: 0,
+    fetchImpl: async () => {
+      calls += 1;
+      if (calls === 1) throw new TypeError("fetch failed");
+      return new Response("%PDF");
+    },
+  });
+  assert.equal(calls, 2);
+  assert.equal(recovered.ok, true);
+  assert.equal(recovered.bytes.toString("utf8"), "%PDF");
+
+  let attempts = 0;
+  const dropped = await boundedHttpGet("https://public.example/document", {
+    retryPauseMs: 0,
+    fetchImpl: async () => {
+      attempts += 1;
+      throw new TypeError("fetch failed");
+    },
+  });
+  assert.equal(attempts, 2);
+  assert.equal(dropped.ok, false);
+  assert.equal(dropped.failure.type, "http_error");
+  assert.equal(dropped.failure.status, null);
+  assert.equal(dropped.failure.reason, "network_error");
+});
+
 test("an unknown rfp_id fails before any request and produces no shard", async () => {
   let requests = 0;
   const run = await runObservation({
