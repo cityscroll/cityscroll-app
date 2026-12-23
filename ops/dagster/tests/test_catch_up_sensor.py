@@ -333,7 +333,7 @@ class CodeRevisionTest(unittest.TestCase):
 
     def git(self, *args: str, cwd: Path | None = None) -> str:
         return subprocess.check_output(
-            ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args], cwd=cwd or self.repo, text=True,
+            ["git", "-c", "user.name=t", "-c", "user.email=t", *args], cwd=cwd or self.repo, text=True,
         ).strip()
 
     def commit(self) -> None:
