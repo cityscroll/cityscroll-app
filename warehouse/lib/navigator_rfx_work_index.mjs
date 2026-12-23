@@ -218,6 +218,7 @@ function decideSection({ shard, row, section, extractions, maxAddendum }) {
       anchor: String(section.anchor || ""),
       text: published,
       text_sha256: sha256Hex(published),
+      ...(pages.some((page) => extraction.ocr_applied_pages?.includes(page.page_number)) ? { text_source: "ocr" } : {}),
       revision: {
         round_label: subjectRound,
         document_id: String(row.document_id),
