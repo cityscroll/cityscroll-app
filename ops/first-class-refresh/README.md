@@ -229,6 +229,39 @@ schedules, or incidents. A pull-request checkout never deactivates a trigger.
 A missing or unreadable decision keeps the hosted refresh scheduled and records
 a warning. Only a verified decision sets deactivate to true.
 
+### Assemble on the installed service
+
+Use the persisted Data audit decision (directly or under `decision`) and the
+installed delivery record for the same rollout. The delivery JSON supplies
+`workspace: "deployed"`, positive integer `attempt`, `executions`, `cohorts`
+and `production` in the [planner's format](../../tools/schedule_retirement.mjs).
+Include one completed scheduled execution per manifest pair with an installed
+source, warehouse writer and unexpired UTC authorization. Each proven cohort
+names its public repository hook and data PR path. Production must record
+workflow presence, installation, a single fire, `dataOnlyAppDeploy: false`
+and the merged revision. The command derives `receiptsVerified` from the
+Pages and Worker deployment-health artifacts for that revision.
+
+```sh
+node tools/schedule_retirement.mjs --installed --assemble \
+  --audit "$AUDIT" --delivery "$DELIVERY" --pages "$PAGES" --worker "$WORKER" \
+  --output ops/first-class-refresh/retirement.v1.json
+```
+
+The command creates a new file only after validation. Review the projected
+fields for publication and commit only that file through an owner-approved
+pull request. It contains the decision and the manifest with explicit
+`warehouse-job` transfers for `contracts-payments` and `resident-datasets`.
+Keep the baseline manifest for fallback. Never commit the source receipts.
+
+After the reviewed revision is installed, set `CITYSCROLL_RETIREMENT_DECISION`
+to `ops/first-class-refresh/retirement.v1.json` in the hosted repository
+variables and the installed warehouse and legacy hook environments. Each
+checkout resolves the path from its own root. Acquisition and publication
+recheck the transfers against the baseline. Clear the settings together to
+restore defaults. Expired authorization also retains defaults, so renew through
+review before the earliest expiry.
+
 ## Installing the scheduled job
 
 `com.cityscroll.first-class-refresh.plist` and `run-warehouse-refresh.sh` are a

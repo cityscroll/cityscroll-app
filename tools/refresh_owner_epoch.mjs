@@ -329,7 +329,7 @@ function readManifest(file) {
   }
 }
 
-function main(argv) {
+async function main(argv) {
   let entry = null;
   let phase = "acquire";
   let manifestPath = DEFAULT_MANIFEST_PATH;
@@ -352,7 +352,13 @@ function main(argv) {
     else if (arg === "--attempt") attempt = Number(argv[++i]);
     else throw new Error(`unknown argument ${arg}`);
   }
-  const manifest = readManifest(manifestPath);
+  let manifest = readManifest(manifestPath);
+  if (manifest && manifestPath === DEFAULT_MANIFEST_PATH && process.env.CITYSCROLL_RETIREMENT_DECISION) {
+    // Both acquisition and publication recheck the decision, including expiry.
+    const { evaluateWorkflowGate } = await import("./schedule_retirement.mjs");
+    const gate = evaluateWorkflowGate({ env: process.env });
+    if (gate.deactivate) manifest = gate.owners;
+  }
   let ticket = null;
   if (ticketFile) {
     try {
@@ -370,10 +376,8 @@ function main(argv) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  try {
-    process.exitCode = main(process.argv.slice(2));
-  } catch (error) {
+  main(process.argv.slice(2)).then((code) => { process.exitCode = code; }).catch((error) => {
     console.error(error.message);
     process.exitCode = 4;
-  }
+  });
 }

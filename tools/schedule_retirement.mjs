@@ -2,11 +2,13 @@
 // Consume a verified retirement decision before any hosted schedule is skipped.
 // A pull-request checkout never deactivates a trigger. Missing or rejected
 // evidence leaves the shipped schedules and writers exactly as they are.
-import { appendFileSync, readFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { loadManifest, DEFAULT_MANIFEST_PATH } from "./refresh_owner_epoch.mjs";
+import { isDeepStrictEqual } from "node:util";
+import { reconcileDeploymentHealth, DEPLOYMENT_RECONCILIATION_COMPLETE } from "./deployment_health_receipt.mjs";
+import { transferMember, loadManifest, DEFAULT_MANIFEST_PATH } from "./refresh_owner_epoch.mjs";
 
 export const SCHEMA = "cityscroll.schedule_retirement.v1";
 export const DECISION_SCHEMA = "cityscroll.retirement_decision.v1";
@@ -32,7 +34,7 @@ const SURFACE_LABELS = Object.freeze({
 // them is evaluated as a pull-request workspace whatever the file declares.
 const PROPOSED_CODE_EVENTS = new Set(["pull_request", "pull_request_target", "merge_group"]);
 export const VERIFY_COMMANDS = Object.freeze([
-  "node --test test/schedule_retirement.test.mjs",
+  "node --test test/schedule_retirement.test.mjs test/refresh_owner_epoch.test.mjs",
   "node tools/schedule_retirement.mjs --verify",
 ]);
 export const REVERSAL_COMMANDS = Object.freeze([
@@ -188,6 +190,86 @@ export function planRetirement(input = {}, manifest = null) {
   };
 }
 
+// A single reviewed file carries the decision and both epoch changes. Rebuild
+// the manifest from the checkout so the file cannot replace unrelated owners.
+export function transferredManifest(manifest) {
+  let next = loadManifest(manifest);
+  for (const member of ["contracts-payments", "resident-datasets"]) {
+    const row = next.members.find((item) => item.id === member);
+    if (row?.owner !== "legacy" || row.retained_owner !== "legacy" || row.transfer) {
+      throw new Error("unexpected prior owner");
+    }
+    const result = transferMember(next, { explicit: true, member, to: "warehouse", entries: ["warehouse-job"] });
+    if (!result.ok) throw new Error(result.code);
+    next = result.manifest;
+  }
+  return next;
+}
+
+function publicPath(value) {
+  return typeof value === "string" && /^[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)+$/.test(value)
+    && !value.split("/").some((part) => part.startsWith("."));
+}
+
+function validateDelivery({ executions, cohorts, production }, pairs) {
+  if (executions.length !== pairs.length || executions.some((row) =>
+    row.writer !== "warehouse" || (row.writers != null && !isDeepStrictEqual(row.writers, [row.writer])) ||
+    (row.appRevision != null && row.appRevision !== production.revision))) throw new Error("execution_mismatch");
+  if (cohorts.some(({ id, proven, hook, dataPrPath }) => proven !== true ||
+      !/^[a-z0-9-]+$/.test(id) || !publicPath(hook) || !publicPath(dataPrPath)) ||
+      new Set(cohorts.map(({ id }) => id)).size !== cohorts.length) throw new Error("invalid_cohort");
+}
+
+export function assembleRetirement({ audit, delivery, receipts, manifest, asOf }) {
+  const decision = audit.decision ?? audit;
+  const { attempt, executions, cohorts, production } = delivery;
+  if ([audit, decision, delivery, production, ...receipts].some((row) =>
+    !row || row.fixture || row.merge || row.ok === false || row.retryPending ||
+    (row.workspace != null && row.workspace !== "deployed"))) throw new Error("not_installed");
+  if (delivery.workspace !== "deployed" || production.dataOnlyAppDeploy !== false || production.receiptsVerified === false ||
+      receipts.length !== 2 || reconcileDeploymentHealth({
+        mergedSourceSha: production.revision, receipts, observedAt: asOf,
+      }).status !== DEPLOYMENT_RECONCILIATION_COMPLETE) throw new Error("receipts_unverified");
+  const input = {
+    decision, workspace: "deployed", attempt, asOf, executions, cohorts,
+    production: { ...production, receiptsVerified: true },
+  };
+  const plan = planRetirement(input, manifest);
+  if (!plan.deactivate) throw new Error(plan.condition);
+  validateDelivery(input, plan.pairs);
+
+  // Project only public gate fields. Never copy raw audit or provider payloads.
+  const { schema, ok, ready, resumed, retires, applied, writes } = decision;
+  const { workflow, installed, fires, dataOnlyAppDeploy, revision } = production;
+  return {
+    workspace: "deployed", attempt, asOf,
+    decision: { schema, ok, ready, resumed, retires, applied, writes },
+    executions: executions.map(({ clock, group, admission, status, installed, source, authorized_until, writer }) =>
+      ({ clock, group, admission, status, installed, source, authorized_until, writer })),
+    cohorts: cohorts.map(({ id, proven, hook, dataPrPath }) => ({ id, proven, hook, dataPrPath })),
+    production: { workflow, installed, fires, dataOnlyAppDeploy, revision, receiptsVerified: true },
+    owners: transferredManifest(manifest),
+  };
+}
+
+function assembleInstalled(args) {
+  if (!args.includes("--installed") || process.env.CI || process.env.GITHUB_ACTIONS ||
+      PROPOSED_CODE_EVENTS.has(process.env.GITHUB_EVENT_NAME)) throw new Error("installed workspace required");
+  const receipt = (name) => {
+    const file = flagValue(args, name);
+    if (!file) throw new Error("missing " + name);
+    try { return readJson(file); } catch { throw new Error("unreadable " + name); }
+  };
+  const input = assembleRetirement({
+    audit: receipt("--audit"), delivery: receipt("--delivery"),
+    receipts: [receipt("--pages"), receipt("--worker")],
+    manifest: readJson(DEFAULT_MANIFEST_PATH), asOf: new Date().toISOString(),
+  });
+  const output = flagValue(args, "--output");
+  if (!output) throw new Error("missing --output");
+  writeFileSync(output, JSON.stringify(input, null, 2) + "\n", { flag: "wx" });
+}
+
 export function journal(plan) {
   return {
     schema: JOURNAL_SCHEMA,
@@ -239,7 +321,7 @@ function flagValue(args, name) {
 // pull-request workspace, or a plan that does not remove this surface's
 // trigger. A warning is returned only when a named decision could not be
 // evaluated, so a quiet default stays quiet.
-export function evaluateWorkflowGate({ args = [], env = {}, read = readJson, root = ROOT } = {}) {
+export function evaluateWorkflowGate({ args = [], env = {}, read = readJson, root = ROOT, now = Date.now() } = {}) {
   const requested = flagValue(args, "--surface");
   const surface = requested === undefined ? "hosted" : requested;
   const label = SURFACE_LABELS[surface] || "schedule";
@@ -255,9 +337,20 @@ export function evaluateWorkflowGate({ args = [], env = {}, read = readJson, roo
     const input = read(path.resolve(root, decisionPath));
     if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("decision is not an object");
     if (input.workspace == null || PROPOSED_CODE_EVENTS.has(env.GITHUB_EVENT_NAME)) input.workspace = "pull_request";
-    const plan = planRetirement(input);
+    const manifest = readJson(DEFAULT_MANIFEST_PATH);
+    const plan = planRetirement(input, manifest);
+    if (plan.deactivate) {
+      validateDelivery(input, plan.pairs);
+      if (!Number.isFinite(now) || stamp(input.asOf) > now || bindExecutions(plan.pairs, input.executions, now)) {
+        return retained({ warning: "expired or future decision" });
+      }
+      if (!isDeepStrictEqual(input.owners, transferredManifest(manifest))) {
+        return retained({ warning: "owner transfer mismatch" });
+      }
+    }
     return retained({
       plan,
+      owners: plan.deactivate ? input.owners : null,
       deactivate: plan.deactivate === true && Array.isArray(plan.removed) && plan.removed.includes(trigger),
     });
   } catch (error) {
@@ -282,7 +375,13 @@ function warnEvaluation(message) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
-  if (args.includes("--apply") && !args.includes("--decision")) {
+  if (args.includes("--assemble")) {
+    try { assembleInstalled(args); }
+    catch (error) {
+      console.error("Retirement refused:", error.code || error.message);
+      process.exitCode = 1;
+    }
+  } else if (args.includes("--apply") && !args.includes("--decision")) {
     emitDeactivate(false);
     console.error(JSON.stringify(journal(shell({ condition: "pr_workspace" }))));
     process.exitCode = 0;
