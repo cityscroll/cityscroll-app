@@ -5388,21 +5388,11 @@
           "method": "within_budget",
           "unit": "ms",
           "input_digest": "8aa331bf80d6021ab666762b408d4391d6adbaa2ae1edc147ec50cd7b5f796f3",
-          "revisions": {
-            "candidate": "convoy/app-digest-fanout-deadline"
-          },
-          "engine_counts": {
-            "javascript": 1
-          },
+          "revisions": { "candidate": "convoy/app-digest-fanout-deadline" },
+          "engine_counts": { "javascript": 1 },
           "errors": 0,
           "peak_memory": 0.492,
-          "samples": [
-            22.548125000000027,
-            4.895458000000019,
-            15.694666999999981,
-            12.010000000000048,
-            1.7414170000000126
-          ],
+          "samples": [22.548125000000027, 4.895458000000019, 15.694666999999981, 12.010000000000048, 1.7414170000000126],
           "median": 12.010000000000048
         }
       },
@@ -5430,21 +5420,11 @@
           "method": "within_budget",
           "unit": "ms",
           "input_digest": "8aa331bf80d6021ab666762b408d4391d6adbaa2ae1edc147ec50cd7b5f796f3",
-          "revisions": {
-            "candidate": "convoy/app-digest-fanout-deadline"
-          },
-          "engine_counts": {
-            "javascript": 1
-          },
+          "revisions": { "candidate": "convoy/app-digest-fanout-deadline" },
+          "engine_counts": { "javascript": 1 },
           "errors": 0,
           "peak_memory": 0.438,
-          "samples": [
-            0.9284999999999854,
-            0.31991699999997536,
-            0.17641699999995808,
-            0.4259999999999877,
-            0.34358399999996436
-          ],
+          "samples": [0.9284999999999854, 0.31991699999997536, 0.17641699999995808, 0.4259999999999877, 0.34358399999996436],
           "median": 0.34358399999996436
         }
       },
@@ -5472,21 +5452,11 @@
           "method": "within_budget",
           "unit": "ms",
           "input_digest": "8aa331bf80d6021ab666762b408d4391d6adbaa2ae1edc147ec50cd7b5f796f3",
-          "revisions": {
-            "candidate": "convoy/app-digest-fanout-deadline"
-          },
-          "engine_counts": {
-            "javascript": 1
-          },
+          "revisions": { "candidate": "convoy/app-digest-fanout-deadline" },
+          "engine_counts": { "javascript": 1 },
           "errors": 0,
           "peak_memory": 0.81,
-          "samples": [
-            15.961792000000003,
-            1.9676249999999982,
-            2.770333999999991,
-            2.5483339999999544,
-            4.5017500000000155
-          ],
+          "samples": [15.961792000000003, 1.9676249999999982, 2.770333999999991, 2.5483339999999544, 4.5017500000000155],
           "median": 2.770333999999991
         }
       },
