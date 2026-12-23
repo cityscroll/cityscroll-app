@@ -69,6 +69,11 @@ tree under `.artifacts/` via `--summary-out`.
 `site/data/procurement_documents.json` and its per-solicitation shards under
 `site/data/procurement_documents/` carry the read-only document summaries and
 verbatim page-cited clauses read by WinCityWork Live's Plain language screen.
+They are published to the data store and are not committed to Git, so a
+checkout has no copy. The two builders that write a committed file from the
+manifest (`tools/build_batch_precompute_snapshots.mjs --money-open-solicitations-only`
+and `tools/enrich_vendor_product_space.mjs`) read the release production serves
+and record its release id and manifest SHA-256 in what they write.
 It is registered as `open-procurement-documents` with
 `hosted_refresh_required: false` on the same warehouse-backed rail as
 `open-notice-document-listings` (because downloading public PASSPort PDFs hits
