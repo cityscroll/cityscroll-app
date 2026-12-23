@@ -480,4 +480,7 @@ git -c pack.threads=1 -c pack.windowMemory=128m -c pack.packSizeLimit=256m push 
 WAREHOUSE_REFRESH_KEEP_PREDECESSORS="$failed" \
   bash tools/open_warehouse_refresh_pr.sh "${ref#refs/heads/}" "$base" "$prefix"
 "$node" tools/check_unmerged_refresh_pr.mjs || echo "The unmerged refresh check could not finish." >&2
+if [ "$failed" != 0 ]; then
+  echo "The data pull request was opened with at least one dataset left on its prior generation; the lines above name it." >&2
+fi
 exit "$failed"

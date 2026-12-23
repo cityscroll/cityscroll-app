@@ -835,6 +835,9 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     const first = invokeDaily("first");
     assert.equal(first.status, 1, first.stderr);
     assert.match(first.stderr, /incomplete for agency-procurement-history/);
+    // The step that runs this tail reports its last error line: say that a
+    // pull request was opened, so a partial night is not read as a missed one.
+    assert.match(first.stderr.trim().split("\n").at(-1), /pull request was opened with at least one dataset left on its prior generation/);
     assert.equal(readFileSync(rebuildPath, "utf8"), `${browserPython}:${hostPath}`);
     assert.equal(readFileSync(acquisitionPath, "utf8"), hostPath);
     const dataCommit = `origin/${branch}`;
