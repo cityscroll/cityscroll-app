@@ -2892,52 +2892,6 @@
     {
       "schema": "cityscroll.compute-policy-exception.v1",
       "path": "tools/refresh_open_procurement_documents.mjs",
-      "symbol": "textLayerRows",
-      "owner": "procurement-records",
-      "input_scale": {
-        "max_rows": 300,
-        "unit": "document rows in one notice shard, 30 facts and events each"
-      },
-      "budget": {
-        "value": 2,
-        "unit": "ms"
-      },
-      "rationale": "Dropping OCR-read items from one shard's rows is a single pass over that shard before the comparison with the published copy. It runs in the scheduled offline document refresh, never on a resident read. Five samples over 300 rows of 30 items had a median near 0.2 ms.",
-      "evidence": {
-        "schema": "cityscroll.compute-policy-evidence.v1",
-        "measurement": {
-          "method": "within_budget",
-          "unit": "ms",
-          "input_digest": "296fb9c7e2ed79234f1236a328dcbe0e87867e07ea2668dcd2f5ceafd4cf9de9",
-          "revisions": {
-            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
-            "candidate": "procurement-ocr-backfill"
-          },
-          "engine_counts": {
-            "javascript": 1
-          },
-          "errors": 0,
-          "peak_memory": {
-            "value": 28.535,
-            "unit": "MB RSS"
-          },
-          "samples": [
-            0.2396249999999327,
-            0.5832500000000209,
-            0.2007090000000744,
-            0.19279200000005403,
-            0.19787499999995362
-          ],
-          "median": 0.2007090000000744
-        }
-      },
-      "evidence_digest": "d707330578a2a0abded52e25ee946a1e1d86a960b9fad514ac4c0c294017ce69",
-      "expires_at": "2027-12-31",
-      "code_digest": "24a83ad58a22ea3d50240eb7c458d1a8a6fd8094e1254294ae8046ff77984c52"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "tools/refresh_open_procurement_documents.mjs",
       "symbol": "refreshOpenProcurementDocuments",
       "owner": "procurement-records",
       "input_scale": {
@@ -2948,38 +2902,38 @@
         "value": 150,
         "unit": "ms"
       },
-      "rationale": "The refresh orchestrates download, extraction, OCR and publication for a capped list of open notices; its loops walk that list and each notice's documents. It runs in the scheduled offline document refresh, never on a resident read. Five cold-staging samples over 10 notices and 200 scanned pages had a median near 34 ms; download, PDF text and OCR engine time are external and not counted.",
+      "rationale": "The refresh orchestrates download, extraction, OCR and publication for a capped list of open notices; its loops walk that list and each notice's documents. It runs in the scheduled offline document refresh, never on a resident read. Five cold-staging samples over 10 notices and 200 scanned pages had a median near 74 ms on a loaded machine; download, PDF text and OCR engine time are external and not counted.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "ab3d12cafaf3e4f40048bcfb30ff1a596b72c494c2ba947b1ed2d6bc321710af",
+          "input_digest": "b43859a36504d64137dfe92e4d81dff1ce7c850e3db370629f96cd5e81f58509",
           "revisions": {
-            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
-            "candidate": "procurement-ocr-backfill"
+            "incumbent": "origin/main@fd4560a2df5ca1e997973960f64cf3f5b4d2b40a",
+            "candidate": "procurement-ocr-backfill@c63508436025bff63afb844059ae65aef7fb7f49"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 69.821,
+            "value": 65.141,
             "unit": "MB RSS"
           },
           "samples": [
-            34.41520800000001,
-            34.24370799999997,
-            33.30479199999991,
-            36.07616699999994,
-            34.77316599999995
+            49.21858400000002,
+            53.64491700000002,
+            96.71425000000005,
+            83.36824999999999,
+            74.17054099999996
           ],
-          "median": 34.41520800000001
+          "median": 74.17054099999996
         }
       },
-      "evidence_digest": "02d34a62788cd67e6180d5284163c6f857d61953a1931310654bf752e131ef38",
+      "evidence_digest": "02e80bc759f76dee03a5e83ff3982d84eedc3277c4778fe0d654a1cf1b82adb8",
       "expires_at": "2027-12-31",
-      "code_digest": "be66619809f4b64f132b042b4cba4a08942d54e36e5708101f85e3ae0c453bc9"
+      "code_digest": "0af6e88883c81ca6c218ced05435c488d76d408366216bc1f9dcce3fa91da800"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2994,38 +2948,38 @@
         "value": 150,
         "unit": "ms"
       },
-      "rationale": "The refresh command reaches the selective OCR helper once per scanned document, bounded by the per-document page cap and the per-run OCR time budget. It runs in the scheduled offline document refresh, never on a resident read. Five cold-staging samples of the whole refresh with OCR enabled over 10 notices and 200 scanned pages had a median near 34 ms.",
+      "rationale": "The refresh command reaches the selective OCR helper once per scanned document, bounded by the per-document page cap and the per-run OCR time budget. It runs in the scheduled offline document refresh, never on a resident read. Five cold-staging samples of the whole refresh with OCR enabled over 10 notices and 200 scanned pages had a median near 52 ms on a loaded machine.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "0c56e9ac3fbd2014674938022a8b7cb8bff5a8d981891c666cd4f3f62260a281",
+          "input_digest": "b43859a36504d64137dfe92e4d81dff1ce7c850e3db370629f96cd5e81f58509",
           "revisions": {
-            "incumbent": "origin/main@1458b94e61964f6e7698c2298eb7ad3d46f822ac",
-            "candidate": "procurement-ocr-backfill"
+            "incumbent": "origin/main@fd4560a2df5ca1e997973960f64cf3f5b4d2b40a",
+            "candidate": "procurement-ocr-backfill@c63508436025bff63afb844059ae65aef7fb7f49"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 70.04,
+            "value": 65,
             "unit": "MB RSS"
           },
           "samples": [
-            34.19466700000021,
-            33.94987500000002,
-            34.84620799999993,
-            33.91579200000001,
-            34.93895900000007
+            52.206458999999995,
+            53.10887499999998,
+            53.44120799999996,
+            48.75645800000001,
+            45.55404200000004
           ],
-          "median": 34.19466700000021
+          "median": 52.206458999999995
         }
       },
-      "evidence_digest": "c03beff6bd7f0c5855c289a669bd952d79100137060677d9d0f5692bd9d5b0c2",
+      "evidence_digest": "343e160774afa15a5418647894f421946d2e1ffa22e7b129a91430fe00557192",
       "expires_at": "2027-12-31",
-      "code_digest": "37e687295be8b9a2873b94d92947d1a112a7a206baa3cc138abf7a71323da7cc"
+      "code_digest": "3b449bb9c984063cbc367bfe32ace2e90b098e9213739f4c6667be0df1deef07"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
