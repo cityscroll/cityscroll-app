@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Map a public procurement group descriptor to freshness vintages for members
-// Git no longer publishes. When nothing is retired, this writes {} and does
-// not fetch. A fetch that fails writes {} so the freshness gate keeps the
-// tracked file's vintage instead of inventing one.
+// Git no longer publishes, and read the served vintage of each catalog artifact
+// production serves from the data store. When there is nothing to read, this
+// writes {} and does not fetch. A fetch that fails writes {} so the freshness
+// gate keeps the tracked file's vintage instead of inventing one.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -45,6 +46,34 @@ function servedReleaseTargets(r2Registry, sourceContracts) {
     }));
 }
 
+// The catalog dataset that still commits to Git and publishes this path, if any.
+function committedDatasetId(r2Registry, path) {
+  const entry = (r2Registry?.datasets || [])
+    .find((dataset) => dataset.git_commit !== false && (dataset.paths || []).includes(path));
+  return entry ? entry.dataset_id : null;
+}
+
+// A catalog dataset that still commits to Git is published to the data store as
+// well, and production serves that release. Its report line takes the served
+// vintage when the served file verifies, and keeps the checkout copy otherwise.
+function committedServedTargets(r2Registry, sourceContracts) {
+  const targets = [];
+  for (const artifact of sourceContracts?.first_class_artifacts || []) {
+    const path = artifact.public_artifact_path;
+    if (artifact.freshness_source === "served_release" || typeof path !== "string") continue;
+    const datasetId = committedDatasetId(r2Registry, path);
+    if (!datasetId) continue;
+    targets.push({
+      id: artifact.id,
+      datasetId,
+      path: path.startsWith("site/") ? path.slice("site".length) : path,
+      vintageFields: artifact.vintage_fields,
+      populationFields: artifact.population_fields,
+    });
+  }
+  return targets;
+}
+
 export function servedVintageOverrides(view, r2Registry) {
   const policies = retiredMemberPolicies(r2Registry);
   const overrides = {};
@@ -78,6 +107,32 @@ function servedReleaseMatches(target, plane, release) {
   return false;
 }
 
+// The served file's vintage, accepted only when the response names this
+// dataset's release and its bytes match the digest the data plane published.
+async function readServedArtifact(target, origin, fetchImpl) {
+  try {
+    const response = await fetchImpl(new URL(target.path, origin).href, {
+      signal: AbortSignal.timeout(20_000),
+      cache: "no-store",
+      redirect: "error",
+    });
+    const release = response.headers.get("x-cityscroll-data-release");
+    if (!response.ok || !servedReleaseMatches(target, response.headers.get("x-cityscroll-data-plane"), release)) return null;
+    const bytes = Buffer.from(await response.arrayBuffer());
+    const digest = createHash("sha256").update(bytes).digest("hex");
+    // HTTP compression may weaken the ETag in transit while JSON decoding
+    // returns the original bytes. The digest itself must still match.
+    const etag = response.headers.get("etag")?.replace(/^W\//, "");
+    if (etag !== `"${digest}"`) return null;
+    const payload = JSON.parse(bytes.toString("utf8"));
+    const vintage = vintageFrom(payload, target.vintageFields);
+    if (!vintage) return null;
+    return { vintage, population: populationSize(payload, target.populationFields), release, sha256: digest };
+  } catch {
+    return null;
+  }
+}
+
 export async function collectServedVintages({ r2Registry, sourceContracts = null, origin = DEFAULT_ORIGIN, fetchImpl }) {
   const overrides = {};
   let fetched = false;
@@ -95,32 +150,18 @@ export async function collectServedVintages({ r2Registry, sourceContracts = null
       // Group vintage omitted. Members keep the tracked vintage.
     }
   }
+  const served = [];
   for (const target of servedReleaseTargets(r2Registry, sourceContracts)) {
-    try {
-      const response = await fetchImpl(new URL(target.path, origin).href, {
-        signal: AbortSignal.timeout(20_000),
-        cache: "no-store",
-        redirect: "error",
-      });
-      const release = response.headers.get("x-cityscroll-data-release");
-      if (!response.ok || !servedReleaseMatches(target, response.headers.get("x-cityscroll-data-plane"), release)) continue;
-      const bytes = Buffer.from(await response.arrayBuffer());
-      const digest = createHash("sha256").update(bytes).digest("hex");
-      // HTTP compression may weaken the ETag in transit while JSON decoding
-      // returns the original bytes. The digest itself must still match.
-      const etag = response.headers.get("etag")?.replace(/^W\//, "");
-      if (etag !== `"${digest}"`) continue;
-      const payload = JSON.parse(bytes.toString("utf8"));
-      const vintage = vintageFrom(payload, target.vintageFields);
-      const population = populationSize(payload, target.populationFields);
-      if (vintage && population != null) {
-        overrides[target.id] = { vintage, population, release, sha256: digest };
-        fetched = true;
-      }
-    } catch {
-      // Omit the artifact. A served-release gate fails closed without a vintage.
-    }
+    // A missing entry omits the artifact. A served-release gate fails closed without a vintage.
+    const read = await readServedArtifact(target, origin, fetchImpl);
+    if (read?.population != null) served.push([target.id, read]);
   }
+  for (const target of committedServedTargets(r2Registry, sourceContracts)) {
+    const read = await readServedArtifact(target, origin, fetchImpl);
+    if (read) served.push([target.id, read.vintage]);
+  }
+  Object.assign(overrides, Object.fromEntries(served));
+  if (served.length) fetched = true;
   return { fetched, overrides };
 }
 
