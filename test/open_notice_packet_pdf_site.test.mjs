@@ -281,6 +281,8 @@ test("coverage counts the packet contribution, the net gain and every rejection"
     state: "measured",
     unavailable_reason: null,
     digests_generated_at: "2026-11-17T06:00:00.000Z",
+    release_id: null,
+    manifest_sha256: null,
     notices_with_digest: 5,
     notices_with_packet_site: 4,
     contributed: 2,
@@ -331,7 +333,7 @@ test("manifest reader accepts only the procurement read-model schema and never t
   assert.equal(ok.generatedAt, "2026-11-17T06:00:00.000Z");
 });
 
-test("the builder reads a local manifest only, and classifies absent and broken files", async () => {
+test("the builder reads a named local manifest without a fetch, and classifies absent and broken files", async () => {
   await withTempDir("packet-site-manifest", async (dir) => {
     assert.equal((await readPacketSiteDigests(path.join(dir, "missing.json"))).unavailableReason, "procurement_documents_unavailable");
     const broken = path.join(dir, "broken.json");
