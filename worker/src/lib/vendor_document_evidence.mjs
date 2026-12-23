@@ -244,14 +244,22 @@ async function councilFundingForVendor(readFile, stem) {
   return mine.length ? councilFundingForRows(mine) : null;
 }
 
-export async function readVendorEvidence(readFile, stem, { contractIds, names, categories }) {
-  const [payments, register, contributions, indexedCategories, lobbying, councilFunding] = await Promise.all([
+export async function readVendorPublicRecords(readFile, stem) {
+  const [lobbying, councilFunding] = await Promise.all([
+    lobbyingForVendor(readFile, stem),
+    councilFundingForVendor(readFile, stem),
+  ]);
+  if (!lobbying && !councilFunding) return null;
+  return { lobbying, council_funding: councilFunding };
+}
+
+export async function readVendorEvidence(readFile, stem, { contractIds, names, categories, publicRecords = false }) {
+  const [payments, register, contributions, indexedCategories, records] = await Promise.all([
     readFile(PAYMENT_ANALYTICAL_PROJECTION_URL).then((doc) => vendorPayments(doc, stem, contractIds)).catch(() => null),
     readFile("data/doing_business_warehouse_lookup.json").then((doc) => doingBusiness(doc, stem)).catch(() => null),
     readFile("data/official_cfb_influence_lookup.json").then((doc) => campaignFinance(doc, stem, names)).catch(() => null),
     categories?.length ? [] : checkbookCategories(readFile, stem).catch(() => []),
-    lobbyingForVendor(readFile, stem),
-    councilFundingForVendor(readFile, stem),
+    publicRecords ? readVendorPublicRecords(readFile, stem) : null,
   ]);
   return {
     schema: VENDOR_EVIDENCE_SCHEMA,
@@ -260,7 +268,6 @@ export async function readVendorEvidence(readFile, stem, { contractIds, names, c
     mwbe_categories: [...new Set([...(categories || []), ...indexedCategories].filter(Boolean))].sort(),
     doing_business: register,
     campaign_finance: contributions,
-    lobbying,
-    council_funding: councilFunding,
+    ...(records ? { lobbying: records.lobbying, council_funding: records.council_funding } : {}),
   };
 }

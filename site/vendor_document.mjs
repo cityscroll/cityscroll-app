@@ -22,8 +22,8 @@ import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
 import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
 import { procurementVendorFollowHref } from "./procurement_document.mjs";
 import { vendorFootprintScopeHref } from "./vendor_footprint.mjs";
+import { readVendorPublicRecords } from "../worker/src/lib/vendor_document_evidence.mjs";
 import { vendorStem, vendorStemMatchKey } from "./vendor_stem.mjs";
-import { renderVendorCouncilFunding, renderVendorLobbyingFilings } from "./vendor_lobbying_sections.mjs";
 import defaultDosVendorLookup from "./data/dos_entities_vendor_lookup.json" with { type: "json" };
 
 export const VENDOR_DOCUMENT_SCHEMA = "cityscroll.vendor_document.v1";
@@ -440,6 +440,71 @@ function vendorSource(record, label) {
   return officialSourceLink({ href: record.source_url, label, className: "node-source-link", escape: esc });
 }
 
+function countLabel(value) {
+  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function factLine(text) {
+  return text ? `<p>${esc(text)}</p>` : "";
+}
+
+export function renderVendorLobbyingFilings(view) {
+  const record = view?.lobbying;
+  const years = Array.isArray(record?.years) ? record.years : [];
+  if (!years.length) return "";
+  const rows = years.map((year) => {
+    const parts = [year.year];
+    if (year.compensation != null) parts.push(`Reported compensation ${vendorMoney(year.compensation)}`);
+    if (year.firms?.length) parts.push(year.firms.join("; "));
+    return `<li class="node-record"><span>${esc(parts.join(" · "))}</span></li>`;
+  }).join("");
+  const agencies = record.agencies?.length ? `Agencies named in filings: ${record.agencies.join(", ")}` : "";
+  const council = record.council_members_named ? "Council members named in filings" : "Council members not named in filings";
+  const subjects = record.subjects?.length ? `Subjects: ${record.subjects.join(", ")}` : "";
+  const span = record.first_year && record.last_year
+    ? (record.first_year === record.last_year
+      ? `Report year ${record.first_year}`
+      : `Report years ${record.first_year}–${record.last_year}`)
+    : "";
+  return renderNodeSection({
+    heading: "Lobbying filings",
+    headingId: "vendor-lobbying-filings",
+    extraClass: "vendor-lobbying-filings",
+    exportClass: "vendor_lobbying_filings",
+    attrs: { "data-vendor-lobbying": "1" },
+    body: `<ul class="node-record-list">${rows}</ul>${factLine(agencies)}${factLine(council)}${factLine(subjects)}${factLine(span)}<p>${vendorSource(record, "Reported to the City Clerk")}</p>`,
+  });
+}
+
+export function renderVendorCouncilFunding(view) {
+  const record = view?.council_funding;
+  const years = Array.isArray(record?.years) ? record.years.filter((year) => year.awards?.length) : [];
+  if (!years.length) return "";
+  const groups = years.map((year) => {
+    const total = year.total != null ? ` · ${vendorMoney(year.total)}` : "";
+    const awards = year.awards.map((award) => {
+      const parts = [`FY${award.fiscal_year}`];
+      if (award.sponsor) parts.push(award.sponsor);
+      if (award.amount != null) parts.push(vendorMoney(award.amount));
+      if (award.agency) parts.push(award.agency);
+      if (award.program) parts.push(award.program);
+      return `<li class="node-record"><span>${esc(parts.join(" · "))}</span></li>`;
+    }).join("");
+    return `<h3>FY${esc(year.fiscal_year)}${esc(total)}</h3><ul class="node-record-list">${awards}</ul>`;
+  }).join("");
+  const older = record.older_year_count > 0
+    ? factLine(`${countLabel(record.older_award_count)} awards in ${countLabel(record.older_year_count)} earlier fiscal years`)
+    : "";
+  return renderNodeSection({
+    heading: "City Council funding",
+    headingId: "vendor-council-funding",
+    extraClass: "vendor-council-funding",
+    exportClass: "vendor_council_funding",
+    attrs: { "data-vendor-council-funding": "1" },
+    body: `${groups}${older}<p>${vendorSource(record, "City Council expense funding")}</p>`,
+  });
+}
+
 export function renderVendorEvidence(view) {
   const spending = view.checkbook_spending;
   const years = spending?.fiscal_years.map((year) => `FY${year}`).join(", ");
@@ -563,6 +628,27 @@ function registeredFallbackGroup(raw, matchKey) {
   };
 }
 
+async function attachVendorPublicRecords(body, stem, env) {
+  if (typeof env?.ASSETS?.fetch !== "function") return;
+  const readFile = async (path) => {
+    const response = await env.ASSETS.fetch(new Request(`https://cityscroll.org/${path}`, {
+      headers: { Accept: "application/json" },
+    }));
+    if (!response?.ok) throw new Error(`public record ${response?.status || "missing"}`);
+    return response.json();
+  };
+  const records = await readVendorPublicRecords(readFile, stem).catch(() => null);
+  if (!records) return;
+  const evidence = body.vendor_evidence && typeof body.vendor_evidence === "object" ? body.vendor_evidence : {};
+  body.vendor_evidence = {
+    schema: evidence.schema || "cityscroll.vendor_evidence.v1",
+    stem,
+    ...evidence,
+    lobbying: records.lobbying,
+    council_funding: records.council_funding,
+  };
+}
+
 async function readVendorRegisteredFallback(origin, stem) {
   const url = new URL(`${origin}/analysis`);
   url.searchParams.set("group_by", "vendor");
@@ -605,6 +691,7 @@ export async function readVendorContracts(env, stem) {
     if (!response.ok) return null;
     const body = await response.json();
     if (body?.capability_reference !== "contracts.browse@1") return null;
+    await attachVendorPublicRecords(body, stem, env);
     const matchKey = vendorStemMatchKey(stem);
     const hasDetailMatch = Array.isArray(body.results)
       && body.results.some((result) => vendorStemMatchKey(clean(result?.fields?.vendor_name, 200)) === matchKey);

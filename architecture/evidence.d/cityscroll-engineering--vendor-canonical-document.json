@@ -10,10 +10,6 @@
       "path": "site/vendor_document.mjs"
     },
     {
-      "id": "vendor-lobbying-and-council-funding",
-      "path": "site/vendor_lobbying_sections.mjs"
-    },
-    {
       "id": "vendor-document-contract-test",
       "path": "test/vendor_document.test.mjs"
     },

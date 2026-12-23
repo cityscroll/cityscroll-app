@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { readVendorPublicRecords, councilFundingShardPath, LOBBYING_LINKS_PATH, lobbyingShardPath } from "../worker/src/lib/vendor_document_evidence.mjs";
 import edgeWorker from "../site/pages_edge.mjs";
 import { renderVendorCapabilityPage, vendorPageXmlPayload } from "../site/vendor_capability_page.mjs";
 import { serializeCapabilityXml } from "../capabilities/semantic_view_projection.mjs";
@@ -522,6 +523,61 @@ test("a vendor with only Council funding omits lobbying filings", () => {
   assert.match(html, /FY2026 · \$1,500/);
   assert.doesNotMatch(html, /Lobbying filings|vendor-name-match|earlier fiscal years|Reported to the City Clerk/);
   assert.doesNotMatch(html, /met with|influenced|won because/i);
+});
+
+test("the vendor record reader keeps a filing link and a Council shard, and ignores a missing file", async () => {
+  const stem = "NORTH COAST";
+  const reads = [];
+  const readFile = async (path) => {
+    reads.push(path);
+    if (path === LOBBYING_LINKS_PATH) {
+      return {
+        schema: "cityscroll.lobbying_client_vendor_links.v1",
+        links: [{
+          org_key: "HARBOR ARTS CTR",
+          vendor_stem: stem,
+          method: "org_name_key_v1",
+          lobbying_client_name: "Common Ground Management d/b/a Breaking Ground Management",
+        }],
+      };
+    }
+    if (path === lobbyingShardPath("HARBOR ARTS CTR")) {
+      return {
+        schema: "cityscroll.lobbying_filings_shard.v1",
+        organizations: {
+          "HARBOR ARTS CTR": [{
+            report_year: "2024",
+            compensation_total: "100.50",
+            lobbyist_name: "Harbor Strategies LLC",
+            lobbyist_typed_targets: [
+              { kind: "agency", agency: { canonical_name: "Department of Parks and Recreation" } },
+              { kind: "council_member", person: { key: "ADA" } },
+            ],
+            periodic_typed_targets: [],
+            lobbyist_subjects: [{ key: "budget" }],
+            periodic_subjects: [],
+          }],
+        },
+      };
+    }
+    if (path === councilFundingShardPath(stem)) {
+      return [
+        { org_key: stem, fiscal_year: 2026, amount: 40, council_member: "Rivera", agency_name: "Department of Youth and Community Development", program_name: "Youth services", source_row: 1 },
+        { org_key: "OTHER", fiscal_year: 2026, amount: 9, council_member: "Other", agency: "Parks", program_name: "Other", source_row: 1 },
+      ];
+    }
+    throw new Error("missing");
+  };
+  const records = await readVendorPublicRecords(readFile, stem);
+  assert.equal(records.lobbying.match_label, "matched by name: Common Ground Management d/b/a Breaking Ground Management");
+  assert.equal(records.lobbying.years[0].compensation, 100.5);
+  assert.deepEqual(records.lobbying.subjects, ["Budget"]);
+  assert.equal(records.council_funding.years[0].awards[0].sponsor, "Rivera");
+  assert.equal(records.council_funding.older_award_count, 0);
+  const absent = await readVendorPublicRecords(async () => { throw new Error("missing"); }, stem);
+  assert.equal(absent, null);
+  assert.ok(reads.includes(LOBBYING_LINKS_PATH));
+  assert.ok(reads.includes(councilFundingShardPath(stem)));
 });
 
 test("a vendor with neither lobbying filings nor Council funding matches the page from before those sections", () => {
