@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const scriptPath = new URL("../tools/open_warehouse_refresh_pr.sh", import.meta.url).pathname;
 const runnerPath = new URL("../ops/first-class-refresh/run-warehouse-refresh.sh", import.meta.url).pathname;
@@ -726,9 +726,13 @@ test("the daily tail commits only scoped complete outputs and retains the replac
       "first_class_refresh_run_receipt.mjs": new URL("../tools/first_class_refresh_run_receipt.mjs", import.meta.url),
     })) put(`tools/${name}`, readFileSync(path, "utf8"));
     put("ops/first-class-refresh/rebuild-committed-read-models.mjs", `
-      import { writeFileSync } from "node:fs";
+      import { readFileSync, writeFileSync } from "node:fs";
       export function readRegistry() { return { rebuild_sequence: [] }; }
-      if (process.env.WAREHOUSE_REFRESH_PROOF) writeFileSync(process.env.WAREHOUSE_REFRESH_PROOF, "verified\\n");
+      if (process.env.WAREHOUSE_REFRESH_PROOF) {
+        writeFileSync(process.env.FIXTURE_REBUILD_PATH, process.env.PATH);
+        writeFileSync(process.env.FIXTURE_REBUILD_AGENCY, readFileSync("site/data/agency_procurement_history.json", "utf8"));
+        writeFileSync(process.env.WAREHOUSE_REFRESH_PROOF, "verified\\n");
+      }
     `);
     put("tools/check_refresh_mergeability.sh", "exit 0\n");
     put("tools/check_unmerged_refresh_pr.mjs", "");
@@ -744,6 +748,17 @@ test("the daily tail commits only scoped complete outputs and retains the replac
       process.exit(1);
     `);
     put("tools/build_procurement_evidence.mjs", "");
+    put("package-lock.json", '{"lockfileVersion":3,"vintage":"one"}');
+    const npmLog = join(f.root, "npm-calls.log");
+    writeFileSync(join(f.binDir, "npm"), [
+      "#!/usr/bin/env bash",
+      'printf "%s %s\\n" "$PWD" "$*" >> "$FIXTURE_NPM_LOG"',
+      '[ -z "${FIXTURE_NPM_FAIL:-}" ] || exit 1',
+      "mkdir -p node_modules",
+    ].join("\n") + "\n");
+    chmodSync(join(f.binDir, "npm"), 0o755);
+    const installs = (tree) => (existsSync(npmLog) ? readFileSync(npmLog, "utf8") : "")
+      .split("\n").filter((line) => line.endsWith(`/${tree} ci --ignore-scripts --no-audit --no-fund`)).length;
     put("tools/first_class_refresh.mjs", `
       import { readFileSync, writeFileSync } from "node:fs";
       const { first_class_artifacts } = JSON.parse(readFileSync("site/data/source_contracts.json"));
@@ -770,6 +785,7 @@ test("the daily tail commits only scoped complete outputs and retains the replac
           writeFileSync(${JSON.stringify(pinWorker)}, JSON.stringify({ vintage: process.env.FIXTURE_VINTAGE }));
         }
         writeFileSync(${JSON.stringify(hostedHistory)}, "incidental write");
+        writeFileSync(process.env.FIXTURE_ACQUISITION_PATH, process.env.PATH);
         writeFileSync(args[args.indexOf("--receipt-out") + 1], JSON.stringify({ status: "partial", commands }));
       }
     `);
@@ -781,18 +797,33 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     const warehouse = join(f.root, "retained-warehouse");
     mkdirSync(join(warehouse, "duckdb"), { recursive: true });
     writeFileSync(join(warehouse, "duckdb", "cityscroll.duckdb"), "");
-    const invokeDaily = (vintage) => run("bash", [daily, "20260907", join(f.root, "daily")], f.work, {
-      PATH: `${f.binDir}:${process.env.PATH}`,
+    // The orchestrator names a checked directory whose python3 can open the
+    // capture browser. Only the rebuild and its verification start from it.
+    const hostPath = `${f.binDir}:${process.env.PATH}`;
+    const browserPython = join(f.root, "browser-python", "bin");
+    const rebuildPath = join(f.root, "rebuild-path.txt");
+    const acquisitionPath = join(f.root, "acquisition-path.txt");
+    const rebuildAgency = join(f.root, "rebuild-agency.json");
+    const invokeDaily = (vintage, env = {}, tree = "daily") => run("bash", [daily, "20260907", join(f.root, tree)], f.work, {
+      PATH: hostPath,
       CITYSCROLL_REPO: f.work,
       CITYSCROLL_WAREHOUSE_ROOT: warehouse,
       CITYSCROLL_NODE_BIN: process.execPath,
+      CITYSCROLL_REBUILD_PYTHON_BIN: browserPython,
+      FIXTURE_REBUILD_PATH: rebuildPath,
+      FIXTURE_ACQUISITION_PATH: acquisitionPath,
+      FIXTURE_REBUILD_AGENCY: rebuildAgency,
+      FIXTURE_NPM_LOG: npmLog,
       GH_TOKEN: "fixture-credential",
       GH_OLDER_PRS: "14",
       FIXTURE_VINTAGE: vintage,
+      ...env,
     });
 
     const noChange = invokeDaily("");
     assert.equal(noChange.status, 0, noChange.stderr);
+    // The delivery tree installs the root lockfile's packages for itself.
+    assert.equal(installs("daily"), 1);
     assert.equal(git(f.work, "ls-remote", "origin", branch), "");
     assert.equal(ghCalls(f), "");
     const unchanged = invokeDaily("same");
@@ -804,6 +835,8 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     const first = invokeDaily("first");
     assert.equal(first.status, 1, first.stderr);
     assert.match(first.stderr, /incomplete for agency-procurement-history/);
+    assert.equal(readFileSync(rebuildPath, "utf8"), `${browserPython}:${hostPath}`);
+    assert.equal(readFileSync(acquisitionPath, "utf8"), hostPath);
     const dataCommit = `origin/${branch}`;
     assert.deepEqual(git(f.work, "diff", "--name-only", "origin/main", dataCommit).split("\n"), [
       artifacts[4][1], history, pinWorker,
@@ -824,6 +857,32 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     assert.equal(secondReceipt.published_count, 1);
     assert.deepEqual(secondReceipt.prior_runs.map(({ run_id }) => run_id), [firstReceipt.run.run_id]);
     assert.equal(JSON.parse(git(f.work, "show", `${dataCommit}:${pinWorker}`)).vintage, "second");
+    // A refused agency generation is put back before the rebuild's test
+    // families read the tree, and an unchanged lockfile is not reinstalled.
+    assert.equal(readFileSync(rebuildAgency, "utf8"), '{"vintage":"same"}');
+    assert.equal(installs("daily"), 1);
+
+    // A checkout provisioned with a truncated history is completed, because
+    // the publication gate asks whether retained commits are on the base.
+    const truncated = join(f.root, "truncated");
+    assert.equal(run("git", ["clone", "--quiet", "--depth", "1", pathToFileURL(f.remote).href, truncated], f.root).status, 0);
+    assert.equal(git(truncated, "rev-parse", "--is-shallow-repository"), "true");
+    const completed = invokeDaily("", { CITYSCROLL_REPO: truncated }, "daily-truncated");
+    assert.equal(completed.status, 0, completed.stderr);
+    assert.equal(git(truncated, "rev-parse", "--is-shallow-repository"), "false");
+
+    // A moved lockfile is installed again, and a failed install stops the
+    // refresh before any acquisition starts.
+    put("package-lock.json", '{"lockfileVersion":3,"vintage":"two"}');
+    git(f.work, "add", "package-lock.json");
+    git(f.work, "commit", "-m", "Move the root lockfile");
+    git(f.work, "push", "origin", "main");
+    rmSync(acquisitionPath, { force: true });
+    const uninstalled = invokeDaily("second", { FIXTURE_NPM_FAIL: "1" });
+    assert.equal(uninstalled.status, 1, uninstalled.stderr);
+    assert.match(uninstalled.stderr, /root packages could not be installed from the lockfile/);
+    assert.equal(installs("daily"), 2);
+    assert.equal(existsSync(acquisitionPath), false);
   } finally {
     rmSync(f.root, { recursive: true, force: true });
   }

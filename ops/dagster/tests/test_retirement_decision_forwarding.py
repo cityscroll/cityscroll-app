@@ -25,6 +25,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
+from dagster import Failure
+
 from cityscroll_dagster import assets
 from cityscroll_dagster.runner import StepResult
 
@@ -66,6 +68,7 @@ def _materialize(environ: dict[str, str], *, stdout: str = NOTHING_DUE, returnco
         mock.patch.dict(os.environ, {**base, **environ}, clear=True),
         mock.patch.object(assets.time, "time", return_value=now),
         mock.patch.object(assets, "resolve_staging_workspace", return_value=Path("/fixture/staging")),
+        mock.patch.object(assets, "_browser_python_bin", return_value=Path("/fixture/browser-python/bin")),
         mock.patch.object(assets, "run_step", side_effect=step),
     ):
         result = assets.warehouse_data_pr.op.compute_fn.decorated_fn(context)
@@ -129,10 +132,12 @@ class RetirementDecisionForwardingTest(unittest.TestCase):
         # A line that merely mentions the marker, or a failed tail, is not a retirement.
         result, _env = _materialize(configured, stdout=f"note: {marker} (not this run)\n")
         self.assertEqual(result.metadata["retirement"], "retained")
-        result, _env = _materialize(configured, stdout=f"{marker}\n", returncode=1)
-        self.assertEqual(result.metadata["status"], "gap")
-        self.assertEqual(result.metadata["retirement_decision"], "configured")
-        self.assertNotIn("retirement", result.metadata)
+        with self.assertRaises(Failure) as failed:
+            _materialize(configured, stdout=f"{marker}\n", returncode=1)
+        metadata = failed.exception.metadata
+        self.assertEqual(metadata["status"].value, "gap")
+        self.assertEqual(metadata["retirement_decision"].value, "configured")
+        self.assertNotIn("retirement", metadata)
 
 
 def _node_json(node: str, source: str):

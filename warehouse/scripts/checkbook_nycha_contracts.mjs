@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { retryingCheckbookFetch } from "../lib/checkbook_http.mjs";
 import {
   CHECKBOOK_NYCHA_DATASET,
   CHECKBOOK_NYCHA_ENDPOINT,
@@ -129,7 +130,11 @@ async function main() {
   const contractIdIndex = process.argv.indexOf("--contract-id");
   const contractId = contractIdIndex >= 0 ? process.argv[contractIdIndex + 1] : null;
   if (live) {
-    const collection = await collectNychaPages({ pageSize, contractId });
+    const collection = await collectNychaPages({
+      pageSize,
+      contractId,
+      fetchImpl: retryingCheckbookFetch({ baseDelayMs: CHECKBOOK_NYCHA_MIN_DELAY_MS }),
+    });
     const receipt = buildReceipt({
       retrievedAt: new Date().toISOString(),
       query: { type_of_data: CHECKBOOK_NYCHA_DATASET, contract_id: contractId, records_from: 1, max_records: pageSize },

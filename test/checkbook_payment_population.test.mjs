@@ -178,8 +178,18 @@ describe("payment population short-page guard", () => {
             const key = \`fy\${year}:\${from}\`;
             const n = (calls.get(key) || 0) + 1;
             calls.set(key, n);
+            if (from === 3 && n <= Number(process.env.MOCK_ABORT_ATTEMPTS || 0)) {
+              const abortErr = new Error("mock timeout");
+              abortErr.name = "AbortError";
+              throw abortErr;
+            }
             if (from === 3 && n <= Number(process.env.MOCK_HTTP_ATTEMPTS || 0)) {
-              return { ok: false, status: Number(process.env.MOCK_HTTP_STATUS), text: async () => "" };
+              return {
+                ok: false,
+                status: Number(process.env.MOCK_HTTP_STATUS),
+                headers: new Headers(process.env.MOCK_HTTP_RETRY_AFTER ? { "retry-after": process.env.MOCK_HTTP_RETRY_AFTER } : {}),
+                text: async () => process.env.MOCK_HTTP_BODY || "",
+              };
             }
             let xml = pages[key];
             if (!xml) throw new Error("missing fixture page " + key);
@@ -217,15 +227,30 @@ describe("payment population short-page guard", () => {
         assert.match(`${failed.stderr}\n${failed.stdout}`, /short page for FY2026 offset 3/);
         assert.equal(JSON.parse(readFileSync(pointerPath, "utf8")).version, goodVersion);
 
-        for (const status of ["503", "400"]) {
-          const outage = refresh({ MOCK_HTTP_ATTEMPTS: status === "503" ? "3" : "1", MOCK_HTTP_STATUS: status });
+        for (const status of ["503", "403", "400"]) {
+          const outage = refresh({ MOCK_HTTP_ATTEMPTS: status === "400" ? "1" : "3", MOCK_HTTP_STATUS: status });
           assert.notEqual(outage.status, 0);
           assert.match(outage.stderr, new RegExp("HTTP " + status + " for FY2026 offset 3"));
           assert.equal(JSON.parse(readFileSync(pointerPath, "utf8")).version, goodVersion);
         }
-        const transient = refresh({ MOCK_HTTP_ATTEMPTS: "1", MOCK_HTTP_STATUS: "503" });
-        assert.equal(transient.status, 0, transient.stderr);
-        assert.match(transient.stderr, /HTTP 503 for FY2026 offset 3/);
+        const challenge = refresh({
+          MOCK_HTTP_ATTEMPTS: "3",
+          MOCK_HTTP_STATUS: "403",
+          MOCK_HTTP_BODY: "<html><script src='/_Incapsula_Resource?SWJIYLWA=1'></script></html>",
+        });
+        assert.notEqual(challenge.status, 0);
+        assert.match(challenge.stderr, /anti-bot challenge; refusing to retry/);
+        assert.doesNotMatch(challenge.stderr, /retrying the same page/);
+        assert.equal(JSON.parse(readFileSync(pointerPath, "utf8")).version, goodVersion);
+
+        for (const status of ["503", "403", "429"]) {
+          const transient = refresh({ MOCK_HTTP_ATTEMPTS: "1", MOCK_HTTP_STATUS: status });
+          assert.equal(transient.status, 0, transient.stderr);
+          assert.match(transient.stderr, new RegExp("HTTP " + status + " for FY2026 offset 3"));
+        }
+        const transientAbort = refresh({ MOCK_ABORT_ATTEMPTS: "1" });
+        assert.equal(transientAbort.status, 0, transientAbort.stderr);
+        assert.match(transientAbort.stderr, /mock timeout \(attempt 1\/3\); retrying the same page/);
 
         const recovered = refresh({
           MOCK_SHORT_PAGE_OFFSET: "3",

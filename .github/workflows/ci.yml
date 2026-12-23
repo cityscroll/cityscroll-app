@@ -43,6 +43,9 @@ jobs:
       tier2_land: ${{ steps.filter.outputs.tier2_land }}
       tier2_near_you: ${{ steps.filter.outputs.tier2_near_you }}
       tier2_property: ${{ steps.filter.outputs.tier2_property }}
+      # Scheduler orchestration, the release catalog it reads, and the refresh
+      # tools its tests execute. Gates the Scheduler tests job only.
+      scheduler: ${{ steps.filter.outputs.scheduler }}
       # true only when every changed path is the machine changelog data contract.
       # Used so required checks
       # still report SUCCESS on changelog-only PRs without running the full suite —
@@ -208,6 +211,37 @@ jobs:
               - 'site/property-a11y-ratchet.json'
               - 'test/property_a11y_census*'
               - 'site/data/action_link_health.json'
+            # ops/dagster/tests runs the orchestration code against the release
+            # catalog and executes these refresh tools and fixtures. A catalog
+            # edit left one of those tests failing on main for three days while
+            # the production refresh it describes was failing too; no job ran
+            # the suite. The list is the files the tests name or execute, plus
+            # the tool and warehouse libraries those tools import. Browser
+            # modules the tools import are left out: the daily scheduled run
+            # covers them.
+            scheduler:
+              - 'ops/dagster/**'
+              - 'ops/first-class-refresh/**'
+              - 'tools/first_class_refresh.mjs'
+              - 'tools/hydrate_r2_inputs.mjs'
+              - 'tools/hydrate_served_register_release.mjs'
+              - 'tools/publish_data_release.mjs'
+              - 'tools/rebuild_procurement_release_group.mjs'
+              - 'tools/build_analytical_performance_evidence.mjs'
+              - 'tools/build_money_award_links.mjs'
+              - 'tools/build_shared_procurement_read_model.mjs'
+              - 'tools/refresh_owner_epoch.mjs'
+              - 'tools/schedule_retirement.mjs'
+              - 'tools/lib/**'
+              - 'warehouse/lib/**'
+              - 'warehouse/derived_json_build_manifest.json'
+              - 'test/helpers/procurement_producer_fixture.mjs'
+              - 'test/fixtures/award-links/**'
+              - 'site/data/source_contracts.json'
+              - 'site/data/mta_procurement_sources.json'
+              - 'site/data/dos_entities_vendor_lookup.json'
+              - '.github/workflows/ci.yml'
+              - '.node-version'
       - name: Classify path set (changelog_only / docs_only / unit_full)
         id: path_class
         env:
@@ -964,9 +998,61 @@ jobs:
         if: needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && github.event_name != 'merge_group'
         run: node tools/aggregate_inventory_preflight.mjs --fetch
 
+  # The scheduler host runs ops/dagster on Python 3.12 with the dagster version
+  # pinned in ops/dagster/tests/requirements.txt. The job is skipped unless the
+  # scheduler path filter matches, so other pull requests start no runner for
+  # it; the daily scheduled run always executes it. Its result folds into the
+  # required Unit context below, on pull requests and on merge-group builds.
+  scheduler-tests:
+    name: Scheduler tests (ops/dagster)
+    needs: changes
+    if: needs.changes.outputs.scheduler == 'true' || github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # The tests execute refresh tools whose imports reach across the tree, so
+      # this is a whole shallow checkout, not a sparse one.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ops/dagster/tests/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Install the pinned scheduler runtime
+        run: python -m pip install --requirement ops/dagster/tests/requirements.txt
+      # The tests import cityscroll_dagster from the working directory, and
+      # tests/ is not a package, so each module is named. Some tests skip
+      # themselves when Node or rsync is missing; a skip fails the job so a
+      # runner image change cannot quietly drop them.
+      - name: Run the scheduler test suite
+        working-directory: ops/dagster
+        run: |
+          set -euo pipefail
+          for tool in node rsync git; do
+            command -v "$tool" >/dev/null || { echo "Missing ${tool} on PATH." >&2; exit 1; }
+          done
+          mapfile -t modules < <(find tests -maxdepth 1 -name 'test_*.py' | sort | sed -e 's#/#.#' -e 's#\.py$##')
+          if [ "${#modules[@]}" -eq 0 ]; then
+            echo "No scheduler test modules found under ops/dagster/tests." >&2
+            exit 1
+          fi
+          log="$RUNNER_TEMP/scheduler-tests.log"
+          python -m unittest "${modules[@]}" 2>&1 | tee "$log"
+          verdict="$(tail -n 1 "$log")"
+          if [ "$verdict" != "OK" ]; then
+            echo "Scheduler tests did not all run: ${verdict}" >&2
+            exit 1
+          fi
+          grep -E '^Ran [0-9]+ tests? in ' "$log" | tail -n 1 >> "$GITHUB_STEP_SUMMARY"
+
   unit:
     name: Unit tests (site + worker)
-    needs: [changes, unit-family, merge-group-preflight]
+    needs: [changes, unit-family, merge-group-preflight, scheduler-tests]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -1041,6 +1127,14 @@ jobs:
         run: |
           echo "Merge-group inventory preflight is not green: ${{ needs.merge-group-preflight.result }}"
           echo "The branch would poison the merge queue's combined tree; see the 'Merge-group inventory preflight' job."
+          exit 1
+      # Skipped is the expected result when the scheduler path filter did not
+      # match. Any other result than success fails this required context.
+      - name: Fail when the scheduler tests are not green
+        if: always() && needs.scheduler-tests.result != 'success' && (needs.scheduler-tests.result != 'skipped' || needs.changes.outputs.scheduler == 'true' || github.event_name == 'schedule')
+        run: |
+          echo "Scheduler tests are not green: ${{ needs.scheduler-tests.result }}"
+          echo "See the 'Scheduler tests (ops/dagster)' job."
           exit 1
       - name: Report all Unit families green
         if: always() && needs.changes.outputs.unit_full == 'true' && needs.unit-family.result == 'success'

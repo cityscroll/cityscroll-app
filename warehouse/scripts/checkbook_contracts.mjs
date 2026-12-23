@@ -21,12 +21,20 @@ import {
   CHECKBOOK_CENSUS_ACQUISITION, CHECKBOOK_CENSUS_CAPTURE, CHECKBOOK_CONTRACTS_ENDPOINT,
   censusPageEvidence, retainCheckbookCensusEvidence, validateCheckbookCensusCapture, writeDoeCensusReceipt,
 } from "../lib/checkbook_census_acquisition.mjs";
+import {
+  DEFAULT_CHECKBOOK_ATTEMPTS,
+  checkbookHttpError,
+  checkbookRetryDelayMs,
+  isRetryableCheckbookError,
+  takePageRetriesArg,
+} from "../lib/checkbook_http.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const ENDPOINT = CHECKBOOK_CONTRACTS_ENDPOINT;
 const LANDING_PAGE = "https://www.checkbooknyc.com/data-feeds/api";
 const USER_AGENT = "CityScrollCheckbookCollector/1.0 (+https://cityscroll.org)";
 const MIN_DELAY_MS = 1_200;
+export const CONTRACT_PAGE_ATTEMPTS = DEFAULT_CHECKBOOK_ATTEMPTS;
 const MAX_PAGE_SIZE = 999;
 const MAX_FISCAL_YEARS = 5;
 const MAX_RAW_ROWS = 100_000;
@@ -201,7 +209,14 @@ function liveFetcher(args, signal) {
       });
       lastRequestAt = Date.now();
       const xml = await response.text();
-      if (!response.ok) throw new Error(`Checkbook HTTP ${response.status} for FY${year} offset ${offset}`);
+      if (!response.ok) {
+        throw checkbookHttpError(
+          `Checkbook HTTP ${response.status} for FY${year} offset ${offset}`,
+          response,
+          xml,
+          { nowMs: Date.now() },
+        );
+      }
       return { xml, httpStatus: response.status, fetchedAt: new Date().toISOString() };
     } finally {
       clearTimeout(timeout);
@@ -218,6 +233,7 @@ async function collectPages(args) {
   let censusProblem;
   let checkpointHits = 0;
   let fetchedPages = 0;
+  const maxAttempts = args.fromFixture ? 1 : (args.pageRetries ?? CONTRACT_PAGE_ATTEMPTS);
 
   for (const year of args.fiscalYears) {
     let offset = 1;
@@ -233,7 +249,17 @@ async function collectPages(args) {
         if (sha256(xml) !== cached.sha256) throw new Error(`checkpoint checksum mismatch: ${cached.file}`);
         checkpointHits += 1;
       } else {
-        const page = await fetchPage({ year, offset });
+        let page = null;
+        for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+          try {
+            page = await fetchPage({ year, offset });
+            break;
+          } catch (error) {
+            if (attempt >= maxAttempts || !isRetryableCheckbookError(error)) throw error;
+            console.warn(`${error.message} (attempt ${attempt}/${maxAttempts}); retrying the same page`);
+            await wait(checkbookRetryDelayMs({ attempt, baseDelayMs: args.delayMs, retryAfterMs: error.retryAfterMs }));
+          }
+        }
         xml = page.xml;
         if (!checkbookSuccess(xml)) throw new Error(`Checkbook returned failure for FY${year} offset ${offset}`);
         const count = responseRecordCount(xml);
@@ -506,7 +532,9 @@ export async function runCheckbookContractsCollector(args) {
 async function main() {
   let args;
   try {
-    args = parseArgs(process.argv.slice(2));
+    const cli = takePageRetriesArg(process.argv.slice(2));
+    args = parseArgs(cli.argv);
+    args.pageRetries = cli.pageRetries;
     if (args.help) {
       console.log("Usage: node warehouse/scripts/checkbook_contracts.mjs [--from-fixture] [--publish] [--check] [--resume|--refresh] [--fiscal-years 2025,2026,2027]");
       return;

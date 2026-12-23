@@ -179,6 +179,7 @@ site/data/zap_board_disposition_observations.json
 site/data/zap_outcome_sources/verification_receipts/zap_hearing_logistics_2026-08-04.json
 site/data/zap_project_sources/verification_receipts/zap_projects_source_records_2026-08-16.json
 site/data/zoning_statistics.json
+site/parcels/1000960001/index.html
 warehouse/derived_json_build_manifest.json
 warehouse/evaluation/small_purchase_coverage.json
 warehouse/experiments/semantic-layer-trial/corpus.json
@@ -220,6 +221,7 @@ warehouse/fixtures/zap-projects/sample.csv
 warehouse/lib/attachment_tables_extract.py
 warehouse/lib/attachment_text_extract.py
 warehouse/lib/checkbook_census_acquisition.mjs
+warehouse/lib/checkbook_http.mjs
 warehouse/lib/document_processing.mjs
 warehouse/lib/navigator_rfx_document_facts.mjs
 warehouse/lib/navigator_rfx_documents.mjs

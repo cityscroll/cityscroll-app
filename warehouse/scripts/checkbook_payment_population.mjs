@@ -23,6 +23,12 @@ import {
   sha256Json,
 } from "../lib/checkbook_payment_population.mjs";
 
+import {
+  checkbookHttpError,
+  checkbookRetryDelayMs,
+  isRetryableCheckbookError,
+  takePageRetriesArg,
+} from "../lib/checkbook_http.mjs";
 import { beginSharedPaymentRefresh, resolveSharedPaymentInput } from "../lib/shared_payment_input.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -172,7 +178,12 @@ function liveFetcher(args) {
       lastRequestAt = Date.now();
       const xml = await response.text();
       if (!response.ok) {
-        throw Object.assign(new Error(`Checkbook HTTP ${response.status} for FY${year} offset ${offset}`), { httpStatus: response.status });
+        throw checkbookHttpError(
+          `Checkbook HTTP ${response.status} for FY${year} offset ${offset}`,
+          response,
+          xml,
+          { nowMs: Date.now() },
+        );
       }
       return { xml, fetchedAt: new Date().toISOString(), httpStatus: response.status };
     } finally {
@@ -253,9 +264,9 @@ async function collectPartitions(args) {
             ? { xml: readFileSync(pagePath, "utf8"), fetchedAt: null, httpStatus: null }
             : await fetchPage({ year, offset });
         } catch (error) {
-          if (attempt >= maxAttempts || ![500, 502, 503, 504].includes(error.httpStatus)) throw error;
+          if (attempt >= maxAttempts || !isRetryableCheckbookError(error)) throw error;
           console.warn(`${error.message} (attempt ${attempt}/${maxAttempts}); retrying the same page`);
-          await wait(args.delayMs * attempt);
+          await wait(checkbookRetryDelayMs({ attempt, baseDelayMs: args.delayMs, retryAfterMs: error.retryAfterMs }));
           continue;
         }
         xml = page.xml;
@@ -448,7 +459,9 @@ export async function runPaymentPopulation(args) {
 }
 
 async function main() {
-  const args = parseArgs(process.argv.slice(2));
+  const cli = takePageRetriesArg(process.argv.slice(2));
+  const args = parseArgs(cli.argv);
+  args.pageRetries = cli.pageRetries;
   if (args.help) {
     console.log("Usage: node warehouse/scripts/checkbook_payment_population.mjs [--from-fixture] [--fiscal-years 2026] [--page-size 20000] [--refresh]");
     return;

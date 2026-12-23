@@ -351,9 +351,9 @@ with tracked boundary files and a separate R2 overlay.
 
 ## Daily warehouse data pull request
 
-The 18:30 Eastern run checks these outputs after procurement, the full
-data-store catalog, and the scheduled gap refresh have had their publication
-opportunity.
+The 19:15 Eastern job checks these outputs after the 18:30 run has given
+procurement, the full data-store catalog, and the scheduled gap refresh their
+publication opportunity.
 
 - Council calendar snapshot, public Legistar receipt, and keyword search shards.
 - NAICS 2022 and NYC commodity directory catalogs, including the commodity
@@ -386,7 +386,16 @@ still retains that pair; this evening schedule is what advances it.
 The step requires a change to a declared data path before it writes history or
 opens a pull request. It keeps earlier pull requests open when only part of
 the refresh succeeds. The existing exact-head checks govern queue admission.
-The step runs once a day, with no retries and a two-hour wall-clock limit
+The step runs once a day, with no retries and a four-hour wall-clock limit
 including setup, refresh, and publication. The same 15-minute procurement
-margin can shorten that budget or skip the step entirely. A failure records a
-gap after the procurement and data-store publication steps.
+margin can shorten that budget. A delivery that exits nonzero, is stopped at
+its limit, or starts after its window has closed fails the step and its job,
+which holds no other step, and the failure sensor notifies. That includes a
+delivery that opened a pull request and left one dataset on its prior
+generation. On 2026-12-22 the step took 73 minutes to acquire (66 of them the
+Council session roll call), 7 to rebuild and 34 to verify.
+
+Before acquisition the step checks that the shared browser Python environment
+can open Chromium, and fails at once when it cannot. The read-model rebuild
+and its verification run with that environment first on `PATH`, because the
+capture steps and the site test family start `python3`.

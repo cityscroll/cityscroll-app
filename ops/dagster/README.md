@@ -4,7 +4,7 @@ Self-hosted Dagster code location replacing the monolithic 1x/day `com.cityscrol
 
 ## Why Dagster
 - **Per-cohort failure isolation:** `cohort_procurement` (`shared-procurement-read-model` + `money-award-links`) refreshes and promotes its immutable R2 release group independently of `cohort_meetings`, `cohort_land_use`, and `cohort_contracts_awards`.
-- **Automatic exponential backoff retries:** The existing cohorts retry with exponential backoff. The data-store gap and Git delivery steps have no retries. The Git delivery step skips an expired window. The data-store gap step fails on one, as it does on any other gap, so the run is reported through the failure sensor. A structured refusal from the Checkbook fenced publisher fails the procurement step at once without retries, because a rerun reads the same ledger and each attempt first rebuilds the whole cohort.
+- **Automatic exponential backoff retries:** The existing cohorts retry with exponential backoff. The data-store gap and Git delivery steps have no retries. Each fails on an expired window, as it does on any other gap, so the run is reported through the failure sensor. A structured refusal from the Checkbook fenced publisher fails the procurement step at once without retries, because a rerun reads the same ledger and each attempt first rebuilds the whole cohort.
 - **High-cadence recovery windows:** `procurement_6h_schedule` runs every 6 hours (4 recovery windows inside the 36h data-plane SLO) and `full_civic_12h_schedule` runs twice daily.
 - **Unified R2 hydration:** `r2_pinned_inputs` invokes `tools/hydrate_r2_inputs.mjs --disposable-tree --include-procurement --allow-stale-procurement` on a clean worktree before any builder runs.
 - **Consumer hydration, then producer rebuild:** hydration gives every reader in the tree the active procurement group and leaves a consumer receipt for it. `cohort_procurement` is the producer of the next group, so it runs `tools/rebuild_procurement_release_group.mjs`, which retires that receipt, reruns the fresh inputs the model seals (awards, the Checkbook spine, registered contracts, payments) together with the award links and the sealed model in one run of the shared refresh graph, and exits non-zero unless they are one new cohort. Staging and promotion run only after it succeeds and keep their own freshness, skew, identity and source-cohort checks. The same reviewed release-group switches as the shell runner control staging and activation. Receipts left in the reused worktree by an earlier run are removed before each run.
@@ -20,6 +20,29 @@ publication. A gap there fails that step only, after the publications before
 it, and the failure sensor notifies. The evening run then checks five
 Git-tracked datasets for a dated data pull request. Git delivery uses the installed warehouse refresh automation
 token for both the branch push and pull request.
+
+The evening job holds only the delivery step. A delivery that exits nonzero,
+is stopped at its limit, or starts after its window fails that step, so the
+run is reported through the failure sensor. The step has four hours, or until
+the procurement margin if that comes first.
+
+The delivery rebuilds the committed read models and runs the pull request
+test families, which start `python3` and open Chromium. Before it acquires
+anything, the step checks that the shared browser Python environment
+(`make setup-a11y`, at `CROL_A11Y_VENV` or
+`~/.local/share/cityscroll/a11y-python`) can open the browser, and fails at
+once when it cannot. The rebuild and its verification then run with that
+environment first on `PATH`.
+
+The same test families need two more things from the host, and the delivery
+supplies both. It installs the root lockfile's packages in its own tree with
+`npm ci`, again only when the lockfile moves, and stops before acquiring
+anything when that install fails. It completes the source checkout's history
+when the checkout was provisioned with a truncated one, because the gate asks
+whether retained evidence names commits on `main`. An agency history that is
+refused against the pinned procurement inputs is put back in the delivery tree
+as well as left out of the commit, so the tests read the generation that is
+kept.
 
 ## Installed code sync
 
@@ -182,7 +205,7 @@ cp -R ops/dagster/. "$CITYSCROLL_DAGSTER_INSTALL_DIR/"
 uv venv "$DAGSTER_HOME/../venv" --python 3.12
 uv pip install --python "$DAGSTER_HOME/../venv/bin/python" -e "$CITYSCROLL_DAGSTER_INSTALL_DIR"
 
-# Run tests
+# Run tests (CI runs the same suite; see docs/ci.md#scheduler-tests)
 "$DAGSTER_HOME/../venv/bin/python" -m unittest discover -s ops/dagster/tests
 
 # Start webserver + daemon

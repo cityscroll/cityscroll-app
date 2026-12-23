@@ -16,6 +16,12 @@ import {
   checkbookSuccess,
 } from "../../worker/src/lib/checkbook_lifecycle.mjs";
 import {
+  DEFAULT_CHECKBOOK_ATTEMPTS,
+  checkbookHttpError,
+  checkbookRetryDelayMs,
+  isRetryableCheckbookError,
+} from "../lib/checkbook_http.mjs";
+import {
   CHECKBOOK_SPENDING_CATEGORY_CONTRACTS,
   measurePaymentContractJoin,
   normalizeCheckbookSpendingRows,
@@ -219,7 +225,14 @@ function liveFetcher(args) {
       });
       lastRequestAt = Date.now();
       const xml = await response.text();
-      if (!response.ok) throw new Error(`Checkbook HTTP ${response.status} for ${contractId} offset ${offset}`);
+      if (!response.ok) {
+        throw checkbookHttpError(
+          `Checkbook HTTP ${response.status} for ${contractId} offset ${offset}`,
+          response,
+          xml,
+          { nowMs: Date.now() },
+        );
+      }
       return { xml, httpStatus: response.status, fetchedAt: new Date().toISOString() };
     } finally {
       clearTimeout(timeout);
@@ -234,6 +247,7 @@ async function collectPayments(args, seeds) {
   const rawRows = [];
   const perContract = [];
   let fetchedPages = 0;
+  const maxAttempts = args.fromFixture ? 1 : DEFAULT_CHECKBOOK_ATTEMPTS;
 
   for (const seed of seeds) {
     const contractId = seed.contract_id;
@@ -245,7 +259,17 @@ async function collectPayments(args, seeds) {
     let error = null;
 
     for (let page = 0; page < args.maxPagesPerContract; page += 1) {
-      const result = await fetchPage({ contractId, offset });
+      let result = null;
+      for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+        try {
+          result = await fetchPage({ contractId, offset });
+          break;
+        } catch (error) {
+          if (attempt >= maxAttempts || !isRetryableCheckbookError(error)) throw error;
+          console.warn(`${error.message} (attempt ${attempt}/${maxAttempts}); retrying the same page`);
+          await wait(checkbookRetryDelayMs({ attempt, baseDelayMs: args.delayMs, retryAfterMs: error.retryAfterMs }));
+        }
+      }
       fetchedPages += 1;
       pages += 1;
       const xml = result.xml;

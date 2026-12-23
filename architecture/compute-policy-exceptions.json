@@ -2770,6 +2770,121 @@
       "evidence_digest": "dd27882504d29642527751d711a58aeaea6bf9b6c836ec67a567356c0a761a43",
       "expires_at": "2027-12-31",
       "code_digest": "2fac2dad4d46e47bb2e74417c96896e3579eacf33ccc30e6fce1e7552f87b32b"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 90000,
+        "unit": "filing rows"
+      },
+      "budget": {
+        "value": 5000,
+        "unit": "ms"
+      },
+      "rationale": "Read back the index and 256 shards once per weekly build to verify their hashes and filing counts.",
+      "evidence_path": "docs/evidence/lobbying-filings-compute.json",
+      "evidence_digest": "92741291b299510ab40ccbd3fba1504a0c222dc2211fa241242cd24945f95257",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 90000,
+        "action": "Repeat the offline benchmark if the source exceeds 90000 rows."
+      },
+      "path": "tools/build_lobbying_filings.mjs",
+      "symbol": "checkLobbyingFilingsDir",
+      "code_digest": "30d784853a566f713fbe32b05742af0b36ad314ac6a63cb46a9e2e679f2cb4ca"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 90000,
+        "unit": "filing rows"
+      },
+      "budget": {
+        "value": 5000,
+        "unit": "ms"
+      },
+      "rationale": "Check publisher row IDs across pages in one pass before accepting the weekly snapshot.",
+      "evidence_path": "docs/evidence/lobbying-filings-compute.json",
+      "evidence_digest": "92741291b299510ab40ccbd3fba1504a0c222dc2211fa241242cd24945f95257",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 90000,
+        "action": "Repeat the offline benchmark if the source exceeds 90000 rows."
+      },
+      "path": "tools/lib/lobbying_filings.mjs",
+      "symbol": "fetchAllFilingRows",
+      "code_digest": "2a7b5572389f00d6345feb4f0cd5632ef73a8531d541e5bb05a7c60b13674271"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 90000,
+        "unit": "filing rows"
+      },
+      "budget": {
+        "value": 5000,
+        "unit": "ms"
+      },
+      "rationale": "Group registration and period pairs once per snapshot to keep the latest filing and count repeats.",
+      "evidence_path": "docs/evidence/lobbying-filings-compute.json",
+      "evidence_digest": "92741291b299510ab40ccbd3fba1504a0c222dc2211fa241242cd24945f95257",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 90000,
+        "action": "Repeat the offline benchmark if the source exceeds 90000 rows."
+      },
+      "path": "tools/lib/lobbying_filings.mjs",
+      "symbol": "resolveRepeatedFilings",
+      "code_digest": "8f25cb9f5fcda59dc48a1ba715194f01ff8719b0cde369b1b97725cef8fa86ae"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 90000,
+        "unit": "filing rows"
+      },
+      "budget": {
+        "value": 5000,
+        "unit": "ms"
+      },
+      "rationale": "Sort the report years for stable serialization of the weekly filing counts.",
+      "evidence_path": "docs/evidence/lobbying-filings-compute.json",
+      "evidence_digest": "92741291b299510ab40ccbd3fba1504a0c222dc2211fa241242cd24945f95257",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 90000,
+        "action": "Repeat the offline benchmark if the source exceeds 90000 rows."
+      },
+      "path": "tools/lib/lobbying_filings.mjs",
+      "symbol": "sortedKeys",
+      "code_digest": "6478afe786b255ee0df7e345df17fa2b774cea1aec355feb6df430763fb6391b"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 90000,
+        "unit": "filing rows"
+      },
+      "budget": {
+        "value": 5000,
+        "unit": "ms"
+      },
+      "rationale": "Build the client index and organization shards together once per week. The full offline refresh and verification fit the measured budget.",
+      "evidence_path": "docs/evidence/lobbying-filings-compute.json",
+      "evidence_digest": "92741291b299510ab40ccbd3fba1504a0c222dc2211fa241242cd24945f95257",
+      "recheck_trigger": {
+        "metric": "source_row_count",
+        "threshold": 90000,
+        "action": "Repeat the offline benchmark if the source exceeds 90000 rows."
+      },
+      "path": "tools/lib/lobbying_filings.mjs",
+      "symbol": "buildLobbyingFilings",
+      "code_digest": "afbd0addde64bff6192fa2e4f2243e635ce3ac66860e90d06d1b18ef83e00707"
     }
   ]
 }

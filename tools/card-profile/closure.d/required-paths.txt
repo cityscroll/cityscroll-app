@@ -1900,6 +1900,8 @@ tools/render_civic_action_paths_after.mjs
 tools/render_community_board_ways_to_participate.mjs
 tools/render_digest_awareness_evidence.mjs
 tools/render_process_conformance_fixture.mjs
+tools/repair_dispatch.mjs
+tools/repair_findings.mjs
 tools/repository_governance_manifest.mjs
 tools/retain_person_hub_source_records.mjs
 tools/retain_ulurp_recommendation_rows_source_records.mjs
@@ -2037,6 +2039,7 @@ worker/migrations/0044_digest_recovery_checkpoint.sql
 worker/migrations/0044_wcw_search_telemetry.sql
 worker/migrations/0045_desk_release_authorization.sql
 worker/migrations/0046_ocp_awards_warehouse_fts.sql
+worker/migrations/0047_digest_recovery_hold_release.sql
 worker/ops-contract.v1.json
 worker/scripts/analytics-dev-token.mjs
 worker/scripts/backfill-history.mjs
@@ -2137,6 +2140,7 @@ worker/src/lib/attachment_text.mjs
 worker/src/lib/award_prime_goal.mjs
 worker/src/lib/award_registration_dwell.mjs
 worker/src/lib/batch.mjs
+worker/src/lib/bid_class_coverage.mjs
 worker/src/lib/bid_tabulations_join.mjs
 worker/src/lib/cafe_consent.mjs
 worker/src/lib/capital_projects_join.mjs
@@ -2164,6 +2168,7 @@ worker/src/lib/curation_review_command.mjs
 worker/src/lib/curation_verdicts.mjs
 worker/src/lib/current_solicitations.mjs
 worker/src/lib/data_plane_groups.mjs
+worker/src/lib/data_plane_json.mjs
 worker/src/lib/data_plane_manifest.mjs
 worker/src/lib/data_plane_origin.mjs
 worker/src/lib/data_plane_ownership.mjs
@@ -2179,6 +2184,7 @@ worker/src/lib/digest_item_awareness.mjs
 worker/src/lib/digest_ops.mjs
 worker/src/lib/digest_outbox.mjs
 worker/src/lib/digest_recovery_checkpoint.mjs
+worker/src/lib/digest_recovery_hold_release.mjs
 worker/src/lib/digest_recovery_preview.mjs
 worker/src/lib/digest_routes.mjs
 worker/src/lib/district_owed_recovery.mjs

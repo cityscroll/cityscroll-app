@@ -289,6 +289,8 @@ site/data/exam_certification_agency_refs.json
 site/data/land_outcomes_seed.json
 site/data/land_project_catalog.json
 site/data/legislative_matter_lookup.json
+site/data/lobbying_filings/
+site/data/.lobbying_filings.*
 site/data/mih_project_lookup.json
 site/data/mta_plan_holders.json
 site/data/notice_context_lookup.json

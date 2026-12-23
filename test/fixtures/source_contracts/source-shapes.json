@@ -987,12 +987,18 @@
       "fields": [
         "client_id",
         "client_name",
+        "client_industry",
         "lobbyist_id",
         "lobbyist_name",
-        "lobbyist_targets",
-        "compensation_total",
         "report_year",
+        "period",
         "registration_id",
+        "periodic_id",
+        "compensation_total",
+        "lobbyist_activities",
+        "lobbyist_targets",
+        "periodic_activities",
+        "periodic_targets",
         "start_date",
         "end_date"
       ]

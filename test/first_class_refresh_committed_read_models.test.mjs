@@ -44,6 +44,8 @@ import {
 import { meetingPublicationFindings, missingAttachmentProof, unboundRollCalls } from "../ops/first-class-refresh/guard-publication.mjs";
 
 import { warehouseRebuildBlockers } from "../tools/first_class_refresh.mjs";
+import { declaredInputPaths } from "../tools/data_source_graph.mjs";
+import { GAP_TAXONOMY_PATH } from "../tools/depot.mjs";
 import { HOLD_PINNED_OUTPUTS, pinnedReleasePaths } from "../tools/lib/gated_release_outputs.mjs";
 import { resealAdvancedReleasePins } from "../tools/lib/refresh_publication.mjs";
 import { INPUT_RECEIPT_PATH } from "../tools/lib/procurement_release_input.mjs";
@@ -668,6 +670,22 @@ test("the rebuild's dependency order includes all required predecessors", () => 
   }
 });
 
+test("the data-source graph is built after the depot step restamps one of its declared inputs", () => {
+  // The graph records a digest of every declared input, and its check gate
+  // compares the generated files with those inputs as they are when
+  // verification runs. The depot step stamps the day into the gap taxonomy, so
+  // a graph built before it fails that gate on the first refresh of each day.
+  const taxonomy = path.relative(REPO_ROOT, GAP_TAXONOMY_PATH);
+  assert.ok(declaredInputPaths().includes(taxonomy), `${taxonomy} is no longer a declared graph input`);
+  assert.match(readFileSync(path.join(REPO_ROOT, "tools/depot_rederive.mjs"), "utf8"), /writeFileSync\(GAP_TAXONOMY_PATH,/);
+  const sequence = readRegistry(REPO_ROOT).rebuild_sequence;
+  const graph = sequence.find((step) => step.command[0] === "tools/data_source_graph.mjs");
+  const depot = sequence.find((step) => step.command[0] === "tools/depot_rederive.mjs");
+  assert.ok(graph.after.includes(depot.id), `${graph.id} must run after ${depot.id}`);
+  assert.ok(sequence.indexOf(depot) < sequence.indexOf(graph));
+  assert.ok(!(depot.after || []).includes(graph.id));
+});
+
 test("publication retains a previously covered board after HTTP failure or unexplained empty extraction", () => {
   const previous = { by_board: { "manhattan-cb-10": [{}] }, rows: [{}] };
   const attempt = { by_board: {}, rows: [], receipts: [{ board_id: "manhattan-cb-10", role: "upcoming_meetings", state: "unavailable", state_reason: "http_error", observed_receipt: { fetch_status: "403" } }] };
@@ -1046,6 +1064,7 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "land-project-catalog",
       "legal-code",
       "legislative-matter-lookup",
+      "lobbying-filings",
       "meeting-geography-backfill",
       "mih-project-lookup",
       "money-award-links",
@@ -1092,6 +1111,10 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "zap-projects-warehouse-lookup",
     ],
   );
+  const filings = live.datasets.find((dataset) => dataset.dataset_id === "lobbying-filings");
+  assert.equal(filings.tier, "staged");
+  assert.equal(filings.publish, false, "the weekly artifact has no published release yet");
+
   const pilot = live.datasets.find((dataset) => dataset.dataset_id === "shared-procurement-read-model");
   const bare = { datasets: [{ ...pilot, git_commit: false }] };
   const bareReaders = retiredDatasetReaders(bare, { root: REPO_ROOT });
