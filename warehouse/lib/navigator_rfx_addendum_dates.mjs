@@ -1,9 +1,10 @@
 /**
  * Changed dates stated by an addendum or postponement notice.
  *
- * A sentence must name the date that changed and the new date. A new date that
- * contradicts its own weekday, the date it replaces, or the notice's own date is
- * recorded as an abstention and is never published as a date.
+ * A sentence must name the date that changed and the new date. Every date read
+ * from a notice, by these rules or by the general event rules, is checked: one
+ * that contradicts its own weekday, the date it replaces, or the notice's own
+ * date is recorded as an abstention and is never published as a date.
  */
 import { isOcrPage } from "./form_marks.mjs";
 import { isInQuestion } from "./navigator_rfx_requirement_rules.mjs";
@@ -40,7 +41,18 @@ const CHANGE = new RegExp(
 );
 const NOT_STATED = /\b(?:if|whether|should|unless|request(?:s|ed|ing)?|asks?|asked)\b[^.;:?]*$/i;
 const DELETED_QUOTE = /\bdelet(?:e|ed|es|ing)\b[^“”".]{0,60}[“"][^“”"]*[”"]/gi;
-const NOTICE_DATE = new RegExp(`\\bDate:\\s*(${DATE})`, "i");
+// A heading date. "Bid Opening Date:" and the like name another event's date.
+const NOTICE_DATE = new RegExp(
+  "(?<!\\b(?:bid|proposal|response|submission|due|opening|closing|conference|visit|start|end|effective|award|new|revised|original)\\s)"
+  + `\\b(?:Dated?\\s*:|Issued\\s*:?)\\s*(${DATE})`,
+  "i",
+);
+const ANY_DATE = new RegExp(DATE, "gi");
+const WEEKDAY_BEFORE = new RegExp(`\\b(${WEEKDAYS.join("|")}),?\\s*$`, "i");
+const WEEKDAY_AFTER = new RegExp(`^,?\\s*(?:(?:at|by|Time:)?\\s*${TIME}\\s*(?:E[SD]?T)?,?\\s*)?\\(?(${WEEKDAYS.join("|")})\\b`, "i");
+const CHANGE_VERB = /\b(?:extended|revised|changed|postponed|rescheduled|moved)\b/i;
+// No event pattern can match across this filler, so an excerpt stays verbatim.
+const DELETED_FILL = ";\n\u0000";
 
 function calendarDate(raw, parseLocalDate) {
   const iso = parseLocalDate(raw);
@@ -52,20 +64,55 @@ function calendarDate(raw, parseLocalDate) {
 }
 
 function contradiction({ next, weekday, replaced, issued, raw }) {
-  if (!next) return `the changed date ${raw} is not a calendar date`;
+  if (!next) return `the date ${raw} is not a calendar date`;
   if (weekday && weekday.toLowerCase() !== next.weekday.toLowerCase()) {
     return `weekday and date disagree: the notice says ${weekday}, and ${raw} is a ${next.weekday}`;
   }
-  if (replaced && next.iso < replaced.iso) return `the changed date ${raw} is earlier than the date it replaces`;
-  if (issued && next.iso < issued.iso) return `the changed date ${raw} is earlier than the notice's own date`;
+  if (replaced && next.iso < replaced.iso) return `the date ${raw} is earlier than the date it replaces`;
+  if (issued && next.iso < issued.iso) return `the date ${raw} is earlier than the notice's own date`;
   return null;
 }
 
-function readingsOnPage(page, { parseLocalDate, parseLocalTime }) {
-  const text = page.normalized_text;
-  // Wording an addendum deletes is blanked at the same length, so offsets hold.
-  const standing = text.replace(DELETED_QUOTE, (quote) => " ".repeat(quote.length));
-  const issued = calendarDate(NOTICE_DATE.exec(standing.slice(0, 600))?.[1], parseLocalDate);
+/** The page without the wording an addendum deletes, at the same length so offsets hold. */
+export function standingPage(page) {
+  const normalized_text = page.normalized_text.replace(DELETED_QUOTE, (quote) => (
+    DELETED_FILL.repeat(Math.ceil(quote.length / DELETED_FILL.length)).slice(0, quote.length)
+  ));
+  return normalized_text === page.normalized_text ? page : { ...page, normalized_text };
+}
+
+/** The date a notice gives itself at the top of its first two pages. */
+export function noticeDate(pages, parseLocalDate) {
+  for (const page of pages.slice(0, 2)) {
+    const issued = calendarDate(NOTICE_DATE.exec(page.normalized_text.slice(0, 900))?.[1], parseLocalDate);
+    if (issued) return issued;
+  }
+  return null;
+}
+
+/** Why a date quoted in a notice cannot be right, or null. `raw` is the date as printed in `statement`. */
+export function noticeDateProblem({ statement, raw, issued, parseLocalDate, following = "" }) {
+  const at = statement.lastIndexOf(raw);
+  const before = statement.slice(0, at);
+  const after = statement.slice(at + raw.length) + following;
+  const replacedRaw = CHANGE_VERB.test(before) ? before.match(ANY_DATE)?.at(-1) : null;
+  return contradiction({
+    next: calendarDate(raw, parseLocalDate),
+    weekday: (WEEKDAY_BEFORE.exec(before) ?? WEEKDAY_AFTER.exec(after))?.[1],
+    replaced: calendarDate(replacedRaw, parseLocalDate),
+    issued,
+    raw,
+  });
+}
+
+/** The full dates printed in a statement that fall on `day`, and whether it prints any full date. */
+export function printedDates(statement, day, parseLocalDate) {
+  const all = statement.match(ANY_DATE) ?? [];
+  return { any: all.length > 0, onDay: all.filter((raw) => parseLocalDate(raw) === day) };
+}
+
+function readingsOnPage(page, { issued, parseLocalDate, parseLocalTime }) {
+  const standing = page.normalized_text;
   return [...standing.matchAll(CHANGE)].flatMap((match) => {
     const ids = SUBJECTS[match.slice(1, 1 + SUBJECTS.length).findIndex(Boolean)][1];
     const [between, replacedRaw, weekday, raw, timeRaw] = match.slice(1 + SUBJECTS.length);
@@ -78,7 +125,7 @@ function readingsOnPage(page, { parseLocalDate, parseLocalTime }) {
     return [{
       ids,
       page,
-      excerpt: text.slice(match.index, match.index + match[0].length).trim(),
+      excerpt: match[0].trim(),
       day: next?.iso ?? null,
       // A notice that states no time publishes the day alone, never an assumed hour.
       local: next && (time ? `${next.iso}T${time}` : next.iso),
@@ -99,17 +146,41 @@ function settle(readings) {
   return conflict ? { ...chosen, reason: "the notice states more than one changed date for the same event" } : chosen;
 }
 
-/** Events and abstentions for changed dates, skipping any event id already read. */
-export function readAddendumDateChanges(orderedPages, { answeredIds = new Set(), parseLocalDate, parseLocalTime }) {
-  const readings = orderedPages.flatMap((page) => readingsOnPage(page, { parseLocalDate, parseLocalTime }));
+/** The general rule's event when it agrees with a stated change, which decides otherwise. */
+function agrees(older, change) {
+  return older.event.local === change.local || (!change.local.includes("T") && older.event.local.startsWith(`${change.local}T`));
+}
+
+/**
+ * Settle every date in one addendum or postponement. `pages` are standing pages
+ * and `older` holds what the general event rules read from them. An explicit
+ * change decides over a restated date.
+ */
+export function settleNoticeDates(pages, older, { parseLocalDate, parseLocalTime }) {
+  const issued = noticeDate(pages, parseLocalDate);
+  const readings = pages.flatMap((page) => readingsOnPage(page, { issued, parseLocalDate, parseLocalTime }));
   const events = [];
+  const changes = [];
   const abstentions = [];
+  const withhold = (id, { page, excerpt, reason }) => {
+    abstentions.push({ id: `${id}-changed-date`, pdf_page: page.page_number, reason, excerpt });
+  };
+  const olderById = new Map(older.map((reading) => [reading.event.id, reading]));
   for (const [id, type] of Object.entries(EVENT_TYPES)) {
     const own = readings.filter((reading) => reading.ids.includes(id));
-    if (!own.length || answeredIds.has(id)) continue;
-    const { page, excerpt, local, reason } = settle(own);
-    if (reason) abstentions.push({ id: `${id}-changed-date`, pdf_page: page.page_number, reason, excerpt });
-    else events.push({ id, type, local, pdf_page: page.page_number, excerpt });
+    const general = olderById.get(id);
+    const change = own.length ? settle(own) : null;
+    if (change?.reason) {
+      withhold(id, change);
+    } else if (change && !(general && agrees(general, change))) {
+      changes.push({ id, type, local: change.local, pdf_page: change.page.page_number, excerpt: change.excerpt });
+    } else if (general) {
+      const { page, match, raw, event } = general;
+      const following = page.normalized_text.slice(match.index + match[0].length, match.index + match[0].length + 40);
+      const reason = noticeDateProblem({ statement: match[0], raw, issued, parseLocalDate, following });
+      if (reason) withhold(id, { page, excerpt: event.excerpt, reason });
+      else events.push(event);
+    }
   }
-  return { events, abstentions };
+  return { events, changes, abstentions };
 }

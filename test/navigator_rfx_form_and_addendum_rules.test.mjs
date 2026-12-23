@@ -338,3 +338,82 @@ test("the direct reader keeps every new item page-cited", () => {
   });
   assert.deepEqual([...projection.facts, ...projection.events].map((item) => [item.id, item.pdf_page]), [["bid-bond", 2], ["response-deadline", 2]]);
 });
+
+const abstentionOf = (projection, id) => projection.abstentions.find((item) => item.id === `${id}-changed-date`);
+
+test("an older rule cannot publish an addendum date earlier than the notice itself", () => {
+  const fifth = read("Citywide Procurement Date: December 4, 2026 To: All Prospective Bidders Re: Addendum #5 to EPIN: 85625P0005 Section 1: Bid Due Date Extension The Bid Due Date for 85625P0005 for RFP Civil Service Examination is hereby extended to January 14, 2026 at 2:00PM. The David N.", "Addendum 5 85625P0005(1)");
+  const third = read("Citywide Procurement Date: December 2, 2026 To: All Prospective Bidders Re: Addendum #3 to EPIN: 85625P0004 Section 1: Bid Due Date Extension The bid due date for 85625P0004-RFP Appraisal of Real Estate is hereby extended to January 6, 2026 at 2:00PM. The David N.", "Addendum 3 85625P0004");
+  for (const projection of [fifth, third]) {
+    assert.deepEqual(projection.events, []);
+    assert.match(abstentionOf(projection, "response-deadline").reason, /earlier than the notice's own date/);
+  }
+  const corrected = read("Citywide Procurement Date: December 4, 2026 The Bid Due Date for 85625P0005 for RFP Civil Service Examination is hereby extended to January 14, 2027 at 2:00PM.", "Addendum 5 85625P0005-CORRECTION");
+  assert.equal(corrected.events[0].local, "2027-01-14T14:00:00");
+});
+
+test("an older rule does not read a date from wording the addendum deletes", () => {
+  const projection = read("Correction of typographical error: Addendum Number 2 issued on 12/16/2026 is hereby amended by deleting the phrase \"Please note that bid due date and time has been changed from12/16/2026 at 11 am is being revised to 12/23/2023 at 11 am and bid opening date and time has been changed from from12/16/2026 at 11.30am to 12/23/2023 at 11.30 am\" and replacing it with \"Please note that bid due date and time has been changed from12/16/2026 at 11 am to 12/23/2026 at 11 am and bid opening date and time has been changed from from12/16/2026 at 11.30am to 12/23/2026 at 11.30 am.\"", "Addendum 3");
+  assert.deepEqual(projection.events.map((event) => [event.id, event.local]), [
+    ["response-deadline", "2026-12-23T11:00:00"],
+    ["bid-opening", "2026-12-23T11:30:00"],
+  ]);
+  assert.deepEqual(projection.abstentions, []);
+});
+
+test("every older event rule is checked in an addendum and left alone in a base document", () => {
+  const cases = [
+    ["pre-bid-conference", "Pre-Bid Conference: December 2, 2026 at 10:00 AM"],
+    ["site-visit", "Site Visit: December 3, 2026 at 9:00 AM"],
+    ["questions-deadline", "Questions due: December 1, 2026 at 3:00 PM"],
+    ["response-deadline", "Bid date is December 8, 2026. Bid due is by 2:00 PM."],
+    ["bid-opening", "Bid Opening Date: December 9, 2026 Time: 2:00 PM"],
+  ];
+  for (const [id, sentence] of cases) {
+    assert.equal(eventOf(`Date: November 20, 2026 ${sentence}`, id)?.type, id.replaceAll("-", "_"), id);
+    const early = read(`Date: December 20, 2026 ${sentence}`, "Addendum 4");
+    assert.deepEqual(early.events, [], id);
+    assert.match(abstentionOf(early, id).reason, /earlier than the notice's own date/, id);
+    assert.equal(read(`Date: December 20, 2026 ${sentence}`, "Bid Booklet").events.length, 1, id);
+  }
+  const weekday = read("Bid Opening Date: January 20, 2026 Time: 10:00 AM (Wednesday)", "Postponement Notice");
+  assert.deepEqual(weekday.events, []);
+  assert.match(abstentionOf(weekday, "bid-opening").reason, /weekday and date disagree/);
+  const replaced = read("The bid due date of December 16, 2026 has been changed to December 2, 2026 at 11:00 AM.", "Addendum 4");
+  assert.deepEqual(replaced.events, []);
+  assert.match(abstentionOf(replaced, "response-deadline").reason, /earlier than the date it replaces/);
+});
+
+test("the notice's own date is read from its heading, not from another event's label", () => {
+  const next = [
+    textPage("Citywide Procurement Date: December 4, 2026 Re: Addendum #5", 1),
+    textPage("The Bid Due Date for this solicitation is hereby extended to January 14, 2026 at 2:00PM.", 2),
+  ];
+  assert.deepEqual(read(next, "Addendum 5").events, []);
+  const labelled = "Addendum #: 1 Bid Opening Date: January 20, 2027 Time: 10:30 AM Questions due: January 5, 2027 at 3:00 PM";
+  assert.deepEqual(read(labelled, "Addendum 1").events.map((event) => event.local).sort(), ["2027-01-05T15:00:00", "2027-01-20T10:30:00"]);
+  const issued = read("NOTICE TO PROSPECTIVE BIDDERS - ISSUED August 18, 2026 Site Visit: August 3, 2026 at 9:00 AM", "Addendum 1");
+  assert.deepEqual(issued.events, []);
+});
+
+test("an explicit change outranks a restated date in the same addendum", () => {
+  const text = "Bid Opening Date: December 1, 2026 Time: 2:00 PM The Bid Opening Date for this solicitation has been revised to Wednesday, December 16, 2026, at 2:00 PM.";
+  assert.equal(eventOf(text, "bid-opening").local, "2026-12-16T14:00:00");
+});
+
+test("OCR text cannot supply a date the text layer contradicts", () => {
+  const projection = read([
+    ocrPage("The Bid Due Date for this solicitation is hereby extended to January 14, 2027 at 2:00PM.", 1),
+    textPage("Date: December 4, 2026 The Bid Due Date for this solicitation is hereby extended to January 14, 2026 at 2:00PM.", 2),
+  ], "Addendum 5");
+  assert.deepEqual(projection.events, []);
+  assert.match(abstentionOf(projection, "response-deadline").reason, /notice's own date/);
+});
+
+test("a contract term beside form underscores keeps all of its digits", () => {
+  assert.equal(
+    valueOf("Period of Performance (term of Article 6 of Agreement ____1095_____ Consecutive Calendar Days Contract) Material Length of warranty", "period-of-performance"),
+    "1095 Consecutive Calendar Days",
+  );
+  assert.equal(valueOf("Period of Performance (term of contract) 730 Consecutive Calendar Days", "period-of-performance"), "730 Consecutive Calendar Days");
+});
