@@ -15,10 +15,14 @@ and [agency history](../../tools/build_agency_procurement_history.mjs). Hosted
 builds can use the verified seed for the former and report an unavailable
 corpus for the latter. Only the warehouse can check the retained population.
 
-The two open-document datasets and performance evidence use the data store.
-Their [release entries](../first-class-refresh/r2-data-plane-datasets.json) set
-`git_commit: false`. Both the former runner and the [hosted PR script](../../tools/open_first_class_refresh_pr.sh)
-use [the same exclusions](../first-class-refresh/rebuild-committed-read-models.mjs).
+The two open-document datasets and performance evidence are published to the
+data store. Notice listings and performance evidence set `git_commit: false`
+in their [release entries](../first-class-refresh/r2-data-plane-datasets.json).
+Procurement documents set `git_commit: true`.
+[Scheduled gap refresh](#scheduled-gap-refresh) publishes that mix. Both the
+former runner and the [hosted PR script](../../tools/open_first_class_refresh_pr.sh)
+exclude a dataset from Git delivery only when its entry sets `git_commit: false`,
+through [the same exclusions](../first-class-refresh/rebuild-committed-read-models.mjs).
 [Pages](../../tools/build_cloudflare_pages.mjs) checks the
 [verified served vintage](../../tools/procurement_group_vintage.mjs) for listings
 and performance evidence. Publishing a listing needs no Git update.
@@ -37,10 +41,11 @@ The latest safe cutoff is 15 minutes before the next scheduled six-hour
 procurement start, computed from the twice-daily run's original schedule tick.
 The nominal window between those ticks is 5 hours and 45 minutes. The new step
 uses at most 120 minutes, or the remaining time before cutoff if shorter. A
-run that no schedule started carries no window and skips the step. Workspace
-preparation is limited to 10 minutes, copying verified inputs to 5, the refresh
-command to 105, each child inside the refresh to 75, and publication to 15. All
-outer commands share the same deadline and the step has no retries.
+run that no schedule started carries no cutoff tag and returns status
+`not_scheduled`. Workspace preparation is limited to 10 minutes, copying
+verified or tracked inputs to 5, the refresh command to 105, each child inside
+the refresh to 75, and publication to 15. All outer commands share the same
+deadline and the step has no retries.
 
 The runner writes its standard receipt in an isolated workspace. A partial
 receipt, a refresh deadline, a window that has already passed, or a dataset
@@ -56,12 +61,13 @@ request advances. The catalog pass skips that dataset, because publishing the
 tracked copy would put it back over the release this step verified. This step
 starts from the tracked copy when the host has no verified generation, or when
 the tracked copy is the newer of the two, and otherwise from its last verified
-generation. The tracked copy itself is not refreshed here. The existing publisher receives only the three
-catalog entries after a successful refresh. If publication is interrupted,
-only complete releases whose objects passed the publisher's checks can have
-advanced. The last fully published workspace supplies artifact vintages on the
-next run. The graph's dependent builders can run in scratch without delivering
-Git-tracked outputs or adding a scheduled read-model rebuild.
+generation. The tracked copy itself is not refreshed here. The existing
+publisher receives only the three catalog entries after a successful refresh.
+If publication is interrupted, only complete releases whose objects passed the
+publisher's checks can have advanced. The last fully published workspace
+supplies artifact vintages on the next run. The graph's dependent builders can
+run in scratch without delivering Git-tracked outputs or adding a scheduled
+read-model rebuild.
 
 ## Reading the tables
 
