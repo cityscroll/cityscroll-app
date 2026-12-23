@@ -2,7 +2,7 @@
 // for the same contract ID: Checkbook NYC registered contracts and PASSPort
 // public contracts.
 //
-// The comparison answers one question for each candidate: do the two dated
+// Amount comparisons are independent of the date tests. For each pair, do the two dated
 // records agree on each registration-timing test, or does a difference in the
 // stated term or registration date change the answer? It retains what each
 // source asserted and never names a winner. Two sources observed on different
@@ -19,6 +19,7 @@ export const SOURCE_DATE_COMPARISON_SCHEMA = "source-date-comparison.v1";
 export const SOURCE_DATE_COMPARISON_RECEIPT_SCHEMA = "source-date-comparison-receipt.v1";
 export const SOURCE_DATE_COMPARISON_HISTORY_SCHEMA = "source-date-comparison-history.v1";
 
+export const AMOUNT_COMPARISONS = Object.freeze(["same", "different", "incomplete"]);
 export const SOURCE_DATE_COMPARISONS = Object.freeze(["agree", "differ", "incomplete"]);
 export const SOURCE_DATE_TESTS = Object.freeze([
   Object.freeze({ id: "registered_after_start", rule: "registration date is strictly after the stated start date" }),
@@ -106,6 +107,15 @@ function gapDays(later, earlier) {
 // codes whose condition held, in the order written.
 const codes = (...parts) => `(SELECT json_group_array(value) FROM json_each(json_array(${parts.join(", ")})) WHERE value IS NOT NULL)`;
 
+// Parse decimal digits directly so rounding cannot turn a fraction of a cent into agreement.
+function cents(value) {
+  const match = /^([+-]?)\$?(\d+|\d{1,3}(?:,\d{3})+)(?:\.(\d{1,2})0*)?$/.exec(value?.trim() ?? "");
+  if (!match) return null;
+  const [, sign, dollars, fraction = ""] = match;
+  const amount = Number(sign + dollars.replaceAll(",", "") + fraction.padEnd(2, "0"));
+  return Number.isSafeInteger(amount) ? BigInt(amount) : null;
+}
+
 const SCHEMA_SQL = `
 CREATE TABLE source_meta (
   source TEXT PRIMARY KEY, input_name TEXT, release TEXT, pointer TEXT,
@@ -115,6 +125,7 @@ CREATE TABLE observation (
   source TEXT NOT NULL, other_source TEXT NOT NULL, row_index INTEGER NOT NULL,
   raw_id TEXT, id_key TEXT, version TEXT, pin TEXT, pin_key TEXT, ctr_id TEXT,
   agency TEXT, agency_key TEXT, vendor TEXT, name_key TEXT, status TEXT,
+  initial_cents INTEGER, current_cents INTEGER, method_label TEXT,
   start_raw TEXT, end_raw TEXT, registered_raw TEXT,
   start_iso TEXT, end_iso TEXT, registered_iso TEXT,
   PRIMARY KEY (source, row_index)
@@ -131,6 +142,7 @@ SELECT 'checkbook', 'passport', key,
   ${text("$.contract_version")}, ${text("$.pin")}, cdd_exact_key(${text("$.pin")}), NULL,
   ${text("$.agency")}, cdd_exact_key(${text("$.agency")}),
   ${text("$.prime_vendor")}, cdd_exact_key(${text("$.prime_vendor")}), ${text("$.status")},
+  cdd_cents(${text("$.original")}), cdd_cents(${text("$.current")}), ${text("$.award_method")},
   coalesce(${text("$.start_date")}, ${text("$.start")}), coalesce(${text("$.end_date")}, ${text("$.end")}),
   coalesce(${text("$.registration_date")}, ${text("$.registered")}),
   cdd_iso_date(coalesce(${text("$.start_date")}, ${text("$.start")})),
@@ -143,6 +155,7 @@ SELECT 'passport', 'checkbook', key,
   NULL, ${text("$.epin")}, cdd_exact_key(${text("$.epin")}), ${text("$.ctr_id")},
   ${text("$.agency")}, cdd_exact_key(${text("$.agency")}),
   ${text("$.vendor")}, cdd_exact_key(${text("$.vendor")}), ${text("$.status")},
+  cdd_cents(${text("$.award_amount")}), cdd_cents(${text("$.current_amount")}), ${text("$.procurement_method")},
   ${text("$.start_date")}, ${text("$.end_date")}, ${text("$.registration_date")},
   cdd_us_date(${text("$.start_date")}), cdd_us_date(${text("$.end_date")}), cdd_us_date(${text("$.registration_date")})
 FROM json_each(:document, '${SOURCE_DATE_SOURCES.passport.rows_path}');
@@ -150,6 +163,11 @@ FROM json_each(:document, '${SOURCE_DATE_SOURCES.passport.rows_path}');
 
 const dateReason = (field) => `CASE WHEN ${field}_iso IS NOT NULL THEN NULL
   WHEN ${field}_raw IS NULL OR trim(${field}_raw) = '' THEN 'missing_${field}_date' ELSE 'invalid_${field}_date' END`;
+
+const amountResult = (field) => `CASE
+  WHEN lower(trim(coalesce(p.status, ''))) <> 'registered'
+    OR c.${field}_cents IS NULL OR p.${field}_cents IS NULL THEN 'incomplete'
+  WHEN c.${field}_cents = p.${field}_cents THEN 'same' ELSE 'different' END`;
 
 const DERIVE_SQL = `
 CREATE INDEX observation_id ON observation (source, id_key);
@@ -185,6 +203,8 @@ SELECT q.*,
   coalesce(both_eligible AND (c_after_start OR c_over_threshold OR c_after_end), 0) AS changed
 FROM (
   SELECT c.id_key, c.row_index AS cb_row, p.row_index AS pp_row,
+    ${amountResult("initial")} AS initial_result,
+    ${amountResult("current")} AS current_result,
     (c.eligible AND p.eligible) AS both_eligible,
     (c.start_iso IS NOT p.start_iso) AS d_start,
     (c.end_iso IS NOT p.end_iso) AS d_end,
@@ -239,10 +259,12 @@ SELECT p.* FROM pair p
 WHERE (json_array_length(:contract_ids) = 0 OR p.id_key IN (SELECT cdd_id_key(value) FROM json_each(:contract_ids)))
   AND (json_array_length(:agencies) = 0 OR p.agency_hit)
   AND (json_array_length(:comparisons) = 0 OR p.comparison IN (SELECT value FROM json_each(:comparisons)))
+  AND (json_array_length(:amount_comparisons) = 0 OR EXISTS (
+    SELECT 1 FROM json_each(:amount_comparisons) WHERE value IN (p.initial_result, p.current_result)))
   AND (NOT :changed_only OR p.changed);
 CREATE VIEW unmatched_scope AS
 SELECT u.* FROM unmatched u JOIN assertion a ON a.source = u.source AND a.row_index = u.row_index
-WHERE json_array_length(:comparisons) = 0 AND NOT :changed_only
+WHERE json_array_length(:comparisons) = 0 AND json_array_length(:amount_comparisons) = 0 AND NOT :changed_only
   AND (json_array_length(:contract_ids) = 0 OR u.id_key IN (SELECT cdd_id_key(value) FROM json_each(:contract_ids)))
   AND (json_array_length(:agencies) = 0 OR a.agency_key IN (SELECT cdd_exact_key(value) FROM json_each(:agencies)));
 `;
@@ -277,10 +299,28 @@ const UNMATCHED_FROM = `FROM unmatched_scope u
   JOIN source_meta m ON m.source = u.source`;
 const UNMATCHED_ORDER = "u.source, coalesce(u.id_key, ''), coalesce(a.raw_id, ''), coalesce(a.ctr_id, ''), coalesce(a.registered_raw, ''), coalesce(a.start_raw, ''), coalesce(a.end_raw, ''), coalesce(a.vendor, ''), u.row_index";
 
+const amountEvidence = (field) => `json_object(
+  'comparison', p.${field}_result,
+  'checkbook_cents', c.${field}_cents, 'passport_cents', s.${field}_cents,
+  'checkbook_observed_at', mc.observed_at, 'passport_observed_at', mp.observed_at,
+  'reasons', json(${codes(
+    VINTAGE_REASON,
+    "CASE WHEN lower(trim(coalesce(s.status, ''))) <> 'registered' THEN 'passport_not_registered' END",
+    `CASE WHEN c.${field}_cents IS NULL THEN 'checkbook_amount_unavailable' END`,
+    `CASE WHEN s.${field}_cents IS NULL THEN 'passport_amount_unavailable' END`,
+  )}))`;
+
+const METHOD_PAIRS_SQL = `
+SELECT c.method_label AS checkbook_award_method, s.method_label AS passport_procurement_method, count(*) AS pairs
+${PAIR_FROM}
+GROUP BY c.method_label, s.method_label ORDER BY c.method_label, s.method_label`;
+
 const RECORDS_SQL = `
 SELECT coalesce(group_concat(body, ',' || char(10) ORDER BY id_key), '') AS body FROM (
   SELECT p.id_key, json_object(
     'record_type', 'pair', 'contract_key', p.id_key, 'comparison', p.comparison,
+    'amounts', json_object('original_vs_award', ${amountEvidence("initial")}, 'current', ${amountEvidence("current")}),
+    'checkbook_award_method', c.method_label, 'passport_procurement_method', s.method_label,
     'differing_fields', json(${DIFFERING_FIELDS}), 'changed_tests', json(${CHANGED_TESTS}),
     'conclusion', json_object('state', ${CONCLUSION_STATE}, 'reasons', json(${CONCLUSION_REASONS})),
     'checkbook', json((SELECT body FROM side WHERE source = 'checkbook' AND row_index = p.cb_row)),
@@ -309,12 +349,19 @@ const sideColumns = (alias, prefix) => [
   [`${prefix}_registered_after_end`, `cdd_bool(${alias}.t_after_end)`],
   [`${prefix}_not_evaluated_reasons`, `cdd_list(${alias}.ineligible_reasons)`],
 ];
+const AMOUNT_COLUMNS = [
+  ["original_vs_award_comparison", "p.initial_result"], ["current_amount_comparison", "p.current_result"],
+  ["checkbook_original_cents", "c.initial_cents"], ["passport_award_cents", "s.initial_cents"],
+  ["checkbook_current_cents", "c.current_cents"], ["passport_current_cents", "s.current_cents"],
+  ["checkbook_award_method", "c.method_label"], ["passport_procurement_method", "s.method_label"],
+];
 const HEAD_COLUMNS = ["record_type", "source", "contract_key", "comparison", "differing_fields", "changed_tests", "conclusion", "conclusion_reasons"];
 const TAIL_COLUMNS = ["pin_candidates", "name_candidates", "checkbook_observed_at", "passport_observed_at", "checkbook_release", "passport_release"];
 const CHECKBOOK_COLUMNS = sideColumns("c", "checkbook");
 const PASSPORT_COLUMNS = sideColumns("s", "passport");
 export const SOURCE_DATE_COMPARISON_CSV_COLUMNS = Object.freeze([
   ...HEAD_COLUMNS, ...CHECKBOOK_COLUMNS.map(([name]) => name), ...PASSPORT_COLUMNS.map(([name]) => name), ...TAIL_COLUMNS,
+  ...AMOUNT_COLUMNS.map(([name]) => name),
 ]);
 const line = (cells) => cells.map((cell) => `cdd_csv(${cell})`).join(" || ',' || ");
 const selected = (columns) => columns.map(([, expression]) => expression);
@@ -326,6 +373,7 @@ SELECT coalesce(group_concat(line, char(10) ORDER BY kind, ord), '') AS body FRO
     CONCLUSION_STATE, `cdd_list(${CONCLUSION_REASONS})`,
     ...selected(CHECKBOOK_COLUMNS), ...selected(PASSPORT_COLUMNS),
     "NULL", "NULL", "mc.observed_at", "mp.observed_at", "mc.release", "mp.release",
+    ...selected(AMOUNT_COLUMNS),
   ])} AS line ${PAIR_FROM}
   UNION ALL
   SELECT 1, row_number() OVER (ORDER BY ${UNMATCHED_ORDER}), ${line([
@@ -335,6 +383,7 @@ SELECT coalesce(group_concat(line, char(10) ORDER BY kind, ord), '') AS body FRO
     "u.pin_candidates", "u.name_candidates",
     "CASE WHEN u.source = 'checkbook' THEN m.observed_at END", "CASE WHEN u.source = 'passport' THEN m.observed_at END",
     "CASE WHEN u.source = 'checkbook' THEN m.release END", "CASE WHEN u.source = 'passport' THEN m.release END",
+    ...AMOUNT_COLUMNS.map(() => "NULL"),
   ])} ${UNMATCHED_FROM})`;
 
 const sourceCoverage = (source) => `json_object(
@@ -364,6 +413,9 @@ const sourceCoverage = (source) => `json_object(
       WHERE a.source = '${source}' AND a.t_after_end)))
 )`;
 
+const amountCounts = (field) => `json_object(${AMOUNT_COMPARISONS.map((kind) =>
+  `'${kind}', (SELECT count(*) FROM pair WHERE ${field}_result = '${kind}')`).join(", ")})`;
+
 const COVERAGE_SQL = `
 SELECT json_object(
   'checkbook', ${sourceCoverage("checkbook")},
@@ -383,6 +435,7 @@ SELECT json_object(
       'registered_after_end', (SELECT count(*) FROM pair WHERE changed AND c_after_end)),
     'pairs_with_any_changed_test', (SELECT count(*) FROM pair WHERE changed),
     'differ_without_changed_test', (SELECT count(*) FROM pair WHERE comparison = 'differ' AND NOT changed)),
+  'amounts', json_object('original_vs_award', ${amountCounts("initial")}, 'current', ${amountCounts("current")}),
   'in_scope', json_object(
     'pairs', (SELECT count(*) FROM pair_scope),
     'unmatched', (SELECT count(*) FROM unmatched_scope))
@@ -393,7 +446,10 @@ function scopeOf(scope = {}) {
   const comparisons = list(scope.comparisons);
   const unknown = comparisons.find((value) => !SOURCE_DATE_COMPARISONS.includes(value));
   if (unknown) throw new SourceDateComparisonError("invalid_scope", `Unknown comparison filter: ${unknown}`);
-  return { contract_ids: list(scope.contract_ids), agencies: list(scope.agencies), comparisons, changed_only: Boolean(scope.changed_only) };
+  const amount_comparisons = list(scope.amount_comparisons);
+  const invalid = amount_comparisons.find((value) => !AMOUNT_COMPARISONS.includes(value));
+  if (invalid) throw new SourceDateComparisonError("invalid_scope", `Unknown amount comparison filter: ${invalid}`);
+  return { contract_ids: list(scope.contract_ids), agencies: list(scope.agencies), comparisons, amount_comparisons, changed_only: Boolean(scope.changed_only) };
 }
 
 /**
@@ -403,7 +459,7 @@ function scopeOf(scope = {}) {
  * @param {object} input.database Empty SQLite database (node:sqlite `DatabaseSync` interface).
  * @param {string} input.document Text of the release's procurement source observations.
  * @param {object} [input.release] `{ id, input, sha256, bytes, inputs, source_releases }` locators echoed into the export.
- * @param {object} [input.scope] `{ contract_ids, agencies, comparisons, changed_only }`.
+ * @param {object} [input.scope] `{ contract_ids, agencies, comparisons, amount_comparisons, changed_only }`.
  * @returns {{ json: string, csv: string, coverage: object, scope: object, sources: object }}
  */
 export function compareSourceDates({ database, document, release = {}, scope } = {}) {
@@ -414,6 +470,7 @@ export function compareSourceDates({ database, document, release = {}, scope } =
     throw new SourceDateComparisonError("input_unavailable", "The release document is unavailable.");
   }
   const filters = scopeOf(scope);
+  database.function("cdd_cents", { deterministic: true }, cents);
   database.function("cdd_id_key", { deterministic: true }, (value) => normalizeContractId(value));
   database.function("cdd_exact_key", { deterministic: true }, (value) => exactKey(value));
   database.function("cdd_iso_date", { deterministic: true }, (value) => parseIsoDate(value));
@@ -461,15 +518,16 @@ export function compareSourceDates({ database, document, release = {}, scope } =
     threshold: REGISTRATION_BADGE_MIN_DAYS,
     contract_ids: JSON.stringify(filters.contract_ids),
     agencies: JSON.stringify(filters.agencies),
+    amount_comparisons: JSON.stringify(filters.amount_comparisons),
     comparisons: JSON.stringify(filters.comparisons),
     changed_only: filters.changed_only ? 1 : 0,
   };
   // Views cannot hold bound parameters, so the scope and threshold are inlined
   // as SQL literals produced by SQLite's own quote().
   const quoted = database.prepare(
-    "SELECT quote(:threshold) AS threshold, quote(:contract_ids) AS contract_ids, quote(:agencies) AS agencies, quote(:comparisons) AS comparisons, quote(:changed_only) AS changed_only",
+    "SELECT quote(:threshold) AS threshold, quote(:contract_ids) AS contract_ids, quote(:agencies) AS agencies, quote(:comparisons) AS comparisons, quote(:amount_comparisons) AS amount_comparisons, quote(:changed_only) AS changed_only",
   ).get(bound);
-  const inline = (sql) => sql.replace(/:(threshold|contract_ids|agencies|comparisons|changed_only)\b/g, (_, name) => quoted[name]);
+  const inline = (sql) => sql.replace(/:(threshold|contract_ids|agencies|comparisons|amount_comparisons|changed_only)\b/g, (_, name) => quoted[name]);
   database.exec(inline(DERIVE_SQL));
 
   const coverage = JSON.parse(database.prepare(COVERAGE_SQL).get().body);
@@ -498,11 +556,14 @@ export function compareSourceDates({ database, document, release = {}, scope } =
     method: {
       contract_key: "contract ID trimmed, uppercased, hyphens removed; an empty ID has no key",
       pairing: "one row on each side for the same contract key; duplicated, empty, PIN-only and name-only candidates stay unresolved",
+      amounts: "Compare Checkbook original with PASSPort award and current with current in cents. Unregistered PASSPort records or unavailable values are incomplete. Readings can differ by date and establish no error.",
+      method_pairs: "Observed label pairs among the selected contracts. Counts do not establish equivalence.",
       evaluated_when: "start, end and registration dates all parse, the source status is Registered, and start is not after end",
       threshold_days: REGISTRATION_BADGE_MIN_DAYS,
       tests: SOURCE_DATE_TESTS,
       conclusion: "A difference between sources observed on different dates is withheld. It does not establish an error by either publisher.",
     },
+    method_pairs: database.prepare(METHOD_PAIRS_SQL).all(),
     scope: filters,
     coverage,
   };

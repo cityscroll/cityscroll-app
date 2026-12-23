@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Offline command: compare the contract dates Checkbook NYC and PASSPort
+// Offline command: compare the contract dates and amounts Checkbook NYC and PASSPort
 // assert for the same contract ID in one local, versioned release.
 //
 //   node tools/contract_date_discrepancies.mjs --input ./release --output ./reports
@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs as parseCommandLine } from "node:util";
 
 import {
+  AMOUNT_COMPARISONS,
   SOURCE_DATE_COMPARISONS,
   SOURCE_DATE_COMPARISON_RECEIPT_SCHEMA,
   SOURCE_DATE_COMPARISON_SCHEMA,
@@ -29,7 +30,7 @@ const EXPORT_STEM = "source-date-comparison";
 const RELEASE_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 
-export const HELP = `Compare the contract dates two public sources assert for the same contract ID.
+export const HELP = `Compare the contract dates and amounts two public sources assert for the same contract ID.
 
 Usage:
   node tools/contract_date_discrepancies.mjs --input <release-dir> --output <reports-dir> [filters]
@@ -42,6 +43,7 @@ Scope filters (the coverage denominators always describe the whole release):
   --contract-id <id>    Keep one contract ID. Repeatable. Hyphens and case are ignored.
   --agency <name>       Keep records where either source names this agency. Repeatable.
   --comparison <kind>   Keep pairs with this result: ${SOURCE_DATE_COMPARISONS.join(", ")}. Repeatable.
+  --amount-comparison <kind>  Match either original vs award or current vs current: ${AMOUNT_COMPARISONS.join(", ")}. Repeatable.
   --changed-only        Keep only pairs where a test gives a different answer under each source.
 
 Other:
@@ -53,7 +55,7 @@ Manifest (manifest.json):
     "checkbook": "<source date>", "passport": "<source date>" }
 
 Outputs under <reports-dir>/<release>/:
-  ${EXPORT_STEM}.json   Schema ${SOURCE_DATE_COMPARISON_SCHEMA}: sources, method, coverage, paired records, unmatched rows.
+  ${EXPORT_STEM}.json   Schema ${SOURCE_DATE_COMPARISON_SCHEMA}: sources, method, observed method-label counts, coverage, paired records, unmatched rows.
   ${EXPORT_STEM}.csv    One row per paired or unmatched record. Text cells that a spreadsheet could read as a formula are escaped.
   receipt.json          Input digests, export digests and counts for this release.
   A filtered run writes ${EXPORT_STEM}.scope-<digest>.* beside the full export and never replaces it.
@@ -85,6 +87,7 @@ export function parseArgs(argv) {
         "sources-input": { type: "string" },
         "contract-id": { type: "string", multiple: true },
         agency: { type: "string", multiple: true },
+        "amount-comparison": { type: "string", multiple: true },
         comparison: { type: "string", multiple: true },
         "changed-only": { type: "boolean" },
       },
@@ -99,6 +102,7 @@ export function parseArgs(argv) {
     sources_input: parsed["sources-input"] || DEFAULT_SOURCES_INPUT,
     contract_ids: parsed["contract-id"] || [],
     agencies: parsed.agency || [],
+    amount_comparisons: parsed["amount-comparison"] || [],
     comparisons: parsed.comparison || [],
     changed_only: Boolean(parsed["changed-only"]),
   };
@@ -199,13 +203,14 @@ export function run(argv, { stdout = process.stdout, stderr = process.stderr } =
         database,
         document: release.document,
         release,
-        scope: { contract_ids: options.contract_ids, agencies: options.agencies, comparisons: options.comparisons, changed_only: options.changed_only },
+        scope: { contract_ids: options.contract_ids, agencies: options.agencies, comparisons: options.comparisons,
+          amount_comparisons: options.amount_comparisons, changed_only: options.changed_only },
       });
     } finally {
       database.close();
     }
     const { scope } = result;
-    const scoped = scope.contract_ids.length + scope.agencies.length + scope.comparisons.length > 0 || scope.changed_only;
+    const scoped = scope.contract_ids.length + scope.agencies.length + scope.comparisons.length + scope.amount_comparisons.length > 0 || scope.changed_only;
     const suffix = scoped ? `.scope-${sha256(JSON.stringify(scope)).slice(0, 12)}` : "";
     const outputDir = resolve(options.output);
     const releaseDir = join(outputDir, release.id);
