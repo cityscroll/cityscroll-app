@@ -186,3 +186,73 @@ test("chainHTML with phase tools: one default City Record link for blanket pool"
   assert.match(html, /lc-phase-lead/);
   assert.match(html, /lc-phase-action/);
 });
+
+// Pinned output of buildPaperTrailPhaseView for every (current, material) pair.
+// Current is the opened notice phase, or null when nothing is opened.
+// Material is the phases that have notices. "-" means the chain is empty and the view is null.
+// Order: current in [null, solicitation, selection, award] × material masks 0..7
+// over [solicitation, selection, award].
+const PAPER_PHASE_STATE_PIN =
+  "- CFF PCF CFF PPC CFF PPC CFF - CFF PCF CFF PPC CFF PPC CFF - CFF PCF PCF PPC PPC PCF PCF - CFF PCF PCF PPC PPC PPC PPC";
+
+test("paper trail phase states stay pinned for current phase × material phases", () => {
+  const order = [...PAPER_TRAIL_PHASES];
+  const typeByPhase = {
+    solicitation: "Solicitation",
+    selection: "Intent to Award",
+    award: "Award",
+  };
+  const letter = { passed: "P", current: "C", future: "F" };
+  const masks = [];
+  for (let mask = 0; mask < 2 ** order.length; mask++) {
+    masks.push(order.filter((_, i) => mask & (1 << i)));
+  }
+  const got = [];
+  for (const current of [null, ...order]) {
+    for (const material of masks) {
+      const rows = material.map((id, i) => ({
+        request_id: `R${i}`,
+        pin: "PIN1",
+        start_date: `2024-01-${String(i + 1).padStart(2, "0")}`,
+        type_of_notice_description: typeByPhase[id],
+      }));
+      let opened = null;
+      if (current) {
+        opened = {
+          request_id: "OPEN",
+          pin: "PIN1",
+          start_date: "2024-06-01",
+          type_of_notice_description: typeByPhase[current],
+        };
+        if (material.includes(current)) rows.push(opened);
+      }
+      if (!rows.length) {
+        got.push("-");
+        assert.equal(buildPaperTrailPhaseView(rows, opened), null);
+        continue;
+      }
+      const view = buildPaperTrailPhaseView(rows, opened);
+      got.push(view.phases.map((p) => letter[p.state]).join(""));
+    }
+  }
+  assert.equal(got.join(" "), PAPER_PHASE_STATE_PIN);
+  // Empty current phase: nothing opened, only an award notice.
+  const awardOnly = buildPaperTrailPhaseView(
+    [{ request_id: "A", pin: "PIN1", start_date: "2024-01-01", type_of_notice_description: "Award" }],
+    null,
+  );
+  assert.deepEqual(awardOnly.phases.map((p) => p.state), ["passed", "passed", "current"]);
+  // Current phase with no material evidence: opened award, chain has only a solicitation.
+  const openedAward = {
+    request_id: "OPEN",
+    pin: "PIN1",
+    start_date: "2024-06-01",
+    type_of_notice_description: "Award",
+  };
+  const noAwardEvidence = buildPaperTrailPhaseView(
+    [{ request_id: "S", pin: "PIN1", start_date: "2024-01-01", type_of_notice_description: "Solicitation" }],
+    openedAward,
+  );
+  assert.equal(noAwardEvidence.current.phase_id, "solicitation");
+  assert.deepEqual(noAwardEvidence.phases.map((p) => p.state), ["current", "future", "future"]);
+});

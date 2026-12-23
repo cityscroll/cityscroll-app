@@ -102,8 +102,6 @@ const WIRED_SPINES = [
 
 const UNTOUCHED_SPINES = [
   "site/land_phase_spine.mjs",
-  "site/subsidy_phase_spine.mjs",
-  "site/paper_trail_phase.mjs",
   "site/exam_phase_spine.mjs",
   "site/franchise_phase_spine.mjs",
   "site/property_phase_spine.mjs",
@@ -174,8 +172,16 @@ test("out-of-scope spines keep their prior phaseState shape", () => {
     readFileSync(join(root, "site/land_phase_spine.mjs"), "utf8"),
     /function phaseState\(id\)/,
   );
-  assert.match(
-    readFileSync(join(root, "site/subsidy_phase_spine.mjs"), "utf8"),
-    /function phaseState\(id\)/,
-  );
+});
+
+test("paper trail uses strict and subsidy uses the default rule", () => {
+  const paper = readFileSync(join(root, "site/paper_trail_phase.mjs"), "utf8");
+  const subsidy = readFileSync(join(root, "site/subsidy_phase_spine.mjs"), "utf8");
+  for (const text of [paper, subsidy]) {
+    assert.match(text, /from ["']\.\/phase_state_kernel\.mjs["']/);
+    assert.match(text, /phaseStates\s*\(/);
+    assert.equal(text.includes("function phaseState(id)"), false);
+  }
+  assert.match(paper, /rule:\s*["']strict["']/);
+  assert.doesNotMatch(subsidy, /rule:\s*["']strict["']/);
 });

@@ -5140,6 +5140,90 @@
       },
       "evidence_digest": "528e35a248a3fe8176b755013fc8d99b0140b3a914bd4e0f53a47ee1e7d914b9",
       "code_digest": "95a078bea0301e5e1268a62a0fa0318eca669d679a420d6b8992d73fc208a24f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "money-paper-trail",
+      "path": "site/paper_trail_phase.mjs",
+      "symbol": "buildPaperTrailPhaseView",
+      "input_scale": {
+        "max_notices": 40,
+        "unit": "notices in one PIN chain"
+      },
+      "budget": {
+        "value": 0.1,
+        "unit": "ms"
+      },
+      "rationale": "Grouping one PIN chain of at most 40 notices into three phases and sorting their dates. Five samples of one call, after a 30-call warm-up, had a median of 0.039 ms.",
+      "expires_at": "2027-06-30",
+      "code_digest": "153827d06b3f0d727aa0b8f78794ce04b5b5a2205016161c393a3964c39a9596",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "222151f4042e762c52e51e68c84331042712ee793b61a7ec694c40e33707ce4b",
+          "revisions": {
+            "candidate": "convoy/mig-phase-state-kernel"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 6.46,
+          "samples": [
+            0.04766600000000665,
+            0.05054100000000972,
+            0.03937500000000682,
+            0.038584000000000174,
+            0.038833000000011
+          ],
+          "median": 0.03937500000000682
+        }
+      },
+      "evidence_digest": "f1deab95a384316757dbbd333ba5b8102514598a017707fa225fba0bf3e31a8c"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "owner": "subsidy-lifecycle",
+      "path": "site/subsidy_phase_spine.mjs",
+      "symbol": "buildSubsidyPhaseView",
+      "input_scale": {
+        "max_stages": 5,
+        "unit": "subsidy lifecycle stages"
+      },
+      "budget": {
+        "value": 0.05,
+        "unit": "ms"
+      },
+      "rationale": "Building the five-stage subsidy stepper from one timeline. Five samples of one call, after a 30-call warm-up, had a median of 0.007 ms.",
+      "expires_at": "2027-06-30",
+      "code_digest": "a628d222e372db661f008e959ca44f969a37ad71415570c1d84af7e6cab7a85e",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "734031ad2a4a8229efa2b428dff836283db82ec55ebfd5d89603f42bafa306b0",
+          "revisions": {
+            "candidate": "convoy/mig-phase-state-kernel"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 6.94,
+          "samples": [
+            0.007374999999996135,
+            0.009041000000010513,
+            0.0073330000000026985,
+            0.006874999999993747,
+            0.006833000000000311
+          ],
+          "median": 0.0073330000000026985
+        }
+      },
+      "evidence_digest": "1719f4188d6716005def1a804112e530b9cf8b274d0467bf3925ccaaa57e1c67"
     }
   ]
 }

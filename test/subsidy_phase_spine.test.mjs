@@ -198,3 +198,64 @@ test("matchedSubsidyFacts + view: surface kinetic money and place", () => {
   assert.equal(view.matched_facts?.project_cost?.value, 10667606);
   assert.match(view.matched_facts?.place_address || "", /1st Avenue/i);
 });
+
+// Pinned output of buildSubsidyPhaseView for every (current, material) pair.
+// Current is data.stage, or null when the stage is empty.
+// Material is phases whose timeline status is matched. The view may still mark
+// earlier unmatched phases passed once a later phase is matched.
+// Order: current in [null, ...SUBSIDY_PHASES] × material masks 0..31.
+const SUBSIDY_PHASE_STATE_PIN =
+  "CFFFF CFFFF PCFFF PCFFF PPCFF PPCFF PPCFF PPCFF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC " +
+  "CFFFF CFFFF PCFFF PCFFF PPCFF PPCFF PPCFF PPCFF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC " +
+  "PCFFF CFFFF PCFFF PCFFF PPCFF PPCFF PPCFF PPCFF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC " +
+  "PPCFF CFFFF PCFFF PCFFF PPCFF PPCFF PPCFF PPCFF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC " +
+  "PPPCF CFFFF PCFFF PCFFF PPCFF PPCFF PPCFF PPCFF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC " +
+  "PPPPC CFFFF PCFFF PCFFF PPCFF PPCFF PPCFF PPCFF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPCF PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC PPPPC";
+
+test("subsidy phase states stay pinned for current phase × material phases", () => {
+  const order = [...SUBSIDY_PHASES];
+  const letter = { passed: "P", current: "C", future: "F" };
+  const masks = [];
+  for (let mask = 0; mask < 2 ** order.length; mask++) {
+    masks.push(order.filter((_, i) => mask & (1 << i)));
+  }
+  const got = [];
+  for (const current of [null, ...order]) {
+    for (const material of masks) {
+      const timeline = material.map((id) => ({
+        stage: id,
+        status: "matched",
+        date: "2024-03-01",
+      }));
+      const view = buildSubsidyPhaseView({ stage: current, timeline });
+      got.push(view.phases.map((p) => letter[p.state]).join(""));
+    }
+  }
+  assert.equal(got.join(" "), SUBSIDY_PHASE_STATE_PIN);
+
+  const empty = buildSubsidyPhaseView({ stage: null, timeline: [] });
+  assert.equal(empty.current.phase_id, "application");
+  assert.deepEqual(empty.phases.map((p) => p.state), ["current", "future", "future", "future", "future"]);
+
+  const noMaterial = buildSubsidyPhaseView({
+    stage: "closing",
+    timeline: order.map((id) => ({ stage: id, status: "unmatched" })),
+  });
+  assert.equal(noMaterial.current.phase_id, "closing");
+  assert.deepEqual(noMaterial.phases.map((p) => p.state), ["passed", "passed", "passed", "current", "future"]);
+  assert.ok(noMaterial.phases.every((p) => !["matched", "passed", "ambiguous"].includes(p.public_status)));
+
+  const passedLater = buildSubsidyPhaseView({
+    stage: "hearing",
+    timeline: [
+      { stage: "application", status: "unknown" },
+      { stage: "hearing", status: "matched", date: "2024-01-01" },
+      { stage: "compliance", status: "passed", date: "2024-02-01" },
+    ],
+  });
+  assert.equal(passedLater.current.phase_id, "hearing");
+  assert.deepEqual(
+    passedLater.phases.map((p) => p.state),
+    ["passed", "current", "future", "future", "passed"],
+  );
+});

@@ -15,6 +15,8 @@
  * HTML lives in site/index.html subsidyLifecycleHTML / subsidyPhaseTimelineHTML.
  */
 
+import { phaseStates } from "./phase_state_kernel.mjs";
+
 export const SUBSIDY_PHASE_SPINE_SCHEMA_VERSION = 1;
 
 /** Ordered subsidy stages (one phase each — ontology-complete). */
@@ -284,18 +286,20 @@ export function buildSubsidyPhaseView(data, opts = {}) {
   const curIdx = SUBSIDY_PHASES.indexOf(currentPhaseId);
   if (curIdx < 0) currentPhaseId = "application";
 
-  function phaseState(id) {
-    if (id === currentPhaseId) return "current";
-    const idx = SUBSIDY_PHASES.indexOf(id);
-    const entry = byStage[id];
-    const pub = publicStatus(entry, timeline);
-    if (idx < SUBSIDY_PHASES.indexOf(currentPhaseId)) return "passed";
-    if (pub === "matched" || pub === "passed" || pub === "ambiguous") return "passed";
-    return "future";
-  }
+  const materialPhaseIds = SUBSIDY_PHASES.filter((id) => {
+    const pub = publicStatus(byStage[id], timeline);
+    return pub === "matched" || pub === "passed" || pub === "ambiguous";
+  });
+  const phaseStateById = Object.fromEntries(
+    phaseStates({
+      order: SUBSIDY_PHASES,
+      current: currentPhaseId,
+      material: materialPhaseIds,
+    }).map((row) => [row.id, row.state]),
+  );
 
   const phases = SUBSIDY_PHASES.map((id) => {
-    const state = phaseState(id);
+    const state = phaseStateById[id];
     const entry = byStage[id];
     const pub = publicStatus(entry, timeline);
     const material =
