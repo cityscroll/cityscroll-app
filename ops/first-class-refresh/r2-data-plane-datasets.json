@@ -223,6 +223,7 @@
         "tools/build_analytical_registered_contracts.mjs",
         "tools/build_dos_entities_vendor_lookup.mjs",
         "tools/build_first_payment_timing.mjs",
+        "tools/build_lobbying_vendor_links.mjs",
         "tools/build_procurement_evidence.mjs",
         "tools/build_shared_procurement_read_model.mjs",
         "tools/build_vendor_product_space.mjs",
@@ -576,6 +577,7 @@
         "ops/first-class-refresh/rebuild-institution-census.mjs",
         "site/organization_index_contract.mjs",
         "tools/build_entity_intelligence.mjs",
+        "tools/build_lobbying_vendor_links.mjs",
         "tools/build_procurement_crosswalk.mjs",
         "tools/build_shared_procurement_read_model.mjs",
         "tools/check_institution_source_census.mjs",
@@ -1579,6 +1581,7 @@
       ],
       "owner_files": [
         "tools/build_lobbying_filings.mjs",
+        "tools/build_lobbying_vendor_links.mjs",
         "tools/lib/lobbying_filings.mjs"
       ]
     },

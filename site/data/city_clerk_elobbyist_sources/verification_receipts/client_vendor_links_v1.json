@@ -1,0 +1,923 @@
+{
+  "schema": "cityscroll.lobbying_vendor_link_review.v1",
+  "observed_on": "2026-12-23",
+  "strategy": "Read both printed names, using the beneficiary where the filing named one. One ambiguous corporate suffix pair was added to the refusal list before drawing this final sample.",
+  "inputs": {
+    "lobbying_filings": {
+      "dataset_id": "fmf3-knd8",
+      "count": 84853
+    },
+    "city_record_awards": {
+      "dataset_id": "dg92-zbpx",
+      "start_years": "2021–2026",
+      "count": 18067
+    },
+    "registered_contracts_release": "objects-fa3e937b005e",
+    "procurement_spine_release": "20261219T120215Z-5219998dfd90"
+  },
+  "seed": "lobbying-vendor-links-v1",
+  "automatic_link_count": 790,
+  "population_sha256": "5219b41c379b4284e6e1cf8c1f6316494268a22fcfd0eebfeb59b04a1c6cc0f9",
+  "sample": [
+    {
+      "org_key": "STATEN ISLAND ECONOMIC DEVELOPMENT",
+      "vendor_stem": "STATEN ISLAND ECONOMIC DEVELOPMENT",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Neris LLC for the benefit of Staten Island Economic Development Corporation",
+      "vendor_name": "STATEN ISLAND ECONOMIC DEVELOPMENT CORPORATION",
+      "verdict": "same"
+    },
+    {
+      "org_key": "FOOD EDUCATION FUND",
+      "vendor_stem": "FOOD EDUCATION FUND",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Food Education Fund, Inc.",
+      "vendor_name": "FOOD EDUCATION FUND INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "ASSOCIATION FOR NEIGHBORHOOD HOUSING DEVELOPMENT",
+      "vendor_stem": "ASSOCIATION FOR NEIGHBORHOOD HOUSING DEVELOPMENT",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Association for Neighborhood & Housing Development, Inc.",
+      "vendor_name": "ASSOCIATION FOR NEIGHBORHOOD & HOUSING DEVELOPMENT INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "CAMBA",
+      "vendor_stem": "CAMBA",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "CAMBA, Inc.",
+      "vendor_name": "CAMBA INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "SELFHELP COMMUNITY SERVICES",
+      "vendor_stem": "SELFHELP COMMUNITY SERVICES",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Selfhelp Community Services, Inc.",
+      "vendor_name": "SELFHELP COMMUNITY SERVICES, INC.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE LOWER EASTSIDE GIRLS CLUB",
+      "vendor_stem": "LOWER EASTSIDE GIRLS CLUB",
+      "method": "org_name_key_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Lower Eastside Girls Club of New York, Inc.",
+      "vendor_name": "LOWER EASTSIDE GIRLS CLUB OF NY",
+      "verdict": "same"
+    },
+    {
+      "org_key": "UPPER MANHATTAN MENTAL HEALTH CENTER",
+      "vendor_stem": "UPPER MANHATTAN MENTAL HEALTH CENTER",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Upper Manhattan Mental Health Center, Inc.",
+      "vendor_name": "UPPER MANHATTAN MENTAL HEALTH CENTER, INC.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "CENTER FOR ALTERNATIVE SENTENCING AND EMPLOYMENT SERVICES",
+      "vendor_stem": "CENTER FOR ALTERNATIVE SENTENCING EMPLOYMENT SERVICES (CASES)",
+      "method": "org_name_key_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Center for Alternative Sentencing and Employment Services, Inc.",
+      "vendor_name": "Center for Alternative Sentencing & Employment Services (CASES)",
+      "verdict": "same"
+    },
+    {
+      "org_key": "DYNAMIC YOUTH COMMUNITY",
+      "vendor_stem": "DYNAMIC YOUTH COMMUNITY",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Dynamic Youth Community, Inc",
+      "vendor_name": "DYNAMIC YOUTH COMMUNITY INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "D2L",
+      "vendor_stem": "D2L",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "D2L Ltd.",
+      "vendor_name": "D2L LTD.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "MAKING BOOKS SING",
+      "vendor_stem": "MAKING BOOKS SING",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Making Books Sing, Inc.",
+      "vendor_name": "MAKING BOOKS SING INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "ELECTION SYSTEMS SOFTWARE",
+      "vendor_stem": "ELECTION SYSTEMS AND SOFTWARE",
+      "method": "org_name_key_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Election Systems & Software, Inc.",
+      "vendor_name": "Election Systems  and  Software",
+      "verdict": "same"
+    },
+    {
+      "org_key": "COMMONWISE EDUCATION",
+      "vendor_stem": "COMMONWISE EDUCATION",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Commonwise Education, Inc.",
+      "vendor_name": "COMMONWISE EDUCATION INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "ARON SECURITY",
+      "vendor_stem": "ARON SECURITY",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Aron Security, Inc.",
+      "vendor_name": "ARON SECURITY INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "GREAT PERFORMANCES/ARTISTS AS WAITRESSES",
+      "vendor_stem": "GREAT PERFORMANCES/ ARTISTS AS WAITRESSES",
+      "method": "org_name_key_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Great Performances/Artists as Waitresses, Inc.",
+      "vendor_name": "GREAT PERFORMANCES/ ARTISTS AS WAITRESSES INC.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "FORT ORANGE PRESS",
+      "vendor_stem": "FORT ORANGE PRESS",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Fort Orange Press, Inc.",
+      "vendor_name": "FORT ORANGE PRESS INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "BIG INITIATIVES",
+      "vendor_stem": "BIG INITIATIVES",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Big Initiatives Incorporated",
+      "vendor_name": "Big Initiatives Incorporated",
+      "verdict": "same"
+    },
+    {
+      "org_key": "IBM",
+      "vendor_stem": "IBM",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "IBM Corporation",
+      "vendor_name": "IBM  Corp.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "RISEBORO COMMUNITY PARTNERSHIP",
+      "vendor_stem": "RISEBORO COMMUNITY PARTNERSHIP",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Riseboro Community Partnership Inc.",
+      "vendor_name": "RISEBORO COMMUNITY PARTNERSHIP INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "NEW YORK STATE INDUSTRIES FOR THE DISABLED",
+      "vendor_stem": "NEW YORK STATE INDUSTRIES FOR THE DISABLED INC (NYSID)",
+      "method": "org_name_key_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "New York State Industries for the Disabled, Inc.",
+      "vendor_name": "New York State Industries for The Disabled INC (NYSID)",
+      "verdict": "same"
+    },
+    {
+      "org_key": "CDW GOVERNMENT",
+      "vendor_stem": "CDW GOVERNMENT",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "CDW Government LLC",
+      "vendor_name": "CDW GOVERNMENT LLC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "PROVIDENCE HOUSE",
+      "vendor_stem": "PROVIDENCE HOUSE",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Providence House, Inc.",
+      "vendor_name": "PROVIDENCE HOUSE INC.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "SOUTHSIDE UNITED HOUSING DEVELOPMENT FUND",
+      "vendor_stem": "SOUTHSIDE UNITED HOUSING DEVELOPMENT FUND",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Southside United Housing Development Fund Corporation",
+      "vendor_name": "SOUTHSIDE UNITED HOUSING DEVELOPMENT FUND CORPORATION",
+      "verdict": "same"
+    },
+    {
+      "org_key": "ADVOCATES FOR CHILDREN",
+      "vendor_stem": "ADVOCATES FOR CHILDREN",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Advocates for Children of New York, Inc.",
+      "vendor_name": "ADVOCATES FOR CHILDREN OF NEW YORK INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "COMMUNITY HEALTHCARE NETWORK",
+      "vendor_stem": "COMMUNITY HEALTHCARE NETWORK",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Community Healthcare Network, Inc.",
+      "vendor_name": "COMMUNITY HEALTHCARE NETWORK, INC.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "GIRL SCOUT COUNCIL OF GREATER NEW YORK",
+      "vendor_stem": "GIRL SCOUT COUNCIL OF GREATER NEW YORK",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Girl Scout Council Of Greater New York, Inc.",
+      "vendor_name": "GIRL SCOUT COUNCIL OF GREATER NEW YORK INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "CENTRAL PARK CONSERVANCY",
+      "vendor_stem": "CENTRAL PARK CONSERVANCY",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Central Park Conservancy, Inc.",
+      "vendor_name": "CENTRAL PARK CONSERVANCY INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "MET COUNCIL RESEARCH EDUCATIONAL FUND",
+      "vendor_stem": "MET COUNCIL RESEARCH EDUCATIONAL FUND",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Met Council Research & Educational Fund, Inc.",
+      "vendor_name": "MET COUNCIL RESEARCH & EDUCATIONAL FUND INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE HORTICULTURAL SOCIETY",
+      "vendor_stem": "THE HORTICULTURAL SOCIETY",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Horticultural Society of New York",
+      "vendor_name": "THE HORTICULTURAL SOCIETY OF NEW YORK",
+      "verdict": "same"
+    },
+    {
+      "org_key": "BRIDGES FROM SCHOOL TO WORK",
+      "vendor_stem": "BRIDGES FROM SCHOOL TO WORK",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Bridges From School to Work, Inc.",
+      "vendor_name": "BRIDGES FROM SCHOOL TO WORK INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "ROADS TO SUCCESS",
+      "vendor_stem": "ROADS TO SUCCESS",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Roads to Success, Inc.",
+      "vendor_name": "ROADS TO SUCCESS INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "SUPER HAPPY HEALTHY KIDS",
+      "vendor_stem": "SUPER HAPPY HEALTHY KIDS",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Super Happy Healthy Kids, Inc.",
+      "vendor_name": "SUPER HAPPY HEALTHY KIDS",
+      "verdict": "same"
+    },
+    {
+      "org_key": "JEWISH CHILD CARE ASSOCIATION",
+      "vendor_stem": "JEWISH CHILD CARE ASSOCIATION",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Jewish Child Care Association of New York",
+      "vendor_name": "JEWISH CHILD CARE ASSOCIATION OF NEW YORK",
+      "verdict": "same"
+    },
+    {
+      "org_key": "34ED",
+      "vendor_stem": "34ED",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "34ed, LLC",
+      "vendor_name": "34ED LLC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "NORTHWELL HEALTH",
+      "vendor_stem": "NORTHWELL HEALTH",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Northwell Health, Inc.",
+      "vendor_name": "NORTHWELL HEALTH INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "WEST SIDE CENTER FOR COMMUNITY LIFE",
+      "vendor_stem": "WEST SIDE CENTER FOR COMMUNITY LIFE",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "West Side Center for Community Life, Inc.",
+      "vendor_name": "WEST SIDE CENTER FOR COMMUNITY LIFE INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "BELLA BUS",
+      "vendor_stem": "BELLA BUS",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Total Transportation Corp. on behalf of Bella Bus Corp.",
+      "vendor_name": "Bella Bus Corp.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "INTERNATIONAL BUSINESS MACHINES",
+      "vendor_stem": "INTERNATIONAL BUSINESS MACHINES",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "International Business Machines Corporation",
+      "vendor_name": "INTERNATIONAL BUSINESS MACHINES CORP",
+      "verdict": "same"
+    },
+    {
+      "org_key": "MICROSOFT",
+      "vendor_stem": "MICROSOFT",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Microsoft Corporation",
+      "vendor_name": "MICROSOFT CORPORATION",
+      "verdict": "same"
+    },
+    {
+      "org_key": "READ ALLIANCE",
+      "vendor_stem": "READ ALLIANCE",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Read Alliance, Inc.",
+      "vendor_name": "Read Alliance, Inc",
+      "verdict": "same"
+    },
+    {
+      "org_key": "GRAND STREET SETTLEMENT",
+      "vendor_stem": "GRAND STREET SETTLEMENT",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Grand Street Settlement, Inc.",
+      "vendor_name": "GRAND STREET SETTLEMENT INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE CHILDREN S RESCUE FUND",
+      "vendor_stem": "THE CHILDREN S RESCUE FUND",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Children's Rescue Fund",
+      "vendor_name": "The Children's Rescue Fund",
+      "verdict": "same"
+    },
+    {
+      "org_key": "CURRIER MCCABE ASSOCIATES",
+      "vendor_stem": "CURRIER MCCABE ASSOCIATES D/B/A CMA CONSULTING SERVICES",
+      "method": "org_name_key_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Currier McCabe & Associates, Inc.",
+      "vendor_name": "CURRIER MCCABE & ASSOCIATES D/B/A CMA CONSULTING SERVICES",
+      "verdict": "same"
+    },
+    {
+      "org_key": "BAY RIDGE COMMUNITY DEVELOPMENT CENTER",
+      "vendor_stem": "BAY RIDGE COMMUNITY DEVELOPMENT CENTER",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Bay Ridge Community Development Center Inc",
+      "vendor_name": "BAY RIDGE COMMUNITY DEVELOPMENT CENTER INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE BROOKLYN MUSIC SCHOOL",
+      "vendor_stem": "BROOKLYN MUSIC SCHOOL",
+      "method": "org_name_key_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Brooklyn Music School, Inc",
+      "vendor_name": "BROOKLYN MUSIC SCHOOL",
+      "verdict": "same"
+    },
+    {
+      "org_key": "MASON TECHNOLOGIES",
+      "vendor_stem": "MASON TECHNOLOGIES",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Mason Technologies Inc.",
+      "vendor_name": "MASON TECHNOLOGIES INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "HOUSING WORKS",
+      "vendor_stem": "HOUSING WORKS",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Housing Works, Inc.",
+      "vendor_name": "HOUSING WORKS INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "MHANY MANAGEMENT",
+      "vendor_stem": "MHANY MANAGEMENT",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "MHANY Management Inc.",
+      "vendor_name": "MHANY MANAGEMENT, INC.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "BIGGER THAN BUILDINGS",
+      "vendor_stem": "BIGGER THAN BUILDINGS",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Bigger than Buildings LLC",
+      "vendor_name": "BIGGER THAN BUILDINGS LLC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "EAST RIVER DEVELOPMENT ALLIANCE",
+      "vendor_stem": "EAST RIVER DEVELOPMENT ALLIANCE",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "East River Development Alliance, Inc.",
+      "vendor_name": "EAST RIVER DEVELOPMENT ALLIANCE, INC.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "DRAG QUEEN STORY HOUR NYC",
+      "vendor_stem": "DRAG QUEEN STORY HOUR NYC",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Drag Queen Story Hour NYC Ltd.",
+      "vendor_name": "DRAG QUEEN STORY HOUR NYC LTD",
+      "verdict": "same"
+    },
+    {
+      "org_key": "NEIGHBORHOOD HOUSING SERVICES OF BROOKLYN CDC",
+      "vendor_stem": "NEIGHBORHOOD HOUSING SERVICES OF BROOKLYN CDC",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Neighborhood Housing Services of Brooklyn CDC, Inc.",
+      "vendor_name": "NEIGHBORHOOD HOUSING SERVICES OF BROOKLYN CDC INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "NEW YORK COMMON PANTRY",
+      "vendor_stem": "NEW YORK COMMON PANTRY",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "New York Common Pantry, Inc.",
+      "vendor_name": "NEW YORK COMMON PANTRY INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE JACOB A RIIS NEIGHBORHOOD SETTLEMENT",
+      "vendor_stem": "JACOB A RIIS NEIGHBORHOOD SETTLEMENT",
+      "method": "org_name_key_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Jacob A. Riis Neighborhood Settlement",
+      "vendor_name": "JACOB A RIIS NEIGHBORHOOD SETTLEMENT",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE CENTER AT WEST PARK",
+      "vendor_stem": "THE CENTER AT WEST PARK",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Center at West Park Inc.",
+      "vendor_name": "THE CENTER AT WEST PARK INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE CHILDREN S DEFENSE FUND",
+      "vendor_stem": "CHILDRENS DEFENSE FUND",
+      "method": "org_name_key_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Children's Defense Fund",
+      "vendor_name": "Childrens Defense Fund",
+      "verdict": "same"
+    },
+    {
+      "org_key": "NYC KIDS RISE",
+      "vendor_stem": "NYC KIDS RISE",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "NYC Kids Rise, Inc.",
+      "vendor_name": "NYC KIDS RISE INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "SVAM INTERNATIONAL",
+      "vendor_stem": "SVAM INTERNATIONAL",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "SVAM International Inc.",
+      "vendor_name": "SVAM INTERNATIONAL INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "NAZARETH HOUSING",
+      "vendor_stem": "NAZARETH HOUSING",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Nazareth Housing Inc.",
+      "vendor_name": "NAZARETH HOUSING, INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "N2Y",
+      "vendor_stem": "N2Y",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "N2Y, LLC",
+      "vendor_name": "N2Y LLC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "ALLEY POND ENVIRONMENTAL CENTER",
+      "vendor_stem": "ALLEY POND ENVIRONMENTAL CENTER",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Alley Pond Environmental Center, Inc.",
+      "vendor_name": "ALLEY POND ENVIRONMENTAL CENTER INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "STELLAR SERVICES",
+      "vendor_stem": "STELLAR SERVICES",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Stellar Services, Inc.",
+      "vendor_name": "STELLAR SERVICES, INC.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "BILLION OYSTER PROJECT",
+      "vendor_stem": "BILLION OYSTER PROJECT",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Billion Oyster Project",
+      "vendor_name": "BILLION OYSTER PROJECT INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "GANNETT FLEMING ENGINEERS AND ARCHITECTS P C",
+      "vendor_stem": "GANNETT FLEMING ENGINEERS ARCHITECTS",
+      "method": "org_name_key_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Gannett Fleming Engineers and Architects, P.C.",
+      "vendor_name": "GANNETT FLEMING ENGINEERS & ARCHITECTS PC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "SOCIETY FOR HUMAN RESOURCE MANAGEMENT",
+      "vendor_stem": "SOCIETY FOR HUMAN RESOURCE MANAGEMENT",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Society for Human Resource Management",
+      "vendor_name": "SOCIETY FOR HUMAN RESOURCE MANAGEMENT",
+      "verdict": "same"
+    },
+    {
+      "org_key": "JAMAICA CENTER FOR ARTS LEARNING",
+      "vendor_stem": "JAMAICA CENTER FOR ARTS AND LEARNING",
+      "method": "org_name_key_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Jamaica Center for Arts & Learning, Inc.",
+      "vendor_name": "JAMAICA CENTER FOR ARTS AND LEARNING",
+      "verdict": "same"
+    },
+    {
+      "org_key": "AECOM",
+      "vendor_stem": "AECOM",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "AECOM USA, Inc.",
+      "vendor_name": "AECOM USA INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "SANCTUARY FOR FAMILIES",
+      "vendor_stem": "SANCTUARY FOR FAMILIES",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Sanctuary for Families, Inc.",
+      "vendor_name": "SANCTUARY FOR FAMILIES INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE BRIDGE",
+      "vendor_stem": "THE BRIDGE",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Bridge, Inc.",
+      "vendor_name": "THE BRIDGE INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "DESTINATION TOMORROW",
+      "vendor_stem": "DESTINATION TOMORROW",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Destination Tomorrow, Inc",
+      "vendor_name": "Destination Tomorrow Inc",
+      "verdict": "same"
+    },
+    {
+      "org_key": "POWERMYLEARNING",
+      "vendor_stem": "POWERMYLEARNING",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "PowerMyLearning, Inc.",
+      "vendor_name": "POWERMYLEARNING INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "COMMUNITY LEAGUE OF THE HEIGHTS",
+      "vendor_stem": "COMMUNITY LEAGUE OF THE HEIGHTS",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Community League of The Heights Inc.",
+      "vendor_name": "COMMUNITY LEAGUE OF THE HEIGHTS, INC.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "EDITH AND CARL MARKS JEWISH COMMUNITY HOUSE OF BENSONHURST",
+      "vendor_stem": "EDITH AND CARL MARKS JEWISH COMMUNITY HOUSE OF BENSONHURST",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Edith and Carl Marks Jewish Community House of Bensonhurst, Inc.",
+      "vendor_name": "Edith  and  Carl Marks Jewish Community House of Bensonhurst, Inc.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "EL PUENTE DE WILLIAMSBURG",
+      "vendor_stem": "EL PUENTE DE WILLIAMSBURG",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "El Puente De Williamsburg, Inc.",
+      "vendor_name": "EL PUENTE DE WILLIAMSBURG INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "EDUCATIONAL VIDEO CENTER",
+      "vendor_stem": "EDUCATIONAL VIDEO CENTER",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Educational Video Center, Inc.",
+      "vendor_name": "EDUCATIONAL VIDEO CENTER INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE MOUNT SINAI HOSPITAL",
+      "vendor_stem": "THE MOUNT SINAI HOSPITAL",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Mount Sinai Hospital",
+      "vendor_name": "THE MOUNT SINAI HOSPITAL",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE TREVOR PROJECT",
+      "vendor_stem": "THE TREVOR PROJECT",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Trevor Project, Inc.",
+      "vendor_name": "THE TREVOR PROJECT INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE CENTER FOR NEW YORK CITY NEIGHBORHOODS",
+      "vendor_stem": "THE CENTER FOR NEW YORK CITY NEIGHBORHOODS",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Center for New York City Neighborhoods, Inc.",
+      "vendor_name": "THE CENTER FOR NEW YORK CITY NEIGHBORHOODS INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "COMMON JUSTICE",
+      "vendor_stem": "COMMON JUSTICE",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Common Justice, Inc.",
+      "vendor_name": "COMMON JUSTICE INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "BROOKLYN KINDERGARTEN SOCIETY",
+      "vendor_stem": "BROOKLYN KINDERGARTEN SOCIETY",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Brooklyn Kindergarten Society",
+      "vendor_name": "BROOKLYN KINDERGARTEN SOCIETY",
+      "verdict": "same"
+    },
+    {
+      "org_key": "BINTI",
+      "vendor_stem": "BINTI",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Binti, Inc.",
+      "vendor_name": "BINTI INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "BARD COLLEGE",
+      "vendor_stem": "BARD COLLEGE",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "292 N8 Owner LLC on behalf of Bard College",
+      "vendor_name": "BARD COLLEGE",
+      "verdict": "same"
+    },
+    {
+      "org_key": "BROOKLYN CHILDREN S MUSEUM",
+      "vendor_stem": "BROOKLYN CHILDRENS MUSEUM",
+      "method": "org_name_key_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Brooklyn Children's Museum",
+      "vendor_name": "BROOKLYN CHILDRENS MUSEUM CORP",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE ANIMAL MEDICAL CENTER",
+      "vendor_stem": "ANIMAL MEDICAL CENTER",
+      "method": "org_name_key_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Animal Medical Center",
+      "vendor_name": "ANIMAL MEDICAL CENTER",
+      "verdict": "same"
+    },
+    {
+      "org_key": "SCO FAMILY OF SERVICES",
+      "vendor_stem": "SCO FAMILY OF SERVICES",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "SCO Family of Services",
+      "vendor_name": "SCO FAMILY OF SERVICES",
+      "verdict": "same"
+    },
+    {
+      "org_key": "INTERBOROUGH DEVELOPMENTAL AND CONSULTATION CENTER",
+      "vendor_stem": "INTERBOROUGH DEVELOPMENTAL CONSULTATION CENTER",
+      "method": "org_name_key_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Interborough Developmental and Consultation Center, Inc.",
+      "vendor_name": "INTERBOROUGH DEVELOPMENTAL & CONSULTATION CENTER, INC.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "CENTER FOR URBAN COMMUNITY SERVICES",
+      "vendor_stem": "CENTER FOR URBAN COMMUNITY SERVICES",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Center for Urban Community Services, Inc.",
+      "vendor_name": "CENTER FOR URBAN COMMUNITY SERVICES INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "CATAPULT LEARNING",
+      "vendor_stem": "CATAPULT LEARNING",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Catapult Learning, LLC",
+      "vendor_name": "CATAPULT LEARNING LLC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "UNITED CEREBRAL PALSY ASSOCIATIONS OF NEW YORK STATE",
+      "vendor_stem": "UNITED CEREBRAL PALSY ASSOCIATIONS OF NEW YORK STATE",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "United Cerebral Palsy Associations of New York State, Inc.",
+      "vendor_name": "UNITED CEREBRAL PALSY ASSOCIATIONS OF NEW YORK STATE INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE BRONX COMMUNITY FOUNDATION",
+      "vendor_stem": "THE BRONX COMMUNITY FOUNDATION",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Bronx Community Foundation, Inc.",
+      "vendor_name": "The Bronx Community Foundation",
+      "verdict": "same"
+    },
+    {
+      "org_key": "NEIGHBORHOOD ASSOCIATION FOR INTER-CULTURAL AFFAIRS",
+      "vendor_stem": "NEIGHBORHOOD ASSOCIATION FOR INTER-CULTURAL AFFAIRS",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Neighborhood Association for Inter-Cultural Affairs, Inc.",
+      "vendor_name": "NEIGHBORHOOD ASSOCIATION FOR INTER-CULTURAL AFFAIRS INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "GOTHAM FOOD PANTRY",
+      "vendor_stem": "GOTHAM FOOD PANTRY",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Gotham Food Pantry, Inc.",
+      "vendor_name": "Gotham Food Pantry Inc",
+      "verdict": "same"
+    },
+    {
+      "org_key": "CONSORTIUM FOR WORKER EDUCATION",
+      "vendor_stem": "CONSORTIUM FOR WORKER EDUCATION",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Consortium for Worker Education, Inc.",
+      "vendor_name": "CONSORTIUM FOR WORKER EDUCATION INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "CITY YEAR",
+      "vendor_stem": "CITY YEAR",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "City Year, Inc.",
+      "vendor_name": "CITY YEAR INC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "CENTER FOR APPELLATE LITIGATION",
+      "vendor_stem": "CENTER FOR APPELLATE LITIGATION",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Center for Appellate Litigation, Inc.",
+      "vendor_name": "CENTER FOR APPELLATE LITIGATION",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE LEGAL AID SOCIETY",
+      "vendor_stem": "THE LEGAL AID SOCIETY",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Legal Aid Society",
+      "vendor_name": "THE LEGAL AID SOCIETY",
+      "verdict": "same"
+    },
+    {
+      "org_key": "THE BROADWAY LEAGUE",
+      "vendor_stem": "THE BROADWAY LEAGUE",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "The Broadway League Inc.",
+      "vendor_name": "The Broadway League Inc.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "BLACKROCK FINANCIAL MANAGEMENT",
+      "vendor_stem": "BLACKROCK FINANCIAL MANAGEMENT",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "BlackRock Financial Management, Inc.",
+      "vendor_name": "BlackRock Financial Management, Inc.",
+      "verdict": "same"
+    },
+    {
+      "org_key": "CROWN CASTLE FIBER",
+      "vendor_stem": "CROWN CASTLE FIBER",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Crown Castle Fiber LLC",
+      "vendor_name": "CROWN CASTLE FIBER LLC",
+      "verdict": "same"
+    },
+    {
+      "org_key": "VENTURE HOUSE",
+      "vendor_stem": "VENTURE HOUSE",
+      "method": "vendor_stem_v1",
+      "matcher_version": "1",
+      "lobbying_client_name": "Venture House, Inc.",
+      "vendor_name": "VENTURE HOUSE INC",
+      "verdict": "same"
+    }
+  ]
+}

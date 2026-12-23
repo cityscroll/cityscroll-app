@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "approved": [
+    ["Safe Horizion", "Safe Horizon"],
+    ["Good Shephard Services", "Good Shepherd Services"],
+    ["Riseboro Community Patnership", "Riseboro Community Partnership"]
+  ],
+  "refused": [
+    ["Big Belly Solar, Inc.", "Big Belly Solar LLC"],
+    ["The State University of New York", "University of the State of New York"],
+    ["The Queens Borough Public Library", "New York City Housing Authority"],
+    ["Brooklyn Legal Services Corporation A", "Brooklyn Legal Services Inc"],
+    ["The Young Men's and Young Women's Hebrew Association", "The Young Men's and Young Women's Hebrew Association of the Bronx"]
+  ]
+}
