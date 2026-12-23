@@ -1562,7 +1562,7 @@
     },
     {
       "dataset_id": "lobbying-filings",
-      "tier": "wave4",
+      "tier": "staged",
       "git_commit": false,
       "publish": false,
       "paths": [
