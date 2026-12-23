@@ -2919,46 +2919,45 @@
       "symbol": "refreshOpenProcurementDocuments",
       "owner": "procurement-records",
       "input_scale": {
-        "max_notices": 10,
-        "unit": "open notices in one run, one 20-page scanned document each, with injected transport, extractor and page reader"
+        "max_notices": 12,
+        "max_documents": 111,
+        "unit": "retained solicitation shards and document rows with 34 stored model facts and one timed event"
       },
       "budget": {
         "value": 150,
         "unit": "ms"
       },
-      "rationale": "The offline refresh reads and publishes ten notices with one twenty-page scanned document each from cold staging. The fixture supplies transport, PDF extraction and OCR text. Seven local samples had a median of 56.961 ms.",
+      "rationale": "Refreshes one cached document with the model disabled and rechecks a retained synthetic publication of 12 solicitations and 111 rows. Five fixture samples had a median of 89.31 ms on Node 22.23.3.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "9883064666fa2e2c5ad631cf44e32766a7bf8286e9ccd88c78e55041d87c095e",
+          "input_digest": "3c5f730d09af72decbcac1d3cd1d97218eafc8057e598504cbb3483315abc836",
           "revisions": {
-            "candidate": "98270ec0ce12b30d07e96ff4fb46df60df208736"
+            "candidate": "04cc5bb888c31e6a697be8c66a1a4a6bcd0a09d9"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 104800,
+            "value": 84928,
             "unit": "KiB process peak"
           },
           "samples": [
-            87.88208400000008,
-            58.90408400000001,
-            58.40775000000008,
-            53.377291000000014,
-            50.8955840000001,
-            50.47333299999991,
-            56.96133299999997
+            112.88995799999998,
+            53.93783300000001,
+            89.30770899999993,
+            121.46908300000007,
+            55.912624999999935
           ],
-          "median": 56.96133299999997
+          "median": 89.30770899999993
         }
       },
-      "evidence_digest": "54771a68239a68668bb3b4141c49c4dcdf44cabc642cded8dd978e6f567106d7",
+      "evidence_digest": "a393f0d9644e0a457e88747fd0a673d05967e34538b9c810a81b65467285b1b3",
       "expires_at": "2027-12-31",
-      "code_digest": "dce97f07014cfc079510933c09663c567e71bba2a662779e976a83938ab19454"
+      "code_digest": "db3c8d0607bd0a959346891d7be5fa0d44b4c5cb45c730b2f5bd2b9a0c84e7a2"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2966,46 +2965,91 @@
       "symbol": "<module>",
       "owner": "procurement-records",
       "input_scale": {
-        "max_notices": 10,
-        "unit": "open notices in one run, one 20-page scanned document each, with injected transport, extractor and page reader"
+        "max_notices": 12,
+        "max_documents": 111,
+        "unit": "retained solicitation shards and document rows with 34 stored model facts and one timed event"
       },
       "budget": {
         "value": 150,
         "unit": "ms"
       },
-      "rationale": "The offline refresh reads and publishes ten notices with one twenty-page scanned document each from cold staging. The fixture supplies transport, PDF extraction and OCR text. Seven local samples had a median of 56.961 ms.",
+      "rationale": "Refreshes one cached document with the model disabled and rechecks a retained synthetic publication of 12 solicitations and 111 rows. Five fixture samples had a median of 89.31 ms on Node 22.23.3.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "9883064666fa2e2c5ad631cf44e32766a7bf8286e9ccd88c78e55041d87c095e",
+          "input_digest": "3c5f730d09af72decbcac1d3cd1d97218eafc8057e598504cbb3483315abc836",
           "revisions": {
-            "candidate": "98270ec0ce12b30d07e96ff4fb46df60df208736"
+            "candidate": "04cc5bb888c31e6a697be8c66a1a4a6bcd0a09d9"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 104800,
+            "value": 84928,
             "unit": "KiB process peak"
           },
           "samples": [
-            87.88208400000008,
-            58.90408400000001,
-            58.40775000000008,
-            53.377291000000014,
-            50.8955840000001,
-            50.47333299999991,
-            56.96133299999997
+            112.88995799999998,
+            53.93783300000001,
+            89.30770899999993,
+            121.46908300000007,
+            55.912624999999935
           ],
-          "median": 56.96133299999997
+          "median": 89.30770899999993
         }
       },
-      "evidence_digest": "54771a68239a68668bb3b4141c49c4dcdf44cabc642cded8dd978e6f567106d7",
+      "evidence_digest": "a393f0d9644e0a457e88747fd0a673d05967e34538b9c810a81b65467285b1b3",
       "expires_at": "2027-12-31",
-      "code_digest": "87d6ecf1f7042ca5219a1d65643c61b1dc7a4b0943cdb01ba7332af6eb839e28"
+      "code_digest": "4fd4e1226f11e1f35ac18e9d2d419a159fccb5c39a9ee5b1af338e45c75eadcc"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/refresh_open_procurement_documents.mjs",
+      "symbol": "stageMergedProcurementPublication",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_notices": 12,
+        "max_documents": 111,
+        "unit": "retained solicitation shards and document rows with 34 stored model facts and one timed event"
+      },
+      "budget": {
+        "value": 11,
+        "unit": "ms"
+      },
+      "rationale": "Stages 12 retained synthetic solicitation shards with 111 rows and rechecks 34 stored model facts and one timed event. Five fixture samples had a median of 4.06 ms on Node 22.23.3.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "99cbbd781b18c2980584e229202f74e2254c317641fb831c8bfc8ab4912937bf",
+          "revisions": {
+            "candidate": "04cc5bb888c31e6a697be8c66a1a4a6bcd0a09d9"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 84928,
+            "unit": "KiB process peak"
+          },
+          "samples": [
+            4.056666000000007,
+            3.9562500000000114,
+            3.3400830000000497,
+            6.379333000000088,
+            9.591083000000026
+          ],
+          "median": 4.056666000000007
+        }
+      },
+      "evidence_digest": "3698686a1c635a136e83604d5fba560b2f7cf65b5a288f568926ed7fea1a53b2",
+      "expires_at": "2027-12-31",
+      "code_digest": "788a016403805d64eceb425f1b2c6fe76063ed2eb33083d75e5c7eddddeae757"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3915,45 +3959,43 @@
       "owner": "procurement-records",
       "input_scale": {
         "max_pages": 3956,
-        "unit": "text pages of the longest retained bid document, with 20 proposed events"
+        "unit": "synthetic addendum text pages with 20 proposed events"
       },
       "budget": {
         "value": 250,
         "unit": "ms"
       },
-      "rationale": "The offline verifier checks twenty proposed events against a synthetic addendum with 3,956 pages. Model generation is external. Seven local samples had a median of 3.241 ms.",
+      "rationale": "Checks 20 proposed events against 3,956 synthetic addendum text pages. Five fixture samples had a median of 1.69 ms on Node 22.23.3.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "311b6ed3f9b4bc409a04c76ce604c81e5ad5bba943105229e8a46c9798f21b21",
+          "input_digest": "1958cecf2f9a29c9af0e8ead786b35454ba7e4abe8bd817ad205bb3bcbdc3bd2",
           "revisions": {
-            "candidate": "98270ec0ce12b30d07e96ff4fb46df60df208736"
+            "candidate": "04cc5bb888c31e6a697be8c66a1a4a6bcd0a09d9"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 216384,
+            "value": 84928,
             "unit": "KiB process peak"
           },
           "samples": [
-            7.0452909999999065,
-            3.56308399999989,
-            3.14320900000007,
-            2.37824999999998,
-            3.4052079999999023,
-            2.619374999999991,
-            3.240916999999854
+            4.872875000000022,
+            2.7644579999999905,
+            1.6935419999999795,
+            1.3626659999999902,
+            1.2574170000000322
           ],
-          "median": 3.240916999999854
+          "median": 1.6935419999999795
         }
       },
-      "evidence_digest": "201ed17ef4ed4a24310498a93ee6dd45721d292f236b1b93410d0e5e5337b3ac",
+      "evidence_digest": "843f5a28431827522b84476a4a01ea8422c890ab8cfe6a5ed90141771944d19b",
       "expires_at": "2027-12-31",
-      "code_digest": "c676968cadca686142d552fb67a0b63d841179dcaf79fb60feccd50a78ef4a35"
+      "code_digest": "4576b7ec2d245f0f831d0744236e7726fc2781699736bf9e4f955e14bb38ce4c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

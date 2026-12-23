@@ -1940,3 +1940,48 @@ test("digest page counts take old rows as PDFs and leave other units out", () =>
   ] });
   assert.deepEqual([digest.documents_read, digest.pages_read, digest.sheets_read], [4, 10, 4]);
 });
+
+test("publication rechecks model excerpts in a kept shard with the model disabled", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-recheck-kept-"));
+  try {
+    const { run } = packetFixture(root, "passport");
+    await run();
+    const siteDataDir = path.join(root, "site-data");
+    const publication = readProcurementDocumentPublication(siteDataDir);
+    const { entry, shard } = publication.shards[0];
+    const row = shard.rows[0];
+    const ruleEvents = [...row.events];
+    const rejected = "A Pre-Bid meeting has been scheduled for the commodity listed above on 12/7/2026.";
+    const accepted = "All questions must be submitted in the “Discussion with Buyer” forum in PASSPort.";
+    const deadline = "Questions must be submitted through the Discussion Forum in PASSPort by close of business, Friday, November 6, 2026";
+    const evidence = (excerpt) => ({
+      pdf_page: 1, excerpt, excerpt_sha256: createHash("sha256").update(excerpt).digest("hex"),
+    });
+    row.facts.push(
+      { id: "pre-bid-attendance", locator: "tier2_verified_pre-bid-attendance", applicability: "required", ...evidence(rejected) },
+      { id: "questions-channel", locator: "tier2_verified_questions-channel", applicability: "required", ...evidence(accepted) },
+    );
+    row.events.push(
+      { id: "questions-deadline-t2-p1", type: "questions_deadline", local: "2026-11-06T17:00:00", ...evidence(deadline) },
+      { id: "site-visit-t2-p1", type: "site_visit", local: "2026-11-06T17:00:00", ...evidence(deadline) },
+    );
+    const bytes = Buffer.from(JSON.stringify(shard));
+    writeFileSync(path.join(siteDataDir, entry.path), bytes);
+    const manifestEntry = publication.manifest.shards[0];
+    manifestEntry.bytes = bytes.length;
+    manifestEntry.sha256 = createHash("sha256").update(bytes).digest("hex");
+    writeFileSync(path.join(siteDataDir, "procurement_documents.json"), JSON.stringify(publication.manifest));
+
+    const stagedDir = path.join(root, "rechecked");
+    stageMergedProcurementPublication({
+      existingSiteDataDir: siteDataDir,
+      publicationDir: stagedDir,
+      generatedAt: "2026-12-23T15:00:00.000Z",
+    });
+    const retained = readProcurementDocumentPublication(stagedDir).shards[0].shard.rows[0];
+    assert.deepEqual(retained.facts, row.facts.filter((fact) => fact.excerpt !== rejected));
+    assert.deepEqual(retained.events, [...ruleEvents, { ...row.events.at(-2), local: "2026-11-06" }]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

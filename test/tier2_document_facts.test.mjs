@@ -17,7 +17,7 @@ const SAMPLE_PAGES = [
   },
   {
     page_number: 2,
-    text: "SCHEDULE A. M/WBE Participation Goal: 30% combined M/WBE participation is required on this contract. Commercial General Liability Insurance: $2,000,000 per occurrence. Bid Bond: Not applicable (0%).",
+    text: "SCHEDULE A. M/WBE Participation Goal: 30% combined M/WBE participation is required on this contract. Commercial General Liability Insurance of $2,000,000 per occurrence is required. Bid Bond: Not applicable (0%).",
   },
   {
     page_number: 3,
@@ -47,7 +47,7 @@ test("verifyTier2Candidates accepts verbatim-grounded facts and events with SHA-
           applicability: "required",
           value: "$2,000,000 per occurrence",
           pdf_page: 2,
-          excerpt: "Commercial General Liability Insurance: $2,000,000 per occurrence.",
+          excerpt: "Commercial General Liability Insurance of $2,000,000 per occurrence is required.",
         },
         {
           id: "bid-bond",
@@ -102,7 +102,7 @@ test("verifyTier2Candidates rejects hallucinations, paraphrases, value mismatche
           applicability: "required",
           value: "$2,000,000",
           pdf_page: 2,
-          excerpt: "Commercial General Liability Insurance: $2,000,000 per occurrence.",
+          excerpt: "Commercial General Liability Insurance of $2,000,000 per occurrence is required.",
         },
         {
           id: "performance-bond",
@@ -240,20 +240,80 @@ test("selectTier2ContextPages ranks high-signal pages first and extractTier2Veri
     assert.equal(first.cacheHit, false);
     assert.equal(first.facts.length, 1);
 
-    const second = await extractTier2VerifiedFromPages({
+    const completedPages = [...SAMPLE_PAGES, {
+      page_number: 5,
+      text: "A payment bond is required upon award. The full terms are in this scanned attachment.",
+    }];
+    const completed = await extractTier2VerifiedFromPages({
       sha256: "b".repeat(64),
       label: "Bid Booklet",
-      pages: SAMPLE_PAGES,
+      pages: completedPages,
       ollamaUrl: "http://127.0.0.1:11434",
       model: "qwen2.5:7b",
       cacheDir,
       fetchImpl: fakeFetch,
     });
-    assert.equal(fetchCalls, 1);
+    assert.equal(completed.modelCalls, 1);
+    assert.equal(completed.cacheHit, false);
+
+    const second = await extractTier2VerifiedFromPages({
+      sha256: "b".repeat(64),
+      label: "Bid Booklet",
+      pages: completedPages,
+      ollamaUrl: "http://127.0.0.1:11434",
+      model: "qwen2.5:7b",
+      cacheDir,
+      fetchImpl: fakeFetch,
+    });
+    assert.equal(fetchCalls, 2);
     assert.equal(second.modelCalls, 0);
     assert.equal(second.cacheHit, true);
     assert.equal(second.facts.length, 1);
   } finally {
     rmSync(cacheDir, { recursive: true, force: true });
   }
+});
+
+const requirementFixtures = [
+  ["prevailing-wage", "required", "The agreed upon amount may be expressed as a percentage markup over the relevant prevailing wage rate or any other clear, objective, and legal compensation arrangement.", "requirement_not_in_excerpt"],
+  ["bid-bond", "required", "If the Bidder elects to submit a Bid Bond, the Bid Bond shall be in the amount required pursuant to Schedule A and shall be provided in a form consistent with this Attachment.", "requirement_not_in_excerpt"],
+  ["bid-bond", "required", "Bid Security/Bond and Bid Submission (E-Bidding)", "requirement_not_in_excerpt"],
+  ["prevailing-wage", "required", "Scope of Work – Schedule Prevailing Wage Schedule A – 1,137 consecutive calendar days (~ 4 years)", "requirement_not_in_excerpt"],
+  ["prevailing-wage", "required", "For this contract, contractors and subcontractors are obligated to comply with prevailing wage requirements under the NYS Labor Law"],
+  ["mwbe-schedule-b", "conditional", "The bidder must submit the approved waiver determination or otherwise agree to the Participations Goals as stated in the Schedule B (Parts I and II) as part of a responsive bid submission."],
+  ["experience-requirement", "required", "The Bidder must complete this form for each contract or project for which it will rely on to provide sufficient evidence of its prior contracting history to meet the Bidder Minimum Qualification requirements specified in the Contract Documents.", "experience_quantity_not_in_excerpt"],
+  ["experience-requirement", "required", "The Bidder must have at least 5 years of experience in comparable work."],
+  ...[
+    "Pre-Bid Conference will take place on 10/29/2026 at 10:00AM EST. All vendors are invited to attend the Pre-Bid Conference via Microsoft Teams.",
+    "Pre-Bid Presentation Slides and Attendance List will be posted in PASSPort",
+    "Section 1: Pre-proposal Conference Attendance Sheet Please see Attachment 1 Pre-proposal Conference Attendance Sheet.",
+    "PRE-BID MEETING SITE ACCESS - For prospective bidders attending pre-bid meetings at a DEP facility and/or project site.",
+    "A Pre-Bid meeting has been scheduled for the commodity listed above on 12/7/2026.",
+  ].map((excerpt) => ["pre-bid-attendance", "required", excerpt, "mandatory_attendance_not_in_excerpt"]),
+  ["pre-bid-attendance", "required", "Attendance at the pre-bid conference is mandatory for all bidders."],
+  ["pre-bid-attendance", "required", "Bidders must attend the pre-bid conference to submit a responsive bid."],
+];
+
+for (const [id, applicability, excerpt, reason] of requirementFixtures) {
+  test(`${id} ${reason ? "rejects" : "accepts"}: ${excerpt}`, () => {
+    const result = verifyTier2Candidates({
+      candidates: { facts: [{ id, applicability, excerpt, pdf_page: 1 }] },
+      pages: [{ page_number: 1, text: excerpt }],
+    });
+    assert.equal(result.facts.length, reason ? 0 : 1);
+    assert.equal(result.rejected[0]?.reason, reason);
+  });
+}
+
+test("a dated event keeps only the time corroborated by its excerpt", () => {
+  const deadline = "Questions must be submitted through the Discussion Forum in PASSPort by close of business, Friday, November 6, 2026";
+  const visit = "A site visit will be held on Wednesday, October 14, 2026, 9:00AM at 198 East 161st, Bronx NY 10451.";
+  const result = verifyTier2Candidates({
+    pages: [{ page_number: 1, text: deadline }, { page_number: 2, text: visit }],
+    candidates: { events: [
+      { type: "questions_deadline", local: "2026-11-06T17:00:00", excerpt: deadline, pdf_page: 1 },
+      { type: "site_visit", local: "2026-10-14T09:00:00", excerpt: visit, pdf_page: 2 },
+    ] },
+  });
+  assert.deepEqual(result.events.map((event) => event.local), ["2026-11-06", "2026-10-14T09:00:00"]);
 });
