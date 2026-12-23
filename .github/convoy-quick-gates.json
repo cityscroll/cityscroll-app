@@ -1,0 +1,1358 @@
+{
+  "version": 1,
+  "repo": "cityscroll/cityscroll-app",
+  "budget_s": 900,
+  "derived_from": "cityscroll-app b80ccdf80: .github/workflows/ci.yml (unit-family static-standards), architecture-reconciliation.yml",
+  "not_here": {
+    "folio evidence": "judges the pull request description, which does not exist before the push",
+    "affected unit shard": "shard selection lives in ci.yml's changes job; copying it would fork it",
+    "@jimdc/sendcap gates": "need installed packages; CI runs them"
+  },
+  "gates": [
+    {
+      "name": "static standards: Preflight unit-family parity",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/preflight_unit_family_parity.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.1
+    },
+    {
+      "name": "static standards: Local required-check parity",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/audit-required-check-parity.mjs",
+        "--check"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.2
+    },
+    {
+      "name": "static standards: Browse inspection conformance",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "--test",
+        "test/browse_inspection_conformance.test.mjs"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.4
+    },
+    {
+      "name": "static standards: Legacy repository-name guard",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/check_stale_repo_name.mjs"
+      ],
+      "timeout_s": 180,
+      "measured_s": 12.8
+    },
+    {
+      "name": "static standards: Refresh exact-count assertion guard",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/check_refresh_exact_count_assertions.mjs"
+      ],
+      "timeout_s": 180,
+      "measured_s": 1.8
+    },
+    {
+      "name": "static standards: Expiring beta flag contract",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/validate_beta_flags.mjs"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.2
+    },
+    {
+      "name": "static standards: Warehouse serve refresh-to-publish contract (7/9)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/build_register_shards.mjs",
+        "--check"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.1
+    },
+    {
+      "name": "static standards: Warehouse serve refresh-to-publish contract (8/9)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/build_dos_entities_vendor_lookup.mjs",
+        "--check"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.3
+    },
+    {
+      "name": "static standards: Warehouse serve refresh-to-publish contract (9/9)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/build_city_record_pin_chain_lookup.mjs",
+        "--check"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.1
+    },
+    {
+      "name": "static standards: Bare-record scorecard (1/2)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/audit_bare_records.mjs",
+        "--check"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.4
+    },
+    {
+      "name": "static standards: Bare-record scorecard (2/2)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/build_data_health_page.mjs",
+        "--check"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.7
+    },
+    {
+      "name": "static standards: Committed organization index freshness",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/build_organization_index.mjs",
+        "--check"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.2
+    },
+    {
+      "name": "static standards: Depot re-derivation drift gate",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/depot_rederive.mjs",
+        "--check"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.3
+    },
+    {
+      "name": "static standards: Script syntax gate (all pages + i18n.js)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/js_syntax.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 9.4
+    },
+    {
+      "name": "static standards: i18n key parity",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/i18n_keys.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.8
+    },
+    {
+      "name": "static standards: i18n reference + cache-skew gate",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/i18n_refs.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.3
+    },
+    {
+      "name": "static standards: i18n static-fallback sync gate (fallback text vs. en dictionary)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/i18n_fallback_sync.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.7
+    },
+    {
+      "name": "static standards: Stray-English static lint",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/stray_english.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.9
+    },
+    {
+      "name": "static standards: Spanish diacritics gate",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/es_diacritics.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.8
+    },
+    {
+      "name": "static standards: i18n glossary + placeholder-parity gate",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/i18n_glossary.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 1.4
+    },
+    {
+      "name": "static standards: Attribution-presence gate (open-data citation, LL11/2012)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/attribution.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.2
+    },
+    {
+      "name": "static standards: Descriptive-link-text lint (NYC Web Content Style Guide)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/link_text.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.7
+    },
+    {
+      "name": "static standards: Static outline:none guard (focus-visible companion)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/outline_guard.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.2
+    },
+    {
+      "name": "static standards: Form-control border contrast gate (WCAG 1.4.11)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/form_border_contrast.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.1
+    },
+    {
+      "name": "static standards: Civic token and legacy-palette contract",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/civic_token_contract.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 1.0
+    },
+    {
+      "name": "static standards: NYC copy lint (NYC Web Content Style Guide)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/nyc_copy_lint.py",
+        "--gate"
+      ],
+      "timeout_s": 180,
+      "measured_s": 1.2
+    },
+    {
+      "name": "static standards: Public-surface internal-vocabulary lint",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/public_surface_vocab.py",
+        "--gate"
+      ],
+      "timeout_s": 180,
+      "measured_s": 10.5
+    },
+    {
+      "name": "static standards: Claim-first prediction lint",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/claim_first_prediction.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 2.2
+    },
+    {
+      "name": "static standards: Public payload integrity",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/check_public_payload_integrity.mjs"
+      ],
+      "timeout_s": 180,
+      "measured_s": 3.7
+    },
+    {
+      "name": "static standards: Reviewed same-person identity-link ledger",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/check_person_identity_link_ledger.mjs",
+        "--check"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.3
+    },
+    {
+      "name": "static standards: Descriptive collapsed-group labels",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/check-collapsed-group-labels.mjs"
+      ],
+      "timeout_s": 180,
+      "measured_s": 1.7
+    },
+    {
+      "name": "static standards: Page-metadata gate (meta description length, title format)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/page_metadata.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.2
+    },
+    {
+      "name": "static standards: CityScroll brand, SVG, and icon-family gate",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/brand_identity.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.2
+    },
+    {
+      "name": "static standards: Non-affiliation gate (no official marks or claims)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/no_official_marks.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 14.4
+    },
+    {
+      "name": "static standards: CityScroll canonical-domain contract",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/canonical_domain.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 2.2
+    },
+    {
+      "name": "static standards: External-link presentation gate (same-tab, no link icons)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/link_targets.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.7
+    },
+    {
+      "name": "static standards: Heading-punctuation lint (NYC Web Content Style Guide)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/heading_punctuation.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.8
+    },
+    {
+      "name": "static standards: GenAI content-disclosure presence gate",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/genai_disclosure.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.7
+    },
+    {
+      "name": "static standards: NL-input clarity gate (quiz keyword field vs. Ask box, parsed-chip status label)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/nl_input_clarity.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.5
+    },
+    {
+      "name": "static standards: Public demo-link manifest schema",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/standards/demo_links.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.2
+    },
+    {
+      "name": "static standards: Wall-clock test lint (reject unpinned reads in changed tests)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/audit-test-clocks.mjs"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.7
+    },
+    {
+      "name": "static standards: Check-mode determinism lint (1/2)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/determinism_lint.mjs",
+        "--check"
+      ],
+      "timeout_s": 180,
+      "measured_s": 2.0
+    },
+    {
+      "name": "static standards: Check-mode determinism lint (2/2)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "node",
+        "tools/determinism_lint.mjs",
+        "--check",
+        "--fixture",
+        "test/fixtures/determinism-lint"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.4
+    },
+    {
+      "name": "static standards: Accessibility gate regression proof",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/functional/a11y_gate_test.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.3
+    },
+    {
+      "name": "static standards: Route timeout diagnostics regression proof",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/functional/ci_waits_test.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.3
+    },
+    {
+      "name": "static standards: Route response text decode regression proof",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/functional/route_response_text_test.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.3
+    },
+    {
+      "name": "static standards: Detail panel fixture precondition regression proof",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/functional/detail_panel_fixture_test.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.4
+    },
+    {
+      "name": "static standards: Committee shared-membership walk window regression proof",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/functional/capture_committee_shared_members_walk_test.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.5
+    },
+    {
+      "name": "static standards: Board land-position overflow and fixture routing regression proof",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/functional/capture_board_land_positions_overflow_test.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.3
+    },
+    {
+      "name": "static standards: Official co-service details disclosure regression proof",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/functional/capture_official_colleagues_details_test.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.3
+    },
+    {
+      "name": "static standards: Land visual-parity receipt regression proof",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/functional/land_map_visual_parity_receipt_test.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.3
+    },
+    {
+      "name": "static standards: Sitewide visual hygiene detector regression proof",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/functional/visual_hygiene_gate_test.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.3
+    },
+    {
+      "name": "static standards: Capability UI Tier 1 (every capability route, parity, budgets; no browser)",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "test/functional/visual_gate_serialized.py",
+        "--self-test"
+      ],
+      "timeout_s": 180,
+      "measured_s": 0.8
+    },
+    {
+      "name": "static standards: Temp-directory cleanup helper regression proof",
+      "family": "static-standards",
+      "paths": [
+        "site/**",
+        "tools/**",
+        "worker/**",
+        "test/standards/**",
+        "test/functional/**",
+        "warehouse/**",
+        "ops/**",
+        "docs/**",
+        "data/**"
+      ],
+      "run": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "test",
+        "-p",
+        "temp_workspace_guard_test.py"
+      ],
+      "timeout_s": 180,
+      "measured_s": 1.2
+    },
+    {
+      "name": "architecture evidence: Check compute language policy",
+      "family": "architecture-evidence",
+      "paths": [
+        "ARCHITECTURE.md",
+        "architecture/**",
+        "architecture-evidence/**",
+        "docs/adr/**",
+        "docs/architecture.md",
+        "entity_resolution/**",
+        "ontology/**",
+        "site/**",
+        "warehouse/**",
+        "worker/**",
+        "tools/build_*.mjs",
+        "tools/architecture_*.mjs",
+        "tools/backtest_architecture_canaries.mjs",
+        "tools/reconcile_architecture.mjs",
+        "tools/compute-policy.mjs",
+        "test/compute-policy.test.mjs",
+        "tools/documentation_claim_observer.mjs",
+        "tools/documentation_drift_review.mjs",
+        "docs/release/cloudflare-native-builds.md",
+        "docs/release/cloudflare-native-builds.json",
+        ".github/workflows/architecture-reconciliation.yml"
+      ],
+      "run": [
+        "node",
+        "tools/compute-policy.mjs",
+        "--check"
+      ],
+      "timeout_s": 300,
+      "measured_s": 10.8
+    },
+    {
+      "name": "architecture evidence: Check architecture reconciliation (1/2)",
+      "family": "architecture-evidence",
+      "paths": [
+        "ARCHITECTURE.md",
+        "architecture/**",
+        "architecture-evidence/**",
+        "docs/adr/**",
+        "docs/architecture.md",
+        "entity_resolution/**",
+        "ontology/**",
+        "site/**",
+        "warehouse/**",
+        "worker/**",
+        "tools/build_*.mjs",
+        "tools/architecture_*.mjs",
+        "tools/backtest_architecture_canaries.mjs",
+        "tools/reconcile_architecture.mjs",
+        "tools/compute-policy.mjs",
+        "test/compute-policy.test.mjs",
+        "tools/documentation_claim_observer.mjs",
+        "tools/documentation_drift_review.mjs",
+        "docs/release/cloudflare-native-builds.md",
+        "docs/release/cloudflare-native-builds.json",
+        ".github/workflows/architecture-reconciliation.yml"
+      ],
+      "run": [
+        "node",
+        "tools/architecture_evidence_shards.mjs",
+        "--check"
+      ],
+      "timeout_s": 300
+    },
+    {
+      "name": "architecture evidence: Check architecture reconciliation (2/2)",
+      "family": "architecture-evidence",
+      "paths": [
+        "ARCHITECTURE.md",
+        "architecture/**",
+        "architecture-evidence/**",
+        "docs/adr/**",
+        "docs/architecture.md",
+        "entity_resolution/**",
+        "ontology/**",
+        "site/**",
+        "warehouse/**",
+        "worker/**",
+        "tools/build_*.mjs",
+        "tools/architecture_*.mjs",
+        "tools/backtest_architecture_canaries.mjs",
+        "tools/reconcile_architecture.mjs",
+        "tools/compute-policy.mjs",
+        "test/compute-policy.test.mjs",
+        "tools/documentation_claim_observer.mjs",
+        "tools/documentation_drift_review.mjs",
+        "docs/release/cloudflare-native-builds.md",
+        "docs/release/cloudflare-native-builds.json",
+        ".github/workflows/architecture-reconciliation.yml"
+      ],
+      "run": [
+        "node",
+        "tools/reconcile_architecture.mjs",
+        "--check",
+        "--output-dir",
+        "{tmpdir}"
+      ],
+      "timeout_s": 300
+    },
+    {
+      "name": "architecture evidence: Check consequential documentation claims",
+      "family": "architecture-evidence",
+      "paths": [
+        "ARCHITECTURE.md",
+        "architecture/**",
+        "architecture-evidence/**",
+        "docs/adr/**",
+        "docs/architecture.md",
+        "entity_resolution/**",
+        "ontology/**",
+        "site/**",
+        "warehouse/**",
+        "worker/**",
+        "tools/build_*.mjs",
+        "tools/architecture_*.mjs",
+        "tools/backtest_architecture_canaries.mjs",
+        "tools/reconcile_architecture.mjs",
+        "tools/compute-policy.mjs",
+        "test/compute-policy.test.mjs",
+        "tools/documentation_claim_observer.mjs",
+        "tools/documentation_drift_review.mjs",
+        "docs/release/cloudflare-native-builds.md",
+        "docs/release/cloudflare-native-builds.json",
+        ".github/workflows/architecture-reconciliation.yml"
+      ],
+      "run": [
+        "node",
+        "tools/documentation_drift_review.mjs",
+        "--check"
+      ],
+      "timeout_s": 300,
+      "measured_s": 0.5
+    },
+    {
+      "name": "architecture evidence: Replay frozen architecture canaries",
+      "family": "architecture-evidence",
+      "paths": [
+        "ARCHITECTURE.md",
+        "architecture/**",
+        "architecture-evidence/**",
+        "docs/adr/**",
+        "docs/architecture.md",
+        "entity_resolution/**",
+        "ontology/**",
+        "site/**",
+        "warehouse/**",
+        "worker/**",
+        "tools/build_*.mjs",
+        "tools/architecture_*.mjs",
+        "tools/backtest_architecture_canaries.mjs",
+        "tools/reconcile_architecture.mjs",
+        "tools/compute-policy.mjs",
+        "test/compute-policy.test.mjs",
+        "tools/documentation_claim_observer.mjs",
+        "tools/documentation_drift_review.mjs",
+        "docs/release/cloudflare-native-builds.md",
+        "docs/release/cloudflare-native-builds.json",
+        ".github/workflows/architecture-reconciliation.yml"
+      ],
+      "run": [
+        "node",
+        "tools/backtest_architecture_canaries.mjs",
+        "--check"
+      ],
+      "timeout_s": 300,
+      "measured_s": 28.1
+    }
+  ],
+  "excluded_after_measurement": {
+    "static standards: Generated source-contract docs (1/3)": "fail on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)",
+    "static standards: Generated source-contract docs (2/3)": "fail on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)",
+    "static standards: Generated source-contract docs (3/3)": "fail on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)",
+    "static standards: Served-product coverage snapshot": "fail on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)",
+    "static standards: Recorded civic-data source contracts": "fail on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)",
+    "static standards: Warehouse serve refresh-to-publish contract (1/9)": "fail on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)",
+    "static standards: Warehouse serve refresh-to-publish contract (2/9)": "unavailable on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)",
+    "static standards: Warehouse serve refresh-to-publish contract (3/9)": "unavailable on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)",
+    "static standards: Warehouse serve refresh-to-publish contract (4/9)": "fail on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)",
+    "static standards: Warehouse serve refresh-to-publish contract (5/9)": "fail on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)",
+    "static standards: Warehouse serve refresh-to-publish contract (6/9)": "fail on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)",
+    "static standards: Committed keyword search read-model freshness": "fail on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)",
+    "static standards: Committed agency constellation document freshness": "unavailable on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)",
+    "static standards: Committed agency entity record freshness": "fail on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)",
+    "static standards: Procurement search-index coherence": "fail on a fresh clone of main b80ccdf80: reads data CI prepares (not in the clone)"
+  },
+  "measured": "each gate run once on a fresh clone of main b80ccdf80, 2026-12-23, serial, background QoS"
+}
