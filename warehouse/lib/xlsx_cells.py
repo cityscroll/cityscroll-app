@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import io
 import json
+import posixpath
 import re
 import zipfile
 import zlib
@@ -200,6 +201,81 @@ def read_workbook(
     if not any(sheet["rows"] or sheet["truncated"] for sheet in sheets):
         return {"status": "extract_failed", "reason": "workbook_has_no_cells", "sheets": []}
     return {"status": "ok", "reason": None, "sheets": sheets}
+
+
+# Council expense workbooks store tax identifiers as numbers with a printed
+# zero mask. The shared cell reader returns the stored number; this helper
+# restores the mask for the first worksheet only.
+_COUNCIL_MAIN = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+_COUNCIL_REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
+
+
+def _council_text(item):
+    if item is None:
+        return ""
+    return "".join(
+        node.text or ""
+        for node in item.findall(_COUNCIL_MAIN + "t") + item.findall(f"{_COUNCIL_MAIN}r/{_COUNCIL_MAIN}t")
+    )
+
+
+def _council_first_sheet(archive):
+    workbook = ET.fromstring(archive.read("xl/workbook.xml"))
+    sheet = workbook.find(f"{_COUNCIL_MAIN}sheets/{_COUNCIL_MAIN}sheet")
+    rel_id = sheet.attrib[_COUNCIL_REL + "id"]
+    rels = ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
+    relationship = next(rel for rel in rels if rel.get("Id") == rel_id)
+    if not relationship.get("Type", "").endswith("/worksheet"):
+        raise ValueError("first sheet is not a worksheet")
+    target = relationship.attrib["Target"]
+    member = target.lstrip("/") if target.startswith("/") else posixpath.join("xl", target)
+    return sheet.attrib["name"], ET.fromstring(archive.read(posixpath.normpath(member)))
+
+
+def _council_zero_masks(archive):
+    if "xl/styles.xml" not in archive.namelist():
+        return {}
+    styles = ET.fromstring(archive.read("xl/styles.xml"))
+    widths = {
+        fmt.attrib["numFmtId"]: len(fmt.attrib["formatCode"])
+        for fmt in styles.findall(f"{_COUNCIL_MAIN}numFmts/{_COUNCIL_MAIN}numFmt")
+        if re.fullmatch(r"0{2,}", fmt.attrib["formatCode"])
+    }
+    return {
+        str(i): widths[style.get("numFmtId")]
+        for i, style in enumerate(styles.findall(f"{_COUNCIL_MAIN}cellXfs/{_COUNCIL_MAIN}xf"))
+        if style.get("numFmtId") in widths
+    }
+
+
+def worksheet_rows(path, max_expanded_bytes=64 * 1024 * 1024):
+    """Yield the first sheet title, then (row number, column letter to text)."""
+    with zipfile.ZipFile(path) as archive:
+        if sum(entry.file_size for entry in archive.infolist()) > max_expanded_bytes:
+            raise ValueError("expanded workbook exceeds size limit")
+        shared = []
+        if "xl/sharedStrings.xml" in archive.namelist():
+            shared = [
+                _council_text(item)
+                for item in ET.fromstring(archive.read("xl/sharedStrings.xml"))
+            ]
+        masks = _council_zero_masks(archive)
+        title, sheet = _council_first_sheet(archive)
+    yield title
+    for row in sheet.findall(f"{_COUNCIL_MAIN}sheetData/{_COUNCIL_MAIN}row"):
+        values = {}
+        for cell in row.findall(_COUNCIL_MAIN + "c"):
+            column = re.sub(r"\d+$", "", cell.attrib["r"])
+            value = cell.findtext(_COUNCIL_MAIN + "v")
+            kind = cell.get("t")
+            if kind == "s":
+                value = shared[int(value)]
+            elif kind == "inlineStr":
+                value = _council_text(cell.find(_COUNCIL_MAIN + "is"))
+            elif kind in (None, "n") and value and value.isascii() and value.isdecimal():
+                value = value.zfill(masks.get(cell.get("s"), 0))
+            values[column] = value
+        yield int(row.attrib["r"]), values
 
 
 if __name__ == "__main__":

@@ -364,7 +364,7 @@
     {
       "schema": "cityscroll.compute-policy-exception.v1",
       "owner": "data-plane",
-      "path": "tools/lib/read_council_expense_funding.py",
+      "path": "warehouse/lib/xlsx_cells.py",
       "symbol": "worksheet_rows",
       "input_scale": {
         "max_rows": 70000,
@@ -382,7 +382,7 @@
         "threshold": 70000,
         "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
       },
-      "code_digest": "3e95b9210ae83fda459295f2db9a4189fe72fb30d5ef9dc0bb13d8246daf153f"
+      "code_digest": "9562e6c73a3a31c0dac960e9d01ebee6dc1a9a4fbca6a95951312bf8ed81f1de"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -405,7 +405,7 @@
         "threshold": 70000,
         "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
       },
-      "code_digest": "9f9fb37bf8f4190189d4d5e0083c50fc2271ab9cc3ba518bbe9290748bb7811c"
+      "code_digest": "f16355da6b216bbfc413f45da5df5a762bdb19f95c2911a7acbea57d0dd38467"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4785,7 +4785,7 @@
       },
       "evidence_digest": "fd78d3a519db261cfdd81b2bea746d1a1936f4ded7166cf6ce83efa577e4f354",
       "expires_at": "2027-12-31",
-      "code_digest": "a538008fbf898bf6dde60a715d9c3a08e617ec8969989b44f62f94e34c83bb06"
+      "code_digest": "11991c8982c3303482b1b048d20a0d799e3c03b4a8860ce92e832819573ca8ba"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4833,7 +4833,7 @@
       },
       "evidence_digest": "96505d08870f18d7da0ec8139dae4accca9c9c9691d91cf13809a87ff373bc62",
       "expires_at": "2027-12-31",
-      "code_digest": "6caa9429ecd7ff2e6686b35f84b82dc7b6ee425407699680e243e9be7a11aec0"
+      "code_digest": "6bd1d84290a10f4b3bd8105ca790e82fde890b535f50d2f4830fbb3b4e1eaf86"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

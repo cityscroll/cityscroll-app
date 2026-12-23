@@ -1816,6 +1816,7 @@
         "ontology/dimensions/civic_graph_capability.mjs",
         "tools/acquire_official_cfb_influence.mjs",
         "tools/build_committee_graph.mjs",
+        "tools/build_council_expense_funding.mjs",
         "tools/build_keyword_search_index.mjs",
         "tools/build_official_influence.mjs",
         "tools/build_official_roll_call_tranche.mjs",

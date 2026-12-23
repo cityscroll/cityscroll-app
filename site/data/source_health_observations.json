@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.source_health_observations.v1",
   "generated_at": "2026-12-23T14:25:27.828Z",
-  "contract_count": 76,
+  "contract_count": 77,
   "observations": [
     {
       "source_id": "abo-local-authorities",
@@ -2221,6 +2221,121 @@
             "at": null,
             "state": "UNKNOWN",
             "basis": null
+          },
+          "scheduler_heartbeat": {
+            "at": null,
+            "state": "UNKNOWN",
+            "basis": null
+          }
+        }
+      }
+    },
+    {
+      "source_id": "council-expense-funding",
+      "contract_fingerprint": "b25923f1dc85cb1015f0a5a6962354ff324a44a020eaa6a6e5235fa3c44b07c0",
+      "health": {
+        "status": "Healthy",
+        "reason_codes": [],
+        "clocks": {
+          "publisher_updated": {
+            "at": null,
+            "state": "UNKNOWN",
+            "basis": null
+          },
+          "cityscroll_checked_acquired": {
+            "at": "2026-12-23T12:13:06.148Z",
+            "state": "KNOWN",
+            "basis": "acquired_at"
+          },
+          "cityscroll_serving": {
+            "at": null,
+            "state": "UNKNOWN",
+            "basis": null
+          }
+        }
+      },
+      "relationship_coverage": {
+        "status": "not-declared",
+        "join_status": "unknown",
+        "row_count": null,
+        "measured_at": null,
+        "reason_codes": []
+      },
+      "evidence": [
+        {
+          "kind": "warehouse-acquisition-receipt",
+          "path": "docs/evidence/council-expense-funding-acquisition.json",
+          "at": "2026-12-23T12:13:06.148Z",
+          "status": "succeeded"
+        }
+      ],
+      "freshness_watchdog": {
+        "status": "STALE",
+        "reason_codes": [
+          "monitor-missing"
+        ],
+        "source_contract_id": "council-expense-funding",
+        "observed_at": "2026-12-23T14:25:27.828Z",
+        "scheduler_heartbeat": {
+          "observed_at": null,
+          "status": "monitor-missing",
+          "run_id": null,
+          "age_days": null,
+          "expected_slots": 2
+        },
+        "acquisition": {
+          "observed_at": "2026-12-23T12:13:06.148Z",
+          "cadence_days": 7,
+          "age_days": 0.09191759259259259
+        },
+        "receipts": [
+          {
+            "schema": "cityscroll.source_acquisition_receipt.v1",
+            "source_contract_id": "council-expense-funding",
+            "observed_at": "2026-12-23T14:25:27.828Z",
+            "status": "failed",
+            "run_id": "missing:council-expense-funding:2026-12-23T14-25",
+            "publisher_clock_basis": null,
+            "publisher_updated_at": null,
+            "event_kind": "scheduler-heartbeat",
+            "state": "monitor-missing"
+          }
+        ]
+      },
+      "operator": {
+        "runs": [
+          {
+            "adapter": "council-expense-funding-refresh",
+            "run_id": "council-expense-funding:2026-12-23T12:13:06.148Z",
+            "at": "2026-12-23T12:13:06.148Z",
+            "status": "succeeded",
+            "receipt_ref": "docs/evidence/council-expense-funding-acquisition.json",
+            "exact_error": null
+          }
+        ],
+        "acquisition_receipts": [
+          {
+            "schema": "cityscroll.source_acquisition_receipt.v1",
+            "source_contract_id": "council-expense-funding",
+            "observed_at": "2026-12-23T12:13:06.148Z",
+            "status": "succeeded",
+            "run_id": "council-expense-funding:2026-12-23T12:13:06.148Z",
+            "publisher_clock_basis": null,
+            "publisher_updated_at": null,
+            "clock_kind": "acquisition",
+            "content_hash": "2c394e79f6584b04d1ec98c39bead5a7d6f40212f1aed6e788f5916cfa66a307"
+          }
+        ],
+        "clocks": {
+          "checked": {
+            "at": "2026-12-23T12:13:06.148Z",
+            "state": "KNOWN",
+            "basis": "checked_at"
+          },
+          "acquired": {
+            "at": "2026-12-23T12:13:06.148Z",
+            "state": "KNOWN",
+            "basis": "acquired_at"
           },
           "scheduler_heartbeat": {
             "at": null,
