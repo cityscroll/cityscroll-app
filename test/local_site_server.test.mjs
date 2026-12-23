@@ -389,6 +389,9 @@ test("local site server can reproduce Pages HTML canonicalization", async (t) =>
   const site = join(temp, "site");
   mkdirSync(join(site, "app"), { recursive: true });
   mkdirSync(join(site, "guide"), { recursive: true });
+  const code = "browse/_code/" + "a".repeat(64);
+  mkdirSync(join(site, code), { recursive: true });
+  writeFileSync(join(site, code, "main.mjs"), "export default 1;");
   writeFileSync(join(site, "index.html"), "root document\n");
   writeFileSync(join(site, "about.html"), "about document\n");
   writeFileSync(join(site, "app", "index.html"), "topic app document\n");
@@ -415,6 +418,10 @@ test("local site server can reproduce Pages HTML canonicalization", async (t) =>
     assert.equal(response.status, 308, source);
     assert.equal(response.headers.get("location"), destination, source);
   }
+  const script = await fetch(new URL(code + "/main.mjs", base));
+  assert.equal(await script.text(), "export default 1;");
+  assert.equal((await fetch(new URL(code + "/missing.mjs", base))).status, 404);
+  assert.equal(await (await fetch(new URL("browse/contracts/", base))).text(), "root document\n");
   const app = await fetch(new URL("app/", base));
   assert.equal(app.status, 200);
   assert.equal(await app.text(), "topic app document\n");

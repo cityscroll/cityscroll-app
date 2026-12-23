@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { previousCode, stampStaticAssets } from "./stamp_static_assets.mjs";
 import { spawnSync } from "node:child_process";
 import { existsSync, appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -372,6 +373,11 @@ if (releaseId) {
 runPython(sourceDir, "stamp_i18n_assets.py", ["--site-root", siteDir, "--stamp"]);
 runPython(sourceDir, "../test/standards/i18n_refs.py", ["--root", siteDir, "--built"]);
 
+stampStaticAssets(siteDir, {
+  previous: await previousCode(),
+  now: Date.parse(process.env.DESK_PUBLICATION_STARTED_AT || "1970-01-01T00:00:00Z"),
+  cartoKey: process.env.CARTO_BASEMAP_API_KEY,
+});
 runPython(sourceDir, "verify_public_artifact.py", ["--site-root", siteDir]);
 writeTimingReceipt("pass");
 console.log(`Cloudflare Pages artifact ready at ${siteDir}`);

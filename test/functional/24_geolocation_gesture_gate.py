@@ -39,6 +39,8 @@ class RouteAwareHandler(SimpleHTTPRequestHandler):
             self.close_connection = True
 
     def do_GET(self):
+        if self.path.startswith("/browse/_code/"):
+            return super().do_GET()
         route = self.path.split("?", 1)[0].rstrip("/")
         if route == "/now" or route == "/browse" or route.startswith("/browse/"):
             self.path = "/index.html"

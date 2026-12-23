@@ -19,6 +19,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
     def do_GET(self):
+        if self.path.startswith("/browse/_code/"):
+            return super().do_GET()
         # The edge response supplies this shell in production. This browser test owns only
         # the enhancement island's focus behavior; response semantics have a separate gate.
         path = self.path.split("?", 1)[0]

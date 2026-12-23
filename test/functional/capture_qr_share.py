@@ -75,6 +75,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
     def do_GET(self) -> None:
+        if self.path.startswith("/browse/_code/"):
+            return super().do_GET()
         route = self.path.split("?", 1)[0].rstrip("/")
         if (
             route.startswith("/notices/")

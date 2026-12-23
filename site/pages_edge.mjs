@@ -2547,7 +2547,60 @@ function bareLegacyCollectionRedirect(url) {
   return Response.redirect(target.toString(), 301);
 }
 
+// This namespace is already covered by the Pages /browse/* Function.
+export const codePrefix = "/browse/_code/";
+const codeConfig = "__STATIC_CODE_PATHS__";
+const codePaths = Array.isArray(codeConfig) ? new Set(codeConfig.slice(1)) : null;
+
+export function stampDocument(html, prefix, paths, pathname) {
+  const base = new URL(pathname, "https://document.invalid");
+  const href = html.match(/<base\b[^>]*\bhref=["']([^"']+)["']/i)?.[1];
+  const root = href ? new URL(href, base) : base;
+  return html.replace(/<(?:script|link)\b[^>]*>/gi, tag =>
+    tag.replace(/(\s(?:src|href)\s*=\s*["'])((?!\/\/)[\w./-]+\.(?:m?js|css))(?:\?v=[\w.-]+)?(["'])/gi,
+      (whole, start, path, end) => {
+        const url = new URL(path, root);
+        return url.origin === base.origin && paths.has(url.pathname.slice(1))
+          ? start + prefix + url.pathname + end : whole;
+      }));
+}
+
+// The static asset binding receives the same URL and method, without the caller's headers.
+function codeRequest(request) {
+  return new Request(request.url, { method: request.method });
+}
+
+export async function serveCode(request, assets) {
+  const url = new URL(request.url);
+  const missing = () => new Response(null, { status: 404, headers: { "Cache-Control": "no-store" } });
+  if (!/^\/browse\/_code\/[a-f0-9]{64}\/(?:[\w.-]+\/)*[\w.-]+\.(?:m?js|css)$/.test(url.pathname)) return missing();
+  const asset = await assets.fetch(codeRequest(request));
+  const type = asset.headers.get("Content-Type")?.split(";")[0];
+  // Missing static files can be successful HTML shell responses on Pages.
+  if (asset.status !== 200 || !(url.pathname.endsWith(".css")
+    ? type === "text/css" : /^(application|text)\/javascript$/.test(type))) return missing();
+  const headers = new Headers(asset.headers);
+  headers.set("Cache-Control", url.search
+    ? "public, max-age=0, must-revalidate" : "public, max-age=31536000, immutable");
+  return new Response(asset.body, { headers });
+}
+
 export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith(codePrefix) && env?.ASSETS && ["GET", "HEAD"].includes(request.method)) {
+      return serveCode(request, env.ASSETS);
+    }
+    const response = await routes.fetch(request, env, ctx);
+    if (!codePaths || !response.body || !response.headers.get("Content-Type")?.startsWith("text/html")) return response;
+    const headers = new Headers(response.headers);
+    for (const name of ["Content-Length", "Content-Encoding", "ETag"]) headers.delete(name);
+    const html = stampDocument(await response.text(), codeConfig[0], codePaths, url.pathname);
+    return new Response(html, { status: response.status, headers });
+  },
+};
+
+const routes = {
   async fetch(request, env, ctx) {
     if (["GET", "HEAD"].includes(request.method)) {
       const guideRedirect = guideLocaleRedirect(request.url);

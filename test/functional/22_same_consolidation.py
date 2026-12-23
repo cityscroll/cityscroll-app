@@ -65,6 +65,8 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
     def do_GET(self):
+        if self.path.startswith("/browse/_code/"):
+            return super().do_GET()
         route = self.path.split("?", 1)[0].rstrip("/")
         if route == "/browse" or route.startswith("/browse/"):
             self.path = "/index.html"
