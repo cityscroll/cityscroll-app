@@ -30,12 +30,13 @@ function retiredMemberPolicies(r2Registry) {
   return policies;
 }
 
-function artifactTargets(r2Registry, sourceContracts, datasetMatches, artifactMatches) {
+function servedReleaseTargets(r2Registry, sourceContracts) {
   const datasetByPath = new Map((r2Registry?.datasets || [])
-    .filter(datasetMatches)
+    .filter((entry) => entry.git_commit === false)
     .flatMap((entry) => (entry.paths || []).map((path) => [path, entry.dataset_id])));
   return (sourceContracts?.first_class_artifacts || [])
-    .filter((artifact) => artifactMatches(artifact) && datasetByPath.has(artifact.public_artifact_path))
+    .filter((artifact) => artifact.freshness_source === "served_release"
+      && datasetByPath.has(artifact.public_artifact_path))
     .map((artifact) => ({
       id: artifact.id,
       datasetId: datasetByPath.get(artifact.public_artifact_path),
@@ -45,19 +46,32 @@ function artifactTargets(r2Registry, sourceContracts, datasetMatches, artifactMa
     }));
 }
 
-function servedReleaseTargets(r2Registry, sourceContracts) {
-  return artifactTargets(r2Registry, sourceContracts,
-    (entry) => entry.git_commit === false,
-    (artifact) => artifact.freshness_source === "served_release");
+// The catalog dataset that still commits to Git and publishes this path, if any.
+function committedDatasetId(r2Registry, path) {
+  const entry = (r2Registry?.datasets || [])
+    .find((dataset) => dataset.git_commit !== false && (dataset.paths || []).includes(path));
+  return entry ? entry.dataset_id : null;
 }
 
 // A catalog dataset that still commits to Git is published to the data store as
 // well, and production serves that release. Its report line takes the served
 // vintage when the served file verifies, and keeps the checkout copy otherwise.
 function committedServedTargets(r2Registry, sourceContracts) {
-  return artifactTargets(r2Registry, sourceContracts,
-    (entry) => entry.git_commit !== false,
-    (artifact) => artifact.freshness_source !== "served_release");
+  const targets = [];
+  for (const artifact of sourceContracts?.first_class_artifacts || []) {
+    const path = artifact.public_artifact_path;
+    if (artifact.freshness_source === "served_release" || typeof path !== "string") continue;
+    const datasetId = committedDatasetId(r2Registry, path);
+    if (!datasetId) continue;
+    targets.push({
+      id: artifact.id,
+      datasetId,
+      path: path.startsWith("site/") ? path.slice("site".length) : path,
+      vintageFields: artifact.vintage_fields,
+      populationFields: artifact.population_fields,
+    });
+  }
+  return targets;
 }
 
 export function servedVintageOverrides(view, r2Registry) {
@@ -136,21 +150,18 @@ export async function collectServedVintages({ r2Registry, sourceContracts = null
       // Group vintage omitted. Members keep the tracked vintage.
     }
   }
+  const served = [];
   for (const target of servedReleaseTargets(r2Registry, sourceContracts)) {
     // A missing entry omits the artifact. A served-release gate fails closed without a vintage.
-    const served = await readServedArtifact(target, origin, fetchImpl);
-    if (served?.population != null) {
-      overrides[target.id] = served;
-      fetched = true;
-    }
+    const read = await readServedArtifact(target, origin, fetchImpl);
+    if (read?.population != null) served.push([target.id, read]);
   }
   for (const target of committedServedTargets(r2Registry, sourceContracts)) {
-    const served = await readServedArtifact(target, origin, fetchImpl);
-    if (served) {
-      overrides[target.id] = served.vintage;
-      fetched = true;
-    }
+    const read = await readServedArtifact(target, origin, fetchImpl);
+    if (read) served.push([target.id, read.vintage]);
   }
+  Object.assign(overrides, Object.fromEntries(served));
+  if (served.length) fetched = true;
   return { fetched, overrides };
 }
 
