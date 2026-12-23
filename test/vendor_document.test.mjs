@@ -2,13 +2,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { readVendorPublicRecords, councilFundingShardPath, LOBBYING_LINKS_PATH, lobbyingShardPath } from "../worker/src/lib/vendor_document_evidence.mjs";
 import edgeWorker from "../site/pages_edge.mjs";
 import { renderVendorCapabilityPage, vendorPageXmlPayload } from "../site/vendor_capability_page.mjs";
 import { serializeCapabilityXml } from "../capabilities/semantic_view_projection.mjs";
 import {
+  LOBBYING_LINKS_PATH,
   VENDOR_DOCUMENT_INLINE_LIMIT,
   buildVendorDocumentView,
+  councilFundingShardPath,
+  lobbyingShardPath,
+  readVendorPublicRecords,
   vendorContractsFilter,
   vendorDate,
   vendorMoney,
