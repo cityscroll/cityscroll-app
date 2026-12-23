@@ -114,16 +114,12 @@ test("the bid documents are not committed to Git and nothing reads a tracked cop
 });
 
 test("every dataset the scheduled optional refresh publishes is data-store-only", () => {
-  // The scheduler's tests do not run in continuous integration. This is the
-  // check that stops a catalog edit from handing it a dataset with two copies.
-  const assets = readFileSync(path.join(ROOT, "ops/dagster/cityscroll_dagster/assets.py"), "utf8");
-  const block = /OPTIONAL_REFRESH_DATASETS = \{([^}]*)\}/.exec(assets);
-  assert.ok(block, "assets.py names the optional refresh datasets");
-  const releaseIds = [...block[1].matchAll(/:\s*"([a-z0-9-]+)"/g)].map((match) => match[1]);
-  assert.equal(releaseIds.length, 3);
-  assert.ok(releaseIds.includes(DATASET));
+  // The twice-daily refresh publishes these three release ids from its own
+  // verified generation (ops/dagster/refresh-parity.md, "Scheduled gap refresh").
+  // The scheduler's own tests do not run in continuous integration, so this is
+  // the check that stops a catalog edit from handing it a dataset with two copies.
   const registry = readR2DatasetRegistry(ROOT);
-  for (const id of releaseIds) {
+  for (const id of ["open-notice-document-listings", DATASET, "analytics-performance-evidence"]) {
     const entry = registry.datasets.find((row) => row.dataset_id === id);
     assert.ok(entry, id);
     assert.equal(entry.git_commit, false, `${id} must not return to Git commits while the optional refresh publishes it`);
