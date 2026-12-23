@@ -1,0 +1,12 @@
+[
+  {"id":"A","mwbe":"Asian American","original":200},
+  {"id":"B","mwbe":"Black American","original":100},
+  {"id":"C","mwbe":"Hispanic American","original":100},
+  {"id":"D","mwbe":"Native American","original":100},
+  {"id":"E","mwbe":"Women (Non-Minority)","original":100},
+  {"id":"F","mwbe":"Individuals and Others","original":100},
+  {"id":"G","mwbe":"Emerging (Non-Minority)","original":100},
+  {"id":"H","mwbe":"Non-M/WBE","original":100},
+  {"id":"I","mwbe":"Asian American","original":999},
+  {"id":"I","mwbe":"Non-M/WBE","original":999}
+]

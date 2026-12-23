@@ -1037,6 +1037,7 @@ test("a release-group member may stop its Git commits; other derived datasets ma
       "agency-entity-publication",
       "agency-fiscal-agency-index",
       "agency-fiscal-context",
+      "agency-mwbe-contract-share",
       "agency-obligations-lookup",
       "agency-relationships-data",
       "analytics-first-payment-timing",

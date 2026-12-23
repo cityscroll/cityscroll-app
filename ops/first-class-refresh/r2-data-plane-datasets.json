@@ -218,6 +218,7 @@
         "site/organization_index_contract.mjs",
         "site/procurement_source_lookup_receipt.mjs",
         "tools/build_agency_fiscal_context.mjs",
+        "tools/build_agency_mwbe_contract_share.mjs",
         "tools/build_agency_procurement_history_by_agency.mjs",
         "tools/build_analytical_performance_evidence.mjs",
         "tools/build_analytical_registered_contracts.mjs",
@@ -1070,6 +1071,17 @@
       ],
       "served_reader_files": [
         "site/pages_edge.mjs"
+      ]
+    },
+    {
+      "dataset_id": "agency-mwbe-contract-share",
+      "tier": "wave3",
+      "git_commit": false,
+      "paths": [
+        "site/data/agency_mwbe_contract_share.json"
+      ],
+      "owner_files": [
+        "tools/build_agency_mwbe_contract_share.mjs"
       ]
     },
     {

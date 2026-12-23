@@ -707,6 +707,7 @@ const WAREHOUSE_COMMAND_INPUTS = new Map([
   ["worker/scripts/build_remote_mcp_evidence.mjs", ["staffing-exams"]],
   ["tools/build_exam_documents.mjs", ["staffing-exams"]],
   ["tools/build_agency_constellation_documents.mjs", ["staffing-exams"]],
+  ["tools/build_agency_mwbe_contract_share.mjs", ["contracts-registered"]],
   ["tools/build_agency_procurement_history_by_agency.mjs", ["contracts-registered"]],
   ["tools/build_analytical_performance_evidence.mjs", ["contracts-registered"]],
   ["tools/build_shared_procurement_read_model.mjs", PROCUREMENT_INPUTS],
