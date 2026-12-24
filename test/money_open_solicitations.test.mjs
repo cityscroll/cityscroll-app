@@ -22,7 +22,13 @@ import {
   moneyDefaultOpenQuery,
   moneyOpenSolicitationsQuery,
 } from "../tools/lib/batch_precompute_snapshots.mjs";
-import { buildAll, openNoticeWorkSiteInput, sanitizePublicFailure } from "../tools/build_batch_precompute_snapshots.mjs";
+import {
+  MONEY_OPEN_SOLICITATIONS_MAX_AGE_HOURS,
+  assertMoneyOpenSolicitationsFresh,
+  buildAll,
+  openNoticeWorkSiteInput,
+  sanitizePublicFailure,
+} from "../tools/build_batch_precompute_snapshots.mjs";
 import { createCommittedAddressGeocoder } from "../tools/lib/open_notice_work_site_resolver.mjs";
 import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 
@@ -213,7 +219,29 @@ test("builder: the population is its own run; a failed pull throws and the 40-ro
   await assert.rejects(buildAll({ fetchImpl: failing, now: NOW, moneyOpenSolicitationsOnly: true }), /HTTP 503/);
   const strip = await buildAll({ fetchImpl: failing, now: NOW, moneyOnly: true });
   assert.equal(strip.money_default_open.count, 40);
-  assert.equal(strip.money_open_solicitations, undefined, "--money-only never builds or overwrites the population");
+  assert.equal(strip.money_open_solicitations, undefined, "a failed population pull leaves the last file and still returns the strip");
+});
+
+test("the daily money run also rebuilds the full open list", async () => {
+  const built = await buildAll({ fixture: true, now: NOW, moneyOnly: true });
+  assert.ok(built.money_default_open.count > 0);
+  assert.equal(built.money_open_solicitations.count, 194);
+  assert.equal(built.money_open_solicitations.generated_at, NOW.toISOString());
+});
+
+test("a static open-solicitation file older than 36 hours fails the freshness check", () => {
+  assert.equal(MONEY_OPEN_SOLICITATIONS_MAX_AGE_HOURS, 36);
+  assert.throws(
+    () => assertMoneyOpenSolicitationsFresh(
+      { generated_at: "2026-12-16T14:00:00.000Z" },
+      new Date("2026-12-22T16:00:00.000Z"),
+    ),
+    /36/,
+  );
+  assert.doesNotThrow(() => assertMoneyOpenSolicitationsFresh(
+    { generated_at: "2026-12-22T08:00:00.000Z" },
+    new Date("2026-12-23T18:00:00.000Z"),
+  ));
 });
 
 test("builder fixture mode builds the committed shape from the retained capture", async () => {

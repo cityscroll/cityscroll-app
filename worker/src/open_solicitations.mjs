@@ -12,6 +12,9 @@ import {
 } from "../../tools/lib/money_open_solicitations_contract.mjs";
 import { attachEstimatedCategoryToNotice } from "../../tools/lib/title_category.mjs";
 import titleCategoryModel from "../../site/data/city_wording/title_category_model.json" with { type: "json" };
+import { readSearchDataJson } from "./lib/search_data_files.mjs";
+
+const STATIC_OPEN_SOLICITATIONS_PATH = "/data/money_open_solicitations.json";
 
 const UTF8 = new TextEncoder();
 function byteLength(text) {
@@ -77,6 +80,58 @@ function parsePage(url) {
     return { error: "offset must be an integer from 0 to 100000" };
   }
   return { limit, offset };
+}
+
+function isElevenDigitId(value) {
+  if (typeof value !== "string" || value.length !== 11) return false;
+  for (let i = 0; i < 11; i += 1) {
+    const code = value.charCodeAt(i);
+    if (code < 48 || code > 57) return false;
+  }
+  return true;
+}
+
+function mirrorRowFromStaticNotice(notice) {
+  const requestId = notice.request_id.trim();
+  return {
+    request_id: requestId,
+    pin: notice.pin ?? null,
+    start_date: notice.start_date ?? null,
+    due_date: notice.due_date ?? null,
+    agency: notice.agency_name ?? null,
+    type_of_notice: notice.type_of_notice_description ?? null,
+    category: notice.category_description ?? null,
+    short_title: notice.short_title ?? null,
+    selection_method: notice.selection_method_description ?? null,
+    contract_amount: notice.contract_amount ?? null,
+    vendor_name: notice.vendor_name ?? null,
+  };
+}
+
+function staticNoticeStillOpen(notice, floor) {
+  const requestId = typeof notice?.request_id === "string" ? notice.request_id.trim() : "";
+  if (!isElevenDigitId(requestId)) return false;
+  if (notice.type_of_notice_description !== "Solicitation") return false;
+  return String(notice.due_date || "") > floor;
+}
+
+/**
+ * The daily mirror only ingests notices whose start date is recent, so standing
+ * lists with far-future due dates never appear there. The public file already
+ * holds every open notice. Union the two; a mirror row wins when both have it.
+ * Notices whose due date has passed are left out.
+ */
+export function combineMirrorAndStaticRows(mirrorRows, staticSnapshot, now = new Date()) {
+  const floor = nyCalendarDay(now);
+  const mirrorList = Array.isArray(mirrorRows) ? mirrorRows : [];
+  const notices = Array.isArray(staticSnapshot?.notices) ? staticSnapshot.notices : [];
+  const seen = new Set(mirrorList.map((row) => (typeof row?.request_id === "string" ? row.request_id.trim() : "")));
+  const extras = notices
+    .filter((notice) => staticNoticeStillOpen(notice, floor) && !seen.has(String(notice.request_id).trim()))
+    .map((notice) => mirrorRowFromStaticNotice(notice));
+  return mirrorList.concat(extras).toSorted((a, b) => (
+    String(a.due_date).localeCompare(String(b.due_date)) || String(a.request_id).localeCompare(String(b.request_id))
+  ));
 }
 
 function noticeFromMirror(row, categoryModel = titleCategoryModel) {
@@ -275,11 +330,22 @@ export async function handleOpenSolicitations(request, env, now = new Date()) {
   const openAsOf = nyCalendarDay(now);
   const countRow = await db.prepare(COUNT_SQL).bind(openAsOf).first();
   const freshRow = await db.prepare(FRESHNESS_SQL).bind(openAsOf).first();
-  const listed = await db.prepare(PAGE_SQL).bind(openAsOf, page.limit, page.offset).all();
+  let staticSnapshot = null;
+  try {
+    staticSnapshot = await readSearchDataJson(env, STATIC_OPEN_SOLICITATIONS_PATH);
+  } catch {
+    staticSnapshot = null;
+  }
+  const listed = staticSnapshot
+    ? await db.prepare(PAGE_SQL).bind(openAsOf, MONEY_OPEN_SOLICITATIONS_MAX_ROWS, 0).all()
+    : await db.prepare(PAGE_SQL).bind(openAsOf, page.limit, page.offset).all();
   const rows = Array.isArray(listed?.results) ? listed.results : [];
-  let document = buildOpenSolicitationsDocument(rows, {
+  const combined = staticSnapshot ? combineMirrorAndStaticRows(rows, staticSnapshot, now) : null;
+  const pageRows = combined ? combined.slice(page.offset, page.offset + page.limit) : rows;
+  const mirrorCount = Number(countRow?.n ?? 0);
+  let document = buildOpenSolicitationsDocument(pageRows, {
     now,
-    sourceCount: Number(countRow?.n ?? 0),
+    sourceCount: combined ? Math.max(mirrorCount, combined.length) : mirrorCount,
     mirrorIngestedAt: freshRow?.mirror_ingested_at ?? null,
     limit: page.limit,
     offset: page.offset,
