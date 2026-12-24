@@ -70,6 +70,19 @@ failed, or when the failed steps cannot be read.
   procurement tick): 30 minutes for the publication job, 90 for the full job.
 - Less than 60 minutes before the next full tick.
 - A failure older than the latest full tick, or a run an operator canceled.
+- A failed refresh whose only failures are cohort publish steps that their
+  fenced publisher refused with `missed_tick`. The publisher's ledger refuses a
+  scheduled tick that starts after the group's recorded horizon, and it refuses
+  the same tick again however often it is offered, so no catch-up run starts.
+  The skip reason names the refused groups and the failed run, and the failure
+  sensor reports the failed run as it does any other. The horizon is corrected
+  at the ledger. A `missed_tick` refusal beside any other failed or unfinished
+  step, and a refusal with any other code, are repeated like every other
+  failure.
+
+The sensor reads the refusal from the failed step's metadata
+(`refusal_code`, beside `fenced_publication`), which every refused fenced
+publication records. It does not read the ledger.
 
 **Cohort groups.** A full catch-up run stands in for the scheduled run it
 repeats: it carries `cityscroll/catch_up_schedule`, and the fenced publishers

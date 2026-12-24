@@ -94,7 +94,10 @@ The catch-up run gets its own cutoff, 15 minutes before the next procurement
 start, so the gap refresh above runs in it. The sensor makes at most three
 tries. It never starts one while another single-writer run is queued or in
 progress, or without 30 minutes (90 for the full job) left before that cutoff.
-It ignores a failure older than the latest full tick.
+It ignores a failure older than the latest full tick. It starts nothing when
+the only failures are cohort publications refused with `missed_tick`, because
+the same tick would be refused again; the skip reason names the groups and the
+failed run.
 
 `CITYSCROLL_CATCH_UP_SENSOR=off` turns it off. Look for the run tags
 `cityscroll/catch_up_for` and `cityscroll/code_revision`. The

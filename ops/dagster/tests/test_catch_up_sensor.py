@@ -6,6 +6,8 @@ is launched, so nothing here touches a publisher, a catalog or a bucket.
 """
 from __future__ import annotations
 
+import contextlib
+import json
 import os
 import subprocess
 import tempfile
@@ -30,7 +32,7 @@ from dagster import (
 from dagster._core.remote_origin import GrpcServerCodeLocationOrigin, RemoteJobOrigin, RemoteRepositoryOrigin
 from dagster._core.utils import make_new_run_id
 
-from cityscroll_dagster import definitions, runner
+from cityscroll_dagster import assets, definitions, runner
 from cityscroll_dagster.assets import (
     OPTIONAL_REFRESH_CUTOFF_TAG,
     PROCUREMENT_START_MARGIN_S,
@@ -67,6 +69,40 @@ def at(clock: str, day: str = "2026-12-23") -> float:
     return datetime.fromisoformat(f"{day}T{clock}").replace(tzinfo=NEW_YORK).timestamp()
 
 
+def succeeds() -> None:
+    return None
+
+
+def breaks() -> None:
+    raise RuntimeError("the step broke")
+
+
+def refused(label: str, code: str):
+    """What a step does when its fenced publisher answers with a refusal."""
+    answer = runner.StepResult(
+        command=["node", "publisher.mjs"], returncode=1, duration_s=0.1, stderr_tail="",
+        stdout_tail=json.dumps({"status": "refused", "code": code, "group": label}),
+    )
+    return lambda: assets._raise_fenced_publisher_failure(answer, label)
+
+
+def step_events(steps: dict) -> list[DagsterEvent]:
+    """The step events of a real run in which each named step does what is given."""
+    def step(name, body):
+        @op(name=name)
+        def run_step():
+            body()
+        return run_step
+
+    @job
+    def sample():
+        for name, body in steps.items():
+            step(name, body)()
+
+    result = sample.execute_in_process(raise_on_error=False)
+    return [event for event in result.all_events if event.is_step_event]
+
+
 class CatchUpSensorTest(unittest.TestCase):
     """The 06:30 run fails at 07:30. The next procurement tick is 12:15."""
 
@@ -78,7 +114,7 @@ class CatchUpSensorTest(unittest.TestCase):
         self.addCleanup(environment.stop)
         os.environ.pop("CITYSCROLL_CATCH_UP_SENSOR", None)
 
-    def add_run(self, job_name, status, *, tags, start, end=None) -> str:
+    def add_run(self, job_name, status, *, tags, start, end=None, steps=()) -> str:
         """Record a run through the events a real run emits, at the given times."""
         run_id = make_new_run_id()
         self.instance.add_run(DagsterRun(
@@ -88,6 +124,8 @@ class CatchUpSensorTest(unittest.TestCase):
         ))
         opening = DagsterEventType.RUN_ENQUEUED if status == DagsterRunStatus.QUEUED else DagsterEventType.RUN_START
         self.report(run_id, job_name, opening, start)
+        for event in steps:
+            self.instance.report_dagster_event(event, run_id, timestamp=start)
         if status in CLOSING_EVENTS:
             self.report(run_id, job_name, CLOSING_EVENTS[status], end)
         self.assertEqual(self.instance.get_run_by_id(run_id).status, status)
@@ -98,12 +136,12 @@ class CatchUpSensorTest(unittest.TestCase):
             DagsterEvent(event_type_value=event_type.value, job_name=job_name), run_id, timestamp=timestamp,
         )
 
-    def add_slot(self, status=DagsterRunStatus.FAILURE, *, revision="old", start=None, end=None) -> str:
+    def add_slot(self, status=DagsterRunStatus.FAILURE, *, revision="old", start=None, end=None, steps=()) -> str:
         tags = {SCHEDULE: full_civic_12h_schedule.name}
         if revision:
             tags[REVISION] = revision
         return self.add_run(
-            FULL_JOB, status, tags=tags, start=start or at("06:30:20"), end=end or at("07:30"),
+            FULL_JOB, status, tags=tags, start=start or at("06:30:20"), end=end or at("07:30"), steps=steps,
         )
 
     def add_attempt(self, slot, status=DagsterRunStatus.FAILURE, *, revision="old", start="08:20", end="08:30") -> str:
@@ -112,10 +150,15 @@ class CatchUpSensorTest(unittest.TestCase):
         )
 
     def evaluate(self, now, *, revision="old", failed=("r2_gap_refresh",)):
+        """Evaluate the sensor. `failed=None` reads the failed steps from the run's own events."""
+        failed_steps = (
+            contextlib.nullcontext() if failed is None
+            else mock.patch.object(definitions, "_failed_step_keys", return_value=set(failed))
+        )
         with (
             mock.patch.object(definitions, "_now", return_value=at(now)),
             mock.patch.object(definitions, "current_code_revision", return_value=revision),
-            mock.patch.object(definitions, "_failed_step_keys", return_value=set(failed)),
+            failed_steps,
         ):
             return defs.resolve_sensor_def(SENSOR).evaluate_tick(build_sensor_context(instance=self.instance))
 
@@ -232,6 +275,107 @@ class CatchUpSensorTest(unittest.TestCase):
         instance = mock.Mock()
         instance.get_run_step_stats.side_effect = RuntimeError("unreadable")
         self.assertEqual(definitions._failed_step_keys(instance, "run"), set())
+
+    # A refusal that a repeat cannot clear.
+
+    def test_only_missed_tick_refusals_are_reported_and_not_repeated(self) -> None:
+        slot = self.add_slot(steps=step_events({
+            "r2_full_catalog_publish": succeeds,
+            "cohort_civic_publish": refused("civic", "missed_tick"),
+            "r2_parcel_spines": succeeds,
+            "cohort_land_use_publish": refused("land_use", "missed_tick"),
+            "r2_gap_refresh": succeeds,
+        }))
+        # Changed code after ten minutes, then the 45-minute rule, would each start a repeat.
+        findings = set()
+        for now, revision in (("07:31", "old"), ("07:40", "new"), ("08:15", "old"), ("10:00", "newer")):
+            with self.subTest(now=now):
+                evaluation = self.evaluate(now, revision=revision, failed=None)
+                self.assert_skips(evaluation, "missed_tick")
+                findings.add(evaluation.skip_message)
+        [finding] = findings
+        self.assertIn(slot, finding)
+        self.assertIn("civic, land_use", finding)
+        self.assertEqual(list(self.instance.get_run_records(definitions.RunsFilter(tags={CATCH_UP_FOR: slot}))), [])
+
+    def test_one_missed_tick_refusal_names_its_group(self) -> None:
+        slot = self.add_slot(steps=step_events({
+            "r2_full_catalog_publish": succeeds,
+            "cohort_civic_publish": refused("civic", "missed_tick"),
+        }))
+        evaluation = self.evaluate("07:40", revision="new", failed=None)
+        self.assert_skips(evaluation, "missed_tick")
+        self.assertIn(slot, evaluation.skip_message)
+        self.assertIn("civic", evaluation.skip_message)
+        self.assertNotIn("land_use", evaluation.skip_message)
+
+    def test_a_missed_tick_refusal_beside_another_failed_step_is_repeated(self) -> None:
+        for other in ("r2_gap_refresh", "r2_full_catalog_publish", "cohort_meetings"):
+            with self.subTest(other=other):
+                slot = self.add_slot(steps=step_events({
+                    "cohort_civic_publish": refused("civic", "missed_tick"),
+                    "cohort_land_use_publish": refused("land_use", "missed_tick"),
+                    other: breaks,
+                }))
+                request = self.assert_requests(self.evaluate("07:40", revision="new", failed=None), FULL_JOB)
+                self.assertEqual(request.run_key, f"catch-up:{slot}:1")
+                self.assertEqual(request.tags[CATCH_UP_SCHEDULE], full_civic_12h_schedule.name)
+                self.instance.delete_run(slot)
+
+    def test_a_fenced_refusal_with_another_code_is_repeated(self) -> None:
+        for steps in (
+            {"cohort_civic_publish": refused("civic", "epoch_not_transferred")},
+            {
+                "cohort_civic_publish": refused("civic", "missed_tick"),
+                "cohort_land_use_publish": refused("land_use", "epoch_not_transferred"),
+            },
+            # A refusal that gives no code.
+            {"cohort_civic_publish": refused("civic", "")},
+        ):
+            with self.subTest(steps=sorted(steps)):
+                slot = self.add_slot(steps=step_events(steps))
+                request = self.assert_requests(self.evaluate("07:40", revision="new", failed=None), FULL_JOB)
+                self.assertEqual(request.tags[CATCH_UP_SCHEDULE], full_civic_12h_schedule.name)
+                self.instance.delete_run(slot)
+
+    def test_a_missed_tick_refusal_outside_a_cohort_publish_step_is_repeated(self) -> None:
+        # A build step that fails takes the steps after it with it, so those are still owed.
+        self.add_slot(steps=step_events({"cohort_land_use": refused("Land", "missed_tick")}))
+        self.assert_requests(self.evaluate("07:40", revision="new", failed=None), FULL_JOB)
+
+    def test_a_step_that_never_finished_beside_a_missed_tick_refusal_is_repeated(self) -> None:
+        # The run stopped while the optional refresh was still running.
+        events = step_events({
+            "cohort_civic_publish": refused("civic", "missed_tick"),
+            "r2_gap_refresh": succeeds,
+        })
+        started_only = [
+            event for event in events
+            if event.step_key != "r2_gap_refresh" or event.event_type == DagsterEventType.STEP_START
+        ]
+        self.assertEqual(
+            [event.event_type for event in started_only if event.step_key == "r2_gap_refresh"],
+            [DagsterEventType.STEP_START],
+        )
+        self.add_slot(steps=started_only)
+        self.assert_requests(self.evaluate("07:40", revision="new", failed=None), FULL_JOB)
+
+    def test_unreadable_step_failures_are_repeated(self) -> None:
+        instance = mock.Mock()
+        instance.all_logs.side_effect = RuntimeError("unreadable")
+        self.assertEqual(definitions._missed_tick_refusals(instance, "run"), [])
+
+    def test_a_fenced_refusal_carries_its_code_beside_the_unchanged_description(self) -> None:
+        [failure] = [
+            event for event in step_events({"cohort_civic_publish": refused("civic", "missed_tick")})
+            if event.event_type == DagsterEventType.STEP_FAILURE
+        ]
+        user_failure = failure.step_failure_data.user_failure_data
+        self.assertEqual(user_failure.description, "civic fenced publication refused: missed_tick")
+        self.assertEqual(
+            {key: value.value for key, value in user_failure.metadata.items()},
+            {"fenced_publication": "civic", "refusal_code": "missed_tick"},
+        )
 
     # What stops it.
 

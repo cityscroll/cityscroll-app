@@ -199,6 +199,12 @@ def _r2_common_args(env: dict[str, str], registry: str = R2_CATALOG) -> list[str
     return args
 
 
+# What a refused fenced publication records on its step failure, so a reader of
+# the run's events does not have to parse the description.
+FENCED_PUBLICATION_METADATA = "fenced_publication"
+REFUSAL_CODE_METADATA = "refusal_code"
+
+
 def _raise_fenced_publisher_failure(result: StepResult, label: str) -> None:
     """Fail the step without retries when a fenced publisher refused on purpose."""
     try:
@@ -206,8 +212,13 @@ def _raise_fenced_publisher_failure(result: StepResult, label: str) -> None:
     except ValueError:
         body = None
     if isinstance(body, dict) and body.get("status") == "refused":
+        code = body.get("code")
+        metadata = {FENCED_PUBLICATION_METADATA: label}
+        if code and isinstance(code, str):
+            metadata[REFUSAL_CODE_METADATA] = code
         raise Failure(
-            description=f"{label} fenced publication refused: {body.get('code') or 'no code given'}",
+            description=f"{label} fenced publication refused: {code or 'no code given'}",
+            metadata=metadata,
             allow_retries=False,
         )
     raise RuntimeError(
