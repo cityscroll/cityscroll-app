@@ -10,8 +10,15 @@
  * uses the word, so a generalist that uses an ordinary word is counted.
  * Words used by two, three or four firms are kept and marked low_support.
  */
+import { createHash } from "node:crypto";
 import { THRESHOLDS } from "../build_vendor_product_space.mjs";
 import { normalizeCommodityLabel } from "../../site/procurement_code_catalog.mjs";
+
+// Spellings withheld from the public index. The check is the hash, so the
+// spelling itself is not stored here.
+const UNPUBLISHED_TERM_SHA256 = new Set([
+  "e5af78f00ddc515a3685c1b0f392c4241b2cb36415a87bdaed229b598ecd74cb",
+]);
 
 export const SCHEMA = "cityscroll.city_wording_index.v1";
 export const SHARD_SCHEMA = "cityscroll.city_wording_shard.v1";
@@ -254,6 +261,8 @@ export function buildCityWordingIndex({ firms, taxonomy, demandByL3 = {}, reques
     const kept = categories.slice(0, MAX_CATEGORIES);
     if (!kept.length && !lowSupport) continue;
     const spelling = [...(surfaces.get(key)?.entries() || [])].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+    const spellingHash = createHash("sha256").update(spelling).digest("hex");
+    if (UNPUBLISHED_TERM_SHA256.has(spellingHash)) continue;
     terms[spelling] = {
       firms: publishedUsers,
       low_support: lowSupport,
