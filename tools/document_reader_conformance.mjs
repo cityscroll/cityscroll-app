@@ -9,7 +9,7 @@
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, realpathSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -19,8 +19,6 @@ import { validateDocumentReading, validateReaderModule, validateReaderStatus } f
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.join(HERE, "../test/fixtures/document-reader-conformance");
-const BUILT_IN_READER = path.join(HERE, "../warehouse/lib/document_reader.mjs");
-const READER_PROVIDER = path.join(HERE, "../warehouse/lib/document_reader_provider.mjs");
 const READER_VARIABLE = "CITYSCROLL_DOCUMENT_READER";
 const USAGE = "Usage: document_reader_conformance.mjs [--reader <module path>] [--require-ocr] [--json]";
 const OCR_TOOLS = { pdftoppm: "-v", tesseract: "--version" };
@@ -212,21 +210,18 @@ async function statusProblems({ readDocument, readerStatus, files, documents }) 
   }
 }
 
-/** The reader named by --reader, else the configured one, else the built-in one. */
+/** The reader named by --reader, else the one named by the variable. This repository ships no reader. */
 async function chooseReader(named) {
   const configured = process.env[READER_VARIABLE];
   if (!named && configured && !path.isAbsolute(configured)) throw new Error(`${READER_VARIABLE} must be an absolute path, not ${configured}`);
   const file = named || configured;
-  if (file) {
-    const mod = await import(pathToFileURL(file).href);
-    const problems = validateReaderModule(mod);
-    if (problems.length) throw new Error(`${file} is not a document reader: ${problems.join("; ")}`);
-    return { identity: mod.readerIdentity, readDocument: mod.readDocument, readerStatus: mod.readerStatus };
+  if (!file) {
+    throw new Error(`${READER_VARIABLE} is not set and --reader was not given, so no document can be read. See docs/document-reader-contract.md\n${USAGE}`);
   }
-  if (!existsSync(BUILT_IN_READER)) throw new Error(`there is no built-in reader here; name one with --reader\n${USAGE}`);
-  const { readDocument, builtInReaderStatus } = await import(pathToFileURL(BUILT_IN_READER).href);
-  const { BUILT_IN_READER_IDENTITY: identity } = await import(pathToFileURL(READER_PROVIDER).href);
-  return { identity, readDocument, readerStatus: async () => builtInReaderStatus() };
+  const mod = await import(pathToFileURL(file).href);
+  const problems = validateReaderModule(mod);
+  if (problems.length) throw new Error(`${file} is not a document reader: ${problems.join("; ")}`);
+  return { identity: mod.readerIdentity, readDocument: mod.readDocument, readerStatus: mod.readerStatus };
 }
 
 function printReport(identity, { passed, failed, skipped }) {

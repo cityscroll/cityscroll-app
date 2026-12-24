@@ -1373,7 +1373,9 @@ function readWithOcrAdditions({ pages, ocrAppliedPages, ...input }) {
  * shares its key with the finished one, so neither it nor its reading is kept.
  */
 export function isProvisionalExtraction(extraction) {
-  return Boolean(extraction?.ocr_pending_pages?.length || extraction?.ocr_label_skipped);
+  const givenUp = new Set(extraction?.ocr_given_up_pages || []);
+  const stillRequired = (extraction?.ocr_required_pages || []).filter((page) => !givenUp.has(page));
+  return Boolean(extraction?.ocr_pending_pages?.length || extraction?.ocr_label_skipped || stillRequired.length);
 }
 
 function projectionCacheKey(extractionKey = {}) {

@@ -6,8 +6,8 @@ import { dirname, join, resolve } from "node:path";
 import test from "node:test";
 
 import {
-  checkCeiling,
   checkInventory,
+  checkSettled,
   readBaseRegister,
   scanTrackedSources,
 } from "../tools/document_reader_adoption.mjs";
@@ -19,16 +19,16 @@ test("the adoption register matches every tracked direct reader", () => {
   assert.deepEqual(checkInventory(register, scanTrackedSources(root)), []);
 });
 
-test("the migration count matches its ceiling and the register only shrinks", () => {
-  assert.deepEqual(checkCeiling(register, readBaseRegister(root)), []);
+test("nothing is left to move and the register only shrinks", () => {
+  assert.deepEqual(checkSettled(register, readBaseRegister(root)), []);
 });
 
 test("the report groups reads and migration counts by family", () => {
   const output = execFileSync(process.execPath, ["tools/document_reader_adoption.mjs", "--report"], {
     cwd: root, encoding: "utf8",
   });
-  assert.match(output, /^MTA plan holders: \d+ \(\d+ to move, \d+ stays\)$/m);
-  assert.ok(output.includes(`Total: ${register.entries.length} entries, ${register.ceiling} to move`));
+  assert.match(output, /^MTA plan holders: \d+ \(\d+ stays\)$/m);
+  assert.ok(output.includes(`Total: ${register.entries.length} entries, none to move`));
 });
 
 test("tracked source scanning identifies read operations and assigns them to their routines", (t) => {
@@ -44,7 +44,7 @@ test("tracked source scanning identifies read operations and assigns them to the
   const command = 'export const read = (bytes) => spawnSync("pdftotext", ["-", "-"], { input: bytes });';
   for (const file of [
     "test/example.mjs", "worker/test/foo.mjs", "warehouse/fixtures/demo.py", "docs/sample.mjs",
-    "tools/example.test.mjs", "warehouse/lib/selective_ocr.mjs", "tools/test_reader.mjs",
+    "tools/example.test.mjs", "warehouse/lib/document_reader.mjs", "tools/test_reader.mjs",
   ]) write(file, command);
   write("read.mjs", `
     import { spawnSync as run } from "node:child_process";
@@ -156,15 +156,16 @@ test("a missing, stale or expanded entry fails with the affected routine", () =>
   ]).join("\n"), /changed.*tools\/example\.mjs#capture/i);
 });
 
-test("the ceiling rejects extra reads, stale headroom, and growth against the base", () => {
-  const initial = { ceiling: 1, entries: [entry] };
-  const empty = { ceiling: 0, entries: [] };
-  const added = { ...entry, symbol: "newReader" };
-
-  assert.deepEqual(checkCeiling(initial), []);
-  assert.deepEqual(checkCeiling(empty, initial), []);
-  assert.match(checkCeiling({ ...initial, entries: [entry, added] }).join("\n"), /exceeds ceiling/);
-  assert.match(checkCeiling({ ...initial, entries: [] }).join("\n"), /lower the ceiling/);
-  assert.match(checkCeiling({ ceiling: 2, entries: [entry, added] }, initial).join("\n"), /grew/);
-  assert.match(checkCeiling({ ceiling: 1, entries: [added] }, initial).join("\n"), /grew/);
+test("a settled register rejects a move still pending, a dropped browser adapter, and growth", () => {
+  const adapters = [
+    { ...entry, path: "site/community_board_source_adapters.mjs", symbol: "extractPdfTextFromBytes", status: "stays", reason: "process-free" },
+    { ...entry, path: "site/community_board_source_adapters.mjs", symbol: "harvestPdfCalendarRecords", status: "stays", reason: "process-free" },
+  ];
+  const settled = { entries: adapters };
+  const added = { ...entry, symbol: "newReader", status: "stays", reason: "because" };
+  assert.deepEqual(checkSettled(settled), []);
+  assert.match(checkSettled({ entries: [...adapters, entry] }).join("\n"), /to_move/);
+  assert.match(checkSettled({ ceiling: 0, entries: adapters }).join("\n"), /ceiling/);
+  assert.match(checkSettled({ entries: adapters.slice(0, 1) }).join("\n"), /browser adapter/);
+  assert.match(checkSettled({ entries: [...adapters, added] }, settled).join("\n"), /grew/);
 });

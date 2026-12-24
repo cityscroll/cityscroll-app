@@ -7,8 +7,7 @@
  * merged silently into text-layer text, and never read as if it were a text
  * layer. Unreadable documents keep the family's existing skip/failure reasons.
  */
-import { readDocument } from "./document_reader.mjs";
-import { assertOcrBinariesAvailable } from "./selective_ocr.mjs";
+import { readDocument, requireDocumentOcr } from "./document_reader.mjs";
 
 /** Bounded OCR for this family: small City Record attachments. */
 export const OCR_PAGES_PER_DOCUMENT = 8;
@@ -45,8 +44,8 @@ export function createAttachmentOcrBudget({
 }
 
 /** Fail before any fetch when the OCR tools are not installed. */
-export function assertAttachmentOcrReady(assertImpl = assertOcrBinariesAvailable) {
-  assertImpl();
+export async function assertAttachmentOcrReady(assertImpl = requireDocumentOcr) {
+  await assertImpl();
 }
 
 /** Read one attachment. Callers pass the budget's ocrOptions() (or off). */

@@ -43,7 +43,7 @@ async function getText(url) {
 
 async function acquireLive(indexUrl, { cacheDir = DEFAULT_CACHE_DIR } = {}) {
   // A missing OCR tool is a broken run, not an unread document: fail before any fetch.
-  assertAttachmentOcrReady();
+  await assertAttachmentOcrReady();
   const indexResponse = await getText(indexUrl);
   const index = parseRegulatoryAgendaIndex(await indexResponse.text(), {
     indexUrl,

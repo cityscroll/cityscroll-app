@@ -40,9 +40,9 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { measureExtractionQuality } from "../warehouse/lib/document_processing.mjs";
-import { detectFileKind, readDocument, readPdfWordBoxes } from "../warehouse/lib/document_reader.mjs";
+import { detectFileKind, readDocument, requireDocumentOcr } from "../warehouse/lib/document_reader.mjs";
 import { layoutTextFromReading } from "./lib/pdf_calendar_text.mjs";
-import { assertOcrBinariesAvailable } from "../warehouse/lib/selective_ocr.mjs";
+
 import {
   HEARING_CONTEXT_FIXTURE_MANIFEST_SCHEMA,
   HEARING_CONTEXT_OBSERVATION_SCHEMA,
@@ -192,10 +192,10 @@ export function acquisitionContext({
   receiptPath = RECEIPT_PATH,
   fetchImpl = fetch,
   extractText = pdfText,
-  extractWordBoxes = readPdfWordBoxes,
+  extractWordBoxes = () => null,
   readScan = readDocument,
   ocrCacheDir = OCR_CACHE_DIRECTORY,
-  assertOcrTools = assertOcrBinariesAvailable,
+  assertOcrTools = requireDocumentOcr,
   now = () => new Date(),
 } = {}) {
   return { directory, receiptPath, fetchImpl, extractText, extractWordBoxes, readScan, ocrCacheDir, assertOcrTools, now };
@@ -520,7 +520,7 @@ export async function acquireHearingContext(context = acquisitionContext()) {
   const startedAt = context.now().toISOString();
   const written = [];
   try {
-    context.assertOcrTools();
+    await context.assertOcrTools();
     const observations = [];
     // A passed meeting with no documents of its own has nothing left to read.
     const plans = HEARING_CONTEXT_PLAN.filter((plan) => plan.previous_cycle || !passedHearing(plan, context));

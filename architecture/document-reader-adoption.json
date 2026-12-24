@@ -1,6 +1,5 @@
 {
   "schema": "cityscroll.document_reader_adoption.v1",
-  "ceiling": 0,
   "entries": [
     {
       "path": "site/community_board_source_adapters.mjs",

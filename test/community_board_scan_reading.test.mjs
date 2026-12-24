@@ -30,7 +30,7 @@ import {
   renderCommunityBoardHearingContextSection,
 } from "../site/community_board_hearing_context.mjs";
 import { buildArtifact, buildBoard } from "../tools/build_community_board_hearing_context.mjs";
-import { readDocument } from "../warehouse/lib/document_reader.mjs";
+import { readingFromPageTexts } from "./helpers/document_reader_stand_in.mjs";
 import { hearingContextPublisher } from "./helpers/hearing_context_publisher.mjs";
 
 const PLAN = HEARING_CONTEXT_PLAN.find((entry) => entry.previous_cycle);
@@ -49,24 +49,24 @@ async function withDir(run) {
   }
 }
 
-/** The shared reader with its PDF and OCR tools replaced by page doubles. */
+/** A stand-in reading whose pages are the texts the test supplied. */
 function scanReader(ocrPages, calls = []) {
   return (options) => {
     calls.push(options);
-    return readDocument({
-      ...options,
-      pdfLibraryVersion: "pdftotext 1.0",
-      extractPdfImpl: () => ({
-        status: "ok",
-        reason: null,
-        pdf_library: "pdftotext 1.0",
-        pages: ocrPages.map((_, index) => ({ page_number: index + 1, text: "", ocr_required: true })),
-      }),
-      ocrPageImpl: ({ pageNumber }) => {
-        const text = ocrPages[pageNumber - 1];
-        if (text === null) throw new Error("page could not be rendered");
-        return text;
-      },
+    const pages = ocrPages.map((text) => (
+      text ? { text, method: "ocr" } : { text: "", method: "none", ocr_required: true }
+    ));
+    const empty = pages.some((page) => page.method === "none");
+    return readingFromPageTexts({
+      sha256: "ab".repeat(32),
+      bytes: options.bytes?.length ?? 0,
+      pages,
+      status: empty ? "partial" : "ok",
+      reason: empty ? "ocr_pending" : null,
+      ocr: "stand-in-ocr",
+      ocrPending: pages.flatMap((page, index) => (page.method === "none" ? [index + 1] : [])),
+      pagesOcrPending: pages.filter((page) => page.method === "none").length,
+      ocrPagesRun: pages.filter((page) => page.method === "ocr").length,
     });
   };
 }
@@ -160,8 +160,11 @@ test("a PDF address that answers with a web page stops the run", async () => {
 });
 
 test("a document the reader could not open stops the run instead of reading as empty", async () => {
-  const readScan = (options) => readDocument({
-    ...options, pdfLibraryVersion: "unavailable", extractPdfImpl: () => ({ status: "extract_failed", reason: "no_pdf_library" }),
+  const readScan = () => readingFromPageTexts({
+    status: "failed",
+    reason: "no_pdf_library",
+    sha256: "ab".repeat(32),
+    bytes: 0,
   });
   await assert.rejects(acquire([], { readScan }), /comment-letter.*no_pdf_library/);
 });

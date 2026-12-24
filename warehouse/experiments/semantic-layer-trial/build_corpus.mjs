@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 import { cleanNoticeText } from "../../../site/text_clean.mjs";
 import { documentFromReading, readOutcomeDocument } from "../../lib/non_council_document_read.mjs";
-import { assertOcrBinariesAvailable } from "../../lib/selective_ocr.mjs";
+import { requireDocumentOcr } from "../../lib/document_reader.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "../../..");
@@ -277,7 +277,7 @@ async function main() {
     console.log(`semantic trial corpus ok documents=${corpus.documents.length}`);
     return;
   }
-  assertOcrBinariesAvailable();
+  await requireDocumentOcr();
   const residualById = new Map(
     manifest.non_council_residual.map((row) => [String(row.request_id), row]),
   );

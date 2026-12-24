@@ -171,7 +171,7 @@ export async function main(argv = process.argv.slice(2)) {
     return;
   }
   // A missing OCR tool is a broken run, not an unread document: fail before any fetch.
-  if (args.ocr) assertAttachmentOcrReady();
+  if (args.ocr) await assertAttachmentOcrReady();
   const startedAt = new Date().toISOString();
   const runId = `att-t1-${new Date().toISOString().slice(0, 10)}-${randomUUID()}`;
   const inventory = await loadInventory(args);

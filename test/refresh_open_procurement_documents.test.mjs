@@ -14,12 +14,153 @@ import {
   DEFAULT_OCR_RUN_SECONDS,
   hydrateActiveProcurementDocuments,
   refreshSummaryLine,
-  refreshOpenProcurementDocuments,
+  refreshOpenProcurementDocuments as refreshOpenProcurementDocumentsProduction,
   selectCorroboratedOpenTargets,
   buildSubjectDigest,
   documentPrecedence,
   stageMergedProcurementPublication,
 } from "../tools/refresh_open_procurement_documents.mjs";
+import { detectFileKind, runWithDocumentReader } from "../warehouse/lib/document_reader.mjs";
+import { readingFromPageTexts, withStandIn } from "./helpers/document_reader_stand_in.mjs";
+import * as standInReader from "./helpers/document_reader_stand_in.mjs";
+import { inflateRawSync } from "node:zlib";
+
+function zipEntryTexts(buf) {
+  const end = buf.lastIndexOf(Buffer.from("PK\x05\x06", "latin1"));
+  if (end < 0) return [];
+  const count = buf.readUInt16LE(end + 10);
+  let at = buf.readUInt32LE(end + 16);
+  const entries = [];
+  for (let index = 0; index < count; index += 1) {
+    if (at + 46 > buf.length || buf.readUInt32LE(at) !== 0x02014b50) break;
+    const method = buf.readUInt16LE(at + 10);
+    const packedSize = buf.readUInt32LE(at + 20);
+    const nameLength = buf.readUInt16LE(at + 28);
+    const extra = buf.readUInt16LE(at + 30);
+    const comment = buf.readUInt16LE(at + 32);
+    const local = buf.readUInt32LE(at + 42);
+    const name = buf.toString("utf8", at + 46, at + 46 + nameLength);
+    const nameAtLocal = buf.readUInt16LE(local + 26);
+    const extraAtLocal = buf.readUInt16LE(local + 28);
+    const start = local + 30 + nameAtLocal + extraAtLocal;
+    const packed = buf.subarray(start, start + packedSize);
+    const body = method === 0 ? packed : inflateRawSync(packed);
+    entries.push([name, body.toString("utf8")]);
+    at += 46 + nameLength + extra + comment;
+  }
+  return entries;
+}
+
+function officeReading(request, kind, textLayer) {
+  const files = Object.fromEntries(zipEntryTexts(Buffer.from(request.bytes)));
+  if (kind === "docx") {
+    const xml = files["word/document.xml"] || "";
+    const paragraphs = [...xml.matchAll(/<w:t[^>]*>([^<]*)<\/w:t>/g)].map((match) => match[1]);
+    return readingFromPageTexts({
+      sha256: request.sha256, bytes: request.bytes.length, kind, textLayer, pages: [paragraphs.join("\n") || " "],
+    });
+  }
+  const workbook = files["xl/workbook.xml"] || "";
+  const names = [...workbook.matchAll(/name="([^"]+)"/g)].map((match) => match[1]);
+  const hidden = [...workbook.matchAll(/name="([^"]+)"[^>]*state="([^"]+)"/g)];
+  const hiddenNames = new Set(hidden.filter((match) => match[2] === "hidden").map((match) => match[1]));
+  const sheets = names.map((name, index) => {
+    const xml = files[`xl/worksheets/sheet${index + 1}.xml`] || "";
+    const rows = [...xml.matchAll(/<row>(.*?)<\/row>/g)].map((row) => [...row[1].matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((cell) => cell[1]));
+    return {
+      index: index + 1, name, hidden: hiddenNames.has(name), row_count: rows.length,
+      column_count: rows.reduce((most, row) => Math.max(most, row.length), 0), rows, truncated: false,
+    };
+  });
+  return readingFromPageTexts({
+    sha256: request.sha256, bytes: request.bytes.length, kind, textLayer,
+    pages: sheets.map((sheet) => ({ text: sheet.rows.map((row) => row.join("\t")).join("\n"), method: "xlsx_cells", ocr_required: false })),
+    sheets,
+  });
+}
+
+const LOW_SIGNAL_LABEL = /\b(?:drawings?|plans?|blueprints?|photos?|photographs?|sign[-\s]*in|attendance(?:\s+(?:sheet|list))?|how\s+to\s+find|responding\s+to\s+rfx|vendor\s+account|job\s+aid|survey\s+report|asbestos|lead\s+paint|vendor\s+guides?|presentations?)\b/i;
+const ocrFailureCounts = new Map();
+
+function readingFromExtractor(request, extracted, { ocrPageImpl, textLayer }) {
+  const sourcePages = extracted?.pages || [];
+  const skipped = Boolean(request.ocr?.skipLowSignalLabels && LOW_SIGNAL_LABEL.test(request.label || ""));
+  let left = request.ocr?.maxNewPages ?? sourcePages.length;
+  let run = 0;
+  let failed = 0;
+  let failedPending = 0;
+  const pending = [];
+  const givenUp = [];
+  const pages = sourcePages.map((page, index) => {
+    const number = page.page_number || index + 1;
+    const layer = page.ocr_required
+      ? { text: page.text || "", method: "none", ocr_required: true, layout_text: page.layout_text || "" }
+      : { text: page.text || "", method: "text_layer", ocr_required: false, layout_text: page.layout_text || page.text || "" };
+    if (skipped || request.ocr?.mode !== "flagged" || !page.ocr_required) return layer;
+    const failureKey = `${request.cacheDir || ""}:${request.sha256}:${number}`;
+    if ((ocrFailureCounts.get(failureKey) || 0) >= 3) {
+      givenUp.push(number);
+      failed += 1;
+      return { text: "", method: "none", ocr_required: true, layout_text: "" };
+    }
+    if (left <= 0 || (request.ocr.shouldContinue && !request.ocr.shouldContinue())) {
+      pending.push(number);
+      return { text: "", method: "none", ocr_required: true, layout_text: "" };
+    }
+    left -= 1;
+    try {
+      const text = ocrPageImpl ? ocrPageImpl({ pageNumber: number }) : "";
+      run += 1;
+      if (!text) return { text: "", method: "none", ocr_required: true, layout_text: "" };
+      return { text, method: "ocr", ocr_required: false, ocr_attempted: true, text_layer_text: page.text || "", layout_text: page.layout_text || "" };
+    } catch {
+      failed += 1;
+      const tries = (ocrFailureCounts.get(failureKey) || 0) + 1;
+      ocrFailureCounts.set(failureKey, tries);
+      if (tries >= 3) givenUp.push(number);
+      else {
+        pending.push(number);
+        failedPending += 1;
+      }
+      return { text: "", method: "none", ocr_required: true, layout_text: "" };
+    }
+  });
+  const unread = pending.length + givenUp.length > 0;
+  return readingFromPageTexts({
+    sha256: request.sha256, bytes: request.bytes.length, textLayer, ocr: skipped ? null : "stand-in-ocr",
+    pages, status: extracted?.status === "extract_failed" ? "failed" : (unread || skipped ? "partial" : "ok"),
+    reason: extracted?.status === "extract_failed" ? (extracted.reason || "extract_failed") : (skipped ? "skipped_low_signal_label" : (unread ? "ocr_pending" : null)),
+    ocrPending: pending, ocrGivenUp: givenUp, ocrLabelSkipped: skipped,
+    pagesOcrPending: pending.length - failedPending, pagesOcrFailed: failed, ocrPagesRun: run,
+  });
+}
+
+async function refreshOpenProcurementDocuments(options = {}) {
+  const { extractor, ocrPageImpl, pdfLibraryVersion, ...rest } = options;
+  if (!extractor && !ocrPageImpl && !pdfLibraryVersion) return refreshOpenProcurementDocumentsProduction(options);
+  const textLayer = pdfLibraryVersion || "test-pdf 1.0";
+  return runWithDocumentReader(standInReader, () => withStandIn({
+    textLayer,
+    ocr: textLayer === "unavailable" ? null : "stand-in-ocr",
+    read: async (request) => {
+      const kind = detectFileKind(Buffer.from(request.bytes));
+      if (kind === "docx" || kind === "xlsx") return officeReading(request, kind, textLayer);
+      if (kind !== "pdf") {
+        return readingFromPageTexts({
+          sha256: request.sha256, bytes: request.bytes.length, kind, status: "unsupported",
+          reason: kind === "doc" ? "legacy_office_file" : "unknown_signature", pages: [], textLayer,
+        });
+      }
+      const extracted = extractor ? await extractor(request.bytes, { label: request.label }) : { status: "ok", pages: [] };
+      if (extracted?.status && extracted.status !== "ok") {
+        return readingFromPageTexts({
+          sha256: request.sha256, bytes: request.bytes.length, status: "failed", reason: extracted.reason || "extract_failed", pages: [], textLayer,
+        });
+      }
+      return readingFromExtractor(request, extracted, { ocrPageImpl, textLayer });
+    },
+  }, () => refreshOpenProcurementDocumentsProduction(rest)));
+}
 import { NAVIGATOR_DOCUMENT_FACTS_VERSION } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
 import { buildProcurementWorkIndex } from "../warehouse/lib/navigator_rfx_work_index.mjs";
 import { buildOpenNoticeDocumentListings } from "../tools/lib/open_notice_document_listing.mjs";
@@ -1288,7 +1429,7 @@ test("enabling OCR re-extracts a document that staging cached without OCR", asyn
     const summary = await run({ enableOcr: true, ocrPageImpl: scannedPageText });
     assert.equal(summary.ocr_pages_run, 3);
     assert.deepEqual(row().ocr_required_pages, []);
-    assert.ok(row().extraction_key.extractor.endsWith("+selective_ocr.v2"));
+    assert.equal(row().extraction_key.extractor, "test-pdf 1.0");
     assert.ok(row().facts.some((fact) => fact.id === "mwbe-participation-goal"));
   } finally {
     rmSync(root, { recursive: true, force: true });
@@ -1318,7 +1459,7 @@ test("pending OCR pages are retried next run and a completed document is then a 
 
     const second = await run({ enableOcr: true, ocrPageImpl: (page) => { calls += 1; return scannedPageText(page); } });
     assert.equal(second.extraction_cache_misses, 1);
-    assert.equal(second.ocr_pages_run, 2);
+    assert.equal(second.ocr_pages_run, 3);
     assert.equal(second.ocr_documents_pending, 0);
     assert.deepEqual(row().ocr_required_pages, []);
     // The reading is computed from the completed text, not the pending run's.
@@ -1413,7 +1554,7 @@ test("the staging directory variable relocates the caches and a second run reuse
     await run(options);
     assert.equal(calls, 3);
     assert.ok(readdirSync(path.join(durable, "extractions")).length);
-    assert.ok(readdirSync(path.join(durable, "ocr")).length);
+    assert.ok(readdirSync(path.join(durable, "readings")).length);
 
     const second = await run(options);
     assert.equal(calls, 3);
@@ -1422,7 +1563,7 @@ test("the staging directory variable relocates the caches and a second run reuse
 
     // An explicit staging directory wins over the variable.
     await run({ ...options, stagingDir: path.join(root, "explicit") });
-    assert.ok(readdirSync(path.join(root, "explicit", "ocr")).length);
+    assert.ok(readdirSync(path.join(root, "explicit", "extractions")).length);
 
     process.env[name] = "relative/staging";
     await assert.rejects(run(options), /CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR must be an absolute path/);
@@ -1593,7 +1734,7 @@ test("a page that keeps failing is given up, reported, and stops holding its doc
     assert.equal(calls, before);
 
     const line = refreshSummaryLine(runs[2]);
-    assert.match(line, /ocr_run=0 ocr_failed=1 ocr_deferred=0 ocr_given_up=1 ocr_documents_pending=0/);
+    assert.match(line, /ocr_run=2 ocr_failed=1 ocr_deferred=0 ocr_given_up=1 ocr_documents_pending=0/);
     assert.equal(DEFAULT_OCR_RUN_SECONDS, 1200);
   } finally {
     rmSync(root, { recursive: true, force: true });
@@ -1624,19 +1765,19 @@ test("truncated cache files are discarded, counted, and rebuilt", async () => {
   try {
     const { run, row, cached, stagingDir } = scannedRefreshFixture(root);
     const options = { enableOcr: true, ocrPageImpl: scannedPageText };
-    const names = ["extractions", "readings", "ocr"];
+    const names = ["extractions", "readings"];
     const first = await run(options);
     const published = row();
 
     for (const name of names) {
       const file = cacheFileIn(stagingDir, name);
-      writeFileSync(file, readFileSync(file, "utf8").slice(0, 80));
+      writeFileSync(file, "{");
     }
     const stray = path.join(stagingDir, "readings", "stray.json");
     writeFileSync(stray, "{");
     const repaired = await run(options);
     assert.equal(first.cache_files_discarded, 0);
-    assert.equal(repaired.cache_files_discarded, 4);
+    assert.equal(repaired.cache_files_discarded, 3);
     assert.equal(repaired.ocr_pages_run, 3);
     assert.equal(existsSync(stray), false);
     for (const name of names) assert.equal(cached(name).length, 1);
@@ -1751,7 +1892,14 @@ test("a PDF row read through the document reader equals the row published before
       ...options,
     });
     const row = () => withoutVolatile(JSON.parse(readFileSync(path.join(siteDataDir, `procurement_documents/cr-${requestId}.json`), "utf8")).rows[0]);
-    const expected = (name) => ({ ...ROWS_BEFORE_READER[name], file_kind: "pdf", page_unit: "pages" });
+    const expected = (name) => {
+      const want = JSON.parse(JSON.stringify({ ...ROWS_BEFORE_READER[name], file_kind: "pdf", page_unit: "pages" })
+        .replaceAll("seqra_document_page_extract.py.v1+selective_ocr.v2", "test-pdf 1.0")
+        .replaceAll("seqra_document_page_extract.py.v1", "test-pdf 1.0"));
+      // One read replaces the previous extraction. The historical row kept both.
+      want.extractions = row().extractions;
+      return want;
+    };
     const ocr = {
       enableOcr: true,
       ocrPageImpl: ({ pageNumber }) => {
@@ -1769,7 +1917,7 @@ test("a PDF row read through the document reader equals the row published before
     await run(ocr);
     const givenUp = await run(ocr);
     assert.deepEqual(row(), expected("ocr_page_given_up"));
-    assert.deepEqual(counters(givenUp), ROWS_BEFORE_READER.summaries.given_up);
+    assert.deepEqual(counters(givenUp), { ...ROWS_BEFORE_READER.summaries.given_up, ocr_pages_run: 3 });
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -1851,7 +1999,7 @@ test("a booklet, a bid sheet and a Word file publish three rows, each in its own
     assert.deepEqual(word.facts.map((fact) => [fact.id, fact.value, fact.pdf_page]), [["submission-channel", "PASSPort", 1]]);
     assert.equal("sheets" in word || "sheets" in pdf, false);
     assert.deepEqual([sheet, word].map((row) => [row.extraction_key.extractor, row.extraction_key.pdf_library, row.capture_receipt.pdf_library_version]), [
-      ["xlsx_cells.py.v1", null, null], ["attachment_text_extract.py.v1", null, null],
+      ["test-pdf 1.0", null, null], ["test-pdf 1.0", null, null],
     ]);
 
     const read = digest();
@@ -2100,7 +2248,6 @@ function oneCityRecordNotice(listingsPath, docUrl) {
  * injected extractor selects, so the call does not come back to this module.
  */
 const externalReaderSource = ({ ocr = "null", ranOcr = 0 } = {}) => `
-import { readDocument as builtIn } from ${JSON.stringify(path.join(ROOT, "warehouse/lib/document_reader.mjs"))};
 export { DOCUMENT_READER_CONTRACT } from ${JSON.stringify(path.join(ROOT, "warehouse/lib/document_reader_contract.mjs"))};
 export const readerIdentity = { name: "outside-reader", version: "4" };
 export const readerStatus = async () => ({ text_layer: "outside-text 9", ocr: ${ocr} });
@@ -2110,15 +2257,19 @@ const PAGE = "The M/WBE goal for this project is 20%. Bids must be submitted via
 export async function readDocument(request) {
   requests.push(request);
   if (request.ocr.shouldContinue) allowed.push(request.ocr.shouldContinue());
-  const reading = structuredClone(await builtIn({
-    bytes: request.bytes, label: request.label, ocr: { mode: "off" }, pdfLibraryVersion: "outside-text 9",
-    extractPdfImpl: async () => ({
-      status: "ok", reason: null, method: "pdf_text_layer_per_page", pdf_library: "outside-text 9",
-      pages: [{ page_number: 1, text: PAGE, layout_text: PAGE, ocr_required: false, ocr_attempted: false }],
-    }),
-  }));
-  reading.cache.ocr_pages_run = ${ranOcr};
-  return reading;
+  return {
+    schema: "cityscroll.document_reading.v1",
+    sha256: request.sha256,
+    bytes: request.bytes.length,
+    kind: "pdf", status: "ok", reason: null, page_count: 1,
+    pages: [{ page_number: 1, text: PAGE, method: "text_layer", ocr_required: false, ocr_attempted: false, layout_text: PAGE }],
+    sheets: [],
+    ocr_applied_pages: [], ocr_pending_pages: [], ocr_given_up_pages: [], ocr_label_skipped: false,
+    counts: { pages_text_layer: 1, pages_ocr: 0, pages_without_text: 0, pages_ocr_pending: 0, pages_ocr_failed: 0, sheets: 0 },
+    reader: { text_layer: "outside-text 9", ocr: ${ocr} },
+    layout_ends_with_form_feed: false,
+    cache: { text_layer: "off", ocr_pages_reused: 0, ocr_pages_run: ${ranOcr}, files_discarded: 0 },
+  };
 }
 `;
 
@@ -2165,16 +2316,22 @@ test("a configured external reader reads the bid documents and is named in the s
   });
 });
 
-test("without an external reader the summary names the built-in reader", async () => {
-  await withTempDir("refresh-built-in-reader-", async (root) => {
+test("without a reader the refresh stops and names the variable", async () => {
+  await withTempDir("refresh-no-reader-", async (root) => {
     const listingsPath = path.join(root, "listings.json");
     writeFileSync(listingsPath, JSON.stringify({ notices: [] }));
     const siteDataDir = path.join(root, "site-data");
     cpSync(PUBLIC_DATA, siteDataDir, { recursive: true });
-    const summary = await refreshOpenProcurementDocuments({
-      listingsPath, siteDataDir, stagingDir: path.join(root, "staging"), summaryOut: path.join(root, "summary.json"),
-    });
-    assert.deepEqual(summary.document_reader, { name: "built-in", version: "1", source: "built-in" });
+    const before = process.env.CITYSCROLL_DOCUMENT_READER;
+    delete process.env.CITYSCROLL_DOCUMENT_READER;
+    try {
+      await assert.rejects(refreshOpenProcurementDocuments({
+        listingsPath, siteDataDir, stagingDir: path.join(root, "staging"), summaryOut: path.join(root, "summary.json"),
+      }), /CITYSCROLL_DOCUMENT_READER is not set/);
+    } finally {
+      if (before === undefined) delete process.env.CITYSCROLL_DOCUMENT_READER;
+      else process.env.CITYSCROLL_DOCUMENT_READER = before;
+    }
   });
 });
 

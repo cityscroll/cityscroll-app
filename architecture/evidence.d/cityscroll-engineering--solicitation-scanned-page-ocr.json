@@ -7,7 +7,7 @@
   "projections": [
     {
       "id": "scanned-page-ocr-source",
-      "path": "warehouse/lib/selective_ocr.mjs"
+      "path": "warehouse/lib/document_reader.mjs"
     },
     {
       "id": "scanned-page-ocr-command",
@@ -15,7 +15,7 @@
     },
     {
       "id": "scanned-page-ocr-tests",
-      "path": "test/selective_ocr.test.mjs"
+      "path": "test/document_reader.test.mjs"
     }
   ]
 }

@@ -16,7 +16,6 @@ import {
   fetchAndStoreDocument,
 } from "./document_processing.mjs";
 import {
-  OFFICE_EXTRACTOR_VERSIONS,
   detectFileKind,
   readDocument,
   readingToExtraction,
@@ -584,18 +583,17 @@ async function extractStoredDocument({
 }) {
   const sha256 = contentHash.replace(/^sha256:/, "");
   const kind = detectFileKind(bytes);
-  const officeExtractor = OFFICE_EXTRACTOR_VERSIONS[kind];
   const key = extractionKey({
     sha256,
-    extractorVersion: officeExtractor ?? extractorVersion,
-    pdfLibraryVersion: officeExtractor ? null : pdfLibraryVersion,
+    extractorVersion,
+    pdfLibraryVersion: kind === "pdf" ? pdfLibraryVersion : null,
     ontologyVersion,
     rulesVersion,
   });
   const cacheKey = extractionKeyString(key);
   const cached = state.extractions.get(cacheKey);
   // The same bytes may be listed again under a label that lets OCR run.
-  if (cached && !cached.ocr_label_skipped) return cached;
+  if (cached && !isProvisionalExtraction(cached)) return cached;
 
   const result = await extractor(bytes, { sha256, label, documentId });
   if (result?.status !== "ok") {
@@ -632,8 +630,9 @@ async function extractStoredDocument({
     extraction_receipt: receipt,
     ...(result.ocr_applied_pages ? { ocr_applied_pages: Object.freeze([...result.ocr_applied_pages]) } : {}),
     ...(result.ocr_pending_pages ? { ocr_pending_pages: Object.freeze([...result.ocr_pending_pages]) } : {}),
+    ...(result.ocr_given_up_pages?.length ? { ocr_given_up_pages: Object.freeze([...result.ocr_given_up_pages]) } : {}),
     ...(result.ocr_label_skipped ? { ocr_label_skipped: true } : {}),
-    ...(officeExtractor ? { file_kind: READ_KINDS[kind].file_kind } : {}),
+    ...(kind !== "pdf" && READ_KINDS[kind] ? { file_kind: READ_KINDS[kind].file_kind } : {}),
     ...(result.sheets ? { sheets: result.sheets } : {}),
     ...(result.text_truncated ? { text_truncated: true } : {}),
   });

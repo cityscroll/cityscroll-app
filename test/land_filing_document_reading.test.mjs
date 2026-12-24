@@ -3,42 +3,32 @@
  * A text-layer file keeps the same page count and pdftotext -layout bytes.
  */
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import path from "node:path";
 import test from "node:test";
 
-import { readDocument } from "../warehouse/lib/document_reader.mjs";
+import { readingFromPageTexts } from "./helpers/document_reader_stand_in.mjs";
 import {
   LAND_FILING_MAX_OCR_PAGES,
   measureLandFilingPdf,
   textLayerLayoutBytes,
 } from "../tools/build_land_filing_evidence_census.mjs";
 
-const hasPdftotext = spawnSync("pdftotext", ["-v"]).status === 0;
-const fixture = path.join(import.meta.dirname, "fixtures/document-reader-conformance/text-two-pages.pdf");
-
-test("a text-layer land filing keeps the pdftotext layout bytes and page count", { skip: hasPdftotext ? false : "pdftotext is not installed" }, async () => {
-  const bytes = readFileSync(fixture);
-  const direct = execFileSync("pdftotext", ["-layout", fixture, "-"]);
-  const info = execFileSync("pdfinfo", [fixture], { encoding: "utf8" });
-  const pdfInfoPages = Number(info.match(/^Pages:\s+(\d+)/m)[1]);
-  const cacheDir = mkdtempSync(path.join(tmpdir(), "land-filing-read-"));
-  try {
-    const measured = await measureLandFilingPdf(bytes, {
-      cacheDir,
-      budget: { remaining: LAND_FILING_MAX_OCR_PAGES },
-      readImpl: readDocument,
-    });
-    assert.equal(measured.pages, pdfInfoPages);
-    assert.equal(measured.extracted_text_bytes, direct.byteLength);
-    assert.equal(measured.method, "text_layer");
-    assert.deepEqual(measured.pages_read_by_ocr, []);
-    assert.equal(textLayerLayoutBytes(await readDocument({ bytes, cacheDir })), direct.byteLength);
-  } finally {
-    rmSync(cacheDir, { recursive: true, force: true });
-  }
+test("a text-layer land filing keeps the reader's layout bytes and page count", async () => {
+  const bytes = Buffer.from("%PDF-1.4 text layer\n");
+  const reading = readingFromPageTexts({
+    sha256: "ab".repeat(32),
+    bytes: bytes.length,
+    pages: ["ALPHA", "BRAVO"],
+    layoutEndsWithFormFeed: true,
+  });
+  const measured = await measureLandFilingPdf(bytes, {
+    budget: { remaining: LAND_FILING_MAX_OCR_PAGES },
+    readImpl: async () => reading,
+  });
+  assert.equal(measured.pages, 2);
+  assert.equal(measured.extracted_text_bytes, textLayerLayoutBytes(reading));
+  assert.equal(measured.extracted_text_bytes, Buffer.byteLength("ALPHA\fBRAVO\f", "utf8"));
+  assert.equal(measured.method, "text_layer");
+  assert.deepEqual(measured.pages_read_by_ocr, []);
 });
 
 test("OCR text is marked and does not replace the text-layer byte count", async () => {

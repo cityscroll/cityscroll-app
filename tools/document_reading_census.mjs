@@ -4,8 +4,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { readDocument } from "../warehouse/lib/document_reader.mjs";
-import { assertOcrBinariesAvailable } from "../warehouse/lib/selective_ocr.mjs";
+import { readDocument, requireDocumentOcr } from "../warehouse/lib/document_reader.mjs";
 
 export const DOCUMENT_READING_CENSUS_SCHEMA = "cityscroll.document_reading_census.v1";
 const HEARTBEAT_EVERY = 25;
@@ -131,7 +130,7 @@ export async function main(argv = process.argv.slice(2)) {
     console.log(USAGE);
     return;
   }
-  if (options.ocr) assertOcrBinariesAvailable();
+  if (options.ocr) await requireDocumentOcr();
   const body = `${JSON.stringify(await censusDirectory(options), null, 2)}\n`;
   if (options.out) writeFileSync(options.out, body);
   else process.stdout.write(body);

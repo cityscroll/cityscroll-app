@@ -16,7 +16,6 @@ const ROOT = resolve(import.meta.dirname, "..");
 const REGISTER = "architecture/document-reader-adoption.json";
 const READER_TIERS = new Set([
   "warehouse/lib/document_reader.mjs",
-  "warehouse/lib/selective_ocr.mjs",
   "warehouse/lib/seqra_document_extraction.mjs",
   "warehouse/lib/seqra_document_page_extract.py",
   "warehouse/lib/xlsx_cells.py",
@@ -353,21 +352,35 @@ export function checkInventory(register, scan) {
   return errors;
 }
 
-export function checkCeiling(register, base) {
-  const count = register.entries.filter((entry) => entry.status === "to_move").length;
-  if (!Number.isInteger(register.ceiling) || register.ceiling < 0) return ["Invalid migration ceiling"];
-  if (count > register.ceiling) return [`${count} to_move entries exceeds ceiling ${register.ceiling}`];
-  if (count < register.ceiling) return [`Remove unused headroom: lower the ceiling to ${count}`];
-  if (!base) return [];
+const BROWSER_ADAPTERS = [
+  ["site/community_board_source_adapters.mjs", "extractPdfTextFromBytes"],
+  ["site/community_board_source_adapters.mjs", "harvestPdfCalendarRecords"],
+];
+
+/**
+ * Nothing is left to move onto the reader. A direct read may stay only with a
+ * reason. The two browser-side adapters stay, because they run where a reader
+ * process is unavailable. The register may not grow.
+ */
+export function checkSettled(register, base) {
+  const errors = [];
+  if (Object.hasOwn(register, "ceiling")) errors.push("drop the migration ceiling; nothing is left to move");
+  const toMove = register.entries.filter((entry) => entry.status === "to_move");
+  if (toMove.length) errors.push(`${toMove.map(id).join(", ")} still to_move`);
+  for (const [path, symbol] of BROWSER_ADAPTERS) {
+    const entry = register.entries.find((item) => item.path === path && item.symbol === symbol);
+    if (!entry || entry.status !== "stays" || !entry.reason?.trim()) {
+      errors.push(`browser adapter ${path}#${symbol} must stay, with its reason`);
+    }
+  }
+  if (!base) return errors;
   const previous = new Map(base.entries.map((entry) => [id(entry), entry.operations]));
   const added = register.entries.filter((entry) => {
     const operations = previous.get(id(entry));
     return !operations || Object.entries(entry.operations).some(([name, n]) => n > (operations[name] || 0));
   });
-  if (register.ceiling > base.ceiling || added.length) {
-    return [`Direct read register grew: ${added.map(id).join(", ") || "migration ceiling increased"}`];
-  }
-  return [];
+  if (added.length) errors.push(`Direct read register grew: ${added.map(id).join(", ")}`);
+  return errors;
 }
 
 export function readBaseRegister(root = ROOT) {
@@ -386,11 +399,11 @@ export function readBaseRegister(root = ROOT) {
 function printReport(register) {
   for (const family of FAMILIES) {
     const entries = register.entries.filter((entry) => entry.family === family);
-    const toMove = entries.filter((entry) => entry.status === "to_move").length;
-    console.log(`${family}: ${entries.length} (${toMove} to move, ${entries.length - toMove} stays)`);
+    const stays = entries.filter((entry) => entry.status === "stays").length;
+    console.log(`${family}: ${entries.length} (${stays} stays)`);
     for (const entry of entries) console.log(`  ${entry.status} ${id(entry)}`);
   }
-  console.log(`Total: ${register.entries.length} entries, ${register.ceiling} to move`);
+  console.log(`Total: ${register.entries.length} entries, none to move`);
 }
 
 function main([mode, ...rest]) {
@@ -403,7 +416,7 @@ function main([mode, ...rest]) {
     return;
   }
   const errors = checkInventory(register, scanTrackedSources());
-  if (!errors.length) errors.push(...checkCeiling(register, readBaseRegister()));
+  if (!errors.length) errors.push(...checkSettled(register, readBaseRegister()));
   if (errors.length) throw new Error(errors.join("\n"));
   console.log("document reader adoption check passed");
 }

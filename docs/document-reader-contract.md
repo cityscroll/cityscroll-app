@@ -1,8 +1,8 @@
 # Document reader contract
 
 Reading a document is a contract term. This repository says what a reader of PDF, Word and
-spreadsheet files must do; any implementation that does it can be plugged in. The built-in reader
-is one implementation, and it may be removed.
+spreadsheet files must do, and ships the conformance kit. It does not ship a reader. A fork does
+not read a document until an external reader is configured.
 
 The contract is [`warehouse/lib/document_reader_contract.mjs`](../warehouse/lib/document_reader_contract.mjs).
 It describes every argument and field and checks a reading against them. What matters most:
@@ -24,16 +24,14 @@ Set `CITYSCROLL_DOCUMENT_READER` to the absolute path of an ES module that expor
 | `readDocument` | An async function that takes a request and returns a reading |
 | `readerStatus` | An async function that returns `{ text_layer, ocr }`: the engine names a PDF read made now would carry. `text_layer` is `unavailable` when no PDF can be read, and `ocr` is null when OCR cannot run. It does not throw for a missing tool |
 
-Without the variable the built-in reader is used. A variable that names no usable reader stops the
-run; the built-in reader does not take over. Each reading from an external reader is checked, and
-one that breaks the contract is an error. The process names the external reader once on stderr.
+Without the variable, `readDocument` throws an error that names `CITYSCROLL_DOCUMENT_READER` and
+points at this document. A variable that names no usable reader stops the run. Each reading is
+checked, and one that breaks the contract is an error. The process names the reader once on stderr.
 
-A caller that passes one of the built-in reader's own arguments (`extractPdfImpl`, `ocrPageImpl`,
-`extractDocxImpl`, `extractXlsxImpl` or `pdfLibraryVersion`) always gets the built-in reader.
-
-A caller asks `documentReaderStatus()` whether the reader in use can read PDFs and run OCR, and
-uses its `text_layer` as a cache key, instead of looking for tools itself. The bid-document refresh
-does this: with an external reader it passes only the request, counts the whole of a read that ran
+A caller asks `documentReaderStatus()` whether the reader can read PDFs and run OCR, and uses its
+`text_layer` as a cache key, instead of looking for tools itself. A caller that needs OCR and gets
+`ocr: null` fails with the reader's name. The bid-document refresh passes only the contract request,
+uses the reader's reported text-layer engine as its cache key, counts the whole of a read that ran
 OCR against its OCR time allowance, and names the reader in its summary as `document_reader`.
 
 ## Request
@@ -70,8 +68,9 @@ OCR against its OCR time allowance, and names the reader in its summary as `docu
 node tools/document_reader_conformance.mjs --reader ./my-reader.mjs --require-ocr
 ```
 
-Without `--reader` it checks the configured reader, or the built-in one. OCR cases are skipped when
-`pdftoppm` or `tesseract` is missing, and `--require-ocr` makes that a failure. To check a reader
+Without `--reader` it checks the configured reader. With neither `--reader` nor the variable it
+fails and names `CITYSCROLL_DOCUMENT_READER`. OCR cases are skipped when `pdftoppm` or `tesseract`
+is missing, and `--require-ocr` makes that a failure. To check a reader
 from another repository, copy the command, the contract module and
 `test/fixtures/document-reader-conformance/`, keeping their relative paths.
 [`tools/make_document_reader_conformance_fixtures.py`](../tools/make_document_reader_conformance_fixtures.py)

@@ -11,7 +11,7 @@
     },
     {
       "id": "shared-document-reader-workbook-cells",
-      "path": "warehouse/lib/xlsx_cells.py"
+      "path": "docs/document-reader-contract.md"
     },
     {
       "id": "shared-document-reader-census",

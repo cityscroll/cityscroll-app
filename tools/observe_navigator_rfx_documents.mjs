@@ -28,11 +28,10 @@ import {
   observeOpenPassportRfxDetails,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
 import { NAVIGATOR_DOCUMENT_FACTS_VERSION } from "../warehouse/lib/navigator_rfx_document_facts.mjs";
-import { detectPdfLibraryVersionViaPython } from "../warehouse/lib/seqra_document_extraction.mjs";
+import { documentReaderStatus } from "../warehouse/lib/document_reader.mjs";
 import { RFX_DATA_URL, parseRfxDump } from "../worker/src/lib/passport_parse.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DEFAULT_EXTRACTOR_VERSION = "seqra_document_page_extract.py.v1";
 const DEFAULT_ONTOLOGY_VERSION = "procurement-documents.v1";
 const DEFAULT_RULES_VERSION = NAVIGATOR_DOCUMENT_FACTS_VERSION;
 
@@ -158,7 +157,11 @@ async function main() {
   const existingExtractions = readExistingExtractions(extractionDir);
   const existingFactProjections = readExistingExtractions(readingDir);
   const state = createNavigatorObservationState(existingExtractions, existingFactProjections);
-  const pdfLibraryVersion = options.pdfLibraryVersion || detectPdfLibraryVersionViaPython();
+  const readerStatus = options.pdfLibraryVersion && options.extractorVersion ? null : await documentReaderStatus();
+  const pdfLibraryVersion = options.pdfLibraryVersion || readerStatus.text_layer;
+  if (pdfLibraryVersion === "unavailable") {
+    throw new Error("the PDF text library is unavailable; no solicitation document can be read");
+  }
 
   const result = await observeNavigatorRfxDocuments({
     targetRfpIds: options.rfpIds,
@@ -166,7 +169,7 @@ async function main() {
     httpGet,
     projectRoot: ROOT,
     state,
-    extractorVersion: options.extractorVersion || DEFAULT_EXTRACTOR_VERSION,
+    extractorVersion: options.extractorVersion || readerStatus.text_layer,
     pdfLibraryVersion,
     ontologyVersion: options.ontologyVersion || DEFAULT_ONTOLOGY_VERSION,
     rulesVersion: options.rulesVersion || DEFAULT_RULES_VERSION,
