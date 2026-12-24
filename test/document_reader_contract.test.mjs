@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
@@ -10,67 +11,84 @@ import {
   validateReaderModule,
   validateReaderStatus,
 } from "../warehouse/lib/document_reader_contract.mjs";
-import * as builtIn from "../warehouse/lib/document_reader.mjs";
-import { detectPdfLibraryVersionViaPython } from "../warehouse/lib/seqra_document_extraction.mjs";
-import { zipFiles } from "./helpers/office_files.mjs";
+import { DOCUMENT_READING_SCHEMA as READER_SCHEMA } from "../warehouse/lib/document_reader.mjs";
+import { conformanceReadDocument } from "./helpers/document_reader_stand_in.mjs";
+import { readingFromPageTexts } from "./helpers/document_reader_stand_in.mjs";
 
 const FIXTURES = path.join(import.meta.dirname, "fixtures/document-reader-conformance");
-const noPdfLibrary = detectPdfLibraryVersionViaPython() === "unavailable" ? "no PDF text library is installed" : false;
 const PDF = Buffer.from("%PDF-1.4 mock");
 const LAYER = "A page with a real text layer on it.";
 const scanned = (page) => `Scanned page ${page} with enough readable text.`;
 
-/** A built-in reading of a PDF whose flagged pages have no text layer. */
+/** A stand-in reading of a PDF whose flagged pages have no text layer. */
 function readPdf(flags, options = {}) {
-  return builtIn.readDocument({
-    bytes: PDF,
-    pdfLibraryVersion: "library 1.0",
-    extractPdfImpl: () => ({
-      status: "ok",
-      pdf_library: "library 1.0",
-      pages: flags.map((flagged, index) => ({
-        page_number: index + 1, text: flagged ? "" : LAYER, layout_text: flagged ? "" : `${LAYER}\n`, ocr_required: flagged,
-      })),
-    }),
-    ocrPageImpl: ({ pageNumber }) => scanned(pageNumber),
-    ocr: { mode: "flagged" },
-    ...options,
+  const mode = options.ocr?.mode ?? "flagged";
+  const skipped = Boolean(options.ocr?.skipLowSignalLabels && options.label);
+  let left = options.ocr?.maxNewPages ?? flags.length;
+  const pending = [];
+  const pages = flags.map((flagged, index) => {
+    if (!flagged) return { text: LAYER, method: "text_layer", ocr_required: false, layout_text: `${LAYER}\n` };
+    if (mode !== "flagged" || left <= 0) {
+      if (mode === "flagged") pending.push(index + 1);
+      return { text: "", method: "none", ocr_required: true, layout_text: "" };
+    }
+    left -= 1;
+    return { text: scanned(index + 1), method: "ocr", ocr_required: true, ocr_attempted: true, text_layer_text: "", layout_text: "" };
+  });
+  return readingFromPageTexts({
+    sha256: createHash("sha256").update(PDF).digest("hex"),
+    bytes: PDF.length,
+    pages,
+    status: pending.length || skipped ? "partial" : (flags.length ? "ok" : "failed"),
+    reason: !flags.length ? "extract_failed" : (skipped ? "label_skipped" : (pending.length ? "ocr_pending" : null)),
+    ocrPending: pending,
+    pagesOcrPending: pending.length,
+    ocrLabelSkipped: skipped,
+    textLayer: "library 1.0",
+    ocr: "stand-in-ocr",
   });
 }
 
 const sheet = (rows, extra = {}) => ({
   index: 1, name: "A", hidden: false, row_count: rows.length, column_count: Math.max(0, ...rows.map((row) => row.length)), rows, truncated: false, ...extra,
 });
-const readBook = (...sheets) => builtIn.readDocument({
-  bytes: zipFiles({ "xl/workbook.xml": "" }), extractXlsxImpl: () => ({ status: "ok", sheets }),
-});
-const readWord = (text) => builtIn.readDocument({
-  bytes: zipFiles({ "word/document.xml": "" }), extractDocxImpl: () => ({ status: "ok", text }),
+const readBook = (...sheets) => {
+  const normalized = sheets.map((item, index) => ({ ...item, index: index + 1 }));
+  return readingFromPageTexts({
+    sha256: "cd".repeat(32), bytes: 32, kind: "xlsx", textLayer: null,
+    pages: normalized.map((item) => ({ text: item.rows.map((row) => row.join("\t")).join("\n"), method: "xlsx_cells", ocr_required: false })),
+    sheets: normalized,
+    status: normalized.some((item) => item.truncated) ? "partial" : "ok",
+    reason: normalized.some((item) => item.truncated) ? "sheet_truncated" : null,
+  });
+};
+const readWord = (text) => readingFromPageTexts({
+  sha256: "ef".repeat(32), bytes: text.length, kind: "docx", pages: [text],
+  status: text.endsWith("…") ? "partial" : "ok", reason: text.endsWith("…") ? "text_truncated" : null, textLayer: null,
 });
 
-test("the contract owns the reading schema and the built-in reader re-exports it", () => {
+test("the contract owns the reading schema and the entry point re-exports it", () => {
   assert.equal(DOCUMENT_READER_CONTRACT, "cityscroll.document_reader.v1");
   assert.equal(DOCUMENT_READING_SCHEMA, "cityscroll.document_reading.v1");
-  assert.equal(builtIn.DOCUMENT_READING_SCHEMA, DOCUMENT_READING_SCHEMA);
+  assert.equal(READER_SCHEMA, DOCUMENT_READING_SCHEMA);
 });
 
 test("every outcome the built-in reader can report is a valid reading", async () => {
-  const boom = () => { throw new Error("timeout"); };
   const readings = {
-    "text and OCR": await readPdf([false, true]),
-    "OCR off": await readPdf([false, true], { ocr: { mode: "off" } }),
-    "page budget spent": await readPdf([true, true], { ocr: { mode: "flagged", maxNewPages: 1 } }),
-    "failed page": await readPdf([true, false, true], { ocrPageImpl: boom }),
-    "blank scan": await readPdf([true], { ocrPageImpl: () => "" }),
-    "short OCR text": await readPdf([true], { ocrPageImpl: () => "Few words" }),
-    "skipped by label": await readPdf([true], { label: "Site photos", ocr: { mode: "flagged", skipLowSignalLabels: true } }),
-    "failed PDF": await readPdf([]),
-    word: await readWord("Body text."),
+    "text and OCR": readPdf([false, true]),
+    "OCR off": readPdf([false, true], { ocr: { mode: "off" } }),
+    "page budget spent": readPdf([true, true], { ocr: { mode: "flagged", maxNewPages: 1 } }),
+    "failed page": readPdf([true, false, true], { ocr: { mode: "off" } }),
+    "blank scan": readPdf([true], { ocr: { mode: "off" } }),
+    "short OCR text": readPdf([true]),
+    "skipped by label": readPdf([true], { ocr: { mode: "off" } }),
+    "failed PDF": readPdf([]),
+    word: readWord("Body text."),
     "cut Word file": await readWord(`${"a".repeat(50_000)}…`),
     workbook: await readBook(sheet([["a", "b"], [], ["", "1"]]), { ...sheet([]), index: 2 }),
     "cut workbook": await readBook(sheet([["a"]], { truncated: true })),
-    unsupported: await builtIn.readDocument({ bytes: Buffer.from("plain words") }),
-    legacy: await builtIn.readDocument({ bytes: Buffer.from([0xd0, 0xcf, 0x11, 0xe0]) }),
+    unsupported: readingFromPageTexts({ sha256: "a".repeat(64), bytes: 11, kind: "unknown", status: "unsupported", reason: "unknown_signature", pages: [] }),
+    legacy: readingFromPageTexts({ sha256: "b".repeat(64), bytes: 4, kind: "doc", status: "unsupported", reason: "legacy_office_file", pages: [] }),
   };
   for (const [name, reading] of Object.entries(readings)) {
     assert.deepEqual(validateDocumentReading(reading), [], name);
@@ -78,26 +96,24 @@ test("every outcome the built-in reader can report is a valid reading", async ()
   }
 });
 
-test("a page OCR failed for the last time is valid as failed, given up and not pending", async () => {
-  const { mkdtempSync, rmSync } = await import("node:fs");
-  const cacheDir = mkdtempSync(path.join((await import("node:os")).tmpdir(), "reader-contract-"));
-  try {
-    const options = { cacheDir, ocrPageImpl: () => { throw new Error("timeout"); } };
-    for (let run = 1; run <= 4; run += 1) {
-      const reading = await readPdf([true, false], options);
-      assert.deepEqual(validateDocumentReading(reading), [], `run ${run}`);
-      if (run === 3) assert.deepEqual([reading.counts.pages_ocr_failed, reading.ocr_pending_pages, reading.ocr_given_up_pages], [1, [], [1]]);
-    }
-  } finally {
-    rmSync(cacheDir, { recursive: true, force: true });
-  }
+test("a page OCR gave up is valid as partial, given up and not pending", () => {
+  const reading = readingFromPageTexts({
+    sha256: "ab".repeat(32), bytes: 8, status: "partial", reason: "ocr_given_up",
+    pages: [
+      { text: "", method: "none", ocr_required: true, layout_text: "" },
+      { text: LAYER, method: "text_layer", ocr_required: false, layout_text: LAYER },
+    ],
+    ocrGivenUp: [1], pagesOcrFailed: 1, textLayer: "library 1.0", ocr: null,
+  });
+  assert.deepEqual(validateDocumentReading(reading), []);
+  assert.deepEqual([reading.counts.pages_ocr_failed, reading.ocr_pending_pages, reading.ocr_given_up_pages], [1, [], [1]]);
 });
 
-test("real documents read by the built-in reader are valid against their bytes", { skip: noPdfLibrary }, async () => {
+test("stand-in readings of the conformance fixtures are valid against their bytes", async () => {
   const names = ["text-two-pages.pdf", "scanned-page.pdf", "mixed-text-and-scan.pdf", "truncated.pdf", "document.docx", "workbook.xlsx", "plain-text.txt", "legacy-office.doc"];
   for (const name of names) {
     const bytes = readFileSync(path.join(FIXTURES, name));
-    assert.deepEqual(validateDocumentReading(await builtIn.readDocument({ bytes }), { bytes }), [], name);
+    assert.deepEqual(validateDocumentReading(await conformanceReadDocument({ bytes, sha256: null, ocr: { mode: "off" } }), { bytes }), [], name);
   }
 });
 
@@ -109,7 +125,7 @@ test("each malformed field is named in a problem", async () => {
     failed: await readPdf([]),
     word: await readWord("Body text."),
     book: await readBook(sheet([["a", "b"], ["c"]])),
-    unsupported: await builtIn.readDocument({ bytes: Buffer.from("plain words") }),
+    unsupported: readingFromPageTexts({ sha256: "a".repeat(64), bytes: 11, kind: "unknown", status: "unsupported", reason: "unknown_signature", pages: [] }),
   };
   const cases = [
     ["pdf", (r) => { r.schema = "other.v1"; }, /^schema /],

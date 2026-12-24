@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 
@@ -7,7 +6,7 @@ import { fetchCommunityBoardSource, parsePdfCalendarSource } from "../site/commu
 import { upcomingCollectionRecords } from "../site/community_board_retained_meeting_details.mjs";
 import { meetingCalendarHasEventTime } from "../site/hearing_attend_pack.mjs";
 import { bsaCalendarOccurrences } from "../site/observer_calendar_occurrences.mjs";
-import { readDocument } from "../warehouse/lib/document_reader.mjs";
+import { readingFromPageTexts } from "./helpers/document_reader_stand_in.mjs";
 import {
   assertCalendarReaderReady,
   calendarReminderAllowed,
@@ -40,16 +39,21 @@ function layoutPdf() {
   ]);
 }
 
-const hasPdftotext = spawnSync("pdftotext", ["-v"]).status === 0;
-
-test("layout text from the document reader matches pdftotext for a text-layer calendar", { skip: hasPdftotext ? false : "pdftotext (poppler-utils) is not installed" }, async () => {
+test("layout text from a text-layer calendar is the reader's page layout", async () => {
   const bytes = layoutPdf();
-  const direct = spawnSync("pdftotext", ["-layout", "-", "-"], { input: bytes, encoding: "utf8" });
-  assert.equal(direct.status, 0);
-  const reading = await readDocument({ bytes, ocr: { mode: "off" } });
-  assert.equal(layoutTextFromReading(reading), direct.stdout);
-  const calendar = await readCalendarPdf(bytes, { assertOcrTools: () => {} });
-  assert.equal(calendar.text, direct.stdout);
+  const layout = "SUNDAY            MONDAY\nFull Board           7:00 p.m.";
+  const reading = readingFromPageTexts({
+    sha256: "ab".repeat(32),
+    bytes: bytes.length,
+    pages: [{ text: layout, layout_text: layout, method: "text_layer" }],
+    layoutEndsWithFormFeed: false,
+  });
+  assert.equal(layoutTextFromReading(reading), layout);
+  const calendar = await readCalendarPdf(bytes, {
+    assertOcrTools: async () => {},
+    readImpl: async () => reading,
+  });
+  assert.equal(calendar.text, layout);
   assert.equal(calendar.ocr_text, "");
   assert.deepEqual(calendar.ocr_pages, []);
 });
@@ -158,9 +162,9 @@ test("a scanned BSA session stays out of the calendar feed", () => {
   assert.equal(bsaCalendarOccurrences([{ ...session, text_source: undefined, reminder_eligible: undefined }]).length, 1);
 });
 
-test("a calendar run stops before fetch when OCR tools are missing", () => {
-  assert.throws(
-    () => assertCalendarReaderReady(() => { throw new Error("OCR requires tesseract, but `tesseract --version` failed: ENOENT"); }),
-    /tesseract/,
+test("a calendar run stops before fetch when the reader cannot run OCR", async () => {
+  await assert.rejects(
+    () => assertCalendarReaderReady(async () => { throw new Error("OCR was asked for, but document reader stand-in 1 cannot run it now"); }),
+    /document reader stand-in 1/,
   );
 });

@@ -16,8 +16,8 @@ import {
   fetchAndStoreDocument,
 } from "./document_processing.mjs";
 import {
-  OFFICE_EXTRACTOR_VERSIONS,
   detectFileKind,
+  documentReaderStatus,
   readDocument,
   readingToExtraction,
 } from "./document_reader.mjs";
@@ -26,6 +26,25 @@ import {
   projectNavigatorDocumentFacts,
   summarizeNavigatorDocumentFacts,
 } from "./navigator_rfx_document_facts.mjs";
+
+const LEGACY_EXTRACTOR_VERSION = "seqra_document_page_extract.py.v1";
+
+/** The cache key is the configured reader's text-layer engine, not a library probe. */
+async function readerCacheVersions(extractorVersion, pdfLibraryVersion) {
+  const probed = typeof pdfLibraryVersion === "string"
+    && (/^pdftotext\b/.test(pdfLibraryVersion) || pdfLibraryVersion === "pypdf" || pdfLibraryVersion === "unavailable");
+  if (extractorVersion !== LEGACY_EXTRACTOR_VERSION && !probed) {
+    return { extractorVersion, pdfLibraryVersion };
+  }
+  const status = await documentReaderStatus();
+  if (status.text_layer === "unavailable") {
+    throw new Error("the PDF text library is unavailable; no solicitation document can be read");
+  }
+  return {
+    extractorVersion: extractorVersion === LEGACY_EXTRACTOR_VERSION ? status.text_layer : extractorVersion,
+    pdfLibraryVersion: probed ? status.text_layer : pdfLibraryVersion,
+  };
+}
 
 export const NAVIGATOR_DOCUMENT_SCHEMA = "cityscroll.procurement_document_read_model_shard.v1";
 export const NAVIGATOR_MANIFEST_SCHEMA = "cityscroll.procurement_document_read_model.v1";
@@ -584,18 +603,17 @@ async function extractStoredDocument({
 }) {
   const sha256 = contentHash.replace(/^sha256:/, "");
   const kind = detectFileKind(bytes);
-  const officeExtractor = OFFICE_EXTRACTOR_VERSIONS[kind];
   const key = extractionKey({
     sha256,
-    extractorVersion: officeExtractor ?? extractorVersion,
-    pdfLibraryVersion: officeExtractor ? null : pdfLibraryVersion,
+    extractorVersion,
+    pdfLibraryVersion: kind === "pdf" ? pdfLibraryVersion : null,
     ontologyVersion,
     rulesVersion,
   });
   const cacheKey = extractionKeyString(key);
   const cached = state.extractions.get(cacheKey);
   // The same bytes may be listed again under a label that lets OCR run.
-  if (cached && !cached.ocr_label_skipped) return cached;
+  if (cached && !isProvisionalExtraction(cached)) return cached;
 
   const result = await extractor(bytes, { sha256, label, documentId });
   if (result?.status !== "ok") {
@@ -632,8 +650,9 @@ async function extractStoredDocument({
     extraction_receipt: receipt,
     ...(result.ocr_applied_pages ? { ocr_applied_pages: Object.freeze([...result.ocr_applied_pages]) } : {}),
     ...(result.ocr_pending_pages ? { ocr_pending_pages: Object.freeze([...result.ocr_pending_pages]) } : {}),
+    ...(result.ocr_given_up_pages?.length ? { ocr_given_up_pages: Object.freeze([...result.ocr_given_up_pages]) } : {}),
     ...(result.ocr_label_skipped ? { ocr_label_skipped: true } : {}),
-    ...(officeExtractor ? { file_kind: READ_KINDS[kind].file_kind } : {}),
+    ...(kind !== "pdf" && READ_KINDS[kind] ? { file_kind: READ_KINDS[kind].file_kind } : {}),
     ...(result.sheets ? { sheets: result.sheets } : {}),
     ...(result.text_truncated ? { text_truncated: true } : {}),
   });
@@ -821,8 +840,8 @@ export async function observeNavigatorRfxDocuments({
   projectRoot,
   state = createNavigatorObservationState(),
   extractor = readStoredBytes,
-  extractorVersion,
-  pdfLibraryVersion,
+  extractorVersion: passedExtractorVersion,
+  pdfLibraryVersion: passedPdfLibraryVersion,
   ontologyVersion,
   rulesVersion,
   now = () => new Date().toISOString(),
@@ -830,6 +849,7 @@ export async function observeNavigatorRfxDocuments({
   maxDocumentBytes = MAX_DOCUMENT_BYTES,
   priorShards = null,
 } = {}) {
+  const { extractorVersion, pdfLibraryVersion } = await readerCacheVersions(passedExtractorVersion, passedPdfLibraryVersion);
   for (const [field, value] of Object.entries({ projectRoot, extractorVersion, pdfLibraryVersion, ontologyVersion, rulesVersion })) {
     if (typeof value !== "string" || !value.trim()) throw new Error(`${field} is required`);
   }
@@ -1108,8 +1128,8 @@ export async function observeCityRecordNoticeDocuments({
   projectRoot,
   state = createNavigatorObservationState(),
   extractor = readStoredBytes,
-  extractorVersion,
-  pdfLibraryVersion,
+  extractorVersion: passedExtractorVersion,
+  pdfLibraryVersion: passedPdfLibraryVersion,
   ontologyVersion,
   rulesVersion,
   now = () => new Date().toISOString(),
@@ -1117,6 +1137,7 @@ export async function observeCityRecordNoticeDocuments({
   maxDocumentBytes = MAX_DOCUMENT_BYTES,
   priorShards = null,
 } = {}) {
+  const { extractorVersion, pdfLibraryVersion } = await readerCacheVersions(passedExtractorVersion, passedPdfLibraryVersion);
   for (const [field, value] of Object.entries({ projectRoot, extractorVersion, pdfLibraryVersion, ontologyVersion, rulesVersion })) {
     if (typeof value !== "string" || !value.trim()) throw new Error(`${field} is required`);
   }

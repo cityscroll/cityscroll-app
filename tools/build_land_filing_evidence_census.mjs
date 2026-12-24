@@ -36,7 +36,7 @@ import {
 } from "../warehouse/lib/land_filing_evidence_census.mjs";
 import { documentProxyUrl } from "../worker/src/lib/zap_outcomes.mjs";
 import { detectFileKind, readDocument } from "../warehouse/lib/document_reader.mjs";
-import { assertOcrBinariesAvailable } from "../warehouse/lib/selective_ocr.mjs";
+import { requireDocumentOcr } from "../warehouse/lib/document_reader.mjs";
 
 /** New OCR pages one refresh may run. Cached pages do not spend this budget. */
 export const LAND_FILING_MAX_OCR_PAGES = 40;
@@ -547,7 +547,7 @@ async function refreshDeepDive(manifests, ocrBudget) {
 }
 
 async function refreshObservation() {
-  assertOcrBinariesAvailable();
+  await requireDocumentOcr();
   const ocrBudget = { remaining: LAND_FILING_MAX_OCR_PAGES };
   const collectionStartedAt = new Date().toISOString();
   const soda = await refreshSoda();

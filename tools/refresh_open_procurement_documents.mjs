@@ -52,17 +52,8 @@ import {
   buildProcurementWorkIndex,
   composeProcurementWorkIndex,
 } from "../warehouse/lib/navigator_rfx_work_index.mjs";
-import { PDF_EXTRACTOR_VERSION, documentReaderStatus, readDocument, readingToExtraction } from "../warehouse/lib/document_reader.mjs";
-import { BUILT_IN_READER_IDENTITY, resolveDocumentReader } from "../warehouse/lib/document_reader_provider.mjs";
-import { detectPdfLibraryVersionViaPython } from "../warehouse/lib/seqra_document_extraction.mjs";
-import {
-  DEFAULT_OCR_MAX_NEW_PAGES_PER_DOCUMENT,
-  SELECTIVE_OCR_EXTRACTOR_SUFFIX,
-  assertOcrBinariesAvailable,
-  ocrSinglePdfPage,
-  readCacheFile,
-  writeCacheFile,
-} from "../warehouse/lib/selective_ocr.mjs";
+import { documentReaderStatus, readDocument, readingToExtraction, requireDocumentOcr } from "../warehouse/lib/document_reader.mjs";
+import { readCacheFile, writeCacheFile } from "../warehouse/lib/json_cache_file.mjs";
 import { DEFAULT_TIER2_MODEL, extractTier2VerifiedFromPages, recheckPublishedTier2Row } from "../warehouse/lib/tier2_document_facts.mjs";
 import { PASSPORT_FETCH_HEADERS } from "../worker/src/passport.mjs";
 import { RFX_DATA_URL, parseRfxDump } from "../worker/src/lib/passport_parse.mjs";
@@ -89,6 +80,7 @@ const DEFAULT_MAX_TARGETS = 1000;
 const DEFAULT_PAUSE_MS = 400;
 export const DEFAULT_OFFLINE_MAX_DOCUMENT_BYTES = OFFLINE_MAX_DOCUMENT_BYTES;
 export const DEFAULT_OCR_RUN_SECONDS = 1200;
+const DEFAULT_OCR_MAX_NEW_PAGES_PER_DOCUMENT = 500;
 
 const STAGING_DIR_ENV = "CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR";
 
@@ -972,7 +964,6 @@ export async function refreshOpenProcurementDocuments({
   enableOcr = false,
   ocrMaxPages = DEFAULT_OCR_MAX_NEW_PAGES_PER_DOCUMENT,
   ocrRunSeconds = DEFAULT_OCR_RUN_SECONDS,
-  ocrPageImpl = null,
   ocrNowMs = () => performance.now(),
   tier2OllamaUrl = null,
   tier2Model = DEFAULT_TIER2_MODEL,
@@ -980,21 +971,15 @@ export async function refreshOpenProcurementDocuments({
   tier2LeadsOut = null,
   fetchImpl = globalThis.fetch,
   httpGet = null,
-  extractor = null,
-  pdfLibraryVersion = null,
   nowIso = () => new Date().toISOString(),
 } = {}) {
   if (tier2OllamaUrl && !tier2LeadsOut) {
     throw new Error("--tier2-ollama-url requires --tier2-leads-out <file>. The model pass only writes review leads and does not change published bid-document rows.");
   }
-  // An argument that replaces part of the built-in reader selects it. Otherwise a
-  // configured external reader does the reading and answers for its own tools.
-  const replacesBuiltIn = Boolean(extractor || ocrPageImpl || pdfLibraryVersion);
-  const externalReader = !replacesBuiltIn && await resolveDocumentReader() ? await documentReaderStatus() : null;
-  if (enableOcr && externalReader && !externalReader.ocr) {
+  const externalReader = await documentReaderStatus();
+  if (enableOcr && !externalReader.ocr) {
     throw new Error(`OCR was asked for, but document reader ${externalReader.name} ${externalReader.version} cannot run it now`);
   }
-  if (enableOcr && !ocrPageImpl && !externalReader) assertOcrBinariesAvailable();
   const listingsArtifact = JSON.parse(readFileSync(listingsPath, "utf8"));
   const { rfpIds, cityRecordTargets, subjectsByNoticeId } = selectCorroboratedOpenTargets(listingsArtifact, { maxTargets });
 
@@ -1034,26 +1019,16 @@ export async function refreshOpenProcurementDocuments({
   let tier2LeadsAccepted = 0;
   let tier2LeadsWritten = 0;
 
-  const extractorVersion = enableOcr
-    ? `${PDF_EXTRACTOR_VERSION}${SELECTIVE_OCR_EXTRACTOR_SUFFIX}`
-    : PDF_EXTRACTOR_VERSION;
+  const extractorVersion = externalReader.text_layer;
   let ocrPagesFailed = 0;
   let ocrPagesDeferred = 0;
   let ocrPagesGivenUp = 0;
   let ocrDocumentsPending = 0;
   let ocrElapsedMs = 0;
-  const timedOcrPage = (page) => {
-    const started = ocrNowMs();
-    try {
-      return (ocrPageImpl || ocrSinglePdfPage)(page);
-    } finally {
-      ocrElapsedMs += ocrNowMs() - started;
-    }
-  };
-  // An external reader runs OCR itself, so the whole of a read that ran any counts against the allowance.
+  // The reader runs OCR itself. The whole of a read that ran any counts against the allowance.
   let readStartedMs = null;
   const ocrSpentMs = () => ocrElapsedMs + (readStartedMs === null ? 0 : ocrNowMs() - readStartedMs);
-  const readExternally = async (request) => {
+  const readForRefresh = async (request) => {
     readStartedMs = ocrNowMs();
     let reading = null;
     try {
@@ -1065,8 +1040,7 @@ export async function refreshOpenProcurementDocuments({
     }
   };
   if (totalTargets > 0) {
-    const resolvedPdfLibraryVersion = pdfLibraryVersion || externalReader?.text_layer || detectPdfLibraryVersionViaPython();
-    // Without it every document is skipped and the run would only carry old readings forward.
+    const resolvedPdfLibraryVersion = externalReader.text_layer;
     if (resolvedPdfLibraryVersion === "unavailable") {
       throw new Error("the PDF text library is unavailable; no solicitation document can be read");
     }
@@ -1079,12 +1053,7 @@ export async function refreshOpenProcurementDocuments({
     // The staging directory is the reader's cache, so OCR text from earlier runs is reused.
     const readStoredBytes = async (bytes, meta) => {
       const request = { bytes, label: meta.label, cacheDir: resolvedStaging, ocr };
-      const reading = externalReader ? await readExternally(request) : await readDocument({
-        ...request,
-        ...(extractor ? { extractPdfImpl: (pdfBytes) => extractor(pdfBytes, meta) } : {}),
-        ocrPageImpl: timedOcrPage,
-        pdfLibraryVersion: resolvedPdfLibraryVersion,
-      });
+      const reading = await readForRefresh(request);
       ocrPagesRun += reading.cache.ocr_pages_run;
       ocrPagesFailed += reading.counts.pages_ocr_failed;
       ocrPagesDeferred += reading.counts.pages_ocr_pending;
@@ -1288,9 +1257,7 @@ export async function refreshOpenProcurementDocuments({
     tier2_leads_accepted: tier2LeadsAccepted,
     tier2_leads_written: tier2LeadsWritten,
     cache_files_discarded: cacheFilesDiscarded,
-    document_reader: externalReader
-      ? { name: externalReader.name, version: externalReader.version, source: "external" }
-      : { ...BUILT_IN_READER_IDENTITY, source: "built-in" },
+    document_reader: { name: externalReader.name, version: externalReader.version, source: externalReader.source },
     shards_kept_after_fetch_failure: shardsKept.fetch_failure,
     shards_kept_after_ocr_regression: shardsKept.ocr_regression,
     failure_count: failures.length,
@@ -1338,8 +1305,9 @@ export async function hydrateActiveProcurementDocuments({ store, channel, destin
 }
 
 async function runRefresh(options) {
-  // Checked here too so a missing tool fails before the release hydration below.
-  if (options.enableOcr && !(await resolveDocumentReader())) assertOcrBinariesAvailable();
+  // A missing reader fails before the release hydration below.
+  if (options.enableOcr) await requireDocumentOcr();
+  else await documentReaderStatus();
   if (options.siteDataDir !== DEFAULT_SITE_DATA_DIR || !isDatasetGitRetired("open-procurement-documents")) {
     return refreshOpenProcurementDocuments(options);
   }

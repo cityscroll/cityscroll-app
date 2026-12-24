@@ -2,8 +2,7 @@
  * Read a calendar or agenda PDF through the shared document reader.
  * Text-layer layout text stays apart from text read by OCR.
  */
-import { readDocument } from "../../warehouse/lib/document_reader.mjs";
-import { assertOcrBinariesAvailable } from "../../warehouse/lib/selective_ocr.mjs";
+import { readDocument, requireDocumentOcr } from "../../warehouse/lib/document_reader.mjs";
 
 export const SCANNED_CALENDAR_NOTE = "This date was read from a scanned calendar. The official calendar governs.";
 
@@ -40,8 +39,8 @@ export function ocrAdditionFromReading(reading) {
  * Fail before any calendar fetch when the OCR tools are not installed.
  * A missing tool is a broken run, not an unread document.
  */
-export function assertCalendarReaderReady(assertImpl = assertOcrBinariesAvailable) {
-  assertImpl();
+export async function assertCalendarReaderReady(assertImpl = requireDocumentOcr) {
+  await assertImpl();
 }
 
 /**
@@ -51,10 +50,10 @@ export function assertCalendarReaderReady(assertImpl = assertOcrBinariesAvailabl
 export async function readCalendarPdf(bytes, {
   cacheDir = null,
   readImpl = readDocument,
-  assertOcrTools = assertOcrBinariesAvailable,
+  assertOcrTools = requireDocumentOcr,
   maxNewPages = 12,
 } = {}) {
-  assertOcrTools();
+  await assertOcrTools();
   const raw = toUint8(bytes);
   const reading = await readImpl({
     bytes: Buffer.from(raw),

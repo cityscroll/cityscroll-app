@@ -31,7 +31,7 @@ async function fetchResponse(url, accept) {
 }
 
 async function refresh() {
-  assertCalendarReaderReady();
+  await assertCalendarReaderReady();
   const pageResponse = await fetchResponse(UPCOMING_URL, "text/html");
   const pageHtml = await pageResponse.text();
   const agendaMatch = pageHtml.match(/(?:https?:\/\/[^\s"'<>]+)?\/assets\/bsa\/downloads\/pdf\/lineup\/[^\s"'<>]+\.pdf/i);

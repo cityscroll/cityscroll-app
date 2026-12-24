@@ -44,7 +44,7 @@ test("procurement parser, shard, listing, and test edits qualify for the fast pa
   assert.equal(
     classify({
       "warehouse/lib/navigator_rfx_document_facts.mjs": "export const v = 1;\n",
-      "warehouse/lib/selective_ocr.mjs": "export const ocr = true;\n",
+      "warehouse/lib/document_reader.mjs": "export const ocr = true;\n",
       "warehouse/lib/tier2_document_facts.mjs": "export const t2 = true;\n",
       "tools/refresh_open_procurement_documents.mjs": "// refresh\n",
       "site/data/procurement_documents.json": "{}\n",

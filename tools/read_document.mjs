@@ -4,8 +4,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { readDocument, sheetSummaries } from "../warehouse/lib/document_reader.mjs";
-import { assertOcrBinariesAvailable } from "../warehouse/lib/selective_ocr.mjs";
+import { readDocument, requireDocumentOcr, sheetSummaries } from "../warehouse/lib/document_reader.mjs";
 
 const USAGE = "Usage: read_document.mjs <file> [--cache-dir <dir>] [--ocr] [--ocr-max-pages N] "
   + "[--label <text>] [--text] [--pdf-text-mode layout|poppler_reading_order|pypdf_reading_order]\n"
@@ -44,7 +43,7 @@ export async function main(argv = process.argv.slice(2)) {
     console.log(USAGE);
     return 0;
   }
-  if (options.ocr) assertOcrBinariesAvailable();
+  if (options.ocr) await requireDocumentOcr();
   const reading = await readDocument({
     bytes: readFileSync(options.file),
     fileName: path.basename(options.file),

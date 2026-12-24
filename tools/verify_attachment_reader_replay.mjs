@@ -19,7 +19,7 @@ const inputs = [
   ["test/fixtures/document-reader-conformance/scanned-page.pdf", "cd43f9cfcc525f473f768d3b1c249c0d5ac9ed65880fcb0eb608802d6a257a7b", "pdf"],
 ];
 
-assertAttachmentOcrReady();
+await assertAttachmentOcrReady();
 const started = performance.now();
 const stage = mkdtempSync(join(tmpdir(), "attachment-reader-replay-"));
 try {

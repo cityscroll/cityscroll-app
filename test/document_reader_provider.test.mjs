@@ -68,12 +68,11 @@ async function withReader(value, run) {
   }
 }
 
-test("with the variable unset or empty there is no external reader", async () => {
+test("with the variable unset or empty there is no reader", async () => {
   for (const env of [{}, { [VARIABLE]: "" }]) {
     assert.equal(await resolveDocumentReader({ env }), null);
-    const active = await activeDocumentReader({ env });
-    assert.equal(active.source, "built-in");
-    assert.ok(active.name && active.version);
+    await assert.rejects(activeDocumentReader({ env }), /CITYSCROLL_DOCUMENT_READER is not set/);
+    await assert.rejects(readDocument({ bytes: BYTES }), /CITYSCROLL_DOCUMENT_READER is not set/);
   }
 });
 
@@ -149,37 +148,23 @@ test("a reading that breaks the contract is thrown away with its problems and th
   ));
 });
 
-test("any test injection argument keeps the built-in reader", async () => {
-  await withReader(moduleFile(stub()), async () => {
-    const { requests } = await resolveDocumentReader();
-    const unused = () => { throw new Error("should not run"); };
-    for (const injected of [
-      { extractPdfImpl: unused }, { ocrPageImpl: unused }, { extractXlsxImpl: unused }, { pdfLibraryVersion: "library 1.0" },
-    ]) {
-      assert.equal((await readDocument({ bytes: BYTES, ...injected })).reason, "unknown_signature");
-    }
-    const word = await readDocument({ bytes: textDocx(["Body"]), extractDocxImpl: () => ({ status: "ok", text: "Injected." }) });
-    assert.equal(word.pages[0].text, "Injected.");
-    assert.equal(requests.length, 0);
-    await readDocument({ bytes: BYTES, extractPdfImpl: undefined });
-    assert.equal(requests.length, 1);
-  });
-});
-
-test("a process names its external reader once on stderr, and says nothing for the built-in one", () => {
+test("a process names its reader once on stderr, and stops when none is configured", () => {
   const script = `import { readDocument } from ${JSON.stringify(READER)};
     for (let i = 0; i < 3; i += 1) console.log((await readDocument({ bytes: Buffer.from("plain words") })).reason);`;
   const run = (value) => {
     const env = { ...process.env };
     delete env[VARIABLE];
-    const result = spawnSync(process.execPath, ["--input-type=module", "-e", script], {
+    return spawnSync(process.execPath, ["--input-type=module", "-e", script], {
       encoding: "utf8", env: value ? { ...env, [VARIABLE]: value } : env,
     });
-    assert.equal(result.status, 0, result.stderr);
-    return [result.stdout, result.stderr];
   };
-  assert.deepEqual(run(moduleFile(stub())), ["stub_reads_nothing\n".repeat(3), "document reader: stub-reader 2.1\n"]);
-  assert.deepEqual(run(null), ["unknown_signature\n".repeat(3), ""]);
+  const named = run(moduleFile(stub()));
+  assert.equal(named.status, 0, named.stderr);
+  assert.equal(named.stdout, "stub_reads_nothing\n".repeat(3));
+  assert.equal(named.stderr, "document reader: stub-reader 2.1\n");
+  const missing = run(null);
+  assert.notEqual(missing.status, 0);
+  assert.match(missing.stderr, /CITYSCROLL_DOCUMENT_READER is not set/);
 });
 
 test("the status of the reader in use names its engines, and a status that breaks the contract is an error", async () => {
@@ -194,9 +179,6 @@ test("the status of the reader in use names its engines, and a status that break
     await assert.rejects(documentReaderStatus(), /stub-reader 2\.1 broke the contract: .*text_layer.*ocr/);
   });
   await withReader("", async () => {
-    const builtIn = await documentReaderStatus({
-      builtInStatus: () => ({ text_layer: "library 1.2", ocr: null }),
-    });
-    assert.deepEqual(builtIn, { name: "built-in", version: "1", source: "built-in", text_layer: "library 1.2", ocr: null });
+    await assert.rejects(documentReaderStatus(), /CITYSCROLL_DOCUMENT_READER is not set/);
   });
 });

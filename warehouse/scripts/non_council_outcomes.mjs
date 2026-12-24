@@ -22,7 +22,7 @@ import {
   measureJoinBridge,
   parseSourceIndex,
 } from "../lib/non_council_outcomes.mjs";
-import { assertOcrBinariesAvailable } from "../lib/selective_ocr.mjs";
+import { requireDocumentOcr } from "../lib/document_reader.mjs";
 
 const REPO = resolve(import.meta.dirname, "../..");
 const REGISTRY = resolve(REPO, "site/data/non_council_outcome_sources/source_registry.json");
@@ -223,7 +223,7 @@ export async function main(argv = process.argv.slice(2)) {
   let documentFetches = 0;
   let reused = 0;
 
-  if (!args.fixture) assertOcrBinariesAvailable();
+  if (!args.fixture) await requireDocumentOcr();
   if (args.fixture) {
     const fixture = await readJson(FIXTURE);
     sources = registry.sources.filter((row) => row.status === "collect").slice(0, args.limit);

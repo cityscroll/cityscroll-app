@@ -189,7 +189,7 @@ export function densifyRulesFromAttachmentText(rulesDoc, textById = {}, { force 
 
 async function densifyLive(rulesDoc, { ids, limit, delayMs, force = false, cacheDir = DEFAULT_CACHE_DIR }) {
   // A missing OCR tool is a broken run, not an unread document: fail before any fetch.
-  assertAttachmentOcrReady();
+  await assertAttachmentOcrReady();
   const targets = (rulesDoc.rows || [])
     .filter((row) => (!ids || ids.includes(String(row.request_id)))
       && (force || needsDensify(row.rule_evidence)))

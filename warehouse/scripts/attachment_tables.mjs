@@ -188,7 +188,7 @@ export async function main(argv = process.argv.slice(2)) {
     console.log("Usage: attachment_tables.mjs [--from-fixture] [--limit 25] [--push-url URL]");
     return;
   }
-  if (!args.fixture) assertAttachmentOcrReady();
+  if (!args.fixture) await assertAttachmentOcrReady();
   const startedAt = new Date().toISOString();
   const runId = `att-t2-${new Date().toISOString().slice(0, 10)}-${randomUUID()}`;
   const inventory = await loadInventory(args);

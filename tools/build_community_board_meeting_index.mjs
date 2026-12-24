@@ -1113,7 +1113,7 @@ if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
     }
     console.log(`checked ${index.coverage.records_indexed} indexed meetings across ${index.coverage.boards_indexed} boards`);
   } else {
-    if (!rematerialize) assertCalendarReaderReady();
+    if (!rematerialize) await assertCalendarReaderReady();
     const index = rematerialize
       ? rematerializeCommunityBoardMeetingIndex()
       : await buildCommunityBoardMeetingIndex();

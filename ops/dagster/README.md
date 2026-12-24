@@ -183,8 +183,9 @@ inputs is passed as `--app-revision`, separately from the publisher's revision.
 schedules.
 
 The optional refresh step records which document reader the bid-document refresh used
-as `document_reader` in its results: the built-in one, or the external one named by
-`CITYSCROLL_DOCUMENT_READER` ([contract](../../docs/document-reader-contract.md)).
+as `document_reader` in its results. This repository ships no reader. A run with
+`CITYSCROLL_DOCUMENT_READER` unset stops with an error that names that variable
+([contract](../../docs/document-reader-contract.md)).
 
 ## Fenced cohort publisher (opt-in)
 
