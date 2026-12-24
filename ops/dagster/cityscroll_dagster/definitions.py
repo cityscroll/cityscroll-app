@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 
 from dagster import (
     AssetSelection,
+    DagsterEventType,
     DagsterInstance,
     DagsterRunStatus,
     DefaultScheduleStatus,
@@ -33,8 +34,10 @@ from cityscroll_dagster.assets import (
     CATCH_UP_FOR_TAG,
     CATCH_UP_SCHEDULE_TAG,
     COHORT_PUBLISH_ASSETS,
+    FENCED_PUBLICATION_METADATA,
     OPTIONAL_REFRESH_CUTOFF_TAG,
     PROCUREMENT_START_MARGIN_S,
+    REFUSAL_CODE_METADATA,
     WAREHOUSE_DATA_PR_DATE_TAG,
     check_procurement_freshness_slo,
     cohort_civic_publish,
@@ -238,6 +241,10 @@ CATCH_UP_NEXT_FULL_TICK_S = 60 * 60
 # A run starts after its tick. This only absorbs clock rounding.
 FULL_TICK_TOLERANCE_S = 60
 OPTIONAL_REFRESH_ONLY_STEPS = {r2_gap_refresh.key.to_user_string()}
+COHORT_PUBLISH_STEPS = {asset.key.to_user_string() for asset in COHORT_PUBLISH_ASSETS}
+# The publisher's ledger refuses a scheduled tick that starts after the group's
+# recorded horizon. The same tick is refused again however often it is offered.
+MISSED_TICK_REFUSAL = "missed_tick"
 
 
 def _now() -> float:
@@ -256,6 +263,44 @@ def _failed_step_keys(instance: DagsterInstance, run_id: str) -> set[str]:
     except Exception:  # an unreadable event log only widens the catch-up to the full job
         return set()
     return {step.step_key for step in stats if step.status == StepEventStatus.FAILURE}
+
+
+def _missed_tick_refusals(instance: DagsterInstance, run_id: str) -> list[str]:
+    """Name the groups refused for a missed tick, when nothing else kept the run from finishing.
+
+    Empty when any other step failed or did not finish, when a refusal gave
+    another code, or when the run's events cannot tell.
+    """
+    refused: dict[str, str] = {}
+    try:
+        for entry in instance.all_logs(run_id, of_type=DagsterEventType.STEP_FAILURE):
+            event = entry.dagster_event
+            user_failure = event.step_failure_data.user_failure_data
+            recorded = {key: item.value for key, item in (user_failure.metadata if user_failure else {}).items()}
+            if event.step_key not in COHORT_PUBLISH_STEPS:
+                return []
+            if recorded.get(REFUSAL_CODE_METADATA) != MISSED_TICK_REFUSAL:
+                return []
+            refused[event.step_key] = str(recorded.get(FENCED_PUBLICATION_METADATA) or event.step_key)
+        if not refused:
+            return []
+        # A step still marked as running was cut off, and is owed a repeat.
+        steps = instance.get_run_step_stats(run_id)
+        unfinished = {step.step_key for step in steps if step.status != StepEventStatus.SUCCESS}
+    except Exception:  # an unreadable event log leaves the run to be repeated
+        return []
+    return sorted(refused.values()) if unfinished == set(refused) else []
+
+
+def _missed_tick_block(instance: DagsterInstance, slot_run_id: str) -> str | None:
+    """Say why a refresh refused only for a missed tick is not repeated, if it was."""
+    groups = _missed_tick_refusals(instance, slot_run_id)
+    if not groups:
+        return None
+    return (
+        f"The failed full refresh {slot_run_id} is not repeated. Its only failures were fenced publications "
+        f"refused with {MISSED_TICK_REFUSAL} ({', '.join(groups)}), and a repeat offers the same tick again."
+    )
 
 
 def _slot_run_block(slot: RunRecord | None, now: float) -> str | None:
@@ -350,7 +395,10 @@ def _catch_up_tags(job_name: str, slot_run_id: str, cutoff: float, revision: str
     jobs=[catalog_publish_refresh_job, full_civic_refresh_job],
     minimum_interval_seconds=60,
     default_status=DefaultSensorStatus.RUNNING,
-    description="Repeat a failed scheduled full refresh 10 minutes after a code change or 45 minutes after the last try, up to three times.",
+    description=(
+        "Repeat a failed scheduled full refresh 10 minutes after a code change or 45 minutes after the last try, "
+        "up to three times. A refresh whose only failures are fenced publications refused for a missed tick is not repeated."
+    ),
 )
 def catch_up_after_failed_full_refresh(context: SensorEvaluationContext) -> RunRequest | SkipReason:
     # Every evaluation reads the run history afresh and keeps no cursor, so a
@@ -364,6 +412,9 @@ def catch_up_after_failed_full_refresh(context: SensorEvaluationContext) -> RunR
         return SkipReason(blocked)
 
     slot_run_id = slot.dagster_run.run_id
+    blocked = _missed_tick_block(instance, slot_run_id)
+    if blocked:
+        return SkipReason(blocked)
     attempts = list(instance.get_run_records(RunsFilter(tags={CATCH_UP_FOR_TAG: slot_run_id})))
     revision = current_code_revision()
     blocked = (
