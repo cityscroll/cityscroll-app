@@ -24,3 +24,12 @@ Each row represents one organization with a lobbying record:
 - `council_funding`: `{ awards, dollars, by_fiscal_year, agencies }`
 
 The browse view at `/browse/lobbying-awards/` renders this index with report-year range, award category, managing agency, and subject filters, sortable columns, address-bar URL state, copy-link, and CSV download using `excelSafeCsv`. A filing states that an organization reported lobbying a target; the view places the three City records side by side with dates and links to each City source.
+
+When `/data/nys_vendor_relationship_release.json` (`cityscroll.nys_vendor_relationship_release.v1`) is present, the same page and the matching vendor page add:
+
+- NY State lobbyist bi-monthly reports (`https://data.ny.gov/d/t9kf-dqbc`), including a count of rows whose focus text names municipal procurement
+- NYC lobbyist fundraising and political consulting reports (`https://data.cityofnewyork.us/d/7arw-dbem`)
+- Department of State formation date and the number of days from that date to the award (`https://data.ny.gov/d/n9v6-gdp6`). A filing on the award date or at most 122 days earlier is marked formed within 122 days of the award.
+- Exact shared service-of-process addresses. A cluster is two or more verified Department of State IDs with the same normalized address. The address is a filter on this page (`shared_address`).
+
+`tools/build_nys_vendor_relationship_release.mjs` builds that release from a `cityscroll.nys_dos_stem_resolution.v1` document and the paged report rows. The page still renders the City index when the release file is absent.
