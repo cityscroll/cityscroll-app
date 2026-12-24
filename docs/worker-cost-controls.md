@@ -246,6 +246,26 @@ kill-switch, and abort-retain-baseline fallback, so the Worker still constructs
 those indexes on the modules that import them. No bundle-size or cold-start
 saving is claimed while those baseline imports remain.
 
+**Scheduled serving observation.** A daily job in
+`.github/workflows/reliability-watchdogs.yml`
+(`route-scoped-lookup-serving`, 07:52 UTC) runs the read-only check in
+`tools/check_route_scoped_lookup_serving.mjs`: it reads the public `/health`
+deployed revision, validates the last successful deploy's retained shard
+ensure receipt against that revision, and captures one bounded
+`wrangler tail` window of the Worker's own `warehouse_route_scoped:`
+diagnostics while probing the public lookup routes (one `zap-outcomes` read
+resolves both `zap-project` and `zap-bbl`). The window overlaps the 08:00 UTC
+cron block whose vendor-profile step is the only resolver of the
+`doing-business` lookup; a window that misses it records that route
+`not_observed` rather than claiming coverage, and a window with no
+diagnostics at all reports `no-diagnostics-observed`, never a clean pass.
+Any `static-baseline` or `abort-retain-baseline` diagnostic, a deploy-evidence
+mismatch, or a probe that yields no diagnostic for a route it always triggers
+is a finding delivered through the existing owner-alert rail. The retained
+receipts (`route-scoped-lookup-serving-<run>` artifacts) are the
+credential-free serving record; removing the bundled baseline imports waits on
+that record showing shard serving with no baseline fallback.
+
 ### Route-scoped shard publication
 
 `tools/lib/warehouse_route_scoped_publication.mjs`,
