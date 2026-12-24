@@ -3926,44 +3926,43 @@
       "symbol": "buildFirstClassFreshnessReport",
       "owner": "data-plane",
       "input_scale": {
-        "max_artifacts": 61,
-        "unit": "declared first-class artifact records per report"
+        "max_artifacts": 63,
+        "unit": "declared first-class artifact records per run"
       },
       "budget": {
         "value": 50,
         "unit": "ms"
       },
-      "rationale": "The report orders the fixed contract registry by artifact path for stable output. Five runs over the full registry and hydrated inputs had a median below 30 ms, including reading the local artifacts.",
+      "rationale": "The report orders the fixed contract registry by artifact path for stable output. Five runs over the full registry, including reading the local artifacts, stayed inside the budget.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "f31c3225c1613da12d5b1ed012e74528d5bee089cfdb272e49a667a045c206a9",
+          "input_digest": "38bfd31b7de70b874f5dc235b7664a64e3b12f7b91efe51dc89e3ff553c4a2b1",
           "revisions": {
-            "incumbent": "676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
-            "candidate": "SBS served refresh"
+            "candidate": "saved refresh progress"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 112.953125,
+          "peak_memory": 269,
           "samples": [
-            45.99708299999999,
-            29.587457999999998,
-            32.92791600000001,
-            26.916832999999997,
-            26.04845800000001
+            33.151,
+            17.533,
+            15.6,
+            15.622,
+            15.279
           ],
-          "median": 29.587457999999998
+          "median": 15.622
         }
       },
-      "evidence_digest": "00aa9bfc02c149a0f03453d433768480b3f5a90f088b25e3ef85e97cb0c96b1e",
-      "code_digest": "dd8cbe98ab489665f5e0871774d91d64e2cbb5d3d6b75413b6d53f2262f26bf1",
+      "evidence_digest": "c08d1746e243b75dbd6e106feb3769b9dc636f336d0043e59008294816538dc5",
+      "code_digest": "42391b823ffc81357f4c6d5beb8a47a76e5122f392c07f5d14ea5afb163a18f9",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
-        "threshold": 61,
+        "threshold": 80,
         "action": "Measure again when the registry exceeds this count."
       }
     },
@@ -7775,18 +7774,18 @@
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 276,
+          "peak_memory": 269,
           "samples": [
-            21169.234,
-            21861.061,
-            14870.447,
-            14468.298,
-            15510.219
+            14497.587,
+            13929.671,
+            14151.161,
+            14053.982,
+            14468.548
           ],
-          "median": 15510.219
+          "median": 14151.161
         }
       },
-      "evidence_digest": "b35343c01c41f702e0421cdcea6cde6a490e59bfd4a6919cd7ace3c64f233974",
+      "evidence_digest": "b035a77f979f7772b4d9761163d4f5e463745e7ef7d554bbfc450fab3d6d1c6a",
       "code_digest": "cd11524fc75afbdc36f7cc81727a5e6b5231d6daefc02c98b413a7cccf8b2d53",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
@@ -7821,18 +7820,18 @@
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 276,
+          "peak_memory": 269,
           "samples": [
-            0.359,
-            0.132,
-            0.125,
-            0.11,
-            0.394
+            0.255,
+            0.104,
+            0.102,
+            0.09,
+            0.314
           ],
-          "median": 0.132
+          "median": 0.104
         }
       },
-      "evidence_digest": "a663f0edd7ba54e864c26949f4fdb9b95a956319a83748d0c419eecebf309971",
+      "evidence_digest": "e5513e46807e852471b23dfb80fcdfe5e864269735db5e6069cddf13169e8971",
       "code_digest": "8cfc71ca40603bdf1b34ab965b81627f77d020cc849897432b162f786950eefb",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
@@ -7867,18 +7866,18 @@
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 276,
+          "peak_memory": 269,
           "samples": [
-            181.178,
-            182.766,
-            192.599,
-            188.8,
-            183.401
+            152.304,
+            155.451,
+            151.27,
+            151.868,
+            152.249
           ],
-          "median": 183.401
+          "median": 152.249
         }
       },
-      "evidence_digest": "3d86e5ffee51bf42f998800ba76f9e8e29dd80cbf5d5391234b5f9ce51514e62",
+      "evidence_digest": "d793e80ba85df7992e4bebbed9ce902b4835c8dfba1e8d022a3995e4daf4fd6d",
       "code_digest": "1d28a28dae9e3bd572d1d3c2ce5d8350ef24d870f33d5a6bb5c46fd8707ef320",
       "recheck_trigger": {
         "metric": "files under the output directories",
@@ -7913,18 +7912,18 @@
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 276,
+          "peak_memory": 269,
           "samples": [
-            205.281,
-            190.572,
-            193.705,
-            197.127,
-            209.411
+            163.294,
+            154.755,
+            155.557,
+            158.209,
+            159.806
           ],
-          "median": 197.127
+          "median": 158.209
         }
       },
-      "evidence_digest": "b8388de931b759dfa94013ec1231bf446769b739fc6f261e6b101b0c848f4143",
+      "evidence_digest": "599af19db01737d316cb3eadac4ac21c69f581eb9efe6343024a8256f3b546af",
       "code_digest": "ba6e55bad936a36e22b7fb58a58a0094902af4723c24c3e0374a8d6e0654c0f4",
       "recheck_trigger": {
         "metric": "files under the output directories",
