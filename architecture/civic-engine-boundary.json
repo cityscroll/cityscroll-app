@@ -42,6 +42,7 @@
       "/",
       "/administrative-code/*",
       "/agencies/*",
+      "/agency/*",
       "/browse",
       "/browse/*",
       "/committees/*",
