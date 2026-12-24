@@ -145,6 +145,11 @@ export const BROWSE_OBJECTS = Object.freeze({
     label: EXAMS_SURFACE.label,
     description: EXAMS_SURFACE.description,
   }),
+  "lobbying-awards": Object.freeze({
+    route: "/browse/lobbying-awards/",
+    label: "Lobbying and awards",
+    description: "Organizations with City Clerk lobbying filings, City Record award notices, and City Council expense funding.",
+  }),
 });
 
 // Civic-object navigation is a presentation taxonomy. The facet ids and routes
@@ -161,6 +166,7 @@ export const BROWSE_GROUPS = Object.freeze([
     children: [
       { id: "contracts", facet: "contracts", label: "Contracts", linkLabel: "Browse contracts" },
       { id: "vendors", route: "/vendors/", label: "Vendors", linkLabel: "Browse vendors" },
+      { id: "lobbying-awards", route: "/browse/lobbying-awards/", label: "Lobbying and awards", linkLabel: "Browse lobbying and awards" },
     ],
   },
   {

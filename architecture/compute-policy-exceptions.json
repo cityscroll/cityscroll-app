@@ -607,7 +607,7 @@
           "input_digest": "7a43e1c90e11b2d71c03d4dcaea635066351ed91764bcfeaee53b105d8834e15",
           "revisions": {
             "incumbent": "origin/main@7f99194de8be279cdaffd812cf0507d8bc5947c4",
-            "candidate": "convoy/classic-m1-browse-card-polish"
+            "candidate": "convoy/la-08-browse-lobbying-and-awards"
           },
           "engine_counts": {
             "javascript": 1
@@ -615,20 +615,18 @@
           "errors": 0,
           "peak_memory": 11.491,
           "samples": [
-            19.454625,
-            0.09525,
-            0.034166,
-            0.058209,
-            0.037,
-            0.026292,
-            0.026541
+            0.08424999999999727,
+            0.0037499999999681677,
+            0.0010419999999840002,
+            0.0029170000000249274,
+            0.0060829999999896245
           ],
-          "median": 0.037
+          "median": 0.0037499999999681677
         }
       },
-      "evidence_digest": "865127b4adc885a9b952477ae755c8d42ec651c0bee3dc31ec3a765d43637e81",
+      "evidence_digest": "1e53726b32a4db31dabf84a36eca3e3d10b1c9b62fa42e3fc20082a4cac84ed7",
       "expires_at": "2027-12-31",
-      "code_digest": "41bf0635d15dad9baae8a1487813104a2b29097d082b81da1f111eab1c3775ec"
+      "code_digest": "798bb7231e46b90ccc3e17ad251b345d6ebdccb00b0d172ec8608cf87e4b0e51"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3144,7 +3142,7 @@
       },
       "evidence_digest": "f248dd2af3f8a7581b4daae43688a231173bdfc52e0e50cefefecdaf8d405661",
       "expires_at": "2027-12-31",
-      "code_digest": "7318e6549ae11023eda879484bf1b1c7d80055e6f711a8a294472b6031da8984"
+      "code_digest": "4b402969ab8dab3b3b6712e968a47075f25305cafd7b8c0334e3d51de00f5f3b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4150,7 +4148,7 @@
         }
       },
       "evidence_digest": "00aa9bfc02c149a0f03453d433768480b3f5a90f088b25e3ef85e97cb0c96b1e",
-      "code_digest": "a7787c466dd1d297e6db0ee96a296d3852717662d99ad0e935f96184ee1e0d2d",
+      "code_digest": "dd8cbe98ab489665f5e0871774d91d64e2cbb5d3d6b75413b6d53f2262f26bf1",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 61,
@@ -6849,7 +6847,7 @@
       },
       "evidence_digest": "7f0a7038153132b16eda1a182c90bd78036a6b6ac654fa7d4ba372efa417e3fe",
       "expires_at": "2027-06-30",
-      "code_digest": "73da1a689195a953351ee7a49bf4278779df91e9f90168e17bc88990408990ec"
+      "code_digest": "0702a865c80d70be70e657964dae124f48bf49cac991839196747f852d3f5da6"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6894,7 +6892,7 @@
       },
       "evidence_digest": "62c594ca12bc7eb42001ebb1ddda28b4f37274068d0fb3af56236d99c9af945c",
       "expires_at": "2027-06-30",
-      "code_digest": "96d2db32cb0ed52628c9371e313c8331e3caf4516b0c71b84faa89bcd531fa02"
+      "code_digest": "c134df6b1ac5b64f3fa359c160f4cfdcc5e046991eee61a09c8589cd10eb81c7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7120,6 +7118,96 @@
       "evidence_digest": "b3dfff2755fb76dbad355ad647d1f6b382a0b9046c3e72ce4691b6f9fd6429bc",
       "expires_at": "2027-06-30",
       "code_digest": "c009c903f71cfff2f824ad2b307f67758ffaa06f43c917fc57f9a6ecd586d94a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/lobbying_awards_view.mjs",
+      "symbol": "<module>",
+      "owner": "agency-pages",
+      "input_scale": {
+        "max_organizations": 5000,
+        "unit": "lobbying organizations rendered or exported on one browse request"
+      },
+      "budget": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "rationale": "The view imports the shared excelSafeCsv serializer from site/export_workflows.js so CSV downloads match the table with Excel-safe quoting and UTF-8 BOM. Five cold module loads stayed well under 300 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d3ccb183f1bb28f90ff1a2128871f845940f872f3180533040061f4964e80355",
+          "revisions": {
+            "candidate": "convoy/la-08-browse-lobbying-and-awards"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 60935,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            102.63387499999999,
+            68.80854099999999,
+            66.32758300000006,
+            65.69858399999998,
+            65.733792
+          ],
+          "median": 66.32758300000006
+        }
+      },
+      "expires_at": "2027-06-30",
+      "evidence_digest": "695dc2651e849edad93933ff3da8b06f74926618d1942bc4d036492a53cdc3b2",
+      "code_digest": "ed35f81519ce7aac70590759ec87a823c3d7623596f16a53c1b7c845b3fd650f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_lobbying_awards_index.mjs",
+      "symbol": "buildLobbyingAwardsIndex",
+      "owner": "agency-pages",
+      "input_scale": {
+        "max_organizations": 5000,
+        "unit": "lobbying organizations joined with award notices and Council funding"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Offline builder walks lobbying filings, client-vendor links, award notices, and Council funding once, applies the $20B outlier exclusion rule, and shards JSON output under the 24 MiB Pages limit. Five runs of 200 organizations stayed well under 100 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "6704a34f7fda4ee8199b0e17362ffa5e2e06565c4802d90db90eb72e0a789367",
+          "revisions": {
+            "candidate": "convoy/la-08-browse-lobbying-and-awards"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 60935,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            30.565166000000005,
+            24.911166999999978,
+            22.06895800000001,
+            21.848708000000045,
+            24.100792000000013
+          ],
+          "median": 24.100792000000013
+        }
+      },
+      "expires_at": "2027-06-30",
+      "evidence_digest": "6d723adb80de8b5128b75f17949f1573f170ee0c2f913021fcf122f451b608a8",
+      "code_digest": "7f5337dd15f6b391f6fcf3cf9a09ee35d8e80d15409e3a97403ff7ffa674d93c"
     }
   ]
 }

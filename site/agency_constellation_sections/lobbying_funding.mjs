@@ -92,13 +92,16 @@ export function renderAgencyLobbyingFundingSection(entry, { agencyId = "" } = {}
     councilColumn(entry.council_funding, entry.as_of),
   ].filter(Boolean).join("");
   if (!columns) return "";
+  const browseHref = agencyId
+    ? `/browse/lobbying-awards/?agency=${encodeURIComponent(agencyId)}`
+    : "/browse/lobbying-awards/";
   return renderNodeSection({
     heading: "Lobbying filings and Council funding",
     headingId: "agency-lobbying-funding-heading",
     exportClass: "object_members",
     extraClass: "node-card civic-object-section agency-lobbying-funding",
     attrs: { id: "agency-lobbying-funding", "data-agency-lobbying-funding": "1" },
-    body: `<div class="agency-lobbying-funding-columns">${columns}</div>`,
+    body: `<div class="agency-lobbying-funding-columns">${columns}</div><p class="agency-lobbying-funding-browse"><a href="${esc(browseHref)}">Browse organizations with lobbying filings, awards and Council funding</a></p>`,
   });
 }
 
