@@ -6,6 +6,7 @@
 import "../tools/test_network.cjs";
 import assert from "node:assert/strict";
 import test from "node:test";
+import { fetchUntilOk } from "./helpers/fetch_until_ok.mjs";
 
 const PROCUREMENT_ID = "procurement:contract:CT107120258801626";
 const ROUTE = `/procurements/${encodeURIComponent(PROCUREMENT_ID)}`;
@@ -39,7 +40,8 @@ if (process.env.LIVE_PROCUREMENT_CANARY !== "1") {
   test("production procurement canary skipped without explicit opt-in", () => {});
 } else {
   test("production procurement route and exact identifier searches remain in parity", async () => {
-    const page = await fetch(`${BASE}${ROUTE}`, { headers: { Accept: "text/html" } });
+    // A fresh Pages deploy can answer 404 for a few seconds; re-fetch for up to ~60 s, then assert 200 as before.
+    const page = await fetchUntilOk(`${BASE}${ROUTE}`, { headers: { Accept: "text/html" } });
     assert.equal(page.status, 200);
     const html = await page.text();
     for (const href of [
