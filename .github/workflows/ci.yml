@@ -644,6 +644,9 @@ jobs:
       - name: Refresh exact-count assertion guard
         if: matrix.family == 'static-standards'
         run: node tools/check_refresh_exact_count_assertions.mjs
+      - name: Pages route table (wrangler deploy-time rules)
+        if: matrix.family == 'static-standards'
+        run: node tools/check_pages_routes.mjs site/_routes.json
       - name: Expiring beta flag contract
         if: matrix.family == 'static-standards'
         run: node tools/validate_beta_flags.mjs
