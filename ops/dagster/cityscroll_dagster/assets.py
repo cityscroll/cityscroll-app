@@ -1111,9 +1111,11 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
 
 @asset(
     group_name="contracts_awards",
-    deps=[warehouse_priority_acquire],
+    # The procurement cohort fetches the payments this step reads. A run without
+    # that cohort ignores the dependency.
+    deps=[warehouse_priority_acquire, "cohort_procurement"],
     retry_policy=COHORT_RETRY_POLICY,
-    description="Isolated Checkbook contracts, awards, and agency obligations cohort.",
+    description="Isolated Checkbook contracts, awards, and first-payment timing cohort.",
 )
 def cohort_contracts_awards(context: AssetExecutionContext) -> MaterializeResult:
     env = build_refresh_env()
@@ -1124,11 +1126,13 @@ def cohort_contracts_awards(context: AssetExecutionContext) -> MaterializeResult
             "Skipping redundant checkbook_contracts.mjs in cohort_contracts_awards; "
             "cohort_procurement owns Checkbook refresh in this run."
         )
+        # The retained payment file is ignored by Git and its receipt is committed,
+        # so they only match in a run that has just fetched the payments.
+        commands.append(["tools/build_first_payment_timing.mjs"])
     else:
         commands.append(["warehouse/scripts/checkbook_contracts.mjs", "--refresh", "--publish"])
     # Agency obligations are rebuilt by hand: their input is an operator's retained
     # law backfill, which no scheduled host has. Here it failed on every run.
-    commands.append(["tools/build_first_payment_timing.mjs"])
     summary = _run_cohort_builders(
         context,
         workspace,

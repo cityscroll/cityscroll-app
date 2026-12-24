@@ -9,6 +9,7 @@ from unittest.mock import patch
 from dagster import AssetKey, build_asset_context
 
 from cityscroll_dagster import assets
+from cityscroll_dagster.definitions import defs
 
 
 class _StubLog:
@@ -51,13 +52,20 @@ class CohortContractsAwardsDedupTest(unittest.TestCase):
         )
         self.assertTrue(any("Skipping redundant checkbook_contracts.mjs" in msg for msg in messages))
 
+    def test_payment_timing_is_built_after_the_payments_it_reads_are_fetched(self) -> None:
+        # The payment file is ignored by Git and its receipt is committed, so the
+        # sync at the start of a run leaves the newest file beside an old receipt.
+        parents = defs.resolve_asset_graph().get(AssetKey("cohort_contracts_awards")).parent_keys
+        self.assertIn(AssetKey("cohort_procurement"), parents)
+        commands, _ = self._run_with_mock_run("civic_meetings_refresh_job", None)
+        self.assertNotIn(["tools/build_first_payment_timing.mjs"], commands)
+
     def test_runs_checkbook_in_civic_meetings_refresh_job(self) -> None:
         commands, _ = self._run_with_mock_run("civic_meetings_refresh_job", None)
         self.assertEqual(
             commands,
             [
                 ["warehouse/scripts/checkbook_contracts.mjs", "--refresh", "--publish"],
-                ["tools/build_first_payment_timing.mjs"],
             ],
         )
 
