@@ -24,7 +24,7 @@ test("no third-party Clarity loader is present or configured", () => {
 test("no top-level site document or search shell loads Clarity", () => {
   const topLevel = topLevelSiteDocuments();
   const loading = documentsLoadingClarity();
-  assert.ok(topLevel.includes("site/privacy.html"));
+  assert.ok(!topLevel.includes("site/privacy.html"));
   assert.ok(topLevel.includes("site/index.html"));
   assert.deepEqual(loading, []);
 });

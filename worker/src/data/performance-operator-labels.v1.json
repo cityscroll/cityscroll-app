@@ -35,7 +35,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/about.html"
+      "owner_source_path": "site/pages_edge.mjs"
     },
     {
       "surface_id": "agency",
@@ -548,7 +548,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/changelog.html"
+      "owner_source_path": "site/pages_edge.mjs"
     },
     {
       "surface_id": "committee",
@@ -1358,7 +1358,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/standards.html"
+      "owner_source_path": "site/pages_edge.mjs"
     },
     {
       "surface_id": "vendor",

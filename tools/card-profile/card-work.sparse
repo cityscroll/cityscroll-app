@@ -206,7 +206,6 @@
 /site/_routes.json
 /site/_worker.js
 /site/abo_award_panel.mjs
-/site/about.html
 /site/action_link_health.js
 /site/action_location_keys.mjs
 /site/action_outcome_prompt.mjs
@@ -312,7 +311,6 @@
 /site/carto_basemap.mjs
 /site/ccrb_board_calendar.mjs
 /site/changelog-data.json
-/site/changelog.html
 /site/checkbook_passport_corroboration.mjs
 /site/city_record_coverage_view.mjs
 /site/city_record_id.mjs
@@ -797,7 +795,6 @@
 /site/preset_validation.mjs
 /site/preview_federated_form_factor.mjs
 /site/primary_document_view.mjs
-/site/privacy.html
 /site/process_conformance.mjs
 /site/procurement_alert_atom.mjs
 /site/procurement_browse_capability_index.mjs
@@ -996,7 +993,6 @@
 /site/staffing.js
 /site/staffing_agency_scope.mjs
 /site/staffing_surface.mjs
-/site/standards.html
 /site/stats.html
 /site/statutory_mandate_provision_join.mjs
 /site/story_signal_projection.mjs

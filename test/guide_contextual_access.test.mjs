@@ -25,22 +25,11 @@ import { renderCivicTimeLedgerPanel } from "../site/civic_time_ledger.mjs";
 import { renderGuideHome } from "../site/guide_view.mjs";
 import { loadGuide } from "../tools/build_guide_documents.mjs";
 
-const about = readFileSync(new URL("../site/about.html", import.meta.url), "utf8");
 const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 const home = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
 const search = readFileSync(new URL("../site/search/index.html", import.meta.url), "utf8");
 const i18n = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
 const workspace = readFileSync(new URL("../site/app/workspace.mjs", import.meta.url), "utf8");
-
-const ABOUT_ANCHORS = [
-  "context",
-  "past-patterns",
-  "staffing-list-establishment-formula",
-  "property-disposition-timing-formula",
-  "tax-lien-sale-predictions",
-  "zoning-base-rates",
-  "applicant-conditioned-ulurp",
-];
 
 function helpCount(html, topic) {
   const { href } = GUIDE_HELP[topic];
@@ -155,34 +144,15 @@ test("guide documents keep timeline-and-action primary nav and link Guide, Ask w
   assert.match(html, /class="ask-with-ai-link"/);
 });
 
-test("About keeps identity, independence, team, accessibility, feedback, and the cited anchors", () => {
-  assert.match(about, /CityScroll is independent/);
-  assert.match(about, /id="maintainers"/);
-  assert.match(about, /id="accessibility"/);
-  assert.match(about, /id="explore"/);
-  assert.match(about, /href="\/guide\/"/);
-  assert.match(about, /Send feedback/);
-  for (const id of ABOUT_ANCHORS) {
-    assert.match(about, new RegExp(`id="${id}"`));
-  }
-  assert.doesNotMatch(about, /class="(?:explore-grid|pattern-grid|pattern-card)"/);
-  assert.doesNotMatch(about, /10 days or fewer|All numbers come live/);
-  const narrative = [...about.matchAll(/<p[^>]*data-about-narrative[^>]*>(.*?)<\/p>/gs)]
-    .map(match => match[1].replace(/<[^>]*>/g, " ")).join(" ").trim().split(/\s+/);
-  assert.ok(narrative.length >= 200 && narrative.length <= 300, `${narrative.length} authored words`);
+test("the flags guide keeps the sections organization pages link to", () => {
   const destinations = ["what-each-note-counts", "patterns-from-past-records", "eligible-list-timing",
     "property-sale-timing", "tax-lien-progression", "zoning-case-history", "applicant-history"];
   const guide = readFileSync(new URL("../site/guide/understand/flags-and-historical-patterns/index.html", import.meta.url), "utf8");
-  for (const [index, id] of ABOUT_ANCHORS.entries()) {
-    const target = destinations[index];
-    assert.ok(about.includes(`class="legacy-target" id="${id}"><a href="/guide/understand/flags-and-historical-patterns/#${target}"`));
+  for (const target of destinations) {
     assert.ok(guide.includes(`id="${target}"`));
   }
   assert.match(guide, /10 days or fewer/);
   assert.match(guide, /saved source snapshots/);
-  assert.match(about, /rel="canonical" href="https:\/\/cityscroll.org\/about.html"/);
-  assert.match(about, /id="content-policy"/);
-  assert.doesNotMatch(about, /changelog\.html/i);
 });
 
 test("README stays an entry point and sends walkthroughs to the guide", () => {

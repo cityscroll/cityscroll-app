@@ -184,12 +184,11 @@ test("first_class_refresh tier1 scope isolates procurement artifacts from Tier-2
 test("live_url_smoke --skip-meetings omits Tier-2 meeting targets for Pages deploy smoke", () => {
   const withMeetings = targetsFromCli({ baseUrl: "https://abc123.cityscroll.pages.dev", skipMeetings: false });
   const withoutMeetings = targetsFromCli({ baseUrl: "https://abc123.cityscroll.pages.dev", skipMeetings: true });
-  assert.ok(withMeetings.length > 2);
+  assert.ok(withMeetings.length > withoutMeetings.length);
   assert.deepEqual(
     withoutMeetings.map((t) => t.url),
     [
       "https://abc123.cityscroll.pages.dev/",
-      "https://abc123.cityscroll.pages.dev/about.html",
     ],
   );
 });

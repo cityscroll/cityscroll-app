@@ -14,12 +14,9 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE_ROOT = ROOT / "site"
 PAGES = [
     "index.html",
-    "about.html",
     "data.html",
     "stats.html",
     "api.html",
-    "changelog.html",
-    "standards.html",
 ]
 LANGUAGES = ["es", "zh-Hans", "ru", "bn", "ht", "ko", "fr", "pl", "ar", "ur"]
 SVG_NS = "{http://www.w3.org/2000/svg}"

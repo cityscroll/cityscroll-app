@@ -416,11 +416,6 @@ export const PAGES_DEV_TARGETS = Object.freeze([
     url: "https://cityscroll.pages.dev/",
     marker: CONTENT_MARKER,
   },
-  {
-    id: "pages-dev-about",
-    url: "https://cityscroll.pages.dev/about.html",
-    marker: CONTENT_MARKER,
-  },
 ]);
 
 /**
@@ -1005,9 +1000,10 @@ export function targetsFromCli(opts) {
   }
   if (opts.baseUrl) {
     const base = String(opts.baseUrl).replace(/\/+$/, "");
+    // Organization pages are served outside this repository. A deployment
+    // hostname only proves the files this build uploaded.
     const baseTargets = [
       { id: "base-apex", url: `${base}/`, marker: CONTENT_MARKER },
-      { id: "base-about", url: `${base}/about.html`, marker: CONTENT_MARKER },
     ];
     if (opts.skipMeetings) return baseTargets;
     return [
@@ -1057,7 +1053,7 @@ Options:
   --interval-ms N
   --request-timeout-ms N
   --set NAME                      Named target set: ${TARGET_SET_NAMES.join(", ")}
-  --base-url https://host.example Probe / and /about.html on one host
+  --base-url https://host.example Probe / on one host
   --url https://host.example/path Probe an explicit URL (repeatable)
   --with-journey / --skip-journey Post-flip HUMAN-PATH JOURNEY (default: on for post-flip)
   --named-checks-only             Run only post-flip named operational checks (no URL matrix)

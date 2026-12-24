@@ -28,7 +28,7 @@ from i18n_fixtures import install_routes  # noqa: E402
 
 BASE = os.environ.get("CROL_BASE", "http://localhost:8000/")
 # Site root `/` is the Near You shell; the topic SPA (civic-object tabs) is index.html.
-PAGES = ["index.html", "about.html", "data.html", "stats.html", "api.html", "changelog.html", "standards.html", "near-you/index.html", "following/index.html"]  # Source: public site/ pages.
+PAGES = ["index.html", "data.html", "stats.html", "api.html", "near-you/index.html", "following/index.html"]  # Source: public site/ pages.
 TABS = [
     ("people", '.tabbtn[data-tab="people"]'),
     ("land", '.tabbtn[data-tab="land"]'),

@@ -10,10 +10,6 @@
       "path": "site/contextual_ux_feedback_prompt.mjs"
     },
     {
-      "id": "cx-03-past-task-feedback-form",
-      "path": "site/about.html"
-    },
-    {
       "id": "cx-03-past-task-feedback-contract",
       "path": "test/contextual_ux_feedback_prompt.test.mjs"
     },

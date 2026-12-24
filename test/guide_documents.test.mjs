@@ -838,7 +838,7 @@ test("a link to a fragment another page does not render fails the build", () => 
   const named = [...documents].map(([path, html]) => [
     path,
     path.endsWith("explore-housing-across-city-records/index.html")
-      ? html.replace("</main>", '<a href="/about/#a-section-that-does-not-exist">Read more</a></main>')
+      ? html.replace("</main>", '<a href="/api.html#a-section-that-does-not-exist">Read more</a></main>')
       : html,
   ]);
   const failures = internalLinkFailures(named, articles);

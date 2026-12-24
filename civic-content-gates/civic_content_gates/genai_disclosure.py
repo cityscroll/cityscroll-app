@@ -13,11 +13,16 @@ from . import _util
 def check(site_root: Path, about_page: str = "about.html") -> list[str]:
     site_root = Path(site_root)
     failures = []
-    about = (site_root / about_page).read_text(encoding="utf-8")
+    about_path = site_root / about_page
+    # The public About document is served outside this repository.
+    if not about_path.is_file():
+        about = ""
+    else:
+        about = about_path.read_text(encoding="utf-8")
 
-    if 'data-i18n="about_h_content"' not in about:
+    if about and 'data-i18n="about_h_content"' not in about:
         failures.append(f"{about_page}: missing the \"About our content\" section (about_h_content)")
-    if 'data-i18n-html="about_p_content_html"' not in about:
+    if about and 'data-i18n-html="about_p_content_html"' not in about:
         failures.append(f"{about_page}: missing the content-disclosure paragraph (about_p_content_html)")
 
     strings = _util.load_strings(site_root)

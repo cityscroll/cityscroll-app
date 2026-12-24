@@ -588,13 +588,13 @@ if [[ "$RUN_READING_LEVEL" == "1" ]]; then
   if ! command -v readable-or-else >/dev/null 2>&1; then
     run_and_fail python3 -m pip install git+https://github.com/jimdc/readable-or-else.git
   fi
-  # Human-authored landing/about pages (start/index.html, about.html) are exempt from mechanical FK gating.
+  # Human-authored landing pages (start/index.html) are exempt from mechanical FK gating.
   run_and_fail python3 test/standards/reading_level.py \
     --root site \
     --mode ratchet \
     --baseline site/reading-level-baseline.json \
     --format gh-annotations \
-    api.html changelog.html data.html index.html stats.html standards.html
+    api.html data.html index.html stats.html
   run_and_fail python3 test/standards/reading_level.py \
     --root site \
     --max-grade 7 \

@@ -229,7 +229,6 @@ test("named smoke target sets: pages-dev and post-flip are selectable and dorman
   const pagesDevUrls = PAGES_DEV_TARGETS.map((t) => t.url);
   assert.deepEqual(pagesDevUrls, [
     "https://cityscroll.pages.dev/",
-    "https://cityscroll.pages.dev/about.html",
   ]);
 
   const postFlipUrls = POST_FLIP_TARGETS.map((t) => t.url);
@@ -264,7 +263,6 @@ test("targetsFromCli selects named sets; --url and --base-url still take precede
     fromBase.map((t) => t.url),
     [
       "https://cityscroll.pages.dev/",
-      "https://cityscroll.pages.dev/about.html",
       ...CANONICAL_MEETING_TARGETS.map(({ meetingId }) => `https://cityscroll.pages.dev/meetings/${encodeURIComponent(meetingId)}/`),
     ],
   );
@@ -514,7 +512,7 @@ test("smoke resolves both families once per host and asserts the published pages
   const fixture = siteFetch();
   const result = await runSmoke({ targets: targetsFromCli({ baseUrl: BASE }), fetchImpl: fixture.fetchImpl, timeoutMs: 0 });
   assert.equal(result.ok, true, result.failures.join("\n"));
-  assert.equal(result.results.length, 4);
+  assert.equal(result.results.length, 3);
   assert.equal(fixture.requests.filter((url) => url === `${BASE}${MEETING_READ_MODEL_PATH}`).length, 1);
   assert.ok(!fixture.requests.some((url) => url.includes("artifact-manifest") || url.includes("/data/objects/")));
   assert.deepEqual(result.results.filter((item) => item.meetingId).map((item) => item.meetingId), [rows[2].meeting_id, rows[1].meeting_id]);

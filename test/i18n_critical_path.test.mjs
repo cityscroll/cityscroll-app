@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SITE = path.join(ROOT, "site");
-const PAGES = ["index.html", "about.html", "data.html", "stats.html", "api.html", "changelog.html", "standards.html"];
+const PAGES = ["index.html", "data.html", "stats.html", "api.html"];
 const BLOCKING_BUDGET = 25 * 1024;
 
 function run(args, cwd) {

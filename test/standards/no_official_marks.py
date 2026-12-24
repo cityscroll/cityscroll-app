@@ -52,7 +52,7 @@ SELF_CLAIM = re.compile(
 EXTERNAL_DS = re.compile(r"designsystem\.nyc|nyc\s+digital\s+design\s+system", re.IGNORECASE)
 
 SVG_IMAGE = re.compile(r"<image\b", re.IGNORECASE)
-DISCLAIMER_PAGE = SITE / "about.html"
+DISCLAIMER_PAGE = SITE / "guide" / "index.html"
 
 
 TEXT_SUFFIXES = {".html", ".md", ".mjs", ".js", ".css", ".json", ".txt"}
@@ -102,7 +102,7 @@ def main() -> None:
     # 3: disclaimer present.
     about = DISCLAIMER_PAGE.read_text(encoding="utf-8")
     if not re.search(r"unofficial|independent", about, re.IGNORECASE):
-        failures.append("about.html: unofficial/independent disclaimer text is missing")
+        failures.append("guide/index.html: unofficial/independent disclaimer text is missing")
 
     # 4: self-claims and external design-system attribution across shipped text.
     for path in iter_text_files():

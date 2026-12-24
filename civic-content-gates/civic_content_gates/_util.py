@@ -8,12 +8,9 @@ from typing import Iterable, Optional, Sequence
 
 DEFAULT_PAGES = (
     "index.html",
-    "about.html",
     "data.html",
     "stats.html",
     "api.html",
-    "changelog.html",
-    "standards.html",
 )
 
 

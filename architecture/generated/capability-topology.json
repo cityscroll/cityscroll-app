@@ -3405,9 +3405,10 @@
       {
         "surface_id": "about",
         "route_family": "information-about",
-        "disposition": "standalone_link",
-        "render_owner": "site/about.html",
-        "ai_entry": "backhome"
+        "disposition": "justified_omission",
+        "render_owner": "site/pages_edge.mjs",
+        "ai_entry": "",
+        "omission_reason": "Served outside this repository."
       },
       {
         "surface_id": "api-guide",
@@ -3454,16 +3455,18 @@
       {
         "surface_id": "changelog",
         "route_family": "information-changelog",
-        "disposition": "standalone_link",
-        "render_owner": "site/changelog.html",
-        "ai_entry": "body"
+        "disposition": "justified_omission",
+        "render_owner": "site/pages_edge.mjs",
+        "ai_entry": "",
+        "omission_reason": "Served outside this repository."
       },
       {
         "surface_id": "standards",
         "route_family": "information-standards",
-        "disposition": "standalone_link",
-        "render_owner": "site/standards.html",
-        "ai_entry": "body"
+        "disposition": "justified_omission",
+        "render_owner": "site/pages_edge.mjs",
+        "ai_entry": "",
+        "omission_reason": "Served outside this repository."
       },
       {
         "surface_id": "agency",

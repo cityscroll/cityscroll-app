@@ -479,20 +479,7 @@ def assert_no_js(browser, label: str, size: dict) -> list[dict]:
                 "passed": bool(ok),
             }
         )
-        page.goto(BASE + "about.html", timeout=30000)
-        about = page.content()
-        about_ok = "use-with-ai" in about
-        step("OK" if about_ok else "FAIL", f"{label} no-JS about still links to introduction")
-        captures.append(
-            {
-                "case": "discovery-no-javascript-about",
-                "route": "/about.html",
-                "viewport": viewport_payload(size=size),
-                "assertion": "No-JavaScript about page still links to the assistant introduction.",
-                "render_sha256": main_render_hash(page),
-                "passed": bool(about_ok),
-            }
-        )
+
     finally:
         context.close()
     return captures

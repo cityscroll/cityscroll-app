@@ -54,7 +54,7 @@ from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).parents[2]
 SITE_ROOT = ROOT / "site"
-PAGES = ["index.html", "about.html", "data.html", "stats.html", "api.html", "changelog.html", "standards.html"]
+PAGES = ["index.html", "data.html", "stats.html", "api.html"]
 I18N_SOURCES = ["i18n.js"] + sorted(
     str(pathlib.Path(p).relative_to(SITE_ROOT)) for p in glob.glob(str(SITE_ROOT / "i18n/lang/*.js"))
 )

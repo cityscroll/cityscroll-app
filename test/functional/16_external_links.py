@@ -167,38 +167,8 @@ with sync_playwright() as pw:
 
     browser.close()
 
-    # --- Broadened case (crol-extlinks2-y8): About's Open Contracting guide opens in a new
-    # tab too — BEFORE this ruling it was the gate's own "stays same-tab" negative control;
-    # AFTER, every external destination gets the same treatment as City Record/PASSPort. -----
-    browser = pw.chromium.launch()
-    page2 = browser.new_context().new_page()
-    page2.goto(f"{BASE}about.html", wait_until="domcontentloaded", timeout=30000)
-    about_link = page2.locator('a[href*="open-contracting.org"]').first
-    wait_for_locator(about_link, label="About Open Contracting link")
-    info = about_link.evaluate("""el => ({
-        target: el.getAttribute("target"),
-        rel: el.getAttribute("rel"),
-        srText: (el.querySelector(".sr-only") || {}).textContent || null,
-    })""")
-    if info["target"] != "_blank":
-        failures.append(f'about.html\'s Open Contracting guide: target={info["target"]!r}, want '
-                         '"_blank" (crol-extlinks2-y8 broadened the new-tab rule to every '
-                         "external destination)")
-    elif not info["rel"] or "noopener" not in info["rel"] or "noreferrer" not in info["rel"]:
-        failures.append(f"about.html's Open Contracting guide: rel={info['rel']!r}, want noopener+noreferrer")
-    elif not info["srText"] or not info["srText"].strip():
-        failures.append("about.html's Open Contracting guide: no accessible new-tab marking (.sr-only child)")
-    else:
-        step("OK", "about.html's Open Contracting guide opens in a new tab (crol-extlinks2-y8)", f"rel={info['rel']!r}")
-
-    # --- Control: an in-app hash link on the same page must NOT acquire target="_blank" ----
-    home_target2 = page2.locator('a.backhome[href="index.html"]').first.get_attribute("target")
-    if home_target2 is not None:
-        failures.append(f'about.html\'s "Back to CityScroll" link acquired target={home_target2!r} '
-                         "— in-app/own navigation must keep replacing the current tab")
-    else:
-        step("OK", 'about.html\'s "Back to CityScroll" link stays same-tab (own resource)', "target=None")
-    browser.close()
+    # About is served outside this repository, so this built site no longer hosts
+    # that document. The same new-tab rule is checked on the pages above.
 
     # --- Control: CityScroll's own api.cityscroll.org link must NOT acquire target="_blank" --
     # (crol-extlinks2-y8: own resources are the only exemption from the blanket new-tab rule)

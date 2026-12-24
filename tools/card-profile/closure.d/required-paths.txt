@@ -835,7 +835,6 @@ site/zap_action_labels.mjs
 site/zoning_hearing_calendar.mjs
 test/abo_award_panel.test.mjs
 test/abo_awards_residual.test.mjs
-test/about_page_reform.test.mjs
 test/action-rail.test.mjs
 test/action_link_integrity.test.mjs
 test/action_outcome_prompt.test.mjs
@@ -1499,7 +1498,6 @@ test/staffing_exams_serve_gate.test.mjs
 test/staffing_interaction_grammar.test.mjs
 test/staffing_list_prediction.test.mjs
 test/stale_name_guard.test.mjs
-test/standards_self_conformance.test.mjs
 test/statutory_mandate_provision_join.test.mjs
 test/story_signal_projection.test.mjs
 test/story_signal_reader_copy.test.mjs
