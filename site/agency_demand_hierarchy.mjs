@@ -418,6 +418,7 @@ export function buildAgencyDemandHierarchy({
   agencyHistory,
   firstPaymentTiming = null,
   awardNotices = null,
+  smallPurchases = null,
   crosswalk = {},
   generatedAt = null,
 } = {}) {
@@ -438,6 +439,12 @@ export function buildAgencyDemandHierarchy({
   const payAvailable = Array.isArray(payAgencies);
   const awardList = awardRowsFromSource(awardNotices);
   const awardsAvailable = Array.isArray(awardList);
+  const smallPurchasesAvailable = Boolean(smallPurchases?.available && Array.isArray(smallPurchases?.agencyRows));
+  const smallPurchasesByAgency = new Map(
+    smallPurchasesAvailable
+      ? smallPurchases.agencyRows.map((entry) => [entry.agency_id, entry.marker])
+      : [],
+  );
 
   const openAsOfDay = validDay(openSolicitations.open_as_of)
     || extractIsoDay(openSolicitations.generated_at)
@@ -725,7 +732,14 @@ export function buildAgencyDemandHierarchy({
     agencies_with_open_without_standing: 0,
     agencies_with_planned: 0,
     awards_24m: null,
+    small_purchases: null,
   };
+  let smallMatchedContracts = 0;
+  let smallMatchedCount = 0;
+  let smallMatchedAgencies = 0;
+  const smallMatchedByMethod = smallPurchasesAvailable
+    ? Object.fromEntries((smallPurchases.totals?.method_labels || []).map((label) => [label, 0]))
+    : null;
 
   const agencies = [...rows.values()]
     .sort((left, right) => (left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
@@ -793,6 +807,15 @@ export function buildAgencyDemandHierarchy({
       if (openTotal > 0) totals.agencies_with_open += 1;
       if (openClosingTotal > 0) totals.agencies_with_open_without_standing += 1;
       if (planned.total > 0) totals.agencies_with_planned += 1;
+      const smallMarker = smallPurchasesAvailable ? smallPurchasesByAgency.get(row.id) || null : null;
+      if (smallMarker) {
+        smallMatchedAgencies += 1;
+        smallMatchedContracts += smallMarker.contracts;
+        smallMatchedCount += smallMarker.count;
+        for (const [label, n] of Object.entries(smallMarker.by_method || {})) {
+          if (Object.hasOwn(smallMatchedByMethod, label)) smallMatchedByMethod[label] += n;
+        }
+      }
       return {
         agency_id: row.id,
         name: label,
@@ -817,6 +840,7 @@ export function buildAgencyDemandHierarchy({
         pay_n: row.pay_n,
         pay_median_n: row.pay_median_n,
         awards_24m: awardsSummary,
+        ...(smallMarker ? { small_purchases: smallMarker } : {}),
       };
     });
 
@@ -839,6 +863,16 @@ export function buildAgencyDemandHierarchy({
       notices_with_category: totalAwardsWithCategory,
       by_discipline: sortedObject(totalAwardsByDiscipline),
       by_category: sortedObject(Object.fromEntries(totalAwardsByCategory.entries())),
+    };
+  }
+  if (smallPurchasesAvailable) {
+    totals.small_purchases = {
+      ...smallPurchases.totals,
+      contracts: smallMatchedContracts,
+      count: smallMatchedCount,
+      share: smallMatchedContracts ? Math.round((smallMatchedCount / smallMatchedContracts) * 10000) / 10000 : 0,
+      agencies: smallMatchedAgencies,
+      by_method: sortedObject(smallMatchedByMethod),
     };
   }
 
@@ -924,6 +958,18 @@ export function buildAgencyDemandHierarchy({
       amount_basis: AWARD_HISTORY_AMOUNT_BASIS,
       amount_label: AWARD_HISTORY_AMOUNT_LABEL,
     },
+    ...(smallPurchases
+      ? {
+          small_purchases: smallPurchasesAvailable
+            ? {
+                ...smallPurchases.source,
+                contracts: smallMatchedContracts,
+                small_purchases: smallMatchedCount,
+                agencies: smallMatchedAgencies,
+              }
+            : smallPurchases.source,
+        }
+      : {}),
   };
 
   const payload = {
@@ -935,6 +981,7 @@ export function buildAgencyDemandHierarchy({
     as_of: asOf,
     discipline_names: [...DISCIPLINES],
     standing_list_rule: STANDING_LIST_RULE,
+    ...(smallPurchases?.rule ? { small_purchase_rule: smallPurchases.rule } : {}),
     normalization: {
       reviewed_plan_aliases: sortedObject(REVIEWED_PLAN_CODE_ALIASES),
       plan_code_to_agency: sortedObject(

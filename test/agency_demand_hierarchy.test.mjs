@@ -583,3 +583,90 @@ test("committed inputs reconcile standing lists and show Creative & Media awards
     .sort((left, right) => right.count - left.count || right.amount - left.amount);
   assert.equal(creativeByAgency[0].id, "health-and-mental-hygiene");
 });
+
+test("small purchase marker lists verified Checkbook labels, covers this FY and last, and omits agencies with no rows", async () => {
+  const {
+    SMALL_PURCHASE_METHOD_LABELS,
+    summarizeSmallPurchases,
+  } = await import("../tools/lib/checkbook_award_methods.mjs");
+
+  const resolve = createAgencyResolver({ crosswalk: CROSSWALK, history: HISTORY, planIndex: PLAN_INDEX });
+  const sampleRows = [
+    { agency: "Department of Parks and Recreation", registration_fiscal_year: 2027, award_method: "SMALL PURCHASE - WRITTEN" },
+    { agency: "Department of Parks and Recreation", registration_fiscal_year: 2027, award_method: "SMALL PURCHASE - UNDER $5,000" },
+    { agency: "Department of Parks and Recreation", registration_fiscal_year: 2026, award_method: "M/WBE SMALL PURCHASE" },
+    { agency: "Department of Parks and Recreation", registration_fiscal_year: 2026, award_method: "COMPETITIVE SEALED BIDDING" },
+    { agency: "Department of Parks and Recreation", registration_fiscal_year: 2025, award_method: "SMALL PURCHASE - WRITTEN" },
+    { agency: "Fire Department", registration_fiscal_year: 2027, award_method: "COMPETITIVE SEALED BIDDING" },
+    { agency: "Brooklyn Community Board # 14", registration_fiscal_year: 2027, award_method: "SMALL PURCHASE - WRITTEN" },
+  ];
+  const summary = summarizeSmallPurchases({
+    rows: sampleRows,
+    snapshotDate: "2026-12-10",
+    generatedAt: "2026-12-10T22:24:26.058Z",
+    resolveAgency: resolve,
+  });
+  const built = buildFixture({ smallPurchases: summary });
+
+  assert.deepEqual(built.small_purchase_rule.method_labels, [...SMALL_PURCHASE_METHOD_LABELS]);
+  assert.deepEqual(built.sources.small_purchases.method_labels, [
+    "M/WBE SMALL PURCHASE",
+    "SMALL PURCHASE - UNDER $5,000",
+    "SMALL PURCHASE - WRITTEN",
+  ]);
+  assert.equal(built.sources.small_purchases.snapshot_date, "2026-12-10");
+  assert.deepEqual(built.sources.small_purchases.fiscal_years, [2026, 2027]);
+  assert.equal(built.totals.small_purchases.contracts, 5);
+  assert.equal(built.totals.small_purchases.count, 3);
+  assert.equal(built.totals.small_purchases.share, 0.6);
+  assert.equal(built.totals.small_purchases.source_date, "2026-12-10");
+
+  const parks = built.agencies.find((agency) => agency.agency_id === "parks-and-recreation");
+  assert.equal(parks.small_purchases.contracts, 4);
+  assert.equal(parks.small_purchases.count, 3);
+  assert.equal(parks.small_purchases.share, 0.75);
+
+  const fire = built.agencies.find((agency) => agency.agency_id === "fire-department");
+  assert.equal(fire.small_purchases.contracts, 1);
+  assert.equal(fire.small_purchases.count, 0);
+  assert.equal(fire.small_purchases.share, 0);
+
+  // Agencies with no Checkbook rows in the window are omitted, not shown as zero.
+  const oath = built.agencies.find((agency) => agency.agency_id === "administrative-trials-and-hearings");
+  assert.equal(Object.hasOwn(oath, "small_purchases"), false);
+  const oti = built.agencies.find((agency) => agency.agency_id === "information-technology-and-telecommunications");
+  assert.equal(Object.hasOwn(oti, "small_purchases"), false);
+});
+
+test("committed hierarchy carries Checkbook small-purchase shares within the byte bound and omits unmeasured agencies", () => {
+  const built = buildFromRoot(ROOT);
+  assert.equal(built.sources.small_purchases.state, "available");
+  assert.deepEqual(built.small_purchase_rule.method_labels, [
+    "M/WBE SMALL PURCHASE",
+    "SMALL PURCHASE - UNDER $5,000",
+    "SMALL PURCHASE - WRITTEN",
+  ]);
+  assert.equal(built.sources.small_purchases.fiscal_years.length, 2);
+  assert.ok(built.sources.small_purchases.snapshot_date);
+  assert.ok(built.totals.small_purchases.contracts > 10000);
+  assert.ok(built.totals.small_purchases.count > 5000);
+
+  const withRows = built.agencies.filter((agency) => Object.hasOwn(agency, "small_purchases"));
+  const withoutRows = built.agencies.filter((agency) => !Object.hasOwn(agency, "small_purchases"));
+  assert.ok(withRows.length >= 40);
+  assert.ok(withoutRows.length > 0);
+  assert.equal(withRows.length, built.totals.small_purchases.agencies);
+  assert.equal(
+    withRows.reduce((sum, agency) => sum + agency.small_purchases.contracts, 0),
+    built.totals.small_purchases.contracts,
+  );
+  assert.equal(
+    withRows.reduce((sum, agency) => sum + agency.small_purchases.count, 0),
+    built.totals.small_purchases.count,
+  );
+  for (const agency of withRows) {
+    assert.ok(agency.small_purchases.contracts > 0, agency.agency_id);
+    assert.ok(agency.small_purchases.share >= 0 && agency.small_purchases.share <= 1, agency.agency_id);
+  }
+  assert.ok(Buffer.byteLength(serializeAgencyDemandHierarchy(built), "utf8") <= AGENCY_DEMAND_HIERARCHY_MAX_BYTES);
+});
