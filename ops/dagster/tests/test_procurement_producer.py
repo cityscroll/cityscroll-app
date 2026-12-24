@@ -521,6 +521,7 @@ class OptionalRefreshTest(unittest.TestCase):
                 Path(_flag(argv, "--receipt-out")).write_text(json.dumps({
                     "status": receipt_status, "commands": [{"status": receipt_status}],
                 }), encoding="utf-8")
+                return StepResult(command=list(argv), returncode=0, duration_s=0.01, stdout_tail="", stderr_tail="")
 
             with (
                 mock.patch.dict(os.environ, env, clear=True),
@@ -544,7 +545,9 @@ class OptionalRefreshTest(unittest.TestCase):
                     with self.assertRaises(Failure) as gap:
                         assets.r2_gap_refresh(context)
                     metadata = {name: value.value for name, value in gap.exception.metadata.items()}
-                    self.assertEqual(metadata, {"status": "gap", "step": step, "reason": reason})
+                    self.assertEqual({key: metadata[key] for key in ("status", "step", "reason")},
+                                     {"status": "gap", "step": step, "reason": reason})
+                    self.assertEqual("failed_commands" in metadata, mode == "partial")
                     self.assertFalse(gap.exception.allow_retries)
                     self.assertNotIn("tools/publish_data_release.mjs", calls)
                     self.assertEqual(pointer.read_bytes(), verified)
@@ -586,6 +589,7 @@ class OptionalRefreshTest(unittest.TestCase):
                 cached_before.append((staging / "cached.json").exists())
                 (staging / "cached.json").write_text("{}", encoding="utf-8")
                 Path(_flag(argv, "--receipt-out")).write_text(json.dumps({"status": "partial"}), encoding="utf-8")
+                return StepResult(command=list(argv), returncode=0, duration_s=0.01, stdout_tail="", stderr_tail="")
 
             with (
                 mock.patch.dict(os.environ, env, clear=True),

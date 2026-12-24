@@ -73,6 +73,7 @@ class OptionalRefreshContractTest(unittest.TestCase):
         self.commands: list[list[str]] = []
         self.receipt = {"status": "succeeded", "commands": [{"status": "succeeded"}]}
         self.document_summary: dict | None = None
+        self.refresh_stderr = ""
 
     def _execute(self, argv, *, cwd, timeout_s, **kwargs):
         self.commands.append(list(argv))
@@ -95,7 +96,8 @@ class OptionalRefreshContractTest(unittest.TestCase):
             Path(_flag(argv, "--receipt-out")).write_text(
                 json.dumps({"datasets": [{"dataset_id": dataset_id} for dataset_id in sorted(ids)]}), encoding="utf-8",
             )
-        return StepResult(command=list(argv), returncode=0, duration_s=0.01, stdout_tail="", stderr_tail="")
+        stderr = self.refresh_stderr if argv[1] == "tools/first_class_refresh.mjs" else ""
+        return StepResult(command=list(argv), returncode=0, duration_s=0.01, stdout_tail="", stderr_tail=stderr)
 
     def _refresh(self):
         context = build_asset_context()
@@ -186,6 +188,23 @@ class OptionalRefreshContractTest(unittest.TestCase):
         self.assertEqual(raised.exception.metadata["step"].value, "refresh")
         self.assertEqual(self.published, [])
         self.assertFalse((self.scratch / "active").exists())
+
+    def test_an_incomplete_refresh_names_each_command_that_failed_and_why(self) -> None:
+        self.receipt = {"status": "partial", "commands": [
+            {"command": ["node", "tools/list.mjs"], "status": "succeeded", "exit_code": 0},
+            {"command": ["node", "tools/read.mjs", "--out", "x"], "status": "failed", "exit_code": 1, "reason": None},
+            {"command": ["node", "tools/build.mjs"], "status": "skipped", "blocked_by": "acquisition"},
+            {"command": ["node", "tools/slow.mjs"], "status": "failed", "exit_code": None, "reason": "deadline"},
+        ]}
+        self.refresh_stderr = "Error: the reader is not available\n"
+        with self.assertRaises(Failure) as raised:
+            self._refresh()
+        metadata = {name: value.value for name, value in raised.exception.metadata.items()}
+        self.assertEqual(metadata["failed_commands"], (
+            "tools/read.mjs failed (exit 1); tools/build.mjs skipped (waiting on acquisition); tools/slow.mjs failed (deadline)"
+        ))
+        self.assertIn("the reader is not available", metadata["output_tail"])
+        self.assertIn("tools/read.mjs failed (exit 1)", raised.exception.description)
 
     def test_the_published_step_names_the_document_reader_the_refresh_used(self) -> None:
         self.document_summary = {"document_reader": {"name": "outside-reader", "version": "4", "source": "external"}}
