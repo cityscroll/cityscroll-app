@@ -961,3 +961,74 @@ test("the 12:00 schedule runs PASSPort once and the delivery schedules do not", 
   await context.worker.runScheduled({ cron: "0 10 * * *" }, env, ctx);
   assert.equal(calls.includes("ingestPassportPublic"), false);
 });
+
+test("when the publisher's Last-Modified is newer than the stored copy, ingest bypasses stale edge caches and refreshes", async () => {
+  const STALE_STAMP = "Sat, 19 Dec 2026 05:37:01 GMT";
+  const FRESH_STAMP = "Tue, 22 Dec 2026 05:37:01 GMT";
+  const DAY1_INGEST = "2026-12-19T12:00:00.000Z";
+  const DAY4_INGEST = "2026-12-22T12:00:00.000Z";
+  const STALE_RFX = [
+    "49001", "BPM-49001", "", "Professional Services", "00226P0001",
+    "TOD Graphic Design Consultant", "Department of City Planning",
+    "Planned", "12/20/2026", "01/20/2027", "Design Services", "RFP",
+  ];
+  const FRESH_RFX = [
+    "49001", "BPM-49001", "", "Professional Services", "00226P0001",
+    "TOD Graphic Design Consultant", "Department of City Planning",
+    "Released", "12/20/2026", "01/20/2027", "Design Services", "RFP",
+  ];
+
+  // Simulate a Worker edge cache keyed by full URL: once Day 1 caches a .js
+  // response without origin Cache-Control, a later ingest only sees the
+  // publisher's newer Last-Modified if it sends no-cache headers and a fresh
+  // cache-keyed URL.
+  const { sqlite, DB } = database();
+  const edgeCache = new Map();
+  let originStamp = STALE_STAMP;
+  let originRfx = STALE_RFX;
+  const seen = [];
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url, init = {}) => {
+    const key = String(url);
+    const headers = new Headers(init.headers || {});
+    seen.push({ url: key, cacheControl: headers.get("cache-control"), pragma: headers.get("pragma") });
+    const revalidating = /no-cache/i.test(headers.get("cache-control") || "");
+    if (!revalidating && edgeCache.has(key)) {
+      const cached = edgeCache.get(key);
+      return new Response(cached.body, { status: 200, headers: { "last-modified": cached.stamp } });
+    }
+    const isContract = key.includes("contractData");
+    const body = isContract
+      ? `var public_ctr_data = ${JSON.stringify([CONTRACT])};`
+      : `var public_rfx_data = ${JSON.stringify([originRfx])};`;
+    const entry = { body, stamp: originStamp };
+    edgeCache.set(key, entry);
+    return new Response(entry.body, { status: 200, headers: { "last-modified": entry.stamp } });
+  };
+  try {
+    const day1 = await ingestPassportPublic({ DB }, { now: DAY1_INGEST });
+    assert.equal(day1.ok, true);
+    assert.equal(day1.last_modified.rfx, STALE_STAMP);
+    assert.equal(sqlite.prepare("SELECT rfx_status FROM passport_rfx WHERE rfp_id = '49001'").get().rfx_status, "Planned");
+
+    // Publisher replaces the daily file with a newer Last-Modified.
+    originStamp = FRESH_STAMP;
+    originRfx = FRESH_RFX;
+
+    const day4 = await ingestPassportPublic({ DB }, { now: DAY4_INGEST });
+    assert.equal(day4.ok, true);
+    assert.equal(day4.last_modified.rfx, FRESH_STAMP);
+    assert.equal(day4.last_modified.contracts, FRESH_STAMP);
+  } finally {
+    globalThis.fetch = original;
+  }
+  const meta = metaOf(sqlite);
+  assert.equal(JSON.parse(meta.last_modified).rfx, FRESH_STAMP);
+  assert.equal(sqlite.prepare("SELECT rfx_status FROM passport_rfx WHERE rfp_id = '49001'").get().rfx_status, "Released");
+  assert.equal(seen.length, 4);
+  const rfxUrls = seen.filter((entry) => entry.url.includes("rfxData")).map((entry) => entry.url);
+  assert.notEqual(rfxUrls[0], rfxUrls[1]);
+  assert.ok(seen.every((entry) => /no-cache/i.test(entry.cacheControl || "")));
+  assert.ok(seen.every((entry) => /no-cache/i.test(entry.pragma || "")));
+  sqlite.close();
+});

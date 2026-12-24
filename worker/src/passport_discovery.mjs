@@ -7,7 +7,9 @@ import { buildEpinIndex, joinPinToEpin, normId } from "./lib/passport_join.mjs";
 import { passportPublicOfficialSource } from "./lib/passport_parse.mjs";
 import {
   ensurePassportSchema,
+  parsePassportLastModifiedMeta,
   passportIngestIsStale,
+  passportSourceIsStale,
   passportSourceSystemId,
   readPassportIngestMeta,
 } from "./passport.mjs";
@@ -83,21 +85,21 @@ function validLimit(limit) {
 
 function sourceFromMeta(meta) {
   const ingestedAt = meta?.ingested_at ? String(meta.ingested_at) : null;
-  let stamp = null;
-  const raw = meta?.last_modified;
-  if (raw) {
-    try {
-      const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-      stamp = parsed?.rfx ? String(parsed.rfx) : null;
-    } catch {
-      stamp = null;
-    }
-  }
+  const stamp = parsePassportLastModifiedMeta(meta?.last_modified).rfx;
   return {
     system: PASSPORT_DISCOVERY_SOURCE,
     ingested_at: ingestedAt,
     source_timestamp: stamp || ingestedAt,
   };
+}
+
+function publisherStampFromMeta(meta, override = null) {
+  if (override) return String(override);
+  const raw = meta?.publisher_last_modified;
+  if (!raw) return null;
+  const parsed = parsePassportLastModifiedMeta(raw);
+  if (parsed.rfx) return parsed.rfx;
+  return typeof raw === "string" && !raw.trim().startsWith("{") ? raw : null;
 }
 
 function responseBody({
@@ -413,7 +415,15 @@ function ingestGate(meta, now) {
   if (String(meta.rfx_import || "") === "partial") {
     return { status: "partial", completed: false, stale: false };
   }
-  const stale = passportIngestIsStale(meta.ingested_at, now);
+  const nowMs = now instanceof Date ? now.getTime() : Date.parse(String(now));
+  const pubRaw = publisherStampFromMeta(meta);
+  const pubMs = pubRaw ? Date.parse(pubRaw) : Number.NaN;
+  const referenceMs = Number.isFinite(pubMs) && pubMs > nowMs ? pubMs : nowMs;
+  const rfxStamp = parsePassportLastModifiedMeta(meta.last_modified).rfx;
+  const sourceStale = rfxStamp
+    ? passportSourceIsStale(rfxStamp, referenceMs)
+    : (Number.isFinite(pubMs) && passportSourceIsStale(meta.ingested_at, pubMs));
+  const stale = passportIngestIsStale(meta.ingested_at, now) || sourceStale;
   if (stale) return { status: "stale", completed: false, stale: true };
   if (!meta.ingested_at) return { status: "unavailable", completed: false, stale: false };
   return null;

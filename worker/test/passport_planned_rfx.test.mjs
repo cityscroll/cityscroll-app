@@ -165,3 +165,34 @@ test("include_planned=1 matches status=planned and other status values are rejec
   );
   assert.equal(rejected.status, 400);
 });
+
+test("planned discovery marks coverage.stale true when source_timestamp is more than 36 hours behind", () => {
+  const stale = buildPlannedPassportDiscovery({
+    now: new Date("2026-12-22T12:00:00.000Z"),
+    meta: {
+      ok: true,
+      last_ok: "true",
+      rfx_import: "complete",
+      ingested_at: "2026-12-22T12:00:00.000Z",
+      last_modified: JSON.stringify({ rfx: "Sat, 19 Dec 2026 05:37:01 GMT" }),
+    },
+    rows: [{
+      epin: "2",
+      epin_norm: "2",
+      rfp_id: "rfp-plan",
+      procurement_name: "Future pipes",
+      agency: "DEP",
+      rfx_status: "planned",
+      release_date: "03/01/2027",
+      due_date: "04/15/2027",
+      procurement_method: "Request for Proposal",
+      main_commodity: "Construction",
+      industry: "Construction",
+    }],
+    plannedUnscanned: 0,
+  });
+  assert.equal(stale.ok, true);
+  assert.equal(stale.body.coverage.stale, true);
+  assert.equal(stale.body.coverage.status, "stale");
+  assert.deepEqual(stale.body.requests, []);
+});
