@@ -2,6 +2,7 @@
   "schema": "cityscroll.document_reader_conformance.v1",
   "documents": {
     "document.docx": {"sha256": "e9e1a15751c97204ab4d71de81ab999f93e9e5ccbc202397782caed818493252", "bytes": 1351},
+    "document-with-table.docx": {"sha256": "c6eea7a53dfd087b18f16cfe62d868f68fd62b0e041392aca1b6bc5d9b02a559", "bytes": 1649},
     "legacy-office.doc": {"sha256": "a899fb4496afa7230c378d5be03cf3461990994993110fd2dad3257111081275", "bytes": 512},
     "mixed-text-and-scan.pdf": {"sha256": "f0a27911b2fef9f02beb59c520268dc779657c19d5230f724938eee73f61fb0d", "bytes": 26493},
     "plain-text.txt": {"sha256": "f35c154fac82d0b1f06d2874083dfbc3809a656e57bf0a90a379e21c3d32025b", "bytes": 29},
@@ -39,6 +40,38 @@
         ],
         "ocr_applied_pages": [],
         "ocr_pending_pages": []
+      }
+    },
+    {
+      "id": "text-pdf-poppler-reading-order",
+      "document": "text-two-pages.pdf",
+      "request": {"pdfTextMode": "poppler_reading_order"},
+      "expect": {
+        "kind": "pdf",
+        "status": "ok",
+        "reason": null,
+        "page_count": 2,
+        "pdf_text_mode": "poppler_reading_order",
+        "pages": [
+          {"page_number": 1, "methods": ["text_layer"], "words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"], "absent": ["OMEGA"]},
+          {"page_number": 2, "methods": ["text_layer"], "words": ["CONFORMANCE", "PAGE", "TWO", "OMEGA"], "absent": ["ALPHA"]}
+        ]
+      }
+    },
+    {
+      "id": "text-pdf-pypdf-reading-order",
+      "document": "text-two-pages.pdf",
+      "request": {"pdfTextMode": "pypdf_reading_order"},
+      "expect": {
+        "kind": "pdf",
+        "status": "ok",
+        "reason": null,
+        "page_count": 2,
+        "pdf_text_mode": "pypdf_reading_order",
+        "pages": [
+          {"page_number": 1, "methods": ["text_layer"], "words": ["CONFORMANCE", "PAGE", "ONE", "ALPHA"], "absent": ["OMEGA"]},
+          {"page_number": 2, "methods": ["text_layer"], "words": ["CONFORMANCE", "PAGE", "TWO", "OMEGA"], "absent": ["ALPHA"]}
+        ]
       }
     },
     {
@@ -190,6 +223,18 @@
             "ocr_required": false
           }
         ]
+      }
+    },
+    {
+      "id": "word-document-with-table",
+      "document": "document-with-table.docx",
+      "expect": {
+        "kind": "docx",
+        "status": "ok",
+        "reason": null,
+        "page_count": 1,
+        "pages": [{"page_number": 1, "methods": ["docx_xml"], "words": ["CONFORMANCE", "TABLE", "KILO", "LIMA"], "ocr_required": false}],
+        "tables": [{"headers": ["Item", "Quantity"], "rows": [["KILO", "42"], ["LIMA", "7"]]}]
       }
     },
     {

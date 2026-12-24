@@ -97,6 +97,9 @@ test("the kit fails broken readers and says what is wrong", async (t) => {
       ...request, ocr: request.ocr && { ...request.ocr, maxNewPages: undefined },
     }), "scan-with-no-ocr-pages-left", /status is ok, expected partial/],
     ["returns something JSON cannot carry", altered((reading) => { reading.read_at = new Date(0); }), "text-pdf", /JSON/],
+    ["ignores the page order asked for", ({ pdfTextMode, ...request }) => withFixedOcr(request),
+      "text-pdf-poppler-reading-order", /pdf_text_mode is undefined, expected poppler_reading_order/],
+    ["drops a Word table", altered((reading) => { reading.tables = []; }), "word-document-with-table", /tables is \[\].*KILO/],
     ["changes a workbook cell", altered((reading) => {
       if (reading.kind !== "xlsx") return;
       reading.sheets[0].rows[1][1] = "43";
