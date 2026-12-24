@@ -1087,3 +1087,79 @@ test("the route reuses the materialized reader and is registered as snapshot-onl
   assert.match(folio, /\/passport-discovery/);
   assert.match(folio, /worker\/test\/passport_discovery\.test\.mjs/);
 });
+
+test("coverage.stale is true whenever the stored source timestamp is more than 36 hours behind", () => {
+  const openRow = row({
+    epin: "00226P0001",
+    rfp_id: "49001",
+    name: "TOD Graphic Design Consultant",
+    agency: "Department of City Planning",
+    method: "RFP",
+    release: "12/20/2026",
+    due: "1/20/2027",
+  });
+
+  // Fresh ingest timestamp (12:00 UTC) with a three-day-old publisher file (Sat, 19 Dec 05:37:01 GMT)
+  // must report stale: true and withhold rows.
+  const incident = buildPassportDiscovery({
+    rows: [openRow],
+    notices: [],
+    meta: freshMeta({
+      ingested_at: "2026-12-22T12:00:00.000Z",
+      last_modified: JSON.stringify({
+        rfx: "Sat, 19 Dec 2026 05:37:01 GMT",
+        contracts: "Sat, 19 Dec 2026 05:37:01 GMT",
+      }),
+    }),
+    now: new Date("2026-12-22T12:00:00.000Z"),
+  });
+  assert.equal(incident.ok, true);
+  assert.equal(incident.body.coverage.stale, true);
+  assert.equal(incident.body.coverage.status, "stale");
+  assert.equal(incident.body.coverage.completed_ingest, false);
+  assert.equal(incident.body.source.source_timestamp, "Sat, 19 Dec 2026 05:37:01 GMT");
+  assert.deepEqual(incident.body.requests, []);
+
+  // Boundary at exactly 36 hours stays fresh; 36 hours + 1 second flips stale to true.
+  const publisherNow = new Date("2026-12-22T05:37:01.000Z");
+  const exact36h = buildPassportDiscovery({
+    rows: [openRow],
+    notices: [],
+    meta: freshMeta({
+      ingested_at: publisherNow.toISOString(),
+      last_modified: JSON.stringify({ rfx: "Sun, 20 Dec 2026 17:37:01 GMT" }),
+    }),
+    now: publisherNow,
+  });
+  assert.equal(exact36h.body.coverage.stale, false);
+  assert.equal(exact36h.body.coverage.status, "complete");
+  assert.equal(exact36h.body.requests.length, 1);
+
+  const over36h = buildPassportDiscovery({
+    rows: [openRow],
+    notices: [],
+    meta: freshMeta({
+      ingested_at: publisherNow.toISOString(),
+      last_modified: JSON.stringify({ rfx: "Sun, 20 Dec 2026 17:37:00 GMT" }),
+    }),
+    now: publisherNow,
+  });
+  assert.equal(over36h.body.coverage.stale, true);
+  assert.equal(over36h.body.coverage.status, "stale");
+  assert.deepEqual(over36h.body.requests, []);
+
+  // Explicitly comparing against a newer publisher Last-Modified more than 36h ahead also marks stale.
+  const behindPublisher = buildPassportDiscovery({
+    rows: [openRow],
+    notices: [],
+    meta: freshMeta({
+      ingested_at: "2026-12-21T06:00:00.000Z",
+      last_modified: JSON.stringify({ rfx: "Sun, 20 Dec 2026 17:37:00 GMT" }),
+      publisher_last_modified: JSON.stringify({ rfx: "Tue, 22 Dec 2026 05:37:01 GMT" }),
+    }),
+    now: new Date("2026-12-21T06:00:00.000Z"),
+  });
+  assert.equal(behindPublisher.body.coverage.stale, true);
+  assert.equal(behindPublisher.body.coverage.status, "stale");
+  assert.deepEqual(behindPublisher.body.requests, []);
+});

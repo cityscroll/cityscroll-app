@@ -88,17 +88,67 @@ const RFX_STAGE_SQL = `
 
 /** Default max age for a healthy materialization (48h covers one missed daily cron). */
 export const PASSPORT_STALE_AFTER_MS = 48 * 60 * 60 * 1000;
+/** Max age for the publisher's PASSPort file Last-Modified before discovery marks the copy stale. */
+export const PASSPORT_SOURCE_STALE_AFTER_MS = 36 * 60 * 60 * 1000;
 
 /**
  * Browser-like fetch headers. Empty User-Agent is rejected by the portal (HTTP 403);
  * Workers must not rely on the default subrequest UA for these dumps.
+ * Cache-Control/Pragma prevent intermediaries from returning a stale cached .js dump.
  */
 export const PASSPORT_FETCH_HEADERS = Object.freeze({
   "User-Agent":
     "Mozilla/5.0 (compatible; CityScrollBot/1.0; +https://cityscroll.org; PASSPort Public dataJs materialization)",
   Accept: "application/javascript, text/javascript, */*;q=0.8",
   "Accept-Language": "en-US,en;q=0.9",
+  "Cache-Control": "no-cache",
+  Pragma: "no-cache",
 });
+
+/** Build a cache-busted dump URL so Worker edge caches cannot replay an earlier day's .js file. */
+export function passportDumpRequestUrl(baseUrl, cacheToken) {
+  const parsed = new URL(baseUrl);
+  if (cacheToken != null && String(cacheToken).trim()) {
+    parsed.searchParams.set("v", String(cacheToken).trim());
+  }
+  return parsed.toString();
+}
+
+/** Parse passport_ingest_meta.last_modified JSON into contracts/rfx Last-Modified strings. */
+export function parsePassportLastModifiedMeta(raw) {
+  if (!raw) return { contracts: null, rfx: null };
+  try {
+    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return {
+      contracts: parsed?.contracts ? String(parsed.contracts) : null,
+      rfx: parsed?.rfx ? String(parsed.rfx) : null,
+    };
+  } catch {
+    return { contracts: null, rfx: null };
+  }
+}
+
+/**
+ * Pure staleness guard for a PASSPort publisher Last-Modified timestamp against
+ * a reference clock or newer observed publisher timestamp.
+ * @param {string|null|undefined} sourceTimestamp
+ * @param {number|Date|string} [reference]
+ * @param {number} [maxAgeMs]
+ */
+export function passportSourceIsStale(
+  sourceTimestamp,
+  reference = Date.now(),
+  maxAgeMs = PASSPORT_SOURCE_STALE_AFTER_MS,
+) {
+  if (!sourceTimestamp) return false;
+  const t = Date.parse(String(sourceTimestamp));
+  if (!Number.isFinite(t)) return true;
+  const refMs = reference instanceof Date
+    ? reference.getTime()
+    : (typeof reference === "string" ? Date.parse(reference) : Number(reference));
+  if (!Number.isFinite(refMs)) return false;
+  return refMs - t > maxAgeMs;
+}
 
 /** Allowed table names for SQL interpolation (never user input). */
 const PASSPORT_TABLES = new Set(["passport_contracts", "passport_rfx"]);
@@ -1227,6 +1277,7 @@ export async function ingestPassportPublic(env, opts = {}) {
   }
 
   const ingestedAt = opts.now ? new Date(opts.now).toISOString() : new Date().toISOString();
+  const cacheToken = String(Date.parse(ingestedAt) || Date.now());
   const state = {
     spent: 0,
     budget: opts.queryBudget ?? PASSPORT_INVOCATION_QUERY_BUDGET,
@@ -1241,7 +1292,7 @@ export async function ingestPassportPublic(env, opts = {}) {
 
   try {
     const contracts = await streamPassportPopulation(env, state, {
-      url: CONTRACT_DATA_URL,
+      url: passportDumpRequestUrl(CONTRACT_DATA_URL, cacheToken),
       kind: "contracts",
       varname: "public_ctr_data",
       idField: "ctr_id",
@@ -1265,7 +1316,7 @@ export async function ingestPassportPublic(env, opts = {}) {
 
     const coverageRows = new Map();
     const rfx = await streamPassportPopulation(env, state, {
-      url: RFX_DATA_URL,
+      url: passportDumpRequestUrl(RFX_DATA_URL, cacheToken),
       kind: "rfx",
       varname: "public_rfx_data",
       idField: "rfp_id",
