@@ -12,7 +12,6 @@
     "/mandates/*",
     "/matters/*",
     "/meetings",
-    "/meetings/",
     "/meetings/*",
     "/projects/*",
     "/parcels/*",

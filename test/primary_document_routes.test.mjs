@@ -2052,4 +2052,15 @@ test("bare legacy collection paths 301 redirect to canonical /browse/<domain>/ w
       `site/_routes.json must include ${barePath} so Pages invokes pages_edge.mjs`,
     );
   }
+  // Cloudflare Pages rejects an include list when a splat rule shares a prefix
+  // with any other include rule. `/meetings/*` already covers `/meetings/`.
+  for (const rule of routes.include) {
+    if (!rule.endsWith("*")) continue;
+    const prefix = rule.slice(0, -1);
+    for (const other of routes.include) {
+      if (other !== rule && other.startsWith(prefix)) {
+        assert.fail(`site/_routes.json include rules overlap: ${rule} and ${other}`);
+      }
+    }
+  }
 });
