@@ -25,10 +25,6 @@ import {
   federateUniversalSearch,
 } from "../../site/universal_search_federator.mjs";
 import {
-  adminCodeSearchDocuments,
-  searchAdminCodeDocuments,
-} from "../../site/admin_code_search.mjs";
-import {
   matchKeywordDocument,
   resolveKeywordQuery,
 } from "../../site/keyword_matcher.mjs";
@@ -38,6 +34,7 @@ import {
   searchKeywordFamilyFromD1,
   withSharedFamilyMeta,
 } from "./lib/search_read_model.mjs";
+import { searchLegalCodeFromD1 } from "./lib/legal_code_search.mjs";
 import { searchOcpFromD1, lookupOcpFromD1 } from "./lib/ocp_warehouse_lookup.mjs";
 import {
   connectionBadgesFromRecord,
@@ -106,22 +103,16 @@ const EXTRA_RESULT_LANES = Object.freeze(
   )),
 );
 
-function loadAdminCodeSearchIndex(env) {
-  return readSearchDataJson(env, "/data/legal_code/search.json");
-}
-
 function legalCodeFederatedProvider(env) {
   return Object.freeze({
     async search({ query, limit }) {
       const normalizedQuery = String(query || "").toLocaleLowerCase("en-US");
       const citation = /\d+\s+\d|\d+-/.test(normalizedQuery);
-      const index = await loadAdminCodeSearchIndex(env);
-      const indexedDocuments = index ? adminCodeSearchDocuments(index) : [];
-      const documents = normalizedQuery.length < 4 && !citation
-        ? []
-        : searchAdminCodeDocuments(query, { limit: Math.min(3, limit * 2), index });
+      const { family, documents } = await searchLegalCodeFromD1(env, normalizedQuery.length < 4 && !citation ? "" : query, {
+        limit: Math.min(3, limit * 2),
+      });
       return {
-        candidates: documents.slice(0, 3).map((document, index) => ({
+        candidates: documents.map((document, index) => ({
           document,
           local_score: index + 1,
           match_fields: [{
@@ -132,9 +123,9 @@ function legalCodeFederatedProvider(env) {
         })),
         coverage: {
           state: documents.length ? "matched" : "empty",
-          indexed_count: indexedDocuments.length || null,
-          as_of: indexedDocuments[0]?.provenance?.source_freshness?.observed_at || null,
-          source: "American Legal Publishing current NYC Administrative Code",
+          indexed_count: family.indexed_count,
+          as_of: family.as_of,
+          source: family.source,
           method: "bounded_admin_code_citation_and_keyword_v1",
           details: { result_cap: 3, corpus_id: "nyc-administrative-code" },
         },

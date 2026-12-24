@@ -2323,29 +2323,29 @@
           "unit": "ms",
           "input_digest": "04341d61e47cb89b4028ddd71e6c7bce63a7148fc76a3f915b2ec7c643dbf678",
           "revisions": {
-            "incumbent": "origin/main@7500bc971",
-            "candidate": "fix/search-reuse-loaded-data"
+            "incumbent": "main",
+            "candidate": "legal-code-search-d1"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 65.422,
+          "peak_memory": 65.547,
           "samples": [
-            38.706708,
-            0.555292,
-            0.409958,
-            0.348166,
-            0.322542,
-            0.641875,
-            0.367958
+            14.455041,
+            0.591708,
+            0.429625,
+            0.359208,
+            0.321875,
+            0.699917,
+            0.316125
           ],
-          "median": 0.409958
+          "median": 0.429625
         }
       },
-      "evidence_digest": "c7ac04434a47ce0b5da0e3b6fd953e74cbc80cd03d1551988af768a39da766b5",
+      "evidence_digest": "fd73b52b738b63fc3b6d2388ca59f6a0cf01244e564dc7a3952453e530ae5920",
       "expires_at": "2027-12-31",
-      "code_digest": "62ac61c0e72f2b1a15507fd54c7881f689c47cf75f6bd8d0e97d85e024e18e1c"
+      "code_digest": "4c3d5dcba46528a57f1d711abcece3603950aa715641003ddbba2c29e7c3f620"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7418,6 +7418,194 @@
       "evidence_digest": "a3a44c07d51b646d13c584208f6fa3fc524d8392ca0dd0a5fff33db7e732d016",
       "expires_at": "2027-12-31",
       "code_digest": "560326f263e149586c079295de789c30451e488e367c01812701623137db99bb"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/admin_code_search.mjs",
+      "symbol": "adminCodeQuery",
+      "owner": "universal-search",
+      "input_scale": {
+        "max_items": 240,
+        "unit": "query characters per request"
+      },
+      "budget": {
+        "value": 1,
+        "unit": "ms"
+      },
+      "rationale": "It builds one whole-word pattern per term of one query, which is capped at 240 characters.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ffe2da9cada690147c39491116ff52eea2b4e59979ed4f2c18982e90850e4b7f",
+          "revisions": {
+            "candidate": "legal-code-search-d1"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 468,
+            "unit": "MB RSS, including the test database of the whole code"
+          },
+          "samples": [
+            0.043875,
+            0.0205,
+            0.01825,
+            0.0215,
+            0.019541,
+            0.016833,
+            0.017834
+          ],
+          "median": 0.019541
+        }
+      },
+      "evidence_digest": "d26883ce2f3b5102f06c10a91b286a6ac0992b476a9872ebc0a47e944e5c8d55",
+      "expires_at": "2027-12-31",
+      "code_digest": "39af5ca4d4e077b1fde6cf4321239053599bda115e50e58f362bcf2cd74ed374"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/legal_code_search.mjs",
+      "symbol": "candidateStatement",
+      "owner": "universal-search",
+      "input_scale": {
+        "max_items": 240,
+        "unit": "query characters per request"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "It classifies the terms of one query, which is capped at 240 characters. The measurement is the whole read it belongs to.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ffe2da9cada690147c39491116ff52eea2b4e59979ed4f2c18982e90850e4b7f",
+          "revisions": {
+            "candidate": "legal-code-search-d1"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 468,
+            "unit": "MB RSS, including the test database of the whole code"
+          },
+          "samples": [
+            3.172875,
+            2.700708,
+            2.846792,
+            3.236,
+            2.649625,
+            2.476833,
+            3.20375
+          ],
+          "median": 2.846792
+        }
+      },
+      "evidence_digest": "ead2b769d9086c8f758bec705599d41a9ddcaee01f3d9ce682deb58ddf8ab787",
+      "expires_at": "2027-12-31",
+      "code_digest": "b593bc206cf0087debaa63f9529a0e014ce9025c678df130eb98407201210910"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/legal_code_search.mjs",
+      "symbol": "searchLegalCodeFromD1",
+      "owner": "universal-search",
+      "input_scale": {
+        "max_items": 240,
+        "unit": "query characters per request"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "It orders and checks at most 101 rows returned by one indexed query. It replaces a scan of 8,542 provisions held in memory.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ffe2da9cada690147c39491116ff52eea2b4e59979ed4f2c18982e90850e4b7f",
+          "revisions": {
+            "candidate": "legal-code-search-d1"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 468,
+            "unit": "MB RSS, including the test database of the whole code"
+          },
+          "samples": [
+            3.172875,
+            2.700708,
+            2.846792,
+            3.236,
+            2.649625,
+            2.476833,
+            3.20375
+          ],
+          "median": 2.846792
+        }
+      },
+      "evidence_digest": "ead2b769d9086c8f758bec705599d41a9ddcaee01f3d9ce682deb58ddf8ab787",
+      "expires_at": "2027-12-31",
+      "code_digest": "db2574be1414f58dd659f4fac18723481e1bc42c63f25807160765dfbbe23617"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/search.mjs",
+      "symbol": "legalCodeFederatedProvider",
+      "owner": "universal-search",
+      "input_scale": {
+        "max_items": 240,
+        "unit": "query characters per request"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "It shapes at most three provisions from one indexed read. The measurement is that read.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ffe2da9cada690147c39491116ff52eea2b4e59979ed4f2c18982e90850e4b7f",
+          "revisions": {
+            "candidate": "legal-code-search-d1"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 468,
+            "unit": "MB RSS, including the test database of the whole code"
+          },
+          "samples": [
+            3.172875,
+            2.700708,
+            2.846792,
+            3.236,
+            2.649625,
+            2.476833,
+            3.20375
+          ],
+          "median": 2.846792
+        }
+      },
+      "evidence_digest": "ead2b769d9086c8f758bec705599d41a9ddcaee01f3d9ce682deb58ddf8ab787",
+      "expires_at": "2027-12-31",
+      "code_digest": "ca5b7e502a362f7879e6df82aeb42243d2625a008856cc94f2e4aeed1a93e661"
     }
   ]
 }
