@@ -703,6 +703,12 @@ def _maybe_publish_cohort_head(
         f"Published {group} fenced release group {receipt.get('group_id')} "
         f"(gen={receipt.get('generation')}, epoch={receipt.get('epoch')})"
     )
+    # None means the installed publisher does not report ages; [] means it found none.
+    late = receipt.get("members_past_limit")
+    if late:
+        context.log.warning(f"{group} was published with members past their limit: " + "; ".join(
+            f"{row['dataset']} is {row['age_hours']} h old (limit {row['limit_hours']} h)" for row in late
+        ))
     return {
         "group_id": receipt.get("group_id"),
         "generation": receipt.get("generation"),
@@ -714,6 +720,7 @@ def _maybe_publish_cohort_head(
         "tick": receipt.get("tick"),
         "run_key": receipt.get("run_key"),
         "admission": receipt.get("admission"),
+        "members_past_limit": late,
     }
 
 
@@ -975,6 +982,7 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
         env,
         [
             ["tools/build_procurement_evidence.mjs"],
+            ["tools/build_agency_procurement_history.mjs"],
             ["tools/build_agency_procurement_history_by_agency.mjs"],
         ],
         saved=saved,
@@ -1463,10 +1471,40 @@ def _procurement_catalog_inputs_ready(metadata: dict[str, Any]) -> str | None:
     return None
 
 
+BOARD_GEOGRAPHY_STEPS = (
+    "tools/build_community_board_geography.mjs",
+    "tools/check_community_board_geography_source.mjs",
+)
+
+
+def _refresh_board_geography(
+    context: AssetExecutionContext, workspace: Path, env: dict[str, str], node: str
+) -> dict[str, Any]:
+    """Rebuild the community-board geography lookup and ask its source for changes.
+
+    Hydration restores the pinned release of this document, which can predate
+    the boundaries reviewed in this checkout. No other step of this job builds
+    it. The check then asks the publisher whether those boundaries are still
+    its current ones. A failure of either is recorded and the group is still
+    offered: the document keeps the date it had, and the publisher reports it
+    if that is too old.
+    """
+    for script, failure in zip(BOARD_GEOGRAPHY_STEPS, ("build_failed", "check_failed")):
+        if not (workspace / script).is_file():
+            return {"board_geography": "not_available"}
+        try:
+            run_step([node, script], cwd=workspace, env=env, timeout_s=120)
+        except (RuntimeError, subprocess.TimeoutExpired) as error:
+            context.log.warning(f"Board geography step failed: {error}")
+            return {"board_geography": failure}
+    return {"board_geography": "checked"}
+
+
 def _cohort_publish_asset(
     group: str,
     upstream: AssetsDefinition,
     not_ready: Callable[[dict[str, Any]], str | None],
+    prepare: Callable[[AssetExecutionContext, Path, dict[str, str], str], dict[str, Any]] | None = None,
 ) -> AssetsDefinition:
     """Offer one cohort group to its fenced publisher in its own leaf step.
 
@@ -1495,11 +1533,14 @@ def _cohort_publish_asset(
             return MaterializeResult(metadata={"status": "skipped", "reason": reason})
         env = build_refresh_env()
         workspace = resolve_staging_workspace()
-        delivery = _maybe_publish_cohort_head(context, workspace, env, _node_bin(env), group)
+        node = _node_bin(env)
+        prepared = prepare(context, workspace, env, node) if prepare else {}
+        delivery = _maybe_publish_cohort_head(context, workspace, env, node, group)
         status = "not_configured" if delivery is None else delivery.get("status") or "published"
         metadata: dict[str, Any] = {
             "status": status,
             f"{group}_delivery": MetadataValue.json(delivery or {}),
+            **prepared,
         }
         if delivery and delivery.get("reason"):
             metadata["reason"] = delivery["reason"]
@@ -1510,7 +1551,9 @@ def _cohort_publish_asset(
 
 cohort_meetings_publish = _cohort_publish_asset("meetings", cohort_meetings, _builders_clean)
 cohort_entity_geo_publish = _cohort_publish_asset("entity_geo", cohort_entity_geo_lookup, _builders_clean)
-cohort_civic_publish = _cohort_publish_asset("civic", r2_full_catalog_publish, lambda metadata: None)
+cohort_civic_publish = _cohort_publish_asset(
+    "civic", r2_full_catalog_publish, lambda metadata: None, prepare=_refresh_board_geography
+)
 cohort_land_use_publish = _cohort_publish_asset("land_use", r2_parcel_spines, _parcels_published)
 cohort_procurement_catalog_publish = _cohort_publish_asset(
     "procurement_catalog",

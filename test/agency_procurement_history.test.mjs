@@ -1,9 +1,13 @@
-import test from 'node:test';
+import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import * as m from '../site/agency_procurement_history.mjs';
+import { build, checkArtifact } from '../tools/build_agency_procurement_history.mjs';
 
 const read = n => {
   const u = new URL('../warehouse/fixtures/agency-procurement-history/' + n, import.meta.url);
@@ -120,32 +124,114 @@ test('distinct request_id and prime_contract_id define separate units', () => {
   assert.equal(new Set(rc.contributor_ids).size, rc.count);
 });
 
+const scratch = [];
+after(() => scratch.forEach(dir => rmSync(dir, { recursive: true, force: true })));
+
+// A registered-contract projection in the shape its own refresh publishes.
+function projection(rows, over = {}) {
+  const dir = mkdtempSync(join(tmpdir(), 'agency-history-'));
+  scratch.push(dir);
+  mkdirSync(join(dir, 'analytics_registered_contracts'));
+  writeFileSync(join(dir, 'analytics_registered_contracts/shard-0.json'), JSON.stringify({ rows }));
+  const manifestPath = join(dir, 'analytics_registered_contracts.json');
+  writeFileSync(manifestPath, JSON.stringify({
+    schema: 'cityscroll.analytics_registered_contracts.v1',
+    generated_at: '2026-12-24T21:11:13.000Z',
+    snapshot_date: '2026-12-24',
+    source_population: { observed_at: '2026-12-24T21:05:00.000Z' },
+    row_count: rows.length,
+    shards: [{ path: 'analytics_registered_contracts/shard-0.json', row_count: rows.length }],
+    ...over,
+  }));
+  return { dir, manifestPath, outPath: join(dir, 'agency_procurement_history.json') };
+}
+const contract = (id, registration_date, original_registered_amount, agency = m.DYCD_CHECKBOOK_AGENCY) =>
+  ({ prime_contract_id: id, agency, registration_date, original_registered_amount });
+const NOW = new Date('2026-12-24T22:00:00.000Z');
+
+test('the artifact is rebuilt from the current registered-contract projection and carries its observation time', async () => {
+  const { manifestPath } = projection([
+    contract('CT-in-1', '2024-12-24', 100),
+    contract('CT-in-2', '2026-12-23', 300),
+    contract('CT-too-old', '2024-12-23', 900),
+    contract('CT-at-end', '2026-12-24', 900),
+    contract('CT-other', '2026-12-01', 900, 'Department of Sanitation'),
+  ]);
+  const artifact = JSON.parse(await build({ manifestPath, now: NOW }));
+  assert.equal(artifact.schema, 'cityscroll.agency_procurement_history.v1');
+  assert.equal(artifact.generated_at, '2026-12-24T21:05:00.000Z');
+  assert.deepEqual(artifact.window, { start_inclusive: '2024-12-24', end_exclusive: '2026-12-24' });
+  const rc = artifact.registered_contracts;
+  assert.equal(rc.status, 'available');
+  assert.equal(rc.current_claim_allowed, true);
+  assert.equal(rc.count, 2);
+  assert.equal(rc.median_original_registered_amount, 200);
+  assert.deepEqual(rc.evidence.first25, ['CT-in-1', 'CT-in-2']);
+  assert.equal(artifact.solicitation_notices.value, null);
+  assert.equal(artifact.response_window.value, null);
+  assert.equal(artifact.source_status['city-record'], 'unavailable');
+  assert.equal(artifact.sources['checkbook-contracts'].manifest_sha256,
+    createHash('sha256').update(readFileSync(manifestPath)).digest('hex'), 'the input is named by its digest');
+});
+
+test('an old projection keeps its old date and allows no current claim', async () => {
+  const { manifestPath } = projection([contract('CT-1', '2026-10-01', 100)], {
+    snapshot_date: '2026-11-01',
+    source_population: { observed_at: '2026-11-01T10:00:00.000Z' },
+  });
+  const artifact = JSON.parse(await build({ manifestPath, now: NOW }));
+  assert.equal(artifact.generated_at, '2026-11-01T10:00:00.000Z');
+  assert.equal(artifact.registered_contracts.status, 'stale');
+  assert.equal(artifact.registered_contracts.current_claim_allowed, false);
+});
+
+test('a projection without an observation time, or one from the future, is refused', async () => {
+  const rows = [contract('CT-1', '2026-10-01', 100)];
+  await assert.rejects(build({ manifestPath: projection(rows, { source_population: {} }).manifestPath, now: NOW }), /observation time/);
+  await assert.rejects(build({
+    manifestPath: projection(rows, { source_population: { observed_at: '2027-01-01T00:00:00.000Z' } }).manifestPath, now: NOW,
+  }), /observation time/);
+});
+
+test('the check compares the artifact with the projection it names and refuses a hand edit', async () => {
+  const p = projection([contract('CT-1', '2026-12-01', 100)]);
+  const body = await build({ manifestPath: p.manifestPath, now: NOW });
+  writeFileSync(p.outPath, body);
+  // The check has no clock: the same file and input stay in agreement however late it runs.
+  assert.deepEqual(await checkArtifact(p), { status: 'ok' });
+  writeFileSync(p.outPath, await build({ manifestPath: p.manifestPath, now: new Date('2027-03-01T00:00:00.000Z') }));
+  assert.deepEqual(await checkArtifact(p), { status: 'ok' });
+  writeFileSync(p.outPath, String(body).replace('"count": 1', '"count": 2'));
+  assert.equal((await checkArtifact(p)).status, 'drift');
+  // Git carries the artifact and not the projection, so a checkout may hold neither or a later one.
+  const later = projection([contract('CT-1', '2026-12-01', 100)], { source_population: { observed_at: '2026-12-24T21:30:00.000Z' } });
+  assert.equal((await checkArtifact({ manifestPath: later.manifestPath, outPath: p.outPath })).status, 'other_vintage');
+  assert.equal((await checkArtifact({ manifestPath: join(p.dir, 'absent.json'), outPath: p.outPath })).status, 'input_absent');
+});
+
 test('built artifact is bounded, dated, and keeps unavailable families null', () => {
-  const artifact = JSON.parse(readFileSync(new URL('../site/data/agency_procurement_history.json', import.meta.url)));
+  const body = readFileSync(new URL('../site/data/agency_procurement_history.json', import.meta.url));
+  const artifact = JSON.parse(body);
   assert.equal(artifact.schema, 'cityscroll.agency_procurement_history.v1');
   assert.equal(artifact.agency_id, 'youth-and-community-development');
-  assert.deepEqual(artifact.window, { start_inclusive: '2024-11-11', end_exclusive: '2026-11-11' });
+  assert.ok(m.isoDay(artifact.window.start_inclusive) && m.isoDay(artifact.window.end_exclusive));
   assert.equal(artifact.solicitation_notices.status, 'unavailable');
   assert.equal(artifact.solicitation_notices.value, null);
   assert.equal(artifact.response_window.value, null);
+  const source = artifact.sources['checkbook-contracts'];
+  assert.equal(artifact.generated_at, source.observed_at, 'the date is the source observation, not a build clock');
+  assert.equal(artifact.window.end_exclusive, source.snapshot_date);
+  assert.match(source.manifest_sha256, /^[0-9a-f]{64}$/);
   const rc = artifact.registered_contracts;
-  assert.equal(rc.status, 'stale');
-  assert.equal(rc.count, 2309);
-  assert.equal(rc.median_original_registered_amount, 410783);
-  assert.equal(rc.current_claim_allowed, false);
-  assert.equal(rc.evidence.first25.length, 25);
+  assert.ok(rc.count > 0 && rc.median_original_registered_amount > 0);
+  assert.equal(rc.evidence.first25.length, Math.min(25, rc.count));
   assert.deepEqual(rc.evidence.first25, [...rc.evidence.first25].sort());
-  assert.equal(rc.evidence.contributor_count, 2309);
-  const eligibleIds = CONTRACTS
-    .filter(r => r.agency === 'Department of Youth and Community Development' && r.registration_date >= '2024-11-11' && r.registration_date < '2026-11-11')
-    .map(r => r.prime_contract_id);
-  assert.equal(rc.evidence.contributors_sha256, m.contributorHash(eligibleIds));
-  assert.equal(artifact.sources['checkbook-contracts'].latest_accepted_observation.population, 29581);
-  const bytes = Buffer.byteLength(readFileSync(new URL('../site/data/agency_procurement_history.json', import.meta.url)));
-  assert.ok(bytes <= 262144, `artifact ${bytes} bytes exceeds bound`);
+  assert.equal(rc.evidence.contributor_count, rc.count);
+  assert.match(rc.evidence.contributors_sha256, /^[0-9a-f]{64}$/);
+  assert.ok(body.length <= 262144, `artifact ${body.length} bytes exceeds bound`);
 });
 
-test('builder check mode confirms the committed artifact is current', () => {
+test('builder check mode accepts the committed artifact', () => {
   const out = execFileSync('node', ['tools/build_agency_procurement_history.mjs', '--check'], { encoding: 'utf8' });
-  assert.match(out, /"status":"ok"/);
+  assert.match(out, /"status":"(ok|other_vintage|input_absent)"/);
 });

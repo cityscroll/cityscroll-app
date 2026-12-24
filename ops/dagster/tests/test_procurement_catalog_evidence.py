@@ -170,6 +170,14 @@ class ProcurementCatalogEvidenceTests(unittest.TestCase):
         self.assertTrue(full.graph.has_node_named("cohort_procurement"))
         self.assertEqual(len(PROCUREMENT_CATALOG_ALIASES), 15)
 
+    def test_both_purchasing_histories_are_rebuilt_from_the_refreshed_contracts(self) -> None:
+        self._seed_other_aliases(include_contracts=True)
+        with mock.patch.object(assets, "_run_cohort_builders", wraps=assets._run_cohort_builders) as builders:
+            self._run()
+        scripts = [argv[0] for argv in builders.call_args.args[3]]
+        self.assertIn("tools/build_agency_procurement_history.mjs", scripts)
+        self.assertIn("tools/build_agency_procurement_history_by_agency.mjs", scripts)
+
     def test_rebuilds_the_document_when_registered_contracts_are_present(self) -> None:
         self._seed_other_aliases(include_contracts=True)
         result, checkbook, procurement, catalog = self._run()

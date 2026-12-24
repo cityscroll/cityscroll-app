@@ -164,6 +164,30 @@ class CohortPublisherHookTests(unittest.TestCase):
                 assets._maybe_publish_cohort_head(ctx, self.workspace, self._env("land_use"), "node", "land_use")
         self.assertFalse(raised.exception.allow_retries)
 
+    def test_members_past_their_limit_are_recorded_and_logged(self) -> None:
+        late = [{"dataset": "community-board-geography", "observed_at": "2026-08-12T00:00:00.000Z",
+                 "age_hours": 3236, "limit_hours": 1080}]
+
+        def published(command: list[str], **kwargs) -> StepResult:
+            result = _published_cohort(command, **kwargs)
+            receipt_path = Path(command[command.index("--receipt-out") + 1])
+            receipt = json.loads(receipt_path.read_text())
+            receipt_path.write_text(json.dumps({**receipt, "members_past_limit": late}))
+            return result
+
+        ctx = self._context()
+        ctx.run.tags = {"cityscroll/admission": "operator_verified"}
+        with mock.patch.object(assets, "run_step", side_effect=published):
+            res = assets._maybe_publish_cohort_head(ctx, self.workspace, self._env("civic"), "node", "civic")
+        self.assertEqual(res["members_past_limit"], late)
+        [warning] = [call.args[0] for call in ctx.log.warning.call_args_list]
+        self.assertIn("community-board-geography is 3236 h old (limit 1080 h)", warning)
+
+        # A publisher that predates the report says nothing about age.
+        with mock.patch.object(assets, "run_step", side_effect=_published_cohort):
+            res = assets._maybe_publish_cohort_head(ctx, self.workspace, self._env("civic"), "node", "civic")
+        self.assertIsNone(res["members_past_limit"])
+
     def test_checkbook_already_published_for_the_tick_lets_a_catch_up_go_on(self) -> None:
         ctx = build_asset_context(run_tags={
             assets.CATCH_UP_FOR_TAG: "run-1", assets.CATCH_UP_SCHEDULE_TAG: "full_civic_12h_schedule",

@@ -1,30 +1,34 @@
 #!/usr/bin/env node
 // Build the bounded DYCD agency purchasing-history artifact.
 //
-// Reads retained engine fixtures only — never a publisher, never a new
-// collector. City Record notice metrics depend on the configured warehouse
-// (CITYSCROLL_WAREHOUSE_ROOT or the repository warehouse directory) holding
-// the full City Record population plus a valid acquisition receipt; when
-// that corpus cannot be resolved, notice count and response window are
-// explicitly unavailable while the independent Checkbook registered-contract
-// metric stays visible and dated. `--check` rebuilds and compares without
-// writing.
+// Reads the registered-contract projection in this checkout
+// (site/data/analytics_registered_contracts), which its own refresh keeps
+// current — never a publisher, never a new collector. `generated_at` is the
+// time Checkbook was observed for that projection, so an old projection gives
+// an old date. The window is the 24 months before the projection's snapshot
+// day. This builder reads no City Record notices; notice metrics stay
+// explicitly unavailable here, and the by-agency artifact publishes them.
+//
+// `--check` rebuilds and compares without writing. Git carries the artifact
+// and not the projection, so a checkout without the projection the artifact
+// names cannot rebuild it, and the check says so instead of failing.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { historyWithStanding, contributorHash, DYCD_AGENCY_ID } from '../site/agency_procurement_history.mjs';
+import { historyWithStanding, contributorHash, DYCD_AGENCY_ID, STALE_AFTER_DAYS } from '../site/agency_procurement_history.mjs';
+import { AGENCY_HISTORY_WINDOW_MONTHS, monthsBefore } from './lib/agency_procurement_history_by_agency.mjs';
+import { readRegisteredContracts } from './build_agency_procurement_history_by_agency.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const FIXTURE_DIR = join(ROOT, 'warehouse/fixtures/agency-procurement-history');
+const MANIFEST_PATH = join(ROOT, 'site/data/analytics_registered_contracts.json');
 const OUT_PATH = join(ROOT, 'site/data/agency_procurement_history.json');
 const SCHEMA = 'cityscroll.agency_procurement_history.v1';
 const ARTIFACT_MAX_BYTES = 262144;
 const EVIDENCE_IDS_PER_METRIC = 25;
-const DEFAULT_WINDOW = { windowStart: '2024-11-11', windowEnd: '2026-11-11' };
+const DAY = 86400000;
 
-const read = p => JSON.parse(existsSync(p) ? readFileSync(p, 'utf8') : gunzipSync(readFileSync(`${p}.gz`)).toString('utf8'));
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
 // Mirror warehouse/scripts/paths.py warehouse_root(): the configured root
 // must hold the full City Record raw population and a valid acquisition
@@ -40,19 +44,21 @@ export function cityRecordCorpusStatus(warehouseRoot) {
   return { status: 'available' };
 }
 
-export function build({ fixtureDir = FIXTURE_DIR, warehouseRoot = process.env.CITYSCROLL_WAREHOUSE_ROOT || join(ROOT, 'warehouse'), window = DEFAULT_WINDOW } = {}) {
-  const contractsFixture = read(join(fixtureDir, 'dycd-registered-contracts-2026-09-09.json'));
-  const readback = read(join(fixtureDir, 'engine-registered-contracts-readback-2026-11-10.json'));
-  const contractsRows = contractsFixture.rows;
-  const observedAt = contractsFixture.source_manifest.source_population.observed_at.slice(0, 10);
+export async function build({ manifestPath = MANIFEST_PATH, warehouseRoot = process.env.CITYSCROLL_WAREHOUSE_ROOT || join(ROOT, 'warehouse'), now = new Date() } = {}) {
+  const { rows, snapshotDate, observedAt } = await readRegisteredContracts(manifestPath);
+  const age = now - Date.parse(observedAt);
+  if (!(age >= 0)) throw Error('the registered-contract projection has no usable observation time');
+  const generatedAt = new Date(observedAt).toISOString();
+  const window = { windowStart: monthsBefore(snapshotDate, AGENCY_HISTORY_WINDOW_MONTHS), windowEnd: snapshotDate };
+  const contractStatus = age / DAY > STALE_AFTER_DAYS ? 'stale' : 'available';
 
   const corpus = cityRecordCorpusStatus(warehouseRoot);
   const result = historyWithStanding({
-    notices: [],
-    contracts: contractsRows,
-    noticeStatus: corpus.status === 'available' ? 'available' : 'unavailable',
-    contractStatus: 'stale',
-    contractsObservedAt: observedAt,
+    notices: null,
+    contracts: rows,
+    noticeStatus: 'unavailable',
+    contractStatus,
+    contractsObservedAt: generatedAt.slice(0, 10),
     ...window,
   });
 
@@ -61,33 +67,25 @@ export function build({ fixtureDir = FIXTURE_DIR, warehouseRoot = process.env.CI
   delete rc.contributor_ids;
   const artifact = {
     schema: SCHEMA,
-    generated_at: readback.observed_at,
+    generated_at: generatedAt,
     agency_id: DYCD_AGENCY_ID,
     window: result.window,
     sources: {
-      'city-record': corpus.status === 'available'
-        ? { status: 'available' }
-        : { status: 'unavailable', reason: corpus.reason },
+      'city-record': { status: 'unavailable', reason: corpus.reason ?? 'notices_not_read_by_this_builder' },
       'checkbook-contracts': {
-        status: 'stale',
-        observed_at: rc.observed_at,
-        snapshot_date: contractsFixture.source_manifest.snapshot_date,
-        current_claim_allowed: false,
-        normalized_unique_contracts: contractsFixture.source_manifest.source_population.normalized_unique_contracts,
-        latest_accepted_observation: {
-          observed_at: readback.manifest.generated_at,
-          manifest_sha256: readback.manifest_sha256,
-          population: readback.unique_ids,
-          dycd_window_eligible: readback.selected_contracts,
-          median_original_registered_amount: readback.median_original_registered_amount,
-        },
+        status: contractStatus,
+        observed_at: generatedAt,
+        snapshot_date: snapshotDate,
+        manifest_sha256: sha256(readFileSync(manifestPath)),
+        current_claim_allowed: rc.current_claim_allowed,
+        normalized_unique_contracts: rows.length,
       },
     },
     source_status: result.source_status,
     solicitation_notices: { status: 'unavailable', value: null },
     response_window: { status: 'unavailable', value: null },
     registered_contracts: {
-      status: 'stale',
+      status: contractStatus,
       observed_at: rc.observed_at,
       current_claim_allowed: rc.current_claim_allowed,
       count: rc.count,
@@ -104,7 +102,7 @@ export function build({ fixtureDir = FIXTURE_DIR, warehouseRoot = process.env.CI
     coverage: {
       unit: 'distinct prime contract',
       agency_count: 1,
-      scope: `DYCD registered contracts ${window.windowStart} (inclusive) to ${window.windowEnd} (exclusive); City Record notice history unavailable without the full corpus`,
+      scope: `DYCD registered contracts ${window.windowStart} (inclusive) to ${window.windowEnd} (exclusive); City Record notice history is not read here`,
     },
   };
   const body = Buffer.from(JSON.stringify(artifact, null, 1) + '\n');
@@ -112,21 +110,30 @@ export function build({ fixtureDir = FIXTURE_DIR, warehouseRoot = process.env.CI
   return body;
 }
 
-function main() {
-  const check = process.argv.includes('--check');
-  const body = build();
-  if (check) {
-    const current = existsSync(OUT_PATH) ? readFileSync(OUT_PATH) : null;
-    if (!current || Buffer.compare(current, body) !== 0) {
-      console.log(JSON.stringify({ status: 'drift', path: OUT_PATH }));
-      process.exit(1);
-    }
-    console.log(JSON.stringify({ status: 'ok' }));
-    return;
-  }
-  mkdirSync(dirname(OUT_PATH), { recursive: true });
-  writeFileSync(OUT_PATH, body);
-  console.log(JSON.stringify({ status: 'written', bytes: body.length, sha256: createHash('sha256').update(body).digest('hex') }));
+// Compares content, not age: the rebuild takes the standing the artifact was
+// built with, so an unchanged artifact does not start to fail with time.
+export async function checkArtifact({ manifestPath = MANIFEST_PATH, outPath = OUT_PATH } = {}) {
+  if (!existsSync(outPath)) return { status: 'drift', path: outPath };
+  if (!existsSync(manifestPath)) return { status: 'input_absent' };
+  const current = readFileSync(outPath);
+  const { generated_at: observedAt, sources: { 'checkbook-contracts': source } } = JSON.parse(current);
+  if (source.manifest_sha256 !== sha256(readFileSync(manifestPath))) return { status: 'other_vintage' };
+  const builtAfterDays = source.status === 'stale' ? STALE_AFTER_DAYS + 1 : 0;
+  const body = await build({ manifestPath, now: new Date(Date.parse(observedAt) + builtAfterDays * DAY) });
+  return Buffer.compare(current, body) === 0 ? { status: 'ok' } : { status: 'drift', path: outPath };
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();
+async function main() {
+  if (process.argv.includes('--check')) {
+    const result = await checkArtifact();
+    console.log(JSON.stringify(result));
+    if (result.status === 'drift') process.exitCode = 1;
+    return;
+  }
+  const body = await build();
+  mkdirSync(dirname(OUT_PATH), { recursive: true });
+  writeFileSync(OUT_PATH, body);
+  console.log(JSON.stringify({ status: 'written', bytes: body.length, sha256: sha256(body) }));
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await main();

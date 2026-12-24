@@ -252,6 +252,20 @@ the leaf. The other four groups are offered from their own leaf steps in
 | `cohort_land_use_publish` | `r2_parcel_spines` | the parcel directory was published in this run |
 | `cohort_procurement_catalog_publish` | `cohort_procurement` | this run's builders reported no failure and performance evidence was materialized |
 
+Before the `civic` offer, `cohort_civic_publish` runs
+`tools/build_community_board_geography.mjs`, because hydration restores a pinned
+release that can predate the boundaries reviewed in the checkout. It then runs
+`tools/check_community_board_geography_source.mjs`, which asks NYC Open Data
+whether either boundary dataset has changed since that review and writes the
+answer to `.artifacts/source-checks/community-board-geography.json`. The answer
+names the lookup by its SHA-256. The lookup keeps its own build date. If either
+command fails, the step records `board_geography` as `build_failed` or
+`check_failed` and still offers the group.
+
+When a publisher receipt lists `members_past_limit`, the step logs each one as a
+warning and keeps the list in its metadata. The group is still published, so one
+old member does not hold back the others.
+
 No asset depends on these steps. A refusal fails only that step, so the catalog,
 parcel and optional refresh publications still run, the run is reported as
 failed through the failure sensor, and the refused group's head is left as it
