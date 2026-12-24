@@ -24,6 +24,7 @@ import {
   buildCommunityBoardRequestProjectLinks,
   validateCommunityBoardRequestProjectLinks,
 } from "../warehouse/lib/community_board_request_project_links.mjs";
+import { boardProjectSurface } from "./research_handoff.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "site/data/community_board_request_project_links.json");
@@ -122,6 +123,15 @@ export function buildArtifact() {
   const problems = validateCommunityBoardRequestProjectLinks(artifact);
   if (problems.length) throw new Error(`materialization is not readable: ${problems.join(", ")}`);
   return artifact;
+}
+
+/**
+ * Compact research descriptor for the reviewed board-project links.
+ * The written artifact stays the reviewed register. This surface only names
+ * the grain, the keys, and the reuse limit.
+ */
+export function communityBoardProjectResearchSurface(options = {}) {
+  return boardProjectSurface(options);
 }
 
 export function writeCommunityBoardRequestProjectLinks({ check = false } = {}) {
