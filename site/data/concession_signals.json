@@ -1,0 +1,432 @@
+{
+  "schema": "cityscroll.concession_signals.v1",
+  "capture_date": "2026-12-22",
+  "generated_at": "2026-12-24T22:50:00.000Z",
+  "source_dates": {
+    "city_record": "2026-12-24",
+    "parks_concessions": "2026-12-06"
+  },
+  "data_sources": [
+    {
+      "id": "city-record",
+      "name": "City Record Online",
+      "url": "https://a856-cityrecord.nyc.gov/"
+    },
+    {
+      "id": "nyc-open-data-53m8-jdtg",
+      "name": "Parks Concessions",
+      "url": "https://data.cityofnewyork.us/City-Government/Parks-Concessions/53m8-jdtg"
+    }
+  ],
+  "open_offers": [
+    {
+      "request_id": "20261123019",
+      "title": "INSTALLATION, OPERATION, AND MAINTENANCE OF A SEASONAL MARKET AT FORT GREENE PARK",
+      "agency": "Parks and Recreation",
+      "published": "2026-12-04",
+      "due_date": "2027-01-15",
+      "food": true,
+      "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261123019"
+    },
+    {
+      "request_id": "20261211023",
+      "title": "INVITATION FOR BIDS- CONCESSION FOR THE INSTALLATION, OPERATION, AND MAINTENANCE OF BEVERAGE AND SNACK VENDING MACHINES AT FACILITIES CITYWIDE",
+      "agency": "Administration for Children's Services",
+      "published": "2026-12-18",
+      "due_date": "2027-01-26",
+      "food": true,
+      "url": "https://a856-cityrecord.nyc.gov/RequestDetail/20261211023"
+    }
+  ],
+  "permits_ending_within_12_months": {
+    "as_of": "2026-12-22",
+    "through": "2027-12-22",
+    "count": 54,
+    "places": [
+      {
+        "type": "Amusement Park",
+        "place": "NELLIE BLY AMUSEMENT PARK",
+        "borough": null,
+        "permit_number": "B280-AP",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Bike Rental",
+        "place": "WORLDS FAIR MARINA BICYCLE RENTAL",
+        "borough": "QUEENS",
+        "permit_number": "Q99-BR",
+        "term_end": "2027-03-12"
+      },
+      {
+        "type": "Carousel",
+        "place": "BATTERY PARK CAROUSEL",
+        "borough": "NEW YORK",
+        "permit_number": "M5-CL",
+        "term_end": "2027-02-25"
+      },
+      {
+        "type": "Carousel",
+        "place": "FOREST PARK, FMCP CAROUSELS",
+        "borough": null,
+        "permit_number": "Q15-Q99-SB-C-CL",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "coney island boardwalk",
+        "place": "CONEY ISLAND BOARDWALK",
+        "borough": null,
+        "permit_number": "B169-O(10)",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "coney island boardwalk",
+        "place": "CONEY ISLAND BOARDWALK",
+        "borough": null,
+        "permit_number": "B169-O(11)",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "coney island boardwalk",
+        "place": "CONEY ISLAND BOARDWALK, 3145",
+        "borough": null,
+        "permit_number": "B169-O(12)",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "coney island boardwalk",
+        "place": "CONEY ISLAND BOARDWALK",
+        "borough": null,
+        "permit_number": "B169-O(14)",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "coney island boardwalk",
+        "place": "CONEY ISLAND BOARDWALK 3152",
+        "borough": null,
+        "permit_number": "B169-O(15)",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "coney island boardwalk",
+        "place": "CONEY ISLAND BOARDWALK",
+        "borough": null,
+        "permit_number": "B169-O(7)",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "coney island boardwalk",
+        "place": "CONEY ISLAND BOARDWALK",
+        "borough": null,
+        "permit_number": "B169-O(9)",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Driving Range",
+        "place": "TURTLE COVE DRIVING RANGE",
+        "borough": null,
+        "permit_number": "X39-DR",
+        "term_end": "2027-06-02"
+      },
+      {
+        "type": "Event Fees",
+        "place": "CITYWIDE EVENT FEES",
+        "borough": null,
+        "permit_number": "EVENT FEE",
+        "term_end": "2027-06-30"
+      },
+      {
+        "type": "Golf Course",
+        "place": "VAN CORTLANDT GOLF COURSE",
+        "borough": "Bronx",
+        "permit_number": "X92-2-GC",
+        "term_end": "2027-06-30"
+      },
+      {
+        "type": "Golf Course",
+        "place": "MOSHOLU GOLF COURSE",
+        "borough": "Bronx",
+        "permit_number": "X92-3-GC",
+        "term_end": "2027-06-30"
+      },
+      {
+        "type": "Ice Skating Rink",
+        "place": "CENTRAL PARK ICE RINKS",
+        "borough": null,
+        "permit_number": "M10(5)-A-IS",
+        "term_end": "2027-04-30"
+      },
+      {
+        "type": "Ice Skating Rink",
+        "place": "ABE STARK",
+        "borough": null,
+        "permit_number": "B336-A-IS",
+        "term_end": "2027-03-06"
+      },
+      {
+        "type": "Indoor Tennis",
+        "place": "CUNNINGHAM PARK INDOOR TENNIS",
+        "borough": "FRESH MEADOWS",
+        "permit_number": "Q21-A-IT",
+        "term_end": "2027-06-05"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "CARROLL PARK MOBILE TRUCKS",
+        "borough": null,
+        "permit_number": "B19-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "SHORE ROAD PARK MOBILE TRUCKS",
+        "borough": null,
+        "permit_number": "B82-4-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "SHORE ROAD PARK MOBILE TRUCKS",
+        "borough": null,
+        "permit_number": "B82-5-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "INWOOD HILL PARK TRUCKS",
+        "borough": null,
+        "permit_number": "M42-M43-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "RAYMOND O'CONNER TRUCKS",
+        "borough": null,
+        "permit_number": "Q103-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "FOREST PARK MOBILE TRUCKS",
+        "borough": "QUEENS",
+        "permit_number": "Q15-1-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "RUFUS KING PLAYGROUND TRUCKS",
+        "borough": null,
+        "permit_number": "Q23-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "KISSENA PARK MOBILE TRUCKS",
+        "borough": null,
+        "permit_number": "Q24-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "MAURICE A FITZGERALD PLGD TRUCKS",
+        "borough": "OZONE PARK",
+        "permit_number": "Q337-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "ASTORIA PARK MOBILE TRUCKS",
+        "borough": null,
+        "permit_number": "Q4-1-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "ASTORIA PARK MOBILE TRUCKS",
+        "borough": null,
+        "permit_number": "Q4-2-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "LT. CORP. NOONAN MOBILE TRUCK",
+        "borough": null,
+        "permit_number": "Q44-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "CEDAR GROVE BEACH MOBILE TRUCKS",
+        "borough": null,
+        "permit_number": "R16-2-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "WILLOWBROOK PARK TRUCKS",
+        "borough": null,
+        "permit_number": "R30-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "MIDLAND-SOUTH BEACH MOBILE TR",
+        "borough": null,
+        "permit_number": "R46-5-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "STAPLETON PLGD MOBILE TRUCKS",
+        "borough": null,
+        "permit_number": "R61-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Mobile Truck",
+        "place": "RAINEY PARK MOBILE TRUCKS",
+        "borough": null,
+        "permit_number": "X255-MT",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Newsstand",
+        "place": "ROSE HILL PARK NEWSSTAND",
+        "borough": null,
+        "permit_number": "X42-NS",
+        "term_end": "2027-07-12"
+      },
+      {
+        "type": "Other",
+        "place": "HERALD-GREELEY SQUARES OPERATION & MAINT",
+        "borough": "NEW YORK",
+        "permit_number": "M32,36-O",
+        "term_end": "2027-12-04"
+      },
+      {
+        "type": "Other",
+        "place": "PROSPECT PARK OTHER FACILITY",
+        "borough": "BROOKLYN",
+        "permit_number": "B73-O",
+        "term_end": "2027-06-27"
+      },
+      {
+        "type": "Other",
+        "place": "CONEY ISLAND CYCLONE ROLLER COASTER",
+        "borough": null,
+        "permit_number": "B368-O",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Pushcart",
+        "place": "RUSSEL PEDERSON PLGD",
+        "borough": null,
+        "permit_number": "B192-C",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Pushcart",
+        "place": "MC CARREN PARK",
+        "borough": null,
+        "permit_number": "B58-2-C",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Pushcart",
+        "place": "SHORE ROAD PARK",
+        "borough": null,
+        "permit_number": "B82-5-C",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Pushcart",
+        "place": "CENTRAL PARK",
+        "borough": null,
+        "permit_number": "M10-86-WD-C",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Pushcart",
+        "place": "INWOOD HILL PARK",
+        "borough": null,
+        "permit_number": "M42-(4)-C",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Pushcart",
+        "place": "BATTERY",
+        "borough": null,
+        "permit_number": "M5-(2)-C",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Pushcart",
+        "place": "CORONA GOLF PLAYGROUND",
+        "borough": null,
+        "permit_number": "Q450-C",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Pushcart",
+        "place": "WILLIAMSBRIDGE OVAL PLAYGROUND",
+        "borough": null,
+        "permit_number": "X104-2-C",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Pushcart",
+        "place": "WILLIAMSBRIDGE OVAL PLAYGROUND",
+        "borough": null,
+        "permit_number": "X104-C",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Pushcart",
+        "place": "RIVER PARK",
+        "borough": "BRONX",
+        "permit_number": "X288-C",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Pushcart",
+        "place": "CRAMES SQUARE",
+        "borough": null,
+        "permit_number": "X9-C",
+        "term_end": "2026-12-31"
+      },
+      {
+        "type": "Restaurant",
+        "place": "DYCKMAN MARINA RESTAURANT",
+        "borough": "New York",
+        "permit_number": "M28-R",
+        "term_end": "2027-03-31"
+      },
+      {
+        "type": "Snack Bar",
+        "place": "PELHAM BAY PARK SNACK BAR",
+        "borough": null,
+        "permit_number": "X39-VM-SB",
+        "term_end": "2027-10-29"
+      },
+      {
+        "type": "Special Events",
+        "place": "SPECIAL EVENTS",
+        "borough": null,
+        "permit_number": "SE270001",
+        "term_end": "2027-06-30"
+      },
+      {
+        "type": "Tennis Pro",
+        "place": "DYKER BEACH PARK",
+        "borough": null,
+        "permit_number": "B28-TP",
+        "term_end": "2027-11-19"
+      }
+    ]
+  },
+  "parks_permit_census": {
+    "active_permits": 369,
+    "ending_before_2028": 93,
+    "mobile_trucks_ending_before_2028": 33,
+    "pushcarts_ending_before_2028": 18
+  }
+}
