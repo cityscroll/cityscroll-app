@@ -21,6 +21,7 @@ import {
   readDocument,
   readingToExtraction,
 } from "./document_reader.mjs";
+import { notePublisherReading } from "./document_corpus_handoff.mjs";
 import {
   isProvisionalExtraction,
   projectNavigatorDocumentFacts,
@@ -78,7 +79,11 @@ const READ_KINDS = Object.freeze({
   },
 });
 
-const readStoredBytes = async (bytes, { label } = {}) => readingToExtraction(await readDocument({ bytes, label }));
+const readStoredBytes = async (bytes, meta = {}) => {
+  const reading = await readDocument({ bytes, label: meta.label });
+  notePublisherReading(reading, meta.handoff || {});
+  return readingToExtraction(reading);
+};
 
 function sha256Hex(value) {
   return createHash("sha256").update(value).digest("hex");
@@ -600,6 +605,7 @@ async function extractStoredDocument({
   ontologyVersion,
   rulesVersion,
   extractedAt,
+  handoff = null,
 }) {
   const sha256 = contentHash.replace(/^sha256:/, "");
   const kind = detectFileKind(bytes);
@@ -613,9 +619,21 @@ async function extractStoredDocument({
   const cacheKey = extractionKeyString(key);
   const cached = state.extractions.get(cacheKey);
   // The same bytes may be listed again under a label that lets OCR run.
-  if (cached && !isProvisionalExtraction(cached)) return cached;
+  if (cached && !isProvisionalExtraction(cached)) {
+    notePublisherReading({
+      kind: detectFileKind(bytes),
+      status: "ok",
+      sha256,
+      reason: cached.text_truncated ? "text_truncated" : null,
+      pages: cached.pages || [],
+      sheets: cached.sheets,
+      reader: { name: cached.method || "cached", version: "cache" },
+      cache: { ocr_pages_reused: cached.page_count || 0, ocr_pages_run: 0, files_discarded: 0 },
+    }, { ...(handoff || {}), cache_hit: true });
+    return cached;
+  }
 
-  const result = await extractor(bytes, { sha256, label, documentId });
+  const result = await extractor(bytes, { sha256, label, documentId, handoff });
   if (result?.status !== "ok") {
     return { failure: failure("extract_failed", { reason: result?.reason || "unknown" }) };
   }
@@ -962,6 +980,13 @@ export async function observeNavigatorRfxDocuments({
         ontologyVersion,
         rulesVersion,
         extractedAt: documentRetrievedAt,
+        handoff: {
+          source_record: String(document.document_id),
+          url: document.official_url,
+          vintage: documentRetrievedAt,
+          access: "anonymous-direct-http",
+          family: "passport_bid",
+        },
       });
       if (extraction.failure) {
         rowFailures.push(failure(extraction.failure.type, { document_id: document.document_id, reason: extraction.failure.reason }));
@@ -1231,6 +1256,13 @@ export async function observeCityRecordNoticeDocuments({
         ontologyVersion,
         rulesVersion,
         extractedAt: documentRetrievedAt,
+        handoff: {
+          source_record: documentId,
+          url: officialUrl,
+          vintage: documentRetrievedAt,
+          access: "anonymous-direct-http",
+          family: "city_record_bid",
+        },
       });
       if (extraction.failure) {
         rowFailures.push(failure(extraction.failure.type, { document_id: documentId, reason: extraction.failure.reason }));

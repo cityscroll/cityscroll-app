@@ -47,7 +47,7 @@
       },
       "evidence_digest": "3a129654ce878ef1c563443dae355d619e74843003735302e7920b87047c6535",
       "expires_at": "2027-06-30",
-      "code_digest": "0af6750da5bc2fd5a584492eab96498a85bee60c35f01287cab378e16e70a885"
+      "code_digest": "a0e28fc42bc7207291437d44f1ea693bc34e2a54d79bad7450b12f9961cb0042"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -64,7 +64,7 @@
       },
       "rationale": "The collector already walks at most 25 documents. Five samples of assembling 25 document rows, including the OCR figure scan, stayed under 20 ms. Fetch time is network, not this loop.",
       "expires_at": "2027-06-30",
-      "code_digest": "9e73fdf184c5bb80617740c5340be7e835d8622e9f37004fb968967d7accc57b",
+      "code_digest": "db0e2079007b03a57419b009d2af339e8b496f373511aae60ac6d20b912606e4",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
@@ -628,7 +628,7 @@
       },
       "evidence_digest": "0f1666cccac2046ecf9883e787d67f32975ea248a883dcd3bc4136760202a6d3",
       "expires_at": "2027-12-31",
-      "code_digest": "00e3db37d9eeeb8bcf06fe7446e02e6f42fd825b2e72714f0c5d0b3e9ff772e1"
+      "code_digest": "f7f7bd1a0dd9fc8a25febc72899ef2f0cb17f111317e574ec58b594ac891f5dc"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3377,7 +3377,7 @@
       },
       "evidence_digest": "17e326b6c68997518b418da069693e31d045cf453985a734c406ba2fe0ae94ca",
       "expires_at": "2027-12-31",
-      "code_digest": "bd3555d3adb4ef3ee85dfc3174dee5ba7ac0d53da184d71a5473ea63175967b1"
+      "code_digest": "89c7caff914b8c455d99d3f06d1f7a240b3fee38d7012f103f0d6fb7b8f86951"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3426,7 +3426,7 @@
       },
       "evidence_digest": "671db37c7ef982409e8b5def97ef200512043f3959272d99cb70e81d10c176dd",
       "expires_at": "2027-12-31",
-      "code_digest": "10fb2f0815b123cb7801087a9f7fa87bfd76342059b595f205472551f9643090"
+      "code_digest": "d28cba408634cf2320f341425f2549d3fd289ff5b74916b85f1312a80e23a39b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3475,7 +3475,7 @@
       },
       "evidence_digest": "8ef87878ca2d2b2d40a45691ebfe2f2b15d70f1e132908c029f8104e00859ec1",
       "expires_at": "2027-12-31",
-      "code_digest": "8e9bd456d0e014ea18ef1b5707574ac4ea865d8c8e449122be8e2383224b53ac"
+      "code_digest": "612aec9abd662d267980b198e250020d33d86955551053d56dd8d0185e58c729"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3523,7 +3523,7 @@
       },
       "evidence_digest": "f70267e4fa2d685de6eb1048f430af28d46c43ab3e9da9667d70a17654425107",
       "expires_at": "2027-12-31",
-      "code_digest": "3c4cea85a6f69cc925418e197dca76e3045bdcead3fe17bbf41977fa83c4558c"
+      "code_digest": "5bb4efbf31551dfc071f3132dd2edf4e19ec0b7f75f4cce0e71b5858ae1f5d6f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3571,7 +3571,7 @@
       },
       "evidence_digest": "4fce8676be43f50334d1db7454157a5bbb0ee9b2f02aa0adb362c52d5f725b19",
       "expires_at": "2027-12-31",
-      "code_digest": "f38d836826e00e04cb600e4fd746844ea594f0748266224815f248cec4a15f29"
+      "code_digest": "b4af9d2c88562fea91f24c70d35c8d921b23cd9f9eb9b585532cf04a1d4fe632"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3619,7 +3619,7 @@
       },
       "evidence_digest": "563d91434e36b71fad7df788c8a10631dd608bc4270a55913640b3a316464375",
       "expires_at": "2027-12-31",
-      "code_digest": "81fbf4fc984511df44a5695bb3c683fe6f13daaf273e523bdbb71cadd9cf4e48"
+      "code_digest": "dbd284b88052e175b8a73d4704a1ad56b42595531e3b4635568d930ae6ef230d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4472,7 +4472,7 @@
       },
       "evidence_digest": "fb422e4154d1d9a2a1711144cf1fa4df31809884732fefc5caece54a742b37fe",
       "expires_at": "2027-12-31",
-      "code_digest": "b97817db49aa682f61b0748b8ec94e79ebf8af434fe056b228e5ffea99bb0e09"
+      "code_digest": "7bc8ca4a0bae0691b26c5917a06f60c47e70d7b635e801effc35a43073ee1043"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5700,7 +5700,7 @@
       },
       "evidence_digest": "4819db69c65cbfd977d5d44a0d2152b2e1ee82c9d7e472eb5dfd5129f04c71f9",
       "expires_at": "2027-06-30",
-      "code_digest": "a7011698c9083036f51728ac953f0fe7451cc335cd07363ce43fa7517e6f5cba"
+      "code_digest": "19fdc152fff9b699e6fe8ebda5bfa620bc87a31f95a7fad5ce4b03f056fe7656"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5796,7 +5796,7 @@
       },
       "evidence_digest": "172db8b96b8a22ef70ee8415f0c311c655ab39ff657c64d04764614941f0f9d5",
       "expires_at": "2027-06-30",
-      "code_digest": "48167715640fa41f76a962ff636a71d28f8bf8dc09f54b3a6391c70efde76f76"
+      "code_digest": "e93d52c6f63c88b179fe04571fe4a503275a5828ca072e483694db35aa3cd4c7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5844,7 +5844,7 @@
       },
       "evidence_digest": "03f1b315b52a14bdc3f3878357a51afcaab7d9d80cfbcbbb2b2d462191077f17",
       "expires_at": "2027-06-30",
-      "code_digest": "de02211e6f8242c6af9ddb829d01ca2bbc4a78d054479e48463b11e13427c575"
+      "code_digest": "d05f3fae6c8221e71fd2e90a7b6ca19ae55120ffad56f2337fdc49bf4130dc75"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5940,7 +5940,7 @@
       },
       "evidence_digest": "86fdf0accf355308ced5f19ad2b2aa365e49f62168edaec72a043c4decf8df6f",
       "expires_at": "2027-06-30",
-      "code_digest": "3f3b39090412e4661bdd471b753c83bce29e09398619a9561bc602fd123e6869"
+      "code_digest": "8a93ead2ac00f496e9d3876b4d03689a68185fd9edba9f65f5f7fd6fc7fda160"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5988,7 +5988,7 @@
       },
       "evidence_digest": "a2a7475597cce71a8d9b7405587cd9a372de4b880d4972cc9faa4e3ae59d17ab",
       "expires_at": "2027-06-30",
-      "code_digest": "a4f92717011ea2f17d45a9de5516fb5496255a3fd2ba4248ff36668eded9e968"
+      "code_digest": "cd510df470ea5564326b9aaa3420219fcaf7147a17203f05ebc94864f0a32e00"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6280,7 +6280,7 @@
       },
       "evidence_digest": "9f624f40d8790f7aeb2363213d2c91f80e53c7fc84ec578874bb8b43bb3f7d67",
       "expires_at": "2027-12-31",
-      "code_digest": "b3e66131de6364b0633c306c68a2873b67a40b883ae84039bfb28708b812bec5"
+      "code_digest": "57f4754fb2e20195f1c21125a04689f273f3c217b1666da7cb62ef8a1fce4096"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7606,6 +7606,147 @@
       "evidence_digest": "ead2b769d9086c8f758bec705599d41a9ddcaee01f3d9ce682deb58ddf8ab787",
       "expires_at": "2027-12-31",
       "code_digest": "ca5b7e502a362f7879e6df82aeb42243d2625a008856cc94f2e4aeed1a93e661"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/document_corpus_handoff.mjs",
+      "symbol": "unitsFromReading",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_pages": 237,
+        "unit": "pages of one retained book"
+      },
+      "budget": {
+        "value": 1,
+        "unit": "ms"
+      },
+      "rationale": "Build page units for one retained book of 237 pages before a family projection joins or caps the text.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/corpus-handoff.test.mjs",
+        "sampling": "Five timed calls after three warm-up calls on the retained 237-page sample or a 50 by 20 sheet.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "396d0c9cbbe34f85e580e177a4650d056ddd07ca671975e36ee0e2f274e19377",
+          "revisions": {
+            "caller": "corpus-handoff"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 17234,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.0595,
+            0.518625,
+            0.040542,
+            0.04025,
+            0.023042
+          ],
+          "median": 0.040542
+        }
+      },
+      "evidence_digest": "51105d1ba8c83e01f22d63975d8ccacc6cb2081ae1dec1528335e0a66c3ea902",
+      "expires_at": "2027-12-31",
+      "code_digest": "20171f9594ede6175f4c6edaea21065fbba0bc3a82e7ecb45cf768ff98539997"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/document_corpus_handoff.mjs",
+      "symbol": "sheetNativeText",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_cells": 1000,
+        "unit": "workbook cells in one sheet"
+      },
+      "budget": {
+        "value": 1,
+        "unit": "ms"
+      },
+      "rationale": "Copy visible workbook cells for one sheet and leave hidden cells out of the observation.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/corpus-handoff.test.mjs",
+        "sampling": "Five timed calls after three warm-up calls on the retained 237-page sample or a 50 by 20 sheet.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "396d0c9cbbe34f85e580e177a4650d056ddd07ca671975e36ee0e2f274e19377",
+          "revisions": {
+            "caller": "corpus-handoff"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 17234,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.047625,
+            0.05675,
+            0.039084,
+            0.038166,
+            0.038125
+          ],
+          "median": 0.039084
+        }
+      },
+      "evidence_digest": "2fe53c115c19a7de8b55e103ba767b0b90b532a864ecf796be169c1737152ce6",
+      "expires_at": "2027-12-31",
+      "code_digest": "d898dfbf4dd467eb4225bd912e907db232b9de1cb13bfeb5f0afc8118ed3af9a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/document_corpus_handoff.mjs",
+      "symbol": "summarizeSpool",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_readings": 8,
+        "unit": "spooled readings"
+      },
+      "budget": {
+        "value": 1,
+        "unit": "ms"
+      },
+      "rationale": "Count readings, appearances and page references in one bounded spool.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/corpus-handoff.test.mjs",
+        "sampling": "Five timed calls after three warm-up calls on the retained 237-page sample or a 50 by 20 sheet.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "396d0c9cbbe34f85e580e177a4650d056ddd07ca671975e36ee0e2f274e19377",
+          "revisions": {
+            "caller": "corpus-handoff"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 17234,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.021209,
+            0.02075,
+            0.019166,
+            0.012833,
+            0.012875
+          ],
+          "median": 0.019166
+        }
+      },
+      "evidence_digest": "a13ab591679b47655857f35b8548852067aac88204e37383c2c2c9b70974cc5c",
+      "expires_at": "2027-12-31",
+      "code_digest": "ca1b7dbfbe8338a57b8d6f401d8a0b2f32ea097a626f49faac73c8930d37ea1d"
     }
   ]
 }

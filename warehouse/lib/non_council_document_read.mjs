@@ -6,6 +6,7 @@
 import { createHash } from "node:crypto";
 
 import { readDocument } from "./document_reader.mjs";
+import { notePublisherReading } from "./document_corpus_handoff.mjs";
 import { extractExplicitOutcome } from "./non_council_outcomes.mjs";
 
 /** Named cap on new OCR pages for one document. */
@@ -69,6 +70,14 @@ export function figuresHeldFromOcr(textLayer, ocrText) {
  * `extracted_text` is text-layer text only.
  */
 export function documentFromReading(item, buffer, reading) {
+  notePublisherReading(reading, {
+    source_record: item?.id || item?.document_id || item?.source_record || null,
+    url: item?.url || item?.source_url || null,
+    vintage: item?.observed_at || item?.vintage || null,
+    access: item?.access || item?.access_mode || null,
+    family: "board_minutes",
+    cache_hit: (reading?.cache?.ocr_pages_reused || 0) > 0,
+  });
   const pages = reading?.pages || [];
   const textLayer = pageText(pages, TEXT_LAYER_METHODS);
   const ocrText = pageText(pages, new Set(["ocr"]));

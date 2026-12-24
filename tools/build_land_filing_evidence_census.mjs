@@ -35,8 +35,8 @@ import {
   ADMIN_CODE_25_118_SOURCE,
 } from "../warehouse/lib/land_filing_evidence_census.mjs";
 import { documentProxyUrl } from "../worker/src/lib/zap_outcomes.mjs";
-import { detectFileKind, readDocument } from "../warehouse/lib/document_reader.mjs";
-import { requireDocumentOcr } from "../warehouse/lib/document_reader.mjs";
+import { detectFileKind, readDocument, requireDocumentOcr } from "../warehouse/lib/document_reader.mjs";
+import { notePublisherReading, reconcileCorpusHandoff } from "../warehouse/lib/document_corpus_handoff.mjs";
 
 /** New OCR pages one refresh may run. Cached pages do not spend this budget. */
 export const LAND_FILING_MAX_OCR_PAGES = 40;
@@ -67,6 +67,11 @@ export async function measureLandFilingPdf(bytes, { cacheDir = null, budget = { 
   });
   const ran = reading.cache?.ocr_pages_run || 0;
   budget.remaining = Math.max(0, before - ran);
+  notePublisherReading(reading, {
+    family: "land_filing",
+    mode: "flagged",
+    cache_hit: (reading.cache?.ocr_pages_reused || 0) > 0,
+  });
   const layoutBytes = textLayerLayoutBytes(reading);
   if (layoutBytes == null) {
     return {
@@ -547,6 +552,7 @@ async function refreshDeepDive(manifests, ocrBudget) {
 }
 
 async function refreshObservation() {
+  reconcileCorpusHandoff({ root: ROOT });
   await requireDocumentOcr();
   const ocrBudget = { remaining: LAND_FILING_MAX_OCR_PAGES };
   const collectionStartedAt = new Date().toISOString();

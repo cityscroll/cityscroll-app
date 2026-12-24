@@ -8,6 +8,7 @@
  * layer. Unreadable documents keep the family's existing skip/failure reasons.
  */
 import { readDocument, requireDocumentOcr } from "./document_reader.mjs";
+import { notePublisherReading } from "./document_corpus_handoff.mjs";
 
 /** Bounded OCR for this family: small City Record attachments. */
 export const OCR_PAGES_PER_DOCUMENT = 8;
@@ -56,7 +57,13 @@ export async function readAttachmentDocument(bytes, {
   readImpl = readDocument,
 } = {}) {
   const buf = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes);
-  return readImpl({ bytes: buf, cacheDir, ocr, pdfTextMode });
+  const reading = await readImpl({ bytes: buf, cacheDir, ocr, pdfTextMode });
+  notePublisherReading(reading, {
+    family: "rule_attachment",
+    mode: pdfTextMode,
+    cache_hit: (reading?.cache?.ocr_pages_reused || 0) > 0,
+  });
+  return reading;
 }
 
 function rawTextLayer(page) {
