@@ -14,6 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as m from '../site/procurement_evidence.mjs';
 import { planCapabilityFamilies } from './build_procurement_plan_index.mjs';
+export { materializeAgencyFundingLinks } from './verify_procurement_relations.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const FIXTURE_DIR = join(ROOT, 'warehouse/fixtures/procurement-evidence');

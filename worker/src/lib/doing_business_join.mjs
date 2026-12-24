@@ -145,10 +145,22 @@ export function joinVendorToDoingBusiness(vendorName, index) {
 /**
  * Public attach payload for vendor profiles (no internal stem field).
  */
+/** Keys a public vendor serializer may emit. Person review fields are absent. */
+export const PUBLIC_VENDOR_SERIALIZER_KEYS = Object.freeze([
+  "source",
+  "method",
+  "organization_name",
+  "ownership_structure_code",
+  "ownership_structure",
+  "organization_phone",
+  "doing_business_start_date",
+  "catalog",
+]);
+
 export function doingBusinessProfilePayload(match) {
   if (!match?.entity) return null;
   const e = match.entity;
-  return {
+  return serializePublicVendor({
     source: DOING_BUSINESS_SOURCE,
     method: match.method,
     organization_name: e.organization_name,
@@ -157,5 +169,115 @@ export function doingBusinessProfilePayload(match) {
     organization_phone: e.organization_phone,
     doing_business_start_date: e.doing_business_start_date,
     catalog: "https://data.cityofnewyork.us/d/72mk-a8z7",
+  });
+}
+
+export function serializePublicVendor(record) {
+  if (!record || typeof record !== "object") return null;
+  const out = {};
+  for (const key of PUBLIC_VENDOR_SERIALIZER_KEYS) {
+    if (record[key] !== undefined) out[key] = record[key];
+  }
+  return out;
+}
+
+function calendarDay(value) {
+  if (typeof value !== "string" || value.length !== 10) return false;
+  if (value[4] !== "-" || value[7] !== "-") return false;
+  const year = Number(value.slice(0, 4));
+  const month = Number(value.slice(5, 7));
+  const day = Number(value.slice(8, 10));
+  return Number.isInteger(year) && Number.isInteger(month) && Number.isInteger(day)
+    && month >= 1 && month <= 12 && day >= 1 && day <= 31;
+}
+
+function stablePersonId(value) {
+  if (typeof value !== "string" || !value.startsWith("person:")) return false;
+  const rest = value.slice(7);
+  if (rest.length < 8 || rest.length > 64) return false;
+  if (rest !== rest.toLowerCase()) return false;
+  return rest.indexOf(":") < 0 && rest.indexOf("_") < 0 && rest.indexOf(" ") < 0;
+}
+
+function intervalsOverlap(left, right) {
+  if (!left || !right || !calendarDay(left.start) || !calendarDay(left.end) || !calendarDay(right.start) || !calendarDay(right.end)) return false;
+  if (left.start > left.end || right.start > right.end) return false;
+  return left.start <= right.end && right.start <= left.end;
+}
+
+function bidderReady(bidder) {
+  return Boolean(
+    bidder
+    && bidder.evidence_present === true
+    && typeof bidder.bidder_id === "string"
+    && bidder.bidder_id
+    && typeof bidder.source_ref === "string"
+    && bidder.source_ref
+  );
+}
+
+function orderedPair(left, right) {
+  return left < right ? [left, right] : [right, left];
+}
+
+function classifyRestrictedRow(row) {
+  const id = row?.id || null;
+  if (row?.kind !== "p17_overlap") return { rejected: { id, reason: "not_review_kind" } };
+  if (row.method === "vendor_stem" || row.evidence === "stem_only") return { rejected: { id, reason: "stem_only" } };
+  if (!stablePersonId(row.person_id) || row.person_id_stable !== true) return { rejected: { id, reason: "unstable_person_id" } };
+  const bidders = Array.isArray(row.bidders) ? row.bidders : [];
+  if (bidders.length !== 2 || !bidderReady(bidders[0]) || !bidderReady(bidders[1])) {
+    return { rejected: { id, reason: "missing_bidder_evidence", competition: null } };
+  }
+  const first = bidders[0];
+  const second = bidders[1];
+  if (first.bidder_id === second.bidder_id || first.verified_independently !== true || second.verified_independently !== true) {
+    return { rejected: { id, reason: "not_independently_verified", competition: null } };
+  }
+  if (!intervalsOverlap(first.interval, second.interval)) return { rejected: { id, reason: "disjoint_intervals", competition: null } };
+  if (!calendarDay(row.observed_on)) return { rejected: { id, reason: "undated" } };
+  return {
+    candidate: {
+      id: row.id,
+      kind: "dated_review_candidate",
+      observed_on: row.observed_on,
+      person_id: row.person_id,
+      bidder_ids: orderedPair(first.bidder_id, second.bidder_id),
+      source_refs: orderedPair(first.source_ref, second.source_ref),
+      competition: null,
+    },
+  };
+}
+
+/**
+ * Offline review of a protected relationship release.
+ * The caller must be the private authenticated runner. Name-stem matches,
+ * unstable person ids, disjoint intervals and a missing bidder are not
+ * review candidates and do not assert competition.
+ */
+export function reviewRestrictedPersonRelationships(release, { runner } = {}) {
+  if (runner !== "private-authenticated") {
+    return { state: "unavailable", candidates: [], competition: null, reason: "restricted_runner_required" };
+  }
+  if (!release || release.schema !== "cityscroll.protected_relationship_release.v1" || release.status !== "verified") {
+    return { state: "unavailable", candidates: [], competition: null, reason: "release_not_verified" };
+  }
+  const rows = Array.isArray(release.rows) ? release.rows : [];
+  if (rows.length > 16) {
+    return { state: "unavailable", candidates: [], competition: null, reason: "release_over_bound" };
+  }
+  const candidates = [];
+  const rejected = [];
+  for (const row of rows) {
+    const verdict = classifyRestrictedRow(row);
+    if (verdict.candidate) candidates.push(verdict.candidate);
+    else rejected.push(verdict.rejected);
+  }
+  return {
+    state: candidates.length ? "review" : "unavailable",
+    candidates,
+    rejected,
+    competition: null,
+    reason: candidates.length ? null : (rejected[0]?.reason || "no_candidate"),
   };
 }
