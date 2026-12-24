@@ -45,12 +45,14 @@ export const OFFICE_EXTRACTOR_VERSIONS = Object.freeze({
   docx: "attachment_text_extract.py.v1",
   xlsx: "xlsx_cells.py.v1",
 });
-// The Word cache now includes native tables. Its published text extractor identity still
-// describes the same text bytes.
+// The Word cache now includes native tables, and the workbook cache preserves
+// leading-zero masks from xl/styles.xml. Their published extractor identities
+// remain unchanged.
 const TIER_EXTRACTORS = Object.freeze({
   text_layer: PDF_EXTRACTOR_VERSION,
   ...OFFICE_EXTRACTOR_VERSIONS,
   docx: "attachment_text_extract.py.v2",
+  xlsx: "xlsx_cells.py.v2",
 });
 // The DOCX script cuts its text at 50,000 characters and ends it with "…"
 // without saying so. Trailing whitespace is stripped before the mark, hence the

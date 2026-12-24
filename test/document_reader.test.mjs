@@ -389,6 +389,25 @@ test("a real workbook reads end to end: strings, formula results, positions, hid
   assert.equal(res.pages[2].text, "");
 });
 
+test("a workbook preserves pure leading-zero style masks on numeric cells", async () => {
+  const parts = {
+    ...xlsxParts([
+      {
+        name: "Funding",
+        data: '<row r="1"><c r="A1" s="1" t="n"><v>12345678</v></c><c r="B1" s="0" t="n"><v>12345678</v></c></row>',
+      },
+    ]),
+    "xl/styles.xml": '<?xml version="1.0" encoding="UTF-8"?>'
+      + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+      + '<numFmts count="1"><numFmt numFmtId="164" formatCode="000000000"/></numFmts>'
+      + '<cellXfs count="2"><xf numFmtId="0"/><xf numFmtId="164"/></cellXfs>'
+      + "</styleSheet>",
+  };
+  const res = await readDocument({ bytes: zipFiles(parts) });
+  assert.deepEqual([res.kind, res.status, res.reason], ["xlsx", "ok", null]);
+  assert.deepEqual(res.sheets[0].rows, [["012345678", "12345678"]]);
+});
+
 test("the workbook script refuses empty, oversized, entity-declaring and damaged files with a reason", async () => {
   const one = [{ name: "A", data: '<row r="1"><c r="A1"><v>1</v></c></row>' }];
   const parts = xlsxParts(one);

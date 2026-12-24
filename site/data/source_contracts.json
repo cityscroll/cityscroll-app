@@ -4950,8 +4950,8 @@
           "contains": "refreshCouncilExpenseFunding"
         },
         {
-          "path": "tools/lib/read_council_expense_funding.py",
-          "contains": "read_workbook"
+          "path": "tools/lib/council_expense_funding.mjs",
+          "contains": "buildCouncilExpenseFunding"
         },
         {
           "path": "tools/build_organization_index.mjs",

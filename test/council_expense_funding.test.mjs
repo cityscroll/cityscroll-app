@@ -173,3 +173,86 @@ for (const stall of ["headers", "body"]) {
     assert.equal((await readdir(options.cacheDir)).length, 2);
   });
 }
+
+test("refreshCouncilExpenseFunding routes workbook reads through an external document reader", async (t) => {
+  const options = await setup(t);
+  const root = dirname(options.outDir);
+  const readerPath = join(root, "stub-reader.mjs");
+  const logPath = join(root, "reader-calls.jsonl");
+  const scriptPath = join(root, "run-with-external-reader.mjs");
+  const contractPath = fileURLToPath(new URL("../warehouse/lib/document_reader_contract.mjs", import.meta.url));
+  const builderPath = fileURLToPath(new URL("../tools/build_council_expense_funding.mjs", import.meta.url));
+  await writeFile(readerPath, `
+    import { createHash } from "node:crypto";
+    import { appendFileSync } from "node:fs";
+    import { DOCUMENT_READER_CONTRACT, DOCUMENT_READING_SCHEMA } from ${JSON.stringify(contractPath)};
+    export { DOCUMENT_READER_CONTRACT };
+    export const readerIdentity = { name: "council-stub-reader", version: "1.0" };
+    export async function readerStatus() { return { text_layer: "stub", ocr: null }; }
+    export async function readDocument(request) {
+      appendFileSync(${JSON.stringify(logPath)}, JSON.stringify({
+        keys: Object.keys(request).sort(),
+        label: request.label,
+        cacheDir: request.cacheDir,
+        ocr: request.ocr,
+      }) + "\\n");
+      const rows = request.label.includes("2022")
+        ? [
+          ["Fiscal Year", "Source", "Council Member", "Legal Name", "Tax ID", "Status", "Amount", "Agency", "Program Name", "Purpose of Funds", "Fiscal Conduit", "Fiscal Conduit EIN"],
+          ["2022", "Discretionary", "Brewer", "Sample Arts Center", "012345678", "Approved", "5", "DCLA", "Arts", "Art classes", "", ""],
+        ]
+        : [
+          ["MOCS ID#", "Fiscal Year", "Source", "Council Member", "Legal Name", "Tax ID", "Status", "Amount", "Agency", "Program Name", "Purpose of Funds", "Fiscal Conduit", "Fiscal Conduit EIN"],
+          ["A-1", "2027", "Discretionary", "Brewer", "Sample Arts Center", "012345678", "Approved", "100.25", "DCLA", "Arts", "Art classes", "", ""],
+        ];
+      const text = rows.map((row) => row.join("\\t")).join("\\n");
+      return {
+        schema: DOCUMENT_READING_SCHEMA,
+        sha256: createHash("sha256").update(request.bytes).digest("hex"),
+        bytes: request.bytes.length,
+        kind: "xlsx",
+        status: "ok",
+        reason: null,
+        page_count: 1,
+        pages: [{ page_number: 1, text, method: "xlsx_cells", ocr_required: false }],
+        sheets: [{
+          index: 1, name: "Funding", hidden: false,
+          row_count: rows.length, column_count: rows[0].length, rows, truncated: false,
+        }],
+        ocr_applied_pages: [],
+        ocr_pending_pages: [],
+        ocr_given_up_pages: [],
+        ocr_label_skipped: false,
+        counts: {
+          pages_text_layer: 0, pages_ocr: 0, pages_without_text: 0,
+          pages_ocr_pending: 0, pages_ocr_failed: 0, sheets: 1,
+        },
+        reader: { text_layer: "stub", ocr: null },
+        layout_ends_with_form_feed: false,
+        cache: { text_layer: "off", ocr_pages_reused: 0, ocr_pages_run: 0, files_discarded: 0 },
+      };
+    }
+  `);
+  await writeFile(scriptPath, `
+    import { readFile } from "node:fs/promises";
+    import { join } from "node:path";
+    import { refreshCouncilExpenseFunding } from ${JSON.stringify(builderPath)};
+    const result = await refreshCouncilExpenseFunding({
+      outDir: ${JSON.stringify(options.outDir)},
+      cacheDir: ${JSON.stringify(options.cacheDir)},
+      fiscalYears: [2022, 2027],
+      people: ${JSON.stringify(options.people)},
+      now: () => "2026-12-23T00:00:00.000Z",
+      fetchImpl: async (url) => new Response(await readFile(join(${JSON.stringify(fixtures)}, new URL(url).pathname.split("/").at(-1)))),
+    });
+    console.log(JSON.stringify({ rows: result.manifest.rows, dollars: result.manifest.dollars }));
+  `);
+  const { stdout } = await run(process.execPath, [scriptPath], {
+    env: { ...process.env, CITYSCROLL_DOCUMENT_READER: readerPath },
+    timeout: 10_000,
+  });
+  assert.deepEqual(JSON.parse(stdout), { rows: 2, dollars: 105.25 });
+  const calls = (await readFile(logPath, "utf8")).trim().split("\n").map((line) => JSON.parse(line));
+  assert.deepEqual(calls.map((call) => call.label), ["funded_disclosure_FY2022.xlsx", "funded_disclosure_FY2027.xlsx"]);
+  assert.ok(calls.every((call) => call.cacheDir === null && call.ocr?.mode === "off"));
+});
