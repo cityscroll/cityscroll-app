@@ -1505,14 +1505,15 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
     # The cutoff comes from the original schedule tick. A late start or a run
     # re-execution cannot borrow time from the next procurement window.
     command = "schedule window"
+    detail: dict[str, str] = {}
 
-    def run(label: str, argv: list[str], limit_s: int, cwd: Path, env: dict[str, str]) -> None:
+    def run(label: str, argv: list[str], limit_s: int, cwd: Path, env: dict[str, str]) -> StepResult:
         nonlocal command
         command = label
         remaining = min(deadline - time.monotonic(), cutoff - time.time())
         if remaining <= 0:
             raise TimeoutError("optional refresh window exhausted")
-        run_step(argv, cwd=cwd, env=env, timeout_s=min(remaining, limit_s), kill_process_group=True)
+        return run_step(argv, cwd=cwd, env=env, timeout_s=min(remaining, limit_s), kill_process_group=True)
 
     try:
         cutoff = float(context.run.tags.get(OPTIONAL_REFRESH_CUTOFF_TAG, "0"))
@@ -1569,12 +1570,16 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
         # Document and OCR caches must outlive the slot that rsync rebuilds.
         documents_staging = scratch / "procurement-documents-staging"
         documents_staging.mkdir(exist_ok=True)
-        run("refresh", [
+        refreshed = run("refresh", [
             node, "tools/first_class_refresh.mjs", "--run-due",
             "--datasets", ",".join(OPTIONAL_REFRESH_DATASETS), "--receipt-out", str(receipt_path),
         ], 105 * 60, candidate, {**env, "CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR": str(documents_staging)})
         receipt = read_json_if_exists(receipt_path) or {}
         if receipt.get("status") != "succeeded":
+            detail = {
+                "failed_commands": _unfinished_commands(receipt),
+                "output_tail": (refreshed.stderr_tail or refreshed.stdout_tail)[-1500:],
+            }
             raise ValueError("refresh incomplete, see the first-class refresh receipt")
         if not receipt["commands"]:
             return MaterializeResult(metadata={"status": "not_due"})
@@ -1602,11 +1607,30 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
         # last verified generation stays served.
         reason = type(error).__name__
         context.log.error(f"Optional refresh gap at {command}: {error}")
+        failed = detail.get("failed_commands")
         raise Failure(
-            description=f"Optional refresh gap at {command}: {reason}",
-            metadata={"status": "gap", "step": command, "reason": reason},
+            description=f"Optional refresh gap at {command}: {reason}" + (f" ({failed})" if failed else ""),
+            metadata={"status": "gap", "step": command, "reason": reason, **detail},
             allow_retries=False,
         ) from error
+
+
+def _unfinished_commands(receipt: dict[str, Any]) -> str:
+    """Each command the refresh did not finish, and why, from its own receipt."""
+    rows = []
+    for row in receipt.get("commands") or []:
+        if not isinstance(row, dict):
+            rows.append(str(row)[:200])
+            continue
+        if row.get("status") == "succeeded":
+            continue
+        name = next((part for part in row.get("command") or [] if "/" in part), "unnamed command")
+        if row.get("blocked_by"):
+            why = f'waiting on {row["blocked_by"]}'
+        else:
+            why = row.get("reason") or f'exit {row.get("exit_code")}'
+        rows.append(f'{name} {row.get("status")} ({why})')
+    return "; ".join(rows) or "the receipt names no command"
 
 
 def _document_reader_used(summary_path: Path) -> str:
