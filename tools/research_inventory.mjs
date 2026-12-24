@@ -390,23 +390,48 @@ function moduleStatus(root, family) {
   };
 }
 
-function gapScore(row) {
+/** Catalog ceiling. The frozen family list is smaller; ranking never walks an open input. */
+const FAMILY_RANK_BOUND = 16;
+
+function gapWeight(row) {
   if (row.marginalCost === "unknown" || row.coverage === "unknown") return null;
   const cost = row.marginalCost === "low" ? 1 : 3;
   return (row.reuse * row.timeSaved * (row.coverage === "measured" ? 2 : 1)) / cost;
 }
 
+function gapBefore(left, right) {
+  if (left.weight == null && right.weight == null) return left.index < right.index;
+  if (left.weight == null) return false;
+  if (right.weight == null) return true;
+  if (left.weight !== right.weight) return left.weight > right.weight;
+  return left.index < right.index;
+}
+
 export function rankGaps(rows) {
-  return rows
-    .map((row, index) => ({ row, index, score: gapScore(row) }))
-    .sort((left, right) => {
-      if (left.score == null && right.score == null) return left.index - right.index;
-      if (left.score == null) return 1;
-      if (right.score == null) return -1;
-      if (right.score !== left.score) return right.score - left.score;
-      return left.index - right.index;
-    })
-    .map((entry, rank) => ({ ...entry.row, gapRank: rank + 1, gapScore: entry.score }));
+  if (rows.length > FAMILY_RANK_BOUND) {
+    throw new Error(`research inventory ranks at most ${FAMILY_RANK_BOUND} families`);
+  }
+  const placed = [];
+  for (let index = 0; index < 16; index += 1) {
+    if (index >= rows.length) break;
+    const entry = { row: rows[index], index, weight: gapWeight(rows[index]) };
+    let slot = placed.length;
+    for (let cursor = 0; cursor < 16; cursor += 1) {
+      if (cursor >= placed.length) break;
+      if (gapBefore(entry, placed[cursor])) {
+        slot = cursor;
+        break;
+      }
+    }
+    placed.splice(slot, 0, entry);
+  }
+  const ranked = [];
+  for (let rank = 0; rank < 16; rank += 1) {
+    if (rank >= placed.length) break;
+    const entry = placed[rank];
+    ranked.push({ ...entry.row, gapRank: rank + 1, gapScore: entry.weight });
+  }
+  return ranked;
 }
 
 function workingExample(receipt, familyId) {
