@@ -9,10 +9,9 @@ import { test } from "node:test";
 
 import { buildConsultationSearchDocuments } from "../../site/consultation_search_producer.mjs";
 import { CHANNEL_SCHEMA } from "../src/lib/data_plane_manifest.mjs";
+import { readSearchDataJson } from "../src/lib/search_data_files.mjs";
 import { handleSearch, workerFederatedSearch } from "../src/search.mjs";
-import legalCodeIndex from "../../test/fixtures/legal_code/search.fixture.json" with { type: "json" };
 
-const LEGAL = "data/legal_code/search.json";
 const PROCUREMENT = "data/procurement_documents.json";
 const OPEN = "data/money_open_solicitations.json";
 const FAMILY_IDS = [
@@ -114,14 +113,14 @@ async function search(env, query) {
   return response.json();
 }
 
-async function legalRefs(env, query) {
-  const result = await workerFederatedSearch(env).execute({ query, limit: 10 });
-  return result.results.map((row) => row.object_ref);
-}
+const DIGESTS = { "notice:20261201001": { rfp_id: "38912", estimated_value_usd: 750_000 } };
+const NEXT_RELEASE = { subject_digests: { "notice:20261202002": { rfp_id: "40001" } } };
+const served = async (env) => Object.keys((await readSearchDataJson(env, `/${PROCUREMENT}`))?.subject_digests || {});
+const BEFORE = ["notice:20261201001"];
+const AFTER = ["notice:20261202002"];
 
 const files = () => ({
-  [LEGAL]: legalCodeIndex,
-  [PROCUREMENT]: { subject_digests: { "notice:20261201001": { rfp_id: "38912", estimated_value_usd: 750_000 } } },
+  [PROCUREMENT]: { subject_digests: DIGESTS },
   [OPEN]: { notices: [{ request_id: "20261201001", selection_method_description: "Competitive Sealed Bids" }] },
 });
 
@@ -131,12 +130,12 @@ test("a second search reuses the served data files and answers the same", async 
   const database = searchDatabase();
   const env = { DB: database.DB, DATA_PLANE: plane.bucket, DATA_PLANE_ENABLED: "true" };
   try {
-    const first = await search(env, "receptacles");
+    const first = await search(env, "sealed bids");
     advance(5_000);
     await search(env, "library");
     advance(5_000);
-    assert.deepEqual(await search(env, "receptacles"), first);
-    for (const path of [LEGAL, PROCUREMENT, OPEN]) assert.equal(plane.fileReads(path), 1, path);
+    assert.deepEqual(await search(env, "sealed bids"), first);
+    for (const path of [PROCUREMENT, OPEN]) assert.equal(plane.fileReads(path), 1, path);
   } finally {
     database.close();
   }
@@ -146,25 +145,22 @@ test("an unchanged release is confirmed without downloading it, and a new releas
   const advance = useClock(t);
   const plane = dataPlane(files());
   const env = { DATA_PLANE: plane.bucket, DATA_PLANE_ENABLED: "true" };
-  assert.ok((await legalRefs(env, "receptacles")).includes("nyc-administrative-code:16-120"));
+  assert.deepEqual(await served(env), BEFORE);
   advance(10 * 60_000);
-  assert.ok((await legalRefs(env, "receptacles")).includes("nyc-administrative-code:16-120"));
-  assert.equal(plane.fileReads(LEGAL), 1);
+  assert.deepEqual(await served(env), BEFORE);
+  assert.equal(plane.fileReads(PROCUREMENT), 1);
 
-  plane.publish(LEGAL, {
-    ...legalCodeIndex,
-    documents: legalCodeIndex.documents.filter((row) => row.object_ref !== "nyc-administrative-code:16-120"),
-  });
+  plane.publish(PROCUREMENT, NEXT_RELEASE);
   advance(10 * 60_000);
-  assert.ok(!(await legalRefs(env, "receptacles")).includes("nyc-administrative-code:16-120"));
-  assert.equal(plane.fileReads(LEGAL), 2);
+  assert.deepEqual(await served(env), AFTER);
+  assert.equal(plane.fileReads(PROCUREMENT), 2);
 });
 
 test("a slower read of an older release does not replace a newer release already stored", async (t) => {
   const advance = useClock(t);
   const plane = dataPlane(files());
   const env = { DATA_PLANE: plane.bucket, DATA_PLANE_ENABLED: "true" };
-  assert.ok((await legalRefs(env, "receptacles")).includes("nyc-administrative-code:16-120"));
+  assert.deepEqual(await served(env), BEFORE);
   advance(10 * 60_000);
 
   let releaseSlowRead;
@@ -188,17 +184,14 @@ test("a slower read of an older release does not replace a newer release already
     return originalGet(key);
   };
 
-  const slowSearch = legalRefs(env, "receptacles");
+  const slowSearch = served(env);
   try {
     await readStarted;
-    plane.publish(LEGAL, {
-      ...legalCodeIndex,
-      documents: legalCodeIndex.documents.filter((row) => row.object_ref !== "nyc-administrative-code:16-120"),
-    });
-    assert.ok(!(await legalRefs(env, "receptacles")).includes("nyc-administrative-code:16-120"));
+    plane.publish(PROCUREMENT, NEXT_RELEASE);
+    assert.deepEqual(await served(env), AFTER);
     releaseSlowRead();
     await slowSearch;
-    assert.ok(!(await legalRefs(env, "receptacles")).includes("nyc-administrative-code:16-120"));
+    assert.deepEqual(await served(env), AFTER);
   } finally {
     releaseSlowRead();
   }
@@ -208,10 +201,10 @@ test("a file that could not be read is asked for again by the next search", asyn
   useClock(t);
   const plane = dataPlane(files());
   const env = { DATA_PLANE: plane.bucket, DATA_PLANE_ENABLED: "true" };
-  plane.missing.add(LEGAL);
-  assert.deepEqual(await legalRefs(env, "receptacles"), []);
+  plane.missing.add(PROCUREMENT);
+  assert.deepEqual(await served(env), []);
   plane.missing.clear();
-  assert.ok((await legalRefs(env, "receptacles")).includes("nyc-administrative-code:16-120"));
+  assert.deepEqual(await served(env), BEFORE);
 });
 
 test("one search reads family metadata once and does not hold the text queries back for it", async () => {

@@ -36,16 +36,32 @@ export function adminCodeSearchDocuments(index) {
   return Array.isArray(index?.documents) ? index.documents : [];
 }
 
+/**
+ * The one matching rule for a query: an exact citation, or every term present
+ * in the text as a whole word. Null when the query is blank.
+ */
+export function adminCodeQuery(query) {
+  const terms = clean(query).toLocaleLowerCase("en-US").split(/\s+/).filter(Boolean);
+  if (!terms.length) return null;
+  const provisionId = adminCodeProvisionId(query);
+  const patterns = terms.map((term) => (
+    new RegExp(`(?:^|[^\\p{L}\\p{N}])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[^\\p{L}\\p{N}])`, "u")
+  ));
+  return {
+    terms,
+    provisionId,
+    matches(document) {
+      if (provisionId && document.object_ref === provisionId) return true;
+      const haystack = document.search_text.toLocaleLowerCase("en-US");
+      return patterns.every((pattern) => pattern.test(haystack));
+    },
+  };
+}
+
 export function searchAdminCodeDocuments(query, { limit = 8, index } = {}) {
-  const normalized = clean(query).toLocaleLowerCase("en-US");
-  if (!normalized) return [];
-  const citation = normalizeAdminCodeCitation(query);
-  const documents = adminCodeSearchDocuments(index);
-  const matches = documents.filter((document) => {
-    if (citation && document.object_ref === `nyc-administrative-code:${citation}`) return true;
-    const terms = normalized.split(/\s+/).filter(Boolean).map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-    const haystack = document.search_text.toLocaleLowerCase("en-US");
-    return terms.every((term) => new RegExp(`(?:^|[^\\p{L}\\p{N}])${term}(?=$|[^\\p{L}\\p{N}])`, "u").test(haystack));
-  });
-  return matches.slice(0, Math.max(0, Math.min(100, Number(limit) || 0)));
+  const resolved = adminCodeQuery(query);
+  if (!resolved) return [];
+  return adminCodeSearchDocuments(index)
+    .filter((document) => resolved.matches(document))
+    .slice(0, Math.max(0, Math.min(100, Number(limit) || 0)));
 }
