@@ -121,7 +121,7 @@ const SURFACES = Object.freeze([
     grain: "lobbying_filing_target",
     supportedKeys: ["registration_id", "target_kind", "target_id", "activity_text"],
     authority: "application_lobbying_filings",
-    sourceLocator: "tools/lib/lobbying_filings.mjs",
+    sourceLocator: "entity_resolution/officials/lobby_targets.mjs",
     contractId: "city-clerk-elobbyist",
     version: "v1",
     effectivePeriod: { start: "2026-01-01", end: null },
