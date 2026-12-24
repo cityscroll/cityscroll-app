@@ -8102,6 +8102,104 @@
         "threshold": 3000000,
         "action": "Measure again when the payment file exceeds this count."
       }
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/research_reads.mjs",
+      "symbol": "validateResearchRelease",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 5000,
+        "unit": "rows in one research release"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "One pass checks each row of a candidate release and records one offset range per entity, because the rows arrive already in read-key order. A release over 5,000 rows is refused before the pass. Seven runs at that ceiling measured a 5.624542 ms median, under a 25 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/research-reads.test.mjs",
+        "sampling": "Seven timed calls after one warm-up call on a synthetic release at the shared ceiling: 5,000 rows, 25 entities of 200 rows each, every row of an entity on one counterpart with open intervals so each pair overlaps.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "edccec8b7c65a93474e6f15cb396d89636af72695c706b69bc063ff601ab5b20",
+          "revisions": {
+            "base": "0c4f44d91dfb3ea6f92ee87a318b6adaf110ed8f"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 97904,
+            "unit": "KiB process high-water RSS"
+          },
+          "samples": [
+            6.265792,
+            6.067792,
+            4.876917,
+            4.726708,
+            5.641834,
+            4.8135,
+            5.624542
+          ],
+          "median": 5.624542
+        }
+      },
+      "evidence_digest": "7f0809108668e3233fda46e6f1478dc110d2d3b55f13b1cd7540cc3935fe68d7",
+      "expires_at": "2027-12-31",
+      "code_digest": "ef965353985772f9f4ab40f799802431d1ff5fcdf7cd64cac2a410e6432b5abb"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/research_reads.mjs",
+      "symbol": "annotateVisible",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_rows": 200,
+        "unit": "rows of one entity in one research read"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "It groups the rows of one entity by claim to count sources and roots, and compares rows of the same counterpart whose intervals overlap. A release with more than 200 rows for one entity is refused, so the pass never sees more. Seven reads at that ceiling, every pair overlapping, measured a 0.642708 ms median for the whole read, under a 5 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/research-reads.test.mjs",
+        "sampling": "Seven timed calls after one warm-up call on a synthetic release at the shared ceiling: 5,000 rows, 25 entities of 200 rows each, every row of an entity on one counterpart with open intervals so each pair overlaps.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "edccec8b7c65a93474e6f15cb396d89636af72695c706b69bc063ff601ab5b20",
+          "revisions": {
+            "base": "0c4f44d91dfb3ea6f92ee87a318b6adaf110ed8f"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 97904,
+            "unit": "KiB process high-water RSS"
+          },
+          "samples": [
+            0.720917,
+            0.664459,
+            0.642708,
+            0.484792,
+            0.408834,
+            0.41625,
+            1.146791
+          ],
+          "median": 0.642708
+        }
+      },
+      "evidence_digest": "ebe86123c032fa884c6bf827eb6d203ec45bf8418ac25401a71edf2ee118b8ae",
+      "expires_at": "2027-12-31",
+      "code_digest": "9c372366822d74da55b2106a678a14680458e89178850f60a4f4c408ca640015"
     }
   ]
 }

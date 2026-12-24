@@ -25,8 +25,17 @@ export const CIVIC_TIME_LEDGER_METHOD = "civic_time_ledger_as_of_v1";
 export const CIVIC_TIME_LEDGER_CASE_FAMILIES = Object.freeze([
   "procurement_notice",
   "connected_history_fact",
+  "research_release_relation",
 ]);
+/** Dated relation rows of a verified research release (read by site/research_reads.mjs). */
+export const RESEARCH_RELATION_CASE_FAMILY = "research_release_relation";
 export const AS_OF_QUERY_KEY = "as_of";
+/**
+ * Knowledge day for a research read: the day a release first carried an
+ * assertion. It selects rows inside one retained release. It is not a system-time
+ * axis for the composed graph, whose past states are not retained.
+ */
+export const KNOWN_AS_OF_QUERY_KEY = "known_as_of";
 export const CIVIC_TIME_DEPENDENCY_REGISTRY_SCHEMA = "cityscroll.civic_time_dependency_registry.v1";
 export const CIVIC_TIME_REMATERIALIZATION_RECEIPT_SCHEMA = "cityscroll.civic_time_rematerialization_receipt.v1";
 export const CIVIC_TIME_REMATERIALIZATION_METHOD = "civic_time_selective_rematerialization_v1";
