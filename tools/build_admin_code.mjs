@@ -351,3 +351,4 @@ writeFileSync(join(outputDir, "search.json"), `${JSON.stringify({
   documents: searchRows,
 }, null, 2)}\n`);
 console.log(`wrote ${allRows.length} provisions across ${shards.length} shards to ${outputDir}`);
+console.log("after this release is published, pack its search index: node tools/build_legal_code_search_index.mjs");

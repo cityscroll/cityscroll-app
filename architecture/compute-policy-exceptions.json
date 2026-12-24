@@ -7328,6 +7328,96 @@
       "evidence_digest": "0c831b253d22dd8f3dc7eb2cbfe37abca7a9f33e0a4dcddbf3e81a13708c629d",
       "expires_at": "2027-12-31",
       "code_digest": "da34c94401fda7f29f8f59ec7f9648d9840a3daf11883a6c0595a1d692d3d6f7"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_legal_code_search_index.mjs",
+      "symbol": "main",
+      "owner": "search",
+      "input_scale": {
+        "max_documents": 10000,
+        "unit": "Administrative Code provisions"
+      },
+      "budget": {
+        "value": 5000,
+        "unit": "ms"
+      },
+      "rationale": "An operator runs this once per Administrative Code release. It packs the 15 MB projection through the shard writer the other search families use. Five packs of the served release after a warm-up, each read back and verified, had a median of 543 ms; the download is not included.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "69103b902e9ebb329fa1b48cb6eb26e2a8baf26f47c810308f49e345e755b613",
+          "revisions": {
+            "candidate": "legal-code-index-builder"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 588,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            542.787,
+            548.28,
+            543.144,
+            534.811,
+            537.233
+          ],
+          "median": 542.787
+        }
+      },
+      "evidence_digest": "a3a44c07d51b646d13c584208f6fa3fc524d8392ca0dd0a5fff33db7e732d016",
+      "expires_at": "2027-12-31",
+      "code_digest": "d83fac6343b2914eb41ad36d8cc91e0d4afd4cae3fc37fd7b23b1f2a36b0f8a7"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_legal_code_search_index.mjs",
+      "symbol": "<module>",
+      "owner": "search",
+      "input_scale": {
+        "max_documents": 10000,
+        "unit": "Administrative Code provisions"
+      },
+      "budget": {
+        "value": 5000,
+        "unit": "ms"
+      },
+      "rationale": "An operator runs this once per Administrative Code release. It packs the 15 MB projection through the shard writer the other search families use. Five packs of the served release after a warm-up, each read back and verified, had a median of 543 ms; the download is not included.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "69103b902e9ebb329fa1b48cb6eb26e2a8baf26f47c810308f49e345e755b613",
+          "revisions": {
+            "candidate": "legal-code-index-builder"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 588,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            542.787,
+            548.28,
+            543.144,
+            534.811,
+            537.233
+          ],
+          "median": 542.787
+        }
+      },
+      "evidence_digest": "a3a44c07d51b646d13c584208f6fa3fc524d8392ca0dd0a5fff33db7e732d016",
+      "expires_at": "2027-12-31",
+      "code_digest": "560326f263e149586c079295de789c30451e488e367c01812701623137db99bb"
     }
   ]
 }

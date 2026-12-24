@@ -807,6 +807,9 @@
       ],
       "served_reader_files": [
         "site/pages_edge.mjs"
+      ],
+      "release_recording_reader_files": [
+        "tools/build_legal_code_search_index.mjs"
       ]
     },
     {
