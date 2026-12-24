@@ -202,10 +202,11 @@ export function peopleSnapshotReplacement({
   nextEligibleEventIds = [],
   attestedEventIds = [],
 } = {}) {
-  const attested = new Set((attestedEventIds || []).map((id) => String(id)).filter(Boolean));
-  const next = new Set((nextEligibleEventIds || []).map((id) => String(id)).filter(Boolean));
+  // Any iterable of ids: the densify passes the Set receiptEventIds builds.
+  const attested = new Set([...(attestedEventIds || [])].map((id) => String(id)).filter(Boolean));
+  const next = new Set([...(nextEligibleEventIds || [])].map((id) => String(id)).filter(Boolean));
   const unattested = [...next].filter((id) => !attested.has(id)).toSorted();
-  const droppedAttested = [...new Set((existingEligibleEventIds || []).map((id) => String(id)).filter(Boolean))]
+  const droppedAttested = [...new Set([...(existingEligibleEventIds || [])].map((id) => String(id)).filter(Boolean))]
     .filter((id) => !next.has(id) && attested.has(id))
     .toSorted();
   return {

@@ -104,6 +104,27 @@ test("a shorter attested meetings extract does not replace the roll-call people 
   assert.deepEqual(unattested.unattested, ["99999"]);
 });
 
+// The densify passes the receipt's event ids as the Set receiptEventIds builds,
+// not an array. Scheduled refresh run 51353402588 died here with
+// "(attestedEventIds || []).map is not a function" and restored the meetings
+// publication it had just written.
+test("the people snapshot guard accepts the receipt's event ids as a Set", () => {
+  const attested = ["22526", "30001", "30002"];
+  const same = peopleSnapshotReplacement({
+    existingEligibleEventIds: attested,
+    nextEligibleEventIds: attested,
+    attestedEventIds: new Set(attested),
+  });
+  assert.equal(same.keep, false);
+  const unattested = peopleSnapshotReplacement({
+    existingEligibleEventIds: attested,
+    nextEligibleEventIds: [...attested, "99999"],
+    attestedEventIds: new Set(attested),
+  });
+  assert.equal(unattested.keep, true);
+  assert.deepEqual(unattested.unattested, ["99999"]);
+});
+
 test("metadata refresh retains marked scan evidence separately from established rule evidence", () => {
   const baseline = buildRulesObservationRows([raw]);
   const { doc } = densifyRulesFromAttachmentText({ retrieved_at: enriched.retrieved_at, rows: baseline }, {
