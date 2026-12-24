@@ -80,6 +80,7 @@ import fitz as pdf
 import subprocess
 from pypdf import PdfReader as Reader
 import pdfplumber
+from xlsx_cells import worksheet_rows
 
 def read_pdf(path):
     """PdfReader(path) in prose is not a second read."""
@@ -99,6 +100,9 @@ def word(archive):
 
 def cells(archive, index):
     return archive.read(f"xl/worksheets/sheet{index}.xml")
+
+def council_rows(path):
+    return worksheet_rows(path)
   `);
   write("read.sh", '#!/bin/sh\ncommand -v pdfinfo\npdfinfo -v\ntesseract "$page" stdout\nunzip -p "$sheet" xl/workbook.xml\n');
   write("read.html", '<script>function read(bytes) { return extractPdfTextFromBytes(bytes); }</script>');
@@ -122,6 +126,7 @@ def cells(archive, index):
     ["read.mjs", "thumbnail", { pdftoppm: 1 }],
     ["read.mjs", "unpack", { "word-xml": 1 }],
     ["read.py", "cells", { "xlsx-xml": 1 }],
+    ["read.py", "council_rows", { "xlsx_cells.worksheet_rows": 1 }],
     ["read.py", "read_layout", { "pdfplumber.open": 1 }],
     ["read.py", "read_pdf", { PdfReader: 1 }],
     ["read.py", "read_rendered", { "fitz.open": 1 }],

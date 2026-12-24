@@ -48,7 +48,7 @@ const readerScript = new RegExp(`(?:^|[/\\\\\\\\])(${SCRIPTS})$`);
 const byteReader = new RegExp(`^(?:${BYTE_READERS})$`);
 const processCall = /^(?:exec(?:File)?(?:Sync)?|spawn(?:Sync)?|runPoppler|run|Popen|call|check_call|check_output|system)$/;
 const versionOptions = new Set(["-v", "--version", "--help", "-h"]);
-const pythonReader = /^(?:(?:pypdf\.|PyPDF2\.)?Pdf(?:File)?Reader|(?:pdfplumber|fitz|pymupdf)\.open|pdfminer(?:\.high_level)?\.extract_text|(?:openpyxl\.)?load_workbook|(?:pandas\.)?read_excel|(?:xlsx_cells\.)?open_workbook)$/;
+const pythonReader = /^(?:(?:pypdf\.|PyPDF2\.)?Pdf(?:File)?Reader|(?:pdfplumber|fitz|pymupdf)\.open|pdfminer(?:\.high_level)?\.extract_text|(?:openpyxl\.)?load_workbook|(?:pandas\.)?read_excel|(?:xlsx_cells\.)?(?:open_workbook|worksheet_rows)|xlsx_cells\.read_workbook)$/;
 const officeReadMethods = new Set(["open", "read", "file", "entry", "getEntry", "readFile", "readAsText"]);
 const scriptLibraries = /^(?:pdf-parse|pdfjs-dist|mammoth|xlsx|exceljs)(?:\/|$)/;
 
