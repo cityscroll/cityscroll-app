@@ -164,6 +164,15 @@ class CohortPublisherHookTests(unittest.TestCase):
                 assets._maybe_publish_cohort_head(ctx, self.workspace, self._env("land_use"), "node", "land_use")
         self.assertFalse(raised.exception.allow_retries)
 
+    def test_checkbook_already_published_for_the_tick_lets_a_catch_up_go_on(self) -> None:
+        ctx = build_asset_context(run_tags={
+            assets.CATCH_UP_FOR_TAG: "run-1", assets.CATCH_UP_SCHEDULE_TAG: "full_civic_12h_schedule",
+        })
+        env = {**self._env(""), "CITYSCROLL_CHECKBOOK_PUBLISHER_SCRIPT": str(self.script)}
+        with mock.patch.object(assets, "run_step", side_effect=_noop_cohort):
+            res = assets._maybe_publish_checkbook_head(ctx, self.workspace, env, "node")
+        self.assertEqual(res, {"status": "noop", "code": "no_due_slot", "schedule": "full_civic_12h_schedule"})
+
     def test_incumbent_assets_never_call_the_cohort_publisher(self) -> None:
         # The meetings, entity_geo, civic and land_use groups publish from their
         # own leaf steps (see test_cohort_publish_isolation), so a refusal can

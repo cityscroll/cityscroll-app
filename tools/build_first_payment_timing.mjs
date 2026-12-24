@@ -106,7 +106,7 @@ async function build({ input, receipt, contracts: contractsPath = DEFAULT_CONTRA
   }
   const expected = receiptPayload.conversion?.csv?.row_count;
   if (!Number.isSafeInteger(expected) || expected !== tracker.stats.payment_rows) {
-    throw new Error("first-payment timing input row count does not match its payment receipt");
+    throw new Error(`first-payment timing input row count does not match its payment receipt: ${input} has ${tracker.stats.payment_rows} rows, ${receipt} (pulled ${pulledAt}) says ${expected}`);
   }
   if (checksum.digest("hex") !== receiptPayload.checksums?.normalized_csv_sha256) {
     throw new Error("first-payment timing input checksum does not match its payment receipt");

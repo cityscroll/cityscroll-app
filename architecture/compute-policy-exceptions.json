@@ -3926,44 +3926,43 @@
       "symbol": "buildFirstClassFreshnessReport",
       "owner": "data-plane",
       "input_scale": {
-        "max_artifacts": 61,
-        "unit": "declared first-class artifact records per report"
+        "max_artifacts": 63,
+        "unit": "declared first-class artifact records per run"
       },
       "budget": {
         "value": 50,
         "unit": "ms"
       },
-      "rationale": "The report orders the fixed contract registry by artifact path for stable output. Five runs over the full registry and hydrated inputs had a median below 30 ms, including reading the local artifacts.",
+      "rationale": "The report orders the fixed contract registry by artifact path for stable output. Five runs over the full registry, including reading the local artifacts, stayed inside the budget.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "f31c3225c1613da12d5b1ed012e74528d5bee089cfdb272e49a667a045c206a9",
+          "input_digest": "38bfd31b7de70b874f5dc235b7664a64e3b12f7b91efe51dc89e3ff553c4a2b1",
           "revisions": {
-            "incumbent": "676eaab2bc0fbcce111fe1ab2d29cd0a7f8866a4",
-            "candidate": "SBS served refresh"
+            "candidate": "saved refresh progress"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 112.953125,
+          "peak_memory": 269,
           "samples": [
-            45.99708299999999,
-            29.587457999999998,
-            32.92791600000001,
-            26.916832999999997,
-            26.04845800000001
+            33.151,
+            17.533,
+            15.6,
+            15.622,
+            15.279
           ],
-          "median": 29.587457999999998
+          "median": 15.622
         }
       },
-      "evidence_digest": "00aa9bfc02c149a0f03453d433768480b3f5a90f088b25e3ef85e97cb0c96b1e",
-      "code_digest": "dd8cbe98ab489665f5e0871774d91d64e2cbb5d3d6b75413b6d53f2262f26bf1",
+      "evidence_digest": "c08d1746e243b75dbd6e106feb3769b9dc636f336d0043e59008294816538dc5",
+      "code_digest": "42391b823ffc81357f4c6d5beb8a47a76e5122f392c07f5d14ea5afb163a18f9",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
-        "threshold": 61,
+        "threshold": 80,
         "action": "Measure again when the registry exceeds this count."
       }
     },
@@ -7747,6 +7746,236 @@
       "evidence_digest": "a13ab591679b47655857f35b8548852067aac88204e37383c2c2c9b70974cc5c",
       "expires_at": "2027-12-31",
       "code_digest": "ca1b7dbfbe8338a57b8d6f401d8a0b2f32ea097a626f49faac73c8930d37ea1d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/first_class_refresh.mjs",
+      "symbol": "runRefreshCommands",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_artifacts": 63,
+        "unit": "declared first-class artifact records per run"
+      },
+      "budget": {
+        "value": 60000,
+        "unit": "ms"
+      },
+      "rationale": "The runner orders and waits for child commands that take seconds to an hour each. Its own work was measured over the whole registry with stub children, including two listings of the output tree around every command.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "38bfd31b7de70b874f5dc235b7664a64e3b12f7b91efe51dc89e3ff553c4a2b1",
+          "revisions": {
+            "candidate": "saved refresh progress"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 269,
+          "samples": [
+            14497.587,
+            13929.671,
+            14151.161,
+            14053.982,
+            14468.548
+          ],
+          "median": 14151.161
+        }
+      },
+      "evidence_digest": "b035a77f979f7772b4d9761163d4f5e463745e7ef7d554bbfc450fab3d6d1c6a",
+      "code_digest": "cd11524fc75afbdc36f7cc81727a5e6b5231d6daefc02c98b413a7cccf8b2d53",
+      "recheck_trigger": {
+        "metric": "first-class registry artifact count",
+        "threshold": 80,
+        "action": "Measure again when the registry exceeds this count."
+      }
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/first_class_refresh.mjs",
+      "symbol": "resumableArtifacts",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_artifacts": 63,
+        "unit": "declared first-class artifact records per run"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Finds which saved artifacts still stand by comparing the fixed contract registry with itself. Five runs over the full registry each had one artifact without a saved copy.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "38bfd31b7de70b874f5dc235b7664a64e3b12f7b91efe51dc89e3ff553c4a2b1",
+          "revisions": {
+            "candidate": "saved refresh progress"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 269,
+          "samples": [
+            0.255,
+            0.104,
+            0.102,
+            0.09,
+            0.314
+          ],
+          "median": 0.104
+        }
+      },
+      "evidence_digest": "e5513e46807e852471b23dfb80fcdfe5e864269735db5e6069cddf13169e8971",
+      "code_digest": "8cfc71ca40603bdf1b34ab965b81627f77d020cc849897432b162f786950eefb",
+      "recheck_trigger": {
+        "metric": "first-class registry artifact count",
+        "threshold": 80,
+        "action": "Measure again when the registry exceeds this count."
+      }
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/refresh_progress.mjs",
+      "symbol": "snapshotOutputs",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 20572,
+        "unit": "files under the output directories"
+      },
+      "budget": {
+        "value": 1000,
+        "unit": "ms"
+      },
+      "rationale": "Lists the files under the five output directories before and after a command that takes seconds to an hour. Five runs over a full checkout tree include both listings and the journal writes.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "38bfd31b7de70b874f5dc235b7664a64e3b12f7b91efe51dc89e3ff553c4a2b1",
+          "revisions": {
+            "candidate": "saved refresh progress"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 269,
+          "samples": [
+            152.304,
+            155.451,
+            151.27,
+            151.868,
+            152.249
+          ],
+          "median": 152.249
+        }
+      },
+      "evidence_digest": "d793e80ba85df7992e4bebbed9ce902b4835c8dfba1e8d022a3995e4daf4fd6d",
+      "code_digest": "1d28a28dae9e3bd572d1d3c2ce5d8350ef24d870f33d5a6bb5c46fd8707ef320",
+      "recheck_trigger": {
+        "metric": "files under the output directories",
+        "threshold": 60000,
+        "action": "Measure again when the output tree exceeds this count."
+      }
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/refresh_progress.mjs",
+      "symbol": "openRefreshProgress",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 20572,
+        "unit": "files under the output directories"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "Opens a journal, records one command, saves the artifact it wrote and puts it back. Sorting covers only the files that one artifact wrote.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "38bfd31b7de70b874f5dc235b7664a64e3b12f7b91efe51dc89e3ff553c4a2b1",
+          "revisions": {
+            "candidate": "saved refresh progress"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 269,
+          "samples": [
+            163.294,
+            154.755,
+            155.557,
+            158.209,
+            159.806
+          ],
+          "median": 158.209
+        }
+      },
+      "evidence_digest": "599af19db01737d316cb3eadac4ac21c69f581eb9efe6343024a8256f3b546af",
+      "code_digest": "ba6e55bad936a36e22b7fb58a58a0094902af4723c24c3e0374a8d6e0654c0f4",
+      "recheck_trigger": {
+        "metric": "files under the output directories",
+        "threshold": 60000,
+        "action": "Measure again when the output tree exceeds this count."
+      }
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_first_payment_timing.mjs",
+      "symbol": "build",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_payment_rows": 1786267,
+        "unit": "payment rows"
+      },
+      "budget": {
+        "value": 20000,
+        "unit": "ms"
+      },
+      "rationale": "Offline build streams the retained payment file once, a line at a time, and keeps one date per registered contract. Timed on a synthetic file with the row count of the retained one.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ab788962cbc9457ba56f94661736950a945966aa2e0dda6c045fe7051081f04e",
+          "revisions": {
+            "candidate": "payment receipt mismatch names both counts"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 269,
+          "samples": [
+            7751.4,
+            9383.4,
+            10915.6,
+            9862.4,
+            7504.8
+          ],
+          "median": 9383.4
+        }
+      },
+      "evidence_digest": "3bc412a0a8d6dfa804ce45bb514ac0f084bb98fc104d09938565b228979f212c",
+      "code_digest": "151b36258e43245ef1707fcf849f878c4915e5de54e169a42ebcf8cf39a6765d",
+      "recheck_trigger": {
+        "metric": "payment rows",
+        "threshold": 3000000,
+        "action": "Measure again when the payment file exceeds this count."
+      }
     }
   ]
 }

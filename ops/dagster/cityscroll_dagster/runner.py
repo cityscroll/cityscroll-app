@@ -30,6 +30,40 @@ class StepResult:
     stderr_tail: str
 
 
+def _output_tail(stdout: str, stderr: str) -> str:
+    return f"stderr tail:\n{stderr}\nstdout tail:\n{stdout}"
+
+
+class StepCommandError(RuntimeError):
+    """A command exited nonzero. The result carries its output for the caller."""
+
+    def __init__(self, result: StepResult) -> None:
+        super().__init__(
+            f"Command failed (exit {result.returncode}, {result.duration_s}s): {' '.join(result.command)}\n"
+            f"{_output_tail(result.stdout_tail, result.stderr_tail)}"
+        )
+        self.result = result
+
+
+class StepTimeout(subprocess.TimeoutExpired):
+    """A command outlived its limit. Says what it had printed when it was stopped."""
+
+    def __init__(self, command: Sequence[str], timeout: float, stdout: str, stderr: str) -> None:
+        super().__init__(list(command), timeout, output=stdout, stderr=stderr)
+        self.stdout_tail = (stdout or "")[-4000:]
+        self.stderr_tail = (stderr or "")[-4000:]
+
+    def __str__(self) -> str:
+        return (
+            f"Command stopped at its {round(self.timeout)} second limit: {' '.join(self.cmd)}\n"
+            f"{_output_tail(self.stdout_tail, self.stderr_tail)}"
+        )
+
+
+def _text(value: str | bytes | None) -> str:
+    return value.decode("utf-8", "replace") if isinstance(value, bytes) else value or ""
+
+
 def load_env_file(path: Path) -> dict[str, str]:
     """Parse a simple KEY=VALUE shell env file without executing arbitrary code."""
     loaded: dict[str, str] = {}
@@ -252,18 +286,28 @@ def run_step(
         ) as child:
             try:
                 stdout, stderr = child.communicate(timeout=timeout_s)
-            except BaseException:
+            except BaseException as error:
                 # Include subprocesses spawned by the Node entry point, such as PDF converters.
                 try:
                     os.killpg(child.pid, signal.SIGKILL)
                 except ProcessLookupError:
                     pass
-                raise
+                if not isinstance(error, subprocess.TimeoutExpired):
+                    raise
+                # The pipes close with the group, so this returns what was printed.
+                try:
+                    stdout, stderr = child.communicate(timeout=10)
+                except subprocess.TimeoutExpired as late:  # a detached child still holds a pipe
+                    stdout, stderr = _text(late.stdout), _text(late.stderr)
+                raise StepTimeout(command, timeout_s, stdout, stderr) from error
             proc = subprocess.CompletedProcess(command, child.returncode, stdout, stderr)
     else:
-        proc = subprocess.run(
-            list(command), cwd=cwd, env=run_env, capture_output=True, text=True, timeout=timeout_s,
-        )
+        try:
+            proc = subprocess.run(
+                list(command), cwd=cwd, env=run_env, capture_output=True, text=True, timeout=timeout_s,
+            )
+        except subprocess.TimeoutExpired as error:
+            raise StepTimeout(command, timeout_s, _text(error.stdout), _text(error.stderr)) from error
     duration = round(time.monotonic() - started, 2)
     result = StepResult(
         command=list(command),
@@ -273,11 +317,7 @@ def run_step(
         stderr_tail=(proc.stderr or "")[-4000:],
     )
     if check and proc.returncode != 0:
-        raise RuntimeError(
-            f"Command failed (exit {proc.returncode}, {duration}s): {' '.join(command)}\n"
-            f"stderr tail:\n{result.stderr_tail}\n"
-            f"stdout tail:\n{result.stdout_tail}"
-        )
+        raise StepCommandError(result)
     return result
 
 

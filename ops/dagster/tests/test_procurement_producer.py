@@ -82,7 +82,7 @@ class WarehouseDataPRAssetTest(unittest.TestCase):
                 with self.assertRaises(Failure) as gap:
                     assets.warehouse_data_pr.op.compute_fn.decorated_fn(context)
             self.assertEqual(gap.exception.metadata["status"].value, "gap")
-            self.assertEqual(gap.exception.metadata["reason"].value, "TimeoutExpired")
+            self.assertEqual(gap.exception.metadata["error_type"].value, "TimeoutExpired")
             self.assertEqual(step.call_args.kwargs["timeout_s"], min(remaining, assets.WAREHOUSE_DATA_PR_BUDGET_S))
             self.assertTrue(step.call_args.kwargs["kill_process_group"])
             self.assertEqual(step.call_args.args[0][2:], ["20261214", "/fixture/staging-data-pr"])
@@ -504,6 +504,7 @@ class OptionalRefreshTest(unittest.TestCase):
                     ], cwd=cwd, timeout_s=timeout_s, **kwargs)
                 self.assertEqual(argv[1], "tools/first_class_refresh.mjs")
                 self.assertIn("--run-due", argv)
+                self.assertIn("--skip-dependent-materializers", argv)
                 self.assertEqual(set(_flag(argv, "--datasets").split(",")), set(assets.OPTIONAL_REFRESH_DATASETS))
                 self.assertEqual(kwargs["env"]["FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS"], "4500000")
                 for relative_path in paths:
@@ -536,7 +537,7 @@ class OptionalRefreshTest(unittest.TestCase):
                 pointer = next(store.rglob("fixture.json"))
                 verified = pointer.read_bytes()
                 for mode, step, reason in (
-                    ("partial", "refresh", "ValueError"),
+                    ("partial", "refresh", "RefreshIncomplete"),
                     ("timeout", "refresh", "TimeoutExpired"),
                     ("exhausted", "publish", "TimeoutError"),
                 ):
@@ -545,8 +546,9 @@ class OptionalRefreshTest(unittest.TestCase):
                     with self.assertRaises(Failure) as gap:
                         assets.r2_gap_refresh(context)
                     metadata = {name: value.value for name, value in gap.exception.metadata.items()}
-                    self.assertEqual({key: metadata[key] for key in ("status", "step", "reason")},
-                                     {"status": "gap", "step": step, "reason": reason})
+                    self.assertEqual({key: metadata[key] for key in ("status", "step", "error_type")},
+                                     {"status": "gap", "step": step, "error_type": reason})
+                    self.assertNotEqual(metadata["reason"], reason)
                     self.assertEqual("failed_commands" in metadata, mode == "partial")
                     self.assertFalse(gap.exception.allow_retries)
                     self.assertNotIn("tools/publish_data_release.mjs", calls)

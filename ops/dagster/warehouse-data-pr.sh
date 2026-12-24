@@ -118,6 +118,7 @@ case "$retirement" in
     ;;
 esac
 receipt_args=()
+progress_root="${worktree%/}-progress"
 incomplete_paths=()
 failed=0
 
@@ -125,8 +126,11 @@ refresh() {
   local datasets="$1" receipt="$2"
   shift 2
   receipt_args+=(--refresh-receipt "$receipt")
+  # Outside the worktree, which every run resets. A repeat of this night puts
+  # back what finished and runs only the rest. Each group has its own journal.
   if ! "$node" tools/first_class_refresh.mjs --run-due --datasets "$datasets" \
-    --now "$FIRST_CLASS_REFRESH_STARTED_AT" --receipt-out "$receipt" "$@"; then
+    --now "$FIRST_CLASS_REFRESH_STARTED_AT" --receipt-out "$receipt" \
+    --progress-dir "$progress_root/$(basename "$receipt" .json)" "$@"; then
     failed=1
   fi
 }

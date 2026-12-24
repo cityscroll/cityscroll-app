@@ -187,6 +187,40 @@ as `document_reader` in its results. This repository ships no reader. A run with
 `CITYSCROLL_DOCUMENT_READER` unset stops with an error that names that variable
 ([contract](../../docs/document-reader-contract.md)).
 
+## When a run fails
+
+Every failed run, in every code location this scheduler loads, sends one alert
+and writes one JSON record. So does a run that finished although one of its
+builders failed, because the builder's last output keeps being served. The alert names the job, the step, the time and the
+error the step raised. The record adds when each step started and ended, earlier
+attempts, the last output of the failed command, what had finished and what never
+ran. Values that look like credentials are removed. Records are kept in
+`$DAGSTER_HOME/failure-records` (or `CITYSCROLL_FAILURE_RECORD_DIR`), the newest 500.
+
+```sh
+python -m cityscroll_dagster.failure_records           # the latest 20, one line each
+python -m cityscroll_dagster.failure_records RUN_ID    # one record in full
+```
+
+A retry continues from the command that failed:
+
+- **Cohort steps.** Each finished command's output files are copied to
+  `<worktree>-run-progress/<run>/`. A retry or re-execution of that run, or the
+  catch-up run started for it, puts them back until it reaches a command that has to
+  run. They are dropped once another run has built in the worktree, the checkout has
+  moved, or 12 hours have passed. A scheduled or forced run never reads them.
+- **Optional refresh and nightly delivery.** `tools/first_class_refresh.mjs
+  --progress-dir` keeps each command's log, a `run.json` that is rewritten before and
+  after every command, and the files of each finished dataset. A killed run still
+  names the command it was in. The next attempt puts finished datasets back for up
+  to 12 hours, unless the commit, their commands or their committed copy changed. The
+  optional refresh follows the same rule about other runs as the cohort steps.
+- **Partial publication.** The optional refresh publishes the datasets that finished
+  and leaves the others on their verified release, then fails and names them. The
+  notice listings and the documents read from them publish together or not at all. A
+  refresh stopped at its time limit publishes nothing; its retry starts from what
+  had finished.
+
 ## Fenced cohort publisher (opt-in)
 
 The remaining five cohort release groups (`meetings`, `entity_geo`, `land_use`,

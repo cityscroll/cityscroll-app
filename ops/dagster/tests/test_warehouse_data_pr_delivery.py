@@ -113,7 +113,8 @@ class MissedDeliveryFailsTheStepTest(unittest.TestCase):
         self.assertIsInstance(outcome, Failure)
         self.assertFalse(outcome.allow_retries)
         self.assertEqual(outcome.metadata["status"].value, "gap")
-        self.assertEqual(outcome.metadata["reason"].value, "TimeoutExpired")
+        self.assertEqual(outcome.metadata["error_type"].value, "TimeoutExpired")
+        self.assertIn("timed out after 1 seconds", outcome.description)
 
     def test_a_scheduled_delivery_that_starts_after_its_window_fails_the_step(self) -> None:
         for remaining in (0, -60, float("nan")):
