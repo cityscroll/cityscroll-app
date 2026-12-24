@@ -11,6 +11,9 @@
  *   check  Rebuilds each crate into a temporary directory and fails, naming
  *          the module, when a committed binary or the manifest differs from
  *          the rebuild. Writes nothing into the repository.
+ *   test   Runs each crate's unit tests with `cargo test --locked` on the
+ *          host target. Does not cross-compile to WebAssembly and does not
+ *          rewrite committed binaries.
  *
  * The toolchain is pinned by rust-toolchain.toml (channel + wasm32 target);
  * cargo and rustc are resolved through rustup so a system compiler without
@@ -309,12 +312,38 @@ export function runCheck({
   return problems;
 }
 
+/**
+ * Arguments for one crate's host-target unit tests. No `--target`: the
+ * WebAssembly target cannot run the Rust test harness, and these tests are
+ * the host check that sits beside the byte-for-byte wasm rebuild.
+ */
+export function hostTestArguments(root, module) {
+  return ["test", "--locked", "--manifest-path", path.join(root, module.crate, "Cargo.toml")];
+}
+
+function runCargoTest({ root, module }) {
+  const cargo = toolchainTool(root, "cargo");
+  execFileSync(cargo, hostTestArguments(root, module), {
+    cwd: root,
+    stdio: "inherit",
+    env: process.env,
+  });
+}
+
+/** test: `cargo test --locked` for every module on the host target. */
+export function runTests({ root = ROOT, run = runCargoTest } = {}) {
+  for (const module of MODULES) {
+    console.log(`testing ${module.name}: cargo test --locked (${module.crate})`);
+    run({ root, module });
+  }
+}
+
 function usage() {
-  console.error("Usage: node tools/rust_modules.mjs <build|check> [--root DIR]");
+  console.error("Usage: node tools/rust_modules.mjs <build|check|test> [--root DIR]");
   return 2;
 }
 
-export function main(argv = process.argv.slice(2)) {
+export function main(argv = process.argv.slice(2), hooks = {}) {
   const [command, ...rest] = argv;
   let root = ROOT;
   const rootFlag = rest.indexOf("--root");
@@ -335,6 +364,10 @@ export function main(argv = process.argv.slice(2)) {
         return 1;
       }
       console.log(`rust modules: both committed binaries reproduce byte for byte (${MODULES.map((m) => m.name).join(", ")})`);
+      return 0;
+    }
+    if (command === "test") {
+      runTests({ root, ...(hooks.runCargoTest ? { run: hooks.runCargoTest } : {}) });
       return 0;
     }
     return usage();

@@ -680,3 +680,6 @@ pub extern "C" fn query_index_json(ptr: *const u8, len: usize) -> u64 {
     });
     pack_bytes(out)
 }
+
+#[cfg(test)]
+mod tests;

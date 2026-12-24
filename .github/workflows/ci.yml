@@ -1093,9 +1093,10 @@ jobs:
   # The two Worker Rust/WebAssembly modules must rebuild byte for byte from
   # their committed sources: pinned toolchain (rust-toolchain.toml), locked
   # dependencies (Cargo.lock), and path remapping so the output is independent
-  # of the checkout or account. This job installs the pinned toolchain and
-  # reruns the recipe into a temporary directory; any drift between the fresh
-  # build and the committed binaries fails the check and names the module.
+  # of the checkout or account. This job installs the pinned toolchain, runs
+  # each crate's host-target unit tests (`cargo test --locked`), and reruns
+  # the recipe into a temporary directory; any drift between the fresh build
+  # and the committed binaries fails the check and names the module.
   rust-modules:
     name: Rust WebAssembly modules reproducible build
     needs: changes
@@ -1115,6 +1116,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
+      - name: Run host Rust unit tests
+        run: node tools/rust_modules.mjs test
       - name: Rebuild both modules and compare with the committed binaries
         run: node tools/rust_modules.mjs check
 
