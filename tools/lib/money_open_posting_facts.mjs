@@ -42,6 +42,7 @@ import {
   parseDeadlineValue,
   projectDeadlinesFromNoticeRow,
 } from "../../site/procurement_deadline_projection.mjs";
+import { isValidEstimatedCommodityCategory } from "./money_open_solicitations_contract.mjs";
 
 export const MONEY_OPEN_POSTING_FACTS_SCHEMA = "cityscroll.money_open_posting_facts.v1";
 
@@ -122,6 +123,8 @@ export function projectMoneyOpenPostingFact(row) {
   const timezoneBasis = parsed?.ok && parsed.offset
     ? "source_offset"
     : (parsed?.ok && parsed.precision === "exact_time" ? "publisher_semantics" : null);
+  const hasEstimated = row.main_commodity_category?.status !== "matched"
+    && isValidEstimatedCommodityCategory(row.estimated_commodity_category);
   return {
     request_id,
     revision: revisionFor(row),
@@ -140,6 +143,7 @@ export function projectMoneyOpenPostingFact(row) {
       title_folded: folded(row.short_title),
       amount: amount(row.contract_amount),
     },
+    ...(hasEstimated ? { estimated_commodity_category: row.estimated_commodity_category } : {}),
   };
 }
 

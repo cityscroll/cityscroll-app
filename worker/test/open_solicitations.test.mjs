@@ -232,3 +232,44 @@ test("GET /open-solicitations is edge-cacheable and matches the fixture predicat
     const workerSource = readFileSync(new URL("../src/worker.mjs", import.meta.url), "utf8");
     assert.match(workerSource, /pathname === "\/open-solicitations"\) return handleOpenSolicitations\(request, env\)/);
 });
+
+test("estimated_commodity_category is attached only when confident and never overwrites a matched category", () => {
+  const rows = [
+    mirrorRow({
+      request_id: "20261220001",
+      agency_name: "Housing Authority",
+      type_of_notice_description: "Solicitation",
+      short_title: "IDIQ General Plumbing Services at Various NYCHA Developments",
+      due_date: "2026-12-30T10:00:00.000",
+      pin: "PIN-PLUMB",
+    }),
+    {
+      ...mirrorRow({
+        request_id: "20261220002",
+        agency_name: "Housing Authority",
+        type_of_notice_description: "Solicitation",
+        short_title: "IDIQ General Plumbing Services at Various NYCHA Developments",
+        due_date: "2026-12-30T10:00:00.000",
+        pin: "PIN-MATCHED",
+      }),
+      main_commodity_category: { status: "matched", code: "351", label: "IT Consulting", level: 3 },
+    },
+    mirrorRow({
+      request_id: "20261220003",
+      agency_name: "Parks",
+      type_of_notice_description: "Solicitation",
+      short_title: "General Notice Update",
+      due_date: "2026-12-30T10:00:00.000",
+      pin: "PIN-VAGUE",
+    }),
+  ];
+  const doc = buildOpenSolicitationsDocument(rows, { now: NOW, sourceCount: rows.length });
+  const [est, matched, vague] = doc.notices;
+  assert.equal(est.estimated_commodity_category?.status, "estimated");
+  assert.equal(est.estimated_commodity_category?.label, "Plumbing Services");
+  assert.equal(typeof est.estimated_commodity_category?.confidence, "number");
+  assert.equal(matched.main_commodity_category?.status, "matched");
+  assert.equal(matched.main_commodity_category?.label, "IT Consulting");
+  assert.equal(matched.estimated_commodity_category, undefined);
+  assert.equal(vague.estimated_commodity_category, undefined);
+});

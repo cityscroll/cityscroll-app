@@ -10,6 +10,8 @@ import {
   moneyOpenSolicitationsQuery,
   projectToMoneyRow,
 } from "../../tools/lib/money_open_solicitations_contract.mjs";
+import { attachEstimatedCategoryToNotice } from "../../tools/lib/title_category.mjs";
+import titleCategoryModel from "../../site/data/city_wording/title_category_model.json" with { type: "json" };
 
 const UTF8 = new TextEncoder();
 function byteLength(text) {
@@ -77,7 +79,7 @@ function parsePage(url) {
   return { limit, offset };
 }
 
-function noticeFromMirror(row) {
+function noticeFromMirror(row, categoryModel = titleCategoryModel) {
   const requestId = typeof row?.request_id === "string" ? row.request_id.trim() : "";
   if (!MONEY_OPEN_SOLICITATION_REQUEST_ID.test(requestId)) return null;
   const pin = typeof row.pin === "string" && row.pin.trim() ? row.pin.trim() : null;
@@ -100,7 +102,10 @@ function noticeFromMirror(row) {
     contract_id: null,
     request_id: requestId,
   };
-  return projected;
+  if (row?.main_commodity_category && typeof row.main_commodity_category === "object") {
+    projected.main_commodity_category = row.main_commodity_category;
+  }
+  return categoryModel ? attachEstimatedCategoryToNotice(projected, categoryModel) : projected;
 }
 
 /**
@@ -115,13 +120,14 @@ export function buildOpenSolicitationsDocument(rows, {
   offset = 0,
   maxRows = MONEY_OPEN_SOLICITATIONS_MAX_ROWS,
   maxBytes = MONEY_OPEN_SOLICITATIONS_MAX_BYTES,
+  categoryModel = titleCategoryModel,
 } = {}) {
   const openAsOf = nyCalendarDay(now);
   const reasons = [];
   let rejected = 0;
   const notices = [];
   for (const row of Array.isArray(rows) ? rows : []) {
-    const notice = noticeFromMirror(row);
+    const notice = noticeFromMirror(row, categoryModel);
     if (!notice) {
       rejected += 1;
       continue;
