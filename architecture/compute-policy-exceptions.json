@@ -64,7 +64,7 @@
       },
       "rationale": "The collector already walks at most 25 documents. Five samples of assembling 25 document rows, including the OCR figure scan, stayed under 20 ms. Fetch time is network, not this loop.",
       "expires_at": "2027-06-30",
-      "code_digest": "99229484642dbd95b3f94e775d067ba16ee9e98bac087988a96f9e4286561994",
+      "code_digest": "9e73fdf184c5bb80617740c5340be7e835d8622e9f37004fb968967d7accc57b",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
@@ -628,7 +628,7 @@
       },
       "evidence_digest": "0f1666cccac2046ecf9883e787d67f32975ea248a883dcd3bc4136760202a6d3",
       "expires_at": "2027-12-31",
-      "code_digest": "4a23102a6acb33259eea607818cfa866963151bf0ffedb1eff60f0d4245fc42a"
+      "code_digest": "00e3db37d9eeeb8bcf06fe7446e02e6f42fd825b2e72714f0c5d0b3e9ff772e1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3377,7 +3377,7 @@
       },
       "evidence_digest": "17e326b6c68997518b418da069693e31d045cf453985a734c406ba2fe0ae94ca",
       "expires_at": "2027-12-31",
-      "code_digest": "3a607b92de3cbb3026bbd4225bc6c117f3f3aa51e354b967964216b7466ce4d2"
+      "code_digest": "bd3555d3adb4ef3ee85dfc3174dee5ba7ac0d53da184d71a5473ea63175967b1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3426,7 +3426,7 @@
       },
       "evidence_digest": "671db37c7ef982409e8b5def97ef200512043f3959272d99cb70e81d10c176dd",
       "expires_at": "2027-12-31",
-      "code_digest": "04a2d860de4463a1c911be5a99f2eebb8b19c44a0eefdc445bb2f68409a6e2af"
+      "code_digest": "10fb2f0815b123cb7801087a9f7fa87bfd76342059b595f205472551f9643090"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3475,7 +3475,7 @@
       },
       "evidence_digest": "8ef87878ca2d2b2d40a45691ebfe2f2b15d70f1e132908c029f8104e00859ec1",
       "expires_at": "2027-12-31",
-      "code_digest": "9c97f0d7e94fb388b045cdae5dad9b78510d2118937b2c0d7dc67d661cfca9f0"
+      "code_digest": "8e9bd456d0e014ea18ef1b5707574ac4ea865d8c8e449122be8e2383224b53ac"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3523,7 +3523,7 @@
       },
       "evidence_digest": "f70267e4fa2d685de6eb1048f430af28d46c43ab3e9da9667d70a17654425107",
       "expires_at": "2027-12-31",
-      "code_digest": "82a738bea62736179217dcd1dff4d5b7677bd493e7ac79b6dee45d7fc2656ffa"
+      "code_digest": "3c4cea85a6f69cc925418e197dca76e3045bdcead3fe17bbf41977fa83c4558c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3571,7 +3571,7 @@
       },
       "evidence_digest": "4fce8676be43f50334d1db7454157a5bbb0ee9b2f02aa0adb362c52d5f725b19",
       "expires_at": "2027-12-31",
-      "code_digest": "210bd28d4f265fd6a860ffcc13e40eba26b510ad777d2d6f4ee61df5ed9ef3c9"
+      "code_digest": "f38d836826e00e04cb600e4fd746844ea594f0748266224815f248cec4a15f29"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3619,7 +3619,7 @@
       },
       "evidence_digest": "563d91434e36b71fad7df788c8a10631dd608bc4270a55913640b3a316464375",
       "expires_at": "2027-12-31",
-      "code_digest": "81b536cf32dd046484ac342c5bd7cb1fd12e7404abdf3e372a6f2b673ee3b987"
+      "code_digest": "81fbf4fc984511df44a5695bb3c683fe6f13daaf273e523bdbb71cadd9cf4e48"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4284,150 +4284,6 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "warehouse/lib/document_reader.mjs",
-      "symbol": "readPdf",
-      "owner": "procurement-records",
-      "input_scale": {
-        "max_pages": 500,
-        "unit": "flagged pages of one PDF, about 110 characters of text a page, with an injected extractor and page reader and a cold cache"
-      },
-      "budget": {
-        "value": 250,
-        "unit": "ms"
-      },
-      "rationale": "Keep the existing compute budget after rechecking the caller against its offline fixtures with this dependency change.",
-      "evidence": {
-        "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/document_reader.test.mjs",
-        "sampling": "Five 500-page cold-cache reads with injected extraction and OCR engines after one warm-up. The timer includes real cache writes.",
-        "measurement": {
-          "method": "within_budget",
-          "unit": "ms",
-          "input_digest": "cdbfcb8d9297efa37215d55e84a4ea11adcfac39444827f666c39da71fdcb945",
-          "revisions": {
-            "base": "a227fd238638ee47b879ea2e5590729f99da7170",
-            "caller": "4552a160a9e3b9cb13e91bbf60a633cc60e7ffcc78afda9efa85f8151b787fc6"
-          },
-          "engine_counts": {
-            "javascript": 1
-          },
-          "errors": 0,
-          "peak_memory": {
-            "value": 60160,
-            "unit": "KiB process high-water RSS"
-          },
-          "samples": [
-            100.876375,
-            116.139459,
-            117.070375,
-            128.343042,
-            99.297458
-          ],
-          "median": 116.139459
-        }
-      },
-      "evidence_digest": "0aacbe5e906ae617509c91d2e5f0764c9b76704783fc4b52587df9d3591b8e33",
-      "expires_at": "2027-12-31",
-      "code_digest": "fa4b77998a8e9c5fac5bd4ce7dab2cf740f83407be9f65c3e467d95b0f649ff2"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "warehouse/lib/document_reader.mjs",
-      "symbol": "<module>",
-      "owner": "procurement-records",
-      "input_scale": {
-        "max_pages": 500,
-        "unit": "flagged pages of one PDF, about 110 characters of text a page, with an injected extractor and page reader and a cold cache"
-      },
-      "budget": {
-        "value": 250,
-        "unit": "ms"
-      },
-      "rationale": "Keep the existing compute budget after rechecking the caller against its offline fixtures with this dependency change.",
-      "evidence": {
-        "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/document_reader.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
-        "measurement": {
-          "method": "within_budget",
-          "unit": "ms",
-          "input_digest": "cdbfcb8d9297efa37215d55e84a4ea11adcfac39444827f666c39da71fdcb945",
-          "revisions": {
-            "base": "a227fd238638ee47b879ea2e5590729f99da7170",
-            "caller": "c36bcc50b6e5c30c20d530cac089517fee93f6b06bfa1309c518e53c86d34527"
-          },
-          "engine_counts": {
-            "javascript": 1
-          },
-          "errors": 0,
-          "peak_memory": {
-            "value": 141168,
-            "unit": "KiB process high-water RSS"
-          },
-          "samples": [
-            0.1345,
-            0.065958,
-            0.104625,
-            0.11475,
-            0.069167
-          ],
-          "median": 0.104625
-        }
-      },
-      "evidence_digest": "70a0e8f76dede094ebb2053b5fdc51a5f485a6734069c6fee8e2d8e53eccfbf2",
-      "expires_at": "2027-12-31",
-      "code_digest": "5137bd372e8420c56c50917b6701645922c33ed8b54b6b7e50991ba10669b482"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
-      "path": "warehouse/lib/document_reader.mjs",
-      "symbol": "readXlsx",
-      "owner": "procurement-records",
-      "input_scale": {
-        "max_cells": 1950000,
-        "unit": "cells of one workbook, 50,000 rows of 39, already extracted"
-      },
-      "budget": {
-        "value": 250,
-        "unit": "ms"
-      },
-      "rationale": "Keep the existing compute budget after rechecking the caller against its offline fixtures with this dependency change.",
-      "evidence": {
-        "schema": "cityscroll.compute-policy-evidence.v1",
-        "fixture": "test/document_reader.test.mjs",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
-        "measurement": {
-          "method": "within_budget",
-          "unit": "ms",
-          "input_digest": "cdbfcb8d9297efa37215d55e84a4ea11adcfac39444827f666c39da71fdcb945",
-          "revisions": {
-            "base": "a227fd238638ee47b879ea2e5590729f99da7170",
-            "caller": "a353e3e3db1c295206ee6a9f266611f513973b2595b918b31c5707ea01839a39"
-          },
-          "engine_counts": {
-            "javascript": 1
-          },
-          "errors": 0,
-          "peak_memory": {
-            "value": 141168,
-            "unit": "KiB process high-water RSS"
-          },
-          "samples": [
-            51.175958,
-            28.86825,
-            44.556167,
-            40.284792,
-            29.98675
-          ],
-          "median": 40.284792
-        }
-      },
-      "evidence_digest": "cce93cda6699ce436af9417bb82ab27743c241bba9ca22a6326691dfadbdd13a",
-      "expires_at": "2027-12-31",
-      "code_digest": "e3f6774370e4b00c11d396fd30a48f2c1a11e7c049fc7cbce00cad291260cf01"
-    },
-    {
-      "schema": "cityscroll.compute-policy-exception.v1",
       "path": "tools/document_reading_census.mjs",
       "symbol": "summarizeReadings",
       "owner": "procurement-records",
@@ -4472,7 +4328,7 @@
       },
       "evidence_digest": "9b598ff93ad8199d674c08c727913b8359fa8763ac1415779e1b0b42b37782d9",
       "expires_at": "2027-12-31",
-      "code_digest": "c1b0ec1a63413e21355f3009b2a93d53924e8a53a3c398539b813ecb0e9ffbcb"
+      "code_digest": "3a6e2d96f23fd9d5af4787f773211660f22248423e7654c540eb150d1deb92e7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4520,7 +4376,7 @@
       },
       "evidence_digest": "c3ed150f5d6feeb8231d6f7678d56d6d4d5774ba49aec420ff2f2bbd7c951b75",
       "expires_at": "2027-12-31",
-      "code_digest": "f1b670a2c91fd8b1e2f3b9b5879f984c0a6cd7f6f3ce0afa3d7988ef58d6837f"
+      "code_digest": "9c5be42336c28cae4783d03254e0ef378c85ab4c9ff9b7bade2de38b6599fbad"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4568,7 +4424,7 @@
       },
       "evidence_digest": "2899e516c3fa775feefb48b27e87ee09655844321b1d7e2b607fd3b0df6593e8",
       "expires_at": "2027-12-31",
-      "code_digest": "c475255394c5cc3fc28e3a2cc623553aee672c733b163f4dd2864f407636e47f"
+      "code_digest": "10ef70e916331f5d4d3059ca9717c4ac5455811ea753dc348ad3d399a3893259"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5190,7 +5046,7 @@
         "threshold": 651,
         "action": "Remeasure a repository scan at or above this count when changing this observer."
       },
-      "code_digest": "49b5929359f71e2cb69982f65a2cabc2097355723d21c831dec9ec4df152831c"
+      "code_digest": "eb00978e55e465e252275717eab84235f1dc9d8257c275c393973bfe460723db"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5244,7 +5100,7 @@
         "threshold": 4,
         "action": "Remeasure a repository scan at or above this count when changing this observer."
       },
-      "code_digest": "981ae79e45dae1225a81b24eb0b4aaab606aed4cfa44aeeab3b8c812e755eabc"
+      "code_digest": "23a417b9306a1ba5e027a87262100dc69ef9fe95b8276ea13201e08c4a4a562e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5514,7 +5370,7 @@
       },
       "evidence_digest": "a8a5a6ec680ca9f63531c2a4fa62ce3c331f6330c453510ae4fbe9355d013ce9",
       "expires_at": "2027-12-31",
-      "code_digest": "86045dc243bd98f0376495513df244360ea0337c2e946c6588bf84f193860329"
+      "code_digest": "31ab5c119e27e2e26d2f41523b08f34e76de760938432167b5c9b48d76a23b9e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5559,7 +5415,7 @@
       },
       "evidence_digest": "d0ccb0ee67e4edbefe81f8428a301fdc8c9692b044a1ae01ee1444b117fe0e2f",
       "expires_at": "2027-12-31",
-      "code_digest": "a2cc60cdcef1f71183dce1f458b114018b4dcb1fa34542bc28f6573900559892"
+      "code_digest": "ecac7c7fa1f03bc17f24d04cc8e9d33ab3621f0ca74e94023f044c49d3a4995a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5844,7 +5700,7 @@
       },
       "evidence_digest": "4819db69c65cbfd977d5d44a0d2152b2e1ee82c9d7e472eb5dfd5129f04c71f9",
       "expires_at": "2027-06-30",
-      "code_digest": "0347a19c734577a49555f611c3489194278988dc55189cdee84d8afc89a76f8a"
+      "code_digest": "a7011698c9083036f51728ac953f0fe7451cc335cd07363ce43fa7517e6f5cba"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5940,7 +5796,7 @@
       },
       "evidence_digest": "172db8b96b8a22ef70ee8415f0c311c655ab39ff657c64d04764614941f0f9d5",
       "expires_at": "2027-06-30",
-      "code_digest": "4b7e82f499c4fc20aa179cf008aeb5defb5653ba5fd5aabb0c426db9e5f653dc"
+      "code_digest": "48167715640fa41f76a962ff636a71d28f8bf8dc09f54b3a6391c70efde76f76"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5988,7 +5844,7 @@
       },
       "evidence_digest": "03f1b315b52a14bdc3f3878357a51afcaab7d9d80cfbcbbb2b2d462191077f17",
       "expires_at": "2027-06-30",
-      "code_digest": "62e30bbd7cc000e8d7994d40bd7f2db71307374c9e40d7162e9242c090c4633f"
+      "code_digest": "de02211e6f8242c6af9ddb829d01ca2bbc4a78d054479e48463b11e13427c575"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6084,7 +5940,7 @@
       },
       "evidence_digest": "86fdf0accf355308ced5f19ad2b2aa365e49f62168edaec72a043c4decf8df6f",
       "expires_at": "2027-06-30",
-      "code_digest": "0e1d30f0a579e680292334c81dd076eeabdbc0a14fe06c2bbd880cde3b110baa"
+      "code_digest": "3f3b39090412e4661bdd471b753c83bce29e09398619a9561bc602fd123e6869"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6132,7 +5988,7 @@
       },
       "evidence_digest": "a2a7475597cce71a8d9b7405587cd9a372de4b880d4972cc9faa4e3ae59d17ab",
       "expires_at": "2027-06-30",
-      "code_digest": "5876e47d420c5d5161c7b1bfcefc592005e0bc65852897307551577cec634bb7"
+      "code_digest": "a4f92717011ea2f17d45a9de5516fb5496255a3fd2ba4248ff36668eded9e968"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6424,7 +6280,7 @@
       },
       "evidence_digest": "9f624f40d8790f7aeb2363213d2c91f80e53c7fc84ec578874bb8b43bb3f7d67",
       "expires_at": "2027-12-31",
-      "code_digest": "4484a36a0f0865b87c151884cf3cac2175559563acab5eb2300fbb212d47f363"
+      "code_digest": "b3e66131de6364b0633c306c68a2873b67a40b883ae84039bfb28708b812bec5"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
