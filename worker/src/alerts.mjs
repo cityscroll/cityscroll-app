@@ -307,6 +307,9 @@ export function summarizeDigestRun({ ranAt, day, live, mode, sentThisRun, sentTo
     skipped_other: 0,
     enqueued: Number(enqueued) || 0,
   };
+  // A config watch with no recipient can match rows but can never send, so its
+  // match does not mean a send is still owed by this step.
+  let sendableMatched = 0;
   for (const r of results) {
     if (!r || typeof r !== "object") continue;
     if (r.mode === "queue") {
@@ -317,7 +320,10 @@ export function summarizeDigestRun({ ranAt, day, live, mode, sentThisRun, sentTo
     if (r.capped) tallies.capped++;
     const fresh = Number(r.new) || 0;
     const forecasts = Number(r.forecasts) || 0;
-    if (fresh > 0 || forecasts > 0 || r.action === "match") tallies.matched++;
+    if (fresh > 0 || forecasts > 0 || r.action === "match") {
+      tallies.matched++;
+      if (!("watch" in r) || r.email) sendableMatched++;
+    }
     if (r.sent) tallies.sent++;
     else if (r.dryRun) tallies.dry_run++;
     else if (r.skipped === "weekly") tallies.skipped_weekly++;
@@ -334,9 +340,10 @@ export function summarizeDigestRun({ ranAt, day, live, mode, sentThisRun, sentTo
   const matched = tallies.matched;
   let skipped_reason = null;
   const fanoutContinued = results.some((result) => result?.continued === true);
-  if (mode === "queue" && (tallies.enqueued > 0 || fanoutContinued) && sent === 0 && tallies.errors === 0 && tallies.matched === 0) {
+  if (mode === "queue" && (tallies.enqueued > 0 || fanoutContinued) && sent === 0 && tallies.errors === 0 && sendableMatched === 0) {
     // Cron only enqueued, or handed the rest of the scan to a continuation —
-    // consumers have not reported final outcomes yet.
+    // consumers have not reported final outcomes yet. Matches on config
+    // watches without a recipient do not end the wait.
     skipped_reason = "queue_pending";
   } else if (sent > 0) {
     skipped_reason = null;
