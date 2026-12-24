@@ -17,7 +17,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
-from xlsx_cells import open_workbook
+from xlsx_cells import stored_sheet_rows
 
 
 SCHEMA = "cityscroll.nycedc_project_feed.v1"
@@ -159,11 +159,10 @@ def extract_index_documents(index_html: str, index_url: str, authority: str) -> 
 
 
 def _xlsx_sheets(path: Path) -> list[tuple[str, list[list[str]]]]:
-    with open_workbook(path) as sheets:
-        return [
-            (clean_text(sheet.name) or "Sheet", [[clean_text(value) for value in values] for _, values in sheet.stored_rows()])
-            for sheet in sheets
-        ]
+    return [
+        (clean_text(name) or "Sheet", [[clean_text(value) for value in values] for _, values in rows])
+        for name, rows in stored_sheet_rows(path)
+    ]
 
 
 def _xlsx_rows(path: Path) -> list[list[str]]:
@@ -397,10 +396,14 @@ def extract_board_minutes_text(text: str, document: dict) -> list[dict]:
 
 
 def extract_board_minutes(path: Path, document: dict) -> list[dict]:
-    from pypdf import PdfReader
+    from read_document_json import read_local_document
 
-    reader = PdfReader(str(path))
-    text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    reading = read_local_document(path, pdf_text_mode="pypdf_reading_order")
+    pages = reading.get("pages") or []
+    # The same characters pypdf.extract_text returned, one page per line group.
+    text = "\n".join(str(page.get("layout_text") or "") for page in pages)
+    if reading.get("status") in {"failed", "unsupported"} and not text.strip():
+        raise RuntimeError(reading.get("reason") or "board minutes were not read")
     return extract_board_minutes_text(text, document)
 
 

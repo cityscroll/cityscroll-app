@@ -1,6 +1,6 @@
 {
   "schema": "cityscroll.document_reader_adoption.v1",
-  "ceiling": 16,
+  "ceiling": 0,
   "entries": [
     {
       "path": "site/community_board_source_adapters.mjs",
@@ -41,70 +41,6 @@
       "reason": "The runtime-neutral source adapter can run where subprocesses are unavailable and needs a process-free PDF fallback."
     },
     {
-      "path": "tools/acquire_community_board_hearing_context.mjs",
-      "symbol": "pdfText",
-      "family": "community board hearing documents",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "pdftotext": 1
-      },
-      "drops": {
-        "scan": "No OCR. A scan with no usable text is recorded as not read.",
-        "oversized": "No input cap. An extraction failure yields a not-read receipt.",
-        "word": "No Word input is selected."
-      },
-      "status": "to_move",
-      "order": 2
-    },
-    {
-      "path": "tools/acquire_community_board_hearing_context.mjs",
-      "symbol": "pdfWordBoxes",
-      "family": "community board hearing documents",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "pdftotext": 1
-      },
-      "drops": {
-        "scan": "No OCR. No word boxes or table cells can be recovered from an image-only page.",
-        "oversized": "No input cap. Failed layout extraction returns null.",
-        "word": "No Word input is selected."
-      },
-      "status": "to_move",
-      "order": 2
-    },
-    {
-      "path": "tools/build_mta_plan_holders.mjs",
-      "symbol": "pdfLayoutText",
-      "family": "MTA plan holders",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "pdftotext": 1
-      },
-      "drops": {
-        "scan": "Empty text fails the build.",
-        "oversized": "No input cap. The subprocess has a timeout and an output buffer limit.",
-        "word": "The PDF utility refuses it."
-      },
-      "status": "to_move",
-      "order": 6,
-      "measured_loss": {
-        "corpus": "The 34 publisher listing PDFs retained with the MTA retrieval receipt.",
-        "documents": 34,
-        "pages": 100,
-        "pages_text_layer": 100,
-        "pages_needing_ocr": 0,
-        "files_refused": 0,
-        "refusal_reasons": [],
-        "sheets": 0
-      }
-    },
-    {
       "path": "tools/build_procurement_code_catalog.py",
       "symbol": "read_xlsx",
       "family": "other",
@@ -119,73 +55,18 @@
         "oversized": "Refuses a workbook above the expanded archive limit.",
         "word": "Only workbooks are handled."
       },
-      "status": "to_move",
-      "order": 6
-    },
-    {
-      "path": "tools/build_procurement_document_section_text.py",
-      "symbol": "extract_pages_pdftotext",
-      "family": "bid documents",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "pdftotext": 1
-      },
-      "drops": {
-        "scan": "No OCR. Pages can have empty text.",
-        "oversized": "No explicit input byte cap.",
-        "word": "The PDF reader refuses it."
-      },
-      "status": "to_move",
-      "order": 6
-    },
-    {
-      "path": "tools/build_procurement_document_section_text.py",
-      "symbol": "extract_pages_pypdf",
-      "family": "bid documents",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "PdfReader": 1
-      },
-      "drops": {
-        "scan": "No OCR. Pages can have empty text.",
-        "oversized": "No explicit input byte cap.",
-        "word": "The PDF reader refuses it."
-      },
-      "status": "to_move",
-      "order": 6
-    },
-    {
-      "path": "tools/build_procurement_document_section_text.py",
-      "symbol": "inspect_pdf_structure",
-      "family": "bid documents",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "PdfReader": 1
-      },
-      "drops": {
-        "scan": "Inspects PDF outlines and embedded images without reading the scan text.",
-        "oversized": "No explicit input byte cap.",
-        "word": "The PDF reader refuses it."
-      },
-      "status": "to_move",
-      "order": 6
+      "status": "stays",
+      "order": 6,
+      "reason": "stays with reason: nyc.gov returned HTTP 403 to automated fetch; pinned catalog output unchanged; migrate when workbook bytes are available"
     },
     {
       "path": "tools/law_mandates/fetch_enacted_laws.mjs",
       "symbol": "decodeAttachmentBytes",
       "family": "enacted laws",
       "reads": [
-        "pdf",
         "word"
       ],
       "operations": {
-        "attachment_text_extract.py": 1,
         "textutil": 1
       },
       "drops": {
@@ -193,8 +74,9 @@
         "oversized": "Refuses inputs over the fetch limit; DOCX over the Python limit is sent to the Word converter.",
         "word": "Reads DOCX and attempts legacy Word conversion; failures return null."
       },
-      "status": "to_move",
-      "order": 6
+      "status": "stays",
+      "order": 6,
+      "reason": "PDF and DOCX attachments are read by the shared document reader. textutil remains for legacy Word and a DOCX larger than the reader accepts, which the reader reports as unsupported."
     },
     {
       "path": "tools/measure_open_notice_document_listings.mjs",
@@ -211,156 +93,9 @@
         "oversized": "Keeps the listing and records the over-limit state without measuring pages.",
         "word": "Keeps listing and size metadata without counting pages."
       },
-      "status": "to_move",
-      "order": 6
-    },
-    {
-      "path": "warehouse/lib/ibo_fiscal_history.py",
-      "symbol": "Workbook._read_comments",
-      "family": "other",
-      "reads": [
-        "spreadsheet"
-      ],
-      "operations": {
-        "xlsx-xml": 1
-      },
-      "drops": {
-        "scan": "Only workbooks are handled.",
-        "oversized": "No explicit expanded archive limit.",
-        "word": "Only workbooks are handled."
-      },
-      "status": "to_move",
+      "status": "stays",
       "order": 6,
-      "measured_loss": {
-        "corpus": "The two retained publisher IBO fiscal history workbooks.",
-        "documents": 2,
-        "pages": 0,
-        "pages_text_layer": 0,
-        "pages_needing_ocr": 0,
-        "files_refused": 0,
-        "refusal_reasons": [],
-        "sheets": 3
-      }
-    },
-    {
-      "path": "warehouse/lib/ibo_fiscal_history.py",
-      "symbol": "Workbook._read_shared_strings",
-      "family": "other",
-      "reads": [
-        "spreadsheet"
-      ],
-      "operations": {
-        "xlsx-xml": 1
-      },
-      "drops": {
-        "scan": "Only workbooks are handled.",
-        "oversized": "No explicit expanded archive limit.",
-        "word": "Only workbooks are handled."
-      },
-      "status": "to_move",
-      "order": 6,
-      "measured_loss": {
-        "corpus": "The two retained publisher IBO fiscal history workbooks.",
-        "documents": 2,
-        "pages": 0,
-        "pages_text_layer": 0,
-        "pages_needing_ocr": 0,
-        "files_refused": 0,
-        "refusal_reasons": [],
-        "sheets": 3
-      }
-    },
-    {
-      "path": "warehouse/lib/ibo_fiscal_history.py",
-      "symbol": "Workbook._read_sheet",
-      "family": "other",
-      "reads": [
-        "spreadsheet"
-      ],
-      "operations": {
-        "xlsx-xml": 1
-      },
-      "drops": {
-        "scan": "Only workbooks are handled.",
-        "oversized": "No explicit expanded archive limit.",
-        "word": "Only workbooks are handled."
-      },
-      "status": "to_move",
-      "order": 6,
-      "measured_loss": {
-        "corpus": "The two retained publisher IBO fiscal history workbooks.",
-        "documents": 2,
-        "pages": 0,
-        "pages_text_layer": 0,
-        "pages_needing_ocr": 0,
-        "files_refused": 0,
-        "refusal_reasons": [],
-        "sheets": 3
-      }
-    },
-    {
-      "path": "warehouse/lib/ibo_fiscal_history.py",
-      "symbol": "Workbook._read_sheet_paths",
-      "family": "other",
-      "reads": [
-        "spreadsheet"
-      ],
-      "operations": {
-        "xlsx-xml": 2
-      },
-      "drops": {
-        "scan": "Only workbooks are handled.",
-        "oversized": "No explicit expanded archive limit.",
-        "word": "Only workbooks are handled."
-      },
-      "status": "to_move",
-      "order": 6,
-      "measured_loss": {
-        "corpus": "The two retained publisher IBO fiscal history workbooks.",
-        "documents": 2,
-        "pages": 0,
-        "pages_text_layer": 0,
-        "pages_needing_ocr": 0,
-        "files_refused": 0,
-        "refusal_reasons": [],
-        "sheets": 3
-      }
-    },
-    {
-      "path": "warehouse/lib/nycedc_projects.py",
-      "symbol": "_xlsx_sheets",
-      "family": "NYCEDC projects",
-      "reads": [
-        "spreadsheet"
-      ],
-      "operations": {
-        "xlsx_cells.open_workbook": 1
-      },
-      "drops": {
-        "scan": "Only workbooks are handled.",
-        "oversized": "The shared workbook tier refuses an over-limit archive.",
-        "word": "A Word file is refused because it has no workbook parts."
-      },
-      "status": "to_move",
-      "order": 6
-    },
-    {
-      "path": "warehouse/lib/nycedc_projects.py",
-      "symbol": "extract_board_minutes",
-      "family": "NYCEDC projects",
-      "reads": [
-        "pdf"
-      ],
-      "operations": {
-        "PdfReader": 1
-      },
-      "drops": {
-        "scan": "No OCR. Empty PDF text yields no project evidence.",
-        "oversized": "No explicit input byte cap.",
-        "word": "The PDF reader refuses it."
-      },
-      "status": "to_move",
-      "order": 6
+      "reason": "This counts pages with pdfinfo under a short deadline and does not read page text. Using the shared reader would extract every page to learn the count and would change that deadline."
     },
     {
       "path": "warehouse/scripts/procurement_plans_run.py",
@@ -377,7 +112,7 @@
         "oversized": "No explicit expanded archive limit in the workbook reader.",
         "word": "Only workbooks are handled."
       },
-      "status": "to_move",
+      "status": "stays",
       "order": 6,
       "measured_loss": {
         "corpus": "The two retained publisher procurement plan workbook fixtures.",
@@ -388,7 +123,8 @@
         "files_refused": 0,
         "refusal_reasons": [],
         "sheets": 8
-      }
+      },
+      "reason": "These plan workbooks are read with openpyxl data_only so dates and cached formula results stay the values the plan normalizer already publishes. The shared workbook reader returns stored serial numbers, which would change published dates."
     },
     {
       "path": "warehouse/scripts/attachment_tables.mjs",

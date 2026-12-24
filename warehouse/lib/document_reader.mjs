@@ -143,7 +143,7 @@ function deepFreeze(value) {
 function buildReading({
   sha256, length, kind, status, reason = null, pages = [], sheets = [], tables = [],
   pending = 0, failed = 0, ocrPages = {}, textLayer = null, ocr = null, cache,
-  layoutEndsWithFormFeed = false, pdfTextMode = "layout",
+  layoutEndsWithFormFeed = false, pdfTextMode = "layout", outline = null, pageImages = null,
 }) {
   const byMethod = (...methods) => pages.filter((page) => methods.includes(page.method)).length;
   return deepFreeze({
@@ -173,6 +173,8 @@ function buildReading({
     },
     reader: { text_layer: textLayer, ocr },
     layout_ends_with_form_feed: layoutEndsWithFormFeed === true,
+    ...(Array.isArray(outline) && outline.length ? { outline } : {}),
+    ...(pageImages && Object.keys(pageImages).length ? { page_images: pageImages } : {}),
     ...(pdfTextMode !== "layout" ? { pdf_text_mode: pdfTextMode } : {}),
     cache: { text_layer: "off", ocr_pages_reused: 0, ocr_pages_run: 0, files_discarded: 0, ...cache },
   });
@@ -214,9 +216,13 @@ async function readPdf({ buf, sha256, label, cacheDir, ocr, extractPdfImpl, ocrP
     ocr_attempted: page.ocr_attempted === true,
   }));
   const layoutEndsWithFormFeed = extraction.layout_ends_with_form_feed === true;
+  const structure = {
+    outline: Array.isArray(extraction.outline) ? extraction.outline : null,
+    pageImages: extraction.page_images && typeof extraction.page_images === "object" ? extraction.page_images : null,
+  };
   if (ocr.mode === "off") {
     return buildReading({
-      ...base, status: "ok", pages: toPages(extraction.pages), textLayer, cache, layoutEndsWithFormFeed,
+      ...base, status: "ok", pages: toPages(extraction.pages), textLayer, cache, layoutEndsWithFormFeed, ...structure,
     });
   }
 
@@ -247,6 +253,7 @@ async function readPdf({ buf, sha256, label, cacheDir, ocr, extractPdfImpl, ocrP
     failed: ocrPagesFailed.length,
     ocrPages: { applied, pending: result.extraction.ocr_pending_pages, givenUp: ocrPagesGivenUp, labelSkipped },
     textLayer,
+    ...structure,
     layoutEndsWithFormFeed,
     ocr: labelSkipped ? null : SELECTIVE_OCR_EXTRACTOR_SUFFIX.slice(1),
     cache: {
@@ -395,6 +402,18 @@ async function readExternally(external, request) {
  * the reading are described in document_reader_contract.mjs; the `Impl` and
  * `pdfLibraryVersion` arguments belong to the built-in reader and select it.
  */
+/** Word positions from the PDF text layer, for a table whose columns are positions rather than spaces. */
+export function readPdfWordBoxes(bytes) {
+  const result = spawnSync("pdftotext", ["-bbox-layout", "-", "-"], {
+    input: bytes,
+    encoding: "utf8",
+    timeout: 60_000,
+    maxBuffer: 32 * 1024 * 1024,
+  });
+  if (result.error || result.status !== 0 || !result.stdout) return null;
+  return result.stdout;
+}
+
 export async function readDocument({
   bytes,
   sha256 = null,

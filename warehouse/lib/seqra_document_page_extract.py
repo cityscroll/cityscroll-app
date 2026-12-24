@@ -312,8 +312,42 @@ def _build_page_entry(page_number: int, text: str, image_count: int, layout_text
     }
 
 
+def _pdf_outline(data: bytes) -> list[dict[str, Any]]:
+    """Non-root outline entries, the same titles and pages a direct PDF library walk returns."""
+    try:
+        import logging
+        from pypdf import PdfReader  # type: ignore
+        logging.getLogger("pypdf").setLevel(logging.ERROR)
+        reader = PdfReader(io.BytesIO(data))
+    except Exception:  # noqa: BLE001
+        return []
+    bookmarks: list[dict[str, Any]] = []
+
+    def walk(items: Any, depth: int = 0) -> None:
+        for item in items or []:
+            if isinstance(item, list):
+                walk(item, depth + 1)
+                continue
+            title = re.sub(r"\s+", " ", str(getattr(item, "title", item))).strip()
+            if not title or title.lower().endswith(".pdf"):
+                continue
+            try:
+                page_num = reader.get_destination_page_number(item) + 1
+            except Exception:  # noqa: BLE001
+                continue
+            bookmarks.append({"title": title, "pdf_page": page_num, "depth": depth})
+
+    try:
+        walk(reader.outline, 0)
+    except Exception:  # noqa: BLE001
+        return []
+    return bookmarks
+
+
 def extract_pdf_pages(data: bytes, text_mode: str = "layout") -> dict[str, Any]:
     images_by_page = _inspect_image_pages(data)
+    outline = _pdf_outline(data)
+    page_images = {str(page): count for page, count in images_by_page.items()}
 
     pft = None if text_mode == "pypdf_reading_order" else _extract_via_pdftotext(data, layout=text_mode == "layout")
     if pft is not None:
@@ -329,6 +363,8 @@ def extract_pdf_pages(data: bytes, text_mode: str = "layout") -> dict[str, Any]:
             "method": "pdf_text_layer_per_page",
             "pdf_library": pdf_library,
             "layout_ends_with_form_feed": layout_ends_with_form_feed,
+            "outline": outline,
+            "page_images": page_images,
         }
 
     if text_mode == "poppler_reading_order":
@@ -376,6 +412,8 @@ def extract_pdf_pages(data: bytes, text_mode: str = "layout") -> dict[str, Any]:
         "method": "pdf_text_layer_per_page",
         "pdf_library": pdf_library,
         "layout_ends_with_form_feed": False,
+        "outline": outline,
+        "page_images": page_images,
     }
 
 

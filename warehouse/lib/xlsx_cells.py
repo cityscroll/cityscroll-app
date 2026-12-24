@@ -15,6 +15,8 @@ import re
 import zipfile
 import zlib
 from contextlib import contextmanager
+from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, BinaryIO, Callable, Iterator, NamedTuple
 from xml.etree import ElementTree as ET
 from xml.parsers import expat
@@ -278,6 +280,12 @@ def worksheet_rows(path, max_expanded_bytes=64 * 1024 * 1024):
         yield int(row.attrib["r"]), values
 
 
+def stored_sheet_rows(path):
+    """Each sheet's stored rows, in workbook order: name, then (row number, cell values)."""
+    with open_workbook(path) as sheets:
+        return [(sheet.name, list(sheet.stored_rows())) for sheet in sheets]
+
+
 if __name__ == "__main__":
     import argparse
     import sys
@@ -288,3 +296,140 @@ if __name__ == "__main__":
     cli.add_argument("--max-cells-per-row", type=int, default=MAX_CELLS_PER_ROW)
     cli.add_argument("--max-cells", type=int, default=MAX_CELLS_PER_WORKBOOK)
     json.dump(read_workbook(sys.stdin.buffer.read(), **vars(cli.parse_args())), sys.stdout)
+
+
+MAIN_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+PKG_REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
+NS = {"m": MAIN_NS, "r": REL_NS}
+
+
+class WorkbookStructureError(ValueError):
+    """Raised when a publisher workbook no longer matches its source contract."""
+
+
+@dataclass(frozen=True)
+class Cell:
+    ref: str
+    raw_value: str | None
+    has_value: bool
+    comment: str | None = None
+
+
+def _text(node: ET.Element | None) -> str:
+    if node is None:
+        return ""
+    return "".join(node.itertext())
+
+
+class Workbook:
+    """Small, deterministic reader for the workbook subset used by IBO."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        try:
+            self.archive = zipfile.ZipFile(path)
+        except (OSError, zipfile.BadZipFile) as exc:
+            raise WorkbookStructureError(f"cannot read XLSX {path}: {exc}") from exc
+        self.shared_strings = self._read_shared_strings()
+        self.comments = self._read_comments()
+        self.sheet_paths = self._read_sheet_paths()
+        self.sheets = {name: self._read_sheet(name, target) for name, target in self.sheet_paths.items()}
+
+    def close(self) -> None:
+        self.archive.close()
+
+    def __enter__(self) -> "Workbook":
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        self.close()
+
+    def _read_shared_strings(self) -> list[str]:
+        if "xl/sharedStrings.xml" not in self.archive.namelist():
+            return []
+        root = ET.fromstring(self.archive.read("xl/sharedStrings.xml"))
+        return [_text(item) for item in root.findall("m:si", NS)]
+
+    def _read_comments(self) -> dict[str, str]:
+        comments: dict[str, str] = {}
+        for name in self.archive.namelist():
+            if not name.startswith("xl/comments") or not name.endswith(".xml"):
+                continue
+            root = ET.fromstring(self.archive.read(name))
+            for comment in root.findall(".//m:comment", NS):
+                ref = comment.attrib.get("ref")
+                if ref:
+                    comments[ref] = _text(comment.find("m:text", NS)).strip()
+        return comments
+
+    def _read_sheet_paths(self) -> dict[str, str]:
+        workbook = ET.fromstring(self.archive.read("xl/workbook.xml"))
+        relationships = ET.fromstring(self.archive.read("xl/_rels/workbook.xml.rels"))
+        relation_targets = {
+            item.attrib["Id"]: item.attrib["Target"] for item in relationships.findall(
+                "{" + PKG_REL_NS + "}Relationship"
+            )
+        }
+        paths: dict[str, str] = {}
+        for sheet in workbook.findall("m:sheets/m:sheet", NS):
+            name = sheet.attrib.get("name", "")
+            relation_id = sheet.attrib.get("{" + REL_NS + "}id")
+            target = relation_targets.get(relation_id or "")
+            if not name or not target:
+                raise WorkbookStructureError(f"invalid sheet relationship in {self.path}")
+            target = target.lstrip("/")
+            if not target.startswith("xl/"):
+                target = "xl/" + target
+            paths[name] = target
+        return paths
+
+    def _read_sheet(self, name: str, target: str) -> dict[int, dict[str, Cell]]:
+        try:
+            root = ET.fromstring(self.archive.read(target))
+        except KeyError as exc:
+            raise WorkbookStructureError(f"sheet {name!r} target missing: {target}") from exc
+        rows: dict[int, dict[str, Cell]] = {}
+        for row in root.findall(".//m:row", NS):
+            row_number = int(row.attrib.get("r", "0"))
+            if row_number <= 0:
+                raise WorkbookStructureError(f"invalid row number in sheet {name!r}")
+            parsed: dict[str, Cell] = {}
+            for cell in row.findall("m:c", NS):
+                ref = cell.attrib.get("r", "")
+                if not ref:
+                    raise WorkbookStructureError(f"cell without reference in sheet {name!r} row {row_number}")
+                value_node = cell.find("m:v", NS)
+                cell_type = cell.attrib.get("t")
+                if cell_type == "s" and value_node is not None and value_node.text:
+                    index = int(value_node.text)
+                    if index < 0 or index >= len(self.shared_strings):
+                        raise WorkbookStructureError(f"shared string index out of range at {name}!{ref}")
+                    raw_value: str | None = self.shared_strings[index]
+                    has_value = True
+                elif cell_type == "inlineStr":
+                    raw_value = _text(cell.find("m:is", NS))
+                    has_value = True
+                elif value_node is not None and value_node.text is not None:
+                    raw_value = value_node.text
+                    has_value = True
+                else:
+                    raw_value = None
+                    has_value = False
+                parsed[ref] = Cell(ref, raw_value, has_value, self.comments.get(ref))
+            rows[row_number] = parsed
+        return rows
+
+    def sheet(self, name: str) -> dict[int, dict[str, Cell]]:
+        if name not in self.sheets:
+            raise WorkbookStructureError(
+                f"expected sheet {name!r} missing from {self.path.name}; found {sorted(self.sheets)}"
+            )
+        return self.sheets[name]
+
+    def cell(self, sheet_name: str, ref: str) -> Cell:
+        return self.sheet(sheet_name).get(int(re.search(r"\d+", ref).group(0)), {}).get(
+            ref, Cell(ref, None, False)
+        )
+
+

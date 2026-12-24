@@ -35,14 +35,13 @@
  */
 
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { measureExtractionQuality } from "../warehouse/lib/document_processing.mjs";
-import { detectFileKind, readDocument } from "../warehouse/lib/document_reader.mjs";
+import { detectFileKind, readDocument, readPdfWordBoxes } from "../warehouse/lib/document_reader.mjs";
+import { layoutTextFromReading } from "./lib/pdf_calendar_text.mjs";
 import { assertOcrBinariesAvailable } from "../warehouse/lib/selective_ocr.mjs";
 import {
   HEARING_CONTEXT_FIXTURE_MANIFEST_SCHEMA,
@@ -193,7 +192,7 @@ export function acquisitionContext({
   receiptPath = RECEIPT_PATH,
   fetchImpl = fetch,
   extractText = pdfText,
-  extractWordBoxes = pdfWordBoxes,
+  extractWordBoxes = readPdfWordBoxes,
   readScan = readDocument,
   ocrCacheDir = OCR_CACHE_DIRECTORY,
   assertOcrTools = assertOcrBinariesAvailable,
@@ -245,29 +244,11 @@ export function linkedAddresses(html, baseUrl) {
   return [...found];
 }
 
-function runPoppler(command, bytes, args, outputSuffix) {
-  const stem = join(tmpdir(), `cityscroll-hearing-${process.pid}-${Date.now()}`);
-  const input = `${stem}.pdf`;
-  const output = `${stem}${outputSuffix}`;
-  writeFileSync(input, bytes);
-  try {
-    execFileSync(command, [...args, input, output], { stdio: ["ignore", "ignore", "pipe"] });
-    return existsSync(output) ? readFileSync(output, "utf8") : null;
-  } catch {
-    return null;
-  } finally {
-    for (const path of [input, output]) if (existsSync(path)) rmSync(path);
-  }
-}
-
-/** The document's own text layer. */
-export function pdfText(bytes) {
-  return runPoppler("pdftotext", bytes, ["-layout"], ".txt");
-}
-
-/** The same text with every word's position, which two-column tables need. */
-export function pdfWordBoxes(bytes) {
-  return runPoppler("pdftotext", bytes, ["-bbox-layout"], ".html");
+/** The document's own text layer, the same layout string the shared reader prints. */
+export async function pdfText(bytes) {
+  const reading = await readDocument({ bytes: Buffer.from(bytes), ocr: { mode: "off" } });
+  if (reading.status === "failed" || reading.status === "unsupported") return null;
+  return layoutTextFromReading(reading);
 }
 
 /**
@@ -388,7 +369,7 @@ async function acquirePreviousCycle(plan, context, observedAt) {
     if (isPdf && detectFileKind(fetched.bytes) !== "pdf") {
       throw new Error(`${url} answered with something that is not a PDF`);
     }
-    const text = isPdf ? context.extractText(fetched.bytes) : fetched.bytes.toString("utf8");
+    const text = isPdf ? await context.extractText(fetched.bytes) : fetched.bytes.toString("utf8");
     let extraction = extractionResult(text, { attempted: isPdf });
     let pages = String(text ?? "").split("\f").map((page, index) => ({ page_number: index + 1, text: page, method: "text_layer" }));
     if (isPdf && extraction.state !== "extracted") ({ extraction, pages } = await readScannedDocument(fetched.bytes, planned, context));
@@ -417,7 +398,7 @@ async function acquirePreviousCycle(plan, context, observedAt) {
     if (planned.reads === "statement_passages") {
       statementPassages = parseNeedsStatementPassages(text);
     } else if (planned.reads === "register_responses") {
-      const boxes = context.extractWordBoxes(fetched.bytes);
+      const boxes = await context.extractWordBoxes(fetched.bytes);
       for (const row of parseRegisterDocumentResponses(boxes || "")) {
         registerResponses.push({ document_id: planned.id, publication: planned.compares_to_publication || null, ...row });
       }
