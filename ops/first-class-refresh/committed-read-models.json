@@ -64,7 +64,7 @@
       "after": [
         "publication-guard"
       ],
-      "note": "Reconciles proposed-contract comment windows from a verified City Record page set. A daily run applies bounded changes. A weekly run rebuilds eligible history from 2025-05-21. The pinned bulk receipt is checked on the scheduled pass. When its coverage, hashes, or page set cannot be verified, the command leaves the active generation in place and records the prior vintage. It does not commit a bulk extract and it does not call the source from a user route."
+      "note": "Reconciles proposed-contract comment windows from a verified City Record page set. A daily run applies bounded changes. A weekly run rebuilds eligible history from 2025-05-21. The pinned bulk receipt is checked on the scheduled pass. When its coverage, hashes, or page set cannot be verified, the command leaves the active generation in place and records the prior vintage. Its gate runs in the site-node family (test/comment_window_refresh.test.mjs), not static-standards, so the builder is listed in additional_gate_builders. It does not commit a bulk extract and it does not call the source from a user route."
     },
     {
       "id": "council-committee-proceedings",
@@ -921,6 +921,7 @@
     "tools/build_agency_lifecycle_conformance.mjs",
     "tools/build_agency_source_identity_snapshot.mjs",
     "tools/build_ceqr_project_milestone_reconciliation.mjs",
+    "tools/build_comment_windows.mjs",
     "tools/build_community_board_activity_lookup.mjs",
     "tools/build_community_board_budget_requests_lookup.mjs",
     "tools/build_community_board_constellation_documents.mjs",

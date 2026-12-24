@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
+import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 import {
   ANCHOR_REQUEST_IDS,
   INPUT_SCHEMA,
@@ -72,8 +72,10 @@ function writeBundle(dir, pages, { cutoff = "2026-12-24", rowCount } = {}) {
   return receipt;
 }
 
-function temp() {
-  return mkdtempSync(join(tmpdir(), "comment-window-"));
+function scratch(root, name) {
+  const dir = join(root, name);
+  mkdirSync(dir, { recursive: true });
+  return dir;
 }
 
 test("the pinned release stops before the required issue and keeps the prior generation", () => {
@@ -100,93 +102,99 @@ test("the pinned release stops before the required issue and keeps the prior gen
 });
 
 test("a verified page set recovers the six source notices and reports coverage", () => {
-  const dir = temp();
-  const out = temp();
-  writeBundle(dir, [ANCHORS]);
-  const receipt = runBundle(dir, out, { asOf: "2026-12-24", mode: "full" });
-  assert.equal(receipt.activated, true);
-  assert.equal(receipt.anchor_requests.status, "recovered");
-  assert.equal(receipt.anchor_requests.recovered.length, 6);
-  assert.equal(receipt.source_cutoff, "2026-12-24");
-  assert.ok(receipt.runtime_ms >= 0);
-  assert.ok(receipt.input_bytes > 0);
-  assert.ok(receipt.page_bytes > 0);
-  assert.ok(receipt.by_agency_month.length >= 1);
-  assert.equal(receipt.history.confirmed_chain_count, 6);
+  withTempDirSync("comment-window", (root) => {
+    const dir = scratch(root, "in");
+    const out = scratch(root, "out");
+    writeBundle(dir, [ANCHORS]);
+    const receipt = runBundle(dir, out, { asOf: "2026-12-24", mode: "full" });
+    assert.equal(receipt.activated, true);
+    assert.equal(receipt.anchor_requests.status, "recovered");
+    assert.equal(receipt.anchor_requests.recovered.length, 6);
+    assert.equal(receipt.source_cutoff, "2026-12-24");
+    assert.ok(receipt.runtime_ms >= 0);
+    assert.ok(receipt.input_bytes > 0);
+    assert.ok(receipt.page_bytes > 0);
+    assert.ok(receipt.by_agency_month.length >= 1);
+    assert.equal(receipt.history.confirmed_chain_count, 6);
+  });
 });
 
 test("stale columns, duplicate joins, bad hashes and partial pages leave the prior vintage", () => {
-  const good = temp();
-  const out = temp();
-  writeBundle(good, [ANCHORS]);
-  const first = runBundle(good, out, { asOf: "2026-12-24" });
-  assert.equal(first.activated, true);
+  withTempDirSync("comment-window", (root) => {
+    const good = scratch(root, "good");
+    const out = scratch(root, "out");
+    writeBundle(good, [ANCHORS]);
+    const first = runBundle(good, out, { asOf: "2026-12-24" });
+    assert.equal(first.activated, true);
 
-  const stale = temp();
-  writeBundle(stale, [ANCHORS], { cutoff: "2026-12-03" });
-  const held = runBundle(stale, out, { asOf: "2026-12-04" });
-  assert.equal(held.activated, false);
-  assert.equal(held.prior_vintage, "2026-12-24");
-  assert.ok(held.hold_reasons.includes("stale_source_cutoff"));
+    const stale = scratch(root, "stale");
+    writeBundle(stale, [ANCHORS], { cutoff: "2026-12-03" });
+    const held = runBundle(stale, out, { asOf: "2026-12-04" });
+    assert.equal(held.activated, false);
+    assert.equal(held.prior_vintage, "2026-12-24");
+    assert.ok(held.hold_reasons.includes("stale_source_cutoff"));
 
-  const missing = temp();
-  const rows = ANCHORS.map((row) => ({ ...row }));
-  rows.forEach((row) => { delete row.pin; });
-  writeBundle(missing, [rows]);
-  const missingReceipt = runBundle(missing, out);
-  assert.ok(missingReceipt.hold_reasons.includes("missing_required_column"));
-  assert.equal(missingReceipt.prior_vintage, "2026-12-24");
+    const missing = scratch(root, "missing");
+    const rows = ANCHORS.map((row) => ({ ...row }));
+    rows.forEach((row) => { delete row.pin; });
+    writeBundle(missing, [rows]);
+    const missingReceipt = runBundle(missing, out);
+    assert.ok(missingReceipt.hold_reasons.includes("missing_required_column"));
+    assert.equal(missingReceipt.prior_vintage, "2026-12-24");
 
-  const duplicated = temp();
-  writeBundle(duplicated, [ANCHORS, [ANCHORS[0]]]);
-  const duplicateReceipt = runBundle(duplicated, out);
-  assert.ok(duplicateReceipt.hold_reasons.includes("duplicate_join"));
+    const duplicated = scratch(root, "duplicated");
+    writeBundle(duplicated, [ANCHORS, [ANCHORS[0]]]);
+    const duplicateReceipt = runBundle(duplicated, out);
+    assert.ok(duplicateReceipt.hold_reasons.includes("duplicate_join"));
 
-  const hashed = temp();
-  writeBundle(hashed, [ANCHORS]);
-  const receipt = JSON.parse(readFileSync(join(hashed, "receipt.json"), "utf8"));
-  receipt.pages[0].sha256 = "a".repeat(64);
-  writeFileSync(join(hashed, "receipt.json"), JSON.stringify(receipt));
-  const hashReceipt = runBundle(hashed, out);
-  assert.ok(hashReceipt.hold_reasons.includes("bad_page_hash"));
+    const hashed = scratch(root, "hashed");
+    writeBundle(hashed, [ANCHORS]);
+    const receipt = JSON.parse(readFileSync(join(hashed, "receipt.json"), "utf8"));
+    receipt.pages[0].sha256 = "a".repeat(64);
+    writeFileSync(join(hashed, "receipt.json"), JSON.stringify(receipt));
+    const hashReceipt = runBundle(hashed, out);
+    assert.ok(hashReceipt.hold_reasons.includes("bad_page_hash"));
 
-  const partial = temp();
-  writeBundle(partial, [ANCHORS]);
-  const partialReceiptJson = JSON.parse(readFileSync(join(partial, "receipt.json"), "utf8"));
-  partialReceiptJson.pages.push({ name: "page-0002.json", sha256: "b".repeat(64), row_count: 1 });
-  partialReceiptJson.page_count = 2;
-  writeFileSync(join(partial, "receipt.json"), JSON.stringify(partialReceiptJson));
-  const partialReceipt = runBundle(partial, out);
-  assert.ok(partialReceipt.hold_reasons.includes("partial_page_set"));
-  assert.equal(JSON.parse(readFileSync(join(out, "active/manifest.json"), "utf8")).vintage, "2026-12-24");
+    const partial = scratch(root, "partial");
+    writeBundle(partial, [ANCHORS]);
+    const partialReceiptJson = JSON.parse(readFileSync(join(partial, "receipt.json"), "utf8"));
+    partialReceiptJson.pages.push({ name: "page-0002.json", sha256: "b".repeat(64), row_count: 1 });
+    partialReceiptJson.page_count = 2;
+    writeFileSync(join(partial, "receipt.json"), JSON.stringify(partialReceiptJson));
+    const partialReceipt = runBundle(partial, out);
+    assert.ok(partialReceipt.hold_reasons.includes("partial_page_set"));
+    assert.equal(JSON.parse(readFileSync(join(out, "active/manifest.json"), "utf8")).vintage, "2026-12-24");
+  });
 });
 
 test("a historical edit changes the full and incremental hashes, and a replay does not", () => {
-  const base = temp();
-  const out = temp();
-  const firstRows = [
-    notice("20260916002", "2026-09-24", sentence("Thursday, September 24, 2026")),
-    notice("20261204021", "2026-12-16", sentence("Wednesday, December 16, 2026")),
-  ];
-  writeBundle(base, [firstRows]);
-  const original = runBundle(base, out, { mode: "full", requireAnchors: false, asOf: "2026-12-24" });
-  assert.equal(original.activated, true);
+  withTempDirSync("comment-window", (root) => {
+    const base = scratch(root, "base");
+    const out = scratch(root, "out");
+    const firstRows = [
+      notice("20260916002", "2026-09-24", sentence("Thursday, September 24, 2026")),
+      notice("20261204021", "2026-12-16", sentence("Wednesday, December 16, 2026")),
+    ];
+    writeBundle(base, [firstRows]);
+    const original = runBundle(base, out, { mode: "full", requireAnchors: false, asOf: "2026-12-24" });
+    assert.equal(original.activated, true);
 
-  const edited = notice("20260916002", "2026-09-24", `${sentence("Thursday, September 24, 2026")} Corrected vendor note.`);
-  const delta = temp();
-  writeBundle(delta, [[edited]]);
-  const incremental = runBundle(delta, out, { mode: "incremental", requireAnchors: false, asOf: "2026-12-24" });
-  assert.equal(incremental.activated, true);
-  assert.notEqual(incremental.content_sha256, original.content_sha256);
+    const edited = notice("20260916002", "2026-09-24", `${sentence("Thursday, September 24, 2026")} Corrected vendor note.`);
+    const delta = scratch(root, "delta");
+    writeBundle(delta, [[edited]]);
+    const incremental = runBundle(delta, out, { mode: "incremental", requireAnchors: false, asOf: "2026-12-24" });
+    assert.equal(incremental.activated, true);
+    assert.notEqual(incremental.content_sha256, original.content_sha256);
 
-  const fullDir = temp();
-  const fullOut = temp();
-  writeBundle(fullDir, [[edited, firstRows[1]]]);
-  const full = runBundle(fullDir, fullOut, { mode: "full", requireAnchors: false, asOf: "2026-12-24" });
-  assert.equal(full.content_sha256, incremental.content_sha256);
+    const fullDir = scratch(root, "full");
+    const fullOut = scratch(root, "full-out");
+    writeBundle(fullDir, [[edited, firstRows[1]]]);
+    const full = runBundle(fullDir, fullOut, { mode: "full", requireAnchors: false, asOf: "2026-12-24" });
+    assert.equal(full.content_sha256, incremental.content_sha256);
 
-  const replay = runBundle(delta, out, { mode: "incremental", requireAnchors: false, asOf: "2026-12-24" });
-  assert.equal(replay.content_sha256, incremental.content_sha256);
-  const measured = measureRows([edited, firstRows[1]], { vintage: "2026-12-24", observedAt: "2026-12-24T00:00:00.000Z" });
-  assert.equal(contentHash(measured), replay.content_sha256);
+    const replay = runBundle(delta, out, { mode: "incremental", requireAnchors: false, asOf: "2026-12-24" });
+    assert.equal(replay.content_sha256, incremental.content_sha256);
+    const measured = measureRows([edited, firstRows[1]], { vintage: "2026-12-24", observedAt: "2026-12-24T00:00:00.000Z" });
+    assert.equal(contentHash(measured), replay.content_sha256);
+  });
 });
