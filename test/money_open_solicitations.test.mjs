@@ -262,6 +262,7 @@ test("commodity category: the joined cohort is marked and everyone else names th
       assert.ok(
         MONEY_DEFAULT_LIST_FIELDS.includes(key)
         || key === "main_commodity_category"
+        || key === "estimated_commodity_category"
         || key === "coverage"
         || ["raw_title", "display_title", "identifiers", "connection_badges"].includes(key),
         key,
@@ -400,4 +401,10 @@ test("committed artifact: parses, states its count against the source count, and
   assert.ok(committed.notices.length <= committed.bounds.max_rows);
   assert.ok(Buffer.byteLength(text) <= committed.bounds.max_bytes);
   assert.equal(new Set(ids(committed)).size, committed.notices.length);
+  for (const row of committed.notices) {
+    if (row.estimated_commodity_category !== undefined) {
+      assert.equal(row.estimated_commodity_category.status, "estimated");
+      assert.notEqual(row.main_commodity_category?.status, "matched");
+    }
+  }
 });

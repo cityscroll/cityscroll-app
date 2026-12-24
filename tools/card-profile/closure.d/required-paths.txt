@@ -477,6 +477,7 @@ site/cross_source_evidence_receipt.mjs
 site/cross_spine_confidence.mjs
 site/data/abo_award_residual_lookup.json
 site/data/action_link_health.json
+site/data/city_wording/title_category_model.json
 site/data/community_board_people.json
 site/data/community_board_resolution_pilot.json
 site/data/community_board_resolution_sources/board_resolution_pilot_review.v1.json
@@ -1143,7 +1144,6 @@ test/fixtures/land_prediction_features/sparse.json
 test/fixtures/land_prediction_features/unknown.json
 test/fixtures/land_prediction_shadow/gold.v1.json
 test/fixtures/land_use_action_type/2024M0158.json
-test/fixtures/legal_code/search.fixture.json
 test/fixtures/legistar/upcoming_contracts_22691.json
 test/fixtures/near_you_coverage_semantics.v1.json
 test/fixtures/oath/daily-calendar-2026-09-15.csv
@@ -1862,6 +1862,7 @@ tools/lib/procurement_read_model_io.mjs
 tools/lib/property_disposition_cohort.mjs
 tools/lib/public_payload_integrity.mjs
 tools/lib/shared_meeting_read_model_io.mjs
+tools/lib/title_category.mjs
 tools/lib/wave4-build.mjs
 tools/lib/zap_hearing_logistics_coverage.mjs
 tools/live_url_smoke.mjs
@@ -2039,6 +2040,7 @@ worker/migrations/0044_wcw_search_telemetry.sql
 worker/migrations/0045_desk_release_authorization.sql
 worker/migrations/0046_ocp_awards_warehouse_fts.sql
 worker/migrations/0047_digest_recovery_hold_release.sql
+worker/migrations/0048_legal_code_search.sql
 worker/ops-contract.v1.json
 worker/scripts/analytics-dev-token.mjs
 worker/scripts/backfill-history.mjs
@@ -2225,6 +2227,7 @@ worker/src/lib/land_prediction_regime_targets.mjs
 worker/src/lib/land_prediction_shadow.mjs
 worker/src/lib/land_prediction_snapshot.mjs
 worker/src/lib/land_upcoming_hearings_kv.mjs
+worker/src/lib/legal_code_search.mjs
 worker/src/lib/legistar_client.mjs
 worker/src/lib/legistar_join.mjs
 worker/src/lib/legistar_source_records.mjs
@@ -2525,6 +2528,7 @@ worker/test/franchise_concession.test.mjs
 worker/test/hearings.test.mjs
 worker/test/helpers/digest_backfill_fixture.mjs
 worker/test/helpers/entity_intelligence_d1.mjs
+worker/test/helpers/legal_code_database.mjs
 worker/test/helpers/mail_recipient.mjs
 worker/test/helpers/mail_sink.mjs
 worker/test/helpers/matter_coverage_recovery_oracle.mjs

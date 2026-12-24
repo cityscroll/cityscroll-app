@@ -31,6 +31,28 @@ export const MONEY_OPEN_SOLICITATIONS_SCHEMA = "cityscroll.money_open_solicitati
 export const MONEY_OPEN_SOLICITATIONS_MAX_ROWS = 500;
 export const MONEY_OPEN_SOLICITATIONS_MAX_BYTES = 768 * 1024;
 export const MONEY_OPEN_SOLICITATION_REQUEST_ID = /^[0-9]{11}$/;
+export const MONEY_OPEN_NOTICE_OPTIONAL_FIELDS = Object.freeze([
+  "raw_title",
+  "display_title",
+  "identifiers",
+  "connection_badges",
+  "main_commodity_category",
+  "estimated_commodity_category",
+  "coverage",
+]);
+
+export function isValidEstimatedCommodityCategory(value) {
+  if (!value || typeof value !== "object") return false;
+  if (value.status !== "estimated") return false;
+  if (typeof value.code !== "string" || !value.code.trim()) return false;
+  if (typeof value.label !== "string" || !value.label.trim()) return false;
+  if (value.level !== 3) return false;
+  if (typeof value.confidence !== "number" || !Number.isFinite(value.confidence) || value.confidence < 0 || value.confidence > 1) {
+    return false;
+  }
+  if (typeof value.source !== "string" || !value.source.trim()) return false;
+  return true;
+}
 
 /** Calendar day for due_date floors (UTC date string YYYY-MM-DD). */
 export function calendarDayISO(now = new Date()) {

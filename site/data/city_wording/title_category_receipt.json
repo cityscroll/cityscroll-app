@@ -1,0 +1,56 @@
+{
+  "schema": "cityscroll.title_category_receipt.v1",
+  "generated_at": "2026-12-23",
+  "source_rfx_as_of": "2026-12-23",
+  "open_solicitations_as_of": "2026-12-23",
+  "model_path": "site/data/city_wording/title_category_model.json",
+  "model_sha256": "81f6bfd50403cab24dd913b3e970b9c7ae7339e5839b8f554ce50dc2fa8162c3",
+  "model_bytes": 253524,
+  "split": {
+    "rule": "sha256(rfp_id || epin) mod 5 == 0 -> held_out (20%), else train (80%)",
+    "held_out_ratio_target": 0.2
+  },
+  "threshold": 0.86,
+  "hyperparameters": {
+    "alpha": 0.15,
+    "prior_power": 0.5,
+    "min_df": 3
+  },
+  "counts": {
+    "source_rfx_rows": 12770,
+    "total_labeled": 12717,
+    "train": 10204,
+    "held_out": 2513,
+    "categories": 358,
+    "vocab_size": 6321
+  },
+  "held_out": {
+    "evaluated": 2513,
+    "overall_top1_correct": 1465,
+    "overall_top1_accuracy": 0.583,
+    "confident_count": 1412,
+    "confident_share": 0.5619,
+    "confident_top1_correct": 1167,
+    "confident_top1_accuracy": 0.8265
+  },
+  "open_coverage": {
+    "city_record": {
+      "total": 205,
+      "exact_matched": 71,
+      "estimated": 52,
+      "covered": 123,
+      "uncategorized": 82,
+      "exact_share": 0.3463,
+      "covered_share": 0.6
+    },
+    "combined": {
+      "total": 267,
+      "passport_open_exact": 62,
+      "city_record_exact": 71,
+      "city_record_estimated": 52,
+      "covered": 185,
+      "uncategorized": 82,
+      "covered_share": 0.6929
+    }
+  }
+}
