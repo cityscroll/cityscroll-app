@@ -147,6 +147,7 @@ class CohortPublishIsolationTest(unittest.TestCase):
             "CITYSCROLL_DATA_STATE_DIR": str(state),
             "CITYSCROLL_DATA_REVISION": self.data_revision,
             "CITYSCROLL_FAILURE_NOTIFY_BIN": str(self.notifier),
+            "CITYSCROLL_FAILURE_RECORD_DIR": str(self.tmp / "failure-records"),
         }
         patcher = mock.patch.dict(os.environ, env)
         patcher.start()
