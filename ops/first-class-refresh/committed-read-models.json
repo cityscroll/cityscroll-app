@@ -53,6 +53,20 @@
       "after": []
     },
     {
+      "id": "comment-window-refresh",
+      "command": [
+        "tools/build_comment_windows.mjs",
+        "--scheduled"
+      ],
+      "covers": [
+        "tools/build_comment_windows.mjs"
+      ],
+      "after": [
+        "publication-guard"
+      ],
+      "note": "Reconciles proposed-contract comment windows from a verified City Record page set. A daily run applies bounded changes. A weekly run rebuilds eligible history from 2025-05-21. The pinned bulk receipt is checked on the scheduled pass. When its coverage, hashes, or page set cannot be verified, the command leaves the active generation in place and records the prior vintage. It does not commit a bulk extract and it does not call the source from a user route."
+    },
+    {
       "id": "council-committee-proceedings",
       "command": [
         "tools/build_council_committee_proceedings.mjs"
