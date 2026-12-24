@@ -30,9 +30,10 @@ async function fetchDataFile(env, path, headers) {
 }
 
 /**
- * Read a served `/data/*.json` file, reusing this isolate's parsed copy while
- * its release is unchanged. Callers share the returned value and must not
- * modify it. Returns null when the file cannot be read.
+ * Read a served `/data/*.json` file. This isolate reuses a parsed copy for 60
+ * seconds, then confirms it by ETag. A response with no ETag, and a failed
+ * read, are not kept. Callers share the returned value and must not modify it.
+ * Returns null when the file cannot be read.
  */
 export async function readSearchDataJson(env, path) {
   const binding = env?.DATA_PLANE || env?.ASSETS;
