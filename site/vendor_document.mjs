@@ -472,7 +472,7 @@ export function renderVendorLobbyingFilings(view) {
     extraClass: "vendor-lobbying-filings",
     exportClass: "vendor_lobbying_filings",
     attrs: { "data-vendor-lobbying": "1" },
-    body: `<ul class="node-record-list">${rows}</ul>${factLine(agencies)}${factLine(council)}${factLine(subjects)}${factLine(span)}<p>${vendorSource(record, "Reported to the City Clerk")}</p>`,
+    body: `<ul class="node-record-list">${rows}</ul>${factLine(agencies)}${factLine(council)}${factLine(subjects)}${factLine(span)}<p>${vendorSource(record, "Reported to the City Clerk")} · <a href="/browse/lobbying-awards/">Browse organizations with lobbying filings and awards</a></p>`,
   });
 }
 
@@ -507,7 +507,7 @@ export function renderVendorCouncilFunding(view) {
     extraClass: "vendor-council-funding",
     exportClass: "vendor_council_funding",
     attrs: { "data-vendor-council-funding": "1" },
-    body: `${groups}${older}<p>${vendorSource(record, "City Council expense funding")}</p>`,
+    body: `${groups}${older}<p>${vendorSource(record, "City Council expense funding")} · <a href="/browse/lobbying-awards/">Browse organizations with lobbying filings and awards</a></p>`,
   });
 }
 

@@ -120,6 +120,7 @@ exclude:
   - data/lobbying_filings
   - data/council_expense_funding
   - data/agency_lobbying_funding_by_agency.json
+  - data/lobbying_awards_index
   - data/mih_project_lookup.json
   - data/mta_plan_holders.json
   - data/notice_context_lookup.json

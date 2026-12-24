@@ -2236,8 +2236,45 @@ async function handleBrowseConcept(request, env, concept) {
   return staticAsset(env, request, `/browse/${concept}/`);
 }
 
+async function handleLobbyingAwardsPage(request, env, url) {
+  if (url.pathname === "/browse/lobbying-awards") {
+    const target = new URL(url.href);
+    target.pathname = "/browse/lobbying-awards/";
+    return Response.redirect(target.toString(), 301);
+  }
+  const view = await import("./lobbying_awards_view.mjs");
+  const snapshotRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  const indexDoc = await view.loadLobbyingAwardsIndex({
+    readAsset: (assetPath) => staticAsset(env, snapshotRequest, assetPath),
+  });
+  const state = view.parseLobbyingAwardsQuery(url.searchParams);
+  const result = view.queryLobbyingAwards(indexDoc, state);
+  if (state.format === "csv") {
+    const csv = view.renderLobbyingAwardsCsv(result);
+    return new Response(request.method === "HEAD" ? null : csv, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/csv; charset=utf-8",
+        "Content-Disposition": 'attachment; filename="lobbying-awards.csv"',
+        "Cache-Control": "public, max-age=120, s-maxage=300",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  }
+  const html = view.renderLobbyingAwardsPage(result, { origin: url.origin });
+  return new Response(request.method === "HEAD" ? null : html, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "public, max-age=120, s-maxage=300, stale-while-revalidate=3600",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
 async function handleBrowseObject(request, env, object) {
   if (object === "exams") return handleExamsPage(request, env, new URL(request.url));
+  if (object === "lobbying-awards") return handleLobbyingAwardsPage(request, env, new URL(request.url));
   return staticAsset(env, request, BROWSE_OBJECTS[object].route);
 }
 
