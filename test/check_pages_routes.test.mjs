@@ -18,6 +18,13 @@ test("the bare path beside its splat is not an overlap, as in wrangler", () => {
   assert.deepEqual(overlappingRules(["/vendors", "/vendors/*"]), []);
 });
 
+test("edge cases match wrangler: nested splats, the root splat, identical copies, look-alike names", () => {
+  assert.deepEqual(overlappingRules(["/a/*", "/a/b/*"]), [["/a/*", "/a/b/*"]]);
+  assert.deepEqual(overlappingRules(["/*", "/a"]), [["/*", "/a"]]);
+  assert.deepEqual(overlappingRules(["/a/*", "/a/*"]), []);
+  assert.deepEqual(overlappingRules(["/a/*", "/ab"]), []);
+});
+
 test("include and exclude are checked separately", () => {
   assert.deepEqual(routesProblems({ version: 1, include: ["/a/*"], exclude: ["/a/b"] }), []);
   assert.equal(routesProblems({ version: 1, include: ["/x"], exclude: ["/a/*", "/a/b"] }).length, 1);

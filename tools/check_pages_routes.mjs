@@ -20,15 +20,29 @@ import { fileURLToPath } from "node:url";
 export const MAX_RULES = 100;
 export const MAX_RULE_LENGTH = 100;
 
-export function overlappingRules(routes) {
-  const pairs = [];
-  for (const splat of routes.filter((route) => route.endsWith("/*"))) {
-    const prefix = splat.slice(0, -1);
-    for (const other of routes) {
-      if (other !== splat && other.startsWith(prefix)) pairs.push([splat, other]);
-    }
+// [rule, prefix] for each prefix of the rule that ends in "/", the only shape a splat prefix (a
+// splat minus "*") can have. A splat is cut to its text before "/*", so it never yields its own prefix.
+function slashPrefixCandidates(rule) {
+  const subject = rule.endsWith("/*") ? rule.slice(0, -2) : rule;
+  const candidates = [];
+  let slash = subject.indexOf("/");
+  while (slash !== -1) {
+    candidates.push([rule, subject.slice(0, slash + 1)]);
+    slash = subject.indexOf("/", slash + 1);
   }
-  return pairs;
+  return candidates;
+}
+
+// Same answer as wrangler's check without comparing every pair of rules: a rule overlaps a splat when
+// one of its slash-ending prefixes is that splat's prefix. A splat therefore overlaps only another,
+// shorter splat, and identical copies do not count, as in wrangler. Returns [splat, rule] pairs.
+export function overlappingRules(routes) {
+  const rules = [...new Set(routes)];
+  const splatPrefixes = new Set(rules.filter((rule) => rule.endsWith("/*")).map((rule) => rule.slice(0, -1)));
+  return rules
+    .flatMap(slashPrefixCandidates)
+    .filter(([, prefix]) => splatPrefixes.has(prefix))
+    .map(([rule, prefix]) => [`${prefix}*`, rule]);
 }
 
 export function routesProblems(spec) {
