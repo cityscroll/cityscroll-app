@@ -39,6 +39,16 @@ const INTENT_PAGE_SQL = `SELECT ${PAGE_COLUMNS}
   FROM notices WHERE ${INTENT_FILTER_SQL}
   ORDER BY due_date ASC, request_id ASC
   LIMIT ? OFFSET ?`;
+const INTENT_ALERT_SQL = `SELECT *
+  FROM notices WHERE ${INTENT_FILTER_SQL}
+  ORDER BY due_date ASC, request_id ASC
+  LIMIT ?`;
+
+export async function queryOpenIntentNoticeRows(db, today, { limit = MONEY_OPEN_SOLICITATIONS_MAX_ROWS } = {}) {
+  if (!db) return [];
+  const listed = await db.prepare(INTENT_ALERT_SQL).bind(String(today || ""), limit).all();
+  return Array.isArray(listed?.results) ? listed.results : [];
+}
 
 export function nyCalendarDay(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", {

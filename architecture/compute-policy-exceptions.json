@@ -2198,7 +2198,7 @@
       },
       "evidence_digest": "d9c417243aa4f1988dbd9bfe4cd102bdce46c908a8f3b20d244cd4b0a4ad5ac1",
       "expires_at": "2027-12-31",
-      "code_digest": "585e3d233e101491cf6dcb7bf5f0a239d1207107f5ebfd85b55efd04cd61c26f"
+      "code_digest": "49da543106751fdcab78b533a77d83da87a31d9d412769618359cab37fa78671"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2778,7 +2778,7 @@
         }
       },
       "evidence_digest": "a0328e6c8d96b06403efe6b02b9a4a70e2a5eac453744bb8eb670434d8403396",
-      "code_digest": "e8a1477f525643300377e60c55205f7a81e55820cfd0cbadb65af911f6d2b3f4"
+      "code_digest": "999f7705712d429a8522fd4a6a3133eb9516df31d81a25278dcb2668dbf4fafd"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2825,7 +2825,7 @@
         }
       },
       "evidence_digest": "2f65f021e0319852af71f2c4ef7bfbbdedd1d042b78e0d06e39d917139448b65",
-      "code_digest": "6d4f1366532ddcc9d9fd61d70aa5ba7b1285cf381467a2ba53cabcaffcf18a24"
+      "code_digest": "49afc139480fca82bdc022b3810f5d3b78e550ed0494a52ee7dbaa805dd3ffbc"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5157,30 +5157,30 @@
           "unit": "ms",
           "input_digest": "0732f4e24532ab83d645dd40aa948bc8d8d1558c7f5dfc2fe84072e58eb76641",
           "revisions": {
-            "base": "a227fd238638ee47b879ea2e5590729f99da7170",
-            "caller": "896b31ec9f57369e6db35e058666bee08b897e95360fe25f2722bf03f0539c16"
+            "base": "origin/main",
+            "caller": "5a3868b118a0c50560f27c83667f15e99e3f349f3fc9b0ebbe8626b380773859"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 107504,
+            "value": 68329,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            12.934625,
-            18.802708,
-            25.994958,
-            20.051958,
-            11.637458
+            4.419375,
+            2.53175,
+            2.25,
+            1.998,
+            1.943334
           ],
-          "median": 18.802708
+          "median": 2.25
         }
       },
-      "evidence_digest": "eac7a3ef876d3393754b3ee8b999820b71ebdbd114bfdba3fea2dbfbb4293475",
+      "evidence_digest": "88de1818ed6f6d400a2e81e522b36e98c67d7bb643f5c0b50d07ec658a75df73",
       "expires_at": "2027-12-31",
-      "code_digest": "2ba02a21a16bb635900b95a54238bd047bf50e63cd3df24ff455e07ea3b4f73b"
+      "code_digest": "5a3868b118a0c50560f27c83667f15e99e3f349f3fc9b0ebbe8626b380773859"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5205,30 +5205,30 @@
           "unit": "ms",
           "input_digest": "0732f4e24532ab83d645dd40aa948bc8d8d1558c7f5dfc2fe84072e58eb76641",
           "revisions": {
-            "base": "a227fd238638ee47b879ea2e5590729f99da7170",
-            "caller": "c4982771876df5150cc4ec536bdb57b1acae956e72397caa463929b07d5561a3"
+            "base": "origin/main",
+            "caller": "b57950f31828d280fe8fef2a871325cf4e022533675c7194006cde7c96826b83"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 107504,
+            "value": 68329,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            2.16575,
-            2.687,
-            3.35625,
-            4.998333,
-            2.669
+            3.406958,
+            0.214583,
+            0.425708,
+            0.179792,
+            0.170333
           ],
-          "median": 2.687
+          "median": 0.214583
         }
       },
-      "evidence_digest": "ec526d77282dd68597648c6fe524924123e863242ae224458edc3156dc450551",
+      "evidence_digest": "fb47c76ace427011b19bdaf8597127b8318f81f5c12bbf52a068b75c5205d8a4",
       "expires_at": "2027-12-31",
-      "code_digest": "16b9dd2f9fd77d05e4de700ec89464ebf25bc1532ba3d70c96a07de31b9b4931"
+      "code_digest": "b57950f31828d280fe8fef2a871325cf4e022533675c7194006cde7c96826b83"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

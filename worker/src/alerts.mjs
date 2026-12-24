@@ -26,6 +26,10 @@ import { compileSub, ensureProcurementDigestSnapshot, getProcurementDigestSnapsh
 import { mergeSolicitationCoverageRows, SOLICITATION_COVERAGE_CAP } from "./lib/solicitation_coverage.mjs";
 import { evaluateAdmittedTextQueryWatch, TEXT_QUERY_EVAL_STATUS } from "./lib/evaluate_watch_text_query.mjs";
 import { textQueryEvaluationSupported } from "../../site/watch_text_query.mjs";
+import { decideProcurementTextQuery, projectProcurementNoticeFields } from "../../site/watch_text_query_eval.mjs";
+import { closingWeekEndISO } from "../../site/closing_this_week.mjs";
+import { moneyAgencyScope } from "../../site/institution_follow_scope.mjs";
+import { queryOpenIntentNoticeRows } from "./open_solicitations.mjs";
 import { LAND_GEOGRAPHY_ARTIFACT_UNAVAILABLE } from "../../site/land_nta_watch_scope.mjs";
 import { compileSub_d1, toDigestRow, OFF_MIRROR_LENSES } from "./lib/compile_d1.mjs";
 import {
@@ -1003,6 +1007,176 @@ async function finalizeOutboxDelivery(env, reservation, subscriberId, ctx, items
   }
 }
 
+const INTENT_TO_AWARD_NOTICE_TYPE = "Intent to Award";
+const INTENT_SECTION_HEADING = "Intent to award · Challenge window";
+
+function isIntentNoticeRow(row) {
+  if (!row || typeof row !== "object") return false;
+  if (row.notice_role === "intent_to_award") return true;
+  const type = String(row.type_of_notice_description || row.type_of_notice || "").trim();
+  return type === INTENT_TO_AWARD_NOTICE_TYPE;
+}
+
+function isOpenIntentNoticeRow(row, today) {
+  if (!isIntentNoticeRow(row)) return false;
+  const due = String(row.due_date || "").trim();
+  return Boolean(due) && due > String(today || "");
+}
+
+function formatIntentResponseDate(dueDate) {
+  const raw = String(dueDate || "").trim();
+  const match = /^(\d{4}-\d{2}-\d{2})/.exec(raw);
+  if (!match) return "";
+  const date = new Date(`${match[1]}T12:00:00Z`);
+  if (Number.isNaN(date.getTime())) return match[1];
+  return new Intl.DateTimeFormat("en-US", {
+    dateStyle: "long",
+    timeZone: "America/New_York",
+  }).format(date);
+}
+
+function intentPlainSentence(dueDate) {
+  const formatted = formatIntentResponseDate(dueDate);
+  return formatted
+    ? `The agency plans to award this without a bid, and you have until ${formatted} to tell the agency you can do the work.`
+    : "The agency plans to award this without a bid; contact the agency buyer named on the notice to tell them you can do the work.";
+}
+
+function intentUpperDueDate(filter, todayISO) {
+  if (filter?.closingWeek) return closingWeekEndISO(todayISO);
+  if (filter?.months) {
+    const base = new Date(`${String(todayISO || "").slice(0, 10)}T00:00:00Z`);
+    if (Number.isNaN(base.getTime())) return null;
+    base.setUTCMonth(base.getUTCMonth() + Number(filter.months));
+    return base.toISOString().slice(0, 10);
+  }
+  return null;
+}
+
+function intentRowMatchesKeywords(row, keywords) {
+  if (!keywords.length) return true;
+  const hay = [
+    row.short_title,
+    row.agency_name,
+    row.category_description,
+    row.additional_description_1,
+    row.vendor_name,
+    row.pin,
+    row.selection_method_description,
+  ].filter(Boolean).join(" ").toLowerCase();
+  return keywords.every((kw) => hay.includes(kw));
+}
+
+function matchOpenIntentRow(row, sub, todayISO) {
+  if (!isOpenIntentNoticeRow(row, todayISO)) return null;
+  const f = (sub && sub.filter) || {};
+  if (f.category && String(row.category_description || "") !== String(f.category)) return null;
+  const agencyScope = moneyAgencyScope(f);
+  if (agencyScope.status === "unsupported") return null;
+  if (agencyScope.status === "ok") {
+    if (!agencyScope.matches({ agency_name: row.agency_name })) return null;
+  } else if (f.agency) {
+    if (!String(row.agency_name || "").toLowerCase().includes(String(f.agency).toLowerCase())) return null;
+  }
+  const upperDue = intentUpperDueDate(f, todayISO);
+  if (upperDue && String(row.due_date || "").slice(0, 10) > upperDue) return null;
+  if (f.text_query != null) {
+    const decision = decideProcurementTextQuery(row, f.text_query, projectProcurementNoticeFields);
+    if (!decision?.match) return null;
+    return { ...row, text_query_evidence: decision.evidence, notice_role: "intent_to_award" };
+  }
+  const keywords = (Array.isArray(f.keywords) ? f.keywords : [])
+    .map((kw) => String(kw || "").trim().toLowerCase())
+    .filter(Boolean);
+  if (!intentRowMatchesKeywords(row, keywords)) return null;
+  return { ...row, notice_role: "intent_to_award" };
+}
+
+function mergeOpenIntentRows(baseRows, intentRows, { idField = "digest_id" } = {}) {
+  const openIntent = (Array.isArray(intentRows) ? intentRows : [])
+    .map((row) => {
+      const id = row[idField] || row.request_id || row.digest_id || null;
+      return {
+        ...row,
+        ...(id && !row[idField] ? { [idField]: id } : {}),
+        notice_role: "intent_to_award",
+      };
+    });
+  if (!openIntent.length) return baseRows;
+  const base = Array.isArray(baseRows) ? baseRows : [];
+  return mergeSolicitationCoverageRows(base, openIntent, {
+    idField,
+    cap: base.length + openIntent.length,
+  });
+}
+
+function appendWatchTransitionRows(rows, fresh, idField) {
+  const transitionRows = rows.filter(
+    (row) => row.property_watch?.transition || row.procurement_process_watch?.transition,
+  );
+  if (!transitionRows.length) return fresh;
+  return mergeSolicitationCoverageRows(fresh, transitionRows, {
+    idField,
+    cap: fresh.length + transitionRows.length,
+  });
+}
+
+async function appendMatchingOpenIntentRows(env, s, ctx, q, loaded, { sodaLimit = null, warnLabel = "alerts" } = {}) {
+  if (s.lens !== "money" || q?.kind !== "rfp" || s.filter?.procurement_id || s.filter?.geographies?.length) {
+    return loaded;
+  }
+  if (loaded.evaluation?.status === TEXT_QUERY_EVAL_STATUS.unavailable) return loaded;
+
+  let rawIntentRows = [];
+  let queriedD1 = false;
+  if (env.DB) {
+    try {
+      const fresh = s.filter?.text_query ? true : await isMirrorFresh(env.DB, ctx.today);
+      if (fresh) {
+        const d1Rows = await queryOpenIntentNoticeRows(env.DB, ctx.today);
+        rawIntentRows = d1Rows.map(toDigestRow);
+        queriedD1 = true;
+      }
+    } catch (intentError) {
+      console.warn(`${warnLabel}: intent-to-award D1 read failed:`, String(intentError?.message || intentError));
+    }
+  }
+  if (!queriedD1 && !s.filter?.text_query
+    && typeof q.params?.["$where"] === "string"
+    && q.params["$where"].includes("type_of_notice_description='Solicitation'")) {
+    const compiled = sodaLimit != null ? {
+      ...q,
+      params: { ...q.params, "$limit": String(sodaLimit) },
+    } : q;
+    const intentQuery = {
+      ...compiled,
+      params: {
+        ...compiled.params,
+        "$where": compiled.params["$where"].replace(
+          "type_of_notice_description='Solicitation'",
+          "type_of_notice_description='Intent to Award'",
+        ),
+      },
+      recentParams: null,
+      mergeRows: null,
+    };
+    try {
+      rawIntentRows = await rowsForCompiledQuery(intentQuery, env);
+    } catch (intentError) {
+      console.warn(`${warnLabel}: intent-to-award SODA fetch failed:`, String(intentError?.message || intentError));
+    }
+  }
+
+  const matchedIntent = rawIntentRows
+    .map((row) => matchOpenIntentRow(row, s, ctx.today))
+    .filter(Boolean);
+  if (!matchedIntent.length) return loaded;
+  return {
+    ...loaded,
+    rows: mergeOpenIntentRows(loaded.rows || [], matchedIntent, { idField: q.idField }),
+  };
+}
+
 async function loadWatchRows(env, s, ctx, q, { sodaLimit = null, warnLabel = "alerts" } = {}) {
   // Prefer the run's injected instant so calendar-day eligibility matches
   // preparation; fall back to the civic day string when no instant is set.
@@ -1125,7 +1299,14 @@ export async function processOneSub(env, s, ctx) {
     // of today (mirror is fresh). Falls back to the live-SODA path on any failure or when the
     // mirror is stale — graceful degradation per the mission rule.
     // land/ZAP lenses are NOT in the D1 mirror and always use the SODA path (explicit, not accidental).
-    const loaded = await loadWatchRows(env, s, ctx, q, { warnLabel: "alerts" });
+    const loaded = await appendMatchingOpenIntentRows(
+      env,
+      s,
+      ctx,
+      q,
+      await loadWatchRows(env, s, ctx, q, { warnLabel: "alerts" }),
+      { warnLabel: "alerts" },
+    );
     if (loaded.evaluation?.status === TEXT_QUERY_EVAL_STATUS.unavailable) {
       return {
         sub: s.key,
@@ -1192,11 +1373,7 @@ export async function processOneSub(env, s, ctx) {
     funnel.lens_evaluated = rows.length;
     const reconciled = reconcileTemporalCandidates({ lens: s.lens, rows, seen, rulesView, idField: q.idField });
     reconciled.markSeenIds.push(...propertyStageSeenIds, ...procurementProcessSeenIds);
-    for (const row of rows) {
-      if (row.property_watch?.transition && !reconciled.fresh.some((freshRow) => freshRow.request_id === row.request_id)) reconciled.fresh.push(row);
-      if (row.procurement_process_watch?.transition
-        && !reconciled.fresh.some((freshRow) => freshRow[q.idField] === row[q.idField])) reconciled.fresh.push(row);
-    }
+    reconciled.fresh = appendWatchTransitionRows(rows, reconciled.fresh, q.idField);
     funnel.watermark_fresh = reconciled.fresh.length;
     let fresh = dedupeFreshByContent(reconciled.fresh);
     funnel.content_deduped = fresh.length;
@@ -1799,7 +1976,14 @@ async function evaluateSubSection(env, s, ctx) {
     }
 
     const forecasts = Object.hasOwn(s.filter || {}, "judge") ? [] : await matchForecasts(env, s, ctx.today, ctx);
-    const loaded = await loadWatchRows(env, s, ctx, q, { warnLabel: "alerts (rollup)" });
+    const loaded = await appendMatchingOpenIntentRows(
+      env,
+      s,
+      ctx,
+      q,
+      await loadWatchRows(env, s, ctx, q, { warnLabel: "alerts (rollup)" }),
+      { warnLabel: "alerts (rollup)" },
+    );
     if (loaded.evaluation?.status === TEXT_QUERY_EVAL_STATUS.unavailable) {
       return { ...base, status: SECTION_STATUS.SKIPPED, skipped: "text-query-unavailable", textQueryEvaluation: loaded.evaluation };
     }
@@ -1849,11 +2033,7 @@ async function evaluateSubSection(env, s, ctx) {
     funnel.lens_evaluated = rows.length;
     const reconciled = reconcileTemporalCandidates({ lens: s.lens, rows, seen, rulesView, idField: q.idField });
     reconciled.markSeenIds.push(...propertyStageSeenIds, ...procurementProcessSeenIds);
-    for (const row of rows) {
-      if (row.property_watch?.transition && !reconciled.fresh.some((freshRow) => freshRow.request_id === row.request_id)) reconciled.fresh.push(row);
-      if (row.procurement_process_watch?.transition
-        && !reconciled.fresh.some((freshRow) => freshRow[q.idField] === row[q.idField])) reconciled.fresh.push(row);
-    }
+    reconciled.fresh = appendWatchTransitionRows(rows, reconciled.fresh, q.idField);
     funnel.watermark_fresh = reconciled.fresh.length;
     const fresh = dedupeFreshByContent(reconciled.fresh);
     funnel.content_deduped = fresh.length;
@@ -2316,7 +2496,14 @@ async function evaluateCatchUpSub(env, s, ctx) {
     }
     let rows;
     try {
-      const loaded = await loadWatchRows(env, s, ctx, q, { sodaLimit: 100, warnLabel: "catch-up evaluator" });
+      const loaded = await appendMatchingOpenIntentRows(
+        env,
+        s,
+        ctx,
+        q,
+        await loadWatchRows(env, s, ctx, q, { sodaLimit: 100, warnLabel: "catch-up evaluator" }),
+        { sodaLimit: 100, warnLabel: "catch-up evaluator" },
+      );
       if (loaded.evaluation?.status === TEXT_QUERY_EVAL_STATUS.unavailable) {
         return {
           ...base,
@@ -3268,6 +3455,42 @@ function districtGroupedListHtml(rows, renderItem, esc) {
   )).join("");
 }
 
+function rulesGroupedListHtml(rows, renderItem, esc, today) {
+  try {
+    const groups = groupDigestRowsByActionBand(rows, { now: today });
+    const bandEn = {
+      rule_band_comment_open: "Comment window open",
+      rule_band_comment_open_days: (v) => `Comment window open (${v?.n ?? "?"} days left)`,
+      rule_band_hearing: "Hearing scheduled — attend",
+      rule_band_hearing_dated: (v) => `Hearing scheduled — attend on ${v?.date || ""}`,
+      rule_band_adopted: "Adopted",
+      rule_band_adopted_effective: (v) => `Adopted — takes effect ${v?.date || ""}`,
+      rule_band_other: "Other rule notices",
+    };
+    const renderEntry = (e) => {
+      const row = { ...(e.primary || e) };
+      if (e.action_band) row.action_band = e.action_band;
+      return renderItem(row);
+    };
+    const renderBlock = (g) => {
+      const labelText = rulesActionBandLabel({
+        band_id: g.band_id,
+        days_left: g.days_left,
+        hearing_date: g.hearing_date,
+        effective_date: g.effective_date,
+      }, (key, vars) => {
+        const v = bandEn[key];
+        return typeof v === "function" ? v(vars) : (v || key);
+      });
+      return `<h3 style="margin:16px 0 8px;font-family:system-ui;font-size:14px;color:#1a1a1a;border-bottom:1px solid #ddd;padding-bottom:4px">${esc(labelText)}</h3>
+          <ul style="list-style:none;padding:0">${g.entries.map(renderEntry).join("")}</ul>`;
+    };
+    return groups.map(renderBlock).join("") || `<ul style="list-style:none;padding:0">${rows.map(renderItem).join("")}</ul>`;
+  } catch {
+    return `<ul style="list-style:none;padding:0">${rows.map(renderItem).join("")}</ul>`;
+  }
+}
+
 // Digest for a self-serve sub — award / rfp (City Record) or rezone (ZAP) items.
 // keywords: the sub's filter.keywords (money/property/rules/meetings lenses only -- entity
 // subs match by name, not keyword, so they pass none and get no evidence line, correctly).
@@ -3469,46 +3692,51 @@ export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https:
       <ul style="list-style:none;padding:0">${fItems}</ul>`;
   }
 
+  const renderIntentItem = (r) => {
+    const titleText = r.short_title || "Notice";
+    const ev = r.text_query_evidence
+      ? matchEvidenceFromTextQuery(r)
+      : matchEvidence(titleText, r.additional_description_1, keywords);
+    const acts = [];
+    if (r.email) acts.push(`<a href="mailto:${esc(r.email)}">✉ Email</a>`);
+    const tel = String(r.contact_phone || "").replace(/[^0-9+]/g, "");
+    if (tel.length >= 7) acts.push(`<a href="tel:${tel}">☎ Call</a>`);
+    const noticeLink = digestRedirectUrl(base, "rfp", r.request_id, {
+      sessionToken: sessionTok,
+      watchParam: w,
+    });
+    acts.push(`<a href="${noticeLink}">↗ View on CityScroll</a>`);
+    acts.push(`<a href="${cr(r.request_id)}">City Record</a>`);
+    const responseDate = formatIntentResponseDate(r.due_date);
+    const meta = [
+      r.agency_name,
+      r.vendor_name,
+      usd(r.contract_amount),
+      responseDate ? `Response by ${responseDate}` : dueLabel(r),
+    ].filter(Boolean).map(esc).join(" · ");
+    return `<li data-digest-item="1" data-intent-notice="1" style="margin:0 0 14px"><b><a href="${noticeLink}">${titleHtml(titleText, ev, esc)}</a></b>
+      ${evidenceLineHtml(ev, esc, lang)}
+      <span style="color:#555;font-size:13px">${meta}</span><br>
+      <p style="margin:6px 0 8px;font-size:13px;color:#12181f">${esc(intentPlainSentence(r.due_date))}</p>
+      <span style="font-size:13px">${acts.join(" &nbsp; ")}</span></li>`;
+  };
+
   // Rules digests: group by what you can do now (comment open / hearing / adopted / other).
+  const intentRows = kind === "rfp" ? rows.filter(isIntentNoticeRow) : [];
   let listHtml;
   if (rows.length === 0) {
     listHtml = `<p style="color:#666;font-style:italic">No new active notices matching your criteria.</p>`;
   } else if (kind === "district") {
     listHtml = districtGroupedListHtml(rows, item, esc);
   } else if (kind === "rules") {
-    try {
-      const groups = groupDigestRowsByActionBand(rows, { now: today });
-      const bandEn = {
-        rule_band_comment_open: "Comment window open",
-        rule_band_comment_open_days: (v) => `Comment window open (${v?.n ?? "?"} days left)`,
-        rule_band_hearing: "Hearing scheduled — attend",
-        rule_band_hearing_dated: (v) => `Hearing scheduled — attend on ${v?.date || ""}`,
-        rule_band_adopted: "Adopted",
-        rule_band_adopted_effective: (v) => `Adopted — takes effect ${v?.date || ""}`,
-        rule_band_other: "Other rule notices",
-      };
-      const blocks = groups.map((g) => {
-        const labelText = rulesActionBandLabel({
-          band_id: g.band_id,
-          days_left: g.days_left,
-          hearing_date: g.hearing_date,
-          effective_date: g.effective_date,
-        }, (key, vars) => {
-          const v = bandEn[key];
-          return typeof v === "function" ? v(vars) : (v || key);
-        });
-        const items = g.entries.map((e) => {
-          const row = { ...(e.primary || e) };
-          if (e.action_band) row.action_band = e.action_band;
-          return item(row);
-        }).join("");
-        return `<h3 style="margin:16px 0 8px;font-family:system-ui;font-size:14px;color:#1a1a1a;border-bottom:1px solid #ddd;padding-bottom:4px">${esc(labelText)}</h3>
-          <ul style="list-style:none;padding:0">${items}</ul>`;
-      });
-      listHtml = blocks.join("") || `<ul style="list-style:none;padding:0">${rows.map(item).join("")}</ul>`;
-    } catch {
-      listHtml = `<ul style="list-style:none;padding:0">${rows.map(item).join("")}</ul>`;
-    }
+    listHtml = rulesGroupedListHtml(rows, item, esc, today);
+  } else if (intentRows.length > 0) {
+    const regularRows = rows.filter((r) => !isIntentNoticeRow(r));
+    const regularHtml = regularRows.length
+      ? `<ul style="list-style:none;padding:0">${regularRows.map(item).join("")}</ul>`
+      : "";
+    const intentHtml = `<section data-intent-section="1" style="margin-top:20px;border-top:1px solid #ddd;padding-top:15px"><h3 style="margin:0 0 10px;font-family:system-ui">${esc(INTENT_SECTION_HEADING)}</h3><ul style="list-style:none;padding:0">${intentRows.map(renderIntentItem).join("")}</ul></section>`;
+    listHtml = `${regularHtml}${intentHtml}`;
   } else {
     listHtml = `<ul style="list-style:none;padding:0">${rows.map(item).join("")}</ul>`;
   }
@@ -3754,7 +3982,43 @@ export function rollupDigestHtml({
         ${digestMeetingDetailsHtml(r, esc, base)}
         <span style="font-size:13px"><a href="${noticeLink}">↗ View on CityScroll</a> · <a href="${cr(r.request_id)}">City Record</a></span></li>`;
     };
-    const items = rows.map(renderRow).join("");
+    const renderIntentRow = (r) => {
+      const titleText = r.short_title || "Notice";
+      const ev = r.text_query_evidence
+        ? matchEvidenceFromTextQuery(r)
+        : matchEvidence(titleText, r.additional_description_1, keywords);
+      const noticeLink = digestRedirectUrl(base, "rfp", r.request_id, {
+        sessionToken: sessionTok,
+        watchParam: w,
+      });
+      const responseDate = formatIntentResponseDate(r.due_date);
+      const meta = [
+        r.agency_name,
+        r.vendor_name,
+        usd(r.contract_amount),
+        responseDate ? `Response by ${responseDate}` : dueLabel(r),
+      ].filter(Boolean).map(esc).join(" · ");
+      return `<li data-digest-item="1" data-intent-notice="1" style="margin:0 0 12px"><b><a href="${noticeLink}">${titleHtml(titleText, ev, esc)}</a></b>
+        ${evidenceLineHtml(ev, esc, lang)}
+        <span style="color:#555;font-size:13px">${meta}</span><br>
+        <p style="margin:6px 0 8px;font-size:13px;color:#12181f">${esc(intentPlainSentence(r.due_date))}</p>
+        <span style="font-size:13px"><a href="${noticeLink}">↗ View on CityScroll</a> · <a href="${cr(r.request_id)}">City Record</a></span></li>`;
+    };
+    const intentRows = sec.kind === "rfp" ? rows.filter(isIntentNoticeRow) : [];
+    let rowsHtml;
+    if (sec.kind === "district") {
+      rowsHtml = districtGroupedListHtml(rows, renderRow, esc);
+    } else if (intentRows.length > 0) {
+      const regularRows = rows.filter((r) => !isIntentNoticeRow(r));
+      const regularHtml = regularRows.length
+        ? `<ul style="list-style:none;padding:0;margin:0">${regularRows.map(renderRow).join("")}</ul>`
+        : "";
+      const intentHtml = `<section data-intent-section="1" style="margin:14px 0 0;padding-top:10px;border-top:1px solid #e5dfd3"><h3 style="margin:0 0 8px;font-family:system-ui;font-size:14px;color:#12181f">${esc(INTENT_SECTION_HEADING)}</h3><ul style="list-style:none;padding:0;margin:0">${intentRows.map(renderIntentRow).join("")}</ul></section>`;
+      rowsHtml = `${regularHtml}${intentHtml}`;
+    } else {
+      const items = rows.map(renderRow).join("");
+      rowsHtml = `<ul style="list-style:none;padding:0;margin:0">${items}</ul>`;
+    }
 
     let forecastsHtml = "";
     if (forecasts.length) {
@@ -3763,7 +4027,7 @@ export function rollupDigestHtml({
       ).join("")}</ul>`;
     }
 
-    const body = `${sec.kind === "district" ? districtGroupedListHtml(rows, renderRow, esc) : `<ul style="list-style:none;padding:0;margin:0">${items}</ul>`}${forecastsHtml}${sec.healthNote || ""}`;
+    const body = `${rowsHtml}${forecastsHtml}${sec.healthNote || ""}`;
 
     return `<section id="${esc(anchorId)}" data-rollup-section="1" style="margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid #e5dfd3">
       <h3 style="font-family:system-ui;font-size:15px;margin:0 0 8px;color:#12181f">${esc(label)} <span style="font-weight:500;color:#5b6470;font-size:13px">· ${esc(tocEntry.statusLabel)}</span></h3>
