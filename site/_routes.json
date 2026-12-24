@@ -31,7 +31,16 @@
     "/following/packs/*",
     "/districts/council/*",
     "/browse/*",
-    "/guide/*"
+    "/guide/*",
+    "/about",
+    "/about.html",
+    "/about/",
+    "/privacy",
+    "/privacy.html",
+    "/standards",
+    "/standards.html",
+    "/changelog",
+    "/changelog.html"
   ],
   "exclude": [
     "/stats.html"

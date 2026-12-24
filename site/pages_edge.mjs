@@ -2637,9 +2637,36 @@ export default {
   },
 };
 
+// www still publishes this repository's organization documents. The apex
+// hostname serves the organization copies, so these addresses leave www.
+// Fragments stay with the browser; they are not part of the request URL.
+export const WWW_APEX_ORGANIZATION_REDIRECTS = Object.freeze({
+  "/about": "https://cityscroll.org/about",
+  "/about.html": "https://cityscroll.org/about.html",
+  "/about/": "https://cityscroll.org/about/",
+  "/privacy": "https://cityscroll.org/privacy",
+  "/privacy.html": "https://cityscroll.org/privacy.html",
+  "/standards": "https://cityscroll.org/standards",
+  "/standards.html": "https://cityscroll.org/standards.html",
+  "/changelog": "https://cityscroll.org/changelog",
+  "/changelog.html": "https://cityscroll.org/changelog.html",
+});
+
+export function wwwApexOrganizationRedirect(requestUrl) {
+  const url = new URL(requestUrl);
+  if (url.hostname.toLowerCase() !== "www.cityscroll.org") return null;
+  const targetPath = WWW_APEX_ORGANIZATION_REDIRECTS[url.pathname];
+  if (!targetPath) return null;
+  const target = new URL(targetPath);
+  target.search = url.search;
+  return target.toString();
+}
+
 const routes = {
   async fetch(request, env, ctx) {
     if (["GET", "HEAD"].includes(request.method)) {
+      const apexOrganization = wwwApexOrganizationRedirect(request.url);
+      if (apexOrganization) return Response.redirect(apexOrganization, 301);
       const guideRedirect = guideLocaleRedirect(request.url);
       if (guideRedirect) return Response.redirect(new URL(guideRedirect, request.url).toString(), 302);
     }
