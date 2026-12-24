@@ -2,7 +2,7 @@
   "schema": "cityscroll.performance.browser_manifest.v1",
   "manifest_version": "rum-surfaces-v1",
   "registry_version": "1.0.0",
-  "registry_hash": "7b160cf1bf494633efa34f11c4e8ec5ab027182fbf5f9557f1498f46ab84bde9",
+  "registry_hash": "b85beaab9b09a8386f0ce1e02ad7a46524113e22f6543877bf52fb713f8d383a",
   "collector": {
     "collector_version": "rum-browser-v1",
     "library_name": "web-vitals",

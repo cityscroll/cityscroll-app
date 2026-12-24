@@ -18,7 +18,9 @@ test("every HTML route is placeholder-free after the production asset stamping s
   const artifact = mkdtempSync(join(tmpdir(), "served-route-html-"));
   t.after(() => rmSync(artifact, { recursive: true, force: true }));
   const generated = new Map(primaryDocumentOutputs());
-  for (const route of ROUTE_INVENTORY.filter((entry) => entry.kind === "html")) {
+  // Organization pages served outside this repository stay in the inventory so
+  // production can still be checked, but this build does not contain their files.
+  for (const route of ROUTE_INVENTORY.filter((entry) => entry.kind === "html" && entry.externalSameOrigin !== true)) {
     const path = route.path.endsWith("/") ? `${route.path}index.html` : route.path;
     const source = join(ROOT, "site", path);
     const html = generated.get(source) ?? readFileSync(source, "utf8");
@@ -30,7 +32,7 @@ test("every HTML route is placeholder-free after the production asset stamping s
   cpSync(join(ROOT, "site/i18n/lang"), join(artifact, "i18n/lang"), { recursive: true });
   execFileSync("python3", [join(ROOT, "tools/stamp_i18n_assets.py"), "--site-root", artifact, "--stamp"]);
   execFileSync("python3", [join(ROOT, "tools/stamp_i18n_assets.py"), "--site-root", artifact, "--verify-built"]);
-  for (const route of ROUTE_INVENTORY.filter((entry) => entry.kind === "html")) {
+  for (const route of ROUTE_INVENTORY.filter((entry) => entry.kind === "html" && entry.externalSameOrigin !== true)) {
     const path = route.path.endsWith("/") ? `${route.path}index.html` : route.path;
     assert.equal(readFileSync(join(artifact, path), "utf8").match(PLACEHOLDER), null, route.path);
   }

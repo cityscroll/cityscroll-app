@@ -385,10 +385,11 @@ export const ANALYTICS_SURFACES = Object.freeze([
  * `test/analytics_surface_taxonomy.test.mjs` derives the same set from the site's
  * own documents — tracked and generated — and fails when the two differ, so
  * shipping the collector on a new document is a change that has to be answered
- * here.
+ * here. About, changelog, and standards stay in the route map so those
+ * addresses still classify, but this repository no longer ships the documents,
+ * so they are not surfaces a producer here can name.
  */
 export const ANALYTICS_COLLECTOR_SURFACES = Object.freeze([
-  "about",
   "api",
   "browse",
   "browse-contracts",
@@ -402,7 +403,6 @@ export const ANALYTICS_COLLECTOR_SURFACES = Object.freeze([
   "browse-zoning",
   "capability-compare",
   "program-history",
-  "changelog",
   "data",
   "data-health",
   "following",
@@ -410,7 +410,6 @@ export const ANALYTICS_COLLECTOR_SURFACES = Object.freeze([
   "near-you",
   "now",
   "search",
-  "standards",
   "stats",
   "worth-a-look",
 ]);
