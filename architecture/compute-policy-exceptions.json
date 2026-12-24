@@ -7213,6 +7213,143 @@
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/pinned_replay.mjs",
+      "symbol": "<module>",
+      "owner": "search-runtime",
+      "input_scale": {
+        "max_documents": 120000,
+        "unit": "frozen release documents loaded during offline Rust/WASM pinned replay"
+      },
+      "budget": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "rationale": "Offline pinned-replay harness imports the existing CSRG document archive builder and range hydrator so the replay exercises the exact production search-index encoding. Five cold module loads stayed well under 300 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "88f921dafdeb7b0656ead4024bc11be6265fe4f919add3f84a31cdce99f01e55",
+          "revisions": {
+            "candidate": "convoy/app-worker-rust-real-data-replay"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 41347,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            62.149208000000016,
+            58.019959,
+            59.321292,
+            59.610208,
+            60.08970900000003
+          ],
+          "median": 59.610208
+        }
+      },
+      "expires_at": "2027-06-30",
+      "evidence_digest": "5373ab1488a3d5b241d7e8b9d834724f7da5a3ce13e6ab9e610a63e18bd7342d",
+      "code_digest": "d451e6ebef445a09161a15b8c1cfd5935695d0e3d791380e66d8c1ec592a734b"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/pinned_replay.mjs",
+      "symbol": "runSearchIndexReplay",
+      "owner": "search-runtime",
+      "input_scale": {
+        "max_documents": 120000,
+        "max_queries": 100,
+        "unit": "offline replay documents and queries compared against search_index_wasm"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "Offline replay builds the CSRG v1 document archive via encodeDocsRangeArchive and hydrates returned doc_ids via hydrateDocsByRange to verify search_index_wasm output integrity against the same archive path used in production. Five fixture runs (50 documents, 6 queries) stayed well under 250 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "00449b272e72ee53e65d51251fc225c8a2ada5cd70970a6faae2c67c6382f365",
+          "revisions": {
+            "candidate": "convoy/app-worker-rust-real-data-replay"
+          },
+          "engine_counts": {
+            "javascript": 1,
+            "wasm": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 41347,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            12.227125000000001,
+            4.502625000000023,
+            4.699707999999987,
+            5.2172500000000355,
+            3.4870840000000385
+          ],
+          "median": 4.699707999999987
+        }
+      },
+      "expires_at": "2027-06-30",
+      "evidence_digest": "4e2d3ce6dfdc41d7f4c1ce2e7e251300c49e10220eb6f360c1a30688cba36e17",
+      "code_digest": "318ab3f3412de0fa1f26a69c841d9218de4a66c2ac5694d3d2350fec5a07a9d3"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/pinned_replay.mjs",
+      "symbol": "main",
+      "owner": "search-runtime",
+      "input_scale": {
+        "max_documents": 120000,
+        "unit": "offline replay CLI invocation hydrating one pinned contracts/awards release"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Offline CLI entry point delegates release hydration to hydrateContractsAwardsRelease so replay inputs are verified against the exact release pin before executing the Rust/WASM replay. Five offline --write-input-pin invocations stayed well under 100 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "46ce4ccf27479d7e9b0bfdb2f26a927d531594180315c0670b49bb7b3dc31206",
+          "revisions": {
+            "candidate": "convoy/app-worker-rust-real-data-replay"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 41347,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            2.6875840000000153,
+            0.14808299999998553,
+            0.09766700000000128,
+            0.09241599999995742,
+            0.09125000000000227
+          ],
+          "median": 0.09766700000000128
+        }
+      },
+      "expires_at": "2027-06-30",
+      "evidence_digest": "bf7cd48658370bfce89d12099b5c386d1abce365464f597c1bfa8ff52f1f157c",
+      "code_digest": "f06945791065ed55368e499aafdbed4443d07fb992e9637e5ea18bcc8360bc48"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
       "path": "tools/build_mta_plan_holders.mjs",
       "symbol": "buildFromRetained",
       "owner": "procurement-records",

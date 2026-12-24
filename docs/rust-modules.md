@@ -38,6 +38,42 @@ not the pinned one. It writes nothing into the repository. CI runs it whenever
 the Rust sources, lock files, committed binaries, manifest, toolchain pin, or
 this tool change.
 
+## Real-data replay
+
+```sh
+npm run replay:rust    # node tools/pinned_replay.mjs [--limit N]
+```
+
+The replay freezes the published contracts and awards release named in
+`ops/first-class-refresh/contracts-awards-release-pin.json` by content hash —
+fetching each object by its sha256 with the same verifier as
+`tools/hydrate_contracts_awards_release.mjs`, caching the bytes outside the
+repository — and runs both committed binaries against their JavaScript
+references over the real solicitation and contract text, offline:
+
+- `keyword_matcher_wasm` is compared with `site/keyword_matcher.mjs` on every
+  match and every match explanation over the fixed real-query list in
+  `test/pinned-replay/queries.json`. Zero differences is the pass condition;
+  the Rust side is what moves when they diverge.
+- `search_index_wasm` builds the compact index from the same documents the way
+  `tools/publish_r2_search_index.mjs` does and answers the same queries beside
+  the reference keyword search. The module ranks differently by design, so the
+  replay reports per-query result counts and overlap at 10 and 100 and fails
+  only on a crash, a result that is not in the input, or output that changes
+  between two runs on the same input.
+
+The JSON receipt (printed and written to `.artifacts/pinned-replay/receipt.json`)
+records each input with its sha256 and size, the repository revision, each
+module's binary sha256, items compared per module, differences with examples,
+run time per side, the verdict per module, and what the replay does not
+establish (behaviour inside the Workers runtime; cost under real traffic). The
+command exits non-zero on a failed verdict. `--limit N` caps documents per
+family for a quick run; the default is the whole release. The frozen inputs are
+committed as `test/pinned-replay/input-pin.json` and refreshed with
+`node tools/pinned_replay.mjs --write-input-pin` when the release pin moves. CI
+runs the replay when the Rust sources or binaries, the JavaScript references,
+the release pin, or the replay tool change — not on every pull request.
+
 ## What the check proves
 
 Given the same `rust-toolchain.toml` channel and the same `Cargo.lock`, a

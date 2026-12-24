@@ -15,6 +15,7 @@
     "backtest:land:filing-evidence": "node tools/build_land_filing_evidence_backtest.mjs --check",
     "build:rust": "node tools/rust_modules.mjs build",
     "verify:rust": "node tools/rust_modules.mjs check",
+    "replay:rust": "node tools/pinned_replay.mjs",
     "test:tier1-ui": "node tools/verify_capability_ui_tier1.mjs --self-test && node tools/verify_capability_ui_tier1.mjs --all && node --test test/capability_ui_parity_all.test.mjs"
   },
   "devDependencies": {
