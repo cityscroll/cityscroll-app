@@ -50,6 +50,10 @@ jobs:
       # files, committed binaries, manifest, and build tool. Gates the
       # rust-modules job only.
       rust_modules: ${{ steps.filter.outputs.rust_modules }}
+      # The pinned real-data replay of the Rust modules against their
+      # JavaScript references: the modules, the references, the release pin,
+      # the replay tool, and its committed queries. Gates the rust-replay job.
+      rust_replay: ${{ steps.filter.outputs.rust_replay }}
       # true only when every changed path is the machine changelog data contract.
       # Used so required checks
       # still report SUCCESS on changelog-only PRs without running the full suite —
@@ -258,6 +262,26 @@ jobs:
               - 'worker/src/lib/keyword_matcher_wasm.wasm'
               - 'tools/rust_modules.mjs'
               - 'test/rust_modules.test.mjs'
+            # The pinned real-data replay runs when the Rust sources or
+            # binaries, the JavaScript references they are replayed against,
+            # the release pin, or the replay tool itself change — not on
+            # every pull request.
+            rust_replay:
+              - 'rust/cityscroll-search-index-wasm/**'
+              - 'worker/rust/keyword-matcher-wasm/**'
+              - 'rust/modules.json'
+              - 'worker/src/lib/search_index_wasm.wasm'
+              - 'worker/src/lib/keyword_matcher_wasm.wasm'
+              - 'worker/src/lib/search_index_wasm.mjs'
+              - 'worker/src/lib/keyword_matcher_wasm.mjs'
+              - 'worker/src/lib/search_index_r2.mjs'
+              - 'site/keyword_matcher.mjs'
+              - 'ops/first-class-refresh/contracts-awards-release-pin.json'
+              - 'tools/pinned_replay.mjs'
+              - 'tools/hydrate_contracts_awards_release.mjs'
+              - 'tools/publish_r2_search_index.mjs'
+              - 'test/pinned_replay.test.mjs'
+              - 'test/pinned-replay/**'
       - name: Classify path set (changelog_only / docs_only / unit_full)
         id: path_class
         env:
@@ -1094,9 +1118,50 @@ jobs:
       - name: Rebuild both modules and compare with the committed binaries
         run: node tools/rust_modules.mjs check
 
+  # Pinned real-data replay: fetch the contracts and awards release named in
+  # ops/first-class-refresh/contracts-awards-release-pin.json by sha256, then
+  # run both committed WebAssembly modules against their JavaScript references
+  # over the real solicitation and contract text, offline. The keyword matcher
+  # must match the JavaScript reference exactly; the search index reports
+  # per-query counts and overlap and fails only on a crash, a result outside
+  # the input, or a nondeterministic rerun. The JSON receipt is an artifact.
+  rust-replay:
+    name: Rust WebAssembly real-data replay
+    needs: changes
+    if: needs.changes.outputs.rust_replay == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /site/keyword_matcher.mjs
+            /worker/src/lib/
+            /rust/modules.json
+            /ops/first-class-refresh/
+            /test/pinned-replay/
+            /package.json
+            /.node-version
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Run the pinned real-data replay
+        run: node tools/pinned_replay.mjs --receipt-out pinned-replay-receipt.json
+      - name: Upload the replay receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pinned-replay-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: pinned-replay-receipt.json
+          if-no-files-found: ignore
+          retention-days: 30
+
   unit:
     name: Unit tests (site + worker)
-    needs: [changes, unit-family, merge-group-preflight, scheduler-tests, rust-modules]
+    needs: [changes, unit-family, merge-group-preflight, scheduler-tests, rust-modules, rust-replay]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -1187,6 +1252,14 @@ jobs:
         run: |
           echo "Rust WebAssembly modules check is not green: ${{ needs.rust-modules.result }}"
           echo "See the 'Rust WebAssembly modules reproducible build' job."
+          exit 1
+      # Skipped is the expected result when the rust_replay path filter did
+      # not match. Any other result than success fails this required context.
+      - name: Fail when the Rust real-data replay is not green
+        if: always() && needs.rust-replay.result != 'success' && (needs.rust-replay.result != 'skipped' || needs.changes.outputs.rust_replay == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: |
+          echo "Rust WebAssembly real-data replay is not green: ${{ needs.rust-replay.result }}"
+          echo "See the 'Rust WebAssembly real-data replay' job."
           exit 1
       - name: Report all Unit families green
         if: always() && needs.changes.outputs.unit_full == 'true' && needs.unit-family.result == 'success'
