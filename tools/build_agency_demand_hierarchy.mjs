@@ -3,6 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildAgencyDemandHierarchy, serializeAgencyDemandHierarchy } from "../site/agency_demand_hierarchy.mjs";
+import { loadSmallPurchasesSummary } from "./lib/checkbook_award_methods.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const DEMAND_HIERARCHY_PATH = "site/data/agency_demand_hierarchy.json";
@@ -49,6 +50,13 @@ export function loadDemandHierarchyInputs(root = ROOT, options = {}) {
     : firstExisting(root, [AWARDS_PATH]);
   const awardNotices = awardsSource ? readJson(awardsSource.path) : null;
 
+  const smallPurchases = loadSmallPurchasesSummary(root, {
+    manifestOverride: options.contractsPath || null,
+    history: agencyHistory,
+    planIndex,
+    crosswalk,
+  });
+
   return {
     openSolicitations: open,
     passportDiscovery,
@@ -56,6 +64,7 @@ export function loadDemandHierarchyInputs(root = ROOT, options = {}) {
     agencyHistory,
     firstPaymentTiming,
     awardNotices,
+    smallPurchases,
     crosswalk,
     inputPaths: {
       open: options.openPath || OPEN_PATH,

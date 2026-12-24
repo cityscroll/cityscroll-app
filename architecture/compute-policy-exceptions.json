@@ -908,29 +908,29 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "901a20fe10f988ec8cbf3a6ba01b7e5f9eaee44308752fb57c11763ba61ddcb8",
+          "input_digest": "03e98e4f38901c70319a50fd9b9d925955535afd980ba40952f6c9e59eee8503",
           "revisions": {
             "incumbent": "origin/main",
-            "candidate": "convoy/di-engine-standing-and-awards"
+            "candidate": "convoy/di-engine-small-purchase-marker"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 27.468,
+          "peak_memory": 81.902,
           "samples": [
-            0.09875,
-            0.029125,
-            0.024583,
-            0.023166,
-            0.036208
+            0.091792,
+            0.056958,
+            0.016916,
+            0.016292,
+            0.03075
           ],
-          "median": 0.029125
+          "median": 0.03075
         }
       },
-      "evidence_digest": "476f08dc581e09abd908d86874e4aa87192f99bdadc105f168431db22efae34e",
+      "evidence_digest": "0897ded2a3e57da02e663b270ad90162e7417a78a525de3771b5dace43399aba",
       "expires_at": "2027-12-31",
-      "code_digest": "4d7e033bda72eea4a26246c0a67e06deb199a1dc81cbaf7c80b0d1d3d56dcbb8"
+      "code_digest": "82f102ce5f111bf790d7d2c83e8b7a6e8e6b23b6df917f2f80818dae3362c636"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -951,29 +951,29 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "901a20fe10f988ec8cbf3a6ba01b7e5f9eaee44308752fb57c11763ba61ddcb8",
+          "input_digest": "03e98e4f38901c70319a50fd9b9d925955535afd980ba40952f6c9e59eee8503",
           "revisions": {
             "incumbent": "origin/main",
-            "candidate": "convoy/di-engine-standing-and-awards"
+            "candidate": "convoy/di-engine-small-purchase-marker"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 27.493,
+          "peak_memory": 81.925,
           "samples": [
-            3.494791,
-            0.012584,
-            0.006625,
-            0.005417,
-            0.00525
+            0.562708,
+            0.009167,
+            0.005,
+            0.0045,
+            0.004708
           ],
-          "median": 0.006625
+          "median": 0.005
         }
       },
-      "evidence_digest": "3cb92dd109e85d5e15b17a2064d9885c246b621f7447a2979ce229c765a7b2e8",
+      "evidence_digest": "873260c42c15b155ee547c084a40386df851f08a41a4f33ed4040bb8441dd5f3",
       "expires_at": "2027-12-31",
-      "code_digest": "50f3a9e56dc843bb29b7f9d1755f2213b857e834439aef4ecb373df0ea73f113"
+      "code_digest": "37a70518bc8c208e62b611d3bfe9ab3b3380c511d7edfa0450b253566e5cf144"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -994,29 +994,29 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "901a20fe10f988ec8cbf3a6ba01b7e5f9eaee44308752fb57c11763ba61ddcb8",
+          "input_digest": "03e98e4f38901c70319a50fd9b9d925955535afd980ba40952f6c9e59eee8503",
           "revisions": {
             "incumbent": "origin/main",
-            "candidate": "convoy/di-engine-standing-and-awards"
+            "candidate": "convoy/di-engine-small-purchase-marker"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 27.993,
+          "peak_memory": 82.423,
           "samples": [
-            1.965292,
-            1.280375,
-            0.028083,
-            0.0235,
-            0.017875
+            1.733084,
+            1.117875,
+            0.033542,
+            0.021208,
+            0.015291
           ],
-          "median": 0.028083
+          "median": 0.033542
         }
       },
-      "evidence_digest": "edab6b036a00671f3f7d56e031023f72d678ad4c640ab3ffa08ea758eebe8e3b",
+      "evidence_digest": "2ce892501a21364b1a5003b6808d4dd56a20eefab924dbacd2c4dd368e862952",
       "expires_at": "2027-12-31",
-      "code_digest": "d6e142eedeea30686615177b86d9ede7ca17d0cb03ed1e6999df29eb8d25be55"
+      "code_digest": "042d5625cef5e805575c71927fa09a9583c269bd124197b667612f0c1f7c5716"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -1037,29 +1037,29 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "901a20fe10f988ec8cbf3a6ba01b7e5f9eaee44308752fb57c11763ba61ddcb8",
+          "input_digest": "03e98e4f38901c70319a50fd9b9d925955535afd980ba40952f6c9e59eee8503",
           "revisions": {
             "incumbent": "origin/main",
-            "candidate": "convoy/di-engine-standing-and-awards"
+            "candidate": "convoy/di-engine-small-purchase-marker"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 30.63,
+          "peak_memory": 85.052,
           "samples": [
-            0.477834,
-            0.314583,
-            0.351541,
-            0.493583,
-            0.276334
+            0.412208,
+            0.309209,
+            0.254666,
+            0.261666,
+            0.228792
           ],
-          "median": 0.351541
+          "median": 0.261666
         }
       },
-      "evidence_digest": "97eed63d7f3f08678b9b32e7d88865663bef3463590f9870dcd94d45466a8dff",
+      "evidence_digest": "2ec455c2d821107df9bb5de446afd54ea7f1b4d711f5df5d80bd466de76c92ad",
       "expires_at": "2027-12-31",
-      "code_digest": "76f0e6024f61ff42b3caccf796637c30ea47f8f7d09e05cd769e187952d3cee1"
+      "code_digest": "5b97ed6499d68ae2d504ac9e89c1ae457f3b6cee3fd969ebf2f867ed176a70a7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -1082,29 +1082,29 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "901a20fe10f988ec8cbf3a6ba01b7e5f9eaee44308752fb57c11763ba61ddcb8",
+          "input_digest": "03e98e4f38901c70319a50fd9b9d925955535afd980ba40952f6c9e59eee8503",
           "revisions": {
             "incumbent": "origin/main",
-            "candidate": "convoy/di-engine-standing-and-awards"
+            "candidate": "convoy/di-engine-small-purchase-marker"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 43.237,
+          "peak_memory": 92.935,
           "samples": [
-            92.03025,
-            81.235375,
-            71.838292,
-            67.721416,
-            67.787333
+            72.189791,
+            64.412542,
+            59.41725,
+            59.298,
+            56.438167
           ],
-          "median": 71.838292
+          "median": 59.41725
         }
       },
-      "evidence_digest": "bbfc0b64814f8ce3d82bcabbb535d2b5d25f24c47bc00d240f5658d132cbd607",
+      "evidence_digest": "a0577da36783ef56c2c9894fd10841a75029d8a30631df8b41b78471724e73c2",
       "expires_at": "2027-12-31",
-      "code_digest": "277f60cdd8fab1f33ad551655b61b66c7a0b747b75bc084f64d482ee58440632"
+      "code_digest": "f4f6cd4bce5ef351996db3d3b47cc1a888a2a8a6299b8228a3de504bd63c0725"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
