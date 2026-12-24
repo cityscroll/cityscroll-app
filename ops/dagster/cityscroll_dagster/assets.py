@@ -1126,10 +1126,9 @@ def cohort_contracts_awards(context: AssetExecutionContext) -> MaterializeResult
         )
     else:
         commands.append(["warehouse/scripts/checkbook_contracts.mjs", "--refresh", "--publish"])
-    commands.extend([
-        ["tools/build_agency_obligations.mjs"],
-        ["tools/build_first_payment_timing.mjs"],
-    ])
+    # Agency obligations are rebuilt by hand: their input is an operator's retained
+    # law backfill, which no scheduled host has. Here it failed on every run.
+    commands.append(["tools/build_first_payment_timing.mjs"])
     summary = _run_cohort_builders(
         context,
         workspace,

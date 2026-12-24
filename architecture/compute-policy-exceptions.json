@@ -7931,6 +7931,52 @@
         "threshold": 60000,
         "action": "Measure again when the output tree exceeds this count."
       }
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_first_payment_timing.mjs",
+      "symbol": "build",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_payment_rows": 1786267,
+        "unit": "payment rows"
+      },
+      "budget": {
+        "value": 20000,
+        "unit": "ms"
+      },
+      "rationale": "Offline build streams the retained payment file once, a line at a time, and keeps one date per registered contract. Timed on a synthetic file with the row count of the retained one.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ab788962cbc9457ba56f94661736950a945966aa2e0dda6c045fe7051081f04e",
+          "revisions": {
+            "candidate": "payment receipt mismatch names both counts"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 269,
+          "samples": [
+            7751.4,
+            9383.4,
+            10915.6,
+            9862.4,
+            7504.8
+          ],
+          "median": 9383.4
+        }
+      },
+      "evidence_digest": "3bc412a0a8d6dfa804ce45bb514ac0f084bb98fc104d09938565b228979f212c",
+      "code_digest": "151b36258e43245ef1707fcf849f878c4915e5de54e169a42ebcf8cf39a6765d",
+      "recheck_trigger": {
+        "metric": "payment rows",
+        "threshold": 3000000,
+        "action": "Measure again when the payment file exceeds this count."
+      }
     }
   ]
 }

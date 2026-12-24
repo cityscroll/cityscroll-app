@@ -4,7 +4,7 @@ import shutil
 import subprocess
 import time
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 from zoneinfo import ZoneInfo
 
 from dagster import (
@@ -25,6 +25,8 @@ from dagster import (
     define_asset_job,
     run_failure_sensor,
     sensor,
+    RunStatusSensorContext,
+    run_status_sensor,
 )
 from dagster._core.execution.stats import StepEventStatus
 from dagster._core.storage.dagster_run import NOT_FINISHED_STATUSES
@@ -57,7 +59,7 @@ from cityscroll_dagster.assets import (
     warehouse_data_pr,
     warehouse_priority_acquire,
 )
-from cityscroll_dagster.failure_records import build_failure_record, write_failure_record
+from cityscroll_dagster.failure_records import build_failure_record, failed_builders, write_failure_record
 from cityscroll_dagster.failure_records import summary as failure_summary
 from cityscroll_dagster.runner import current_code_revision
 
@@ -472,6 +474,33 @@ def notify_on_run_failure(context: RunFailureSensorContext) -> None:
         context.log.warning(f"failure record error: {exc}")
         first = (failure or "inspect Dagster UI").splitlines()[0][:240]
         message = f"CityScroll Dagster job '{job_name}' failed (run {run_id[:8]}): {first}"
+    _send_alert(context, message, dedup, run_id)
+
+
+@run_status_sensor(
+    run_status=DagsterRunStatus.SUCCESS,
+    name="notify_on_failed_builder",
+    default_status=DefaultSensorStatus.RUNNING,
+    description=(
+        "Record and send the builders that failed inside a run that finished. Their step goes on "
+        "without them, so the run counts as a success and its last output keeps being served."
+    ),
+)
+def notify_on_failed_builder(context: RunStatusSensorContext) -> None:
+    run = context.dagster_run
+    builders = failed_builders(context.instance, run.run_id)
+    if not builders:
+        return
+    record = build_failure_record(context.instance, run)
+    context.log.info(f"Failure record: {write_failure_record(record)}")
+    scripts = ",".join(sorted({str(row["script"]).split()[0] for row in builders}))
+    _send_alert(
+        context, f"CityScroll {failure_summary(record)} (run {run.run_id[:8]})",
+        f"dagster:{run.job_name}:builders:{scripts}", run.run_id,
+    )
+
+
+def _send_alert(context: Any, message: str, dedup: str, run_id: str) -> None:
     notify_bin = _find_failure_notifier()
     if not notify_bin:
         context.log.warning(f"No failure notifier configured; logged only: {message}")
@@ -513,5 +542,5 @@ defs = Definitions(
         full_civic_12h_schedule,
         warehouse_data_pr_daily_schedule,
     ],
-    sensors=[notify_on_run_failure, catch_up_after_failed_full_refresh],
+    sensors=[notify_on_run_failure, notify_on_failed_builder, catch_up_after_failed_full_refresh],
 )

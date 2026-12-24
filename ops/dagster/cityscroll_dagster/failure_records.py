@@ -118,6 +118,24 @@ def _step_failure(event: Any) -> dict[str, Any]:
     }
 
 
+def failed_builders(instance: DagsterInstance, run_id: str) -> list[dict[str, Any]]:
+    """Builders that failed inside a step that went on without them."""
+    rows = []
+    for entry in instance.all_logs(run_id, of_type={DagsterEventType.ASSET_MATERIALIZATION}):
+        event = entry.dagster_event
+        metadata = event.step_materialization_data.materialization.metadata
+        failures = metadata["failures"].value if "failures" in metadata else None
+        for failure in failures if isinstance(failures, list) else []:
+            rows.append(redact_all({
+                "step": event.step_key,
+                "script": failure.get("script"),
+                "exit_code": failure.get("returncode"),
+                "output_tail": failure.get("stderr_tail") or "",
+                "ended_at": _iso(entry.timestamp),
+            }))
+    return rows
+
+
 def _never_started(instance: DagsterInstance, run: Any, seen: set[str]) -> list[str]:
     """Steps the run planned and never reached. They leave no event."""
     snapshot_id = getattr(run, "execution_plan_snapshot_id", None)
@@ -160,6 +178,7 @@ def build_failure_record(instance: DagsterInstance, run: Any, message: str = "")
     record = {
         "schema": SCHEMA,
         "job": run.job_name,
+        "run_status": run.status.value,
         "run_id": run.run_id,
         "schedule": (run.tags or {}).get("dagster/schedule_name"),
         "started_at": _iso(stats.start_time) if stats.start_time else None,
@@ -168,6 +187,7 @@ def build_failure_record(instance: DagsterInstance, run: Any, message: str = "")
         "finished": [row["step"] for row in rows if row["status"] == "succeeded"],
         "not_run": [row["step"] for row in rows if row["status"] == "skipped"] + _never_started(instance, run, set(steps)),
         "run_message": redact(message.strip().splitlines()[0])[:600] if message.strip() else "",
+        "failed_builders": failed_builders(instance, run.run_id),
         "steps": rows,
     }
     return record
@@ -176,6 +196,12 @@ def build_failure_record(instance: DagsterInstance, run: Any, message: str = "")
 def summary(record: Mapping[str, Any]) -> str:
     """One line a person can act on without opening the run."""
     failed = record["failed"]
+    builders = [
+        f"{row['script']} failed at {row['ended_at']} (exit {row['exit_code']}): {_last_line(row['output_tail'])[:200]}"
+        for row in record.get("failed_builders") or []
+    ]
+    if builders and not failed and record.get("run_status") == "SUCCESS":
+        return f"{record['job']} finished without part of its data. {'; '.join(builders)}"[:900]
     if not failed:
         what = record["run_message"] or "the run failed before any step started"
         return f"{record['job']} failed at {record['failed_at']}: {what}"
@@ -186,7 +212,8 @@ def summary(record: Mapping[str, Any]) -> str:
         reason = f"{reason} | {tail[:200]}"
     more = f" (+{len(failed) - 1} more failed)" if len(failed) > 1 else ""
     when = first.get("ended_at") or record["failed_at"]
-    return f"{record['job']} / {first['step']} failed at {when}: {reason[:500]}{more}"
+    also = f" Also: {'; '.join(builders)}"[:400] if builders else ""
+    return f"{record['job']} / {first['step']} failed at {when}: {reason[:500]}{more}{also}"
 
 
 def write_failure_record(record: Mapping[str, Any], directory: Path | None = None) -> Path:

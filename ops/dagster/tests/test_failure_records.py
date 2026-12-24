@@ -14,7 +14,10 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from dagster import DagsterInstance, Failure, RetryPolicy, build_run_status_sensor_context, job, op
+from dagster import (
+    DagsterInstance, Failure, MaterializeResult, MetadataValue, RetryPolicy, asset, build_run_status_sensor_context, job,
+    materialize, op,
+)
 
 from cityscroll_dagster import definitions, failure_records
 from cityscroll_dagster.definitions import defs, notify_on_run_failure
@@ -146,6 +149,35 @@ class FailureRecordTest(unittest.TestCase):
         ):
             notify_on_run_failure(context)
         self.assertIn("nightly_job", notify.call_args.args[0][-1])
+
+    def test_a_builder_that_fails_inside_a_finished_run_is_recorded_and_sent(self) -> None:
+        def finish(failures):
+            @asset(name="cohort_contracts_awards")
+            def cohort():
+                return MaterializeResult(metadata={"failures": MetadataValue.json(failures)})
+            instance = DagsterInstance.ephemeral()
+            result = materialize([cohort], instance=instance)
+            context = build_run_status_sensor_context(
+                sensor_name="notify_on_failed_builder", dagster_event=result.get_run_success_event(),
+                dagster_instance=instance, dagster_run=result.dagster_run,
+            )
+            with mock.patch.object(definitions.subprocess, "run") as notify:
+                definitions.notify_on_failed_builder(context)
+            return notify
+        finish([]).assert_not_called()
+        self.assertFalse(self.records.exists())
+        notify = finish([{
+            "script": "tools/timing.mjs", "returncode": 1, "stderr_tail": "Error: 9 rows, receipt says 8\ntoken=abc123secret",
+        }])
+        sent = notify.call_args.args[0]
+        self.assertIn("finished without part of its data. tools/timing.mjs failed at ", sent[-1])
+        self.assertIn("(exit 1): Error: 9 rows, receipt says 8", sent[-1])
+        self.assertIn("tools/timing.mjs", sent[sent.index("--dedup-key") + 1])
+        [path] = self.records.glob("*.json")
+        record = path.read_text(encoding="utf-8")
+        self.assertEqual(json.loads(record)["failed_builders"][0]["step"], "cohort_contracts_awards")
+        self.assertNotIn("abc123secret", record)
+        self.assertTrue(defs.resolve_sensor_def("notify_on_failed_builder"))
 
     def test_failures_in_every_code_location_reach_the_sensor(self) -> None:
         self.assertTrue(defs.resolve_sensor_def("notify_on_run_failure")._monitor_all_code_locations)

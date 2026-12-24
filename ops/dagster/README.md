@@ -190,7 +190,8 @@ as `document_reader` in its results. This repository ships no reader. A run with
 ## When a run fails
 
 Every failed run, in every code location this scheduler loads, sends one alert
-and writes one JSON record. The alert names the job, the step, the time and the
+and writes one JSON record. So does a run that finished although one of its
+builders failed, because the builder's last output keeps being served. The alert names the job, the step, the time and the
 error the step raised. The record adds when each step started and ended, earlier
 attempts, the last output of the failed command, what had finished and what never
 ran. Values that look like credentials are removed. Records are kept in

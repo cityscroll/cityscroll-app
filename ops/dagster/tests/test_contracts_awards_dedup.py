@@ -46,7 +46,6 @@ class CohortContractsAwardsDedupTest(unittest.TestCase):
         self.assertEqual(
             commands,
             [
-                ["tools/build_agency_obligations.mjs"],
                 ["tools/build_first_payment_timing.mjs"],
             ],
         )
@@ -58,7 +57,6 @@ class CohortContractsAwardsDedupTest(unittest.TestCase):
             commands,
             [
                 ["warehouse/scripts/checkbook_contracts.mjs", "--refresh", "--publish"],
-                ["tools/build_agency_obligations.mjs"],
                 ["tools/build_first_payment_timing.mjs"],
             ],
         )
@@ -81,7 +79,6 @@ class CohortContractsAwardsDedupTest(unittest.TestCase):
         self.assertEqual(
             commands,
             [
-                ["tools/build_agency_obligations.mjs"],
                 ["tools/build_first_payment_timing.mjs"],
             ],
         )
