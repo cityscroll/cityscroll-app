@@ -1,0 +1,109 @@
+/* Annual-report column. Serif is the reading face for this article only. */
+
+.year-review {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  color: var(--color-text);
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.year-review h1,
+.year-review h2 {
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.year-review h1 {
+  font-size: 2rem;
+  margin: 0 0 1rem;
+}
+
+.year-review h2 {
+  font-size: 1.35rem;
+  margin: 2rem 0 0.5rem;
+}
+
+.year-review p {
+  margin: 0 0 1rem;
+}
+
+.year-review a {
+  color: var(--color-action);
+}
+
+.year-review-bars {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.year-review-bars li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.35rem 0;
+}
+
+.year-review-bar {
+  display: block;
+  height: 0.45rem;
+  background: var(--color-action);
+}
+
+.year-review-week {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.year-review-week th,
+.year-review-week td {
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  padding: 0.35rem 0.25rem;
+  color: var(--color-text);
+}
+
+.year-review-panel {
+  display: none;
+}
+
+.year-review-panel:target {
+  display: block;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(26rem, 100%);
+  height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 1.25rem 1.25rem 2rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-left: 1px solid var(--color-border);
+  z-index: 3;
+}
+
+.year-review-panel h2 {
+  margin-top: 1.25rem;
+}
+
+.year-review-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.year-review-panel th,
+.year-review-panel td {
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  padding: 0.35rem 0.25rem;
+  vertical-align: top;
+}

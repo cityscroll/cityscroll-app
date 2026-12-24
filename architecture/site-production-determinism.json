@@ -61,6 +61,7 @@
     "site/agency_search_producer.mjs",
     "site/agency_source_identity_contract.mjs",
     "site/agency_vendor_rollup.mjs",
+    "site/agency_year_review.mjs",
     "site/agenda_project_groups.mjs",
     "site/ai_context_handoff.mjs",
     "site/ai_discovery.mjs",
