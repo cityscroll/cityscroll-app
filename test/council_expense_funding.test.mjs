@@ -8,6 +8,8 @@ import { promisify } from "node:util";
 import test from "node:test";
 
 import { refreshCouncilExpenseFunding } from "../tools/build_council_expense_funding.mjs";
+import { runWithDocumentReader } from "../warehouse/lib/document_reader.mjs";
+import * as fixtureOfficeReader from "./helpers/fixture_office_reader.mjs";
 import { readCouncilExpenseFunding } from "../tools/lib/council_expense_funding.mjs";
 import { buildIndex, DIR } from "../tools/lib/organization_index_build.mjs";
 import { councilExpenseFundingContributions } from "../tools/lib/organization_index_sources.mjs";
@@ -17,6 +19,8 @@ import { openOrganizationIndex, searchOrganizations } from "../site/organization
 const fixtures = fileURLToPath(new URL("./fixtures/council-expense-funding/", import.meta.url));
 const cli = fileURLToPath(new URL("../tools/build_council_expense_funding.mjs", import.meta.url));
 const run = promisify(execFile);
+
+const readFunding = (options) => runWithDocumentReader(fixtureOfficeReader, () => refreshCouncilExpenseFunding(options));
 
 async function setup(t) {
   const root = await mkdtemp(join(tmpdir(), "council-funding-test-"));
@@ -48,7 +52,7 @@ async function setup(t) {
 
 test("first worksheets keep duplicate awards, printed cells, historical shape and fiscal totals", async (t) => {
   const options = await setup(t);
-  const { manifest, receipt } = await refreshCouncilExpenseFunding(options);
+  const { manifest, receipt } = await readFunding(options);
   const { rows, byMember, byAgency } = readCouncilExpenseFunding(options.outDir);
   assert.equal(receipt.status, "succeeded");
   assert.equal(rows.length, 5);
@@ -88,12 +92,12 @@ test("first worksheets keep duplicate awards, printed cells, historical shape an
 
 test("an unavailable or invalid replacement preserves the last verified file and build", async (t) => {
   const options = await setup(t);
-  await refreshCouncilExpenseFunding(options);
+  await readFunding(options);
   const filename = "funded_disclosure_FY2027.xlsx";
   const original = await readFile(join(options.cacheDir, filename));
   const manifest = await readFile(join(options.outDir, "manifest.json"));
   for (const replacement of [() => new Response(null, { status: 503 }), () => new Response("not a workbook")]) {
-    await assert.rejects(refreshCouncilExpenseFunding({
+    await assert.rejects(readFunding({
       ...options,
       fetchImpl: async (url) => url.endsWith(filename) ? replacement() : options.fetchImpl(url),
     }), (error) => error.receipt.status === "failed" && error.receipt.retained_fiscal_years.includes(2027));
@@ -107,7 +111,7 @@ test("an unavailable or invalid replacement preserves the last verified file and
 
 test("tax-ID lookup indexes two organization names separately and keeps the IRS identifiers", async (t) => {
   const options = await setup(t);
-  await refreshCouncilExpenseFunding(options);
+  await readFunding(options);
   const { rows } = readCouncilExpenseFunding(options.outDir);
   const contributions = councilExpenseFundingContributions(rows);
   contributions.push({ source: "irs_eo_bmf_ny", name: "Sample Arts Center", via: "name", ref: "222333444" });
@@ -131,7 +135,7 @@ test("tax-ID lookup indexes two organization names separately and keeps the IRS 
 for (const stall of ["headers", "body"]) {
   test(`a stalled ${stall} download fails the command and preserves the last verified set`, async (t) => {
     const options = await setup(t);
-    await refreshCouncilExpenseFunding(options);
+    await readFunding(options);
     const root = dirname(options.outDir);
     const manifestPath = join(options.outDir, "manifest.json");
     const workbookPath = join(options.cacheDir, "funded_disclosure_FY2027.xlsx");
@@ -162,7 +166,10 @@ for (const stall of ["headers", "body"]) {
     await assert.rejects(run(process.execPath, [
       "--import", mock, cli, "--out", options.outDir, "--cache-dir", options.cacheDir,
       `--receipt-out=${receiptPath}`,
-    ], { timeout: 5_000 }), (error) => error.code === 1 && /FY 2027: .*abort/i.test(error.stderr));
+    ], {
+      timeout: 5_000,
+      env: { ...process.env, CITYSCROLL_DOCUMENT_READER: fixtureOfficeReader.FIXTURE_OFFICE_READER_PATH },
+    }), (error) => error.code === 1 && /FY 2027: .*abort/i.test(error.stderr));
     const receipt = JSON.parse(await readFile(receiptPath));
     assert.equal(receipt.status, "failed");
     assert.equal(receipt.content_hash, null);

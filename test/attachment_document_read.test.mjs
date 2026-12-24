@@ -3,12 +3,14 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { runWithDocumentReader } from "../warehouse/lib/document_reader.mjs";
 import {
   attachmentTablesFromReading,
   attachmentTextFromReading,
   readAttachmentDocument,
   textLayerLinesFromReading,
 } from "../warehouse/lib/attachment_document_read.mjs";
+import * as fixtureOfficeReader from "./helpers/fixture_office_reader.mjs";
 import {
   publicAttachmentTextFields,
   stampAttachmentText,
@@ -41,7 +43,7 @@ const reading = (over = {}) => ({
 
 test("the retained DOCX reads through the document reader with identical text", async () => {
   const bytes = readFileSync(fixtureDocx);
-  const res = await readAttachmentDocument(bytes);
+  const res = await runWithDocumentReader(fixtureOfficeReader, () => readAttachmentDocument(bytes));
   assert.equal(res.status, "ok");
   const extract = attachmentTextFromReading(res, { kind: "docx" });
   assert.equal(extract.status, "ok");
@@ -66,7 +68,7 @@ test("the new read path reproduces the published cannonsville row byte-for-byte"
   const published = lookup.notices["20240515016"][0];
   assert.equal(published.document_id, "37470");
   const bytes = readFileSync(fixtureDocx);
-  const res = await readAttachmentDocument(bytes);
+  const res = await runWithDocumentReader(fixtureOfficeReader, () => readAttachmentDocument(bytes));
   const stamped = stampAttachmentText(
     {
       request_id: "20240515016",

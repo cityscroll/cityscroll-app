@@ -21,6 +21,8 @@ import {
   parseNavigatorRfxHtml,
   solicitationBudgetFact,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
+import { runWithDocumentReader } from "../warehouse/lib/document_reader.mjs";
+import * as fixtureOfficeReader from "./helpers/fixture_office_reader.mjs";
 import { textDocx, textXlsx } from "./helpers/office_files.mjs";
 import { buildRfxPackageDocumentSurface } from "../worker/src/lib/rfx_documents_join.mjs";
 
@@ -101,7 +103,7 @@ async function runObservation({
       : documentResponse
   ));
   try {
-    const result = await observeNavigatorRfxDocuments({
+    const observe = () => observeNavigatorRfxDocuments({
       targetRfpIds: targets,
       rfxRows: rows,
       httpGet,
@@ -116,6 +118,8 @@ async function runObservation({
       maxDocumentBytes,
       priorShards,
     });
+    // The default extractor is the shared reader. These tests supply one, because this repository ships none.
+    const result = await (useDefaultExtractor ? runWithDocumentReader(fixtureOfficeReader, observe) : observe());
     return { result, projectRoot };
   } catch (error) {
     rmSync(projectRoot, { recursive: true, force: true });

@@ -7,7 +7,7 @@
  * exactly as it did before, and that nothing illegible is published.
  */
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -56,6 +56,12 @@ function scanReader(ocrPages, calls = []) {
     const pages = ocrPages.map((text) => (
       text ? { text, method: "ocr" } : { text: "", method: "none", ocr_required: true }
     ));
+    // The external reader keeps recognized pages in the cache directory it was given.
+    if (options.cacheDir) {
+      const ocrDir = path.join(options.cacheDir, "ocr");
+      mkdirSync(ocrDir, { recursive: true });
+      writeFileSync(path.join(ocrDir, "pages.json"), `${JSON.stringify(pages)}\n`);
+    }
     const empty = pages.some((page) => page.method === "none");
     return readingFromPageTexts({
       sha256: "ab".repeat(32),

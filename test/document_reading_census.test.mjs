@@ -4,7 +4,9 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 
+import { runWithDocumentReader } from "../warehouse/lib/document_reader.mjs";
 import { censusDirectory, summarizeReadings } from "../tools/document_reading_census.mjs";
+import * as fixtureOfficeReader from "./helpers/fixture_office_reader.mjs";
 
 const page = (method, ocr_required = false, text = method === "none" ? "" : "words") => (
   { method, ocr_required, text }
@@ -73,12 +75,12 @@ test("the census walks regular files in order, skips symlinks, reports relative 
     symlinkSync(path.join(root, "outside.bin"), path.join(dir, "link.bin"));
     symlinkSync(root, path.join(dir, "loop"));
     const beats = [];
-    const report = await censusDirectory({
+    const report = await runWithDocumentReader(fixtureOfficeReader, () => censusDirectory({
       family: "sample",
       dir,
       now: () => new Date("2026-01-01T00:00:00Z"),
       heartbeat: (line) => beats.push(line),
-    });
+    }));
     assert.equal(report.schema, "cityscroll.document_reading_census.v1");
     assert.equal(report.family, "sample");
     assert.equal(report.generated_at, "2026-01-01T00:00:00.000Z");
@@ -86,7 +88,11 @@ test("the census walks regular files in order, skips symlinks, reports relative 
     assert.deepEqual(report.unsupported.map((row) => row.file), ["a.bin", "sub/z.bin"]);
     assert.deepEqual(beats, []);
     for (let i = 0; i < 24; i += 1) writeFileSync(path.join(dir, `n${i}.bin`), "x");
-    await censusDirectory({ family: "sample", dir, heartbeat: (line) => beats.push(line) });
+    await runWithDocumentReader(fixtureOfficeReader, () => censusDirectory({
+      family: "sample",
+      dir,
+      heartbeat: (line) => beats.push(line),
+    }));
     assert.equal(beats.length, 1);
   } finally {
     rmSync(root, { recursive: true, force: true });
