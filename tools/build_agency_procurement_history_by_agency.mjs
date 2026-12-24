@@ -37,16 +37,17 @@ export async function readRegisteredContracts(manifestPath = CONTRACTS_MANIFEST)
   if (manifest.schema !== "cityscroll.analytics_registered_contracts.v1") {
     throw new Error("agency history requires the registered-contract projection");
   }
-  const rows = [];
+  const shardRows = [];
   for (const shard of manifest.shards || []) {
     const body = await readJson(path.resolve(path.dirname(manifestPath), shard.path));
     if (!Array.isArray(body.rows) || body.rows.length !== shard.row_count) {
       throw new Error(`registered-contract shard ${shard.path} does not match its manifest row count`);
     }
-    for (const row of body.rows) rows.push(row);
+    shardRows.push(body.rows);
   }
+  const rows = shardRows.flat();
   if (rows.length !== manifest.row_count) throw new Error("registered-contract shards do not add up to the manifest row count");
-  return { rows, snapshotDate: manifest.snapshot_date };
+  return { rows, snapshotDate: manifest.snapshot_date, observedAt: manifest.source_population?.observed_at };
 }
 
 export async function buildAgencyHistory({ fetchImpl = fetch, now = new Date(), asOf, fixture = false } = {}) {

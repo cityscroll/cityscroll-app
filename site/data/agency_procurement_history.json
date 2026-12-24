@@ -1,10 +1,10 @@
 {
  "schema": "cityscroll.agency_procurement_history.v1",
- "generated_at": "2026-11-11T02:02:12.947Z",
+ "generated_at": "2026-12-10T22:24:26.058Z",
  "agency_id": "youth-and-community-development",
  "window": {
-  "start_inclusive": "2024-11-11",
-  "end_exclusive": "2026-11-11"
+  "start_inclusive": "2024-12-10",
+  "end_exclusive": "2026-12-10"
  },
  "sources": {
   "city-record": {
@@ -12,23 +12,17 @@
    "reason": "full_city_record_population_not_resolvable"
   },
   "checkbook-contracts": {
-   "status": "stale",
-   "observed_at": "2026-09-09",
-   "snapshot_date": "2026-09-09",
-   "current_claim_allowed": false,
-   "normalized_unique_contracts": 26846,
-   "latest_accepted_observation": {
-    "observed_at": "2026-11-10T15:17:39.651Z",
-    "manifest_sha256": "8d1226cf1072deea57bd224c4a7cc8fbc986b572a7d79c67d42d053dffdfa32c",
-    "population": 29581,
-    "dycd_window_eligible": 2492,
-    "median_original_registered_amount": 436226
-   }
+   "status": "available",
+   "observed_at": "2026-12-10T22:24:26.058Z",
+   "snapshot_date": "2026-12-10",
+   "manifest_sha256": "d323e4d8379c21cf3e665ea5d7f3b08279eb4876dbac8383f63f133e03199827",
+   "current_claim_allowed": true,
+   "normalized_unique_contracts": 30450
   }
  },
  "source_status": {
   "city-record": "unavailable",
-  "checkbook-contracts": "stale"
+  "checkbook-contracts": "available"
  },
  "solicitation_notices": {
   "status": "unavailable",
@@ -39,17 +33,16 @@
   "value": null
  },
  "registered_contracts": {
-  "status": "stale",
-  "observed_at": "2026-09-09",
-  "current_claim_allowed": false,
-  "count": 2309,
-  "amount_eligible": 2309,
+  "status": "available",
+  "observed_at": "2026-12-10",
+  "current_claim_allowed": true,
+  "count": 2487,
+  "amount_eligible": 2487,
   "missing_or_invalid_amount": 0,
-  "median_original_registered_amount": 410783,
+  "median_original_registered_amount": 450000,
   "label": "Median original registered contract value",
   "evidence": {
    "first25": [
-    "CT126020248807160",
     "CT126020248809116",
     "CT126020251406646",
     "CT126020251410126",
@@ -60,7 +53,6 @@
     "CT126020251414635",
     "CT126020251417584",
     "CT126020258800307",
-    "CT126020258800356",
     "CT126020258800414",
     "CT126020258800430",
     "CT126020258800448",
@@ -71,17 +63,19 @@
     "CT126020258801615",
     "CT126020258802005",
     "CT126020258802023",
-    "CT126020258802047",
     "CT126020258802056",
-    "CT126020258802144"
+    "CT126020258802254",
+    "CT126020258802290",
+    "CT126020258802397",
+    "CT126020258802549"
    ],
-   "contributor_count": 2309,
-   "contributors_sha256": "8ce2b20b59c77f6aa9af4b12097c4ce072f06b36bbff5a4a6dc50e9d171bf62b"
+   "contributor_count": 2487,
+   "contributors_sha256": "7c4a5ea039222c0dabe852e30b6fdfcca648bfcd1f899201f77dd91742c34bad"
   }
  },
  "coverage": {
   "unit": "distinct prime contract",
   "agency_count": 1,
-  "scope": "DYCD registered contracts 2024-11-11 (inclusive) to 2026-11-11 (exclusive); City Record notice history unavailable without the full corpus"
+  "scope": "DYCD registered contracts 2024-12-10 (inclusive) to 2026-12-10 (exclusive); City Record notice history is not read here"
  }
 }

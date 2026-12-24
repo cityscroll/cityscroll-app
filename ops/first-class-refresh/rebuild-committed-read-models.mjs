@@ -180,6 +180,11 @@ export function retiredPathViolations(changedPaths, r2Registry) {
 // reader that spells the name differently is outside what it can see; the
 // registry's `owner_files` list is the reviewed statement that the named files
 // only publish or measure the dataset and derive nothing committed from it.
+// The two agency purchasing-history builders are the exception. Each commits a
+// dated output built from the checkout copy of the registered contracts.
+// Continuous integration does not rebuild either one from another copy: the
+// by-agency tests read the committed file alone, and the other builder's check
+// compares bytes only when the checkout holds the manifest the output names.
 // `served_reader_files` lists reviewed callers that read the published release
 // over HTTP without consuming the checkout copy or writing tracked outputs.
 // `release_recording_reader_files` lists reviewed builders that do write a tracked

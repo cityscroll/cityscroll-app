@@ -12,8 +12,9 @@ their acquisitions. The evening orchestration run delivers them and their
 associated receipts in the warehouse data PR. It also delivers
 warehouse-specific changes to the [City Record PIN chain](../../tools/build_city_record_pin_chain_lookup.mjs)
 and [agency history](../../tools/build_agency_procurement_history.mjs). Hosted
-builds can use the verified seed for the former and report an unavailable
-corpus for the latter. Only the warehouse can check the retained population.
+builds can use the verified seed for the former. The latter is built from the
+registered-contract projection in the checkout and is dated by the time
+Checkbook was read for it.
 
 The two open-document datasets and performance evidence are published to the
 data store. All three set `git_commit: false` in their
@@ -148,7 +149,7 @@ Schedule frequency is the opportunity to run, not a replacement for cadence.
 | `contracts-payments` | H, P | 24 / 1080 | R2 |
 | `contracts-performance-evidence` | P materializes before the catalog offer (rebuild from registered contracts, or the served release); H dependent → D | 24 / 1080 | R2 |
 | `committee-graph` | M | 24 / 168 | R2 |
-| `community-board-geography` | H | 720 / 17520 | R2 |
+| `community-board-geography` | H; the `cohort_civic_publish` step before its offer | 720 / 17520 | R2 |
 | `address-geography-refresh` | H | 24 / 336 | R2 |
 | `community-board-meetings` | H, M | 24 / 168 | R2 |
 | `community-board-people` | H | 168 / 1080 | Git |
@@ -190,7 +191,7 @@ Schedule frequency is the opportunity to run, not a replacement for cadence.
 | `official-cfb-influence` | H | 168 / 720 | R2 |
 | `public-consultations` | H | 24 / 168 | Git |
 | `agency-program-sites` | H | 168 / 9600 | Git |
-| `agency-procurement-history` | H (limited), G | 24 / 1080 | Git |
+| `agency-procurement-history` | H, P (builder), G | 24 / 1080 | Git |
 | `agency-procurement-history-by-agency` | H, P (builder) | 24 / 36 | Git |
 | `procurement-evidence-capabilities` | H, P (builder) | 24 / 1080 | Git |
 | `procurement-codes-naics-2022` | G | 168 / 720 | Git |

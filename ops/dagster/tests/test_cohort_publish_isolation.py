@@ -19,7 +19,7 @@ from dagster import AssetKey, DagsterInstance, build_run_status_sensor_context
 
 from cityscroll_dagster import assets, definitions
 from cityscroll_dagster.definitions import defs, full_civic_refresh_job, notify_on_run_failure
-from cityscroll_dagster.runner import StepResult
+from cityscroll_dagster.runner import StepCommandError, StepResult, StepTimeout
 try:
     from snapshot_fixture import commit_snapshot
 except ImportError:  # run as `python -m unittest tests.<module>`
@@ -48,6 +48,7 @@ class FixtureCommands:
         *,
         refuse: str | None = None,
         fail_builder: str | None = None,
+        time_out: bool = False,
         evidence_output: Path | None = None,
         refresh_status: str = "succeeded",
     ):
@@ -55,6 +56,7 @@ class FixtureCommands:
         self.heads = heads
         self.refuse = refuse
         self.fail_builder = fail_builder
+        self.time_out = time_out
         self.evidence_output = evidence_output
         self.refresh_status = refresh_status
         self.commands: list[list[str]] = []
@@ -76,7 +78,12 @@ class FixtureCommands:
             self.evidence_output.write_text("{}\n", encoding="utf-8")
             return self._result(command)
         if script == self.fail_builder:
-            return self._result(command, returncode=1)
+            if self.time_out:
+                raise StepTimeout(command, timeout_s, "", "")
+            result = self._result(command, returncode=1)
+            if check:
+                raise StepCommandError(result)
+            return result
         if script == assets.PROCUREMENT_REBUILD_TOOL:
             self._write(Path(receipt), {"status": "rebuilt", "members": []})
         elif script == "tools/release_group_switches.mjs":
@@ -290,6 +297,39 @@ class CohortPublishIsolationTest(unittest.TestCase):
         self.assertEqual(self._status(result, "cohort_land_use_publish"), "skipped")
         self.assertEqual(self._head("meetings"), f"{INCUMBENT}-meetings")
         self.assertEqual(self._head("land_use"), f"{INCUMBENT}-land_use")
+
+    def _script(self, name: str) -> str:
+        script = self.workspace / name
+        script.parent.mkdir(parents=True, exist_ok=True)
+        script.write_text("", encoding="utf-8")
+        return name
+
+    def test_civic_rebuilds_board_geography_and_asks_its_source_before_the_offer(self) -> None:
+        for script in assets.BOARD_GEOGRAPHY_STEPS:
+            self._script(script)
+        commands = FixtureCommands(self.publisher, self.heads)
+        self._run(commands)
+        ran = [command[1] for command in commands.commands if len(command) > 1]
+        offer = next(i for i, c in enumerate(commands.commands) if c[1] == str(self.publisher) and _flag(c, "--group") == "civic")
+        builder, check = (ran.index(script) for script in assets.BOARD_GEOGRAPHY_STEPS)
+        self.assertLess(builder, check)
+        self.assertLess(check, offer)
+        self.assertEqual([ran.count(script) for script in assets.BOARD_GEOGRAPHY_STEPS], [1, 1])
+
+    def test_a_failed_board_geography_step_does_not_hold_the_civic_group(self) -> None:
+        for script in assets.BOARD_GEOGRAPHY_STEPS:
+            self._script(script)
+        builder, check = assets.BOARD_GEOGRAPHY_STEPS
+        for failed, expected, time_out in ((builder, "build_failed", False), (check, "check_failed", True)):
+            with self.subTest(failed=failed):
+                commands = FixtureCommands(self.publisher, self.heads, fail_builder=failed, time_out=time_out)
+                _, result = self._run(commands)
+                self.assertTrue(result.success)
+                self.assertIn("civic", commands.publisher_groups())
+                [event] = [e for e in result.get_asset_materialization_events() if e.asset_key == AssetKey("cohort_civic_publish")]
+                self.assertEqual(event.materialization.metadata["board_geography"].value, expected)
+                # Nothing is asked about a document that was not rebuilt.
+                self.assertEqual(commands.ran(lambda c: c[1:2] == [check]), failed == check)
 
     def test_publish_steps_are_leaves_after_their_incumbent(self) -> None:
         graph = defs.resolve_asset_graph()
