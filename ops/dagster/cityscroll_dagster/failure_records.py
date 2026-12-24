@@ -14,6 +14,7 @@ import datetime as dt
 import json
 import os
 import re
+import signal
 import sys
 from pathlib import Path
 from typing import Any, Mapping
@@ -98,6 +99,42 @@ def _last_line(text: str) -> str:
     return (errors or lines or [""])[-1]
 
 
+_COMMAND_FAILED = re.compile(r"(?:[\w.]+: )?Command failed \(exit (-?\d+), ([\d.]+)s\): (.+)")
+_COMMAND_LIMIT = re.compile(r"(?:[\w.]+: )?Command stopped at its (\d+) second limit: (.+)")
+
+
+def _script(command: str) -> str:
+    """The program a person would look for, without its options or folders above the repository."""
+    words = command.split()
+    path = next((word for word in words if re.search(r"\.(?:m?js|cjs|py|sh)$", word)), words[0] if words else "a command")
+    return "/".join(path.split("/")[-2:])
+
+
+def _plain(reason: str) -> str:
+    """Say what a failed command was and how it ended. The full command stays in the detail."""
+    line = (reason.splitlines() or [""])[0]
+    if failed := _COMMAND_FAILED.fullmatch(line):
+        code, seconds, command = int(failed[1]), failed[2], failed[3]
+        if code >= 0:
+            return f"{_script(command)} failed (exit {code}) after {seconds} seconds"
+        try:
+            name = signal.Signals(-code).name
+        except ValueError:
+            name = f"signal {-code}"
+        return f"{_script(command)} was stopped by {name} after {seconds} seconds"
+    if limit := _COMMAND_LIMIT.fullmatch(line):
+        return f"{_script(limit[2])} was stopped at its {limit[1]} second limit"
+    return line
+
+
+def _printed(detail: str) -> str:
+    """A failed command's own output, without the lines this package put around it."""
+    return "\n".join(
+        line for line in detail.splitlines()
+        if line not in ("stderr tail:", "stdout tail:") and not _COMMAND_FAILED.fullmatch(line) and not _COMMAND_LIMIT.fullmatch(line)
+    )
+
+
 def _step_failure(event: Any) -> dict[str, Any]:
     data = event.step_failure_data
     chain = _error_chain(data.error)
@@ -112,7 +149,7 @@ def _step_failure(event: Any) -> dict[str, Any]:
     ]
     reason = description or (causes[-1] if causes else "") or event.message or "no error was recorded"
     return {
-        "reason": redact(reason.splitlines()[0])[:600],
+        "reason": _plain(redact(reason))[:600],
         "detail": redact("\n".join(causes))[-6000:],
         "metadata": redact_all(metadata),
     }
@@ -165,7 +202,7 @@ def build_failure_record(instance: DagsterInstance, run: Any, message: str = "")
         elif event.event_type == DagsterEventType.STEP_UP_FOR_RETRY:
             chain = _error_chain(event.step_retry_data.error)
             step.setdefault("earlier_attempts", []).append(
-                {"ended_at": _iso(entry.timestamp), "reason": redact(chain[-1].splitlines()[0])[:600] if chain else ""}
+                {"ended_at": _iso(entry.timestamp), "reason": _plain(redact(chain[-1]))[:600] if chain else ""}
             )
     for step in steps.values():
         step.pop("_from", None)
@@ -207,9 +244,12 @@ def summary(record: Mapping[str, Any]) -> str:
         return f"{record['job']} failed at {record['failed_at']}: {what}"
     first = failed[0]
     reason = first.get("reason") or "no error was recorded"
-    tail = _last_line(str(first.get("metadata", {}).get("output_tail") or first.get("detail") or ""))
+    detail = str(first.get("detail") or "")
+    tail = _last_line(str(first.get("metadata", {}).get("output_tail") or _printed(detail)))
     if tail and tail not in reason:
-        reason = f"{reason} | {tail[:200]}"
+        reason = f"{reason[:290]} | {tail[:200]}"
+    elif not tail and detail != _printed(detail):
+        reason = f"{reason} and printed nothing"
     more = f" (+{len(failed) - 1} more failed)" if len(failed) > 1 else ""
     when = first.get("ended_at") or record["failed_at"]
     also = f" Also: {'; '.join(builders)}"[:400] if builders else ""
