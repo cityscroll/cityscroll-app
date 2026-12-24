@@ -1019,6 +1019,7 @@
       ],
       "served_reader_files": [
         "site/agency_demand_hierarchy.mjs",
+        "site/planned_project_evidence.mjs",
         "site/procurement_evidence.mjs",
         "tools/first_class_live_smoke.mjs"
       ]

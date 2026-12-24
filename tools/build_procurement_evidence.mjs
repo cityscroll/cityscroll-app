@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as m from '../site/procurement_evidence.mjs';
+import { capabilityFamilies, projectPlannedCollections } from '../site/planned_project_evidence.mjs';
 import { planCapabilityFamilies } from './build_procurement_plan_index.mjs';
 export { materializeAgencyFundingLinks } from './verify_procurement_relations.mjs';
 
@@ -362,9 +363,26 @@ export function publishOutputs(outputs, {
   return { interrupted: false, pagesWritten, previousVersions, currentVersions };
 }
 
+// Name the two planned collections on the capabilities index. Rows stay in
+// the planned reader, which accepts only a verified publisher manifest.
+export function attachPlannedCapabilityFamilies(outputs, plannedReleaseDir = null) {
+  const current = outputs.get('capabilities');
+  if (!current) return outputs;
+  const doc = JSON.parse(current.toString('utf8'));
+  const extra = capabilityFamilies(projectPlannedCollections(plannedReleaseDir));
+  const seen = new Set(doc.families.map((family) => family.id));
+  for (const family of extra) {
+    if (seen.has(family.id)) continue;
+    doc.families.push(family);
+  }
+  outputs.set('capabilities', m.bytes(doc));
+  return outputs;
+}
+
 function main() {
   const check = process.argv.includes('--check');
   const { outputs } = buildAll();
+  attachPlannedCapabilityFamilies(outputs);
 
   if (check) {
     const capabilities = outputs.get('capabilities');
