@@ -475,6 +475,7 @@
         "site/organization_record.mjs",
         "site/organization_search.mjs",
         "site/sbs_certified_business_lookup.mjs",
+        "tools/build_city_wording_index.mjs",
         "tools/build_organization_index.mjs",
         "tools/build_sbs_certified_business_directory.mjs",
         "tools/build_vendor_product_space.mjs",
