@@ -5,6 +5,11 @@ on:
     - cron: "10 14 * * *"
     - cron: "10 10 * * *"
     - cron: "50 * * * *"
+    # Daily, overlapping the Worker's 08:00 UTC cron block: the vendor-profile
+    # step inside it is the only resolver of the doing-business lookup, so the
+    # route-scoped serving check's tail window must span it. The other jobs in
+    # this workflow are gated out of this slot to keep their cadence.
+    - cron: "52 7 * * *"
   workflow_dispatch:
     inputs:
       operator_preflight_refusal:
@@ -51,7 +56,7 @@ jobs:
           if-no-files-found: warn
 
   first-class-refresh-health:
-    if: github.event_name != 'workflow_dispatch' || inputs.operator_preflight_refusal != true
+    if: (github.event_name != 'workflow_dispatch' || inputs.operator_preflight_refusal != true) && github.event.schedule != '52 7 * * *'
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -74,7 +79,7 @@ jobs:
   # artifact reached its hard maximum. This raises the same owner alert
   # served-artifact-freshness.yml already delivers, comfortably ahead of that.
   first-class-freshness-warning-age:
-    if: github.event_name != 'workflow_dispatch' || inputs.operator_preflight_refusal != true
+    if: (github.event_name != 'workflow_dispatch' || inputs.operator_preflight_refusal != true) && github.event.schedule != '52 7 * * *'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -117,7 +122,7 @@ jobs:
   # before that gate fails a deploy. The job stays green so the schedule
   # continues; the finding is the signal.
   unmerged-refresh-pull-request:
-    if: github.event_name != 'workflow_dispatch' || inputs.operator_preflight_refusal != true
+    if: (github.event_name != 'workflow_dispatch' || inputs.operator_preflight_refusal != true) && github.event.schedule != '52 7 * * *'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -156,7 +161,7 @@ jobs:
           if-no-files-found: warn
 
   watchdog:
-    if: github.event_name != 'workflow_dispatch' || inputs.operator_preflight_refusal != true
+    if: (github.event_name != 'workflow_dispatch' || inputs.operator_preflight_refusal != true) && github.event.schedule != '52 7 * * *'
     runs-on: ubuntu-latest
     steps:
       - name: Check digest and scheduler operational receipts
@@ -188,3 +193,101 @@ jobs:
         run: |
           curl --silent --show-error --fail --output /dev/null --retry 2 "https://api.cityscroll.org/admin/reliability/mail-quota" \
             -H "authorization: Bearer $CITYSCROLL_ADMIN_KEY"
+
+  # Read-only daily check that the three route-scoped warehouse lookups
+  # (zap-bbl, zap-project, doing-business) are served from their KV shards with
+  # no fallback to the bundled static JSON baseline. It never writes KV and
+  # never flips a flag: it reads the public /health revision, the retained
+  # deploy-time shard ensure receipt, and a bounded tail of the Worker's own
+  # warehouse_route_scoped diagnostics while probing the public lookup routes.
+  # The window overlaps the 08:00 UTC cron block, whose vendor-profile step is
+  # the only resolver of the doing-business lookup. A route with no observed
+  # diagnostic is recorded not_observed, never as clean coverage.
+  route-scoped-lookup-serving:
+    if: github.event.schedule == '52 7 * * *' || (github.event_name == 'workflow_dispatch' && inputs.operator_preflight_refusal != true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download the last successful Worker deploy evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .artifacts/route-scoped-lookup-serving/deploy-evidence
+          run_id="$(gh run list --workflow deploy-worker.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
+          if [ -z "$run_id" ]; then
+            echo "no successful deploy-worker run is available to read shard evidence from" >&2
+            exit 1
+          fi
+          gh run download "$run_id" \
+            --name cloudflare-worker-release-evidence \
+            --dir .artifacts/route-scoped-lookup-serving/deploy-evidence
+      # Detection only: findings go to a file; delivery is a separate step so a
+      # delivery fault can never hide a real finding or fake a clean window.
+      - name: Observe route-scoped lookup serving
+        id: probe
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          set +e
+          node tools/check_route_scoped_lookup_serving.mjs \
+            --ensure-receipt .artifacts/route-scoped-lookup-serving/deploy-evidence/.artifacts/warehouse-shards/ensure-receipt.json \
+            --tail-seconds 1500 \
+            --out .artifacts/route-scoped-lookup-serving/receipt.json \
+            --findings .artifacts/route-scoped-lookup-serving/findings.txt
+          status=$?
+          set -e
+          if [ "$status" -eq 2 ]; then
+            echo "the route-scoped lookup serving check could not run" >&2
+            exit 1
+          fi
+          if [ "$status" -eq 1 ]; then
+            echo "finding=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "finding=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deliver the owner alert
+        if: steps.probe.outputs.finding == 'true'
+        env:
+          CITYSCROLL_ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
+        run: |
+          node tools/deliver_ops_alert.mjs \
+            --findings-file .artifacts/route-scoped-lookup-serving/findings.txt \
+            --receipt .artifacts/route-scoped-lookup-serving/ops-alert-delivery-receipt.json \
+            --marker .artifacts/route-scoped-lookup-serving/ops-alert-sent-marker.json \
+            --guard route-scoped-lookup-serving \
+            --stage route_scoped_lookup_serving \
+            --finding true
+      # A clean observation still leaves a receipt saying so, so "no alert" is
+      # a recorded outcome rather than an absence of evidence.
+      - name: Record that a clean observation sent nothing
+        if: steps.probe.outcome == 'success' && steps.probe.outputs.finding != 'true'
+        env:
+          CITYSCROLL_ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
+        run: |
+          node tools/deliver_ops_alert.mjs \
+            --findings-file .artifacts/route-scoped-lookup-serving/findings.txt \
+            --receipt .artifacts/route-scoped-lookup-serving/ops-alert-delivery-receipt.json \
+            --marker .artifacts/route-scoped-lookup-serving/ops-alert-sent-marker.json \
+            --guard route-scoped-lookup-serving \
+            --stage route_scoped_lookup_serving \
+            --finding false
+      - name: Retain the serving-check receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: route-scoped-lookup-serving-${{ github.run_id }}
+          path: |
+            .artifacts/route-scoped-lookup-serving/receipt.json
+            .artifacts/route-scoped-lookup-serving/findings.txt
+            .artifacts/route-scoped-lookup-serving/ops-alert-delivery-receipt.json
+          if-no-files-found: warn

@@ -7,3 +7,4 @@ import "../tools/test_worker_warehouse_cost_experiment.mjs";
 import "../tools/test_worker_all_meter_release_gate.mjs";
 import "../tools/test_worker_cost_actions_log_guard.mjs";
 import "../tools/test_worker_cost_acquisition.mjs";
+import "../tools/test_route_scoped_lookup_serving.mjs";
