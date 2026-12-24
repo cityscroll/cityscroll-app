@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { signToken } from "optin-token";
+import { withPinnedClock } from "../../test/helpers/test_clock.mjs";
 import { handlePrefs, prefsLink } from "../src/prefs.mjs";
 import { prefsPayload } from "../src/lib/prefs.mjs";
 import { sessionPayload } from "../src/lib/session.mjs";
@@ -183,6 +184,7 @@ test("session cookie alone cannot POST a watch mutation", async () => {
 });
 
 test("POST pause then unpause", async () => {
+  await withPinnedClock("2026-06-15T15:00:00.000Z", async () => {
   const map = {
     "sub:w1": JSON.stringify({
       email: TEST_EMAIL,
@@ -228,6 +230,7 @@ test("POST pause then unpause", async () => {
   assert.equal(events[1].label, "Contracts and RFPs — about “schools”");
   assert.equal(events[1].freq, "daily");
   assert.equal(JSON.parse(await env.ALERT_STATE.get("watchlog:latest")).length, 2);
+  });
 });
 
 test("POST update keywords and freq", async () => {
@@ -372,6 +375,7 @@ test("admin watch-log enrich uses live watches and explicit deleted-watch overri
 });
 
 test("admin watch log returns recent events and admin subs exposes paused", async () => {
+  await withPinnedClock("2026-06-15T15:00:00.000Z", async () => {
   const env = makeEnv({
     "sub:w1": JSON.stringify({ email: TEST_EMAIL, lens: "money", filter: {}, freq: "daily", paused: true }),
   });
@@ -383,6 +387,7 @@ test("admin watch log returns recent events and admin subs exposes paused", asyn
   assert.equal((await logRes.json()).events[0].action, "pause");
   const subsRes = await handleAdminSubs(new Request("https://w/admin/subs?key=admin"), env);
   assert.equal((await subsRes.json()).subs[0].paused, true);
+  });
 });
 
 test("POST unsub_all removes every watch for email", async () => {
