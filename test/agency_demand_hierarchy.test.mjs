@@ -454,3 +454,132 @@ test("committed artifact matches the builder from retained inputs and the regist
   assert.equal(artifact.owning_builder, "tools/build_agency_demand_hierarchy.mjs");
   assert.deepEqual(artifact.builder_command, ["node", "tools/build_agency_demand_hierarchy.mjs"]);
 });
+
+test("standing lists are flagged per open row and reconcile with totals with and without them", () => {
+  const openWithStanding = {
+    ...OPEN,
+    count: OPEN.notices.length + 3,
+    notices: [
+      ...OPEN.notices,
+      {
+        request_id: "20261001099",
+        agency_name: "Parks and Recreation",
+        category_description: "Construction/Construction Services",
+        short_title: "Parks General Construction PQL",
+        selection_method_description: "Competitive Sealed Proposals/Pre-Qualified List",
+        due_date: "2099-12-31T00:00:00.000",
+      },
+      {
+        request_id: "20261001100",
+        agency_name: "Fire Department",
+        category_description: "Services (other than human services)",
+        short_title: "Fire Consulting RFQ",
+        selection_method_description: "Request for Qualifications",
+        due_date: "2040-01-01T00:00:00.000",
+      },
+      {
+        request_id: "20261001101",
+        agency_name: "Parks and Recreation",
+        category_description: "Construction/Construction Services",
+        short_title: "Concrete Closing PQL Bid",
+        selection_method_description: "Competitive Sealed Bids/Pre-Qualified List",
+        due_date: "2027-02-01T00:00:00.000",
+      },
+    ],
+  };
+  const built = buildFixture({ openSolicitations: openWithStanding });
+  assert.ok(built.standing_list_rule);
+  assert.equal(typeof built.standing_list_rule.description, "string");
+  assert.equal(built.totals.open_standing_cr, 2);
+  assert.equal(built.totals.open_standing_pp, 0);
+  assert.equal(built.totals.open_standing_total, 2);
+  assert.equal(built.totals.open_closing_cr + built.totals.open_standing_cr, built.totals.open_cr);
+  assert.equal(built.totals.open_closing_total + built.totals.open_standing_total, built.totals.open_total);
+  assert.equal(built.open_rows.length, built.totals.open_total);
+  const byId = new Map(built.open_rows.map((row) => [row.id, row]));
+  assert.equal(byId.get("20261001099").standing_list, true);
+  assert.equal(byId.get("20261001100").standing_list, true);
+  assert.equal(byId.get("20261001101").standing_list, false);
+  for (const discipline of DISCIPLINES) {
+    assert.equal(
+      built.totals.disciplines_without_standing[discipline] + built.totals.disciplines_standing[discipline],
+      built.totals.disciplines[discipline],
+    );
+  }
+});
+
+test("24-month City Record award history reconciles per agency, discipline, and category", () => {
+  const awardsFixture = {
+    materialized_at: "2026-12-19T12:00:00.000Z",
+    source_snapshot: { snapshot_date: "2026-12-19" },
+    rows: [
+      {
+        request_id: "A1",
+        start_date: "2026-06-01 00:00:00",
+        agency_name: "Fire Department",
+        type_of_notice_description: "Award",
+        short_title: "Media Buying Services for Fire Safety Campaign",
+        category_description: "Services (other than human services)",
+        contract_amount: "2500000",
+      },
+      {
+        request_id: "A2",
+        start_date: "2025-02-15 00:00:00",
+        agency_name: "Parks and Recreation",
+        type_of_notice_description: "Award",
+        short_title: "Playground Reconstruction Design Build",
+        contract_amount: "4000000",
+      },
+      {
+        request_id: "A3",
+        start_date: "2023-01-10 00:00:00",
+        agency_name: "Parks and Recreation",
+        type_of_notice_description: "Award",
+        short_title: "Outside 24-month window",
+        contract_amount: "9999999",
+      },
+    ],
+  };
+  const built = buildFixture({ awardNotices: awardsFixture });
+  assert.equal(built.sources.awards_24m.state, "available");
+  assert.equal(built.totals.awards_24m.amount_basis, "award_notice_printed_amount");
+  assert.match(built.totals.awards_24m.amount_label, /award notices/i);
+  assert.match(built.totals.awards_24m.amount_label, /not payments/i);
+  assert.equal(built.totals.awards_24m.count, 2);
+  assert.equal(built.totals.awards_24m.amount_dollars, 6500000);
+  assert.equal(built.totals.awards_24m.agencies, 2);
+  assert.equal(built.totals.awards_24m.notices_with_category, 1);
+  assert.equal(
+    built.totals.awards_24m.by_category["Services (other than human services)"].count,
+    1,
+  );
+  assert.equal(built.totals.awards_24m.by_discipline["Design, Creative & Media"].count, 1);
+  assert.equal(built.totals.awards_24m.by_discipline["Construction & Trades"].count, 1);
+  const fire = built.agencies.find((agency) => agency.agency_id === "fire-department");
+  assert.equal(fire.awards_24m.count, 1);
+  assert.equal(fire.awards_24m.amount_dollars, 2500000);
+  assert.equal(fire.awards_24m.by_category["Services (other than human services)"].amount_dollars, 2500000);
+});
+
+test("committed inputs reconcile standing lists and show Creative & Media awards led by Health and Mental Hygiene", () => {
+  const built = buildFromRoot(ROOT);
+  assert.equal(built.totals.open_closing_total + built.totals.open_standing_total, built.totals.open_total);
+  assert.equal(built.totals.open_closing_cr + built.totals.open_standing_cr, built.totals.open_cr);
+  assert.ok(built.totals.open_standing_cr > 0);
+  assert.equal(built.open_rows.length, built.totals.open_total);
+  assert.equal(built.open_rows.filter((row) => row.standing_list).length, built.totals.open_standing_total);
+  assert.ok(Buffer.byteLength(serializeAgencyDemandHierarchy(built), "utf8") <= AGENCY_DEMAND_HIERARCHY_MAX_BYTES);
+
+  assert.equal(built.sources.awards_24m.state, "available");
+  assert.ok(built.totals.awards_24m.count >= 6000);
+  assert.ok(built.totals.awards_24m.by_discipline["Design, Creative & Media"].count >= 51);
+  const creativeByAgency = built.agencies
+    .map((agency) => ({
+      id: agency.agency_id,
+      count: agency.awards_24m?.by_discipline?.["Design, Creative & Media"]?.count || 0,
+      amount: agency.awards_24m?.by_discipline?.["Design, Creative & Media"]?.amount_dollars || 0,
+    }))
+    .filter((entry) => entry.count > 0)
+    .sort((left, right) => right.count - left.count || right.amount - left.amount);
+  assert.equal(creativeByAgency[0].id, "health-and-mental-hygiene");
+});

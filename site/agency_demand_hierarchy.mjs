@@ -5,6 +5,22 @@ import { CHECKBOOK_SPELLING_REVIEW } from "./agency_procurement_history.mjs";
 export const AGENCY_DEMAND_HIERARCHY_SCHEMA = "cityscroll.agency_demand_hierarchy.v1";
 export const AGENCY_DEMAND_HIERARCHY_RULE_VERSION = "agency-demand-hierarchy-v1";
 export const AGENCY_DEMAND_HIERARCHY_MAX_BYTES = 128 * 1024;
+export const STANDING_LIST_MIN_DAYS_AHEAD = 366;
+export const STANDING_LIST_METHODS = Object.freeze([
+  "Request for Qualifications",
+  "Competitive Sealed Proposals/Pre-Qualified List",
+  "Competitive Sealed Bids/Pre-Qualified List",
+]);
+export const STANDING_LIST_RULE = Object.freeze({
+  id: "pql_or_rfq_far_future_due_v1",
+  methods: STANDING_LIST_METHODS,
+  min_days_ahead: STANDING_LIST_MIN_DAYS_AHEAD,
+  description:
+    "Marks an open solicitation as a standing list when its selection method is a Request for Qualifications or Pre-Qualified List and its due date is more than 365 days after the snapshot date (capturing placeholder closing years such as 2040, 2099, and 9999 while keeping near-term PQL bids with concrete closing dates in closing open counts).",
+});
+export const AWARD_HISTORY_AMOUNT_BASIS = "award_notice_printed_amount";
+export const AWARD_HISTORY_AMOUNT_LABEL = "Award notices as printed in the City Record (not payments)";
+export const AWARD_HISTORY_WINDOW_MONTHS = 24;
 
 export const DISCIPLINES = Object.freeze([
   "Tech & IT",
@@ -61,12 +77,13 @@ const RULES = Object.freeze({
     [/\b(?:hardware)\b/, 2],
   ],
   "Design, Creative & Media": [
-    [/\b(?:graphic design|visual communications?|communication design|design services|creative services|creative|branding|brand strategy|rebranding)\b/, 5],
-    [/\b(?:design)\s+(?:of|services?|build|development|work)\b/, 7],
-    [/\b(?:architectural design|architecture|landscape architecture|landscape design|urban design|interior design|fashion design|product design|industrial design|ux design|ui design|user experience|user interface|web design)\b/, 5],
-    [/\b(?:advertising|marketing|public relations|communications campaign|media relations|promotion)\b/, 3],
-    [/\b(?:photography|photo|videography|video production|film production|audio production|media production|podcast|animation|illustration|artwork|mural|public art)\b/, 6],
-    [/\b(?:exhibit design|exhibition design|exhibition|wayfinding|signage design|environmental graphics?|typography|publication design)\b/, 3],
+    [/\b(?:graphic design|graphic arts?|graphic production|visual communications?|communication design|design services|creative services|creative development|creative|branding|brand strategy|brand identity|rebranding)\b/, 5],
+    [/\b(?:design)\s+(?:of|services?|development|work)\b/, 5],
+    [/\b(?:interior design|fashion design|product design|industrial design|ux design|ui design|ux designer|ux research(?:er)?|ui ux|user experience|user interface|web design)\b/, 5],
+    [/\b(?:media\s+(?:buying|buyer|campaigns?|planning|placement|strategy|services|and\s+market\s+research)|social\s+media|multimedia|multi\s+media)\b/, 6],
+    [/\b(?:advertising|marketing|public relations|communications campaign|media relations|promotions?)\b/, 4],
+    [/\b(?:photography|photo|videography|video production|video editing|video psa|film production|motion pictures?|audio production|media production|podcast|animation|illustration|artwork|mural|public art|content creation)\b/, 6],
+    [/\b(?:exhibit design|exhibition design|exhibition|wayfinding|signage|environmental graphics?|typography|publication design)\b/, 4],
     [/\b(?:event|events|entertainment)\b/, 2],
     [/\b(?:design)\b/, 4],
   ],
@@ -114,6 +131,14 @@ const RULES = Object.freeze({
 const GUARDS = Object.freeze([
   [/\broof(?:ing|s)?\s+systems?\b|\broofing\b/, "Construction & Trades"],
   [/\bpersonal\s+safety\s+systems?\b|\brope\s+bags?\b/, "Goods & Equipment"],
+  [
+    /\b(?:design\s+build|design\s+services\s+during\s+construction|architectural\s+design|engineering\s+design|preliminary\s+design|final\s+design|technical\s+design|design\s+validation|structural\s+design|landscape\s+architecture|landscape\s+design|architecture\s+and\s+engineering)\b/,
+    "Construction & Trades",
+  ],
+  [
+    /\b(?:design\s+of\s+(?:sewer|water|bridge|road|street|park|playground|pump|building|facility|ribbed|stormwater)|dewatering|wastewater|pumping\s+station|roadway|highway|sidewalk|tunnel|crosswalk)\b/,
+    "Construction & Trades",
+  ],
 ]);
 
 const DISCIPLINE_TIE_ORDER = Object.freeze([
@@ -133,6 +158,69 @@ const TECH_PHRASE_OVERRIDES = Object.freeze([
 ]);
 
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+const STANDING_LIST_METHOD_RE = /pre-?qualified list|request for qualifications/i;
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+function extractIsoDay(value) {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  const match = /^(\d{4}-\d{2}-\d{2})/.exec(trimmed);
+  return match ? match[1] : null;
+}
+
+export function isStandingList(row, asOfDay) {
+  const method = String(
+    row?.selection_method_description || row?.selection_method || row?.method || "",
+  ).trim();
+  if (!STANDING_LIST_METHOD_RE.test(method)) return false;
+  const dueDay = extractIsoDay(row?.due_date || row?.due || "");
+  const refDay = extractIsoDay(asOfDay || "");
+  if (!dueDay || !refDay) return false;
+  const dueMs = Date.parse(`${dueDay}T00:00:00.000Z`);
+  const refMs = Date.parse(`${refDay}T00:00:00.000Z`);
+  if (!Number.isFinite(dueMs) || !Number.isFinite(refMs)) return false;
+  return (dueMs - refMs) >= STANDING_LIST_MIN_DAYS_AHEAD * MS_PER_DAY;
+}
+
+function subtractMonthsIso(isoDay, months) {
+  const day = extractIsoDay(isoDay);
+  if (!day) return null;
+  const year = Number(day.slice(0, 4));
+  const month = Number(day.slice(5, 7));
+  const date = Number(day.slice(8, 10));
+  const utc = new Date(Date.UTC(year, month - 1 - months, date));
+  return utc.toISOString().slice(0, 10);
+}
+
+function parseNoticeDollarAmount(raw) {
+  if (raw == null || raw === "") return null;
+  const cleaned = typeof raw === "number" ? raw : Number(String(raw).replace(/[$,\s]/g, ""));
+  if (!Number.isFinite(cleaned) || cleaned < 0) return null;
+  return Math.round(cleaned * 100) / 100;
+}
+
+function roundDollars(value) {
+  return Math.round(value * 100) / 100;
+}
+
+function extractNoticeCategory(notice) {
+  const candidate = notice?.main_commodity_category?.label
+    || notice?.main_commodity
+    || notice?.category_description
+    || notice?.category
+    || null;
+  if (typeof candidate !== "string") return null;
+  const trimmed = candidate.trim();
+  return trimmed || null;
+}
+
+function awardRowsFromSource(awardNotices) {
+  if (!awardNotices) return null;
+  if (Array.isArray(awardNotices)) return awardNotices;
+  if (Array.isArray(awardNotices.rows)) return awardNotices.rows;
+  if (Array.isArray(awardNotices.notices)) return awardNotices.notices;
+  return null;
+}
 
 function normalizeText(value) {
   return String(value ?? "")
@@ -329,6 +417,7 @@ export function buildAgencyDemandHierarchy({
   planIndex,
   agencyHistory,
   firstPaymentTiming = null,
+  awardNotices = null,
   crosswalk = {},
   generatedAt = null,
 } = {}) {
@@ -347,6 +436,18 @@ export function buildAgencyDemandHierarchy({
   const passportAvailable = Array.isArray(passportList);
   const payAgencies = Array.isArray(firstPaymentTiming?.agencies) ? firstPaymentTiming.agencies : null;
   const payAvailable = Array.isArray(payAgencies);
+  const awardList = awardRowsFromSource(awardNotices);
+  const awardsAvailable = Array.isArray(awardList);
+
+  const openAsOfDay = validDay(openSolicitations.open_as_of)
+    || extractIsoDay(openSolicitations.generated_at)
+    || validDay(agencyHistory.as_of)
+    || extractIsoDay(generatedAt);
+
+  const zeroDisciplines = () => Object.fromEntries(DISCIPLINES.map((discipline) => [discipline, 0]));
+  const zeroAwardDisciplines = () => Object.fromEntries(
+    DISCIPLINES.map((discipline) => [discipline, { count: 0, amount_dollars: 0 }]),
+  );
 
   const rows = new Map();
   const ensureRow = (id, hint) => {
@@ -358,7 +459,11 @@ export function buildAgencyDemandHierarchy({
         aliases: new Set(),
         open_cr: 0,
         open_pp: 0,
-        disciplines: Object.fromEntries(DISCIPLINES.map((discipline) => [discipline, 0])),
+        open_standing_cr: 0,
+        open_standing_pp: 0,
+        disciplines: zeroDisciplines(),
+        disciplines_standing: zeroDisciplines(),
+        disciplines_without_standing: zeroDisciplines(),
         planned: { total: 0, ll63: 0, ll1_mwbe: 0 },
         inPlan: false,
         inHistory: false,
@@ -369,6 +474,15 @@ export function buildAgencyDemandHierarchy({
         pay_state: "unavailable",
         pay_n: null,
         pay_median_n: null,
+        awards_24m: awardsAvailable
+          ? {
+              count: 0,
+              amount_dollars: 0,
+              notices_with_category: 0,
+              by_discipline: zeroAwardDisciplines(),
+              by_category: new Map(),
+            }
+          : null,
       });
     }
     const row = rows.get(id);
@@ -427,6 +541,7 @@ export function buildAgencyDemandHierarchy({
     row.planned.total += ll63 + ll1;
   }
 
+  const openRows = [];
   for (const notice of openSolicitations.notices) {
     const res = resolveAgency(notice.agency_name);
     if (!res.agency_id) throw new Error(`open notice ${notice.request_id || "?"} has no resolvable agency`);
@@ -435,6 +550,20 @@ export function buildAgencyDemandHierarchy({
     row.open_cr += 1;
     const discipline = classifyDiscipline(notice);
     row.disciplines[discipline] += 1;
+    const standing = isStandingList(notice, openAsOfDay);
+    if (standing) {
+      row.open_standing_cr += 1;
+      row.disciplines_standing[discipline] += 1;
+    } else {
+      row.disciplines_without_standing[discipline] += 1;
+    }
+    openRows.push({
+      id: String(notice.request_id || notice.pin || "").trim(),
+      source: "city_record",
+      agency_id: res.agency_id,
+      due_date: extractIsoDay(notice.due_date || ""),
+      standing_list: standing,
+    });
   }
 
   const passportCounts = passportAvailable ? { accepted: 0, rejected: 0 } : null;
@@ -450,7 +579,96 @@ export function buildAgencyDemandHierarchy({
       row.open_pp += 1;
       const discipline = classifyDiscipline(request);
       row.disciplines[discipline] += 1;
+      const standing = isStandingList(request, openAsOfDay);
+      if (standing) {
+        row.open_standing_pp += 1;
+        row.disciplines_standing[discipline] += 1;
+      } else {
+        row.disciplines_without_standing[discipline] += 1;
+      }
+      openRows.push({
+        id: String(request.id || request.rfp_id || request.epin || "").trim(),
+        source: "passport",
+        agency_id: res.agency_id,
+        due_date: extractIsoDay(request.due || request.due_date || ""),
+        standing_list: standing,
+      });
       passportCounts.accepted += 1;
+    }
+  }
+  openRows.sort((left, right) => (
+    (left.source < right.source ? -1 : left.source > right.source ? 1 : 0)
+    || (left.id < right.id ? -1 : left.id > right.id ? 1 : 0)
+  ));
+
+  let awardsWindow = null;
+  let awardsAsOf = null;
+  let awardsGeneratedAt = null;
+  const totalAwardsByDiscipline = zeroAwardDisciplines();
+  const totalAwardsByCategory = new Map();
+  let totalAwardsCount = 0;
+  let totalAwardsDollars = 0;
+  let totalAwardsWithAmount = 0;
+  let totalAwardsWithCategory = 0;
+  let totalAwardsAgencies = 0;
+  if (awardsAvailable) {
+    const awardsMeta = !Array.isArray(awardNotices) ? awardNotices : null;
+    awardsGeneratedAt = instantOf(awardsMeta?.materialized_at || awardsMeta?.generated_at);
+    let maxStartDay = null;
+    for (const notice of awardList) {
+      const day = extractIsoDay(notice?.start_date || "");
+      if (day && (!maxStartDay || day > maxStartDay)) maxStartDay = day;
+    }
+    awardsAsOf = extractIsoDay(awardsMeta?.source_snapshot?.snapshot_date || "")
+      || extractIsoDay(awardsGeneratedAt || "")
+      || maxStartDay;
+    const startInclusive = awardsAsOf ? subtractMonthsIso(awardsAsOf, AWARD_HISTORY_WINDOW_MONTHS) : null;
+    awardsWindow = awardsAsOf && startInclusive
+      ? { months: AWARD_HISTORY_WINDOW_MONTHS, start_inclusive: startInclusive, end_inclusive: awardsAsOf }
+      : null;
+    for (const notice of awardList) {
+      if (String(notice?.type_of_notice_description || "").trim().toLowerCase() !== "award") continue;
+      const startDay = extractIsoDay(notice?.start_date || "");
+      if (awardsWindow && (!startDay || startDay < awardsWindow.start_inclusive || startDay > awardsWindow.end_inclusive)) {
+        continue;
+      }
+      const res = resolveAgency(notice.agency_name);
+      if (!res.agency_id || NOT_ONE_AGENCY_IDS.includes(res.agency_id)) continue;
+      const row = ensureRow(res.agency_id, notice.agency_name);
+      if (!row || !row.awards_24m) continue;
+      const amount = parseNoticeDollarAmount(notice.contract_amount);
+      const dollars = amount ?? 0;
+      const discipline = classifyDiscipline(notice);
+      const category = extractNoticeCategory(notice);
+
+      row.awards_24m.count += 1;
+      row.awards_24m.amount_dollars = roundDollars(row.awards_24m.amount_dollars + dollars);
+      row.awards_24m.by_discipline[discipline].count += 1;
+      row.awards_24m.by_discipline[discipline].amount_dollars = roundDollars(
+        row.awards_24m.by_discipline[discipline].amount_dollars + dollars,
+      );
+
+      totalAwardsCount += 1;
+      totalAwardsDollars = roundDollars(totalAwardsDollars + dollars);
+      if (amount !== null) totalAwardsWithAmount += 1;
+      totalAwardsByDiscipline[discipline].count += 1;
+      totalAwardsByDiscipline[discipline].amount_dollars = roundDollars(
+        totalAwardsByDiscipline[discipline].amount_dollars + dollars,
+      );
+
+      if (category) {
+        row.awards_24m.notices_with_category += 1;
+        totalAwardsWithCategory += 1;
+        const agCat = row.awards_24m.by_category.get(category) || { count: 0, amount_dollars: 0 };
+        agCat.count += 1;
+        agCat.amount_dollars = roundDollars(agCat.amount_dollars + dollars);
+        row.awards_24m.by_category.set(category, agCat);
+
+        const totCat = totalAwardsByCategory.get(category) || { count: 0, amount_dollars: 0 };
+        totCat.count += 1;
+        totCat.amount_dollars = roundDollars(totCat.amount_dollars + dollars);
+        totalAwardsByCategory.set(category, totCat);
+      }
     }
   }
 
@@ -483,18 +701,30 @@ export function buildAgencyDemandHierarchy({
     }
   }
 
-  const totalsDisciplines = Object.fromEntries(DISCIPLINES.map((discipline) => [discipline, 0]));
+  const totalsDisciplines = zeroDisciplines();
+  const totalsDisciplinesStanding = zeroDisciplines();
+  const totalsDisciplinesWithoutStanding = zeroDisciplines();
   const totals = {
     agencies: 0,
     open_cr: 0,
     open_pp: passportAvailable ? 0 : null,
     open_total: 0,
+    open_standing_cr: 0,
+    open_standing_pp: passportAvailable ? 0 : null,
+    open_standing_total: 0,
+    open_closing_cr: 0,
+    open_closing_pp: passportAvailable ? 0 : null,
+    open_closing_total: 0,
     disciplines: totalsDisciplines,
+    disciplines_standing: totalsDisciplinesStanding,
+    disciplines_without_standing: totalsDisciplinesWithoutStanding,
     planned_fy27: { total: 0, ll63: 0, ll1_mwbe: 0 },
     notices_24m: 0,
     history_agencies: 0,
     agencies_with_open: 0,
+    agencies_with_open_without_standing: 0,
     agencies_with_planned: 0,
+    awards_24m: null,
   };
 
   const agencies = [...rows.values()]
@@ -504,17 +734,55 @@ export function buildAgencyDemandHierarchy({
       const aliases = [...new Set([...row.aliases, label].filter(Boolean))].sort();
       const openPp = passportAvailable ? row.open_pp : null;
       const openTotal = row.open_cr + (openPp ?? 0);
+      const openStandingPp = passportAvailable ? row.open_standing_pp : null;
+      const openStandingTotal = row.open_standing_cr + (openStandingPp ?? 0);
+      const openClosingCr = row.open_cr - row.open_standing_cr;
+      const openClosingPp = passportAvailable ? row.open_pp - row.open_standing_pp : null;
+      const openClosingTotal = openTotal - openStandingTotal;
       const disciplines = sortedObject(row.disciplines);
+      const nonZeroCounts = (map) => sortedObject(
+        Object.fromEntries(DISCIPLINES.filter((discipline) => map[discipline] > 0).map((discipline) => [discipline, map[discipline]])),
+      );
+      const disciplinesStanding = nonZeroCounts(row.disciplines_standing);
+      const disciplinesWithoutStanding = nonZeroCounts(row.disciplines_without_standing);
       const planned = {
         total: row.planned.total,
         ll63: row.planned.ll63,
         ll1_mwbe: row.planned.ll1_mwbe,
       };
+      let awardsSummary = null;
+      if (awardsAvailable && row.awards_24m) {
+        if (row.awards_24m.count > 0) totalAwardsAgencies += 1;
+        const nonZeroDisciplines = {};
+        for (const discipline of DISCIPLINES) {
+          const entry = row.awards_24m.by_discipline[discipline];
+          if (entry.count > 0) nonZeroDisciplines[discipline] = entry;
+        }
+        const byCategory = sortedObject(Object.fromEntries(row.awards_24m.by_category.entries()));
+        awardsSummary = {
+          count: row.awards_24m.count,
+          amount_dollars: row.awards_24m.amount_dollars,
+          by_discipline: sortedObject(nonZeroDisciplines),
+          ...(row.awards_24m.notices_with_category > 0
+            ? { notices_with_category: row.awards_24m.notices_with_category, by_category: byCategory }
+            : {}),
+        };
+      }
       totals.agencies += 1;
       totals.open_cr += row.open_cr;
       if (passportAvailable) totals.open_pp += row.open_pp;
       totals.open_total += openTotal;
-      for (const discipline of DISCIPLINES) totals.disciplines[discipline] += row.disciplines[discipline];
+      totals.open_standing_cr += row.open_standing_cr;
+      if (passportAvailable) totals.open_standing_pp += row.open_standing_pp;
+      totals.open_standing_total += openStandingTotal;
+      totals.open_closing_cr += openClosingCr;
+      if (passportAvailable) totals.open_closing_pp += openClosingPp;
+      totals.open_closing_total += openClosingTotal;
+      for (const discipline of DISCIPLINES) {
+        totals.disciplines[discipline] += row.disciplines[discipline];
+        totals.disciplines_standing[discipline] += row.disciplines_standing[discipline];
+        totals.disciplines_without_standing[discipline] += row.disciplines_without_standing[discipline];
+      }
       totals.planned_fy27.total += planned.total;
       totals.planned_fy27.ll63 += planned.ll63;
       totals.planned_fy27.ll1_mwbe += planned.ll1_mwbe;
@@ -523,6 +791,7 @@ export function buildAgencyDemandHierarchy({
         totals.history_agencies += 1;
       }
       if (openTotal > 0) totals.agencies_with_open += 1;
+      if (openClosingTotal > 0) totals.agencies_with_open_without_standing += 1;
       if (planned.total > 0) totals.agencies_with_planned += 1;
       return {
         agency_id: row.id,
@@ -531,7 +800,15 @@ export function buildAgencyDemandHierarchy({
         open_cr: row.open_cr,
         open_pp: openPp,
         open_total: openTotal,
+        open_standing_cr: row.open_standing_cr,
+        open_standing_pp: openStandingPp,
+        open_standing_total: openStandingTotal,
+        open_closing_cr: openClosingCr,
+        open_closing_pp: openClosingPp,
+        open_closing_total: openClosingTotal,
         disciplines,
+        ...(openStandingTotal > 0 ? { disciplines_standing: disciplinesStanding } : {}),
+        ...(openClosingTotal > 0 ? { disciplines_without_standing: disciplinesWithoutStanding } : {}),
         planned_fy27: planned,
         notices_24m: row.notices_24m,
         median_window_days: row.median_window_days,
@@ -539,15 +816,31 @@ export function buildAgencyDemandHierarchy({
         pay_state: row.pay_state,
         pay_n: row.pay_n,
         pay_median_n: row.pay_median_n,
+        awards_24m: awardsSummary,
       };
     });
 
   totals.disciplines = sortedObject(totals.disciplines);
+  totals.disciplines_standing = sortedObject(totals.disciplines_standing);
+  totals.disciplines_without_standing = sortedObject(totals.disciplines_without_standing);
   totals.planned_fy27 = {
     total: totals.planned_fy27.total,
     ll63: totals.planned_fy27.ll63,
     ll1_mwbe: totals.planned_fy27.ll1_mwbe,
   };
+  if (awardsAvailable) {
+    totals.awards_24m = {
+      amount_basis: AWARD_HISTORY_AMOUNT_BASIS,
+      amount_label: AWARD_HISTORY_AMOUNT_LABEL,
+      count: totalAwardsCount,
+      amount_dollars: totalAwardsDollars,
+      agencies: totalAwardsAgencies,
+      notices_with_amount: totalAwardsWithAmount,
+      notices_with_category: totalAwardsWithCategory,
+      by_discipline: sortedObject(totalAwardsByDiscipline),
+      by_category: sortedObject(Object.fromEntries(totalAwardsByCategory.entries())),
+    };
+  }
 
   const passportMeta = passportDiscovery && !Array.isArray(passportDiscovery) ? passportDiscovery : null;
   const passportObservedAt = instantOf(passportMeta?.source?.ingested_at || passportMeta?.observed_at || passportMeta?.as_of);
@@ -559,6 +852,7 @@ export function buildAgencyDemandHierarchy({
     agencyHistory.generated_at,
     payGeneratedAt,
     passportObservedAt,
+    awardsGeneratedAt,
   ]);
   if (!derivedGeneratedAt) throw new Error("agency demand hierarchy requires a dated input");
   const asOf = derivedGeneratedAt.slice(0, 10);
@@ -618,6 +912,18 @@ export function buildAgencyDemandHierarchy({
       agencies: payAvailable ? payAgencies.length : null,
       excluded_agency_labels: payAvailable ? [...new Set(payExcluded)].sort() : [],
     },
+    awards_24m: {
+      path: "site/data/ocp_awards_warehouse_lookup.json",
+      schema: (!Array.isArray(awardNotices) && (awardNotices?.table_name || awardNotices?.schema)) || null,
+      state: awardsAvailable ? "available" : "unavailable",
+      as_of: awardsAsOf,
+      generated_at: awardsGeneratedAt,
+      window: awardsWindow,
+      count: awardsAvailable ? totalAwardsCount : null,
+      agencies: awardsAvailable ? totalAwardsAgencies : null,
+      amount_basis: AWARD_HISTORY_AMOUNT_BASIS,
+      amount_label: AWARD_HISTORY_AMOUNT_LABEL,
+    },
   };
 
   const payload = {
@@ -628,6 +934,7 @@ export function buildAgencyDemandHierarchy({
     generated_at: derivedGeneratedAt,
     as_of: asOf,
     discipline_names: [...DISCIPLINES],
+    standing_list_rule: STANDING_LIST_RULE,
     normalization: {
       reviewed_plan_aliases: sortedObject(REVIEWED_PLAN_CODE_ALIASES),
       plan_code_to_agency: sortedObject(
@@ -641,6 +948,7 @@ export function buildAgencyDemandHierarchy({
     },
     sources: sourceMeta,
     totals,
+    open_rows: openRows,
     agencies,
   };
   validateAgencyDemandHierarchy(payload);
@@ -648,7 +956,7 @@ export function buildAgencyDemandHierarchy({
 }
 
 export function serializeAgencyDemandHierarchy(payload) {
-  return `${JSON.stringify(payload, null, 2)}\n`;
+  return `${JSON.stringify(payload)}\n`;
 }
 
 export function validateAgencyDemandHierarchy(payload) {

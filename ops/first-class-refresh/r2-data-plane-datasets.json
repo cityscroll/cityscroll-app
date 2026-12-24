@@ -615,9 +615,11 @@
       ],
       "owner_files": [
         "ops/first-class-refresh/refresh-warehouse-serve-lookups.mjs",
+        "site/agency_demand_hierarchy.mjs",
         "site/comparative_award_rank.mjs",
         "site/organization_index_contract.mjs",
         "tools/build_agency_constellation_documents.mjs",
+        "tools/build_agency_demand_hierarchy.mjs",
         "tools/build_analytical_registered_contracts.mjs",
         "tools/build_comparative_award_rank.mjs",
         "tools/build_cross_spine_shadow_census.mjs",

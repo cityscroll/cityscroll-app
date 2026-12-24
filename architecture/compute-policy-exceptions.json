@@ -908,31 +908,29 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "c804139781f4da3d7416d8b362200f2be96c5a6e2887eda28daf14fe810a7036",
+          "input_digest": "901a20fe10f988ec8cbf3a6ba01b7e5f9eaee44308752fb57c11763ba61ddcb8",
           "revisions": {
-            "incumbent": "origin/main@bfec93d5c05c310198998999f00ba4ac7c3175a9",
-            "candidate": "convoy/dem-01-app-agency-demand-hierarchy-artifact"
+            "incumbent": "origin/main",
+            "candidate": "convoy/di-engine-standing-and-awards"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 24,
+          "peak_memory": 27.468,
           "samples": [
-            0.07158400000000142,
-            0.01695800000000247,
-            0.014958999999997502,
-            0.015208999999998696,
-            0.01595899999999517,
-            0.020792000000000144,
-            0.01624999999999943
+            0.09875,
+            0.029125,
+            0.024583,
+            0.023166,
+            0.036208
           ],
-          "median": 0.01624999999999943
+          "median": 0.029125
         }
       },
-      "evidence_digest": "bc56ad33aaa37314d2439df9bd456a0790fc92102410eeed0d1b8447fce8c06f",
+      "evidence_digest": "476f08dc581e09abd908d86874e4aa87192f99bdadc105f168431db22efae34e",
       "expires_at": "2027-12-31",
-      "code_digest": "ce385eaae432406df851942cda0aa10e25e81b0ede7aa68b33e7ce85c2eed8f9"
+      "code_digest": "4d7e033bda72eea4a26246c0a67e06deb199a1dc81cbaf7c80b0d1d3d56dcbb8"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -953,31 +951,29 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "c804139781f4da3d7416d8b362200f2be96c5a6e2887eda28daf14fe810a7036",
+          "input_digest": "901a20fe10f988ec8cbf3a6ba01b7e5f9eaee44308752fb57c11763ba61ddcb8",
           "revisions": {
-            "incumbent": "origin/main@bfec93d5c05c310198998999f00ba4ac7c3175a9",
-            "candidate": "convoy/dem-01-app-agency-demand-hierarchy-artifact"
+            "incumbent": "origin/main",
+            "candidate": "convoy/di-engine-standing-and-awards"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 30,
+          "peak_memory": 27.493,
           "samples": [
-            0.5816669999999959,
-            0.010750000000001592,
-            0.007666000000000395,
-            0.006250000000001421,
-            0.006875000000000853,
-            0.006374999999998465,
-            0.006333999999995399
+            3.494791,
+            0.012584,
+            0.006625,
+            0.005417,
+            0.00525
           ],
-          "median": 0.006875000000000853
+          "median": 0.006625
         }
       },
-      "evidence_digest": "1c88658540a3b1002f0fe447b0cb86c13b329dff07afddcced161030c3052983",
+      "evidence_digest": "3cb92dd109e85d5e15b17a2064d9885c246b621f7447a2979ce229c765a7b2e8",
       "expires_at": "2027-12-31",
-      "code_digest": "9fd21e84af8559dc3e319a06a90c3ac551b022c02b56718da7fdc700c95cfb9a"
+      "code_digest": "50f3a9e56dc843bb29b7f9d1755f2213b857e834439aef4ecb373df0ea73f113"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -998,31 +994,29 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "c804139781f4da3d7416d8b362200f2be96c5a6e2887eda28daf14fe810a7036",
+          "input_digest": "901a20fe10f988ec8cbf3a6ba01b7e5f9eaee44308752fb57c11763ba61ddcb8",
           "revisions": {
-            "incumbent": "origin/main@bfec93d5c05c310198998999f00ba4ac7c3175a9",
-            "candidate": "convoy/dem-01-app-agency-demand-hierarchy-artifact"
+            "incumbent": "origin/main",
+            "candidate": "convoy/di-engine-standing-and-awards"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 33,
+          "peak_memory": 27.993,
           "samples": [
-            1.7035410000000013,
-            1.1132500000000078,
-            0.039041999999994914,
-            0.02891599999999528,
-            0.024540999999999258,
-            0.023458000000005086,
-            0.022917000000006738
+            1.965292,
+            1.280375,
+            0.028083,
+            0.0235,
+            0.017875
           ],
-          "median": 0.02891599999999528
+          "median": 0.028083
         }
       },
-      "evidence_digest": "e9b4e3d0db9f9add4a62e15f7bd6868c147a6bed33b8a9972c3273a17f01d8de",
+      "evidence_digest": "edab6b036a00671f3f7d56e031023f72d678ad4c640ab3ffa08ea758eebe8e3b",
       "expires_at": "2027-12-31",
-      "code_digest": "4d6163fc7442a16ebcdacf39e4dcae7c83bbad41882ae0ff9e18e70d07ff6d8d"
+      "code_digest": "d6e142eedeea30686615177b86d9ede7ca17d0cb03ed1e6999df29eb8d25be55"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -1043,31 +1037,29 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "c804139781f4da3d7416d8b362200f2be96c5a6e2887eda28daf14fe810a7036",
+          "input_digest": "901a20fe10f988ec8cbf3a6ba01b7e5f9eaee44308752fb57c11763ba61ddcb8",
           "revisions": {
-            "incumbent": "origin/main@bfec93d5c05c310198998999f00ba4ac7c3175a9",
-            "candidate": "convoy/dem-01-app-agency-demand-hierarchy-artifact"
+            "incumbent": "origin/main",
+            "candidate": "convoy/di-engine-standing-and-awards"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 33,
+          "peak_memory": 30.63,
           "samples": [
-            0.34754200000000424,
-            0.23487499999998818,
-            0.21949999999999648,
-            0.2871669999999966,
-            0.2094589999999954,
-            0.20595799999999542,
-            0.20429199999999526
+            0.477834,
+            0.314583,
+            0.351541,
+            0.493583,
+            0.276334
           ],
-          "median": 0.21949999999999648
+          "median": 0.351541
         }
       },
-      "evidence_digest": "ebfcc701b372e688f1c7ea89bd30323de520aa8be49a54af269e228a46fc7c46",
+      "evidence_digest": "97eed63d7f3f08678b9b32e7d88865663bef3463590f9870dcd94d45466a8dff",
       "expires_at": "2027-12-31",
-      "code_digest": "90f0f304fbb8bcd7d8ff986cf1ba4243601ec0b30a76748bcfcf179fdb03bf7c"
+      "code_digest": "76f0e6024f61ff42b3caccf796637c30ea47f8f7d09e05cd769e187952d3cee1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -1077,43 +1069,42 @@
       "input_scale": {
         "max_agencies": 120,
         "max_notices": 500,
-        "unit": "open notices and agencies"
+        "max_awards": 60000,
+        "unit": "open notices, 24-month award notices, and agencies"
       },
       "budget": {
         "value": 1500,
         "unit": "ms"
       },
-      "rationale": "One deterministic precompute pass reconciles at most 500 open notices and the fixed plan/history populations into the compact hierarchy artifact.",
+      "rationale": "One deterministic precompute pass reconciles at most 500 open notices (flagging standing lists), 24-month City Record award notices, and the fixed plan/history populations into the compact hierarchy artifact.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "c804139781f4da3d7416d8b362200f2be96c5a6e2887eda28daf14fe810a7036",
+          "input_digest": "901a20fe10f988ec8cbf3a6ba01b7e5f9eaee44308752fb57c11763ba61ddcb8",
           "revisions": {
-            "incumbent": "origin/main@bfec93d5c05c310198998999f00ba4ac7c3175a9",
-            "candidate": "convoy/dem-01-app-agency-demand-hierarchy-artifact"
+            "incumbent": "origin/main",
+            "candidate": "convoy/di-engine-standing-and-awards"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 35,
+          "peak_memory": 43.237,
           "samples": [
-            9.890124999999998,
-            7.267749999999992,
-            6.868583000000001,
-            6.711042000000006,
-            6.836665999999994,
-            6.83695800000001,
-            6.654584
+            92.03025,
+            81.235375,
+            71.838292,
+            67.721416,
+            67.787333
           ],
-          "median": 6.83695800000001
+          "median": 71.838292
         }
       },
-      "evidence_digest": "5bf940940941c9e24c5dbffe0176e47f966e8026f000e1459546d049a41e1f32",
+      "evidence_digest": "bbfc0b64814f8ce3d82bcabbb535d2b5d25f24c47bc00d240f5658d132cbd607",
       "expires_at": "2027-12-31",
-      "code_digest": "731013cfc6c3399f2b3e29f45425793ade1b15cf7c0f2564090a03052a9ee995"
+      "code_digest": "277f60cdd8fab1f33ad551655b61b66c7a0b747b75bc084f64d482ee58440632"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
