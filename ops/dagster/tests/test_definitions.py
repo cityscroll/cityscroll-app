@@ -67,8 +67,11 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
         for asset_def in ALL_ASSETS:
             op_def = asset_def.op
             self.assertIsNotNone(op_def.retry_policy, f"{asset_def.key} missing retry policy")
-            if asset_def.key.to_user_string() in {"r2_gap_refresh", "warehouse_data_pr"}:
+            if asset_def.key.to_user_string() == "warehouse_data_pr":
                 self.assertEqual(op_def.retry_policy.max_retries, 0)
+            elif asset_def.key.to_user_string() == "r2_gap_refresh":
+                # One: it resumes, and the catch-up sensor owns later attempts.
+                self.assertEqual(op_def.retry_policy.max_retries, 1)
             else:
                 self.assertGreaterEqual(op_def.retry_policy.max_retries, 2)
 

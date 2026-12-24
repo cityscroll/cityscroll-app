@@ -7747,6 +7747,190 @@
       "evidence_digest": "a13ab591679b47655857f35b8548852067aac88204e37383c2c2c9b70974cc5c",
       "expires_at": "2027-12-31",
       "code_digest": "ca1b7dbfbe8338a57b8d6f401d8a0b2f32ea097a626f49faac73c8930d37ea1d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/first_class_refresh.mjs",
+      "symbol": "runRefreshCommands",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_artifacts": 63,
+        "unit": "declared first-class artifact records per run"
+      },
+      "budget": {
+        "value": 60000,
+        "unit": "ms"
+      },
+      "rationale": "The runner orders and waits for child commands that take seconds to an hour each. Its own work was measured over the whole registry with stub children, including two listings of the output tree around every command.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "38bfd31b7de70b874f5dc235b7664a64e3b12f7b91efe51dc89e3ff553c4a2b1",
+          "revisions": {
+            "candidate": "saved refresh progress"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 276,
+          "samples": [
+            21169.234,
+            21861.061,
+            14870.447,
+            14468.298,
+            15510.219
+          ],
+          "median": 15510.219
+        }
+      },
+      "evidence_digest": "b35343c01c41f702e0421cdcea6cde6a490e59bfd4a6919cd7ace3c64f233974",
+      "code_digest": "cd11524fc75afbdc36f7cc81727a5e6b5231d6daefc02c98b413a7cccf8b2d53",
+      "recheck_trigger": {
+        "metric": "first-class registry artifact count",
+        "threshold": 80,
+        "action": "Measure again when the registry exceeds this count."
+      }
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/first_class_refresh.mjs",
+      "symbol": "resumableArtifacts",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_artifacts": 63,
+        "unit": "declared first-class artifact records per run"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Finds which saved artifacts still stand by comparing the fixed contract registry with itself. Five runs over the full registry each had one artifact without a saved copy.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "38bfd31b7de70b874f5dc235b7664a64e3b12f7b91efe51dc89e3ff553c4a2b1",
+          "revisions": {
+            "candidate": "saved refresh progress"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 276,
+          "samples": [
+            0.359,
+            0.132,
+            0.125,
+            0.11,
+            0.394
+          ],
+          "median": 0.132
+        }
+      },
+      "evidence_digest": "a663f0edd7ba54e864c26949f4fdb9b95a956319a83748d0c419eecebf309971",
+      "code_digest": "8cfc71ca40603bdf1b34ab965b81627f77d020cc849897432b162f786950eefb",
+      "recheck_trigger": {
+        "metric": "first-class registry artifact count",
+        "threshold": 80,
+        "action": "Measure again when the registry exceeds this count."
+      }
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/refresh_progress.mjs",
+      "symbol": "snapshotOutputs",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 20572,
+        "unit": "files under the output directories"
+      },
+      "budget": {
+        "value": 1000,
+        "unit": "ms"
+      },
+      "rationale": "Lists the files under the five output directories before and after a command that takes seconds to an hour. Five runs over a full checkout tree include both listings and the journal writes.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "38bfd31b7de70b874f5dc235b7664a64e3b12f7b91efe51dc89e3ff553c4a2b1",
+          "revisions": {
+            "candidate": "saved refresh progress"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 276,
+          "samples": [
+            181.178,
+            182.766,
+            192.599,
+            188.8,
+            183.401
+          ],
+          "median": 183.401
+        }
+      },
+      "evidence_digest": "3d86e5ffee51bf42f998800ba76f9e8e29dd80cbf5d5391234b5f9ce51514e62",
+      "code_digest": "1d28a28dae9e3bd572d1d3c2ce5d8350ef24d870f33d5a6bb5c46fd8707ef320",
+      "recheck_trigger": {
+        "metric": "files under the output directories",
+        "threshold": 60000,
+        "action": "Measure again when the output tree exceeds this count."
+      }
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/lib/refresh_progress.mjs",
+      "symbol": "openRefreshProgress",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 20572,
+        "unit": "files under the output directories"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "Opens a journal, records one command, saves the artifact it wrote and puts it back. Sorting covers only the files that one artifact wrote.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "38bfd31b7de70b874f5dc235b7664a64e3b12f7b91efe51dc89e3ff553c4a2b1",
+          "revisions": {
+            "candidate": "saved refresh progress"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 276,
+          "samples": [
+            205.281,
+            190.572,
+            193.705,
+            197.127,
+            209.411
+          ],
+          "median": 197.127
+        }
+      },
+      "evidence_digest": "b8388de931b759dfa94013ec1231bf446769b739fc6f261e6b101b0c848f4143",
+      "code_digest": "ba6e55bad936a36e22b7fb58a58a0094902af4723c24c3e0374a8d6e0654c0f4",
+      "recheck_trigger": {
+        "metric": "files under the output directories",
+        "threshold": 60000,
+        "action": "Measure again when the output tree exceeds this count."
+      }
     }
   ]
 }

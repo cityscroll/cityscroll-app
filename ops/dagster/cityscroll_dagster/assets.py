@@ -10,6 +10,7 @@ import datetime as _dt
 import json
 import math
 import os
+import shutil
 import subprocess
 import time
 import urllib.request
@@ -44,6 +45,7 @@ from cityscroll_dagster.runner import (
     StepResult,
     sync_staging_worktree,
 )
+from cityscroll_dagster.saved_steps import SavedSteps
 
 COHORT_RETRY_POLICY = RetryPolicy(
     max_retries=3,
@@ -146,6 +148,16 @@ PROCUREMENT_NOTICE_LISTINGS = "site/data/open_notice_document_listings.json"
 PROCUREMENT_DOCUMENTS = "site/data/procurement_documents.json"
 # Where the bid-document refresh writes its run summary, inside its checkout.
 DOCUMENT_REFRESH_SUMMARY = ".artifacts/open-procurement-documents-summary.json"
+# The bid documents are read from the listings, so the two are one generation.
+# Neither is published while the other is unfinished.
+OPTIONAL_REFRESH_UNITS = (
+    frozenset({"open-notice-document-listings", "open-procurement-documents"}),
+    frozenset({"contracts-performance-evidence"}),
+)
+# Each command's log, and the files of what finished. It sits beside the slots,
+# so neither a killed run nor the next run's rebuilt slot loses it.
+OPTIONAL_REFRESH_PROGRESS = "refresh-progress"
+OPTIONAL_REFRESH_RETRY_FLOOR_S = 10 * 60
 
 
 def _optional_refresh_scratch(workspace: Path) -> Path:
@@ -379,6 +391,9 @@ def _maybe_publish_checkbook_head(
     receipt = read_json_if_exists(receipt_path) or {}
     if not receipt.get("ok"):
         raise RuntimeError(f"Checkbook fenced publication failed: {receipt.get('code') or receipt}")
+    if receipt.get("status") == "noop":
+        context.log.info(f"Checkbook fenced publisher no-op ({receipt.get('code')}).")
+        return {"status": "noop", "code": receipt.get("code"), "schedule": receipt.get("schedule")}
     context.log.info(
         f"Published Checkbook fenced release group {receipt.get('group_id')} "
         f"(gen={receipt.get('generation')}, epoch={receipt.get('epoch')})"
@@ -750,6 +765,11 @@ def _materialize_contract_performance_evidence(
     return {"ok": True, "mode": mode, "path": PERFORMANCE_EVIDENCE_OUTPUT}
 
 
+def _saved_steps(context: Any, workspace: Path, step: str) -> SavedSteps:
+    """This step's finished commands, for a retry or catch-up of the same run."""
+    return SavedSteps(context, workspace, step, catch_up_tag=CATCH_UP_FOR_TAG)
+
+
 def _run_cohort_builders(
     context: AssetExecutionContext,
     workspace: Path,
@@ -757,8 +777,11 @@ def _run_cohort_builders(
     scripts: list[list[str]],
     *,
     continue_on_optional_failure: bool = False,
+    saved: SavedSteps | None = None,
 ) -> dict[str, Any]:
     node = _node_bin(env)
+    # Each cohort has its own first builder, so it names the cohort's copies.
+    saved = saved or _saved_steps(context, workspace, Path(scripts[0][0]).stem)
     succeeded: list[str] = []
     failed: list[dict[str, Any]] = []
     skipped: list[str] = []
@@ -770,7 +793,8 @@ def _run_cohort_builders(
             skipped.append(rel_script)
             continue
         cmd = [node, *argv]
-        res = run_step(
+        res = saved.run(
+            run_step,
             cmd,
             cwd=workspace,
             env=env,
@@ -931,7 +955,11 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
     # Checkbook spine, registered contracts, payments) with the award links and
     # the model in one run, and exits non-zero unless they are one new cohort.
     # A failure raises here, before any staging is attempted.
-    rebuild = run_step(
+    # A retry of this run, whose publication was refused after a finished
+    # rebuild, puts that rebuild back instead of repeating it.
+    saved = _saved_steps(context, workspace, "cohort_procurement")
+    rebuild = saved.run(
+        run_step,
         [node, PROCUREMENT_REBUILD_TOOL, "--receipt-out", str(rebuild_receipt)],
         cwd=workspace,
         env=env,
@@ -949,6 +977,7 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
             ["tools/build_procurement_evidence.mjs"],
             ["tools/build_agency_procurement_history_by_agency.mjs"],
         ],
+        saved=saved,
     )
 
     promoted_group_id: str | None = None
@@ -1491,10 +1520,12 @@ COHORT_PUBLISH_ASSETS = [
 @asset(
     group_name="publish",
     deps=[r2_full_catalog_publish],
-    retry_policy=RetryPolicy(max_retries=0),
+    # A second attempt continues from what the first one finished.
+    retry_policy=RetryPolicy(max_retries=1, delay=60),
     description=(
         "Refresh three due datasets in the data store within the remaining procurement schedule window. "
-        "A gap fails this step only, after the publications before it."
+        "What finished is published even when the rest did not. A gap fails this step only, "
+        "after the publications before it, and the next attempt runs only what is unfinished."
     ),
 )
 def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
@@ -1505,7 +1536,8 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
     # The cutoff comes from the original schedule tick. A late start or a run
     # re-execution cannot borrow time from the next procurement window.
     command = "schedule window"
-    detail: dict[str, str] = {}
+    detail: dict[str, Any] = {}
+    progress: Path | None = None
 
     def run(label: str, argv: list[str], limit_s: int, cwd: Path, env: dict[str, str]) -> StepResult:
         nonlocal command
@@ -1528,8 +1560,9 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
         catalog = read_json_if_exists(workspace / R2_CATALOG) or {}
         release_ids = set(OPTIONAL_REFRESH_DATASETS.values())
         catalog["datasets"] = _optional_refresh_contracts(workspace)
-        if {row["dataset_id"] for row in catalog["datasets"]} != release_ids:
-            raise ValueError("every optional refresh dataset needs a release contract")
+        missing = release_ids - {row["dataset_id"] for row in catalog["datasets"]}
+        if missing:
+            raise ValueError(f"no release contract for {', '.join(sorted(missing))}")
         # This step is the only publisher of these datasets, from the generation
         # it verified. One that Git also commits has a second copy in the
         # worktree, which the catalog pass would publish back over that
@@ -1570,20 +1603,47 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
         # Document and OCR caches must outlive the slot that rsync rebuilds.
         documents_staging = scratch / "procurement-documents-staging"
         documents_staging.mkdir(exist_ok=True)
+        saved = SavedSteps(context, workspace, "r2_gap_refresh", catch_up_tag=CATCH_UP_FOR_TAG, builds=False)
+        progress = saved.directory if saved.enabled else scratch / OPTIONAL_REFRESH_PROGRESS
+        if not saved.resuming:
+            shutil.rmtree(progress, ignore_errors=True)
+        # The refresh writes this journal. An earlier attempt's must not explain this one.
+        (progress / "run.json").unlink(missing_ok=True)
+        # The dependent read models are built and published by other steps. In
+        # this private slot they were discarded, but one failing held back all
+        # three datasets.
         refreshed = run("refresh", [
-            node, "tools/first_class_refresh.mjs", "--run-due",
+            node, "tools/first_class_refresh.mjs", "--run-due", "--skip-dependent-materializers",
             "--datasets", ",".join(OPTIONAL_REFRESH_DATASETS), "--receipt-out", str(receipt_path),
+            "--progress-dir", str(progress), *(["--progress-revision", saved.commit] if saved.commit else []),
         ], 105 * 60, candidate, {**env, "CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR": str(documents_staging)})
         receipt = read_json_if_exists(receipt_path) or {}
-        if receipt.get("status") != "succeeded":
+        incomplete = receipt.get("status") != "succeeded"
+        held, finished = _optional_refresh_outcome(receipt)
+        if incomplete:
             detail = {
                 "failed_commands": _unfinished_commands(receipt),
-                "output_tail": (refreshed.stderr_tail or refreshed.stdout_tail)[-1500:],
+                "output_tail": _failed_output(receipt) or (refreshed.stderr_tail or refreshed.stdout_tail)[-1500:],
+                "finished": ", ".join(sorted(finished)) or "none",
+                "commands": _command_times(receipt.get("commands") or []),
             }
-            raise ValueError("refresh incomplete, see the first-class refresh receipt")
-        if not receipt["commands"]:
+            if not finished:
+                raise RefreshIncomplete(detail["failed_commands"])
+        elif not receipt["commands"]:
             return MaterializeResult(metadata={"status": "not_due"})
 
+        # An unfinished dataset may have left a half-written candidate. It keeps
+        # its last verified files, and its release is not touched.
+        held_release = {OPTIONAL_REFRESH_DATASETS[name] for name in held}
+        held_paths = [path for row in catalog["datasets"] if row["dataset_id"] in held_release for path in row["paths"]]
+        for path in held_paths:
+            _remove_scratch_output(candidate, path)
+        if prior in (Path("a"), Path("b")):
+            verified_paths = [path for path in held_paths if (scratch / prior / path).exists()]
+            if verified_paths:
+                run("restore verified files", ["rsync", "-aR", *verified_paths, f"{candidate}/"], 5 * 60, scratch / prior, env)
+        catalog["datasets"] = [row for row in catalog["datasets"] if row["dataset_id"] not in held_release]
+        release_ids = release_ids - held_release
         registry = artifacts / "optional-publish-catalog.json"
         registry.write_text(json.dumps(catalog), encoding="utf-8")
         publication = artifacts / "optional-publish-receipt.json"
@@ -1599,20 +1659,105 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
         next_active.unlink(missing_ok=True)
         next_active.symlink_to(slot)
         next_active.replace(active)
-        return MaterializeResult(metadata={"status": "published", "document_reader": _document_reader_used(document_summary)})
+        # Published work needs no saved copy, and must not stand in for the next one.
+        for name in finished:
+            shutil.rmtree(progress / "finished" / name, ignore_errors=True)
+        if incomplete:
+            command = "refresh"
+            detail["published"] = ", ".join(sorted(finished))
+            raise RefreshIncomplete(detail["failed_commands"])
+        return MaterializeResult(metadata={
+            "status": "published",
+            "document_reader": _document_reader_used(document_summary),
+            "commands": _command_times(receipt["commands"]),
+        })
     except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
         # A warning in the step log reached nobody. Nothing depends on this
         # step, so failing it reports the run as failed after the publications
         # before it have finished, and the run failure sensor notifies. The
         # last verified generation stays served.
-        reason = type(error).__name__
+        reason = str(error).splitlines()[0] if str(error) else type(error).__name__
+        if command == "refresh" and not detail and progress is not None:
+            # The runner was stopped before it could write its receipt.
+            detail = _interrupted_refresh(progress)
+            reason = detail.get("failed_commands") or reason
         context.log.error(f"Optional refresh gap at {command}: {error}")
-        failed = detail.get("failed_commands")
         raise Failure(
-            description=f"Optional refresh gap at {command}: {reason}" + (f" ({failed})" if failed else ""),
-            metadata={"status": "gap", "step": command, "reason": reason, **detail},
-            allow_retries=False,
+            description=f"Optional refresh gap at {command}: {reason}",
+            metadata={"status": "gap", "step": command, "reason": reason, "error_type": type(error).__name__, **detail},
+            # A window that closed or a catalog that is wrong will not improve
+            # in a minute. Anything after that may, and the retry is cheap.
+            allow_retries=command != "schedule window" and cutoff - time.time() > OPTIONAL_REFRESH_RETRY_FLOOR_S,
         ) from error
+
+
+class RefreshIncomplete(RuntimeError):
+    """The refresh ended with datasets unfinished. The message names each command."""
+
+
+def _optional_refresh_outcome(receipt: dict[str, Any]) -> tuple[set[str], set[str]]:
+    """The datasets to hold back, and the newly finished ones to publish."""
+    states = {row["id"]: row["status"] for row in receipt.get("artifacts") or []}
+    if not states:  # nothing was due, or a receipt that does not say
+        complete = receipt.get("status") == "succeeded"
+        return (set(), set()) if complete else (set(OPTIONAL_REFRESH_DATASETS), set())
+    done = {name for name, state in states.items() if state in ("finished", "resumed")}
+    held: set[str] = set()
+    for unit in OPTIONAL_REFRESH_UNITS:
+        if unit & set(states) - done:
+            held |= unit
+    return held, done - held
+
+
+def _remove_scratch_output(candidate: Path, path: str) -> None:
+    target = candidate / path
+    if target.is_dir() and not target.is_symlink():
+        shutil.rmtree(target)
+    else:
+        target.unlink(missing_ok=True)
+
+
+def _command_name(row: dict[str, Any]) -> str:
+    return next((part for part in row.get("command") or [] if "/" in part), "unnamed command")
+
+
+def _command_times(rows: list[dict[str, Any]]) -> str:
+    """When each command ran, in order: `tools/x.mjs succeeded 17:02:11 to 17:05:01`."""
+    lines = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        times = [str(row[name])[11:19] for name in ("started_at", "finished_at") if row.get(name)]
+        lines.append(f'{_command_name(row)} {row.get("status")} {" to ".join(times)}'.strip())
+    return "\n".join(lines)
+
+
+def _failed_output(receipt: dict[str, Any]) -> str:
+    """The last lines each failed command printed, under its name."""
+    return "\n\n".join(
+        f'{_command_name(row)}:\n{row["output_tail"].strip()[-1500:]}'
+        for row in receipt.get("commands") or [] if isinstance(row, dict) and row.get("output_tail")
+    )
+
+
+def _interrupted_refresh(progress: Path) -> dict[str, Any]:
+    """What a refresh that was stopped had done, from the journal it keeps."""
+    rows = [row for row in (read_json_if_exists(progress / "run.json") or {}).get("commands") or [] if isinstance(row, dict)]
+    stopped = [row for row in rows if row.get("status") == "running"]
+    failed = [row for row in rows if row.get("status") == "failed"]
+    if not rows:
+        return {}
+    named = [f'{_command_name(row)} was still running, started {row.get("started_at")}' for row in stopped]
+    named += [f'{_command_name(row)} failed ({row.get("reason") or "exit " + str(row.get("exit_code"))})' for row in failed]
+    detail = {"failed_commands": "; ".join(named) or "stopped between commands", "commands": _command_times(rows)}
+    for row in stopped:
+        try:
+            with open(row["log"], "rb") as log:
+                log.seek(max(0, os.fstat(log.fileno()).st_size - 1500))
+                detail["output_tail"] = log.read().decode("utf-8", "replace")
+        except (KeyError, OSError):
+            detail["output_tail"] = "its log could not be read"
+    return detail
 
 
 def _unfinished_commands(receipt: dict[str, Any]) -> str:
@@ -1747,11 +1892,15 @@ def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
             check=False,
         )
     except (OSError, ValueError, subprocess.TimeoutExpired) as error:
-        reason = type(error).__name__
+        reason = str(error).splitlines()[0] if str(error) else type(error).__name__
+        output = getattr(error, "stderr_tail", "") or getattr(error, "stdout_tail", "")
         raise _missed_delivery(
             context,
-            f"Warehouse data pull request stopped ({reason})",
-            {"status": "gap", "reason": reason, "retirement_decision": decision},
+            f"Warehouse data pull request stopped: {reason}",
+            {
+                "status": "gap", "reason": reason, "error_type": type(error).__name__, "retirement_decision": decision,
+                **({"output_tail": output[-1500:]} if output else {}),
+            },
         ) from error
     if result.returncode:
         # The tail also exits nonzero after opening a pull request that leaves
@@ -1761,7 +1910,10 @@ def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
         raise _missed_delivery(
             context,
             f"Warehouse data pull request exited {result.returncode}: {lines[-1] if lines else 'no error output'}",
-            {"status": "gap", "exit_code": result.returncode, "retirement_decision": decision},
+            {
+                "status": "gap", "exit_code": result.returncode, "retirement_decision": decision,
+                "output_tail": result.stderr_tail[-1500:],
+            },
         )
     context.log.info(result.stdout_tail)
     retired = WAREHOUSE_DATA_PR_RETIRED_MARKER in result.stdout_tail.splitlines()

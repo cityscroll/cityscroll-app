@@ -32,6 +32,7 @@ import {
   restoreHostedHold,
 } from "./lib/gated_release_outputs.mjs";
 import { withTempDirSync } from "./lib/with_temp_dir.mjs";
+import { openRefreshProgress } from "./lib/refresh_progress.mjs";
 
 export const FIRST_CLASS_REPORT_SCHEMA = "cityscroll.first_class_freshness_report.v1";
 export const FIRST_CLASS_REFRESH_RECEIPT_SCHEMA = "cityscroll.first_class_refresh_receipt.v1";
@@ -961,6 +962,32 @@ export async function withWarehouseRebuildInputs(root, registry, receipt, steps,
   }
 }
 
+/** Whether running `other` again leaves a saved copy of `artifact` out of date. */
+function readsOrSharesOutput(artifact, other) {
+  const commands = [other.acquisition_command, other.builder_command].map(commandKey);
+  return (artifact.depends_on || []).includes(other.id)
+    || commands.includes(commandKey(artifact.acquisition_command))
+    || commands.includes(commandKey(artifact.builder_command));
+}
+
+/**
+ * The selected artifacts whose finished copy can stand in for running them.
+ *
+ * An artifact runs again if anything it reads runs again, or if it shares a
+ * command with one that does: that command would write over the restored files.
+ */
+export function resumableArtifacts(artifacts, progress) {
+  if (!progress) return new Map();
+  const saved = new Map(artifacts.map((artifact) => [artifact.id, progress.finished(artifact)]).filter(([, copy]) => copy.record));
+  const runsAgain = (artifact) => artifacts.some((other) => !saved.has(other.id) && readsOrSharesOutput(artifact, other));
+  let outdated = artifacts.find((artifact) => saved.has(artifact.id) && runsAgain(artifact));
+  while (outdated) {
+    saved.delete(outdated.id);
+    outdated = artifacts.find((artifact) => saved.has(artifact.id) && runsAgain(artifact));
+  }
+  return saved;
+}
+
 export function runRefreshCommands(registry, options = {}) {
   const root = options.root || ROOT;
   if (options.isolatePaths) {
@@ -1013,8 +1040,15 @@ export function runRefreshCommands(registry, options = {}) {
   const skippedForRail = [...new Map([...railSkippedArtifacts(selected, rail), ...ownerSkipped]
     .map((artifact) => [artifact.id, artifact])).values()];
   const skippedIds = new Set(skippedForRail.map((artifact) => artifact.id));
-  const runnable = selected.filter((artifact) => !skippedIds.has(artifact.id));
+  const allowed = selected.filter((artifact) => !skippedIds.has(artifact.id));
   const commands = [];
+  const progress = options.progressDir ? openRefreshProgress(options.progressDir, {
+    root, now, revision: options.progressRevision, clock: options.clock,
+  }) : null;
+  // Work an interrupted run finished is put back, not fetched again.
+  const resumed = resumableArtifacts(allowed, progress);
+  for (const { putBack } of resumed.values()) putBack();
+  const runnable = allowed.filter((artifact) => !resumed.has(artifact.id));
   // One skipped acquisition row per unique command, so the receipt, the run
   // summary, and the retained run history keep naming every artifact this rail
   // did not attempt and which rail owns it.
@@ -1054,6 +1088,17 @@ export function runRefreshCommands(registry, options = {}) {
     }
   }
 
+  // The receipt names a resumed command exactly as it names one that ran, so
+  // every reader of it still sees who produced the file.
+  const resumedSteps = new Map();
+  for (const [field, kind] of [["acquisition_command", "acquisition"], ["builder_command", "owning-builder"]]) {
+    for (const artifact of allowed.filter(({ id }) => resumed.has(id))) {
+      const key = commandKey(artifact[field]);
+      if (!resumedSteps.has(key)) resumedSteps.set(key, { kind, command: artifact[field], consumers: [] });
+      if (resumedSteps.get(key).kind === kind) resumedSteps.get(key).consumers.push(artifact);
+    }
+  }
+
   const spawnStep = (command) => {
     const tool = command[1];
     const log = /^[a-zA-Z0-9_./-]+$/.test(tool) ? options.actionsLog : null;
@@ -1065,6 +1110,8 @@ export function runRefreshCommands(registry, options = {}) {
       killSignal: "SIGKILL",
       maxBuffer: 1024 * 1024,
     };
+    const step = progress?.begin(commandKey(command), command);
+    if (step) spawnOptions.stdio = step.stdio;
     const childEnv = councilAcquisitionChildEnv(command, baseEnv, estateLegistarToken);
     if (childEnv) spawnOptions.env = childEnv;
     const result = (options.spawn || spawnSync)(
@@ -1074,10 +1121,14 @@ export function runRefreshCommands(registry, options = {}) {
     );
     log?.("::endgroup::");
     options.checkpoint?.(result);
-    if (result?.error?.code === "ETIMEDOUT") {
-      return { ...result, reason: `step exceeded the ${stepTimeoutMs} ms deadline and was stopped` };
-    }
-    return result;
+    const outcome = result?.error?.code === "ETIMEDOUT"
+      ? { ...result, reason: `step exceeded the ${stepTimeoutMs} ms deadline and was stopped` }
+      : result;
+    if (!step) return outcome;
+    const { tail, ...detail } = step.finish(outcome);
+    // The command wrote to its own log. Pass the end of it on, as before.
+    if (options.stdio !== "pipe") (detail.output_tail === undefined ? process.stdout : process.stderr).write(tail);
+    return { ...outcome, detail };
   };
   function record(kind, command, consumers, status, exitCode, extra = {}) {
     commands.push({
@@ -1091,6 +1142,14 @@ export function runRefreshCommands(registry, options = {}) {
   const outcomes = new Map();
   const held = new Set();
   const holdReason = "verified geography retained pending coordinated baseline review";
+  for (const [key, { kind, command, consumers }] of resumedSteps) {
+    outcomes.set(key, "succeeded");
+    record(kind, command, consumers, "succeeded", 0, {
+      resumed: true,
+      finished_at: consumers.map(({ id }) => resumed.get(id).record.finished_at).sort().at(-1),
+      reason: "finished by an earlier attempt and put back from its saved copy",
+    });
+  }
   const visiting = new Set();
   const { prepare, cleanInputs, acceptOutput } = warehouseInputs(root, artifactsById, spawnStep);
   // Several artifacts share this acquisition, including when registered
@@ -1155,11 +1214,15 @@ export function runRefreshCommands(registry, options = {}) {
         }
       }
       record(kind, command, consumers, status, result?.status ?? null, {
-        reason, ...(status === "skipped" ? { retained_generation: true } : {}),
+        ...result?.detail, reason, ...(status === "skipped" ? { retained_generation: true } : {}),
       });
     }
     visiting.delete(key);
     outcomes.set(key, status);
+    for (const artifact of progress && status === "succeeded" ? runnable : []) {
+      const keys = [commandKey(artifact.acquisition_command), commandKey(artifact.builder_command)];
+      if (keys[1] === key && keys.every((item) => outcomes.get(item) === "succeeded")) progress.keep(artifact, keys);
+    }
     return status;
   }
 
@@ -1175,7 +1238,7 @@ export function runRefreshCommands(registry, options = {}) {
     }
     for (const key of steps.keys()) executeStep(key);
     const materializerConsumers = new Map();
-    for (const artifact of options.dependentMaterializers === false ? [] : runnable) {
+    for (const artifact of options.dependentMaterializers === false ? [] : allowed) {
       for (const materializer of artifact.dependent_materializers || []) {
         if (!materializerConsumers.has(materializer)) materializerConsumers.set(materializer, []);
         materializerConsumers.get(materializer).push(artifact);
@@ -1220,7 +1283,7 @@ export function runRefreshCommands(registry, options = {}) {
         : command;
       const result = spawnStep(materializerCommand);
       const status = result?.error || result?.status !== 0 ? "failed" : "succeeded";
-      record("dependent-materializer", materializerCommand, consumers, status, result?.status ?? null, { reason: result?.reason });
+      record("dependent-materializer", materializerCommand, consumers, status, result?.status ?? null, { ...result?.detail, reason: result?.reason });
     }
   } finally {
     cleanInputs();
@@ -1231,11 +1294,23 @@ export function runRefreshCommands(registry, options = {}) {
   const requiredFailures = new Set(commands
     .filter((row) => row.status === "failed" || row.blocked_by)
     .flatMap((row) => row.artifact_paths.filter((path) => requiredPaths.has(path))));
+  const status = requiredFailures.size ? "failed"
+    : commands.some((row) => row.status === "failed" || row.blocked_by || row.retained_generation) ? "partial" : "succeeded";
+  progress?.end(status);
+  const finished = (artifact) => resumed.has(artifact.id)
+    || [artifact.acquisition_command, artifact.builder_command].every((command) => outcomes.get(commandKey(command)) === "succeeded");
   return {
     schema: FIRST_CLASS_REFRESH_RECEIPT_SCHEMA,
     generated_at: now,
     required_failure_paths: [...requiredFailures].sort(),
-    status: requiredFailures.size ? "failed" : commands.some((row) => row.status === "failed" || row.blocked_by || row.retained_generation) ? "partial" : "succeeded",
+    status,
+    // One line per artifact, so a caller can deliver what finished and name
+    // what did not instead of discarding both.
+    artifacts: selected.map((artifact) => ({
+      id: artifact.id,
+      status: resumed.has(artifact.id) ? "resumed" : finished(artifact) ? "finished"
+        : skippedIds.has(artifact.id) ? "skipped" : "unfinished",
+    })),
     commands,
   };
 }
@@ -1352,6 +1427,11 @@ function main(argv = process.argv.slice(2)) {
       actionsLog: process.env.GITHUB_ACTIONS === "true" ? console.log : null,
       tier,
       datasetIds,
+      // Keep each command's log and finished work here, and resume from it.
+      progressDir: option(argv, "--progress-dir"),
+      progressRevision: option(argv, "--progress-revision"),
+      // The dependents write read models this caller does not publish.
+      dependentMaterializers: !argv.includes("--skip-dependent-materializers"),
       preserveTrackedPrimaryDocuments: argv.includes("--preserve-tracked-primary-documents"),
     });
     const output = resolve(root, option(argv, "--receipt-out", relative(root, RECEIPT_PATH)));

@@ -57,6 +57,8 @@ from cityscroll_dagster.assets import (
     warehouse_data_pr,
     warehouse_priority_acquire,
 )
+from cityscroll_dagster.failure_records import build_failure_record, write_failure_record
+from cityscroll_dagster.failure_records import summary as failure_summary
 from cityscroll_dagster.runner import current_code_revision
 
 ALL_ASSETS = [
@@ -446,15 +448,30 @@ def _find_failure_notifier() -> str | None:
 
 @run_failure_sensor(
     name="notify_on_run_failure",
-    description="Route Dagster run failures through the configured operator notification hook (respecting quiet hours and dedup).",
+    # The data plane's schedules live in a second code location that has no
+    # sensor of its own. Without this their failures reached nobody.
+    monitor_all_code_locations=True,
+    description=(
+        "Record what failed, when and why for every failed run in every code location, "
+        "and send it through the configured operator notification hook."
+    ),
 )
 def notify_on_run_failure(context: RunFailureSensorContext) -> None:
     job_name = context.dagster_run.job_name
     run_id = context.dagster_run.run_id
-    err = ""
-    if context.failure_event and context.failure_event.message:
-        err = context.failure_event.message.splitlines()[0][:240]
-    message = f"CityScroll Dagster job '{job_name}' failed (run {run_id[:8]}): {err or 'inspect Dagster UI'}"
+    failure = context.failure_event.message if context.failure_event else ""
+    dedup = f"dagster:{job_name}"
+    try:
+        record = build_failure_record(context.instance, context.dagster_run, failure or "")
+        message = f"CityScroll {failure_summary(record)} (run {run_id[:8]})"
+        if record["failed"]:
+            # Two different faults in one job are two alerts.
+            dedup = f"{dedup}:{record['failed'][0]['step']}"
+        context.log.info(f"Failure record: {write_failure_record(record)}")
+    except Exception as exc:  # the alert must go out even when the record cannot
+        context.log.warning(f"failure record error: {exc}")
+        first = (failure or "inspect Dagster UI").splitlines()[0][:240]
+        message = f"CityScroll Dagster job '{job_name}' failed (run {run_id[:8]}): {first}"
     notify_bin = _find_failure_notifier()
     if not notify_bin:
         context.log.warning(f"No failure notifier configured; logged only: {message}")
@@ -468,7 +485,7 @@ def notify_on_run_failure(context: RunFailureSensorContext) -> None:
                 "--source",
                 "cityscroll-dagster",
                 "--dedup-key",
-                f"dagster:{job_name}",
+                dedup,
                 "--action-url",
                 os.environ.get("CITYSCROLL_DAGSTER_UI_URL", "http://127.0.0.1:3170") + f"/runs/{run_id}",
                 message,

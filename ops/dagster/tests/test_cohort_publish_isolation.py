@@ -244,9 +244,9 @@ class CohortPublishIsolationTest(unittest.TestCase):
         self.assertFalse(result.success)
         failures = result.get_step_failure_events()
         self.assertEqual([e.step_key for e in failures], ["r2_gap_refresh"])
-        self.assertIn("Optional refresh gap at refresh", failures[0].step_failure_data.error.message)
-        # A gap is not retried, and it publishes nothing of its own.
-        self.assertEqual([c[1] for c in commands.commands].count("tools/first_class_refresh.mjs"), 1)
+        self.assertIn("Optional refresh gap at refresh", failures[0].step_failure_data.user_failure_data.description)
+        # A gap is tried once more in place, and it publishes nothing of its own.
+        self.assertEqual([c[1] for c in commands.commands].count("tools/first_class_refresh.mjs"), 2)
         self.assertFalse(commands.ran(lambda c: "--skip-group-members" in c and "--receipt-out" in c))
 
         # Everything else still publishes: the catalog, the parcels and every cohort group.
@@ -272,6 +272,7 @@ class CohortPublishIsolationTest(unittest.TestCase):
         self.assertEqual(argv[0], str(self.notifier))
         self.assertIn("full_civic_refresh_job", argv[-1])
         self.assertIn("r2_gap_refresh", argv[-1])
+        self.assertIn("Optional refresh gap at refresh", argv[-1])
 
     def test_publish_steps_wait_for_a_clean_upstream_in_the_same_run(self) -> None:
         builder = self.workspace / "tools/build_committee_graph.mjs"

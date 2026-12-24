@@ -14,6 +14,7 @@ import datetime as dt
 import json
 import os
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -23,7 +24,7 @@ from unittest import mock
 from dagster import Failure, build_asset_context
 
 from cityscroll_dagster import assets
-from cityscroll_dagster.runner import StepResult, run_step
+from cityscroll_dagster.runner import StepCommandError, StepResult, StepTimeout, run_step
 
 REPO = Path(__file__).resolve().parents[3]
 RUN_AT = "2026-12-22T23:30:00.000Z"
@@ -74,6 +75,10 @@ class OptionalRefreshContractTest(unittest.TestCase):
         self.receipt = {"status": "succeeded", "commands": [{"status": "succeeded"}]}
         self.document_summary: dict | None = None
         self.refresh_stderr = ""
+        self.also_write: dict[str, str] = {}
+        self.during_refresh = None
+        self.run_id: str | None = None
+        self.retry = 0
 
     def _execute(self, argv, *, cwd, timeout_s, **kwargs):
         self.commands.append(list(argv))
@@ -85,7 +90,11 @@ class OptionalRefreshContractTest(unittest.TestCase):
                 "manifest": json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else None,
                 "shard": json.loads((cwd / SHARD).read_text(encoding="utf-8")) if (cwd / SHARD).is_file() else None,
             })
+            if self.during_refresh:
+                self.during_refresh(cwd)
             _write_documents(cwd, RUN_AT, f"refreshed-{len(self.seeds)}")
+            for path, text in self.also_write.items():
+                (cwd / path).write_text(text, encoding="utf-8")
             Path(_flag(argv, "--receipt-out")).write_text(json.dumps(self.receipt), encoding="utf-8")
             if self.document_summary is not None:
                 (cwd / assets.DOCUMENT_REFRESH_SUMMARY).write_text(json.dumps(self.document_summary), encoding="utf-8")
@@ -105,7 +114,9 @@ class OptionalRefreshContractTest(unittest.TestCase):
         with (
             mock.patch.dict(os.environ, env, clear=True),
             mock.patch.object(assets, "time", wraps=assets.time) as clock,
-            mock.patch.object(type(context), "run", new=mock.PropertyMock(return_value=mock.Mock(tags=self.tags))),
+            mock.patch.object(type(context), "run", new=mock.PropertyMock(
+                return_value=mock.Mock(tags=self.tags, run_id=self.run_id, root_run_id=None))),
+            mock.patch.object(type(context), "retry_number", new=mock.PropertyMock(return_value=self.retry)),
             mock.patch.object(assets, "run_step", side_effect=self._execute),
         ):
             clock.time.return_value = self.instant
@@ -159,10 +170,11 @@ class OptionalRefreshContractTest(unittest.TestCase):
         _write_documents(self.workspace, "2026-12-10T23:15:44.628Z", "tracked")
         with self.assertRaises(Failure) as raised:
             self._refresh()
-        self.assertEqual(
-            {name: value.value for name, value in raised.exception.metadata.items()},
-            {"status": "gap", "step": "schedule window", "reason": "ValueError"},
-        )
+        metadata = {name: value.value for name, value in raised.exception.metadata.items()}
+        self.assertEqual((metadata["status"], metadata["step"]), ("gap", "schedule window"))
+        # The reason is the sentence, not the name of the exception class.
+        self.assertIn(DOCUMENTS, metadata["reason"])
+        self.assertIn(metadata["reason"], raised.exception.description)
         self.assertFalse(raised.exception.allow_retries)
         self.assertEqual(self.commands, [])
         self.assertEqual(self.published, [])
@@ -173,10 +185,11 @@ class OptionalRefreshContractTest(unittest.TestCase):
         self.catalog_path.write_text(json.dumps(catalog), encoding="utf-8")
         with self.assertRaises(Failure) as raised:
             self._refresh()
-        self.assertEqual(
-            {name: value.value for name, value in raised.exception.metadata.items()},
-            {"status": "gap", "step": "schedule window", "reason": "ValueError"},
-        )
+        metadata = {name: value.value for name, value in raised.exception.metadata.items()}
+        self.assertEqual((metadata["status"], metadata["step"]), ("gap", "schedule window"))
+        # The reason is the sentence, not the name of the exception class.
+        self.assertIn(DOCUMENTS, metadata["reason"])
+        self.assertIn(metadata["reason"], raised.exception.description)
         self.assertFalse(raised.exception.allow_retries)
         self.assertEqual(self.commands, [])
 
@@ -205,6 +218,118 @@ class OptionalRefreshContractTest(unittest.TestCase):
         ))
         self.assertIn("the reader is not available", metadata["output_tail"])
         self.assertIn("tools/read.mjs failed (exit 1)", raised.exception.description)
+
+    def _partial(self, **states: str) -> None:
+        self.receipt = {
+            "status": "partial",
+            "artifacts": [{"id": name, "status": states.get(name.split("-")[1], "finished")} for name in assets.OPTIONAL_REFRESH_DATASETS],
+            "commands": [
+                {"command": ["node", "tools/list.mjs"], "status": "succeeded", "exit_code": 0,
+                 "started_at": "2026-12-22T23:30:00.000Z", "finished_at": "2026-12-22T23:31:10.000Z"},
+                {"command": ["node", "tools/fetch.mjs"], "status": "failed", "exit_code": 1, "reason": None,
+                 "started_at": "2026-12-22T23:31:10.000Z", "finished_at": "2026-12-22T23:32:00.000Z",
+                 "output_tail": "Error: publisher said 503\n"},
+            ],
+        }
+
+    def test_what_finished_is_published_and_the_rest_keeps_its_verified_files(self) -> None:
+        evidence = assets.OPTIONAL_REFRESH_DATASETS["contracts-performance-evidence"]
+        evidence_path = f"site/data/{evidence}.json"
+        self.also_write = {evidence_path: "verified"}
+        self._refresh()
+        self.published.clear()
+        self.also_write = {evidence_path: "half written"}
+        self._partial(performance="unfinished")
+        with self.assertRaises(Failure) as raised:
+            self._refresh()
+        self.assertEqual(self.published, [set(assets.OPTIONAL_REFRESH_DATASETS.values()) - {evidence}])
+        active = self.scratch / "active"
+        self.assertEqual(json.loads((active / MANIFEST).read_text(encoding="utf-8"))["marker"], "refreshed-2")
+        self.assertEqual((active / evidence_path).read_text(encoding="utf-8"), "verified")
+        # The run still fails, and says which command, when, and what it printed.
+        metadata = {name: value.value for name, value in raised.exception.metadata.items()}
+        self.assertIn("tools/fetch.mjs failed (exit 1)", raised.exception.description)
+        self.assertIn("tools/fetch.mjs failed 23:31:10 to 23:32:00", metadata["commands"])
+        self.assertIn("publisher said 503", metadata["output_tail"])
+        self.assertIn(DOCUMENTS, metadata["published"])
+        self.assertTrue(raised.exception.allow_retries)
+
+    def test_listings_are_not_published_without_the_documents_read_from_them(self) -> None:
+        self._refresh()
+        self.published.clear()
+        self._partial(procurement="unfinished")
+        with self.assertRaises(Failure):
+            self._refresh()
+        self.assertEqual(self.published, [{assets.OPTIONAL_REFRESH_DATASETS["contracts-performance-evidence"]}])
+        active = self.scratch / "active"
+        self.assertEqual(json.loads((active / MANIFEST).read_text(encoding="utf-8"))["marker"], "refreshed-1")
+
+    def test_saved_work_survives_a_failure_and_goes_once_published(self) -> None:
+        for argv in (["init", "-q"], ["commit", "-q", "--allow-empty", "-m", "one"]):
+            subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t", *argv], cwd=self.workspace, check=True)
+        runs = self.workspace.with_name("staging-run-progress")
+        self.run_id = "run-1"
+        saved = runs / "run-1/r2_gap_refresh/finished"
+
+        def work(cwd):
+            for name in assets.OPTIONAL_REFRESH_DATASETS:
+                (saved / name).mkdir(parents=True, exist_ok=True)
+        self.during_refresh = work
+        self._partial(performance="unfinished", procurement="unfinished")
+        with self.assertRaises(Failure):
+            self._refresh()
+        self.during_refresh, self.retry = None, 1
+        self._partial(performance="unfinished")
+        with self.assertRaises(Failure):
+            self._refresh()
+        self.assertEqual({path.name for path in saved.iterdir()}, {"contracts-performance-evidence"})
+        ran = next(c for c in self.commands if "--run-due" in c)
+        self.assertEqual(_flag(ran, "--progress-dir"), str(saved.parent))
+        self.assertEqual(len(_flag(ran, "--progress-revision")), 40)
+        # The next scheduled run has its own place, and a run that built since ends the reuse.
+        self.run_id, self.retry = "run-2", 0
+        with self.assertRaises(Failure):
+            self._refresh()
+        self.assertEqual(_flag(self.commands[-1] if "--run-due" in self.commands[-1] else [
+            c for c in self.commands if "--run-due" in c][-1], "--progress-dir"), str(runs / "run-2/r2_gap_refresh"))
+        (runs / "last-builder").write_text("run-3", encoding="utf-8")
+        self.run_id, self.retry = "run-1", 1
+        with self.assertRaises(Failure):
+            self._refresh()
+        self.assertFalse(saved.exists())
+
+    def test_an_earlier_attempts_journal_does_not_explain_this_failure(self) -> None:
+        progress = self.scratch / assets.OPTIONAL_REFRESH_PROGRESS
+        progress.mkdir(parents=True)
+        (progress / "run.json").write_text(json.dumps({"commands": [
+            {"command": ["node", "tools/yesterday.mjs"], "status": "failed", "exit_code": 1},
+        ]}), encoding="utf-8")
+
+        def refuse(cwd):
+            raise StepCommandError(StepResult(
+                ["node", "tools/first_class_refresh.mjs"], 1, 0.1, "", "Error: invalid first-class refresh contracts"))
+        self.during_refresh = refuse
+        with self.assertRaises(Failure) as raised:
+            self._refresh()
+        self.assertNotIn("yesterday", raised.exception.description)
+        self.assertIn("first_class_refresh.mjs", raised.exception.description)
+
+    def test_a_refresh_that_was_stopped_names_the_command_it_was_in(self) -> None:
+        def stopped(cwd):
+            progress = self.scratch / assets.OPTIONAL_REFRESH_PROGRESS
+            progress.mkdir(parents=True, exist_ok=True)
+            log = progress / "02-read.log"
+            log.write_text("reading file 41 of 616\n", encoding="utf-8")
+            (progress / "run.json").write_text(json.dumps({"commands": [
+                {"command": ["node", "tools/list.mjs"], "status": "succeeded", "started_at": "2026-12-22T23:30:00.000Z"},
+                {"command": ["node", "tools/read.mjs"], "status": "running", "started_at": "2026-12-22T23:31:00.000Z", "log": str(log)},
+            ]}), encoding="utf-8")
+            raise StepTimeout(["node", "tools/first_class_refresh.mjs"], 3600, "", "")
+        self.during_refresh = stopped
+        with self.assertRaises(Failure) as raised:
+            self._refresh()
+        self.assertIn("tools/read.mjs was still running, started 2026-12-22T23:31:00.000Z", raised.exception.description)
+        self.assertIn("file 41 of 616", raised.exception.metadata["output_tail"].value)
 
     def test_the_published_step_names_the_document_reader_the_refresh_used(self) -> None:
         self.document_summary = {"document_reader": {"name": "outside-reader", "version": "4", "source": "external"}}
