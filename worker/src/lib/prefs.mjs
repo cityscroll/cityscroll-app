@@ -10,6 +10,7 @@ import { normalizeEmail, FREQS, SUPPORTED_LANGS } from "./subscriptions.mjs";
 import { admitTextQuery, admitWatchJudge, publicWatchFilter, sanitize } from "./filter.mjs";
 import { describeFilter } from "./confirm_email.mjs";
 import { stampWatchQueryRevision } from "./watch_query_revision.mjs";
+import { canonicalWatchJudge } from "./watch_row_judge.mjs";
 import { parseTextQueryControlParams, watchFilterFromTextQueryControls } from "../../../site/watch_text_query_ui.mjs";
 
 export const PREFS_SCOPE = "prefs";
@@ -45,23 +46,130 @@ export function isPrefsPayload(payload) {
  * Shape one SUBS record for the preference center (no secrets).
  * key is required for edit/delete actions.
  */
+function wholeNumber(value) {
+  if (typeof value === "number") return value;
+  if (typeof value === "string" && /^-?\d+$/.test(value.trim())) return Number(value.trim());
+  return value;
+}
+
+function pushTrimmed(parts, index, out) {
+  if (index >= parts.length) return;
+  const trimmed = String(parts[index] ?? "").trim();
+  if (trimmed) out.push(trimmed);
+}
+
+function commaList(value) {
+  if (Array.isArray(value)) return value;
+  const parts = String(value ?? "").split(",");
+  const out = [];
+  pushTrimmed(parts, 0, out);
+  pushTrimmed(parts, 1, out);
+  pushTrimmed(parts, 2, out);
+  pushTrimmed(parts, 3, out);
+  pushTrimmed(parts, 4, out);
+  pushTrimmed(parts, 5, out);
+  pushTrimmed(parts, 6, out);
+  pushTrimmed(parts, 7, out);
+  pushTrimmed(parts, 8, out);
+  pushTrimmed(parts, 9, out);
+  pushTrimmed(parts, 10, out);
+  pushTrimmed(parts, 11, out);
+  pushTrimmed(parts, 12, out);
+  pushTrimmed(parts, 13, out);
+  pushTrimmed(parts, 14, out);
+  pushTrimmed(parts, 15, out);
+  pushTrimmed(parts, 16, out);
+  pushTrimmed(parts, 17, out);
+  pushTrimmed(parts, 18, out);
+  pushTrimmed(parts, 19, out);
+  return out;
+}
+
+/** Fold company-answer form fields into a preference patch. */
+export function withCompanyAnswerPatch(patch, body = {}) {
+  const next = { ...patch, filter: patch.filter ? { ...patch.filter } : patch.filter };
+  if (body.company_answers === "all") {
+    next.omitCompanyAnswers = true;
+    return next;
+  }
+  if (body.ca_floor != null || body.ca_work != null || body.ca_places != null || body.ca_days != null
+    || body.ca_priority_work != null || body.ca_priority_response != null || body.ca_priority_location != null
+    || body.ca_priority_mwbe != null || body.ca_certification != null || body.ca_categories != null) {
+    next.filter = { ...(next.filter || {}), judge: companyAnswersFromForm(body) };
+  }
+  return next;
+}
+
+/** Plain-language view of stored company answers. Null when the watch has none. */
+export function companyAnswersView(judge) {
+  const canonical = canonicalWatchJudge(judge);
+  if (!canonical) return null;
+  const { floor, profile } = canonical;
+  const certification = profile.certification == null
+    ? "Not stated"
+    : profile.certification === "yes"
+      ? "Certified"
+      : profile.certification === "applying"
+        ? "Applying"
+        : "Not certified";
+  return {
+    canonical,
+    fitLine: floor === "strong"
+      ? "Sends Strong fits."
+      : "Sends Possible fits and Strong fits.",
+    lines: [
+      ["Work", profile.work || "None"],
+      ["Places", profile.places.length ? profile.places.join(", ") : "None"],
+      ["Response days", String(profile.days)],
+      ["Priorities", `Work ${profile.priorities.work}, Response time ${profile.priorities.response}, Location ${profile.priorities.location}, M/WBE certification ${profile.priorities.mwbe}`],
+      ["Certification", certification],
+      ["City categories", profile.categories.length ? profile.categories.join(", ") : "None"],
+    ],
+  };
+}
+
+export function companyAnswersFromForm(body = {}) {
+  const certification = body.ca_certification == null || body.ca_certification === "" || body.ca_certification === "none"
+    ? null
+    : body.ca_certification;
+  return {
+    floor: body.ca_floor,
+    profile: {
+      work: typeof body.ca_work === "string" ? body.ca_work : "",
+      places: commaList(body.ca_places),
+      days: wholeNumber(body.ca_days),
+      priorities: {
+        work: wholeNumber(body.ca_priority_work),
+        response: wholeNumber(body.ca_priority_response),
+        location: wholeNumber(body.ca_priority_location),
+        mwbe: wholeNumber(body.ca_priority_mwbe),
+      },
+      certification,
+      categories: commaList(body.ca_categories),
+    },
+  };
+}
+
 export function toPrefsWatchRow(sub, key) {
   if (!sub || typeof sub !== "object") return null;
   const k = key || sub.key || null;
   if (!k) return null;
   const lens = sub.lens || null;
   const filter = sub.filter || {};
-  return {
+  const companyAnswers = canonicalWatchJudge(filter.judge);
+  const row = {
     key: k,
     lens,
     filter: publicWatchFilter(filter),
-    query: describeFilter(lens, filter),
+    query: describeFilter(lens, publicWatchFilter(filter)),
     freq: FREQS.includes(sub.freq) ? sub.freq : "daily",
     lang: SUPPORTED_LANGS.includes(sub.lang) ? sub.lang : "en",
     paused: !!sub.paused,
     createdAt: sub.createdAt || null,
     channel: sub.channel || "email",
   };
+  if (companyAnswers) row.companyAnswers = companyAnswers;
+  return row;
 }
 
 /**
@@ -84,7 +192,8 @@ export function applyWatchPatch(record, patch = {}) {
   if (patch.lang != null) {
     next.lang = SUPPORTED_LANGS.includes(patch.lang) ? patch.lang : "en";
   }
-  if (patch.filter != null && typeof patch.filter === "object") {
+  const omitCompanyAnswers = patch.omitCompanyAnswers === true;
+  if ((patch.filter != null && typeof patch.filter === "object") || omitCompanyAnswers) {
     const lens = next.lens;
     if (!lens) return { ok: false, reason: "bad-lens" };
     // Merge into existing filter so partial keyword edits work, then sanitize.
@@ -92,7 +201,9 @@ export function applyWatchPatch(record, patch = {}) {
     // watch) must pass admission first: rejecting the patch keeps the prior
     // persisted watch instead of silently dropping the expression — sanitize
     // alone would convert a precise watch into an unfiltered one.
-    const merged = { ...(next.filter || {}), ...patch.filter };
+    // Switching a watch to all search matches removes the stored company answers.
+    const merged = { ...(next.filter || {}), ...(patch.filter || {}) };
+    if (omitCompanyAnswers) delete merged.judge;
     const judge = admitWatchJudge(lens, merged);
     if (!judge.ok) return judge;
     const admission = admitTextQuery(lens, merged);
@@ -111,7 +222,7 @@ export function applyWatchPatch(record, patch = {}) {
     else delete next.filter.text_query;
   }
   let queryRevisionChanged = false;
-  if (patch.filter != null || Array.isArray(patch.keywords)) {
+  if (patch.filter != null || omitCompanyAnswers || Array.isArray(patch.keywords)) {
     const stamped = stampWatchQueryRevision(next);
     Object.assign(next, { query_revision: stamped.record.query_revision });
     if (!stamped.record.query_revision) delete next.query_revision;

@@ -28,6 +28,8 @@ import {
   toPrefsWatchRow,
   applyWatchPatch,
   parsePrefsAction,
+  companyAnswersView,
+  withCompanyAnswerPatch,
 } from "./lib/prefs.mjs";
 import { cancelOwedItemsForWatch } from "./lib/digest_outbox.mjs";
 import { reconcileWatchOwedMembership } from "./lib/watch_query_revision.mjs";
@@ -113,6 +115,7 @@ export async function handlePrefs(req, env) {
     }
 
     const { action, key, patch } = parsePrefsAction(body);
+    Object.assign(patch, withCompanyAnswerPatch(patch, body));
     const flash = await applyPrefsAction(env, email, action, key, patch);
     const watches = await listWatchesForEmail(env, email);
     const wantsJson = (req.headers.get("accept") || "").includes("application/json")
@@ -429,6 +432,64 @@ async function deleteAllForEmail(env, email) {
   return deleted;
 }
 
+function companyAnswersSection(watch, token, esc) {
+  const view = companyAnswersView(watch.companyAnswers);
+  if (!view) return "";
+  const profile = view.canonical.profile;
+  const certification = profile.certification == null ? "" : profile.certification;
+  const selected = (value) => view.canonical.floor === value ? " selected" : "";
+  const certSelected = (value) => certification === value ? " selected" : "";
+  const item = (pair) => `<li style="margin:0 0 4px"><b>${esc(pair[0])}:</b> ${esc(pair[1])}</li>`;
+  const lines = `${item(view.lines[0])}${item(view.lines[1])}${item(view.lines[2])}${item(view.lines[3])}${item(view.lines[4])}${item(view.lines[5])}`;
+  return `
+      <section data-company-answers="stored" style="margin:0 0 12px;padding:10px 12px;border:1px solid #dde1e7;border-radius:8px;background:#f6f7f9;max-width:100%;overflow-wrap:anywhere">
+    <p style="margin:0 0 6px;font-weight:bold">${esc(view.fitLine)}</p>
+    <ul style="margin:0 0 10px;padding-left:18px">${lines}</ul>
+    <form method="POST" action="" style="margin:0 0 8px">
+      <input type="hidden" name="token" value="${esc(token)}" />
+      <input type="hidden" name="key" value="${esc(watch.key)}" />
+      <input type="hidden" name="action" value="update" />
+      <p style="margin:0 0 8px;font-size:13px;color:#5b6470">Change the company answers kept with this watch.</p>
+      <label style="display:block;font-size:13px;color:#5b6470;margin-bottom:4px">Fits to send</label>
+      <select name="ca_floor" style="max-width:100%;padding:8px;margin-bottom:8px;border:1px solid #dde1e7;border-radius:6px;font:15px system-ui">
+        <option value="possible"${selected("possible")}>Possible fits and Strong fits</option>
+        <option value="strong"${selected("strong")}>Strong fits</option>
+      </select>
+      <label style="display:block;font-size:13px;color:#5b6470;margin-bottom:4px">Work</label>
+      <input name="ca_work" value="${esc(profile.work)}" style="width:100%;box-sizing:border-box;padding:8px;margin-bottom:8px;border:1px solid #dde1e7;border-radius:6px;font:15px system-ui" />
+      <label style="display:block;font-size:13px;color:#5b6470;margin-bottom:4px">Places (comma-separated)</label>
+      <input name="ca_places" value="${esc(profile.places.join(", "))}" style="width:100%;box-sizing:border-box;padding:8px;margin-bottom:8px;border:1px solid #dde1e7;border-radius:6px;font:15px system-ui" />
+      <label style="display:block;font-size:13px;color:#5b6470;margin-bottom:4px">Response days</label>
+      <input name="ca_days" inputmode="numeric" value="${esc(profile.days)}" style="width:100%;box-sizing:border-box;padding:8px;margin-bottom:8px;border:1px solid #dde1e7;border-radius:6px;font:15px system-ui" />
+      <label style="display:block;font-size:13px;color:#5b6470;margin-bottom:4px">Priority: work</label>
+      <input name="ca_priority_work" inputmode="numeric" value="${esc(profile.priorities.work)}" style="width:100%;box-sizing:border-box;padding:8px;margin-bottom:8px;border:1px solid #dde1e7;border-radius:6px;font:15px system-ui" />
+      <label style="display:block;font-size:13px;color:#5b6470;margin-bottom:4px">Priority: response time</label>
+      <input name="ca_priority_response" inputmode="numeric" value="${esc(profile.priorities.response)}" style="width:100%;box-sizing:border-box;padding:8px;margin-bottom:8px;border:1px solid #dde1e7;border-radius:6px;font:15px system-ui" />
+      <label style="display:block;font-size:13px;color:#5b6470;margin-bottom:4px">Priority: location</label>
+      <input name="ca_priority_location" inputmode="numeric" value="${esc(profile.priorities.location)}" style="width:100%;box-sizing:border-box;padding:8px;margin-bottom:8px;border:1px solid #dde1e7;border-radius:6px;font:15px system-ui" />
+      <label style="display:block;font-size:13px;color:#5b6470;margin-bottom:4px">Priority: M/WBE certification</label>
+      <input name="ca_priority_mwbe" inputmode="numeric" value="${esc(profile.priorities.mwbe)}" style="width:100%;box-sizing:border-box;padding:8px;margin-bottom:8px;border:1px solid #dde1e7;border-radius:6px;font:15px system-ui" />
+      <label style="display:block;font-size:13px;color:#5b6470;margin-bottom:4px">Certification</label>
+      <select name="ca_certification" style="max-width:100%;padding:8px;margin-bottom:8px;border:1px solid #dde1e7;border-radius:6px;font:15px system-ui">
+        <option value=""${certSelected("")}>Not stated</option>
+        <option value="yes"${certSelected("yes")}>Certified</option>
+        <option value="applying"${certSelected("applying")}>Applying</option>
+        <option value="no"${certSelected("no")}>Not certified</option>
+      </select>
+      <label style="display:block;font-size:13px;color:#5b6470;margin-bottom:4px">City categories (comma-separated codes)</label>
+      <input name="ca_categories" value="${esc(profile.categories.join(", "))}" style="width:100%;box-sizing:border-box;padding:8px;margin-bottom:8px;border:1px solid #dde1e7;border-radius:6px;font:15px system-ui" />
+      <button type="submit" style="font:600 14px system-ui;background:#1a44e0;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer">Save company answers</button>
+    </form>
+    <form method="POST" action="" style="margin:0">
+      <input type="hidden" name="token" value="${esc(token)}" />
+      <input type="hidden" name="key" value="${esc(watch.key)}" />
+      <input type="hidden" name="action" value="update" />
+      <input type="hidden" name="company_answers" value="all" />
+      <button type="submit" style="font:600 13px system-ui;background:#f6f7f9;border:1px solid #dde1e7;border-radius:6px;padding:6px 12px;cursor:pointer">Send all search matches</button>
+    </form>
+  </section>`;
+}
+
 function prefsHtmlResponse(email, watches, token, flash) {
   const esc = (s) => String(s == null ? "" : s).replace(/[<>&"]/g, (c) =>
     ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
@@ -450,7 +511,7 @@ function prefsHtmlResponse(email, watches, token, flash) {
       : `<span style="color:#2a6">active</span>`;
     return `<div style="border:1px solid #dde1e7;border-radius:10px;padding:14px 16px;margin:0 0 14px;background:#ffffff;text-align:left">
       <div style="font-family:system-ui;font-size:13px;color:#5b6470;margin-bottom:4px">${esc(w.lens || "?")} · ${status} · ${esc(w.freq)}</div>
-      <div style="font-weight:bold;margin-bottom:10px">${esc(w.query)}</div>
+      <div style="font-weight:bold;margin-bottom:10px">${esc(w.query)}</div>${companyAnswersSection(w, token, esc)}
       <form method="POST" action="" style="margin:0 0 8px">
         <input type="hidden" name="token" value="${esc(token)}" />
         <input type="hidden" name="key" value="${esc(w.key)}" />
