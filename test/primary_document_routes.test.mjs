@@ -2017,6 +2017,12 @@ test("bare legacy collection paths 301 redirect to canonical /browse/<domain>/ w
     ["/people/", "/browse/people/"],
     ["/contracts/", "/browse/contracts/"],
     ["/contracts/?mode=award", "/browse/contracts/?mode=award"],
+    ["/meetings/", "/browse/meetings/"],
+    ["/meetings", "/browse/meetings/"],
+    ["/meetings/?when=upcoming", "/browse/meetings/?when=upcoming"],
+    ["/zoning/", "/browse/zoning/"],
+    ["/zoning", "/browse/zoning/"],
+    ["/zoning/?boro=Queens", "/browse/zoning/?boro=Queens"],
     ["/browse/vendors/", "/vendors/"],
     ["/browse/vendors/?q=docgo", "/vendors/?q=docgo"],
   ];
@@ -2028,6 +2034,8 @@ test("bare legacy collection paths 301 redirect to canonical /browse/<domain>/ w
   // Detail routes remain handled directly (not redirected to /browse/...).
   const examDetail = await edgeWorker.fetch(new Request("https://cityscroll.org/exams/6001/"), env);
   assert.notEqual(examDetail.status, 301);
+  const meetingDetail = await edgeWorker.fetch(new Request("https://cityscroll.org/meetings/meeting%3Acity_record%3A20260713006/"), env);
+  assert.notEqual(meetingDetail.status, 301, "a meeting record must stay on its own address");
 
   // Without explicit Pages Functions route includes in site/_routes.json,
   // Cloudflare Pages falls back to static index.html (200) instead of invoking
@@ -2038,7 +2046,7 @@ test("bare legacy collection paths 301 redirect to canonical /browse/<domain>/ w
     if (rule.endsWith("*")) return pathname.startsWith(rule.slice(0, -1));
     return pathname === rule;
   };
-  for (const barePath of ["/land", "/land/", "/rules", "/rules/", "/exams", "/exams/", "/people", "/people/", "/contracts", "/contracts/"]) {
+  for (const barePath of ["/land", "/land/", "/rules", "/rules/", "/exams", "/exams/", "/people", "/people/", "/contracts", "/contracts/", "/meetings", "/meetings/", "/zoning", "/zoning/"]) {
     assert.ok(
       routes.include.some((rule) => matchesRouteRule(barePath, rule)),
       `site/_routes.json must include ${barePath} so Pages invokes pages_edge.mjs`,

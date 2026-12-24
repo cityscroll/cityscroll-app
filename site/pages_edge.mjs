@@ -2569,9 +2569,11 @@ async function handleDefaultLocalHome(request, env, url) {
 
 const BARE_LEGACY_COLLECTION_REDIRECTS = Object.freeze({
   "/land": "/browse/zoning/",
+  "/zoning": "/browse/zoning/",
   "/rules": "/browse/rules/",
   "/exams": "/browse/exams/",
   "/people": "/browse/people/",
+  "/meetings": "/browse/meetings/",
   "/contracts": "/browse/contracts/",
 });
 

@@ -58,6 +58,8 @@
       "/mandates/*",
       "/matters/*",
       "/meeting.ics",
+      "/meetings",
+      "/meetings/",
       "/meetings/*",
       "/notices/*",
       "/officials/*",
@@ -69,7 +71,9 @@
       "/rules",
       "/rules/*",
       "/vendors",
-      "/vendors/*"
+      "/vendors/*",
+      "/zoning",
+      "/zoning/"
     ],
     "pages_worker_literal_paths": []
   },
