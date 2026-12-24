@@ -55,7 +55,7 @@ OCR against its OCR time allowance, and names the reader in its summary as `docu
 | `status`, `reason` | `ok`, `partial`, `failed` or `unsupported`, and why |
 | `page_count`, `pages` | Each page's number, text, method and OCR state; a PDF page also has its text with columns kept |
 | `pdf_text_mode` | For an explicit PDF reading-order request, confirms the mode used. The original decoded text is in each page’s `layout_text`. These modes have separate text-layer cache entries |
-| `tables` | Native tables recovered during the Word read. Other file types can return an empty array |
+| `tables` | Native tables recovered during the Word read, each with `headers` and `rows`. Other file types can return an empty array |
 | `sheets` | Each worksheet's name, visibility, size and cells |
 | `ocr_applied_pages`, `ocr_pending_pages`, `ocr_given_up_pages`, `ocr_label_skipped` | What OCR read, has still to read, stopped trying, or skipped |
 | `counts` | Pages by method, OCR pages not read, and sheets |

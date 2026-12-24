@@ -142,8 +142,18 @@ def relationships(targets: list[tuple[str, str]]) -> str:
     return f'<Relationships xmlns="{PACKAGE}/relationships">{listed}</Relationships>'
 
 
-def docx(paragraphs: list[str]) -> bytes:
-    body = "".join(f"<w:p><w:r><w:t>{text}</w:t></w:r></w:p>" for text in paragraphs)
+def paragraph(text: str) -> str:
+    return f"<w:p><w:r><w:t>{text}</w:t></w:r></w:p>"
+
+
+def word_table(rows: list[list[str]]) -> str:
+    return "<w:tbl>" + "".join(
+        "<w:tr>" + "".join(f"<w:tc>{paragraph(text)}</w:tc>" for text in row) + "</w:tr>" for row in rows
+    ) + "</w:tbl>"
+
+
+def docx(paragraphs: list[str], table: list[list[str]] | None = None) -> bytes:
+    body = "".join(map(paragraph, paragraphs)) + (word_table(table) if table else "")
     return package({
         "[Content_Types].xml": content_types({"/word/document.xml": "wordprocessingml.document.main"}),
         "_rels/.rels": relationships([("officeDocument", "word/document.xml")]),
@@ -204,6 +214,7 @@ def documents() -> dict[str, bytes]:
         # Cut inside the font object: no page survives for any parser to recover.
         "truncated.pdf": text_pdf[:60],
         "document.docx": docx(["CONFORMANCE WORD DELTA", "Second paragraph ECHO."]),
+        "document-with-table.docx": docx(["CONFORMANCE WORD TABLE"], [["Item", "Quantity"], ["KILO", "42"], ["LIMA", "7"]]),
         "workbook.xlsx": xlsx(
             [["Item", "Quantity"], ["FOXTROT", 42], ["GOLF", 7]],
             [["Remark"], ["HOTEL"]],

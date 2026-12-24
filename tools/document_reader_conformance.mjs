@@ -64,7 +64,12 @@ function sheetProblems(sheet, expected, index) {
   return differs(`sheet ${index + 1}`, { name, hidden, rows }, expected);
 }
 
-const EXACT_FIELDS = ["kind", "status", "page_count", "ocr_applied_pages", "ocr_pending_pages"];
+function tableProblems(tables, expected) {
+  const cells = Array.isArray(tables) ? tables.map(({ headers, rows } = {}) => ({ headers, rows })) : tables;
+  return differs("tables", cells, expected);
+}
+
+const EXACT_FIELDS = ["kind", "status", "page_count", "pdf_text_mode", "ocr_applied_pages", "ocr_pending_pages"];
 
 function expectationProblems(reading, expect) {
   const pages = Array.isArray(reading?.pages) ? reading.pages : [];
@@ -77,6 +82,7 @@ function expectationProblems(reading, expect) {
     ...unless(expect.reason !== "stated" || Boolean(reading?.reason), "reason is empty, expected the reader to say why"),
     ...(expect.pages ?? []).flatMap((page) => pageProblems(pages, page)),
     ...(expect.sheets ?? []).flatMap((sheet, index) => sheetProblems(reading?.sheets?.[index], sheet, index)),
+    ...("tables" in expect ? tableProblems(reading?.tables, expect.tables) : []),
   ];
 }
 
