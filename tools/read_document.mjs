@@ -8,12 +8,15 @@ import { readDocument, sheetSummaries } from "../warehouse/lib/document_reader.m
 import { assertOcrBinariesAvailable } from "../warehouse/lib/selective_ocr.mjs";
 
 const USAGE = "Usage: read_document.mjs <file> [--cache-dir <dir>] [--ocr] [--ocr-max-pages N] "
-  + "[--label <text>] [--text]\n--text adds page text and workbook cells.\n--label also applies the low-signal label skip list to OCR.";
+  + "[--label <text>] [--text] [--pdf-text-mode layout|poppler_reading_order|pypdf_reading_order]\n"
+  + "--text adds page text and workbook cells.\n--label also applies the low-signal label skip list to OCR.";
 
 const EXIT_CODES = Object.freeze({ ok: 0, partial: 0, unsupported: 2, failed: 1 });
 
 function parseArgs(argv) {
-  const options = { file: null, cacheDir: null, ocr: false, ocrMaxPages: undefined, label: null, text: false };
+  const options = {
+    file: null, cacheDir: null, ocr: false, ocrMaxPages: undefined, label: null, text: false, pdfTextMode: "layout",
+  };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     const value = argv[index + 1];
@@ -22,6 +25,7 @@ function parseArgs(argv) {
     else if (arg === "--help" || arg === "-h") options.help = true;
     else if (arg === "--cache-dir" && value) options.cacheDir = path.resolve(argv[++index]);
     else if (arg === "--label" && value) options.label = argv[++index];
+    else if (arg === "--pdf-text-mode" && value) options.pdfTextMode = argv[++index];
     else if (arg === "--ocr-max-pages" && value) {
       options.ocrMaxPages = Number(argv[++index]);
       if (!Number.isInteger(options.ocrMaxPages) || options.ocrMaxPages < 0) {
@@ -46,6 +50,7 @@ export async function main(argv = process.argv.slice(2)) {
     fileName: path.basename(options.file),
     label: options.label,
     cacheDir: options.cacheDir,
+    pdfTextMode: options.pdfTextMode,
     ocr: {
       mode: options.ocr ? "flagged" : "off",
       maxNewPages: options.ocrMaxPages,

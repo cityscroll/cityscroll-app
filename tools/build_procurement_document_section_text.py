@@ -3,8 +3,7 @@
 
 Deterministic, zero-LLM extraction:
 - Verifies input PDF bytes match the document row's recorded SHA-256.
-- Extracts page-level UTF-8 text via `pdftotext -layout` (poppler) when available,
-  falling back to `pypdf`, so table columns, single-line headings, and legal
+- Extracts page-level UTF-8 text through the shared document reader, so table columns, single-line headings, and legal
   statute/compound hyphens (`Section 6-129`, `minority-owned`, `NON-RESPONSIVE`)
   are preserved accurately.
 - Detects scanned/image-only pages (e.g. Attachment A/B pages containing an
@@ -22,8 +21,6 @@ from collections import Counter
 import hashlib
 import json
 import re
-import shutil
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -204,92 +201,28 @@ def clean_page_text(text: str, *, preserve_layout: bool = False, reflow: bool = 
     return text
 
 
-def extract_pages_pdftotext(pdf_path: Path) -> tuple[str, list[dict[str, Any]]]:
-    # Use -layout so Poppler preserves columns, single-line headings, and real hyphens.
-    raw = subprocess.check_output(
-        ["pdftotext", "-layout", str(pdf_path), "-"],
-        text=True,
-        errors="replace",
-    )
-    parts = raw.split("\x0c")
-    if parts and parts[-1].strip() == "":
-        parts = parts[:-1]
+def extract_pages_with_reader(pdf_path: Path, *, prefer_pypdf: bool = False) -> tuple[str, list[dict[str, Any]], list[dict[str, Any]], dict[int, int]]:
+    """Page text, outline and image counts from the shared document reader."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "warehouse" / "lib"))
+    from read_document_json import read_local_document
+
+    text_mode = "pypdf_reading_order" if prefer_pypdf else "layout"
+    reading = read_local_document(pdf_path, pdf_text_mode=text_mode)
+    if reading.get("status") in {"failed", "unsupported"}:
+        raise RuntimeError(reading.get("reason") or "document not read")
+    preserve_layout = text_mode != "pypdf_reading_order"
     pages = []
-    for idx, part in enumerate(parts, 1):
-        txt = normalize_pdf_glyphs(part, preserve_layout=True)
-        pages.append({"pdf_page": idx, "raw_layout": txt, "chars": len(txt.strip())})
-    return "pdftotext -layout (poppler)", pages
-
-
-def extract_pages_pypdf(pdf_path: Path) -> tuple[str, list[dict[str, Any]]]:
-    from pypdf import PdfReader  # type: ignore
-    import importlib.metadata
-
-    try:
-        ver = importlib.metadata.version("pypdf")
-    except importlib.metadata.PackageNotFoundError:
-        ver = "unknown"
-    reader = PdfReader(str(pdf_path))
-    pages = []
-    for idx, page in enumerate(reader.pages, 1):
-        txt = normalize_pdf_glyphs(page.extract_text() or "", preserve_layout=False)
-        pages.append({"pdf_page": idx, "raw_layout": txt, "chars": len(txt.strip())})
-    return f"pypdf {ver}", pages
-
-
-def inspect_pdf_structure(pdf_path: Path) -> tuple[list[dict[str, Any]], dict[int, int]]:
-    """Return (non-root outline bookmarks, {pdf_page: embedded_image_count})."""
-    try:
-        from pypdf import PdfReader  # type: ignore
-    except ImportError:
-        return [], {}
-    reader = PdfReader(str(pdf_path))
-
-    # Count XObject /Image entries per page to detect scanned-image attachments.
-    images_by_page: dict[int, int] = {}
-    for pno, page in enumerate(reader.pages, 1):
-        img_count = 0
-        try:
-            res = page.get("/Resources")
-            xobjs = res.get_object().get("/XObject") if res else None
-            if xobjs:
-                for obj in xobjs.get_object().values():
-                    resolved = obj.get_object()
-                    if resolved.get("/Subtype") == "/Image":
-                        # Ignore tiny 1x1 or 2x2 mask artifacts
-                        w = int(resolved.get("/Width", 0) or 0)
-                        h = int(resolved.get("/Height", 0) or 0)
-                        if w >= 50 and h >= 50:
-                            img_count += 1
-        except Exception:  # noqa: BLE001
-            img_count = 0
-        if img_count > 0:
-            images_by_page[pno] = img_count
-
-    bookmarks: list[dict[str, Any]] = []
-
-    def walk(items: Any, depth: int = 0) -> None:
-        for item in items:
-            if isinstance(item, list):
-                walk(item, depth + 1)
-            else:
-                title = re.sub(r"\s+", " ", str(getattr(item, "title", item))).strip()
-                # Ignore merged-PDF filename root nodes (e.g. "Prevailing Wage 26-27 Construction.pdf")
-                if not title or title.lower().endswith(".pdf"):
-                    continue
-                try:
-                    page_num = reader.get_destination_page_number(item) + 1
-                except Exception:  # noqa: BLE001
-                    page_num = None
-                if page_num is not None:
-                    bookmarks.append({"title": title, "pdf_page": page_num, "depth": depth})
-
-    try:
-        walk(reader.outline, 0)
-    except Exception:  # noqa: BLE001
-        bookmarks = []
-
-    return bookmarks, images_by_page
+    for page in reading.get("pages") or []:
+        txt = normalize_pdf_glyphs(str(page.get("layout_text") or ""), preserve_layout=preserve_layout)
+        pages.append({"pdf_page": int(page["page_number"]), "raw_layout": txt, "chars": len(txt.strip())})
+    library = str((reading.get("reader") or {}).get("text_layer") or "")
+    if text_mode == "layout" and library.startswith("pdftotext"):
+        extractor_name = "pdftotext -layout (poppler)"
+    else:
+        extractor_name = library or "document_reader"
+    images = {int(page): int(count) for page, count in (reading.get("page_images") or {}).items()}
+    return extractor_name, pages, list(reading.get("outline") or []), images
 
 
 def canonical_chrome_line(line: str) -> str:
@@ -481,16 +414,14 @@ def build_section_text_publication(
             f"PDF sha256 mismatch for document {doc['document_id']}: expected {expected_sha}, got {actual_sha}"
         )
 
-    if not prefer_pypdf and shutil.which("pdftotext"):
-        extractor_name, all_pages = extract_pages_pdftotext(pdf_path)
-    else:
-        extractor_name, all_pages = extract_pages_pypdf(pdf_path)
+    extractor_name, all_pages, bookmarks, images_by_page = extract_pages_with_reader(
+        pdf_path, prefer_pypdf=prefer_pypdf,
+    )
 
     expected_pages = int(doc.get("page_count") or len(all_pages))
     if len(all_pages) != expected_pages:
         raise ValueError(f"Extracted {len(all_pages)} pages, expected {expected_pages}")
 
-    bookmarks, images_by_page = inspect_pdf_structure(pdf_path)
     doc_headers, doc_footers = detect_running_chrome(all_pages)
 
     anticipated_trades: list[str] = []

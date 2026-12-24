@@ -47,7 +47,7 @@
       },
       "evidence_digest": "3a129654ce878ef1c563443dae355d619e74843003735302e7920b87047c6535",
       "expires_at": "2027-06-30",
-      "code_digest": "6f13a12d55ec96cae74578cf0bcb75094bef4c92f5f20b33a95e35e689da87f0"
+      "code_digest": "f5f37e2591b09f435c4c660b1ae2439f82b359a46365a494782824fe6a3626d7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -388,7 +388,7 @@
         "threshold": 70000,
         "action": "Repeat the offline acquisition and index benchmark when the input exceeds the measured range."
       },
-      "code_digest": "9562e6c73a3a31c0dac960e9d01ebee6dc1a9a4fbca6a95951312bf8ed81f1de"
+      "code_digest": "58189899b8a3b2ccde8b8feb1d04320c20436be5ece801d3e7ece58b08ea5f42"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -674,7 +674,7 @@
       },
       "evidence_digest": "0f1666cccac2046ecf9883e787d67f32975ea248a883dcd3bc4136760202a6d3",
       "expires_at": "2027-12-31",
-      "code_digest": "dc13bfacc662fe96b04b3fd4e6d9c6a704ec573a4d87ac9a404df2f25049936c"
+      "code_digest": "e3bfbb2bc4e3b3ba6112a177ae2ad2f3fda5b4a90c6af31f6f093f2c8e6e57a1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3423,7 +3423,7 @@
       },
       "evidence_digest": "17e326b6c68997518b418da069693e31d045cf453985a734c406ba2fe0ae94ca",
       "expires_at": "2027-12-31",
-      "code_digest": "fe2e68911c879a46754f4c86db8cbb8d535c34983418329e1163a52a00af9f05"
+      "code_digest": "fd09963ffc4c70d4d179bc0c70c601027f8fb155b63a1171e8a05754c6f00578"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3472,7 +3472,7 @@
       },
       "evidence_digest": "671db37c7ef982409e8b5def97ef200512043f3959272d99cb70e81d10c176dd",
       "expires_at": "2027-12-31",
-      "code_digest": "5dd65885bab8b080a67e544260835374ee18dd70ccf1b65e769c5ee44139ce61"
+      "code_digest": "a20471f6fae4dbc27df9221c7162ba433faf25c5405808ea9337e58718ba220b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3521,7 +3521,7 @@
       },
       "evidence_digest": "8ef87878ca2d2b2d40a45691ebfe2f2b15d70f1e132908c029f8104e00859ec1",
       "expires_at": "2027-12-31",
-      "code_digest": "6267108a21afa89119945140081186bf65f3644d305d1a189bc70785535d36cc"
+      "code_digest": "0bdc296f2824bcdcd6e511936ee11e174911c508ffb10fbc07cd5e8dcb32870d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3569,7 +3569,7 @@
       },
       "evidence_digest": "f70267e4fa2d685de6eb1048f430af28d46c43ab3e9da9667d70a17654425107",
       "expires_at": "2027-12-31",
-      "code_digest": "0befac058bf3503574d9e06059c0ff9531da84ee8d036b550411552df62ca131"
+      "code_digest": "45a3f22105c392a4eeb2d41262ee2f9d673ccd6fcc1615de9a2dc42707879c6b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3617,7 +3617,7 @@
       },
       "evidence_digest": "4fce8676be43f50334d1db7454157a5bbb0ee9b2f02aa0adb362c52d5f725b19",
       "expires_at": "2027-12-31",
-      "code_digest": "8e5a02eb9a1f8af012f140910e8a0363bc18a06b3798b9031ef2b35b0f7f8aef"
+      "code_digest": "5202ae14a89d0df111c9b0845f06724491374671dd91e085d8032e46bec79648"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3665,7 +3665,7 @@
       },
       "evidence_digest": "563d91434e36b71fad7df788c8a10631dd608bc4270a55913640b3a316464375",
       "expires_at": "2027-12-31",
-      "code_digest": "e5d1f4d37589146200dae3396c72a790fc70616b8075b3918ad4cfb61fb1927f"
+      "code_digest": "712581f386f190bc64e7ac4151688782ca9e7b1e7913401b6907e38843123842"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4518,7 +4518,7 @@
       },
       "evidence_digest": "0aacbe5e906ae617509c91d2e5f0764c9b76704783fc4b52587df9d3591b8e33",
       "expires_at": "2027-12-31",
-      "code_digest": "4552a160a9e3b9cb13e91bbf60a633cc60e7ffcc78afda9efa85f8151b787fc6"
+      "code_digest": "de3da0eed659907acc240e8ffb8f11c3042f8373abd61d7518a8a10e43180ce7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4566,7 +4566,7 @@
       },
       "evidence_digest": "70a0e8f76dede094ebb2053b5fdc51a5f485a6734069c6fee8e2d8e53eccfbf2",
       "expires_at": "2027-12-31",
-      "code_digest": "c36bcc50b6e5c30c20d530cac089517fee93f6b06bfa1309c518e53c86d34527"
+      "code_digest": "7397a0888a4add28ebffd788424ac9a4065cec844ad5adbb768a62e4fb21e01a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4614,7 +4614,7 @@
       },
       "evidence_digest": "cce93cda6699ce436af9417bb82ab27743c241bba9ca22a6326691dfadbdd13a",
       "expires_at": "2027-12-31",
-      "code_digest": "a353e3e3db1c295206ee6a9f266611f513973b2595b918b31c5707ea01839a39"
+      "code_digest": "788ef6de91b5bcec4821547d9453369291c26572da151316b4bc8a182c90a327"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4662,7 +4662,7 @@
       },
       "evidence_digest": "9b598ff93ad8199d674c08c727913b8359fa8763ac1415779e1b0b42b37782d9",
       "expires_at": "2027-12-31",
-      "code_digest": "8d63e85fa9d6b1217123b063d2184217a2ebc94c512ca5811cbbe4d5ddbf648f"
+      "code_digest": "a1627688777e26a5b80f46fb185a1db0a84904285daf18990757e21c471e0d68"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4710,7 +4710,7 @@
       },
       "evidence_digest": "c3ed150f5d6feeb8231d6f7678d56d6d4d5774ba49aec420ff2f2bbd7c951b75",
       "expires_at": "2027-12-31",
-      "code_digest": "a559178b45259544f45ac5f3f5d29e91a77ce56390b2ece9f81e097b87bdc81b"
+      "code_digest": "4f59ba8a11db9acd6480e6671077eace1b87c32dfd1f31ce9f9f3c7698962293"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4758,7 +4758,7 @@
       },
       "evidence_digest": "2899e516c3fa775feefb48b27e87ee09655844321b1d7e2b607fd3b0df6593e8",
       "expires_at": "2027-12-31",
-      "code_digest": "f54d9d5ce15dc22873ab8d0c6d0935bc3daeff6cf59e6d876c22c7757a1a42b0"
+      "code_digest": "603df5fa4c99ac50312fdac4c2b08f044662a43e45e5392f65f2ab5a13723ee8"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4854,7 +4854,7 @@
       },
       "evidence_digest": "fd78d3a519db261cfdd81b2bea746d1a1936f4ded7166cf6ce83efa577e4f354",
       "expires_at": "2027-12-31",
-      "code_digest": "11991c8982c3303482b1b048d20a0d799e3c03b4a8860ce92e832819573ca8ba"
+      "code_digest": "f9e243e7b829c74efe1a5e88ee2e808baf4f0f46b5963c27ccbf42a0e713c782"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4902,7 +4902,7 @@
       },
       "evidence_digest": "96505d08870f18d7da0ec8139dae4accca9c9c9691d91cf13809a87ff373bc62",
       "expires_at": "2027-12-31",
-      "code_digest": "6bd1d84290a10f4b3bd8105ca790e82fde890b535f50d2f4830fbb3b4e1eaf86"
+      "code_digest": "1b5324eaa370d11bd75614273ca063292664a2686883cddf7f3a13328a1d87ce"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4950,7 +4950,7 @@
       },
       "evidence_digest": "5a1031daa380b387beb066a63329335e2b0132a4bb17c5f8eff32654de11c385",
       "expires_at": "2027-12-31",
-      "code_digest": "f7e7882b1c21d5d1e47140070fee03920cb2f419e6209b40757b561793542e96"
+      "code_digest": "f99b83d8a1f4df02596607ad218b35907b8c9d9984890e21f540c52691fae08c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5704,7 +5704,7 @@
       },
       "evidence_digest": "a8a5a6ec680ca9f63531c2a4fa62ce3c331f6330c453510ae4fbe9355d013ce9",
       "expires_at": "2027-12-31",
-      "code_digest": "764e481d0653e01ccde042c68077c0665168c298dc5cd53b11404c5bc22ea80d"
+      "code_digest": "0a6eadc79674d023057afb9f8bcc13ffb3b2d1cd85fcc34b28fbb0bdab841970"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6614,7 +6614,7 @@
       },
       "evidence_digest": "9f624f40d8790f7aeb2363213d2c91f80e53c7fc84ec578874bb8b43bb3f7d67",
       "expires_at": "2027-12-31",
-      "code_digest": "a1a119d56e82a4b909390b9b16c6a5a9b824a2a5cf074cdfea010bf1fd94dd77"
+      "code_digest": "f330728ef2f0ce0fe7e6b35d6db0459c74375b56aabebb093bcdd265d7afe39b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -7347,6 +7347,321 @@
       "expires_at": "2027-06-30",
       "evidence_digest": "bf7cd48658370bfce89d12099b5c386d1abce365464f597c1bfa8ff52f1f157c",
       "code_digest": "f06945791065ed55368e499aafdbed4443d07fb992e9637e5ea18bcc8360bc48"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_mta_plan_holders.mjs",
+      "symbol": "buildFromRetained",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_documents": 34,
+        "unit": "retained plan-holder listing PDFs"
+      },
+      "budget": {
+        "value": 6000,
+        "unit": "ms"
+      },
+      "rationale": "Rebuilding the retained plan-holder listings reads 34 text-layer PDFs through the shared reader. Five runs after a warm-up had a median of about 3.5 seconds.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "49797174d2c2a3506a9ab6f476f65d5061de8440fff68524dab53b5cc8fba978",
+          "revisions": {
+            "candidate": "shared-reader"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 25667,
+            "unit": "KiB RSS after one rebuild"
+          },
+          "samples": [
+            2858.4445,
+            3575.7252499999995,
+            3039.383915999999,
+            4133.887624999999,
+            3518.1880409999976
+          ],
+          "median": 3518.1880409999976
+        }
+      },
+      "evidence_digest": "a03ca84f9e9f7dd2ae207d0af9ce1fd2cf516d9771b11b35fe4c1943c3c39bfc",
+      "expires_at": "2027-12-31",
+      "code_digest": "74ae9a42e6af5ca91716423ecf7fd8f5fd5ded3768c69d2c314a6e4ddd19b2bc"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_procurement_document_section_text.py",
+      "symbol": "<module>",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_pages": 8,
+        "unit": "pages of one retained listing PDF"
+      },
+      "budget": {
+        "value": 900,
+        "unit": "ms"
+      },
+      "rationale": "Section text asks the shared reader for one document at a time. Five reads of a retained listing after a warm-up had a median near 207 ms, with one slower sample under a second.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "ed7b4032374c961f9880bde45cc64f5ddbda8b0358c93cf4784ae6a4d5c4b371",
+          "revisions": {
+            "candidate": "shared-reader"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 32,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            202.5797920068726,
+            204.1225420543924,
+            206.62937499582767,
+            659.9965000059456,
+            216.18112502619624
+          ],
+          "median": 206.62937499582767
+        }
+      },
+      "evidence_digest": "09cf52f1f3e694627f2af13e8b96859c25ae5e12f81fb2a0a018745249162cee",
+      "expires_at": "2027-12-31",
+      "code_digest": "e462f880dd78e67429d532cd7b9a5014b7fc80bc1e71ec9c6c401689cddc4001"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/ibo_fiscal_history.py",
+      "symbol": "<module>",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_workbooks": 2,
+        "unit": "retained IBO fiscal workbooks in the fixture manifest"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "The fixture ingest reads both retained workbooks and writes the observation file. Five runs after a warm-up had a median near 105 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "24dcf2d3c0978f913801ba189cd9b7df12d6a3263fdae935693c2d4c03778a14",
+          "revisions": {
+            "candidate": "shared-reader"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 26,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            104.18099991511554,
+            105.52354191895574,
+            106.1135409399867,
+            104.85249990597367,
+            104.66420801822096
+          ],
+          "median": 104.85249990597367
+        }
+      },
+      "evidence_digest": "4493a585a8e0f8159ed99450886496ff243e5f4df1a8e302915b09dbf4939744",
+      "expires_at": "2027-12-31",
+      "code_digest": "0523193e246aa4df9b123c344f9e96a90aba19b18ede5052adf64b9d37cd3852"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/seqra_document_page_extract.py",
+      "symbol": "_pdf_outline",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_bytes": 20000000,
+        "unit": "bytes of one PDF"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Outline titles are collected while the shared reader already opens the PDF. Five reads of an 8 KB retained listing after a warm-up stayed under a tenth of a millisecond.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "52d9e3b0b0c5e47e3817b95045c3291d0c68a5d7c1656a2b6048f3176a46aa9e",
+          "revisions": {
+            "candidate": "shared-reader"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 24,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            0.04979199729859829,
+            0.04225003067404032,
+            0.04004104994237423,
+            0.03925000783056021,
+            0.038665952160954475
+          ],
+          "median": 0.04004104994237423
+        }
+      },
+      "evidence_digest": "4ebd22ef31c81dad69504c26b2dc4aa750dca38f5ca58638ecde66ea00f1f9f0",
+      "expires_at": "2027-12-31",
+      "code_digest": "e8f1361f773dbe460b6491b230816da7ee4cd4c540a535e671e20ec89c6224f6"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/xlsx_cells.py",
+      "symbol": "_read_comments",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_sheets": 3,
+        "unit": "sheets of one retained IBO workbook"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "Opening one retained IBO workbook runs the comment, sheet-path and cell reads together. Five opens after a warm-up had a median under a third of a millisecond.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2a8a5705531514cc553cf7b083ca645e7238173d416a046a7efc6221178f42f1",
+          "revisions": {
+            "candidate": "shared-reader"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 26,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            0.3486670320853591,
+            0.3145410446450114,
+            0.30858302488923073,
+            0.30162499751895666,
+            0.30208402313292027
+          ],
+          "median": 0.30858302488923073
+        }
+      },
+      "evidence_digest": "0c831b253d22dd8f3dc7eb2cbfe37abca7a9f33e0a4dcddbf3e81a13708c629d",
+      "expires_at": "2027-12-31",
+      "code_digest": "49c5245b9e59f45d7a584e70564aec05df3e56032ff734880cf4db800d90b773"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/xlsx_cells.py",
+      "symbol": "_read_sheet_paths",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_sheets": 3,
+        "unit": "sheets of one retained IBO workbook"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "Opening one retained IBO workbook runs the comment, sheet-path and cell reads together. Five opens after a warm-up had a median under a third of a millisecond.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2a8a5705531514cc553cf7b083ca645e7238173d416a046a7efc6221178f42f1",
+          "revisions": {
+            "candidate": "shared-reader"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 26,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            0.3486670320853591,
+            0.3145410446450114,
+            0.30858302488923073,
+            0.30162499751895666,
+            0.30208402313292027
+          ],
+          "median": 0.30858302488923073
+        }
+      },
+      "evidence_digest": "0c831b253d22dd8f3dc7eb2cbfe37abca7a9f33e0a4dcddbf3e81a13708c629d",
+      "expires_at": "2027-12-31",
+      "code_digest": "839f61dad5a882597dbfbe1edea152d0fe93d8b477cf5b6d6be3feaa04a4ce72"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/xlsx_cells.py",
+      "symbol": "_read_sheet",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_sheets": 3,
+        "unit": "sheets of one retained IBO workbook"
+      },
+      "budget": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "rationale": "Opening one retained IBO workbook runs the comment, sheet-path and cell reads together. Five opens after a warm-up had a median under a third of a millisecond.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2a8a5705531514cc553cf7b083ca645e7238173d416a046a7efc6221178f42f1",
+          "revisions": {
+            "candidate": "shared-reader"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 26,
+            "unit": "MB RSS"
+          },
+          "samples": [
+            0.3486670320853591,
+            0.3145410446450114,
+            0.30858302488923073,
+            0.30162499751895666,
+            0.30208402313292027
+          ],
+          "median": 0.30858302488923073
+        }
+      },
+      "evidence_digest": "0c831b253d22dd8f3dc7eb2cbfe37abca7a9f33e0a4dcddbf3e81a13708c629d",
+      "expires_at": "2027-12-31",
+      "code_digest": "6d330629a139c97eb6119882b1f95da6267a99ea979770c576290e3f72f3ff81"
     }
   ]
 }

@@ -1,9 +1,7 @@
 """Read and materialize the NYC IBO Fiscal History XLSX workbooks.
 
-The workbooks are the source artifact.  This module deliberately uses only the
-XLSX zip/XML format from the Python standard library so that an ingestion run
-does not depend on a spreadsheet application's guesses about headers, merged
-cells, or number formats.
+The workbooks are the source artifact. Cell text, coordinates and comments come
+from the shared workbook reader, which keeps the stored characters.
 
 The parser is intentionally strict at the structural boundary and conservative
 at the identity boundary:
@@ -21,18 +19,12 @@ import json
 import re
 import subprocess
 import sys
-import zipfile
-from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any, Iterable
-from xml.etree import ElementTree as ET
 
+from xlsx_cells import Cell, Workbook, WorkbookStructureError
 
-MAIN_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
-REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
-PKG_REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
-NS = {"m": MAIN_NS, "r": REL_NS}
 YEAR_COLUMNS = tuple(
     # Excel columns B through AR, the 43 fiscal years in the current IBO files.
     [
@@ -81,30 +73,6 @@ YEAR_COLUMNS = tuple(
         "AR",
     ]
 )
-
-
-class WorkbookStructureError(ValueError):
-    """Raised when a publisher workbook no longer matches its source contract."""
-
-
-@dataclass(frozen=True)
-class Cell:
-    ref: str
-    raw_value: str | None
-    has_value: bool
-    comment: str | None = None
-
-
-def _text(node: ET.Element | None) -> str:
-    if node is None:
-        return ""
-    return "".join(node.itertext())
-
-
-def _xml_unescape(value: str) -> str:
-    # ElementTree already decodes XML entities.  This helper is used only for
-    # text coming from the small relationship/metadata attribute parser.
-    return value.replace("&apos;", "'").replace("&quot;", '"').replace("&amp;", "&")
 
 
 def _normal_label(value: str | None) -> str:
@@ -157,116 +125,6 @@ def _decimal_number(raw: str, *, coordinate: str) -> tuple[float | None, str, li
     value = value.quantize(Decimal("0.001"), rounding=ROUND_HALF_UP)
     return float(value), "value", markers
 
-
-class Workbook:
-    """Small, deterministic reader for the workbook subset used by IBO."""
-
-    def __init__(self, path: Path):
-        self.path = path
-        try:
-            self.archive = zipfile.ZipFile(path)
-        except (OSError, zipfile.BadZipFile) as exc:
-            raise WorkbookStructureError(f"cannot read XLSX {path}: {exc}") from exc
-        self.shared_strings = self._read_shared_strings()
-        self.comments = self._read_comments()
-        self.sheet_paths = self._read_sheet_paths()
-        self.sheets = {name: self._read_sheet(name, target) for name, target in self.sheet_paths.items()}
-
-    def close(self) -> None:
-        self.archive.close()
-
-    def __enter__(self) -> "Workbook":
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        self.close()
-
-    def _read_shared_strings(self) -> list[str]:
-        if "xl/sharedStrings.xml" not in self.archive.namelist():
-            return []
-        root = ET.fromstring(self.archive.read("xl/sharedStrings.xml"))
-        return [_text(item) for item in root.findall("m:si", NS)]
-
-    def _read_comments(self) -> dict[str, str]:
-        comments: dict[str, str] = {}
-        for name in self.archive.namelist():
-            if not name.startswith("xl/comments") or not name.endswith(".xml"):
-                continue
-            root = ET.fromstring(self.archive.read(name))
-            for comment in root.findall(".//m:comment", NS):
-                ref = comment.attrib.get("ref")
-                if ref:
-                    comments[ref] = _text(comment.find("m:text", NS)).strip()
-        return comments
-
-    def _read_sheet_paths(self) -> dict[str, str]:
-        workbook = ET.fromstring(self.archive.read("xl/workbook.xml"))
-        relationships = ET.fromstring(self.archive.read("xl/_rels/workbook.xml.rels"))
-        relation_targets = {
-            item.attrib["Id"]: item.attrib["Target"] for item in relationships.findall(
-                "{" + PKG_REL_NS + "}Relationship"
-            )
-        }
-        paths: dict[str, str] = {}
-        for sheet in workbook.findall("m:sheets/m:sheet", NS):
-            name = sheet.attrib.get("name", "")
-            relation_id = sheet.attrib.get("{" + REL_NS + "}id")
-            target = relation_targets.get(relation_id or "")
-            if not name or not target:
-                raise WorkbookStructureError(f"invalid sheet relationship in {self.path}")
-            target = target.lstrip("/")
-            if not target.startswith("xl/"):
-                target = "xl/" + target
-            paths[name] = target
-        return paths
-
-    def _read_sheet(self, name: str, target: str) -> dict[int, dict[str, Cell]]:
-        try:
-            root = ET.fromstring(self.archive.read(target))
-        except KeyError as exc:
-            raise WorkbookStructureError(f"sheet {name!r} target missing: {target}") from exc
-        rows: dict[int, dict[str, Cell]] = {}
-        for row in root.findall(".//m:row", NS):
-            row_number = int(row.attrib.get("r", "0"))
-            if row_number <= 0:
-                raise WorkbookStructureError(f"invalid row number in sheet {name!r}")
-            parsed: dict[str, Cell] = {}
-            for cell in row.findall("m:c", NS):
-                ref = cell.attrib.get("r", "")
-                if not ref:
-                    raise WorkbookStructureError(f"cell without reference in sheet {name!r} row {row_number}")
-                value_node = cell.find("m:v", NS)
-                cell_type = cell.attrib.get("t")
-                if cell_type == "s" and value_node is not None and value_node.text:
-                    index = int(value_node.text)
-                    if index < 0 or index >= len(self.shared_strings):
-                        raise WorkbookStructureError(f"shared string index out of range at {name}!{ref}")
-                    raw_value: str | None = self.shared_strings[index]
-                    has_value = True
-                elif cell_type == "inlineStr":
-                    raw_value = _text(cell.find("m:is", NS))
-                    has_value = True
-                elif value_node is not None and value_node.text is not None:
-                    raw_value = value_node.text
-                    has_value = True
-                else:
-                    raw_value = None
-                    has_value = False
-                parsed[ref] = Cell(ref, raw_value, has_value, self.comments.get(ref))
-            rows[row_number] = parsed
-        return rows
-
-    def sheet(self, name: str) -> dict[int, dict[str, Cell]]:
-        if name not in self.sheets:
-            raise WorkbookStructureError(
-                f"expected sheet {name!r} missing from {self.path.name}; found {sorted(self.sheets)}"
-            )
-        return self.sheets[name]
-
-    def cell(self, sheet_name: str, ref: str) -> Cell:
-        return self.sheet(sheet_name).get(int(re.search(r"\d+", ref).group(0)), {}).get(
-            ref, Cell(ref, None, False)
-        )
 
 
 def _cell_label(sheet: dict[int, dict[str, Cell]], row: int, column: str = "A") -> str:

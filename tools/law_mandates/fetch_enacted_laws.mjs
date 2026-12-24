@@ -1,7 +1,10 @@
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { join } from "node:path";
+
+import { readDocument } from "../../warehouse/lib/document_reader.mjs";
+import { layoutTextFromReading } from "../lib/pdf_calendar_text.mjs";
 
 import {
   fetchLegistarMatter,
@@ -89,8 +92,9 @@ export function primaryLawAttachment(attachments = []) {
 
 const ATTACHMENT_DECODE_TIMEOUT_MS = 60_000;
 
-function decodeAttachmentBytes(data, kind) {
-  const decodeWithTextutil = () => {
+async function decodeAttachmentBytes(data, kind) {
+  if (kind === "doc" || (kind === "docx" && data.length > 5_000_000)) {
+    // Legacy Word, and a DOCX past the reader's size limit. The reader reports legacy Office as unsupported.
     const result = spawnSync("textutil", ["-convert", "txt", "-stdout", "-stdin"], {
       input: data,
       encoding: "buffer",
@@ -101,29 +105,12 @@ function decodeAttachmentBytes(data, kind) {
     if (result.error?.code === "ETIMEDOUT" || result.signal) return null;
     if (result.status === 0 && result.stdout.length) return result.stdout.toString("utf8").trim().slice(0, 120_000) || null;
     return null;
-  };
-  if (kind === "doc") return decodeWithTextutil();
-  if (kind === "docx" && data.length > 5_000_000) return decodeWithTextutil();
-  const extractor = resolve(dirname(new URL(import.meta.url).pathname), "../../warehouse/lib/attachment_text_extract.py");
-  const runPython = (extractKind) => {
-    const result = spawnSync("python3", [extractor, "--kind", extractKind], {
-      input: data,
-      encoding: "buffer",
-      maxBuffer: 5_200_000,
-      timeout: ATTACHMENT_DECODE_TIMEOUT_MS,
-      killSignal: "SIGKILL",
-    });
-    if (result.error?.code === "ETIMEDOUT" || result.signal) return null;
-    if (result.status !== 0) return null;
-    try {
-      const payload = JSON.parse(result.stdout.toString("utf8"));
-      return payload.status === "ok" && payload.text ? String(payload.text) : null;
-    } catch {
-      return null;
-    }
-  };
-  if (kind === "docx" && data.length <= 5_000_000) return runPython(kind);
-  return runPython(kind);
+  }
+  const reading = await readDocument({ bytes: data, ocr: { mode: "off" } });
+  if (reading.status === "failed" || reading.status === "unsupported") return null;
+  const text = reading.kind === "pdf" ? layoutTextFromReading(reading) : reading.pages.map((page) => page.text).join("\n\n");
+  const trimmed = String(text || "").trim().slice(0, 120_000);
+  return trimmed || null;
 }
 
 export async function fetchAttachmentText(attachment, fetchImpl = fetch) {

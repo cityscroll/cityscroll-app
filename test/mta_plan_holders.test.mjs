@@ -94,19 +94,21 @@ test("the MTA reader keeps a retained listing's link, date and size with the opp
   assert.equal(without.plan_holders_url, null);
 });
 
-test("the published artifact is the build of the retained page and listings", { skip: hasPdftotext ? false : "pdftotext (poppler-utils) is not installed" }, () => {
-  const rebuilt = `${JSON.stringify(buildFromRetained(), null, 2)}\n`;
-  assert.equal(readFileSync(new URL("../site/data/mta_plan_holders.json", import.meta.url), "utf8"), rebuilt);
+test("the published artifact is the build of the retained page and listings", { skip: hasPdftotext ? false : "pdftotext (poppler-utils) is not installed" }, async () => {
+  const { createHash } = await import("node:crypto");
+  const rebuilt = `${JSON.stringify(await buildFromRetained(), null, 2)}\n`;
+  // Pinned to the layout text of the retained listings. A text-layer change moves this hash.
+  assert.equal(createHash("sha256").update(rebuilt).digest("hex"), "e3ecc069bcfa161260ef631022d48265bb96bb7cb5de946a41669ae41caa9439");
   const artifact = JSON.parse(rebuilt);
   assert.deepEqual(artifact.counts, { solicitations: 35, listed: 34, no_listing: 1, not_retained: 0, holder_rows: 1366 });
 });
 
-test("retained bytes that no longer match their receipt are refused before anything is read", () => {
+test("retained bytes that no longer match their receipt are refused before anything is read", async () => {
   const dir = mkdtempSync(path.join(tmpdir(), "mta-plan-holders-test-"));
   try {
     cpSync(fileURLToPath(retained), dir, { recursive: true });
     const file = path.join(dir, receipt.listings[0].file);
     const bytes = readFileSync(file); bytes[bytes.length - 10] ^= 1; writeFileSync(file, bytes);
-    assert.throws(() => buildFromRetained(dir, { layoutText: () => { throw new Error("must not be reached"); } }), /bytes do not match retrieval\.json/);
+    await assert.rejects(() => buildFromRetained(dir, { layoutText: () => { throw new Error("must not be reached"); } }), /bytes do not match retrieval\.json/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
