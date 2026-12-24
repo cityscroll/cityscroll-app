@@ -11,7 +11,6 @@
 import { signToken, verifyToken } from "optin-token";
 import { htmlPage } from "./lib/confirm_email.mjs";
 import { describeFilter } from "./lib/confirm_email.mjs";
-import { textQueryControlsHtml } from "../../site/watch_text_query_ui.mjs";
 import { overActorLimit } from "./lib/meter.mjs";
 import { normalizeEmail, redactEmail, ensureSubscriptionIdentity, emailSubIndexKey } from "./lib/subscriptions.mjs";
 import { appendWatchLog, updateDetail, watchLabel, watchSnapshot } from "./lib/watchlog.mjs";
@@ -28,6 +27,8 @@ import {
   toPrefsWatchRow,
   applyWatchPatch,
   parsePrefsAction,
+  prefsHtmlResponse,
+  withCompanyAnswerPatch,
 } from "./lib/prefs.mjs";
 import { cancelOwedItemsForWatch } from "./lib/digest_outbox.mjs";
 import { reconcileWatchOwedMembership } from "./lib/watch_query_revision.mjs";
@@ -113,6 +114,7 @@ export async function handlePrefs(req, env) {
     }
 
     const { action, key, patch } = parsePrefsAction(body);
+    Object.assign(patch, withCompanyAnswerPatch(patch, body));
     const flash = await applyPrefsAction(env, email, action, key, patch);
     const watches = await listWatchesForEmail(env, email);
     const wantsJson = (req.headers.get("accept") || "").includes("application/json")
@@ -427,88 +429,6 @@ async function deleteAllForEmail(env, email) {
     await clearEmailSubIndex(env, want);
   } catch { /* partial */ }
   return deleted;
-}
-
-function prefsHtmlResponse(email, watches, token, flash) {
-  const esc = (s) => String(s == null ? "" : s).replace(/[<>&"]/g, (c) =>
-    ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
-  const flashHtml = flash
-    ? `<p style="padding:10px 12px;border-radius:8px;background:${flash.error ? "#fdeaec" : "#e7f4ec"};color:#12181f">${esc(flash.error || flash.message)}</p>`
-    : "";
-  const rows = (watches || []).map((w) => {
-    const submitted = flash?.key === w.key ? flash.submitted : null;
-    const submittedKeywords = submitted?.keywords
-      ? (Array.isArray(submitted.keywords) ? submitted.keywords.join(", ") : String(submitted.keywords))
-      : (typeof submitted?.filter?.keywords === "string" ? submitted.filter.keywords : (
-        Array.isArray(submitted?.filter?.keywords) ? submitted.filter.keywords.join(", ") : null
-      ));
-    const kw = submittedKeywords != null
-      ? submittedKeywords
-      : (Array.isArray(w.filter?.keywords) ? w.filter.keywords.join(", ") : "");
-    const status = w.paused
-      ? `<span style="color:#a42;font-weight:bold">paused</span>`
-      : `<span style="color:#2a6">active</span>`;
-    return `<div style="border:1px solid #dde1e7;border-radius:10px;padding:14px 16px;margin:0 0 14px;background:#ffffff;text-align:left">
-      <div style="font-family:system-ui;font-size:13px;color:#5b6470;margin-bottom:4px">${esc(w.lens || "?")} · ${status} · ${esc(w.freq)}</div>
-      <div style="font-weight:bold;margin-bottom:10px">${esc(w.query)}</div>
-      <form method="POST" action="" style="margin:0 0 8px">
-        <input type="hidden" name="token" value="${esc(token)}" />
-        <input type="hidden" name="key" value="${esc(w.key)}" />
-        <input type="hidden" name="action" value="update" />
-        <label style="display:block;font-size:13px;color:#5b6470;margin-bottom:4px">Keywords (comma-separated)</label>
-        <input name="keywords" value="${esc(w.filter?.text_query ? "" : kw)}" style="width:100%;box-sizing:border-box;padding:8px;margin-bottom:8px;border:1px solid #dde1e7;border-radius:6px;font:15px system-ui" />
-        ${textQueryControlsHtml({ lens: w.lens, filter: w.filter || {}, open: Boolean(w.filter?.text_query) })}
-        <label style="display:block;font-size:13px;color:#5b6470;margin-bottom:4px">Frequency</label>
-        <select name="freq" style="padding:8px;margin-bottom:10px;border:1px solid #dde1e7;border-radius:6px;font:15px system-ui">
-          <option value="daily"${w.freq === "daily" ? " selected" : ""}>daily</option>
-          <option value="weekly"${w.freq === "weekly" ? " selected" : ""}>weekly</option>
-        </select>
-        <div>
-          <button type="submit" style="font:600 14px system-ui;background:#1a44e0;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer">Save</button>
-        </div>
-      </form>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
-        <form method="POST" action="" style="margin:0">
-          <input type="hidden" name="token" value="${esc(token)}" />
-          <input type="hidden" name="key" value="${esc(w.key)}" />
-          <input type="hidden" name="action" value="${w.paused ? "unpause" : "pause"}" />
-          <button type="submit" style="font:600 13px system-ui;background:#f6f7f9;border:1px solid #dde1e7;border-radius:6px;padding:6px 12px;cursor:pointer">${w.paused ? "Unpause" : "Pause"}</button>
-        </form>
-        <form method="POST" action="" style="margin:0" onsubmit="return confirm('Remove this watch?');">
-          <input type="hidden" name="token" value="${esc(token)}" />
-          <input type="hidden" name="key" value="${esc(w.key)}" />
-          <input type="hidden" name="action" value="delete" />
-          <button type="submit" style="font:600 13px system-ui;background:#f6f7f9;border:1px solid #dde1e7;border-radius:6px;padding:6px 12px;cursor:pointer;color:#1a44e0">Delete watch</button>
-        </form>
-      </div>
-    </div>`;
-  }).join("");
-
-  const empty = !(watches && watches.length)
-    ? `<p style="color:#5b6470">No active watches for this address. Subscribe again on <a href="https://cityscroll.org">cityscroll.org</a>.</p>`
-    : "";
-
-  const body = `
-    ${flashHtml}
-    <p style="color:#5b6470;font-size:14px;text-align:left">${esc(CUTOVER_COPY)}</p>
-    <p style="color:#5b6470;font-size:13px;text-align:left">${esc(UNSUB_IMMEDIATE_COPY)}</p>
-    <p style="color:#5b6470;font-size:13px;text-align:left">${esc(HEARTBEAT_HELP_COPY)}</p>
-    <p style="color:#5b6470;font-size:13px;text-align:left">Account: <b>${esc(redactEmail(email))}</b> · ${watches.length} watch${watches.length === 1 ? "" : "es"}</p>
-    ${empty}
-    ${rows}
-    ${watches.length ? `
-    <form method="POST" action="" style="margin-top:20px;padding-top:16px;border-top:1px solid #dde1e7" onsubmit="return confirm('Unsubscribe ALL watches for this address?');">
-      <input type="hidden" name="token" value="${esc(token)}" />
-      <input type="hidden" name="action" value="unsub_all" />
-      <button type="submit" style="font:600 14px system-ui;background:transparent;border:1px solid #1a44e0;color:#1a44e0;border-radius:6px;padding:8px 14px;cursor:pointer">Unsubscribe all watches</button>
-      <p style="color:#5b6470;font-size:12px;margin:8px 0 0">${esc(UNSUB_IMMEDIATE_COPY)}</p>
-    </form>` : ""}
-  `;
-
-  return new Response(htmlPage("Manage your watches", body), {
-    status: flash?.error?.startsWith("judge-") ? 400 : 200,
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
-  });
 }
 
 function page(title, message, status) {

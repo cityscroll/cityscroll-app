@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { signToken } from "optin-token";
+import { withPinnedClock } from "../../test/helpers/test_clock.mjs";
 import { handlePrefs, prefsLink } from "../src/prefs.mjs";
 import { prefsPayload } from "../src/lib/prefs.mjs";
 import { sessionPayload } from "../src/lib/session.mjs";
@@ -183,6 +184,7 @@ test("session cookie alone cannot POST a watch mutation", async () => {
 });
 
 test("POST pause then unpause", async () => {
+  await withPinnedClock("2026-06-15T15:00:00.000Z", async () => {
   const map = {
     "sub:w1": JSON.stringify({
       email: TEST_EMAIL,
@@ -228,6 +230,7 @@ test("POST pause then unpause", async () => {
   assert.equal(events[1].label, "Contracts and RFPs — about “schools”");
   assert.equal(events[1].freq, "daily");
   assert.equal(JSON.parse(await env.ALERT_STATE.get("watchlog:latest")).length, 2);
+  });
 });
 
 test("POST update keywords and freq", async () => {
@@ -372,6 +375,7 @@ test("admin watch-log enrich uses live watches and explicit deleted-watch overri
 });
 
 test("admin watch log returns recent events and admin subs exposes paused", async () => {
+  await withPinnedClock("2026-06-15T15:00:00.000Z", async () => {
   const env = makeEnv({
     "sub:w1": JSON.stringify({ email: TEST_EMAIL, lens: "money", filter: {}, freq: "daily", paused: true }),
   });
@@ -383,6 +387,7 @@ test("admin watch log returns recent events and admin subs exposes paused", asyn
   assert.equal((await logRes.json()).events[0].action, "pause");
   const subsRes = await handleAdminSubs(new Request("https://w/admin/subs?key=admin"), env);
   assert.equal((await subsRes.json()).subs[0].paused, true);
+  });
 });
 
 test("POST unsub_all removes every watch for email", async () => {
@@ -480,4 +485,150 @@ test("cannot mutate another account's watch", async () => {
   const json = await res.json();
   assert.equal(json.ok, false);
   assert.ok(await env.SUBS.get("sub:w1"), "owner watch still present");
+});
+
+const COMPANY_ANSWERS = {
+  floor: "possible",
+  profile: {
+    work: "roofing",
+    places: ["Queens"],
+    days: 14,
+    priorities: { work: 40, response: 25, location: 20, mwbe: 15 },
+    certification: null,
+    categories: [],
+  },
+};
+
+function answerFields(overrides = {}) {
+  return {
+    ca_floor: "possible",
+    ca_work: "roofing",
+    ca_places: "Queens",
+    ca_days: "14",
+    ca_priority_work: "40",
+    ca_priority_response: "25",
+    ca_priority_location: "20",
+    ca_priority_mwbe: "15",
+    ca_certification: "",
+    ca_categories: "",
+    ...overrides,
+  };
+}
+
+test("a manage page without company answers matches the page that hides them", async () => {
+  const env = makeEnv({
+    "sub:w1": JSON.stringify({
+      email: TEST_EMAIL,
+      lens: "money",
+      filter: { keywords: ["schools"] },
+      freq: "daily",
+      createdAt: "2026-01-01T00:00:00.000Z",
+    }),
+  });
+  const tok = await tokenFor(TEST_EMAIL);
+  const res = await handlePrefs(new Request(prefsUrl("https://cityscroll.org", tok)), env);
+  const html = await res.text();
+  assert.equal(res.status, 200);
+  assert.doesNotMatch(html, /data-company-answers/);
+  assert.doesNotMatch(html, /Sends Possible fits|Sends Strong fits|company answers/i);
+  assert.match(html, /name="keywords"/);
+  assert.match(html, /schools/i);
+});
+
+test("signed manage page shows, changes, refuses, clears, and unsubscribes company answers", async () => {
+  const map = {
+    "sub:w1": JSON.stringify({
+      email: TEST_EMAIL,
+      lens: "money",
+      watch_id: "watch-kept",
+      filter: { keywords: ["schools"], judge: COMPANY_ANSWERS },
+      freq: "daily",
+      createdAt: "2026-01-01T00:00:00.000Z",
+    }),
+  };
+  const env = makeEnv(map);
+  const tok = await tokenFor(TEST_EMAIL);
+  const listed = await handlePrefs(new Request(prefsUrl("https://cityscroll.org", tok)), env);
+  assert.equal(listed.status, 200);
+  const html = await listed.text();
+  assert.match(html, /Sends Possible fits and Strong fits/);
+  assert.match(html, /roofing/);
+  assert.match(html, /Queens/);
+  assert.match(html, /Response days/);
+  assert.match(html, /Work 40/);
+  assert.match(html, /Not stated/);
+  assert.match(html, /City categories/);
+  assert.match(html, /Save company answers/);
+  assert.match(html, /Send all search matches/);
+  assert.doesNotMatch(html, /"judge"/);
+
+  const changed = await handlePrefs(new Request("https://cityscroll.org/prefs", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+    body: new URLSearchParams({
+      token: tok,
+      key: "sub:w1",
+      action: "update",
+      ...answerFields({ ca_floor: "strong", ca_work: "masonry", ca_places: "Brooklyn", ca_days: "7", ca_priority_work: "50", ca_priority_response: "20", ca_priority_location: "20", ca_priority_mwbe: "10", ca_certification: "yes", ca_categories: "12" }),
+    }).toString(),
+  }), env);
+  assert.equal(changed.status, 200);
+  const stored = JSON.parse(await env.SUBS.get("sub:w1"));
+  assert.equal(stored.watch_id, "watch-kept");
+  assert.equal(Object.keys(map).filter((key) => key.startsWith("sub:")).length, 1);
+  assert.equal(stored.filter.judge.profile.work, "masonry");
+  assert.equal(stored.filter.keywords[0], "schools");
+  const changeLog = JSON.parse(await env.ALERT_STATE.get("watchlog:latest"));
+  assert.doesNotMatch(JSON.stringify(changeLog), /masonry|roofing/);
+
+  const refused = await handlePrefs(new Request("https://cityscroll.org/prefs", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+    body: new URLSearchParams({
+      token: tok,
+      key: "sub:w1",
+      action: "update",
+      ...answerFields({ ca_days: "400" }),
+    }).toString(),
+  }), env);
+  assert.equal(refused.status, 400);
+  const refusedBody = await refused.json();
+  assert.equal(refusedBody.ok, false);
+  assert.equal(JSON.parse(await env.SUBS.get("sub:w1")).filter.judge.profile.work, "masonry");
+  assert.equal(refusedBody.watch.filter && refusedBody.watch.filter.judge, undefined);
+
+  const cleared = await handlePrefs(new Request("https://cityscroll.org/prefs", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+    body: new URLSearchParams({
+      token: tok,
+      key: "sub:w1",
+      action: "update",
+      company_answers: "all",
+    }).toString(),
+  }), env);
+  assert.equal(cleared.status, 200);
+  const clearedRecord = JSON.parse(await env.SUBS.get("sub:w1"));
+  assert.equal(Object.hasOwn(clearedRecord.filter, "judge"), false);
+  assert.equal(clearedRecord.watch_id, "watch-kept");
+
+  await handlePrefs(new Request("https://cityscroll.org/prefs", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      token: tok,
+      key: "sub:w1",
+      action: "update",
+      ...answerFields(),
+    }).toString(),
+  }), env);
+  assert.equal(JSON.parse(await env.SUBS.get("sub:w1")).filter.judge.profile.work, "roofing");
+
+  const removed = await handlePrefs(new Request("https://cityscroll.org/prefs", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ token: tok, key: "sub:w1", action: "delete" }).toString(),
+  }), env);
+  assert.equal(removed.status, 200);
+  assert.equal(await env.SUBS.get("sub:w1"), null);
 });
