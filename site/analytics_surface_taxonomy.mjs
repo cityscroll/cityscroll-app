@@ -370,11 +370,75 @@ export const ANALYTICS_NON_ROUTE_SURFACES = Object.freeze([
   }),
 ]);
 
-/** Every surface any first-party event may name, sorted and closed. */
+/**
+ * Every surface any first-party event may name, in alphabetical order.
+ * The names are written out, not sorted at load: this module runs in the
+ * browser, and sorting the closed vocabulary is heavier than the list is long.
+ * The checks below refuse a list that drifts from the rows above.
+ */
 export const ANALYTICS_SURFACES = Object.freeze([
-  ...ANALYTICS_ROUTE_SURFACES.map((row) => row.surface),
-  ...ANALYTICS_NON_ROUTE_SURFACES.map((row) => row.surface),
-].sort());
+  "about",
+  "agency",
+  "api",
+  "assertion",
+  "browse",
+  "browse-contracts",
+  "browse-exams",
+  "browse-meetings",
+  "browse-people",
+  "browse-places",
+  "browse-property",
+  "browse-rules",
+  "browse-staffing",
+  "browse-zoning",
+  "capability-compare",
+  "changelog",
+  "committee",
+  "community-board",
+  "data",
+  "data-health",
+  "digest",
+  "district-digest",
+  "email",
+  "exam",
+  "following",
+  "following-pack",
+  "guide",
+  "guide-article",
+  "home",
+  "mandate",
+  "meeting",
+  "near-you",
+  "notice",
+  "now",
+  "official",
+  "parcel",
+  "procurement",
+  "program-history",
+  "rulemaking",
+  "search",
+  "standards",
+  "stats",
+  "vendor",
+  "worth-a-look",
+]);
+
+{
+  const declared = new Set(ANALYTICS_SURFACES);
+  for (const row of ANALYTICS_ROUTE_SURFACES) {
+    if (!declared.has(row.surface)) {
+      throw new Error(`analytics surface missing from the closed list: ${row.surface}`);
+    }
+  }
+  for (const row of ANALYTICS_NON_ROUTE_SURFACES) {
+    if (!declared.has(row.surface)) {
+      throw new Error(`analytics surface missing from the closed list: ${row.surface}`);
+    }
+  }
+  if (declared.size !== ANALYTICS_ROUTE_SURFACES.length + ANALYTICS_NON_ROUTE_SURFACES.length) {
+    throw new Error("analytics surface list does not match the declared rows");
+  }
+}
 
 /**
  * The documents that ship the first-party collector, as the surfaces they resolve
