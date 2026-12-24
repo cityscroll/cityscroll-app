@@ -321,12 +321,17 @@ export function hostTestArguments(root, module) {
   return ["test", "--locked", "--manifest-path", path.join(root, module.crate, "Cargo.toml")];
 }
 
-function runCargoTest({ root, module }) {
+function runCargoTest({ root, module, env = process.env }) {
   const cargo = toolchainTool(root, "cargo");
+  const rustc = toolchainTool(root, "rustc");
+  // Call the pinned rustc binary directly. The rustup proxy on PATH otherwise
+  // re-enters toolchain setup from parallel build scripts and races (two
+  // processes downloading the same component, then "could not rename").
+  const childEnv = { ...env, RUSTC: rustc };
   execFileSync(cargo, hostTestArguments(root, module), {
     cwd: root,
     stdio: "inherit",
-    env: process.env,
+    env: childEnv,
   });
 }
 
