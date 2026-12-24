@@ -57,6 +57,24 @@ export function createChannelManifestLoader({ ttlMs = DEFAULT_CHANNEL_CACHE_TTL_
 
 const defaultLoadChannel = createChannelManifestLoader();
 
+// A missing or unverifiable procurement group must say so for the planned
+// project collections. The last accepted rows stay with the reader; this
+// response does not replace them with an empty success.
+export async function annotatePlannedGroupMiss(servedPath, response) {
+  if (!servedPath?.endsWith("planned_project_evidence.json") || !response || response.status !== 404) return response;
+  let body = {};
+  try { body = await response.clone().json(); } catch { body = {}; }
+  if (body.error !== "no_active_group" && body.error !== "group_unavailable" && body.error !== "group_not_promoted") return response;
+  const status = body.error === "group_unavailable" ? "stale" : "missing";
+  return Response.json({
+    schema: "cityscroll.planned_project_evidence.v1",
+    status,
+    sca_forecasts: { status: "unavailable" },
+    icap_leads: { status: "unavailable" },
+    cause: body.error,
+  }, { status: 200, headers: { "cache-control": "no-store", "x-cityscroll-planned-evidence": status } });
+}
+
 /**
  * Attempt to serve a `/data/...` GET or HEAD request from the R2 data plane.
  * Returns a Response if the path is owned by the active R2 channel manifest,
@@ -83,7 +101,8 @@ export async function handleDataPlaneRequest(request, env, {
   if (isGroupReadPath(servedPath)) {
     const publicGroupRead = await handlePublicGroupReleaseRead(request, env, servedPath);
     if (publicGroupRead) return publicGroupRead;
-    return handleGroupReadRequest(request, env, servedPath, { loadChannel: groupLoadChannel });
+    const groupResponse = await handleGroupReadRequest(request, env, servedPath, { loadChannel: groupLoadChannel });
+    return annotatePlannedGroupMiss(servedPath, groupResponse);
   }
 
   const productionHeadResponse = await handleProductionHeadDataRequest(request, env, servedPath);
