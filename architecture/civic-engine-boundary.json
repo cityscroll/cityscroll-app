@@ -82,7 +82,17 @@
       "site/standards.html"
     ],
     "worker_zone_routes": [],
-    "pages_routes": [],
+    "pages_routes": [
+      "/about",
+      "/about.html",
+      "/about/",
+      "/privacy",
+      "/privacy.html",
+      "/standards",
+      "/standards.html",
+      "/changelog",
+      "/changelog.html"
+    ],
     "pages_worker_literal_paths": [],
     "couplings": {
       "site/about.html": {
