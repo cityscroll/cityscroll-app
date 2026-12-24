@@ -15,15 +15,11 @@ const IDENTIFIERS = ["CT107120258801626", "07124E0044001"];
 function d1FromSqlite(sqlite) {
   return {
     prepare(sql) {
-      return {
-        bind(...params) {
-          const statement = sqlite.prepare(sql);
-          return {
-            async all() { return { results: statement.all(...params) }; },
-            async first() { return statement.get(...params) ?? null; },
-          };
-        },
-      };
+      const bind = (...params) => ({
+        async all() { return { results: sqlite.prepare(sql).all(...params) }; },
+        async first() { return sqlite.prepare(sql).get(...params) ?? null; },
+      });
+      return { bind, ...bind() };
     },
   };
 }

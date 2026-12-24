@@ -1,5 +1,5 @@
 import { corsHeaders, isAllowedRequestOrigin } from "./lib/cors.mjs";
-import { handleDataPlaneRequest } from "./lib/data_plane_origin.mjs";
+import { readSearchDataJson } from "./lib/search_data_files.mjs";
 import { workerD1NoticeSearch, toRecord } from "./lib/notices.mjs";
 import {
   executeFederatedSearch,
@@ -36,6 +36,7 @@ import { searchLandKeywordFamily } from "../../site/land_keyword_soda_missfill.m
 import {
   exactKeywordDocumentFromD1,
   searchKeywordFamilyFromD1,
+  withSharedFamilyMeta,
 } from "./lib/search_read_model.mjs";
 import { searchOcpFromD1, lookupOcpFromD1 } from "./lib/ocp_warehouse_lookup.mjs";
 import {
@@ -105,24 +106,8 @@ const EXTRA_RESULT_LANES = Object.freeze(
   )),
 );
 
-async function loadAdminCodeSearchIndex(env) {
-  try {
-    const r2Response = await handleDataPlaneRequest(
-      new Request("https://cityscroll.org/data/legal_code/search.json"),
-      env,
-    );
-    if (r2Response?.ok) return await r2Response.json();
-  } catch {
-    // Fall through to static asset fallback when R2 binding is absent or unavailable.
-  }
-  if (typeof env?.ASSETS?.fetch !== "function") return null;
-  try {
-    const response = await env.ASSETS.fetch(new Request("https://cityscroll-assets.invalid/data/legal_code/search.json"));
-    if (!response.ok) return null;
-    return await response.json();
-  } catch {
-    return null;
-  }
+function loadAdminCodeSearchIndex(env) {
+  return readSearchDataJson(env, "/data/legal_code/search.json");
 }
 
 function legalCodeFederatedProvider(env) {
@@ -377,26 +362,6 @@ function publicCard(document, evidence, options = {}) {
 }
 
 export function resetContractSizeSignalLookupCacheForTests() {}
-
-async function readSearchDataJson(env, path) {
-  try {
-    const dataPlaneResponse = await handleDataPlaneRequest(
-      new Request(`https://cityscroll.org${path}`),
-      env,
-    );
-    if (dataPlaneResponse?.ok) return await dataPlaneResponse.json();
-  } catch {
-    // Fall through to the static asset when the data plane is disabled or unavailable.
-  }
-  if (typeof env?.ASSETS?.fetch !== "function") return null;
-  try {
-    const response = await env.ASSETS.fetch(new Request(`https://cityscroll-assets.invalid${path}`));
-    if (!response?.ok) return null;
-    return await response.json();
-  } catch {
-    return null;
-  }
-}
 
 const FACILITY_LOOKUP_CACHE = new WeakMap();
 
@@ -856,14 +821,15 @@ function productionFederatedProviders(env, ctx = null) {
 }
 
 /** Explicit provider for search.federated@1; all ranking and coverage stay in the federator. */
-export function workerFederatedSearch(env, { ctx = null, lenses = productionFederatedProviders(env, ctx) } = {}) {
+export function workerFederatedSearch(env, { ctx = null, lenses = null } = {}) {
   return Object.freeze({
     capabilityReference: FEDERATED_SEARCH_CAPABILITY_REFERENCE,
     providerId: FEDERATED_SEARCH_PROVIDER_ID,
     async execute({ query, limit, scope }) {
       return federateUniversalSearch({
         query,
-        lenses,
+        // Built per search, so its lenses share one read of the family metadata.
+        lenses: lenses ?? productionFederatedProviders(withSharedFamilyMeta(env), ctx),
         limit: limit ?? FEDERATED_SEARCH_LIMITS.defaultResults,
         scope,
       });
