@@ -24,6 +24,7 @@ import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
 import { procurementVendorFollowHref } from "./procurement_document.mjs";
 import { vendorFootprintScopeHref } from "./vendor_footprint.mjs";
 import { vendorStem, vendorStemMatchKey } from "./vendor_stem.mjs";
+import { lookupRelationship, sharedAddressHref } from "./nys_vendor_relationship.mjs";
 import defaultDosVendorLookup from "./data/dos_entities_vendor_lookup.json" with { type: "json" };
 
 export const VENDOR_DOCUMENT_SCHEMA = "cityscroll.vendor_document.v1";
@@ -209,6 +210,10 @@ function withVendorEvidence(view, evidence) {
       ...(evidence.lobbying.match_label ? { name_match: evidence.lobbying.match_label } : {}),
     } : {}),
     ...(evidence.council_funding ? { council_funding: evidence.council_funding } : {}),
+    ...(evidence.state_lobbying ? { state_lobbying: evidence.state_lobbying } : {}),
+    ...(evidence.fundraising ? { fundraising: evidence.fundraising } : {}),
+    ...(evidence.corporate_age ? { corporate_age: evidence.corporate_age } : {}),
+    ...(evidence.shared_process_address ? { shared_process_address: evidence.shared_process_address } : {}),
   };
 }
 
@@ -511,6 +516,72 @@ export function renderVendorCouncilFunding(view) {
   });
 }
 
+export const VENDOR_RELATIONSHIP_RELEASE_PATH = "data/nys_vendor_relationship_release.json";
+
+export function renderVendorStateLobbying(view) {
+  const record = view?.state_lobbying;
+  if (!record?.reports) return "";
+  const compensation = record.compensation != null ? ` · Reported compensation ${vendorMoney(record.compensation)}` : "";
+  const municipal = record.municipal_procurement_reports > 0
+    ? factLine(`${countLabel(record.municipal_procurement_reports)} reports name municipal procurement`)
+    : "";
+  const years = record.years?.length ? factLine(`Reporting years ${record.years.join(", ")}`) : "";
+  return renderNodeSection({
+    heading: "NY State lobbying reports",
+    headingId: "vendor-state-lobbying",
+    extraClass: "vendor-state-lobbying",
+    exportClass: "vendor_state_lobbying",
+    attrs: { "data-vendor-state-lobbying": "1" },
+    body: `<p>${esc(countLabel(record.reports))} ${record.reports === 1 ? "bi-monthly report" : "bi-monthly reports"}${esc(compensation)}</p>${municipal}${years}<p>${vendorSource(record, "NY State lobbyist bi-monthly reports")}</p>`,
+  });
+}
+
+export function renderVendorFundraising(view) {
+  const record = view?.fundraising;
+  if (!record?.reports) return "";
+  const raised = record.total_raised != null ? factLine(`Reported amount raised ${vendorMoney(record.total_raised)}`) : "";
+  return renderNodeSection({
+    heading: "Fundraising and political consulting reports",
+    headingId: "vendor-fundraising",
+    extraClass: "vendor-fundraising",
+    exportClass: "vendor_fundraising",
+    attrs: { "data-vendor-fundraising": "1" },
+    body: `<p>${esc(countLabel(record.reports))} ${record.reports === 1 ? "report" : "reports"}</p>${raised}<p>${vendorSource(record, "NYC lobbyist fundraising and political consulting reports")}</p>`,
+  });
+}
+
+export function renderVendorFormationAge(view) {
+  const record = view?.corporate_age;
+  if (!record?.formation_date || record.days_before_award == null) return "";
+  const windowNote = record.newly_formed_at_award
+    ? " The filing date is on the award date or at most 122 days earlier."
+    : "";
+  const location = record.no_location_address ? " No location address is published on that record." : "";
+  const id = record.dos_id ? ` Department of State ID ${record.dos_id}.` : "";
+  return renderNodeSection({
+    heading: "Corporate formation at award",
+    headingId: "vendor-formation-age",
+    extraClass: "vendor-formation-age",
+    exportClass: "vendor_formation_age",
+    attrs: { "data-vendor-formation-age": "1" },
+    body: `<p>Formed ${esc(vendorDate(record.formation_date))}, ${esc(countLabel(record.days_before_award))} days before the award dated ${esc(vendorDate(record.award_date))}.${esc(windowNote)}${esc(location)}${esc(id)}</p><p>${vendorSource(record, "NY Department of State active corporations")}</p>`,
+  });
+}
+
+export function renderVendorSharedAddress(view) {
+  const record = view?.shared_process_address;
+  if (!record?.address || !(record.cluster_size >= 2)) return "";
+  const href = sharedAddressHref(record.address);
+  return renderNodeSection({
+    heading: "Shared service-of-process address",
+    headingId: "vendor-shared-process-address",
+    extraClass: "vendor-shared-process-address",
+    exportClass: "vendor_shared_process_address",
+    attrs: { "data-vendor-shared-address": "1" },
+    body: `<p>${esc(record.address)} is the service-of-process address on ${esc(countLabel(record.cluster_size))} verified Department of State records.</p><p><a href="${esc(href)}">Organizations at this address</a> · ${vendorSource(record, "NY Department of State active corporations")}</p>`,
+  });
+}
+
 export function renderVendorEvidence(view) {
   const spending = view.checkbook_spending;
   const years = spending?.fiscal_years.map((year) => `FY${year}`).join(", ");
@@ -543,7 +614,9 @@ export function renderVendorEvidence(view) {
     exportClass: "vendor_public_filings",
     body: `<ul class="node-record-list">${mwbe}${doing}${cfb}</ul>`,
   }) : "";
-  return money + sources + renderVendorLobbyingFilings(view) + renderVendorCouncilFunding(view);
+  return money + sources + renderVendorLobbyingFilings(view) + renderVendorCouncilFunding(view)
+    + renderVendorStateLobbying(view) + renderVendorFundraising(view)
+    + renderVendorFormationAge(view) + renderVendorSharedAddress(view);
 }
 
 export function renderVendorContracts(view) {
@@ -907,13 +980,34 @@ async function councilFundingForVendor(readFile, stem) {
   return mine.length ? councilFundingForRows(mine) : null;
 }
 
+function relationshipFacts(release, stem) {
+  const row = lookupRelationship(release, stem);
+  if (!row) return null;
+  return {
+    state_lobbying: row.state_lobbying,
+    fundraising: row.fundraising,
+    corporate_age: row.corporate,
+    shared_process_address: row.shared_process_cluster_size >= 2 ? {
+      address: row.shared_process_address,
+      cluster_size: row.shared_process_cluster_size,
+      source_url: row.corporate?.source_url || "https://data.ny.gov/d/n9v6-gdp6",
+    } : null,
+  };
+}
+
 export async function readVendorPublicRecords(readFile, stem) {
-  const [lobbying, councilFunding] = await Promise.all([
+  const [lobbying, councilFunding, release] = await Promise.all([
     lobbyingForVendor(readFile, stem),
     councilFundingForVendor(readFile, stem),
+    readFile(VENDOR_RELATIONSHIP_RELEASE_PATH).catch(() => null),
   ]);
-  if (!lobbying && !councilFunding) return null;
-  return { lobbying, council_funding: councilFunding };
+  const related = relationshipFacts(release, stem);
+  if (!lobbying && !councilFunding && !related) return null;
+  return {
+    lobbying,
+    council_funding: councilFunding,
+    ...(related || {}),
+  };
 }
 
 async function attachVendorPublicRecords(body, stem, env) {
@@ -934,6 +1028,10 @@ async function attachVendorPublicRecords(body, stem, env) {
     ...evidence,
     lobbying: records.lobbying,
     council_funding: records.council_funding,
+    state_lobbying: records.state_lobbying || null,
+    fundraising: records.fundraising || null,
+    corporate_age: records.corporate_age || null,
+    shared_process_address: records.shared_process_address || null,
   };
 }
 

@@ -6820,7 +6820,142 @@
       },
       "expires_at": "2027-06-30",
       "evidence_digest": "695dc2651e849edad93933ff3da8b06f74926618d1942bc4d036492a53cdc3b2",
-      "code_digest": "ed35f81519ce7aac70590759ec87a823c3d7623596f16a53c1b7c845b3fd650f"
+      "code_digest": "ceeee7257a95b6aa373d38a4672dc8896c47a4a2f905340c0ff49e35a3cd8f44"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/lobbying_awards_view.mjs",
+      "symbol": "queryLobbyingAwards",
+      "owner": "agency-pages",
+      "input_scale": {
+        "max_organizations": 5000,
+        "unit": "lobbying organizations filtered on one browse request"
+      },
+      "budget": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "rationale": "Filtering and sorting the lobbying-and-awards index stays in JavaScript because the page reads one staged JSON index per request. A 200-row fixture including the relationship release stayed under 300 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "revisions": {
+            "candidate": "convoy/n5-corporate-and-state-lobbying-ui"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "input_digest": "62f30d819dce3b581fb296efa205c0aac33862d5850a9215370d9f7a5158b5d3",
+          "peak_memory": {
+            "value": 23251,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            1.1453330000000008,
+            0.3343750000000014,
+            0.5961670000000012,
+            0.21633299999999878,
+            0.22237499999999955
+          ],
+          "median": 0.3343750000000014
+        }
+      },
+      "evidence_digest": "54bb6b9900517e4833f115bb23d6e47d46523f4fc182586e721cf28f33bb1a8f",
+      "expires_at": "2027-06-30",
+      "code_digest": "326a3d728ae05609b43a74d323809806c29f1e4de4164b96a0905c896d0a9ee1"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/lobbying_awards_view.mjs",
+      "symbol": "loadLobbyingAwardsIndex",
+      "owner": "agency-pages",
+      "input_scale": {
+        "max_parts": 32,
+        "unit": "staged JSON parts plus one relationship release"
+      },
+      "budget": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "rationale": "The browse page reads the staged index parts and, when present, one relationship release through the static asset reader. A one-part fixture stayed under 300 ms.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "revisions": {
+            "candidate": "convoy/n5-corporate-and-state-lobbying-ui"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "input_digest": "b28366bfc689f6092220ec6e28f4d8cd6427243131001c6fcf6437392502d4af",
+          "peak_memory": {
+            "value": 24931,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.1634999999999991,
+            0.01116599999999579,
+            0.013916000000001816,
+            0.02183300000000088,
+            0.022791999999995483
+          ],
+          "median": 0.02183300000000088
+        }
+      },
+      "evidence_digest": "5aa86e7e549ff4a758bb690ec6edb8f1582ac324ad4bead7ce19110bc605664a",
+      "expires_at": "2027-06-30",
+      "code_digest": "56f8865838ff1cb752e2bc193fc96586e9e49f8cdbbf7392dcaeb1e460fd3c63"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_nys_vendor_relationship_release.mjs",
+      "symbol": "buildRelationshipRelease",
+      "owner": "agency-pages",
+      "input_scale": {
+        "max_rows": 20000,
+        "unit": "paged lobbyist and fundraising rows joined offline"
+      },
+      "budget": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "rationale": "The offline release builder groups paged NY State lobbyist rows, NYC fundraising rows, and Department of State matches by vendor stem. Four hundred fixture rows stayed under 300 ms. The browse request does not run this builder.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "revisions": {
+            "candidate": "convoy/n5-corporate-and-state-lobbying-ui"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "input_digest": "ab06633c85ed7d1c205048418894f81f7a6e3535a1eaa92e85728b620c8084ce",
+          "peak_memory": {
+            "value": 24867,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.40791600000000017,
+            0.2705839999999995,
+            0.4341669999999951,
+            0.15537499999999937,
+            0.15391699999999986
+          ],
+          "median": 0.2705839999999995
+        }
+      },
+      "evidence_digest": "5f31a2e5fc815a1f1dc50a2e23f5234d592f3931f59e04b808ac78ca56cf895c",
+      "expires_at": "2027-06-30",
+      "code_digest": "eff507848b9845042ea495310b3bc835a71392def7dd300afb5de30ecfc95f1f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

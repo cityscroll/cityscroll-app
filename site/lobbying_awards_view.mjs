@@ -8,6 +8,12 @@
 import exportWorkflows from "./export_workflows.js";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import { officialSourceLink } from "./affordance_grammar.mjs";
+import {
+  RELATIONSHIP_RELEASE_PATH,
+  RELATIONSHIP_RELEASE_SCHEMA,
+  lookupRelationship,
+  sharedAddressHref,
+} from "./nys_vendor_relationship.mjs";
 
 const { excelSafeCsv } = exportWorkflows;
 
@@ -39,6 +45,9 @@ export const LOBBYING_AWARDS_SORT_COLUMNS = Object.freeze([
   "award_notices",
   "award_dollars",
   "council_funding",
+  "state_compensation",
+  "fundraising_reports",
+  "formation_age",
 ]);
 
 export const LOBBYING_AWARDS_SUBJECT_LABELS = Object.freeze({
@@ -119,12 +128,17 @@ export function parseLobbyingAwardsQuery(input) {
   const dir = rawDir === "asc" || rawDir === "desc" ? rawDir : defaultDirectionFor(sort);
   const rawFormat = clean(params.get("format"), 10).toLowerCase();
   const format = rawFormat === "csv" ? "csv" : "";
+  const rawShared = clean(params.get("shared_address"), 180).toUpperCase();
+  const sharedAddress = rawShared.replace(/[^\w\s,.#/-]/g, "").trim();
+  const newlyFormed = clean(params.get("newly_formed"), 4) === "1" ? "1" : "";
   return {
     from_year: fromYear,
     to_year: toYear,
     category,
     agency,
     subject,
+    shared_address: sharedAddress,
+    newly_formed: newlyFormed,
     sort,
     dir,
     format,
@@ -148,6 +162,8 @@ export function lobbyingAwardsHref(state, { set = {}, drop = [] } = {}) {
   if (normalized.category) params.set("category", normalized.category);
   if (normalized.agency) params.set("agency", normalized.agency);
   if (normalized.subject) params.set("subject", normalized.subject);
+  if (normalized.shared_address) params.set("shared_address", normalized.shared_address);
+  if (normalized.newly_formed) params.set("newly_formed", normalized.newly_formed);
   const isDefaultSort = normalized.sort === DEFAULT_SORT && normalized.dir === defaultDirectionFor(DEFAULT_SORT);
   if (!isDefaultSort) {
     params.set("sort", normalized.sort);
@@ -247,6 +263,9 @@ function sortValue(row, column) {
   if (column === "award_notices") return row.award_notices;
   if (column === "award_dollars") return row.award_dollars;
   if (column === "council_funding") return row.council_dollars;
+  if (column === "state_compensation") return row.state_compensation ?? -1;
+  if (column === "fundraising_reports") return row.fundraising_reports;
+  if (column === "formation_age") return row.formation_age_days ?? -1;
   return row.award_notices;
 }
 
@@ -293,6 +312,28 @@ function resolvedSources(manifest) {
   };
 }
 
+function releaseSources(release) {
+  if (!release || release.schema !== RELATIONSHIP_RELEASE_SCHEMA) return null;
+  const src = release.sources || {};
+  return {
+    state_lobbying: {
+      name: src.state_lobbying?.name || "NY State lobbyist bi-monthly reports",
+      url: src.state_lobbying?.url || "https://data.ny.gov/d/t9kf-dqbc",
+      as_of: src.state_lobbying?.as_of || "",
+    },
+    fundraising: {
+      name: src.fundraising?.name || "NYC lobbyist fundraising and political consulting reports",
+      url: src.fundraising?.url || "https://data.cityofnewyork.us/d/7arw-dbem",
+      as_of: src.fundraising?.as_of || "",
+    },
+    corporate: {
+      name: src.corporate?.name || "NY Department of State active corporations",
+      url: src.corporate?.url || "https://data.ny.gov/d/n9v6-gdp6",
+      as_of: src.corporate?.as_of || "",
+    },
+  };
+}
+
 /** Filter and sort organizations from the published index using query state. */
 export function queryLobbyingAwards(indexDoc, stateInput) {
   const state = parseLobbyingAwardsQuery(
@@ -306,6 +347,9 @@ export function queryLobbyingAwards(indexDoc, stateInput) {
   );
   const manifest = indexDoc?.manifest || {};
   const sourceRows = Array.isArray(indexDoc?.rows) ? indexDoc.rows : [];
+  const release = indexDoc?.relationship_release?.schema === RELATIONSHIP_RELEASE_SCHEMA
+    ? indexDoc.relationship_release
+    : null;
   const filtered = [];
 
   for (const row of sourceRows) {
@@ -320,6 +364,9 @@ export function queryLobbyingAwards(indexDoc, stateInput) {
     const council = sumCouncilFunding(row, state.from_year, state.to_year);
     const compensation = sumCompensation(row, state.from_year, state.to_year);
     const stems = Array.isArray(row.vendor_stems) ? row.vendor_stems : [];
+    const related = lookupRelationship(release, stems[0] || "") || lookupRelationship(release, row.org_key || "");
+    if (state.newly_formed === "1" && related?.corporate?.newly_formed_at_award !== true) continue;
+    if (state.shared_address && related?.shared_process_address !== state.shared_address) continue;
     filtered.push({
       org_key: row.org_key,
       display_name: row.display_name || row.org_key,
@@ -335,6 +382,18 @@ export function queryLobbyingAwards(indexDoc, stateInput) {
       award_dollars: awards.dollars,
       council_awards: council.awards,
       council_dollars: council.dollars,
+      state_reports: related?.state_lobbying?.reports || 0,
+      state_compensation: related?.state_lobbying?.compensation ?? null,
+      municipal_procurement_reports: related?.state_lobbying?.municipal_procurement_reports || 0,
+      fundraising_reports: related?.fundraising?.reports || 0,
+      fundraising_raised: related?.fundraising?.total_raised ?? null,
+      formation_date: related?.corporate?.formation_date || "",
+      formation_age_days: related?.corporate?.days_before_award ?? null,
+      newly_formed_at_award: related?.corporate?.newly_formed_at_award === true,
+      no_location_address: related?.corporate?.no_location_address === true,
+      dos_id: related?.corporate?.dos_id || "",
+      shared_process_address: related?.shared_process_address || "",
+      shared_process_cluster_size: related?.shared_process_cluster_size || 0,
     });
   }
 
@@ -360,6 +419,8 @@ export function queryLobbyingAwards(indexDoc, stateInput) {
   return {
     state,
     sources: resolvedSources(manifest),
+    relationship_sources: releaseSources(release),
+    newly_formed_window_days: release?.newly_formed_window_days || 122,
     total_organizations: sourceRows.length,
     matched_organizations: filtered.length,
     totals: {
@@ -406,6 +467,28 @@ export function renderLobbyingAwardsCsv(queryResult) {
     { label: "Council funding source", value: () => sources.council_funding.name },
     { label: "Council funding as of", value: () => sources.council_funding.as_of },
   ];
+  const related = queryResult.relationship_sources;
+  if (related) {
+    columns.push(
+      { label: "NY State lobbying reports", value: (row) => row.state_reports },
+      { label: "NY State lobbying compensation", value: (row) => (row.state_compensation == null ? "" : row.state_compensation) },
+      { label: "Municipal procurement reports", value: (row) => row.municipal_procurement_reports },
+      { label: "Fundraising reports", value: (row) => row.fundraising_reports },
+      { label: "Fundraising raised", value: (row) => (row.fundraising_raised == null ? "" : row.fundraising_raised) },
+      { label: "Formation date", value: (row) => row.formation_date },
+      { label: "Days from formation to award", value: (row) => (row.formation_age_days == null ? "" : row.formation_age_days) },
+      { label: "Formed within 122 days of award", value: (row) => (row.newly_formed_at_award ? "yes" : "") },
+      { label: "Department of State ID", value: (row) => row.dos_id },
+      { label: "Shared service-of-process address", value: (row) => row.shared_process_address },
+      { label: "Organizations at that address", value: (row) => row.shared_process_cluster_size || "" },
+      { label: "NY State lobbying source", value: () => related.state_lobbying.name },
+      { label: "NY State lobbying as of", value: () => related.state_lobbying.as_of },
+      { label: "Fundraising source", value: () => related.fundraising.name },
+      { label: "Fundraising as of", value: () => related.fundraising.as_of },
+      { label: "Corporate registry source", value: () => related.corporate.name },
+      { label: "Corporate registry as of", value: () => related.corporate.as_of },
+    );
+  }
   return excelSafeCsv(columns, rows);
 }
 
@@ -425,15 +508,22 @@ export async function loadLobbyingAwardsIndex({ readAsset } = {}) {
       for (const row of body.rows) rows.push(row);
     }
   }
-  return { manifest, rows };
+  let relationship_release = null;
+  const releaseRes = await readAsset(RELATIONSHIP_RELEASE_PATH);
+  if (releaseRes?.ok) {
+    const release = await releaseRes.json().catch(() => null);
+    if (release?.schema === RELATIONSHIP_RELEASE_SCHEMA) relationship_release = release;
+  }
+  return { manifest, rows, relationship_release };
 }
 
 function renderSourcesHeader(queryResult) {
-  const { sources, excluded_award_outliers: outliers } = queryResult;
+  const { sources, relationship_sources: related, excluded_award_outliers: outliers } = queryResult;
   const entries = [
     sources.lobbying,
     sources.awards,
     sources.council_funding,
+    ...(related ? [related.state_lobbying, related.fundraising, related.corporate] : []),
   ].map((source) => {
     const link = officialSourceLink({
       href: source.url,
@@ -449,7 +539,7 @@ function renderSourcesHeader(queryResult) {
     : "";
   return `<section class="la-sources" aria-labelledby="la-sources-heading">
     <h2 id="la-sources-heading" class="la-sources-heading">City sources</h2>
-    <p class="la-note">A lobbying filing states that an organization reported lobbying a City target. Lobbying reports, City Record award notices, and City Council expense funding appear side by side with dates and links to each City source.</p>
+    <p class="la-note">A lobbying filing states that an organization reported lobbying a City target. Lobbying reports, City Record award notices, and City Council expense funding appear side by side with dates and links to each City source.${related ? " NY State lobbyist reports, NYC fundraising reports, Department of State formation dates, and exact shared service-of-process addresses are included when a verified match exists." : ""}</p>
     <ul class="la-sources-list">${entries}</ul>
     ${outlierNote}
   </section>`;
@@ -468,7 +558,7 @@ function renderSelectOptions(items, selected, placeholder) {
 
 function renderFilterForm(queryResult) {
   const { state, options, selected_agency: selectedAgency } = queryResult;
-  const hasFilters = Boolean(state.from_year || state.to_year || state.category || state.agency || state.subject);
+  const hasFilters = Boolean(state.from_year || state.to_year || state.category || state.agency || state.subject || state.shared_address || state.newly_formed);
   const yearOptions = options.report_years.map((year) => String(year));
   const agencyOptions = options.agencies.map((agency) => ({ value: agency.id, label: agency.name }));
   const subjectOptions = options.subjects.map((subject) => ({ value: subject.key, label: subject.label }));
@@ -476,7 +566,7 @@ function renderFilterForm(queryResult) {
     ? `<p class="la-agency-link">Agency page: <a href="${esc(selectedAgency.href)}">${esc(selectedAgency.name)}</a></p>`
     : "";
   const clearLink = hasFilters
-    ? `<a class="cap-button la-button-secondary" href="${esc(lobbyingAwardsHref(state, { drop: ["from_year", "to_year", "category", "agency", "subject", "format"] }))}">Clear filters</a>`
+    ? `<a class="cap-button la-button-secondary" href="${esc(lobbyingAwardsHref(state, { drop: ["from_year", "to_year", "category", "agency", "subject", "shared_address", "newly_formed", "format"] }))}">Clear filters</a>`
     : "";
 
   return `<form class="cap-filter-bar la-filter-form" method="get" action="${LOBBYING_AWARDS_ROUTE}" role="search" aria-label="Filter lobbying and awards">
@@ -502,12 +592,16 @@ function renderFilterForm(queryResult) {
         <label for="la-subject">Subject</label>
         <select id="la-subject" name="subject">${renderSelectOptions(subjectOptions, state.subject, "All subjects")}</select>
       </div>
+      <div class="cap-field">
+        <label for="la-newly-formed">Formation at award</label>
+        <select id="la-newly-formed" name="newly_formed">${renderSelectOptions([{ value: "1", label: "Formed within 122 days of the award" }], state.newly_formed, "Any formation date")}</select>
+      </div>
       <div class="cap-field la-filter-actions">
         <button type="submit" class="cap-button">Apply filters</button>
         ${clearLink}
       </div>
     </div>
-  </form>${agencyLink}`;
+  </form>${agencyLink}${state.shared_address ? `<p class="la-agency-link">Service-of-process address: ${esc(state.shared_address)}</p>` : ""}`;
 }
 
 function renderSortHeader(state, column, label) {
@@ -537,6 +631,18 @@ function renderRow(row) {
   const councilCell = councilCount
     ? `<span>${esc(councilCount)}</span>${councilAmount ? `<div class="la-cell-sub">${esc(councilAmount)}</div>` : ""}`
     : "";
+  const stateCell = row.state_reports > 0
+    ? `${esc(formatCount(row.state_reports))} ${row.state_reports === 1 ? "report" : "reports"}${row.state_compensation != null ? `<div class="la-cell-sub">${esc(formatMoney(row.state_compensation))}</div>` : ""}${row.municipal_procurement_reports > 0 ? `<div class="la-cell-sub">${esc(formatCount(row.municipal_procurement_reports))} municipal procurement</div>` : ""}`
+    : "";
+  const fundCell = row.fundraising_reports > 0
+    ? `${esc(formatCount(row.fundraising_reports))} ${row.fundraising_reports === 1 ? "report" : "reports"}${row.fundraising_raised != null ? `<div class="la-cell-sub">${esc(formatMoney(row.fundraising_raised))} raised</div>` : ""}`
+    : "";
+  const ageCell = row.formation_age_days == null
+    ? ""
+    : `${esc(formatCount(row.formation_age_days))} days${row.newly_formed_at_award ? `<div class="la-cell-sub">Within 122 days of the award${row.no_location_address ? "; no location address published" : ""}</div>` : ""}`;
+  const addressCell = row.shared_process_cluster_size >= 2
+    ? `<a href="${esc(sharedAddressHref(row.shared_process_address))}">${esc(formatCount(row.shared_process_cluster_size))} organizations</a><div class="la-cell-sub">${esc(row.shared_process_address)}</div>`
+    : "";
 
   return `<tr data-org-key="${esc(row.org_key)}">
     <td>${orgCell}${industry}</td>
@@ -545,6 +651,10 @@ function renderRow(row) {
     <td class="la-num">${noticesCell}</td>
     <td class="la-num">${awardDollarsCell}</td>
     <td class="la-num">${councilCell}</td>
+    <td class="la-num">${stateCell}</td>
+    <td class="la-num">${fundCell}</td>
+    <td class="la-num">${ageCell}</td>
+    <td>${addressCell}</td>
   </tr>`;
 }
 
@@ -558,10 +668,14 @@ function renderTable(queryResult) {
     renderSortHeader(state, "award_notices", "Award notices"),
     renderSortHeader(state, "award_dollars", "Award dollars"),
     renderSortHeader(state, "council_funding", "Council funding"),
+    renderSortHeader(state, "state_compensation", "NY State lobbying"),
+    renderSortHeader(state, "fundraising_reports", "Fundraising reports"),
+    renderSortHeader(state, "formation_age", "Days from formation to award"),
+    `<th scope="col">Shared service-of-process address</th>`,
   ].join("");
   const body = rows.map(renderRow).join("");
   return `<div class="la-table-wrap"><table class="la-table" data-lobbying-awards-table="1">
-    <caption>Organizations with lobbying filings, City Record award notices, and City Council expense funding</caption>
+    <caption>Organizations with lobbying filings, City Record award notices, and City Council expense funding. NY State lobbying, fundraising, formation age, and shared service-of-process addresses appear when a verified record matches.</caption>
     <thead><tr>${headers}</tr></thead>
     <tbody>${body}</tbody>
   </table></div>`;
@@ -649,7 +763,7 @@ export function renderLobbyingAwardsPage(queryResult, opts = {}) {
     <header class="cap-header">
       <div>
         <h1>Lobbying filings, awards and Council funding</h1>
-        <p class="cap-subtitle">Organizations that filed NYC lobbying reports alongside linked City Record award notices and City Council expense funding.</p>
+        <p class="cap-subtitle">Organizations that filed NYC lobbying reports alongside linked City Record award notices, City Council expense funding, NY State lobbyist reports, and NYC fundraising reports.</p>
       </div>
     </header>
     ${renderSourcesHeader(queryResult)}

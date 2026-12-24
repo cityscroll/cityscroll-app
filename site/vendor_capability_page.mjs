@@ -351,6 +351,10 @@ export function vendorPageXmlPayload(view) {
     ...(view.name_match ? { name_match: view.name_match } : {}),
     ...(view.lobbying ? { lobbying: view.lobbying } : {}),
     ...(view.council_funding ? { council_funding: view.council_funding } : {}),
+    ...(view.state_lobbying ? { state_lobbying: view.state_lobbying } : {}),
+    ...(view.fundraising ? { fundraising: view.fundraising } : {}),
+    ...(view.corporate_age ? { corporate_age: view.corporate_age } : {}),
+    ...(view.shared_process_address ? { shared_process_address: view.shared_process_address } : {}),
     agencies: (view.agencies || []).map((entry) => ({ name: entry.name, count: entry.count })),
     items: view.rows.map((row) => ({
       id: row.id,
