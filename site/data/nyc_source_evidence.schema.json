@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nyc-source-evidence.v1",
+  "title": "NYC source evidence",
+  "description": "Optional facets that separate a new publication from an alias, a new field, or a dormant reader. Source dates and publisher identity stay distinct from derived relationships. An import receipt pins the comparison ledger revision that may activate facts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "import_receipt", "registrations"],
+  "properties": {
+    "schema": { "const": "nyc-source-evidence.v1" },
+    "import_receipt": { "$ref": "#/$defs/import_receipt" },
+    "registrations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/registration" }
+    }
+  },
+  "$defs": {
+    "import_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "ledger_schema",
+        "pin_schema",
+        "pin_revision",
+        "data_revision",
+        "captured",
+        "counts",
+        "assertions",
+        "generation",
+        "activates_facts"
+      ],
+      "properties": {
+        "schema": { "const": "nyc-source-evidence-import.v1" },
+        "ledger_schema": { "const": "cityscroll.source-comparison.v1" },
+        "pin_schema": { "const": "cityscroll.source-comparison-pin.v1" },
+        "pin_revision": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "data_revision": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "captured": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$" },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mirror", "operations", "tables"],
+          "properties": {
+            "mirror": { "type": "integer", "minimum": 0 },
+            "operations": { "type": "integer", "minimum": 0 },
+            "tables": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "assertions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "generation": { "enum": ["accepted", "rollback", "absent", "invalid"] },
+        "activates_facts": { "type": "boolean" }
+      }
+    },
+    "registration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "publisher_id",
+        "ledger_ids",
+        "publisher",
+        "relation",
+        "contract_id",
+        "entry_status",
+        "freshness",
+        "field_provenance",
+        "consumers"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "publisher_id": { "type": ["string", "null"] },
+        "ledger_ids": { "type": "array", "items": { "type": "string" } },
+        "publisher": { "$ref": "#/$defs/publisher" },
+        "relation": { "enum": ["new-publication", "alias", "new-field", "dormant-reader"] },
+        "contract_id": { "type": ["string", "null"] },
+        "entry_status": { "enum": ["live", "manual", "disabled", "gated"] },
+        "freshness": { "$ref": "#/$defs/freshness" },
+        "field_provenance": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/field" }
+        },
+        "consumers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/consumer" }
+        }
+      }
+    },
+    "publisher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "owner", "kind", "landing_page"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "owner": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["dataset", "view", "forecast", "workbook", "restricted"] },
+        "landing_page": { "type": ["string", "null"] }
+      }
+    },
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_stale_days", "clock_basis"],
+      "properties": {
+        "max_stale_days": { "type": ["integer", "null"], "minimum": 1 },
+        "clock_basis": { "type": "string", "minLength": 1 }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "role"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "enum": ["notice-identity", "publication-date", "attribute", "term", "contract-identity"] }
+      }
+    },
+    "consumer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "path", "test", "activates_publication"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "test": { "type": "string", "minLength": 1 },
+        "activates_publication": { "type": "boolean" }
+      }
+    }
+  }
+}
