@@ -53,6 +53,7 @@ import {
   composeProcurementWorkIndex,
 } from "../warehouse/lib/navigator_rfx_work_index.mjs";
 import { documentReaderStatus, readDocument, readingToExtraction, requireDocumentOcr } from "../warehouse/lib/document_reader.mjs";
+import { notePublisherReading, reconcileCorpusHandoff } from "../warehouse/lib/document_corpus_handoff.mjs";
 import { readCacheFile, writeCacheFile } from "../warehouse/lib/json_cache_file.mjs";
 import { DEFAULT_TIER2_MODEL, extractTier2VerifiedFromPages, recheckPublishedTier2Row } from "../warehouse/lib/tier2_document_facts.mjs";
 import { PASSPORT_FETCH_HEADERS } from "../worker/src/passport.mjs";
@@ -973,6 +974,7 @@ export async function refreshOpenProcurementDocuments({
   httpGet = null,
   nowIso = () => new Date().toISOString(),
 } = {}) {
+  reconcileCorpusHandoff({ root: ROOT });
   if (tier2OllamaUrl && !tier2LeadsOut) {
     throw new Error("--tier2-ollama-url requires --tier2-leads-out <file>. The model pass only writes review leads and does not change published bid-document rows.");
   }
@@ -1060,6 +1062,11 @@ export async function refreshOpenProcurementDocuments({
       ocrPagesGivenUp += reading.ocr_given_up_pages.length;
       cacheFilesDiscarded += reading.cache.files_discarded;
       if (reading.ocr_pending_pages.length) ocrDocumentsPending += 1;
+      notePublisherReading(reading, {
+        ...(meta.handoff || {}),
+        mode: ocr.mode,
+        cache_hit: (reading.cache?.ocr_pages_reused || 0) > 0,
+      });
       return readingToExtraction(reading);
     };
     const getter = httpGet || ((url, request) => boundedHttpGet(url, {

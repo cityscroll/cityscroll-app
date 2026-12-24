@@ -28,6 +28,7 @@ import {
   readAttachmentDocument,
   textLayerTextFromReading,
 } from "../warehouse/lib/attachment_document_read.mjs";
+import { notePublisherReading, reconcileCorpusHandoff } from "../warehouse/lib/document_corpus_handoff.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RULES = join(ROOT, "site/data/rules_domain_observations.json");
@@ -215,6 +216,15 @@ async function densifyLive(rulesDoc, { ids, limit, delayMs, force = false, cache
         ocr: budget.ocrOptions(),
       });
       budget.note(reading);
+      notePublisherReading(reading, {
+        source_record: id,
+        url: sourceUrl,
+        vintage: null,
+        access: "anonymous-direct-http",
+        family: "rule_attachment",
+        mode: "poppler_reading_order",
+        cache_hit: (reading?.cache?.ocr_pages_reused || 0) > 0,
+      });
       const layerText = textLayerTextFromReading(reading);
       const scanText = ocrTextFromReading(reading);
       if (layerText.trim().length > 40) {
@@ -234,6 +244,7 @@ async function densifyLive(rulesDoc, { ids, limit, delayMs, force = false, cache
 }
 
 async function main() {
+  reconcileCorpusHandoff({ root: ROOT });
   const args = parseArgs(process.argv);
   if (!existsSync(RULES)) throw new Error(`missing ${RULES}`);
   const rulesDoc = JSON.parse(readFileSync(RULES, "utf8"));

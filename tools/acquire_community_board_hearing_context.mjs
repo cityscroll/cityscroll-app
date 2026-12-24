@@ -41,6 +41,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { measureExtractionQuality } from "../warehouse/lib/document_processing.mjs";
 import { detectFileKind, readDocument, requireDocumentOcr } from "../warehouse/lib/document_reader.mjs";
+import { notePublisherReading, reconcileCorpusHandoff } from "../warehouse/lib/document_corpus_handoff.mjs";
 import { layoutTextFromReading } from "./lib/pdf_calendar_text.mjs";
 
 import {
@@ -247,6 +248,11 @@ export function linkedAddresses(html, baseUrl) {
 /** The document's own text layer, the same layout string the shared reader prints. */
 export async function pdfText(bytes) {
   const reading = await readDocument({ bytes: Buffer.from(bytes), ocr: { mode: "off" } });
+  notePublisherReading(reading, {
+    family: "board_calendar",
+    mode: "off",
+    cache_hit: (reading?.cache?.ocr_pages_reused || 0) > 0,
+  });
   if (reading.status === "failed" || reading.status === "unsupported") return null;
   return layoutTextFromReading(reading);
 }
@@ -517,6 +523,7 @@ async function acquireHearing(plan, context, observedAt) {
 }
 
 export async function acquireHearingContext(context = acquisitionContext()) {
+  reconcileCorpusHandoff({ root: ROOT });
   const startedAt = context.now().toISOString();
   const written = [];
   try {
