@@ -2369,31 +2369,31 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "f91e46748b9a7596121cf4122abf4dd5cb07aba6b8ef8eba0ee9e72f51f8a984",
+          "input_digest": "04341d61e47cb89b4028ddd71e6c7bce63a7148fc76a3f915b2ec7c643dbf678",
           "revisions": {
-            "incumbent": "origin/main@7500bc971fb3c4dc66eb08fdec14db66a4027e8f",
+            "incumbent": "origin/main@7500bc971",
             "candidate": "fix/search-reuse-loaded-data"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
-          "peak_memory": 14.136,
+          "peak_memory": 65.422,
           "samples": [
-            31.851042000000007,
-            2.4067090000000064,
-            2.5211249999999836,
-            2.0526669999999854,
-            1.9530829999999924,
-            1.9684589999999957,
-            2.3546249999999986
+            38.706708,
+            0.555292,
+            0.409958,
+            0.348166,
+            0.322542,
+            0.641875,
+            0.367958
           ],
-          "median": 2.3546249999999986
+          "median": 0.409958
         }
       },
-      "evidence_digest": "6ec1934bf4b7b48aca9df7c690aa010b4345988d962ce93db6482b9dee1f46de",
+      "evidence_digest": "c7ac04434a47ce0b5da0e3b6fd953e74cbc80cd03d1551988af768a39da766b5",
       "expires_at": "2027-12-31",
-      "code_digest": "5672d3ed5860e46ca6ad93e762381d08a8998a4d74ee5094f1acef95f10acbac"
+      "code_digest": "62ac61c0e72f2b1a15507fd54c7881f689c47cf75f6bd8d0e97d85e024e18e1c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
