@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 
 import { renderAgencyYearReview, renderAgencyYearReviewDocument } from '../site/agency_year_review.mjs';
+import { withTempDirSync } from '../tools/lib/with_temp_dir.mjs';
 
 const AXE = new URL('./functional/assets/axe.min.js', import.meta.url);
 
@@ -370,11 +370,10 @@ test('a figure with notices is a link to its own panel', () => {
 });
 
 test('axe reports no violations on the article document', () => {
-  const dir = join(tmpdir(), 'agency-year-review-a11y');
-  mkdirSync(dir, { recursive: true });
-  const htmlPath = join(dir, 'article.html');
-  writeFileSync(htmlPath, renderAgencyYearReviewDocument(CASES[0][1]));
-  const script = `
+  withTempDirSync('agency-year-review-a11y', (dir) => {
+    const htmlPath = join(dir, 'article.html');
+    writeFileSync(htmlPath, renderAgencyYearReviewDocument(CASES[0][1]));
+    const script = `
 import pathlib
 from playwright.sync_api import sync_playwright
 html = pathlib.Path(${JSON.stringify(htmlPath)}).read_text()
@@ -391,10 +390,11 @@ print(len(violations))
 for item in violations:
     print(item.get('id'), item.get('impact'), item.get('help'))
 `;
-  const py = join(dir, 'axe_check.py');
-  writeFileSync(py, script);
-  const run = spawnSync('python3', [py], { encoding: 'utf8' });
-  assert.equal(run.status, 0, run.stderr || run.stdout);
-  const lines = (run.stdout || '').trim().split('\n');
-  assert.equal(lines[0], '0', run.stdout);
+    const py = join(dir, 'axe_check.py');
+    writeFileSync(py, script);
+    const run = spawnSync('python3', [py], { encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stderr || run.stdout);
+    const lines = (run.stdout || '').trim().split('\n');
+    assert.equal(lines[0], '0', run.stdout);
+  });
 });
