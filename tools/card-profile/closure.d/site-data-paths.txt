@@ -4,6 +4,7 @@
 # deduplicate, and the next regeneration restores this canonical order.
 site/data/abo_award_residual_lookup.json
 site/data/action_link_health.json
+site/data/city_wording/title_category_model.json
 site/data/community_board_people.json
 site/data/community_board_resolution_pilot.json
 site/data/community_board_resolution_sources/board_resolution_pilot_review.v1.json

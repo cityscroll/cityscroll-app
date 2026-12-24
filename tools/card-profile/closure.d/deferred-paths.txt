@@ -227,6 +227,7 @@ warehouse/lib/attachment_tables_extract.py
 warehouse/lib/attachment_text_extract.py
 warehouse/lib/checkbook_census_acquisition.mjs
 warehouse/lib/checkbook_http.mjs
+warehouse/lib/document_corpus_handoff.mjs
 warehouse/lib/document_processing.mjs
 warehouse/lib/document_reader.mjs
 warehouse/lib/document_reader_contract.mjs
