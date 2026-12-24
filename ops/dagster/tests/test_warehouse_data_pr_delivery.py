@@ -155,7 +155,10 @@ class MissedDeliveryFailsTheStepTest(unittest.TestCase):
             notifier.write_text("", encoding="utf-8")
             instance = DagsterInstance.ephemeral()
             with (
-                mock.patch.dict(os.environ, {"CITYSCROLL_FAILURE_NOTIFY_BIN": str(notifier)}),
+                mock.patch.dict(os.environ, {
+                    "CITYSCROLL_FAILURE_NOTIFY_BIN": str(notifier),
+                    "CITYSCROLL_FAILURE_RECORD_DIR": str(notifier.parent / "failure-records"),
+                }),
                 mock.patch.object(assets.time, "time", return_value=now),
                 mock.patch.object(assets, "resolve_staging_workspace", return_value=Path(tmp) / "staging"),
                 mock.patch.object(assets, "_browser_python_bin", return_value=BROWSER_BIN),
