@@ -1003,7 +1003,8 @@ def cohort_procurement(context: AssetExecutionContext) -> Iterator[MaterializeRe
                 "--stage-group",
                 "procurement",
                 "--producer-commit",
-                head_sha,
+                # The rebuild is the first command: reused, it was made by the code the failed run started on.
+                saved.commit if saved.reused else head_sha,
                 "--run-id",
                 run_id,
                 "--receipt-out",

@@ -207,14 +207,19 @@ A retry continues from the command that failed:
 - **Cohort steps.** Each finished command's output files are copied to
   `<worktree>-run-progress/<run>/`. A retry or re-execution of that run, or the
   catch-up run started for it, puts them back until it reaches a command that has to
-  run. They are dropped once another run has built in the worktree, the checkout has
-  moved, or 12 hours have passed. A scheduled or forced run never reads them.
+  run. They are dropped once another run has built in the worktree or 12 hours have
+  passed. A scheduled or forced run never reads them. The log says why a saved
+  command was not used.
+- **Rerun or new run.** Running a failed run again continues it, even if the
+  checkout has moved to newer code since, and the release names the commit that made
+  the reused data. To start over on new code, launch a new run. A catch-up run
+  continues only on the same commit.
 - **Optional refresh and nightly delivery.** `tools/first_class_refresh.mjs
   --progress-dir` keeps each command's log, a `run.json` that is rewritten before and
   after every command, and the files of each finished dataset. A killed run still
   names the command it was in. The next attempt puts finished datasets back for up
   to 12 hours, unless the commit, their commands or their committed copy changed. The
-  optional refresh follows the same rule about other runs as the cohort steps.
+  optional refresh follows the same rules about reruns and other runs as the cohort steps.
 - **Partial publication.** The optional refresh publishes the datasets that finished
   and leaves the others on their verified release, then fails and names them. The
   notice listings and the documents read from them publish together or not at all. A

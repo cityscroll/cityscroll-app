@@ -231,6 +231,15 @@ class ProcurementProducerChainTest(unittest.TestCase):
             env = chain.envs[chain.commands.index(command)]
             self.assertEqual(env.get("CITYSCROLL_R2_PRODUCTION_WRITER"), "dagster-warehouse-refresh")
 
+    def test_a_release_built_from_reused_work_names_the_code_that_made_it(self) -> None:
+        saved = mock.Mock(commit="d" * 40, reused=1)
+        saved.run.side_effect = lambda execute, command, **options: execute(command, **options)
+        chain = RecordedChain()
+        with mock.patch.object(assets, "_saved_steps", return_value=saved):
+            self.assertTrue(self._run(procurement_fast_refresh_job, chain).success)
+        stage = next(c for c in chain.commands if "--stage-group" in c)
+        self.assertEqual(_flag(stage, "--producer-commit"), "d" * 40)
+
     def test_fast_job_runs_the_producer_chain_on_a_cold_tree(self) -> None:
         chain = RecordedChain()
         result = self._run(procurement_fast_refresh_job, chain)
