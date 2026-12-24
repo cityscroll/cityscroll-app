@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
@@ -14,6 +13,7 @@ import {
   compareEmergencyContractCoverage,
 } from "../capabilities/emergency_contract_coverage.mjs";
 import { parseArgs, readRelease, run } from "../tools/emergency_contract_coverage.mjs";
+import { withTempDirSync } from "../tools/lib/with_temp_dir.mjs";
 import { normalizeCheckbookContractRows } from "../warehouse/lib/checkbook_contracts.mjs";
 
 const sha256 = (text) => createHash("sha256").update(text).digest("hex");
@@ -532,100 +532,101 @@ test("an independent release does not reuse the sanitation totals", () => {
 });
 
 test("the command writes stable exports and refuses bad inputs without replacing them", () => {
-  const root = mkdtempSync(join(tmpdir(), "emergency-coverage-"));
-  const releaseDir = join(root, "release");
-  const otherDir = join(root, "other");
-  const output = join(root, "reports");
-  const documents = sanitationRelease();
-  writeRelease(releaseDir, "sanitation-fixture", documents, {
-    contracts: "2026-03-28",
-    notices: "2026-03-28",
-    scope_catalog: "2026-03-28",
-    passport: "2026-03-28",
+  withTempDirSync("emergency-coverage-", (root) => {
+    const releaseDir = join(root, "release");
+    const otherDir = join(root, "other");
+    const output = join(root, "reports");
+    const documents = sanitationRelease();
+    writeRelease(releaseDir, "sanitation-fixture", documents, {
+      contracts: "2026-03-28",
+      notices: "2026-03-28",
+      scope_catalog: "2026-03-28",
+      passport: "2026-03-28",
+    });
+    const stdout = { chunks: "", write(value) { this.chunks += value; } };
+    const stderr = { chunks: "", write(value) { this.chunks += value; } };
+    assert.equal(run(["--help"], { stdout, stderr }), 0);
+    assert.match(stdout.chunks, /--input/);
+    assert.match(stdout.chunks, /--scope-class/);
+
+    stdout.chunks = "";
+    assert.equal(run(["--input", releaseDir, "--output", output], { stdout, stderr }), 0);
+    const written = JSON.parse(stdout.chunks);
+    assert.equal(written.intersection_pairs, 50);
+    assert.equal(written.distinct_emergency_contracts, 5);
+    const jsonPath = join(output, "sanitation-fixture", "emergency-contract-coverage.json");
+    const csvPath = join(output, "sanitation-fixture", "emergency-contract-coverage.csv");
+    const receiptPath = join(output, "sanitation-fixture", "receipt.json");
+    const firstJson = readFileSync(jsonPath, "utf8");
+    const csv = readFileSync(csvPath, "utf8");
+    assert.match(csv, /'=SUM\(A1\)/);
+    assert.equal(csv.split("\n").filter((line) => line.startsWith("intersection,")).length, 50);
+    const receipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+    assert.equal(receipt.release.sha256, readRelease(releaseDir).sha256);
+    assert.equal(sha256(firstJson), receipt.exports.json.sha256);
+
+    stdout.chunks = "";
+    assert.equal(run(["--input", releaseDir, "--output", output], { stdout, stderr }), 0);
+    assert.equal(readFileSync(jsonPath, "utf8"), firstJson);
+
+    const loaded = readRelease(releaseDir);
+    const history = JSON.parse(readFileSync(join(output, "release-history.json"), "utf8"));
+    assert.equal(history.releases.length, 1);
+    assert.equal(history.releases[0].release, "sanitation-fixture");
+
+    stdout.chunks = "";
+    assert.equal(run([
+      "--input", releaseDir,
+      "--output", output,
+      "--contract-id", "82726E0003001",
+      "--scope-class", "snow_equipment",
+      "--agency", "Sanitation",
+      "--from", "2026-03-01",
+      "--to", "2026-06-30",
+    ], { stdout, stderr }), 0);
+    const scopeName = JSON.parse(stdout.chunks).exports.json.file;
+    const scoped = JSON.parse(readFileSync(join(output, "sanitation-fixture", scopeName), "utf8"));
+    assert.equal(scoped.in_scope.distinct_emergency_contracts, 1);
+    assert.equal(scoped.in_scope.intersection_pairs, 10);
+    assert.equal(readFileSync(jsonPath, "utf8"), firstJson);
+
+    const manifest = JSON.parse(readFileSync(join(releaseDir, "manifest.json"), "utf8"));
+    manifest.inputs.contracts.sha256 = "0".repeat(64);
+    const broken = join(root, "broken");
+    mkdirSync(broken, { recursive: true });
+    writeFileSync(join(broken, "manifest.json"), JSON.stringify(manifest));
+    for (const name of ["contracts.json", "notices.json", "scope.json", "passport.json"]) {
+      writeFileSync(join(broken, name), readFileSync(join(releaseDir, name)));
+    }
+    stderr.chunks = "";
+    assert.equal(run(["--input", broken, "--output", output], { stdout, stderr }), 2);
+    assert.equal(JSON.parse(stderr.chunks).code, "input_mismatch");
+    assert.equal(readFileSync(jsonPath, "utf8"), firstJson);
+
+    const csvRelease = join(root, "csv-release");
+    mkdirSync(csvRelease, { recursive: true });
+    const csvBody = readFileSync(csvPath);
+    writeFileSync(join(csvRelease, "comparison.csv"), csvBody);
+    writeFileSync(join(csvRelease, "manifest.json"), JSON.stringify({
+      inputs: {
+        contracts: { path: "comparison.csv", sha256: sha256(csvBody), bytes: csvBody.length, release: "csv" },
+        notices: manifest.inputs.notices,
+        scope_catalog: manifest.inputs.scope_catalog,
+      },
+    }));
+    stderr.chunks = "";
+    assert.equal(run(["--input", csvRelease, "--output", output], { stdout, stderr }), 2);
+    assert.equal(JSON.parse(stderr.chunks).code, "comparison_csv_refused");
+    assert.equal(readFileSync(receiptPath, "utf8").includes(loaded.sha256), true);
+
+    writeRelease(otherDir, "parks-fixture", parksRelease(), { contracts: "2026-04-02", notices: "2026-04-02", scope_catalog: "2026-04-02" });
+    stdout.chunks = "";
+    assert.equal(run(["--input", otherDir, "--output", output], { stdout, stderr }), 0);
+    const parks = JSON.parse(readFileSync(join(output, "parks-fixture", "emergency-contract-coverage.json"), "utf8"));
+    assert.equal(parks.cohorts[0].earlier_registered, "10.00");
+    assert.equal(existsSync(jsonPath), true);
+    const retained = JSON.parse(readFileSync(join(output, "release-history.json"), "utf8"));
+    assert.deepEqual(retained.releases.map((item) => item.release), ["parks-fixture", "sanitation-fixture"]);
+    assert.equal(parseArgs(["--contract-id", "A", "--contract-id", "B"]).contract_ids.length, 2);
   });
-  const stdout = { chunks: "", write(value) { this.chunks += value; } };
-  const stderr = { chunks: "", write(value) { this.chunks += value; } };
-  assert.equal(run(["--help"], { stdout, stderr }), 0);
-  assert.match(stdout.chunks, /--input/);
-  assert.match(stdout.chunks, /--scope-class/);
-
-  stdout.chunks = "";
-  assert.equal(run(["--input", releaseDir, "--output", output], { stdout, stderr }), 0);
-  const written = JSON.parse(stdout.chunks);
-  assert.equal(written.intersection_pairs, 50);
-  assert.equal(written.distinct_emergency_contracts, 5);
-  const jsonPath = join(output, "sanitation-fixture", "emergency-contract-coverage.json");
-  const csvPath = join(output, "sanitation-fixture", "emergency-contract-coverage.csv");
-  const receiptPath = join(output, "sanitation-fixture", "receipt.json");
-  const firstJson = readFileSync(jsonPath, "utf8");
-  const csv = readFileSync(csvPath, "utf8");
-  assert.match(csv, /'=SUM\(A1\)/);
-  assert.equal(csv.split("\n").filter((line) => line.startsWith("intersection,")).length, 50);
-  const receipt = JSON.parse(readFileSync(receiptPath, "utf8"));
-  assert.equal(receipt.release.sha256, readRelease(releaseDir).sha256);
-  assert.equal(sha256(firstJson), receipt.exports.json.sha256);
-
-  stdout.chunks = "";
-  assert.equal(run(["--input", releaseDir, "--output", output], { stdout, stderr }), 0);
-  assert.equal(readFileSync(jsonPath, "utf8"), firstJson);
-
-  const loaded = readRelease(releaseDir);
-  const history = JSON.parse(readFileSync(join(output, "release-history.json"), "utf8"));
-  assert.equal(history.releases.length, 1);
-  assert.equal(history.releases[0].release, "sanitation-fixture");
-
-  stdout.chunks = "";
-  assert.equal(run([
-    "--input", releaseDir,
-    "--output", output,
-    "--contract-id", "82726E0003001",
-    "--scope-class", "snow_equipment",
-    "--agency", "Sanitation",
-    "--from", "2026-03-01",
-    "--to", "2026-06-30",
-  ], { stdout, stderr }), 0);
-  const scopeName = JSON.parse(stdout.chunks).exports.json.file;
-  const scoped = JSON.parse(readFileSync(join(output, "sanitation-fixture", scopeName), "utf8"));
-  assert.equal(scoped.in_scope.distinct_emergency_contracts, 1);
-  assert.equal(scoped.in_scope.intersection_pairs, 10);
-  assert.equal(readFileSync(jsonPath, "utf8"), firstJson);
-
-  const manifest = JSON.parse(readFileSync(join(releaseDir, "manifest.json"), "utf8"));
-  manifest.inputs.contracts.sha256 = "0".repeat(64);
-  const broken = join(root, "broken");
-  mkdirSync(broken, { recursive: true });
-  writeFileSync(join(broken, "manifest.json"), JSON.stringify(manifest));
-  for (const name of ["contracts.json", "notices.json", "scope.json", "passport.json"]) {
-    writeFileSync(join(broken, name), readFileSync(join(releaseDir, name)));
-  }
-  stderr.chunks = "";
-  assert.equal(run(["--input", broken, "--output", output], { stdout, stderr }), 2);
-  assert.equal(JSON.parse(stderr.chunks).code, "input_mismatch");
-  assert.equal(readFileSync(jsonPath, "utf8"), firstJson);
-
-  const csvRelease = join(root, "csv-release");
-  mkdirSync(csvRelease, { recursive: true });
-  const csvBody = readFileSync(csvPath);
-  writeFileSync(join(csvRelease, "comparison.csv"), csvBody);
-  writeFileSync(join(csvRelease, "manifest.json"), JSON.stringify({
-    inputs: {
-      contracts: { path: "comparison.csv", sha256: sha256(csvBody), bytes: csvBody.length, release: "csv" },
-      notices: manifest.inputs.notices,
-      scope_catalog: manifest.inputs.scope_catalog,
-    },
-  }));
-  stderr.chunks = "";
-  assert.equal(run(["--input", csvRelease, "--output", output], { stdout, stderr }), 2);
-  assert.equal(JSON.parse(stderr.chunks).code, "comparison_csv_refused");
-  assert.equal(readFileSync(receiptPath, "utf8").includes(loaded.sha256), true);
-
-  writeRelease(otherDir, "parks-fixture", parksRelease(), { contracts: "2026-04-02", notices: "2026-04-02", scope_catalog: "2026-04-02" });
-  stdout.chunks = "";
-  assert.equal(run(["--input", otherDir, "--output", output], { stdout, stderr }), 0);
-  const parks = JSON.parse(readFileSync(join(output, "parks-fixture", "emergency-contract-coverage.json"), "utf8"));
-  assert.equal(parks.cohorts[0].earlier_registered, "10.00");
-  assert.equal(existsSync(jsonPath), true);
-  const retained = JSON.parse(readFileSync(join(output, "release-history.json"), "utf8"));
-  assert.deepEqual(retained.releases.map((item) => item.release), ["parks-fixture", "sanitation-fixture"]);
-  assert.equal(parseArgs(["--contract-id", "A", "--contract-id", "B"]).contract_ids.length, 2);
 });
