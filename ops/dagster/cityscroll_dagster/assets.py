@@ -1131,8 +1131,13 @@ def cohort_contracts_awards(context: AssetExecutionContext) -> MaterializeResult
         commands.append(["tools/build_first_payment_timing.mjs"])
     else:
         commands.append(["warehouse/scripts/checkbook_contracts.mjs", "--refresh", "--publish"])
-    # Agency obligations are rebuilt by hand: their input is an operator's retained
-    # law backfill, which no scheduled host has. Here it failed on every run.
+    # Agency obligations are rebuilt from a law extraction an operator retains.
+    # Without it the released table stays, and its age limits raise the alarm.
+    extraction = Path(env.get("CROL_MANDATES_OUR_JSON") or workspace / "tools/law_mandates/output/our.json")
+    if extraction.is_file():
+        commands.append(["tools/build_agency_obligations.mjs"])
+    else:
+        context.log.info(f"Agency obligations keep their released table: no law extraction at {extraction}")
     summary = _run_cohort_builders(
         context,
         workspace,
