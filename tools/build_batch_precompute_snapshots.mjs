@@ -6,8 +6,9 @@
 //   node tools/build_batch_precompute_snapshots.mjs --check     # fail if stale (CI)
 //   node tools/build_batch_precompute_snapshots.mjs --fixture   # use offline fixtures
 //   node tools/build_batch_precompute_snapshots.mjs --money-open-solicitations-only
-//        # every open solicitation; its own first-class artifact, so a failed pull keeps
-//        # the last good file without touching the 40-row --money-only strip.
+//        # every open solicitation. The daily --money-only run rebuilds it too, so the
+//        # public file cannot sit still while the 40-row strip is refreshed. A failed
+//        # population pull keeps the last good file and still writes the strip.
 //        # Each notice also carries the City commodity category joined from PASSPort
 //        # Public RFx, or an explicit category-not-published reason. A failed RFx read
 //        # is recorded on the artifact and does not drop the City Record rows.
@@ -171,11 +172,28 @@ async function writeOrCheck(filePath, payload, check) {
   return { path: filePath, status: "wrote", bytes: Buffer.byteLength(rendered) };
 }
 
+export const MONEY_OPEN_SOLICITATIONS_MAX_AGE_HOURS = 36;
+
+/** The committed public file is rebuilt daily. Older than 36 hours, the check fails. */
+export function assertMoneyOpenSolicitationsFresh(payload, now = new Date()) {
+  const generatedMs = Date.parse(payload?.generated_at);
+  const nowMs = now instanceof Date ? now.getTime() : Date.parse(now);
+  if (!Number.isFinite(generatedMs) || !Number.isFinite(nowMs)) {
+    throw new Error("money open solicitations: generated_at is missing");
+  }
+  const ageHours = (nowMs - generatedMs) / 3_600_000;
+  if (ageHours > MONEY_OPEN_SOLICITATIONS_MAX_AGE_HOURS) {
+    throw new Error(`money open solicitations: generated_at is ${ageHours.toFixed(1)} hours old; maximum is 36`);
+  }
+}
+
 function wants(args, key) {
   const only =
     args.dataOnly || args.landOnly || args.moneyOnly || args.staffingOnly || args.moneyOpenSolicitationsOnly;
   if (!only) return true;
-  if (key === "money_open_solicitations") return args.moneyOpenSolicitationsOnly;
+  // The daily money run is --money-only. The full open list has to ride that run;
+  // a separate flag was skipped for days while the 40-row strip was rewritten.
+  if (key === "money_open_solicitations") return args.moneyOpenSolicitationsOnly || args.moneyOnly;
   if (key === "data") return args.dataOnly;
   if (key === "land") return args.landOnly;
   if (key === "money") return args.moneyOnly;
@@ -261,6 +279,7 @@ export async function buildAll({
     });
   }
   if (wants(args, "money_open_solicitations")) {
+    try {
     const population = fixture
       ? {
         rows: await loadFixture("money_open_solicitations_raw.json"),
@@ -332,6 +351,11 @@ export async function buildAll({
       { ...population, commodity, workSite, packetSites },
       { now },
     );
+    } catch (error) {
+      if (!(args.moneyOnly && !args.moneyOpenSolicitationsOnly)) throw error;
+      const emit = log || ((line) => console.error(line));
+      emit(`[batch-precompute] open solicitations kept previous file: ${error instanceof Error ? error.message : String(error)}`);
+    }
   }
   if (wants(args, "staffing")) {
     let hires;
@@ -359,6 +383,15 @@ async function main() {
     procurementDocumentsPath: args.procurementDocumentsPath,
     procurementDocumentsSha256: args.procurementDocumentsSha256,
   });
+  if (args.check && wants(args, "money_open_solicitations")) {
+    let existing = null;
+    try {
+      existing = JSON.parse(await readFile(MONEY_OPEN_SOLICITATIONS_OUT, "utf8"));
+    } catch {
+      existing = null;
+    }
+    assertMoneyOpenSolicitationsFresh(existing, now);
+  }
   const out = [];
   if (built.data_page) {
     out.push(await writeOrCheck(DATA_PAGE_OUT, built.data_page, args.check));

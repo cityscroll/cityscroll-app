@@ -273,3 +273,68 @@ test("estimated_commodity_category is attached only when confident and never ove
   assert.equal(matched.estimated_commodity_category, undefined);
   assert.equal(vague.estimated_commodity_category, undefined);
 });
+
+test("the live list contains every still-open static notice, including standing far-future due dates the mirror never ingested", async () => {
+  const floor = "2026-12-22";
+  const now = new Date("2026-12-22T16:00:00.000Z");
+  const standing = [
+    { request_id: "20241104004", due_date: "2099-11-18T17:00:00.000", start_date: "2024-11-12T00:00:00.000", short_title: "Standing roofing", pin: "ROOF" },
+    { request_id: "20200101001", due_date: "9999-12-31T00:00:00.000", start_date: "2020-01-01T00:00:00.000", short_title: "Standing list", pin: "LIST" },
+    { request_id: "20260115008", due_date: "2027-06-01T12:00:00.000", start_date: "2026-01-15T00:00:00.000", short_title: "Next year", pin: "NEXT" },
+    { request_id: "20260601002", due_date: "2026-12-30T12:00:00.000", start_date: "2026-06-01T00:00:00.000", short_title: "Later this year", pin: "YEAR" },
+  ].map((row) => ({
+    ...row,
+    agency_name: "Citywide Administrative Services",
+    type_of_notice_description: "Solicitation",
+    category_description: "Goods",
+    selection_method_description: "Competitive Sealed Bids",
+    contract_amount: null,
+    vendor_name: null,
+  }));
+  const expired = {
+    request_id: "20200101099",
+    due_date: "2026-12-01T00:00:00.000",
+    start_date: "2020-01-01T00:00:00.000",
+    agency_name: "Citywide Administrative Services",
+    type_of_notice_description: "Solicitation",
+    short_title: "Already due",
+    pin: "OLD",
+  };
+  const recent = mirrorRow({
+    request_id: "20261220001",
+    agency_name: "Parks",
+    type_of_notice_description: "Solicitation",
+    short_title: "In the mirror",
+    due_date: "2026-12-28T15:00:00.000",
+    pin: "NEW",
+  });
+  const staticDoc = {
+    schema: "cityscroll.money_open_solicitations.v1",
+    generated_at: "2026-12-16T14:00:00.000Z",
+    open_as_of: "2026-12-16",
+    notices: [...standing, expired],
+  };
+  const db = openD1([recent]);
+  const assets = {
+    async fetch(request) {
+      const url = new URL(request.url);
+      if (url.pathname !== "/data/money_open_solicitations.json") return new Response("no", { status: 404 });
+      return new Response(JSON.stringify(staticDoc), { headers: { etag: "\"fixture\"" } });
+    },
+  };
+  const response = await handleOpenSolicitations(
+    new Request("https://api.cityscroll.org/open-solicitations"),
+    { DB: db, ASSETS: assets },
+    now,
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  const liveIds = new Set(body.notices.map((row) => row.request_id));
+  const staticOpen = staticDoc.notices.filter((row) => String(row.due_date) > floor);
+  for (const row of staticOpen) {
+    assert.equal(liveIds.has(row.request_id), true, row.request_id);
+  }
+  assert.equal(liveIds.has(expired.request_id), false);
+  assert.equal(liveIds.has(recent.request_id), true);
+  assert.equal(body.count, staticOpen.length + 1);
+});
