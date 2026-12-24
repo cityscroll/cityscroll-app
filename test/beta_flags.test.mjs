@@ -94,11 +94,8 @@ test("the active state creates a visible experimental banner with a clear link",
 test("every public page loads the default-off flag runtime", () => {
   for (const page of [
     "index.html",
-    "about.html",
     "api.html",
-    "changelog.html",
     "data.html",
-    "standards.html",
     "stats.html",
   ]) {
     const source = readFileSync(new URL(`../site/${page}`, import.meta.url), "utf8");

@@ -19,7 +19,6 @@
     "site/index.html",
     "site/api.html",
     "site/data.html",
-    "site/about.html",
     "site/stats.html"
   ],
   "first_party_routes": {

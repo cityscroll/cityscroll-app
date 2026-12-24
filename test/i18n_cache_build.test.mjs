@@ -11,12 +11,9 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SITE_ROOT = path.join(ROOT, "site");
 const PAGES = [
   "index.html",
-  "about.html",
   "data.html",
   "stats.html",
   "api.html",
-  "changelog.html",
-  "standards.html",
 ];
 
 function cleanGitEnv() {

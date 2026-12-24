@@ -79,12 +79,7 @@
   },
   "grandfathered_excision_debt": {
     "policy": "Downward-only ratchet. Existing organization and external-product surfaces remain grandfathered until excised to edge-mounted services; new routes or higher coupling counts fail CI.",
-    "site_entries": [
-      "site/about.html",
-      "site/changelog.html",
-      "site/privacy.html",
-      "site/standards.html"
-    ],
+    "site_entries": [],
     "worker_zone_routes": [],
     "pages_routes": [
       "/about",
@@ -98,10 +93,6 @@
       "/changelog.html"
     ],
     "pages_worker_literal_paths": [],
-    "couplings": {
-      "site/about.html": {
-        "org-outreach-identity": 2
-      }
-    }
+    "couplings": {}
   }
 }

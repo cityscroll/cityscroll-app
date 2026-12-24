@@ -43,42 +43,52 @@ test("evaluateBoundary blocks undeclared org/campaign routes across site/, wrang
 
 test("evaluateBoundary enforces downward-only coupling ratchet and flags stale excised entries", () => {
   const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
+  assert.deepEqual(manifest.grandfathered_excision_debt.site_entries, []);
+  assert.deepEqual(manifest.grandfathered_excision_debt.couplings, {});
+  for (const excised of ["site/about.html", "site/changelog.html", "site/privacy.html", "site/standards.html"]) {
+    assert.equal(manifest.civic_engine.site_entries.includes(excised), false);
+  }
 
-  // Adding coupling to a new file or exceeding a ceiling fails.
+  const ratchet = {
+    ...manifest,
+    grandfathered_excision_debt: {
+      ...manifest.grandfathered_excision_debt,
+      couplings: { "site/legacy-outreach.mjs": { "org-outreach-identity": 2 } },
+    },
+  };
+
   const increased = evaluateBoundary({
-    manifest,
+    manifest: ratchet,
     trackedSiteEntries: manifest.civic_engine.site_entries,
     wranglerZoneRoutes: manifest.civic_engine.worker_zone_routes,
     pagesRoutes: manifest.civic_engine.pages_routes,
     pagesWorkerLiteralPaths: [],
     observedCouplings: {
       "site/new_hub_page.mjs": { "external-product-route": 1 },
-      "site/about.html": { "org-outreach-identity": 99 },
+      "site/legacy-outreach.mjs": { "org-outreach-identity": 99 },
     },
   });
   assert.ok(increased.some((e) => e.includes('New external product or org-outreach coupling in "site/new_hub_page.mjs"')));
-  assert.ok(increased.some((e) => e.includes('Coupling ratchet exceeded in "site/about.html"')));
+  assert.ok(increased.some((e) => e.includes('Coupling ratchet exceeded in "site/legacy-outreach.mjs"')));
 
-  // Decreasing coupling below ceiling passes when files still exist.
-  const trackedFilesSet = new Set(Object.keys(manifest.grandfathered_excision_debt.couplings));
+  const trackedFilesSet = new Set(Object.keys(ratchet.grandfathered_excision_debt.couplings));
   const decreased = evaluateBoundary({
-    manifest,
+    manifest: ratchet,
     trackedSiteEntries: manifest.civic_engine.site_entries,
     wranglerZoneRoutes: manifest.civic_engine.worker_zone_routes,
     pagesRoutes: manifest.civic_engine.pages_routes,
     pagesWorkerLiteralPaths: [],
     observedCouplings: {
-      "site/about.html": { "org-outreach-identity": 1 },
+      "site/legacy-outreach.mjs": { "org-outreach-identity": 1 },
     },
     trackedFilesSet,
   });
   assert.deepEqual(decreased, []);
 
-  // Removing a file without removing its grandfathered entry fails.
   const prunedTracked = new Set(trackedFilesSet);
-  prunedTracked.delete("site/about.html");
+  prunedTracked.delete("site/legacy-outreach.mjs");
   const stale = evaluateBoundary({
-    manifest,
+    manifest: ratchet,
     trackedSiteEntries: manifest.civic_engine.site_entries,
     wranglerZoneRoutes: manifest.civic_engine.worker_zone_routes,
     pagesRoutes: manifest.civic_engine.pages_routes,
@@ -86,7 +96,7 @@ test("evaluateBoundary enforces downward-only coupling ratchet and flags stale e
     observedCouplings: {},
     trackedFilesSet: prunedTracked,
   });
-  assert.ok(stale.some((e) => e.includes('Stale grandfathered coupling entry "site/about.html"')));
+  assert.ok(stale.some((e) => e.includes('Stale grandfathered coupling entry "site/legacy-outreach.mjs"')));
 });
 
 test("extractors and coupling scanner parse representative inputs cleanly", () => {

@@ -527,7 +527,7 @@ test("public stats page is a small coverage surface with dated cards and no usag
 });
 
 test("every public page loads the first-party collector and every locale covers new labels", async () => {
-  for (const page of ["index.html", "stats.html", "about.html", "data.html", "api.html", "changelog.html", "standards.html"]) {
+  for (const page of ["index.html", "stats.html", "data.html", "api.html"]) {
     assert.match(await readFile(new URL(`../site/${page}`, import.meta.url), "utf8"), /analytics\.js\?v=1\.4\.0/, page);
   }
   for (const locale of ["es", "zh-Hans", "ru", "bn", "ht", "ko", "fr", "pl", "ar", "ur"]) {
@@ -538,10 +538,8 @@ test("every public page loads the first-party collector and every locale covers 
   }
 });
 
-test("the retired privacy policy stays off the public About page", async () => {
-  const about = await readFile(new URL("../site/about.html", import.meta.url), "utf8");
+test("retired privacy copy stays out of the English catalog in this repository", async () => {
   const english = await readFile(new URL("../site/i18n.js", import.meta.url), "utf8");
-  assert.doesNotMatch(about, /id="privacy"|Microsoft Clarity|Do Not Track|Global Privacy Control/i);
   assert.doesNotMatch(english, /about_h_privacy|about_p_privacy_intro|about_li_privacy_html/);
 });
 

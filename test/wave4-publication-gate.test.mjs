@@ -7,12 +7,9 @@ const root = new URL("../", import.meta.url);
 const siteRoot = new URL("../site/", import.meta.url);
 const publicPages = [
   "index.html",
-  "about.html",
   "data.html",
   "stats.html",
   "api.html",
-  "changelog.html",
-  "standards.html",
 ];
 const fixtureOnlyOutputs = [
   "action_registry.json",

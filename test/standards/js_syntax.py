@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from lib.temp_workspace import cityscroll_temp_dir  # noqa: E402
 
 SITE_ROOT = ROOT / "site"
-HTML_PAGES = ["index.html", "about.html", "data.html", "stats.html", "changelog.html", "api.html", "standards.html"]
+HTML_PAGES = ["index.html", "data.html", "stats.html", "api.html"]
 # Source: standalone first-party scripts and the main site's ES-module graph.
 JS_FILES = [
     "i18n.js", "nl_parse.js", "location_awareness.js", "hearing_location.js",

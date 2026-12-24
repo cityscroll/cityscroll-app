@@ -53,11 +53,11 @@ export const ROUTE_INVENTORY = Object.freeze([
   { path: "/guide/reference/glossary/", id: "guide-reference-glossary", kind: "html", marker: CONTENT_MARKER },
   { path: "/guide/reference/controls-and-outputs/", id: "guide-reference-controls", kind: "html", marker: CONTENT_MARKER },
   { path: "/guide/reference/sources-and-coverage/", id: "guide-reference-sources", kind: "html", marker: CONTENT_MARKER },
-  { path: "/about.html", id: "about", kind: "html", marker: CONTENT_MARKER },
+  { path: "/about.html", id: "about", kind: "html", marker: CONTENT_MARKER, externalSameOrigin: true },
   { path: "/api.html", id: "api", kind: "html", marker: CONTENT_MARKER },
-  { path: "/changelog.html", id: "changelog-redirect", kind: "html", marker: CONTENT_MARKER, retired: true },
+  { path: "/changelog.html", id: "changelog-redirect", kind: "html", marker: CONTENT_MARKER, retired: true, externalSameOrigin: true },
   { path: "/data.html", id: "data-redirect", kind: "html", marker: CONTENT_MARKER, retired: true },
-  { path: "/standards.html", id: "standards-redirect", kind: "html", marker: CONTENT_MARKER, retired: true },
+  { path: "/standards.html", id: "standards-redirect", kind: "html", marker: CONTENT_MARKER, retired: true, externalSameOrigin: true },
   { path: "/stats.html", id: "stats", kind: "html", marker: CONTENT_MARKER },
   { path: "/robots.txt", id: "robots", kind: "text", marker: /Sitemap:\s*https:\/\/cityscroll\.org\/sitemap\.xml/i },
   { path: "/sitemap.xml", id: "sitemap", kind: "xml", marker: /<urlset\b/i },
@@ -85,6 +85,7 @@ export function targetsForOrigin(origin, inventory = ROUTE_INVENTORY) {
     kind: route.kind,
     url: joinOrigin(origin, route.path),
     marker: route.marker,
+    externalSameOrigin: route.externalSameOrigin === true,
   }));
 }
 
@@ -116,6 +117,7 @@ export async function probeInventory(origin, opts = {}) {
       ok: probe.classification.ok,
       reason: probe.classification.ok ? null : probe.classification.reason,
       markerMatched: probe.classification.ok,
+      externalSameOrigin: target.externalSameOrigin === true,
       bodyBytes: (probe.body || "").length,
     });
   }
@@ -133,8 +135,9 @@ export function compareInventories(referenceRows, candidateRows) {
 
   for (const ref of referenceRows) {
     const cand = byPath.get(ref.path);
-    const statusMatch = Boolean(cand) && ref.finalStatus === cand.finalStatus;
-    const bothOk = Boolean(cand) && ref.ok && cand.ok;
+    const externalSameOrigin = ref.externalSameOrigin === true;
+    const statusMatch = externalSameOrigin || (Boolean(cand) && ref.finalStatus === cand.finalStatus);
+    const bothOk = externalSameOrigin ? ref.ok : Boolean(cand) && ref.ok && cand.ok;
     const parityOk = statusMatch && bothOk;
     const row = {
       path: ref.path,
@@ -159,11 +162,13 @@ export function compareInventories(referenceRows, candidateRows) {
     };
     rows.push(row);
     if (!parityOk) {
-      const detail = !cand
-        ? "missing candidate probe"
-        : !statusMatch
-          ? `status ${ref.finalStatus} vs ${cand.finalStatus}`
-          : `content failure ref=${ref.reason || "ok"} cand=${cand.reason || "ok"}`;
+      const detail = externalSameOrigin
+        ? `production origin failed (${ref.reason || `status ${ref.finalStatus}`})`
+        : !cand
+          ? "missing candidate probe"
+          : !statusMatch
+            ? `status ${ref.finalStatus} vs ${cand.finalStatus}`
+            : `content failure ref=${ref.reason || "ok"} cand=${cand.reason || "ok"}`;
       failures.push(`${ref.path}: ${detail}`);
     }
   }

@@ -7,13 +7,13 @@ standards gates under test/standards/.
 
 Hard gate (card-style verify; fails any page above the max grade):
 
-    python3 test/standards/reading_level.py --max-grade 7 about.html
+    python3 test/standards/reading_level.py --max-grade 7
 
 Ratchet (default CI mode — fails only on regression vs a committed baseline):
 
     python3 test/standards/reading_level.py --mode ratchet \\
       --baseline reading-level-baseline.json --root site \\
-      about.html api.html changelog.html data.html index.html stats.html standards.html
+      api.html data.html index.html stats.html
 """
 from __future__ import annotations
 
@@ -230,7 +230,7 @@ def main(argv: Optional[Sequence[str]] = None, site_root: Optional[Path] = None)
         else:
             mode = "gate"
 
-    # Card-style: --max-grade 7 about.html implies gate mode with the nycsg7 preset.
+    # Card-style: --max-grade 7 implies gate mode with the nycsg7 preset.
     max_grade = args.max_grade
     if mode == "gate" and max_grade is None and args.preset == "nycsg7":
         max_grade = 7.0

@@ -6,10 +6,6 @@
   "updated_at": "2026-09-08T00:00:00.000Z",
   "projections": [
     {
-      "id": "cx-03-past-task-feedback-form",
-      "path": "site/about.html"
-    },
-    {
       "id": "guide-explanation-flags",
       "path": "site/guide/_articles/flags-and-historical-patterns.md"
     },

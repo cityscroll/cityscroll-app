@@ -117,7 +117,6 @@ test("public read models stay action-first and degrade to cohort statistics", ()
   )));
   const index = SITE_SOURCE;
   const copy = readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8");
-  const about = readFileSync(new URL("../site/about.html", import.meta.url), "utf8");
 
   assert.equal(summary.training.cycle_count, 3);
   assert.equal(summary.latest_cycle.status, "expired");

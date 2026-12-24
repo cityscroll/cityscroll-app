@@ -19,12 +19,9 @@ from pathlib import Path
 
 PAGES = (
     "index.html",
-    "about.html",
     "data.html",
     "stats.html",
     "api.html",
-    "changelog.html",
-    "standards.html",
 )
 VERSION_MARKER = "__I18N_ASSET_VERSION__"
 VERSION_LENGTH = 12

@@ -175,7 +175,7 @@ test("the public discovery projection covers the declared utility families", () 
 });
 
 test("shared and standalone public surfaces link to the static introduction", async () => {
-  const pages = ["index.html", "about.html", "api.html", "stats.html", "guide/index.html", "use-with-ai/index.html"];
+  const pages = ["index.html", "api.html", "stats.html", "guide/index.html", "use-with-ai/index.html"];
   for (const page of pages) {
     const html = await readFile(new URL(page, siteRoot), "utf8");
     assert.match(html, /use-with-ai\//, page);
@@ -378,7 +378,10 @@ test("A1: discovery contract states requirements and censes every published page
   assert.deepEqual(result.problems, [], result.problems.join("\n"));
   assert.equal(result.ok, true);
   assert.equal(pageFamilySurfaceIds().sort().join(","), published.slice().sort().join(","));
-  assert.equal(PAGE_FAMILY_DISCOVERY.filter((row) => row.disposition === "justified_omission").length, 0);
+  assert.deepEqual(
+    PAGE_FAMILY_DISCOVERY.filter((row) => row.disposition === "justified_omission").map((row) => row.surface_id),
+    ["about", "changelog", "standards"],
+  );
 });
 
 test("A1: the published route-family census, not a hand-picked sample, owns every entry", () => {
@@ -389,7 +392,7 @@ test("A1: the published route-family census, not a hand-picked sample, owns ever
 
   const standalone = census.filter((row) => row.disposition === "standalone_link");
   assert.ok(standalone.some((row) => row.surface_id === "home"));
-  assert.ok(standalone.some((row) => row.surface_id === "about"));
+  assert.ok(census.some((row) => row.surface_id === "about" && row.disposition === "justified_omission" && row.omission_reason));
   assert.ok(standalone.some((row) => row.surface_id === "api-guide"));
   assert.ok(standalone.some((row) => row.surface_id === "public-stats"));
   assert.ok(census.some((row) => row.surface_id === "guide"));
@@ -592,7 +595,6 @@ test("A4: public projection refuses private Desk text, credential-bearing URLs, 
   const projectionPaths = [
     "site/index.html",
     "site/use-with-ai/index.html",
-    "site/about.html",
     "site/api.html",
     "site/stats.html",
     "site/guide/index.html",

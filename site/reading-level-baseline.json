@@ -5,11 +5,6 @@
       "grade": 9.870537160972173,
       "language": "en"
     },
-    "changelog.html": {
-      "formula": "flesch_kincaid_grade",
-      "grade": 10.317544285583967,
-      "language": "en"
-    },
     "data.html": {
       "formula": "flesch_kincaid_grade",
       "grade": 6.990724637681161,
@@ -18,11 +13,6 @@
     "index.html": {
       "formula": "flesch_kincaid_grade",
       "grade": 15.311218872870253,
-      "language": "en"
-    },
-    "standards.html": {
-      "formula": "flesch_kincaid_grade",
-      "grade": 9.299318572903523,
       "language": "en"
     },
     "stats.html": {

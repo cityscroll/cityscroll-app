@@ -46,7 +46,6 @@ const multiFixture = JSON.parse(
   readFileSync(join(ROOT, "test/fixtures/property_disposition/multi_notice_bbl.json"), "utf8"),
 );
 const indexHtml = SITE_SOURCE;
-const aboutHtml = readFileSync(join(ROOT, "site/about.html"), "utf8");
 const i18n = readFileSync(join(ROOT, "site/i18n.js"), "utf8");
 
 test("property disposition event kinds are registered (fail-closed vocabulary)", () => {
@@ -209,7 +208,6 @@ test("product surface wires estimate chrome, formula, and cohort copy keys", () 
   assert.match(indexHtml, /disposition_timing_estimate/);
   assert.match(indexHtml, /flags-and-historical-patterns\/\?lang=.*#property-sale-timing/);
   assert.match(i18n, /disposition_timing_estimate_html/);
-  assert.match(aboutHtml, /id="property-disposition-timing-formula"/);
   const guide = readFileSync(new URL("../site/guide/_articles/flags-and-historical-patterns.md", import.meta.url), "utf8");
   assert.match(guide, /auction publication to the scheduled event, not hearing to sale/);
 });

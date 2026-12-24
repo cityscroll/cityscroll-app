@@ -1427,15 +1427,13 @@ test("Browse landing omits the empty card grid when no object is ready", () => {
 
 test("public identity copy describes a linked multi-source record", () => {
   const index = read("../site/index.html");
-  const about = read("../site/about.html");
-  for (const html of [index, about, read("../site/api.html"), read("../site/stats.html")]) {
+  for (const html of [index, read("../site/api.html"), read("../site/stats.html")]) {
     assert.doesNotMatch(html, /search interface over|searches the City Record Open Data|the City Record, made legible|The City Record, searchable/i);
   }
   assert.match(index, /NYC’s public record/);
   assert.match(index, /agencies, mandates, parcels, people, and processes/);
   assert.match(index, /City Record as one source among five/);
   assert.match(index, /August 5, 2026/);
-  assert.match(about, /NYC’s public record, linked/);
 });
 
 test("Browse edge filtering is semantic and uses a copy-free live-filter loading state", () => {

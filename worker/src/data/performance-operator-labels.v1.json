@@ -2,7 +2,7 @@
   "schema": "cityscroll.performance.operator_inventory.v1",
   "manifest_version": "rum-surfaces-v1",
   "registry_version": "1.0.0",
-  "registry_hash": "7b160cf1bf494633efa34f11c4e8ec5ab027182fbf5f9557f1498f46ab84bde9",
+  "registry_hash": "b85beaab9b09a8386f0ce1e02ad7a46524113e22f6543877bf52fb713f8d383a",
   "surfaces": [
     {
       "surface_id": "about",
@@ -35,7 +35,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/about.html"
+      "owner_source_path": "site/pages_edge.mjs"
     },
     {
       "surface_id": "agency",
@@ -548,7 +548,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/changelog.html"
+      "owner_source_path": "site/pages_edge.mjs"
     },
     {
       "surface_id": "committee",
@@ -1358,7 +1358,7 @@
       "aliases": [],
       "supersedes": [],
       "introduced_version": "1.0.0",
-      "owner_source_path": "site/standards.html"
+      "owner_source_path": "site/pages_edge.mjs"
     },
     {
       "surface_id": "vendor",

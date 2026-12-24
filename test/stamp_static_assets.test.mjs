@@ -119,7 +119,7 @@ test("the public shell, runtime styles and deferred English dictionary share the
   const root = mkdtempSync(join(tmpdir(), "shell-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const path of [
-    "index.html", "about.html", "data.html", "stats.html", "api.html", "changelog.html", "standards.html",
+    "index.html", "data.html", "stats.html", "api.html",
     "i18n", "i18n.js", "app", "analytics.js", "rum_bootstrap.mjs", "beta_flags.js", "traversal.css", "pages_edge.mjs",
   ]) cpSync(join("site", path), join(root, path), { recursive: true });
   const check = mode => execFileSync("python3", ["tools/stamp_i18n_assets.py", "--site-root", root, mode], { stdio: "pipe" });

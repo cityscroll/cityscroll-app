@@ -370,11 +370,75 @@ export const ANALYTICS_NON_ROUTE_SURFACES = Object.freeze([
   }),
 ]);
 
-/** Every surface any first-party event may name, sorted and closed. */
+/**
+ * Every surface any first-party event may name, in alphabetical order.
+ * The names are written out, not sorted at load: this module runs in the
+ * browser, and sorting the closed vocabulary is heavier than the list is long.
+ * The checks below refuse a list that drifts from the rows above.
+ */
 export const ANALYTICS_SURFACES = Object.freeze([
-  ...ANALYTICS_ROUTE_SURFACES.map((row) => row.surface),
-  ...ANALYTICS_NON_ROUTE_SURFACES.map((row) => row.surface),
-].sort());
+  "about",
+  "agency",
+  "api",
+  "assertion",
+  "browse",
+  "browse-contracts",
+  "browse-exams",
+  "browse-meetings",
+  "browse-people",
+  "browse-places",
+  "browse-property",
+  "browse-rules",
+  "browse-staffing",
+  "browse-zoning",
+  "capability-compare",
+  "changelog",
+  "committee",
+  "community-board",
+  "data",
+  "data-health",
+  "digest",
+  "district-digest",
+  "email",
+  "exam",
+  "following",
+  "following-pack",
+  "guide",
+  "guide-article",
+  "home",
+  "mandate",
+  "meeting",
+  "near-you",
+  "notice",
+  "now",
+  "official",
+  "parcel",
+  "procurement",
+  "program-history",
+  "rulemaking",
+  "search",
+  "standards",
+  "stats",
+  "vendor",
+  "worth-a-look",
+]);
+
+{
+  const declared = new Set(ANALYTICS_SURFACES);
+  for (const row of ANALYTICS_ROUTE_SURFACES) {
+    if (!declared.has(row.surface)) {
+      throw new Error(`analytics surface missing from the closed list: ${row.surface}`);
+    }
+  }
+  for (const row of ANALYTICS_NON_ROUTE_SURFACES) {
+    if (!declared.has(row.surface)) {
+      throw new Error(`analytics surface missing from the closed list: ${row.surface}`);
+    }
+  }
+  if (declared.size !== ANALYTICS_ROUTE_SURFACES.length + ANALYTICS_NON_ROUTE_SURFACES.length) {
+    throw new Error("analytics surface list does not match the declared rows");
+  }
+}
 
 /**
  * The documents that ship the first-party collector, as the surfaces they resolve
@@ -385,10 +449,11 @@ export const ANALYTICS_SURFACES = Object.freeze([
  * `test/analytics_surface_taxonomy.test.mjs` derives the same set from the site's
  * own documents — tracked and generated — and fails when the two differ, so
  * shipping the collector on a new document is a change that has to be answered
- * here.
+ * here. About, changelog, and standards stay in the route map so those
+ * addresses still classify, but this repository no longer ships the documents,
+ * so they are not surfaces a producer here can name.
  */
 export const ANALYTICS_COLLECTOR_SURFACES = Object.freeze([
-  "about",
   "api",
   "browse",
   "browse-contracts",
@@ -402,7 +467,6 @@ export const ANALYTICS_COLLECTOR_SURFACES = Object.freeze([
   "browse-zoning",
   "capability-compare",
   "program-history",
-  "changelog",
   "data",
   "data-health",
   "following",
@@ -410,7 +474,6 @@ export const ANALYTICS_COLLECTOR_SURFACES = Object.freeze([
   "near-you",
   "now",
   "search",
-  "standards",
   "stats",
   "worth-a-look",
 ]);

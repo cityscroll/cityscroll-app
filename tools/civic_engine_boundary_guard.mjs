@@ -248,11 +248,15 @@ function inspectRepo(root = ROOT) {
 }
 
 function buildBaselineManifest(observed) {
-  const GRANDFATHERED_SITE = new Set([
+  // These documents are served outside this repository. A copy here is undeclared
+  // and fails the boundary check; the ceiling cannot be raised by inventory rebuild.
+  const EXCISED_SITE = new Set([
     "site/about.html",
     "site/changelog.html",
     "site/privacy.html",
     "site/standards.html",
+  ]);
+  const GRANDFATHERED_SITE = new Set([
     "site/start",
   ]);
   const GRANDFATHERED_ZONE = new Set([
@@ -267,7 +271,9 @@ function buildBaselineManifest(observed) {
     invariant:
       "The public civic engine repository serves open civic records, lenses, canonical entity permalinks, and public data APIs. Organization-specific pages, outreach forms, campaign/QR redirects, and commercial products are mounted separately via edge path-based routing.",
     civic_engine: {
-      site_entries: observed.trackedSiteEntries.filter((e) => !GRANDFATHERED_SITE.has(e)),
+      site_entries: observed.trackedSiteEntries.filter(
+        (e) => !GRANDFATHERED_SITE.has(e) && !EXCISED_SITE.has(e),
+      ),
       worker_zone_routes: observed.wranglerZoneRoutes.filter((r) => !GRANDFATHERED_ZONE.has(r)),
       pages_routes: observed.pagesRoutes,
       pages_worker_literal_paths: observed.pagesWorkerLiteralPaths.filter(

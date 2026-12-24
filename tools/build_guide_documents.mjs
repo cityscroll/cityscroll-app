@@ -64,8 +64,22 @@ const SERVED_ROUTES = new Set(ROUTE_INVENTORY.map((route) => route.path));
 
 const WORKER_SERVED_ROUTES = new Set(["/account"]);
 
+// Same-origin addresses served outside this repository. Links stay; this build
+// does not read a local copy or its anchors.
+const EXTERNAL_SAME_ORIGIN_ROUTES = new Set([
+  "/about",
+  "/about.html",
+  "/about/",
+  "/privacy",
+  "/privacy.html",
+  "/standards",
+  "/standards.html",
+  "/changelog",
+  "/changelog.html",
+]);
+
 function servedFromSiteTree(path) {
-  if (WORKER_SERVED_ROUTES.has(path)) return true;
+  if (WORKER_SERVED_ROUTES.has(path) || EXTERNAL_SAME_ORIGIN_ROUTES.has(path)) return true;
   const relative = path.replace(/^\/+/, "");
   if (!relative) return true;
   return (

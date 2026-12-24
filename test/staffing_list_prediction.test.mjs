@@ -26,7 +26,6 @@ const aggregates = JSON.parse(readFileSync(
 ));
 const artifact = JSON.parse(readFileSync(join(ROOT, "site/data/staffing_exams.json"), "utf8"));
 const indexHtml = SITE_SOURCE;
-const aboutHtml = readFileSync(join(ROOT, "site/about.html"), "utf8");
 const i18n = readFileSync(join(ROOT, "site/i18n.js"), "utf8");
 
 const built = buildScheduleListPairs(history.records, aggregates.records);
@@ -116,7 +115,6 @@ test("exam phase spine links to the compact eligible-list timing explainer", () 
   assert.match(i18n, /exam_list_benchmark_html:\s*"\{cohort\} benchmark: Across \{n\} exams since \{year\}/);
   assert.doesNotMatch(i18n, /Past exams like this show an eligible list about/);
   assert.doesNotMatch(i18n, /exam_list_benchmark_html:\s*"Predicted based on/);
-  assert.match(aboutHtml, /id="staffing-list-establishment-formula"/);
   const guide = readFileSync(new URL("../site/guide/_articles/flags-and-historical-patterns.md", import.meta.url), "utf8");
   assert.match(guide, /No applicant names, scores, or ranks/);
   assert.match(guide, /by exam number, from the filing deadline to list establishment/);

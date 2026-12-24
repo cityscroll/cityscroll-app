@@ -12,14 +12,11 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE_ROOT = ROOT / "site"
 PAGES = [
     ("index.html", "https://cityscroll.org/"),
-    ("about.html", "https://cityscroll.org/about.html"),
     ("api.html", "https://cityscroll.org/api.html"),
-    ("changelog.html", "https://cityscroll.org/changelog.html"),
     ("data.html", "https://cityscroll.org/data.html"),
-    ("standards.html", "https://cityscroll.org/standards.html"),
     ("stats.html", "https://cityscroll.org/stats.html"),
 ]
-SITEMAP_PAGES = [page for page in PAGES if page[0] not in {"changelog.html", "data.html", "standards.html"}]
+SITEMAP_PAGES = [page for page in PAGES if page[0] not in {"data.html"}]
 PROMOTED_DOCUMENTS = [
     "https://cityscroll.org/now/",
     "https://cityscroll.org/near-you/",
@@ -54,9 +51,7 @@ PROMOTED_DOCUMENTS = [
     "https://cityscroll.org/guide/reference/sources-and-coverage/",
 ]
 RETIRED_DESTINATIONS = {
-    "changelog.html": "https://cityscroll.org/about.html",
     "data.html": "https://cityscroll.org/api.html#upstream",
-    "standards.html": "https://cityscroll.org/about.html#accessibility",
 }
 CANONICAL_DYNAMIC_PATH_ROUTES = (
     "cityscroll.org/near-you*",

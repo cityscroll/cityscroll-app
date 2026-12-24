@@ -33,6 +33,7 @@ export const DISCOVERY_REQUIREMENTS = Object.freeze({
  * `standalone_link` means the template itself carries the introduction link.
  * `introduction` is the setup page.
  * `justified_omission` requires a non-empty reason and never promises a scoped task.
+ * Organization pages served outside this repository use that omission.
  */
 export const PAGE_FAMILY_DISPOSITIONS = Object.freeze([
   "inherited_chrome",
@@ -87,15 +88,15 @@ export const PAGE_FAMILY_DISCOVERY = Object.freeze([
   Object.freeze({ surface_id: "browse-zoning", route_family: "browse-zoning", disposition: "inherited_chrome", render_owner: "site/browse_view.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "guide", route_family: "information-guide", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "guide-article", route_family: "information-guide", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
-  Object.freeze({ surface_id: "about", route_family: "information-about", disposition: "standalone_link", render_owner: "site/about.html", ai_entry: "backhome" }),
+  Object.freeze({ surface_id: "about", route_family: "information-about", disposition: "justified_omission", render_owner: "site/pages_edge.mjs", ai_entry: "", omission_reason: "Served outside this repository." }),
   Object.freeze({ surface_id: "api-guide", route_family: "information-api", disposition: "standalone_link", render_owner: "site/api.html", ai_entry: "backhome" }),
   Object.freeze({ surface_id: "public-stats", route_family: "information-stats", disposition: "standalone_link", render_owner: "site/stats.html", ai_entry: "backhome" }),
   Object.freeze({ surface_id: "data-guide", route_family: "information-data", disposition: "standalone_link", render_owner: "site/data.html", ai_entry: "body" }),
   Object.freeze({ surface_id: "data-health", route_family: "information-data-health", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "capability-compare", route_family: "information-capability-compare", disposition: "standalone_link", render_owner: "site/contracts-capability-compare.html", ai_entry: "backhome" }),
   Object.freeze({ surface_id: "program-history", route_family: "information-program-history", disposition: "standalone_link", render_owner: "site/contracts-program-history.html", ai_entry: "backhome" }),
-  Object.freeze({ surface_id: "changelog", route_family: "information-changelog", disposition: "standalone_link", render_owner: "site/changelog.html", ai_entry: "body" }),
-  Object.freeze({ surface_id: "standards", route_family: "information-standards", disposition: "standalone_link", render_owner: "site/standards.html", ai_entry: "body" }),
+  Object.freeze({ surface_id: "changelog", route_family: "information-changelog", disposition: "justified_omission", render_owner: "site/pages_edge.mjs", ai_entry: "", omission_reason: "Served outside this repository." }),
+  Object.freeze({ surface_id: "standards", route_family: "information-standards", disposition: "justified_omission", render_owner: "site/pages_edge.mjs", ai_entry: "", omission_reason: "Served outside this repository." }),
   Object.freeze({ surface_id: "agency", route_family: "entity-agency", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "vendor", route_family: "entity-vendor", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "official", route_family: "entity-official", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),

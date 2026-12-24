@@ -81,14 +81,7 @@ test("Contracts intro CTA discloses the exact weekly default before asking for a
   assert.match(index, /sessionShowBanner[\s\S]*homeCtaManage/);
 });
 
-test("about feedback form has no Turnstile and exposes public feedback inbox", () => {
-  const about = readFileSync(join(ROOT, "site/about.html"), "utf8");
-  assert.doesNotMatch(about, /class="cf-turnstile"/);
-  assert.doesNotMatch(about, /challenges\.cloudflare\.com\/turnstile/);
-  assert.doesNotMatch(about, /turnstileToken/);
-  assert.doesNotMatch(about, /turnstile\.(getResponse|reset)/);
-  assert.match(about, /mailto:feedback%40cityscroll\.org/);
-  assert.match(about, /workerFetch\("\/feedback"/);
+test("homepage feedback link exposes the public feedback inbox", () => {
   assert.match(index, /mailto:feedback%40cityscroll\.org/);
   assert.match(index, /data-i18n="footer_feedback"/);
 });
