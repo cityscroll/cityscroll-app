@@ -7,9 +7,15 @@ that made them. Only a retry of that same run, a re-execution of it, or the
 catch-up run started for it may put them back. A scheduled or forced run always
 does the work.
 
-A saved command is used only while the checkout's commit and the command are
-the same, for at most 12 hours, and only until the first command that has to
-run: everything after that one may read what it wrote. Once another run has
+Running a failed run again continues it, as Dagster does with whole steps. The
+installed-code sync usually moves the checkout before anyone can do that, so the
+saved work keeps the commit the failed run started on. What it saved is what
+that run would have published. To start over on new code, launch a new run. A
+catch-up run loads its inputs again, so it continues only on the same commit.
+
+A saved command is used for at most 12 hours, while its files are intact, and
+only until the first command that has to run: everything after that one may read
+what it wrote. When one is not used, the log says why. Once another run has
 built in the worktree, the saved work is older than what may be published, and
 all of it is dropped.
 """
@@ -35,6 +41,8 @@ RUNS_KEPT = 4
 MAX_AGE_S = 12 * 3600
 # Names the run that last built in the worktree.
 LAST_BUILDER = "last-builder"
+# In a run's directory: the commit it started on.
+STARTED_ON = "started-on"
 
 
 def _digest(path: Path) -> str:
@@ -82,7 +90,8 @@ class SavedSteps:
             run = None
         tags: Mapping[str, str] = getattr(run, "tags", None) or {}
         run_id = getattr(run, "run_id", None)
-        origin = tags.get(catch_up_tag) or getattr(run, "root_run_id", None) or run_id
+        root = getattr(run, "root_run_id", None)
+        origin = tags.get(catch_up_tag) or root or run_id
         self.log = context.log
         self.workspace = workspace
         self.commit = _commit(workspace) if isinstance(origin, str) else None
@@ -90,17 +99,39 @@ class SavedSteps:
         # A first attempt never reads a saved copy, so forcing a run does the work.
         self.resuming = self.enabled and (getattr(context, "retry_number", 0) > 0 or origin != run_id)
         self.position = 0
+        self.reused = 0
         if self.enabled:
             self.runs = workspace.with_name(workspace.name + "-run-progress")
             self.directory = self.runs / origin / step
             if self.resuming and self._last_builder() not in (None, origin):
                 shutil.rmtree(self.runs / origin, ignore_errors=True)
                 self.log.info("Another run has built since this one failed; doing the work again.")
+            self._settle_commit(self.runs / origin / STARTED_ON, rerun=isinstance(root, str) and root == origin != run_id)
             if builds:
                 self.runs.mkdir(parents=True, exist_ok=True)
                 pending = self.runs / f"{LAST_BUILDER}.{os.getpid()}"
                 pending.write_text(origin, encoding="utf-8")
                 pending.replace(self.runs / LAST_BUILDER)
+
+    def _settle_commit(self, record: Path, *, rerun: bool) -> None:
+        """Keep the failed run's commit when it is run again; otherwise record this one."""
+        if self.resuming:
+            try:
+                started_on = record.read_text(encoding="utf-8").strip()
+            except OSError:
+                started_on = ""
+            if started_on and (rerun or started_on == self.commit):
+                if started_on != self.commit:
+                    self.log.info(
+                        f"Continuing the work of a run that started on {started_on[:9]}. New commands use the checkout, at {self.commit[:9]}."
+                    )
+                self.commit = started_on
+                return
+        try:
+            record.parent.mkdir(parents=True, exist_ok=True)
+            record.write_text(self.commit, encoding="utf-8")
+        except OSError as error:  # saving is a convenience
+            self.log.warning(f"Could not record the commit this run started on: {error}")
 
     def _last_builder(self) -> str | None:
         try:
@@ -116,9 +147,13 @@ class SavedSteps:
         saved = self.directory / f"{self.position:02d}"
         key = self._key(command)
         if self.resuming:
-            if self._put_back(saved, key):
+            refusal = self._refusal(saved, key)
+            if refusal is None:
+                self._put_back(saved)
+                self.reused += 1
                 self.log.info(f"Resumed from the earlier attempt: {' '.join(command[1:])}")
                 return StepResult(command=list(command), returncode=0, duration_s=0.0, stdout_tail="", stderr_tail="")
+            self.log.info(f"Doing this again, not reusing the earlier attempt: {' '.join(command[1:])} ({refusal})")
             self.resuming = False
         # What came after this command was built from its earlier output.
         self._forget_from(self.position)
@@ -159,17 +194,26 @@ class SavedSteps:
         pending.replace(saved / "record.json")
         self._forget_old_runs()
 
-    def _put_back(self, saved: Path, key: str) -> bool:
+    def _refusal(self, saved: Path, key: str) -> str | None:
+        """Why a saved command cannot be used, or None when it can."""
         try:
-            if time.time() - (saved / "record.json").stat().st_mtime > MAX_AGE_S:
-                return False
+            age = time.time() - (saved / "record.json").stat().st_mtime
             record = json.loads((saved / "record.json").read_text(encoding="utf-8"))
+            if age > MAX_AGE_S:
+                return f"it was saved {round(age / 3600)} hours ago"
             if record.get("schema") != SCHEMA or record.get("key") != key:
-                return False
-            if any(_digest(saved / "files" / path) != digest for path, digest in record["files"].items()):
-                return False
-        except (OSError, ValueError, KeyError):
-            return False
+                return "the code or the command changed"
+            for path, digest in record["files"].items():
+                if _digest(saved / "files" / path) != digest:
+                    return f"the saved copy of {path} no longer matches"
+        except FileNotFoundError:
+            return "nothing complete was saved"
+        except (OSError, ValueError, KeyError) as error:
+            return f"the saved record cannot be read: {error}"
+        return None
+
+    def _put_back(self, saved: Path) -> None:
+        record = json.loads((saved / "record.json").read_text(encoding="utf-8"))
         for path in record["removed"]:
             (self.workspace / path).unlink(missing_ok=True)
         for path in record["files"]:
@@ -178,7 +222,6 @@ class SavedSteps:
             pending = target.with_name(target.name + ".resume")
             shutil.copy2(saved / "files" / path, pending)
             pending.replace(target)
-        return True
 
     def _forget_old_runs(self) -> None:
         runs = sorted((path for path in self.runs.iterdir() if path.is_dir()), key=lambda path: path.stat().st_mtime)
