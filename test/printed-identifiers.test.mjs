@@ -31,15 +31,11 @@ function committedReadModelDb() {
     prepared: 0,
     prepare(sql) {
       db.prepared += 1;
-      return {
-        bind(...params) {
-          const statement = sqlite.prepare(sql);
-          return {
-            async all() { return { results: statement.all(...params) }; },
-            async first() { return statement.get(...params) ?? null; },
-          };
-        },
-      };
+      const bind = (...params) => ({
+        async all() { return { results: sqlite.prepare(sql).all(...params) }; },
+        async first() { return sqlite.prepare(sql).get(...params) ?? null; },
+      });
+      return { bind, ...bind() };
     },
   };
   return db;

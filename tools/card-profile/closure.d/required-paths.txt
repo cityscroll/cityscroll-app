@@ -1144,6 +1144,7 @@ test/fixtures/land_prediction_features/sparse.json
 test/fixtures/land_prediction_features/unknown.json
 test/fixtures/land_prediction_shadow/gold.v1.json
 test/fixtures/land_use_action_type/2024M0158.json
+test/fixtures/legal_code/search.fixture.json
 test/fixtures/legistar/upcoming_contracts_22691.json
 test/fixtures/near_you_coverage_semantics.v1.json
 test/fixtures/oath/daily-calendar-2026-09-15.csv
@@ -2307,6 +2308,7 @@ worker/src/lib/rules_action_bands.mjs
 worker/src/lib/rules_adoption_lag.mjs
 worker/src/lib/search_activity.mjs
 worker/src/lib/search_activity_view.mjs
+worker/src/lib/search_data_files.mjs
 worker/src/lib/search_health.mjs
 worker/src/lib/search_history.mjs
 worker/src/lib/search_index_r2.mjs

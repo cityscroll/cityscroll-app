@@ -54,10 +54,9 @@ function parseDocument(row) {
   }
 }
 
-async function familyMeta(db, familyId) {
-  const row = await db.prepare(
-    "SELECT source, as_of, source_row_count, indexed_count, coverage_json FROM keyword_search_families WHERE family_id = ?",
-  ).bind(familyId).first();
+const FAMILY_META_SQL = "SELECT family_id, source, as_of, source_row_count, indexed_count, coverage_json FROM keyword_search_families";
+
+function parseFamilyMeta(row) {
   if (!row) return null;
   let coverage = [];
   try { coverage = JSON.parse(row.coverage_json || "[]"); } catch { coverage = []; }
@@ -71,12 +70,34 @@ async function familyMeta(db, familyId) {
   };
 }
 
-async function searchKeywordFamilyViaD1Only(db, familyId, resolved, { candidateLimit, env, ctx }) {
-  const family = await familyMeta(db, familyId);
-  if (!family) return { family: null, matches: [] };
-  const query = ftsQuery(resolved);
-  if (!query) return { family, matches: [] };
-  const result = await db.prepare(`
+async function readFamilyMeta(db, familyId) {
+  return parseFamilyMeta(await db.prepare(`${FAMILY_META_SQL} WHERE family_id = ?`).bind(familyId).first());
+}
+
+/**
+ * A view of `env` for one search whose lenses read the family metadata in one
+ * statement. Create it per search; never keep it for another request. If the
+ * shared read fails, each family reads its own row so a lens still fails alone.
+ */
+export function withSharedFamilyMeta(env) {
+  const db = env?.DB;
+  if (!db) return env;
+  let rows = null;
+  return {
+    ...env,
+    keywordFamilyMeta: async (familyId) => {
+      rows ??= db.prepare(FAMILY_META_SQL).all().then(
+        (result) => new Map((result?.results || []).map((row) => [row.family_id, row])),
+        () => null,
+      );
+      const shared = await rows;
+      return shared ? parseFamilyMeta(shared.get(familyId)) : readFamilyMeta(db, familyId);
+    },
+  };
+}
+
+async function searchFamilyText(db, familyId, query, candidateLimit) {
+  return db.prepare(`
     SELECT d.document_json
     FROM keyword_search_fts f
     JOIN keyword_search_documents d ON d.document_id = f.document_id
@@ -84,7 +105,18 @@ async function searchKeywordFamilyViaD1Only(db, familyId, resolved, { candidateL
     ORDER BY bm25(keyword_search_fts) ASC, d.ordinal ASC, d.document_id ASC
     LIMIT ?
   `).bind(familyId, query, candidateLimit).all();
-  const documents = (result?.results || []).map(parseDocument).filter(Boolean);
+}
+
+async function searchKeywordFamilyViaD1Only(db, familyId, resolved, { candidateLimit, env, ctx }) {
+  const query = ftsQuery(resolved);
+  // Neither read needs the other's answer, so they share one round trip.
+  const [family, result] = await Promise.all([
+    env?.keywordFamilyMeta ? env.keywordFamilyMeta(familyId) : readFamilyMeta(db, familyId),
+    query ? searchFamilyText(db, familyId, query, candidateLimit) : null,
+  ]);
+  if (!family) return { family: null, matches: [] };
+  if (!result) return { family, matches: [] };
+  const documents = (result.results || []).map(parseDocument).filter(Boolean);
   const searchEngine = (candidateDocuments, resolvedQuery) => runKeywordMatcherStrangler({
     documents: candidateDocuments,
     resolved: resolvedQuery,
