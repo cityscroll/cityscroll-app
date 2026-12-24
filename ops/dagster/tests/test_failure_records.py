@@ -46,6 +46,24 @@ def command(_start: int) -> None:
     run_step([sys.executable, "-c", "import sys; print('page 9'); sys.exit('no route to publisher')"], cwd=Path("/"))
 
 
+def _tool(body: str) -> list[str]:
+    folder = Path(tempfile.mkdtemp(prefix="cityscroll-tool-")) / "tools"
+    folder.mkdir()
+    (folder / "publish.py").write_text(body, encoding="utf-8")
+    # Longer than one alert, as a real publication command is.
+    return [sys.executable, str(folder / "publish.py"), *[f"--option-{n:02d}={'x' * 40}" for n in range(16)]]
+
+
+@op
+def long_command(_start: int) -> None:
+    run_step(_tool("import sys; print('uploading'); sys.exit('Error: bucket refused the write')"), cwd=Path("/"))
+
+
+@op(retry_policy=RetryPolicy(max_retries=1))
+def killed(_start: int) -> None:
+    run_step(_tool("import os, signal; os.kill(os.getpid(), signal.SIGTERM)"), cwd=Path("/"))
+
+
 @op
 def after(_done) -> None:
     raise AssertionError("never reached")
@@ -126,6 +144,18 @@ class FailureRecordTest(unittest.TestCase):
         self.assertIn("exit 1", record["failed"][0]["reason"])
         self.assertIn("no route to publisher", record["failed"][0]["detail"])
         self.assertIn("exit 1", argv[-1])
+
+    def test_a_long_command_does_not_push_its_error_out_of_the_alert(self) -> None:
+        record, argv = self._alert(long_command)
+        self.assertIn("publish.py failed (exit 1)", argv[-1])
+        self.assertIn("Error: bucket refused the write", argv[-1])
+        self.assertNotIn("--option-", argv[-1])
+        self.assertIn("--option-15=", record["failed"][0]["detail"])
+
+    def test_a_killed_command_names_the_signal_on_every_attempt(self) -> None:
+        record, argv = self._alert(killed)
+        self.assertRegex(argv[-1], r"publish\.py was stopped by SIGTERM after [\d.]+ seconds and printed nothing")
+        self.assertRegex(record["failed"][0]["earlier_attempts"][0]["reason"], r"publish\.py was stopped by SIGTERM")
 
     def test_each_attempt_is_kept(self) -> None:
         record, _argv = self._alert(flaky)
