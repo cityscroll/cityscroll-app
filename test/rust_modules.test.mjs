@@ -8,7 +8,9 @@ import { fileURLToPath } from "node:url";
 import {
   MANIFEST_SCHEMA,
   MODULES,
+  hostTestArguments,
   loadManifest,
+  main,
   readPinnedChannel,
   remapFlags,
   runCheck,
@@ -140,4 +142,27 @@ test("remapFlags resolves symlinked CARGO_HOME so canonical registry paths remap
   assert.ok(flags.includes(`--remap-path-prefix=${path.join(linkCargo, "registry", "src")}=/cargo/registry/src`));
   assert.ok(flags.includes(`--remap-path-prefix=${canonicalRegistry}=/cargo/registry/src`));
   assert.ok(flags.at(-1).endsWith("=/cargo/registry/src"));
+});
+
+test("test subcommand runs cargo test --locked for each crate on the host target", () => {
+  const calls = [];
+  const root = path.join(path.sep, "cityscroll-app");
+  const code = main(["test", "--root", root], {
+    runCargoTest(invocation) {
+      calls.push(invocation);
+    },
+  });
+  assert.equal(code, 0);
+  assert.deepEqual(calls.map((call) => call.module.name), MODULES.map((module) => module.name));
+  for (const call of calls) {
+    const args = hostTestArguments(call.root, call.module);
+    assert.deepEqual(args.slice(0, 2), ["test", "--locked"]);
+    assert.equal(args.includes("--target"), false);
+    assert.equal(args.some((arg) => String(arg).includes("wasm32")), false);
+    assert.equal(args.at(-1), path.join(root, call.module.crate, "Cargo.toml"));
+  }
+});
+
+test("an unknown rust_modules command is rejected", () => {
+  assert.equal(main(["nope"]), 2);
 });

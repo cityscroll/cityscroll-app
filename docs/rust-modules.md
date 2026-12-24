@@ -38,6 +38,21 @@ not the pinned one. It writes nothing into the repository. CI runs it whenever
 the Rust sources, lock files, committed binaries, manifest, toolchain pin, or
 this tool change.
 
+## Unit tests
+
+```sh
+node tools/rust_modules.mjs test
+```
+
+`test` runs `cargo test --locked` for each crate on the host target, through
+the compiler pinned in `rust-toolchain.toml`. It does not cross-compile to
+WebAssembly and it does not rewrite the committed binaries. The cases cover
+ordinary matches, empty input, malformed input, Unicode normalization, and
+ordering tie-breaks. Expected values come from the documented JavaScript
+keyword matcher (`site/keyword_matcher.mjs`), the documented BM25 / CSIX
+ordering, and JSON fixtures under `test/fixtures`. CI runs this in the Rust
+WebAssembly modules job before the byte-for-byte rebuild check.
+
 ## Real-data replay
 
 ```sh

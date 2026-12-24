@@ -886,3 +886,6 @@ pub extern "C" fn text_matches(
     }
     0
 }
+
+#[cfg(test)]
+mod tests;
