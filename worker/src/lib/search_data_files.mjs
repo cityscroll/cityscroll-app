@@ -5,10 +5,18 @@ import { handleDataPlaneRequest } from "./data_plane_origin.mjs";
 // so an unchanged file is never downloaded or parsed twice by one isolate.
 const FRESH_MS = 60_000;
 
-// binding -> path -> { etag, value, freshUntil }. Only finished values are kept:
-// a pending read belongs to the request that started it, and another request
-// waiting on it can hang.
+// binding -> path -> { etag, value, freshUntil, readOrder }. Only finished values
+// are kept: a pending read belongs to the request that started it, and another
+// request waiting on it can hang.
 const parsedFiles = new WeakMap();
+let nextReadOrder = 0;
+
+function storeParsedFile(files, path, readOrder, entry) {
+  const current = files.get(path);
+  if (current && current.readOrder > readOrder) return current.value;
+  files.set(path, { ...entry, readOrder });
+  return entry.value;
+}
 
 async function fetchDataFile(env, path, headers) {
   try {
@@ -33,16 +41,16 @@ export async function readSearchDataJson(env, path) {
   if (!files) parsedFiles.set(binding, files = new Map());
   const held = files.get(path);
   if (held && Date.now() < held.freshUntil) return held.value;
+  const readOrder = ++nextReadOrder;
   try {
     const response = await fetchDataFile(env, path, held ? { "if-none-match": held.etag } : {});
     if (held && response?.status === 304) {
-      files.set(path, { ...held, freshUntil: Date.now() + FRESH_MS });
-      return held.value;
+      return storeParsedFile(files, path, readOrder, { ...held, freshUntil: Date.now() + FRESH_MS });
     }
     if (!response?.ok) return null;
     const value = await response.json();
     const etag = response.headers.get("etag");
-    if (etag) files.set(path, { etag, value, freshUntil: Date.now() + FRESH_MS });
+    if (etag) return storeParsedFile(files, path, readOrder, { etag, value, freshUntil: Date.now() + FRESH_MS });
     return value;
   } catch {
     return null;

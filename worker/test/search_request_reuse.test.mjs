@@ -160,6 +160,50 @@ test("an unchanged release is confirmed without downloading it, and a new releas
   assert.equal(plane.fileReads(LEGAL), 2);
 });
 
+test("a slower read of an older release does not replace a newer release already stored", async (t) => {
+  const advance = useClock(t);
+  const plane = dataPlane(files());
+  const env = { DATA_PLANE: plane.bucket, DATA_PLANE_ENABLED: "true" };
+  assert.ok((await legalRefs(env, "receptacles")).includes("nyc-administrative-code:16-120"));
+  advance(10 * 60_000);
+
+  let releaseSlowRead;
+  const slowRead = new Promise((resolve) => {
+    releaseSlowRead = resolve;
+  });
+  let markStarted;
+  const readStarted = new Promise((resolve) => {
+    markStarted = resolve;
+  });
+  const originalGet = plane.bucket.get.bind(plane.bucket);
+  let holdManifest = true;
+  plane.bucket.get = async (key) => {
+    if (holdManifest && key === "channels/production.json") {
+      holdManifest = false;
+      const snapshot = await originalGet(key);
+      markStarted();
+      await slowRead;
+      return snapshot;
+    }
+    return originalGet(key);
+  };
+
+  const slowSearch = legalRefs(env, "receptacles");
+  try {
+    await readStarted;
+    plane.publish(LEGAL, {
+      ...legalCodeIndex,
+      documents: legalCodeIndex.documents.filter((row) => row.object_ref !== "nyc-administrative-code:16-120"),
+    });
+    assert.ok(!(await legalRefs(env, "receptacles")).includes("nyc-administrative-code:16-120"));
+    releaseSlowRead();
+    await slowSearch;
+    assert.ok(!(await legalRefs(env, "receptacles")).includes("nyc-administrative-code:16-120"));
+  } finally {
+    releaseSlowRead();
+  }
+});
+
 test("a file that could not be read is asked for again by the next search", async (t) => {
   useClock(t);
   const plane = dataPlane(files());
