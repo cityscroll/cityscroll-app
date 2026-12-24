@@ -4,11 +4,11 @@
 //   node --test tools/test_route_scoped_lookup_serving.mjs
 
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { withTempDir } from "./lib/with_temp_dir.mjs";
 
 import {
   BASELINE_SERVING_PATHS,
@@ -203,47 +203,50 @@ test("ensure receipt validation flags revision mismatch, flag-off, kill switch, 
 });
 
 async function runCli(args) {
-  const dir = mkdtempSync(join(tmpdir(), "serving-check-test-"));
-  const out = join(dir, "receipt.json");
-  const findings = join(dir, "findings.txt");
-  const code = await main([...args, "--out", out, "--findings", findings], { env: {} });
-  return {
-    code,
-    receipt: JSON.parse(readFileSync(out, "utf8")),
-    findings: readFileSync(findings, "utf8"),
-  };
+  return withTempDir("serving-check-test", async (dir) => {
+    const out = join(dir, "receipt.json");
+    const findings = join(dir, "findings.txt");
+    const code = await main([...args, "--out", out, "--findings", findings], { env: {} });
+    return {
+      code,
+      receipt: JSON.parse(readFileSync(out, "utf8")),
+      findings: readFileSync(findings, "utf8"),
+    };
+  });
 }
 
 test("CLI offline: clean capture with matching ensure receipt exits 0", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "serving-check-cli-"));
-  const ensure = join(dir, "ensure.json");
-  writeFileSync(ensure, JSON.stringify(ensureReceipt()));
-  const { code, receipt } = await runCli([
-    "--tail-capture", join(FIXTURES, "tail-shard-serving.ndjson"),
-    "--deployed-revision", REVISION,
-    "--ensure-receipt", ensure,
-  ]);
-  assert.equal(code, 0);
-  assert.equal(receipt.schema, "cityscroll.route_scoped_lookup_serving_check.v1");
-  assert.equal(receipt.verdict, "shard-serving-observed");
-  assert.equal(receipt.deployed_revision, REVISION);
-  assert.equal(receipt.totals.shard_served, 3);
-  assert.equal(receipt.mode, "offline-capture");
+  await withTempDir("serving-check-cli", async (dir) => {
+    const ensure = join(dir, "ensure.json");
+    writeFileSync(ensure, JSON.stringify(ensureReceipt()));
+    const { code, receipt } = await runCli([
+      "--tail-capture", join(FIXTURES, "tail-shard-serving.ndjson"),
+      "--deployed-revision", REVISION,
+      "--ensure-receipt", ensure,
+    ]);
+    assert.equal(code, 0);
+    assert.equal(receipt.schema, "cityscroll.route_scoped_lookup_serving_check.v1");
+    assert.equal(receipt.verdict, "shard-serving-observed");
+    assert.equal(receipt.deployed_revision, REVISION);
+    assert.equal(receipt.totals.shard_served, 3);
+    assert.equal(receipt.mode, "offline-capture");
+  });
 });
 
 test("CLI offline: baseline fallback in the capture exits 1 and names the route", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "serving-check-cli-"));
-  const ensure = join(dir, "ensure.json");
-  writeFileSync(ensure, JSON.stringify(ensureReceipt()));
-  const { code, receipt, findings } = await runCli([
-    "--tail-capture", join(FIXTURES, "tail-baseline-fallback.ndjson"),
-    "--deployed-revision", REVISION,
-    "--ensure-receipt", ensure,
-  ]);
-  assert.equal(code, 1);
-  assert.equal(receipt.verdict, "baseline-fallback-observed");
-  assert.match(findings, /zap-project/);
-  assert.match(findings, /abort-retain-baseline/);
+  await withTempDir("serving-check-cli", async (dir) => {
+    const ensure = join(dir, "ensure.json");
+    writeFileSync(ensure, JSON.stringify(ensureReceipt()));
+    const { code, receipt, findings } = await runCli([
+      "--tail-capture", join(FIXTURES, "tail-baseline-fallback.ndjson"),
+      "--deployed-revision", REVISION,
+      "--ensure-receipt", ensure,
+    ]);
+    assert.equal(code, 1);
+    assert.equal(receipt.verdict, "baseline-fallback-observed");
+    assert.match(findings, /zap-project/);
+    assert.match(findings, /abort-retain-baseline/);
+  });
 });
 
 test("CLI offline: missing ensure receipt is a finding, never assumed confirmed", async () => {
@@ -257,19 +260,20 @@ test("CLI offline: missing ensure receipt is a finding, never assumed confirmed"
 });
 
 test("CLI offline: a capture with no diagnostics never claims shard serving", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "serving-check-cli-"));
-  const ensure = join(dir, "ensure.json");
-  writeFileSync(ensure, JSON.stringify(ensureReceipt()));
-  const { code, receipt } = await runCli([
-    "--tail-capture", join(FIXTURES, "tail-unrelated.ndjson"),
-    "--deployed-revision", REVISION,
-    "--ensure-receipt", ensure,
-  ]);
-  assert.equal(code, 1, "a window with no diagnostics is a finding, never a clean pass");
-  assert.equal(receipt.totals.diagnostics, 0);
-  assert.equal(receipt.verdict, "no-diagnostics-observed");
-  assert.ok(receipt.findings.some((finding) => finding.code === "no-diagnostics-observed"));
-  for (const route of LOOKUP_SERVING_ROUTES) {
-    assert.equal(receipt.per_route[route].status, "not_observed");
-  }
+  await withTempDir("serving-check-cli", async (dir) => {
+    const ensure = join(dir, "ensure.json");
+    writeFileSync(ensure, JSON.stringify(ensureReceipt()));
+    const { code, receipt } = await runCli([
+      "--tail-capture", join(FIXTURES, "tail-unrelated.ndjson"),
+      "--deployed-revision", REVISION,
+      "--ensure-receipt", ensure,
+    ]);
+    assert.equal(code, 1, "a window with no diagnostics is a finding, never a clean pass");
+    assert.equal(receipt.totals.diagnostics, 0);
+    assert.equal(receipt.verdict, "no-diagnostics-observed");
+    assert.ok(receipt.findings.some((finding) => finding.code === "no-diagnostics-observed"));
+    for (const route of LOOKUP_SERVING_ROUTES) {
+      assert.equal(receipt.per_route[route].status, "not_observed");
+    }
+  });
 });

@@ -89,6 +89,55 @@ function sleep(ms) {
   return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
 }
 
+function parseDiagnosticParts(parts, scriptVersionId, timestamp, diagnostics) {
+  for (let i = 0; i < parts.length; i += 1) {
+    const part = parts[i];
+    if (typeof part !== "string") continue;
+    const trimmed = part.trim();
+    let jsonText = null;
+    if (trimmed === DIAGNOSTIC_TAG) {
+      jsonText = typeof parts[i + 1] === "string" ? parts[i + 1] : null;
+    } else if (trimmed.startsWith(DIAGNOSTIC_TAG)) {
+      jsonText = trimmed.slice(DIAGNOSTIC_TAG.length).trim();
+    }
+    if (!jsonText) continue;
+    let payload = null;
+    try {
+      payload = JSON.parse(jsonText);
+    } catch {
+      continue;
+    }
+    if (payload?.event !== DIAGNOSTIC_EVENT) continue;
+    if (!LOOKUP_SERVING_ROUTES.includes(payload?.route)) continue;
+    if (typeof payload?.path !== "string" || !payload.path) continue;
+    diagnostics.push({
+      route: payload.route,
+      path: payload.path,
+      status: typeof payload.status === "string" ? payload.status : null,
+      reason: typeof payload.reason === "string" ? payload.reason : null,
+      cache_state: typeof payload.cache_state === "string" ? payload.cache_state : null,
+      key_mode: typeof payload.key_mode === "string" ? payload.key_mode : null,
+      script_version_id: scriptVersionId,
+      timestamp,
+    });
+  }
+}
+
+function extractDiagnosticsFromEvent(event, diagnostics) {
+  const logs = Array.isArray(event?.logs) ? event.logs : [];
+  const scriptVersionId = event?.$workers?.scriptVersion?.id
+    || event?.scriptVersion?.id
+    || null;
+  for (const entry of logs) {
+    const message = entry && typeof entry === "object" && !Array.isArray(entry)
+      ? entry.message
+      : entry;
+    const parts = Array.isArray(message) ? message : [message];
+    const timestamp = entry && typeof entry === "object" ? entry.timestamp ?? null : null;
+    parseDiagnosticParts(parts, scriptVersionId, timestamp, diagnostics);
+  }
+}
+
 /**
  * Pull the Worker's `warehouse_route_scoped:` diagnostic payloads out of
  * normalized tail events. console.log(tag, json) arrives as a two-element
@@ -97,47 +146,7 @@ function sleep(ms) {
 export function extractRouteScopedDiagnostics(events) {
   const diagnostics = [];
   for (const event of Array.isArray(events) ? events : []) {
-    const logs = Array.isArray(event?.logs) ? event.logs : [];
-    const scriptVersionId = event?.$workers?.scriptVersion?.id
-      || event?.scriptVersion?.id
-      || null;
-    for (const entry of logs) {
-      const message = entry && typeof entry === "object" && !Array.isArray(entry)
-        ? entry.message
-        : entry;
-      const parts = Array.isArray(message) ? message : [message];
-      for (let i = 0; i < parts.length; i += 1) {
-        const part = parts[i];
-        if (typeof part !== "string") continue;
-        const trimmed = part.trim();
-        let jsonText = null;
-        if (trimmed === DIAGNOSTIC_TAG) {
-          jsonText = typeof parts[i + 1] === "string" ? parts[i + 1] : null;
-        } else if (trimmed.startsWith(DIAGNOSTIC_TAG)) {
-          jsonText = trimmed.slice(DIAGNOSTIC_TAG.length).trim();
-        }
-        if (!jsonText) continue;
-        let payload = null;
-        try {
-          payload = JSON.parse(jsonText);
-        } catch {
-          continue;
-        }
-        if (payload?.event !== DIAGNOSTIC_EVENT) continue;
-        if (!LOOKUP_SERVING_ROUTES.includes(payload?.route)) continue;
-        if (typeof payload?.path !== "string" || !payload.path) continue;
-        diagnostics.push({
-          route: payload.route,
-          path: payload.path,
-          status: typeof payload.status === "string" ? payload.status : null,
-          reason: typeof payload.reason === "string" ? payload.reason : null,
-          cache_state: typeof payload.cache_state === "string" ? payload.cache_state : null,
-          key_mode: typeof payload.key_mode === "string" ? payload.key_mode : null,
-          script_version_id: scriptVersionId,
-          timestamp: entry && typeof entry === "object" ? entry.timestamp ?? null : null,
-        });
-      }
-    }
+    extractDiagnosticsFromEvent(event, diagnostics);
   }
   return diagnostics;
 }
@@ -205,6 +214,38 @@ export function validateShardEnsureReceipt(receipt, deployedRevision) {
   };
 }
 
+function recordBaselineFallback(entries, route, path, reason) {
+  const normalizedReason = reason || null;
+  const existing = entries.find((item) => (
+    item.route === route && item.path === path && item.reason === normalizedReason
+  ));
+  if (existing) {
+    existing.count += 1;
+    return;
+  }
+  if (entries.length < MAX_FINDING_DETAILS) {
+    entries.push({ route, path, reason: normalizedReason, count: 1 });
+  }
+}
+
+function collectFallbackFindings(entries) {
+  const findings = [];
+  for (const route of LOOKUP_SERVING_ROUTES) {
+    for (const item of entries) {
+      if (item.route !== route) continue;
+      findings.push({
+        code: "baseline-fallback-observed",
+        route: item.route,
+        path: item.path,
+        reason: item.reason,
+        count: item.count,
+        detail: `${item.route} resolved ${item.count} lookup(s) through ${item.path}${item.reason ? ` (${item.reason})` : ""} instead of its route-scoped shard`,
+      });
+    }
+  }
+  return findings;
+}
+
 /**
  * Classify observed diagnostics into the check verdict. Baseline-path events
  * are findings. Probe-backed routes with zero observations are coverage
@@ -223,7 +264,7 @@ export function classifyRouteScopedServing(diagnostics, { probedRoutes = [] } = 
       other_path: 0,
     };
   }
-  const fallbackCounts = new Map();
+  const fallbackEntries = [];
   let otherEvents = 0;
   for (const diagnostic of Array.isArray(diagnostics) ? diagnostics : []) {
     const bucket = perRoute[diagnostic.route];
@@ -233,8 +274,7 @@ export function classifyRouteScopedServing(diagnostics, { probedRoutes = [] } = 
       bucket[SHARD_SERVING_PATH] += 1;
     } else if (BASELINE_SERVING_PATHS.includes(diagnostic.path)) {
       bucket[diagnostic.path] += 1;
-      const key = `${diagnostic.route}|${diagnostic.path}|${diagnostic.reason || ""}`;
-      fallbackCounts.set(key, (fallbackCounts.get(key) || 0) + 1);
+      recordBaselineFallback(fallbackEntries, diagnostic.route, diagnostic.path, diagnostic.reason);
     } else {
       bucket.other_path += 1;
       otherEvents += 1;
@@ -247,18 +287,7 @@ export function classifyRouteScopedServing(diagnostics, { probedRoutes = [] } = 
     else if (bucket[SHARD_SERVING_PATH] === bucket.observed) bucket.status = "shard-served";
     else bucket.status = "other-path";
   }
-  const findings = [];
-  for (const [key, count] of [...fallbackCounts.entries()].sort()) {
-    const [route, path, reason] = key.split("|");
-    findings.push({
-      code: "baseline-fallback-observed",
-      route,
-      path,
-      reason: reason || null,
-      count,
-      detail: `${route} resolved ${count} lookup(s) through ${path}${reason ? ` (${reason})` : ""} instead of its route-scoped shard`,
-    });
-  }
+  const findings = collectFallbackFindings(fallbackEntries);
   for (const route of probedRoutes) {
     if ((perRoute[route]?.observed || 0) === 0) {
       findings.push({
