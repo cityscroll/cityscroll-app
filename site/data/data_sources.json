@@ -1,0 +1,1 @@
+{"schema":"cityscroll.data_sources.v1","sources":[{"generated_at":"2026-12-22T13:59:18.000Z","id":"city-wording-index","path":"/data/city_wording/index.json","schema":"cityscroll.city_wording_index.v1","used_for":"Which City commodity categories certified firms use for an everyday word, and how many PASSPort requests those categories have had."}]}
