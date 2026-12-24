@@ -575,6 +575,22 @@ function standableItems(items = []) {
   });
 }
 
+function vendorRouteStem(subjectRef) {
+  const ref = String(subjectRef || "");
+  const marker = "vendor:stem:";
+  if (!ref.startsWith(marker)) return "";
+  try {
+    return decodeURIComponent(ref.slice(marker.length));
+  } catch {
+    return "";
+  }
+}
+
+function lobbyingStemSet(stems) {
+  if (stems instanceof Set) return stems;
+  return new Set(Array.isArray(stems) ? stems.filter(Boolean) : []);
+}
+
 function categoryFromDomain(
   spec,
   intelligence,
@@ -606,17 +622,22 @@ function categoryFromDomain(
       href: entityHref({ ref: entityRouteRef("vendor", row.vendor_name), label: row.vendor_name }),
       method: "checkbook_nycha_contracts_adapter_v1",
     }])).values()].filter((row) => row.subject_ref && row.href && Number.isFinite(row.award_total));
-    const items = [...rollup, ...nativeVendors].map((vendor) => ({
-      id: vendor.subject_ref,
-      subject_ref: vendor.subject_ref,
-      label: clean(vendor.label, 320),
-      href: clean(vendor.href, 400),
-      award_count: Number(vendor.award_count) || 0,
-      award_total: Number.isFinite(Number(vendor.award_total)) ? Number(vendor.award_total) : null,
-      confidence: "strong",
-      relation: spec.relation,
-      method: vendorRollups?.method || "agency_vendor_awards_12mo_v1",
-    })).filter((item) => item.label && item.href && item.award_total != null);
+    const filingStems = lobbyingStemSet(vendorRollups?.lobbying_vendor_stems);
+    const items = [...rollup, ...nativeVendors].map((vendor) => {
+      const routeStem = vendorRouteStem(vendor.subject_ref);
+      return {
+        id: vendor.subject_ref,
+        subject_ref: vendor.subject_ref,
+        label: clean(vendor.label, 320),
+        href: clean(vendor.href, 400),
+        award_count: Number(vendor.award_count) || 0,
+        award_total: Number.isFinite(Number(vendor.award_total)) ? Number(vendor.award_total) : null,
+        confidence: "strong",
+        relation: spec.relation,
+        method: vendorRollups?.method || "agency_vendor_awards_12mo_v1",
+        ...(routeStem && filingStems.has(routeStem) ? { files_lobbying_reports: true } : {}),
+      };
+    }).filter((item) => item.label && item.href && item.award_total != null);
     return {
       id: spec.id,
       label: spec.label,

@@ -59,8 +59,14 @@ export function renderAgencyTopVendorsSection(category, source = {}) {
       },
     });
     const awards = `${Number(item.award_count) || 0} award${Number(item.award_count) === 1 ? "" : "s"}`;
+    const lobbyingHref = item.files_lobbying_reports && item.href
+      ? `${item.href}${item.href.includes("#") ? "" : "#vendor-lobbying-filings"}`
+      : "";
+    const lobbying = lobbyingHref
+      ? `<a class="agency-vendor-lobbying-marker" href="${esc(lobbyingHref)}">Files lobbying reports</a>`
+      : "";
     return `<li class="node-record" data-vendor-ref="${esc(item.subject_ref)}">
-      <div class="node-record-main">${vendor}</div>
+      <div class="node-record-main">${vendor}${lobbying}</div>
       <span class="muted node-muted">${esc(money(item.award_total))} · ${esc(awards)}</span>
     </li>`;
   }).join("")}</ul>` : "";
