@@ -2,7 +2,7 @@
 // Figures that rest on notices link to a panel. The panel is a document
 // fragment, so it opens without a script.
 
-import { canonicalAgency } from './agency_identity.mjs';
+import { canonicalAgency, resolveAgencyIdentity } from './agency_identity.mjs';
 import { renderCivicDocumentAssets, renderCivicDocumentMast, renderNodeFooter } from './civic_document_chrome.mjs';
 
 const FAMILIAR = Object.freeze({
@@ -473,8 +473,96 @@ export function renderAgencyYearReview(input) {
   return build(input).article;
 }
 
+const FIRST_PUBLISHED_YEAR = 2024;
+
+function indexListsAgency(index, agencyId) {
+  const agencies = index?.agencies;
+  if (!Array.isArray(agencies)) return false;
+  for (let cursor = 0; cursor < agencies.length; cursor += 1) {
+    if (agencies[cursor]?.agency_id === agencyId) return true;
+  }
+  return false;
+}
+
+/**
+ * Read the published year indexes through the current year and the one
+ * agency-year object. Returns null when that agency-year is not published.
+ */
+export async function loadAgencyYearReview(readJson, currentYear, year, canonicalId) {
+  const last = Number(currentYear);
+  if (!canonicalId || !Number.isInteger(year) || !Number.isInteger(last)) return null;
+  if (year < FIRST_PUBLISHED_YEAR || year > last) return null;
+  const indexes = [];
+  for (let candidate = FIRST_PUBLISHED_YEAR; candidate <= last; candidate += 1) {
+    const payload = await readJson(`/data/agency-year-in-review/${candidate}.json`);
+    indexes.push(payload && Number(payload.year) === candidate && Array.isArray(payload.agencies) ? payload : null);
+  }
+  let index = null;
+  const publishedYears = [];
+  for (let cursor = 0; cursor < indexes.length; cursor += 1) {
+    const payload = indexes[cursor];
+    if (!indexListsAgency(payload, canonicalId)) continue;
+    publishedYears.push(Number(payload.year));
+    if (Number(payload.year) === year) index = payload;
+  }
+  if (!index) return null;
+  const object = await readJson(`/data/agency-year-in-review/${year}/${encodeURIComponent(canonicalId)}.json`);
+  if (!object?.agency || object.agency.agency_id !== canonicalId) return null;
+  const publishedAgencies = [];
+  for (let cursor = 0; cursor < index.agencies.length; cursor += 1) {
+    const row = index.agencies[cursor];
+    if (!row?.agency_id) continue;
+    const identity = canonicalAgency(row.agency_name || row.agency_id);
+    publishedAgencies.push({ id: row.agency_id, name: row.agency_name || identity.canonical_name || row.agency_id });
+  }
+  return { object, index, publishedYears, publishedAgencies };
+}
+
+/** Canonical address for one published agency-year. */
+export function agencyYearReviewPath(agencyId, year) {
+  return `/agencies/${encodeURIComponent(agencyId)}/${year}-year-in-review/`;
+}
+
+/**
+ * A reviewed agency id, or null. Short names resolve only through the
+ * reviewed alias list. An unmatched spelling is left unresolved.
+ */
+export function reviewedAgencyId(value) {
+  let raw = String(value || '').trim();
+  try { raw = decodeURIComponent(raw); } catch { return null; }
+  if (!raw || raw.length > 320 || raw.includes('/')) return null;
+  const resolved = resolveAgencyIdentity(raw, { lobbyingShortNames: true });
+  if (!resolved?.matched || !resolved.canonical_id) return null;
+  return resolved.canonical_id;
+}
+
+function switchLinks(items) {
+  return items.filter(Boolean).map((item) => {
+    const current = item.current ? ' aria-current="page"' : '';
+    return `<a href="${esc(item.href)}"${current}>${esc(item.label)}</a>`;
+  }).join('');
+}
+
+function editionSwitch(built, input) {
+  const years = Array.isArray(input?.publishedYears) ? input.publishedYears : [];
+  const agencies = Array.isArray(input?.publishedAgencies) ? input.publishedAgencies : [];
+  const yearLinks = switchLinks(years.map((year) => ({
+    href: agencyYearReviewPath(built.names.id, year),
+    label: String(year),
+    current: Number(year) === Number(built.year),
+  })));
+  const agencyLinks = switchLinks(agencies.map((row) => ({
+    href: row?.id ? agencyYearReviewPath(row.id, built.year) : '',
+    label: row?.name || row?.id || '',
+    current: row?.id === built.names.id,
+  })));
+  if (!yearLinks && !agencyLinks) return '';
+  return `<nav class="year-review-switch" aria-label="Editions">${yearLinks}${agencyLinks}</nav>`;
+}
+
 export function renderAgencyYearReviewDocument(input) {
   const built = build(input);
-  const path = `/agencies/${encodeURIComponent(built.names.id)}/${built.year}/`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(built.headline)} · CityScroll</title><link rel="canonical" href="https://cityscroll.org${path}">${renderCivicDocumentAssets('/')}<link rel="stylesheet" href="/agency_year_review.css"></head><body><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({})}<main id="main" tabindex="-1">${built.article}</main>${renderNodeFooter({})}</body></html>`;
+  const path = agencyYearReviewPath(built.names.id, built.year);
+  const headline = esc(built.headline);
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${headline} · CityScroll</title><meta name="description" content="${headline}"><meta name="robots" content="noindex"><meta property="og:title" content="${headline}"><meta property="og:description" content="${headline}"><meta name="twitter:title" content="${headline}"><meta name="twitter:description" content="${headline}"><link rel="canonical" href="https://cityscroll.org${path}">${renderCivicDocumentAssets('/')}<link rel="stylesheet" href="/agency_year_review.css"></head><body><a class="skip" href="#main">Skip to content</a>${renderCivicDocumentMast({})}<main id="main" tabindex="-1">${editionSwitch(built, input)}${built.article}</main>${renderNodeFooter({})}</body></html>`;
 }

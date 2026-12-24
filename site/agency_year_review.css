@@ -8,6 +8,16 @@
   font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
   font-size: 1.125rem;
   line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.year-review-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
 }
 
 .year-review h1,
@@ -58,6 +68,7 @@
 
 .year-review-week {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   margin: 0 0 1rem;
   font-size: 0.95rem;
@@ -106,4 +117,19 @@
   text-align: left;
   padding: 0.35rem 0.25rem;
   vertical-align: top;
+}
+
+@media print {
+  .year-review,
+  .year-review h1,
+  .year-review h2,
+  .year-review a,
+  .year-review-switch a {
+    color: #000;
+  }
+
+  .year-review-panel,
+  .year-review-panel ol {
+    display: none;
+  }
 }

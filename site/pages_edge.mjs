@@ -4,6 +4,12 @@ import { BROWSE_FACETS, BROWSE_OBJECTS, buildBrowseView, renderBrowseView } from
 import { BROWSE_CONCEPTS } from "./browse_concept_view.mjs";
 import { constellationLink, officialSourceLink } from "./affordance_grammar.mjs";
 import { agencyRouteAliasTarget, resolveAgencyIdentity } from "./agency_identity.mjs";
+import {
+  agencyYearReviewPath,
+  loadAgencyYearReview,
+  renderAgencyYearReviewDocument,
+  reviewedAgencyId,
+} from "./agency_year_review.mjs";
 import { renderAgencyIdentityCoverageSection } from "./civic_institution_identity_coverage.mjs";
 import {
   agencyRouteUncertaintyKind,
@@ -326,6 +332,11 @@ function entityDocument(pathname) {
   return match ? { family: match[1], id: match[2] } : null;
 }
 
+function agencyYearReviewRoute(pathname) {
+  const match = String(pathname || "").match(/^\/(agency|agencies)\/([^/]{1,320})\/(\d{4})-year-in-review\/?$/);
+  return match ? { family: match[1], segment: match[2], year: match[3] } : null;
+}
+
 export function edgeRequestKind(urlValue) {
   const url = new URL(urlValue);
   if (assertionTarget(url)) return "assertion";
@@ -345,6 +356,7 @@ export function edgeRequestKind(urlValue) {
   if (safeAdminCode(url.pathname)) return "legal-code";
   if (safeConsultations(url.pathname)) return "consultation";
   if (browseFacet(url.pathname) || browseConcept(url.pathname) || browseObject(url.pathname) || browseRoute(url.pathname).kind === "landing") return "browse";
+  if (agencyYearReviewRoute(url.pathname)) return "agency-year-review";
   if (entityDocument(url.pathname)) return "entity";
   if (isVendorDirectoryPath(url.pathname)) return "vendor-directory";
   if (isDataHealthPath(url.pathname)) return "data-health";
@@ -2664,6 +2676,59 @@ export function wwwApexOrganizationRedirect(requestUrl) {
   return target.toString();
 }
 
+function agencyYearReviewNotFound(request) {
+  const headers = {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "public, max-age=60",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "noindex",
+  };
+  const body = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Page not found · CityScroll</title><link rel=\"stylesheet\" href=\"/brand.css\"></head><body><main><h1>Page not found</h1><p>CityScroll has no page at this address.</p><p><a href=\"/agencies/\">Agencies</a></p></main></body></html>";
+  return request.method === "HEAD" ? new Response(null, { status: 404, headers }) : new Response(body, { status: 404, headers });
+}
+
+async function handleAgencyYearReview(request, env, route) {
+  const canonicalId = reviewedAgencyId(route.segment);
+  const year = Number(route.year);
+  if (!canonicalId || !Number.isInteger(year)) return agencyYearReviewNotFound(request);
+  // determinism-lint: allow clock the edge worker reads the New York calendar year and only requests editions through that year; the article renderer stays a pure function of its arguments.
+  const currentYear = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric" }).format(new Date()));
+  const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  const loaded = await loadAgencyYearReview(async (path) => {
+    const response = await staticAsset(env, readRequest, path);
+    if (!response.ok) return null;
+    try { return await response.json(); } catch { return null; }
+  }, currentYear, year, canonicalId);
+  if (!loaded) return agencyYearReviewNotFound(request);
+  const { object, index, publishedYears, publishedAgencies } = loaded;
+  let segment = route.segment;
+  try { segment = decodeURIComponent(route.segment); } catch { segment = route.segment; }
+  const path = agencyYearReviewPath(canonicalId, year);
+  const origin = new URL(request.url).origin;
+  if (route.family !== "agencies" || segment !== canonicalId) return Response.redirect(`${origin}${path}`, 308);
+  if (!new URL(request.url).pathname.endsWith("/")) return Response.redirect(`${origin}${path}`, 301);
+  const headers = {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "public, max-age=300",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "noindex",
+  };
+  if (request.method === "HEAD") return new Response(null, { status: 200, headers });
+  const html = renderAgencyYearReviewDocument({
+    agency: object.agency,
+    edition: {
+      year: index.year,
+      status: index.status,
+      open_until: index.open_until,
+      read_through: index.read_through,
+      agencies: index.agencies,
+    },
+    publishedYears,
+    publishedAgencies,
+  });
+  return new Response(html, { status: 200, headers });
+}
+
 const routes = {
   async fetch(request, env, ctx) {
     if (["GET", "HEAD"].includes(request.method)) {
@@ -2784,6 +2849,8 @@ const routes = {
       }
       return handleVendorDirectory(request, env, ctx);
     }
+    const yearReview = agencyYearReviewRoute(url.pathname);
+    if (yearReview) return handleAgencyYearReview(request, env, yearReview);
     const entity = entityDocument(url.pathname);
     if (entity) return handleEntity(request, env, entity);
     if (isDataHealthPath(url.pathname)) return handleDataHealth(request, env);
