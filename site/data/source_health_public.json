@@ -2157,9 +2157,9 @@
       "expected_cadence": "Heterogeneous; usually monthly for verified full-board minutes pages",
       "mode": "periodic",
       "health": {
-        "status": "Delayed",
+        "status": "Degraded",
         "reason_codes": [
-          "acquisition-clock-stale"
+          "serving-clock-stale"
         ],
         "clocks": {
           "publisher_updated": {
@@ -2168,7 +2168,7 @@
             "basis": null
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-09-23T05:09:59.711Z",
+            "at": "2026-12-23T03:17:27.750Z",
             "state": "KNOWN",
             "basis": "cityscroll_acquisition"
           },
@@ -2190,7 +2190,7 @@
           "max_date": null
         },
         "publisher_vintage": null,
-        "retrieved_at": "2026-09-23T05:09:59.711Z",
+        "retrieved_at": "2026-12-23T03:17:27.750Z",
         "expected_lag_tolerance_days": 45,
         "current_lag": {
           "value": null,

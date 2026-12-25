@@ -297,7 +297,7 @@
     },
     {
       "adapter_id": "mcp.browse_organizations@1",
-      "adapter_semantic_sha256": "8adecef9e3503c7ccd235f61f69aba0ea71724b0834720dbeaa1462b2eb750cb",
+      "adapter_semantic_sha256": "a499fefcaab85e3e783d20ef3b60a4689670803d824b547f773fa2cacaae5cca",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -315,7 +315,7 @@
       },
       "calls": 1,
       "capability_reference": "organizations.browse@1",
-      "direct_semantic_sha256": "8adecef9e3503c7ccd235f61f69aba0ea71724b0834720dbeaa1462b2eb750cb",
+      "direct_semantic_sha256": "a499fefcaab85e3e783d20ef3b60a4689670803d824b547f773fa2cacaae5cca",
       "name": "browse_organizations",
       "operation_class": "read",
       "parity": "pass",

@@ -1,7 +1,7 @@
 {
   "schema": "cityscroll.upcoming_council_meetings.v1",
   "schema_version": 1,
-  "generated_at": "2026-12-17T04:02:01.370Z",
+  "generated_at": "2026-12-25T08:22:13.494Z",
   "source": {
     "name": "NYC Council Legistar (authenticated Web API)",
     "dataset": "Events",
@@ -15,40 +15,40 @@
   "discovery": {
     "basis": "shared authenticated Events acquisition of the daily refresh (no additional Events request)",
     "horizon_days": 120,
-    "window_start": "2026-12-17",
-    "window_end": "2027-04-16",
+    "window_start": "2026-12-25",
+    "window_end": "2027-04-24",
     "events_pages": 2,
     "events_page_truncated": false,
     "item_events_max": 60,
     "item_concurrency": 6,
     "agenda_items_per_event_max": 20,
-    "item_events_attempted": 32,
+    "item_events_attempted": 38,
     "item_events_deferred": 0,
     "item_discovery_truncated": false
   },
   "source_health": {
     "status": "healthy",
     "basis": "authenticated-events-acquisition",
-    "observed_at": "2026-12-17T04:02:01.370Z",
-    "events_observed": 372,
-    "last_successful_observation": "2026-12-17T04:02:01.370Z",
-    "upcoming": 32,
-    "standalone": 32,
+    "observed_at": "2026-12-25T08:22:13.494Z",
+    "events_observed": 366,
+    "last_successful_observation": "2026-12-25T08:22:13.494Z",
+    "upcoming": 38,
+    "standalone": 38,
     "exactly_joined": 0,
     "collection_suppressed": 0,
     "truncated": 0
   },
   "counts": {
-    "eligible_events": 32,
-    "meetings": 32,
-    "agenda_items": 58,
-    "agenda_items_observed": 58,
-    "events_with_items": 32,
+    "eligible_events": 38,
+    "meetings": 38,
+    "agenda_items": 51,
+    "agenda_items_observed": 51,
+    "events_with_items": 38,
     "events_no_published_items": 0,
     "events_items_deferred": 0,
     "events_items_unavailable": 0,
     "events_items_truncated": 0,
-    "standalone": 32,
+    "standalone": 38,
     "exactly_joined": 0
   },
   "meetings": [
@@ -104,7 +104,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhaCUw=",
         "last_modified_utc": "2026-11-11T16:37:18.277",
         "agenda_last_published_utc": "2026-11-11T16:37:18.23"
@@ -162,10 +162,126 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhaCR0=",
         "last_modified_utc": "2026-11-11T16:36:32.243",
         "agenda_last_published_utc": "2026-11-11T16:36:32.193"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22966",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22966",
+        "event_guid": "D2538BFC-EDC2-47BC-A9A3-403FF20D2D19"
+      },
+      "governing_body": {
+        "name": "Subcommittee on Zoning and Franchises",
+        "body_id": "34"
+      },
+      "date": "2027-03-09",
+      "wall_time": "2027-03-09T11:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22966&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/3/22966_A_Subcommittee_on_Zoning_and_Franchises_27-03-09_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445834",
+            "agenda_number": null,
+            "title": "See Land Use Calendar",
+            "body_text": null,
+            "matter": null,
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 1,
+        "published_items": 1,
+        "search_text": "See Land Use Calendar"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlQ30=",
+        "last_modified_utc": "2026-12-23T20:37:58.64",
+        "agenda_last_published_utc": "2026-12-23T20:37:58.573"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22969",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22969",
+        "event_guid": "85FDBF82-2A3E-4C1D-A276-EEECD0BAF56C"
+      },
+      "governing_body": {
+        "name": "Committee on Land Use",
+        "body_id": "17"
+      },
+      "date": "2027-03-09",
+      "wall_time": "2027-03-09T11:30:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22969&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/3/22969_A_Committee_on_Land_Use_27-03-09_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445837",
+            "agenda_number": null,
+            "title": "See Land Use Calendar",
+            "body_text": null,
+            "matter": null,
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 1,
+        "published_items": 1,
+        "search_text": "See Land Use Calendar"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlQ7U=",
+        "last_modified_utc": "2026-12-23T20:39:24.537",
+        "agenda_last_published_utc": "2026-12-23T20:39:24.447"
       }
     },
     {
@@ -220,10 +336,126 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhaCOE=",
         "last_modified_utc": "2026-11-11T16:34:37.54",
         "agenda_last_published_utc": "2026-11-11T16:34:37.477"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22967",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22967",
+        "event_guid": "2D48F376-A978-4DCC-A6FD-C37A15A733C8"
+      },
+      "governing_body": {
+        "name": "Subcommittee on Zoning and Franchises",
+        "body_id": "34"
+      },
+      "date": "2027-02-23",
+      "wall_time": "2027-02-23T11:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22967&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/2/22967_A_Subcommittee_on_Zoning_and_Franchises_27-02-23_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445835",
+            "agenda_number": null,
+            "title": "See Land Use Calendar",
+            "body_text": null,
+            "matter": null,
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 1,
+        "published_items": 1,
+        "search_text": "See Land Use Calendar"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlQzc=",
+        "last_modified_utc": "2026-12-23T20:35:56.707",
+        "agenda_last_published_utc": "2026-12-23T20:35:56.583"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22968",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22968",
+        "event_guid": "679C7F52-6AAF-4DE1-B641-9F83967BE806"
+      },
+      "governing_body": {
+        "name": "Committee on Land Use",
+        "body_id": "17"
+      },
+      "date": "2027-02-23",
+      "wall_time": "2027-02-23T11:30:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22968&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/2/22968_A_Committee_on_Land_Use_27-02-23_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445836",
+            "agenda_number": null,
+            "title": "See Land Use Calendar",
+            "body_text": null,
+            "matter": null,
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 1,
+        "published_items": 1,
+        "search_text": "See Land Use Calendar"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlQ2c=",
+        "last_modified_utc": "2026-12-23T20:37:17.34",
+        "agenda_last_published_utc": "2026-12-23T20:37:17.247"
       }
     },
     {
@@ -265,7 +497,7 @@
               "matter_file": "Int 0900-2026",
               "matter_name": "Requiring payment of undisputed invoice amounts under city contracts.",
               "matter_type": "Introduction",
-              "matter_status": "Committee"
+              "matter_status": "Laid Over in Committee"
             },
             "action": {
               "name": null,
@@ -282,7 +514,7 @@
               "matter_file": "Int 0901-2026",
               "matter_name": "Payment of invoices during pending contract modifications on human services contracts.",
               "matter_type": "Introduction",
-              "matter_status": "Committee"
+              "matter_status": "Laid Over in Committee"
             },
             "action": {
               "name": null,
@@ -301,10 +533,74 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOha+rM=",
         "last_modified_utc": "2026-11-17T15:40:12.917",
         "agenda_last_published_utc": "2026-11-17T15:40:12.747"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22952",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22952",
+        "event_guid": "13DEBE82-704F-4132-B506-BEBFDB7A1C93"
+      },
+      "governing_body": {
+        "name": "Committee on Cultural Affairs, Libraries and International Relations",
+        "body_id": "5316"
+      },
+      "date": "2027-02-09",
+      "wall_time": "2027-02-09T10:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 1"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22952&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Deferred",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/2/22952_A_Committee_on_Cultural_Affairs%2C_Libraries_and_International_Relations_27-02-09_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445777",
+            "agenda_number": null,
+            "title": "Oversight - Update on DCLA’s Cultural Development Fund Awards Process.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79994",
+              "matter_file": "T2026-3041",
+              "matter_name": "Oversight - Update on DCLA’s Cultural Development Fund Awards Process.",
+              "matter_type": "Oversight",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 1,
+        "published_items": 1,
+        "search_text": "Oversight - Update on DCLA’s Cultural Development Fund Awards Process. | T2026-3041"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlRbk=",
+        "last_modified_utc": "2026-12-23T18:19:25.133",
+        "agenda_last_published_utc": "2026-12-23T18:19:24.99"
       }
     },
     {
@@ -359,7 +655,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhaCLI=",
         "last_modified_utc": "2026-11-11T16:33:35.76",
         "agenda_last_published_utc": "2026-11-11T16:33:35.667"
@@ -417,7 +713,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhhwpI=",
         "last_modified_utc": "2026-12-10T16:55:36.707",
         "agenda_last_published_utc": "2026-12-10T16:55:36.673"
@@ -475,10 +771,74 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhh1/M=",
         "last_modified_utc": "2026-12-10T19:53:09.72",
         "agenda_last_published_utc": "2026-12-10T19:53:09.55"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22962",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22962",
+        "event_guid": "26F9CDEF-07E8-49B0-B11A-A6FFA66EE668"
+      },
+      "governing_body": {
+        "name": "Committee on Cultural Affairs, Libraries and International Relations",
+        "body_id": "5316"
+      },
+      "date": "2027-02-03",
+      "wall_time": "2027-02-03T13:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 1"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22962&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/2/22962_A_Committee_on_Cultural_Affairs%2C_Libraries_and_International_Relations_27-02-03_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445830",
+            "agenda_number": null,
+            "title": "Oversight - Update on DCLA’s Cultural Development Fund Awards Process.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79994",
+              "matter_file": "T2026-3041",
+              "matter_name": "Oversight - Update on DCLA’s Cultural Development Fund Awards Process.",
+              "matter_type": "Oversight",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 1,
+        "published_items": 1,
+        "search_text": "Oversight - Update on DCLA’s Cultural Development Fund Awards Process. | T2026-3041"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlPb8=",
+        "last_modified_utc": "2026-12-23T18:27:52.95",
+        "agenda_last_published_utc": "2026-12-23T18:27:52.883"
       }
     },
     {
@@ -533,7 +893,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhhwn0=",
         "last_modified_utc": "2026-12-10T16:55:11.653",
         "agenda_last_published_utc": "2026-12-10T16:55:11.533"
@@ -608,7 +968,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhh16E=",
         "last_modified_utc": "2026-12-10T19:49:26.487",
         "agenda_last_published_utc": "2026-12-10T19:49:26.423"
@@ -683,7 +1043,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhh18I=",
         "last_modified_utc": "2026-12-10T19:51:13.51",
         "agenda_last_published_utc": "2026-12-10T19:51:13.43"
@@ -747,10 +1107,132 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhjoNA=",
         "last_modified_utc": "2026-12-16T17:00:12.45",
         "agenda_last_published_utc": "2026-12-16T17:00:12.32"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22954",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22954",
+        "event_guid": "CC0033A5-083F-40D8-B331-4CF2CF15626D"
+      },
+      "governing_body": {
+        "name": "Subcommittee on Early Childhood Education",
+        "body_id": "5313"
+      },
+      "date": "2027-01-27",
+      "wall_time": "2027-01-27T10:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 1"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22954&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/1/22954_A_Subcommittee_on_Early_Childhood_Education_27-01-27_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445801",
+            "agenda_number": null,
+            "title": "Oversight - Developing the Next Child Care Request for Proposal.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79867",
+              "matter_file": "T2026-2914",
+              "matter_name": "Oversight - Developing the Next Child Care Request for Proposal.",
+              "matter_type": "Oversight",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 1,
+        "published_items": 1,
+        "search_text": "Oversight - Developing the Next Child Care Request for Proposal. | T2026-2914"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlFcg=",
+        "last_modified_utc": "2026-12-22T17:08:44.79",
+        "agenda_last_published_utc": "2026-12-22T17:08:44.693"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22964",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22964",
+        "event_guid": "83BC79A0-4048-48C4-AFF9-612866B7576A"
+      },
+      "governing_body": {
+        "name": "Subcommittee on Zoning and Franchises",
+        "body_id": "34"
+      },
+      "date": "2027-01-27",
+      "wall_time": "2027-01-27T11:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22964&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/1/22964_A_Subcommittee_on_Zoning_and_Franchises_27-01-27_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445832",
+            "agenda_number": null,
+            "title": "See Land Use Calendar",
+            "body_text": null,
+            "matter": null,
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 1,
+        "published_items": 1,
+        "search_text": "See Land Use Calendar"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlQWM=",
+        "last_modified_utc": "2026-12-23T19:40:42.837",
+        "agenda_last_published_utc": "2026-12-23T19:40:42.713"
       }
     },
     {
@@ -805,7 +1287,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhaCIM=",
         "last_modified_utc": "2026-11-11T16:32:42.32",
         "agenda_last_published_utc": "2026-11-11T16:32:42.257"
@@ -863,7 +1345,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhfKpE=",
         "last_modified_utc": "2026-12-03T17:21:15.287",
         "agenda_last_published_utc": "2026-12-03T17:21:15.267"
@@ -921,7 +1403,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhh6BM=",
         "last_modified_utc": "2026-12-10T21:28:55.107",
         "agenda_last_published_utc": "2026-12-10T21:28:55.043"
@@ -979,10 +1461,281 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhh6Ns=",
         "last_modified_utc": "2026-12-10T21:28:06.967",
         "agenda_last_published_utc": "2026-12-10T21:28:06.873"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22944",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22944",
+        "event_guid": "5DD6014F-56A5-4CBA-9FA2-7E895600A6E7"
+      },
+      "governing_body": {
+        "name": "Committee on Women and Gender Equity",
+        "body_id": "5244"
+      },
+      "date": "2027-01-20",
+      "wall_time": "2027-01-20T13:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 1"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22944&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/1/22944_A_Committee_on_Women_and_Gender_Equity_27-01-20_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445397",
+            "agenda_number": null,
+            "title": "Oversight - The Status of Microgrants for Survivors of Domestic and Gender Based Violence and Culturally Specific Gender Based Violence Initiatives.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79972",
+              "matter_file": "T2026-3019",
+              "matter_name": "Oversight - The Status of Microgrants for Survivors of Domestic and Gender Based Violence and Culturally Specific Gender Based Violence Initiatives.",
+              "matter_type": "Oversight",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445779",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to clarifying the prohibition of the sale of menstrual and intimate care products that contain unsafe ingredients",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79627",
+              "matter_file": "Int 1135-2026",
+              "matter_name": "Clarifying the prohibition of the sale of menstrual and intimate care products that contain unsafe ingredients.",
+              "matter_type": "Introduction",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 2,
+        "published_items": 2,
+        "search_text": "Oversight - The Status of Microgrants for Survivors of Domestic and Gender Based Violence and Culturally Specific Gender Based Violence Initiatives. | T2026-3019 | A Local Law to amend the administrative code of the city of New York, in relation to clarifying the prohibition of the sale of menstrual and intimate care products that contain unsafe ingredients | Clarifying the prohibition of the sale of menstrual and intimate care products that contain unsafe ingredients. | Int 1135-2026"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhk2OA=",
+        "last_modified_utc": "2026-12-18T19:51:01.513",
+        "agenda_last_published_utc": "2026-12-18T19:51:01.353"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22953",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22953",
+        "event_guid": "A24E152F-FE93-4D9E-B390-C36E4BE778C4"
+      },
+      "governing_body": {
+        "name": "Subcommittee on Landmarks, Public Sitings, Resiliency and Dispositions",
+        "body_id": "5309"
+      },
+      "date": "2027-01-20",
+      "wall_time": "2027-01-20T11:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22953&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/1/22953_A_Subcommittee_on_Landmarks%2C_Public_Sitings%2C_Resiliency_and_Dispositions_27-01-20_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445797",
+            "agenda_number": null,
+            "title": "See Land Use Calendar",
+            "body_text": null,
+            "matter": null,
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 1,
+        "published_items": 1,
+        "search_text": "See Land Use Calendar"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhk+2E=",
+        "last_modified_utc": "2026-12-21T17:40:15.997",
+        "agenda_last_published_utc": "2026-12-21T17:40:15.83"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22960",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22960",
+        "event_guid": "EC0895FB-D62B-4DAA-9A1F-4F945EEB6C70"
+      },
+      "governing_body": {
+        "name": "Committee on Health",
+        "body_id": "14"
+      },
+      "date": "2027-01-19",
+      "wall_time": "2027-01-19T10:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 1"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22960&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/1/22960_A_Committee_on_Health_27-01-19_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445823",
+            "agenda_number": null,
+            "title": "Oversight - Leveraging Data to Improve Public Health Outcomes in New York City.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "80017",
+              "matter_file": "T2026-3064",
+              "matter_name": "Oversight - Leveraging Data to Improve Public Health Outcomes in New York City.",
+              "matter_type": "Oversight",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445824",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring reporting by the department of health and mental hygiene on language services for post-visit instructions and care",
+            "body_text": null,
+            "matter": {
+              "matter_id": "77082",
+              "matter_file": "Int 0473-2026",
+              "matter_name": "Requiring reporting by the department of health and mental hygiene on language services for post-visit instructions and care.",
+              "matter_type": "Introduction",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445825",
+            "agenda_number": null,
+            "title": "A Local Law in relation to requiring the department of health and mental hygiene to conduct a study on healthcare facilities and older adults",
+            "body_text": null,
+            "matter": {
+              "matter_id": "78911",
+              "matter_file": "Int 0922-2026",
+              "matter_name": "Requiring the department of health and mental hygiene to conduct a study on healthcare facilities and older adults.",
+              "matter_type": "Introduction",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445826",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the department of health and mental hygiene to maintain a centralized system to track language access services at facilities that serve the public",
+            "body_text": null,
+            "matter": {
+              "matter_id": "79380",
+              "matter_file": "Int 1126-2026",
+              "matter_name": "Requiring the department of health and mental hygiene to maintain a centralized system to track language access services at facilities that serve the public.",
+              "matter_type": "Introduction",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445828",
+            "agenda_number": null,
+            "title": "A Local Law to amend the administrative code of the city of New York, in relation to establishing HealthStat NYC, a citywide public health accountability and performance management system",
+            "body_text": null,
+            "matter": {
+              "matter_id": "80018",
+              "matter_file": "T2026-3065",
+              "matter_name": "Establishing HealthStat NYC, a citywide public health accountability and performance management system.",
+              "matter_type": "Introduction",
+              "matter_status": "Introduced"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 5,
+        "published_items": 5,
+        "search_text": "Oversight - Leveraging Data to Improve Public Health Outcomes in New York City. | T2026-3064 | A Local Law to amend the administrative code of the city of New York, in relation to requiring reporting by the department of health and mental hygiene on language services for post-visit instructions and care | Requiring reporting by the department of health and mental hygiene on language services for post-visit instructions and care. | Int 0473-2026 | A Local Law in relation to requiring the department of health and mental hygiene to conduct a study on healthcare facilities and older adults | Requiring the department of health and mental hygiene to conduct a study on healthcare facilities and older adults. | Int 0922-2026 | A Local Law to amend the administrative code of the city of New York, in relation to requiring the department of health and mental hygiene to maintain a centralized system to track language access services at facilities that serve the public | Requiring the department of health and mental hygiene to maintain a centralized system to track language access services at facilities that serve the public. | Int 1126-2026 | A Local Law to amend the administrative code of the city of New York, in relation to establishing HealthStat NYC, a citywide public health accountability and performance management system | Establishing HealthStat NYC, a citywide public health accountability and performance management system. | T2026-3065"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlPOg=",
+        "last_modified_utc": "2026-12-23T18:11:11.41",
+        "agenda_last_published_utc": "2026-12-23T18:11:11.287"
       }
     },
     {
@@ -1003,7 +1756,7 @@
         "address": "250 Broadway - 8th Floor - Hearing Room 1"
       },
       "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22907&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
+      "agenda_status": "Deferred",
       "documents": [
         {
           "url": "https://nyc.legistar1.com/nyc/meetings/2027/1/22907_A_Subcommittee_on_Early_Childhood_Education_27-01-14_Committee_Agenda.pdf",
@@ -1043,10 +1796,218 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
-        "row_version": "AAAAAOhhInM=",
-        "last_modified_utc": "2026-12-08T16:27:49.723",
-        "agenda_last_published_utc": "2026-12-08T16:27:49.677"
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlM7w=",
+        "last_modified_utc": "2026-12-22T16:57:38.503",
+        "agenda_last_published_utc": "2026-12-22T16:57:38.38"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22971",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22971",
+        "event_guid": "65FFD7C2-CD70-4B9C-9AF5-AA011A33B9EB"
+      },
+      "governing_body": {
+        "name": "Committee on Public Housing",
+        "body_id": "5212"
+      },
+      "date": "2027-01-14",
+      "wall_time": "2027-01-14T13:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22971&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/1/22971_A_Committee_on_Public_Housing_27-01-14_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445838",
+            "agenda_number": null,
+            "title": "Oversight - Keeping Families Together: Mixed Status Families at NYCHA.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "80023",
+              "matter_file": "T2026-3070",
+              "matter_name": "Oversight - Keeping Families Together: Mixed Status Families at NYCHA.",
+              "matter_type": "Oversight",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445839",
+            "agenda_number": null,
+            "title": "Jointly with the Committee on Immigration",
+            "body_text": null,
+            "matter": null,
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 2,
+        "published_items": 2,
+        "search_text": "Oversight - Keeping Families Together: Mixed Status Families at NYCHA. | T2026-3070 | Jointly with the Committee on Immigration"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlRUo=",
+        "last_modified_utc": "2026-12-24T02:47:02.543",
+        "agenda_last_published_utc": "2026-12-24T02:47:02.433"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22972",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22972",
+        "event_guid": "4F82B13A-D856-4D2F-A244-9C40B4F07959"
+      },
+      "governing_body": {
+        "name": "Committee on Immigration",
+        "body_id": "5119"
+      },
+      "date": "2027-01-14",
+      "wall_time": "2027-01-14T13:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22972&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/1/22972_A_Committee_on_Immigration_27-01-14_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445840",
+            "agenda_number": null,
+            "title": "Oversight - Keeping Families Together: Mixed Status Families at NYCHA.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "80024",
+              "matter_file": "T2026-3071",
+              "matter_name": "Oversight - Keeping Families Together: Mixed Status Families at NYCHA.",
+              "matter_type": "Oversight",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445841",
+            "agenda_number": null,
+            "title": "Jointly with the Committee on Public Housing",
+            "body_text": null,
+            "matter": null,
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 2,
+        "published_items": 2,
+        "search_text": "Oversight - Keeping Families Together: Mixed Status Families at NYCHA. | T2026-3071 | Jointly with the Committee on Public Housing"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlRZ4=",
+        "last_modified_utc": "2026-12-24T02:48:05.473",
+        "agenda_last_published_utc": "2026-12-24T02:48:05.39"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22963",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22963",
+        "event_guid": "A7CDC56A-C03F-451F-BF9B-B1FB38D46026"
+      },
+      "governing_body": {
+        "name": "Subcommittee on Zoning and Franchises",
+        "body_id": "34"
+      },
+      "date": "2027-01-13",
+      "wall_time": "2027-01-13T11:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "250 Broadway - 8th Floor - Hearing Room 3"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22963&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/1/22963_A_Subcommittee_on_Zoning_and_Franchises_27-01-13_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445831",
+            "agenda_number": null,
+            "title": "See Land Use Calendar",
+            "body_text": null,
+            "matter": null,
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 1,
+        "published_items": 1,
+        "search_text": "See Land Use Calendar"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlQSY=",
+        "last_modified_utc": "2026-12-23T19:39:23.167",
+        "agenda_last_published_utc": "2026-12-23T19:39:23.06"
       }
     },
     {
@@ -1081,13 +2042,30 @@
           {
             "agenda_item_id": "444689",
             "agenda_number": null,
-            "title": "Oversight - Application Process for DSS Benefits.",
+            "title": "Oversight - Application Process for HRA Benefits.",
             "body_text": null,
             "matter": {
               "matter_id": "79843",
               "matter_file": "T2026-2890",
-              "matter_name": "Oversight - Application Process for DSS Benefits.",
+              "matter_name": "Oversight - Application Process for HRA Benefits.",
               "matter_type": "Oversight",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445822",
+            "agenda_number": null,
+            "title": "Resolution urging New York State to increase the funeral cost limit of burial services for low-income residents of New York from $3,400 to $6,000",
+            "body_text": null,
+            "matter": {
+              "matter_id": "77553",
+              "matter_file": "Res 0097-2026",
+              "matter_name": "Increase the funeral cost limit of burial services for low-income residents of New York from $3,400 to $6,000.",
+              "matter_type": "Resolution",
               "matter_status": "Committee"
             },
             "action": {
@@ -1096,9 +2074,9 @@
             }
           }
         ],
-        "observed_items": 1,
-        "published_items": 1,
-        "search_text": "Oversight - Application Process for DSS Benefits. | T2026-2890"
+        "observed_items": 2,
+        "published_items": 2,
+        "search_text": "Oversight - Application Process for HRA Benefits. | T2026-2890 | Resolution urging New York State to increase the funeral cost limit of burial services for low-income residents of New York from $3,400 to $6,000 | Increase the funeral cost limit of burial services for low-income residents of New York from $3,400 to $6,000. | Res 0097-2026"
       },
       "city_record_notice": {
         "matched_in_window": false,
@@ -1107,10 +2085,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
-        "row_version": "AAAAAOhcEeU=",
-        "last_modified_utc": "2026-11-19T20:15:35.98",
-        "agenda_last_published_utc": "2026-11-19T20:15:35.927"
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlOpY=",
+        "last_modified_utc": "2026-12-23T15:32:45.013",
+        "agenda_last_published_utc": "2026-12-23T15:32:44.843"
       }
     },
     {
@@ -1131,7 +2109,7 @@
         "address": "250 Broadway - 8th Floor - Hearing Room 3"
       },
       "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22927&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
+      "agenda_status": "Deferred",
       "documents": [
         {
           "url": "https://nyc.legistar1.com/nyc/meetings/2027/1/22927_A_Subcommittee_on_Zoning_and_Franchises_27-01-12_Committee_Agenda.pdf",
@@ -1165,10 +2143,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
-        "row_version": "AAAAAOhfD/c=",
-        "last_modified_utc": "2026-12-03T16:02:54.463",
-        "agenda_last_published_utc": "2026-12-03T16:02:54.377"
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhlRag=",
+        "last_modified_utc": "2026-12-23T19:20:44.04",
+        "agenda_last_published_utc": "2026-12-23T19:20:43.907"
       }
     },
     {
@@ -1223,10 +2201,160 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhhXlE=",
         "last_modified_utc": "2026-12-09T20:29:15.233",
         "agenda_last_published_utc": "2026-12-09T20:29:15.123"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22950",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22950",
+        "event_guid": "5A6E22CC-09E9-4125-8795-5E53EE503BEE"
+      },
+      "governing_body": {
+        "name": "Committee on Public Safety",
+        "body_id": "19"
+      },
+      "date": "2027-01-12",
+      "wall_time": "2027-01-12T10:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "Council Chambers - City Hall"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22950&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/1/22950_A_Committee_on_Public_Safety_27-01-12_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445474",
+            "agenda_number": null,
+            "title": "Jointly with the Committee on Transportation and Infrastructure",
+            "body_text": null,
+            "matter": null,
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445798",
+            "agenda_number": null,
+            "title": "Oversight - Subway Safety in New York City.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "80003",
+              "matter_file": "T2026-3050",
+              "matter_name": "Oversight - Subway Safety in New York City.",
+              "matter_type": "Oversight",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 2,
+        "published_items": 2,
+        "search_text": "Jointly with the Committee on Transportation and Infrastructure | Oversight - Subway Safety in New York City. | T2026-3050"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhk/Qo=",
+        "last_modified_utc": "2026-12-21T19:40:54.167",
+        "agenda_last_published_utc": "2026-12-21T19:40:54.133"
+      }
+    },
+    {
+      "meeting_id": "meeting:nyc_legistar_events:22951",
+      "identity": {
+        "source_system": "nyc_legistar_events",
+        "event_id": "22951",
+        "event_guid": "909C4CEC-3983-4DB5-A803-C93118740B0F"
+      },
+      "governing_body": {
+        "name": "Committee on Transportation and Infrastructure",
+        "body_id": "5268"
+      },
+      "date": "2027-01-12",
+      "wall_time": "2027-01-12T10:00:00",
+      "time_zone": "America/New_York",
+      "venue": {
+        "address": "Council Chambers - City Hall"
+      },
+      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22951&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
+      "agenda_status": "Final",
+      "documents": [
+        {
+          "url": "https://nyc.legistar1.com/nyc/meetings/2027/1/22951_A_Committee_on_Transportation_and_Infrastructure_27-01-12_Committee_Agenda.pdf",
+          "name": "Agenda",
+          "category": "Agenda"
+        }
+      ],
+      "agenda": {
+        "status": "items",
+        "items": [
+          {
+            "agenda_item_id": "445473",
+            "agenda_number": null,
+            "title": "Jointly with the Committee on Public Safety",
+            "body_text": null,
+            "matter": null,
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          },
+          {
+            "agenda_item_id": "445799",
+            "agenda_number": null,
+            "title": "Oversight - Subway Safety in New York City.",
+            "body_text": null,
+            "matter": {
+              "matter_id": "80004",
+              "matter_file": "T2026-3051",
+              "matter_name": "Oversight - Subway Safety in New York City.",
+              "matter_type": "Oversight",
+              "matter_status": "Committee"
+            },
+            "action": {
+              "name": null,
+              "passed_flag": null
+            }
+          }
+        ],
+        "observed_items": 2,
+        "published_items": 2,
+        "search_text": "Jointly with the Committee on Public Safety | Oversight - Subway Safety in New York City. | T2026-3051"
+      },
+      "city_record_notice": {
+        "matched_in_window": false,
+        "request_id": null,
+        "method": null
+      },
+      "source_receipt": {
+        "source_system": "nyc_legistar_events",
+        "observed_at": "2026-12-25T08:22:13.494Z",
+        "row_version": "AAAAAOhk/WI=",
+        "last_modified_utc": "2026-12-21T19:42:00.21",
+        "agenda_last_published_utc": "2026-12-21T19:42:00.077"
       }
     },
     {
@@ -1281,7 +2409,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhfKDQ=",
         "last_modified_utc": "2026-12-03T15:55:56.66",
         "agenda_last_published_utc": "2026-12-03T15:55:56.553"
@@ -1339,7 +2467,7 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhhXlA=",
         "last_modified_utc": "2026-12-09T20:30:23.323",
         "agenda_last_published_utc": "2026-12-09T20:30:23.293"
@@ -1397,1035 +2525,10 @@
       },
       "source_receipt": {
         "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
+        "observed_at": "2026-12-25T08:22:13.494Z",
         "row_version": "AAAAAOhaB+g=",
         "last_modified_utc": "2026-11-11T16:20:58.727",
         "agenda_last_published_utc": "2026-11-11T16:20:58.573"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22547",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22547",
-        "event_guid": "505D6878-1710-4FF3-8D33-3060A98FC0DE"
-      },
-      "governing_body": {
-        "name": "City Council",
-        "body_id": "1"
-      },
-      "date": "2026-12-17",
-      "wall_time": "2026-12-17T13:30:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "Council Chambers - City Hall"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22547&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22547_A_City_Council_26-12-17_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "438678",
-            "agenda_number": null,
-            "title": "Agenda - 1:30 p.m.",
-            "body_text": null,
-            "matter": null,
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 1,
-        "published_items": 1,
-        "search_text": "Agenda - 1:30 p.m."
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
-        "row_version": "AAAAAOg7rKU=",
-        "last_modified_utc": "2026-06-01T17:28:30.67",
-        "agenda_last_published_utc": "2026-06-01T17:28:30.657"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22868",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22868",
-        "event_guid": "08B09D9B-EB2F-4918-8179-9E39FA5B4A1F"
-      },
-      "governing_body": {
-        "name": "Committee on Rules, Privileges, Elections, Standards and Ethics",
-        "body_id": "5127"
-      },
-      "date": "2026-12-17",
-      "wall_time": "2026-12-17T10:00:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 1"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22868&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22868_A_Committee_on_Rules%2C_Privileges%2C_Elections%2C_Standards_and_Ethics_26-12-17_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "445460",
-            "agenda_number": null,
-            "title": "Communication from the Mayor – Submitting the name of Ms. Ligia M. Guallpa to the Council for its advice and consent regarding her appointment to the New York City Taxi and Limousine Commission, pursuant to Sections 31 and 2301 of the New York City Charter.",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79830",
-              "matter_file": "M 0102-2026",
-              "matter_name": "Ligia M. Guallpa, New York City Taxi and Limousine Commission.",
-              "matter_type": "Mayor's Message",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445461",
-            "agenda_number": null,
-            "title": "Communication from the Mayor – Submitting the name of Ms. Felicia Singh to the Council for its advice and consent regarding her appointment to the New York City Taxi and Limousine Commission, pursuant to Sections 31 and 2301 of the New York City Charter.",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79831",
-              "matter_file": "M 0103-2026",
-              "matter_name": "Felicia Singh, New York City Taxi and Limousine Commission.",
-              "matter_type": "Mayor's Message",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445462",
-            "agenda_number": null,
-            "title": "Communication from the Mayor – Submitting the name of Ms. Lorelei Salas to the Council for its advice and consent regarding her appointment to the New York City Taxi and Limousine Commission, pursuant to Sections 31 and 2301 of the New York City Charter.",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79832",
-              "matter_file": "M 0104-2026",
-              "matter_name": "Lorelei Salas, New York City Taxi and Limousine Commission.",
-              "matter_type": "Mayor's Message",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445463",
-            "agenda_number": null,
-            "title": "Sara Egendorf, Council candidate for appointment to the Soil and Water Conservation District Board Pursuant to Sections 6 and 7 of the New York State Soil and Water Conservation Districts Law.",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79884",
-              "matter_file": "M 0110-2026",
-              "matter_name": "Sara Egendorf, Soil and Water Conservation District Board.",
-              "matter_type": "Communication",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445464",
-            "agenda_number": null,
-            "title": "Damien Griffin, Council candidate for appointment to the Soil and Water Conservation District Board Pursuant to Sections 6 and 7 of the New York State Soil and Water Conservation Districts Law.",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79885",
-              "matter_file": "M 0111-2026",
-              "matter_name": "Damien Griffin, Soil and Water Conservation District Board.",
-              "matter_type": "Communication",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445465",
-            "agenda_number": null,
-            "title": "AND SUCH OTHER BUSINESS AS MAY BE NECESSARY",
-            "body_text": null,
-            "matter": {
-              "matter_id": "76955",
-              "matter_file": "T2026-0004",
-              "matter_name": "AND SUCH OTHER BUSINESS AS MAY BE NECESSARY",
-              "matter_type": "N/A",
-              "matter_status": "Introduced"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 6,
-        "published_items": 6,
-        "search_text": "Communication from the Mayor – Submitting the name of Ms. Ligia M. Guallpa to the Council for its advice and consent regarding her appointment to the New York City Taxi and Limousine Commission, pursuant to Sections 31 and 2301 of the New York City Charter. | Ligia M. Guallpa, New York City Taxi and Limousine Commission. | M 0102-2026 | Communication from the Mayor – Submitting the name of Ms. Felicia Singh to the Council for its advice and consent regarding her appointment to the New York City Taxi and Limousine Commission, pursuant to Sections 31 and 2301 of the New York City Charter. | Felicia Singh, New York City Taxi and Limousine Commission. | M 0103-2026 | Communication from the Mayor – Submitting the name of Ms. Lorelei Salas to the Council for its advice and consent regarding her appointment to the New York City Taxi and Limousine Commission, pursuant to Sections 31 and 2301 of the New York City Charter. | Lorelei Salas, New York City Taxi and Limousine Commission. | M 0104-2026 | Sara Egendorf, Council candidate for appointment to the Soil and Water Conservation District Board Pursuant to Sections 6 and 7 of the New York State Soil and Water Conservation Districts Law. | Sara Egendorf, Soil and Water Conservation District Board. | M 0110-2026 | Damien Griffin, Council candidate for appointment to the Soil and Water Conservation District Board Pursuant to Sections 6 and 7 of the New York State Soil and Water Conservation Districts Law. | Damien Griffin, Soil and Water Conservation District Board. | M 0111-2026 | AND SUCH OTHER BUSINESS AS MAY BE NECESSARY | T2026-0004"
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
-        "row_version": "AAAAAOhjSRQ=",
-        "last_modified_utc": "2026-12-15T19:34:10.107",
-        "agenda_last_published_utc": "2026-12-15T19:34:10.047"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22918",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22918",
-        "event_guid": "6AB0543C-B5A0-4F6F-86DB-0743ED90605E"
-      },
-      "governing_body": {
-        "name": "Committee on Finance",
-        "body_id": "11"
-      },
-      "date": "2026-12-17",
-      "wall_time": "2026-12-17T11:00:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 1"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22918&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22918_A_Committee_on_Finance_26-12-17_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "445235",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to establishing a universal application system for the senior citizen rent increase exemption program and disability rent increase exemption program",
-            "body_text": null,
-            "matter": {
-              "matter_id": "77573",
-              "matter_file": "Int 0307-2026",
-              "matter_name": "Establishing a universal application system for the senior citizen rent increase exemption program and disability rent increase exemption program.",
-              "matter_type": "Introduction",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445236",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to the dissemination of information on the rent freeze program and training for participating agencies",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79411",
-              "matter_file": "Int 1072-2026",
-              "matter_name": "The dissemination of information on the rent freeze program and training for participating agencies.",
-              "matter_type": "Introduction",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445237",
-            "agenda_number": null,
-            "title": "Communication from the Office of Management & Budget - Appropriation of new City revenues in Fiscal Year 2027 in the amount of $1.153 billion, pursuant to Section 107(e) of the New York City Charter (MN-2).",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79835",
-              "matter_file": "M 0106-2026",
-              "matter_name": "Appropriation of new City revenues in Fiscal Year 2027 in the amount of $1.153 billion (MN-2).",
-              "matter_type": "Communication",
-              "matter_status": "Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445238",
-            "agenda_number": null,
-            "title": "Resolution calling upon the New York State Legislature to pass, and the Governor to sign, S.3563/A.10927, to permit other qualifying members of a household to qualify for the disability rent increase exemption",
-            "body_text": null,
-            "matter": {
-              "matter_id": "78825",
-              "matter_file": "Res 0470-2026",
-              "matter_name": "Permit other qualifying members of a household to qualify for the disability rent increase exemption. (S.3563/A.10927)",
-              "matter_type": "Resolution",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445239",
-            "agenda_number": null,
-            "title": "Resolution approving the new designation and changes in the designation of certain organizations to receive funding in the Expense Budget",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79893",
-              "matter_file": "T2026-2940",
-              "matter_name": "Resolution approving the new designation and changes in the designation of certain organizations to receive funding in the Expense Budget.",
-              "matter_type": "Resolution",
-              "matter_status": "Introduced"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445240",
-            "agenda_number": null,
-            "title": "HP Bronx OF 90 HDFC.HPO.FY27: Block 2785, Lot 20 and Block 2816, Lot 45, Bronx, Community District 4, Council District 16",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79939",
-              "matter_file": "T2026-2986",
-              "matter_name": "HP Bronx OF 90 HDFC.HPO.FY27: Block 2785, Lot 20 and Block 2816, Lot 45, Bronx, Community District 4, Council District 16.",
-              "matter_type": "Land Use Application",
-              "matter_status": "Introduced"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445241",
-            "agenda_number": null,
-            "title": "HP Bronx PP 178 HDFC.HPO.FY27: Block 2824, Lot 38, Block 3090, Lot 31, Block 3219, Lot 94, Block 4569, Lot 43, and Block 4857, Lot 82, Bronx, Community Districts 4, 6, 7, and 12, Council Districts 11, 12, 14, and 15",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79940",
-              "matter_file": "T2026-2987",
-              "matter_name": "HP Bronx PP 178 HDFC.HPO.FY27: Block 2824, Lot 38, Block 3090, Lot 31, Block 3219, Lot 94, Block 4569, Lot 43, and Block 4857, Lot 82, Bronx, Community Districts 4, 6, 7, and 12, Council Districts 11, 12, 14, and 15.",
-              "matter_type": "Land Use Application",
-              "matter_status": "Introduced"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445242",
-            "agenda_number": null,
-            "title": "HP Bronx CO 289 HDFC.HPO.FY27: Block 3058, Lot 1, Block 3214, Lot 86, Block 3220, Lot 96, Block 3293, Lots 54, 56 and 58, Block 3316, Lot 26, Block 3317, Lots 43, and Block 3356, Lot 104, Bronx, Community Districts 6 and 7, Council Districts 11, 14, and 15",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79941",
-              "matter_file": "T2026-2988",
-              "matter_name": "HP Bronx CO 289 HDFC.HPO.FY27: Block 3058, Lot 1, Block 3214, Lot 86, Block 3220, Lot 96, Block 3293, Lots 54, 56 and 58, Block 3316, Lot 26, Block 3317, Lots 43, and Block 3356, Lot 104, Bronx, Community Districts 6 and 7, Council Districts 11, 14 and 15",
-              "matter_type": "Land Use Application",
-              "matter_status": "Introduced"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445243",
-            "agenda_number": null,
-            "title": "Dreamyard UAC 3 HDFC.HPO.FY27: Block 2878, Lots 1, 5, and 44, Bronx, Community District 5, Council District 14",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79942",
-              "matter_file": "T2026-2989",
-              "matter_name": "Dreamyard UAC 3 HDFC.HPO.FY27: Block 2878, Lots 1, 5, and 44, Bronx, Community District 5, Council District 14.",
-              "matter_type": "Land Use Application",
-              "matter_status": "Introduced"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445244",
-            "agenda_number": null,
-            "title": "AND SUCH OTHER BUSINESS AS MAY BE NECESSARY",
-            "body_text": null,
-            "matter": {
-              "matter_id": "76955",
-              "matter_file": "T2026-0004",
-              "matter_name": "AND SUCH OTHER BUSINESS AS MAY BE NECESSARY",
-              "matter_type": "N/A",
-              "matter_status": "Introduced"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445290",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to the creation of additional annual income categories and corresponding exemption percentages for certain households eligible for the senior citizens homeowners’ exemption",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79059",
-              "matter_file": "Int 0934-2026",
-              "matter_name": "The creation of additional annual income categories and corresponding exemption percentages for certain households eligible for the senior citizens homeowners’ exemption.",
-              "matter_type": "Introduction",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445291",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to increasing the maximum income level qualifying for the senior citizen homeowner’s exemption and the disabled homeowner’s exemption",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79308",
-              "matter_file": "Int 1010-2026",
-              "matter_name": "Increasing the maximum income level qualifying for the senior citizen homeowner’s exemption and the disabled homeowner’s exemption.",
-              "matter_type": "Introduction",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 12,
-        "published_items": 12,
-        "search_text": "A Local Law to amend the administrative code of the city of New York, in relation to establishing a universal application system for the senior citizen rent increase exemption program and disability rent increase exemption program | Establishing a universal application system for the senior citizen rent increase exemption program and disability rent increase exemption program. | Int 0307-2026 | A Local Law to amend the administrative code of the city of New York, in relation to the dissemination of information on the rent freeze program and training for participating agencies | The dissemination of information on the rent freeze program and training for participating agencies. | Int 1072-2026 | Communication from the Office of Management & Budget - Appropriation of new City revenues in Fiscal Year 2027 in the amount of $1.153 billion, pursuant to Section 107(e) of the New York City Charter (MN-2). | Appropriation of new City revenues in Fiscal Year 2027 in the amount of $1.153 billion (MN-2). | M 0106-2026 | Resolution calling upon the New York State Legislature to pass, and the Governor to sign, S.3563/A.10927, to permit other qualifying members of a household to qualify for the disability rent increase exemption | Permit other qualifying members of a household to qualify for the disability rent increase exemption. (S.3563/A.10927) | Res 0470-2026 | Resolution approving the new designation and changes in the designation of certain organizations to receive funding in the Expense Budget | Resolution approving the new designation and changes in the designation of certain organizations to receive funding in the Expense Budget. | T2026-2940 | HP Bronx OF 90 HDFC.HPO.FY27: Block 2785, Lot 20 and Block 2816, Lot 45, Bronx, Community District 4, Council District 16 | HP Bronx OF 90 HDFC.HPO.FY27: Block 2785, Lot 20 and Block 2816, Lot 45, Bronx, Community District 4, Council District 16. | T2026-2986 | HP Bronx PP 178 HDFC.HPO.FY27: Block 2824, Lot 38, Block 3090, Lot 31, Block 3219, Lot 94, Block 4569, Lot 43, and Block 4857, Lot 82, Bronx, Community Districts 4, 6, 7, and 12, Council Districts 11, 12, 14, and 15 | HP Bronx PP 178 HDFC.HPO.FY27: Block 2824, Lot 38, Block 3090, Lot 31, Block 3219, Lot 94, Block 4569, Lot 43, and Block 4857, Lot 82, Bronx, Community Districts 4, 6, 7, and 12, Council Districts 11, 12, 14, and 15. | T2026-2987 | HP Bronx CO 289 HDFC.HPO.FY27: Block 3058, Lot 1, Block 3214, Lot 86, Block 3220, Lot 96, Block 3293, Lots 54, 56 and 58, Block 3316, Lot 26, Block 3317, Lots 43, and Block 3356, Lot 104, Bronx, Community Districts 6 and 7, Council Districts 11, 14, and 15 | HP Bronx CO 289 HDFC.HPO.FY27: Block 3058, Lot 1, Block 3214, Lot 86, Block 3220, Lot 96, Block 3293, Lots 54, 56 and 58, Block 3316, Lot 26, Block 3317, Lots 43, and Block 3356, Lot 104, Bronx, Community Districts 6 and 7, Council Districts 11, 14 and 15 | T2026-2988 | Dreamyard UAC 3 HDFC.HPO.FY27: Block 2878, Lots 1, 5, and 44, Bronx, Community District 5, Council District 14 | Dreamyard UAC 3 HDFC.HPO.FY27: Block 2878, Lots 1, 5, and 44, Bronx, Community District 5, Council District 14. | T2026-2989 | AND SUCH OTHER BUSINESS AS MAY BE NECESSARY | T2026-0004 | A Local Law to amend the administrative code of the city of New York, in relation to the creation of additional annual income categories and corresponding exemption percentages for certain households eligible for the senior citizens homeowners’ exemption | The creation of additional annual income categories and corresponding exemption percentages for certain households eligible for the senior citizens homeowners’ exemption. | Int 0934-2026 | A Local Law to amend the administrative code of the city of New York, in relation to increasing the maximum income level qualifying for the senior citizen homeowner’s exemption and the disabled homeowner’s exemption | Increasing the maximum income level qualifying for the senior citizen homeowner’s exemption and the disabled homeowner’s exemption. | Int 1010-2026"
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
-        "row_version": "AAAAAOhh5YU=",
-        "last_modified_utc": "2026-12-10T21:19:05.42",
-        "agenda_last_published_utc": "2026-12-10T21:19:05.293"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22933",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22933",
-        "event_guid": "EBB8C4D3-37A8-4FFF-A2A0-77078B321C34"
-      },
-      "governing_body": {
-        "name": "Committee on Parks and Recreation",
-        "body_id": "5106"
-      },
-      "date": "2026-12-17",
-      "wall_time": "2026-12-17T11:00:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 2"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22933&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22933_A_Committee_on_Parks_and_Recreation_26-12-17_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "445268",
-            "agenda_number": null,
-            "title": "A Local Law in relation to the naming of 87 thoroughfares and public places, Children's Museum of Manhattan Way, Borough of Manhattan, Orsby “Butch” Wroten Way, Borough of Manhattan, Andrew Kearse's Way, Borough of the Bronx, Ralph \"Wiz\" Rodriguez Way, Borough of the Bronx, Louis Popovic Way, Borough of the Bronx, Peter Murphy Way, Borough of the Bronx, Tony “Big Bow Wow” Giampietro Way, Borough of Queens, Staff Sergeant Angel S. Rampersad Way, Borough of Queens, New Park Pizza Way, Borough of Queens, Lieutenant Patrick D. Brady Way, Borough of Queens, Saturday Night Fever Walk, Borough of Brooklyn, Pedro ‘The Mayor of Red Hook’ Morales Street, Borough of Brooklyn, Alku Solidarity Way, Borough of Brooklyn, Greg O'Connell Way, Borough of Brooklyn, Antonio Clarke Way, Borough of Brooklyn, JCC Way, Borough of Manhattan, James & Ann English Way, Borough of Queens, Spencer Family Way, Borough of Queens, Besim \"Brady\" Muminovic Street, Borough of Queens, Amanda Servedio Way, Borough of Queens, SSG Michael H. Ollis Way, MOH, Borough of Staten Island, FDNY Firefighter Israel Hernandez Way, Borough of Staten Island, Iris Moran Way, Borough of Staten Island, Shirley Rodriguez Memorial Way, Borough of Manhattan, Walter Tolub Way, Borough of the Bronx, Sanford Garelik Way, Borough of the Bronx, Riverdale 9/11 Memorial Garden Way, Borough of the Bronx, Eugene Rodriguez Way, Borough of Manhattan, Olga Méndez Way, Borough of Manhattan, Carlos “Chino” Garcia Way, Borough of Manhattan, Kiara St. James Way, Borough of Manhattan, Henry Pelayo Jr. Way, Borough of the Bronx, Raphael N. Yusupov Place, Borough of Queens, El Puente's Way, Borough of Brooklyn, Joseph Longobardi Way, Borough of Brooklyn, Captain Jacqueline Payden Way, Borough of Queens, Rev Dr Archie Witsell Way, Borough of Queens, Cynthia Mailman Way, Borough of Staten Island, Police Officer Kendrah McFadden Way, Borough of Staten Island, Corrections Officer Sharon Suber Way, Borough of Staten Island, Irish Famine Way, Borough of Staten Island, Barnett Shepard Way, Borough of Staten Island, Cara S. Liander Gordon Way, Borough of Staten Island, George Bear Way, Borough of Staten Island, The Davis Way, Borough of Brooklyn, Kathleen Walsh D’Arcy Way, Borough of Queens, Ella J. Weiss Way, Borough of Brooklyn, Jackie Robinson Way, Borough of Brooklyn, Elyjha Chandler and Christian Perkins Way, Borough of Brooklyn, Rehearsal Club Way, Borough of Manhattan, Detective Peter Gianfrancesco Way, Borough of Staten Island, Thomas J. del Pino Terrace, Borough of Staten Island, Captain Frank Pellegrino Road, Borough of Staten Island, Ronald \"Ronny\" Cohen Way, Borough of Staten Island, Correction Officer Conal P. Gallagher Way, Borough of Brooklyn, Captain Jorge Torres Way, Borough of Brooklyn, Tuskegee Airman Lieutenant George M. Rhodes, Jr. Way, Borough of Brooklyn, Archbishop McKinley Square, Borough of Brooklyn, Gleason Way, Borough of Queens, Robert Mann Way, Borough of Queens, Bamonte's Way, Borough of Brooklyn, The Donna Siafakas Way, Borough of Brooklyn, Patsy and Carol Grimaldi Way, Borough of Brooklyn, Reverend Lamont S. Granby Way, Borough of the Bronx, Bishop Dr. A.G. Quarrie Drive, Borough of the Bronx, Azeeza Hurston Way, Borough of Manhattan, Harold \"Hal\" Jackson Way, Borough of Manhattan, Reverend Dr. Adolph Roberts Way, Borough of Manhattan, Marcella R. Brown Way, Borough of the Bronx, Beulah Christian Church Way, Borough of the Bronx, Kathryn Speller Way, Borough of the Bronx, Gary Kurfirst Way, Borough of Queens, Arkady Zirkiev Way, Borough of Queens, Jim Galloway Way, Borough of Queens, Bishop Joseph N. Williams Way, Borough of Queens, Lenny Grossman Way, Borough of Queens, Champions Plaza, Borough of Manhattan, Little Spain-La Nacional Way, Borough of Manhattan, Filippo Barone Way, Borough of Queens, Gottscheer Way, Borough of Queens, Marks JCH of Bensonhurst Way, Borough of Brooklyn, Canton Avenue 廣東大道, Borough of Brooklyn, Brooklyn Chinatown 布鲁克林唐人街, Borough of Brooklyn, PFC George T. Hunold Way Medic D-Day Hero, Borough of Staten Island, Erick Nelson Way, Borough of Queens, Thomas J. De Riso Way, Borough of Brooklyn, Tony’s Way, Borough of Queens and the repeal of section 34 of local law number 76 for the year 2015, section 41 of local law number 131 for the year 2013, section 9 of local law number 155 for the year 2026, sections 72, 77, 95, 101 and 102 of local law number 125 for the year 2026, section 1 of local law number 156 for the year 2026 and section 49 of local law number 48 for the year 2026.",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79949",
-              "matter_file": "T2026-2996",
-              "matter_name": "The naming of 87 thoroughfares and public places.",
-              "matter_type": "Introduction",
-              "matter_status": "Introduced"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 1,
-        "published_items": 1,
-        "search_text": "A Local Law in relation to the naming of 87 thoroughfares and public places, Children's Museum of Manhattan Way, Borough of Manhattan, Orsby “Butch” Wroten Way, Borough of Manhattan, Andrew Kearse's Way, Borough of the Bronx, Ralph \"Wiz\" Rodriguez Way, Borough of the Bronx, Louis Popovic Way, Borough of the Bronx, Peter Murphy Way, Borough of the Bronx, Tony “Big Bow Wow” Giampietro Way, Borough of Queens, Staff Sergeant Angel S. Rampersad Way, Borough of Queens, New Park Pizza Way, Borough of Queens, Lieutenant Patrick D. Brady Way, Borough of Queens, Saturday Night Fever Walk, Borough of Brooklyn, Pedro ‘The Mayor of Red Hook’ Morales Street, Borough of Brooklyn, Alku Solidarity Way, Borough of Brooklyn, Greg O'Connell Way, Borough of Brooklyn, Antonio Clarke Way, Borough of Brooklyn, JCC Way, Borough of Manhattan, James & Ann English Way, Borough of Queens, Spencer Family Way, Borough of Queens, Besim \"Brady\" Muminovic Street, Borough of Queens, Amanda Servedio Way, Borough of Queens, SSG Michael H. Ollis Way, MOH, Borough of Staten Island, FDNY Firefighter Israel Hernandez Way, Borough of Staten Island, Iris Moran Way, Borough of Staten Island, Shirley Rodriguez Memorial Way, Borough of Manhattan, Walter Tolub Way, Borough of the Bronx, Sanford Garelik Way, Borough of the Bronx, Riverdale 9/11 Memorial Garden Way, Borough of the Bronx, Eugene Rodriguez Way, Borough of Manhattan, Olga Méndez Way, Borough of Manhattan, Carlos “Chino” Garcia Way, Borough of Manhattan, Kiara St. James Way, Borough of Manhattan, Henry Pelayo Jr. Way, Borough of the Bronx, Raphael N. Yusupov Place, Borough of Queens, El Puente's Way, Borough of Brooklyn, Joseph Longobardi Way, Borough of Brooklyn, Captain Jacqueline Payden Way, Borough of Queens, Rev Dr Archie Witsell Way, Borough of Queens, Cynthia Mailman Way, Borough of Staten Island, Police Officer Kendrah McFadden Way, Borough of Staten Island, Corrections Officer Sharon Suber Way, Borough of Staten Island, Irish Famine Way, Borough of Staten Island, Barnett Shepard Way, Borough of Staten Island, Cara S. Liander Gordon Way, Borough of Staten Island, George Bear Way, Borough of Staten Island, The Davis Way, Borough of Brooklyn, Kathleen Walsh D’Arcy Way, Borough of Queens, Ella J. Weiss Way, Borough of Brooklyn, Jackie Robinson Way, Borough of Brooklyn, Elyjha Chandler and Christian Perkins Way, Borough of Brooklyn, Rehearsal Club Way, Borough of Manhattan, Detective Peter Gianfrancesco Way, Borough of Staten Island, Thomas J. del Pino Terrace, Borough of Staten Island, Captain Frank Pellegrino Road, Borough of Staten Island, Ronald \"Ronny\" Cohen Way, Borough of Staten Island, Correction Officer Conal P. Gallagher Way, Borough of Brooklyn, Captain Jorge Torres Way, Borough of Brooklyn, Tuskegee Airman Lieutenant George M. Rhodes, Jr. Way, Borough of Brooklyn, Archbishop McKinley Square, Borough of Brooklyn, Gleason Way, Borough of Queens, Robert Mann Way, Borough of Queens, Bamonte's Way, Borough of Brooklyn, The Donna Siafakas Way, Borough of Brooklyn, Patsy and Carol Grimaldi Way, Borough of Brooklyn, Reverend Lamont S. Granby Way, Borough of the Bronx, Bishop Dr. A.G. Quarrie Drive, Borough of the Bronx, Azeeza Hurston Way, Borough of Manhattan, Harold \"Hal\" Jackson Way, Borough of Manhattan, Reverend Dr. Adolph Roberts Way, Borough of Manhattan, Marcella R. Brown Way, Borough of the Bronx, Beulah Christian Church Way, Borough of the Bronx, Kathryn Speller Way, Borough of the Bronx, Gary Kurfirst Way, Borough of Queens, Arkady Zirkiev Way, Borough of Queens, Jim Galloway Way, Borough of Queens, Bishop Joseph N. Williams Way, Borough of Queens, Lenny Grossman Way, Borough of Queens, Champions Plaza, Borough of Manhattan, Little Spain-La Nacional Way, Borough of Manhattan, Filippo Barone Way, Borough of Queens, Gottscheer Way, Borough of Queens, Marks JCH of Bensonhurst Way, Borough of Brooklyn, Canton Avenue 廣東大道, Borough of Brooklyn, Brooklyn Chinatown 布鲁克林唐人街, Borough of Brooklyn, PFC George T. Hunold Way Medic D-Day Hero, Borough of Staten Island, Erick Nelson Way, Borough of Queens, Thomas J. De Riso Way, Borough of Brooklyn, Tony’s Way, Borough of Queens and the repeal of section 34 of local law number 76 for the year 2015, section 41 of local law number 131 for the year 2013, section 9 of local law number 155 for the year 2026, sections 72, 77, 95, 101 and 102 of local law number 125 for the year 2026, section 1 of local law number 156 for the year 2026 and section 49 of local law number 48 for the year 2026. | The naming of 87 thoroughfares and public places. | T2026-2996"
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
-        "row_version": "AAAAAOhiM9c=",
-        "last_modified_utc": "2026-12-11T17:37:11.55",
-        "agenda_last_published_utc": "2026-12-11T17:37:11.457"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22937",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22937",
-        "event_guid": "15F54386-1990-4308-ACED-986308DF8C65"
-      },
-      "governing_body": {
-        "name": "Committee on Cultural Affairs, Libraries and International Relations",
-        "body_id": "5316"
-      },
-      "date": "2026-12-17",
-      "wall_time": "2026-12-17T10:00:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 2"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22937&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22937_A_Committee_on_Cultural_Affairs%2C_Libraries_and_International_Relations_26-12-17_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "445289",
-            "agenda_number": null,
-            "title": "Resolution celebrating the holiday of Kwanzaa in the City of New York and honoring the significant role of African Americans in the multicultural fabric of New York City communities",
-            "body_text": null,
-            "matter": {
-              "matter_id": "77674",
-              "matter_file": "Res 0164-2026",
-              "matter_name": "Designate Kwanzaa as a public holiday in New York.",
-              "matter_type": "Resolution",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 1,
-        "published_items": 1,
-        "search_text": "Resolution celebrating the holiday of Kwanzaa in the City of New York and honoring the significant role of African Americans in the multicultural fabric of New York City communities | Designate Kwanzaa as a public holiday in New York. | Res 0164-2026"
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
-        "row_version": "AAAAAOhiT1Y=",
-        "last_modified_utc": "2026-12-11T20:22:24.363",
-        "agenda_last_published_utc": "2026-12-11T20:22:24.317"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22939",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22939",
-        "event_guid": "68A8BD8C-AA4E-4AB9-BEEC-DE7CDAA36AC4"
-      },
-      "governing_body": {
-        "name": "Committee on Health",
-        "body_id": "14"
-      },
-      "date": "2026-12-17",
-      "wall_time": "2026-12-17T10:00:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 3"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22939&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22939_A_Committee_on_Health_26-12-17_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "445354",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to cleaning and disinfection requirements for cooling towers",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79290",
-              "matter_file": "Int 1006-2026",
-              "matter_name": "Cleaning and disinfection requirements for cooling towers.",
-              "matter_type": "Introduction",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445355",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to establishing a pilot program for reporting Legionella test results to the department of health and mental hygiene, and to repeal such amendments upon the expiration thereof",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79516",
-              "matter_file": "Int 1094-2026",
-              "matter_name": "Establishing a pilot program for reporting Legionella test results to the department of health and mental hygiene, and to repeal such amendments upon the expiration thereof.",
-              "matter_type": "Introduction",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445356",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring analyses of cooling towers associated with Legionnaires’ disease clusters",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79302",
-              "matter_file": "Int 1017-2026",
-              "matter_name": "Requiring analyses of cooling towers associated with Legionnaires’ disease clusters.",
-              "matter_type": "Introduction",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 3,
-        "published_items": 3,
-        "search_text": "A Local Law to amend the administrative code of the city of New York, in relation to cleaning and disinfection requirements for cooling towers | Cleaning and disinfection requirements for cooling towers. | Int 1006-2026 | A Local Law to amend the administrative code of the city of New York, in relation to establishing a pilot program for reporting Legionella test results to the department of health and mental hygiene, and to repeal such amendments upon the expiration thereof | Establishing a pilot program for reporting Legionella test results to the department of health and mental hygiene, and to repeal such amendments upon the expiration thereof. | Int 1094-2026 | A Local Law to amend the administrative code of the city of New York, in relation to requiring analyses of cooling towers associated with Legionnaires’ disease clusters | Requiring analyses of cooling towers associated with Legionnaires’ disease clusters. | Int 1017-2026"
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
-        "row_version": "AAAAAOhi4AQ=",
-        "last_modified_utc": "2026-12-14T15:12:07.73",
-        "agenda_last_published_utc": "2026-12-14T15:12:07.617"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22940",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22940",
-        "event_guid": "F29778D0-7E52-493C-9820-8DB7B5CBE8BF"
-      },
-      "governing_body": {
-        "name": "Committee on Aging",
-        "body_id": "3"
-      },
-      "date": "2026-12-17",
-      "wall_time": "2026-12-17T10:30:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 3"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22940&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22940_A_Committee_on_Aging_26-12-17_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "445357",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to evictions of older adult tenants",
-            "body_text": null,
-            "matter": {
-              "matter_id": "73934",
-              "matter_file": "Int 1011-2026",
-              "matter_name": "Evictions of older adult tenants.",
-              "matter_type": "Introduction",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445384",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to an informational toolkit on available programs, benefits, and services for older adults",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79499",
-              "matter_file": "Int 1088-2026",
-              "matter_name": "Informational toolkit on available programs, benefits, and services for older adults.",
-              "matter_type": "Introduction",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445385",
-            "agenda_number": null,
-            "title": "Resolution calling upon the New York State Legislature to pass, and the Governor to sign, S.2220/A.5232, which would allow municipalities and localities that have a senior citizen rent increase exemption program to establish an automatic enrollment program for eligible seniors to be automatically enrolled or automatically re-enrolled in the program",
-            "body_text": null,
-            "matter": {
-              "matter_id": "77437",
-              "matter_file": "Res 0055-2026",
-              "matter_name": "Allow municipalities and localities that have a senior citizen rent increase exemption program to establish an automatic enrollment program. (S.2220/A.5232)",
-              "matter_type": "Resolution",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445386",
-            "agenda_number": null,
-            "title": "Resolution calling upon the New York State Legislature to pass, and the Governor to sign, S.4252/A.10721, to provide for a continuation of senior citizen rent increase exemption or disability rent increase exemption benefits after a period of ineligibility due to a head of household’s temporary increase in income",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79039",
-              "matter_file": "Res 0512-2026",
-              "matter_name": "Provide for a continuation of senior citizen rent increase exemption or disability rent increase exemption benefits after a period of ineligibility due to a head of household’s temporary increase in income. (S.4252/A.10721)",
-              "matter_type": "Resolution",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445387",
-            "agenda_number": null,
-            "title": "Resolution calling on the New York State Legislature to pass, and the Governor to sign, legislation authorizing the City of New York to provide a full exemption from real property taxation to homeowners eligible for the Senior Citizen Homeowners’ Exemption (SCHE) and whose household’s only source of income is Social Security",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79275",
-              "matter_file": "Res 0610-2026",
-              "matter_name": "Authorizing the City of New York to provide a full exemption from real property taxation to homeowners eligible for the Senior Citizen Homeowners’ Exemption (SCHE) and whose household’s only source of income is Social Security.",
-              "matter_type": "Resolution",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 5,
-        "published_items": 5,
-        "search_text": "A Local Law to amend the administrative code of the city of New York, in relation to evictions of older adult tenants | Evictions of older adult tenants. | Int 1011-2026 | A Local Law to amend the administrative code of the city of New York, in relation to an informational toolkit on available programs, benefits, and services for older adults | Informational toolkit on available programs, benefits, and services for older adults. | Int 1088-2026 | Resolution calling upon the New York State Legislature to pass, and the Governor to sign, S.2220/A.5232, which would allow municipalities and localities that have a senior citizen rent increase exemption program to establish an automatic enrollment program for eligible seniors to be automatically enrolled or automatically re-enrolled in the program | Allow municipalities and localities that have a senior citizen rent increase exemption program to establish an automatic enrollment program. (S.2220/A.5232) | Res 0055-2026 | Resolution calling upon the New York State Legislature to pass, and the Governor to sign, S.4252/A.10721, to provide for a continuation of senior citizen rent increase exemption or disability rent increase exemption benefits after a period of ineligibility due to a head of household’s temporary increase in income | Provide for a continuation of senior citizen rent increase exemption or disability rent increase exemption benefits after a period of ineligibility due to a head of household’s temporary increase in income. (S.4252/A.10721) | Res 0512-2026 | Resolution calling on the New York State Legislature to pass, and the Governor to sign, legislation authorizing the City of New York to provide a full exemption from real property taxation to homeowners eligible for the Senior Citizen Homeowners’ Exemption (SCHE) and whose household’s only source of income is Social Security | Authorizing the City of New York to provide a full exemption from real property taxation to homeowners eligible for the Senior Citizen Homeowners’ Exemption (SCHE) and whose household’s only source of income is Social Security. | Res 0610-2026"
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
-        "row_version": "AAAAAOhjOBw=",
-        "last_modified_utc": "2026-12-15T18:39:30.247",
-        "agenda_last_published_utc": "2026-12-15T18:39:30.1"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22941",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22941",
-        "event_guid": "D67FFE66-1297-44BF-A39B-4C6270CFEAF4"
-      },
-      "governing_body": {
-        "name": "Committee on Consumer and Worker Protection",
-        "body_id": "5269"
-      },
-      "date": "2026-12-17",
-      "wall_time": "2026-12-17T10:30:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 2"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22941&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22941_A_Committee_on_Consumer_and_Worker_Protection_26-12-17_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "445371",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the licensing of last-mile facility operators",
-            "body_text": null,
-            "matter": {
-              "matter_id": "77999",
-              "matter_file": "Int 0518-2026",
-              "matter_name": "Requiring the licensing of last-mile facility operators.",
-              "matter_type": "Introduction",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 1,
-        "published_items": 1,
-        "search_text": "A Local Law to amend the administrative code of the city of New York, in relation to requiring the licensing of last-mile facility operators | Requiring the licensing of last-mile facility operators. | Int 0518-2026"
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
-        "row_version": "AAAAAOhi3nI=",
-        "last_modified_utc": "2026-12-14T14:50:24.673",
-        "agenda_last_published_utc": "2026-12-14T14:50:24.597"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22942",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22942",
-        "event_guid": "114D500D-3730-449E-B6F1-5CF36B14E5C2"
-      },
-      "governing_body": {
-        "name": "Committee on Children and Youth",
-        "body_id": "5294"
-      },
-      "date": "2026-12-17",
-      "wall_time": "2026-12-17T10:30:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 1"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22942&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22942_A_Committee_on_Children_and_Youth_26-12-17_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "445358",
-            "agenda_number": null,
-            "title": "A Local Law to amend the administrative code of the city of New York, in relation to creating internship, employment, and credit-bearing opportunities in the early childhood education sector",
-            "body_text": null,
-            "matter": {
-              "matter_id": "78525",
-              "matter_file": "Int 0801-2026",
-              "matter_name": "Creating internship, employment, and credit-bearing opportunities in the early childhood education sector.",
-              "matter_type": "Introduction",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 1,
-        "published_items": 1,
-        "search_text": "A Local Law to amend the administrative code of the city of New York, in relation to creating internship, employment, and credit-bearing opportunities in the early childhood education sector | Creating internship, employment, and credit-bearing opportunities in the early childhood education sector. | Int 0801-2026"
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
-        "row_version": "AAAAAOhi+OM=",
-        "last_modified_utc": "2026-12-14T20:27:46.17",
-        "agenda_last_published_utc": "2026-12-14T20:27:46.043"
-      }
-    },
-    {
-      "meeting_id": "meeting:nyc_legistar_events:22943",
-      "identity": {
-        "source_system": "nyc_legistar_events",
-        "event_id": "22943",
-        "event_guid": "4D227C9B-0F38-43E5-AF7B-2C88B5D76391"
-      },
-      "governing_body": {
-        "name": "Committee on Disabilities",
-        "body_id": "5312"
-      },
-      "date": "2026-12-17",
-      "wall_time": "2026-12-17T11:00:00",
-      "time_zone": "America/New_York",
-      "venue": {
-        "address": "250 Broadway - 8th Floor - Hearing Room 3"
-      },
-      "url": "https://nyc.legistar.com/MeetingDetail.aspx?LEGID=22943&GID=61&G=2FD004F1-D85B-4588-A648-0A736C77D6E3",
-      "agenda_status": "Final",
-      "documents": [
-        {
-          "url": "https://nyc.legistar1.com/nyc/meetings/2026/12/22943_A_Committee_on_Disabilities_26-12-17_Committee_Agenda.pdf",
-          "name": "Agenda",
-          "category": "Agenda"
-        }
-      ],
-      "agenda": {
-        "status": "items",
-        "items": [
-          {
-            "agenda_item_id": "445369",
-            "agenda_number": null,
-            "title": "Resolution calling on the United States federal government to ratify the Convention on the Rights of Persons with Disabilities and to sign and ratify its Optional Protocol, in recognition of the Convention’s 20th anniversary",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79590",
-              "matter_file": "Res 0665-2026",
-              "matter_name": "Ratify the Convention on the Rights of Persons with Disabilities and to sign and ratify its Optional Protocol, in recognition of the Convention’s 20th anniversary.",
-              "matter_type": "Resolution",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          },
-          {
-            "agenda_item_id": "445370",
-            "agenda_number": null,
-            "title": "Resolution honoring the life, legacy, and enduring contributions of Becky Ogle to the disability rights movement and the advancement of accessibility, inclusion, and equal opportunity in the City of New York",
-            "body_text": null,
-            "matter": {
-              "matter_id": "79715",
-              "matter_file": "Res 0721-2026",
-              "matter_name": "Honoring the life, legacy, and enduring contributions of Becky Ogle.",
-              "matter_type": "Resolution",
-              "matter_status": "Laid Over in Committee"
-            },
-            "action": {
-              "name": null,
-              "passed_flag": null
-            }
-          }
-        ],
-        "observed_items": 2,
-        "published_items": 2,
-        "search_text": "Resolution calling on the United States federal government to ratify the Convention on the Rights of Persons with Disabilities and to sign and ratify its Optional Protocol, in recognition of the Convention’s 20th anniversary | Ratify the Convention on the Rights of Persons with Disabilities and to sign and ratify its Optional Protocol, in recognition of the Convention’s 20th anniversary. | Res 0665-2026 | Resolution honoring the life, legacy, and enduring contributions of Becky Ogle to the disability rights movement and the advancement of accessibility, inclusion, and equal opportunity in the City of New York | Honoring the life, legacy, and enduring contributions of Becky Ogle. | Res 0721-2026"
-      },
-      "city_record_notice": {
-        "matched_in_window": false,
-        "request_id": null,
-        "method": null
-      },
-      "source_receipt": {
-        "source_system": "nyc_legistar_events",
-        "observed_at": "2026-12-17T04:02:01.370Z",
-        "row_version": "AAAAAOhiWyw=",
-        "last_modified_utc": "2026-12-11T21:18:16.687",
-        "agenda_last_published_utc": "2026-12-11T21:18:16.503"
       }
     }
   ]

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "kind": "depot_rederive",
-  "observed_on": "2026-12-23",
+  "observed_on": "2026-12-25",
   "class_changes": [],
   "class_changes_loud": [],
-  "sources_count": 78,
+  "sources_count": 79,
   "materialized_crosswalks": [
     {
       "id": "city-record-pin-x-checkbook-contracts",
@@ -1271,5 +1271,5 @@
       "realized_join_rate": null
     }
   ],
-  "registry_sha256": "c082ca822f933b065c0f3950c88e396403df5196b5d26b8b546cfd9c10e9aa69"
+  "registry_sha256": "7e416afd555d3c11d54002a76692a390289b6f464efac1741aa5fe2f3141c238"
 }

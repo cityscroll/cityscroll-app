@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "source_contract_id": "dcas-exam-notices",
+  "authoritative_feed": {
+    "name": "DCAS Open Competitive Exams for Anyone",
+    "url": "https://www.nyc.gov/site/dcas/employment/exam-schedules-open-competitive-exams.page",
+    "role": "Authoritative public schedule table for currently open application windows and linked Notices of Examination (NOE) PDFs."
+  },
+  "cross_check": {
+    "id": "oasys-active-exams",
+    "url": "https://a856-exams.nyc.gov/OASysWeb/api/Exam/GetActiveExams",
+    "rows": 2,
+    "role": "Independent structured listing of open filing windows and application fees; disagreements are recorded, and the published schedule page wins."
+  },
+  "verified_at": "2026-12-25",
+  "http_status": 200,
+  "page_bytes": 22986,
+  "page_sha256": "aad8b0326bd305b878b4ba74c4311f55569555152eb6056fa4b8594cbe3c04c0",
+  "observed_exams": [
+    {
+      "exam_number": "7020",
+      "title": "Civil Engineer",
+      "present_on_page": true,
+      "live_application_start": "2026-12-02",
+      "live_application_end": "2027-01-12",
+      "schedule_status": "scheduled",
+      "noe_path_present": true,
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277020000.pdf",
+      "oasys_present": true,
+      "oasys_filing_start": "2026-12-02",
+      "oasys_filing_end": "2027-01-12",
+      "oasys_agrees": true,
+      "previous_application_start": "2026-12-02",
+      "previous_application_end": "2026-12-22",
+      "changed_since_previous": true
+    },
+    {
+      "exam_number": "7308",
+      "title": "Police Communications Technician",
+      "present_on_page": true,
+      "live_application_start": "2026-12-02",
+      "live_application_end": "2027-01-12",
+      "schedule_status": "scheduled",
+      "noe_path_present": true,
+      "notice_url": "https://www.nyc.gov/assets/dcas/downloads/pdf/noes/20277308000.pdf",
+      "oasys_present": true,
+      "oasys_filing_start": "2026-12-02",
+      "oasys_filing_end": "2027-01-12",
+      "oasys_agrees": true,
+      "previous_application_start": "2026-12-02",
+      "previous_application_end": "2027-01-12",
+      "changed_since_previous": false
+    }
+  ],
+  "carried_detail_fields": [
+    {
+      "exam_number": "7020",
+      "fields": [
+        "salary_min",
+        "salary_note",
+        "test_method"
+      ],
+      "same_cycle": false
+    },
+    {
+      "exam_number": "7308",
+      "fields": [
+        "salary_min",
+        "salary_note",
+        "test_method"
+      ],
+      "same_cycle": true
+    }
+  ],
+  "added_exam_numbers": [],
+  "dropped_exam_numbers": [
+    "7000",
+    "7019",
+    "7038",
+    "7039",
+    "7061",
+    "7068",
+    "7069",
+    "7305",
+    "7316",
+    "7332"
+  ],
+  "unstated_annual_salary": [],
+  "notices_read": 2,
+  "oasys_disagreements": []
+}
