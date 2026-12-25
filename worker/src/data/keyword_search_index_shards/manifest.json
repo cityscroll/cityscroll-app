@@ -1,13 +1,13 @@
 {
   "schema": "cityscroll.keyword_search_index.v1",
   "version": 1,
-  "generated_at": "2026-12-25T09:35:02.992Z",
+  "generated_at": "2026-12-25T09:32:10.729Z",
   "match_mode": "keyword",
   "representation": "family-sharded-compressed",
   "shard_schema": "cityscroll.keyword_search_index_shard.v1",
   "logical_index": {
-    "sha256": "a65414a58c86953fe9943bf71a8acac6380fcf587cffa839c10fb7465e062ab2",
-    "bytes": 86856729,
+    "sha256": "1262c1301e85201548390a352a75bcaac9d0604df03dbf70e17d72b4f9cc183a",
+    "bytes": 86856673,
     "family_count": 12,
     "document_count": 24071
   },
@@ -70,26 +70,26 @@
       "path": "agencies.json.br",
       "gzip_path": "agencies.json.gz",
       "document_count": 89,
-      "uncompressed_bytes": 214278,
-      "gzip_bytes": 10912,
-      "brotli_bytes": 9058,
-      "sha256": "5652b240e846b78167132f170eb8da2b0d31f3d566e3ca9717c7f0146c8893d5",
-      "gzip_sha256": "9bf62f2f238e1c179f6f611238e7d1d3d5fd3260e95f65f545840de83ab493ef",
-      "brotli_sha256": "25b8859c9b2da60285b60f7d2a17da8c06a5c28c0df31ac9e115954c71534668",
-      "receipt_sha256": "4dbd69e9516b78bd1300362e44a085872d99162ccb7c97c49735d6ac006e191d"
+      "uncompressed_bytes": 214250,
+      "gzip_bytes": 10901,
+      "brotli_bytes": 9048,
+      "sha256": "27203da50eb5174d74efab03ae521aab14edafe09814495de7a7062921e3d7ed",
+      "gzip_sha256": "088fb0900acdb95366843d2cc16d868adb1284b3472455546b1c02a06386d3a1",
+      "brotli_sha256": "e63c537d56750364e5c30e538aaef6db93d9d2273db8d5a7e7910386b2bf8012",
+      "receipt_sha256": "71e91202fef6276eb49bd1463e01176de970062f116d7d367776b0ffcc2b795e"
     },
     {
       "family": "people-organizations",
       "path": "people-organizations.json.br",
       "gzip_path": "people-organizations.json.gz",
       "document_count": 89,
-      "uncompressed_bytes": 214302,
-      "gzip_bytes": 10928,
-      "brotli_bytes": 9065,
-      "sha256": "10f2b8ce3fab68570dd073fd39ea0800560767df7e24092b97b06ba037aef72a",
-      "gzip_sha256": "6860d4305f6e9a2196295dcbc01083bec3cbe17ab97285d9f0cdbc99b385bf97",
-      "brotli_sha256": "50da12fc840fb11e6d0176f8b64c3879dc9e303e9b39d70268ab8fda39ed33b4",
-      "receipt_sha256": "d5b7ea429351af939d35e24215663f7b1e8f984becd196bc76e570a84c8e2ee3"
+      "uncompressed_bytes": 214274,
+      "gzip_bytes": 10921,
+      "brotli_bytes": 9058,
+      "sha256": "5495f6712eb81eec6e64dba62155d1cbaa4ffd00f2d7c8583e627ed053b0fad8",
+      "gzip_sha256": "f00f37a90e988df3379e341b89e73b053b627ed9a2e3804bb25ad5bfd4cfcacd",
+      "brotli_sha256": "02868b60c69dff1711396e58e314e591d68ea4883a97948085ab66d599e4e799",
+      "receipt_sha256": "7df73479cab793181bb52958feb61c12fe48f9393fb558174e1d8c590f1e0526"
     },
     {
       "family": "vendors",
