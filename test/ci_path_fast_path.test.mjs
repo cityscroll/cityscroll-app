@@ -95,6 +95,31 @@ test("merge-group path classification evaluates the queued tree against its base
   assert.match(ci, /Aggregate the complete raw sample set/);
 });
 
+test("a change to the content lint package runs the jobs that execute it", () => {
+  const { jobs } = parseWorkflow(read(".github/workflows/ci.yml"));
+  const filterStep = jobs.changes.steps.find((step) => step.id === "filter");
+  const filters = parseWorkflow(filterStep.with.filters, "ci.yml#paths-filter");
+  const selecting = Object.keys(filters).filter((name) => filters[name].includes("civic-content-gates/**"));
+  assert.deepEqual(selecting, ["frontend"]);
+
+  // Both jobs reach the package through a wrapper and are gated on frontend.
+  for (const [wrapper, module] of [["no_disclaimer_slop", "disclaimer_slop"], ["reading_level", "reading_level"]]) {
+    assert.match(read(`test/standards/${wrapper}.py`), new RegExp(`civic_content_gates[^\\n]*${module}`));
+  }
+  assert.match(
+    read("tools/run_a11y_ci_shard.sh"),
+    /\n  rendered-census\)\n\s+python3 test\/standards\/no_disclaimer_slop\.py/,
+  );
+  for (const [job, command] of [
+    ["a11y-rendered-census-primary", "tools/run_a11y_ci_shard.sh rendered-census"],
+    ["reading-level", "python3 test/standards/reading_level.py"],
+  ]) {
+    const step = jobs[job].steps.find((candidate) => candidate.run?.includes(command));
+    assert.ok(step, `${job} must run ${command}`);
+    assert.match(step.if, /needs\.changes\.outputs\.frontend == 'true'/);
+  }
+});
+
 test("pull request path filters diff from the merge commit's first parent", () => {
   const { steps } = parseWorkflow(read(".github/workflows/ci.yml")).jobs.changes;
   const checkout = steps.findIndex((step) => step.uses === "actions/checkout@v4");

@@ -133,6 +133,8 @@ jobs:
               - 'tools/cityscroll_browser.py'
               - 'tools/test_network.json'
               - 'test/functional/**'
+              # The rendered-census and reading-level jobs run this lint package.
+              - 'civic-content-gates/**'
               - '.github/workflows/ci.yml'
               - '.github/actions/build-site/**'
               - '.github/actions/use-site-artifact/**'
