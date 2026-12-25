@@ -24,7 +24,7 @@ import {
   measureNonCouncilHearingSpineCompleteness,
   nonCouncilBodyLinks,
   spineForNotice,
-} from "../worker/src/lib/non_council_hearing_spine.mjs";
+} from "../site/non_council_hearing_spine.mjs";
 import { mapNonCouncilHearingSpineToCivic, isRegisteredEventKind } from "../worker/src/lib/civic_time.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");

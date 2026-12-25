@@ -20,7 +20,7 @@ import {
 import {
   EXAM_PROCESS_STAGES,
   buildExamProcessSpine,
-} from "../worker/src/lib/exam_process_spine.mjs";
+} from "../site/exam_process_spine.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fixture = JSON.parse(
