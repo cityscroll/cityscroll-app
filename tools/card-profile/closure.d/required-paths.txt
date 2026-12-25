@@ -2243,7 +2243,6 @@ worker/src/lib/matter_histories_source_gate.fixture.json
 worker/src/lib/matter_histories_source_gate.mjs
 worker/src/lib/matter_observation_journal.mjs
 worker/src/lib/matter_observation_operator_view.mjs
-worker/src/lib/matter_phase_spine.mjs
 worker/src/lib/matter_publication.mjs
 worker/src/lib/mcp_usage.mjs
 worker/src/lib/meeting_outcomes.mjs
@@ -2264,7 +2263,6 @@ worker/src/lib/operator_quarantine.mjs
 worker/src/lib/ops_contract.mjs
 worker/src/lib/ops_notification_policy.mjs
 worker/src/lib/owed_attach.mjs
-worker/src/lib/paper_trail_phase.mjs
 worker/src/lib/passport_commodity_category.mjs
 worker/src/lib/passport_join.mjs
 worker/src/lib/passport_lifecycle.mjs
@@ -2283,19 +2281,15 @@ worker/src/lib/preset_fallback_kv.mjs
 worker/src/lib/prior_cycle.mjs
 worker/src/lib/process_spine.mjs
 worker/src/lib/procurement_alert_atom.mjs
-worker/src/lib/procurement_event_log.mjs
-worker/src/lib/procurement_phase_spine.mjs
 worker/src/lib/property_commercial.mjs
 worker/src/lib/property_disposition_spine.mjs
 worker/src/lib/property_disposition_timing.mjs
 worker/src/lib/property_list.mjs
-worker/src/lib/property_phase_spine.mjs
 worker/src/lib/property_saved_watch.mjs
 worker/src/lib/provider_quota.mjs
 worker/src/lib/public_search_usage.mjs
 worker/src/lib/published_agency_entity.mjs
 worker/src/lib/recipient_suppression.mjs
-worker/src/lib/regulatory_agenda.mjs
 worker/src/lib/repair_queue.mjs
 worker/src/lib/report_adjudication.mjs
 worker/src/lib/report_adjudication_store.mjs
@@ -2331,7 +2325,6 @@ worker/src/lib/stats.mjs
 worker/src/lib/subject_registry.mjs
 worker/src/lib/subscriptions.mjs
 worker/src/lib/subsidy_lifecycle.mjs
-worker/src/lib/subsidy_phase_spine.mjs
 worker/src/lib/subsidy_project_lookup.mjs
 worker/src/lib/suggestions.mjs
 worker/src/lib/tax_lien_sale_model.mjs
