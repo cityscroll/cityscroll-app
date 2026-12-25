@@ -24,6 +24,7 @@ import {
 import { notePublisherReading } from "./document_corpus_handoff.mjs";
 import {
   isProvisionalExtraction,
+  navigatorDocumentFactsProjectionKey,
   projectNavigatorDocumentFacts,
   summarizeNavigatorDocumentFacts,
 } from "./navigator_rfx_document_facts.mjs";
@@ -518,6 +519,15 @@ function validateTransport(result, { requestUrl, maxBytes = MAX_DOCUMENT_BYTES }
 /** The page method the reader contract fixes for each office kind. */
 const OFFICE_TEXT_READERS = Object.freeze({ docx: "docx_xml", xlsx: "xlsx_cells" });
 
+function extractorForKind(kind, extractorVersion) {
+  return kind === "pdf" ? extractorVersion : OFFICE_TEXT_READERS[kind] ?? extractorVersion;
+}
+
+function extractorForRowKind(fileKind, extractorVersion) {
+  const kind = fileKind === "word" ? "docx" : fileKind === "spreadsheet" ? "xlsx" : "pdf";
+  return extractorForKind(kind, extractorVersion);
+}
+
 /** True for the name of a PDF text library, which reads no Word or spreadsheet file. */
 function namesPdfTextLibrary(value) {
   return typeof value === "string" && (/^pdftotext\b/.test(value) || /^pypdf\b/.test(value));
@@ -667,7 +677,7 @@ async function extractStoredDocument({
     ontologyVersion,
     rulesVersion,
   });
-  const key = keyFor(kind === "pdf" ? extractorVersion : OFFICE_TEXT_READERS[kind] ?? extractorVersion);
+  const key = keyFor(extractorForKind(kind, extractorVersion));
   const cacheKey = extractionKeyString(key);
   const cached = state.extractions.get(cacheKey);
   // The same bytes may be listed again under a label that lets OCR run.
@@ -928,18 +938,40 @@ function sameReaderLeavesNoMoreUnread(row, reading) {
     && count(reading.ocr_applied_pages) >= count(row.ocr_applied_pages);
 }
 
+function evictExtraction(state, extraction, evicted) {
+  if (!extraction?.extraction_key) return;
+  const sha256 = extraction.extraction_key.sha256;
+  const keyString = extractionKeyString(extraction.extraction_key);
+  if (state.extractions?.get(keyString) === extraction) state.extractions.delete(keyString);
+  const unfinished = Boolean(sha256 && state.unfinished?.get(sha256) === extraction);
+  if (unfinished) state.unfinished.delete(sha256);
+  const projectionKey = navigatorDocumentFactsProjectionKey(extraction.extraction_key);
+  if (state.fact_projections?.delete) state.fact_projections.delete(projectionKey);
+  evicted?.push(Object.freeze({
+    extraction_key: extraction.extraction_key,
+    projection_cache_key: projectionKey,
+    unfinished,
+  }));
+}
+
 /**
  * The newest cached reading of these bytes, preferring one already made under
  * the current rules. With none, a rules change may use the last unfinished read
- * of the file. A same-reader read that leaves more pages unread is not used.
+ * of the file. A same-reader read that leaves more pages unread is not used,
+ * and is evicted from the cache so a fetched read is taken fresh.
  */
-function cachedExtractionForRow(state, row, sha256, { rulesVersion, reason }) {
+function cachedExtractionForRow(state, row, sha256, { rulesVersion, reason, evicted }) {
   const count = (pages) => pages?.length ?? 0;
   const cached = extractionsForSha(state, sha256);
   if (cached.length) {
     const newestFirst = [...cached].sort((left, right) => String(right.extracted_at || "").localeCompare(String(left.extracted_at || "")));
     const newest = newestFirst.find((entry) => entry.extraction_key.rules_version === rulesVersion) || newestFirst[0];
-    if (!sameReaderLeavesNoMoreUnread(row, newest)) return null;
+    if (!sameReaderLeavesNoMoreUnread(row, newest)) {
+      for (const entry of cached) {
+        if (!sameReaderLeavesNoMoreUnread(row, entry)) evictExtraction(state, entry, evicted);
+      }
+      return null;
+    }
     // A row waiting for OCR gains nothing from a read that leaves as many pages unread.
     if (reason === "ocr_pending"
       && newest.extraction_key.extractor === row.extraction_key?.extractor
@@ -948,7 +980,11 @@ function cachedExtractionForRow(state, row, sha256, { rulesVersion, reason }) {
   }
   const unfinished = reason === "rules_version" ? state.unfinished?.get(sha256) : null;
   if (!unfinished) return null;
-  return sameReaderLeavesNoMoreUnread(row, unfinished) ? unfinished : null;
+  if (!sameReaderLeavesNoMoreUnread(row, unfinished)) {
+    evictExtraction(state, unfinished, evicted);
+    return null;
+  }
+  return unfinished;
 }
 
 function documentSourceFor(url) {
@@ -1011,13 +1047,14 @@ export async function rereadPublishedShard({
   mayRunOcr = () => true,
   failedTries = () => 0,
 } = {}) {
-  const unchanged = { shard, reread: Object.freeze([]), left: Object.freeze([]) };
+  const unchanged = { shard, reread: Object.freeze([]), left: Object.freeze([]), evicted: Object.freeze([]) };
   if (!shard?.observation || !Array.isArray(shard.rows)) return unchanged;
   if (!shard.rows.some((row) => publishedRowRereadReason(row, { rulesVersion }))) return unchanged;
   const { extractorVersion, pdfLibraryVersion } = await readerCacheVersions(passedExtractorVersion, passedPdfLibraryVersion);
   const rfpId = String(shard.subject?.rfp_id ?? "");
   const reread = [];
   const left = [];
+  const evicted = [];
   const rows = [];
   for (const row of shard.rows) {
     const reason = publishedRowRereadReason(row, { rulesVersion });
@@ -1027,9 +1064,10 @@ export async function rereadPublishedShard({
     }
     const documentId = String(row.document_id ?? "");
     const sha256 = comparableSha256(row.sha256);
+    const rowExtractor = extractorForRowKind(row.file_kind, extractorVersion);
     const leave = (why, details = {}) => {
       rows.push(row);
-      left.push(Object.freeze({ rfp_id: rfpId, document_id: documentId, sha256, acquired_at: row.acquired_at ?? null, reason, left: why, ...details }));
+      left.push(Object.freeze({ rfp_id: rfpId, document_id: documentId, sha256, acquired_at: row.acquired_at ?? null, reason, extractor: rowExtractor, left: why, ...details }));
     };
     if (!sha256) {
       leave("no_recorded_hash");
@@ -1037,7 +1075,7 @@ export async function rereadPublishedShard({
     }
     const document = { document_id: row.document_id, label: row.label, official_url: row.official_url };
 
-    const cached = cachedExtractionForRow(state, row, sha256, { rulesVersion, reason });
+    const cached = cachedExtractionForRow(state, row, sha256, { rulesVersion, reason, evicted });
     if (cached) {
       // The page text does not depend on the fact rules, so the cached read stands under the new ones.
       const extraction = cached.extraction_key.rules_version === rulesVersion ? cached : Object.freeze({
@@ -1051,7 +1089,7 @@ export async function rereadPublishedShard({
         ...readingRowFields({ extraction, reading, state, sha256 }),
         ...(row.capture_receipt ? { capture_receipt: row.capture_receipt } : {}),
       }));
-      reread.push(Object.freeze({ rfp_id: rfpId, document_id: documentId, sha256, reason, source: "cache" }));
+      reread.push(Object.freeze({ rfp_id: rfpId, document_id: documentId, sha256, reason, extractor: rowExtractor, source: "cache" }));
       continue;
     }
 
@@ -1065,7 +1103,7 @@ export async function rereadPublishedShard({
       leave("host_rejected");
       continue;
     }
-    if (failedTries({ rfp_id: rfpId, document_id: documentId, sha256, reason }) >= REREAD_MAX_TRIES) {
+    if (failedTries({ rfp_id: rfpId, document_id: documentId, sha256, reason, extractor: rowExtractor }) >= REREAD_MAX_TRIES) {
       leave("given_up");
       continue;
     }
@@ -1127,8 +1165,7 @@ export async function rereadPublishedShard({
     }
     // The same reader leaving more pages unread means its OCR cache was lost, not that the file changed.
     if (!sameReaderLeavesNoMoreUnread(row, extraction)) {
-      const storedKey = extractionKeyString(extraction.extraction_key);
-      if (state.extractions?.get(storedKey) === extraction) state.extractions.delete(storedKey);
+      evictExtraction(state, extraction, evicted);
       leave("ocr_regression", { tried: true });
       continue;
     }
@@ -1149,13 +1186,16 @@ export async function rereadPublishedShard({
         pdfLibraryVersion: extraction.extraction_key.pdf_library,
       }),
     }));
-    reread.push(Object.freeze({ rfp_id: rfpId, document_id: documentId, sha256, reason, source: "fetch" }));
+    reread.push(Object.freeze({ rfp_id: rfpId, document_id: documentId, sha256, reason, extractor: rowExtractor, source: "fetch" }));
   }
-  if (!reread.length) return { shard, reread: Object.freeze([]), left: Object.freeze(left) };
+  if (!reread.length) {
+    return { shard, reread: Object.freeze([]), left: Object.freeze(left), evicted: Object.freeze(evicted) };
+  }
   return {
     shard: Object.freeze({ ...shard, rows: Object.freeze(rows) }),
     reread: Object.freeze(reread),
     left: Object.freeze(left),
+    evicted: Object.freeze(evicted),
   };
 }
 

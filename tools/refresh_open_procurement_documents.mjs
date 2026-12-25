@@ -1227,16 +1227,17 @@ export async function refreshOpenProcurementDocuments({
   // its rows again when the rules have changed or OCR is unfinished.
   const rereadRows = [];
   const rereadLeft = [];
+  const evictedReadings = [];
   const rereadStartedMs = performance.now();
   const mayFetchForReread = () => resolvedPdfLibraryVersion !== "unavailable"
     && performance.now() - rereadStartedMs < rereadFetchSeconds * 1000;
   // Failed fetches for a re-read, counted per row under these rules and this reader. A file that was
   // replaced at its address, or that cannot be read, is not downloaded again run after run.
   const rereadTriesPath = path.join(resolvedStaging, "reread-tries.json");
-  const triesSuffix = `|${DEFAULT_RULES_VERSION}|${extractorVersion}`;
-  const triesKey = (item) => `${item.rfp_id}|${item.document_id}|${item.sha256}|${item.reason}${triesSuffix}`;
+  const triesSuffix = `|${DEFAULT_RULES_VERSION}|${externalReader.name}|${externalReader.version}|`;
+  const triesKey = (item) => `${item.rfp_id}|${item.document_id}|${item.sha256}|${item.reason}${triesSuffix}${item.extractor}`;
   const storedTries = existsSync(rereadTriesPath) ? readCacheFile(rereadTriesPath, { onDiscard: countDiscardedCacheFile }) : null;
-  const rereadTries = Object.fromEntries(Object.entries(storedTries || {}).filter(([key]) => key.endsWith(triesSuffix)));
+  const rereadTries = Object.fromEntries(Object.entries(storedTries || {}).filter(([key]) => key.includes(triesSuffix)));
   // One request at a time, with the same pause the observers leave between requests.
   let rereadFetches = 0;
   const pausedGetter = async (url, request) => {
@@ -1261,11 +1262,22 @@ export async function refreshOpenProcurementDocuments({
       failedTries: (item) => rereadTries[triesKey(item)] || 0,
     });
     rereadLeft.push(...result.left);
+    evictedReadings.push(...(result.evicted || []));
     if (!result.reread.length) continue;
     rereadRows.push(...result.reread);
     observedShards.set(shardId, result.shard);
     // A row left as published keeps its place in the work index too.
     for (const item of result.left) retained.push({ rfp_id: item.rfp_id, document_id: item.document_id, sha256: item.sha256, acquired_at: item.acquired_at });
+  }
+
+  for (const item of evictedReadings) {
+    const key = item.extraction_key;
+    const digest = key?.sha256;
+    if (!digest) continue;
+    const keyDigest = sha256Hex(JSON.stringify(key));
+    rmSync(path.join(extractionDir, `${digest}--${keyDigest}.json`), { force: true });
+    if (item.unfinished) rmSync(path.join(unfinishedDir, `${digest}.json`), { force: true });
+    rmSync(path.join(readingDir, `${sha256Hex(item.projection_cache_key)}.json`), { force: true });
   }
 
   const triesBefore = JSON.stringify(rereadTries);
