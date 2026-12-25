@@ -21,21 +21,26 @@
  *               into the pin of --worktree, only when the source pin passes
  *               the check against its own sealed model. The Git delivery tail
  *               uses this to carry the producer's pin into its pull request.
+ *               The notice-subject bucket row is carried with them: the
+ *               buckets are derived from the same sealed model, and the
+ *               catalog publication that serves them writes no pin row.
  *
  * No mode contacts a publisher. Only --propose writes to the release store.
+ * --adopt reads the served bucket release through a publisher dry run.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { splicePinDataset } from "./lib/linked_release_generation.mjs";
+import { noticeSubjectBucketPinFiles } from "./lib/notice_subject_release_pins.mjs";
 import { MTA_SOURCE_PATH, READ_MODEL_PATH, sha256Bytes } from "./lib/procurement_index_coherence.mjs";
 import {
   assertProcurementSourceCohort,
   sealedProcurementSourceCohort,
 } from "./lib/procurement_release_input.mjs";
-import { CONTRACTS_AWARDS_PIN } from "./lib/release_input_paths.mjs";
+import { CONTRACTS_AWARDS_PIN, NOTICE_SUBJECT_BUCKETS_DATASET } from "./lib/release_input_paths.mjs";
 import { r2ArgsFromEnv } from "./refresh_linked_land_generation.mjs";
 
 export const PROCUREMENT_INPUT_PIN_RECEIPT_SCHEMA = "cityscroll.procurement_input_pin_receipt.v1";
@@ -44,6 +49,15 @@ export const PROCUREMENT_INPUT_PIN_RECEIPT_PATH = ".artifacts/procurement-input-
 export const PINNED_COHORT_DATASETS = Object.freeze({
   spine: "procurement-spine-sources",
   awards: "ocp-awards-warehouse-lookup",
+});
+
+/**
+ * Derived from the sealed model, so its pin row follows the spine and awards
+ * rows. The row lives in the lookup-tail pin.
+ */
+export const DERIVED_COHORT_DATASET = Object.freeze({
+  ...NOTICE_SUBJECT_BUCKETS_DATASET,
+  path: "site/data/notice_procurement_subjects",
 });
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -235,11 +249,96 @@ export function proposeProcurementInputPins({
   return receipt;
 }
 
+function samePinFiles(prior, files) {
+  return prior?.length === files.length && files.every((file, index) => (
+    prior[index].path === file.path && prior[index].sha256 === file.sha256 && prior[index].bytes === file.bytes
+  ));
+}
+
+function treeHoldsFiles(root, files) {
+  return files.every((file) => {
+    const local = path.join(root, file.path);
+    return existsSync(local) && sha256Bytes(readFileSync(local)) === file.sha256;
+  });
+}
+
+/**
+ * Carry the notice-subject bucket row with the cohort the delivery tree
+ * adopts. The row is written only when the release production serves holds
+ * exactly the buckets the producer's sealed model derives: a publisher dry run
+ * reads the channel and reports that release. Nothing is uploaded, and the
+ * channel is not moved. Any other outcome keeps the prior row and says why.
+ */
+export function adoptDerivedBucketPin({
+  sourceRoot,
+  worktree,
+  spawn = defaultSpawn,
+  env = process.env,
+  deriveFiles = noticeSubjectBucketPinFiles,
+} = {}) {
+  const { dataset_id: datasetId, pin: pinPath, path: bucketDir } = DERIVED_COHORT_DATASET;
+  const kept = (reason) => ({ dataset_id: datasetId, status: "kept", reason });
+  let files;
+  let text;
+  let prior;
+  try {
+    files = deriveFiles(sourceRoot);
+    text = readFileSync(path.join(worktree, pinPath), "utf8");
+    prior = JSON.parse(text).datasets?.find((entry) => entry.dataset_id === datasetId);
+  } catch (error) {
+    return kept(`the buckets of the sealed model could not be compared with the pin: ${error.message}`);
+  }
+  if (!prior) return kept("the pin has no row for this dataset");
+  if (samePinFiles(prior.files, files)) return { dataset_id: datasetId, status: "unchanged", release_id: prior.release_id };
+  if (!treeHoldsFiles(sourceRoot, files)) return kept("the producer tree does not hold the buckets its sealed model derives");
+  const r2 = r2ArgsFromEnv(env);
+  if (!r2) return kept("no release store is configured");
+  const receiptFile = path.join(worktree, ".artifacts", `procurement-derived-pin-${datasetId}.json`);
+  // determinism-lint: allow write the owning builder clears its own receipt before reading the served release
+  mkdirSync(path.dirname(receiptFile), { recursive: true });
+  // determinism-lint: allow write the owning builder clears its own receipt before reading the served release
+  rmSync(receiptFile, { force: true });
+  const result = spawn(process.execPath, [
+    path.join(ROOT, "tools/publish_data_release.mjs"),
+    ...r2,
+    "--dataset", datasetId,
+    "--path", bucketDir,
+    "--root-dir", sourceRoot,
+    "--dry-run",
+    "--receipt-out", receiptFile,
+  ], { cwd: ROOT, env });
+  let body = null;
+  if ((result?.status ?? 1) === 0) {
+    try {
+      body = JSON.parse(readFileSync(receiptFile, "utf8"));
+    } catch {
+      body = null;
+    }
+  }
+  if (!body || body.dataset_id !== datasetId || body.dry_run !== true || !body.release_id || body.file_count !== files.length) {
+    return kept("the served release could not be read");
+  }
+  if (body.changed !== false) return kept("production serves other buckets than this cohort derives");
+  const updated = splicePinDataset(text, datasetId, { dataset_id: datasetId, release_id: body.release_id, files });
+  if (updated == null) return kept("the pin row could not be located");
+  // determinism-lint: allow write the owning builder carries its derived pin row into the delivery tree
+  writeFileSync(path.join(worktree, pinPath), updated);
+  return { dataset_id: datasetId, status: "advanced", release_id: body.release_id, previous_release_id: prior.release_id };
+}
+
 /**
  * Carry the producer tree's spine and awards rows into another tree's pin.
  * Nothing is copied unless the producer's pin reproduces its own sealed model.
  */
-export function adoptProcurementInputPins({ sourceRoot, worktree, spawn = gitShowBytes, receiptPath = null } = {}) {
+export function adoptProcurementInputPins({
+  sourceRoot,
+  worktree,
+  spawn = gitShowBytes,
+  receiptPath = null,
+  publishSpawn = defaultSpawn,
+  env = process.env,
+  deriveFiles = noticeSubjectBucketPinFiles,
+} = {}) {
   const coverage = checkProcurementModelPins({ sourceRoot, worktree: sourceRoot, spawn });
   if (!coverage.reproducible) {
     const receipt = { schema: PROCUREMENT_INPUT_PIN_RECEIPT_SCHEMA, status: "kept", reason: describePinSetCoverage(coverage).join("; "), datasets: [] };
@@ -270,7 +369,21 @@ export function adoptProcurementInputPins({ sourceRoot, worktree, spawn = gitSho
     // determinism-lint: allow write the owning builder carries its own pin rows into the delivery tree
     writeFileSync(path.join(worktree, CONTRACTS_AWARDS_PIN), text);
   }
-  const receipt = { schema: PROCUREMENT_INPUT_PIN_RECEIPT_SCHEMA, status: advanced ? "adopted" : "unchanged", source_cohort: coverage.source_cohort, datasets: rows };
+  // The buckets follow the cohort just adopted. A row that cannot be carried
+  // keeps its prior release and never withholds the spine and awards rows.
+  let derived;
+  try {
+    derived = adoptDerivedBucketPin({ sourceRoot, worktree, spawn: publishSpawn, env, deriveFiles });
+  } catch (error) {
+    derived = { dataset_id: DERIVED_COHORT_DATASET.dataset_id, status: "kept", reason: `the bucket row was not carried: ${error.message}` };
+  }
+  const receipt = {
+    schema: PROCUREMENT_INPUT_PIN_RECEIPT_SCHEMA,
+    status: advanced || derived.status === "advanced" ? "adopted" : "unchanged",
+    source_cohort: coverage.source_cohort,
+    datasets: rows,
+    derived_datasets: [derived],
+  };
   writeReceipt(receiptPath, receipt);
   return receipt;
 }
@@ -312,7 +425,11 @@ export function main(argv = process.argv.slice(2)) {
   if (args.mode === "adopt") {
     if (args.worktree === args.sourceRoot) throw new Error("--adopt needs a --worktree other than --source-root");
     const receipt = adoptProcurementInputPins({ ...args, receiptPath: args.receiptPath || path.join(args.worktree, PROCUREMENT_INPUT_PIN_RECEIPT_PATH) });
-    console.log(JSON.stringify({ status: receipt.status, ...(receipt.reason ? { reason: receipt.reason } : {}) }));
+    console.log(JSON.stringify({
+      status: receipt.status,
+      ...(receipt.reason ? { reason: receipt.reason } : {}),
+      ...(receipt.derived_datasets ? { derived_datasets: receipt.derived_datasets } : {}),
+    }));
     return;
   }
   const receipt = proposeProcurementInputPins({ ...args, receiptPath: args.receiptPath || path.join(args.worktree, PROCUREMENT_INPUT_PIN_RECEIPT_PATH) });

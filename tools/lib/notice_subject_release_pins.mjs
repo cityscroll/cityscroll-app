@@ -14,6 +14,7 @@ import {
   buildSharedProcurementReadModelShardArtifacts,
   combineSharedProcurementReadModel,
 } from "../../site/procurement_read_model_shards.mjs";
+import { sha256Bytes } from "./procurement_index_coherence.mjs";
 import { readHydratedInput } from "./procurement_release_input.mjs";
 
 export function noticeSubjectBucketDocuments(model) {
@@ -51,6 +52,21 @@ function loadHydratedModel(rootDir) {
     readFileSync(join(rootDir, "site/data", descriptor.path), "utf8"),
   ));
   return combineSharedProcurementReadModel(manifest, shards);
+}
+
+// The pin row of the buckets a tree's procurement model derives. A producer
+// tree holds the sealed model without a hydration receipt, so this reads the
+// model alone. The row is written only beside a release that holds these bytes.
+export function noticeSubjectBucketPinFiles(rootDir) {
+  const files = [];
+  for (const document of noticeSubjectBucketDocuments(loadHydratedModel(rootDir))) {
+    const body = Buffer.from(document.body);
+    files.push({ path: document.path, sha256: sha256Bytes(body), bytes: body.byteLength });
+  }
+  if (files.length !== NOTICE_SUBJECT_BUCKET_COUNT) {
+    throw new Error("notice-subject derivation did not cover every bucket");
+  }
+  return files;
 }
 
 export function derivedReleasePinDigests(rootDir) {

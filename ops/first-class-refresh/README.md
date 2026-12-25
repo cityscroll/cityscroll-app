@@ -531,6 +531,22 @@ delivery tail), and until it merges the previous pin still names an earlier
 promoted group that the selection above finds. `test/procurement_input_pins.test.mjs`
 covers the builder, the gate and the wiring.
 
+The notice-subject buckets (`notice-procurement-subject-buckets` in
+`lookup-tail-release-pin.json`) are derived from the same sealed model. The
+catalog publication serves them and writes no pin row, so that row stayed on
+its first release from 2026-12-13 while the spine and awards rows advanced on
+2026-12-19: production served current buckets, and the pin named buckets no
+build from the pinned inputs produces. `--adopt` now carries the bucket row
+with the cohort. It derives the 64 buckets from the producer's sealed model,
+requires the producer tree to hold those bytes, and asks the publisher in a dry
+run which release production serves. The row is written only when that release
+holds exactly those buckets. Nothing is uploaded and the channel does not move.
+If production serves other buckets (the catalog publication has not yet
+published the buckets of the producer's latest model) the row keeps its prior
+release, the receipt's `derived_datasets` entry says why, and
+the next delivery tries again. `test/notice_subject_bucket_pin_adoption.test.mjs`
+covers the row, the refusals and the wiring.
+
 ### Warning before the hard maximum, not after
 
 A healthy refresh loop can still leave one artifact aging past its warning
