@@ -6,7 +6,7 @@
  * handoff, and the public capability provider; it does not fetch a publisher.
  */
 
-import { resolveLandAuthoritySourceBasis } from "./land_authority_summary.mjs";
+import { clean, resolveLandAuthoritySourceBasis } from "./land_authority_summary.mjs";
 import {
   LAND_ULURP_PHASES,
   buildLandPhaseView,
@@ -23,12 +23,6 @@ import {
 } from "./land_procedure_profiles.mjs";
 
 export const LAND_DECISION_PATH_VIEW_SCHEMA = "cityscroll.land_decision_path_view.v1";
-
-function clean(value) {
-  if (value == null) return null;
-  const text = String(value).replace(/\s+/g, " ").trim();
-  return text || null;
-}
 
 function clone(value) {
   if (value == null) return value;

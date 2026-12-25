@@ -13,7 +13,7 @@
  * Pure: no DOM, no fetch.
  */
 
-import { daysUntil } from "./rules_day_math.mjs";
+import { daysUntil, isoDate } from "./rules_day_math.mjs";
 
 export const RULES_PARTICIPATION_SCHEMA_VERSION = 1;
 
@@ -221,14 +221,4 @@ function clean(value) {
   if (value == null) return null;
   const s = String(value).replace(/\s+/g, " ").trim();
   return s || null;
-}
-
-function isoDate(value) {
-  if (!value) return null;
-  const s = String(value);
-  const m = s.match(/^(\d{4}-\d{2}-\d{2})/);
-  if (m) return m[1];
-  const t = Date.parse(s);
-  if (!Number.isFinite(t)) return null;
-  return new Date(t).toISOString().slice(0, 10);
 }

@@ -14,7 +14,7 @@ import {
   projectCurationVerdictState,
 } from "../entity_resolution/review/curation_verdicts.mjs";
 import { residentOfficialSource } from "./provenance_disclosure.mjs";
-import { contractIdKey, pinKey } from "./pin_sibling_grouping.mjs";
+import { contractIdKey, contractIdKey as lookupContractKey, pinKey } from "./pin_sibling_grouping.mjs";
 
 export const CROSS_SOURCE_EVIDENCE_RECEIPT_SCHEMA =
   "cityscroll.cross_source_evidence_receipt.v1";
@@ -296,10 +296,6 @@ function exactCorroborationJoin(object) {
     return null;
   }
   return { receipt, basis };
-}
-
-function lookupContractKey(value) {
-  return String(value ?? "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
 }
 
 function prepareJoin(join, provenanceGraph, curationReceipts) {

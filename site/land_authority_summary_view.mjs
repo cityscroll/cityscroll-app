@@ -7,8 +7,9 @@
 
 import {
   resolveLandAuthoritySummary,
+  clean,
+  authorityActorHref as actorHref,
 } from "./land_authority_summary.mjs";
-import { communityBoardPageHref } from "./community_board_links.mjs";
 import { calendarNativeSubscriptionUrl } from "./calendar_subscription.mjs";
 import {
   projectCalendarFeedUrl,
@@ -109,27 +110,11 @@ export function loadLandAuthoritySummaryLookup() {
     .catch(() => { rememberLandAuthoritySummaries(null); return null; });
 }
 
-function clean(value) {
-  if (value == null) return null;
-  const text = String(value).replace(/\s+/g, " ").trim();
-  return text || null;
-}
-
 function applyVars(text, vars) {
   if (!vars) return text;
   return String(text).replace(/\{(\w+)\}/g, (match, name) => (
     Object.hasOwn(vars, name) ? String(vars[name] ?? "") : match
   ));
-}
-
-function actorHref(bodyRef) {
-  const ref = clean(bodyRef);
-  if (!ref) return null;
-  const board = ref.match(/^community-board:(.+)$/);
-  if (board) return communityBoardPageHref(board[1]);
-  const agency = ref.match(/^agency:id:(.+)$/);
-  if (agency) return `/agencies/${encodeURIComponent(agency[1])}/`;
-  return null;
 }
 
 function actorStandLabel(bodyRef, translate) {
