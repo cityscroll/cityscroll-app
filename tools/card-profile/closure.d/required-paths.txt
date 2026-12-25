@@ -2198,7 +2198,6 @@ worker/src/lib/enrollment_instrumentation.mjs
 worker/src/lib/entity_intelligence_read_model.mjs
 worker/src/lib/entity_link.mjs
 worker/src/lib/evaluate_watch_text_query.mjs
-worker/src/lib/exam_process_spine.mjs
 worker/src/lib/external_award.mjs
 worker/src/lib/false_split_evidence.mjs
 worker/src/lib/feed.mjs
@@ -2213,7 +2212,6 @@ worker/src/lib/i18n.mjs
 worker/src/lib/inv.mjs
 worker/src/lib/keyword_matcher_wasm.mjs
 worker/src/lib/keyword_matcher_wasm.wasm
-worker/src/lib/land_phase_spine.mjs
 worker/src/lib/land_prediction_actor_resolution.mjs
 worker/src/lib/land_prediction_backtest.mjs
 worker/src/lib/land_prediction_baseline.mjs
@@ -2250,7 +2248,6 @@ worker/src/lib/money_events.mjs
 worker/src/lib/mta_procurement_source_records.mjs
 worker/src/lib/noe_differentiators.mjs
 worker/src/lib/noe_fee_salary.mjs
-worker/src/lib/non_council_hearing_spine.mjs
 worker/src/lib/normalize.mjs
 worker/src/lib/notice_facts.mjs
 worker/src/lib/notices.mjs

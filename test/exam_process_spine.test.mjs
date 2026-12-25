@@ -24,7 +24,7 @@ import {
   buildExamProcessSpines,
   measureExamProcessSpineCompleteness,
   spineForExam,
-} from "../worker/src/lib/exam_process_spine.mjs";
+} from "../site/exam_process_spine.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fixture = JSON.parse(

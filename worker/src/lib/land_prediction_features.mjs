@@ -21,7 +21,7 @@ import {
 import {
   LAND_ULURP_PHASES,
   mapMilestoneToPhase,
-} from "./land_phase_spine.mjs";
+} from "../../../site/land_phase_spine.mjs";
 import {
   LAND_USE_ACTION_CODE_FAMILY,
   normalizeLandUseActionType,
