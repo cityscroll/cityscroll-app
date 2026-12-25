@@ -417,6 +417,48 @@ test("no_disclaimer_slop: warns, blocks on request, and preserves honest copy", 
   }
 });
 
+test("no_disclaimer_slop: keyword-led strings are found at any whitespace, in time linear in file size", () => {
+  const probe = [
+    "import json, sys, time",
+    "from civic_content_gates.disclaimer_slop import _javascript_strings",
+    "source = sys.stdin.read()",
+    "started = time.perf_counter()",
+    "strings = [text for text, _line in _javascript_strings(source)]",
+    "print(json.dumps({'strings': strings, 'seconds': time.perf_counter() - started}))",
+  ].join("\n");
+  const tokenize = (source) => {
+    const result = spawnSync("python3", ["-c", probe], {
+      cwd: ROOT,
+      input: source,
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+      env: { ...process.env, PYTHONPATH: PKG + (process.env.PYTHONPATH ? `:${process.env.PYTHONPATH}` : "") },
+    });
+    assert.equal(result.status, 0, result.stderr);
+    return JSON.parse(result.stdout);
+  };
+
+  const keywordLed = [
+    "function a() { return \"after return\"; }",
+    "function b() { throw\t 'after throw'; }",
+    "function* c() { yield\n\n  `after yield`; }",
+    "switch (x) { case\r\n\"after case\": break; }",
+    "const d = value \"after an identifier\";",
+  ].join("\n");
+  assert.deepEqual(tokenize(keywordLed).strings, ["after return", "after throw", "after yield", "after case"]);
+
+  // Every opening quote used to copy and re-search the whole file prefix, so a
+  // generated module of this size took over a minute. The bound is far above
+  // the linear scan's cost and far below the quadratic one's.
+  const lines = 24000;
+  const large = Array.from({ length: lines }, (_, i) => `const k${i} = "plain label ${i}";\n`).join("") +
+    "export function last() { return \"tail string\"; }\n";
+  const scanned = tokenize(large);
+  assert.equal(scanned.strings.length, lines + 1);
+  assert.equal(scanned.strings.at(-1), "tail string");
+  assert.ok(scanned.seconds < 10, `tokenizer took ${scanned.seconds.toFixed(1)}s on ${large.length} bytes`);
+});
+
 test("no_disclaimer_slop: flags provenance restatement that per-link markers already show", () => {
   const dir = mkdtempSync(join(tmpdir(), "ccg-provenance-restatement-"));
   try {
