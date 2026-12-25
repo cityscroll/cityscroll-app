@@ -4616,9 +4616,9 @@
       "source_id": "non-council-board-minutes",
       "contract_fingerprint": "59bdc37ba0cdb6986a410de3122b077507af8e7a95a21f4d80036a3be9371869",
       "health": {
-        "status": "Delayed",
+        "status": "Degraded",
         "reason_codes": [
-          "acquisition-clock-stale"
+          "serving-clock-stale"
         ],
         "clocks": {
           "publisher_updated": {
@@ -4627,7 +4627,7 @@
             "basis": null
           },
           "cityscroll_checked_acquired": {
-            "at": "2026-09-23T05:09:59.711Z",
+            "at": "2026-12-23T03:17:27.750Z",
             "state": "KNOWN",
             "basis": "acquired_at"
           },
@@ -4649,7 +4649,7 @@
         {
           "kind": "warehouse-acquisition-receipt",
           "path": "warehouse/receipts/proof/community_board_hearing_context_latest.json",
-          "at": "2026-09-23T05:09:59.711Z",
+          "at": "2026-12-23T03:17:27.750Z",
           "status": "succeeded"
         },
         {
@@ -4680,9 +4680,9 @@
           "expected_slots": 2
         },
         "acquisition": {
-          "observed_at": "2026-09-23T05:09:59.711Z",
+          "observed_at": "2026-12-23T03:17:27.750Z",
           "cadence_days": null,
-          "age_days": 91.38574209490741
+          "age_days": 0.46388979166666666
         },
         "receipts": [
           {
@@ -4703,12 +4703,12 @@
           {
             "adapter": "warehouse-acquisition-receipt",
             "run_id": "warehouse/receipts/proof/community_board_hearing_context_latest.json",
-            "at": "2026-09-23T05:09:59.711Z",
+            "at": "2026-12-23T03:17:27.750Z",
             "status": "succeeded",
             "receipt_ref": "warehouse/receipts/proof/community_board_hearing_context_latest.json",
             "exact_error": null,
-            "attempt_at": "2026-09-23T05:09:59.711Z",
-            "result_at": "2026-09-23T05:09:59.711Z"
+            "attempt_at": "2026-12-23T03:17:27.750Z",
+            "result_at": "2026-12-23T03:17:27.750Z"
           },
           {
             "adapter": "community-board-minutes-detector",
@@ -4723,15 +4723,15 @@
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
             "source_contract_id": "non-council-board-minutes",
-            "observed_at": "2026-09-23T05:09:59.711Z",
+            "observed_at": "2026-12-23T03:17:27.750Z",
             "status": "succeeded",
             "run_id": "warehouse/receipts/proof/community_board_hearing_context_latest.json",
             "publisher_clock_basis": null,
             "publisher_updated_at": null,
             "clock_kind": "acquisition",
-            "attempt_at": "2026-09-23T05:09:59.711Z",
-            "result_at": "2026-09-23T05:09:59.711Z",
-            "input_vintage": "2026-09-23T05:09:59.711Z"
+            "attempt_at": "2026-12-23T03:17:27.750Z",
+            "result_at": "2026-12-23T03:17:27.750Z",
+            "input_vintage": "2026-12-23T03:17:27.750Z"
           },
           {
             "schema": "cityscroll.source_acquisition_receipt.v1",
@@ -4747,12 +4747,12 @@
         ],
         "clocks": {
           "checked": {
-            "at": "2026-09-23T05:09:59.711Z",
+            "at": "2026-12-23T03:17:27.750Z",
             "state": "KNOWN",
             "basis": "checked_at"
           },
           "acquired": {
-            "at": "2026-09-23T05:09:59.711Z",
+            "at": "2026-12-23T03:17:27.750Z",
             "state": "KNOWN",
             "basis": "acquired_at"
           },

@@ -1,8 +1,8 @@
 {
   "schema": "cityscroll.upcoming_council_meetings_acquisition_receipt.v1",
   "source_url": "https://webapi.legistar.com/v1/nyc/Events",
-  "fetched_at": "2026-12-17T04:02:01.370Z",
-  "content_hash": "79c364808dd9fbc87143a5805b2687b9369ed839785bcce9d8fe37f106cf2c58",
-  "row_count": 372,
-  "event_item_row_count": 58
+  "fetched_at": "2026-12-25T08:22:13.494Z",
+  "content_hash": "81ff4d2c84b4472f76b7b26b996331da542280da1d6b7b4a9de04e0392ee1ee0",
+  "row_count": 366,
+  "event_item_row_count": 51
 }

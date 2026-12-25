@@ -1,18 +1,18 @@
 {
   "schema": "cityscroll.first_class_refresh_run_history.v1",
-  "generated_at": "2026-12-17T03:33:16.897Z",
+  "generated_at": "2026-12-25T10:31:28.290Z",
   "run": {
-    "run_id": "local:2026-12-17T03:33:16.897Z",
+    "run_id": "local:2026-12-25T10:31:28.290Z",
     "github_run_id": null,
     "run_url": null,
     "trigger": "schedule",
-    "started_at": "2026-12-17T01:56:46Z",
-    "finished_at": "2026-12-17T03:33:16.897Z",
-    "code_revision": "dbaa9661cf7f60caa45b23fcb4c7051f3282ed6c"
+    "started_at": "2026-12-25T08:20:25Z",
+    "finished_at": "2026-12-25T10:31:28.290Z",
+    "code_revision": "37ff318c78ba4b7fc8df4ddb5e4efdd55589a4dd"
   },
-  "total": 6,
-  "due_count": 3,
-  "published_count": 1,
+  "total": 10,
+  "due_count": 9,
+  "published_count": 4,
   "datasets": [
     {
       "id": "agency-procurement-history",
@@ -24,6 +24,15 @@
       "published": false
     },
     {
+      "id": "bsa-calendar",
+      "public_artifact_path": "site/data/bsa_calendar.json",
+      "due": true,
+      "acquisition_status": "failed",
+      "builder_status": "not_applicable",
+      "rebuild_status": "skipped",
+      "published": false
+    },
+    {
       "id": "city-record-pin-chain",
       "public_artifact_path": "site/data/city_record_pin_chain_warehouse_lookup.json",
       "due": false,
@@ -31,6 +40,15 @@
       "builder_status": "not_due",
       "rebuild_status": "not_applicable",
       "published": false
+    },
+    {
+      "id": "contracts-open",
+      "public_artifact_path": "site/data/money_default_open.json",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "not_applicable",
+      "rebuild_status": "succeeded",
+      "published": true
     },
     {
       "id": "official-roll-call-session",
@@ -44,19 +62,37 @@
     {
       "id": "procurement-codes-naics-2022",
       "public_artifact_path": "site/data/procurement_codes/naics-2022.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
-      "published": false
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "succeeded",
+      "rebuild_status": "succeeded",
+      "published": true
     },
     {
       "id": "procurement-codes-nyc-commodity-directory",
       "public_artifact_path": "site/data/procurement_codes/nyc-commodity-status.json",
-      "due": false,
-      "acquisition_status": "not_due",
-      "builder_status": "not_due",
-      "rebuild_status": "not_applicable",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "succeeded",
+      "rebuild_status": "succeeded",
+      "published": true
+    },
+    {
+      "id": "rules-domain",
+      "public_artifact_path": "site/data/rules_domain_observations.json",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "not_applicable",
+      "rebuild_status": "succeeded",
+      "published": false
+    },
+    {
+      "id": "staffing-exams",
+      "public_artifact_path": "site/data/staffing_exams.json",
+      "due": true,
+      "acquisition_status": "succeeded",
+      "builder_status": "succeeded",
+      "rebuild_status": "succeeded",
       "published": false
     },
     {
@@ -70,6 +106,15 @@
     }
   ],
   "prior_runs": [
+    {
+      "run_id": "local:2026-12-17T03:33:16.897Z",
+      "trigger": "schedule",
+      "started_at": "2026-12-17T01:56:46Z",
+      "finished_at": "2026-12-17T03:33:16.897Z",
+      "due_count": 3,
+      "published_count": 1,
+      "receipt_sha256": "sha256:f386cd482d8075496c32326e59d6675e98d6855933fbf81d2ef1e1e494fcb31b"
+    },
     {
       "run_id": "local:2026-12-16T03:21:19.110Z",
       "trigger": "schedule",
