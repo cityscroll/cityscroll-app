@@ -122,7 +122,15 @@ runRefreshCommands(${JSON.stringify(REGISTRY)}, { root: ${JSON.stringify(box.roo
 `);
   const child = spawn(process.execPath, [driver], { cwd: box.root, stdio: "ignore", detached: true });
   const exited = once(child, "exit");
-  while (!box.calls().includes("documents")) await delay(20);
+  // The tool records its call before it prints, and the print reaches the
+  // journal's log through a pipe, so wait for the logged line itself.
+  const loggedReading = () => {
+    if (!box.calls().includes("documents") || !existsSync(join(box.progressDir, "run.json"))) return false;
+    let running;
+    try { running = box.journal().commands.find(({ status }) => status === "running"); } catch { return false; }
+    return Boolean(running?.log && existsSync(running.log) && /reading documents/.test(readFileSync(running.log, "utf8")));
+  };
+  while (!loggedReading()) await delay(20);
   process.kill(-child.pid, "SIGKILL");
   await exited;
 

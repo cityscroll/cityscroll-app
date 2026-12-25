@@ -11,6 +11,8 @@
 // DESC) would have matched. Fix: compileSub_d1 sets orderBy: "start_date" for money.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
 import { subToD1Opts, compileSub_d1, toDigestRow } from "../src/lib/compile_d1.mjs";
 import { buildNoticesQuery } from "../src/lib/notices.mjs";
 import { compileSub } from "../src/lib/compile.mjs";
@@ -53,6 +55,17 @@ const NOTICE_JUL_27 = {
   vendor_name: null,
   pin: "84626B0001",
 };
+// Newer awards that each miss exactly one part of the owner filter.
+const BELOW_MINIMUM = { ...NOTICE_JUL_27, request_id: "20260728001", start_date: "2026-07-28", contract_amount: 499999 };
+const OTHER_CATEGORY = { ...NOTICE_JUL_27, request_id: "20260728002", start_date: "2026-07-28", category: "Goods" };
+const NO_KEYWORD = {
+  ...NOTICE_JUL_27,
+  request_id: "20260728003",
+  start_date: "2026-07-28",
+  short_title: "Hunts Point Riverside Park Bench Supply",
+  description: "Bench supply at Hunts Point Riverside Park.",
+  haystack: "hunts point riverside park bench supply parks",
+};
 // Mega-contracts that fill amount-ordered LIMIT 25 (real magnitude class from SODA).
 function megaAwards(n = 30) {
   const out = [];
@@ -76,67 +89,40 @@ function megaAwards(n = 30) {
   return out;
 }
 
-/** Minimal in-memory D1 that runs the subset of SQL buildNoticesQuery emits. */
-function fakeD1(rows) {
-  return {
-    prepare(sql) {
-      return {
-        bind(...params) {
-          return {
-            async all() {
-              // Extremely small interpreter for the digest query shape.
-              let list = rows.slice();
-              // Apply filters by inspecting SQL + params order (params are positional).
-              // We re-derive via the same opts rather than parsing SQL.
-              return { results: list };
-            },
-          };
-        },
-      };
-    },
-  };
+// The tables these cases reach, as the migrations create them.
+const SCHEMA = [
+  "0001_notices.sql",
+  "0010_notice_facts.sql",
+  "0018_digest_outbox.sql",
+  "0030_digest_outbox_query_revision.sql",
+]
+  .map((name) => readFileSync(new URL(`../migrations/${name}`, import.meta.url), "utf8"));
+
+function noticesDatabase(rows) {
+  const sqlite = new DatabaseSync(":memory:");
+  for (const migration of SCHEMA) sqlite.exec(migration);
+  for (const row of rows) {
+    const columns = Object.keys(row);
+    sqlite.prepare(`INSERT INTO notices (${columns.join(", ")}) VALUES (${columns.map(() => "?").join(", ")})`)
+      .run(...Object.values(row));
+  }
+  const statement = (sql, args = []) => ({
+    bind: (...values) => statement(sql, values),
+    first: async () => sqlite.prepare(sql).get(...args) ?? null,
+    all: async () => ({ results: sqlite.prepare(sql).all(...args) }),
+  });
+  return { sqlite, DB: { prepare: (sql) => statement(sql) } };
 }
 
-// Interpret buildNoticesQuery against in-memory rows (no SQL engine in unit tests).
-function filterRows(allRows, opts) {
+// Run the SQL and parameters buildNoticesQuery returns against those rows.
+function queryNotices(rows, opts) {
   const { sql, params } = buildNoticesQuery(opts);
-  let list = allRows.slice();
-  // Apply the same predicates the SQL would — keep this in lockstep with notices.mjs.
-  if (opts.category) list = list.filter((r) => r.category === opts.category);
-  if (opts.noticeType) list = list.filter((r) => r.type_of_notice === opts.noticeType);
-  if (opts.agency) list = list.filter((r) => r.agency === opts.agency);
-  if (opts.agencyAny) {
-    // Same candidate predicate as notices.mjs: exact spelling, or every distinctive word.
-    // An empty candidate set matches nothing. The identity postFilter stays with the caller.
-    const names = new Set((opts.agencyAny.names || []).map((name) => String(name).toLowerCase()));
-    const tokens = [...new Set((opts.agencyAny.tokens || []).map((token) => String(token).toLowerCase()))];
-    list = list.filter((row) => {
-      if (!names.size && !tokens.length) return false;
-      const agency = String(row.agency || "").toLowerCase();
-      const byName = names.has(agency);
-      const byTokens = tokens.length > 0 && tokens.every((token) => agency.includes(token));
-      return byName || byTokens;
-    });
+  const { sqlite } = noticesDatabase(rows);
+  try {
+    return { sql, rows: sqlite.prepare(sql).all(...params) };
+  } finally {
+    sqlite.close();
   }
-  if (opts.minAmount != null) {
-    list = list.filter((r) => r.contract_amount_valid === 1 && r.contract_amount >= opts.minAmount);
-  }
-  if (opts.maxAmount != null) {
-    list = list.filter((r) => r.contract_amount_valid === 1 && r.contract_amount <= opts.maxAmount);
-  }
-  for (const g of opts.termGroups || []) {
-    list = list.filter((r) => g.some((t) => String(r.haystack || "").includes(String(t).toLowerCase())));
-  }
-  if (opts.sinceDate) list = list.filter((r) => String(r.start_date) >= opts.sinceDate);
-
-  const order = opts.orderBy;
-  if (order === "start_date" || (sql.includes("ORDER BY start_date DESC") && !sql.includes("contract_amount DESC, start_date"))) {
-    list.sort((a, b) => String(b.start_date).localeCompare(String(a.start_date)));
-  } else if (sql.includes("contract_amount DESC")) {
-    list.sort((a, b) => (b.contract_amount || 0) - (a.contract_amount || 0));
-  }
-  const lim = opts.limit ?? 15;
-  return { sql, rows: list.slice(0, lim) };
 }
 
 test("owner construction filter: SODA compile uses start_date DESC (digest recency)", () => {
@@ -159,7 +145,7 @@ test("owner construction filter: D1 opts force start_date order (not amount)", (
 
 test("before: amount-ordered LIMIT 25 hides Jul 27 $637k award under mega-contracts", () => {
   const corpus = [...megaAwards(30), NOTICE_JUL_24, NOTICE_JUL_27];
-  const broken = filterRows(corpus, {
+  const broken = queryNotices(corpus, {
     noticeType: "Award",
     minAmount: 500000,
     category: "Construction/Construction Services",
@@ -175,14 +161,17 @@ test("before: amount-ordered LIMIT 25 hides Jul 27 $637k award under mega-contra
 });
 
 test("after: start_date order surfaces Jul 27 20260721018 (and Jul 24 20260720004) for digests", () => {
-  const corpus = [...megaAwards(30), NOTICE_JUL_24, NOTICE_JUL_27];
+  const corpus = [...megaAwards(30), NOTICE_JUL_24, NOTICE_JUL_27, BELOW_MINIMUM, OTHER_CATEGORY, NO_KEYWORD];
   const opts = subToD1Opts({ lens: "money", filter: OWNER_FILTER }, "2026-07-30");
-  const fixed = filterRows(corpus, opts);
+  const fixed = queryNotices(corpus, opts);
   const ids = fixed.rows.map((r) => r.request_id);
   assert.ok(ids.includes("20260721018"), "Jul 27 Hunts Point dock Reconstruction must match");
   assert.ok(ids.includes("20260720004"), "Jul 24 Courthouse renovation must still match");
   // Newest first
   assert.ok(ids.indexOf("20260721018") < ids.indexOf("20260720004"));
+  assert.ok(!ids.includes(BELOW_MINIMUM.request_id), "award under the minimum amount must not match");
+  assert.ok(!ids.includes(OTHER_CATEGORY.request_id), "award in another category must not match");
+  assert.ok(!ids.includes(NO_KEYWORD.request_id), "award without the keyword must not match");
 });
 
 test("typed agency scope matches only the scoped fixture rows and still feeds the digest diff", () => {
@@ -205,7 +194,7 @@ test("typed agency scope matches only the scoped fixture rows and still feeds th
   };
   const otherAgency = { ...scoped, request_id: "OTHER20260805001", agency: "Department of Transportation" };
   const opts = subToD1Opts({ lens: "money", filter: scopeFilter }, "2026-08-05");
-  const { rows } = filterRows([otherAgency, scoped], opts);
+  const { rows } = queryNotices([otherAgency, scoped], opts);
   assert.deepEqual(rows.map((row) => row.request_id), ["HPD20260805001"]);
   // The stored spelling is a hint. Identity scope is the candidate set plus the exact test.
   assert.equal(opts.agency, undefined);
@@ -246,7 +235,7 @@ test("day-by-day evidence: which days the owner filter SHOULD have matched (Jul 
         .filter(([d]) => d <= day)
         .flatMap(([, rows]) => rows),
     ];
-    const { rows } = filterRows(corpus, opts);
+    const { rows } = queryNotices(corpus, opts);
     const seen = new Set(megaAwards(30).map((r) => r.request_id));
     // After the Jul 25 delivery, 20260720004 is marked seen.
     if (day >= "2026-07-26") seen.add("20260720004");
@@ -271,33 +260,9 @@ test("processOneSub over D1-shaped rows: Jul 27 notice sends after recency fix",
   await ALERT_STATE.put(`seen:${subKey}`, JSON.stringify(priorSeen));
   await ALERT_STATE.put(`lastsent:${subKey}`, "2026-07-25");
 
-  // Build the D1 result the fixed query would return (newest first, includes Jul 27).
-  const opts = subToD1Opts({ lens: "money", filter: OWNER_FILTER }, today);
-  const corpus = [...megaAwards(30), NOTICE_JUL_24, NOTICE_JUL_27];
-  const { rows: d1rows } = filterRows(corpus, opts);
-  assert.ok(d1rows.some((r) => r.request_id === "20260721018"));
-
-  // Stub DB: isMirrorFresh + prepare().bind().all()
-  const DB = {
-    prepare(sql) {
-      if (String(sql).includes("ingest_state")) {
-        return {
-          bind() {
-            return { async first() { return { v: today }; } };
-          },
-        };
-      }
-      return {
-        bind() {
-          return {
-            async all() {
-              return { results: d1rows };
-            },
-          };
-        },
-      };
-    },
-  };
+  // processOneSub runs the digest query itself against a mirror ingested today.
+  const { sqlite, DB } = noticesDatabase([...megaAwards(30), NOTICE_JUL_24, NOTICE_JUL_27]);
+  sqlite.prepare("INSERT INTO ingest_state (k, v) VALUES ('ingest_cursor', ?)").run(today);
 
   const sent = [];
   const realFetch = globalThis.fetch;
@@ -336,5 +301,6 @@ test("processOneSub over D1-shaped rows: Jul 27 notice sends after recency fix",
     assert.match(sent[0].html, /20260721018|Hunts Point|Dock Reconstruction/i);
   } finally {
     globalThis.fetch = realFetch;
+    sqlite.close();
   }
 });
