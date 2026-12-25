@@ -3,17 +3,7 @@
   "origin": "https://cityscroll.org",
   "datasets": [
     {"dataset_id":"agency-constellation-lookup","release_id":"20261225T125312Z-1b4ec7e6b029","files":[{"path":"site/data/agency_constellation_lookup.json","sha256":"b5e6932d4d586f104ac876d106d5a0563e0c8f69872b8a0683c4df4fb55774c6","bytes":1845414}]},
-    {
-      "dataset_id": "agency-entity-publication",
-      "release_id": "20261213T151902Z-dc6ff454fad4",
-      "files": [
-        {
-          "path": "site/data/agency_entity_publication.json",
-          "sha256": "03b65069a779d0a8b16caa9d63deebe8b07e262f3aaed0bb8813d180e0b7885a",
-          "bytes": 795827
-        }
-      ]
-    },
+    {"dataset_id":"agency-entity-publication","release_id":"20261225T131950Z-d684033e3133","files":[{"path":"site/data/agency_entity_publication.json","sha256":"9dc15a74c5e776ecf2c129006e85f14024f6d8aa17166d2546aed0736fb92145","bytes":795827}]},
     {
       "dataset_id": "agency-fiscal-agency-index",
       "release_id": "20261213T151907Z-aeb37ad4626b",
