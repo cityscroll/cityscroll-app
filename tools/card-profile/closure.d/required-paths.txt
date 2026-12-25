@@ -267,10 +267,8 @@ ontology/grounding.mjs
 ontology/index.mjs
 ontology/join_gate_policy.mjs
 ontology/land_regulatory_effect.mjs
-ontology/land_use_action_codes.mjs
 ontology/ledger_store.mjs
 ontology/legal_change.mjs
-ontology/legal_corpus.mjs
 ontology/live_inventory.mjs
 ontology/load.mjs
 ontology/person.mjs
@@ -771,7 +769,6 @@ site/rules_semantic_lane.mjs
 site/rum_bootstrap.mjs
 site/rum_collector.mjs
 site/rum_delivery.mjs
-site/rum_maps_entities_async.mjs
 site/rum_maps_entities_async_instrumentation.mjs
 site/rum_production.mjs
 site/rum_semantic_milestones.mjs
