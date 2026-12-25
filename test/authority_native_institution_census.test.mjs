@@ -83,12 +83,16 @@ function raw(id, start, registered = "2025-11-01") {
   };
 }
 
+// Page evidence is taken from the publisher's raw XML, so the fixture renders it.
+const transactionXml = ({ id, vendorRecordType }) =>
+  `<transaction><prime_contract_id>${id}</prime_contract_id><vendor_record_type>${vendorRecordType}</vendor_record_type></transaction>`;
+
 function acquisition(rows, pulledAt) {
   const pages = [];
   for (let i = 0; i < rows.length; i += 2) {
     pages.push(censusPageEvidence({
       fiscal_year: 2027, offset: i + 1, record_count: rows.length,
-      sha256: "9".repeat(64), rows: rows.slice(i, i + 2),
+      sha256: "9".repeat(64), xml: rows.slice(i, i + 2).map(transactionXml).join(""),
     }));
   }
   return createCheckbookCensusAcquisition({
@@ -288,8 +292,7 @@ test("the warehouse advances procurement while DOE census acceptance remains str
       }).toString("base64"),
     };
     const verificationPages = [fixtureAfter.slice(0, 2), fixtureAfter.slice(2)].map((rows) => {
-      const transactions = rows.map(({ id }) =>
-        `<transaction><prime_contract_id>${id}</prime_contract_id><vendor_record_type>Prime Vendor</vendor_record_type></transaction>`);
+      const transactions = rows.map(transactionXml);
       return `<response><status><result>success</result></status><record_count>${fixtureAfter.length}</record_count>${transactions.join("")}</response>`;
     });
     write("pinned-fetch.mjs", String.raw`
