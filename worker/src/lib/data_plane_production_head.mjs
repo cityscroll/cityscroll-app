@@ -103,6 +103,7 @@ const GROUP_REQUIRED_MEMBERS = Object.freeze({
     Object.freeze(stems.map(residualMemberId)),
   ])),
   checkbook: Object.freeze(["contracts-payments"]),
+  agency_lobbying_funding: Object.freeze(["agency-lobbying-funding"]),
   facility_history: Object.freeze(["facility-history-lookup"]),
   land_catalog: Object.freeze(["land-project-catalog", "zap-projects", "land-default"]),
   procurement: Object.freeze([
@@ -184,6 +185,10 @@ export const SERVED_PATH_TARGETS = Object.freeze({
   "data/analytics_payments.json": Object.freeze({
     group: "checkbook",
     datasetId: "contracts-payments",
+  }),
+  "data/agency_lobbying_funding_by_agency.json": Object.freeze({
+    group: "agency_lobbying_funding",
+    datasetId: "agency-lobbying-funding",
   }),
   "data/facility_history_lookup.json": Object.freeze({
     group: "facility_history",

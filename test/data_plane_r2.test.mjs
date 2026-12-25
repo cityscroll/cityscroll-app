@@ -20,8 +20,10 @@ import {
   createLocalObjectStore,
   duplicatePublishedRoutes,
   publishDatasetRelease,
+  registryDatasetSkipReason,
   rollbackDatasetRelease,
 } from "../tools/publish_data_release.mjs";
+import { buildAgencyLobbyingFunding } from "../tools/build_agency_lobbying_funding.mjs";
 
 /** Wrap a local object store as a Workers R2Bucket double for origin tests. */
 function asR2Bucket(localStore) {
@@ -521,4 +523,88 @@ test("Land publication pins the served predecessor across fresh workspaces and r
   const restored = await store.getJson("channels/staging.json");
   const restoredPointer = await store.getJson(restored.routes[activeRoute].object_key);
   assert.equal(restoredPointer.active_generation, first);
+});
+
+test("agency-lobbying-funding is promoted for R2 publication while the three name-bearing staged datasets stay internal", async (t) => {
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  const registry = JSON.parse(readFileSync(path.join(repoRoot, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
+  const byId = Object.fromEntries(registry.datasets.map((entry) => [entry.dataset_id, entry]));
+
+  const promoted = byId["agency-lobbying-funding"];
+  assert.ok(promoted, "agency-lobbying-funding entry exists");
+  assert.equal(promoted.tier, "wave4");
+  assert.equal(promoted.git_commit, false);
+  assert.notEqual(promoted.publish, false);
+  assert.deepEqual(promoted.paths, ["site/data/agency_lobbying_funding_by_agency.json"]);
+  assert.ok((promoted.owner_files || []).includes("worker/src/lib/data_plane_production_head.mjs"));
+  assert.notEqual(registryDatasetSkipReason(promoted, { rootDir: repoRoot }), "publish_disabled");
+
+  for (const internalId of ["council-expense-funding", "lobbying-filings", "lobbying-awards-index"]) {
+    const entry = byId[internalId];
+    assert.ok(entry, `${internalId} exists`);
+    assert.equal(entry.tier, "staged", internalId);
+    assert.equal(entry.git_commit, false, internalId);
+    assert.equal(entry.publish, false, internalId);
+    assert.equal(registryDatasetSkipReason(entry, { rootDir: repoRoot }), "publish_disabled", internalId);
+  }
+
+  const work = mkdtempSync(path.join(os.tmpdir(), "cityscroll-r2-agency-lobbying-"));
+  t.after(() => rmSync(work, { recursive: true, force: true }));
+  const built = buildAgencyLobbyingFunding({
+    organizations: {
+      "org-1": [{
+        report_year: "2026",
+        lobbyist_typed_targets: [{ kind: "agency", agency: { canonical_id: "parks" } }],
+        periodic_typed_targets: [],
+        lobbyist_subjects: [{ key: "procurement" }],
+        periodic_subjects: [],
+      }],
+    },
+    links: [],
+    awards: [],
+    councilRows: [{
+      agency_id: "parks",
+      fiscal_year: 2026,
+      awards: 5,
+      dollars: 5000,
+      organizations: 2,
+      median_award: 1000,
+      largest_programs: [{ program_name: "Parks", awards: 5, dollars: 5000 }],
+    }],
+    asOf: { lobbying: "2026-12-22", council_funding: "2026-12-20", awards: "2026-12-18" },
+  });
+  assert.ok(built.bytes.length < 1024 * 1024);
+
+  const outFile = path.join(work, promoted.paths[0]);
+  mkdirSync(path.dirname(outFile), { recursive: true });
+  writeFileSync(outFile, built.bytes);
+
+  const store = createLocalObjectStore(path.join(work, "store"));
+  const pub = await publishDatasetRelease({
+    datasetId: promoted.dataset_id,
+    paths: promoted.paths,
+    rootDir: work,
+    store,
+    channel: "staging",
+  });
+  assert.equal(pub.changed, true);
+
+  const env = {
+    DATA_PLANE_ENABLED: "true",
+    DATA_PLANE_CHANNEL: "staging",
+    DATA_PLANE: asR2Bucket(store),
+  };
+  const loadChannel = createChannelManifestLoader({ ttlMs: 0 });
+  const res = await handleDataPlaneRequest(
+    new Request("https://cityscroll.org/data/agency_lobbying_funding_by_agency.json"),
+    env,
+    { loadChannel },
+  );
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("x-cityscroll-data-plane"), "r2");
+  const served = await res.json();
+  assert.equal(served.schema_version, 1);
+  assert.equal(served.schema, "cityscroll.agency_lobbying_funding.v1");
+  assert.equal(served.agencies.parks.lobbying.organizations_naming_agency, 1);
+  assert.equal(served.agencies.parks.council_funding[0].awards, 5);
 });

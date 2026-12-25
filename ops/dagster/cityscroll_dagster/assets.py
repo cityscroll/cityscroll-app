@@ -135,10 +135,12 @@ WORKTREE_RETAINED_DATASET_IDS = (
     "exam-sources",
 )
 # Registered datasets this job never writes. The hosted and warehouse refresh
-# build them. Publishing from this staging tree finds no input and stops the
-# catalog, so later datasets and the source-acquisition step never run.
+# (or the separate lobbying/Council funding builds) produce them. Publishing
+# from this staging tree finds no input and stops the catalog, so later
+# datasets and the source-acquisition step never run.
 CIVIC_UNBUILT_DATASET_IDS = (
     "agency-mwbe-contract-share",
+    "agency-lobbying-funding",
 )
 R2_CATALOG = "ops/first-class-refresh/r2-data-plane-datasets.json"
 # The optional refresh builds beside the staging worktree. Its `active` link
