@@ -236,6 +236,18 @@ export function isQuietRollupSection(section) {
 }
 
 /**
+ * Count of rendered rollup sections that carry actual updates (new items,
+ * forecasts, or award candidates). Excludes quiet check-ins (heartbeat /
+ * weekly-empty) and skipped/errored watches so the email summary header
+ * matches the sections listing updates in the body.
+ */
+export function rollupUpdatedCount(sections = []) {
+  return (Array.isArray(sections) ? sections : []).filter(
+    (section) => section && !section.error && !section.skipped && !isQuietRollupSection(section),
+  ).length;
+}
+
+/**
  * TOC entries for multi-watch rollup bodies: total-new jump index per watch.
  * Each entry: { id, label, count, quiet, skipped, statusLabel }.
  */

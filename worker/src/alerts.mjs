@@ -86,6 +86,7 @@ import {
   rollupBodySections,
   digestCoverageSections,
   rollupTocEntries,
+  rollupUpdatedCount,
   rollupSectionAnchorId,
   isQuietRollupSection,
   quietRollupSectionLine,
@@ -3811,9 +3812,9 @@ export function rollupDigestHtml({
   const usd = (n) => (n == null || n === "" ? "" : "$" + Number(n).toLocaleString("en-US"));
   const cr = (id) => `https://a856-cityrecord.nyc.gov/RequestDetail/${encodeURIComponent(id)}`;
   const nTotal = Number.isFinite(Number(watchCount)) ? Number(watchCount) : sections.length;
-  const nWant = Number.isFinite(Number(wantingCount))
-    ? Number(wantingCount)
-    : sections.filter((s) => (Number(s.new) || 0) > 0 || (Number(s.forecasts) || 0) > 0 || s.action === "match" || s.action === "heartbeat" || s.action === "weekly-empty").length;
+  const nWant = wantingCount != null && Number.isFinite(Number(wantingCount))
+    ? Math.min(Number(wantingCount), rollupUpdatedCount(sections))
+    : (wantingCount === null ? 0 : rollupUpdatedCount(sections));
   const totalNew = Number.isFinite(Number(totalNewOverride))
     ? Number(totalNewOverride)
     : sections.reduce((n, s) => n + (Number(s.new) || (Array.isArray(s.freshRows) ? s.freshRows.length : 0)), 0);

@@ -12,6 +12,7 @@ import {
   rollupBodySections,
   digestCoverageSections,
   rollupTocEntries,
+  rollupUpdatedCount,
   rollupSectionAnchorId,
   isQuietRollupSection,
   quietRollupSectionLine,
@@ -123,6 +124,27 @@ test("sectionWantsSend + rollupSendDecision", () => {
   assert.equal(d.wantingCount, 2);
   assert.equal(d.totalNew, 3);
   assert.ok(d.labels.includes("construction"));
+
+  // Quiet check-ins (heartbeat / weekly-empty) may trigger sending an email,
+  // but must NOT be counted as watches with updates in the summary header.
+  assert.equal(
+    rollupUpdatedCount([
+      { action: "match", new: 9, queryLabel: "rules" },
+      { action: "match", new: 2, queryLabel: "money" },
+      { action: "heartbeat", new: 0, queryLabel: "silent daily check-in" },
+      { action: "weekly-empty", new: 0, queryLabel: "quiet weekly check-in" },
+      { action: "none", new: 0, queryLabel: "quiet daily" },
+      { skipped: "weekly", new: 0, queryLabel: "skipped weekly" },
+    ]),
+    2,
+  );
+  assert.equal(
+    rollupUpdatedCount([
+      { action: "heartbeat", new: 0, queryLabel: "only heartbeat" },
+      { action: "weekly-empty", new: 0, queryLabel: "only weekly-empty" },
+    ]),
+    0,
+  );
 });
 
 test("rollupSubject: multi-watch with matches", () => {

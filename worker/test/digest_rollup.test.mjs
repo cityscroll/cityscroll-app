@@ -634,3 +634,62 @@ test("buildDigestJobs: empty-normalizing email yields no job", () => {
     { type: "sub", key: "sub:valid", email: "valid@example.com" },
   ]);
 });
+
+test("multi-watch rollup header counts only watches with actual updates, not heartbeat check-ins", async () => {
+  const today = FIXTURE_TODAY;
+  const subsStore = {
+    "sub:u1": JSON.stringify({
+      email: "five-watch@example.com",
+      lens: "money",
+      filter: { keywords: ["construction"] },
+      freq: "daily",
+      channel: "email",
+      createdAt: today,
+    }),
+    "sub:u2": JSON.stringify({
+      email: "five-watch@example.com",
+      lens: "money",
+      filter: { keywords: ["education"] },
+      freq: "daily",
+      channel: "email",
+      createdAt: today,
+    }),
+    "sub:hb": JSON.stringify({
+      email: "five-watch@example.com",
+      lens: "money",
+      filter: { keywords: ["zzzznonexistentheartbeat"] },
+      freq: "daily",
+      channel: "email",
+      createdAt: "2026-07-01",
+    }),
+    "sub:quiet": JSON.stringify({
+      email: "five-watch@example.com",
+      lens: "money",
+      filter: { keywords: ["zzzznonexistentquiet"] },
+      freq: "daily",
+      channel: "email",
+      createdAt: today,
+    }),
+    "sub:weekly": JSON.stringify({
+      email: "five-watch@example.com",
+      lens: "meetings",
+      filter: { keywords: ["brooklyn"] },
+      freq: "weekly",
+      channel: "email",
+      createdAt: today,
+    }),
+  };
+  const { env, sentEmails } = makeEnv(subsStore, { live: true });
+  // Make sub:hb overdue for a daily heartbeat (>= 7 days since last send) while having 0 matches.
+  await env.ALERT_STATE.put("lastsent:sub:hb", "2026-07-20");
+  await withMockFetch(sentEmails, null, async () => {
+    const summary = await runAlerts(env, [], { now: FIXTURE_NOW });
+    assert.equal(summary.sentThisRun, 1);
+    assert.equal(sentEmails.length, 1);
+    const mail = sentEmails[0];
+    // 2 watches have new items; sub:hb triggered heartbeat with 0 new items.
+    // Header must say "2 of 5 watches with updates", matching the 2 non-quiet sections.
+    assert.match(mail.html, /2 of 5 watches with updates/);
+    assert.doesNotMatch(mail.html, /3 of 5 watches with updates/);
+  });
+});

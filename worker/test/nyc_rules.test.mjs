@@ -47,7 +47,8 @@ function rssItem(opts) {
   if (opts.hearing_date_1) parts.push(`<hearing_date_1>${opts.hearing_date_1}</hearing_date_1>`);
   if (opts.rule_short_summary) parts.push(`<rule_short_summary><![CDATA[${opts.rule_short_summary}]]></rule_short_summary>`);
   if (opts.content) parts.push(`<content:encoded><![CDATA[${opts.content}]]></content:encoded>`);
-  parts.push(`<wfw:commentRss>${opts.url || "https://rules.cityofnewyork.us/rule/test/"}/feed/</wfw:commentRss>`);
+  const itemUrl = opts.url || "https://rules.cityofnewyork.us/rule/test/";
+  parts.push(`<wfw:commentRss>${itemUrl.replace(/\/$/, "")}/feed/</wfw:commentRss>`);
   parts.push(`<slash:comments>${opts.commentCount || 0}</slash:comments>`);
   return `<item>${parts.join("")}</item>`;
 }
@@ -270,6 +271,151 @@ test("joinRulesToNotices marks unmatched notices and rules explicitly", () => {
   assert.equal(matched.length, 0);
   assert.equal(unmatchedNotices.length, 1);
   assert.equal(unmatchedRules.length, 1);
+});
+
+test("matchRuleToNotice rejects unrelated same-agency rules within 90 days and conflicting Health Code articles", () => {
+  const decNow = new Date("2026-12-25T14:00:00Z");
+
+  // Unrelated same-agency rule within 25 days (zero subject overlap) must not join.
+  const gasAlarmsRule = normalizeRuleItem(parseRssItems(rssFeed([rssItem({
+    title: "Natural Gas Alarms",
+    url: "https://rules.cityofnewyork.us/rule/natural-gas-alarms/",
+    pubDate: "Thu, 15 Oct 2026 12:00:00 +0000",
+    agency_name: "DOB",
+  })]))[0]);
+  const energyCodeNotice = cityRecordNotice({
+    request_id: "20261102022",
+    agency_name: "Buildings",
+    short_title: "FINAL RULE - AMENDMENTS TO RULES RELATING TO THE ENERGY CONSERVATION CODE",
+    start_date: "2026-11-10T00:00:00.000",
+  });
+  const unrelated = matchRuleToNotice(gasAlarmsRule, energyCodeNotice, decNow);
+  assert.equal(unrelated.matched, false);
+
+  // Disjoint Health Code article citations (Art. 163 vs Arts. 11/13) must not join on "Health Code".
+  const articles1113Rule = normalizeRuleItem(parseRssItems(rssFeed([rssItem({
+    title: "Amendments to Articles 11 and 13 of the NYC Health Code",
+    url: "https://rules.cityofnewyork.us/rule/amendments-to-articles-11-and-13-of-the-nyc-health-code/",
+    pubDate: "Fri, 11 Dec 2026 12:00:00 +0000",
+    agency_name: "DOHMH",
+  })]))[0]);
+  const barberNotice = cityRecordNotice({
+    request_id: "20261204003",
+    agency_name: "Health and Mental Hygiene",
+    short_title: "Proposed Amendment of New York City Health Code Article 163 regarding Barber Shops.",
+    start_date: "2026-12-11T00:00:00.000",
+  });
+  const conflicting = matchRuleToNotice(articles1113Rule, barberNotice, decNow);
+  assert.equal(conflicting.matched, false);
+  assert.match(conflicting.basis, /conflicting article/i);
+});
+
+test("joinRulesToNotices keeps same-day DOHMH Barber Shops and Tuberculosis rules aligned regardless of RSS order", () => {
+  const decNow = new Date("2026-12-25T14:00:00Z");
+  // Articles 11/13 appears BEFORE Barber Shops in the RSS feed while Barber Shops
+  // appears BEFORE Tuberculosis in City Record notices — ranked best-first matching
+  // must never swap their comment links.
+  const rules = parseRssItems(rssFeed([
+    rssItem({
+      title: "Amendments to Articles 11 and 13 of the NYC Health Code",
+      url: "https://rules.cityofnewyork.us/rule/amendments-to-articles-11-and-13-of-the-nyc-health-code/",
+      pubDate: "Fri, 11 Dec 2026 12:00:00 +0000",
+      agency_name: "DOHMH",
+      comment_by_date: "20270115",
+    }),
+    rssItem({
+      title: "Amendment of Rules Relating to Barber Shops",
+      url: "https://rules.cityofnewyork.us/rule/amendment-of-rules-relating-to-barber-shops/",
+      pubDate: "Fri, 11 Dec 2026 12:00:00 +0000",
+      agency_name: "DOHMH",
+      comment_by_date: "20270120",
+    }),
+  ])).map(normalizeRuleItem);
+
+  const notices = [
+    cityRecordNotice({
+      request_id: "20261204003",
+      agency_name: "Health and Mental Hygiene",
+      short_title: "Proposed Amendment of New York City Health Code Article 163 regarding Barber Shops.",
+      start_date: "2026-12-11T00:00:00.000",
+      type: "Public Hearings",
+    }),
+    cityRecordNotice({
+      request_id: "20261203022",
+      agency_name: "Health and Mental Hygiene",
+      short_title: "Notice Of Public Hearing and Opportunity to Comment on Proposed Amendments to Articles 11 And 13 of the New York City Health Code Regarding Tuberculosis",
+      start_date: "2026-12-11T00:00:00.000",
+      type: "Public Hearings",
+    }),
+  ];
+
+  const { matched, unmatchedNotices, unmatchedRules } = joinRulesToNotices(rules, notices, decNow);
+  assert.equal(matched.length, 2);
+  assert.equal(unmatchedNotices.length, 0);
+  assert.equal(unmatchedRules.length, 0);
+
+  const barber = matched.find((m) => m.city_record.request_id === "20261204003");
+  const tb = matched.find((m) => m.city_record.request_id === "20261203022");
+  assert.equal(barber.rule.url, "https://rules.cityofnewyork.us/rule/amendment-of-rules-relating-to-barber-shops/");
+  assert.equal(barber.rule.comment_url, "https://rules.cityofnewyork.us/rule/amendment-of-rules-relating-to-barber-shops/");
+  assert.equal(tb.rule.url, "https://rules.cityofnewyork.us/rule/amendments-to-articles-11-and-13-of-the-nyc-health-code/");
+  assert.equal(tb.rule.comment_url, "https://rules.cityofnewyork.us/rule/amendments-to-articles-11-and-13-of-the-nyc-health-code/");
+});
+
+test("buildRuleView does not attach unrelated HPD Natural Gas Detectors RSS item to rental-voucher rulemaking", async () => {
+  const decNow = new Date("2026-12-25T14:00:00Z");
+  const rss = rssFeed([
+    rssItem({
+      title: "Natural Gas Detectors",
+      url: "https://rules.cityofnewyork.us/rule/hpd-proposed-rule-amendments-regarding-natural-gas-detectors/",
+      pubDate: "Tue, 22 Dec 2026 14:32:11 +0000",
+      agency_name: "HPD",
+      rule_status: "1",
+      rule_adoption_date: "20270101",
+    }),
+    rssItem({
+      title: "New City Housing Assistance Program for Families and Individuals",
+      url: "https://rules.cityofnewyork.us/rule/hpd-proposed-rule-city-housing-assistance-program/",
+      pubDate: "Wed, 30 Sep 2026 12:00:00 +0000",
+      agency_name: "HPD",
+      rule_status: "1",
+      rule_adoption_date: "20261227",
+    }),
+  ]);
+  const crRows = [
+    cityRecordNotice({
+      request_id: "20261118025",
+      agency_name: "Housing Preservation and Development",
+      short_title: "Notice of Adoption of rules relating to the establishment of requirements to implement a new rental assistance voucher program for families and individuals",
+      start_date: "2026-11-27T00:00:00.000",
+      type: "Notice",
+    }),
+    cityRecordNotice({
+      request_id: "20260929023",
+      agency_name: "Housing Preservation and Development",
+      short_title: "Proposed Rule - City Housing Assistance Program",
+      start_date: "2026-10-01T00:00:00.000",
+      type: "Public Hearings",
+    }),
+  ];
+
+  const view = await buildRuleView(multiSourceFetch(rss, crRows), decNow);
+  const proposal = view.rules.find((r) => r.request_id === "20260929023");
+  const adoption = view.rules.find((r) => r.request_id === "20261118025");
+  assert.equal(
+    proposal.nyc_rules?.url,
+    "https://rules.cityofnewyork.us/rule/hpd-proposed-rule-city-housing-assistance-program/",
+  );
+  assert.notEqual(
+    adoption.nyc_rules?.url,
+    "https://rules.cityofnewyork.us/rule/hpd-proposed-rule-amendments-regarding-natural-gas-detectors/",
+  );
+  const voucherRm = view.rulemakings.find((rm) => rm.rulemaking_id === adoption.rulemaking_subject_ref);
+  assert.ok(voucherRm);
+  assert.equal(
+    voucherRm.nyc_rules?.url,
+    "https://rules.cityofnewyork.us/rule/hpd-proposed-rule-city-housing-assistance-program/",
+  );
 });
 
 // ---------------------------------------------------------------------------
