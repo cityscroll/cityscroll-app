@@ -940,25 +940,21 @@ function sameReaderLeavesNoMoreUnread(row, reading) {
 
 function evictExtraction(state, extraction, evicted) {
   if (!extraction?.extraction_key) return;
-  const sha256 = extraction.extraction_key.sha256;
   const keyString = extractionKeyString(extraction.extraction_key);
   if (state.extractions?.get(keyString) === extraction) state.extractions.delete(keyString);
-  const unfinished = Boolean(sha256 && state.unfinished?.get(sha256) === extraction);
-  if (unfinished) state.unfinished.delete(sha256);
   const projectionKey = navigatorDocumentFactsProjectionKey(extraction.extraction_key);
   if (state.fact_projections?.delete) state.fact_projections.delete(projectionKey);
   evicted?.push(Object.freeze({
     extraction_key: extraction.extraction_key,
     projection_cache_key: projectionKey,
-    unfinished,
   }));
 }
 
 /**
  * The newest cached reading of these bytes, preferring one already made under
  * the current rules. With none, a rules change may use the last unfinished read
- * of the file. A same-reader read that leaves more pages unread is not used,
- * and is evicted from the cache so a fetched read is taken fresh.
+ * of the file. A same-reader completed read that leaves more pages unread is not
+ * used, and is evicted from the cache so a fetched read is taken fresh.
  */
 function cachedExtractionForRow(state, row, sha256, { rulesVersion, reason, evicted }) {
   const count = (pages) => pages?.length ?? 0;
@@ -980,11 +976,7 @@ function cachedExtractionForRow(state, row, sha256, { rulesVersion, reason, evic
   }
   const unfinished = reason === "rules_version" ? state.unfinished?.get(sha256) : null;
   if (!unfinished) return null;
-  if (!sameReaderLeavesNoMoreUnread(row, unfinished)) {
-    evictExtraction(state, unfinished, evicted);
-    return null;
-  }
-  return unfinished;
+  return sameReaderLeavesNoMoreUnread(row, unfinished) ? unfinished : null;
 }
 
 function documentSourceFor(url) {

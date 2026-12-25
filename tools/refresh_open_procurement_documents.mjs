@@ -1266,8 +1266,13 @@ export async function refreshOpenProcurementDocuments({
     if (!result.reread.length) continue;
     rereadRows.push(...result.reread);
     observedShards.set(shardId, result.shard);
-    // A row left as published keeps its place in the work index too.
-    for (const item of result.left) retained.push({ rfp_id: item.rfp_id, document_id: item.document_id, sha256: item.sha256, acquired_at: item.acquired_at });
+    // Every row of the replaced shard that was not read again keeps its place in the work index.
+    const rfpId = String(result.shard.subject?.rfp_id ?? shardId);
+    const rereadKeys = new Set(result.reread.map((item) => `${item.rfp_id}:${item.document_id}`));
+    for (const row of result.shard.rows) {
+      if (rereadKeys.has(`${rfpId}:${row.document_id}`)) continue;
+      retained.push({ rfp_id: rfpId, document_id: row.document_id, sha256: row.sha256 ?? null, acquired_at: row.acquired_at ?? null });
+    }
   }
 
   for (const item of evictedReadings) {
@@ -1276,7 +1281,6 @@ export async function refreshOpenProcurementDocuments({
     if (!digest) continue;
     const keyDigest = sha256Hex(JSON.stringify(key));
     rmSync(path.join(extractionDir, `${digest}--${keyDigest}.json`), { force: true });
-    if (item.unfinished) rmSync(path.join(unfinishedDir, `${digest}.json`), { force: true });
     rmSync(path.join(readingDir, `${sha256Hex(item.projection_cache_key)}.json`), { force: true });
   }
 

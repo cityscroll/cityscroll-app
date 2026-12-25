@@ -2697,6 +2697,80 @@ test("a file with scanned pages still unread is read again from its last read wh
   }
 });
 
+test("a row of a shard read again for stale rules keeps its work-index entry when the cache is gone", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-reread-work-"));
+  try {
+    const requestId = "20261299882";
+    const siteDataDir = path.join(root, "site-data");
+    const stagingDir = path.join(root, "staging");
+    const listingsPath = path.join(root, "listings.json");
+    const rfxDumpPath = path.join(root, "rfxData.js");
+    const docs = [
+      {
+        id: "950001",
+        label: "Scope booklet",
+        bytes: Buffer.from("%PDF-1.4\n% stale scope\n%%EOF\n"),
+        text: "SCOPE OF WORK\nThe contractor shall replace the roof membrane at the Queens garage, including flashing and drains.",
+      },
+      {
+        id: "950002",
+        label: "Scope booklet two",
+        bytes: Buffer.from("%PDF-1.4\n% current scope\n%%EOF\n"),
+        text: "SCOPE OF WORK\nThe contractor shall replace the boiler at the Bronx school, including piping and valves.",
+      },
+    ];
+    writeFileSync(rfxDumpPath, rfxDump([
+      ["53011", "053011", "Construction", "Construction Services", "85027B5311", "Garage roof", "Department of Education", "Released", "12/01/2026", "01/20/2027 2:00:00 PM"],
+    ]));
+    const urlFor = (doc) => `https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=${requestId}&documentId=${doc.id}`;
+    const run = (listed) => {
+      writeFileSync(listingsPath, JSON.stringify({
+        notices: listed.length
+          ? [availableNotice(requestId, {
+            rfp_id: null,
+            files: listed.map((doc) => ({ document_id: doc.id, name: doc.label, official_url: urlFor(doc) })),
+          }, "city_record_online")]
+          : [],
+      }));
+      return refreshOpenProcurementDocuments({
+        listingsPath,
+        siteDataDir,
+        stagingDir,
+        summaryOut: path.join(root, "summary.json"),
+        rfxDumpPath,
+        pauseMs: 0,
+        pdfLibraryVersion: "test-pdf 1.0",
+        nowIso: () => "2026-12-20T15:00:00.000Z",
+        httpGet: async (url) => {
+          const doc = docs.find((item) => String(url).endsWith(`documentId=${item.id}`));
+          return { ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: doc.bytes };
+        },
+        extractor: async (bytes) => pdfPages(docs.find((item) => item.bytes.equals(Buffer.from(bytes))).text),
+      });
+    };
+    const work = () => JSON.parse(readFileSync(path.join(siteDataDir, "procurement_documents/work.json"), "utf8"));
+    await run(docs);
+    const published = work();
+    const staleEntry = published.entries.find((entry) => entry.document_id === docs[0].id);
+    const currentEntry = published.entries.find((entry) => entry.document_id === docs[1].id);
+    assert.ok(staleEntry && currentEntry, JSON.stringify(published));
+
+    rewritePublishedShard(siteDataDir, (shard) => {
+      const staleRow = shard.rows.find((row) => row.document_id === docs[0].id);
+      staleRow.extraction_key.rules_version = "navigator_rfx_document_facts.v4";
+      staleRow.events = [];
+    });
+    rmSync(stagingDir, { recursive: true, force: true });
+    const summary = await run([]);
+    assert.equal(summary.rows_reread_from_fetch, 1);
+    const after = work();
+    assert.deepEqual(after.entries.find((entry) => entry.document_id === docs[1].id), currentEntry);
+    assert.equal(after.abstentions.some((entry) => entry.document_id === docs[1].id), false);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("the replay reads a release again from its files, then from the cache alone, and passes when both agree", async () => {
   const { replayProcurementDocumentReread } = await import("../tools/replay_procurement_document_reread.mjs");
   const root = mkdtempSync(path.join(tmpdir(), "refresh-reread-replay-"));
