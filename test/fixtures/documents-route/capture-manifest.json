@@ -1,0 +1,49 @@
+{
+  "schema": "cityscroll.documents_route_capture_manifest.v1",
+  "revision": "74565ada69a4910ffef8aa5d7338374ab7d4f298",
+  "vintage": "fixture-1",
+  "captures": [
+    {
+      "route": "/browse/documents/",
+      "viewport": "1280x900",
+      "assertion": "landing shows release counts, downloads and the other record tabs",
+      "render_hash": "f932531b2e67eb152773ba08e4b75060445d57b0617c5b368b581da839f87d5d"
+    },
+    {
+      "route": "/browse/documents/?q=conformance",
+      "viewport": "1280x900",
+      "assertion": "search groups 133 matching pages by document and shows the first 20",
+      "render_hash": "3738bd899e8b68669bab026ceb9b525dbe432cea82b973884cc3a2ef677c1725"
+    },
+    {
+      "route": "/browse/documents/?q=conformance&release=fixture-1&doc=99328947401ac206875e75fc08590e4081a0810d0074fe11cfa7d086d55113ba&page=1",
+      "viewport": "1280x900",
+      "assertion": "preview shows the cited page, its stable link and its source",
+      "render_hash": "1cd3166b306e0c71ebb6b0419dce7fe6e95b676aa9ff7e7953a2b37a50b6dd37"
+    },
+    {
+      "route": "/browse/documents/?q=tiger",
+      "viewport": "1280x900",
+      "assertion": "a match from a scanned page is marked machine-read",
+      "render_hash": "6558ab740b0ea8803c2c4d491e85dd2493cd725d446d7ce3339b9bf6877202fd"
+    },
+    {
+      "route": "/browse/documents/",
+      "viewport": "1280x900",
+      "assertion": "with no release served the page says so and lists nothing",
+      "render_hash": "e2c0c415afffff2a40fd7916efaeea7853350a6b3e399c892ba99cd40d989bce"
+    },
+    {
+      "route": "/browse/documents/?q=conformance&family=registers",
+      "viewport": "360x740",
+      "assertion": "narrow layout keeps a scoped search within the screen with tappable controls",
+      "render_hash": "ff7da79840d1ed3e2aeb65df0beba9dbd362446dc8c9216b131bf90bec14b9c2"
+    },
+    {
+      "route": "/browse/documents/?q=conformance&family=registers (page open)",
+      "viewport": "360x740",
+      "assertion": "narrow preview fits the screen and offers no link for a withheld original",
+      "render_hash": "2dfd2d6740c873add2191b5e63897c8b8328a7dd92d56c84e74a3492aeb366c8"
+    }
+  ]
+}

@@ -145,6 +145,11 @@ export const BROWSE_OBJECTS = Object.freeze({
     label: EXAMS_SURFACE.label,
     description: EXAMS_SURFACE.description,
   }),
+  documents: Object.freeze({
+    route: "/browse/documents/",
+    label: "Documents",
+    description: "Search the pages of public documents, open a cited page with its source, and download the text.",
+  }),
   "lobbying-awards": Object.freeze({
     route: "/browse/lobbying-awards/",
     label: "Lobbying and awards",

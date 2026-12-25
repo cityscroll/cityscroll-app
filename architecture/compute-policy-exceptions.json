@@ -580,7 +580,7 @@
       },
       "evidence_digest": "1e53726b32a4db31dabf84a36eca3e3d10b1c9b62fa42e3fc20082a4cac84ed7",
       "expires_at": "2027-12-31",
-      "code_digest": "798bb7231e46b90ccc3e17ad251b345d6ebdccb00b0d172ec8608cf87e4b0e51"
+      "code_digest": "956b80d88ad3c22c3a6d35a042ce7e982bbe1a55d61ea092c26e94d417683828"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3950,7 +3950,7 @@
         }
       },
       "evidence_digest": "c08d1746e243b75dbd6e106feb3769b9dc636f336d0043e59008294816538dc5",
-      "code_digest": "42391b823ffc81357f4c6d5beb8a47a76e5122f392c07f5d14ea5afb163a18f9",
+      "code_digest": "5f125b5c4c11dec7d9ede3d01238e2585680d58b4b4991cfcf3dc94a80f5fb45",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -6652,7 +6652,7 @@
       },
       "evidence_digest": "62c594ca12bc7eb42001ebb1ddda28b4f37274068d0fb3af56236d99c9af945c",
       "expires_at": "2027-06-30",
-      "code_digest": "c134df6b1ac5b64f3fa359c160f4cfdcc5e046991eee61a09c8589cd10eb81c7"
+      "code_digest": "814fa13bea07da91e39d12cacd220138e08880de34019237fc3cc462f452a92a"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8014,7 +8014,7 @@
         }
       },
       "evidence_digest": "b035a77f979f7772b4d9761163d4f5e463745e7ef7d554bbfc450fab3d6d1c6a",
-      "code_digest": "cd11524fc75afbdc36f7cc81727a5e6b5231d6daefc02c98b413a7cccf8b2d53",
+      "code_digest": "90baa24348b438a61771f3525c93afe0af2b61452db9802d11cd6b2d64d568d5",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -8060,7 +8060,7 @@
         }
       },
       "evidence_digest": "e5513e46807e852471b23dfb80fcdfe5e864269735db5e6069cddf13169e8971",
-      "code_digest": "8cfc71ca40603bdf1b34ab965b81627f77d020cc849897432b162f786950eefb",
+      "code_digest": "f1db8e8e07e10eab02d687580fdba8178f23053273919e6c6bedf8233eae12c5",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -8302,6 +8302,244 @@
       "evidence_digest": "f4a2b6d3a13113f73a5d35b9e463f5db3bc986d4c037326fd7ef8c78509ba473",
       "expires_at": "2027-12-31",
       "code_digest": "9c372366822d74da55b2106a678a14680458e89178850f60a4f4c408ca640015"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/build_primary_documents.mjs",
+      "symbol": "buildDocumentCorpusDocument",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_documents": 1,
+        "max_cards": 6,
+        "unit": "one Data Hub shell document per build, with the six record-family cards of an empty Browse directory"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Build the pre-rendered Documents route once per document build. It renders the Browse directory with no collection payloads, so the imported directory helpers loop only over the fixed list of six record families, then swaps that directory for the Documents landing by exact string.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/corpus-hub.test.mjs",
+        "sampling": "Five timed calls after three warm-up calls on the tracked site shell.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "40a9672bde12665ef52569b70053932913c4ab686b1020d2df1b7433bdbe06fe",
+          "revisions": {
+            "caller": "documents-route"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 98288,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.483375,
+            0.779708,
+            0.41275,
+            0.422791,
+            0.483042
+          ],
+          "median": 0.483042
+        }
+      },
+      "evidence_digest": "bcfbf2b5057fc593cc2053903a81f427772c15867a0fb70798f61bce8d63b81c",
+      "expires_at": "2027-12-31",
+      "code_digest": "25f5f47f221a17b0f94234624a8240cffab6ec8637c938f10798c85bf15b98b8"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/document_corpus_view.mjs",
+      "symbol": "flattenMatches",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_pages": 50,
+        "unit": "matched pages in one search read (the read's largest page size)"
+      },
+      "budget": {
+        "value": 1,
+        "unit": "ms"
+      },
+      "rationale": "List the matched pages of one search read in reading order. A read returns at most 50 pages grouped by document, so the two loops together visit each returned page once.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/corpus-hub.test.mjs",
+        "sampling": "Five timed calls after three warm-up calls on a 50-page search read of the fixture release.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "4a2e06c7dcadcd7ef9b3da25f7c3f53cfab82317ac99ab07d78bd225b4162f2a",
+          "revisions": {
+            "caller": "documents-route"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 101520,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.010459,
+            0.00975,
+            0.009583,
+            0.0095,
+            0.009625
+          ],
+          "median": 0.009625
+        }
+      },
+      "evidence_digest": "4466e8a43e520a1dfb44ba0959d27517794e5ea3af0e85fd77e7bcc86b8d22f6",
+      "expires_at": "2027-12-31",
+      "code_digest": "f94131188ae984e4ffb3446b455989d861b7a911b2e6952c5f746c36b2f74e1d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/document_corpus_view.mjs",
+      "symbol": "renderResultGroups",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_pages": 50,
+        "max_links_per_document": 100,
+        "unit": "matched pages in one search read, with each document's record links"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "Render one search read as grouped results. A read returns at most 50 pages and each document carries at most 100 record links, so the inner loops are bounded by the read, not by the collection.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/corpus-hub.test.mjs",
+        "sampling": "Five timed calls after three warm-up calls on a 50-page search read of the fixture release.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "4a2e06c7dcadcd7ef9b3da25f7c3f53cfab82317ac99ab07d78bd225b4162f2a",
+          "revisions": {
+            "caller": "documents-route"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 108944,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.189542,
+            0.167625,
+            0.13,
+            0.148625,
+            0.375625
+          ],
+          "median": 0.167625
+        }
+      },
+      "evidence_digest": "90caf2b529664143777205a2c39bd00cbd5c8a3a8a84b982670be15c672ed793",
+      "expires_at": "2027-12-31",
+      "code_digest": "31eaa4f4818c20c9d00a431a9b81df9d1d02a06e05914410e92ffd8a3d7c6068"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/document_corpus_view.mjs",
+      "symbol": "renderCorpusDownloads",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_files": 2048,
+        "unit": "files in one release's checksum list (the release contract's export limit)"
+      },
+      "budget": {
+        "value": 10,
+        "unit": "ms"
+      },
+      "rationale": "Render the ready-made files of one release. The release contract caps a manifest at 2048 exports and the page lists at most 60 per scope, so the per-file checks run once over a bounded list.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/corpus-hub.test.mjs",
+        "sampling": "Five timed calls after three warm-up calls on a 2048-file checksum list generated from the fixture release's month files.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "00f89a533dc15ada1c94385af953cb52d3769063b4d10de47339aa7b2bcc4c49",
+          "revisions": {
+            "caller": "documents-route"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 125376,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            1.092834,
+            1.0975,
+            1.081708,
+            1.06525,
+            1.062375
+          ],
+          "median": 1.081708
+        }
+      },
+      "evidence_digest": "f3621a9e8027e25ba03e30de3fc9b76bc034e038512a12af39a408dfeb80e15c",
+      "expires_at": "2027-12-31",
+      "code_digest": "605e629522e0cd283618623dbb1ab391370cfe005724777462f7ccd40843098d"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/document_corpus_view.mjs",
+      "symbol": "advanceFilteredExport",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_pages": 2000,
+        "max_batch": 6,
+        "unit": "matching pages in one filtered download, read in batches of six"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Build one filtered download in the browser. The job refuses more than 2000 pages or 32 MB, lists matches 50 at a time and reads pages six at a time, so every loop is bounded by those limits. Time is dominated by the reads, which the measurement includes through the in-memory fixture release.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/corpus-hub.test.mjs",
+        "sampling": "Five timed runs after three warm-up runs of a complete 133-page download across three listing reads of the fixture release.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "eacf072584dc994505029424ac210b2f338b2e00886198074ca222a179eefc4b",
+          "revisions": {
+            "caller": "documents-route"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 143776,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            10.404292,
+            8.389709,
+            7.883167,
+            7.53975,
+            7.4125
+          ],
+          "median": 7.883167
+        }
+      },
+      "evidence_digest": "93b92a9cd43989268c065b27175d4c82ae69e396da62cf626c0e02166b4c77cc",
+      "expires_at": "2027-12-31",
+      "code_digest": "d2ec4471cbac58b45213691411ef8b02f3fef868619f47aa778a1f9b3c69abe7"
     }
   ]
 }

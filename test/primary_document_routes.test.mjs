@@ -1162,6 +1162,7 @@ test("Browse landing and every bounded child are exact build outputs with useful
     ].map((id) => `/site/consultations/${id}/index.html`),
     "/site/search/index.html",
     "/site/browse/index.html",
+    "/site/browse/documents/index.html",
     "/site/browse/exams/index.html",
     ...Object.keys(BROWSE_CONCEPTS).map((kind) => `/site/browse/${kind}/index.html`),
     ...Object.keys(BROWSE_FACETS).map((facet) => `/site/browse/${facet}/index.html`),
