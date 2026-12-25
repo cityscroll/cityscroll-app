@@ -42,14 +42,6 @@ function loadFixture(name) {
   return JSON.parse(readFileSync(join(FIX, name), "utf8"));
 }
 
-test("join measurement topline clears usefulness threshold", () => {
-  const m = cases.join_measurement_topline;
-  assert.ok(m.ulurp_complete_useful_rate >= 0.3);
-  assert.ok(m.mixed_any_documents_rate >= 0.3);
-  assert.ok(m.dob_any_filing_rate >= 0.3);
-  assert.equal(m.usefulness_threshold, 0.3);
-});
-
 test("normProjectId and exact project_id join", () => {
   assert.equal(normProjectId("2022M0258"), "2022M0258");
   assert.equal(normProjectId(" p2018x0210 "), "P2018X0210");

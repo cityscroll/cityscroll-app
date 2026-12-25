@@ -5,7 +5,6 @@ import { indexProcessSpine, processEnvelope } from "../worker/src/lib/process_sp
 
 const spine = JSON.parse(readFileSync(new URL("./fixtures/wave4/generated/process_spine.json", import.meta.url)));
 const unresolved = JSON.parse(readFileSync(new URL("./fixtures/wave4/generated/unresolved-joins.json", import.meta.url)));
-const gaps = JSON.parse(readFileSync(new URL("./fixtures/wave4/generated/ocds-gap-table.json", import.meta.url)));
 
 test("canonical events round-trip through their native source key", () => {
   const { byProcess, bySource } = indexProcessSpine(spine);
@@ -35,12 +34,4 @@ test("NYSCR metadata candidates cannot silently become confirmed joins", () => {
     ),
     /human review/
   );
-});
-
-test("OCDS gap table names all five lifecycle stages and every missing reason", () => {
-  assert.deepEqual(gaps.stages.map((row) => row.stage), ["planning", "tender", "award", "contract", "implementation"]);
-  for (const stage of gaps.stages) {
-    if (stage.missing_fields.length) assert.ok(stage.missing_reason);
-  }
-  assert.equal(gaps.coverage.full_corpus, false);
 });

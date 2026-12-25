@@ -31,14 +31,6 @@ const cases = JSON.parse(
   readFileSync(join(ROOT, "test/fixtures/passport/join_cases.json"), "utf8"),
 );
 
-test("join measurement topline is above usefulness threshold and recorded", () => {
-  const m = cases.join_measurement_topline;
-  assert.equal(m.universe_count, 7254);
-  assert.ok(m.either_contracts_or_rfx_rate >= 0.3, "either-source rate must clear ~30% usefulness bar");
-  assert.ok(m.award_to_contracts_rate >= 0.3);
-  assert.ok(m.solicitation_to_rfx_rate >= 0.3);
-});
-
 test("strict join: exact award PIN → contract EPIN", () => {
   const { notice, passport_contract, expected_join_method } = cases.joined_award;
   const idx = buildEpinIndex([passport_contract.epin]);

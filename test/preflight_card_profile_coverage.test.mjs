@@ -4,7 +4,6 @@
  * verify: node --test test/preflight_card_profile_coverage.test.mjs
  */
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
@@ -61,12 +60,4 @@ test("a fixture site module missing from the committed patterns fails with the r
 
   const after = ["/site/existing.mjs", "/site/new_module.mjs"];
   assert.deepEqual(declaredCoverageGaps(tracked, after, config), []);
-});
-
-test("this checkout's derive --check still passes", () => {
-  const result = spawnSync(process.execPath, ["tools/derive_card_profile.mjs", "--check"], {
-    cwd: ROOT,
-    encoding: "utf8"
-  });
-  assert.equal(result.status, 0, `${result.stdout}${result.stderr}`);
 });

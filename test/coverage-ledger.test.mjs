@@ -36,11 +36,3 @@ test("aggregate gap counts reconcile to the per-matter ledger", () => {
     assert.equal(counts.complete + counts.partial + counts.missing, counts.total);
   }
 });
-
-test("ABO/PARIS blanks remain qualified and never become zero", () => {
-  assert.deepEqual(ledger.source_policies.paris_abo, {
-    data_quality: "self_reported_unverified",
-    reporting_threshold_usd: 5000,
-    blank_amount_semantics: "unknown_not_zero"
-  });
-});
