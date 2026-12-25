@@ -2753,6 +2753,84 @@ test("a file with scanned pages still unread is read again from its last read wh
   }
 });
 
+test("a row whose OCR-applied pages are stale is not fetched when OCR cannot run", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-reread-applied-ocr-"));
+  try {
+    const { run, row, siteDataDir, stagingDir, listingsPath } = scannedRefreshFixture(root);
+    await run({ enableOcr: true, ocrPageImpl: scannedPageText });
+    assert.deepEqual(row().ocr_applied_pages, [1, 2, 3]);
+    rewritePublishedShard(siteDataDir, (shard) => {
+      shard.rows[0].extraction_key.rules_version = "navigator_rfx_document_facts.v4";
+      shard.rows[0].extraction_key.extractor = "an earlier reader";
+      shard.rows[0].events = [];
+    });
+    rmSync(stagingDir, { recursive: true, force: true });
+    writeFileSync(listingsPath, JSON.stringify({ notices: [] }));
+    const published = row();
+    let downloads = 0;
+    const pdfBytes = Buffer.from("%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF\n");
+    const held = await run({
+      httpGet: async (url) => {
+        downloads += 1;
+        return { ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: pdfBytes };
+      },
+    });
+    assert.equal(downloads, 0);
+    assert.deepEqual(row(), published);
+    assert.deepEqual(
+      [held.rows_reread_from_fetch, held.rows_reread_from_cache, held.rows_left_unread_reasons],
+      [0, 0, { "rules_version:ocr_not_run": 1 }],
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a re-read refused for losing an OCR-applied page is fetched again once OCR reads it", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-reread-applied-ocr-retry-"));
+  try {
+    const { run, row, siteDataDir, stagingDir, listingsPath } = scannedRefreshFixture(root);
+    await run({ enableOcr: true, ocrPageImpl: scannedPageText });
+    assert.deepEqual(row().ocr_applied_pages, [1, 2, 3]);
+    rewritePublishedShard(siteDataDir, (shard) => {
+      shard.rows[0].extraction_key.rules_version = "navigator_rfx_document_facts.v4";
+      shard.rows[0].extraction_key.extractor = "an earlier reader";
+      shard.rows[0].events = [];
+    });
+    rmSync(stagingDir, { recursive: true, force: true });
+    writeFileSync(listingsPath, JSON.stringify({ notices: [] }));
+    const published = row();
+    const pdfBytes = Buffer.from("%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF\n");
+    let downloads = 0;
+    const httpGet = async (url) => {
+      downloads += 1;
+      return { ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: pdfBytes };
+    };
+    const partial = await run({
+      enableOcr: true,
+      httpGet,
+      ocrPageImpl: (page) => {
+        if (page.pageNumber === 1) throw new Error("timeout");
+        return scannedPageText(page);
+      },
+    });
+    assert.equal(downloads, 1);
+    assert.deepEqual(row(), published);
+    assert.deepEqual(
+      [partial.rows_reread_from_fetch, partial.rows_reread_from_cache, partial.rows_left_unread_reasons],
+      [0, 0, { "rules_version:ocr_regression": 1 }],
+    );
+
+    const complete = await run({ enableOcr: true, ocrPageImpl: scannedPageText, httpGet });
+    assert.equal(downloads, 2);
+    assert.deepEqual([complete.rows_reread_from_fetch, complete.rows_left_unread], [1, 0]);
+    assert.deepEqual([row().ocr_required_pages, row().ocr_applied_pages], [[], [1, 2, 3]]);
+    assert.ok(row().facts.some((fact) => fact.id === "mwbe-participation-goal"));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("a row of a shard read again for stale rules keeps its work-index entry when the cache is gone", async () => {
   const root = mkdtempSync(path.join(tmpdir(), "refresh-reread-work-"));
   try {
@@ -2819,6 +2897,8 @@ test("a row of a shard read again for stale rules keeps its work-index entry whe
     rmSync(stagingDir, { recursive: true, force: true });
     const summary = await run([]);
     assert.equal(summary.rows_reread_from_fetch, 1);
+    assert.equal(summary.retained_documents, 0);
+    assert.deepEqual(summary.retained, []);
     const after = work();
     assert.deepEqual(after.entries.find((entry) => entry.document_id === docs[1].id), currentEntry);
     assert.equal(after.abstentions.some((entry) => entry.document_id === docs[1].id), false);

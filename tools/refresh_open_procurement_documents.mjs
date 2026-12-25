@@ -754,8 +754,13 @@ export function stageMergedProcurementPublication({
   cost = null,
   workIndex = null,
   retainedDocuments = [],
+  workIndexRetainedKeys = new Set(),
 } = {}) {
   const retainedDocumentKeys = new Set((retainedDocuments || []).map((item) => `${item.rfp_id}:${item.document_id}`));
+  const retainedWorkKeys = workIndexRetainedKeys instanceof Set
+    ? workIndexRetainedKeys
+    : new Set(workIndexRetainedKeys || []);
+  const workDocumentKeys = new Set([...retainedDocumentKeys, ...retainedWorkKeys]);
   const retainedIdsFor = (rfpId) => new Set(
     (retainedDocuments || []).filter((item) => String(item.rfp_id) === String(rfpId)).map((item) => String(item.document_id)),
   );
@@ -902,10 +907,10 @@ export function stageMergedProcurementPublication({
   let publishedWork = null;
   if (workIndex) {
     const freshAbstentions = (workIndex.index.abstentions || []).filter((item) => {
-      const retainedDoc = retainedDocumentKeys.has(`${item.rfp_id}:${item.document_id}`);
+      const retainedDoc = workDocumentKeys.has(`${item.rfp_id}:${item.document_id}`);
       return !(retainedDoc && item.reason === "missing_bytes");
     });
-    const carried = carryPriorWork(existing?.workIndex, priorWorkShardIds, mergedShards, workIndex.index, retainedDocumentKeys);
+    const carried = carryPriorWork(existing?.workIndex, priorWorkShardIds, mergedShards, workIndex.index, workDocumentKeys);
     const workChanged = carried.entries.length || carried.abstentions.length
       || freshAbstentions.length !== (workIndex.index.abstentions || []).length;
     publishedWork = workChanged
@@ -1030,6 +1035,7 @@ export async function refreshOpenProcurementDocuments({
   const observedShards = new Map();
   const failures = [];
   const retained = [];
+  const workIndexRetainedKeys = new Set();
   const shardsKept = { fetch_failure: 0, ocr_regression: 0 };
   let documentsVerified = 0;
   const admitObservedShard = (shardId, shard) => {
@@ -1270,7 +1276,7 @@ export async function refreshOpenProcurementDocuments({
     const rereadKeys = new Set(result.reread.map((item) => `${item.rfp_id}:${item.document_id}`));
     for (const row of result.shard.rows) {
       if (rereadKeys.has(`${rfpId}:${row.document_id}`)) continue;
-      retained.push({ rfp_id: rfpId, document_id: row.document_id, sha256: row.sha256 ?? null, acquired_at: row.acquired_at ?? null });
+      workIndexRetainedKeys.add(`${rfpId}:${row.document_id}`);
     }
   }
 
@@ -1310,7 +1316,7 @@ export async function refreshOpenProcurementDocuments({
     extractions: [...state.extractions.values()],
     failures,
     generatedAt,
-    retainedDocumentKeys,
+    retainedDocumentKeys: new Set([...retainedDocumentKeys, ...workIndexRetainedKeys]),
   });
   const staged = stageMergedProcurementPublication({
     existingSiteDataDir: previousSiteDataDir,
@@ -1321,6 +1327,7 @@ export async function refreshOpenProcurementDocuments({
     cost: { model_calls: tier2ModelCalls, ocr_pages: ocrPagesRun },
     workIndex,
     retainedDocuments: retained,
+    workIndexRetainedKeys,
   });
 
   const published = publishProcurementDocuments({

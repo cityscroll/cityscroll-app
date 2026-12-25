@@ -926,11 +926,14 @@ export function publishedRowRereadReason(row, { rulesVersion } = {}) {
 }
 
 /**
- * A read by the row's own extractor may not leave more pages unread, or fewer
- * pages OCR read, than the published row. Two readers do not flag the same
- * pages as scanned, so counts from different extractors are not compared.
+ * A read may not leave a page the published row read by OCR unread. A read by
+ * the row's own extractor may not leave more pages unread, or fewer pages OCR
+ * read, either; counts from different extractors are not compared because two
+ * readers do not flag the same pages as scanned.
  */
 function sameReaderLeavesNoMoreUnread(row, reading) {
+  const unread = new Set(reading.ocr_required_pages || []);
+  if ((row.ocr_applied_pages || []).some((page) => unread.has(page))) return false;
   const count = (pages) => pages?.length ?? 0;
   if (reading.extraction_key?.extractor !== row.extraction_key?.extractor) return true;
   return count(reading.ocr_required_pages) <= count(row.ocr_required_pages)
@@ -959,20 +962,22 @@ function cachedExtractionForRow(state, row, sha256, { rulesVersion, reason, rowE
     if (reason === "ocr_pending"
       && chosen.extraction_key.extractor === row.extraction_key?.extractor
       && count(chosen.ocr_required_pages) >= count(row.ocr_required_pages)) {
-      return { extraction: null, sameReaderRejected: false };
+      return { extraction: null, sameReaderRejected: false, rejectedUnfinished: false };
     }
-    return { extraction: chosen, sameReaderRejected: false };
+    return { extraction: chosen, sameReaderRejected: false, rejectedUnfinished: false };
   }
   const cachedUnfinished = state.unfinished?.get(sha256) || null;
   const unfinished = reason === "rules_version" ? cachedUnfinished : null;
   if (unfinished && sameReaderLeavesNoMoreUnread(row, unfinished)) {
-    return { extraction: unfinished, sameReaderRejected: false };
+    return { extraction: unfinished, sameReaderRejected: false, rejectedUnfinished: false };
   }
   const failed = completed.filter((entry) => !sameReaderLeavesNoMoreUnread(row, entry));
   if (cachedUnfinished && !sameReaderLeavesNoMoreUnread(row, cachedUnfinished)) failed.push(cachedUnfinished);
+  const sameReaderFailed = failed.filter((entry) => entry.extraction_key?.extractor === rowExtractor);
   return {
     extraction: null,
-    sameReaderRejected: failed.some((entry) => entry.extraction_key?.extractor === rowExtractor),
+    sameReaderRejected: sameReaderFailed.length > 0,
+    rejectedUnfinished: sameReaderFailed.length > 0 && sameReaderFailed.every(isProvisionalExtraction),
   };
 }
 
@@ -1064,6 +1069,7 @@ export async function rereadPublishedShard({
     const document = { document_id: row.document_id, label: row.label, official_url: row.official_url };
 
     const cached = cachedExtractionForRow(state, row, sha256, { rulesVersion, reason, rowExtractor });
+    const cachedUnfinished = state.unfinished?.get(sha256) || null;
     if (cached.extraction) {
       // The page text does not depend on the fact rules, so the cached read stands under the new ones.
       const extraction = cached.extraction.extraction_key.rules_version === rulesVersion ? cached.extraction : Object.freeze({
@@ -1080,14 +1086,15 @@ export async function rereadPublishedShard({
       reread.push(Object.freeze({ rfp_id: rfpId, document_id: documentId, sha256, reason, extractor: rowExtractor, source: "cache" }));
       continue;
     }
-    if (cached.sameReaderRejected) {
-      leave("ocr_regression");
+    // Without OCR in this run a row that OCR read or still waits for it gains nothing from a fetch.
+    const hasOcrWork = (row.ocr_applied_pages?.length ?? 0) > 0 || (row.ocr_pending_pages?.length ?? 0) > 0;
+    if (hasOcrWork && !mayRunOcr()) {
+      leave("ocr_not_run");
       continue;
     }
-
-    // Without OCR in this run the same pages would come back unread.
-    if (reason === "ocr_pending" && !mayRunOcr()) {
-      leave("ocr_not_run");
+    if (cached.sameReaderRejected
+      && (!cached.rejectedUnfinished || !mayRunOcr())) {
+      leave("ocr_regression");
       continue;
     }
     const source = documentSourceFor(row.official_url);
@@ -1157,7 +1164,9 @@ export async function rereadPublishedShard({
     }
     // The same reader leaving more pages unread means its OCR cache was lost, not that the file changed.
     if (!sameReaderLeavesNoMoreUnread(row, extraction)) {
-      leave("ocr_regression", { tried: true });
+      const progressed = isProvisionalExtraction(extraction)
+        && (extraction.ocr_applied_pages?.length ?? 0) > (cachedUnfinished?.ocr_applied_pages?.length ?? 0);
+      leave("ocr_regression", progressed ? {} : { tried: true });
       continue;
     }
     const reading = projectNavigatorDocumentFacts({ document, extraction, state, nowMilliseconds });
