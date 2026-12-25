@@ -126,6 +126,40 @@ with more unread pages. The summary counts these as
 document can be fetched in the whole run, the command fails and publishes
 nothing.
 
+A notice that has left the open list is no longer observed, and its shard used
+to be published again exactly as it was last read. After observing the open
+notices, the refresh now reads a row of such a shard again when its fact-rules
+version is not the current one, when it still lists pages waiting for OCR, or
+when a Word or spreadsheet row names the PDF text library as its reader. Page
+text comes from the staging cache (`extractions/`, and `extractions-unfinished/`
+for the last read of a file whose scanned pages are still unread). With no
+cached text the file is fetched from the address on the row and used only when
+its SHA-256 is the row's. `--reread-fetch-seconds` (default 900) bounds those
+fetches in one run; the rest are read on later runs. A row waiting only for OCR
+is fetched only while the run still has OCR time. The summary reports
+`rows_reread_from_cache`, `rows_reread_from_fetch`, `rows_left_unread` and
+`rows_left_unread_reasons` (`<why it was due>:<why it was left>`, for example
+`rules_version:changed_at_source`), and the summary line carries
+`reread_cache=`, `reread_fetch=` and `left_unread=`. A row whose fetch has
+failed in three runs is left as `given_up` and is not fetched again until the
+rules or the reader change; the counts are in `reread-tries.json` in the
+staging directory. The two reviewed reference shards are not read again.
+
+To replay a published release offline, put its manifest and shards in one
+directory and its files in another, each named by its SHA-256, and run:
+
+```bash
+CITYSCROLL_DOCUMENT_READER=/path/to/reader.mjs node tools/replay_procurement_document_reread.mjs \
+  --release-dir <release> --documents-dir <files> --receipt-out <receipt.json>
+```
+
+It reads every due row from the files, reads them once more from the cache with
+every download refused, and exits non-zero unless both passes publish the same
+rows and no row outside the reviewed shards is below the current rules.
+`--ocr-runs N --ocr-run-seconds S` then runs the refresh N more times with OCR
+on, each from the publication the last run left, and records the pages each run
+read and the pages still waiting.
+
 ## Why the refresh pull request needs its own token
 
 GitHub deliberately does not start workflows for pushes or pull requests made

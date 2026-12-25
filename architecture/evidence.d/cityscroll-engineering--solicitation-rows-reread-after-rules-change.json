@@ -1,0 +1,17 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/solicitation-rows-reread-after-rules-change",
+  "status": "implemented",
+  "fingerprint": "solicitation-rows-reread-after-rules-change.v1",
+  "updated_at": "2026-12-25T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "rows-reread-replay",
+      "path": "tools/replay_procurement_document_reread.mjs"
+    },
+    {
+      "id": "rows-reread-pinned-test",
+      "path": "test/procurement_document_reread_pinned.test.mjs"
+    }
+  ]
+}
