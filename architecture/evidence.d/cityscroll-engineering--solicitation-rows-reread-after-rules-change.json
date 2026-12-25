@@ -12,6 +12,10 @@
     {
       "id": "rows-reread-pinned-test",
       "path": "test/procurement_document_reread_pinned.test.mjs"
+    },
+    {
+      "id": "rows-reread-replay-receipt",
+      "path": "warehouse/receipts/proof/procurement_document_reread_replay.json"
     }
   ]
 }
