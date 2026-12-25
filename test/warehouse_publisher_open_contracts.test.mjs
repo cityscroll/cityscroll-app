@@ -70,7 +70,15 @@ function publish({ due, rowStatus = "succeeded", pinsCurrent = false }, check) {
       put(`ops/first-class-refresh/${name}-release-pin.json`, '{"release":"current"}\n');
     }
     put("tools/hydrate_r2_inputs.mjs", "");
-    put("tools/hydrate_org_entity_geo_release.mjs", "");
+    put("tools/hydrate_org_entity_geo_release.mjs", `
+      ${record("hydrate_org_entity_geo")}
+    `);
+    put("tools/hydrate_lookup_tail_release.mjs", `
+      ${record("hydrate_lookup_tail")}
+    `);
+    put("tools/build_agency_constellation_documents.mjs", `
+      ${record("build_agency_constellation")}
+    `);
     put("tools/first_class_refresh.mjs", `
       ${record("first_class_refresh")}
       import { writeFileSync } from "node:fs";
@@ -139,9 +147,22 @@ test("open contracts are acquired by the evening publisher and refused when a re
     assert.equal(result.status, 1, result.stderr);
     assert.ok(result.stderr.includes(REFUSAL), result.stderr);
     assert.equal(acquisitions(rows).length, 1);
+    const restoreEi = rows.findIndex(({ tool, args }) =>
+      tool === "hydrate_org_entity_geo" && args.includes("--dataset")
+      && args[args.indexOf("--dataset") + 1] === "entity-intelligence-lookup");
+    const restoreGraph = rows.findIndex(({ tool, args }) =>
+      tool === "hydrate_lookup_tail" && args.includes("--dataset")
+      && args[args.indexOf("--dataset") + 1] === "entity-intelligence-shards-passport-graph");
+    const rebuildConstellation = rows.findIndex(({ tool }) => tool === "build_agency_constellation");
     const retained = rows.findIndex(({ tool, args }) => tool === "refresh_retained_pin_generations" && args.includes("--propose"));
     const checked = rows.findIndex(({ tool, args }) => tool === "release_held_inputs" && args.includes("--check"));
+    assert.ok(restoreEi >= 0, "entity-intelligence was not restored from its pin");
+    assert.ok(restoreGraph >= 0, "passport graph was not restored from its pin");
+    assert.ok(rebuildConstellation >= 0, "constellation was not rebuilt from pinned inputs");
     assert.ok(retained >= 0, "the retained pin step did not run");
+    assert.ok(restoreEi < rebuildConstellation && restoreGraph < rebuildConstellation,
+      "pinned inputs must be restored before the constellation rebuild");
+    assert.ok(rebuildConstellation < retained, "constellation rebuild must precede the retained pin step");
     assert.ok(checked > retained, "the held input check did not follow the retained pin step");
     assert.deepEqual(branches, ["refs/heads/main"]);
   });

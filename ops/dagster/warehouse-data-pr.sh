@@ -480,11 +480,29 @@ if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
   fi
 fi
 
+# Derived retained lookups must be published from already-pinned inputs. The
+# read-model rebuild may restamp entity-intelligence locally without publishing
+# it. Restore those pinned inputs and rebuild the constellation before the
+# retained pin step uploads, so pull request freshness checks that hydrate the
+# pins can reproduce the release.
+if [ -f "$source_checkout/tools/build_agency_constellation_documents.mjs" ] \
+    && [ -f "$source_checkout/tools/hydrate_org_entity_geo_release.mjs" ] \
+    && [ -f "$source_checkout/tools/hydrate_lookup_tail_release.mjs" ]; then
+  if ! "$node" tools/hydrate_org_entity_geo_release.mjs --disposable-tree \
+        --dataset entity-intelligence-lookup \
+    || ! "$node" tools/hydrate_lookup_tail_release.mjs --disposable-tree \
+        --dataset entity-intelligence-shards-passport-graph \
+    || ! "$node" tools/build_agency_constellation_documents.mjs; then
+    failed=1
+    echo "The agency constellation could not be rebuilt from pinned inputs. Retaining the prior constellation release." >&2
+  fi
+fi
+
 # Retained pin generations. Each dataset publishes after the read-model rebuild
 # so the bytes it uploads include every output this worktree refreshed. A moved
-# dependency, upload failure, or mismatched digest keeps that dataset's prior
-# release. This step does not contact a source, and it does not check out a pin
-# file, so a healthy sibling row stays staged.
+# dependency, upload failure, mismatched digest, or unpinned derived input keeps
+# that dataset's prior release. This step does not contact a source, and it does
+# not check out a pin file, so a healthy sibling row stays staged.
 if [ -f "$source_checkout/tools/refresh_retained_pin_generations.mjs" ]; then
   retained_receipt=.artifacts/warehouse-retained-pin-generations.json
   if ! "$node" "$source_checkout/tools/refresh_retained_pin_generations.mjs" --propose \

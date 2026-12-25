@@ -288,6 +288,7 @@
         "tools/capture_guide_journeys.py",
         "tools/d1_deploy_fingerprint.mjs",
         "tools/lib/entity_intelligence_build.mjs",
+        "tools/lib/linked_release_generation.mjs",
         "tools/measure_passport_ei_densify.mjs"
       ],
       "served_reader_files": [
@@ -1505,6 +1506,7 @@
       ],
       "owner_files": [
         "tools/build_agency_constellation_documents.mjs",
+        "tools/lib/linked_release_generation.mjs",
         "tools/measure_passport_ei_densify.mjs"
       ]
     },

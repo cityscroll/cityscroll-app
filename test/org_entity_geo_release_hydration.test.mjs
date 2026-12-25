@@ -11,6 +11,7 @@ import {
   hydrateOrgEntityGeoRelease,
   orgEntityGeoOverlayPath,
   publicDataPath,
+  writeSingleDatasetPin,
 } from "../tools/hydrate_org_entity_geo_release.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 
@@ -303,3 +304,18 @@ test("builds hydrate the pin after contracts and before geography", () => {
   const refreshProcurement = workflow.indexOf("node tools/hydrate_procurement_release.mjs --group-id head --disposable-tree");
   assert.ok(refreshContracts > 0 && refreshContracts < refreshOrg && refreshOrg < refreshProcurement);
 });
+
+test("a single-dataset restore pins only that dataset and keeps the cohort baseline separate", () => withTempDir("org-entity-geo-subset-", (root) => {
+  const pinPath = "ops/first-class-refresh/org-entity-geo-release-pin.json";
+  const pin = pinFor(Buffer.from("{}\n"));
+  pin.datasets.push({ dataset_id: "entity-intelligence-lookup", release_id: "r1", files: [{ path: "site/data/entity_intelligence_lookup.json", sha256: "a".repeat(64), bytes: 3 }] });
+  mkdirSync(join(root, "ops/first-class-refresh"), { recursive: true });
+  writeFileSync(join(root, pinPath), JSON.stringify(pin));
+
+  const subset = writeSingleDatasetPin(root, pinPath, "entity-intelligence-lookup");
+  const written = JSON.parse(readFileSync(join(root, subset.pinPath), "utf8"));
+  assert.deepEqual(written.datasets.map((row) => row.dataset_id), ["entity-intelligence-lookup"]);
+  assert.equal(written.schema, PIN_SCHEMA);
+  assert.notEqual(subset.baselineDir, ".artifacts/org-entity-geo-release-baseline");
+  assert.throws(() => writeSingleDatasetPin(root, pinPath, "absent-dataset"), /exactly one non-empty dataset/);
+}));

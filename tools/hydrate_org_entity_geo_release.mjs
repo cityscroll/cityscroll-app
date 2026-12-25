@@ -284,9 +284,26 @@ function parseArgs(argv) {
     else if (token === "--receipt-out") args.receiptOut = argv[++i];
     else if (token === "--fixture-root") args.fixtureRoot = argv[++i];
     else if (token === "--overlay-site-dir") args.overlaySiteDir = argv[++i];
+    else if (token === "--dataset") args.datasetId = argv[++i] || "";
     else throw usageError(`unknown argument: ${token}`);
   }
+  if (args.datasetId === "") throw usageError("--dataset requires a dataset id");
   return args;
+}
+
+// Restore one pinned dataset without touching the rest of the cohort. The
+// subset pin and its baseline live under .artifacts so the full-cohort
+// baseline stays exactly what a full hydration wrote.
+export function writeSingleDatasetPin(root, pinPath, datasetId) {
+  const pin = JSON.parse(readFileSync(resolve(root, pinPath), "utf8"));
+  if (pin.schema !== PIN_SCHEMA) throw dataError(`unexpected org-entity-geo pin schema: ${pin.schema}`);
+  const matches = (pin.datasets || []).filter((entry) => entry?.dataset_id === datasetId);
+  if (matches.length !== 1 || !matches[0].files?.length) {
+    throw dataError(`pin does not name exactly one non-empty dataset ${datasetId}`);
+  }
+  const subsetPin = `.artifacts/org-entity-geo-release-pin.${datasetId}.json`;
+  writeBytes(root, subsetPin, `${JSON.stringify({ ...pin, datasets: matches }, null, 2)}\n`);
+  return { pinPath: subsetPin, baselineDir: `${BASELINE_DIR}.${datasetId}` };
 }
 
 async function main(argv = process.argv.slice(2)) {
@@ -294,13 +311,19 @@ async function main(argv = process.argv.slice(2)) {
   const root = resolve(args.sourceDir || ROOT);
   if (args.advanceSbsPin) {
     if (!args.disposableTree || args.fixtures) throw usageError("SBS pin advancement requires a disposable release checkout");
+    if (args.datasetId) throw usageError("SBS pin advancement hydrates the full cohort");
     const advanced = await advanceServedSbsPin({ root, pinPath: args.pin, origin: args.origin });
     console.log(advanced ? "Advanced the SBS pin to the verified served release." : "The SBS pin is current.");
     return;
   }
+  if (args.datasetId && (args.fixtures || !args.disposableTree)) {
+    throw usageError("--dataset requires a release pin and --disposable-tree");
+  }
+  const subset = args.datasetId ? writeSingleDatasetPin(root, args.pin || DEFAULT_PIN, args.datasetId) : null;
   const receipt = await hydrateOrgEntityGeoRelease({
     root,
-    pinPath: args.pin || DEFAULT_PIN,
+    pinPath: subset?.pinPath || args.pin || DEFAULT_PIN,
+    ...(subset ? { baselineDir: subset.baselineDir } : {}),
     origin: args.origin || null,
     fixtures: args.fixtures,
     disposableTree: args.disposableTree,
