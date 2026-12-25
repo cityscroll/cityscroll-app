@@ -1162,6 +1162,19 @@ function runCheckGates(family, root, gates, env) {
   return { family, status: "failed", reason: `check gates failed: ${failed.join("; ")}` };
 }
 
+const VERIFICATION_FAILURE_LINE = /^\s*(not ok\b|✖|location:|failureType:|error:|AssertionError|ERR_|FAIL\b)/;
+
+export function summarizeVerificationFailure(stdout = "", stderr = "", maxChars = 1500) {
+  const combined = [stdout, stderr].filter(Boolean).join("\n");
+  const lines = combined.split(/\r?\n/).filter((line) => line.trim().length > 0);
+  if (!lines.length) return "";
+  const matched = lines.filter((line) => VERIFICATION_FAILURE_LINE.test(line));
+  const selected = matched.length ? matched : lines.slice(-25);
+  const text = selected.join("\n");
+  if (text.length <= maxChars) return text;
+  return text.slice(text.length - maxChars);
+}
+
 function runVerificationFamilies(registry, root, env) {
   const results = [];
   for (const { family, cwd, args, gates } of verificationCommands(registry, root)) {
@@ -1177,13 +1190,28 @@ function runVerificationFamilies(registry, root, env) {
     }
     console.log(`Verifying ${family} freshness gates before publication`);
     const spawnArgs = verificationSpawnArgs(args, env);
-    const result = spawnSync(process.execPath, spawnArgs, { cwd, stdio: "inherit", env: verificationEnv(env) });
+    const result = spawnSync(process.execPath, spawnArgs, {
+      cwd,
+      stdio: ["ignore", "pipe", "pipe"],
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+      env: verificationEnv(env),
+    });
+    if (result.stdout) process.stdout.write(result.stdout);
+    if (result.stderr) process.stderr.write(result.stderr);
     if (result.error) {
       results.push({ family, status: "failed", reason: result.error.message });
       continue;
     }
     if (result.status !== 0) {
-      results.push({ family, status: "failed", exit_code: result.status });
+      const summary = summarizeVerificationFailure(result.stdout, result.stderr);
+      if (summary) process.stderr.write(`[${family}] failing test summary:\n${summary}\n`);
+      results.push({
+        family,
+        status: "failed",
+        exit_code: result.status,
+        ...(summary ? { failure_summary: summary } : {}),
+      });
       continue;
     }
     results.push({ family, status: "succeeded" });

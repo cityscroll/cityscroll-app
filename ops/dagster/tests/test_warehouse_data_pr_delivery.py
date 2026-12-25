@@ -87,9 +87,9 @@ def _deliver(*, remaining: float = 4 * 60 * 60, tail=None, browser_bin=BROWSER_B
     return result, launches, context.log
 
 
-def _exits(code: int, stderr: str = ""):
+def _exits(code: int, stderr: str = "", stdout: str = ""):
     return lambda command: StepResult(
-        command=command, returncode=code, duration_s=0.01, stdout_tail="", stderr_tail=stderr,
+        command=command, returncode=code, duration_s=0.01, stdout_tail=stdout, stderr_tail=stderr,
     )
 
 
@@ -104,6 +104,18 @@ class MissedDeliveryFailsTheStepTest(unittest.TestCase):
         self.assertEqual(outcome.metadata["exit_code"].value, 1)
         # The last line the tail wrote names the reason in the run page.
         self.assertIn(refusal, outcome.description)
+
+    def test_a_failed_delivery_records_stdout_tail_alongside_stderr(self) -> None:
+        refusal = "The committed read-model rebuild did not verify; refusing to publish this refresh."
+        stdout = "ok 1 - good\nnot ok 2 - failing gate test\n"
+        stderr = f"site-node gates failed; refreshed data must not be published\n{refusal}\n"
+        outcome, _launches, log = _deliver(tail=_exits(1, stderr=stderr, stdout=stdout))
+        self.assertIsInstance(outcome, Failure)
+        self.assertIn(refusal, outcome.metadata["output_tail"].value)
+        self.assertEqual(outcome.metadata["stdout_tail"].value, stdout[-1500:])
+        logged = "\n".join(str(call.args[0]) for call in log.error.call_args_list)
+        self.assertIn("not ok 2 - failing gate test", logged)
+        self.assertIn(refusal, logged)
 
     def test_a_delivery_stopped_at_its_limit_fails_the_step(self) -> None:
         def stopped(command):
