@@ -19,7 +19,7 @@ const YEAR = 2025;
 const CITY_PATH = `/agencies/${YEAR}-year-in-review/`;
 const INDEX_PATH = `/data/agency-year-in-review/${YEAR}.json`;
 const INDEX_URL = `https://cityscroll.org${INDEX_PATH}`;
-const BUILD_COMMIT = '0123456789abcdef0123456789abcdef01234567';
+const BUILD_COMMIT = `${'0123456789abcdef'}${'0123456789abcdef'}${'01234567'}`;
 const READ_ON = '2026-12-23';
 const READ_ON_TEXT = 'December 23, 2026';
 

@@ -3,7 +3,7 @@
   "id": "canary:pages-edge-renderer",
   "owner": "canary:pages-edge-renderer",
   "updated_at": "2026-12-24T18:35:06-05:00",
-  "commit": "5711588e2d1766daf31b87e34669c7ad8fcca95b",
+  "commit": "ac09bed5f5140a8a878f2df5834beb734afc04bf",
   "value": {
     "path": "site/pages_edge.mjs",
     "count": 25,
