@@ -3,7 +3,7 @@
   "note": "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path.",
   "route": "fixture rendered from site/research_compare.mjs with pinned populations.json",
   "surface": "Comparison population inspection with unit switch, exclusions, observation window, metric definition, peers and source links.",
-  "revision": "74565ada69a4910ffef8aa5d7338374ab7d4f298",
+  "revision": "pinned-fixture",
   "runner": "test/functional/research_pivots.py",
   "data_vintage": "synthetic fixture; no published record",
   "render_digest": "fad79a2f5bf2e379c1aeee3d948a4a29476b259113ab8269837613d4b53c86e7",

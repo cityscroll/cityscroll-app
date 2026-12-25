@@ -45,15 +45,9 @@ def sha256_text(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 
-def git_revision() -> str:
-    try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "HEAD"],
-            cwd=ROOT,
-            text=True,
-        ).strip()
-    except subprocess.CalledProcessError:
-        return "unknown"
+def fixture_revision() -> str:
+    """Public capture manifests keep a stable label, not a git object id."""
+    return "pinned-fixture"
 
 
 def assert_case(page, case_id: str, *, state: str, unit: str | None = None, must_contain: list[str] | None = None) -> None:
@@ -71,7 +65,7 @@ def assert_case(page, case_id: str, *, state: str, unit: str | None = None, must
 def main() -> None:
     html = render_html()
     render_digest = sha256_text(html)
-    revision = git_revision()
+    revision = fixture_revision()
     captures = []
 
     with sync_playwright() as playwright:
