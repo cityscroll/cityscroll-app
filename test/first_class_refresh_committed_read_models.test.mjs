@@ -36,6 +36,7 @@ import {
   verifyFreshnessTests,
   hostedAdvanceableOutputs,
   prepareLikePullRequestCi,
+  restoreTree,
   acquisitionDeferredRebuildInputs,
   workflowGateCommands,
   describeRetirementViolations,
@@ -952,13 +953,14 @@ test("verificationEnv strips host orchestrator settings while preserving baselin
 
 test("prepareLikePullRequestCi strips host warehouse env before running preparation commands", () => {
   const scratch = mkdtempSync(path.join(tmpdir(), "prep-env-strip-"));
+  let res = null;
   try {
     const outFile = path.join(scratch, "seen.json");
     writeFileSync(
       path.join(scratch, "probe.mjs"),
       `import { writeFileSync } from "node:fs"; writeFileSync(${JSON.stringify(outFile)}, JSON.stringify({ wh: process.env.CITYSCROLL_WAREHOUSE_ROOT ?? null, skip: process.env.CS10_SKIP_LIVE_CANARY ?? null }));\n`,
     );
-    const res = prepareLikePullRequestCi(
+    res = prepareLikePullRequestCi(
       scratch,
       [{ id: "probe", command: ["probe.mjs"], restores: [], sets_aside: [] }],
       { PATH: process.env.PATH, CITYSCROLL_WAREHOUSE_ROOT: "/srv/retained-warehouse" },
@@ -967,6 +969,7 @@ test("prepareLikePullRequestCi strips host warehouse env before running preparat
     assert.equal(res.failure, null);
     assert.deepEqual(JSON.parse(readFileSync(outFile, "utf8")), { wh: null, skip: "true" });
   } finally {
+    if (res?.snapshot) restoreTree(scratch, res.snapshot);
     rmSync(scratch, { recursive: true, force: true });
   }
 });

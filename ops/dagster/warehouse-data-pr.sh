@@ -296,7 +296,7 @@ stage_complete "$agency_receipt" "$agency" \
 # Run this before staffing-exams because hydrate_r2_inputs.mjs re-hydrates
 # lookup_tail, which owns exam source snapshots and the derived exam artifact;
 # running it after staffing-exams would clobber the freshly acquired exam sources
-# before rebuild-committed-read-models.mjs runs.
+# before the read-model rebuild runs.
 if due_id "$open" <<< "$due"; then
   open_receipt=.artifacts/warehouse-open-contracts-refresh.json
   # The snapshot and document builders that follow the acquisition read pinned
