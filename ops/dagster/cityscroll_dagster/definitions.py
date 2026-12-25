@@ -52,6 +52,7 @@ from cityscroll_dagster.assets import (
     cohort_meetings_publish,
     cohort_procurement,
     cohort_procurement_catalog_publish,
+    r2_city_record_editions_publish,
     r2_full_catalog_publish,
     r2_gap_refresh,
     r2_parcel_spines,
@@ -72,6 +73,7 @@ ALL_ASSETS = [
     cohort_land_use,
     cohort_entity_geo_lookup,
     r2_full_catalog_publish,
+    r2_city_record_editions_publish,
     r2_gap_refresh,
     r2_parcel_spines,
     warehouse_data_pr,
@@ -147,6 +149,7 @@ land_entity_geo_refresh_job = define_asset_job(
 
 CATALOG_PUBLISH_ASSETS = [
     r2_full_catalog_publish,
+    r2_city_record_editions_publish,
     r2_parcel_spines,
     r2_gap_refresh,
     cohort_civic_publish,

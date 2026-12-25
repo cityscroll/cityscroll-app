@@ -141,6 +141,8 @@ WORKTREE_RETAINED_DATASET_IDS = (
 CIVIC_UNBUILT_DATASET_IDS = (
     "agency-mwbe-contract-share",
     "agency-lobbying-funding",
+    "agency-year-in-review",
+    "vendor-paths",
 )
 R2_CATALOG = "ops/first-class-refresh/r2-data-plane-datasets.json"
 # The optional refresh builds beside the staging worktree. Its `active` link
@@ -1438,6 +1440,107 @@ def r2_parcel_spines(context: AssetExecutionContext) -> MaterializeResult:
         cwd=workspace, env=env, timeout_s=budget(900),
     )
     return MaterializeResult(metadata={"status": "published"})
+
+
+@asset(
+    group_name="publish",
+    deps=[r2_full_catalog_publish],
+    retry_policy=RetryPolicy(max_retries=2, delay=60, backoff=Backoff.EXPONENTIAL),
+    op_tags={"cityscroll/resource_class": "r2_publish"},
+    description=(
+        "Stage and publish City Record editions (agency-year-in-review and "
+        "vendor-paths) to the R2 data plane through the channel manifest."
+    ),
+)
+def r2_city_record_editions_publish(context: AssetExecutionContext) -> MaterializeResult:
+    env = build_refresh_env()
+    script = env.get("CITYSCROLL_CITY_RECORD_EDITIONS_PUBLISHER_SCRIPT", "").strip()
+    if not script:
+        return MaterializeResult(
+            metadata={"published": MetadataValue.bool(False), "reason": "publisher_script_not_configured"}
+        )
+    r2_args = _r2_common_args(env)
+    if not r2_args:
+        return MaterializeResult(
+            metadata={"published": MetadataValue.bool(False), "reason": "r2_not_configured"}
+        )
+    commit = _resolve_producer_commit(context, script, env, "City Record editions")
+    if commit is None:
+        return MaterializeResult(
+            metadata={"published": MetadataValue.bool(False), "reason": "producer_commit_unavailable"}
+        )
+
+    workspace = resolve_staging_workspace()
+    node = _node_bin(env)
+    warehouse_root = env.get("CITYSCROLL_WAREHOUSE_ROOT", "").strip()
+    duckdb_path = Path(warehouse_root).expanduser() / "duckdb" / "cityscroll.duckdb" if warehouse_root else Path("duckdb/cityscroll.duckdb")
+    stage_dir = workspace / ".artifacts" / "city-record-editions-stage"
+    summary_path = workspace / ".artifacts" / "city-record-editions-summary.json"
+    single_args = r2_args[r2_args.index("--r2-api-bucket"):]
+
+    shutil.rmtree(stage_dir, ignore_errors=True)
+    summary_path.unlink(missing_ok=True)
+    try:
+        run_step(
+            [
+                node,
+                script,
+                "--duckdb", str(duckdb_path),
+                "--soda-delta",
+                "--out-dir", str(stage_dir),
+                "--build-commit", commit,
+                "--prior-origin", "https://api.cityscroll.org",
+                "--summary-out", str(summary_path),
+            ],
+            cwd=workspace,
+            env=env,
+            timeout_s=600,
+            check=True,
+        )
+        summary = read_json_if_exists(summary_path) or {}
+        if summary.get("ok") is not True:
+            raise RuntimeError(f"City Record editions publisher refused: {summary}")
+        source_read_on = str(summary.get("source_read_on") or "").strip()
+        observed_at = (
+            f"{source_read_on}T00:00:00.000Z"
+            if len(source_read_on) == 10
+            else _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        )
+        _require_owner_epoch(workspace, env, "publish")
+        receipts = {}
+        for dataset_id, rel_path in (
+            ("agency-year-in-review", "site/data/agency-year-in-review"),
+            ("vendor-paths", "site/data/vendor-paths"),
+        ):
+            receipt_path = workspace / ".artifacts" / f"r2-receipt-{dataset_id}.json"
+            receipt_path.unlink(missing_ok=True)
+            run_step(
+                [
+                    node,
+                    "tools/publish_data_release.mjs",
+                    *single_args,
+                    "--dataset", dataset_id,
+                    "--path", rel_path,
+                    "--root-dir", str(stage_dir),
+                    "--observed-at", observed_at,
+                    "--receipt-out", str(receipt_path),
+                ],
+                cwd=workspace,
+                env=env,
+                timeout_s=600,
+                check=True,
+            )
+            receipts[dataset_id] = (read_json_if_exists(receipt_path) or {}).get("release_id")
+        return MaterializeResult(
+            metadata={
+                "published": MetadataValue.bool(True),
+                "build_commit": commit,
+                "source_read_on": source_read_on,
+                "releases": MetadataValue.json(receipts),
+            }
+        )
+    finally:
+        shutil.rmtree(stage_dir, ignore_errors=True)
 
 
 def _metadata_from_this_run(context: AssetExecutionContext, upstream: AssetsDefinition) -> dict[str, Any] | None:
