@@ -35,31 +35,29 @@ const beforeGroup = "20261214T180000Z-aaaaaaaaaaaa";
 const beforeRelease = "20261214T180000Z-bbbbbbbbbbbb";
 const json = (value) => Buffer.from(JSON.stringify(value));
 
-test("the one-time DOE re-baseline keeps the reviewed inventory and its evidence", () => {
+test("the DOE baseline pins the verified release group and two-pass Checkbook acquisition", () => {
   checkReviewedCensus(census);
   const section = census.doe_missing_record_census;
   const review = section.re_review;
-  const evidence = readFileSync(new URL(`../${review.evidence_artifact}`, import.meta.url), "utf8");
-  const [header, ...movements] = evidence.trimEnd().split("\n");
-  assert.equal(header, "contract_id,direction,cause_class,award_day,registration_date");
-  const ids = new Set();
-  const removed = [];
-  const added = [];
-  const causes = { window_expiry: 0, window_entry: 0, registered_feed_entry: 0 };
-  for (const movement of movements) {
-    const [id, direction, cause] = movement.split(",");
-    assert.ok(!ids.has(id), id);
-    assert.ok(Object.hasOwn(causes, cause), cause);
-    assert.equal(direction, cause === "window_expiry" ? "removed" : "added", id);
-    ids.add(id);
-    causes[cause] += 1;
-    (direction === "added" ? added : removed).push(id);
-  }
-  assert.deepEqual(causes, { window_expiry: 97, window_entry: 40, registered_feed_entry: 17 });
-  assert.deepEqual(added.sort(), review.added_contract_ids);
-  assert.deepEqual(removed.sort(), review.removed_contract_ids);
-  assert.equal(section.doe_canonical_rows, 4623);
-  assert.equal(section.doe_canonical_rows, review.previous_doe_canonical_rows + added.length - removed.length);
+  assert.equal(review.release_group, "20261225T053309Z-8031a67347a8");
+  assert.equal(review.model_release, "20261225T053304Z-da57c132bfe5");
+  assert.equal(review.checkbook_acquisition_sha256, "0e23281fe59e0622f0e46ceeba7289b6d85a54ecd8db4474b64af81408843b61");
+  assert.equal(census.existing_snapshot.generated_at, "2026-12-25T05:33:04.596Z");
+  assert.equal(
+    census.existing_snapshot.artifacts.shared_read_model.sha256,
+    "c40827a111d4a78ebd5b77e4f406855d86749d0ce17b55dfb99a4e163932350c",
+  );
+  assert.equal(section.doe_canonical_rows, 4590);
+  assert.deepEqual(section.doe_source_combinations, {
+    "city_record+passport_public_contracts": 431,
+    passport_public_contracts: 7,
+    checkbook_contracts: 4152,
+  });
+  assert.deepEqual(section.doe_rows_by_source, {
+    city_record: 431,
+    passport_public_contracts: 438,
+    checkbook_contracts: 4152,
+  });
   assert.equal(section.superseded_human_review.status, "superseded");
   // Seal the reviewed inventory even on a checkout hydrated from a later
   // release. The same filenames serve successive procurement vintages.
