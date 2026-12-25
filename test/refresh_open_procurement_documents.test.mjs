@@ -144,7 +144,8 @@ async function refreshOpenProcurementDocuments(options = {}) {
     ocr: textLayer === "unavailable" ? null : "stand-in-ocr",
     read: async (request) => {
       const kind = detectFileKind(Buffer.from(request.bytes));
-      if (kind === "docx" || kind === "xlsx") return officeReading(request, kind, textLayer);
+      // As the production reader does, an office reading names its own tier, never the PDF text library.
+      if (kind === "docx" || kind === "xlsx") return officeReading(request, kind, kind === "docx" ? "docx_xml" : "xlsx_cells");
       if (kind !== "pdf") {
         return readingFromPageTexts({
           sha256: request.sha256, bytes: request.bytes.length, kind, status: "unsupported",
@@ -1998,15 +1999,43 @@ test("a booklet, a bid sheet and a Word file publish three rows, each in its own
     assert.ok(!JSON.stringify(sheet).includes("M/WBE goal"), "cells stay out of the published row");
     assert.deepEqual(word.facts.map((fact) => [fact.id, fact.value, fact.pdf_page]), [["submission-channel", "PASSPort", 1]]);
     assert.equal("sheets" in word || "sheets" in pdf, false);
+    // Each row names the tier that read the file. The PDF text library read neither of these.
+    assert.equal(pdf.extraction_key.extractor, "test-pdf 1.0");
     assert.deepEqual([sheet, word].map((row) => [row.extraction_key.extractor, row.extraction_key.pdf_library, row.capture_receipt.pdf_library_version]), [
-      ["test-pdf 1.0", null, null], ["test-pdf 1.0", null, null],
+      ["xlsx_cells", null, null], ["docx_xml", null, null],
     ]);
+    assert.deepEqual([sheet, word].map((row) => row.extractions.map((item) => item.extraction_key.extractor)), [["xlsx_cells"], ["docx_xml"]]);
 
     const read = digest();
     assert.deepEqual([read.documents_read, read.pages_read, read.sheets_read, read.facts_count], [3, 1, 2, 2]);
     assert.equal(read.mwbe_goal_pct, 30);
     const { coverage } = publication().manifest;
     assert.deepEqual([coverage.documents, coverage.pages], [3, 1]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a Word or spreadsheet reading cached under the PDF text library's name is read again under its own", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-office-extractor-"));
+  try {
+    const { run, shard } = mixedPacket(root);
+    await run([BID_SHEET, WORD_FILE]);
+    // Rewrite the cache as it was written before the tier was named.
+    const extractionDir = path.join(root, "staging", "extractions");
+    for (const name of readdirSync(extractionDir)) {
+      const cached = JSON.parse(readFileSync(path.join(extractionDir, name), "utf8"));
+      cached.extraction_key.extractor = "pdftotext 26.12.0";
+      delete cached.text_reader;
+      writeFileSync(path.join(extractionDir, name), JSON.stringify(cached));
+    }
+    const second = await run([BID_SHEET, WORD_FILE]);
+    assert.equal(second.extraction_cache_misses, 2);
+    assert.deepEqual(shard().rows.map((row) => [row.file_kind, row.extraction_key.extractor, row.extractions.map((item) => item.extraction_key.extractor)]), [
+      ["spreadsheet", "xlsx_cells", ["xlsx_cells"]], ["word", "docx_xml", ["docx_xml"]],
+    ]);
+    const third = await run([BID_SHEET, WORD_FILE]);
+    assert.equal(third.extraction_cache_misses, 0);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

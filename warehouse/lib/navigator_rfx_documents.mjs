@@ -515,6 +515,19 @@ function validateTransport(result, { requestUrl, maxBytes = MAX_DOCUMENT_BYTES }
   return null;
 }
 
+/** The page method the reader contract fixes for each office kind. A reading may name its own engine. */
+const OFFICE_TEXT_READERS = Object.freeze({ docx: "docx_xml", xlsx: "xlsx_cells" });
+
+/** True for the name of a PDF text library, which reads no Word or spreadsheet file. */
+function namesPdfTextLibrary(value) {
+  return typeof value === "string" && (/^pdftotext\b/.test(value) || /^pypdf\b/.test(value));
+}
+
+/** A Word or spreadsheet reading that was keyed by the PDF text library, as rows were before the tier was named. */
+function officeReadingNamedByPdfLibrary({ file_kind: fileKind, extraction_key: key } = {}) {
+  return (fileKind === "word" || fileKind === "spreadsheet") && namesPdfTextLibrary(key?.extractor);
+}
+
 function extractionKey({ sha256, extractorVersion, pdfLibraryVersion, ontologyVersion, rulesVersion }) {
   return Object.freeze({
     sha256,
@@ -577,6 +590,8 @@ export function createNavigatorObservationState(existingExtractions = [], existi
   for (const extraction of existingExtractions) {
     // Unfinished or label-skipped OCR is retried, so it never satisfies a later run.
     if (!extraction?.extraction_key || isProvisionalExtraction(extraction)) continue;
+    // Its key names the wrong reader, so the file is read again under the right one.
+    if (officeReadingNamedByPdfLibrary(extraction)) continue;
     state.extractions.set(extractionKeyString(extraction.extraction_key), extraction);
   }
   for (const entry of existingFactProjections) {
@@ -609,14 +624,16 @@ async function extractStoredDocument({
 }) {
   const sha256 = contentHash.replace(/^sha256:/, "");
   const kind = detectFileKind(bytes);
-  const key = extractionKey({
+  // The key names the tier that read the file: the PDF text library for a PDF, the office tier otherwise.
+  const keyFor = (extractor) => extractionKey({
     sha256,
-    extractorVersion,
+    extractorVersion: extractor,
     pdfLibraryVersion: kind === "pdf" ? pdfLibraryVersion : null,
     ontologyVersion,
     rulesVersion,
   });
-  const cacheKey = extractionKeyString(key);
+  let key = keyFor(kind === "pdf" ? extractorVersion : OFFICE_TEXT_READERS[kind] ?? extractorVersion);
+  let cacheKey = extractionKeyString(key);
   const cached = state.extractions.get(cacheKey);
   // The same bytes may be listed again under a label that lets OCR run.
   if (cached && !isProvisionalExtraction(cached)) {
@@ -644,6 +661,11 @@ async function extractStoredDocument({
         observed: result.pdf_library,
       }),
     };
+  }
+  // A reader that names its own office engine is taken at its word.
+  if (kind !== "pdf" && typeof result.text_reader === "string" && result.text_reader.trim() && result.text_reader !== key.extractor) {
+    key = keyFor(result.text_reader);
+    cacheKey = extractionKeyString(key);
   }
   const pages = (result.pages || []).map((page) => ({
     ...page,
