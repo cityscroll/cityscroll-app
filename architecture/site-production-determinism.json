@@ -705,6 +705,7 @@
     "site/research_discovery.mjs",
     "site/research_package.mjs",
     "site/research_reads.mjs",
+    "site/research_replay.mjs",
     "site/resident_snapshot_queries.mjs",
     "site/route_migration.mjs",
     "site/rule_evidence_stamps.mjs",

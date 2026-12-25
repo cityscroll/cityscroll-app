@@ -17,6 +17,11 @@ export const RESEARCH_PACKAGE_EXPORT_SCHEMA = "cityscroll.research_package_expor
 export const RESEARCH_PACKAGE_FRESHNESS_SCHEMA = "cityscroll.research_package_freshness.v1";
 export const MAX_RESEARCH_PACKAGE_BYTES = 32768;
 export const MAX_RESEARCH_PACKAGE_OBSERVATIONS = 25;
+export const RESEARCH_REPLAY_REFERENCE_SCHEMA = "cityscroll.research_replay_reference.v1";
+export const MAX_RESEARCH_REPLAY_REFERENCES = 8;
+const RESEARCH_REPLAY_REFERENCE_KEYS = new Set([
+  "dataset_id", "member_count", "member_ids_digest", "query_digest", "release_digest", "release_id", "schema", "scoped_href",
+]);
 
 const RESEARCH_PACKAGE_STORY_SIGNAL_SCHEMA = "cityscroll.story_signal.v1";
 const RESEARCH_PACKAGE_METHOD_DESCRIPTION = "Claims were admitted before packaging by deterministic comparison receipts. The package keeps compact references and receipts and does not copy source datasets.";
@@ -282,6 +287,51 @@ function deriveResearchPackageMetadata(observations) {
   };
 }
 
+/**
+ * Compact reference to a reproducible research query. It names the release and
+ * query by digest and points at the scoped URL; it never carries rows, so any
+ * key beyond the reference shape is refused rather than dropped.
+ */
+export function normalizeResearchReplayReference(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const keys = Object.keys(value);
+  if (keys.length !== RESEARCH_REPLAY_REFERENCE_KEYS.size || !keys.every((key) => RESEARCH_REPLAY_REFERENCE_KEYS.has(key))) return null;
+  if (value.schema !== RESEARCH_REPLAY_REFERENCE_SCHEMA) return null;
+  const datasetId = researchPackageIdentifier(value.dataset_id, 120);
+  const releaseId = typeof value.release_id === "string" && /^\d{8}T\d{6}Z-[a-f0-9]{12}$/.test(value.release_id) ? value.release_id : null;
+  const releaseDigest = researchPackageSha256(value.release_digest) === value.release_digest ? value.release_digest : null;
+  const queryDigest = researchPackageSha256(value.query_digest) === value.query_digest ? value.query_digest : null;
+  const membersDigest = researchPackageSha256(value.member_ids_digest) === value.member_ids_digest ? value.member_ids_digest : null;
+  const memberCount = researchPackageNonnegativeInteger(value.member_count);
+  const href = researchPackageLocalHref(value.scoped_href);
+  if (!datasetId || !releaseId || !releaseDigest || !queryDigest || !membersDigest || memberCount == null || !href
+    || href.length !== String(value.scoped_href).length || !href.includes("rq_release=")) return null;
+  return freezeResearchPackageValue({
+    schema: RESEARCH_REPLAY_REFERENCE_SCHEMA,
+    dataset_id: datasetId,
+    release_id: releaseId,
+    release_digest: releaseDigest,
+    query_digest: queryDigest,
+    scoped_href: href,
+    member_count: memberCount,
+    member_ids_digest: membersDigest,
+  });
+}
+
+/** Absent references stay absent; a present list must be wholly valid. */
+function normalizeResearchPackageReplayReferences(value) {
+  if (value == null) return [];
+  if (!Array.isArray(value) || value.length > MAX_RESEARCH_REPLAY_REFERENCES) return null;
+  const references = value.map(normalizeResearchReplayReference);
+  if (references.some((reference) => !reference)) return null;
+  const seen = new Set();
+  for (const reference of references) {
+    if (seen.has(reference.query_digest)) return null;
+    seen.add(reference.query_digest);
+  }
+  return references;
+}
+
 /** Validate the explicit package request discriminator accepted by POST /inv. */
 export function normalizeResearchPackageRequest(value) {
   if (
@@ -297,6 +347,8 @@ export function normalizeResearchPackageRequest(value) {
   const changes = normalizeResearchPackageChanges(value?.changes);
   if (Array.isArray(value?.changes) && changes.length !== value.changes.length) return null;
   const supersedesVersionId = researchPackageIdentifier(value?.supersedes?.version_id, 80);
+  const replayReferences = normalizeResearchPackageReplayReferences(value?.replay_references);
+  if (!replayReferences) return null;
   const metadata = deriveResearchPackageMetadata(observations);
   const normalized = {
     schema: RESEARCH_PACKAGE_REQUEST_SCHEMA,
@@ -308,6 +360,8 @@ export function normalizeResearchPackageRequest(value) {
     source_contracts: metadata.source_contracts,
     supersedes: supersedesVersionId ? { version_id: supersedesVersionId } : null,
     changes,
+    // Omitted when empty so packages minted before references keep their bytes.
+    ...(replayReferences.length ? { replay_references: replayReferences } : {}),
   };
   return researchPackageByteLength(JSON.stringify(normalized)) <= MAX_RESEARCH_PACKAGE_BYTES ? freezeResearchPackageValue(normalized) : null;
 }
@@ -318,6 +372,7 @@ export function researchPackageRequestFromInvestigation(investigation, {
   question = "",
   supersedes = null,
   changes = [],
+  replayReferences = null,
 } = {}) {
   if (!investigation || !Array.isArray(investigation.items)) return null;
   const observations = [];
@@ -346,6 +401,7 @@ export function researchPackageRequestFromInvestigation(investigation, {
     source_contracts: metadata.source_contracts,
     supersedes,
     changes,
+    replay_references: replayReferences,
   });
 }
 
@@ -365,6 +421,7 @@ export function normalizeResearchPackage(value) {
     observations: value?.observations,
     changes: value?.changes,
     supersedes: value?.supersedes,
+    replay_references: value?.replay_references,
   });
   if (!packageId || !versionId || !version || !createdAt || !generatedAt || !request) return null;
   const supersedesVersion = researchPackagePositiveInteger(value?.supersedes?.version);
@@ -392,6 +449,7 @@ export function normalizeResearchPackage(value) {
     methods: request.methods,
     source_contracts: request.source_contracts,
     changes: request.changes,
+    ...(request.replay_references ? { replay_references: request.replay_references } : {}),
     bounded_export: {
       schema: RESEARCH_PACKAGE_EXPORT_SCHEMA,
       media_type: "application/json",
@@ -451,6 +509,7 @@ export function finalizeResearchPackage(requestValue, {
     methods: request.methods,
     source_contracts: request.source_contracts,
     changes,
+    replay_references: request.replay_references,
   });
 }
 

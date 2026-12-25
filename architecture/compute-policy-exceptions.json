@@ -580,7 +580,7 @@
       },
       "evidence_digest": "1e53726b32a4db31dabf84a36eca3e3d10b1c9b62fa42e3fc20082a4cac84ed7",
       "expires_at": "2027-12-31",
-      "code_digest": "fb91536ed218df059880bc015e6a061bc283d2f51b96df72a23e30a27e9471f4"
+      "code_digest": "8b4a62205586a15721dfb1f3e3a33d04e78a85e48342562e3aa3358c57b9c518"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8586,7 +8586,7 @@
       },
       "evidence_digest": "1e3bb19ddea18dabede1d6f2deca61d3467dc2c63098d741826e04919b685d85",
       "expires_at": "2027-12-31",
-      "code_digest": "dbb7d8f48cd7d4b5cdf11b9597e7032cbdf8ba4ac6f80bd9dae898cc7e1dc12c"
+      "code_digest": "a33a691ba8a19cc9f6ddd2b365be21de20893fbd8e40d2e8ddc15535df089302"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8633,7 +8633,7 @@
       },
       "evidence_digest": "51669b33c2284a92c557d0739d14157412b833a11ef92cada3e2f7c4ac2116d8",
       "expires_at": "2027-12-31",
-      "code_digest": "e55bdf5ee3b33d7e8e05d3ba83133b12b9b8af702edb7b806f9113708aa93343"
+      "code_digest": "95d9a1c55abe3b01cb2984dbcc930fc596d882bc98fe2711ff2bc66baea7a52c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8679,7 +8679,7 @@
       },
       "evidence_digest": "bd25af3cf696f5582c26c9c7797ed77644b2e1491c2df2e7c954a6f7a768b633",
       "expires_at": "2027-12-31",
-      "code_digest": "4198f4b64eb68c7005a697d28280ca074c7ebba9aba249fb37f97bb8d526d3a2"
+      "code_digest": "9bee23c622e50ce76bd0ce60c76a3904acc3bbfa0f495bbcbbb3b85f7e3c4597"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8725,7 +8725,7 @@
       },
       "evidence_digest": "48f26e23b7859145fe4793e7af6e218dd9d73f408589e6580d9972e9f1e58a25",
       "expires_at": "2027-12-31",
-      "code_digest": "b7fd57131646571929b9189aba79e54f9b62304ddbb1d12605912f832aea7416"
+      "code_digest": "da14c66b449ec110b28f3f300aa3990d24ea069d6947592008e6c05b8ae6a1fe"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8770,7 +8770,7 @@
       },
       "evidence_digest": "228a9bf44c4e17839c5f0f10c1001a8104ae2639c9998214815893c09ccfed94",
       "expires_at": "2027-12-31",
-      "code_digest": "5554e5513488676a35c152660ff78a42b7bdbb3e772ed71681f40ed6df1a5cdd"
+      "code_digest": "ecbea8591f261b73e6e11a10444c224be63483ad23616e08b6f45ee76e20e052"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8815,7 +8815,7 @@
       },
       "evidence_digest": "a460df284100eaf5121ca37c206527da292acab36258cebff1b15c801b324016",
       "expires_at": "2027-12-31",
-      "code_digest": "b88b9bb6bf2dc6e35dbd0533c8c157c133499caf79e5a46862123ea5aebf5d60"
+      "code_digest": "838da6a88019c212c79c943268afdcabf993f15083b4f7d604ad93eaf6494032"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8861,7 +8861,7 @@
       },
       "evidence_digest": "ff3163d97f61e4448efb987368eb96a3ca9f7a77162f10db16057b84f3e84fa3",
       "expires_at": "2027-12-31",
-      "code_digest": "c086f080431d4765701f406f71732797c202c1e1eb2b0e59a763eaaed915b1bc"
+      "code_digest": "42140e02d4f75c007ac35575876d03fbccaf7c2f7085cca7b56adc1b71249dc6"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8907,7 +8907,7 @@
       },
       "evidence_digest": "770b99151d60fd5a53053d87159da28419bd3a92ac31355754bc6dd8d9e2d0ca",
       "expires_at": "2027-12-31",
-      "code_digest": "05b7be13ccd8b811d5fb0d0ce14d9a8231542e82160bd13a28f85286b38831e6"
+      "code_digest": "7bc828624d0e4c5847856a03026fe5a1ce62f756c3c3c4ed053f35ee5a422a82"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8952,7 +8952,7 @@
       },
       "evidence_digest": "68976a2c9f56134abc471f3ab1bcfd28676e0e8a02afe5677e242c56b9a1f5e4",
       "expires_at": "2027-12-31",
-      "code_digest": "0f0766f8df4636ac7fb68c0a5bbefc67594bc0176d04fbaf2bf2abcffc7a1e94"
+      "code_digest": "138cbd2aee2460e0e867b78629fdc2fd3e662e227e7d44d3b54a91cc6b683097"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8997,7 +8997,7 @@
       },
       "evidence_digest": "01ebf060625b2b972f54c01d79c34e2c0a8ee1adba58b44423783bd252d8d11f",
       "expires_at": "2027-12-31",
-      "code_digest": "f4ac35d05070b35c8d594942136ee008a9eedbb2ba67ed426e05ef49ec0dca2b"
+      "code_digest": "36d786b27b4b722fd7b83a321757439df803c5e8d75abedbdbde1663669e5463"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9043,7 +9043,187 @@
       },
       "evidence_digest": "53ef2593d08a6813bc693c928de94a1f8b32e1333408540135f3d84498bc46ab",
       "expires_at": "2027-12-31",
-      "code_digest": "5d431e3997a266262cb30d13604ed45a9d12ab4cd712864f5d48fa2513b4883f"
+      "code_digest": "90074e226b6615dc649739daadb12c900d0880240ee3d8d9562ac0a76ce54248"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/research_replay.mjs",
+      "symbol": "canonical",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_bytes": 32768,
+        "unit": "bytes of one replay receipt, at most 200 listed members"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Key sort while canonicalizing one receipt bounded at 32,768 bytes, measured through researchReplayReceipt at 200 listed members. Measured median 0.087 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c271844fa617e62109b3906bc2d7d11979d029ecbc470f5d590d08041f411eca",
+          "revisions": {
+            "incumbent": "origin/main@3ce73b893",
+            "candidate": "convoy/replay"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 46.4,
+          "samples": [
+            0.18158299999999628,
+            0.11766700000000441,
+            0.4505409999999941,
+            0.08691599999999511,
+            0.08279199999999776,
+            0.08449999999999847,
+            0.07566700000000282
+          ],
+          "median": 0.08691599999999511
+        }
+      },
+      "evidence_digest": "0cccdf59792c92ff18e800e2e96e81a5d28f49d3dda9a9d53aec84abbdff8602",
+      "expires_at": "2027-12-31",
+      "code_digest": "b1c68c57c529a84caf732b3553b38aafaa3a20c52a2988605524d84136ad93b4"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/research_replay.mjs",
+      "symbol": "resolveResearchReplay",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_filters": 8,
+        "unit": "filters checked against at most 64 declared fields"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "At most 8 filters, each checked against the dataset's declared field lists and at most 16 releases. Measured median 0.033 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c271844fa617e62109b3906bc2d7d11979d029ecbc470f5d590d08041f411eca",
+          "revisions": {
+            "incumbent": "origin/main@3ce73b893",
+            "candidate": "convoy/replay"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 46.43,
+          "samples": [
+            0.054957999999999174,
+            0.035708999999997104,
+            0.033124999999998295,
+            0.03583300000000378,
+            0.028167000000003384,
+            0.024583999999997275,
+            0.02570800000000162
+          ],
+          "median": 0.033124999999998295
+        }
+      },
+      "evidence_digest": "5824f63e29938c1c6798e40238e1b9e360ee0d2d7917708755a93b6dedfbf530",
+      "expires_at": "2027-12-31",
+      "code_digest": "b576570db017ef1cb44b91072cd86b825d4e4dec39d72fb3dfdbce3b93b7b428"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/research_replay.mjs",
+      "symbol": "parsePartition",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_rows": 5000,
+        "unit": "partition rows across at most 16 partitions, each checked against declared fields"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "One parse and field check per row over at most 5,000 rows in at most 16 partitions, measured through replayResearchQuery at that ceiling. Measured median 8.425 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c271844fa617e62109b3906bc2d7d11979d029ecbc470f5d590d08041f411eca",
+          "revisions": {
+            "incumbent": "origin/main@3ce73b893",
+            "candidate": "convoy/replay"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 46.43,
+          "samples": [
+            8.70675,
+            8.608457999999999,
+            9.111334,
+            8.064792000000011,
+            8.391082999999995,
+            7.966459,
+            8.425375000000003
+          ],
+          "median": 8.425375000000003
+        }
+      },
+      "evidence_digest": "47aff94ebc1dd4deeaf94a64fecbb238e1e37b0d2366507be04d619ed251b075",
+      "expires_at": "2027-12-31",
+      "code_digest": "ce0ff9db8f0c79048156fce8ef75992c5eec1b89b0452284d8466f457c6d592c"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/research_replay.mjs",
+      "symbol": "replayResearchQuery",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_rows": 5000,
+        "unit": "partition rows across at most 16 partitions"
+      },
+      "budget": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "rationale": "Digest check, parse, one filter pass and one sort of at most 5,000 rows across 16 partitions; past the row ceiling the replay is refused. Measured median 8.281 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "c271844fa617e62109b3906bc2d7d11979d029ecbc470f5d590d08041f411eca",
+          "revisions": {
+            "incumbent": "origin/main@3ce73b893",
+            "candidate": "convoy/replay"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 46.44,
+          "samples": [
+            8.172249999999991,
+            8.89029099999999,
+            8.685333000000014,
+            8.280833999999999,
+            7.971749999999986,
+            8.033792000000005,
+            8.562166999999988
+          ],
+          "median": 8.280833999999999
+        }
+      },
+      "evidence_digest": "b556692bc7f86d655f84efb4e2617cb4aaef9894956fbe9af314ed833fa5e237",
+      "expires_at": "2027-12-31",
+      "code_digest": "10172e33c656b12887da042ccd75ea0471f2ac743ed17a49f2c05cb5b3d86f21"
     }
   ]
 }

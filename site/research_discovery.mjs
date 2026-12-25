@@ -90,6 +90,19 @@ export const CONNECTIONS_TOOL = Object.freeze({
   role: AFFORDANCE_ACTION_ROLES.navigate,
 });
 
+/**
+ * Data Hub dataset entry for a reproducible query: the scoped URL names a
+ * release and its digest, and the entry offers the receipt, approved partition
+ * links and the offline recipe. Offered only for a caller-built scoped URL.
+ */
+export const REPLAY_TOOL = Object.freeze({
+  id: "replay",
+  label: "Reproduce this query",
+  handler: "site/research_replay.mjs",
+  guideTopic: null,
+  role: AFFORDANCE_ACTION_ROLES.navigate,
+});
+
 /** Query keys the connection trace reads; a return to scope drops them. */
 export const CONNECTIONS_QUERY_KEYS = Object.freeze(["cx_from", "cx_dir", "cx_kind", "cx_return"]);
 
@@ -205,6 +218,19 @@ export function connectionsContextHref({
   return `${url.pathname}${url.search}#research-connections`;
 }
 
+/**
+ * Reproducible-query entrance. Accepts only a same-site scoped URL that pins a
+ * dataset, a release and its digest; an unpinned query is never offered.
+ */
+export function replayContextHref(href) {
+  const path = safeReturnPath(href);
+  if (!path) return null;
+  const url = new URL(path, "https://cityscroll.org");
+  const pinned = ["rq_dataset", "rq_release", "rq_digest"].every((key) => clean(url.searchParams.get(key)));
+  if (!pinned || !/^[a-f0-9]{64}$/.test(url.searchParams.get("rq_digest"))) return null;
+  return `${url.pathname}${url.search}#research-replay`;
+}
+
 /** As-of entrance that only emits a day the caller already supports. */
 export function asOfContextHref({ path = null, asOfDay = null } = {}) {
   const base = clean(path);
@@ -225,6 +251,7 @@ export function asOfContextHref({ path = null, asOfDay = null } = {}) {
  * - asOfPath / asOfDay / asOfSupported
  * - comparativeAgency / comparativeVendor / comparativeFiscalYear / comparativeMeasure
  * - connectionsPath / connectionsSubject / connectionsDirection / connectionsReturnTo
+ * - replayHref (scoped reproducible-query URL)
  */
 export function projectResearchTools(context = {}) {
   const surface = clean(context.surface) || "record";
@@ -290,6 +317,13 @@ export function projectResearchTools(context = {}) {
     available.push({ ...RESEARCH_CAPABILITY_FAMILIES.comparative, href: null, eligible: false });
   }
 
+  const replayHref = replayContextHref(context.replayHref);
+  if (replayHref) {
+    available.push({ ...REPLAY_TOOL, href: replayHref, eligible: true });
+  } else if (context.requireReplay === true) {
+    available.push({ ...REPLAY_TOOL, href: null, eligible: false });
+  }
+
   const handlerFamilies = [
     ["share", context.hasShareHandler],
     ["saveSearch", context.hasSaveSearchHandler],
@@ -309,9 +343,12 @@ export function projectResearchTools(context = {}) {
 
   const byId = new Map(available.map((item) => [item.id, item]));
   // The relation pivot sits directly after the evidence inspector it extends.
-  const ordered = FAMILY_ORDER.flatMap((id) => (
-    id === "evidence" ? [byId.get(id), byId.get(CONNECTIONS_TOOL.id)] : [byId.get(id)]
-  )).filter(Boolean);
+  // The reproducible query sits after the comparison it can reconstruct.
+  const ordered = FAMILY_ORDER.flatMap((id) => {
+    if (id === "evidence") return [byId.get(id), byId.get(CONNECTIONS_TOOL.id)];
+    if (id === "comparative") return [byId.get(id), byId.get(REPLAY_TOOL.id)];
+    return [byId.get(id)];
+  }).filter(Boolean);
   return Object.freeze({
     surface,
     tools: Object.freeze(ordered),

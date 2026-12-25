@@ -1,10 +1,13 @@
-"""Browser proof for the research pivots: comparison populations and connections.
+"""Browser proof for the research pivots: comparison populations, connections and replay.
 
 Renders the pinned fixture populations through site/research_compare.mjs and the
 pinned connection cases through site/research_connections.mjs into
 self-contained HTML pages, then exercises the unit switch, the small-cohort
-state and following a documented link in both directions in Chromium. No live
-warehouse row is read.
+state and following a documented link in both directions in Chromium. The
+pinned replay cases render through site/research_replay.mjs: a project
+investigation and a procurement class cohort followed through their shared URL,
+a refresh, and refused releases, fields and references. No live warehouse row is
+read.
 """
 
 from __future__ import annotations
@@ -23,6 +26,9 @@ RENDER_HELPER = ROOT / "test/fixtures/research_compare/render_pivots.mjs"
 CONNECTIONS_DIR = ROOT / "test/fixtures/research_connections"
 CONNECTIONS_MANIFEST = CONNECTIONS_DIR / "capture-manifest.json"
 CONNECTIONS_RENDER_HELPER = CONNECTIONS_DIR / "render_pivots.mjs"
+REPLAY_DIR = ROOT / "test/fixtures/research_replay"
+REPLAY_MANIFEST = REPLAY_DIR / "capture-manifest.json"
+REPLAY_RENDER_HELPER = REPLAY_DIR / "render_pivots.mjs"
 # Conclusions the connection surface must never print about a link.
 REFUSED_COPY = ("authored", "written by", "controlled by", "noncomplian", "violat", "failed to", "fulfilled", "funded by")
 
@@ -196,6 +202,106 @@ def connection_pivots(browser) -> None:
     print(f"connections_render_digest={render_digest}")
 
 
+def replay_pivots(browser) -> None:
+    """Follow two shared query URLs, compare after refresh and check the refusals."""
+    html = render_html(REPLAY_RENDER_HELPER)
+    render_digest = sha256_text(html)
+    captures = []
+    for viewport in VIEWPORTS:
+        page = browser.new_page(viewport={"width": viewport["width"], "height": viewport["height"]})
+        page.set_content(html, wait_until="domcontentloaded")
+        page.wait_for_selector("#research-replay-root", timeout=10000)
+
+        def section(case_id: str):
+            locator = page.locator(f'article[data-case="{case_id}"] [data-research-replay="1"]')
+            assert locator.count() == 1, case_id
+            return locator
+
+        project = section("project_investigation")
+        assert project.get_attribute("data-state") == "supported"
+        assert project.get_attribute("data-member-count") == "3"
+        assert project.get_attribute("data-direction") == "in"
+        project_text = case_text(page, "project_investigation", [
+            "request:204202703CS", "request:204202704CS", "request:405202716C",
+            "Release digest", "Facts as of 2026-09-30", "Budget request",
+            "direction in", "Register of Community Board Budget Requests",
+            "Approved partitions", "Offline SQL recipe", "No exclusions.",
+        ])
+        assert "review_note" not in project_text
+        share = page.locator('article[data-case="project_investigation"] a[data-replay-share]').get_attribute("href") or ""
+        assert share.startswith("/browse/projects/?rq_dataset=request_project_links&rq_release="), share
+        assert "rq_dir=in" in share and "as_of=2026-09-30" in share, share
+        receipt_href = page.locator('article[data-case="project_investigation"] a[data-replay-receipt]').get_attribute("href") or ""
+        assert receipt_href.startswith("data:application/json"), receipt_href[:40]
+
+        cohort = section("procurement_cohort")
+        assert cohort.get_attribute("data-member-count") == "4"
+        cohort_text = case_text(page, "procurement_cohort", [
+            "award:EX-1001", "award:EX-1002", "award:EX-1007", "award:EX-1010",
+            "Denominator", "held signal: 2", "not yet known: 1", "outside effective window: 1",
+        ])
+        assert "award:EX-1005" not in cohort_text and "award:EX-1009" not in cohort_text, "held awards listed"
+        assert page.locator('article[data-case="procurement_cohort"] [data-replay-downloads] a[data-partition]').count() == 2
+        assert page.locator('article[data-case="procurement_cohort"] [data-replay-recipe] pre').count() == 1
+
+        refreshed = page.locator('article[data-case="cohort_after_refresh"] [data-research-replay="1"]').inner_text()
+        assert refreshed == page.locator('article[data-case="procurement_cohort"] [data-research-replay="1"]').inner_text(), "refresh changed the replay"
+
+        for case_id, reason in (
+            ("unavailable_release", "release_unavailable"),
+            ("restricted_field", "restricted_field"),
+            ("tampered_reference", "reference_tampered"),
+        ):
+            refused = section(case_id)
+            assert refused.get_attribute("data-state") == "unavailable", case_id
+            assert refused.get_attribute("data-reason") == reason, case_id
+            assert page.locator(f'article[data-case="{case_id}"] [data-replay-downloads]').count() == 0, case_id
+        case_text(page, "unavailable_release", ["It is not answered from a newer release."])
+
+        overflow = page.evaluate("() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
+        assert overflow is False, f"horizontal overflow at {viewport['name']}"
+
+        captures.append({
+            "assertion": (
+                f"At {viewport['width']} by {viewport['height']} a shared URL for one capital project replays to the "
+                "same three requests with digest, clocks, filters, grain, direction, denominator, method, limitations, "
+                "citation and source page; a procurement class cohort replays to four awards with held, late and "
+                "ended awards counted and not listed; the cohort is identical after a newer release lands; partition "
+                "links and the offline recipe are separate; a withdrawn release, a restricted field and a tampered "
+                "reference are refused without a download."
+            ),
+            "population": "pinned extract of published records plus synthetic fixture",
+            "viewport": {"width": viewport["width"], "height": viewport["height"]},
+            "route": "fixture:research-replay-pivots",
+            "sha256": render_digest,
+        })
+        page.close()
+
+    manifest = {
+        "schema": "cityscroll.render_capture_manifest.v1",
+        "note": "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path.",
+        "route": "fixture rendered from site/research_replay.mjs with pinned inputs",
+        "surface": "Reproducible research query entry with receipt download, approved partition links and an offline SQL recipe.",
+        "revision": fixture_revision(),
+        "runner": "test/functional/research_pivots.py",
+        "data_vintage": "request-to-project links reviewed 2026-09-07 (pinned extract); procurement class cohort synthetic",
+        "render_digest": render_digest,
+        "captures": captures,
+    }
+    if os.environ.get("RESEARCH_REPLAY_WRITE_CAPTURE") == "1":
+        REPLAY_MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n")
+        print(f"Wrote {REPLAY_MANIFEST}")
+    committed = json.loads(REPLAY_MANIFEST.read_text())
+    for key in ("schema", "runner", "data_vintage", "route", "surface"):
+        assert committed[key] == manifest[key], key
+    assert len(committed["captures"]) == len(manifest["captures"])
+    for left, right in zip(committed["captures"], manifest["captures"]):
+        for key in ("assertion", "viewport", "route", "population"):
+            assert left[key] == right[key], key
+    print("PASS: research replay pivots reproduce both populations from their shared URLs and refuse what they must")
+    print(f"replay_render_digest={render_digest}")
+
+
 def main() -> None:
     html = render_html()
     render_digest = sha256_text(html)
@@ -281,6 +387,7 @@ def main() -> None:
             })
             page.close()
         connection_pivots(browser)
+        replay_pivots(browser)
         browser.close()
 
     manifest = {
