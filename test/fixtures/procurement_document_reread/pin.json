@@ -1,0 +1,71 @@
+{
+  "schema": "cityscroll.pinned_replay_inputs.v1",
+  "what": "One published bid-document shard, exactly as served, and the page text the document reader returns for its seven files.",
+  "release": "open-procurement-documents@20261224T192218Z-e471538ba978",
+  "release_manifest_sha256": "2c2a242c3eae23c8411d31fb4fa3f1ce3310dbe485fc9c6b732f80b973bea7d1",
+  "shard": {
+    "file": "rfx-38911.json",
+    "path": "procurement_documents/rfx-38911.json",
+    "bytes": 47281,
+    "sha256": "98bcc0324586fcb0b69c0f296511463e9a4cb240d73a859f6ebcef969259e667"
+  },
+  "cached_reads": {
+    "file": "cached_reads.json.gz",
+    "bytes": 482594,
+    "sha256": "bc25ebc566cf23f598501bb3215384b07a5780d729f73fe0b91c10a8cd853ab4",
+    "json_sha256": "331507a0459c26ecafe0f09d2f1ba9c28b633748c1ef21ab44cea9efc780e29a",
+    "reader": "cityscroll-data 2, text layer pdftotext 26.12.0, OCR off",
+    "layout": "A JSON object from a path inside the refresh staging directory to the cache file the refresh wrote there."
+  },
+  "documents": [
+    {
+      "document_id": "258529314",
+      "label": "FMC- ROLLUP DOOR-2027 attendance",
+      "sha256": "625675713a2895d8892b20f113a3dd1ab120d25d5650c64751782949bae4de24",
+      "bytes": 107659,
+      "pages": 1
+    },
+    {
+      "document_id": "258529524",
+      "label": "FMC-ROLLUP DOOR-2027 Pre-Bid Presentation",
+      "sha256": "b4c12142054accb54412fd497316c9b24b2f4f2568ead35eeb19005c2aa39679",
+      "bytes": 899792,
+      "pages": 21
+    },
+    {
+      "document_id": "257492569",
+      "label": "FMC-ROLLUP DOOR-2027 - Postponement Notice",
+      "sha256": "896a7509b8b5c8abdd8b26b4b52f757f63983e64a03fbe5d45e4313dac1ec92b",
+      "bytes": 344920,
+      "pages": 2
+    },
+    {
+      "document_id": "256991535",
+      "label": "FMC-ROLLUP DOOR-2027 Notice to Bidders",
+      "sha256": "70d9a5a8dd057baca5f8f1423024fa39325ca0acdfa43815a3efcf5eef9de8ba",
+      "bytes": 351638,
+      "pages": 2
+    },
+    {
+      "document_id": "255647851",
+      "label": "FMC-ROLLUP DOOR-2027 Contract Book Rev 10.27.2026",
+      "sha256": "aad195229fb85ccd3d90c0c5e46487500d0a14e71f79d35aea3ca1e318c4433d",
+      "bytes": 7955036,
+      "pages": 334
+    },
+    {
+      "document_id": "205318349",
+      "label": "RFX - Responding to RFx in PASSPort for Vendors.",
+      "sha256": "8521ae00069878fee73922085348dd1b12b4de1930b2109286669ed8456ab6b0",
+      "bytes": 5853163,
+      "pages": 33
+    },
+    {
+      "document_id": "124537265",
+      "label": "RFX - MOCS Help Desk Information...",
+      "sha256": "ede356b4b853c2fce9ae661e1649d93bacc360a902f149dd2fd10154b977fa0a",
+      "bytes": 118944,
+      "pages": 1
+    }
+  ]
+}

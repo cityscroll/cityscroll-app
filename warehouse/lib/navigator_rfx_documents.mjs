@@ -515,6 +515,28 @@ function validateTransport(result, { requestUrl, maxBytes = MAX_DOCUMENT_BYTES }
   return null;
 }
 
+/** The page method the reader contract fixes for each office kind. */
+const OFFICE_TEXT_READERS = Object.freeze({ docx: "docx_xml", xlsx: "xlsx_cells" });
+
+function extractorForKind(kind, extractorVersion) {
+  return kind === "pdf" ? extractorVersion : OFFICE_TEXT_READERS[kind] ?? extractorVersion;
+}
+
+function extractorForRowKind(fileKind, extractorVersion) {
+  const kind = fileKind === "word" ? "docx" : fileKind === "spreadsheet" ? "xlsx" : "pdf";
+  return extractorForKind(kind, extractorVersion);
+}
+
+/** True for the name of a PDF text library, which reads no Word or spreadsheet file. */
+function namesPdfTextLibrary(value) {
+  return typeof value === "string" && (/^pdftotext\b/.test(value) || /^pypdf\b/.test(value));
+}
+
+/** A Word or spreadsheet reading that was keyed by the PDF text library, as rows were before the tier was named. */
+function officeReadingNamedByPdfLibrary({ file_kind: fileKind, extraction_key: key } = {}) {
+  return (fileKind === "word" || fileKind === "spreadsheet") && namesPdfTextLibrary(key?.extractor);
+}
+
 function extractionKey({ sha256, extractorVersion, pdfLibraryVersion, ontologyVersion, rulesVersion }) {
   return Object.freeze({
     sha256,
@@ -544,14 +566,42 @@ function publicOcrPages(extraction) {
   };
 }
 
-/** The file's kind, the unit its page count is in, and sheet sizes without their cells. */
-function publicFileShape(bytes, extraction) {
-  const { file_kind, page_unit } = READ_KINDS[detectFileKind(bytes)];
+/** The kind entry of a reading. Only a Word or spreadsheet extraction records its kind; the rest are PDFs. */
+function readKindOf(extraction) {
+  return Object.values(READ_KINDS).find((entry) => entry.file_kind === extraction.file_kind) || READ_KINDS.pdf;
+}
+
+/**
+ * What a published row says about how its file was read: its kind and unit,
+ * page and OCR counts, the extraction that produced it, and the facts the
+ * rules read from it. The same fields whether the file was just fetched or its
+ * page text came from the staging cache.
+ */
+function readingRowFields({ extraction, reading, state, sha256 }) {
+  const { file_kind, page_unit } = readKindOf(extraction);
   return {
     file_kind,
     page_unit,
     ...(extraction.sheets ? { sheets: extraction.sheets } : {}),
     ...(extraction.text_truncated ? { text_truncated: true } : {}),
+    page_count: extraction.page_count,
+    pages_with_text: extraction.pages_with_text,
+    ocr_required_pages: extraction.ocr_required_pages,
+    ...publicOcrPages(extraction),
+    extraction_key: extraction.extraction_key,
+    extractions: Object.freeze(extractionsForSha(state, sha256).map(publicExtractionSummary)),
+    recognized_template: reading.projection.recognized_template,
+    roles: reading.projection.roles,
+    standing: reading.projection.standing,
+    evidence_role: reading.projection.evidence_role,
+    standing_label: reading.projection.standing_label,
+    container: reading.projection.container,
+    unsectioned_pages: reading.projection.unsectioned_pages,
+    sections: reading.projection.sections,
+    events: reading.projection.events,
+    facts: reading.projection.facts,
+    abstentions: reading.projection.abstentions,
+    reading_receipt: reading.receipt,
   };
 }
 
@@ -566,9 +616,11 @@ function publicExtractionSummary(extraction) {
   });
 }
 
-export function createNavigatorObservationState(existingExtractions = [], existingFactProjections = []) {
+export function createNavigatorObservationState(existingExtractions = [], existingFactProjections = [], unfinishedExtractions = []) {
   const state = {
     extractions: new Map(),
+    // The last unfinished read of each file, by hash. An observation never reuses one; a rules change does.
+    unfinished: new Map(),
     extraction_runs: 0,
     fact_projections: new Map(),
     fact_projection_runs: 0,
@@ -577,11 +629,18 @@ export function createNavigatorObservationState(existingExtractions = [], existi
   for (const extraction of existingExtractions) {
     // Unfinished or label-skipped OCR is retried, so it never satisfies a later run.
     if (!extraction?.extraction_key || isProvisionalExtraction(extraction)) continue;
+    // Its key names the wrong reader, so the file is read again under the right one.
+    if (officeReadingNamedByPdfLibrary(extraction)) continue;
     state.extractions.set(extractionKeyString(extraction.extraction_key), extraction);
   }
   for (const entry of existingFactProjections) {
     if (typeof entry?.cache_key !== "string" || !entry.projection) continue;
     state.fact_projections.set(entry.cache_key, entry);
+  }
+  for (const extraction of unfinishedExtractions) {
+    const sha256 = extraction?.extraction_key?.sha256;
+    if (!sha256 || !Array.isArray(extraction.pages) || officeReadingNamedByPdfLibrary(extraction)) continue;
+    state.unfinished.set(sha256, extraction);
   }
   return state;
 }
@@ -609,13 +668,15 @@ async function extractStoredDocument({
 }) {
   const sha256 = contentHash.replace(/^sha256:/, "");
   const kind = detectFileKind(bytes);
-  const key = extractionKey({
+  // The key names the tier that read the file: the PDF text library for a PDF, the office tier otherwise.
+  const keyFor = (extractor) => extractionKey({
     sha256,
-    extractorVersion,
+    extractorVersion: extractor,
     pdfLibraryVersion: kind === "pdf" ? pdfLibraryVersion : null,
     ontologyVersion,
     rulesVersion,
   });
+  const key = keyFor(extractorForKind(kind, extractorVersion));
   const cacheKey = extractionKeyString(key);
   const cached = state.extractions.get(cacheKey);
   // The same bytes may be listed again under a label that lets OCR run.
@@ -703,6 +764,20 @@ export function buildProcurementDocumentShard({ subject, observation, rows, fail
     rows: Object.freeze(rows.map((row) => Object.freeze({ ...row }))),
     failures: Object.freeze(failures.map((entry) => Object.freeze({ ...entry }))),
   });
+}
+
+const READING_ROW_FIELDS = Object.freeze([
+  "file_kind", "page_unit", "sheets", "text_truncated", "page_count", "pages_with_text", "ocr_required_pages",
+  "ocr_applied_pages", "ocr_pending_pages", "extraction_key", "extractions", "recognized_template", "roles",
+  "standing", "evidence_role", "standing_label", "container", "unsectioned_pages", "sections", "events", "facts",
+  "abstentions", "reading_receipt", "capture_receipt",
+]);
+
+/** A published row's identity and acquisition fields, without anything a reading wrote. */
+function withoutReadingFields(row) {
+  const kept = { ...row };
+  for (const field of READING_ROW_FIELDS) delete kept[field];
+  return kept;
 }
 
 function publishedSha256(value) {
@@ -832,6 +907,295 @@ export function carryVerifiedSolicitationReading({
   if (supersededOrWithdrawn(nextLabel, listedLabels)) return null;
   if (!evidenceCompatible(prior, nextLabel)) return null;
   return withoutPrivatePaths(prior);
+}
+
+/** A fetch for a re-read that has failed in this many runs is not tried again under the same rules and reader. */
+export const REREAD_MAX_TRIES = 3;
+
+/**
+ * Why a published row should be read again although its notice was not observed:
+ * the fact rules have changed since it was read, it still has pages waiting for
+ * OCR, or it names the PDF text library as the reader of a Word or spreadsheet
+ * file. Null when the row is current.
+ */
+export function publishedRowRereadReason(row, { rulesVersion } = {}) {
+  if (row?.extraction_key?.rules_version !== rulesVersion) return "rules_version";
+  if (row.ocr_pending_pages?.length) return "ocr_pending";
+  if (officeReadingNamedByPdfLibrary(row)) return "extractor_name";
+  return null;
+}
+
+/**
+ * A read may not leave a page the published row read by OCR unread. A read by
+ * the row's own extractor may not leave more pages unread, or fewer pages OCR
+ * read, either; counts from different extractors are not compared because two
+ * readers do not flag the same pages as scanned.
+ */
+function sameReaderLeavesNoMoreUnread(row, reading) {
+  const unread = new Set(reading.ocr_required_pages || []);
+  if ((row.ocr_applied_pages || []).some((page) => unread.has(page))) return false;
+  const count = (pages) => pages?.length ?? 0;
+  if (reading.extraction_key?.extractor !== row.extraction_key?.extractor) return true;
+  return count(reading.ocr_required_pages) <= count(row.ocr_required_pages)
+    && count(reading.ocr_applied_pages) >= count(row.ocr_applied_pages);
+}
+
+/**
+ * A cached reading of these bytes for the row, if one passes the same-reader
+ * no-more-unread rule. Among passing readings the newest is preferred, and one
+ * made under the current rules is preferred over one from earlier rules. If no
+ * completed reading passes, a rules change may use the last unfinished read of
+ * the file. When nothing passes but a cached reading of the bytes was already
+ * made by the reader the run would use for this kind, a fetch would give the
+ * same reading again, so `sameReaderRejected` is returned instead.
+ */
+function cachedExtractionForRow(state, row, sha256, { rulesVersion, reason, rowExtractor }) {
+  const count = (pages) => pages?.length ?? 0;
+  const newestFirst = (entries) => [...entries]
+    .sort((left, right) => String(right.extracted_at || "").localeCompare(String(left.extracted_at || "")));
+  const completed = extractionsForSha(state, sha256);
+  const passing = completed.filter((entry) => sameReaderLeavesNoMoreUnread(row, entry));
+  const currentRules = passing.filter((entry) => entry.extraction_key.rules_version === rulesVersion);
+  const chosen = newestFirst(currentRules.length ? currentRules : passing)[0] || null;
+  if (chosen) {
+    // A row waiting for OCR gains nothing from a read that leaves as many pages unread.
+    if (reason === "ocr_pending"
+      && chosen.extraction_key.extractor === row.extraction_key?.extractor
+      && count(chosen.ocr_required_pages) >= count(row.ocr_required_pages)) {
+      return { extraction: null, sameReaderRejected: false, rejectedUnfinished: false };
+    }
+    return { extraction: chosen, sameReaderRejected: false, rejectedUnfinished: false };
+  }
+  const cachedUnfinished = state.unfinished?.get(sha256) || null;
+  const unfinished = reason === "rules_version" ? cachedUnfinished : null;
+  if (unfinished && sameReaderLeavesNoMoreUnread(row, unfinished)) {
+    return { extraction: unfinished, sameReaderRejected: false, rejectedUnfinished: false };
+  }
+  const failed = completed.filter((entry) => !sameReaderLeavesNoMoreUnread(row, entry));
+  if (cachedUnfinished && !sameReaderLeavesNoMoreUnread(row, cachedUnfinished)) failed.push(cachedUnfinished);
+  const sameReaderFailed = failed.filter((entry) => entry.extraction_key?.extractor === rowExtractor);
+  return {
+    extraction: null,
+    sameReaderRejected: sameReaderFailed.length > 0,
+    rejectedUnfinished: sameReaderFailed.length > 0 && sameReaderFailed.every(isProvisionalExtraction),
+  };
+}
+
+function documentSourceFor(url) {
+  if (isAllowedNavigatorDocumentUrl(url)) {
+    return {
+      kind: "document",
+      allowedUrl: isAllowedNavigatorDocumentUrl,
+      sourceId: NAVIGATOR_SOURCE_ID,
+      storageNamespace: NAVIGATOR_STORAGE_NAMESPACE,
+      fetchPrefix: "navigator-rfx",
+      family: "passport_bid",
+    };
+  }
+  if (isAllowedCityRecordDocumentUrl(url)) {
+    return {
+      kind: "city_record_document",
+      allowedUrl: isAllowedCityRecordDocumentUrl,
+      sourceId: CITY_RECORD_SOURCE_ID,
+      storageNamespace: CITY_RECORD_STORAGE_NAMESPACE,
+      fetchPrefix: "city-record",
+      family: "city_record_bid",
+    };
+  }
+  return null;
+}
+
+/**
+ * Read the rows of one published shard again without observing its notice. A
+ * shard stops being observed when its notice leaves the open list, and until
+ * this ran its rows kept whatever rules had last read them.
+ *
+ * Page text comes from the staging cache when it holds the file, which for a
+ * rules change includes the last read that left scanned pages unread. Otherwise the
+ * file is fetched again from the address on the row and is used only when its
+ * hash is the row's: changed bytes are a different document, and reading them
+ * belongs to an observation of the notice. A row whose only reason is pages
+ * waiting for OCR is fetched only while the run can still run OCR. A row that
+ * cannot be read again is left exactly as published and returned in `left`
+ * with the reason, marked `tried` when a fetch was made for it. The caller
+ * counts those, and a row whose fetch has failed in three runs is not fetched
+ * again.
+ *
+ * A shard without an `observation` was not written by these observers (a
+ * reviewed reference shard), and is returned untouched.
+ */
+export async function rereadPublishedShard({
+  shard,
+  state,
+  httpGet = null,
+  projectRoot,
+  extractor = readStoredBytes,
+  extractorVersion: passedExtractorVersion,
+  pdfLibraryVersion: passedPdfLibraryVersion,
+  ontologyVersion,
+  rulesVersion,
+  now = () => new Date().toISOString(),
+  nowMilliseconds = () => performance.now(),
+  maxDocumentBytes = MAX_DOCUMENT_BYTES,
+  mayFetch = () => true,
+  mayRunOcr = () => true,
+  failedTries = () => 0,
+} = {}) {
+  const unchanged = { shard, reread: Object.freeze([]), left: Object.freeze([]) };
+  if (!shard?.observation || !Array.isArray(shard.rows)) return unchanged;
+  if (!shard.rows.some((row) => publishedRowRereadReason(row, { rulesVersion }))) return unchanged;
+  const { extractorVersion, pdfLibraryVersion } = await readerCacheVersions(passedExtractorVersion, passedPdfLibraryVersion);
+  const rfpId = String(shard.subject?.rfp_id ?? "");
+  const reread = [];
+  const left = [];
+  const rows = [];
+  for (const row of shard.rows) {
+    const reason = publishedRowRereadReason(row, { rulesVersion });
+    if (!reason) {
+      rows.push(row);
+      continue;
+    }
+    const documentId = String(row.document_id ?? "");
+    const sha256 = comparableSha256(row.sha256);
+    const rowExtractor = extractorForRowKind(row.file_kind, extractorVersion);
+    const leave = (why, details = {}) => {
+      rows.push(row);
+      left.push(Object.freeze({ rfp_id: rfpId, document_id: documentId, sha256, acquired_at: row.acquired_at ?? null, reason, extractor: rowExtractor, left: why, ...details }));
+    };
+    if (!sha256) {
+      leave("no_recorded_hash");
+      continue;
+    }
+    const document = { document_id: row.document_id, label: row.label, official_url: row.official_url };
+
+    const cached = cachedExtractionForRow(state, row, sha256, { rulesVersion, reason, rowExtractor });
+    const cachedUnfinished = state.unfinished?.get(sha256) || null;
+    if (cached.extraction) {
+      // The page text does not depend on the fact rules, so the cached read stands under the new ones.
+      const extraction = cached.extraction.extraction_key.rules_version === rulesVersion ? cached.extraction : Object.freeze({
+        ...cached.extraction,
+        extraction_key: Object.freeze({ ...cached.extraction.extraction_key, rules_version: rulesVersion }),
+      });
+      state.extractions.set(extractionKeyString(extraction.extraction_key), extraction);
+      const reading = projectNavigatorDocumentFacts({ document, extraction, state, nowMilliseconds });
+      rows.push(Object.freeze({
+        ...withoutReadingFields(row),
+        ...readingRowFields({ extraction, reading, state, sha256 }),
+        ...(row.capture_receipt ? { capture_receipt: row.capture_receipt } : {}),
+      }));
+      reread.push(Object.freeze({ rfp_id: rfpId, document_id: documentId, sha256, reason, extractor: rowExtractor, source: "cache" }));
+      continue;
+    }
+    // Without OCR in this run a row that OCR read or still waits for it gains nothing from a fetch.
+    const hasOcrWork = (row.ocr_applied_pages?.length ?? 0) > 0 || (row.ocr_pending_pages?.length ?? 0) > 0;
+    if (hasOcrWork && !mayRunOcr()) {
+      leave("ocr_not_run");
+      continue;
+    }
+    if (cached.sameReaderRejected
+      && (!cached.rejectedUnfinished || !mayRunOcr())) {
+      leave("ocr_regression");
+      continue;
+    }
+    const source = documentSourceFor(row.official_url);
+    if (!source) {
+      leave("host_rejected");
+      continue;
+    }
+    if (failedTries({ rfp_id: rfpId, document_id: documentId, sha256, reason, extractor: rowExtractor }) >= REREAD_MAX_TRIES) {
+      leave("given_up");
+      continue;
+    }
+    if (typeof httpGet !== "function" || !mayFetch()) {
+      leave("not_fetched");
+      continue;
+    }
+    const requestedAt = now();
+    const response = await httpGet(row.official_url, { kind: source.kind, maxBytes: maxDocumentBytes, allowedUrl: source.allowedUrl });
+    const retrievedAt = now();
+    const transportFailure = validateTransport(response, { requestUrl: row.official_url, maxBytes: maxDocumentBytes })
+      || documentBytesFailure(response);
+    if (transportFailure) {
+      leave(transportFailure.type, { tried: true, ...(transportFailure.status == null ? {} : { status: transportFailure.status }) });
+      continue;
+    }
+    if (sha256Hex(response.bytes) !== sha256) {
+      leave("changed_at_source", { tried: true });
+      continue;
+    }
+    const fetchId = `${source.fetchPrefix}-${rfpId.replace(/^cr-/, "")}-${documentId}-${sha256.slice(0, 12)}`;
+    const stored = await fetchAndStoreDocument({
+      url: row.official_url,
+      sourceId: source.sourceId,
+      httpGet: async () => response,
+      projectRoot,
+      fetchId,
+      storageNamespace: source.storageNamespace,
+      parserVersion: NAVIGATOR_OBSERVER_VERSION,
+    });
+    if (!stored.ok || comparableSha256(stored.contentHash) !== sha256) {
+      leave("document_store_failed", { tried: true });
+      continue;
+    }
+    const extraction = await extractStoredDocument({
+      state,
+      bytes: stored.bytes,
+      documentId: row.document_id,
+      label: row.label,
+      fetchId,
+      contentHash: stored.contentHash,
+      extractor,
+      extractorVersion,
+      pdfLibraryVersion,
+      ontologyVersion,
+      rulesVersion,
+      extractedAt: retrievedAt,
+      handoff: {
+        source_record: documentId,
+        url: row.official_url,
+        vintage: retrievedAt,
+        access: "anonymous-direct-http",
+        family: source.family,
+      },
+    });
+    if (extraction.failure) {
+      leave(extraction.failure.type, { tried: true, ...(extraction.failure.reason ? { detail: extraction.failure.reason } : {}) });
+      continue;
+    }
+    // The same reader leaving more pages unread means its OCR cache was lost, not that the file changed.
+    if (!sameReaderLeavesNoMoreUnread(row, extraction)) {
+      const progressed = isProvisionalExtraction(extraction)
+        && (extraction.ocr_applied_pages?.length ?? 0) > (cachedUnfinished?.ocr_applied_pages?.length ?? 0);
+      leave("ocr_regression", progressed ? {} : { tried: true });
+      continue;
+    }
+    const reading = projectNavigatorDocumentFacts({ document, extraction, state, nowMilliseconds });
+    rows.push(Object.freeze({
+      ...withoutReadingFields(row),
+      bytes: stored.bytes.length,
+      content_type: headerValue(response.headers, "content-type") || READ_KINDS[detectFileKind(stored.bytes)].content_type,
+      acquired_at: retrievedAt,
+      raw_object_path: stored.rawObjectPath,
+      ...readingRowFields({ extraction, reading, state, sha256 }),
+      capture_receipt: captureReceipt({
+        requestUrl: row.official_url,
+        result: response,
+        requestedAt,
+        retrievedAt,
+        accessMode: "anonymous-direct-http",
+        pdfLibraryVersion: extraction.extraction_key.pdf_library,
+      }),
+    }));
+    reread.push(Object.freeze({ rfp_id: rfpId, document_id: documentId, sha256, reason, extractor: rowExtractor, source: "fetch" }));
+  }
+  if (!reread.length) {
+    return { shard, reread: Object.freeze([]), left: Object.freeze(left) };
+  }
+  return {
+    shard: Object.freeze({ ...shard, rows: Object.freeze(rows) }),
+    reread: Object.freeze(reread),
+    left: Object.freeze(left),
+  };
 }
 
 function targetRows(targetRfpIds, rfxRows) {
@@ -1028,25 +1392,7 @@ export async function observeNavigatorRfxDocuments({
         acquired_at: documentRetrievedAt,
         access_mode: "anonymous-direct-http",
         raw_object_path: stored.rawObjectPath,
-        ...publicFileShape(stored.bytes, extraction),
-        page_count: extraction.page_count,
-        pages_with_text: extraction.pages_with_text,
-        ocr_required_pages: extraction.ocr_required_pages,
-        ...publicOcrPages(extraction),
-        extraction_key: extraction.extraction_key,
-        extractions: Object.freeze(extractionsForSha(state, sha256).map(publicExtractionSummary)),
-        recognized_template: reading.projection.recognized_template,
-        roles: reading.projection.roles,
-        standing: reading.projection.standing,
-        evidence_role: reading.projection.evidence_role,
-        standing_label: reading.projection.standing_label,
-        container: reading.projection.container,
-        unsectioned_pages: reading.projection.unsectioned_pages,
-        sections: reading.projection.sections,
-        events: reading.projection.events,
-        facts: reading.projection.facts,
-        abstentions: reading.projection.abstentions,
-        reading_receipt: reading.receipt,
+        ...readingRowFields({ extraction, reading, state, sha256 }),
         capture_receipt: captureReceipt({
           requestUrl: document.official_url,
           result: response,
@@ -1305,25 +1651,7 @@ export async function observeCityRecordNoticeDocuments({
         acquired_at: documentRetrievedAt,
         access_mode: "anonymous-direct-http",
         raw_object_path: stored.rawObjectPath,
-        ...publicFileShape(stored.bytes, extraction),
-        page_count: extraction.page_count,
-        pages_with_text: extraction.pages_with_text,
-        ocr_required_pages: extraction.ocr_required_pages,
-        ...publicOcrPages(extraction),
-        extraction_key: extraction.extraction_key,
-        extractions: Object.freeze(extractionsForSha(state, sha256).map(publicExtractionSummary)),
-        recognized_template: reading.projection.recognized_template,
-        roles: reading.projection.roles,
-        standing: reading.projection.standing,
-        evidence_role: reading.projection.evidence_role,
-        standing_label: reading.projection.standing_label,
-        container: reading.projection.container,
-        unsectioned_pages: reading.projection.unsectioned_pages,
-        sections: reading.projection.sections,
-        events: reading.projection.events,
-        facts: reading.projection.facts,
-        abstentions: reading.projection.abstentions,
-        reading_receipt: reading.receipt,
+        ...readingRowFields({ extraction, reading, state, sha256 }),
         capture_receipt: captureReceipt({
           requestUrl: officialUrl,
           result: response,

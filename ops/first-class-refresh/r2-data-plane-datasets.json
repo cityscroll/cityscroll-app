@@ -173,6 +173,7 @@
         "tools/observe_navigator_rfx_documents.mjs",
         "tools/publish_procurement_documents.mjs",
         "tools/refresh_open_procurement_documents.mjs",
+        "tools/replay_procurement_document_reread.mjs",
         "warehouse/lib/navigator_rfx_document_facts.mjs",
         "warehouse/lib/navigator_rfx_documents.mjs",
         "warehouse/lib/navigator_rfx_work_index.mjs"

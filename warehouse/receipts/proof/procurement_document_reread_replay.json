@@ -1,0 +1,661 @@
+{
+  "schema": "cityscroll.procurement_document_reread_replay.v1",
+  "pilot_method": "pinned-replay",
+  "command": "node tools/replay_procurement_document_reread.mjs --release-dir <release> --documents-dir <files> --ocr-runs 3 --ocr-run-seconds 600",
+  "reader": {
+    "name": "cityscroll-data",
+    "version": "2",
+    "text_layer": "pdftotext 26.12.0",
+    "ocr": "selective_ocr.v2"
+  },
+  "rules_version": "navigator_rfx_document_facts.v7",
+  "not_established": [
+    "Whether each file is still served at the address on its row: the replay serves the files from disk.",
+    "How long the scheduled run takes: read and OCR speed here are this machine's.",
+    "How an open notice is observed: the replay observes none, so every row goes through the re-read pass."
+  ],
+  "inputs": {
+    "release_manifest_sha256": "2c2a242c3eae23c8411d31fb4fa3f1ce3310dbe485fc9c6b732f80b973bea7d1",
+    "release_generated_at": "2026-12-24T19:22:18.399Z",
+    "work_index": "named by the manifest but not in the copy; replayed without it",
+    "document_files": 229,
+    "document_bytes": 1712005619,
+    "document_set_sha256": "113a2f51a290e318bbc4c6907bfaac5df735441d4e679be711cade8c49d2814a"
+  },
+  "verdict": "pass",
+  "checks": {
+    "every_needed_file_supplied": true,
+    "no_row_left_unread": true,
+    "rows_below_current_rules_are_only_reviewed_reference_rows": true,
+    "no_word_or_spreadsheet_row_named_by_pdf_library": true,
+    "cache_only_pass_reads_the_same_rows": true,
+    "each_ocr_run_leaves_fewer_pages_waiting": true,
+    "no_ocr_page_is_read_twice": true
+  },
+  "before": {
+    "shards": 65,
+    "rows": 651,
+    "rows_in_reviewed_reference_shards": 6,
+    "rules_versions": {
+      "v1": 2,
+      "v2": 19,
+      "v3": 16,
+      "v4": 182,
+      "v7": 432
+    },
+    "rows_below_current_rules": 219,
+    "rows_to_read_again": {
+      "extractor_name": 38,
+      "ocr_pending": 31,
+      "rules_version": 213
+    },
+    "extractors": {
+      "pdf: pdftotext 26.12.0": 379,
+      "pdf: seqra_document_page_extract.py.v1": 213,
+      "pdf: seqra_document_page_extract.py.v1+selective_ocr.v2": 15,
+      "pdf: seqra_document_page_extract.py.v2": 2,
+      "pdf: seqra_document_page_extract.py.v2+procurement_prose_reflow.v1": 4,
+      "spreadsheet: pdftotext 26.12.0": 37,
+      "word: pdftotext 26.12.0": 1
+    },
+    "facts": 615,
+    "events": 130,
+    "facts_and_events_from_ocr": 0,
+    "ocr_applied_pages": 771,
+    "ocr_pending_pages": 1567
+  },
+  "after_reading_files": {
+    "shards": 65,
+    "rows": 651,
+    "rows_in_reviewed_reference_shards": 6,
+    "rules_versions": {
+      "v1": 2,
+      "v2": 4,
+      "v7": 645
+    },
+    "rows_below_current_rules": 6,
+    "rows_to_read_again": {
+      "ocr_pending": 31
+    },
+    "extractors": {
+      "pdf: pdftotext 26.12.0": 592,
+      "pdf: seqra_document_page_extract.py.v1+selective_ocr.v2": 15,
+      "pdf: seqra_document_page_extract.py.v2": 2,
+      "pdf: seqra_document_page_extract.py.v2+procurement_prose_reflow.v1": 4,
+      "spreadsheet: xlsx_cells": 37,
+      "word: docx_xml": 1
+    },
+    "facts": 649,
+    "events": 142,
+    "facts_and_events_from_ocr": 0,
+    "ocr_applied_pages": 771,
+    "ocr_pending_pages": 1567,
+    "run": {
+      "rows_reread_from_cache": 49,
+      "rows_reread_from_fetch": 202,
+      "rows_left_unread": 31,
+      "rows_left_unread_reasons": {
+        "ocr_pending:ocr_not_run": 31
+      },
+      "ocr_pages_run": 0,
+      "ocr_pages_deferred": 0
+    },
+    "files_served": 224,
+    "seconds": 303
+  },
+  "after_reading_cache_only": {
+    "shards": 65,
+    "rows": 651,
+    "rows_in_reviewed_reference_shards": 6,
+    "rules_versions": {
+      "v1": 2,
+      "v2": 4,
+      "v7": 645
+    },
+    "rows_below_current_rules": 6,
+    "rows_to_read_again": {
+      "ocr_pending": 31
+    },
+    "extractors": {
+      "pdf: pdftotext 26.12.0": 592,
+      "pdf: seqra_document_page_extract.py.v1+selective_ocr.v2": 15,
+      "pdf: seqra_document_page_extract.py.v2": 2,
+      "pdf: seqra_document_page_extract.py.v2+procurement_prose_reflow.v1": 4,
+      "spreadsheet: xlsx_cells": 37,
+      "word: docx_xml": 1
+    },
+    "facts": 649,
+    "events": 142,
+    "facts_and_events_from_ocr": 0,
+    "ocr_applied_pages": 771,
+    "ocr_pending_pages": 1567,
+    "run": {
+      "rows_reread_from_cache": 251,
+      "rows_reread_from_fetch": 0,
+      "rows_left_unread": 31,
+      "rows_left_unread_reasons": {
+        "ocr_pending:ocr_not_run": 31
+      },
+      "ocr_pages_run": 0,
+      "ocr_pages_deferred": 0
+    },
+    "seconds": 17
+  },
+  "cache_against_files": {
+    "rows_compared": 251,
+    "rows_differing": 0,
+    "examples": []
+  },
+  "ocr_runs": [
+    {
+      "run": 1,
+      "seconds": 615,
+      "rows_reread_from_cache": 2,
+      "rows_reread_from_fetch": 17,
+      "rows_left_unread": 12,
+      "rows_left_unread_reasons": {
+        "ocr_pending:ocr_not_run": 12
+      },
+      "ocr_pages_run": 334,
+      "ocr_pages_deferred": 28,
+      "ocr_applied_pages": 1086,
+      "ocr_pending_pages": 1234,
+      "facts_and_events_from_ocr": 3
+    },
+    {
+      "run": 2,
+      "seconds": 609,
+      "rows_reread_from_cache": 0,
+      "rows_reread_from_fetch": 3,
+      "rows_left_unread": 10,
+      "rows_left_unread_reasons": {
+        "ocr_pending:ocr_not_run": 10
+      },
+      "ocr_pages_run": 251,
+      "ocr_pages_deferred": 171,
+      "ocr_applied_pages": 1337,
+      "ocr_pending_pages": 983,
+      "facts_and_events_from_ocr": 6
+    },
+    {
+      "run": 3,
+      "seconds": 608,
+      "rows_reread_from_cache": 0,
+      "rows_reread_from_fetch": 2,
+      "rows_left_unread": 9,
+      "rows_left_unread_reasons": {
+        "ocr_pending:ocr_not_run": 9
+      },
+      "ocr_pages_run": 359,
+      "ocr_pages_deferred": 9,
+      "ocr_applied_pages": 1696,
+      "ocr_pending_pages": 624,
+      "facts_and_events_from_ocr": 12
+    }
+  ],
+  "facts_and_events": {
+    "value_changed": 38,
+    "added": 50,
+    "removed": 4,
+    "value_changes": [
+      {
+        "document": "38080:256468374",
+        "label": "E-Bidding Notice to Bidders - GI-CONS-4",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38080:250144164",
+        "label": "GI-CONS-4 - Bid Booklet",
+        "id": "submission-channel",
+        "pdf_page": 5,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38204:256472446",
+        "label": "E-Bidding Notice to Bidders - GI-CONS-8",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38204:254139445",
+        "label": "GI-CONS-8 - Bid Booklet",
+        "id": "submission-channel",
+        "pdf_page": 5,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38224:251362158",
+        "label": "Ground Scanning Technology RFI_Final_",
+        "id": "submission-channel",
+        "pdf_page": 6,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "Responses shall be submitted in PASSPort or emailed to 3DURFI@oti."
+      },
+      {
+        "document": "38460:258313729",
+        "label": "CSO-FC-DF Pre-Bid Presentation Slides",
+        "id": "submission-channel",
+        "pdf_page": 7,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "Proposals must be submitted electronically via PASSPort • All questions and RFI concerning this RFx must be submitted in Discussion with Buyer tab via PASSPort."
+      },
+      {
+        "document": "38460:257278547",
+        "label": "CSO-FC-DF Notice to Bidders",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38460:253315171",
+        "label": "CSO-FC-DF Bid Booklet FINAL HD 10.3.26",
+        "id": "submission-channel",
+        "pdf_page": 5,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38911:257492569",
+        "label": "FMC-ROLLUP DOOR-2027 - Postponement Notice",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38911:256991535",
+        "label": "FMC-ROLLUP DOOR-2027 Notice to Bidders",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38911:255647851",
+        "label": "FMC-ROLLUP DOOR-2027 Contract Book Rev 10.27.2026",
+        "id": "submission-channel",
+        "pdf_page": 6,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38911:255647851",
+        "label": "FMC-ROLLUP DOOR-2027 Contract Book Rev 10.27.2026",
+        "id": "period-of-performance",
+        "pdf_page": 37,
+        "before": "\"5 Consecutive Calendar Days\"",
+        "after": "\"1095 Consecutive Calendar Days\"",
+        "excerpt": "Period of Performance (term of Article 6 of Agreement ___1095______ Consecutive Calendar Days"
+      },
+      {
+        "document": "39517:258441306",
+        "label": "OB-144A Postponement Notice No. 2",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39517:255156442",
+        "label": "OB-144A Postponement Notice",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39517:253357851",
+        "label": "OB-144A Notice to Bidders",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39517:248491337",
+        "label": "OB-144A Bid Booklet Vol 1 of 3 FINAL_AN_07-17-26",
+        "id": "submission-channel",
+        "pdf_page": 4,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39623:255881584",
+        "label": "C547B Postponement Notice No. 2",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"electronic\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39623:249993877",
+        "label": "C547B Postponement Notice",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"electronic\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39623:246584164",
+        "label": "C547B Bid Booklet - Vol. 1 of 4_FINAL",
+        "id": "submission-channel",
+        "pdf_page": 7,
+        "before": "\"Submit via PASSPort\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39623:246584109",
+        "label": "C547B Notice to Bidders (E-Bidding)",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Electronic submission in PASSPort\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39623:246584109",
+        "label": "C547B Notice to Bidders (E-Bidding)",
+        "id": "questions-channel",
+        "pdf_page": 2,
+        "before": "\"Discussion with Buyer forum in PASSPort\"",
+        "after": "\"PASSPort “Discussion with Buyer” forum\"",
+        "excerpt": "All questions must be submitted in the “Discussion with Buyer” forum in PASSPort."
+      },
+      {
+        "document": "39748:256682625",
+        "label": "CSO-GC-SFS-OH-CP3 Postponement Notice",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38208:258966637",
+        "label": "Postponement Notice for GI-CONS-9",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38208:256473209",
+        "label": "E-Bidding Notice to Bidders - GI-CONS-9",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38208:250655661",
+        "label": "GI-CONS-9 Bid Booklet",
+        "id": "submission-channel",
+        "pdf_page": 5,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38227:259152970",
+        "label": "CAT-475 Postponement Notice",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38227:256630795",
+        "label": "CAT-475 Notice to Bidders (E-Bidding)",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "38227:253997455",
+        "label": "CAT-475 Bid Booklet Vol. 1 10.07.2026",
+        "id": "submission-channel",
+        "pdf_page": 5,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39293:258448684",
+        "label": "Addendum 2 - CGP Training RFx",
+        "id": "submission-channel",
+        "pdf_page": 61,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "Proposals must be submitted through Passport."
+      },
+      {
+        "document": "39821:259249775",
+        "label": "PS-318 Postponement Notice",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39821:255976300",
+        "label": "PS-318 Pre-Bid Presentation Slides",
+        "id": "submission-channel",
+        "pdf_page": 10,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "Proposals must be submitted electronically via PASSPort • All questions and RFI concerning this RFx must be submitted in Discussion with Buyer tab via PASSPort."
+      },
+      {
+        "document": "39821:255024406",
+        "label": "PS-318 Notice to Bidders",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39821:254785360",
+        "label": "PS-318 Bid Booklet Vol 1 of 3",
+        "id": "submission-channel",
+        "pdf_page": 5,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39838:255881584",
+        "label": "C547B Postponement Notice No. 2",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39838:249993877",
+        "label": "C547B Postponement Notice",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39838:246584164",
+        "label": "C547B Bid Booklet - Vol. 1 of 4_FINAL",
+        "id": "submission-channel",
+        "pdf_page": 7,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39866:260140231",
+        "label": "Postponement Notice for GI-CONS-4",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      },
+      {
+        "document": "39866:256468374",
+        "label": "E-Bidding Notice to Bidders - GI-CONS-4",
+        "id": "submission-channel",
+        "pdf_page": 1,
+        "before": "\"Submit via PASSPort (electronic only)\"",
+        "after": "\"PASSPort\"",
+        "excerpt": "PAPER BID SUBMISSIONS ARE NOT ACCEPTABLE AND WILL BE DEEMED NON-RESPONSIVE."
+      }
+    ],
+    "added_examples": [
+      {
+        "document": "38080:250662915",
+        "label": "GI-CONS-4 - Spec Book",
+        "id": "performance-bond",
+        "pdf_page": 157,
+        "value": "\"100% of Bid\""
+      },
+      {
+        "document": "38080:250662915",
+        "label": "GI-CONS-4 - Spec Book",
+        "id": "payment-bond",
+        "pdf_page": 157,
+        "value": "\"100% of Bid\""
+      },
+      {
+        "document": "38204:254139460",
+        "label": "GI-CONS-8 - Spec Book",
+        "id": "performance-bond",
+        "pdf_page": 156,
+        "value": "\"100% of Bid\""
+      },
+      {
+        "document": "38204:254139460",
+        "label": "GI-CONS-8 - Spec Book",
+        "id": "payment-bond",
+        "pdf_page": 156,
+        "value": "\"100% of Bid\""
+      },
+      {
+        "document": "38224:257720563",
+        "label": "Addendum 2 85827Y1399",
+        "id": "response-deadline",
+        "pdf_page": 1,
+        "value": "\"2026-12-14T17:00:00\""
+      },
+      {
+        "document": "38460:258313729",
+        "label": "CSO-FC-DF Pre-Bid Presentation Slides",
+        "id": "period-of-performance",
+        "pdf_page": 52,
+        "value": "\"1,280 consecutive calendar days\""
+      },
+      {
+        "document": "38460:258313729",
+        "label": "CSO-FC-DF Pre-Bid Presentation Slides",
+        "id": "work-site",
+        "pdf_page": 38,
+        "value": "{\"boroughs\":[\"Bronx\",\"Brooklyn\",\"Manhattan\",\"Queens\",\"Staten Island\"],\"label\":\"Project Location: TI-011 BRONX MANHATTAN QUEENS BROOKLYN STATEN ISLAND 38\"}"
+      },
+      {
+        "document": "38460:255362549",
+        "label": "CSO-FC-DF Terms and Specs FINAL HD 10.23.26",
+        "id": "performance-bond",
+        "pdf_page": 161,
+        "value": "\"100% of Bid\""
+      },
+      {
+        "document": "38460:255362549",
+        "label": "CSO-FC-DF Terms and Specs FINAL HD 10.23.26",
+        "id": "payment-bond",
+        "pdf_page": 161,
+        "value": "\"100% of Bid\""
+      },
+      {
+        "document": "38460:255362549",
+        "label": "CSO-FC-DF Terms and Specs FINAL HD 10.23.26",
+        "id": "work-site",
+        "pdf_page": 376,
+        "value": "{\"boroughs\":[],\"label\":\"2025 NYC AGENCY CITYWIDE NEW CONSTRUCTION & RENOVATION PLA address; such information is posted at the work site if already commenced and is available in the Cit\"}"
+      },
+      {
+        "document": "38541:259258778",
+        "label": "Addendum No. 1 EPIN 84126B0028",
+        "id": "labor-law",
+        "pdf_page": 30,
+        "value": "\"New York Labor Law (prevailing wage)\""
+      },
+      {
+        "document": "38541:251962323",
+        "label": "Bid Book - EPIN 84126B0028",
+        "id": "work-site",
+        "pdf_page": 410,
+        "value": "{\"boroughs\":[],\"label\":\"#: Notification Date: Location of Work: Notification by: Contractor: Contractor Address: Telephone No.: E-Mail Address: Site Information Type of Work: 1st Day o\"}"
+      }
+    ],
+    "removed_examples": [
+      {
+        "document": "39623:246584109",
+        "label": "C547B Notice to Bidders (E-Bidding)",
+        "id": "pre-bid-conference-t2-p1",
+        "pdf_page": 1,
+        "value": "\"2026-07-30T10:00:00\""
+      },
+      {
+        "document": "39623:246584109",
+        "label": "C547B Notice to Bidders (E-Bidding)",
+        "id": "bid-opening-t2-p2",
+        "pdf_page": 2,
+        "value": "\"2026-09-30T14:00:00\""
+      },
+      {
+        "document": "cr-20261028017:44825",
+        "label": "Bid# 2700023 - Truck Rack and Safety - DOT - Pre-Solicitation Package",
+        "id": "liquidated-damages",
+        "pdf_page": 6,
+        "value": "\"Refer to attached agency specification\""
+      },
+      {
+        "document": "cr-20261028017:44825",
+        "label": "Bid# 2700023 - Truck Rack and Safety - DOT - Pre-Solicitation Package",
+        "id": "questions-channel",
+        "pdf_page": 11,
+        "value": "\"Email to Christopher Likokas\""
+      }
+    ]
+  }
+}

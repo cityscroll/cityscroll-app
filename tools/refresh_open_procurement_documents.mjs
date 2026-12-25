@@ -38,6 +38,7 @@ import {
   isAllowedNavigatorUrl,
   observeCityRecordNoticeDocuments,
   observeNavigatorRfxDocuments,
+  rereadPublishedShard,
 } from "../warehouse/lib/navigator_rfx_documents.mjs";
 import {
   NAVIGATOR_DOCUMENT_FACTS_VERSION,
@@ -82,6 +83,8 @@ const DEFAULT_PAUSE_MS = 400;
 export const DEFAULT_OFFLINE_MAX_DOCUMENT_BYTES = OFFLINE_MAX_DOCUMENT_BYTES;
 export const DEFAULT_OCR_RUN_SECONDS = 1200;
 const DEFAULT_OCR_MAX_NEW_PAGES_PER_DOCUMENT = 500;
+// Fetching published files again for a re-read stops after this long. What is left waits for the next run.
+export const DEFAULT_REREAD_FETCH_SECONDS = 900;
 
 const STAGING_DIR_ENV = "CITYSCROLL_PROCUREMENT_DOCUMENTS_STAGING_DIR";
 
@@ -103,6 +106,12 @@ function sha256Hex(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }
 
+function countBy(items, keyOf) {
+  const counts = {};
+  for (const item of items) counts[keyOf(item)] = (counts[keyOf(item)] || 0) + 1;
+  return Object.fromEntries(Object.entries(counts).sort(([left], [right]) => left.localeCompare(right)));
+}
+
 function sleep(ms) {
   return ms > 0 ? new Promise((resolve) => setTimeout(resolve, ms)) : Promise.resolve();
 }
@@ -120,6 +129,7 @@ function parseArgs(argv) {
     enableOcr: false,
     ocrMaxPages: DEFAULT_OCR_MAX_NEW_PAGES_PER_DOCUMENT,
     ocrRunSeconds: DEFAULT_OCR_RUN_SECONDS,
+    rereadFetchSeconds: DEFAULT_REREAD_FETCH_SECONDS,
     tier2OllamaUrl: null,
     tier2Model: DEFAULT_TIER2_MODEL,
     tier2MaxExistingFacts: 4,
@@ -143,6 +153,13 @@ function parseArgs(argv) {
         throw new Error(`--ocr-run-seconds must be a positive integer, got ${JSON.stringify(value)}`);
       }
       options.ocrRunSeconds = parsed;
+      index += 1;
+    } else if (arg === "--reread-fetch-seconds" && value) {
+      const parsed = Number.parseInt(value, 10);
+      if (!Number.isInteger(parsed) || parsed < 0) {
+        throw new Error(`--reread-fetch-seconds must be a non-negative integer, got ${JSON.stringify(value)}`);
+      }
+      options.rereadFetchSeconds = parsed;
       index += 1;
     } else if (arg === "--tier2-ollama-url" && value) {
       options.tier2OllamaUrl = value;
@@ -737,8 +754,13 @@ export function stageMergedProcurementPublication({
   cost = null,
   workIndex = null,
   retainedDocuments = [],
+  workIndexRetainedKeys = new Set(),
 } = {}) {
   const retainedDocumentKeys = new Set((retainedDocuments || []).map((item) => `${item.rfp_id}:${item.document_id}`));
+  const retainedWorkKeys = workIndexRetainedKeys instanceof Set
+    ? workIndexRetainedKeys
+    : new Set(workIndexRetainedKeys || []);
+  const workDocumentKeys = new Set([...retainedDocumentKeys, ...retainedWorkKeys]);
   const retainedIdsFor = (rfpId) => new Set(
     (retainedDocuments || []).filter((item) => String(item.rfp_id) === String(rfpId)).map((item) => String(item.document_id)),
   );
@@ -885,10 +907,10 @@ export function stageMergedProcurementPublication({
   let publishedWork = null;
   if (workIndex) {
     const freshAbstentions = (workIndex.index.abstentions || []).filter((item) => {
-      const retainedDoc = retainedDocumentKeys.has(`${item.rfp_id}:${item.document_id}`);
+      const retainedDoc = workDocumentKeys.has(`${item.rfp_id}:${item.document_id}`);
       return !(retainedDoc && item.reason === "missing_bytes");
     });
-    const carried = carryPriorWork(existing?.workIndex, priorWorkShardIds, mergedShards, workIndex.index, retainedDocumentKeys);
+    const carried = carryPriorWork(existing?.workIndex, priorWorkShardIds, mergedShards, workIndex.index, workDocumentKeys);
     const workChanged = carried.entries.length || carried.abstentions.length
       || freshAbstentions.length !== (workIndex.index.abstentions || []).length;
     publishedWork = workChanged
@@ -966,6 +988,9 @@ export async function refreshOpenProcurementDocuments({
   ocrMaxPages = DEFAULT_OCR_MAX_NEW_PAGES_PER_DOCUMENT,
   ocrRunSeconds = DEFAULT_OCR_RUN_SECONDS,
   ocrNowMs = () => performance.now(),
+  rereadFetchSeconds = DEFAULT_REREAD_FETCH_SECONDS,
+  // Where fetched files are stored. A replay points this away from the checkout.
+  projectRoot = ROOT,
   tier2OllamaUrl = null,
   tier2Model = DEFAULT_TIER2_MODEL,
   tier2MaxExistingFacts = 4,
@@ -988,6 +1013,8 @@ export async function refreshOpenProcurementDocuments({
   const resolvedStaging = path.resolve(stagingDir);
   const extractionDir = path.join(resolvedStaging, "extractions");
   const readingDir = path.join(resolvedStaging, "readings");
+  // Reads that left scanned pages unread, one per file hash. Only a rules change reads them back.
+  const unfinishedDir = path.join(resolvedStaging, "extractions-unfinished");
   const tier2CacheDir = path.join(resolvedStaging, "tier2");
   const publicationDir = path.join(resolvedStaging, "publication");
   mkdirSync(extractionDir, { recursive: true });
@@ -998,6 +1025,7 @@ export async function refreshOpenProcurementDocuments({
   const state = createNavigatorObservationState(
     readCachedJsonFiles(extractionDir, countDiscardedCacheFile),
     readCachedJsonFiles(readingDir, countDiscardedCacheFile),
+    readCachedJsonFiles(unfinishedDir, countDiscardedCacheFile),
   );
   const priorPublication = previousSiteDataDir && existsSync(path.join(previousSiteDataDir, "procurement_documents.json"))
     ? readProcurementDocumentPublication(previousSiteDataDir)
@@ -1007,6 +1035,7 @@ export async function refreshOpenProcurementDocuments({
   const observedShards = new Map();
   const failures = [];
   const retained = [];
+  const workIndexRetainedKeys = new Set();
   const shardsKept = { fetch_failure: 0, ocr_regression: 0 };
   let documentsVerified = 0;
   const admitObservedShard = (shardId, shard) => {
@@ -1041,48 +1070,49 @@ export async function refreshOpenProcurementDocuments({
       readStartedMs = null;
     }
   };
+  const resolvedPdfLibraryVersion = externalReader.text_layer;
+  const ocr = enableOcr ? {
+    mode: "flagged",
+    maxNewPages: ocrMaxPages,
+    shouldContinue: () => ocrSpentMs() < ocrRunSeconds * 1000,
+    skipLowSignalLabels: true,
+  } : { mode: "off" };
+  // The staging directory is the reader's cache, so OCR text from earlier runs is reused.
+  const readStoredBytes = async (bytes, meta) => {
+    const request = { bytes, label: meta.label, cacheDir: resolvedStaging, ocr };
+    const reading = await readForRefresh(request);
+    ocrPagesRun += reading.cache.ocr_pages_run;
+    ocrPagesFailed += reading.counts.pages_ocr_failed;
+    ocrPagesDeferred += reading.counts.pages_ocr_pending;
+    ocrPagesGivenUp += reading.ocr_given_up_pages.length;
+    cacheFilesDiscarded += reading.cache.files_discarded;
+    if (reading.ocr_pending_pages.length) ocrDocumentsPending += 1;
+    notePublisherReading(reading, {
+      ...(meta.handoff || {}),
+      mode: ocr.mode,
+      cache_hit: (reading.cache?.ocr_pages_reused || 0) > 0,
+    });
+    return readingToExtraction(reading);
+  };
+  const getter = httpGet || ((url, request) => boundedHttpGet(url, {
+    fetchImpl: (target, init) => fetchImpl(target, {
+      ...init,
+      headers: request.kind === "city_record_document"
+        ? { "user-agent": "cityscroll-civic-observer/1.0" }
+        : PASSPORT_FETCH_HEADERS,
+    }),
+    maxBytes: request.maxBytes,
+    allowedUrl: request.kind === "navigator"
+      ? isAllowedNavigatorUrl
+      : request.kind === "city_record_document"
+        ? isAllowedCityRecordDocumentUrl
+        : isAllowedNavigatorDocumentUrl,
+  }));
+
   if (totalTargets > 0) {
-    const resolvedPdfLibraryVersion = externalReader.text_layer;
     if (resolvedPdfLibraryVersion === "unavailable") {
       throw new Error("the PDF text library is unavailable; no solicitation document can be read");
     }
-    const ocr = enableOcr ? {
-      mode: "flagged",
-      maxNewPages: ocrMaxPages,
-      shouldContinue: () => ocrSpentMs() < ocrRunSeconds * 1000,
-      skipLowSignalLabels: true,
-    } : { mode: "off" };
-    // The staging directory is the reader's cache, so OCR text from earlier runs is reused.
-    const readStoredBytes = async (bytes, meta) => {
-      const request = { bytes, label: meta.label, cacheDir: resolvedStaging, ocr };
-      const reading = await readForRefresh(request);
-      ocrPagesRun += reading.cache.ocr_pages_run;
-      ocrPagesFailed += reading.counts.pages_ocr_failed;
-      ocrPagesDeferred += reading.counts.pages_ocr_pending;
-      ocrPagesGivenUp += reading.ocr_given_up_pages.length;
-      cacheFilesDiscarded += reading.cache.files_discarded;
-      if (reading.ocr_pending_pages.length) ocrDocumentsPending += 1;
-      notePublisherReading(reading, {
-        ...(meta.handoff || {}),
-        mode: ocr.mode,
-        cache_hit: (reading.cache?.ocr_pages_reused || 0) > 0,
-      });
-      return readingToExtraction(reading);
-    };
-    const getter = httpGet || ((url, request) => boundedHttpGet(url, {
-      fetchImpl: (target, init) => fetchImpl(target, {
-        ...init,
-        headers: request.kind === "city_record_document"
-          ? { "user-agent": "cityscroll-civic-observer/1.0" }
-          : PASSPORT_FETCH_HEADERS,
-      }),
-      maxBytes: request.maxBytes,
-      allowedUrl: request.kind === "navigator"
-        ? isAllowedNavigatorUrl
-        : request.kind === "city_record_document"
-          ? isAllowedCityRecordDocumentUrl
-          : isAllowedNavigatorDocumentUrl,
-    }));
 
     if (rfpIds.length > 0) {
       const rfxRows = await loadRfxRows({ rfxDumpPath, fetchImpl });
@@ -1094,7 +1124,7 @@ export async function refreshOpenProcurementDocuments({
           rfxRows,
           httpGet: getter,
           extractor: readStoredBytes,
-          projectRoot: ROOT,
+          projectRoot,
           state,
           extractorVersion,
           pdfLibraryVersion: resolvedPdfLibraryVersion,
@@ -1117,7 +1147,7 @@ export async function refreshOpenProcurementDocuments({
           targets: [target],
           httpGet: getter,
           extractor: readStoredBytes,
-          projectRoot: ROOT,
+          projectRoot,
           state,
           extractorVersion,
           pdfLibraryVersion: resolvedPdfLibraryVersion,
@@ -1196,9 +1226,76 @@ export async function refreshOpenProcurementDocuments({
       }));
     }
 
+  }
+
+  // A shard whose notice was not observed in this run (it left the open list, or its
+  // download failed) is otherwise published again exactly as it was last read. Read
+  // its rows again when the rules have changed or OCR is unfinished.
+  const observedShardCount = observedShards.size;
+  const rereadRows = [];
+  const rereadLeft = [];
+  const rereadStartedMs = performance.now();
+  const mayFetchForReread = () => resolvedPdfLibraryVersion !== "unavailable"
+    && performance.now() - rereadStartedMs < rereadFetchSeconds * 1000;
+  // Failed fetches for a re-read, counted per row under these rules and this reader. A file that was
+  // replaced at its address, or that cannot be read, is not downloaded again run after run.
+  const rereadTriesPath = path.join(resolvedStaging, "reread-tries.json");
+  const triesSuffix = `|${DEFAULT_RULES_VERSION}|${externalReader.name}|${externalReader.version}|`;
+  const triesKey = (item) => `${item.rfp_id}|${item.document_id}|${item.sha256}|${item.reason}${triesSuffix}${item.extractor}`;
+  const storedTries = existsSync(rereadTriesPath) ? readCacheFile(rereadTriesPath, { onDiscard: countDiscardedCacheFile }) : null;
+  const rereadTries = Object.fromEntries(Object.entries(storedTries || {}).filter(([key]) => key.includes(triesSuffix)));
+  // One request at a time, with the same pause the observers leave between requests.
+  let rereadFetches = 0;
+  const pausedGetter = async (url, request) => {
+    if (rereadFetches++ > 0) await sleep(pauseMs);
+    return getter(url, request);
+  };
+  for (const [shardId, priorShard] of priorShards) {
+    if (observedShards.has(shardId)) continue;
+    const result = await rereadPublishedShard({
+      shard: priorShard,
+      state,
+      httpGet: pausedGetter,
+      projectRoot,
+      extractor: readStoredBytes,
+      extractorVersion,
+      pdfLibraryVersion: resolvedPdfLibraryVersion,
+      ontologyVersion: DEFAULT_ONTOLOGY_VERSION,
+      rulesVersion: DEFAULT_RULES_VERSION,
+      maxDocumentBytes,
+      mayFetch: mayFetchForReread,
+      mayRunOcr: () => enableOcr && ocr.shouldContinue(),
+      failedTries: (item) => rereadTries[triesKey(item)] || 0,
+    });
+    rereadLeft.push(...result.left);
+    if (!result.reread.length) continue;
+    rereadRows.push(...result.reread);
+    observedShards.set(shardId, result.shard);
+    // Every row of the replaced shard that was not read again keeps its place in the work index.
+    const rfpId = String(result.shard.subject?.rfp_id ?? shardId);
+    const rereadKeys = new Set(result.reread.map((item) => `${item.rfp_id}:${item.document_id}`));
+    for (const row of result.shard.rows) {
+      if (rereadKeys.has(`${rfpId}:${row.document_id}`)) continue;
+      workIndexRetainedKeys.add(`${rfpId}:${row.document_id}`);
+    }
+  }
+
+  const triesBefore = JSON.stringify(rereadTries);
+  for (const item of rereadLeft) {
+    if (item.tried) rereadTries[triesKey(item)] = (rereadTries[triesKey(item)] || 0) + 1;
+  }
+  for (const item of rereadRows) delete rereadTries[triesKey(item)];
+  if (JSON.stringify(rereadTries) !== triesBefore || (storedTries && Object.keys(storedTries).length !== Object.keys(rereadTries).length)) {
+    writeCacheFile(rereadTriesPath, stableJson(rereadTries));
+  }
+
+  if (totalTargets > 0 || rereadRows.length > 0 || state.extraction_runs > 0) {
     for (const extraction of state.extractions.values()) {
-      if (isProvisionalExtraction(extraction)) continue;
       const digest = extraction.extraction_key.sha256;
+      if (isProvisionalExtraction(extraction)) {
+        writeCacheFile(path.join(unfinishedDir, `${digest}.json`), stableJson(extraction));
+        continue;
+      }
       const keyDigest = sha256Hex(JSON.stringify(extraction.extraction_key));
       writeCacheFile(path.join(extractionDir, `${digest}--${keyDigest}.json`), stableJson(extraction));
     }
@@ -1206,11 +1303,10 @@ export async function refreshOpenProcurementDocuments({
       const keyDigest = sha256Hex(reading.cache_key);
       writeCacheFile(path.join(readingDir, `${keyDigest}.json`), stableJson(reading));
     }
-
-    // Publishing now would only stamp the old readings with a new date.
-    if (!documentsVerified && !retained.length && failures.length) {
-      throw new Error(`no solicitation document could be fetched: ${failures.length} failure(s) across ${totalTargets} target(s)`);
-    }
+  }
+  // Publishing now would only stamp the old readings with a new date.
+  if (totalTargets > 0 && !documentsVerified && !retained.length && !rereadRows.length && failures.length) {
+    throw new Error(`no solicitation document could be fetched: ${failures.length} failure(s) across ${totalTargets} target(s)`);
   }
 
   const generatedAt = nowIso();
@@ -1220,7 +1316,7 @@ export async function refreshOpenProcurementDocuments({
     extractions: [...state.extractions.values()],
     failures,
     generatedAt,
-    retainedDocumentKeys,
+    retainedDocumentKeys: new Set([...retainedDocumentKeys, ...workIndexRetainedKeys]),
   });
   const staged = stageMergedProcurementPublication({
     existingSiteDataDir: previousSiteDataDir,
@@ -1231,6 +1327,7 @@ export async function refreshOpenProcurementDocuments({
     cost: { model_calls: tier2ModelCalls, ocr_pages: ocrPagesRun },
     workIndex,
     retainedDocuments: retained,
+    workIndexRetainedKeys,
   });
 
   const published = publishProcurementDocuments({
@@ -1244,7 +1341,7 @@ export async function refreshOpenProcurementDocuments({
     targets_selected: totalTargets,
     passport_targets_selected: rfpIds.length,
     city_record_targets_selected: cityRecordTargets.length,
-    observed_shards: observedShards.size,
+    observed_shards: observedShardCount,
     preserved_shards: staged.preserved_rfp_ids.length,
     added_shards: staged.added_rfp_ids.length,
     updated_shards: staged.updated_rfp_ids.length,
@@ -1269,6 +1366,12 @@ export async function refreshOpenProcurementDocuments({
     shards_kept_after_ocr_regression: shardsKept.ocr_regression,
     failure_count: failures.length,
     retained_documents: retained.length,
+    rows_reread_from_cache: rereadRows.filter((item) => item.source === "cache").length,
+    rows_reread_from_fetch: rereadRows.filter((item) => item.source === "fetch").length,
+    rows_left_unread: rereadLeft.length,
+    rows_left_unread_reasons: countBy(rereadLeft, (item) => `${item.reason}:${item.left}`),
+    reread: rereadRows,
+    reread_left: rereadLeft,
     retained,
     failures,
   };
@@ -1341,6 +1444,8 @@ export function refreshSummaryLine(summary) {
     + `ocr_run=${summary.ocr_pages_run} ocr_failed=${summary.ocr_pages_failed} `
     + `ocr_deferred=${summary.ocr_pages_deferred} ocr_given_up=${summary.ocr_pages_given_up} `
     + `ocr_documents_pending=${summary.ocr_documents_pending} `
+    + `reread_cache=${summary.rows_reread_from_cache} reread_fetch=${summary.rows_reread_from_fetch} `
+    + `left_unread=${summary.rows_left_unread} `
     + `failures=${summary.failure_count}`;
 }
 
