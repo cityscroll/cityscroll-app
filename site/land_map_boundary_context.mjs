@@ -266,5 +266,3 @@ export function landMapBoundaryEvidenceHTML(context, {
   return `<details class="land-map-boundary-evidence"><summary>${escape(t("land_map_boundary_evidence"))}</summary>`
     + `<p class="land-map-boundary-note">${escape(t("land_map_boundary_context_note"))}</p>${body}</details>`;
 }
-
-export { escapeLandBoundaryValue as escapeLandMapBoundaryHTML };

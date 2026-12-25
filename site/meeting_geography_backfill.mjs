@@ -1067,7 +1067,5 @@ export function loadActiveMeetingGeographyBackfill(publicDir) {
 }
 
 export {
-  STAGING_DIRNAME as MEETING_GEOGRAPHY_BACKFILL_STAGING_DIRNAME,
-  ACTIVE_POINTER as MEETING_GEOGRAPHY_BACKFILL_ACTIVE_POINTER,
   createRecordLocationMembershipProjection,
 };

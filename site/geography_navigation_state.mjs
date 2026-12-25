@@ -213,14 +213,6 @@ export function geographyNavigationSelectionToken(resolved) {
   return `${resolved.type}:${resolved.id}`;
 }
 
-/**
- * Resolve one geo parameter value. Accepts short `type:id` and full
- * `geography:type:id` forms; only first-slice types with valid ids succeed.
- */
-export function resolveGeographyNavigationSelection(raw) {
-  return resolveGeographyNavigationKey(raw);
-}
-
 function selectionFromParams(params) {
   const raw = firstParam(params, GEOGRAPHY_NAVIGATION_GEO_PARAM);
   if (!raw) {

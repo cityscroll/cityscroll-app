@@ -523,7 +523,6 @@ export function materializeRecordLocationMemberships({
 }
 
 export {
-  EDGE_LAYERS as RECORD_LOCATION_EDGE_LAYERS,
   PARCEL_MEMBERSHIP_LAYERS,
   isParcelEligibleAssertion,
   sourcePathFromAssertion,

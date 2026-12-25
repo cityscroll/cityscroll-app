@@ -344,5 +344,3 @@ export async function graphLinksForProjectFromD1(db, projectId) {
     return [];
   }
 }
-
-export { META_ID as ENTITY_INTELLIGENCE_META_ID };
