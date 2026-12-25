@@ -1959,3 +1959,32 @@ test("agency M/WBE shares follow one successful registered-contract build withou
     });
   }
 });
+
+test("bsa-calendar skips hosted refresh without a document reader and is delivered by the warehouse data PR", () => {
+  const registry = canonical();
+  const bsa = registry.first_class_artifacts.find((row) => row.id === "bsa-calendar");
+  assert.equal(bsa.hosted_refresh_required, false);
+
+  const calls = [];
+  const receipt = runRefreshCommands({ first_class_artifacts: [bsa] }, {
+    rail: "hosted",
+    artifactIds: ["bsa-calendar"],
+    root: ROOT,
+    now: WAREHOUSE_RUN_AT,
+    deliveryOwners: new Map(),
+    dependentMaterializers: false,
+    spawn(_executable, args) {
+      calls.push(args);
+      return { status: 0 };
+    },
+  });
+  assert.deepEqual(calls, []);
+  const skipped = receipt.commands.find((row) => row.artifact_paths?.includes("site/data/bsa_calendar.json"));
+  assert.equal(skipped?.status, "skipped");
+  assert.match(skipped?.reason || "", /hosted_refresh_required: false/);
+
+  const daily = readFileSync(join(ROOT, "ops/dagster/warehouse-data-pr.sh"), "utf8");
+  assert.match(daily, /\bbsa="bsa-calendar"/);
+  assert.match(daily, /selection="[^"]*\$bsa/);
+  assert.match(daily, /stage_complete "\$bsa_receipt" "\$bsa" site\/data\/bsa_calendar\.json/);
+});

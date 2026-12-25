@@ -178,7 +178,7 @@ Schedule frequency is the opportunity to run, not a replacement for cadence.
 | `property-resident` | H | 24 / 168 | R2 |
 | `rules-domain` | H, G | 24 / 168 | Git |
 | `rules-semantic-lane` | H | 24 / 168 | Git |
-| `bsa-calendar` | H | 24 / 168 | Git |
+| `bsa-calendar` | G | 24 / 168 | Git |
 | `shared-meetings` | H | 24 / 168 | R2 |
 | `staffing-hires` | H | 24 / 168 | Git |
 | `staffing-exams` | H | 24 / 168 | R2 |

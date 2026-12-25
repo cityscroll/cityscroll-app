@@ -7136,6 +7136,7 @@
     {
       "id": "bsa-calendar",
       "public_artifact_path": "site/data/bsa_calendar.json",
+      "hosted_refresh_required": false,
       "primary_routes": [
         "/browse/meetings/",
         "/now/"
