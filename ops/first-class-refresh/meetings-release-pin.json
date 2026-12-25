@@ -149,7 +149,27 @@
         }
       ]
     },
-    {"dataset_id":"shared-meeting-read-model","release_id":"20261225T103110Z-21b71e7ea032","files":[{"path":"site/data/shared_meeting_read_model.json","sha256":"bfe9c6c30e0e62ea7d2534e6d2522e48a99a2960e4068aa033d30922bb426863","bytes":60782},{"path":"site/data/shared_meeting_read_model/shard-000.json","sha256":"77322ad513b15d776e0352175ded8c569d3db08a11814226e1c4bb02ea84b1be","bytes":12554627},{"path":"site/data/shared_meeting_read_model/shard-001.json","sha256":"55cc5620212b53d2e5f26dce0783baf60158dd94e60978d87dabc8e96b9c2267","bytes":2897193}]},
+    {
+      "dataset_id": "shared-meeting-read-model",
+      "release_id": "20261211T153346Z-3fa3b2cb177e",
+      "files": [
+        {
+          "path": "site/data/shared_meeting_read_model.json",
+          "sha256": "b741456e769309c455357b7ecfa467d3614c7dc365eabaf2f46df7b740db6fbd",
+          "bytes": 61721
+        },
+        {
+          "path": "site/data/shared_meeting_read_model/shard-000.json",
+          "sha256": "6b6d8abe8bf8df4d6d1ac331398e387ae063de56a2b437f0eaefc0547cae0d2c",
+          "bytes": 12568199
+        },
+        {
+          "path": "site/data/shared_meeting_read_model/shard-001.json",
+          "sha256": "81d56186895508b5c13f6976d7cf09b7623ea9c8acf1d706c0ca53f3d69270f1",
+          "bytes": 3413293
+        }
+      ]
+    },
     {
       "dataset_id": "community-board-budget-register",
       "release_id": "20261130T061952Z-ec7c59105890",
