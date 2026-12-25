@@ -44,6 +44,7 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
             "cohort_land_use",
             "cohort_entity_geo_lookup",
             "r2_full_catalog_publish",
+            "r2_city_record_editions_publish",
             "r2_gap_refresh",
             "r2_parcel_spines",
             "warehouse_data_pr",

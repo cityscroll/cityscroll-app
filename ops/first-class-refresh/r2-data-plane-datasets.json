@@ -2152,6 +2152,9 @@
       "paths": [
         "site/data/agency-year-in-review"
       ],
+      "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py"
+      ],
       "served_reader_files": [
         "site/agency_year_review.mjs"
       ]
@@ -2162,6 +2165,9 @@
       "git_commit": false,
       "paths": [
         "site/data/vendor-paths"
+      ],
+      "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py"
       ]
     }
   ]
