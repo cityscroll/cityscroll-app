@@ -7,6 +7,8 @@ export const CHECKOUT_REMOTE_TIMEOUT_MS = 5_000;
 export const CHECKOUT_FETCH_TIMEOUT_MS = 30_000;
 export const CHECKOUT_REFUSAL_CYCLES = 24;
 export const CHECKOUT_REFRESH_HANDOFF = "CITYSCROLL_CHECKOUT_REFRESH_RESULT";
+/** The only ref the refresh fetches into, and the only revision it merges. */
+export const CHECKOUT_TARGET_REF = "refs/scheduler-checkout/target";
 const ISSUE_TITLE = "Scheduler configuration: checkout refresh refused";
 
 // Git must address the supplied checkout even when called from a Git hook.
@@ -85,13 +87,19 @@ export async function refreshSchedulerCheckout(root, {
   const defaultBranch = /^ref: refs\/heads\/([^\s]+)\s+HEAD$/m.exec(remote.stdout)?.[1];
   if (!defaultBranch) return refuse("default-branch-unresolved");
   if (branch.stdout.trim() !== defaultBranch) return refuse("not-default-branch");
-  // Fetch only the advertised branch into FETCH_HEAD. No force refspec, tag
-  // updates, submodule fetches, or background maintenance are needed.
+  // Fetch only the advertised branch, into a ref no other tool writes.
+  // FETCH_HEAD belongs to the whole checkout: any fetch by someone else in
+  // between (a pull request head under review, say) replaces it, and merging
+  // it would fast-forward main onto unmerged work. So the fetch neither writes
+  // nor reads FETCH_HEAD. The private ref may be forced because nothing else
+  // depends on it; the ancestry check below still refuses a rewritten branch.
+  // No tag updates, submodule fetches, or background maintenance are needed.
   const fetched = await boundedGit(["fetch", "--no-tags", "--no-recurse-submodules", "--no-auto-maintenance",
-    "--refmap=", "origin", `refs/heads/${defaultBranch}`], fetchTimeoutMs);
+    "--no-write-fetch-head", "--refmap=", "origin", `+refs/heads/${defaultBranch}:${CHECKOUT_TARGET_REF}`],
+  fetchTimeoutMs);
   if (fetched.timed_out) return refuse("fetch-timeout");
   if (fetched.code !== 0) return refuse("fetch-failed");
-  const target = await git(["rev-parse", "FETCH_HEAD^{commit}"]);
+  const target = await git(["rev-parse", `${CHECKOUT_TARGET_REF}^{commit}`]);
   if (target.code !== 0 || !/^[0-9a-f]{40}$/.test(target.stdout.trim())) return refuse("fetched-revision-unresolved");
   const after = target.stdout.trim();
   // Recheck after the network wait so edits or a branch switch during a fetch

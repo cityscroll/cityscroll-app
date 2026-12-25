@@ -162,6 +162,41 @@ test("fetch failure never falls back to an older FETCH_HEAD", async () => {
   });
 });
 
+// FETCH_HEAD belongs to the whole checkout. On 2026-12-24 a pull request head
+// fetched by someone else in the same checkout replaced it between the
+// scheduler's fetch and its read, and the scheduler fast-forwarded main onto
+// that unmerged head; the squash merge then left main diverged.
+test("a pull request head fetched concurrently into FETCH_HEAD is never merged", async () => {
+  await fixture(async ({ root, upstream, after }) => {
+    git(upstream, "checkout", "-b", "feature");
+    await writeFile(join(upstream, "feature.txt"), "unmerged pull request work\n");
+    git(upstream, "add", ".");
+    git(upstream, "commit", "-m", "Unmerged pull request head");
+    const prHead = git(upstream, "rev-parse", "HEAD");
+    git(upstream, "checkout", "main");
+    const receipt = await refreshSchedulerCheckout(root, {
+      runGit: async (path, args, options) => {
+        const result = await runCheckoutGit(path, args, options);
+        if (args.includes("fetch")) git(root, "fetch", "origin", "refs/heads/feature");
+        return result;
+      },
+    });
+    assert.equal(git(root, "rev-parse", "FETCH_HEAD"), prHead);
+    assert.deepEqual(receipt, { status: "updated", revision_before: receipt.revision_before, revision_after: after, reason: null });
+    assert.equal(git(root, "rev-parse", "HEAD"), after);
+  });
+});
+
+test("the refresh leaves FETCH_HEAD to the checkout's other users", async () => {
+  await fixture(async ({ root, before, after }) => {
+    const fetchHead = join(root, git(root, "rev-parse", "--git-path", "FETCH_HEAD"));
+    const theirs = `${before}\t\tbranch 'review' of elsewhere\n`;
+    await writeFile(fetchHead, theirs);
+    assert.equal((await refreshSchedulerCheckout(root)).revision_after, after);
+    assert.equal(await readFile(fetchHead, "utf8"), theirs);
+  });
+});
+
 test("edits arriving during fetch are refused", async () => {
   await fixture(async ({ root, before }) => {
     const receipt = await refreshSchedulerCheckout(root, {
