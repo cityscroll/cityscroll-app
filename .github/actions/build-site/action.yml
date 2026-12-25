@@ -114,6 +114,10 @@ runs:
     # input/generator hash when building from the restored pin; derived_json_build_boundary.mjs
     # still validates every input, moduleSourceFingerprint, and output digest via
     # `--check --receipt-only` before skipping the rebuild (failing closed on mismatch).
+    # The lookup-tail pin names the notice-subject buckets this cache restores.
+    # The build step hydrates that pin again, so for these same builds it keeps
+    # the buckets the restored check receipt lists; otherwise the release's
+    # older bytes would replace them and the probe would rebuild on every hit.
     - name: Cache deterministic shared procurement read model
       if: inputs.procurement-group-id == '' && inputs.refresh-resident-snapshots != 'true'
       uses: actions/cache@v4

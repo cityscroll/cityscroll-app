@@ -12,6 +12,8 @@ import {
   lookupTailOverlayPath,
   publicDataPath,
 } from "../tools/hydrate_lookup_tail_release.mjs";
+import { HOLD_PINNED_OUTPUTS } from "../tools/lib/gated_release_outputs.mjs";
+import { buildCheckReceipt, verifyFromCheckReceipt } from "../tools/lib/generated_artifact_check_receipt.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 
 const REPO = new URL("..", import.meta.url).pathname;
@@ -173,6 +175,116 @@ test("a non-R2 response is refused", async () => {
   }
 });
 
+// The pin names the notice-subject buckets at the release the data plane
+// serves. A site build rewrites them from its own inputs, and a cached read
+// model arrives with those rewritten bytes and the receipt that lists them.
+// Hydrating the release over them made the receipt check fail on every build.
+test("a generator's receipted output survives hydration and its receipt check stays current", async () => {
+  const bucket = "site/data/notice_procurement_subjects/bucket-00.json";
+  const released = Buffer.from('{"generated_at":"2026-12-10"}\n');
+  const generated = '{"generated_at":"2026-12-19"}\n';
+  const receiptPath = ".artifacts/procurement-read-model-check.json";
+  const generator = { generator: "tools/build.mjs", generatorFingerprint: "f".repeat(64), inputs: {} };
+  const requests = [];
+  const server = await withServer((request, response) => {
+    requests.push(request.url);
+    response.writeHead(200, r2Headers("ignored"));
+    response.end(released);
+  });
+  const pin = pinFor(released, bucket);
+  const restoreCache = (root) => {
+    mkdirSync(join(root, "site/data/notice_procurement_subjects"), { recursive: true });
+    mkdirSync(join(root, ".artifacts"), { recursive: true });
+    writeFileSync(join(root, bucket), generated);
+    const receipt = buildCheckReceipt({
+      ...generator,
+      groups: [{ artifactLabel: "stale bucket", shardLabel: null, shardDir: null, expectedNames: null, outputs: [[bucket, generated]] }],
+    });
+    writeFileSync(join(root, receiptPath), `${JSON.stringify(receipt)}\n`);
+    return receipt;
+  };
+  try {
+    await withTempDir("lookup-tail-keep-generated", async (root) => {
+      const receipt = restoreCache(root);
+      const hydration = await hydrateLookupTailRelease({
+        root,
+        pinPath: writePin(root, pin),
+        origin: server.origin,
+        disposableTree: true,
+        keepGeneratedReceipt: receiptPath,
+      });
+      assert.equal(readFileSync(join(root, bucket), "utf8"), generated);
+      assert.deepEqual(requests, []);
+      assert.equal(hydration.file_count, 0);
+      assert.deepEqual(hydration.kept_generated, {
+        receipt: receiptPath,
+        file_count: 1,
+        datasets: [{ dataset_id: "process-conformance-lookup", release_id: "20261213T160000Z-abcdef012345", file_count: 1 }],
+      });
+      assert.equal(verifyFromCheckReceipt({ receipt, root, ...generator }).current, true);
+
+      // Bytes the receipt does not vouch for are replaced by the release.
+      writeFileSync(join(root, bucket), '{"generated_at":"edited"}\n');
+      const replaced = await hydrateLookupTailRelease({
+        root,
+        pinPath: writePin(root, pin),
+        origin: server.origin,
+        disposableTree: true,
+        keepGeneratedReceipt: receiptPath,
+      });
+      assert.equal(readFileSync(join(root, bucket)).toString(), released.toString());
+      assert.equal(replaced.file_count, 1);
+      assert.equal(replaced.kept_generated.file_count, 0);
+    });
+
+    // Without the option the release replaces the cached bytes, as before.
+    await withTempDir("lookup-tail-keep-generated", async (root) => {
+      const receipt = restoreCache(root);
+      const hydration = await hydrateLookupTailRelease({
+        root,
+        pinPath: writePin(root, pin),
+        origin: server.origin,
+        disposableTree: true,
+      });
+      assert.equal(readFileSync(join(root, bucket)).toString(), released.toString());
+      assert.equal(hydration.kept_generated, undefined);
+      assert.equal(verifyFromCheckReceipt({ receipt, root, ...generator }).current, false);
+    });
+
+    // A receipt that is missing, or is not a generator check receipt, vouches for nothing.
+    await withTempDir("lookup-tail-keep-generated", async (root) => {
+      restoreCache(root);
+      writeFileSync(join(root, receiptPath), JSON.stringify({ outputs: [{ path: bucket, sha256: digestOf(generated) }] }));
+      const hydration = await hydrateLookupTailRelease({
+        root,
+        pinPath: writePin(root, pin),
+        origin: server.origin,
+        disposableTree: true,
+        keepGeneratedReceipt: receiptPath,
+      });
+      assert.equal(readFileSync(join(root, bucket)).toString(), released.toString());
+      assert.equal(hydration.kept_generated.file_count, 0);
+    });
+  } finally {
+    await server.close();
+  }
+});
+
+test("kept generator outputs are never copied into a site overlay as release bytes", async () => {
+  await withTempDir("lookup-tail-keep-generated", async (root) => {
+    await assert.rejects(
+      () => hydrateLookupTailRelease({
+        root,
+        pinPath: "pin.json",
+        disposableTree: true,
+        keepGeneratedReceipt: ".artifacts/procurement-read-model-check.json",
+        overlaySiteDir: "_site",
+      }),
+      /--keep-generated cannot be combined with --overlay-site-dir/,
+    );
+  });
+});
+
 test("fixtures restore the compact tree without the network", async () => {
   await withTempDir("lookup-tail-hydrate", async (root) => {
     const receipt = await hydrateLookupTailRelease({
@@ -271,6 +383,19 @@ test("builds hydrate the lookup tail after organization inputs and before geogra
   const lookupAt = build.indexOf('runNode(sourceDir, "hydrate_lookup_tail_release.mjs"');
   const geographyAt = build.indexOf('runNode(sourceDir, "build_bbl_mappluto_centroids.mjs"');
   assert.ok(orgAt > 0 && lookupAt > orgAt && geographyAt > lookupAt);
+  // A build from the committed inputs rewrites the notice-subject buckets, so
+  // it keeps a cached read model's copies. Every other build takes the release.
+  const lookupArgs = build.slice(build.lastIndexOf("const lookupTailArgs", lookupAt), lookupAt);
+  assert.match(
+    lookupArgs,
+    /if \(!procurementGroup && !refreshResidentSnapshots && process\.env\.CITYSCROLL_HOLD_PINNED_OUTPUTS !== "1"\) \{\n\s+lookupTailArgs\.push\("--keep-generated", "\.artifacts\/procurement-read-model-check\.json"\);/,
+  );
+  assert.equal(HOLD_PINNED_OUTPUTS, "CITYSCROLL_HOLD_PINNED_OUTPUTS");
+  assert.match(build.slice(lookupAt, lookupAt + 80), /hydrate_lookup_tail_release\.mjs", lookupTailArgs\)/);
+  assert.match(
+    readFileSync(join(REPO, "tools/build_shared_procurement_read_model.mjs"), "utf8"),
+    /const CHECK_RECEIPT = new URL\("\.\.\/\.artifacts\/procurement-read-model-check\.json", import\.meta\.url\);/,
+  );
   const workflow = readFileSync(join(REPO, ".github/workflows/first-class-refresh.yml"), "utf8");
   const refreshOrg = workflow.indexOf("node tools/hydrate_org_entity_geo_release.mjs --disposable-tree");
   const refreshLookup = workflow.indexOf("node tools/hydrate_lookup_tail_release.mjs --disposable-tree");

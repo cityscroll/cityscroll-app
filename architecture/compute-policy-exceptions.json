@@ -3105,7 +3105,7 @@
         "value": 10000,
         "unit": "ms"
       },
-      "rationale": "The build module calls the stamp once per build, after the site tree is assembled, then counts the files once. It does not loop over files itself. Five samples of that stamp call on 22 versions had a median of 5.5 s, under the 10 s budget. Production now keeps at most 8 generations, which is inside that measurement. The other build steps run as separate commands and are not counted.",
+      "rationale": "The build module calls the stamp once per build, after the site tree is assembled, then counts the files once. It does not loop over files itself. Five samples of that stamp call on 22 versions had a median of 5.5 s, under the 10 s budget. Production now keeps at most 8 generations, which is inside that measurement. The other build steps run as separate commands and are not counted. Choosing the arguments for the lookup-tail hydration is one condition per build and adds no loop.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "measurement": {
@@ -3136,7 +3136,7 @@
       },
       "evidence_digest": "dd27882504d29642527751d711a58aeaea6bf9b6c836ec67a567356c0a761a43",
       "expires_at": "2027-12-31",
-      "code_digest": "bf8e708ad9ea5d8b84e12e382a1dea44436dff9c535379ea9451612f9d7e8c04"
+      "code_digest": "d4b64d99186ca697121817c327cc06ce5b77b437da5962a98e0968cf0f7f2f87"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9224,6 +9224,53 @@
       "evidence_digest": "b556692bc7f86d655f84efb4e2617cb4aaef9894956fbe9af314ed833fa5e237",
       "expires_at": "2027-12-31",
       "code_digest": "10172e33c656b12887da042ccd75ea0471f2ac743ed17a49f2c05cb5b3d86f21"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/hydrate_lookup_tail_release.mjs",
+      "symbol": "hydrateLookupTailRelease",
+      "owner": "data-plane",
+      "input_scale": {
+        "max_files": 256,
+        "max_megabytes": 128,
+        "unit": "pinned lookup-tail files and their total size, read and hashed once per hydration"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "The hydrator walks the lookup-tail pin once per run: one SHA-256 per pinned file in native crypto, one lookup in the generator check receipt's digest map, and two small tallies for its own receipt. The work is file reads and hashing, bounded by the pin. Five in-process runs on the committed pin (108 files, 49.8 MB, every file already on disk, 64 notice-subject buckets kept from the read-model check receipt, no network) had a median of 124 ms, under the 2 s budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "aea330bad5622d50f89d64f5c3f63d6323bef50dcdcc0ba8ee6ccc94f6b607d1",
+          "revisions": {
+            "base": "origin/main",
+            "candidate": "ci/read-model-cache-survives-hydration"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 227392,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            196.22925,
+            122.55933399999998,
+            123.76529199999999,
+            121.66537499999993,
+            128.496709
+          ],
+          "median": 123.76529199999999
+        }
+      },
+      "evidence_digest": "bc07a50b78509205f9776f36d9860e2ce74131309d0d9c70041e741fb24debd3",
+      "expires_at": "2027-12-31",
+      "code_digest": "094e2583928c76e158ff4484b27a60a8381c4f7d9fb3218c7a883a854142a3a1"
     }
   ]
 }

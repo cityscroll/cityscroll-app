@@ -120,10 +120,23 @@ runNode(sourceDir, "hydrate_org_entity_geo_release.mjs", [
 ]);
 // Lookup-tail releases are pinned per dataset. Restore them before geography
 // or any derived step reads the retired trees.
-runNode(sourceDir, "hydrate_lookup_tail_release.mjs", [
-  "--source-dir", sourceDir,
-  "--disposable-tree",
-]);
+//
+// The pin also names the notice-subject buckets, which a build from the
+// committed inputs rewrites in the shared procurement read model step below.
+// A cached read model arrives with those rewritten buckets and the check
+// receipt that lists their digests. Replacing them with the release's bytes
+// made the receipt probe decline and rebuild the model it had just been given.
+// Such a build keeps the buckets that receipt vouches for. The probe still
+// checks every input, generator module and output digest before it skips the
+// rebuild, and a declined probe rewrites the buckets, so the build ends with
+// the generator's buckets either way. A build that derives from a release
+// group, refreshes resident snapshots or holds pinned outputs takes the
+// release's bytes.
+const lookupTailArgs = ["--source-dir", sourceDir, "--disposable-tree"];
+if (!procurementGroup && !refreshResidentSnapshots && process.env.CITYSCROLL_HOLD_PINNED_OUTPUTS !== "1") {
+  lookupTailArgs.push("--keep-generated", ".artifacts/procurement-read-model-check.json");
+}
+runNode(sourceDir, "hydrate_lookup_tail_release.mjs", lookupTailArgs);
 // The facility-history release is owned by the data plane and fetched once at
 // build time as exact bytes. A failed or corrupt read keeps the last verified
 // copy; with no copy yet the facility-search artifact stays an honest absence.

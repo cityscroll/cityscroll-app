@@ -200,6 +200,44 @@ test("the cache key follows the generator import graph and the receipt's data in
   }
 });
 
+// The lookup-tail pin names the notice-subject buckets at the release the data
+// plane serves, and the read model rewrites them from the build's own inputs.
+// The build step hydrated the pin over the restored cache, the receipt probe
+// declined on every bucket, and each cache hit rebuilt the model anyway.
+test("a restored read model survives the site build's own lookup-tail hydration", () => {
+  const rel = ".github/actions/build-site/action.yml";
+  const { steps } = parseWorkflowText(read(rel), { filename: rel })[0].runs;
+  const cacheAt = steps.findIndex((step) => step.with?.key?.startsWith("procurement-read-model-"));
+  const buildAt = steps.findIndex((step) => step.id === "build");
+  assert.ok(cacheAt >= 0 && buildAt > cacheAt, "the cache is restored before the build step");
+  assert.match(steps[buildAt].run, /node "\$SOURCE_DIR\/tools\/build_cloudflare_pages\.mjs"/);
+  const cached = steps[cacheAt].with.path.split("\n").map((line) => line.trim()).filter(Boolean);
+  const receipt = ".artifacts/procurement-read-model-check.json";
+  assert.ok(cached.includes(`\${{ inputs.source-dir }}/${receipt}`));
+  assert.ok(cached.includes("${{ inputs.source-dir }}/site/data/notice_procurement_subjects"));
+  const pinned = JSON.parse(read("ops/first-class-refresh/lookup-tail-release-pin.json")).datasets
+    .flatMap((dataset) => dataset.files.map((file) => file.path));
+  assert.ok(pinned.includes("site/data/notice_procurement_subjects/bucket-00.json"));
+
+  // The build keeps receipted buckets in exactly the builds that restore the cache.
+  assert.equal(steps[cacheAt].if, "inputs.procurement-group-id == '' && inputs.refresh-resident-snapshots != 'true'");
+  const build = read("tools/build_cloudflare_pages.mjs");
+  const hydrateAt = build.lastIndexOf('"hydrate_lookup_tail_release.mjs"');
+  const boundaryAt = build.indexOf('runNode(sourceDir, "derived_json_build_boundary.mjs"');
+  assert.equal(build.indexOf('"hydrate_lookup_tail_release.mjs"'), hydrateAt, "one lookup-tail hydration per build");
+  assert.ok(hydrateAt > 0 && hydrateAt < boundaryAt, "the hydration precedes the receipt probe");
+  assert.match(build.slice(hydrateAt), /^"hydrate_lookup_tail_release\.mjs", lookupTailArgs\);/);
+  const keep = build.slice(build.lastIndexOf("const lookupTailArgs", hydrateAt), hydrateAt);
+  assert.match(keep, /if \(!procurementGroup && !refreshResidentSnapshots && /);
+  assert.ok(keep.includes(`lookupTailArgs.push("--keep-generated", "${receipt}");`));
+  assert.ok(read(GENERATOR).includes(`new URL("../${receipt}", import.meta.url)`));
+
+  // The probe that decides the skip is unchanged: it still checks every output digest.
+  const manifest = JSON.parse(read("warehouse/derived_json_build_manifest.json"));
+  const family = manifest.generated_families.find((row) => row.generator === GENERATOR);
+  assert.equal(family.skip_when_check_current, true);
+});
+
 test("the focused procurement cold path restores tracked data before hydrating releases and building", () => {
   const changes = jobBlock(read(".github/workflows/ci.yml"), "changes");
   assert.match(changes, /sparse-checkout: \|\n\s+\/\*\n\s+!\/site\/data\//);
