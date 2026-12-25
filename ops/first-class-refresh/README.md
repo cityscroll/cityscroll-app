@@ -638,8 +638,12 @@ reported success.
 
 The evening publisher (`ops/dagster/warehouse-data-pr.sh`) now selects
 `contracts-open`. It acquires them before the read-model rebuild, which
-rebuilds the agency constellation from them. The retained pin step publishes
-that constellation. `tools/release_held_inputs.mjs --check` then runs before
+rebuilds the agency constellation from them. Before the retained pin step
+publishes that constellation, the publisher restores the entity-intelligence
+inputs from their pins and rebuilds the constellation from those bytes, so a
+locally restamped lookup that was never published cannot travel with the
+release. The retained pin step then refuses to upload a derived lookup whose
+pinned inputs still drift. `tools/release_held_inputs.mjs --check` runs before
 the commit and refuses the whole refresh unless the pin names the bytes the
 rebuild produced, because a pull request that carried newer open contracts
 than its pin would fail the constellation freshness check and deliver nothing.

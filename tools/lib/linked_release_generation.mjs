@@ -52,6 +52,25 @@ export const RETAINED_PIN_DATASETS = Object.freeze([
   // releases must advance together or a pinned rebuild loses reproducibility.
   Object.freeze({ artifact_id: "staffing-exams", dataset_id: "exam-sources", pin: LOOKUP_TAIL_PIN, path: "site/data/exam_sources/annual_schedule.json" }),
 ]);
+
+// Retained derived lookups that pull-request freshness gates rebuild from
+// pinned releases. The evening publisher may restamp these inputs locally
+// without publishing them; publishing the derived lookup then fails CI. Each
+// row names the pin dataset and path that must already match before upload.
+export const RETAINED_DERIVED_PINNED_INPUTS = Object.freeze({
+  "agency-constellation-lookup": Object.freeze([
+    Object.freeze({
+      pin: ORG_ENTITY_GEO_PIN,
+      dataset_id: "entity-intelligence-lookup",
+      path: "site/data/entity_intelligence_lookup.json",
+    }),
+    Object.freeze({
+      pin: LOOKUP_TAIL_PIN,
+      dataset_id: "entity-intelligence-shards-passport-graph",
+      path: "site/data/entity_intelligence_shards/passport_graph.json",
+    }),
+  ]),
+});
 // Git artifacts that share an acquisition with a pinned dataset. The same
 // evening command owns them. A failure of either side does not rewrite the other.
 export const RETAINED_PIN_GIT_COMPANIONS = Object.freeze([
@@ -69,6 +88,7 @@ export const RETAINED_PIN_ARTIFACT_IDS = Object.freeze([
 export const LAND_BUILDERS = Object.freeze([
   Object.freeze(["tools/build_batch_precompute_snapshots.mjs", "--land-only"]),
   Object.freeze(["tools/build_zap_bbl_warehouse_lookup.mjs", "--all"]),
+  // determinism-lint: allow external-data command catalog for the land publisher; --check never runs these
   Object.freeze(["tools/build_zap_warehouse_lookup.mjs", "--from-soda"]),
   Object.freeze(["tools/build_land_project_catalog.mjs"]),
 ]);

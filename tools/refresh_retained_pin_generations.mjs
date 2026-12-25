@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { vintageFrom } from "./first_class_refresh.mjs";
 import {
   DISTRICT_ACTIVITY_PIN_DATASET,
+  RETAINED_DERIVED_PINNED_INPUTS,
   RETAINED_PIN_DATASETS,
   RETAINED_PIN_GIT_COMPANIONS,
   proposeRetainedPinGenerations,
@@ -52,7 +53,41 @@ function loadPins(worktree, datasets) {
     texts[dataset.pin] = text;
     pins[dataset.pin] = JSON.parse(text);
   }
+  for (const inputs of Object.values(RETAINED_DERIVED_PINNED_INPUTS)) {
+    for (const input of inputs) {
+      if (texts[input.pin]) continue;
+      const pinFile = join(worktree, input.pin);
+      if (!existsSync(pinFile)) continue;
+      const text = readFileSync(pinFile, "utf8");
+      texts[input.pin] = text;
+      pins[input.pin] = JSON.parse(text);
+    }
+  }
   return { pins, texts };
+}
+
+/** Pin rows that a derived retained lookup must already match before upload. */
+export function driftedRetainedPinnedInputs(worktree, datasetId, pins) {
+  const required = RETAINED_DERIVED_PINNED_INPUTS[datasetId] || [];
+  const drifted = [];
+  for (const input of required) {
+    const row = pins[input.pin]?.datasets?.find((entry) => entry.dataset_id === input.dataset_id);
+    const expected = row?.files?.find((file) => file.path === input.path);
+    if (!expected?.sha256 || !Number.isInteger(expected.bytes)) {
+      drifted.push({ ...input, reason: "missing_pin_row" });
+      continue;
+    }
+    const local = hashFile(worktree, input.path);
+    if (!local || local.sha256 !== expected.sha256 || local.bytes !== expected.bytes) {
+      drifted.push({
+        ...input,
+        reason: "mismatched_digest",
+        expected_sha256: expected.sha256,
+        actual_sha256: local?.sha256 || null,
+      });
+    }
+  }
+  return drifted;
 }
 
 function vintageFor(artifactRoot, artifactId, registry) {
@@ -139,6 +174,27 @@ export function runRetainedPinPropose({
     // prior generation instead of calling that absence a new upload.
     const keepPrior = !drifted || (absent > 0 && !primaryMissing);
     const missing = primaryMissing || !present.length;
+    const unpinnedInputs = driftedRetainedPinnedInputs(worktree, dataset.dataset_id, pins);
+    if (unpinnedInputs.length && !missing && !keepPrior) {
+      // The worktree advanced this derived lookup from inputs the pins do not
+      // name. Refuse the upload so pull request checks that hydrate those pins
+      // cannot fail their freshness gate against an unreproducible release.
+      console.error(
+        `skipping ${dataset.dataset_id}: pinned inputs drifted (${unpinnedInputs.map((row) => row.path).join(", ")})`,
+      );
+      attempts.push({
+        dataset_id: dataset.dataset_id,
+        artifact_id: dataset.artifact_id,
+        pin: dataset.pin,
+        missing: false,
+        files: present,
+        observed_at: observedAt,
+        source_root: selectedRoot,
+        unpinned_inputs: unpinnedInputs,
+        publication: { ok: false, reason: "unpinned_input", changed: false },
+      });
+      continue;
+    }
     attempts.push({
       dataset_id: dataset.dataset_id,
       artifact_id: dataset.artifact_id,
@@ -164,6 +220,8 @@ export function runRetainedPinPropose({
   const r2 = r2ArgsFromEnv(env);
   for (const attempt of attempts) {
     if (attempt.missing || !attempt.files?.length) continue;
+    // A prior gate (unpinned derived inputs) already refused this upload.
+    if (attempt.publication) continue;
     const prior = pins[attempt.pin]?.datasets?.find((entry) => entry.dataset_id === attempt.dataset_id);
     const unchanged = prior && prior.files.length === attempt.files.length && prior.files.every((file, index) => {
       const local = attempt.files[index];

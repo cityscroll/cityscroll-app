@@ -178,6 +178,7 @@ export async function hydrateOrgEntityGeoRelease({
   origin = null,
   fixtures = false,
   disposableTree = false,
+  datasetId = null,
   fetchImpl = globalThis.fetch,
   receiptOut = DEFAULT_RECEIPT,
   baselineDir = BASELINE_DIR,
@@ -188,6 +189,7 @@ export async function hydrateOrgEntityGeoRelease({
   if (!fixtures && !disposableTree) {
     throw usageError("hydrate_org_entity_geo_release requires --disposable-tree (it replaces checkout bytes)");
   }
+  if (fixtures && datasetId) throw usageError("--dataset requires a release pin");
   const placed = [];
   if (fixtures) {
     const manifestPath = join(resolve(root, fixtureRoot), "fixture-manifest.json");
@@ -208,7 +210,13 @@ export async function hydrateOrgEntityGeoRelease({
     const pin = JSON.parse(readFileSync(resolve(root, pinPath), "utf8"));
     if (pin.schema !== PIN_SCHEMA) throw dataError(`unexpected org-entity-geo pin schema: ${pin.schema}`);
     const base = String(origin || pin.origin || "https://cityscroll.org").replace(/\/$/, "");
-    for (const dataset of pin.datasets || []) {
+    const datasets = datasetId
+      ? (pin.datasets || []).filter((entry) => entry.dataset_id === datasetId)
+      : (pin.datasets || []);
+    if (datasetId && (datasets.length !== 1 || !datasets[0].files?.length)) {
+      throw dataError(`pin does not name exactly one non-empty dataset ${datasetId}`);
+    }
+    for (const dataset of datasets) {
       if (!dataset?.dataset_id || !dataset?.release_id) throw dataError("org-entity-geo pin dataset is missing an id");
       for (const file of dataset.files || []) {
         const path = assertSafeRepoPath(file.path);
@@ -239,7 +247,7 @@ export async function hydrateOrgEntityGeoRelease({
     if (!existsSync(dest) || readFileSync(dest).length !== file.bytes.length || sha256(readFileSync(dest)) !== file.sha256) {
       writeBytes(root, file.path, file.bytes);
     }
-    ensureBaseline(root, baselineDir, file.path, file.bytes, file.sha256);
+    if (!datasetId) ensureBaseline(root, baselineDir, file.path, file.bytes, file.sha256);
     if (overlaySiteDir) {
       const overlayDest = orgEntityGeoOverlayPath(resolve(root, overlaySiteDir), file.path);
       if (!existsSync(overlayDest) || readFileSync(overlayDest).length !== file.bytes.length || sha256(readFileSync(overlayDest)) !== file.sha256) {
@@ -284,8 +292,10 @@ function parseArgs(argv) {
     else if (token === "--receipt-out") args.receiptOut = argv[++i];
     else if (token === "--fixture-root") args.fixtureRoot = argv[++i];
     else if (token === "--overlay-site-dir") args.overlaySiteDir = argv[++i];
+    else if (token === "--dataset") args.datasetId = argv[++i] || "";
     else throw usageError(`unknown argument: ${token}`);
   }
+  if (args.datasetId === "") throw usageError("--dataset requires a dataset id");
   return args;
 }
 
@@ -294,6 +304,7 @@ async function main(argv = process.argv.slice(2)) {
   const root = resolve(args.sourceDir || ROOT);
   if (args.advanceSbsPin) {
     if (!args.disposableTree || args.fixtures) throw usageError("SBS pin advancement requires a disposable release checkout");
+    if (args.datasetId) throw usageError("SBS pin advancement hydrates the full cohort");
     const advanced = await advanceServedSbsPin({ root, pinPath: args.pin, origin: args.origin });
     console.log(advanced ? "Advanced the SBS pin to the verified served release." : "The SBS pin is current.");
     return;
@@ -304,6 +315,7 @@ async function main(argv = process.argv.slice(2)) {
     origin: args.origin || null,
     fixtures: args.fixtures,
     disposableTree: args.disposableTree,
+    datasetId: args.datasetId || null,
     receiptOut: args.receiptOut || DEFAULT_RECEIPT,
     fixtureRoot: args.fixtureRoot || FIXTURE_ROOT,
     overlaySiteDir: args.overlaySiteDir || "",
