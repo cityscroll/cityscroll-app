@@ -1,0 +1,1468 @@
+{
+  "schema": "cityscroll.concession_title_fixture.v1",
+  "source_dates": {
+    "city_record": "2026-12-24"
+  },
+  "search": {
+    "section": "Procurement",
+    "within": "title",
+    "keyword": "concession",
+    "from": "2023-01-01",
+    "through": "2026-12-24"
+  },
+  "reading_note": "City Record title search on 2026-12-24 returned 72 procurement notices whose title contains concession. Parks 51 and Transportation 10 of those 72. 25 are solicitations. The Fort Greene seasonal market is a separate open solicitation whose title does not say concession; it is included as a miss of the word rule.",
+  "counts": {
+    "title_word_matches": 72,
+    "solicitations": 26,
+    "food_solicitations": 12,
+    "by_agency_title_word": {
+      "Parks and Recreation": 51,
+      "Brooklyn Bridge Park": 4,
+      "Transportation": 10,
+      "Small Business Services": 2,
+      "Sanitation": 1,
+      "Economic Development Corporation": 2,
+      "Police Department": 1,
+      "Administration for Children's Services": 1
+    }
+  },
+  "review": {
+    "misses": [
+      {
+        "request_id": "20261123019",
+        "title": "INSTALLATION, OPERATION, AND MAINTENANCE OF A SEASONAL MARKET AT FORT GREENE PARK",
+        "agency": "Parks and Recreation",
+        "notice_type": "Solicitation",
+        "why": "Title does not say concession. The notice is a Parks solicitation for a seasonal market, and the text names the Franchise and Concession Review Committee."
+      }
+    ],
+    "false_matches": [
+      {
+        "request_id": "20230620101",
+        "title": "CITY PARKS FOUNDATION CONCESSION AGREEMENT FOR SUMMERSTAGE FESTIVAL",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20230620140",
+        "title": "NYC PARKS AWARD OF A CONCESSION",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20230620141",
+        "title": "NYC PARKS AWARD OF A CONCESSION:",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20230620142",
+        "title": "NYC PARKS AWARD OF A CONCESSION:",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20230620143",
+        "title": "NYC PARKS AWARD OF A CONCESSION:",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20230620144",
+        "title": "NYC PARKS AWARD OF A CONCESSION:",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20230620145",
+        "title": "NYC PARKS AWARD OF A CONCESSION:",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20230713104",
+        "title": "OPERATION OF ONE (1) NON-PROCESSING MOBILE FOOD CONCESSION AT WEST 74TH STREET AND WEST DRIVE, CENTRAL PARK, MANHATTAN",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20230717102",
+        "title": "CONCESSION OPPORTUNITIES IN NYC PARKS",
+        "agency": "Parks and Recreation",
+        "notice_type": "Vendor List",
+        "why": "Title names concessions only as a mailing list of later opportunities, not one open offer."
+      },
+      {
+        "request_id": "20230726139",
+        "title": "DEVELOPMENT, OPERATION, AND MAINTENANCE OF A FOOD, BEVERAGE AND/OR MERCHANDISE CONCESSION AT KIOSK 3 LOCATED AT FORDHAM PLAZA IN THE BRONX",
+        "agency": "Transportation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20230818113",
+        "title": "AWARD OF CONCESSION AGREEMENT",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20240126110",
+        "title": "NYC & CO. CONCESSION AGREEMENT WITH ONLY NY, INC.",
+        "agency": "Small Business Services",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20240531113",
+        "title": "CONCESSION AGREEMENT FOR CITY OF NEW YORK OFFICIAL REFUSE AND RECYCLING BINS (CITYWIDE)",
+        "agency": "Sanitation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20240603119",
+        "title": "CONCESSION OPPORTUNITIES IN NYC PARKS",
+        "agency": "Parks and Recreation",
+        "notice_type": "Vendor List",
+        "why": "Title names concessions only as a mailing list of later opportunities, not one open offer."
+      },
+      {
+        "request_id": "20240607131",
+        "title": "RANDALL'S ISLAND FOOD CONCESSION",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20240611116",
+        "title": "NYC & CO. CONCESSION AGREEMENT WITH ONLY NY, INC",
+        "agency": "Small Business Services",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20240722103",
+        "title": "OPERATION OF CONCESSIONS FOR THE SALE OF FOOD FROM MOBILE FOOD UNITS AT SOUTH BEACH PARKING LOT 6: FISHING PIER",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20240814119",
+        "title": "PEDESTRIAN PLAZA CONCESSION AT WATER STREET, WHITEHALL STREET AND COENTIES SLIP IN MANHATTAN",
+        "agency": "Transportation",
+        "notice_type": "Intent to Award",
+        "why": "Title names a concession but the notice is not a solicitation."
+      },
+      {
+        "request_id": "20240903102",
+        "title": "NOTICE OF MAILING LIST FOR FUTURE CONCESSIONS",
+        "agency": "Transportation",
+        "notice_type": "Vendor List",
+        "why": "Title names concessions only as a mailing list of later opportunities, not one open offer."
+      },
+      {
+        "request_id": "20250123039",
+        "title": "NOTICE OF AWARD: CONCESSION AGREEMENT IN THE BOROUGH OF STATEN ISLAND",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250224026",
+        "title": "NOTICE OF AWARD OF LICENSE AGREEMENT #B223I-O (“LICENSE”) FOR THE DEVELOPMENT, OPERATION, AND MAINTENANCE OF A TEMPORARY SPORTS/RECREATIONAL CONCESSION AT ANCHORAGE PLAZA, BROOKLYN",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250311050",
+        "title": "NOTICE OF AWARD OF A PERMIT AGREEMENT NO#B129-TP (“PERMIT”) FOR THE OPERATION OF A TENNIS PROFESSIONAL CONCESSION AT KAISER PARK",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250311051",
+        "title": "NOTICE OF AWARD OF A PERMIT AGREEMENT NO#B28-TP (“PERMIT”) FOR THE OPERATION OF A TENNIS PROFESSIONAL CONCESSION AT DYKER BEACH PARK",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250401014",
+        "title": "NOTICE OF AWARD OF LICENSE AGREEMENT # R104-R-2023 (“LICENSE”) FOR THE RENOVATION, OPERATION, AND MAINTENANCE OF A FOOD SERVICE FACILITY AND SPECIAL EVENT CONCESSION AT THE SOUTH SHORE GOLF COURSE, STATEN ISLAND",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250410037",
+        "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF MANHATTAN FROM CWP-2023; PERMIT#M71-W101-CG",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250414024",
+        "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF MANHATTAN FROM CWP-2023 (M51-CG)",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250414025",
+        "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF MANHATTAN FROM CWP-2023 (M52-CG)",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250417027",
+        "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF MANHATTAN FROM SOLICITATION # M10-64-SB",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250516024",
+        "title": "NOTICE OF AWARD - OPERATION AND MAINTENANCE OF A FOOD AND BEVERAGE CONCESSION IN THE NEW AMSTERDAM PAVILION AT PETER MINUIT PLAZA AT THE BATTERY, MANHATTAN",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250523020",
+        "title": "NOTICE OF AWARD OF A PERMIT AGREEMENT NO#B51-TP (“PERMIT”) FOR THE OPERATION OF A TENNIS PROFESSIONAL CONCESSION AT WILLIAM E. KELLY MEMORIAL PARK",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250602046",
+        "title": "CONCESSION OPPORTUNITIES IN NYC PARKS",
+        "agency": "Parks and Recreation",
+        "notice_type": "Vendor List",
+        "why": "Title names concessions only as a mailing list of later opportunities, not one open offer."
+      },
+      {
+        "request_id": "20250609024",
+        "title": "NOTICE OF AWARD OF A PERMIT AGREEMENT NO#B214-TP (“PERMIT”) FOR THE OPERATION OF A TENNIS PROFESSIONAL CONCESSION AT LINDEN PARK",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250612037",
+        "title": "NOTICE OF AWARD OF A CONCESSION PERMIT AGREEMENT IN THE BOROUGH OF THE BRONX FROM CWP-2024",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250825024",
+        "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF THE BRONX FROM CWP-2024; X10-A-CG",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250825025",
+        "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF MANHATTAN FROM CWP-2024; M98-4-CG",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250825026",
+        "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF BROOKLYN FROM CWP-2024; B7-CG",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250825027",
+        "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF MANHATTAN FROM CWP-2024; M212-CG",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20250825028",
+        "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF THE BRONX FROM CWP-2024; X30-CG",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20251103023",
+        "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF QUEENS FROM Q1-DR-2024",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20251124020",
+        "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF THE BRONX FROM SOLICITATION #X101-S-GS, X101-N-GS",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20251210001",
+        "title": "NOTICE OF AWARD OF A PERMIT AGREEMENT NO# B58-CR (“PERMIT”) FOR THE OPERATION OF A CIRCUS CONCESSION AT ASPHALT FOOT BALL LOT 1 AT MCCARREN PARK, BROOKLYN",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20251212003",
+        "title": "NOTICE OF AWARD OF A PERMIT AGREEMENT NO# Q15-CR (“PERMIT”) FOR THE OPERATION OF A CIRCUS CONCESSION AT VICTORY FIELD AT FOREST PARK, QUEENS",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20260130018",
+        "title": "CONCESSION OPPORTUNITIES AT NYC DEPARTMENT OF TRANSPORTATION",
+        "agency": "Transportation",
+        "notice_type": "Vendor List",
+        "why": "Title names concessions only as a mailing list of later opportunities, not one open offer."
+      },
+      {
+        "request_id": "20260303001",
+        "title": "THE DEVELOPMENT, OPERATION, AND MAINTENANCE OF A FOOD, BEVERAGE, AND/OR MERCHANDISE CONCESSION AT KIOSK 3 AND ITS SURROUNDING OUTDOOR AREA AT FORDHAM PLAZA IN THE BRONX",
+        "agency": "Transportation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20260511025",
+        "title": "NOTICE OF AWARD TO THREE BROTHERS BAKING AT PIER 11, INC (“CONCESSIONAIRE”) TO PROVIDE FOR THE OPERATION, MANAGEMENT, AND MAINTENANCE OF A FOOD, BEVERAGE, AND/OR MERCHANDISE CONCESSION WITHIN A DESIGNATED AREA OF PIER 11",
+        "agency": "Transportation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      },
+      {
+        "request_id": "20260601031",
+        "title": "CONCESSION OPPORTUNITIES IN NYC PARKS",
+        "agency": "Parks and Recreation",
+        "notice_type": "Vendor List",
+        "why": "Title names concessions only as a mailing list of later opportunities, not one open offer."
+      },
+      {
+        "request_id": "20260708025",
+        "title": "NOTICE OF AWARD TO UNWIND HOSPITALITY LLC FOR THE DEVELOPMENT, OPERATION, AND MAINTENANCE OF A SNACK BAR AND MERCHANDISE CONCESSION WITH THE OPTION OF A FULL-SERVICE RESTAURANT AT THE ORCHARD BEACH PAVILION",
+        "agency": "Parks and Recreation",
+        "notice_type": "Award",
+        "why": "Title names a concession that has already been awarded, so it is not an open offer."
+      }
+    ]
+  },
+  "rows": [
+    {
+      "request_id": "20230202113",
+      "title": "SALE OF FOOD & BEVERAGES AT PARADE GROUND CONCESSION IN PROSPECT PARK, BROOKLYN",
+      "agency": "Parks and Recreation",
+      "notice_type": "Solicitation",
+      "published": "2023-02-09",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20230330117",
+      "title": "BROOKLYN BRIDGE PARK - EWR PLAZA SEASONAL ICE SKATING RINK CONCESSION",
+      "agency": "Brooklyn Bridge Park",
+      "notice_type": "Solicitation",
+      "published": "2023-03-31",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20230620101",
+      "title": "CITY PARKS FOUNDATION CONCESSION AGREEMENT FOR SUMMERSTAGE FESTIVAL",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2023-06-26",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20230620140",
+      "title": "NYC PARKS AWARD OF A CONCESSION",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2023-06-27",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20230620141",
+      "title": "NYC PARKS AWARD OF A CONCESSION:",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2023-06-27",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20230620142",
+      "title": "NYC PARKS AWARD OF A CONCESSION:",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2023-06-27",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20230620143",
+      "title": "NYC PARKS AWARD OF A CONCESSION:",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2023-06-27",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20230620144",
+      "title": "NYC PARKS AWARD OF A CONCESSION:",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2023-06-27",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20230620145",
+      "title": "NYC PARKS AWARD OF A CONCESSION:",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2023-06-27",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20230711133",
+      "title": "RENOVATION, OPERATION AND MAINTENANCE OF THE CENTRAL PARK TENNIS CENTER, INCLUDING A TENNIS PROFESSIONAL CONCESSION, PRO SHOP CONCESSION, AND SNACK BAR CONCESSION IN CENTRAL PARK, MANHATTAN",
+      "agency": "Parks and Recreation",
+      "notice_type": "Solicitation",
+      "published": "2023-07-18",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20230713104",
+      "title": "OPERATION OF ONE (1) NON-PROCESSING MOBILE FOOD CONCESSION AT WEST 74TH STREET AND WEST DRIVE, CENTRAL PARK, MANHATTAN",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2023-07-21",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20230717102",
+      "title": "CONCESSION OPPORTUNITIES IN NYC PARKS",
+      "agency": "Parks and Recreation",
+      "notice_type": "Vendor List",
+      "published": "2023-07-24",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20230720101",
+      "title": "REQUEST FOR BIDS FOR CHRISTMAS TREE & HOLIDAY CONCESSIONS CITYWIDE",
+      "agency": "Parks and Recreation",
+      "notice_type": "Solicitation",
+      "published": "2023-07-26",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20230726139",
+      "title": "DEVELOPMENT, OPERATION, AND MAINTENANCE OF A FOOD, BEVERAGE AND/OR MERCHANDISE CONCESSION AT KIOSK 3 LOCATED AT FORDHAM PLAZA IN THE BRONX",
+      "agency": "Transportation",
+      "notice_type": "Award",
+      "published": "2023-08-02",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20230818113",
+      "title": "AWARD OF CONCESSION AGREEMENT",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2023-08-25",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20231020130",
+      "title": "DEVELOPMENT, OPERATION, AND MAINTENANCE OF A RESTAURANT, SNACK BAR, AND MERCHANDISE CONCESSIONS AT THE ORCHARD BEACH PAVILION",
+      "agency": "Parks and Recreation",
+      "notice_type": "Solicitation",
+      "published": "2023-10-27",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240103109",
+      "title": "DEVELOPMENT, OPERATION, AND MAINTENANCE OF A TEMPORARY SPORTS/RECREATIONAL CONCESSION AT ANCHORAGE PLAZA, BROOKLYN",
+      "agency": "Parks and Recreation",
+      "notice_type": "Solicitation",
+      "published": "2024-01-04",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240126110",
+      "title": "NYC & CO. CONCESSION AGREEMENT WITH ONLY NY, INC.",
+      "agency": "Small Business Services",
+      "notice_type": "Award",
+      "published": "2024-02-02",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240201105",
+      "title": "REQUEST FOR PROPOSALS FOR THE DEVELOPMENT, OPERATION, AND MAINTENANCE OF AN OUTDOOR STALL CONCESSION AT CORONA PLAZA IN THE BOROUGH OF QUEENS",
+      "agency": "Transportation",
+      "notice_type": "Solicitation",
+      "published": "2024-02-12",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240304106",
+      "title": "REQUEST FOR BIDS (“RFB”) FOR THE OPERATION OF TENNIS PROFESSIONAL CONCESSIONS AT VARIOUS LOCATIONS CITYWIDE",
+      "agency": "Parks and Recreation",
+      "notice_type": "Solicitation",
+      "published": "2024-03-08",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240531113",
+      "title": "CONCESSION AGREEMENT FOR CITY OF NEW YORK OFFICIAL REFUSE AND RECYCLING BINS (CITYWIDE)",
+      "agency": "Sanitation",
+      "notice_type": "Award",
+      "published": "2024-06-07",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240603119",
+      "title": "CONCESSION OPPORTUNITIES IN NYC PARKS",
+      "agency": "Parks and Recreation",
+      "notice_type": "Vendor List",
+      "published": "2024-06-10",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240607131",
+      "title": "RANDALL'S ISLAND FOOD CONCESSION",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2024-06-14",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240611116",
+      "title": "NYC & CO. CONCESSION AGREEMENT WITH ONLY NY, INC",
+      "agency": "Small Business Services",
+      "notice_type": "Award",
+      "published": "2024-06-20",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240613122",
+      "title": "DEVELOPMENT, OPERATION, AND MAINTENANCE OF A RESTAURANT, SNACK BAR, AND MERCHANDISE CONCESSIONS AT THE ORCHARD BEACH PAVILION, PELHAM BAY PARK, BRONX",
+      "agency": "Parks and Recreation",
+      "notice_type": "Solicitation",
+      "published": "2024-06-20",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240722103",
+      "title": "OPERATION OF CONCESSIONS FOR THE SALE OF FOOD FROM MOBILE FOOD UNITS AT SOUTH BEACH PARKING LOT 6: FISHING PIER",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2024-07-29",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240722105",
+      "title": "BROOKLYN BRIDGE PARK – RFP – HISTORIC FIREBOAT STATION CONCESSION",
+      "agency": "Brooklyn Bridge Park",
+      "notice_type": "Solicitation",
+      "published": "2024-08-01",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240814119",
+      "title": "PEDESTRIAN PLAZA CONCESSION AT WATER STREET, WHITEHALL STREET AND COENTIES SLIP IN MANHATTAN",
+      "agency": "Transportation",
+      "notice_type": "Intent to Award",
+      "published": "2024-08-23",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240826113",
+      "title": "BROOKLYN BRIDGE PARK – RFP – PIER 1 PAVILION CONCESSION",
+      "agency": "Brooklyn Bridge Park",
+      "notice_type": "Solicitation",
+      "published": "2024-09-03",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240903102",
+      "title": "NOTICE OF MAILING LIST FOR FUTURE CONCESSIONS",
+      "agency": "Transportation",
+      "notice_type": "Vendor List",
+      "published": "2024-09-10",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20240924117",
+      "title": "RENOVATION, OPERATION, AND MAINTENANCE OF A FOOD SERVICE FACILITY AND SPECIAL EVENT CONCESSION AT SOUTH BEACH RECREATION AREA",
+      "agency": "Parks and Recreation",
+      "notice_type": "Solicitation",
+      "published": "2024-10-02",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250123039",
+      "title": "NOTICE OF AWARD: CONCESSION AGREEMENT IN THE BOROUGH OF STATEN ISLAND",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-01-30",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250130002",
+      "title": "CORRECTION: ADDENDUM 2: CONCESSION AT CAFÉ BUILDING AND KIOSK 2 AT FORDHAM PLAZA IN THE BOROUGH OF THE BRONX, SOLICITATION NUMBER: 84125BXAD680 DUE DATE: MAY 23, 2025 AT 2PM",
+      "agency": "Transportation",
+      "notice_type": "Solicitation",
+      "published": "2025-02-26",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250130018",
+      "title": "CORRECTION: ADDENDUM 2: CONCESSION AT KIOSK 3 AT FORDHAM PLAZA IN THE BOROUGH OF THE BRONX, SOLICITATION NUMBER: 84125BXAD679 DUE DATE: MAY 23, 2025",
+      "agency": "Transportation",
+      "notice_type": "Solicitation",
+      "published": "2025-02-26",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250224026",
+      "title": "NOTICE OF AWARD OF LICENSE AGREEMENT #B223I-O (“LICENSE”) FOR THE DEVELOPMENT, OPERATION, AND MAINTENANCE OF A TEMPORARY SPORTS/RECREATIONAL CONCESSION AT ANCHORAGE PLAZA, BROOKLYN",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-03-03",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250303002",
+      "title": "FOOD AND/OR BEVERAGE CONCESSION, CAFÉ BUILDING AT MADE BUSH TERMINAL RFEI",
+      "agency": "Economic Development Corporation",
+      "notice_type": "Solicitation",
+      "published": "2025-03-07",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250311050",
+      "title": "NOTICE OF AWARD OF A PERMIT AGREEMENT NO#B129-TP (“PERMIT”) FOR THE OPERATION OF A TENNIS PROFESSIONAL CONCESSION AT KAISER PARK",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-03-21",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250311051",
+      "title": "NOTICE OF AWARD OF A PERMIT AGREEMENT NO#B28-TP (“PERMIT”) FOR THE OPERATION OF A TENNIS PROFESSIONAL CONCESSION AT DYKER BEACH PARK",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-03-21",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250401014",
+      "title": "NOTICE OF AWARD OF LICENSE AGREEMENT # R104-R-2023 (“LICENSE”) FOR THE RENOVATION, OPERATION, AND MAINTENANCE OF A FOOD SERVICE FACILITY AND SPECIAL EVENT CONCESSION AT THE SOUTH SHORE GOLF COURSE, STATEN ISLAND",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-04-14",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250408009",
+      "title": "REQUEST FOR BIDS (“RFB”) FOR THE OPERATION OF A CONCESSION FOR THE SALE OF SWIMMING POOL-RELATED MERCHANDISE AT THE ENTRANCE OF ASTORIA PARK POOL, QUEENS",
+      "agency": "Parks and Recreation",
+      "notice_type": "Solicitation",
+      "published": "2025-04-14",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250410037",
+      "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF MANHATTAN FROM CWP-2023; PERMIT#M71-W101-CG",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-04-17",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250414024",
+      "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF MANHATTAN FROM CWP-2023 (M51-CG)",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-04-21",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250414025",
+      "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF MANHATTAN FROM CWP-2023 (M52-CG)",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-04-21",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250417027",
+      "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF MANHATTAN FROM SOLICITATION # M10-64-SB",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-04-24",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250429030",
+      "title": "REQUEST FOR BIDS FOR THE OPERATION OF CIRCUS CONCESSIONS AT VARIOUS PARK LOCATIONS, CITYWIDE",
+      "agency": "Parks and Recreation",
+      "notice_type": "Solicitation",
+      "published": "2025-05-09",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250516024",
+      "title": "NOTICE OF AWARD - OPERATION AND MAINTENANCE OF A FOOD AND BEVERAGE CONCESSION IN THE NEW AMSTERDAM PAVILION AT PETER MINUIT PLAZA AT THE BATTERY, MANHATTAN",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-05-23",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250523020",
+      "title": "NOTICE OF AWARD OF A PERMIT AGREEMENT NO#B51-TP (“PERMIT”) FOR THE OPERATION OF A TENNIS PROFESSIONAL CONCESSION AT WILLIAM E. KELLY MEMORIAL PARK",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-05-30",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250602046",
+      "title": "CONCESSION OPPORTUNITIES IN NYC PARKS",
+      "agency": "Parks and Recreation",
+      "notice_type": "Vendor List",
+      "published": "2025-06-09",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250609024",
+      "title": "NOTICE OF AWARD OF A PERMIT AGREEMENT NO#B214-TP (“PERMIT”) FOR THE OPERATION OF A TENNIS PROFESSIONAL CONCESSION AT LINDEN PARK",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-06-16",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250612037",
+      "title": "NOTICE OF AWARD OF A CONCESSION PERMIT AGREEMENT IN THE BOROUGH OF THE BRONX FROM CWP-2024",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-06-20",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250805024",
+      "title": "PIER 6 FOOD & BEVERAGE CONCESSION",
+      "agency": "Brooklyn Bridge Park",
+      "notice_type": "Solicitation",
+      "published": "2025-08-11",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250825024",
+      "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF THE BRONX FROM CWP-2024; X10-A-CG",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-09-02",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250825025",
+      "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF MANHATTAN FROM CWP-2024; M98-4-CG",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-09-02",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250825026",
+      "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF BROOKLYN FROM CWP-2024; B7-CG",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-09-02",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250825027",
+      "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF MANHATTAN FROM CWP-2024; M212-CG",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-09-02",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20250825028",
+      "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF THE BRONX FROM CWP-2024; X30-CG",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-09-02",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20251103023",
+      "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF QUEENS FROM Q1-DR-2024",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-11-12",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20251118037",
+      "title": "TENANT, FOOD AND BEVERAGE CONCESSION AT MADE BUSH TERMINAL RFP",
+      "agency": "Economic Development Corporation",
+      "notice_type": "Solicitation",
+      "published": "2025-11-25",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20251029030",
+      "title": "BID EXTENSION: ADDENDUM #2 - BID EXTENSION AND Q & AS: REQUEST FOR PROPOSALS (RFP): CONCESSION FOR OPERATION AND MAINTENANCE OF CAFETERIA AT THE NYPD'S POLICE ACADEMY IN COLLEGE POINT, QUEENS",
+      "agency": "Police Department",
+      "notice_type": "Solicitation",
+      "published": "2025-12-01",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20251124020",
+      "title": "NOTICE OF AWARD OF A CONCESSION AGREEMENT IN THE BOROUGH OF THE BRONX FROM SOLICITATION #X101-S-GS, X101-N-GS",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-12-02",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20251210001",
+      "title": "NOTICE OF AWARD OF A PERMIT AGREEMENT NO# B58-CR (“PERMIT”) FOR THE OPERATION OF A CIRCUS CONCESSION AT ASPHALT FOOT BALL LOT 1 AT MCCARREN PARK, BROOKLYN",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-12-16",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20251215002",
+      "title": "NOTICE OF INTENT TO ENTER INTO NEGOTIATIONS FOR A CONCESSION FOR THE DEVELOPMENT, OPERATION, AND MAINTENANCE OF A SNACK BAR AND MERCHANDISE CONCESSION WITH THE OPTION FOR A FULL-SERVICE RESTAURANT AT THE ORCHARD BEACH PAVILION, PELHAM BAY PARK, BRONX",
+      "agency": "Parks and Recreation",
+      "notice_type": "Solicitation",
+      "published": "2025-12-18",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20251212003",
+      "title": "NOTICE OF AWARD OF A PERMIT AGREEMENT NO# Q15-CR (“PERMIT”) FOR THE OPERATION OF A CIRCUS CONCESSION AT VICTORY FIELD AT FOREST PARK, QUEENS",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2025-12-19",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20260130018",
+      "title": "CONCESSION OPPORTUNITIES AT NYC DEPARTMENT OF TRANSPORTATION",
+      "agency": "Transportation",
+      "notice_type": "Vendor List",
+      "published": "2026-02-09",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20260303001",
+      "title": "THE DEVELOPMENT, OPERATION, AND MAINTENANCE OF A FOOD, BEVERAGE, AND/OR MERCHANDISE CONCESSION AT KIOSK 3 AND ITS SURROUNDING OUTDOOR AREA AT FORDHAM PLAZA IN THE BRONX",
+      "agency": "Transportation",
+      "notice_type": "Award",
+      "published": "2026-03-16",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20260330035",
+      "title": "REQUEST FOR PROPOSALS FOR THE DEVELOPMENT, OPERATION, AND MAINTENANCE OF A FOOD SERVICE CONCESSION BETWEEN DELANCEY STREET AND RIVINGTON STREET AT THE ALLEN STREET MALLS, MANHATTAN",
+      "agency": "Parks and Recreation",
+      "notice_type": "Solicitation",
+      "published": "2026-04-03",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20260428031",
+      "title": "34TH STREET PARTNERSHIP, INC. (“34SP”) REQUEST FOR PROPOSALS TO MANAGE AND OPERATE CONCESSION SEATING SUBCONCESSION AT HERALD PLAZA",
+      "agency": "Transportation",
+      "notice_type": "Solicitation",
+      "published": "2026-05-05",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20260511025",
+      "title": "NOTICE OF AWARD TO THREE BROTHERS BAKING AT PIER 11, INC (“CONCESSIONAIRE”) TO PROVIDE FOR THE OPERATION, MANAGEMENT, AND MAINTENANCE OF A FOOD, BEVERAGE, AND/OR MERCHANDISE CONCESSION WITHIN A DESIGNATED AREA OF PIER 11",
+      "agency": "Transportation",
+      "notice_type": "Award",
+      "published": "2026-05-19",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20260601031",
+      "title": "CONCESSION OPPORTUNITIES IN NYC PARKS",
+      "agency": "Parks and Recreation",
+      "notice_type": "Vendor List",
+      "published": "2026-06-09",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20260706006",
+      "title": "REQUEST FOR BIDS FOR THE OPERATION OF CIRCUS & CARNIVAL CONCESSIONS AT VARIOUS PARK LOCATIONS, CITYWIDE",
+      "agency": "Parks and Recreation",
+      "notice_type": "Solicitation",
+      "published": "2026-07-10",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": false,
+        "solicitation": true,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20260708025",
+      "title": "NOTICE OF AWARD TO UNWIND HOSPITALITY LLC FOR THE DEVELOPMENT, OPERATION, AND MAINTENANCE OF A SNACK BAR AND MERCHANDISE CONCESSION WITH THE OPTION OF A FULL-SERVICE RESTAURANT AT THE ORCHARD BEACH PAVILION",
+      "agency": "Parks and Recreation",
+      "notice_type": "Award",
+      "published": "2026-07-15",
+      "due_date": null,
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": false,
+        "fcrc": false
+      }
+    },
+    {
+      "request_id": "20261123019",
+      "title": "INSTALLATION, OPERATION, AND MAINTENANCE OF A SEASONAL MARKET AT FORT GREENE PARK",
+      "agency": "Parks and Recreation",
+      "notice_type": "Solicitation",
+      "published": "2026-12-04",
+      "due_date": "2027-01-15",
+      "description": "In accordance with Section 1-13 of the Rules of the Franchise and Concession Review Committee (FCRC), the New York City Department of Parks and Recreation (Parks) is issuing a Request for Proposals (RFP) for the installation, operation, and maintenance of a seasonal market at Fort Greene Park.",
+      "verdict": {
+        "names_concession": false,
+        "food": true,
+        "solicitation": true,
+        "fcrc": true
+      }
+    },
+    {
+      "request_id": "20261211023",
+      "title": "INVITATION FOR BIDS- CONCESSION FOR THE INSTALLATION, OPERATION, AND MAINTENANCE OF BEVERAGE AND SNACK VENDING MACHINES AT FACILITIES CITYWIDE",
+      "agency": "Administration for Children's Services",
+      "notice_type": "Solicitation",
+      "published": "2026-12-18",
+      "due_date": "2027-01-26",
+      "description": "",
+      "verdict": {
+        "names_concession": true,
+        "food": true,
+        "solicitation": true,
+        "fcrc": false
+      }
+    }
+  ]
+}

@@ -77,6 +77,10 @@ export function parseContractTransaction(txXml) {
     status: extractTag(txXml, "status"),
     vendorRecordType: extractTag(txXml, "vendor_record_type"),
     subVendor: extractTag(txXml, "sub_vendor"),
+    // One sub vendor can hold several sub-contracts under a prime contract, and
+    // each can be listed once per M/WBE category. Both fields identify the row.
+    subContractReferenceId: extractTag(txXml, "sub_contract_reference_id"),
+    subVendorMwbeCategory: extractTag(txXml, "sub_vendor_mwbe_category"),
     awardMethod: extractTag(txXml, "prime_contract_award_method"),
     documentCode: extractTag(txXml, "document_code"),
     ocaNumber: extractTag(txXml, "prime_oca_number"),

@@ -14,6 +14,7 @@ import {
   normalizeServedDataPath,
 } from "./data_plane_manifest.mjs";
 import { handleGroupReadRequest, isGroupReadPath } from "./data_plane_groups.mjs";
+import { handleDocumentCorpusRequest, isDocumentCorpusPath, isWithheldCorpusObject } from "./document_corpus.mjs";
 import {
   handleProductionHeadDataRequest,
   handlePublicGroupReleaseRead,
@@ -84,6 +85,7 @@ export async function annotatePlannedGroupMiss(servedPath, response) {
 export async function handleDataPlaneRequest(request, env, {
   loadChannel = defaultLoadChannel,
   groupLoadChannel = loadFreshChannel,
+  corpusReader,
 } = {}) {
   if (!isDataPlaneEnabled(env)) return null;
   if (request.method !== "GET" && request.method !== "HEAD") return null;
@@ -93,8 +95,17 @@ export async function handleDataPlaneRequest(request, env, {
   const servedPath = normalizeServedDataPath(url.pathname);
   if (!servedPath) return new Response("Invalid data path", { status: 400 });
 
-  const objectRead = await handleContentAddressedObjectRead(request, env, servedPath);
+  const corpusOptions = corpusReader ? { reader: corpusReader } : undefined;
+  const objectRead = await handleContentAddressedObjectRead(request, env, servedPath, corpusOptions);
   if (objectRead) return objectRead;
+
+  // One verified Documents release answers its whole namespace. It returns
+  // null only until a release has passed its prerequisites, so the routes that
+  // exist today stay in place until then and are never mixed with it after.
+  if (isDocumentCorpusPath(servedPath)) {
+    const corpusResponse = await handleDocumentCorpusRequest(request, env, servedPath, corpusOptions);
+    if (corpusResponse) return corpusResponse;
+  }
 
   // The release namespace is answered here and never falls through to the
   // static mirror: a path in it is a group read or an honest 404.
@@ -160,12 +171,16 @@ export async function handleDataPlaneRequest(request, env, {
  * Immutable object read for a pinned release. The channel path moves; the
  * object key does not. A missing object is a 404, not a channel fallback.
  */
-export async function handleContentAddressedObjectRead(request, env, servedPath) {
+export async function handleContentAddressedObjectRead(request, env, servedPath, corpusOptions) {
   const match = /^data\/objects\/([^/]+)$/.exec(servedPath);
   if (!match) return null;
   const sha256 = match[1];
   if (!/^[a-f0-9]{64}$/.test(sha256)) {
     return new Response("Invalid object digest", { status: 400 });
+  }
+  // A withdrawn Documents export stays withdrawn when asked for by its saved digest.
+  if (await isWithheldCorpusObject(env, sha256, corpusOptions)) {
+    return Response.json({ error: "object_withdrawn" }, { status: 410, headers: { "cache-control": "no-store" } });
   }
   const headers = new Headers({
     "content-type": "application/octet-stream",
