@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/research-replay",
+  "status": "implemented",
+  "fingerprint": "research-replay.v1",
+  "updated_at": "2026-12-25T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "research-replay",
+      "path": "site/research_replay.mjs"
+    },
+    {
+      "id": "research-replay-test",
+      "path": "test/research-replay.test.mjs"
+    },
+    {
+      "id": "research-replay-datasets",
+      "path": "test/fixtures/research_replay/datasets.json"
+    },
+    {
+      "id": "research-replay-receipt",
+      "path": "test/fixtures/research_replay/replay_receipt.json"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "cityscroll.research_replay_replay.v1",
+  "command": "node --test test/research-replay.test.mjs && python3 test/functional/research_pivots.py",
+  "data": "five reviewed request-to-project relations from the pinned extract shared with the connections replay, plus a synthetic procurement class cohort; no publisher is contacted",
+  "does_not_establish": [
+    "that any request was funded, scoped into or delivered by the project it names",
+    "anything about a procurement class in published data; the cohort is synthetic",
+    "that the offline SQL recipe was executed; it is checked for shape only"
+  ],
+  "inputs": [
+    {
+      "path": "test/fixtures/research_connections/request_project_links.pinned.json",
+      "sha256": "d4a60028d33a43646e3af5093871d0587a599b5ee74b0c1513dabd1c89e49078",
+      "bytes": 25364,
+      "data": "published records, pinned extract"
+    },
+    {
+      "path": "test/fixtures/research_replay/procurement_cohort.json",
+      "sha256": "541e765f915a5fa27282f3dc1fdd0781fd4685aa94e86c2b9c13e841aa490b36",
+      "bytes": 5553,
+      "data": "synthetic fixture"
+    },
+    {
+      "path": "test/fixtures/research_replay/datasets.json",
+      "sha256": "a567c69f05093ffe987c08b502d67ca8cdede1cbb99b70525ff53d8a378a56a3",
+      "bytes": 9638,
+      "data": "dataset entries over the two inputs above"
+    }
+  ],
+  "input_digest": "d22f0546fa0ce2477269bb4170622fc676bb068e6860623b856f6d551170d3f8",
+  "controls": [
+    {
+      "case": "project_investigation",
+      "release_id": "20260907T115400Z-4d1a9c0e7b21",
+      "query_digest": "6139d291bb3f28a14b79a3eefed87cc4fc5218605cbacc30317574794c4ed052",
+      "member_ids_digest": "ced48117e8edfef60b3efb21a5983cd8b25cef431ff82ae6022cc8afeb0fca4b",
+      "members": 3,
+      "denominator": 3,
+      "exclusions": [],
+      "receipt_bytes": 4072,
+      "identical_after_refresh": true
+    },
+    {
+      "case": "procurement_class_cohort",
+      "release_id": "20261001T060000Z-aaaaaaaaaaaa",
+      "query_digest": "de956075649cbdd43aad38f7f19eb0f0b800594074ffae2a27d23795e0f85516",
+      "member_ids_digest": "392b43774d298ee650dded4dc7f41f8e9d8252ef75d339053e5bee00db6df202",
+      "members": 4,
+      "denominator": 8,
+      "exclusions": [
+        {
+          "reason": "held_signal",
+          "count": 2
+        },
+        {
+          "reason": "not_yet_known",
+          "count": 1
+        },
+        {
+          "reason": "outside_effective_window",
+          "count": 1
+        }
+      ],
+      "receipt_bytes": 4495,
+      "identical_after_refresh": true
+    }
+  ],
+  "rows_compared": 21,
+  "adverse_cases": [
+    {
+      "case": "restricted_field",
+      "expected": "restricted_field",
+      "actual": "restricted_field",
+      "pass": true
+    },
+    {
+      "case": "held_signal_requested",
+      "expected": "held_signal_requested",
+      "actual": "held_signal_requested",
+      "pass": true
+    },
+    {
+      "case": "release_unavailable",
+      "expected": "release_unavailable",
+      "actual": "release_unavailable",
+      "pass": true
+    },
+    {
+      "case": "reference_tampered",
+      "expected": "reference_tampered",
+      "actual": "reference_tampered",
+      "pass": true
+    },
+    {
+      "case": "reference_invalid",
+      "expected": "reference_invalid",
+      "actual": "reference_invalid",
+      "pass": true
+    },
+    {
+      "case": "partition_digest_mismatch",
+      "expected": "partition_digest_mismatch",
+      "actual": "partition_digest_mismatch",
+      "pass": true
+    },
+    {
+      "case": "query_absent",
+      "expected": "query_absent",
+      "actual": "query_absent",
+      "pass": true
+    }
+  ],
+  "differences": [],
+  "verdict": "pass",
+  "cost": {
+    "elapsed_ms": 1.395,
+    "input_bytes": 40555,
+    "network_requests": 0,
+    "dollar_cost": 0
+  },
+  "resources": {
+    "partition_row_ceiling": 5000,
+    "partition_ceiling": 16,
+    "listed_member_ceiling": 200,
+    "receipt_byte_ceiling": 32768,
+    "package_byte_ceiling": 32768
+  }
+}

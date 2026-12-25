@@ -1,0 +1,315 @@
+{
+  "note": "Data Hub dataset entries for the replay fixture. The project entry's partition is derived from a pinned extract of published records; the procurement entry is synthetic.",
+  "datasets": [
+    {
+      "schema": "cityscroll.data_hub_dataset.v1",
+      "dataset_id": "request_project_links",
+      "title": "Community board budget requests that name a capital project",
+      "owner": "data",
+      "landing_path": "/browse/projects/",
+      "fields": [
+        {
+          "name": "row_id",
+          "access": "public"
+        },
+        {
+          "name": "relation_family",
+          "access": "public"
+        },
+        {
+          "name": "direction",
+          "access": "public"
+        },
+        {
+          "name": "entity_id",
+          "access": "public"
+        },
+        {
+          "name": "counterpart_id",
+          "access": "public"
+        },
+        {
+          "name": "effective_from",
+          "access": "public"
+        },
+        {
+          "name": "effective_to",
+          "access": "public"
+        },
+        {
+          "name": "known_from",
+          "access": "public"
+        },
+        {
+          "name": "signal_state",
+          "access": "public"
+        },
+        {
+          "name": "request_id",
+          "access": "public"
+        },
+        {
+          "name": "project_id",
+          "access": "public"
+        },
+        {
+          "name": "board_id",
+          "access": "public"
+        },
+        {
+          "name": "agency_id",
+          "access": "public"
+        },
+        {
+          "name": "fiscal_year",
+          "access": "public"
+        },
+        {
+          "name": "review_note",
+          "access": "restricted"
+        }
+      ],
+      "grains": [
+        {
+          "id": "request",
+          "key": "request_id",
+          "label": "Budget request"
+        },
+        {
+          "id": "project",
+          "key": "project_id",
+          "label": "Capital project"
+        },
+        {
+          "id": "board",
+          "key": "board_id",
+          "label": "Community board"
+        }
+      ],
+      "relations": [
+        {
+          "family": "request_names_project",
+          "label": "Budget request names a capital project code",
+          "directions": [
+            "out",
+            "in"
+          ],
+          "denominator": "every reviewed link in this direction that passes the filters"
+        }
+      ],
+      "methods": [
+        "A link is a whole published capital project code named in the request or its answer, scoped to one managing agency, and reviewed before release."
+      ],
+      "limitations": [
+        "A link is a reference the published text makes. It is not funding, scope, commitment or delivery.",
+        "Requests and projects keep the separate dates their own publishers gave them."
+      ],
+      "citation": "CityScroll, Community board budget requests that name a capital project, release 20260907T115400Z-4d1a9c0e7b21, from the NYC Office of Management and Budget Register of Community Board Budget Requests.",
+      "source_pages": [
+        {
+          "label": "Register of Community Board Budget Requests",
+          "href": "https://data.cityofnewyork.us/d/vn4m-mk4t"
+        }
+      ],
+      "releases": [
+        {
+          "release_id": "20260907T115400Z-4d1a9c0e7b21",
+          "status": "verified",
+          "release_digest": "ff012253a5b8a7e56b620588e3d386ad533d996677ccc7f3284bd1b34376a61f",
+          "clocks": {
+            "effective_through": "2026-12-31",
+            "knowledge_through": "2026-09-30",
+            "materialized_at": "2026-09-07T11:54:00.000Z"
+          },
+          "partitions": [
+            {
+              "partition_id": "request-project-links-0",
+              "href": "https://data.cityscroll.org/research/partitions/request-project-links-0.jsonl",
+              "sha256": "c9fffb1e4400c53cff2a4d5f2eda0e57c5944536be00b6bbb02ab62dcb306c2f",
+              "row_count": 10,
+              "approved": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schema": "cityscroll.data_hub_dataset.v1",
+      "dataset_id": "procurement_class_awards",
+      "title": "Awards by procurement class (synthetic fixture)",
+      "owner": "data",
+      "landing_path": "/browse/contracts/",
+      "fields": [
+        {
+          "name": "row_id",
+          "access": "public"
+        },
+        {
+          "name": "relation_family",
+          "access": "public"
+        },
+        {
+          "name": "direction",
+          "access": "public"
+        },
+        {
+          "name": "entity_id",
+          "access": "public"
+        },
+        {
+          "name": "counterpart_id",
+          "access": "public"
+        },
+        {
+          "name": "effective_from",
+          "access": "public"
+        },
+        {
+          "name": "effective_to",
+          "access": "public"
+        },
+        {
+          "name": "known_from",
+          "access": "public"
+        },
+        {
+          "name": "signal_state",
+          "access": "public"
+        },
+        {
+          "name": "award_id",
+          "access": "public"
+        },
+        {
+          "name": "vendor_id",
+          "access": "public"
+        },
+        {
+          "name": "agency_id",
+          "access": "public"
+        },
+        {
+          "name": "industry",
+          "access": "public"
+        },
+        {
+          "name": "award_method",
+          "access": "public"
+        },
+        {
+          "name": "evaluator_score",
+          "access": "restricted"
+        }
+      ],
+      "grains": [
+        {
+          "id": "award",
+          "key": "award_id",
+          "label": "Award"
+        },
+        {
+          "id": "vendor",
+          "key": "vendor_id",
+          "label": "Vendor"
+        }
+      ],
+      "relations": [
+        {
+          "family": "class_awarded",
+          "label": "Procurement class to award",
+          "directions": [
+            "out"
+          ],
+          "denominator": "every award in the class that passes the filters"
+        }
+      ],
+      "methods": [
+        "Awards are grouped by the industry and award method the publisher printed; no class is inferred."
+      ],
+      "limitations": [
+        "Synthetic fixture: no award here is a published record.",
+        "Held awards are counted and never listed."
+      ],
+      "citation": "CityScroll, Awards by procurement class, synthetic fixture release.",
+      "source_pages": [
+        {
+          "label": "City Record Online",
+          "href": "https://a856-cityrecord.nyc.gov/"
+        }
+      ],
+      "releases": [
+        {
+          "release_id": "20261001T060000Z-aaaaaaaaaaaa",
+          "status": "verified",
+          "release_digest": "52a1cef8b388314dbd01f3bf66e08a089c1e226957edc4884cd93ba61f73480a",
+          "clocks": {
+            "effective_through": "2026-12-31",
+            "knowledge_through": "2026-10-31",
+            "materialized_at": "2026-10-01T06:00:00.000Z"
+          },
+          "partitions": [
+            {
+              "partition_id": "procurement-class-awards-a",
+              "href": "https://data.cityscroll.org/research/partitions/procurement-class-awards-a.jsonl",
+              "sha256": "3871133c65e75db7990959ecf1a1482a17d077c0bf33c91962caed2c1fe69d53",
+              "row_count": 6,
+              "approved": true
+            },
+            {
+              "partition_id": "procurement-class-awards-b",
+              "href": "https://data.cityscroll.org/research/partitions/procurement-class-awards-b.jsonl",
+              "sha256": "442221001dd4ad661415467e05e8f3898287b68033695beb00cff3d34fef8c3b",
+              "row_count": 5,
+              "approved": true
+            }
+          ]
+        },
+        {
+          "release_id": "20261201T060000Z-bbbbbbbbbbbb",
+          "status": "verified",
+          "release_digest": "ad43a72848337eea9bf0a512b69c3fc0788e04395b111c5f5ec7e47beedd0b11",
+          "clocks": {
+            "effective_through": "2026-12-31",
+            "knowledge_through": "2026-11-30",
+            "materialized_at": "2026-12-01T06:00:00.000Z"
+          },
+          "partitions": [
+            {
+              "partition_id": "procurement-class-awards-a",
+              "href": "https://data.cityscroll.org/research/partitions/procurement-class-awards-a.jsonl",
+              "sha256": "3871133c65e75db7990959ecf1a1482a17d077c0bf33c91962caed2c1fe69d53",
+              "row_count": 6,
+              "approved": true
+            },
+            {
+              "partition_id": "procurement-class-awards-b2",
+              "href": "https://data.cityscroll.org/research/partitions/procurement-class-awards-b2.jsonl",
+              "sha256": "bcace49389c41c749ac976238938aaea11d83cc6628a71d4c0db289277309e37",
+              "row_count": 6,
+              "approved": true
+            }
+          ]
+        },
+        {
+          "release_id": "20260801T060000Z-cccccccccccc",
+          "status": "withdrawn",
+          "release_digest": "76dbc1a9d966cd605c99d864d3558dea9e1f0fe8bcd179e0f87a46fc835c9642",
+          "clocks": {
+            "effective_through": "2026-12-31",
+            "knowledge_through": "2026-07-31",
+            "materialized_at": "2026-08-01T06:00:00.000Z"
+          },
+          "partitions": [
+            {
+              "partition_id": "procurement-class-awards-a",
+              "href": "https://data.cityscroll.org/research/partitions/procurement-class-awards-a.jsonl",
+              "sha256": "3871133c65e75db7990959ecf1a1482a17d077c0bf33c91962caed2c1fe69d53",
+              "row_count": 6,
+              "approved": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

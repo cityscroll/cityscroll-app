@@ -1,0 +1,32 @@
+{
+  "schema": "cityscroll.render_capture_manifest.v1",
+  "note": "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path.",
+  "route": "fixture rendered from site/research_replay.mjs with pinned inputs",
+  "surface": "Reproducible research query entry with receipt download, approved partition links and an offline SQL recipe.",
+  "revision": "pinned-fixture",
+  "runner": "test/functional/research_pivots.py",
+  "data_vintage": "request-to-project links reviewed 2026-09-07 (pinned extract); procurement class cohort synthetic",
+  "render_digest": "7fa8edd5326b2794761a32c61951b776e7b1f0f1c27c51aee300a920b4ad590b",
+  "captures": [
+    {
+      "assertion": "At 1280 by 800 a shared URL for one capital project replays to the same three requests with digest, clocks, filters, grain, direction, denominator, method, limitations, citation and source page; a procurement class cohort replays to four awards with held, late and ended awards counted and not listed; the cohort is identical after a newer release lands; partition links and the offline recipe are separate; a withdrawn release, a restricted field and a tampered reference are refused without a download.",
+      "population": "pinned extract of published records plus synthetic fixture",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "route": "fixture:research-replay-pivots",
+      "sha256": "7fa8edd5326b2794761a32c61951b776e7b1f0f1c27c51aee300a920b4ad590b"
+    },
+    {
+      "assertion": "At 390 by 844 a shared URL for one capital project replays to the same three requests with digest, clocks, filters, grain, direction, denominator, method, limitations, citation and source page; a procurement class cohort replays to four awards with held, late and ended awards counted and not listed; the cohort is identical after a newer release lands; partition links and the offline recipe are separate; a withdrawn release, a restricted field and a tampered reference are refused without a download.",
+      "population": "pinned extract of published records plus synthetic fixture",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "fixture:research-replay-pivots",
+      "sha256": "7fa8edd5326b2794761a32c61951b776e7b1f0f1c27c51aee300a920b4ad590b"
+    }
+  ]
+}
