@@ -7,13 +7,6 @@ import assert from "node:assert/strict";
 import * as workerRegistry from "../worker/src/lib/action_registry.mjs";
 import browserRegistry from "../site/action_registry.js";
 
-const FAILING_BASELINE_RE = new RegExp(
-  "\\bcomments?\\b[\\s\\S]{0,140}?\\b(?:before|by|until|no\\s+later\\s+than)\\s+"
-  + "((?:January|February|March|April|May|June|July|August|September|October|November|December)"
-  + "\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4}|\\d{1,2}[/-]\\d{1,2}[/-](?:\\d{2}|\\d{4}))",
-  "i",
-);
-
 const EXAMPLES = [
   { request_id: "20260713001", pin: "86626S0001001", phrase: "by 10:00 A.M. on Monday, July 13, 2026", day: "2026-07-13", local_time: "10:00", operator: "by", precision: "minute" },
   { request_id: "20260720002", pin: "86626S0001002", phrase: "by 10:00 A.M. on Monday, July 20, 2026", day: "2026-07-20", local_time: "10:00", operator: "by", precision: "minute" },
@@ -69,11 +62,6 @@ function assertSameOnBothSurfaces(matter, expected) {
   assert.deepEqual(workerEvidence.deadline_extraction, expected);
   assert.deepEqual(browserEvidence.deadline_extraction, workerEvidence.deadline_extraction);
 }
-
-test("failing baseline: a date-immediately-after-operator matcher misses every time-first example", () => {
-  const missed = EXAMPLES.filter((example) => !FAILING_BASELINE_RE.test(`Comments must be submitted ${example.phrase}.`));
-  assert.equal(missed.length, EXAMPLES.length);
-});
 
 test("A1: eight official examples recover from joined text and from split description fields", () => {
   const seen = new Set();

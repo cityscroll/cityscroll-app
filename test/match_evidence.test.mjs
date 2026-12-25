@@ -53,10 +53,6 @@ const compDescription =
   "System, Teachers' Retirement System, and the Board of Education Retirement System for " +
   "equity index investment management products.";
 
-test("before: 'education' isn't in the title -- nothing to highlight there", () => {
-  assert.equal(compTitle.toLowerCase().includes("education"), false);
-});
-
 test("after: matchEvidence locates 'education' in the description, matching worker's field priority", () => {
   const ev = matchEvidence(compTitle, compDescription, ["education"]);
   assert.equal(ev.field, "description");

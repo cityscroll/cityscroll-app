@@ -70,14 +70,6 @@ const { NL, SECTIONS, nlTransHTML } = new Function(
 )(t, tSection, windowStub);
 
 // ---- Land: the exact field-report reproduction --------------------------------------------
-test("before: NL.land.chips() dropped the lens-implied 'rezonings' part for a borough-only query", () => {
-  // The old chips() had no unconditional entry -- a {boro, keywords:[]} filter produced only
-  // the borough chip. Pin the shape of the bug via the filter alone (no code under test here),
-  // so the "after" assertion below is meaningfully a fix and not a tautology.
-  const filter = { boro: "Queens", keywords: [], status: null };
-  assert.equal(filter.keywords.length, 0, "\"rezonings\" never lands in keywords -- it's lens-implicit");
-});
-
 test("after: NL.land.chips() states both the lens-implied kind and the borough for 'rezonings in Queens'", () => {
   const chips = NL.land.chips({ boro: "Queens", keywords: [], status: null }).filter(Boolean);
   const joined = chips.join(" ");
@@ -106,11 +98,6 @@ test("NL.land.chips(): keywords and the 'all' status chip still render alongside
 // textContent (a screen reader's accessible-name computation for the role="status" line, or a
 // plain copy/paste) saw "Bronx" and "all" run together with no boundary. (b) the status="all"
 // chip itself was raw, untranslated filter jargon ("all · incl. closed").
-test("before: chips.join('') left no boundary between adjacent chips -- 'Bronx' and 'all' ran together", () => {
-  const chips = ["<span>Bronx</span>", "<span>all</span>"];
-  assert.equal(chips.join(""), "<span>Bronx</span><span>all</span>", "no text node at all between the two spans");
-});
-
 test("nlTransHTML: joins chips with a real separator, and the status chip reads as plain language", () => {
   const chips = NL.land.chips({ boro: "Bronx", keywords: [], status: "all" }).filter(Boolean);
   const html = nlTransHTML(chips, "#nlq-land", false);
@@ -139,11 +126,6 @@ test("NL.rules.chips()/NL.meetings.chips(): each carries its own section's lens-
 // department property" echoed "We understood this as: agency Police Department" -- dropping
 // "property", the lens-implicit type, the exact same class of bug as the Land/Queens case
 // above (a different lens, verbatim reproduction pinned per the card's acceptance criteria).
-test("before: an agency-only Property resolution ('police department property') dropped 'property' from the echo", () => {
-  const filter = { agency: "Police Department", keywords: [] };
-  assert.equal(filter.keywords.length, 0, "\"property\" never lands in keywords -- it's lens-implicit, same as Land's \"rezonings\"");
-});
-
 test("after: NL.property.chips() states the lens-implied kind for 'police department property', not just the agency", () => {
   const chips = NL.property.chips({ agency: "Police Department", keywords: [] }).filter(Boolean);
   const joined = chips.join(" ");
@@ -157,11 +139,6 @@ test("after: NL.property.chips() states the lens-implied kind for 'police depart
 // police-department cases drop the lens word entirely. Normalized: the lens-implied chip
 // always states the type distinctly, and a lens word is stripped out of "about", never left to
 // sit alongside real topic keywords.
-test("before: 'land' rode along in the keyword chip as if it were a real topic, next to 'environmental protection'", () => {
-  const rawKeywords = ["environmental protection", "land"];
-  assert.ok(rawKeywords.includes("land"), "the raw extraction includes Property's own lens word as a keyword");
-});
-
 test("after: NL.property.chips() strips the lens word out of 'about' and states the kind distinctly, for 'environmental protection land'", () => {
   const chips = NL.property.chips({ agency: null, keywords: ["environmental protection", "land"] }).filter(Boolean);
   assert.equal(chips.length, 2, "the kind chip + a clean keyword chip -- 'land' does not survive as a third, redundant fragment");

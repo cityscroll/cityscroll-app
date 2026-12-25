@@ -189,11 +189,6 @@ const compassNotice = {
     "both in and out of the classroom.",
 };
 
-test("before: additional_description_1 alone has nothing to match 'childcare' against", () => {
-  assert.equal(compassNotice.additional_description_1, null);
-  assert.doesNotMatch(compassNotice.short_title.toLowerCase(), /childcare/);
-});
-
 test("matchText: concatenates additional_description_1 and other_info_1, tolerating a blank first field", () => {
   const text = matchText(compassNotice);
   assert.match(text, /high-quality afterschool and summer childcare services/);
