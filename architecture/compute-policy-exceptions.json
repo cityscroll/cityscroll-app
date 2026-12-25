@@ -4982,7 +4982,109 @@
         "threshold": 30450,
         "action": "Repeat the benchmark when the input exceeds the measured row count."
       },
-      "code_digest": "dbf7e6877c20d5abbddd21ca45f84d58688d854277c0bfa6c037bf688bcb1273"
+      "code_digest": "a66a28d56257ec7a0fd5ac00c3b7e608b9caed6ebd80d21d98ba887230280544"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/checkbook_census_acquisition.mjs",
+      "symbol": "censusPageEvidence",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 100000,
+        "unit": "registered expense transaction rows per traversal"
+      },
+      "budget": {
+        "value": 6000,
+        "unit": "ms"
+      },
+      "rationale": "The census reads each row's source key and a digest of its raw transaction element from the publisher's XML. It reuses the one Checkbook transaction parser, so the key cannot drift from the collector's rows. The budget covers every page of one traversal at the collector's hard bound of 100,000 rows; a traversal waits at least 1.2 seconds between pages, so this is a small share of a run. Measured offline on a synthetic publisher-shaped fixture of 200 pages; the peak memory includes holding all 162 MB of fixture XML at once, which a run never does.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "632f39e3d47c4fedb488dbe6b0b238aa7141f5679595b67d7a4ed4d39d18f8f7",
+          "revisions": {
+            "incumbent": "origin/main@5f8933507c6c",
+            "candidate": "convoy/checkbook-census-source-key-identical-repeats",
+            "node": "22.24.0"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 380.5,
+            "unit": "MiB"
+          },
+          "samples": [
+            2156.536,
+            2516.613,
+            2148.641,
+            2182.688,
+            2365.465
+          ],
+          "median": 2182.688
+        }
+      },
+      "evidence_digest": "3c9d1fd269ee21975d9fd118ab57157bfdb7d39d92da88d9c46522f541f79757",
+      "recheck_trigger": {
+        "metric": "registered expense transaction rows per traversal",
+        "threshold": 100000,
+        "action": "Repeat the benchmark when the collector's raw-row bound exceeds the measured row count."
+      },
+      "code_digest": "4ce5e8800ae9950005a7680e11c529f44ba18118373fb76ecbfc7fd87561f108"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/checkbook_census_acquisition.mjs",
+      "symbol": "coverage",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 100000,
+        "unit": "registered expense transaction rows per traversal"
+      },
+      "budget": {
+        "value": 600,
+        "unit": "ms"
+      },
+      "rationale": "One pass over the retained page evidence checks page coverage, validates each source key and compares row digests under a repeated key through a per-year hash map, then sorts the keys once per fiscal year for the digest both passes must share. It is an offline warehouse step run a few times per acquisition, bounded by the collector's hard limit of 100,000 rows. Measured offline on the page evidence of a synthetic publisher-shaped fixture of 200 pages.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "632f39e3d47c4fedb488dbe6b0b238aa7141f5679595b67d7a4ed4d39d18f8f7",
+          "revisions": {
+            "incumbent": "origin/main@5f8933507c6c",
+            "candidate": "convoy/checkbook-census-source-key-identical-repeats",
+            "node": "22.24.0"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 380.5,
+            "unit": "MiB"
+          },
+          "samples": [
+            166.375,
+            126.422,
+            128.776,
+            110.822,
+            132.165
+          ],
+          "median": 128.776
+        }
+      },
+      "evidence_digest": "049b0259e3356663c77525c5551e7864a1c6165e289dd4657ac9c94854e2bf39",
+      "recheck_trigger": {
+        "metric": "registered expense transaction rows per traversal",
+        "threshold": 100000,
+        "action": "Repeat the benchmark when the collector's raw-row bound exceeds the measured row count."
+      },
+      "code_digest": "7ba44006946a475bdf72ba1667c55635830a856fefd8b3a14e60e4250847c097"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
