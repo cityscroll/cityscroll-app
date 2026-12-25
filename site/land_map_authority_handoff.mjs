@@ -9,6 +9,7 @@
 import {
   resolveLandAuthoritySourceBasis,
   resolveLandAuthoritySummary,
+  clean,
 } from "./land_authority_summary.mjs";
 
 export const LAND_MAP_AUTHORITY_HANDOFF_SCHEMA = "cityscroll.land_map_authority_handoff.v1";
@@ -44,12 +45,6 @@ export const LAND_MAP_NEXT_ACTION_STATES = Object.freeze({
   STALE: "stale",
   MISSING: "missing",
 });
-
-function clean(value) {
-  if (value == null) return null;
-  const text = String(value).replace(/\s+/g, " ").trim();
-  return text || null;
-}
 
 function nextActionFrom(published, { stale, missing }) {
   if (missing) return Object.freeze({ status: LAND_MAP_NEXT_ACTION_STATES.MISSING, date: null, label: null, source_id: null, checked_vintage: null });

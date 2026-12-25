@@ -16,7 +16,7 @@ import {
   renderCivicDocumentAssets,
   renderCivicDocumentMast,
 } from "./civic_document_chrome.mjs";
-import { renderAskWithAiLink } from "./ai_discovery.mjs";
+import { escapeAiDiscoveryHtml as esc, renderAskWithAiLink } from "./ai_discovery.mjs";
 
 export const DATA_HEALTH_PATH = "/data-health/";
 export const DATA_HEALTH_TITLE = "Data health";
@@ -214,12 +214,6 @@ const COVERAGE_REASON_COPY = Object.freeze({
 });
 
 const DEBUG_LEAK = /join_coverage|snapshot_sha|contract_fingerprint|row_count|auth_token|runbook|raw_error|max_stale|denominator|numerator|reason_codes|source_id|cityscroll_checked_acquired|publisher_updated|cityscroll_serving|generated_at|all operational|all systems operational/i;
-
-function esc(value) {
-  return String(value ?? "").replace(/[<>&"']/g, (char) => ({
-    "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;",
-  }[char]));
-}
 
 function clean(value) {
   return typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";

@@ -20,7 +20,7 @@
  *      (the normative profile successor), elapsed time, or display text.
  */
 
-import { resolveLandAuthoritySourceBasis } from "./land_authority_summary.mjs";
+import { clean, resolveLandAuthoritySourceBasis } from "./land_authority_summary.mjs";
 
 export const LAND_NEXT_DECISION_RELIABILITY_SCHEMA = "cityscroll.land_next_decision_reliability.v1";
 export const LAND_NEXT_DECISION_WATCH_KEY_SCHEMA = "cityscroll.land_next_decision_watch_key.v1";
@@ -45,12 +45,6 @@ export const NEXT_DECISION_FIRE_TRIGGERS = Object.freeze({
   OBSERVED_EVENT: "observed_event",
   PUBLISHED_EVENT: "published_event",
 });
-
-function clean(value) {
-  if (value == null) return null;
-  const text = String(value).replace(/\s+/g, " ").trim();
-  return text || null;
-}
 
 function asSummaryList(summaries) {
   if (Array.isArray(summaries)) return summaries;
