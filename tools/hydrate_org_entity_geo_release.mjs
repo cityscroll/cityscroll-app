@@ -178,7 +178,6 @@ export async function hydrateOrgEntityGeoRelease({
   origin = null,
   fixtures = false,
   disposableTree = false,
-  datasetId = null,
   fetchImpl = globalThis.fetch,
   receiptOut = DEFAULT_RECEIPT,
   baselineDir = BASELINE_DIR,
@@ -189,7 +188,6 @@ export async function hydrateOrgEntityGeoRelease({
   if (!fixtures && !disposableTree) {
     throw usageError("hydrate_org_entity_geo_release requires --disposable-tree (it replaces checkout bytes)");
   }
-  if (fixtures && datasetId) throw usageError("--dataset requires a release pin");
   const placed = [];
   if (fixtures) {
     const manifestPath = join(resolve(root, fixtureRoot), "fixture-manifest.json");
@@ -210,13 +208,7 @@ export async function hydrateOrgEntityGeoRelease({
     const pin = JSON.parse(readFileSync(resolve(root, pinPath), "utf8"));
     if (pin.schema !== PIN_SCHEMA) throw dataError(`unexpected org-entity-geo pin schema: ${pin.schema}`);
     const base = String(origin || pin.origin || "https://cityscroll.org").replace(/\/$/, "");
-    const datasets = datasetId
-      ? (pin.datasets || []).filter((entry) => entry.dataset_id === datasetId)
-      : (pin.datasets || []);
-    if (datasetId && (datasets.length !== 1 || !datasets[0].files?.length)) {
-      throw dataError(`pin does not name exactly one non-empty dataset ${datasetId}`);
-    }
-    for (const dataset of datasets) {
+    for (const dataset of pin.datasets || []) {
       if (!dataset?.dataset_id || !dataset?.release_id) throw dataError("org-entity-geo pin dataset is missing an id");
       for (const file of dataset.files || []) {
         const path = assertSafeRepoPath(file.path);
@@ -247,7 +239,7 @@ export async function hydrateOrgEntityGeoRelease({
     if (!existsSync(dest) || readFileSync(dest).length !== file.bytes.length || sha256(readFileSync(dest)) !== file.sha256) {
       writeBytes(root, file.path, file.bytes);
     }
-    if (!datasetId) ensureBaseline(root, baselineDir, file.path, file.bytes, file.sha256);
+    ensureBaseline(root, baselineDir, file.path, file.bytes, file.sha256);
     if (overlaySiteDir) {
       const overlayDest = orgEntityGeoOverlayPath(resolve(root, overlaySiteDir), file.path);
       if (!existsSync(overlayDest) || readFileSync(overlayDest).length !== file.bytes.length || sha256(readFileSync(overlayDest)) !== file.sha256) {
@@ -299,6 +291,21 @@ function parseArgs(argv) {
   return args;
 }
 
+// Restore one pinned dataset without touching the rest of the cohort. The
+// subset pin and its baseline live under .artifacts so the full-cohort
+// baseline stays exactly what a full hydration wrote.
+export function writeSingleDatasetPin(root, pinPath, datasetId) {
+  const pin = JSON.parse(readFileSync(resolve(root, pinPath), "utf8"));
+  if (pin.schema !== PIN_SCHEMA) throw dataError(`unexpected org-entity-geo pin schema: ${pin.schema}`);
+  const matches = (pin.datasets || []).filter((entry) => entry?.dataset_id === datasetId);
+  if (matches.length !== 1 || !matches[0].files?.length) {
+    throw dataError(`pin does not name exactly one non-empty dataset ${datasetId}`);
+  }
+  const subsetPin = `.artifacts/org-entity-geo-release-pin.${datasetId}.json`;
+  writeBytes(root, subsetPin, `${JSON.stringify({ ...pin, datasets: matches }, null, 2)}\n`);
+  return { pinPath: subsetPin, baselineDir: `${BASELINE_DIR}.${datasetId}` };
+}
+
 async function main(argv = process.argv.slice(2)) {
   const args = parseArgs(argv);
   const root = resolve(args.sourceDir || ROOT);
@@ -309,13 +316,17 @@ async function main(argv = process.argv.slice(2)) {
     console.log(advanced ? "Advanced the SBS pin to the verified served release." : "The SBS pin is current.");
     return;
   }
+  if (args.datasetId && (args.fixtures || !args.disposableTree)) {
+    throw usageError("--dataset requires a release pin and --disposable-tree");
+  }
+  const subset = args.datasetId ? writeSingleDatasetPin(root, args.pin || DEFAULT_PIN, args.datasetId) : null;
   const receipt = await hydrateOrgEntityGeoRelease({
     root,
-    pinPath: args.pin || DEFAULT_PIN,
+    pinPath: subset?.pinPath || args.pin || DEFAULT_PIN,
+    ...(subset ? { baselineDir: subset.baselineDir } : {}),
     origin: args.origin || null,
     fixtures: args.fixtures,
     disposableTree: args.disposableTree,
-    datasetId: args.datasetId || null,
     receiptOut: args.receiptOut || DEFAULT_RECEIPT,
     fixtureRoot: args.fixtureRoot || FIXTURE_ROOT,
     overlaySiteDir: args.overlaySiteDir || "",

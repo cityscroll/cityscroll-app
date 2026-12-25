@@ -10,7 +10,7 @@ import {
   ORG_ENTITY_GEO_PIN,
   RETAINED_DERIVED_PINNED_INPUTS,
 } from "../tools/lib/linked_release_generation.mjs";
-import { runRetainedPinPropose } from "../tools/refresh_retained_pin_generations.mjs";
+import { runPinnedInputGatedPropose } from "../tools/refresh_retained_pin_generations.mjs";
 
 function sha256Hex(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
@@ -90,7 +90,7 @@ test("retained pin propose refuses to publish constellation built from unpinned 
     });
 
     const calls = [];
-    const decision = runRetainedPinPropose({
+    const decision = runPinnedInputGatedPropose({
       sourceRoot: root,
       worktree: root,
       datasets: [{
@@ -180,7 +180,7 @@ test("retained pin propose publishes constellation when pinned entity-intelligen
     });
 
     const calls = [];
-    const decision = runRetainedPinPropose({
+    const decision = runPinnedInputGatedPropose({
       sourceRoot: root,
       worktree: root,
       datasets: [{
