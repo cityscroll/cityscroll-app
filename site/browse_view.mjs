@@ -55,6 +55,18 @@ import { renderCalendarSubscriptionAffordance } from "./calendar_subscription.mj
 import { renderFollowDiscoveryForBrowseView } from "./follow_discovery.mjs";
 import { zoningHearingRowsForScope } from "./zoning_hearing_calendar.mjs";
 import { OPEN_CONTRACTS_FRESHNESS_STATES, openContractSnapshotProjection } from "./resident_snapshot_queries.mjs";
+import { CONNECTIONS_QUERY_KEYS, renderMoreToolsRegion } from "./research_discovery.mjs";
+import {
+  RESEARCH_CONNECTIONS_SCHEMA,
+  connectionGraph,
+  connectionHref,
+  connectionSubjects,
+  connectionsFromSearch,
+  followConnections,
+  recurringLanguageGroups,
+  renderConnectionTrace,
+  renderRecurringLanguage,
+} from "./research_connections.mjs";
 
 export const BROWSE_FACETS = Object.freeze({
   contracts: {
@@ -282,6 +294,9 @@ const EDGE_FILTERS = new Set([
   "council",
   "as_of",
   "process",
+  // The connection trace is a document-level selection the document itself
+  // answers; it is never a row filter left for the page to apply later.
+  ...CONNECTIONS_QUERY_KEYS,
 ]);
 const DOCUMENT_FILTERS = new Set(["lang", "legacy"]);
 
@@ -1189,6 +1204,62 @@ function browseEdgeInventory(facet, rows, currentRefs) {
 
 export { browseEdgeInventory };
 
+/**
+ * Documented connections for a Browse scope. `source` is the already-materialized
+ * set of reviewed links the caller hands in; this never fetches one. With no
+ * source the result is null and the view renders nothing for it. A scoped record
+ * with a reviewed link gets an entrance, and a selected record gets its trace
+ * with a way back to the scope the reader started from.
+ */
+export function browseConnections(route, search, refs = [], source = null) {
+  if (!source || typeof source !== "object" || !route) return null;
+  const graph = source.schema === RESEARCH_CONNECTIONS_SCHEMA ? source : connectionGraph(source);
+  const params = new URLSearchParams(search);
+  const selection = connectionsFromSearch(params);
+  for (const key of CONNECTIONS_QUERY_KEYS) params.delete(key);
+  const scopeHref = `${route}${params.size ? `?${params}` : ""}`;
+  const returnHref = selection.return_to || scopeHref;
+  const subjects = new Map(connectionSubjects(graph).map((subject) => [subject.ref, subject]));
+  const entrances = (refs || [])
+    .map((item) => subjects.get(String(item?.ref || "")))
+    .filter(Boolean)
+    .map((subject) => ({
+      ...subject,
+      href: connectionHref(scopeHref, { from: subject.ref, return_to: scopeHref }),
+    }))
+    .filter((entrance) => entrance.href);
+  const trace = selection.from && !selection.invalid.length
+    ? followConnections(graph, selection)
+    : null;
+  if (!entrances.length && !trace) return null;
+  const reached = new Set(trace?.state === "followed"
+    ? [trace.origin.ref, ...trace.groups.flatMap((group) => group.listed.map((entry) => entry.record.ref))]
+    : []);
+  const wording = recurringLanguageGroups(
+    (Array.isArray(source.wording) ? source.wording : []).filter((item) => reached.has(item?.ref)),
+  );
+  return { entrances, trace, wording, scopeHref, returnHref };
+}
+
+function renderBrowseConnections(connections) {
+  if (!connections) return "";
+  const entrances = renderMoreToolsRegion({
+    id: "browse-more-tools",
+    content: connections.entrances.map((entrance) => (
+      `<a class="act research-tool-link" data-research-tool="connections" href="${esc(entrance.href)}">`
+      + `Follow documented connections for ${esc(entrance.label)} (${entrance.in + entrance.out})</a>`
+    )).join(""),
+  });
+  const follow = (ref) => connectionHref(connections.scopeHref, { from: ref, return_to: connections.returnHref });
+  const trace = connections.trace
+    ? `<div id="research-connections" class="browse-research-connections">`
+      + renderConnectionTrace(connections.trace, { hrefFor: follow, return_href: connections.returnHref })
+      + renderRecurringLanguage(connections.wording, { hrefFor: follow })
+      + `</div>`
+    : "";
+  return `${entrances}${trace}`;
+}
+
 /** Adapt Browse's bounded, already-materialized intersections to the shared rail. */
 export function buildBrowseEdgeSummary(view) {
   const refs = view?.scope?.refs || [];
@@ -1396,6 +1467,7 @@ export function buildBrowseView(facet, payload = {}, params = new URLSearchParam
     communityBoardGroups: visibleBoardRanking?.groups || [],
     edgeInventory: edgeInventory.edgeInventory,
     edgePairs: edgeInventory.edgePairs,
+    connections: browseConnections(config.route, search, scopeState.refs, options.connections ?? payload.connections ?? null),
     semanticLane,
     procurementCoverage: facet === "contracts" ? payload.procurement_coverage || null : null,
     contractsFreshness: contractsProjection ? {
@@ -1877,7 +1949,7 @@ export function renderBrowseView(view) {
   const trailRail = contractsFirst && edgeRail
     ? `<details class="browse-edge-disclosure" data-browse-edge-disclosure><summary>Related agencies</summary>${edgeRail}</details>`
     : "";
-  return `<div class="browse-build-view" data-build-rendered="browse" data-browse-facet="${esc(view.facet)}">${traversal}${summary}${contractsDiscoveryHtml(view)}${contractsFreshnessNoticeHtml(view)}${procurementCoverage}${asOfMismatch}${scopeChip}${calendarSubscription}${leadFollow}${boardInstitutionPivot}${boardDisambiguation}${leadRail}${contextualSuggestions}${disclosure}${semanticLane}${cards}${trailRail}</div>`;
+  return `<div class="browse-build-view" data-build-rendered="browse" data-browse-facet="${esc(view.facet)}">${traversal}${summary}${contractsDiscoveryHtml(view)}${contractsFreshnessNoticeHtml(view)}${procurementCoverage}${asOfMismatch}${scopeChip}${calendarSubscription}${leadFollow}${boardInstitutionPivot}${boardDisambiguation}${leadRail}${contextualSuggestions}${renderBrowseConnections(view.connections)}${disclosure}${semanticLane}${cards}${trailRail}</div>`;
 }
 
 export function browseAssetPath(facet) {

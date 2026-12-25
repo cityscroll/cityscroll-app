@@ -1,0 +1,32 @@
+{
+  "schema": "cityscroll.render_capture_manifest.v1",
+  "note": "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path.",
+  "route": "fixture rendered from site/research_connections.mjs and site/browse_view.mjs with pinned inputs",
+  "surface": "Documented connections followed in either direction with role, dates, evidence locator, common source, counts and limitations.",
+  "revision": "pinned-fixture",
+  "runner": "test/functional/research_pivots.py",
+  "data_vintage": "request-to-project links reviewed 2026-09-07 (pinned extract); every other case synthetic",
+  "render_digest": "7064c8d9540c4bc4ecaea61618cc4564d71265eed9d66c640ab476c019323821",
+  "captures": [
+    {
+      "assertion": "At 1280 by 800 three requests across two boards reach one project whose budget is printed once, each request leads back to it with the originating scope kept, reused wording sits beside two different decisions with both publication dates, a dated operator role, a clause comparison and a duty with incomplete coverage render, held links are counted and not shown, absent links render nothing, and no authorship, control or noncompliance wording appears.",
+      "population": "pinned extract of published records plus synthetic fixture",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "route": "fixture:research-connection-pivots",
+      "sha256": "7064c8d9540c4bc4ecaea61618cc4564d71265eed9d66c640ab476c019323821"
+    },
+    {
+      "assertion": "At 390 by 844 three requests across two boards reach one project whose budget is printed once, each request leads back to it with the originating scope kept, reused wording sits beside two different decisions with both publication dates, a dated operator role, a clause comparison and a duty with incomplete coverage render, held links are counted and not shown, absent links render nothing, and no authorship, control or noncompliance wording appears.",
+      "population": "pinned extract of published records plus synthetic fixture",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "fixture:research-connection-pivots",
+      "sha256": "7064c8d9540c4bc4ecaea61618cc4564d71265eed9d66c640ab476c019323821"
+    }
+  ]
+}

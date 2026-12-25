@@ -1,0 +1,25 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/research-connections",
+  "status": "implemented",
+  "fingerprint": "research-connections.v1",
+  "updated_at": "2026-12-25T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "research-connections",
+      "path": "site/research_connections.mjs"
+    },
+    {
+      "id": "research-connections-replay",
+      "path": "test/research-connections.test.mjs"
+    },
+    {
+      "id": "research-connections-pinned-extract",
+      "path": "test/fixtures/research_connections/request_project_links.pinned.json"
+    },
+    {
+      "id": "research-connections-fixture",
+      "path": "test/fixtures/research_connections/connections.json"
+    }
+  ]
+}
