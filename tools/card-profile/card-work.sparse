@@ -949,7 +949,6 @@
 /site/rum_bootstrap.mjs
 /site/rum_collector.mjs
 /site/rum_delivery.mjs
-/site/rum_maps_entities_async.mjs
 /site/rum_maps_entities_async_instrumentation.mjs
 /site/rum_production.mjs
 /site/rum_semantic_milestones.mjs
