@@ -24,7 +24,6 @@ import {
 import { notePublisherReading } from "./document_corpus_handoff.mjs";
 import {
   isProvisionalExtraction,
-  navigatorDocumentFactsProjectionKey,
   projectNavigatorDocumentFacts,
   summarizeNavigatorDocumentFacts,
 } from "./navigator_rfx_document_facts.mjs";
@@ -938,45 +937,43 @@ function sameReaderLeavesNoMoreUnread(row, reading) {
     && count(reading.ocr_applied_pages) >= count(row.ocr_applied_pages);
 }
 
-function evictExtraction(state, extraction, evicted) {
-  if (!extraction?.extraction_key) return;
-  const keyString = extractionKeyString(extraction.extraction_key);
-  if (state.extractions?.get(keyString) === extraction) state.extractions.delete(keyString);
-  const projectionKey = navigatorDocumentFactsProjectionKey(extraction.extraction_key);
-  if (state.fact_projections?.delete) state.fact_projections.delete(projectionKey);
-  evicted?.push(Object.freeze({
-    extraction_key: extraction.extraction_key,
-    projection_cache_key: projectionKey,
-  }));
-}
-
 /**
- * The newest cached reading of these bytes, preferring one already made under
- * the current rules. With none, a rules change may use the last unfinished read
- * of the file. A same-reader completed read that leaves more pages unread is not
- * used, and is evicted from the cache so a fetched read is taken fresh.
+ * A cached reading of these bytes for the row, if one passes the same-reader
+ * no-more-unread rule. Among passing readings the newest is preferred, and one
+ * made under the current rules is preferred over one from earlier rules. If no
+ * completed reading passes, a rules change may use the last unfinished read of
+ * the file. When nothing passes but a cached reading of the bytes was already
+ * made by the reader the run would use for this kind, a fetch would give the
+ * same reading again, so `sameReaderRejected` is returned instead.
  */
-function cachedExtractionForRow(state, row, sha256, { rulesVersion, reason, evicted }) {
+function cachedExtractionForRow(state, row, sha256, { rulesVersion, reason, rowExtractor }) {
   const count = (pages) => pages?.length ?? 0;
-  const cached = extractionsForSha(state, sha256);
-  if (cached.length) {
-    const newestFirst = [...cached].sort((left, right) => String(right.extracted_at || "").localeCompare(String(left.extracted_at || "")));
-    const newest = newestFirst.find((entry) => entry.extraction_key.rules_version === rulesVersion) || newestFirst[0];
-    if (!sameReaderLeavesNoMoreUnread(row, newest)) {
-      for (const entry of cached) {
-        if (!sameReaderLeavesNoMoreUnread(row, entry)) evictExtraction(state, entry, evicted);
-      }
-      return null;
-    }
+  const newestFirst = (entries) => [...entries]
+    .sort((left, right) => String(right.extracted_at || "").localeCompare(String(left.extracted_at || "")));
+  const completed = extractionsForSha(state, sha256);
+  const passing = completed.filter((entry) => sameReaderLeavesNoMoreUnread(row, entry));
+  const currentRules = passing.filter((entry) => entry.extraction_key.rules_version === rulesVersion);
+  const chosen = newestFirst(currentRules.length ? currentRules : passing)[0] || null;
+  if (chosen) {
     // A row waiting for OCR gains nothing from a read that leaves as many pages unread.
     if (reason === "ocr_pending"
-      && newest.extraction_key.extractor === row.extraction_key?.extractor
-      && count(newest.ocr_required_pages) >= count(row.ocr_required_pages)) return null;
-    return newest;
+      && chosen.extraction_key.extractor === row.extraction_key?.extractor
+      && count(chosen.ocr_required_pages) >= count(row.ocr_required_pages)) {
+      return { extraction: null, sameReaderRejected: false };
+    }
+    return { extraction: chosen, sameReaderRejected: false };
   }
-  const unfinished = reason === "rules_version" ? state.unfinished?.get(sha256) : null;
-  if (!unfinished) return null;
-  return sameReaderLeavesNoMoreUnread(row, unfinished) ? unfinished : null;
+  const cachedUnfinished = state.unfinished?.get(sha256) || null;
+  const unfinished = reason === "rules_version" ? cachedUnfinished : null;
+  if (unfinished && sameReaderLeavesNoMoreUnread(row, unfinished)) {
+    return { extraction: unfinished, sameReaderRejected: false };
+  }
+  const failed = completed.filter((entry) => !sameReaderLeavesNoMoreUnread(row, entry));
+  if (cachedUnfinished && !sameReaderLeavesNoMoreUnread(row, cachedUnfinished)) failed.push(cachedUnfinished);
+  return {
+    extraction: null,
+    sameReaderRejected: failed.some((entry) => entry.extraction_key?.extractor === rowExtractor),
+  };
 }
 
 function documentSourceFor(url) {
@@ -1039,14 +1036,13 @@ export async function rereadPublishedShard({
   mayRunOcr = () => true,
   failedTries = () => 0,
 } = {}) {
-  const unchanged = { shard, reread: Object.freeze([]), left: Object.freeze([]), evicted: Object.freeze([]) };
+  const unchanged = { shard, reread: Object.freeze([]), left: Object.freeze([]) };
   if (!shard?.observation || !Array.isArray(shard.rows)) return unchanged;
   if (!shard.rows.some((row) => publishedRowRereadReason(row, { rulesVersion }))) return unchanged;
   const { extractorVersion, pdfLibraryVersion } = await readerCacheVersions(passedExtractorVersion, passedPdfLibraryVersion);
   const rfpId = String(shard.subject?.rfp_id ?? "");
   const reread = [];
   const left = [];
-  const evicted = [];
   const rows = [];
   for (const row of shard.rows) {
     const reason = publishedRowRereadReason(row, { rulesVersion });
@@ -1067,12 +1063,12 @@ export async function rereadPublishedShard({
     }
     const document = { document_id: row.document_id, label: row.label, official_url: row.official_url };
 
-    const cached = cachedExtractionForRow(state, row, sha256, { rulesVersion, reason, evicted });
-    if (cached) {
+    const cached = cachedExtractionForRow(state, row, sha256, { rulesVersion, reason, rowExtractor });
+    if (cached.extraction) {
       // The page text does not depend on the fact rules, so the cached read stands under the new ones.
-      const extraction = cached.extraction_key.rules_version === rulesVersion ? cached : Object.freeze({
-        ...cached,
-        extraction_key: Object.freeze({ ...cached.extraction_key, rules_version: rulesVersion }),
+      const extraction = cached.extraction.extraction_key.rules_version === rulesVersion ? cached.extraction : Object.freeze({
+        ...cached.extraction,
+        extraction_key: Object.freeze({ ...cached.extraction.extraction_key, rules_version: rulesVersion }),
       });
       state.extractions.set(extractionKeyString(extraction.extraction_key), extraction);
       const reading = projectNavigatorDocumentFacts({ document, extraction, state, nowMilliseconds });
@@ -1082,6 +1078,10 @@ export async function rereadPublishedShard({
         ...(row.capture_receipt ? { capture_receipt: row.capture_receipt } : {}),
       }));
       reread.push(Object.freeze({ rfp_id: rfpId, document_id: documentId, sha256, reason, extractor: rowExtractor, source: "cache" }));
+      continue;
+    }
+    if (cached.sameReaderRejected) {
+      leave("ocr_regression");
       continue;
     }
 
@@ -1157,7 +1157,6 @@ export async function rereadPublishedShard({
     }
     // The same reader leaving more pages unread means its OCR cache was lost, not that the file changed.
     if (!sameReaderLeavesNoMoreUnread(row, extraction)) {
-      evictExtraction(state, extraction, evicted);
       leave("ocr_regression", { tried: true });
       continue;
     }
@@ -1181,13 +1180,12 @@ export async function rereadPublishedShard({
     reread.push(Object.freeze({ rfp_id: rfpId, document_id: documentId, sha256, reason, extractor: rowExtractor, source: "fetch" }));
   }
   if (!reread.length) {
-    return { shard, reread: Object.freeze([]), left: Object.freeze(left), evicted: Object.freeze(evicted) };
+    return { shard, reread: Object.freeze([]), left: Object.freeze(left) };
   }
   return {
     shard: Object.freeze({ ...shard, rows: Object.freeze(rows) }),
     reread: Object.freeze(reread),
     left: Object.freeze(left),
-    evicted: Object.freeze(evicted),
   };
 }
 

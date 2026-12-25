@@ -2537,7 +2537,7 @@ test("with no cached page text the file is fetched from its recorded address, an
   }
 });
 
-test("a same-reader cached reading that leaves more pages unread is not published in place of the row", async () => {
+test("a same-reader cached reading that leaves more pages unread is kept and not used, and the file is not fetched", async () => {
   const root = mkdtempSync(path.join(tmpdir(), "refresh-reread-cache-regression-"));
   try {
     const { rows, asFirstRead, downloads, runUnlisted, reading, siteDataDir, stagingDir } = await unlistedNoticeFixture(root);
@@ -2558,51 +2558,102 @@ test("a same-reader cached reading that leaves more pages unread is not publishe
       shard.rows[0].ocr_required_pages = [1, 2];
     });
     const before = rows()[0];
-    const summary = await runUnlisted({ rereadFetchSeconds: 0 });
+    const summary = await runUnlisted();
+    assert.deepEqual(downloads, []);
     assert.deepEqual(rows()[0], before);
     assert.deepEqual([summary.rows_reread_from_cache, summary.rows_reread_from_fetch, summary.rows_left_unread], [1, 0, 1]);
-    assert.deepEqual(summary.rows_left_unread_reasons, { "rules_version:not_fetched": 1 });
-    assert.deepEqual(cachedExtractions(), [], "the rejected cached reading is evicted");
+    assert.deepEqual(summary.rows_left_unread_reasons, { "rules_version:ocr_regression": 1 });
+    assert.deepEqual(cachedExtractions().map((entry) => entry.ocr_required_pages), [[1, 2, 3]], "the shared reading stays in the cache");
 
-    // The next run reads the file fresh instead of being answered by the rejected reading.
+    // The next run still sees the same reader and rules, and leaves the row alone without downloading.
     downloads.length = 0;
-    const repaired = await runUnlisted();
-    assert.equal(downloads.length, 1);
-    assert.deepEqual([repaired.rows_reread_from_cache, repaired.rows_reread_from_fetch, repaired.rows_left_unread], [0, 1, 0]);
-    assert.deepEqual(reading(rows()[0]), reading(asFirstRead[0]));
-    assert.deepEqual(cachedExtractions().map((entry) => entry.ocr_required_pages), [[]]);
+    const again = await runUnlisted();
+    assert.deepEqual(downloads, []);
+    assert.deepEqual([again.rows_reread_from_cache, again.rows_reread_from_fetch, again.rows_left_unread_reasons], [0, 0, { "rules_version:ocr_regression": 1 }]);
+    assert.deepEqual(rows()[0], before);
+    assert.deepEqual(cachedExtractions().map((entry) => entry.ocr_required_pages), [[1, 2, 3]]);
+    assert.deepEqual(reading(rows()[0]), reading(before));
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
 });
 
-test("a fresh re-read that leaves more pages unread keeps the published row, is not cached, and stops after three tries", async () => {
-  const root = mkdtempSync(path.join(tmpdir(), "refresh-reread-fresh-regression-"));
+test("an older cached reading that passes is used when the newest same-reader reading is a regression", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-reread-older-cache-"));
   try {
     const { rows, asFirstRead, downloads, runUnlisted, siteDataDir, stagingDir } = await unlistedNoticeFixture(root);
     const extractionDir = path.join(stagingDir, "extractions");
-    const readingDir = path.join(stagingDir, "readings");
+    const sha = asFirstRead[0].sha256;
+    const files = readdirSync(extractionDir)
+      .map((name) => ({ name, path: path.join(extractionDir, name), entry: JSON.parse(readFileSync(path.join(extractionDir, name), "utf8")) }))
+      .filter((item) => item.entry.extraction_key?.sha256 === sha);
+    assert.equal(files.length, 1);
+    const base = files[0].entry;
+    const newest = {
+      ...base,
+      extracted_at: "2026-12-19T00:00:00.000Z",
+      ocr_required_pages: [1, 2, 3],
+      ocr_given_up_pages: [1, 2, 3],
+    };
+    const older = {
+      ...base,
+      extracted_at: "2026-12-18T00:00:00.000Z",
+      ocr_required_pages: [1, 2],
+      ocr_given_up_pages: [1, 2],
+      extraction_key: { ...base.extraction_key, rules_version: "navigator_rfx_document_facts.v4" },
+    };
+    writeFileSync(files[0].path, JSON.stringify(newest));
+    const olderKey = createHash("sha256").update(JSON.stringify(older.extraction_key)).digest("hex");
+    writeFileSync(path.join(extractionDir, `${sha}--${olderKey}.json`), JSON.stringify(older));
+    rewritePublishedShard(siteDataDir, (shard) => {
+      readUnderOlderRules(shard);
+      shard.rows[0].ocr_required_pages = [1, 2];
+    });
+    downloads.length = 0;
+    const summary = await runUnlisted({ rereadFetchSeconds: 0 });
+    assert.deepEqual(downloads, []);
+    assert.deepEqual([summary.rows_reread_from_cache, summary.rows_reread_from_fetch, summary.rows_left_unread], [2, 0, 0]);
+    assert.deepEqual([rows()[0].extraction_key.rules_version, rows()[0].ocr_required_pages], [NAVIGATOR_DOCUMENT_FACTS_VERSION, [1, 2]]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a fresh re-read that leaves more pages unread keeps the published row, is cached as unfinished, and is not downloaded again", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-reread-fresh-regression-"));
+  try {
+    const { docs, rows, asFirstRead, downloads, runUnlisted, siteDataDir, stagingDir } = await unlistedNoticeFixture(root);
+    const extractionDir = path.join(stagingDir, "extractions");
+    const unfinishedDir = path.join(stagingDir, "extractions-unfinished");
+    const booklet = Object.values(docs).find((doc) => String(asFirstRead[0].document_id) === doc.id);
     for (const name of readdirSync(extractionDir)) {
       const file = path.join(extractionDir, name);
       const cached = JSON.parse(readFileSync(file, "utf8"));
-      if (cached.extraction_key?.sha256 !== asFirstRead[0].sha256) continue;
-      cached.ocr_required_pages = [1, 2, 3];
-      cached.ocr_given_up_pages = [1, 2, 3];
-      writeFileSync(file, JSON.stringify(cached));
+      if (cached.extraction_key?.sha256 === asFirstRead[0].sha256) rmSync(file);
     }
-    const cachedExtractions = () => readdirSync(extractionDir)
-      .map((name) => JSON.parse(readFileSync(path.join(extractionDir, name), "utf8")))
-      .filter((entry) => entry.extraction_key?.sha256 === asFirstRead[0].sha256);
-    const cachedReadings = () => readdirSync(readingDir)
-      .map((name) => readFileSync(path.join(readingDir, name), "utf8"))
-      .filter((text) => text.includes(asFirstRead[0].sha256));
+    const cachedExtractions = () => {
+      if (!existsSync(extractionDir)) return [];
+      return readdirSync(extractionDir)
+        .map((name) => JSON.parse(readFileSync(path.join(extractionDir, name), "utf8")))
+        .filter((entry) => entry.extraction_key?.sha256 === asFirstRead[0].sha256);
+    };
+    const cachedUnfinished = () => {
+      if (!existsSync(unfinishedDir)) return [];
+      return readdirSync(unfinishedDir)
+        .map((name) => JSON.parse(readFileSync(path.join(unfinishedDir, name), "utf8")))
+        .filter((entry) => entry.extraction_key?.sha256 === asFirstRead[0].sha256);
+    };
     rewritePublishedShard(siteDataDir, (shard) => {
       readUnderOlderRules(shard);
       shard.rows[0].ocr_required_pages = [1, 2];
     });
     const before = rows()[0];
     let freshCalls = 0;
-    const regression = async () => {
+    const regression = async (bytes) => {
+      if (!Buffer.from(bytes).equals(booklet.bytes)) {
+        const other = Object.values(docs).find((doc) => doc.bytes.equals(Buffer.from(bytes)));
+        return pdfPages(other.text);
+      }
       freshCalls += 1;
       return {
         status: "ok",
@@ -2612,20 +2663,23 @@ test("a fresh re-read that leaves more pages unread keeps the published row, is 
         pages: [1, 2, 3].map((page) => ({ page_number: page, text: "", ocr_required: true, ocr_attempted: false })),
       };
     };
-    for (let run = 1; run <= 3; run += 1) {
-      downloads.length = 0;
-      const summary = await runUnlisted({ extractor: regression });
-      assert.deepEqual([downloads.length, freshCalls], [1, run], `run ${run}`);
-      assert.deepEqual(rows()[0], before);
-      assert.deepEqual(summary.rows_left_unread_reasons, { "rules_version:ocr_regression": 1 });
-      assert.deepEqual(cachedExtractions(), []);
-      assert.deepEqual(cachedReadings(), []);
-    }
     downloads.length = 0;
-    const givenUp = await runUnlisted({ extractor: regression });
-    assert.deepEqual([downloads.length, freshCalls], [0, 3]);
+    const first = await runUnlisted({ extractor: regression });
+    assert.deepEqual([downloads.length, freshCalls], [1, 1]);
     assert.deepEqual(rows()[0], before);
-    assert.deepEqual(givenUp.rows_left_unread_reasons, { "rules_version:given_up": 1 });
+    assert.deepEqual([first.rows_reread_from_cache, first.rows_reread_from_fetch], [1, 0]);
+    assert.deepEqual(first.rows_left_unread_reasons, { "rules_version:ocr_regression": 1 });
+    assert.deepEqual(cachedExtractions(), []);
+    assert.deepEqual(cachedUnfinished().map((entry) => entry.ocr_required_pages), [[1, 2, 3]]);
+
+    for (const run of [2, 3]) {
+      downloads.length = 0;
+      const again = await runUnlisted({ extractor: regression });
+      assert.deepEqual([downloads.length, freshCalls], [0, 1], `run ${run}`);
+      assert.deepEqual(rows()[0], before);
+      assert.deepEqual(again.rows_left_unread_reasons, { "rules_version:ocr_regression": 1 });
+      assert.deepEqual(cachedUnfinished().map((entry) => entry.ocr_required_pages), [[1, 2, 3]]);
+    }
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -2678,13 +2732,14 @@ test("a file with scanned pages still unread is read again from its last read wh
     assert.deepEqual([summary.rows_reread_from_cache, summary.rows_reread_from_fetch, summary.rows_left_unread], [1, 0, 0]);
     assert.deepEqual([row().extraction_key.rules_version, row().ocr_required_pages], [NAVIGATOR_DOCUMENT_FACTS_VERSION, [1, 2, 3]]);
 
-    // A last read that left more pages unread than the published row is not put in its place.
+    // A last read that left more pages unread than the published row is not put in its place,
+    // and the same reader is not asked to download the file again for another reading.
     rewritePublishedShard(siteDataDir, (shard) => {
       readUnderOlderRules(shard);
       shard.rows[0].ocr_required_pages = [3];
     });
     const held = await run({ rereadFetchSeconds: 0, httpGet: refuse });
-    assert.deepEqual([held.rows_reread_from_cache, held.rows_left_unread_reasons], [0, { "rules_version:not_fetched": 1 }]);
+    assert.deepEqual([held.rows_reread_from_cache, held.rows_left_unread_reasons], [0, { "rules_version:ocr_regression": 1 }]);
     assert.deepEqual(row().ocr_required_pages, [3]);
 
     // Another reader flags scanned pages its own way, so its count is not held against this one's.
@@ -2766,6 +2821,99 @@ test("a row of a shard read again for stale rules keeps its work-index entry whe
     const after = work();
     assert.deepEqual(after.entries.find((entry) => entry.document_id === docs[1].id), currentEntry);
     assert.equal(after.abstentions.some((entry) => entry.document_id === docs[1].id), false);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a shared reading one row rejects stays for another row and its work-index entry", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-reread-shared-"));
+  try {
+    const requestId = "20261299883";
+    const siteDataDir = path.join(root, "site-data");
+    const stagingDir = path.join(root, "staging");
+    const listingsPath = path.join(root, "listings.json");
+    const rfxDumpPath = path.join(root, "rfxData.js");
+    const sharedBytes = Buffer.from("%PDF-1.4\n% shared scope\n%%EOF\n");
+    const text = "SCOPE OF WORK\nThe contractor shall replace the roof membrane at the Queens garage, including flashing and drains.";
+    const docs = [
+      { id: "960001", label: "Scope booklet", bytes: sharedBytes, text },
+      { id: "960002", label: "Scope booklet two", bytes: sharedBytes, text },
+    ];
+    writeFileSync(rfxDumpPath, rfxDump([
+      ["53011", "053011", "Construction", "Construction Services", "85027B5311", "Garage roof", "Department of Education", "Released", "12/01/2026", "01/20/2027 2:00:00 PM"],
+    ]));
+    const urlFor = (doc) => `https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=6&requestId=${requestId}&documentId=${doc.id}`;
+    let downloads = 0;
+    const run = (listed, options = {}) => {
+      writeFileSync(listingsPath, JSON.stringify({
+        notices: listed.length
+          ? [availableNotice(requestId, {
+            rfp_id: null,
+            files: listed.map((doc) => ({ document_id: doc.id, name: doc.label, official_url: urlFor(doc) })),
+          }, "city_record_online")]
+          : [],
+      }));
+      return refreshOpenProcurementDocuments({
+        listingsPath,
+        siteDataDir,
+        stagingDir,
+        summaryOut: path.join(root, "summary.json"),
+        rfxDumpPath,
+        pauseMs: 0,
+        pdfLibraryVersion: "test-pdf 1.0",
+        nowIso: () => "2026-12-20T15:00:00.000Z",
+        httpGet: async (url) => {
+          downloads += 1;
+          return { ok: true, status: 200, finalUrl: url, headers: { get: () => "application/pdf" }, bytes: sharedBytes };
+        },
+        extractor: async () => pdfPages(text),
+        ...options,
+      });
+    };
+    const shard = () => readProcurementDocumentPublication(siteDataDir)
+      .shards.find((item) => item.entry.rfp_id === `cr-${requestId}`).shard;
+    const rows = () => shard().rows;
+    const work = () => JSON.parse(readFileSync(path.join(siteDataDir, "procurement_documents/work.json"), "utf8"));
+    await run(docs);
+    assert.equal(rows().length, 2);
+    assert.equal(rows()[0].sha256, rows()[1].sha256);
+    const sharedSha = rows()[0].sha256;
+    const extractionDir = path.join(stagingDir, "extractions");
+    const cachedFile = readdirSync(extractionDir)
+      .map((name) => path.join(extractionDir, name))
+      .find((file) => JSON.parse(readFileSync(file, "utf8")).extraction_key?.sha256 === sharedSha);
+    assert.ok(cachedFile);
+    const cached = JSON.parse(readFileSync(cachedFile, "utf8"));
+    const acceptedId = cached.extraction_receipt.document_id;
+    const rejectedId = docs.find((doc) => doc.id !== acceptedId).id;
+    const initialEntry = work().entries.find((entry) => entry.document_id === acceptedId);
+    assert.ok(initialEntry, JSON.stringify(work()));
+
+    cached.ocr_required_pages = [1, 2];
+    cached.ocr_given_up_pages = [1, 2];
+    writeFileSync(cachedFile, JSON.stringify(cached));
+    rewritePublishedShard(siteDataDir, (changed) => {
+      const accepted = changed.rows.find((row) => row.document_id === acceptedId);
+      const rejected = changed.rows.find((row) => row.document_id === rejectedId);
+      changed.rows = [accepted, rejected];
+      readUnderOlderRules(changed);
+      accepted.ocr_required_pages = [1, 2];
+      rejected.ocr_required_pages = [1];
+    });
+    const rejectedBefore = JSON.stringify(rows().find((row) => row.document_id === rejectedId));
+    downloads = 0;
+    const summary = await run([], { rereadFetchSeconds: 0 });
+    assert.equal(downloads, 0);
+    assert.deepEqual([summary.rows_reread_from_cache, summary.rows_reread_from_fetch, summary.rows_left_unread], [1, 0, 1]);
+    assert.deepEqual(summary.rows_left_unread_reasons, { "rules_version:ocr_regression": 1 });
+    assert.equal(JSON.stringify(rows().find((row) => row.document_id === rejectedId)), rejectedBefore);
+    const accepted = rows().find((row) => row.document_id === acceptedId);
+    assert.deepEqual([accepted.extraction_key.rules_version, accepted.ocr_required_pages], [NAVIGATOR_DOCUMENT_FACTS_VERSION, [1, 2]]);
+    const entry = work().entries.find((item) => item.document_id === acceptedId);
+    assert.ok(entry, JSON.stringify(work()));
+    assert.equal(entry.text, initialEntry.text);
+    assert.equal(work().abstentions.some((item) => item.document_id === acceptedId), false);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

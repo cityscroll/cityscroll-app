@@ -1227,7 +1227,6 @@ export async function refreshOpenProcurementDocuments({
   // its rows again when the rules have changed or OCR is unfinished.
   const rereadRows = [];
   const rereadLeft = [];
-  const evictedReadings = [];
   const rereadStartedMs = performance.now();
   const mayFetchForReread = () => resolvedPdfLibraryVersion !== "unavailable"
     && performance.now() - rereadStartedMs < rereadFetchSeconds * 1000;
@@ -1262,7 +1261,6 @@ export async function refreshOpenProcurementDocuments({
       failedTries: (item) => rereadTries[triesKey(item)] || 0,
     });
     rereadLeft.push(...result.left);
-    evictedReadings.push(...(result.evicted || []));
     if (!result.reread.length) continue;
     rereadRows.push(...result.reread);
     observedShards.set(shardId, result.shard);
@@ -1275,15 +1273,6 @@ export async function refreshOpenProcurementDocuments({
     }
   }
 
-  for (const item of evictedReadings) {
-    const key = item.extraction_key;
-    const digest = key?.sha256;
-    if (!digest) continue;
-    const keyDigest = sha256Hex(JSON.stringify(key));
-    rmSync(path.join(extractionDir, `${digest}--${keyDigest}.json`), { force: true });
-    rmSync(path.join(readingDir, `${sha256Hex(item.projection_cache_key)}.json`), { force: true });
-  }
-
   const triesBefore = JSON.stringify(rereadTries);
   for (const item of rereadLeft) {
     if (item.tried) rereadTries[triesKey(item)] = (rereadTries[triesKey(item)] || 0) + 1;
@@ -1293,7 +1282,7 @@ export async function refreshOpenProcurementDocuments({
     writeCacheFile(rereadTriesPath, stableJson(rereadTries));
   }
 
-  if (totalTargets > 0 || rereadRows.length > 0) {
+  if (totalTargets > 0 || rereadRows.length > 0 || state.extraction_runs > 0) {
     for (const extraction of state.extractions.values()) {
       const digest = extraction.extraction_key.sha256;
       if (isProvisionalExtraction(extraction)) {
