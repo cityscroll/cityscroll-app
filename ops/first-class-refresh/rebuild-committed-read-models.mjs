@@ -1020,13 +1020,38 @@ export function verificationSpawnArgs(args, env = process.env) {
   return [...args.slice(0, idx + 1), `--test-concurrency=${concurrency}`, ...args.slice(idx + 1)];
 }
 
-// The test families stand in for pull request CI, which has no retained
-// warehouse. A fixture run that inherits a host's warehouse root reads that
-// host's caches and writes fixture rows into them, so the families start
-// without it. The rebuild and the check gates keep the environment they have.
+// The test families stand in for pull request CI, which has neither a retained
+// warehouse nor the host orchestrator's document reader, step timeout, proof
+// path, or publisher settings. Strip those host-only keys so fixture runs
+// observe the same baseline environment as CI while leaving the rebuild and
+// check gates untouched.
+const VERIFICATION_HOST_ENV_KEYS = [
+  "CITYSCROLL_WAREHOUSE_ROOT",
+  "CITYSCROLL_DOCUMENT_READER",
+  "CITYSCROLL_DOE_CENSUS_EVIDENCE_DIR",
+  "CITYSCROLL_DATA_STATE_DIR",
+  "CITYSCROLL_REBUILD_PYTHON_BIN",
+  "CITYSCROLL_REBUILD_CONCURRENCY",
+  "CITYSCROLL_VERIFY_TEST_CONCURRENCY",
+  "CITYSCROLL_REPO",
+  "CITYSCROLL_R2_PUBLISH_BUCKET",
+  "CITYSCROLL_R2_PUBLISH_CHANNEL",
+  "CITYSCROLL_R2_PUBLISH_TIER",
+  "CITYSCROLL_R2_TOKEN_FILE",
+  "CITYSCROLL_CHECKBOOK_PUBLISHER_SCRIPT",
+  "CITYSCROLL_LAND_PUBLISHER_SCRIPT",
+  "CITYSCROLL_PROCUREMENT_PUBLISHER_SCRIPT",
+  "CITYSCROLL_COHORT_PUBLISHER_SCRIPT",
+  "CITYSCROLL_COHORT_PUBLISHER_GROUPS",
+  "FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS",
+  "FIRST_CLASS_REFRESH_STARTED_AT",
+  "WAREHOUSE_REFRESH_PROOF",
+];
+
 export function verificationEnv(env = process.env) {
-  const { CITYSCROLL_WAREHOUSE_ROOT: _retainedWarehouse, ...rest } = env;
-  return { ...rest, CS10_SKIP_LIVE_CANARY: "true" };
+  const clean = { ...env };
+  for (const key of VERIFICATION_HOST_ENV_KEYS) delete clean[key];
+  return { ...clean, CS10_SKIP_LIVE_CANARY: "true" };
 }
 
 // A copy of `paths` outside the checkout, so a tree prepared only for checks
