@@ -355,13 +355,15 @@ export function renderPagePreview({ page, observations = null, state = {}, metho
   const rows = Array.isArray(observations?.observations) ? observations.observations : [];
   const target = pageReportTarget({ releaseId, documentKey: page.document_key, page: page.page, title, state });
   const report = target
-    ? `<button class="ui-report-issue" type="button" data-report-target="${esc(JSON.stringify(target))}" data-corpus-report aria-haspopup="dialog">Report a problem with this page</button>`
+    ? `<button class="ui-report-issue" type="button" data-report-target="${esc(JSON.stringify(target))}" data-corpus-report aria-haspopup="dialog">Report a problem</button>`
     : '<a class="ui-report-issue ui-report-issue-fallback" href="/about.html#feedback">Feedback</a>';
+  const previousDisabled = position && position.index <= 0 ? " disabled" : "";
+  const nextDisabled = position && position.index >= position.total - 1 ? " disabled" : "";
   const nav = position
     ? `<nav class="doc-corpus-step" aria-label="Matches">
-        <button type="button" data-corpus-step="-1"${position.index <= 0 ? " disabled" : ""}>Previous match</button>
+        <button type="button" data-corpus-step="-1"${previousDisabled}>Previous match</button>
         <span data-corpus-position>Match ${esc(count(position.index + 1))} of ${esc(count(position.total))} loaded</span>
-        <button type="button" data-corpus-step="1"${position.index >= position.total - 1 ? " disabled" : ""}>Next match</button>
+        <button type="button" data-corpus-step="1"${nextDisabled}>Next match</button>
       </nav>`
     : "";
   return `<div class="doc-corpus-preview-inner" data-corpus-page="${esc(citation)}">
@@ -548,7 +550,7 @@ export function renderDocumentCorpusLanding() {
     <section data-corpus-downloads aria-labelledby="doc-corpus-downloads-heading" hidden><h3 id="doc-corpus-downloads-heading">Download files</h3><div data-corpus-downloads-body></div></section>
     <section data-corpus-about aria-labelledby="doc-corpus-about-heading" hidden>
       <h3 id="doc-corpus-about-heading">About this release</h3>
-      <details data-corpus-methodology><summary>How pages are read</summary><div data-corpus-methodology-body></div></details>
+      <details data-corpus-methodology><summary>Reading method</summary><div data-corpus-methodology-body></div></details>
       <details data-corpus-history><summary>Releases and corrections</summary><div data-corpus-history-body></div></details>
     </section>
     <noscript>
@@ -989,7 +991,7 @@ export function mountDocumentCorpus(root, { runtime = globalThis, io = createCor
     if (job.problem) {
       status.textContent = exportProblemMessage(job.problem);
       actions.innerHTML = `${job.problem.resumable ? '<button type="button" data-corpus-export-resume>Resume</button>' : ""}
-        ${job.problem.expired ? '<button type="button" data-corpus-export-restart>Start again on the current release</button>' : ""}
+        ${job.problem.expired ? '<button type="button" data-corpus-export-restart>Restart download</button>' : ""}
         ${job.lines.length ? await offerFile() : ""}`;
       return;
     }

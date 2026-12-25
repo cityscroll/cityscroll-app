@@ -972,6 +972,40 @@
       ]
     },
     {
+      "surface_id": "browse-documents",
+      "operator_label": "Browse / Documents",
+      "kind": "surface",
+      "parent": "surface:browse",
+      "route_family": "browse-documents",
+      "public_safe_matcher": [
+        {
+          "kind": "exact",
+          "pathname": "/browse/documents"
+        }
+      ],
+      "architecture_container_ref": "browser_site",
+      "delivery_class": "static",
+      "applicable_metric_ids": [
+        "ttfb_ms",
+        "fcp_ms",
+        "lcp_ms",
+        "cls_score",
+        "inp_ms",
+        "content_ready_ms"
+      ],
+      "semantic_readiness_contract": "page-content-ready-v1",
+      "lifecycle_state": "planned",
+      "aliases": [],
+      "supersedes": [],
+      "introduced_version": "1.0.0",
+      "owner_source_path": "site/document_corpus_view.mjs",
+      "projections": [
+        "browser",
+        "worker",
+        "operator"
+      ]
+    },
+    {
       "surface_id": "browse-exams",
       "operator_label": "Browse / Exams",
       "kind": "surface",

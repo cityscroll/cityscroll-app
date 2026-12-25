@@ -3333,6 +3333,13 @@
         "ai_entry": "mast"
       },
       {
+        "surface_id": "browse-documents",
+        "route_family": "browse-documents",
+        "disposition": "inherited_chrome",
+        "render_owner": "site/browse_view.mjs",
+        "ai_entry": "mast"
+      },
+      {
         "surface_id": "browse-exams",
         "route_family": "browse-exams",
         "disposition": "inherited_chrome",
