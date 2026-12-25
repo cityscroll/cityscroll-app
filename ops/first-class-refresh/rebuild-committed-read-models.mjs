@@ -1121,10 +1121,11 @@ export function prepareLikePullRequestCi(root, entries, env, label = "verificati
   for (const entry of entries || []) {
     for (const rel of entry.sets_aside || []) rmSync(join(root, rel), { recursive: true, force: true });
   }
+  const cleanEnv = verificationEnv(env);
   for (const entry of entries || []) {
     const [tool, ...args] = entry.command;
     console.log(`preparing ${label} like pull request CI: ${tool} ${args.join(" ")}`.trimEnd());
-    const result = spawnSync(process.execPath, [join(root, tool), ...args], { cwd: root, stdio: "inherit", env });
+    const result = spawnSync(process.execPath, [join(root, tool), ...args], { cwd: root, stdio: "inherit", env: cleanEnv });
     if (result.error || result.status !== 0) {
       const cause = result.error ? result.error.message : `exit code ${result.status}`;
       return { snapshot, failure: `${label} preparation ${tool} failed (${cause})` };
@@ -1178,9 +1179,10 @@ export function verifyFreshnessTests(registry, root, env) {
 
 function runCheckGates(family, root, gates, env) {
   console.log(`Verifying ${family} check gates before publication`);
+  const cleanEnv = verificationEnv(env);
   const failed = [];
   for (const [tool, ...args] of gates) {
-    const result = spawnSync(process.execPath, [join(root, tool), ...args], { cwd: root, stdio: "inherit", env });
+    const result = spawnSync(process.execPath, [join(root, tool), ...args], { cwd: root, stdio: "inherit", env: cleanEnv });
     if (result.error || result.status !== 0) failed.push([tool, ...args].join(" "));
   }
   if (!failed.length) return { family, status: "succeeded" };

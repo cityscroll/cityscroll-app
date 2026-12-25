@@ -35,6 +35,7 @@ import {
   verificationSpawnArgs,
   verifyFreshnessTests,
   hostedAdvanceableOutputs,
+  prepareLikePullRequestCi,
   acquisitionDeferredRebuildInputs,
   workflowGateCommands,
   describeRetirementViolations,
@@ -947,6 +948,58 @@ test("verificationEnv strips host orchestrator settings while preserving baselin
   assert.deepEqual(verificationEnv(host), { PATH: "/usr/bin", GH_TOKEN: "fixture", CS10_SKIP_LIVE_CANARY: "true" });
   assert.equal(host.CITYSCROLL_DOCUMENT_READER, "/srv/reader.mjs", "the input environment is not mutated");
   assert.equal(host.FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS, "4500000");
+});
+
+test("prepareLikePullRequestCi strips host warehouse env before running preparation commands", () => {
+  const scratch = mkdtempSync(path.join(tmpdir(), "prep-env-strip-"));
+  try {
+    const outFile = path.join(scratch, "seen.json");
+    writeFileSync(
+      path.join(scratch, "probe.mjs"),
+      `import { writeFileSync } from "node:fs"; writeFileSync(${JSON.stringify(outFile)}, JSON.stringify({ wh: process.env.CITYSCROLL_WAREHOUSE_ROOT ?? null, skip: process.env.CS10_SKIP_LIVE_CANARY ?? null }));\n`,
+    );
+    const res = prepareLikePullRequestCi(
+      scratch,
+      [{ id: "probe", command: ["probe.mjs"], restores: [], sets_aside: [] }],
+      { PATH: process.env.PATH, CITYSCROLL_WAREHOUSE_ROOT: "/srv/retained-warehouse" },
+      "test-prep",
+    );
+    assert.equal(res.failure, null);
+    assert.deepEqual(JSON.parse(readFileSync(outFile, "utf8")), { wh: null, skip: "true" });
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+});
+
+test("verifyFreshnessTests strips host warehouse env for check gates", () => {
+  const scratch = mkdtempSync(path.join(tmpdir(), "gate-env-strip-"));
+  try {
+    const outFile = path.join(scratch, "seen.json");
+    mkdirSync(path.join(scratch, ".github/workflows"), { recursive: true });
+    mkdirSync(path.join(scratch, "tools"), { recursive: true });
+    writeFileSync(
+      path.join(scratch, ".github/workflows/ci.yml"),
+      `jobs:\n  verify:\n    steps:\n      - name: Check gate\n        if: matrix.family == 'static-standards'\n        run: node tools/gate.mjs --check\n`,
+    );
+    writeFileSync(
+      path.join(scratch, "tools/gate.mjs"),
+      `import { writeFileSync } from "node:fs"; writeFileSync(${JSON.stringify(outFile)}, JSON.stringify({ wh: process.env.CITYSCROLL_WAREHOUSE_ROOT ?? null, skip: process.env.CS10_SKIP_LIVE_CANARY ?? null }));\n`,
+    );
+    const results = verifyFreshnessTests(
+      {
+        gate_workflow: ".github/workflows/ci.yml",
+        gate_family: "static-standards",
+        verification: [{ family: "static-standards", workflow_check_gates: true }],
+        verification_preparation: [],
+      },
+      scratch,
+      { PATH: process.env.PATH, CITYSCROLL_WAREHOUSE_ROOT: "/srv/retained-warehouse" },
+    );
+    assert.deepEqual(results, [{ family: "static-standards", status: "succeeded" }]);
+    assert.deepEqual(JSON.parse(readFileSync(outFile, "utf8")), { wh: null, skip: "true" });
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
 });
 
 test("verificationSpawnArgs bounds node --test worker concurrency when CITYSCROLL_VERIFY_TEST_CONCURRENCY is set", () => {
