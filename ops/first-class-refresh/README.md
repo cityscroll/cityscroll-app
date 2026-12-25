@@ -626,6 +626,44 @@ and capabilities after hydrating the pinned releases again. A mismatch
 retains the previous agency output, records a failure and leaves independent
 successful datasets eligible for publication.
 
+## A held input needs an installed schedule
+
+The hosted refresh withholds a Git input whenever a pinned release is built
+from it. It acquires the input, puts the previous bytes back and reports it as
+withheld, every day. That is correct only if an installed schedule delivers
+the input with its release. Open contracts had none: the hosted run acquired
+them daily and the evening warehouse publisher never selected them, so the
+committed file stopped on 2026-12-16 against a 36-hour limit while every run
+reported success.
+
+The evening publisher (`ops/dagster/warehouse-data-pr.sh`) now selects
+`contracts-open`. It acquires them before the read-model rebuild, which
+rebuilds the agency constellation from them. The retained pin step publishes
+that constellation. `tools/release_held_inputs.mjs --check` then runs before
+the commit and refuses the whole refresh unless the pin names the bytes the
+rebuild produced, because a pull request that carried newer open contracts
+than its pin would fail the constellation freshness check and deliver nothing.
+The same acquisition rewrites three files the hosted refresh delivers; the
+publisher puts those back and leaves them with that rail.
+
+`test/held_input_release.test.mjs` lists the withheld inputs that still have no
+installed schedule. The list may only shrink. The resident money snapshot is
+one of them: it is rebuilt with open contracts and travels in the same pull
+request, but the notice context release built from it has no installed
+publisher, so its pin can name older bytes than the committed snapshot.
+
+Replay the delivery offline, from the pinned releases and one recorded
+acquisition, with nothing uploaded:
+
+```sh
+node tools/hydrate_r2_inputs.mjs --disposable-tree
+node tools/build_shared_procurement_read_model.mjs
+node test/helpers/held_input_release_replay.mjs --disposable-tree
+```
+
+It compares its result with `test/fixtures/held-input-release/replay-receipt.json`
+and puts back every file it rebuilt.
+
 ## Running a builder is not publishing it
 
 Both halves of the refresh commit a fixed list of pathspecs rather than the

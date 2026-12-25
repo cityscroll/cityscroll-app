@@ -714,6 +714,7 @@ test("the daily tail commits only scoped complete outputs and retains the replac
       ["staffing-exams", "site/data/staffing_exams.json"],
       ["rules-domain", "site/data/rules_domain_observations.json"],
       ["bsa-calendar", "site/data/bsa_calendar.json"],
+      ["contracts-open", "site/data/money_default_open.json"],
     ];
     const pinWorker = "worker/src/data/city_record_pin_chain_warehouse_lookup.json";
     put("site/data/source_contracts.json", JSON.stringify({
@@ -778,7 +779,7 @@ test("the daily tail commits only scoped complete outputs and retains the replac
         ? first_class_artifacts.filter(({ id }) => ["city-record-pin-chain", "agency-procurement-history"].includes(id))
         : [];
       if (args.includes("--list-due")) {
-        if (selected.length !== 9 || first_class_artifacts.some(({ id }) => !selected.includes(id))) process.exit(2);
+        if (selected.length !== 10 || first_class_artifacts.some(({ id }) => !selected.includes(id))) process.exit(2);
         console.log(JSON.stringify({ due, due_count: due.length }));
       } else {
         if (selected.includes("staffing-exams")
@@ -856,7 +857,7 @@ test("the daily tail commits only scoped complete outputs and retains the replac
     ]);
     const firstReceipt = JSON.parse(git(f.work, "show", `${dataCommit}:${history}`));
     assert.equal(firstReceipt.run.trigger, "schedule");
-    assert.equal(firstReceipt.total, 9);
+    assert.equal(firstReceipt.total, 10);
     assert.equal(firstReceipt.published_count, 1);
     assert.match(ghCalls(f), /pr create --head data\/warehouse-refresh-20260907 --base main/);
     assert.doesNotMatch(ghCalls(f), /pr close|Co-authored-by|Generated with/i);
@@ -930,6 +931,7 @@ test("a partial warehouse refresh stages generated source-health dependents and 
       ["staffing-exams", "site/data/staffing_exams.json"],
       ["rules-domain", "site/data/rules_domain_observations.json"],
       ["bsa-calendar", "site/data/bsa_calendar.json"],
+      ["contracts-open", "site/data/money_default_open.json"],
     ];
     put("site/data/source_contracts.json", JSON.stringify({
       first_class_artifacts: artifacts.map(([id, public_artifact_path]) => ({ id, public_artifact_path })),
