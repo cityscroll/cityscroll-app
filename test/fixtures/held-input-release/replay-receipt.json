@@ -1,0 +1,114 @@
+{
+  "schema": "cityscroll.held_input_release_replay.v1",
+  "inputs": {
+    "acquired_open_contracts": {
+      "path": "test/fixtures/held-input-release/money_default_open.acquired.json",
+      "sha256": "9e3450951a8a65b45c1201c7f9642aff5a4f3e0324cf5bb767b28d7dab014c3d",
+      "bytes": 33501
+    },
+    "committed_open_contracts": {
+      "path": "site/data/money_default_open.json",
+      "sha256": "44f32895e46a53b7a6f24dea4ac8e0a38b2a800b9d8ffeab290c8f051958c668",
+      "bytes": 33833
+    },
+    "release_pin": {
+      "path": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "sha256": "3f644e6845e8527860c226b3527edb72789bf10812361d8329d80f4dea837a3d",
+      "bytes": 27640
+    },
+    "pinned_release": {
+      "agency-constellation-lookup": "20261219T133041Z-0ee4c5cbf58f"
+    }
+  },
+  "before": {
+    "measured_at": "c746544cbed913b15a42c5e9d11b5f7e6d7afd79",
+    "installed_schedules": {
+      "withheld_inputs": 11,
+      "with_an_installed_schedule": 5,
+      "without_one": [
+        "community-board-committees",
+        "community-board-people",
+        "contracts-open",
+        "contracts-resident-snapshot",
+        "meetings-domain",
+        "staffing-hires"
+      ]
+    }
+  },
+  "after": {
+    "installed_schedules": {
+      "withheld_inputs": 11,
+      "with_an_installed_schedule": 6,
+      "without_one": [
+        "community-board-committees",
+        "community-board-people",
+        "contracts-resident-snapshot",
+        "meetings-domain",
+        "staffing-hires"
+      ]
+    },
+    "open_contracts": {
+      "committed": {
+        "open_as_of": "2026-12-16",
+        "generated_at": "2026-12-16T21:21:44.574Z",
+        "notices": 40
+      },
+      "acquired": {
+        "open_as_of": "2026-12-25",
+        "generated_at": "2026-12-25T02:50:04.600Z",
+        "notices": 40
+      },
+      "notices_not_in_the_committed_file": 24,
+      "hours_between_generations": 197.5,
+      "hard_maximum_age_hours": 36
+    },
+    "rebuilt_from_committed_open_contracts": {
+      "agency-constellation-lookup": {
+        "pinned_release": "20261219T133041Z-0ee4c5cbf58f",
+        "rebuilt_sha256": "6003324b4bf76a7509f5e1543398ae5512e8add61cc970c9262049f44dc6a127",
+        "pin_names_rebuilt_bytes": true
+      },
+      "notice-context-lookup": {
+        "pinned_release": "20261213T152028Z-4a40b1883486",
+        "rebuilt_sha256": "489447bc57a35f8fc6b6d9a9fafe861a8cd1441ce1e869b63649b4b6295ceea7",
+        "pin_names_rebuilt_bytes": false
+      }
+    },
+    "rebuilt_from_acquired_open_contracts": {
+      "agency-constellation-lookup": {
+        "pinned_release": "20261219T133041Z-0ee4c5cbf58f",
+        "rebuilt_sha256": "9a813eaf18618898cc0de2b04eb2d9dc767d1a9fd71c7eabcbcf0be7dcfc7cb6",
+        "pin_names_rebuilt_bytes": false
+      },
+      "resident_snapshot_sha256": "aad62149e2221d48530f3e8351c5b75f2f932ca53eac7bb640cf59f09fbacef7"
+    },
+    "pull_request_check_on_acquired_open_contracts": {
+      "with_the_old_pin": "fails",
+      "with_the_rebuilt_release": "passes"
+    },
+    "commit_check_on_acquired_open_contracts": {
+      "before_the_owner_command": {
+        "releases_not_pinned_at_rebuilt_bytes": [
+          "agency-constellation-lookup"
+        ],
+        "commit": "refused"
+      },
+      "owner_command": {
+        "uploads_requested": [
+          {
+            "dataset_id": "agency-constellation-lookup",
+            "files": 1,
+            "expected_previous_release": "20261219T133041Z-0ee4c5cbf58f",
+            "observed_at": "2026-12-25T02:50:04.600Z"
+          }
+        ],
+        "decision": "proposed",
+        "gaps": []
+      },
+      "after_the_owner_command": {
+        "releases_not_pinned_at_rebuilt_bytes": [],
+        "commit": "allowed"
+      }
+    }
+  }
+}

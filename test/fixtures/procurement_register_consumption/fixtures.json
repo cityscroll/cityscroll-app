@@ -1006,6 +1006,7 @@
    "site/data/task_first_examples.json",
    "test/fixtures/batch-precompute/money_default_open_raw.json",
    "test/fixtures/batch-precompute/money_open_solicitations_raw.json",
+   "test/fixtures/held-input-release/money_default_open.acquired.json",
    "test/fixtures/interpret-preview/money_resident_snapshot.json",
    "test/fixtures/money_action_field_cases.json",
    "test/fixtures/money_open_posting_facts/parity_population.json",

@@ -34,6 +34,7 @@ agency="agency-procurement-history"
 staffing="staffing-exams"
 rules="rules-domain"
 bsa="bsa-calendar"
+open="contracts-open"
 FIRST_CLASS_REFRESH_STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 export FIRST_CLASS_REFRESH_STARTED_AT
 
@@ -97,7 +98,7 @@ if [ -f "$source_checkout/tools/refresh_procurement_input_pins.mjs" ] \
   fi
 fi
 
-selection="$council,$roll,$codes,$pin,$agency,$staffing,$rules,$bsa"
+selection="$council,$roll,$codes,$pin,$agency,$staffing,$rules,$bsa,$open"
 due="$("$node" tools/first_class_refresh.mjs --list-due --datasets "$selection" --now "$FIRST_CLASS_REFRESH_STARTED_AT")"
 due_count="$("$node" -p 'JSON.parse(require("node:fs").readFileSync(0)).due_count' <<< "$due")"
 
@@ -283,6 +284,40 @@ staffing_receipt=.artifacts/warehouse-staffing-exams-refresh.json
 refresh "$staffing" "$staffing_receipt"
 stage_complete "$staffing_receipt" "$staffing" site/data/exam_sources
 
+# The hosted refresh acquires open contracts every day and puts them back,
+# because the pinned agency constellation is built from them and only this rail
+# can publish a release. They are acquired here instead. The acquisition
+# rebuilds the resident money snapshot, which travels with them. The rebuild
+# below rebuilds the constellation from these inputs, the retained pin step
+# publishes it, and the held-input step after that refuses the commit unless
+# the pin names the rebuilt bytes. A failed acquisition keeps the previous
+# open contracts and snapshot.
+if due_id "$open" <<< "$due"; then
+  open_receipt=.artifacts/warehouse-open-contracts-refresh.json
+  # The snapshot and document builders that follow the acquisition read pinned
+  # releases, and the steps above can replace ignored copies of them.
+  if "$node" tools/hydrate_r2_inputs.mjs --disposable-tree; then
+    refresh "$open" "$open_receipt"
+    stage_complete "$open_receipt" "$open" \
+      site/data/money_default_open.json \
+      site/data/money_resident_snapshot.json
+    # The rebuild reads this tree, not the index, so it must hold only what
+    # will be committed. The same command rewrites three files the hosted
+    # refresh delivers; they stay with that rail. A refused input goes back
+    # too, so no release is rebuilt and published from it.
+    git checkout --quiet -- \
+      site/data/money_open_solicitations.json \
+      site/data/money_procurement_agencies.json \
+      site/data/passport_sources/rfx_commodity_slice.json
+    if [ "$stage_verdict" != "complete" ]; then
+      git checkout --quiet -- site/data/money_default_open.json site/data/money_resident_snapshot.json
+    fi
+  else
+    failed=1
+    echo "The pinned inputs could not be restored before the open contracts refresh. Retaining the prior generation." >&2
+  fi
+fi
+
 # Rules roll on a daily window. District activity is a pinned release built
 # from that snapshot. Publish the rebuilt activity and advance its pin before
 # the read-model rebuild, so the committed rules and the pin name one release.
@@ -447,6 +482,18 @@ if [ -f "$source_checkout/tools/refresh_retained_pin_generations.mjs" ]; then
     ops/first-class-refresh/lookup-tail-release-pin.json \
     ops/first-class-refresh/org-entity-geo-release-pin.json \
     ops/first-class-refresh/meetings-release-pin.json
+fi
+
+# A held input is committed only with the release built from it. Pull request
+# checks rebuild the agency constellation from the committed open contracts and
+# compare it with the pin. The step above publishes the constellation this tree
+# rebuilt. If its pin does not name those bytes, this refresh is not published:
+# the pull request would fail its own checks and deliver nothing else either.
+if git diff --cached --name-only -- site/data/money_default_open.json | grep -q .; then
+  if ! "$node" tools/release_held_inputs.mjs --check --worktree "$PWD"; then
+    echo "The agency constellation is not pinned at the bytes rebuilt from the open contracts in this refresh; refusing to publish this refresh." >&2
+    exit 1
+  fi
 fi
 
 if git diff --cached --quiet; then
