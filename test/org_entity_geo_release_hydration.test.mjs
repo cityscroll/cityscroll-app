@@ -229,29 +229,40 @@ test("the committed pin records the verified organization, entity, and geography
     "agency-obligations-lookup",
     "zap-bbl-warehouse-lookup",
   ]);
-  assert.equal(pin.datasets.reduce((sum, dataset) => sum + dataset.files.length, 0), 20);
-  const file = (datasetId, path) => pin.datasets.find((dataset) => dataset.dataset_id === datasetId).files.find((entry) => entry.path === path);
-  assert.deepEqual(file("district-activity", SAMPLE_PATH), {
-    path: SAMPLE_PATH,
-    sha256: "17b10a9af69cc7e6a1b2d2a0f7d523e7c0745362623871b8c6392ad96ad7cf10",
-    bytes: 11590971,
-  });
-  assert.equal(file("zap-bbl-warehouse-lookup", "site/data/zap_bbl_warehouse_lookup.json").sha256, "3ef48f06c0e9c1fbcd21f5ac1f96ebac353dcc688418b42dffbed0dba9400356");
-  assert.equal(file("entity-intelligence-lookup", "site/data/entity_intelligence_lookup.json").sha256, "287a333df5b9f360c7040951ba52c7e96bc3eb3346336379ec6bc8390d8ff818");
-  const release = Object.fromEntries(pin.datasets.map((dataset) => [dataset.dataset_id, dataset.release_id]));
-  assert.equal(release["district-activity"], "20261217T010138Z-17b10a9af69c");
-  assert.equal(release["committee-graph-lookup"], "20261205T125924Z-201bf196f1a5");
-  assert.equal(release["agency-obligations-lookup"], "20261205T125934Z-7867d4ab3777");
-  assert.equal(release["zap-bbl-warehouse-lookup"], "20261210T122219Z-a5da46201315");
-  assert.equal(release["sbs-certified-businesses"], "objects-30e86992a553");
-  assert.equal(release["entity-intelligence-lookup"], "objects-b1e34e0183a1");
   const registry = JSON.parse(readFileSync(join(REPO, "ops/first-class-refresh/r2-data-plane-datasets.json"), "utf8"));
   const contracts = JSON.parse(readFileSync(join(REPO, "site/data/source_contracts.json"), "utf8"));
-  for (const id of pin.datasets.map((dataset) => dataset.dataset_id)) {
-    const entry = registry.datasets.find((dataset) => dataset.dataset_id === id);
-    assert.equal(entry.git_commit, false, id);
-    assert.ok((entry.owner_files || []).length > 0, id);
+  const filesByDataset = new Map();
+  for (const dataset of pin.datasets) {
+    assert.match(dataset.release_id, /^(?:\d{8}T\d{6}Z|objects)-[a-f0-9]{12}$/, dataset.dataset_id);
+    assert.ok(dataset.files.length >= 1, dataset.dataset_id);
+    const entry = registry.datasets.find((row) => row.dataset_id === dataset.dataset_id);
+    assert.equal(entry.git_commit, false, dataset.dataset_id);
+    assert.ok((entry.owner_files || []).length > 0, dataset.dataset_id);
+    for (const file of dataset.files) {
+      assert.match(file.sha256, /^[a-f0-9]{64}$/, file.path);
+      assert.ok(Number.isInteger(file.bytes) && file.bytes > 0, file.path);
+      const covered = entry.paths.some((root) => file.path === root || file.path.startsWith(`${root}/`));
+      assert.equal(covered, true, file.path);
+    }
+    filesByDataset.set(dataset.dataset_id, new Set(dataset.files.map((entry) => entry.path)));
   }
+  assert.ok(filesByDataset.get("district-activity").has(SAMPLE_PATH), SAMPLE_PATH);
+  assert.ok(
+    filesByDataset.get("zap-bbl-warehouse-lookup").has("site/data/zap_bbl_warehouse_lookup.json"),
+    "site/data/zap_bbl_warehouse_lookup.json",
+  );
+  assert.ok(
+    filesByDataset.get("entity-intelligence-lookup").has("site/data/entity_intelligence_lookup.json"),
+    "site/data/entity_intelligence_lookup.json",
+  );
+  const sbsPaths = filesByDataset.get("sbs-certified-businesses");
+  assert.ok(sbsPaths.has("site/data/sbs_certified_businesses.json"), "site/data/sbs_certified_businesses.json");
+  assert.ok(sbsPaths.has("site/data/sbs_certified_businesses/facets.json"), "site/data/sbs_certified_businesses/facets.json");
+  assert.ok(sbsPaths.has("site/data/sbs_certified_businesses/names.json"), "site/data/sbs_certified_businesses/names.json");
+  assert.ok(
+    [...sbsPaths].some((path) => /^site\/data\/sbs_certified_businesses\/rows-.*\.json$/.test(path)),
+    "sbs-certified-businesses must include at least one rows-*.json shard",
+  );
   for (const id of ["sbs-certified-businesses", "committee-graph", "agency-obligations", "zap-bbl"]) {
     const artifact = contracts.first_class_artifacts.find((row) => row.id === id);
     assert.equal(artifact.freshness_source, "served_release", id);

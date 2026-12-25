@@ -931,6 +931,24 @@ test("the test families run without the host's retained warehouse, as pull reque
   assert.deepEqual(verificationEnv({}), { CS10_SKIP_LIVE_CANARY: "true" });
 });
 
+test("verificationEnv strips host orchestrator settings while preserving baseline env", () => {
+  const host = {
+    PATH: "/usr/bin",
+    GH_TOKEN: "fixture",
+    CITYSCROLL_WAREHOUSE_ROOT: "/srv/retained-warehouse",
+    CITYSCROLL_DOCUMENT_READER: "/srv/reader.mjs",
+    CITYSCROLL_DATA_STATE_DIR: "/srv/state",
+    CITYSCROLL_REBUILD_PYTHON_BIN: "/srv/python/bin",
+    CITYSCROLL_R2_PUBLISH_BUCKET: "fixture-bucket",
+    FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS: "4500000",
+    FIRST_CLASS_REFRESH_STARTED_AT: "2026-12-25T00:00:00Z",
+    WAREHOUSE_REFRESH_PROOF: "/tmp/proof",
+  };
+  assert.deepEqual(verificationEnv(host), { PATH: "/usr/bin", GH_TOKEN: "fixture", CS10_SKIP_LIVE_CANARY: "true" });
+  assert.equal(host.CITYSCROLL_DOCUMENT_READER, "/srv/reader.mjs", "the input environment is not mutated");
+  assert.equal(host.FIRST_CLASS_REFRESH_STEP_TIMEOUT_MS, "4500000");
+});
+
 test("verificationSpawnArgs bounds node --test worker concurrency when CITYSCROLL_VERIFY_TEST_CONCURRENCY is set", () => {
   assert.deepEqual(verificationSpawnArgs(["--test", "a.test.mjs"], {}), ["--test", "a.test.mjs"]);
   assert.deepEqual(
