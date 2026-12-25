@@ -532,9 +532,14 @@ test("agency-lobbying-funding is promoted for R2 publication while the three nam
 
   const promoted = byId["agency-lobbying-funding"];
   assert.ok(promoted, "agency-lobbying-funding entry exists");
-  assert.equal(promoted.tier, "wave4");
+  // wave4 is the verified lookup-tail release pin. This summary is published
+  // by the warehouse writer and has no pin entry yet, so it uses wave3, the
+  // same tier as the other civic-catalog exclusion (agency-mwbe-contract-share).
+  assert.equal(promoted.tier, "wave3");
   assert.equal(promoted.git_commit, false);
   assert.notEqual(promoted.publish, false);
+  const pin = JSON.parse(readFileSync(path.join(repoRoot, "ops/first-class-refresh/lookup-tail-release-pin.json"), "utf8"));
+  assert.equal(pin.datasets.some((dataset) => dataset.dataset_id === "agency-lobbying-funding"), false);
   assert.deepEqual(promoted.paths, ["site/data/agency_lobbying_funding_by_agency.json"]);
   assert.ok((promoted.owner_files || []).includes("worker/src/lib/data_plane_production_head.mjs"));
   assert.notEqual(registryDatasetSkipReason(promoted, { rootDir: repoRoot }), "publish_disabled");

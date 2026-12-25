@@ -1651,7 +1651,7 @@
     },
     {
       "dataset_id": "agency-lobbying-funding",
-      "tier": "wave4",
+      "tier": "wave3",
       "git_commit": false,
       "paths": [
         "site/data/agency_lobbying_funding_by_agency.json"
