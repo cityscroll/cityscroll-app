@@ -10,8 +10,6 @@ import {
   preserveAnalyticalProjectionQuery,
 } from "../site/analytical_projection.mjs";
 import {
-  attachInvestigationComparisonPopulation,
-  investigationComparisonPopulation,
   storySignalInvestigationItem,
 } from "../site/investigation_comparative_signal.mjs";
 import {
@@ -23,10 +21,12 @@ import {
   RESEARCH_COMPARE_SURFACES,
   attachAnalyticalComparisonPopulation,
   attachComparisonPopulation,
+  attachInvestigationComparisonPopulation,
   comparisonPopulation,
   comparisonPopulationFromAdmitted,
   comparisonUnitHref,
   comparisonUnitSwitch,
+  investigationComparisonPopulation,
   preserveResearchCompareQuery,
   renderComparisonPopulationView,
   researchCompareFromSearch,

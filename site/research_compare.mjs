@@ -23,6 +23,8 @@
  * publisher; the caller hands in the population and the display context.
  */
 
+import { normalizeInvestigationComparativeSignal } from "./investigation_comparative_signal.mjs";
+
 export const RESEARCH_COMPARE_SCHEMA = "cityscroll.research_compare.v1";
 export const COMPARISON_POPULATION_SCHEMA = "cityscroll.comparison_population.v1";
 
@@ -658,4 +660,30 @@ export function preserveAnalyticalCompareQuery(source, target, { filterKeys = []
 /** Attach a population to an analytical drill-through payload. */
 export function attachAnalyticalComparisonPopulation(payload, population) {
   return attachComparisonPopulation(payload, population, { surface: "analytical_read" });
+}
+
+/**
+ * Project the inspectable reference population for an admitted Investigation
+ * signal. Held or unpublished inputs return unavailable and never invent peers.
+ */
+export function investigationComparisonPopulation(item, options = {}) {
+  const normalized = normalizeInvestigationComparativeSignal(item);
+  if (!normalized) {
+    return comparisonPopulationFromAdmitted(item, options);
+  }
+  return comparisonPopulationFromAdmitted(normalized, {
+    peer_set_href: normalized.peer_set_href,
+    ...options,
+  });
+}
+
+/** Attach the population to an Investigation payload without changing existing fields. */
+export function attachInvestigationComparisonPopulation(payload, item, options = {}) {
+  const population = investigationComparisonPopulation(item, options);
+  return attachComparisonPopulation(payload, population, { surface: "investigation_signal" });
+}
+
+/** Render the population section for an Investigation drill-through. */
+export function renderInvestigationComparisonPopulation(item, options = {}) {
+  return renderComparisonPopulationView(investigationComparisonPopulation(item, options), options);
 }
