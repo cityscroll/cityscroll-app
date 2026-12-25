@@ -531,8 +531,12 @@ def _javascript_strings(source: str) -> Iterable[tuple[str, int]]:
         # A quote inside a regular-expression literal or an apostrophe in a
         # non-string token is not user-facing copy. Valid string starts occur
         # after expression punctuation or a small set of statement keywords.
-        prefix = source[:i].rstrip()
-        starts_after_word = bool(re.search(r"(?:return|throw|yield|case)\s*$", prefix))
+        # Walk back over whitespace in place. Copying and re-searching the whole
+        # file prefix for every quote made the scan quadratic in file size.
+        end = i
+        while end and source[end - 1].isspace():
+            end -= 1
+        starts_after_word = source.endswith(("return", "throw", "yield", "case"), 0, end)
         starts_after_punctuation = previous_significant in "=([{,:;!?&|+*-~<>"
         if not (starts_after_word or starts_after_punctuation or not previous_significant):
             i += 1
