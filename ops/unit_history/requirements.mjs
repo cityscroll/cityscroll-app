@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,6 +9,11 @@ import {
   historicalTreeBlobs,
   localObjectIds,
 } from "./git_history.mjs";
+import {
+  assignSiteNodeShards,
+  listSiteNodeTestFiles,
+  loadSiteNodeShardWeights,
+} from "../../tools/site_node_shards.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 export const REQUIREMENTS_RELATIVE = "ops/unit_history/requirements.json";
@@ -48,11 +53,8 @@ export function loadHistoryRequirements(root = ROOT) {
 }
 
 function shardTestFiles(root, shard, shardCount) {
-  const files = readdirSync(join(root, "test"))
-    .filter((name) => name.endsWith(".test.mjs"))
-    .map((name) => `test/${name}`)
-    .sort();
-  return new Set(files.filter((_, index) => index % shardCount === shard - 1));
+  const shards = assignSiteNodeShards(listSiteNodeTestFiles(root), loadSiteNodeShardWeights(), shardCount);
+  return new Set(shards[shard - 1]?.files);
 }
 
 function selectEntries(root, document, { family, shard, shardCount }) {

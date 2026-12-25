@@ -8302,6 +8302,104 @@
       "evidence_digest": "f4a2b6d3a13113f73a5d35b9e463f5db3bc986d4c037326fd7ef8c78509ba473",
       "expires_at": "2027-12-31",
       "code_digest": "9c372366822d74da55b2106a678a14680458e89178850f60a4f4c408ca640015"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/site_node_shards.mjs",
+      "symbol": "listSiteNodeTestFiles",
+      "owner": "cityscroll-engineering",
+      "input_scale": {
+        "max_files": 3000,
+        "unit": "site test files split in one CI job"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Lists one test directory and sorts the names, so CI and the history prefetch see the same order.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "70e4327ea469ccbfef501ff42b57b14592678a1d0a065eaf4348cc4381e56225",
+          "revisions": {
+            "candidate": "duration-weighted unit shards"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 50,
+            "unit": "MiB"
+          },
+          "samples": [
+            3.699,
+            6.751,
+            3.261,
+            3.654,
+            4.224
+          ],
+          "median": 3.699
+        }
+      },
+      "evidence_digest": "5e650e08e8b13c6e5c65bd56c314729ef9c175e479f9fbddaafd6d30015504c0",
+      "code_digest": "28838ae86265242d31c0bb1e1823cb7b77e3fbf7ee8a69687296b99ab0bac8b9",
+      "recheck_trigger": {
+        "metric": "site test files",
+        "threshold": 3000,
+        "action": "Measure again when the test directory exceeds this count."
+      }
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/site_node_shards.mjs",
+      "symbol": "assignSiteNodeShards",
+      "owner": "cityscroll-engineering",
+      "input_scale": {
+        "max_files": 3000,
+        "unit": "site test files split in one CI job"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Places each test file once on one of a few CI shards. Timed with 3,000 files and six shards, about twice the current file count.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "a928122e171194343dd57fcc219f8b1a10303f4393c6b6c639b864926772bd4a",
+          "revisions": {
+            "candidate": "duration-weighted unit shards"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 55,
+            "unit": "MiB"
+          },
+          "samples": [
+            3.387,
+            1.879,
+            1.66,
+            1.565,
+            1.739
+          ],
+          "median": 1.739
+        }
+      },
+      "evidence_digest": "490f2d539dd63bba308adf7eac0720de494b93d48b0880d76023fc258e527d36",
+      "code_digest": "78b66ab75739dc2c4210ffbd48bf8eec478bd07dadbdb3a8125039884cc2ae7e",
+      "recheck_trigger": {
+        "metric": "site test files",
+        "threshold": 3000,
+        "action": "Measure again when the test directory exceeds this count."
+      }
     }
   ]
 }

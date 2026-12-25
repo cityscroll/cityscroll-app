@@ -895,17 +895,12 @@ jobs:
           CS10_SKIP_LIVE_CANARY: "true"
         # Scoped to test/ — a bare `node --test` also recurses into worker/test/,
         # which needs worker/node_modules (installed in the next step).
-        # Sharded 4 ways deterministically (mirroring time-travel.yml) to cut
-        # single-runner wall time from ~16m to ~4m on both PR and merge-queue CI.
+        # Split deterministically across the matrix shards by measured file duration,
+        # leaving room on shard 1 for the extra gates that only it runs.
         run: |
           set -euo pipefail
           mapfile -t test_files < <(printf '%s\n' test/*.test.mjs | sort)
-          shard_files=()
-          for index in "${!test_files[@]}"; do
-            if (( index % ${{ matrix.shard_count }} == ${{ matrix.shard }} - 1 )); then
-              shard_files+=("${test_files[$index]}")
-            fi
-          done
+          mapfile -t shard_files < <(node tools/site_node_shards.mjs --shard ${{ matrix.shard }} --shard-count ${{ matrix.shard_count }})
           if (( ${#shard_files[@]} == 0 )); then
             echo "site-node shard ${{ matrix.shard }}/${{ matrix.shard_count }} selected no test files" >&2
             exit 1
