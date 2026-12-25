@@ -62,5 +62,3 @@ if (root) {
   observer.observe(root, { childList: true, subtree: true });
   paint(root);
 }
-
-export { paint as paintEntityIdentityReport, profileDescriptor as entityProfileDescriptor };

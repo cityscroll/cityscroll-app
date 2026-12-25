@@ -8,7 +8,7 @@
 
 import { corsHeaders, isAllowedRequestOrigin } from "./lib/cors.mjs";
 import { handleDataPlaneRequest } from "./lib/data_plane_origin.mjs";
-import { openOrganizationIndex, searchOrganizations, searchByFacets, entriesFor, ordinalForStem, parseEntityRef, LIMITS } from "../../site/organization_search.mjs";
+import { openOrganizationIndex, searchOrganizations, searchByFacets, entriesFor, ordinalForStem, parseEntityRef } from "../../site/organization_search.mjs";
 import { assembleOrganizationRecord } from "../../site/organization_record.mjs";
 import { MANIFEST_PATH } from "../../site/organization_index_contract.mjs";
 import { openSbsDirectory, getByAccount, shardPathsForAccounts } from "../../site/sbs_certified_business_lookup.mjs";
@@ -95,7 +95,7 @@ async function committedStateLookup(readFile) {
 }
 
 /** GET /organization-search?q=...&limit=  or  ?programme=&naics6=&naics_sector=&nigp=&borough=&zip= */
-export async function handleOrganizationSearch(request, env = {}, { readFile = env.ORGANIZATION_INDEX_READER || dataPlaneAwareReader(env), nowMs } = {}) {
+export async function handleOrganizationSearch(request, env = {}, { readFile = dataPlaneAwareReader(env), nowMs } = {}) {
   const origin = request.headers.get("Origin") || "";
   const cors = corsHeaders(origin, env, { methods: "GET, OPTIONS" });
   if (!isAllowedRequestOrigin(origin, env)) return json({ ok: false, reason: "origin" }, 403, cors);
@@ -181,7 +181,7 @@ async function registersFor(readFile, entry) {
  * GET /vendor-profile?ref=org:{stem}[#{kind}:{id}] -> cityscroll.organization_record.v1.
  * storedVendorProfile(stem) is the existing KV read of worker/src/vendor_profile.mjs.
  */
-export async function handleOrganizationRecord(request, env = {}, { readFile = env.ORGANIZATION_INDEX_READER || dataPlaneAwareReader(env), nowMs, cors = {}, storedVendorProfile } = {}) {
+export async function handleOrganizationRecord(request, env = {}, { readFile = dataPlaneAwareReader(env), nowMs, cors = {}, storedVendorProfile } = {}) {
   const ref = new URL(request.url).searchParams.get("ref") || "";
   const opened = await organizationIndex(readFile, nowMs);
   const entry = await entryForRef(opened, ref);
@@ -195,5 +195,3 @@ export async function handleOrganizationRecord(request, env = {}, { readFile = e
   const status = STATUS_HTTP[body.status] ?? 500;
   return json(body, status, { ...cors, "Cache-Control": status === 200 ? "public, max-age=300" : "no-store" });
 }
-
-export { LIMITS as ORGANIZATION_SEARCH_LIMITS };

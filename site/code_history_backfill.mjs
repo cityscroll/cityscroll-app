@@ -752,5 +752,3 @@ export function provisionHistoricalChanges(provisionId, lookup = backfillReadMod
   const rows = lookup?.changes?.[provisionId];
   return Array.isArray(rows) ? rows : [];
 }
-
-export { backfillReadModel as CODE_HISTORY_BACKFILL };
