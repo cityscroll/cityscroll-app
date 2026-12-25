@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { GENERATED_ARTIFACT_CHECK_RECEIPT_SCHEMA } from "./lib/generated_artifact_check_receipt.mjs";
 import { LOOKUP_TAIL_PIN as DEFAULT_PIN, LOOKUP_TAIL_RECEIPT as DEFAULT_RECEIPT } from "./lib/release_input_paths.mjs";
 
 export { DEFAULT_PIN, DEFAULT_RECEIPT };
@@ -106,6 +107,26 @@ function ensureBaseline(root, baselineDir, relativePath, bytes, digest) {
   writeBytes(root, join(baselineDir, relativePath), bytes);
 }
 
+// A generator's check receipt lists every output it wrote with its digest. A
+// receipt that is missing, unreadable or of another kind vouches for nothing.
+function generatedOutputDigests(root, receiptPath) {
+  const digests = new Map();
+  if (!receiptPath) return digests;
+  let receipt;
+  try {
+    receipt = JSON.parse(readFileSync(resolve(root, receiptPath), "utf8"));
+  } catch {
+    return digests;
+  }
+  if (receipt?.schema !== GENERATED_ARTIFACT_CHECK_RECEIPT_SCHEMA || !Array.isArray(receipt.outputs)) return digests;
+  for (const output of receipt.outputs) {
+    if (typeof output?.path === "string" && /^[a-f0-9]{64}$/.test(String(output.sha256 || ""))) {
+      digests.set(output.path, output.sha256);
+    }
+  }
+  return digests;
+}
+
 async function readPinnedFile(fetchImpl, origin, dataset, file) {
   const path = assertSafeRepoPath(file.path);
   const expected = String(file.sha256 || "");
@@ -142,13 +163,25 @@ export async function hydrateLookupTailRelease({
   fixtureRoot = FIXTURE_ROOT,
   overlaySiteDir = "",
   datasetId = null,
+  keepGeneratedReceipt = "",
 } = {}) {
   if (!root) throw usageError("source dir is required");
   if (!fixtures && !disposableTree) {
     throw usageError("hydrate_lookup_tail_release requires --disposable-tree (it replaces checkout bytes)");
   }
   if (fixtures && datasetId) throw usageError("--dataset requires a release pin");
+  if (keepGeneratedReceipt && fixtures) throw usageError("--keep-generated requires a release pin");
+  if (keepGeneratedReceipt && overlaySiteDir) {
+    throw usageError("--keep-generated cannot be combined with --overlay-site-dir (an overlay carries release bytes)");
+  }
   const placed = [];
+  // Some pinned paths are also outputs a build regenerates from its own inputs.
+  // When the caller names that generator's check receipt, bytes on disk that
+  // match the receipt stay in place, so the generator's own check can accept
+  // them. The caller's check still decides whether they are current, and
+  // rewrites them if not. Any other bytes are replaced by the release.
+  const generated = generatedOutputDigests(root, keepGeneratedReceipt);
+  const kept = [];
   if (fixtures) {
     const manifestPath = join(resolve(root, fixtureRoot), "fixture-manifest.json");
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
@@ -180,7 +213,8 @@ export async function hydrateLookupTailRelease({
         const dest = join(root, path);
         if (existsSync(dest)) {
           const local = readFileSync(dest);
-          if (/^[a-f0-9]{64}$/.test(expected) && local.length === file.bytes && sha256(local) === expected) {
+          const localDigest = sha256(local);
+          if (/^[a-f0-9]{64}$/.test(expected) && local.length === file.bytes && localDigest === expected) {
             placed.push({
               path,
               bytes: local,
@@ -189,6 +223,10 @@ export async function hydrateLookupTailRelease({
               source: "local",
               sha256: expected,
             });
+            continue;
+          }
+          if (generated.get(path) === localDigest) {
+            kept.push({ path, dataset_id: dataset.dataset_id, release_id: dataset.release_id });
             continue;
           }
         }
@@ -229,6 +267,21 @@ export async function hydrateLookupTailRelease({
     sources,
     datasets: [...byDataset.values()],
   };
+  // Kept files are not release bytes, so they are counted apart from the
+  // files and datasets this run placed from the pin.
+  if (keepGeneratedReceipt) {
+    const keptByDataset = new Map();
+    for (const file of kept) {
+      const row = keptByDataset.get(file.dataset_id) || { dataset_id: file.dataset_id, release_id: file.release_id, file_count: 0 };
+      row.file_count += 1;
+      keptByDataset.set(file.dataset_id, row);
+    }
+    receipt.kept_generated = {
+      receipt: keepGeneratedReceipt,
+      file_count: kept.length,
+      datasets: [...keptByDataset.values()],
+    };
+  }
   const receiptPath = join(root, receiptOut);
   mkdirSync(dirname(receiptPath), { recursive: true });
   writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`);
@@ -248,9 +301,11 @@ function parseArgs(argv) {
     else if (token === "--receipt-out") args.receiptOut = argv[++i];
     else if (token === "--fixture-root") args.fixtureRoot = argv[++i];
     else if (token === "--overlay-site-dir") args.overlaySiteDir = argv[++i];
+    else if (token === "--keep-generated") args.keepGeneratedReceipt = argv[++i] || "";
     else throw usageError(`unknown argument: ${token}`);
   }
   if (args.datasetId === "") throw usageError("--dataset requires a dataset id");
+  if (args.keepGeneratedReceipt === "") throw usageError("--keep-generated requires a check receipt path");
   return args;
 }
 
@@ -267,8 +322,10 @@ async function main(argv = process.argv.slice(2)) {
     fixtureRoot: args.fixtureRoot || FIXTURE_ROOT,
     overlaySiteDir: args.overlaySiteDir || "",
     datasetId: args.datasetId,
+    keepGeneratedReceipt: args.keepGeneratedReceipt || "",
   });
-  console.log(`lookup-tail release hydration: ${receipt.mode} files=${receipt.file_count} bytes=${receipt.bytes}`);
+  const kept = receipt.kept_generated ? ` kept-generated=${receipt.kept_generated.file_count}` : "";
+  console.log(`lookup-tail release hydration: ${receipt.mode} files=${receipt.file_count} bytes=${receipt.bytes}${kept}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
