@@ -184,3 +184,18 @@ test("open contracts are left alone on a night they are not due", () => {
     assert.deepEqual(branches, ["refs/heads/main"]);
   });
 });
+
+test("open contracts hydration runs before staffing-exams refresh so lookup_tail cannot clobber fresh exam sources", () => {
+  publish({ due: ["contracts-open", "staffing-exams"], pinsCurrent: true }, ({ result, rows }) => {
+    assert.equal(result.status, 0, result.stderr);
+    const openIdx = rows.findIndex(({ tool, args }) =>
+      tool === "first_class_refresh" && !args.includes("--list-due")
+      && args[args.indexOf("--datasets") + 1] === "contracts-open");
+    const staffingIdx = rows.findIndex(({ tool, args }) =>
+      tool === "first_class_refresh" && !args.includes("--list-due")
+      && args[args.indexOf("--datasets") + 1] === "staffing-exams");
+    assert.ok(openIdx >= 0, "contracts-open refresh did not run");
+    assert.ok(staffingIdx >= 0, "staffing-exams refresh did not run");
+    assert.ok(openIdx < staffingIdx, `contracts-open (idx ${openIdx}) must run before staffing-exams (idx ${staffingIdx})`);
+  });
+});

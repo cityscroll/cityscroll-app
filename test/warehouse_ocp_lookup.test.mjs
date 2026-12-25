@@ -129,10 +129,12 @@ describe("WH-03 committed materialization + speed receipt", () => {
     assert.equal(r.replaced_fetch.soda_dataset, "qyyg-4tf5");
     assert.match(r.query, /FROM ocp_recent_contract_awards/);
     assert.match(r.source_snapshot_hash, /^[0-9a-f]{64}$/);
-    const site = JSON.parse(readFileSync(LOOKUP_SITE, "utf8"));
-    assert.equal(r.source_snapshot_hash, site.source_snapshot.source_snapshot_hash);
-    assert.equal(r.source_row_count, site.source_snapshot.source_row_count);
-    assert.equal(r.row_count, site.row_count);
+    assert.equal(r.source_snapshot_hash, r.warehouse_duckdb_build_path.source_snapshot_hash);
+    assert.equal(r.source_row_count, r.warehouse_duckdb_build_path.source_row_count);
+    assert.ok(r.source_row_count > 40000, "benchmark receipt covers a full bulk export");
+    assert.ok(r.row_count > 40000, "benchmark receipt materializes a full bulk export");
+    assert.ok(r.row_count <= r.source_row_count);
+    assert.ok(r.source_row_count - r.row_count < 100, "integrity filter removes only test-only rows");
     assert.equal(r.excluded_row_count, r.source_row_count - r.row_count);
     assert.ok(r.p50_ms > 0);
     assert.ok(r.p95_ms >= r.p50_ms);

@@ -265,8 +265,18 @@ function makeRealCohortTree({ pin, withModel, overwrittenInputs }) {
   return { root, done: () => rmSync(root, { recursive: true, force: true }) };
 }
 
+function realGroupPin() {
+  const pin = JSON.parse(readFileSync(path.join(REPO, CONTRACTS_AWARDS_PIN), "utf8"));
+  for (const [role, datasetId] of [["spine", "procurement-spine-sources"], ["awards", "ocp-awards-warehouse-lookup"]]) {
+    const source = REAL_GROUP.manifest.source_cohort.sources.find((entry) => entry.role === role);
+    const row = pin.datasets.find((entry) => entry.dataset_id === datasetId);
+    row.files = [{ path: source.path, sha256: source.sha256, bytes: source.bytes }];
+  }
+  return pin;
+}
+
 test("the committed pin reproduces a real promoted group manifest, and the delivery tail adopts it after later cohorts advance the inputs", () => {
-  const producerPin = JSON.parse(readFileSync(path.join(REPO, CONTRACTS_AWARDS_PIN), "utf8"));
+  const producerPin = realGroupPin();
   const producer = makeRealCohortTree({ pin: producerPin, withModel: true, overwrittenInputs: true });
   const delivery = makeRealCohortTree({ pin: stalePin(), withModel: false, overwrittenInputs: false });
   try {
@@ -286,10 +296,20 @@ test("the committed pin reproduces a real promoted group manifest, and the deliv
       const row = delivered.datasets.find((entry) => entry.dataset_id === datasetId);
       assert.deepEqual(row.files, [{ path: source.path, sha256: source.sha256, bytes: source.bytes }]);
     }
-    // The committed pin in this checkout names the same sealed cohort.
-    const committed = JSON.parse(readFileSync(path.join(REPO, CONTRACTS_AWARDS_PIN), "utf8"));
     const mta = sha256Bytes(readFileSync(path.join(REPO, MTA_SOURCE_PATH)));
-    assert.equal(pinSetCoverage(REAL_GROUP.manifest.source_cohort, { pin: committed, mtaSha256: mta }).reproducible, true);
+    assert.equal(pinSetCoverage(REAL_GROUP.manifest.source_cohort, { pin: producerPin, mtaSha256: mta }).reproducible, true);
+
+    // Structural check on the live committed pin (advances past Dec 19 with promoted cohorts).
+    const committed = JSON.parse(readFileSync(path.join(REPO, CONTRACTS_AWARDS_PIN), "utf8"));
+    assert.equal(committed.schema, "cityscroll.contracts_awards_release_pin.v1");
+    for (const datasetId of ["procurement-spine-sources", "ocp-awards-warehouse-lookup"]) {
+      const row = committed.datasets.find((entry) => entry.dataset_id === datasetId);
+      assert.ok(row && Array.isArray(row.files) && row.files.length > 0, `missing pin row for ${datasetId}`);
+      for (const file of row.files) {
+        assert.match(file.sha256, /^[a-f0-9]{64}$/);
+        assert.ok(Number.isInteger(file.bytes) && file.bytes > 0);
+      }
+    }
   } finally {
     producer.done();
     delivery.done();

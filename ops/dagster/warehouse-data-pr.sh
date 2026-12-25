@@ -86,15 +86,23 @@ fi
 # when the producer's pin reproduces its own sealed model; otherwise the prior
 # pin stays and the newest group that matches it remains the reproducible one.
 procurement_input_pin=ops/first-class-refresh/contracts-awards-release-pin.json
+pinned_replay_input_pin=test/pinned-replay/input-pin.json
 if [ -f "$source_checkout/tools/refresh_procurement_input_pins.mjs" ] \
     && [ -f "$source_checkout/site/data/shared_procurement_read_model.json" ]; then
   if "$node" "$source_checkout/tools/refresh_procurement_input_pins.mjs" --adopt \
       --source-root "$source_checkout" --worktree "$PWD" \
-      && "$node" tools/hydrate_contracts_awards_release.mjs --disposable-tree; then
+      && "$node" tools/hydrate_contracts_awards_release.mjs --disposable-tree \
+      && { [ ! -f tools/pinned_replay.mjs ] || "$node" tools/pinned_replay.mjs --write-input-pin; }; then
     git add -u -- "$procurement_input_pin"
+    if [ -f "$pinned_replay_input_pin" ]; then
+      git add -u -- "$pinned_replay_input_pin"
+    fi
   else
     echo "The procurement input pin was not advanced. Retaining the prior pin." >&2
     git checkout --quiet -- "$procurement_input_pin"
+    if [ -f "$pinned_replay_input_pin" ]; then
+      git checkout --quiet -- "$pinned_replay_input_pin"
+    fi
   fi
 fi
 
@@ -276,14 +284,6 @@ stage_complete "$agency_receipt" "$agency" \
   warehouse/receipts/proof/checkbook_contracts_population_latest.json \
   site/data/procurement_evidence_capabilities.json \
   site/data/source_health_observations.json
-# Retained staffing exams are acquired from the live publisher here because the
-# hosted rail keeps the pinned release and the catalog pass skips the dataset.
-# The retained-pin step below publishes the refreshed artifact and its source
-# snapshots together, advancing both pin rows before the read models rebuild.
-staffing_receipt=.artifacts/warehouse-staffing-exams-refresh.json
-refresh "$staffing" "$staffing_receipt"
-stage_complete "$staffing_receipt" "$staffing" site/data/exam_sources
-
 # The hosted refresh acquires open contracts every day and puts them back,
 # because the pinned agency constellation is built from them and only this rail
 # can publish a release. They are acquired here instead. The acquisition
@@ -292,6 +292,11 @@ stage_complete "$staffing_receipt" "$staffing" site/data/exam_sources
 # publishes it, and the held-input step after that refuses the commit unless
 # the pin names the rebuilt bytes. A failed acquisition keeps the previous
 # open contracts and snapshot.
+#
+# Run this before staffing-exams because hydrate_r2_inputs.mjs re-hydrates
+# lookup_tail, which owns exam source snapshots and the derived exam artifact;
+# running it after staffing-exams would clobber the freshly acquired exam sources
+# before the read-model rebuild runs.
 if due_id "$open" <<< "$due"; then
   open_receipt=.artifacts/warehouse-open-contracts-refresh.json
   # The snapshot and document builders that follow the acquisition read pinned
@@ -317,6 +322,15 @@ if due_id "$open" <<< "$due"; then
     echo "The pinned inputs could not be restored before the open contracts refresh. Retaining the prior generation." >&2
   fi
 fi
+
+# Retained staffing exams are acquired from the live publisher here because the
+# hosted rail keeps the pinned release and the catalog pass skips the dataset.
+# The retained-pin step below publishes the refreshed artifact and its source
+# snapshots together, advancing both pin rows before the read models rebuild.
+# Must follow the last full hydrate_r2_inputs.mjs --disposable-tree above.
+staffing_receipt=.artifacts/warehouse-staffing-exams-refresh.json
+refresh "$staffing" "$staffing_receipt"
+stage_complete "$staffing_receipt" "$staffing" site/data/exam_sources
 
 # Rules roll on a daily window. District activity is a pinned release built
 # from that snapshot. Publish the rebuilt activity and advance its pin before
