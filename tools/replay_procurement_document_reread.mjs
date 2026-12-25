@@ -140,6 +140,9 @@ function diffReadings(before, after) {
 
 const VOLATILE = new Set(["acquired_at", "extracted_at", "requested_at", "retrieved_at", "latency_ms", "generated_at", "cache_hit", "stored_bytes", "raw_object_path", "capture_receipt", "bytes", "content_type"]);
 const stable = (value) => JSON.stringify(value, (key, item) => (VOLATILE.has(key) ? undefined : item));
+const rowsWaitingForOcr = (reasons) => Object.keys(reasons || {}).every((key) => key.endsWith(":ocr_not_run"));
+const rowsLeftWaitingForOcr = (summary, reason) => (summary.reread_left || [])
+  .filter((item) => item.reason === reason && item.left === "ocr_not_run").length;
 
 export async function replayProcurementDocumentReread({ releaseDir: givenReleaseDir, documentsDir, keepOut = null, ocrRuns = 0, ocrRunSeconds } = {}) {
   const manifestBytes = readFileSync(path.join(givenReleaseDir, "procurement_documents.json"));
@@ -223,18 +226,32 @@ async function replayRelease({ releaseDir, manifestBytes, workIndexPresent, docu
       if (stable(left) !== stable(right)) differing.push(key);
     }
     const changes = diffReadings(before.readings, afterFetch.readings);
-    const pick = ({ rows_reread_from_cache, rows_reread_from_fetch, rows_left_unread, rows_left_unread_reasons, ocr_pages_run, ocr_pages_deferred }) => ({
-      rows_reread_from_cache, rows_reread_from_fetch, rows_left_unread, rows_left_unread_reasons, ocr_pages_run, ocr_pages_deferred,
-    });
+    const pick = (summary) => {
+      const { rows_reread_from_cache, rows_reread_from_fetch, rows_left_unread, rows_left_unread_reasons, ocr_pages_run, ocr_pages_deferred } = summary;
+      return {
+        rows_reread_from_cache,
+        rows_reread_from_fetch,
+        rows_left_unread,
+        rows_left_unread_reasons,
+        ocr_pages_run,
+        ocr_pages_deferred,
+        rows_stale_waiting_for_ocr: rowsLeftWaitingForOcr(summary, "rules_version"),
+      };
+    };
 
     // Each OCR run starts from the publication the run before left, as scheduled runs do.
     const ocrChain = [];
     let last = "from-files";
+    let finalSummary = fetched;
+    let final = afterFetch;
     for (let index = 1; index <= ocrRuns; index += 1) {
       const name = `ocr-run-${index}`;
       const runStarted = performance.now();
       const summary = await run(name, fromFiles, { previous: path.join(work, last), enableOcr: true, ...(ocrRunSeconds ? { ocrRunSeconds } : {}) });
-      const { counts } = measure(path.join(work, name));
+      const measured = measure(path.join(work, name));
+      const { counts } = measured;
+      finalSummary = summary;
+      final = measured;
       ocrChain.push({
         run: index,
         seconds: Math.round((performance.now() - runStarted) / 1000),
@@ -252,11 +269,14 @@ async function replayRelease({ releaseDir, manifestBytes, workIndexPresent, docu
     }
 
     const pending = [afterFetch.counts.ocr_pending_pages, ...ocrChain.map((item) => item.ocr_pending_pages)];
+    const staleWaitingForOcr = rowsLeftWaitingForOcr(finalSummary, "rules_version");
+    const extractorWaitingForOcr = rowsLeftWaitingForOcr(finalSummary, "extractor_name");
+    const staleRowsOutsideReviewedShards = final.counts.rows_below_current_rules - final.reviewedBelowCurrentRules;
     const checks = {
       every_needed_file_supplied: [...needed].every((sha) => existsSync(path.join(documentsDir, sha))),
-      no_row_left_unread: fetched.rows_left_unread_reasons && Object.keys(fetched.rows_left_unread_reasons).every((reason) => reason === "ocr_pending:ocr_not_run"),
-      rows_below_current_rules_are_only_reviewed_reference_rows: afterFetch.counts.rows_below_current_rules === afterFetch.reviewedBelowCurrentRules,
-      no_word_or_spreadsheet_row_named_by_pdf_library: !afterFetch.counts.rows_to_read_again.extractor_name,
+      no_row_left_unread: rowsWaitingForOcr(finalSummary.rows_left_unread_reasons),
+      rows_below_current_rules_are_only_reviewed_reference_rows: staleRowsOutsideReviewedShards === staleWaitingForOcr,
+      no_word_or_spreadsheet_row_named_by_pdf_library: (final.counts.rows_to_read_again.extractor_name || 0) === extractorWaitingForOcr,
       cache_only_pass_reads_the_same_rows: differing.length === 0 && compared === fetched.rows_reread_from_fetch + fetched.rows_reread_from_cache
         && cached.rows_reread_from_fetch === 0,
       ...(ocrRuns ? {

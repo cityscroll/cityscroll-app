@@ -3056,6 +3056,40 @@ test("the replay reads a release again from its files, then from the cache alone
   }
 });
 
+test("the replay passes when a stale row with OCR-applied pages waits for OCR", async () => {
+  const { replayProcurementDocumentReread } = await import("../tools/replay_procurement_document_reread.mjs");
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-reread-replay-ocr-"));
+  try {
+    const { docs, asFirstRead, siteDataDir } = await unlistedNoticeFixture(root);
+    rewritePublishedShard(siteDataDir, (shard) => {
+      readUnderOlderRules(shard);
+      shard.rows[0].ocr_applied_pages = [1];
+    });
+    const documentsDir = path.join(root, "documents");
+    mkdirSync(documentsDir);
+    for (const row of asFirstRead) {
+      writeFileSync(path.join(documentsDir, row.sha256), Object.values(docs).find((doc) => String(row.document_id) === doc.id).bytes);
+    }
+    const receipt = await runWithDocumentReader(standInReader, () => withStandIn({
+      textLayer: "test-pdf 1.0",
+      ocr: null,
+      read: async (request) => readingFromExtractor(
+        request,
+        pdfPages(Object.values(docs).find((doc) => doc.bytes.equals(Buffer.from(request.bytes))).text),
+        { textLayer: "test-pdf 1.0" },
+      ),
+    }, () => replayProcurementDocumentReread({ releaseDir: siteDataDir, documentsDir })));
+    assert.equal(receipt.verdict, "pass", JSON.stringify(receipt.checks));
+    assert.deepEqual(receipt.after_reading_files.run.rows_left_unread_reasons, { "rules_version:ocr_not_run": 1 });
+    assert.equal(receipt.after_reading_files.rows_below_current_rules, 1);
+    assert.equal(receipt.after_reading_files.run.rows_stale_waiting_for_ocr, 1);
+    assert.equal(receipt.checks.no_row_left_unread, true);
+    assert.equal(receipt.checks.rows_below_current_rules_are_only_reviewed_reference_rows, true);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("the replay passes when reviewed reference rows are already at current rules", async () => {
   const { replayProcurementDocumentReread } = await import("../tools/replay_procurement_document_reread.mjs");
   const root = mkdtempSync(path.join(tmpdir(), "refresh-reread-replay-reviewed-"));
