@@ -2957,6 +2957,7 @@ test("the replay reads a release again from its files, then from the cache alone
     const short = await replay();
     assert.equal(short.verdict, "fail");
     assert.deepEqual([short.checks.every_needed_file_supplied, short.after_reading_files.rows_below_current_rules], [false, 1]);
+    assert.equal(short.checks.rows_below_current_rules_are_only_reviewed_reference_rows, false);
 
     // A pending row left for any reason other than OCR not running fails the check.
     writeFileSync(path.join(documentsDir, "not-a-sha"), "");
@@ -2969,6 +2970,37 @@ test("the replay reads a release again from its files, then from the cache alone
     assert.equal(pending.verdict, "fail");
     assert.equal(pending.checks.no_row_left_unread, false);
     assert.deepEqual(pending.after_reading_files.run.rows_left_unread_reasons, { "ocr_pending:no_recorded_hash": 1 });
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("the replay passes when reviewed reference rows are already at current rules", async () => {
+  const { replayProcurementDocumentReread } = await import("../tools/replay_procurement_document_reread.mjs");
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-reread-replay-reviewed-"));
+  try {
+    const { docs, asFirstRead, siteDataDir } = await unlistedNoticeFixture(root);
+    const documentsDir = path.join(root, "documents");
+    mkdirSync(documentsDir);
+    for (const row of asFirstRead) {
+      writeFileSync(path.join(documentsDir, row.sha256), Object.values(docs).find((doc) => String(row.document_id) === doc.id).bytes);
+    }
+    rewritePublishedShard(siteDataDir, (shard) => {
+      delete shard.observation;
+      for (const row of shard.rows) row.extraction_key.rules_version = NAVIGATOR_DOCUMENT_FACTS_VERSION;
+    });
+    const receipt = await runWithDocumentReader(standInReader, () => withStandIn({
+      textLayer: "test-pdf 1.0",
+      ocr: null,
+      read: async (request) => readingFromExtractor(
+        request,
+        pdfPages(Object.values(docs).find((doc) => doc.bytes.equals(Buffer.from(request.bytes))).text),
+        { textLayer: "test-pdf 1.0" },
+      ),
+    }, () => replayProcurementDocumentReread({ releaseDir: siteDataDir, documentsDir })));
+    assert.equal(receipt.before.rows_below_current_rules, 0);
+    assert.equal(receipt.checks.rows_below_current_rules_are_only_reviewed_reference_rows, true);
+    assert.equal(receipt.verdict, "pass", JSON.stringify(receipt.checks));
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

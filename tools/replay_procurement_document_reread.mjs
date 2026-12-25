@@ -64,6 +64,8 @@ function measure(siteDataDir) {
   const readings = new Map();
   let rows = 0;
   let reviewedRows = 0;
+  let reviewedBelowCurrentRules = 0;
+  const currentRules = NAVIGATOR_DOCUMENT_FACTS_VERSION.split(".").at(-1);
   let facts = 0;
   let events = 0;
   let ocrPending = 0;
@@ -76,8 +78,10 @@ function measure(siteDataDir) {
       count(rulesVersions, version);
       count(extractors, `${row.file_kind ?? "pdf"}: ${row.extraction_key?.extractor}`);
       // A shard without an observation is a reviewed reference shard; the rules do not write it.
-      if (!shard.observation) reviewedRows += 1;
-      else {
+      if (!shard.observation) {
+        reviewedRows += 1;
+        if (version !== currentRules) reviewedBelowCurrentRules += 1;
+      } else {
         const reason = publishedRowRereadReason(row, { rulesVersion: NAVIGATOR_DOCUMENT_FACTS_VERSION });
         if (reason) count(rereadReasons, reason);
       }
@@ -95,7 +99,7 @@ function measure(siteDataDir) {
       rows,
       rows_in_reviewed_reference_shards: reviewedRows,
       rules_versions: sorted(rulesVersions),
-      rows_below_current_rules: rows - (rulesVersions[NAVIGATOR_DOCUMENT_FACTS_VERSION.split(".").at(-1)] || 0),
+      rows_below_current_rules: rows - (rulesVersions[currentRules] || 0),
       rows_to_read_again: sorted(rereadReasons),
       extractors: sorted(extractors),
       facts,
@@ -105,6 +109,7 @@ function measure(siteDataDir) {
       ocr_pending_pages: ocrPending,
     },
     readings,
+    reviewedBelowCurrentRules,
   };
 }
 
@@ -246,12 +251,11 @@ async function replayRelease({ releaseDir, manifestBytes, workIndexPresent, docu
       cpSync(path.join(work, last), keepOut, { recursive: true });
     }
 
-    const reviewed = before.counts.rows_in_reviewed_reference_shards;
     const pending = [afterFetch.counts.ocr_pending_pages, ...ocrChain.map((item) => item.ocr_pending_pages)];
     const checks = {
       every_needed_file_supplied: [...needed].every((sha) => existsSync(path.join(documentsDir, sha))),
       no_row_left_unread: fetched.rows_left_unread_reasons && Object.keys(fetched.rows_left_unread_reasons).every((reason) => reason === "ocr_pending:ocr_not_run"),
-      rows_below_current_rules_are_only_reviewed_reference_rows: afterFetch.counts.rows_below_current_rules === reviewed,
+      rows_below_current_rules_are_only_reviewed_reference_rows: afterFetch.counts.rows_below_current_rules === afterFetch.reviewedBelowCurrentRules,
       no_word_or_spreadsheet_row_named_by_pdf_library: !afterFetch.counts.rows_to_read_again.extractor_name,
       cache_only_pass_reads_the_same_rows: differing.length === 0 && compared === fetched.rows_reread_from_fetch + fetched.rows_reread_from_cache
         && cached.rows_reread_from_fetch === 0,
