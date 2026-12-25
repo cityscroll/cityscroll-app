@@ -17,7 +17,7 @@
     "schema": "cityscroll.performance.operator_inventory.v1",
     "manifest_version": "rum-surfaces-v1",
     "registry_version": "1.0.0",
-    "registry_hash": "b85beaab9b09a8386f0ce1e02ad7a46524113e22f6543877bf52fb713f8d383a",
+    "registry_hash": "df9b69c0f7b732207338f095b5c3e0f58dcf417e3f086fb113b397ec3b1b4f8e",
     "metrics": [
       {
         "metric_id": "cls_score",
@@ -305,6 +305,39 @@
         ],
         "introduced_version": "1.0.0",
         "owner_source_path": "site/browse_view.mjs"
+      },
+      {
+        "surface_id": "browse-documents",
+        "operator_label": "Browse / Documents",
+        "kind": "surface",
+        "parent": "surface:browse",
+        "route_family": "browse-documents",
+        "architecture_container_ref": "browser_site",
+        "delivery_class": "static",
+        "applicable_metric_ids": [
+          "cls_score",
+          "content_ready_ms",
+          "fcp_ms",
+          "inp_ms",
+          "lcp_ms",
+          "ttfb_ms"
+        ],
+        "semantic_readiness": {
+          "contract_id": "page-content-ready-v1",
+          "metric_id": "content_ready_ms",
+          "terminal_result_states": [
+            "content",
+            "empty",
+            "unavailable",
+            "error"
+          ],
+          "definition": "The surface has meaningful primary content or an honest empty, unavailable, or error state. DOM presence and spinner removal alone are insufficient."
+        },
+        "lifecycle_state": "planned",
+        "aliases": [],
+        "supersedes": [],
+        "introduced_version": "1.0.0",
+        "owner_source_path": "site/document_corpus_view.mjs"
       },
       {
         "surface_id": "browse-exams",
@@ -2076,10 +2109,10 @@
   "coverage": {
     "status": "available",
     "registered": {
-      "surface_count": 41,
+      "surface_count": 42,
       "component_count": 20,
       "surfaces_by_state": {
-        "planned": 35,
+        "planned": 36,
         "instrumented": 6
       },
       "components_by_state": {

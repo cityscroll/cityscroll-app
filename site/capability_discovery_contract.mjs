@@ -78,6 +78,7 @@ export const PAGE_FAMILY_DISCOVERY = Object.freeze([
   Object.freeze({ surface_id: "following-pack", route_family: "stateful-following-pack", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "browse", route_family: "browse", disposition: "inherited_chrome", render_owner: "site/browse_view.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "browse-contracts", route_family: "browse-contracts", disposition: "inherited_chrome", render_owner: "site/browse_view.mjs", ai_entry: "mast" }),
+  Object.freeze({ surface_id: "browse-documents", route_family: "browse-documents", disposition: "inherited_chrome", render_owner: "site/browse_view.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "browse-exams", route_family: "browse-exams", disposition: "inherited_chrome", render_owner: "site/browse_view.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "browse-meetings", route_family: "browse-meetings", disposition: "inherited_chrome", render_owner: "site/browse_view.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "browse-people", route_family: "browse-people", disposition: "inherited_chrome", render_owner: "site/browse_view.mjs", ai_entry: "mast" }),

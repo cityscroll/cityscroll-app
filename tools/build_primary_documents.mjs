@@ -4,7 +4,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { BROWSE_FACETS } from "../site/browse_view.mjs";
+import { BROWSE_FACETS, BROWSE_OBJECTS, buildBrowseLanding, renderBrowseLanding } from "../site/browse_view.mjs";
+import { renderDocumentCorpusLanding } from "../site/document_corpus_view.mjs";
 import { nyNaiveTimestampToInstantMs } from "../site/resident_snapshot_queries.mjs";
 import { BROWSE_CONCEPTS } from "../site/browse_concept_view.mjs";
 import {
@@ -66,7 +67,7 @@ function output(path, content) {
 }
 
 function surfaceOutputPath(surface) {
-  return surface.canonicalRoute.replace(/^\/+|\/+$/g, "");
+  return (surface.canonicalRoute ?? surface.route).replace(/^\/+|\/+$/g, "");
 }
 
 function cityRecordMeetingRows() {
@@ -131,6 +132,34 @@ function buildSharedMeetingCatalog(meetingPayload) {
   });
   assertMeetingCoverage(sharedMeetings, cityRecordRows, cityRecordMeetings);
   return { sharedMeetings, outcomes, materialization };
+}
+
+/**
+ * The Documents route is its own static document in the Data Hub shell. It is
+ * the Browse document with an empty directory, so it carries the same slim
+ * masthead, hub context, record-type tabs and styles, with the directory
+ * swapped for the Documents landing and its own controller. The single-page
+ * app's entry is left out: it does not know this route and would replace the
+ * landing with its default view.
+ */
+export function buildDocumentCorpusDocument(shell) {
+  const surface = BROWSE_OBJECTS.documents;
+  const emptyDirectory = renderBrowseLanding(buildBrowseLanding({}, {}));
+  const base = buildBrowseLandingDocument(shell, {}, {});
+  const appEntry = '<script type="module" src="app/main.mjs"></script>';
+  const tab = `<a class="tabbtn" href="${surface.route}" data-tab="documents">`;
+  const canonical = '<link rel="canonical" href="https://cityscroll.org/browse/">';
+  for (const required of [emptyDirectory, appEntry, tab, canonical, "<title>"]) {
+    if (!base.includes(required)) throw new Error("Documents route cannot be derived from the Browse document shell");
+  }
+  return base
+    .replace(/<title>[^<]*<\/title>/, `<title>${surface.label} · Browse · CityScroll</title>`)
+    .replace(canonical, `<link rel="canonical" href="https://cityscroll.org${surface.route}">`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${surface.description}">`)
+    .replace('<body data-primary-context="browse"', '<body data-primary-context="browse" data-browse-surface="documents"')
+    .replace(tab, `<a class="tabbtn active" href="${surface.route}" data-tab="documents" aria-current="page">`)
+    .replace(appEntry, '<script type="module" src="/document_corpus_view.mjs"></script>')
+    .replace(emptyDirectory, () => renderDocumentCorpusLanding());
 }
 
 export function primaryDocumentOutputs(options = {}) {
@@ -218,6 +247,7 @@ export function primaryDocumentOutputs(options = {}) {
       ] },
     },
   })));
+  outputs.push(output(surfaceOutputPath(BROWSE_OBJECTS.documents), buildDocumentCorpusDocument(shell)));
   outputs.push(output(surfaceOutputPath(EXAMS_SURFACE), buildExamsDocument(shell, staffingExams)));
   const conceptSources = {
     people,

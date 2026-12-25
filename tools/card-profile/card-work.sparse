@@ -497,6 +497,7 @@
 /site/district_topic_index.mjs
 /site/district_weekly_digest.mjs
 /site/districts/
+/site/document_corpus_view.mjs
 /site/document_route_scroll.mjs
 /site/e_designation_digest_view.mjs
 /site/edge_summary.mjs

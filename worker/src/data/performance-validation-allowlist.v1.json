@@ -2,7 +2,7 @@
   "schema": "cityscroll.performance.worker_allowlist.v1",
   "manifest_version": "rum-surfaces-v1",
   "registry_version": "1.0.0",
-  "registry_hash": "b85beaab9b09a8386f0ce1e02ad7a46524113e22f6543877bf52fb713f8d383a",
+  "registry_hash": "df9b69c0f7b732207338f095b5c3e0f58dcf417e3f086fb113b397ec3b1b4f8e",
   "collector": {
     "collector_version": "rum-browser-v1",
     "library_name": "web-vitals",
@@ -146,6 +146,7 @@
     "assertion",
     "browse",
     "browse-contracts",
+    "browse-documents",
     "browse-exams",
     "browse-meetings",
     "browse-people",
@@ -213,6 +214,7 @@
     "assertion",
     "browse",
     "browse-contracts",
+    "browse-documents",
     "browse-exams",
     "browse-land",
     "browse-meetings",
@@ -380,6 +382,23 @@
         "browse-results"
       ],
       "lifecycle_state": "instrumented"
+    },
+    "browse-documents": {
+      "parent": "surface:browse",
+      "delivery_class": "static",
+      "applicable_metric_ids": [
+        "cls_score",
+        "content_ready_ms",
+        "fcp_ms",
+        "inp_ms",
+        "lcp_ms",
+        "ttfb_ms"
+      ],
+      "allowed_component_ids": [
+        "browse-filter-apply",
+        "browse-results"
+      ],
+      "lifecycle_state": "planned"
     },
     "browse-exams": {
       "parent": "surface:browse",
@@ -974,6 +993,7 @@
       "applicable_surface_ids": [
         "browse",
         "browse-contracts",
+        "browse-documents",
         "browse-exams",
         "browse-meetings",
         "browse-people",
@@ -996,6 +1016,7 @@
       "applicable_surface_ids": [
         "browse",
         "browse-contracts",
+        "browse-documents",
         "browse-exams",
         "browse-meetings",
         "browse-people",

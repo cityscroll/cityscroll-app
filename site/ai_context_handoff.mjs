@@ -108,6 +108,7 @@ export const PAGE_FAMILY_AI_CONTEXT = Object.freeze([
   Object.freeze({ surface_id: "assertion", handoff: "general", family: null, reason: "Assertion pages have no exact public MCP get tool." }),
   Object.freeze({ surface_id: "browse", handoff: "exact", family: "search", kind: "search_scope", tools: Object.freeze(["search_federated"]) }),
   Object.freeze({ surface_id: "browse-contracts", handoff: "exact", family: "contracts", kind: "browse_contracts", tools: Object.freeze(["browse_contracts"]) }),
+  Object.freeze({ surface_id: "browse-documents", handoff: "general", family: null, reason: "Documents page search has no exact public MCP browse tool." }),
   Object.freeze({ surface_id: "browse-exams", handoff: "unsupported", family: "exams" }),
   Object.freeze({ surface_id: "browse-meetings", handoff: "exact", family: "search", kind: "search_scope", tools: Object.freeze(["search_federated"]) }),
   Object.freeze({ surface_id: "browse-people", handoff: "exact", family: "entities", kind: "browse_organizations", tools: Object.freeze(["browse_organizations"]) }),

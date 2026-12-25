@@ -7,7 +7,7 @@ import { primaryDocumentOutputs } from "../tools/build_primary_documents.mjs";
 
 // Data Hub routes open on records. These checks read the exact documents the
 // build emits (no browser), so they also guard the no-JS first paint.
-const HUB_ROUTES = ["/now/", "/browse/", "/browse/contracts/", "/browse/rules/", "/browse/meetings/", "/browse/exams/"];
+const HUB_ROUTES = ["/now/", "/browse/", "/browse/contracts/", "/browse/rules/", "/browse/meetings/", "/browse/exams/", "/browse/documents/"];
 const HUB_CONTEXT = ':is([data-primary-context="browse"],[data-primary-context="now"])';
 
 const outputs = new Map(primaryDocumentOutputs().map(([path, body]) => [path.replace(/\\/g, "/"), body]));
