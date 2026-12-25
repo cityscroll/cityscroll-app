@@ -200,8 +200,8 @@ test("the cache key follows the generator import graph and the receipt's data in
   }
 });
 
-// The lookup-tail pin names the notice-subject buckets at the release the data
-// plane serves, and the read model rewrites them from the build's own inputs.
+// The lookup-tail pin names the notice-subject buckets at one release, which can
+// be older than the build's inputs, and the read model rewrites them from those inputs.
 // The build step hydrated the pin over the restored cache, the receipt probe
 // declined on every bucket, and each cache hit rebuilt the model anyway.
 test("a restored read model survives the site build's own lookup-tail hydration", () => {

@@ -175,8 +175,8 @@ test("a non-R2 response is refused", async () => {
   }
 });
 
-// The pin names the notice-subject buckets at the release the data plane
-// serves. A site build rewrites them from its own inputs, and a cached read
+// The pin names the notice-subject buckets at one release, which can be older
+// than the build's inputs. A site build rewrites them from those inputs, and a cached read
 // model arrives with those rewritten bytes and the receipt that lists them.
 // Hydrating the release over them made the receipt check fail on every build.
 test("a generator's receipted output survives hydration and its receipt check stays current", async () => {
