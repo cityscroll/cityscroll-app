@@ -1960,14 +1960,21 @@ def warehouse_data_pr(context: AssetExecutionContext) -> MaterializeResult:
         # The tail also exits nonzero after opening a pull request that leaves
         # a dataset on its prior generation. Either way a due output is missing.
         context.log.error(f"Warehouse data pull request exited {result.returncode}: {result.stderr_tail}")
+        if result.stdout_tail.strip():
+            context.log.error(
+                f"Warehouse data pull request stdout tail (exit {result.returncode}): {result.stdout_tail}"
+            )
         lines = result.stderr_tail.strip().splitlines()
+        metadata = {
+            "status": "gap", "exit_code": result.returncode, "retirement_decision": decision,
+            "output_tail": result.stderr_tail[-1500:],
+        }
+        if result.stdout_tail.strip():
+            metadata["stdout_tail"] = result.stdout_tail[-1500:]
         raise _missed_delivery(
             context,
             f"Warehouse data pull request exited {result.returncode}: {lines[-1] if lines else 'no error output'}",
-            {
-                "status": "gap", "exit_code": result.returncode, "retirement_decision": decision,
-                "output_tail": result.stderr_tail[-1500:],
-            },
+            metadata,
         )
     context.log.info(result.stdout_tail)
     retired = WAREHOUSE_DATA_PR_RETIRED_MARKER in result.stdout_tail.splitlines()

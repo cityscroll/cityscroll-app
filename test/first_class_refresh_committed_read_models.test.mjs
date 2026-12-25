@@ -25,6 +25,7 @@ import {
   retainedReleaseDecision,
   runRebuildSequence,
   runRebuildSequenceAsync,
+  summarizeVerificationFailure,
   unpublishedRebuildOutputs,
   workflowGateBuilders,
   writeRebuildReceipt,
@@ -1609,4 +1610,34 @@ test("the data pull request names rebuild inputs the acquisition step withheld",
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("summarizeVerificationFailure extracts failing TAP lines, falls back to tail, and bounds output", () => {
+  const tap = [
+    "TAP version 13",
+    "ok 1 - passes cleanly",
+    "not ok 2 - pin matches expected release",
+    "  ---",
+    "  location: '/repo/test/example.test.mjs:42:1'",
+    "  failureType: 'testCodeFailure'",
+    "  error: 'AssertionError: expected match'",
+    "  ...",
+  ].join("\n");
+  const extracted = summarizeVerificationFailure(tap, "");
+  assert.match(extracted, /not ok 2 - pin matches expected release/);
+  assert.match(extracted, /location: '\/repo\/test\/example\.test\.mjs:42:1'/);
+  assert.match(extracted, /failureType: 'testCodeFailure'/);
+  assert.match(extracted, /AssertionError: expected match/);
+  assert.doesNotMatch(extracted, /ok 1 - passes cleanly/);
+
+  const noisy = Array.from({ length: 40 }, (_, i) => `progress line ${i + 1}`).join("\n");
+  const fallback = summarizeVerificationFailure(noisy, "");
+  assert.doesNotMatch(fallback, /\bprogress line 15\b/);
+  assert.match(fallback, /\bprogress line 16\b/);
+  assert.match(fallback, /\bprogress line 40\b/);
+
+  const huge = Array.from({ length: 100 }, (_, i) => `not ok ${i} - long failure name`).join("\n");
+  const bounded = summarizeVerificationFailure(huge, "", 200);
+  assert.ok(bounded.length <= 200);
+  assert.match(bounded, /not ok 99 - long failure name/);
 });
