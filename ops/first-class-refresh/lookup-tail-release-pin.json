@@ -2,7 +2,7 @@
   "schema": "cityscroll.lookup_tail_release_pin.v1",
   "origin": "https://cityscroll.org",
   "datasets": [
-    {"dataset_id":"agency-constellation-lookup","release_id":"20261225T103047Z-1593260c9acf","files":[{"path":"site/data/agency_constellation_lookup.json","sha256":"a343b913caa568eec07308709c68b8a1aa4cfec4e85fcc872766b74c285f6f01","bytes":1845469}]},
+    {"dataset_id":"agency-constellation-lookup","release_id":"20261225T125312Z-1b4ec7e6b029","files":[{"path":"site/data/agency_constellation_lookup.json","sha256":"b5e6932d4d586f104ac876d106d5a0563e0c8f69872b8a0683c4df4fb55774c6","bytes":1845414}]},
     {
       "dataset_id": "agency-entity-publication",
       "release_id": "20261213T151902Z-dc6ff454fad4",
