@@ -223,7 +223,8 @@ class CatchUpSensorTest(unittest.TestCase):
         self.add_slot()
         tail = {node.name for node in defs.resolve_job_def(TAIL_JOB).graph.nodes}
         self.assertEqual(tail, {
-            "r2_full_catalog_publish", "r2_parcel_spines", "r2_gap_refresh",
+            "r2_full_catalog_publish", "r2_city_record_editions_publish",
+            "r2_parcel_spines", "r2_gap_refresh",
             "cohort_civic_publish", "cohort_land_use_publish",
         })
         for step in sorted(tail - {"r2_gap_refresh"}):
