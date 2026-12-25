@@ -33,6 +33,7 @@ pin=city-record-pin-chain
 agency="agency-procurement-history"
 staffing="staffing-exams"
 rules="rules-domain"
+bsa="bsa-calendar"
 FIRST_CLASS_REFRESH_STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 export FIRST_CLASS_REFRESH_STARTED_AT
 
@@ -96,7 +97,7 @@ if [ -f "$source_checkout/tools/refresh_procurement_input_pins.mjs" ] \
   fi
 fi
 
-selection="$council,$roll,$codes,$pin,$agency,$staffing,$rules"
+selection="$council,$roll,$codes,$pin,$agency,$staffing,$rules,$bsa"
 due="$("$node" tools/first_class_refresh.mjs --list-due --datasets "$selection" --now "$FIRST_CLASS_REFRESH_STARTED_AT")"
 due_count="$("$node" -p 'JSON.parse(require("node:fs").readFileSync(0)).due_count' <<< "$due")"
 
@@ -304,6 +305,14 @@ if git diff --cached --name-only -- site/data/rules_domain_observations.json | g
     git add -u -- ops/first-class-refresh/org-entity-geo-release-pin.json
   fi
 fi
+fi
+
+# BSA agenda PDFs require the external document reader configured on the
+# warehouse host (hosted runners ship no built-in reader).
+if due_id "$bsa" <<< "$due"; then
+  bsa_receipt=.artifacts/warehouse-bsa-calendar-refresh.json
+  refresh "$bsa" "$bsa_receipt" --preserve-tracked-primary-documents
+  stage_complete "$bsa_receipt" "$bsa" site/data/bsa_calendar.json
 fi
 
 # Observations can move while another acquisition stays on last-known-good.

@@ -7,7 +7,9 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import { buildFromRetained } from "../tools/build_mta_plan_holders.mjs";
+import { runWithDocumentReader } from "../warehouse/lib/document_reader.mjs";
 import { recordsFromMtaOpportunityFixtures } from "../warehouse/lib/mta_opportunities.mjs";
+import { DOCUMENT_READER_CONTRACT, readingFromPageTexts } from "./helpers/document_reader_stand_in.mjs";
 import {
   MTA_PLAN_HOLDERS_SCHEMA,
   buildMtaPlanHolders,
@@ -24,6 +26,36 @@ const page = readFileSync(new URL("current-opportunities.html", retained), "utf8
 const receipt = JSON.parse(readFileSync(new URL("retrieval.json", retained), "utf8"));
 const layout = (id) => readFileSync(new URL(`fixtures/mta_plan_holders/listing-${id}.txt`, import.meta.url), "utf8");
 const hasPdftotext = spawnSync("pdftotext", ["-v"]).status === 0;
+
+function pdftotextLayoutReader() {
+  return {
+    DOCUMENT_READER_CONTRACT,
+    readerIdentity: { name: "test-pdftotext-layout", version: "1" },
+    async readerStatus() {
+      return { text_layer: "pdftotext-layout", ocr: null };
+    },
+    async readDocument(request) {
+      const bytes = Buffer.isBuffer(request.bytes) ? request.bytes : Buffer.from(request.bytes);
+      const out = spawnSync("pdftotext", ["-layout", "-", "-"], { input: bytes, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+      if (out.status !== 0) {
+        return readingFromPageTexts({
+          sha256: request.sha256, bytes: bytes.length, status: "failed", reason: `pdftotext_exit_${out.status}`, pages: [],
+        });
+      }
+      const raw = out.stdout || "";
+      const layoutEndsWithFormFeed = raw.endsWith("\f");
+      const trimmed = layoutEndsWithFormFeed ? raw.slice(0, -1) : raw;
+      const pages = trimmed.split("\f").map((pageText) => ({ text: pageText, layout_text: pageText, method: "text_layer" }));
+      return readingFromPageTexts({
+        sha256: request.sha256,
+        bytes: bytes.length,
+        pages,
+        textLayer: "pdftotext-layout",
+        layoutEndsWithFormFeed,
+      });
+    },
+  };
+}
 
 test("the current-opportunities page links one plan-holder listing per open solicitation, with its stage", () => {
   assert.equal(receipt.page.sha256, sha256(page));
@@ -96,7 +128,7 @@ test("the MTA reader keeps a retained listing's link, date and size with the opp
 
 test("the published artifact is the build of the retained page and listings", { skip: hasPdftotext ? false : "pdftotext (poppler-utils) is not installed" }, async () => {
   const { createHash } = await import("node:crypto");
-  const rebuilt = `${JSON.stringify(await buildFromRetained(), null, 2)}\n`;
+  const rebuilt = `${JSON.stringify(await runWithDocumentReader(pdftotextLayoutReader(), () => buildFromRetained()), null, 2)}\n`;
   // Pinned to the layout text of the retained listings. A text-layer change moves this hash.
   assert.equal(createHash("sha256").update(rebuilt).digest("hex"), "e3ecc069bcfa161260ef631022d48265bb96bb7cb5de946a41669ae41caa9439");
   const artifact = JSON.parse(rebuilt);
