@@ -326,15 +326,19 @@ export function normalizeCityRecordEventDate(raw) {
 const STOP_WORDS = new Set([
   "the", "of", "and", "a", "an", "to", "in", "for", "on", "at", "by",
   "is", "are", "or", "be", "with", "from", "as", "this", "that", "will",
-  "rule", "rules", "amendment", "amendments", "section", "sections",
-  "chapter", "title", "city", "new", "york", "rcny", "proposed", "regarding",
+  "rule", "rules", "rulemaking", "amend", "amending", "amendment", "amendments",
+  "section", "sections", "chapter", "title", "city", "new", "york", "nyc", "rcny",
+  "proposed", "regarding",
   // Lifecycle / agency boilerplate left after title-core strip — shared across
   // unrelated rulemakings (especially DCWP "NOH Rules Relating to …") and must
-  // not drive title-only sibling joins. "article"/"code" also bridge distinct
-  // Health Code sections (Art. 141 vs 203) via thin emergency-rule titles.
+  // not drive title-only sibling joins. "article"/"articles"/"code" also bridge
+  // distinct Health Code sections (Art. 163 vs Arts. 11/13) via generic titles.
   "relating", "related", "concerning", "notice", "noh", "noa", "nop", "nor",
   "opportunity", "comment", "comments", "hearing", "hearings", "public",
-  "adoption", "adopted", "final", "article", "code",
+  "adoption", "adopted", "final", "article", "articles", "code",
+  "department", "dept", "commission", "board", "office",
+  "dcwp", "dohmh", "dep", "dot", "dob", "hpd", "tlc", "dsny", "dof", "ppb",
+  "sbs", "dcas", "fdny", "nypd", "doe", "dcp", "cpc",
 ]);
 
 function tokens(s) {
@@ -345,6 +349,39 @@ function tokens(s) {
       .split(/\s+/)
       .filter((w) => w.length > 1 && !STOP_WORDS.has(w)),
   );
+}
+
+function stemJoinToken(w) {
+  if (w.length > 4 && w.endsWith("ing")) return w.slice(0, -3);
+  if (w.length > 4 && w.endsWith("ies")) return `${w.slice(0, -3)}y`;
+  if (w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) return w.slice(0, -1);
+  return w;
+}
+
+/**
+ * Subject-bearing tokens for NYC Rules ↔ City Record title matching.
+ * Strips statutory codification boilerplate ("health code") and normalizes
+ * simple plural/gerund suffixes so unrelated rules cannot join on a single
+ * agency/codification word while real variants ("Waitlists"/"Waitlist") match.
+ */
+function joinTitleTokens(s) {
+  if (!s) return new Set();
+  const cleaned = String(s).toLowerCase().replace(/\bhealth\s+code\b/g, " ");
+  return new Set(
+    cleaned
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length > 1 && !STOP_WORDS.has(w))
+      .map(stemJoinToken),
+  );
+}
+
+const ARTICLE_REF_RE = /\barticles?\s+\d+[\w-]*(?:\s*(?:,|and|&)\s*\d+[\w-]*)*/gi;
+
+function extractArticleNumbers(title) {
+  const hits = String(title || "").match(ARTICLE_REF_RE);
+  if (!hits) return new Set();
+  return new Set(hits.join(" ").toLowerCase().match(/\d+[\w-]*/g) || []);
 }
 
 export function titleOverlap(a, b) {
@@ -361,12 +398,31 @@ export function titleOverlap(a, b) {
 // ---------------------------------------------------------------------------
 
 const DATE_WINDOW_DAYS = 90;
+const JOIN_HIGH_OVERLAP_MIN = 0.3;
+const JOIN_OUTSIDE_WINDOW_OVERLAP_MIN = 0.5;
 
 export function matchRuleToNotice(rule, notice, now = new Date()) {
   const ruleAgency = rule.agency_abbr;
   const noticeAgency = agencyAbbr(notice.agency_name);
   if (!ruleAgency || !noticeAgency || ruleAgency !== noticeAgency) {
     return { matched: false, confidence: "none", basis: "agency mismatch" };
+  }
+
+  // Disjoint explicit article citations (e.g. Health Code Article 163 vs
+  // Articles 11 and 13) refer to different rules and must never join.
+  const ruleArticles = extractArticleNumbers(rule.title);
+  const noticeArticles = extractArticleNumbers(notice.short_title);
+  if (ruleArticles.size > 0 && noticeArticles.size > 0) {
+    let anySharedArticle = false;
+    for (const a of ruleArticles) {
+      if (noticeArticles.has(a)) {
+        anySharedArticle = true;
+        break;
+      }
+    }
+    if (!anySharedArticle) {
+      return { matched: false, confidence: "low", basis: "conflicting article citations" };
+    }
   }
 
   const ruleDate = rule.pub_date ? Date.parse(rule.pub_date) : null;
@@ -376,66 +432,96 @@ export function matchRuleToNotice(rule, notice, now = new Date()) {
     daysApart = Math.abs(ruleDate - noticeDate) / 86_400_000;
   }
 
-  const overlap = titleOverlap(rule.title, notice.short_title);
+  const ta = joinTitleTokens(rule.title);
+  const tb = joinTitleTokens(notice.short_title);
+  let shared = 0;
+  for (const w of ta) if (tb.has(w)) shared++;
+  const minSize = Math.min(ta.size, tb.size);
+  const overlap = minSize > 0 ? shared / minSize : 0;
+  // Require substantive subject overlap — never join two same-agency rules on
+  // date proximity alone or on a single incidental word in a multi-word title.
+  const hasSubjectSignal = shared >= 2 || (shared === 1 && minSize === 1);
 
-  if (daysApart != null && daysApart <= DATE_WINDOW_DAYS && overlap > 0.15) {
+  if (daysApart != null && daysApart <= DATE_WINDOW_DAYS && hasSubjectSignal && overlap >= JOIN_HIGH_OVERLAP_MIN) {
     return {
       matched: true,
       confidence: "high",
+      overlap,
+      shared,
+      days_apart: daysApart,
       basis: `agency + date (${Math.round(daysApart)}d apart) + title overlap (${Math.round(overlap * 100)}%)`,
     };
   }
-  if (daysApart != null && daysApart <= DATE_WINDOW_DAYS) {
+  if (shared >= 2 && overlap >= JOIN_OUTSIDE_WINDOW_OVERLAP_MIN) {
     return {
       matched: true,
       confidence: "medium",
-      basis: `agency + date proximity (${Math.round(daysApart)}d apart)`,
-    };
-  }
-  if (overlap > 0.3) {
-    return {
-      matched: true,
-      confidence: "medium",
+      overlap,
+      shared,
+      days_apart: daysApart,
       basis: `agency + title overlap (${Math.round(overlap * 100)}%)`,
     };
   }
   return {
     matched: false,
     confidence: "low",
-    basis: "agency match only; no date or title signal",
+    basis: "agency match only; insufficient title overlap",
   };
 }
 
 export function joinRulesToNotices(rules, notices, now = new Date()) {
-  const usedRules = new Set();
-  const matched = [];
-  const unmatchedNotices = [];
-
-  for (const notice of notices) {
-    let bestMatch = null;
-    let bestScore = -1;
-    for (let i = 0; i < rules.length; i++) {
-      if (usedRules.has(i)) continue;
-      const result = matchRuleToNotice(rules[i], notice, now);
-      const score = result.matched
-        ? (result.confidence === "high" ? 2 : 1)
-        : -1;
-      if (score > bestScore) {
-        bestScore = score;
-        bestMatch = result.matched ? { rule: rules[i], index: i, result } : null;
+  const candidates = [];
+  for (let ni = 0; ni < notices.length; ni++) {
+    for (let ri = 0; ri < rules.length; ri++) {
+      const result = matchRuleToNotice(rules[ri], notices[ni], now);
+      if (result.matched) {
+        candidates.push({ ni, ri, result });
       }
     }
-    if (bestMatch) {
-      usedRules.add(bestMatch.index);
-      matched.push({
-        city_record: notice,
-        rule: bestMatch.rule,
-        join: bestMatch.result,
-        stage: classifyStage(bestMatch.rule, now),
-      });
-    } else {
-      unmatchedNotices.push(notice);
-    }
+  }
+
+  // Global best-first assignment: strong title overlap and closer dates win
+  // before weaker pairs, preventing earlier RSS/notice order from stealing a
+  // sibling notice's exact match.
+  candidates.sort((a, b) => {
+    const ca = a.result.confidence === "high" ? 2 : 1;
+    const cb = b.result.confidence === "high" ? 2 : 1;
+    if (cb !== ca) return cb - ca;
+    const oa = a.result.overlap ?? 0;
+    const ob = b.result.overlap ?? 0;
+    if (Math.abs(ob - oa) > 1e-9) return ob - oa;
+    const sa = a.result.shared ?? 0;
+    const sb = b.result.shared ?? 0;
+    if (sb !== sa) return sb - sa;
+    const da = a.result.days_apart ?? Number.POSITIVE_INFINITY;
+    const db = b.result.days_apart ?? Number.POSITIVE_INFINITY;
+    if (Math.abs(da - db) > 1e-9) return da - db;
+    return a.ni - b.ni || a.ri - b.ri;
+  });
+
+  const usedRules = new Set();
+  const matchedByNotice = new Map();
+  for (const { ni, ri, result } of candidates) {
+    if (usedRules.has(ri) || matchedByNotice.has(ni)) continue;
+    usedRules.add(ri);
+    matchedByNotice.set(ni, {
+      city_record: notices[ni],
+      rule: rules[ri],
+      join: {
+        matched: result.matched,
+        confidence: result.confidence,
+        basis: result.basis,
+      },
+      stage: classifyStage(rules[ri], now),
+    });
+  }
+
+  const matched = [];
+  const unmatchedNotices = [];
+  for (let ni = 0; ni < notices.length; ni++) {
+    const pair = matchedByNotice.get(ni);
+    if (pair) matched.push(pair);
+    else unmatchedNotices.push(notices[ni]);
   }
 
   const unmatchedRules = rules

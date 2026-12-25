@@ -2,9 +2,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { parseWorkflow } from "../tools/service_tiers_guard.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -91,6 +93,88 @@ test("merge-group path classification evaluates the queued tree against its base
   );
   assert.match(shardRunner, /Inline-to-module rendered DOM equivalence gate/);
   assert.match(ci, /Aggregate the complete raw sample set/);
+});
+
+test("a change to the content lint package runs the jobs that execute it", () => {
+  const { jobs } = parseWorkflow(read(".github/workflows/ci.yml"));
+  const filterStep = jobs.changes.steps.find((step) => step.id === "filter");
+  const filters = parseWorkflow(filterStep.with.filters, "ci.yml#paths-filter");
+  const selecting = Object.keys(filters).filter((name) => filters[name].includes("civic-content-gates/**"));
+  assert.deepEqual(selecting, ["frontend"]);
+
+  // Both jobs reach the package through a wrapper and are gated on frontend.
+  for (const [wrapper, module] of [["no_disclaimer_slop", "disclaimer_slop"], ["reading_level", "reading_level"]]) {
+    assert.match(read(`test/standards/${wrapper}.py`), new RegExp(`civic_content_gates[^\\n]*${module}`));
+  }
+  assert.match(
+    read("tools/run_a11y_ci_shard.sh"),
+    /\n  rendered-census\)\n\s+python3 test\/standards\/no_disclaimer_slop\.py/,
+  );
+  for (const [job, command] of [
+    ["a11y-rendered-census-primary", "tools/run_a11y_ci_shard.sh rendered-census"],
+    ["reading-level", "python3 test/standards/reading_level.py"],
+  ]) {
+    const step = jobs[job].steps.find((candidate) => candidate.run?.includes(command));
+    assert.ok(step, `${job} must run ${command}`);
+    assert.match(step.if, /needs\.changes\.outputs\.frontend == 'true'/);
+  }
+});
+
+test("pull request path filters diff from the merge commit's first parent", () => {
+  const { steps } = parseWorkflow(read(".github/workflows/ci.yml")).jobs.changes;
+  const checkout = steps.findIndex((step) => step.uses === "actions/checkout@v4");
+  const resolve = steps.findIndex((step) => step.id === "pr_base");
+  const filter = steps.findIndex((step) => step.id === "filter");
+  assert.ok(checkout >= 0 && checkout < resolve && resolve < filter, "resolve the base between checkout and filter");
+  // The default pull_request ref is the merge commit; full history has its parents.
+  assert.equal(steps[checkout].with.ref, undefined);
+  assert.equal(steps[checkout].with["fetch-depth"], 0);
+  assert.equal(steps[resolve].if, "github.event_name == 'pull_request'");
+  assert.equal(
+    steps[filter].with.base,
+    "${{ github.event_name == 'pull_request' && (steps.pr_base.outputs.sha || github.event.pull_request.base.sha) || (github.event_name == 'merge_group' && github.event.merge_group.base_sha || 'main') }}",
+  );
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pr-diff-base-"));
+  try {
+    const repo = path.join(dir, "repo");
+    const output = path.join(dir, "output");
+    fs.mkdirSync(repo);
+    const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_")));
+    const git = (...args) => execFileSync(
+      "git",
+      ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args],
+      { cwd: repo, encoding: "utf8", env },
+    ).trim();
+    const commit = (file) => {
+      fs.writeFileSync(path.join(repo, file), file);
+      git("add", file);
+      git("commit", "-qm", file);
+      return git("rev-parse", "HEAD");
+    };
+    const resolvedBase = () => {
+      fs.writeFileSync(output, "");
+      execFileSync("bash", ["-c", steps[resolve].run], { cwd: repo, env: { ...env, GITHUB_OUTPUT: output } });
+      return fs.readFileSync(output, "utf8");
+    };
+
+    git("init", "-q", "-b", "main");
+    const recordedBase = commit("start.txt");
+    git("checkout", "-qb", "change");
+    commit("mine.txt");
+    assert.equal(resolvedBase(), "", "a head that is not a merge keeps the recorded base");
+    git("checkout", "-q", "main");
+    const currentMain = commit("theirs.txt");
+    git("checkout", "-q", "--detach");
+    git("merge", "-q", "--no-ff", "-m", "merge", "change");
+
+    assert.equal(resolvedBase(), `sha=${currentMain}\n`);
+    const changed = (base) => git("diff", "--name-only", `${base}..HEAD`).split("\n");
+    assert.deepEqual(changed(recordedBase), ["mine.txt", "theirs.txt"]);
+    assert.deepEqual(changed(currentMain), ["mine.txt"]);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("shared browser artifact starts with path detection while unit remains a required verdict", () => {

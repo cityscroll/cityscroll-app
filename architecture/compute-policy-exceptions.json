@@ -2198,7 +2198,7 @@
       },
       "evidence_digest": "d9c417243aa4f1988dbd9bfe4cd102bdce46c908a8f3b20d244cd4b0a4ad5ac1",
       "expires_at": "2027-12-31",
-      "code_digest": "49da543106751fdcab78b533a77d83da87a31d9d412769618359cab37fa78671"
+      "code_digest": "95799d3f1f8c85c01a5cacc0fea05158f4ba947a4aaf4ee6bd311629d4d171d6"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2778,7 +2778,7 @@
         }
       },
       "evidence_digest": "a0328e6c8d96b06403efe6b02b9a4a70e2a5eac453744bb8eb670434d8403396",
-      "code_digest": "999f7705712d429a8522fd4a6a3133eb9516df31d81a25278dcb2668dbf4fafd"
+      "code_digest": "f2580c3390bcaeb44cf540ef3686d68921f40c0c36ad6cfd919f1f6927b79f56"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2825,7 +2825,7 @@
         }
       },
       "evidence_digest": "2f65f021e0319852af71f2c4ef7bfbbdedd1d042b78e0d06e39d917139448b65",
-      "code_digest": "49afc139480fca82bdc022b3810f5d3b78e550ed0494a52ee7dbaa805dd3ffbc"
+      "code_digest": "22d77e9f72026a1e9c3f3f18981dcedb568f22488699a1214fb0ddc6f2bd8a3c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5234,7 +5234,7 @@
         }
       },
       "evidence_digest": "9dc155304b53be4ac07fe01e1443d27faac82b83fff446c7077acd808642bf2c",
-      "code_digest": "77b76639fd8ae8900487d9aeb0966a22fb44b498a5d3ea98ec799fc598a6b16e"
+      "code_digest": "999405b6460c8126e0d9c6a80aacbc721364bcf60e286e679c533f2a74bee62d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5282,7 +5282,7 @@
       },
       "evidence_digest": "88de1818ed6f6d400a2e81e522b36e98c67d7bb643f5c0b50d07ec658a75df73",
       "expires_at": "2027-12-31",
-      "code_digest": "5a3868b118a0c50560f27c83667f15e99e3f349f3fc9b0ebbe8626b380773859"
+      "code_digest": "5d5dca994ef9557760faddfbe37764cf49fd1f63411ec9b7412e38de79a8da49"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5330,7 +5330,7 @@
       },
       "evidence_digest": "fb47c76ace427011b19bdaf8597127b8318f81f5c12bbf52a068b75c5205d8a4",
       "expires_at": "2027-12-31",
-      "code_digest": "b57950f31828d280fe8fef2a871325cf4e022533675c7194006cde7c96826b83"
+      "code_digest": "3e48eec163779772015f2b3842e7f07bc431a72d76730bc9717ce4f30e1eb75d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5840,7 +5840,7 @@
       },
       "evidence_digest": "42370dba10f62b11f7d1cf0a63a040702d36ed7460edf4249f9a816649c49071",
       "expires_at": "2027-06-30",
-      "code_digest": "29e4c745d4cab83fa6e938f4f0ae64f4e617887f6960c30c87e35f9318528ca7"
+      "code_digest": "a15c651df209b59072890f4cd968d67fe8e8b4ea3e7e2065b382a3d4d0144550"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6320,7 +6320,7 @@
       },
       "evidence_digest": "6b2a69c07f71e4b03e4af38fc171985c239d3199f834771b134a7f30331f6207",
       "expires_at": "2027-06-30",
-      "code_digest": "9cdc83c0046ea761f83cc51a3f70ed59bf8d067e993e5f8b972559be3ad6e34a"
+      "code_digest": "b6004fbc82477a44456b411cd56c6f91168b42f96194db89764d8045ba1cdac1"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9224,6 +9224,54 @@
       "evidence_digest": "b556692bc7f86d655f84efb4e2617cb4aaef9894956fbe9af314ed833fa5e237",
       "expires_at": "2027-12-31",
       "code_digest": "10172e33c656b12887da042ccd75ea0471f2ac743ed17a49f2c05cb5b3d86f21"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/lib/rules.mjs",
+      "symbol": "joinRulesToNotices",
+      "owner": "cityscroll-engineering",
+      "input_scale": {
+        "max": 500,
+        "unit": "City Record Agency Rules notices paired against <=50 NYC Rules RSS items in daily scheduled refresh"
+      },
+      "budget": {
+        "value": 54,
+        "unit": "ms"
+      },
+      "rationale": "Bounded once-daily Worker join (<=50 RSS items x <=500 notices) using ranked global assignment; measured well below Worker CPU budget without a WASM boundary.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "worker/test/nyc_rules.test.mjs",
+        "sampling": "Five independent runs of joinRulesToNotices on the 50-rule x 314-notice NYC Rules/City Record corpus after a warm-up run.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "51f2fddf6fb3c51477219f51aa3c79c161a2246b8344749b4ee76d24d89d7237",
+          "revisions": {
+            "base": "16ba9934c7bb",
+            "caller": "fb5e88b53795b1d204adb2788d2d432e3bab85bd4ba33c069b914fa503d7119f"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 25459,
+            "unit": "KiB process high-water RSS"
+          },
+          "samples": [
+            19.19725,
+            17.898292,
+            15.747125,
+            16.893708,
+            18.760583
+          ],
+          "median": 17.898292
+        }
+      },
+      "evidence_digest": "8a3818119fcfbaef29ed2fe926babbb71b98075d2e2c903a76c52bc2ce54f33c",
+      "expires_at": "2027-06-30",
+      "code_digest": "fb5e88b53795b1d204adb2788d2d432e3bab85bd4ba33c069b914fa503d7119f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",

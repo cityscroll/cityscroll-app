@@ -27,8 +27,9 @@ export const RULES_KV_KEY = "rules:materialized:v2";
  *  v6: normalize WordPress RSS endpoints to resident-facing NYC Rules pages.
  *  v7: classify unmatched City Record hearings/adoptions instead of defaulting to proposal.
  *  v8: materialize grounded multi-notice rulemaking objects alongside notices.
- *  v9: carry the host-materialized regulatory agenda alongside formal rules. */
-export const RULES_VIEW_VERSION = 9;
+ *  v9: carry the host-materialized regulatory agenda alongside formal rules.
+ *  v10: require subject overlap and ranked best-first assignment in NYC Rules join. */
+export const RULES_VIEW_VERSION = 10;
 export const RULES_RSS_URL = "https://rules.cityofnewyork.us/feed/";
 /** Identifying UA — Cloudflare on rules.cityofnewyork.us returns HTTP 403
  *  "Just a moment…" when the request has an empty or missing User-Agent
