@@ -4,7 +4,17 @@
  * Measurement and admission already happened upstream. This module only validates,
  * clamps, and copies the frozen claim, subject, comparison basis, receipt reference,
  * and source-record evidence into the existing local-first Investigation item union.
+ *
+ * The inspectable comparison population for an admitted item is projected by
+ * site/research_compare.mjs. Held states such as held_mnar never become a
+ * denominator here; they stay unpublished.
  */
+
+import {
+  attachComparisonPopulation,
+  comparisonPopulationFromAdmitted,
+  renderComparisonPopulationView,
+} from "./research_compare.mjs";
 
 export const INVESTIGATION_COMPARATIVE_SIGNAL_SCHEMA = "cityscroll.investigation_comparative_signal.v1";
 export const COMPARATIVE_FACT_REFERENCE_SCHEMA = "cityscroll.comparative_fact_reference.v1";
@@ -458,4 +468,30 @@ export function buyerHistoryCitationCsv(item) {
   const headers = ["Claim", "Subject", "Peer set", "Comparison receipt", "Evidence"];
   const row = [fields.claim, fields.subject, fields.peer_set, fields.comparison_receipt, fields.evidence];
   return `${headers.join(",")}\n${row.map(csvCell).join(",")}\n`;
+}
+
+/**
+ * Project the inspectable reference population for an admitted Investigation
+ * signal. Held or unpublished inputs return unavailable and never invent peers.
+ */
+export function investigationComparisonPopulation(item, options = {}) {
+  const normalized = normalizeInvestigationComparativeSignal(item);
+  if (!normalized) {
+    return comparisonPopulationFromAdmitted(item, options);
+  }
+  return comparisonPopulationFromAdmitted(normalized, {
+    peer_set_href: normalized.peer_set_href,
+    ...options,
+  });
+}
+
+/** Attach the population to an Investigation payload without changing existing fields. */
+export function attachInvestigationComparisonPopulation(payload, item, options = {}) {
+  const population = investigationComparisonPopulation(item, options);
+  return attachComparisonPopulation(payload, population, { surface: "investigation_signal" });
+}
+
+/** Render the population section for an Investigation drill-through. */
+export function renderInvestigationComparisonPopulation(item, options = {}) {
+  return renderComparisonPopulationView(investigationComparisonPopulation(item, options), options);
 }

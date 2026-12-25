@@ -1,0 +1,276 @@
+{
+  "schema": "cityscroll.research_compare_fixture.v1",
+  "note": "Synthetic pinned populations for the research compare replay. No live or published warehouse row is read.",
+  "cases": {
+    "two_bidder_solicitation": {
+      "unit": "solicitation",
+      "subject": { "id": "rfx:parks-2024-12", "label": "Parks tree-pit maintenance", "type": "solicitation" },
+      "metric": {
+        "id": "bidder_count",
+        "method": "solicitation_bidder_count_v1",
+        "definition": "Count of distinct bids received for one solicitation in the published tabulation.",
+        "polarity": "positive"
+      },
+      "window": { "start": "2024-01-01", "end": "2024-06-30", "end_inclusive": true },
+      "observed_on": "2024-07-02",
+      "release": "bid-tabulation:2024-07-02",
+      "minimum_peers": 2,
+      "members": [
+        { "id": "bid:acme", "label": "Acme Landscaping", "eligible": true, "matched": true, "href": "/vendors/acme-landscaping/" },
+        { "id": "bid:birch", "label": "Birch Grounds", "eligible": true, "matched": true, "href": "/vendors/birch-grounds/" },
+        { "id": "bid:late", "label": "Late submission", "eligible": false, "matched": false, "exclusion_reason": "missing_dates" }
+      ],
+      "source_links": [
+        {
+          "source_contract_id": "bid-tabulations",
+          "label": "Bid tabulation",
+          "href": "https://www.nyc.gov/site/dcas/business/bidding.page"
+        }
+      ]
+    },
+    "two_bidder_solicitation_class": {
+      "unit": "solicitation_class",
+      "subject": { "id": "class:grounds-maintenance", "label": "Grounds maintenance class", "type": "solicitation_class" },
+      "metric": {
+        "id": "bidder_count",
+        "method": "solicitation_class_bidder_count_v1",
+        "definition": "Count of distinct bids across solicitations that share the same published class.",
+        "polarity": "positive"
+      },
+      "window": { "start": "2024-01-01", "end": "2024-06-30", "end_inclusive": true },
+      "observed_on": "2024-07-02",
+      "release": "bid-tabulation:2024-07-02",
+      "minimum_peers": 2,
+      "members": [
+        { "id": "rfx:parks-2024-12", "label": "Parks tree-pit maintenance", "eligible": true, "matched": true, "href": "/notices/parks-2024-12/" },
+        { "id": "rfx:parks-2024-18", "label": "Parks lawn care", "eligible": true, "matched": true, "href": "/notices/parks-2024-18/" },
+        { "id": "rfx:parks-draft", "label": "Draft class member", "eligible": false, "matched": false, "exclusion_reason": "missing_subject_identity" }
+      ],
+      "source_links": [
+        {
+          "source_contract_id": "bid-tabulations",
+          "label": "Bid tabulation",
+          "href": "https://www.nyc.gov/site/dcas/business/bidding.page"
+        }
+      ]
+    },
+    "source_bounded_award_rank": {
+      "unit": "buyer",
+      "subject": {
+        "id": "20240119104",
+        "label": "Immediate Response Cards and Related Services",
+        "type": "ocp_award"
+      },
+      "metric": {
+        "id": "award_amount_rank",
+        "method": "source_bounded_award_amount_rank_v1",
+        "definition": "Rank of one award amount among OCP award rows for the same agency in the observed window.",
+        "polarity": "positive"
+      },
+      "window": { "start": "2024-01-01", "end": "2026-12-19", "end_inclusive": true },
+      "observed_on": "2026-08-19",
+      "release": "ocp-recent-contract-awards:2026-08-19",
+      "minimum_peers": 10,
+      "counts": {
+        "reference": 290,
+        "eligible": 285,
+        "matched": 285,
+        "exclusions": [
+          { "reason": "missing_amount", "count": 3 },
+          { "reason": "unresolved_agency_identity", "count": 2 }
+        ]
+      },
+      "peer_set_href": "/experimental/worth-a-look/#peer-20240119104",
+      "source_links": [
+        {
+          "source_contract_id": "ocp-recent-contract-awards",
+          "label": "OCP recent contract awards",
+          "href": "https://data.cityofnewyork.us/d/qyyg-4tf5"
+        }
+      ]
+    },
+    "facility_operator_turnover": {
+      "unit": "facility",
+      "subject": { "id": "facility:shelter-a", "label": "Shelter A", "type": "facility" },
+      "metric": {
+        "id": "operator_turnover",
+        "method": "facility_operator_period_v1",
+        "definition": "Distinct operating periods for one facility in the observed window, with the current operator matched.",
+        "polarity": "positive"
+      },
+      "window": { "start": "2022-01-01", "end": "2025-12-31", "end_inclusive": true },
+      "observed_on": "2026-01-15",
+      "release": "facility-history:2026-01-15",
+      "minimum_peers": 2,
+      "members": [
+        { "id": "period:2022", "label": "Operator North 2022–2023", "eligible": true, "matched": false, "href": "/vendors/operator-north/" },
+        { "id": "period:2024", "label": "Operator South 2024–2025", "eligible": true, "matched": true, "href": "/vendors/operator-south/" },
+        { "id": "period:gap", "label": "Unpublished gap", "eligible": false, "matched": false, "exclusion_reason": "missing_dates" }
+      ],
+      "source_links": [
+        {
+          "source_contract_id": "facility-history-lookup",
+          "label": "Facility history",
+          "href": "https://www.nyc.gov/"
+        }
+      ]
+    },
+    "facility_operator_pair": {
+      "unit": "operator",
+      "subject": { "id": "vendor:operator-south", "label": "Operator South", "type": "operator" },
+      "metric": {
+        "id": "operator_turnover",
+        "method": "operator_facility_period_v1",
+        "definition": "Facilities operated by one operator in the observed window.",
+        "polarity": "positive"
+      },
+      "window": { "start": "2022-01-01", "end": "2025-12-31", "end_inclusive": true },
+      "observed_on": "2026-01-15",
+      "release": "facility-history:2026-01-15",
+      "minimum_peers": 2,
+      "members": [
+        { "id": "facility:shelter-a", "label": "Shelter A", "eligible": true, "matched": true, "href": "/facilities/shelter-a/" },
+        { "id": "facility:shelter-b", "label": "Shelter B", "eligible": true, "matched": true, "href": "/facilities/shelter-b/" }
+      ]
+    },
+    "unsupported_small_cohort": {
+      "unit": "matched_panel",
+      "subject": { "id": "panel:pilot-3", "label": "Pilot panel of three", "type": "matched_panel" },
+      "metric": {
+        "id": "panel_outcome",
+        "method": "matched_panel_v1",
+        "definition": "Outcome measured only when the matched panel clears the family minimum.",
+        "polarity": "positive"
+      },
+      "window": { "start": "2025-01-01", "end": "2025-12-31", "end_inclusive": true },
+      "observed_on": "2026-02-01",
+      "release": "panel:2026-02-01",
+      "minimum_peers": 5,
+      "members": [
+        { "id": "m1", "label": "Member 1", "eligible": true, "matched": true },
+        { "id": "m2", "label": "Member 2", "eligible": true, "matched": true },
+        { "id": "m3", "label": "Member 3", "eligible": true, "matched": false },
+        { "id": "m4", "label": "Member 4", "eligible": false, "matched": false, "exclusion_reason": "invalid_amount" }
+      ]
+    },
+    "successor_absence_held": {
+      "unit": "solicitation",
+      "subject": { "id": "rfx:expired-9", "label": "Expired solicitation without successor", "type": "solicitation" },
+      "metric": {
+        "id": "successor_solicitation_absence",
+        "method": "successor_solicitation_absence_v1",
+        "definition": "Claim that no successor solicitation exists.",
+        "polarity": "negative"
+      },
+      "window": { "start": "2024-01-01", "end": "2025-12-31", "end_inclusive": true },
+      "observed_on": "2026-01-01",
+      "release": "passport:2026-01-01",
+      "members": [
+        { "id": "rfx:expired-9", "label": "Expired solicitation without successor", "eligible": true, "matched": true }
+      ]
+    }
+  },
+  "admitted_signal": {
+    "schema": "cityscroll.story_signal.v1",
+    "signal_id": "story_signal:20240119104",
+    "fact_id": "20240119104",
+    "basis_sentence": "This $4,500,000 award is 4th-largest among 285 Housing Preservation and Development award rows observed in the OCP snapshot from 2024-01-01 through 2026-12-19.",
+    "subject": {
+      "type": "ocp_award",
+      "id": "20240119104",
+      "ref": "ocp_award:20240119104",
+      "label": "Immediate Response Cards and Related Services"
+    },
+    "metric": {
+      "id": "award_amount_rank",
+      "method": "source_bounded_award_amount_rank_v1",
+      "definition": "Rank of one award amount among OCP award rows for the same agency in the observed window.",
+      "polarity": "positive"
+    },
+    "comparison": {
+      "population": {
+        "object_type": "award",
+        "source_family": "ocp-recent-contract-awards",
+        "agency_id": "housing-preservation-and-development",
+        "agency_name": "Housing Preservation and Development"
+      },
+      "eligible_count": 285,
+      "observed_count": 285,
+      "window": { "start": "2024-01-01", "end": "2026-12-19", "end_inclusive": true },
+      "rank": 4
+    },
+    "comparison_receipt": {
+      "schema": "cityscroll.comparative_fact_reference.v1",
+      "receipt_schema": "cityscroll.comparative_fact.v1",
+      "receipt_id": "20240119104",
+      "metric_method": "source_bounded_award_amount_rank_v1",
+      "peer_basis": {
+        "class_id": "ocp:hpd:2024-01-01:2026-12-19",
+        "observability_basis": "source_bounded_positive_observation",
+        "source_contract_versions": ["ocp-recent-contract-awards@1"],
+        "source_vintages": [
+          {
+            "source_contract_id": "ocp-recent-contract-awards",
+            "source_contract_schema_version": 1,
+            "dataset_id": "qyyg-4tf5",
+            "materialized_at": "2026-08-19T16:00:00.000Z",
+            "row_count": 285
+          }
+        ],
+        "inclusion_rule": "agency=Housing Preservation and Development; source=ocp-recent-contract-awards; positive amount",
+        "identity_gate": "unique_request_id_and_reviewed_agency_identity",
+        "observation_quality_class": "source_bounded_complete",
+        "censoring_class": "missing_amount_and_unresolved_agency_withheld",
+        "selected_level": "buyer",
+        "small_n_policy_id": "minimum_peers_10"
+      },
+      "generated_at": "2026-08-19T16:00:00.000Z"
+    },
+    "evidence": [
+      {
+        "kind": "source_row",
+        "source_contract_id": "ocp-recent-contract-awards",
+        "source_row_id": "20240119104",
+        "href": "https://data.cityofnewyork.us/d/qyyg-4tf5"
+      }
+    ],
+    "peer_set_href": "/experimental/worth-a-look/#peer-20240119104"
+  },
+  "held_mnar_signal": {
+    "schema": "cityscroll.story_signal.v1",
+    "state": "held_mnar",
+    "signal_id": "story_signal:successor-absence-1",
+    "fact_id": "successor-absence-1",
+    "basis_sentence": "No successor solicitation was observed.",
+    "subject": {
+      "type": "solicitation",
+      "id": "rfx:expired-9",
+      "ref": "solicitation:rfx:expired-9",
+      "label": "Expired solicitation without successor"
+    },
+    "metric": {
+      "id": "successor_solicitation_absence",
+      "method": "successor_solicitation_absence_v1",
+      "definition": "Claim that no successor solicitation exists.",
+      "polarity": "negative"
+    },
+    "comparison": {
+      "population": {
+        "object_type": "solicitation",
+        "source_family": "passport-current-solicitations"
+      },
+      "eligible_count": 1,
+      "observed_count": 1,
+      "window": { "start": "2024-01-01", "end": "2025-12-31", "end_inclusive": true },
+      "rank": 1
+    },
+    "evidence": [
+      {
+        "kind": "source_row",
+        "source_contract_id": "passport-current-solicitations",
+        "source_row_id": "rfx:expired-9",
+        "href": "https://www.nyc.gov/"
+      }
+    ]
+  }
+}

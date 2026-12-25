@@ -1,0 +1,66 @@
+{
+  "schema": "cityscroll.research_compare_replay.v1",
+  "command": "node --test test/research-compare.test.mjs && python3 test/functional/research_pivots.py",
+  "data": "synthetic fixture; no live or published record is read",
+  "does_not_establish": [
+    "live publisher coverage on the observation day",
+    "admission of a new comparative metric family",
+    "WinCityWork interpretation or private scores"
+  ],
+  "inputs": [
+    {
+      "path": "test/fixtures/research_compare/populations.json",
+      "sha256": "71e454dbedf50ce2d7c100cc40b2170892c62037fb6f02de99795cfea07025c8",
+      "bytes": 11772
+    }
+  ],
+  "input_digest": "71e454dbedf50ce2d7c100cc40b2170892c62037fb6f02de99795cfea07025c8",
+  "controls_compared": 6,
+  "rows_compared": 6,
+  "adverse_cases": [
+    {
+      "case": "negative_claim_not_a_population",
+      "expected": "negative_claim_not_a_population",
+      "actual": "negative_claim_not_a_population",
+      "pass": true
+    },
+    {
+      "case": "held_mnar_not_a_population",
+      "expected": "held_mnar_not_a_population",
+      "actual": "held_mnar_not_a_population",
+      "pass": true
+    },
+    {
+      "case": "missing_metric_definition",
+      "expected": "missing_metric_definition",
+      "actual": "missing_metric_definition",
+      "pass": true
+    },
+    {
+      "case": "unsupported_unit",
+      "expected": "unsupported_unit",
+      "actual": "unsupported_unit",
+      "pass": true
+    },
+    {
+      "case": "inconsistent_accounting",
+      "expected": "inconsistent_accounting",
+      "actual": "inconsistent_accounting",
+      "pass": true
+    },
+    {
+      "case": "absent_input_unavailable",
+      "expected": "missing_population_input",
+      "actual": "missing_population_input",
+      "pass": true
+    }
+  ],
+  "differences": [],
+  "verdict": "pass",
+  "cost": {
+    "elapsed_ms": 5.218,
+    "input_bytes": 11772,
+    "network_requests": 0,
+    "dollar_cost": 0
+  }
+}

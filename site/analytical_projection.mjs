@@ -17,6 +17,9 @@ export const ANALYTICAL_PROJECTION_QUERY_KEYS = Object.freeze([
   "ap_fact", "ap_payment_view", "ap_agency", "ap_vendor", "ap_fy", "ap_amount_band", "ap_min", "ap_max",
   "retroactive", "ap_city_record_match", "ap_evidence_state", "ap_contract_id",
   "ap_award_method", "ap_industry", "ap_cases", "ap_inspect",
+  // Comparison population drill-through (site/research_compare.mjs): unit, subject,
+  // release and the reader's date cut travel with analytical filters on return.
+  "rc_unit", "rc_subject", "rc_release", "as_of", "known_as_of", "release",
 ]);
 export const ANALYTICAL_MEASURES = Object.freeze({
   count: "unique_contract_count",

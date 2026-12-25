@@ -920,6 +920,7 @@
 /site/report_target.mjs
 /site/report_verdict_public.mjs
 /site/reports_domain_observations.mjs
+/site/research_compare.mjs
 /site/research_discovery.mjs
 /site/research_package.mjs
 /site/research_reads.mjs
