@@ -127,7 +127,7 @@ claims about the age or success of any deployed release.
 - **R2** means the full job's `r2_full_catalog_publish` using
   [the catalog publisher](../../tools/publish_data_release.mjs) with group members,
   the parcel directory, the worktree-owned `person-votes-lookup`, and registered
-  datasets this job does not build (`agency-mwbe-contract-share`) excluded.
+  datasets this job does not build (`agency-mwbe-contract-share`, `agency-lobbying-funding`) excluded.
   X builds and verifies the parcel directory, then uses the same publisher for
   that dataset alone; D uses it for its three catalog entries. **Git**
   means a tracked output delivered by a data PR. A hosted build cannot carry changes from a separate

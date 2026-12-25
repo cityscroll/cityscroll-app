@@ -1651,16 +1651,16 @@
     },
     {
       "dataset_id": "agency-lobbying-funding",
-      "tier": "staged",
+      "tier": "wave3",
       "git_commit": false,
-      "publish": false,
       "paths": [
         "site/data/agency_lobbying_funding_by_agency.json"
       ],
       "owner_files": [
         "tools/build_agency_lobbying_funding.mjs",
         "tools/build_lobbying_filings.mjs",
-        "tools/build_council_expense_funding.mjs"
+        "tools/build_council_expense_funding.mjs",
+        "worker/src/lib/data_plane_production_head.mjs"
       ],
       "served_reader_files": [
         "site/agency_constellation_sections/lobbying_funding.mjs",

@@ -39,3 +39,11 @@ The lobbying window is the three newest report years in the filings. `organizati
 Council funding keeps the three newest fiscal years and five largest programs in each year. `lobbying` is omitted when no organization names the agency. `council_funding` is omitted when the agency has no Council rows.
 
 A filing says an organization reported lobbying a target. The agency page shows the two records side by side, with the as-of date and a link to the City source for each.
+
+## Publication and serving
+
+`agency-lobbying-funding` is registered in `ops/first-class-refresh/r2-data-plane-datasets.json` (`tier: "wave3"`, `git_commit: false`) so `site/data/agency_lobbying_funding_by_agency.json` stays generated (not committed to Git or bundled into Pages) and is served from the R2 data plane at `/data/agency_lobbying_funding_by_agency.json` on both `https://cityscroll.org` and `https://api.cityscroll.org`. The tier is `wave3`, the same tier as the other civic-catalog exclusion. `wave4` is the verified lookup-tail release pin, and this summary joins that pin only after a release is published. The Worker resolves it through `worker/src/lib/data_plane_production_head.mjs` (`group: "agency_lobbying_funding"`, member `agency-lobbying-funding`) when a production head exists and falls back to `channels/production.json` otherwise.
+
+The other three lobbying and Council funding datasets (`lobbying-filings`, `council-expense-funding`, `lobbying-awards-index`) hold organization or vendor names and remain `tier: "staged"`, `publish: false`. Only this counts-and-totals summary file is promoted for public R2 serving.
+
+Because its upstream inputs (`site/data/lobbying_filings` and `site/data/council_expense_funding`) are produced by separate weekly workflows rather than the scheduled civic catalog job, `agency-lobbying-funding` is excluded from the Dagster catalog pass (`CIVIC_UNBUILT_DATASET_IDS`) and is uploaded from the warehouse writer host after building those inputs and running `node tools/build_agency_lobbying_funding.mjs` followed by `node tools/publish_data_release.mjs --dataset agency-lobbying-funding --path site/data/agency_lobbying_funding_by_agency.json --r2-api-bucket cityscroll-data --channel production`.

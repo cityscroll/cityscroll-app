@@ -32,12 +32,31 @@ function makeR2Bucket(entries) {
 // file share that memo, so every apex fetch has to publish the same channel.
 const DATA_SHA = "a".repeat(64);
 const AGENCY_SHA = "b".repeat(64);
+const LOBBYING_SHA = "c".repeat(64);
 const DATA_BODY = '{"state":"ok"}\n';
 const AGENCY_PAYLOAD = {
   schema: "cityscroll.agency_relationships_data.v1",
   view: { id: "aging" },
 };
 const AGENCY_BODY = `${JSON.stringify(AGENCY_PAYLOAD)}\n`;
+const LOBBYING_PAYLOAD = {
+  schema_version: 1,
+  schema: "cityscroll.agency_lobbying_funding.v1",
+  agencies: {
+    parks: {
+      as_of: { lobbying: "2026-12-22", council_funding: "2026-12-20", awards: "2026-12-18" },
+      lobbying: {
+        window: { from_year: 2024, to_year: 2026 },
+        organizations_naming_agency: 1,
+        of_those_with_award_from_agency: 0,
+        award_recipients: 0,
+        award_recipients_filing_lobbying_reports: 0,
+        subjects: { budget: 0, procurement: 1 },
+      },
+    },
+  },
+};
+const LOBBYING_BODY = `${JSON.stringify(LOBBYING_PAYLOAD)}\n`;
 
 function apexBucket() {
   return makeR2Bucket({
@@ -51,6 +70,9 @@ function apexBucket() {
         },
         "agency-relationships-data": {
           release_id: "20261212T000000Z-bbbbbbbbbbbb",
+        },
+        "agency-lobbying-funding": {
+          release_id: "20261225T000000Z-cccccccccccc",
         },
       },
       routes: {
@@ -70,10 +92,19 @@ function apexBucket() {
           bytes: Buffer.byteLength(AGENCY_BODY),
           content_type: "application/json; charset=utf-8",
         },
+        "data/agency_lobbying_funding_by_agency.json": {
+          dataset_id: "agency-lobbying-funding",
+          release_id: "20261225T000000Z-cccccccccccc",
+          object_key: `objects/${LOBBYING_SHA}`,
+          sha256: LOBBYING_SHA,
+          bytes: Buffer.byteLength(LOBBYING_BODY),
+          content_type: "application/json; charset=utf-8",
+        },
       },
     }),
     [`objects/${DATA_SHA}`]: DATA_BODY,
     [`objects/${AGENCY_SHA}`]: AGENCY_BODY,
+    [`objects/${LOBBYING_SHA}`]: LOBBYING_BODY,
   });
 }
 
@@ -175,4 +206,19 @@ test("apex host answers the facility history release path explicitly instead of 
   assert.equal(api.status, 503);
   assert.match(api.headers.get("content-type"), /^application\/json/);
   assert.equal((await api.json()).error, "data_plane_release_unavailable");
+});
+
+test("apex and api hosts serve data/agency_lobbying_funding_by_agency.json from the R2 data plane", async () => {
+  for (const origin of ["https://cityscroll.org", "https://api.cityscroll.org"]) {
+    const res = await worker.fetch(
+      new Request(`${origin}/data/agency_lobbying_funding_by_agency.json`),
+      { DATA_PLANE_ENABLED: "true", DATA_PLANE: apexBucket() },
+      ctx,
+    );
+    assert.equal(res.status, 200, origin);
+    assert.equal(res.headers.get("content-type"), "application/json; charset=utf-8", origin);
+    assert.equal(res.headers.get("x-cityscroll-data-plane"), "r2", origin);
+    assert.equal(res.headers.get("etag"), `"${LOBBYING_SHA}"`, origin);
+    assert.deepEqual(await res.json(), LOBBYING_PAYLOAD, origin);
+  }
 });

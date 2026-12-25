@@ -1543,3 +1543,177 @@ test("receiptNamesProductionHead accepts installed operator_verified functional 
   assert.equal(receiptNamesProductionHead({ ...baseReceipt, skipped: true }, head, "procurement"), false);
   assert.equal(receiptNamesProductionHead({ ...baseReceipt, epoch: 1 }, head, "procurement"), false);
 });
+
+const AGENCY_LOBBYING_PATH = "data/agency_lobbying_funding_by_agency.json";
+const AGENCY_LOBBYING_GROUP = "agency_lobbying_funding";
+const AGENCY_LOBBYING_DATASET = "agency-lobbying-funding";
+
+function buildAgencyLobbyingFundingFixture() {
+  const payload = Buffer.from(`${JSON.stringify({
+    schema_version: 1,
+    schema: "cityscroll.agency_lobbying_funding.v1",
+    agencies: {
+      "youth-and-community-development": {
+        as_of: { lobbying: "2026-12-22", council_funding: "2026-12-20", awards: "2026-12-18" },
+        lobbying: {
+          window: { from_year: 2024, to_year: 2026 },
+          organizations_naming_agency: 2,
+          of_those_with_award_from_agency: 1,
+          award_recipients: 3,
+          award_recipients_filing_lobbying_reports: 2,
+          subjects: { budget: 2, procurement: 1 },
+        },
+        council_funding: [{
+          fiscal_year: 2026,
+          awards: 10,
+          amount: 1000,
+          organizations: 4,
+          median_amount: 250,
+          top_programs: [{ name: "Meals", awards: 3, amount: 600 }],
+        }],
+      },
+    },
+  })}\n`);
+  const payloadSha = sha256(payload);
+  const manifest = Buffer.from(JSON.stringify({
+    dataset_id: AGENCY_LOBBYING_DATASET,
+    schema: "cityscroll.agency_lobbying_funding.v1",
+    observed_at: "2026-12-25T01:00:00.000Z",
+    inputs: [],
+    file: { sha256: payloadSha, bytes: payload.length },
+  }));
+  const manifestSha = sha256(manifest);
+  const releaseId = `20261225T010000Z-${manifestSha.slice(0, 12)}`;
+  const descriptor = Buffer.from(JSON.stringify({
+    group_name: AGENCY_LOBBYING_GROUP,
+    group_id: `${AGENCY_LOBBYING_GROUP}-20261225T010000Z-gen1`,
+    schema_major: 1,
+    producer_commit: "a".repeat(40),
+    members: [{
+      dataset_id: AGENCY_LOBBYING_DATASET,
+      observed_at: "2026-12-25T01:00:00.000Z",
+      release_id: releaseId,
+      manifest_sha256: manifestSha,
+    }],
+  }));
+  const descriptorSha = sha256(descriptor);
+  const head = Buffer.from(JSON.stringify({
+    schema: PRODUCTION_HEAD_SCHEMA,
+    namespace: "production",
+    group_name: AGENCY_LOBBYING_GROUP,
+    group_id: `${AGENCY_LOBBYING_GROUP}-20261225T010000Z-gen1`,
+    version: 1,
+    generation: 1,
+    epoch: 2,
+    writer: "dagster/civic",
+    holder: "worker-1",
+    operation: "publish",
+    base_generation: 0,
+    producer_commit: "a".repeat(40),
+    descriptor_sha256: descriptorSha,
+    members: { [AGENCY_LOBBYING_DATASET]: releaseId },
+    observed_at: { [AGENCY_LOBBYING_DATASET]: "2026-12-25T01:00:00.000Z" },
+    objects: [
+      { sha256: payloadSha, bytes: payload.length },
+      { sha256: manifestSha, bytes: manifest.length },
+      { sha256: descriptorSha, bytes: descriptor.length },
+    ],
+    previous: null,
+  }));
+  return { payload, payloadSha, manifest, manifestSha, descriptor, descriptorSha, releaseId, head };
+}
+
+test("serves data/agency_lobbying_funding_by_agency.json from its production head and falls back to the production channel", async () => {
+  assert.deepEqual(SERVED_PATH_TARGETS[AGENCY_LOBBYING_PATH], {
+    group: AGENCY_LOBBYING_GROUP,
+    datasetId: AGENCY_LOBBYING_DATASET,
+  });
+
+  const fx = buildAgencyLobbyingFundingFixture();
+  assert.ok(fx.payload.length < 1024 * 1024);
+
+  const channelEnv = {
+    DATA_PLANE_ENABLED: "true",
+    DATA_PLANE_CHANNEL: "production",
+    DATA_PLANE: makeBucket({
+      "channels/production.json": JSON.stringify({
+        schema: CHANNEL_SCHEMA,
+        channel: "production",
+        routes: {
+          [AGENCY_LOBBYING_PATH]: {
+            dataset_id: AGENCY_LOBBYING_DATASET,
+            release_id: "channel-rel-1",
+            object_key: `objects/${fx.payloadSha}`,
+            sha256: fx.payloadSha,
+            bytes: fx.payload.length,
+            content_type: "application/json; charset=utf-8",
+          },
+        },
+      }),
+      [`objects/${fx.payloadSha}`]: fx.payload,
+    }),
+  };
+
+  const loadChannel = createChannelManifestLoader({ ttlMs: 0 });
+  for (const origin of ["https://cityscroll.org", "https://api.cityscroll.org"]) {
+    const channelRes = await handleDataPlaneRequest(
+      new Request(`${origin}/${AGENCY_LOBBYING_PATH}`),
+      channelEnv,
+      { loadChannel },
+    );
+    assert.equal(channelRes.status, 200, origin);
+    assert.equal(channelRes.headers.get("x-cityscroll-data-plane"), "r2", origin);
+    assert.equal(channelRes.headers.get("etag"), `"${fx.payloadSha}"`, origin);
+    const body = await channelRes.json();
+    assert.equal(body.schema_version, 1);
+    assert.equal(body.schema, "cityscroll.agency_lobbying_funding.v1");
+    assert.equal(body.agencies["youth-and-community-development"].lobbying.organizations_naming_agency, 2);
+  }
+
+  const headEnv = {
+    DATA_PLANE_ENABLED: "true",
+    DATA_PLANE_CHANNEL: "production",
+    DATA_PLANE: makeBucket({
+      [`production/heads/${AGENCY_LOBBYING_GROUP}.json`]: fx.head,
+      [`production/objects/${fx.descriptorSha}`]: fx.descriptor,
+      [`production/objects/${fx.manifestSha}`]: fx.manifest,
+      [`production/objects/${fx.payloadSha}`]: fx.payload,
+    }),
+  };
+
+  const getRes = await handleDataPlaneRequest(new Request(`https://cityscroll.org/${AGENCY_LOBBYING_PATH}`), headEnv);
+  assert.equal(getRes.status, 200);
+  assert.equal(getRes.headers.get("x-cityscroll-data-plane"), "r2-group-head");
+  assert.equal(getRes.headers.get("x-cityscroll-data-release"), `${AGENCY_LOBBYING_DATASET}@${fx.releaseId}`);
+  assert.equal(getRes.headers.get("etag"), `"${fx.payloadSha}"`);
+  assert.deepEqual(Buffer.from(await getRes.arrayBuffer()), fx.payload);
+
+  const headRes = await handleDataPlaneRequest(
+    new Request(`https://api.cityscroll.org/${AGENCY_LOBBYING_PATH}`, { method: "HEAD" }),
+    headEnv,
+  );
+  assert.equal(headRes.status, 200);
+  assert.equal(await headRes.text(), "");
+
+  const notModified = await handleDataPlaneRequest(
+    new Request(`https://cityscroll.org/${AGENCY_LOBBYING_PATH}`, {
+      headers: { "if-none-match": `"${fx.payloadSha}"` },
+    }),
+    headEnv,
+  );
+  assert.equal(notModified.status, 304);
+
+  const publicHead = await handleDataPlaneRequest(
+    new Request(`https://cityscroll.org/data/releases/public/${AGENCY_LOBBYING_GROUP}/head.json`),
+    headEnv,
+  );
+  assert.equal(publicHead.status, 200);
+  assert.deepEqual(Buffer.from(await publicHead.arrayBuffer()), fx.head);
+
+  const publicObj = await handleDataPlaneRequest(
+    new Request(`https://cityscroll.org/data/releases/public/${AGENCY_LOBBYING_GROUP}/objects/${fx.payloadSha}`),
+    headEnv,
+  );
+  assert.equal(publicObj.status, 200);
+  assert.deepEqual(Buffer.from(await publicObj.arrayBuffer()), fx.payload);
+});
