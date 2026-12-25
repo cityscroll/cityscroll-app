@@ -1345,8 +1345,6 @@ test/passport_rfx_handoff.test.mjs
 test/past_winners.test.mjs
 test/payroll_title_mart.test.mjs
 test/people_organizations_community_boards.test.mjs
-test/perf/profile-fully-instant.test.mjs
-test/perf/vendor-profile-instant.test.mjs
 test/performance_drift.test.mjs
 test/performance_metric_catalog.test.mjs
 test/performance_observability_architecture.test.mjs
