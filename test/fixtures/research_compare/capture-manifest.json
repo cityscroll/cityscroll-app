@@ -1,0 +1,32 @@
+{
+  "schema": "cityscroll.render_capture_manifest.v1",
+  "note": "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path.",
+  "route": "fixture rendered from site/research_compare.mjs with pinned populations.json",
+  "surface": "Comparison population inspection with unit switch, exclusions, observation window, metric definition, peers and source links.",
+  "revision": "pinned-fixture",
+  "runner": "test/functional/research_pivots.py",
+  "data_vintage": "synthetic fixture; no published record",
+  "render_digest": "fad79a2f5bf2e379c1aeee3d948a4a29476b259113ab8269837613d4b53c86e7",
+  "captures": [
+    {
+      "assertion": "At 1280 by 800 the page shows the two-bidder case at both grains, the admitted source-bounded rank, the facility with operator turnover, exact exclusions, an unsupported small cohort with withheld peers, and refuses the successor-absence claim; the unit switch keeps agency, date and release.",
+      "population": "fixture",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "route": "fixture:research-compare-pivots",
+      "sha256": "fad79a2f5bf2e379c1aeee3d948a4a29476b259113ab8269837613d4b53c86e7"
+    },
+    {
+      "assertion": "At 390 by 844 the page shows the two-bidder case at both grains, the admitted source-bounded rank, the facility with operator turnover, exact exclusions, an unsupported small cohort with withheld peers, and refuses the successor-absence claim; the unit switch keeps agency, date and release.",
+      "population": "fixture",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "fixture:research-compare-pivots",
+      "sha256": "fad79a2f5bf2e379c1aeee3d948a4a29476b259113ab8269837613d4b53c86e7"
+    }
+  ]
+}

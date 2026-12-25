@@ -1,0 +1,33 @@
+{
+  "schema": "cityscroll.architecture-evidence-entry.v1",
+  "id": "cityscroll-engineering/research-compare-populations",
+  "status": "implemented",
+  "fingerprint": "research-compare-populations.v1",
+  "updated_at": "2026-12-25T00:00:00.000Z",
+  "projections": [
+    {
+      "id": "research-compare",
+      "path": "site/research_compare.mjs"
+    },
+    {
+      "id": "investigation-comparative-signal",
+      "path": "site/investigation_comparative_signal.mjs"
+    },
+    {
+      "id": "registered-contract-projection",
+      "path": "site/analytical_projection.mjs"
+    },
+    {
+      "id": "research-compare-replay",
+      "path": "test/research-compare.test.mjs"
+    },
+    {
+      "id": "research-compare-fixture",
+      "path": "test/fixtures/research_compare/populations.json"
+    },
+    {
+      "id": "research-compare-pivots",
+      "path": "test/functional/research_pivots.py"
+    }
+  ]
+}

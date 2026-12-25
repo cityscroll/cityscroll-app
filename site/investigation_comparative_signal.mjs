@@ -4,6 +4,12 @@
  * Measurement and admission already happened upstream. This module only validates,
  * clamps, and copies the frozen claim, subject, comparison basis, receipt reference,
  * and source-record evidence into the existing local-first Investigation item union.
+ *
+ * The inspectable comparison population for an admitted item is projected by
+ * site/research_compare.mjs, which imports this module's normalizer; this module
+ * stays free of that import so the projection is fetched only by a surface that
+ * shows it. Held states such as held_mnar never become a denominator here; they
+ * stay unpublished.
  */
 
 export const INVESTIGATION_COMPARATIVE_SIGNAL_SCHEMA = "cityscroll.investigation_comparative_signal.v1";
