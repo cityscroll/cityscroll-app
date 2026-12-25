@@ -1,0 +1,110 @@
+{
+  "schema": "cityscroll.research_connections_replay.v1",
+  "command": "node --test test/research-connections.test.mjs && python3 test/functional/research_pivots.py",
+  "data": "five reviewed request-to-project relations copied unchanged from the tracked artifact, plus a synthetic fixture for the other link kinds; no publisher is contacted",
+  "does_not_establish": [
+    "that any request was funded, scoped into or delivered by the project it names",
+    "who wrote a repeated passage, who controls a site, or whether a duty was met",
+    "coverage of link kinds beyond the reviewed request-to-project relation in published data"
+  ],
+  "inputs": [
+    {
+      "path": "test/fixtures/research_connections/request_project_links.pinned.json",
+      "sha256": "d4a60028d33a43646e3af5093871d0587a599b5ee74b0c1513dabd1c89e49078",
+      "bytes": 25364,
+      "data": "published records, pinned extract"
+    },
+    {
+      "path": "test/fixtures/research_connections/connections.json",
+      "sha256": "f66b59a792c8eeaa0b7a18d424427b19e154bef8538504aa3f79074114a5ece3",
+      "bytes": 9532,
+      "data": "synthetic fixture"
+    }
+  ],
+  "input_digest": "1f4aa5de08d6a0626b404ebefb7353f4ecc8e8039a3876f8deecac02d891784d",
+  "pinned_source": {
+    "of": "site/data/community_board_request_project_links.json",
+    "source_sha256": "46d88614878568c2248e735ee3c43a145f77e8397968946e4a64cb9cdd8bb477",
+    "selection": "every reviewed relation naming project code HWK876 or HWK614D, copied unchanged",
+    "relations_in_source": 16,
+    "relations_kept": 5
+  },
+  "controls_compared": 8,
+  "rows_compared": 18,
+  "adverse_cases": [
+    {
+      "case": "unverified_relationship",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "case": "repeated_wording_is_not_authorship",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "case": "shared_address_is_not_control",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "case": "missing_report_is_not_noncompliance",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "case": "role_not_admitted",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "case": "missing_evidence_locator",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "case": "unsupported_kind",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "case": "absent_input_unavailable",
+      "expected": "missing_connections_input",
+      "actual": "missing_connections_input",
+      "pass": true
+    },
+    {
+      "case": "wrong_schema_fails_closed",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "case": "oversize_link_set_refused",
+      "expected": "too_many_links",
+      "actual": "too_many_links",
+      "pass": true
+    }
+  ],
+  "differences": [],
+  "verdict": "pass",
+  "cost": {
+    "elapsed_ms": 8.5,
+    "input_bytes": 34896,
+    "network_requests": 0,
+    "dollar_cost": 0
+  },
+  "resources": {
+    "links_normalized": 11,
+    "link_ceiling": 2000,
+    "group_list_ceiling": 24,
+    "compare_token_ceiling": 400
+  }
+}

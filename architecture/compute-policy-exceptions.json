@@ -580,7 +580,7 @@
       },
       "evidence_digest": "1e53726b32a4db31dabf84a36eca3e3d10b1c9b62fa42e3fc20082a4cac84ed7",
       "expires_at": "2027-12-31",
-      "code_digest": "956b80d88ad3c22c3a6d35a042ce7e982bbe1a55d61ea092c26e94d417683828"
+      "code_digest": "fb91536ed218df059880bc015e6a061bc283d2f51b96df72a23e30a27e9471f4"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3950,7 +3950,7 @@
         }
       },
       "evidence_digest": "c08d1746e243b75dbd6e106feb3769b9dc636f336d0043e59008294816538dc5",
-      "code_digest": "347a4dd88266778ff8082446520f324d54b869fd23a32f78244af0106ba41b43",
+      "code_digest": "7190033d7c5378fc6a3b581be94fb582fb0e44057f8f9c099ae989491d0f9b05",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -6652,7 +6652,7 @@
       },
       "evidence_digest": "62c594ca12bc7eb42001ebb1ddda28b4f37274068d0fb3af56236d99c9af945c",
       "expires_at": "2027-06-30",
-      "code_digest": "814fa13bea07da91e39d12cacd220138e08880de34019237fc3cc462f452a92a"
+      "code_digest": "9ef155d2f368e5c45e0a72f461c9e2771831d643dbaa5b1ded441ea56c31809d"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8014,7 +8014,7 @@
         }
       },
       "evidence_digest": "b035a77f979f7772b4d9761163d4f5e463745e7ef7d554bbfc450fab3d6d1c6a",
-      "code_digest": "18d3131212f8a0edac37ee05e269baf5ecdba2979d275b7d75c7daf5b8121445",
+      "code_digest": "0956334a2d73d8604e1d8a4c53e779d33661df2b41c536cbd6c9933aa128c5cd",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -8060,7 +8060,7 @@
         }
       },
       "evidence_digest": "e5513e46807e852471b23dfb80fcdfe5e864269735db5e6069cddf13169e8971",
-      "code_digest": "f600a11911d6e7a872ae0f4f3cd99d029dcc87cddf48cb2a2fb1778366cbfd4a",
+      "code_digest": "6cfead625d1b12602ce08bd167c1a8dd6e2187c8e055b1c69e99b76ce4388442",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -8349,7 +8349,7 @@
       },
       "evidence_digest": "bcfbf2b5057fc593cc2053903a81f427772c15867a0fb70798f61bce8d63b81c",
       "expires_at": "2027-12-31",
-      "code_digest": "42a84004525702bc10a6d76f797225ceb02f2a37c2822317d2fc51681617e9fb"
+      "code_digest": "b0f32295a4fddf634f5ef0ce666547080758d3d5388bcc1ef1756d40363fc915"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8540,6 +8540,510 @@
       "evidence_digest": "93b92a9cd43989268c065b27175d4c82ae69e396da62cf626c0e02166b4c77cc",
       "expires_at": "2027-12-31",
       "code_digest": "ddc9bfa73041f2c80b1d81e95ffa842115b8a1b97293bc8a9f97f8540aaa5deb"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/browse_view.mjs",
+      "symbol": "browseConnections",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_links": 2000,
+        "max_wording_items": 2000,
+        "max_scope_refs": 8,
+        "unit": "reviewed links and passages handed to one Browse document"
+      },
+      "budget": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "rationale": "Runs once per Browse document, and only when the payload carries reviewed links: normalize at most 2,000 links, follow one selected record and group the passages of the records it reached. Measured with every link touching the selected record. Measured median 38.613 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "778ae4bff6e40da868d79193f60f6dbe7a1a824be30dac3fbd3f7ff2bb24d0a2",
+          "revisions": {
+            "incumbent": "origin/main@8a14b5d831540d6704c0094f413b51716283010f",
+            "candidate": "convoy/connections"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 79.944,
+          "samples": [
+            38.61312499999997,
+            37.56370799999996,
+            36.032917,
+            40.33783299999993,
+            35.544874999999934,
+            44.05962499999998,
+            39.11900000000003
+          ],
+          "median": 38.61312499999997
+        }
+      },
+      "evidence_digest": "1e3bb19ddea18dabede1d6f2deca61d3467dc2c63098d741826e04919b685d85",
+      "expires_at": "2027-12-31",
+      "code_digest": "dbb7d8f48cd7d4b5cdf11b9597e7032cbdf8ba4ac6f80bd9dae898cc7e1dc12c"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/browse_view.mjs",
+      "symbol": "renderBrowseConnections",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_groups": 14,
+        "max_listed_per_group": 24,
+        "max_entrances": 8,
+        "unit": "entrances and listed links rendered in one Browse document, measured through the whole document render"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Renders the entrances for the scoped records and one bounded trace. The measurement times the whole Browse document render that contains it. Measured median 0.824 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "778ae4bff6e40da868d79193f60f6dbe7a1a824be30dac3fbd3f7ff2bb24d0a2",
+          "revisions": {
+            "incumbent": "origin/main@8a14b5d831540d6704c0094f413b51716283010f",
+            "candidate": "convoy/connections"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 87.215,
+          "samples": [
+            1.8990830000000187,
+            1.3379579999999578,
+            0.7152919999999767,
+            0.6516249999999673,
+            0.6407499999999118,
+            1.3711660000000165,
+            0.8238340000000335
+          ],
+          "median": 0.8238340000000335
+        }
+      },
+      "evidence_digest": "51669b33c2284a92c557d0739d14157412b833a11ef92cada3e2f7c4ac2116d8",
+      "expires_at": "2027-12-31",
+      "code_digest": "e55bdf5ee3b33d7e8e05d3ba83133b12b9b8af702edb7b806f9113708aa93343"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/browse_view.mjs",
+      "symbol": "<module>",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_links": 2000,
+        "max_wording_items": 2000,
+        "unit": "reviewed links and passages handed to one Browse document"
+      },
+      "budget": {
+        "value": 220,
+        "unit": "ms"
+      },
+      "rationale": "The module imports the connection helpers for one use: building and rendering the trace of a Browse document whose payload carries reviewed links. Measured as that whole build and render at the 2,000-link ceiling; a document without links does none of this work. Measured median 48.970 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "778ae4bff6e40da868d79193f60f6dbe7a1a824be30dac3fbd3f7ff2bb24d0a2",
+          "revisions": {
+            "incumbent": "origin/main@8a14b5d831540d6704c0094f413b51716283010f",
+            "candidate": "convoy/connections"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 107.883,
+          "samples": [
+            39.89691600000003,
+            40.88099999999997,
+            42.62433299999998,
+            50.20658299999991,
+            48.9699589999999,
+            63.94637499999999,
+            53.652000000000044
+          ],
+          "median": 48.9699589999999
+        }
+      },
+      "evidence_digest": "bd25af3cf696f5582c26c9c7797ed77644b2e1491c2df2e7c954a6f7a768b633",
+      "expires_at": "2027-12-31",
+      "code_digest": "4198f4b64eb68c7005a697d28280ca074c7ebba9aba249fb37f97bb8d526d3a2"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/research_connections.mjs",
+      "symbol": "normalizeDates",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_dates_per_record": 8,
+        "max_links": 250,
+        "unit": "labelled dates on one record, measured through 250 link normalizations"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Each record keeps at most eight labelled dates, and one day pattern is tested per date, so the regex work is bounded by that slice rather than by any dataset. Measured median 4.062 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "778ae4bff6e40da868d79193f60f6dbe7a1a824be30dac3fbd3f7ff2bb24d0a2",
+          "revisions": {
+            "incumbent": "origin/main@8a14b5d831540d6704c0094f413b51716283010f",
+            "candidate": "convoy/connections"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 121.157,
+          "samples": [
+            4.062208000000055,
+            2.751125000000002,
+            2.756750000000011,
+            4.968707999999879,
+            4.61041699999987,
+            6.360957999999982,
+            3.3710410000001048
+          ],
+          "median": 4.062208000000055
+        }
+      },
+      "evidence_digest": "48f26e23b7859145fe4793e7af6e218dd9d73f408589e6580d9972e9f1e58a25",
+      "expires_at": "2027-12-31",
+      "code_digest": "b7fd57131646571929b9189aba79e54f9b62304ddbb1d12605912f832aea7416"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/research_connections.mjs",
+      "symbol": "connectionGraph",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_links": 2000,
+        "unit": "reviewed links offered in one call; a larger set is refused before any work"
+      },
+      "budget": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "rationale": "Normalizes at most 2,000 reviewed links once per document, building one id set and one held-reason tally. A set over the ceiling is refused before the loop, so the work cannot grow with a dataset. Measured median 33.241 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "778ae4bff6e40da868d79193f60f6dbe7a1a824be30dac3fbd3f7ff2bb24d0a2",
+          "revisions": {
+            "incumbent": "origin/main@8a14b5d831540d6704c0094f413b51716283010f",
+            "candidate": "convoy/connections"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 122.055,
+          "samples": [
+            33.63145900000018,
+            33.24149999999986,
+            31.163708000000042,
+            37.675500000000056,
+            44.020541000000094,
+            30.284208000000035,
+            32.5915829999999
+          ],
+          "median": 33.24149999999986
+        }
+      },
+      "evidence_digest": "228a9bf44c4e17839c5f0f10c1001a8104ae2639c9998214815893c09ccfed94",
+      "expires_at": "2027-12-31",
+      "code_digest": "5554e5513488676a35c152660ff78a42b7bdbb3e772ed71681f40ed6df1a5cdd"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/research_connections.mjs",
+      "symbol": "connectionSubjects",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_links": 2000,
+        "unit": "normalized links in one graph, two records each"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "One pass over at most 2,000 normalized links and one sort of the records they touch, at most 4,000. Measured median 0.349 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "778ae4bff6e40da868d79193f60f6dbe7a1a824be30dac3fbd3f7ff2bb24d0a2",
+          "revisions": {
+            "incumbent": "origin/main@8a14b5d831540d6704c0094f413b51716283010f",
+            "candidate": "convoy/connections"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 54.12,
+          "samples": [
+            0.38116599999989376,
+            0.3487910000001193,
+            0.3556670000000395,
+            0.36391699999990124,
+            0.24929099999985738,
+            0.2512090000000171,
+            0.25216599999998834
+          ],
+          "median": 0.3487910000001193
+        }
+      },
+      "evidence_digest": "a460df284100eaf5121ca37c206527da292acab36258cebff1b15c801b324016",
+      "expires_at": "2027-12-31",
+      "code_digest": "b88b9bb6bf2dc6e35dbd0533c8c157c133499caf79e5a46862123ea5aebf5d60"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/research_connections.mjs",
+      "symbol": "followConnections",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_links": 2000,
+        "max_valued_records": 2001,
+        "unit": "normalized links all touching one origin, each reached record carrying a figure"
+      },
+      "budget": {
+        "value": 60,
+        "unit": "ms"
+      },
+      "rationale": "Follows one origin through at most 2,000 links in a fixed number of passes, counting the links that touch each record once. Measured with every link reaching the origin and every reached record carrying a whole-record figure. Measured median 1.797 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "778ae4bff6e40da868d79193f60f6dbe7a1a824be30dac3fbd3f7ff2bb24d0a2",
+          "revisions": {
+            "incumbent": "origin/main@8a14b5d831540d6704c0094f413b51716283010f",
+            "candidate": "convoy/connections"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 64.259,
+          "samples": [
+            1.7641250000001492,
+            8.16320799999994,
+            4.671540999999934,
+            2.308415999999852,
+            1.2524160000000393,
+            1.2882090000000517,
+            1.797166999999945
+          ],
+          "median": 1.797166999999945
+        }
+      },
+      "evidence_digest": "ff3163d97f61e4448efb987368eb96a3ca9f7a77162f10db16057b84f3e84fa3",
+      "expires_at": "2027-12-31",
+      "code_digest": "c086f080431d4765701f406f71732797c202c1e1eb2b0e59a763eaaed915b1bc"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/research_connections.mjs",
+      "symbol": "reverseConnection",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_groups": 14,
+        "max_listed_per_group": 24,
+        "unit": "listed entries in one trace: seven link kinds by two sides, 24 listed each"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "Looks for one record among the listed entries of a trace. Groups are bounded by the seven link kinds and two sides, and each lists at most 24 entries. Measured median 0.017 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "778ae4bff6e40da868d79193f60f6dbe7a1a824be30dac3fbd3f7ff2bb24d0a2",
+          "revisions": {
+            "incumbent": "origin/main@8a14b5d831540d6704c0094f413b51716283010f",
+            "candidate": "convoy/connections"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 53.714,
+          "samples": [
+            0.0445830000001024,
+            0.02612500000009277,
+            0.053166000000146596,
+            0.01695800000015879,
+            0.009082999999918684,
+            0.008541999999806649,
+            0.008332999999993262
+          ],
+          "median": 0.01695800000015879
+        }
+      },
+      "evidence_digest": "770b99151d60fd5a53053d87159da28419bd3a92ac31355754bc6dd8d9e2d0ca",
+      "expires_at": "2027-12-31",
+      "code_digest": "05b7be13ccd8b811d5fb0d0ce14d9a8231542e82160bd13a28f85286b38831e6"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/research_connections.mjs",
+      "symbol": "recurringLanguageGroups",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_items": 2000,
+        "unit": "published answer passages grouped in one call; a larger set returns nothing"
+      },
+      "budget": {
+        "value": 60,
+        "unit": "ms"
+      },
+      "rationale": "Groups at most 2,000 passages by normalized wording in one pass and sorts the members of each group. A larger set is refused before the loop. Measured median 11.082 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "778ae4bff6e40da868d79193f60f6dbe7a1a824be30dac3fbd3f7ff2bb24d0a2",
+          "revisions": {
+            "incumbent": "origin/main@8a14b5d831540d6704c0094f413b51716283010f",
+            "candidate": "convoy/connections"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 63.581,
+          "samples": [
+            12.985167000000047,
+            11.082291999999825,
+            13.401582999999846,
+            11.702374999999847,
+            10.061709000000064,
+            10.761207999999897,
+            9.881167000000005
+          ],
+          "median": 11.082291999999825
+        }
+      },
+      "evidence_digest": "68976a2c9f56134abc471f3ab1bcfd28676e0e8a02afe5677e242c56b9a1f5e4",
+      "expires_at": "2027-12-31",
+      "code_digest": "0f0766f8df4636ac7fb68c0a5bbefc67594bc0176d04fbaf2bf2abcffc7a1e94"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/research_connections.mjs",
+      "symbol": "expectedActionCoverage",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_periods": 200,
+        "unit": "expected periods of one recurring action; more are refused"
+      },
+      "budget": {
+        "value": 10,
+        "unit": "ms"
+      },
+      "rationale": "Indexes the found periods of one expected action and sorts its expected periods, at most 200. More periods are refused before any work. Measured median 0.316 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "778ae4bff6e40da868d79193f60f6dbe7a1a824be30dac3fbd3f7ff2bb24d0a2",
+          "revisions": {
+            "incumbent": "origin/main@8a14b5d831540d6704c0094f413b51716283010f",
+            "candidate": "convoy/connections"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 44.581,
+          "samples": [
+            0.3441250000000764,
+            0.356708000000026,
+            0.31633400000009715,
+            0.2832499999999527,
+            0.40133400000013353,
+            0.29362500000002,
+            0.29445799999984956
+          ],
+          "median": 0.31633400000009715
+        }
+      },
+      "evidence_digest": "01ebf060625b2b972f54c01d79c34e2c0a8ee1adba58b44423783bd252d8d11f",
+      "expires_at": "2027-12-31",
+      "code_digest": "f4ac35d05070b35c8d594942136ee008a9eedbb2ba67ed426e05ef49ec0dca2b"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/research_connections.mjs",
+      "symbol": "renderConnectionTrace",
+      "owner": "research-surfaces",
+      "input_scale": {
+        "max_groups": 14,
+        "max_listed_per_group": 24,
+        "unit": "listed links rendered for one trace"
+      },
+      "budget": {
+        "value": 15,
+        "unit": "ms"
+      },
+      "rationale": "Renders one trace: at most fourteen groups, each listing at most 24 links. Anything beyond the list ceiling is a count, not markup. Measured median 1.731 ms over seven runs at that ceiling.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "778ae4bff6e40da868d79193f60f6dbe7a1a824be30dac3fbd3f7ff2bb24d0a2",
+          "revisions": {
+            "incumbent": "origin/main@8a14b5d831540d6704c0094f413b51716283010f",
+            "candidate": "convoy/connections"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 66.835,
+          "samples": [
+            1.84375,
+            1.7697920000000522,
+            1.2905409999998483,
+            1.0557079999998678,
+            1.7306670000000395,
+            0.9998339999999644,
+            2.319334000000026
+          ],
+          "median": 1.7306670000000395
+        }
+      },
+      "evidence_digest": "53ef2593d08a6813bc693c928de94a1f8b32e1333408540135f3d84498bc46ab",
+      "expires_at": "2027-12-31",
+      "code_digest": "5d431e3997a266262cb30d13604ed45a9d12ab4cd712864f5d48fa2513b4883f"
     }
   ]
 }

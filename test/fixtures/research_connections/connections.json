@@ -1,0 +1,373 @@
+{
+  "schema": "cityscroll.research_connections_fixture.v1",
+  "note": "Synthetic records. No name, address, site or organization here is a published record.",
+  "links": [
+    {
+      "id": "site-op-1",
+      "kind": "site_operator",
+      "from": {
+        "ref": "site:example-shelter-12",
+        "label": "Example Site 12"
+      },
+      "to": {
+        "ref": "organization:operator-north",
+        "label": "Operator North"
+      },
+      "role": {
+        "label": "operator of record",
+        "from": "2019-01-01",
+        "to": "2022-06-30"
+      },
+      "evidence": {
+        "source": "Example site roster",
+        "locator": "row 12, 2022 edition",
+        "published_on": "2022-07-15"
+      },
+      "common_source": "Example site roster",
+      "review": {
+        "status": "verified",
+        "reviewed_on": "2025-03-01"
+      }
+    },
+    {
+      "id": "site-op-2",
+      "kind": "site_operator",
+      "from": {
+        "ref": "site:example-shelter-12",
+        "label": "Example Site 12"
+      },
+      "to": {
+        "ref": "organization:operator-south",
+        "label": "Operator South"
+      },
+      "role": {
+        "label": "operator of record",
+        "from": "2022-07-01",
+        "open_ended": true
+      },
+      "evidence": {
+        "source": "Example site roster",
+        "locator": "row 12, 2024 edition",
+        "published_on": "2024-07-15"
+      },
+      "common_source": "Example site roster",
+      "review": {
+        "status": "verified",
+        "reviewed_on": "2025-03-01"
+      },
+      "difference": "Operator changed from Operator North to Operator South effective July 1, 2022."
+    },
+    {
+      "id": "sibling-1",
+      "kind": "project_sibling",
+      "from": {
+        "ref": "project:EX100A",
+        "label": "EX100A \u00b7 Example Avenue, phase A",
+        "value": {
+          "amount": 1200000,
+          "basis": "whole-project budget",
+          "as_of": "2024-05-01"
+        }
+      },
+      "to": {
+        "ref": "project:EX100B",
+        "label": "EX100B \u00b7 Example Avenue, phase B",
+        "value": {
+          "amount": 800000,
+          "basis": "whole-project budget",
+          "as_of": "2024-05-01"
+        }
+      },
+      "role": {
+        "label": "shares parent code EX100"
+      },
+      "evidence": {
+        "source": "Example capital dashboard",
+        "locator": "rows EX100A and EX100B, release 202405"
+      },
+      "common_source": "Example capital dashboard",
+      "review": {
+        "status": "verified",
+        "reviewed_on": "2025-03-01"
+      }
+    },
+    {
+      "id": "lineage-1",
+      "kind": "purchase_lineage",
+      "from": {
+        "ref": "purchase:EX-2021-001",
+        "label": "Purchase EX-2021-001"
+      },
+      "to": {
+        "ref": "purchase:EX-2024-007",
+        "label": "Purchase EX-2024-007"
+      },
+      "role": {
+        "label": "the later record cites the earlier one"
+      },
+      "evidence": {
+        "source": "Example purchase register",
+        "locator": "page 4, line 7",
+        "published_on": "2024-02-01"
+      },
+      "common_source": "Example purchase register",
+      "review": {
+        "status": "verified",
+        "reviewed_on": "2025-03-01"
+      }
+    },
+    {
+      "id": "role-1",
+      "kind": "organizational_role",
+      "admitted": true,
+      "from": {
+        "ref": "organization:operator-south",
+        "label": "Operator South"
+      },
+      "to": {
+        "ref": "organization:example-coalition",
+        "label": "Example Coalition"
+      },
+      "role": {
+        "label": "listed member",
+        "from": "2023-01-01",
+        "to": "2023-12-31"
+      },
+      "evidence": {
+        "source": "Example coalition annual filing",
+        "locator": "page 2",
+        "published_on": "2024-01-20"
+      },
+      "common_source": "Example coalition annual filing",
+      "review": {
+        "status": "verified",
+        "reviewed_on": "2025-03-01"
+      },
+      "private_note": "internal reviewer remark",
+      "contact_email": "someone@example.invalid",
+      "score": 0.91
+    },
+    {
+      "id": "duty-1",
+      "kind": "expected_action",
+      "from": {
+        "ref": "agency:example-agency",
+        "label": "Example Agency"
+      },
+      "to": {
+        "ref": "report:example-quarterly",
+        "label": "Example quarterly report"
+      },
+      "role": {
+        "label": "publishes each quarter"
+      },
+      "evidence": {
+        "source": "Example local law",
+        "locator": "section 3(b)"
+      },
+      "common_source": "Example local law",
+      "review": {
+        "status": "verified",
+        "reviewed_on": "2025-03-01"
+      }
+    },
+    {
+      "id": "held-unverified",
+      "kind": "purchase_lineage",
+      "from": {
+        "ref": "purchase:EX-2019-003",
+        "label": "Purchase EX-2019-003"
+      },
+      "to": {
+        "ref": "purchase:EX-2024-007",
+        "label": "Purchase EX-2024-007"
+      },
+      "evidence": {
+        "source": "Example purchase register",
+        "locator": "page 9"
+      },
+      "review": {
+        "status": "candidate"
+      }
+    },
+    {
+      "id": "held-authorship",
+      "kind": "recurring_language",
+      "asserts": "authorship",
+      "from": {
+        "ref": "notice:EXAMPLE-0001",
+        "label": "Example notice 1"
+      },
+      "to": {
+        "ref": "organization:operator-north",
+        "label": "Operator North"
+      },
+      "evidence": {
+        "source": "Example notices",
+        "locator": "notice 1"
+      },
+      "review": {
+        "status": "verified",
+        "reviewed_on": "2025-03-01"
+      }
+    },
+    {
+      "id": "held-control",
+      "kind": "site_operator",
+      "basis": "shared_address",
+      "asserts": "control",
+      "from": {
+        "ref": "site:example-shelter-12",
+        "label": "Example Site 12"
+      },
+      "to": {
+        "ref": "organization:example-holdings",
+        "label": "Example Holdings"
+      },
+      "evidence": {
+        "source": "Example address list",
+        "locator": "row 40"
+      },
+      "review": {
+        "status": "verified",
+        "reviewed_on": "2025-03-01"
+      }
+    },
+    {
+      "id": "held-noncompliance",
+      "kind": "expected_action",
+      "asserts": "noncompliance",
+      "from": {
+        "ref": "agency:example-agency",
+        "label": "Example Agency"
+      },
+      "to": {
+        "ref": "report:example-quarterly",
+        "label": "Example quarterly report"
+      },
+      "evidence": {
+        "source": "Example local law",
+        "locator": "section 3(b)"
+      },
+      "review": {
+        "status": "verified",
+        "reviewed_on": "2025-03-01"
+      }
+    },
+    {
+      "id": "held-role",
+      "kind": "organizational_role",
+      "from": {
+        "ref": "organization:operator-north",
+        "label": "Operator North"
+      },
+      "to": {
+        "ref": "organization:example-coalition",
+        "label": "Example Coalition"
+      },
+      "evidence": {
+        "source": "Example coalition annual filing",
+        "locator": "page 3"
+      },
+      "review": {
+        "status": "verified",
+        "reviewed_on": "2025-03-01"
+      }
+    },
+    {
+      "id": "held-no-locator",
+      "kind": "project_sibling",
+      "from": {
+        "ref": "project:EX100A",
+        "label": "EX100A"
+      },
+      "to": {
+        "ref": "project:EX200",
+        "label": "EX200"
+      },
+      "evidence": {
+        "source": "Example capital dashboard"
+      },
+      "review": {
+        "status": "verified",
+        "reviewed_on": "2025-03-01"
+      }
+    },
+    {
+      "id": "held-kind",
+      "kind": "shares_a_surname",
+      "from": {
+        "ref": "organization:operator-north",
+        "label": "Operator North"
+      },
+      "to": {
+        "ref": "organization:operator-south",
+        "label": "Operator South"
+      },
+      "evidence": {
+        "source": "Example",
+        "locator": "row 1"
+      },
+      "review": {
+        "status": "verified",
+        "reviewed_on": "2025-03-01"
+      }
+    }
+  ],
+  "expected_held": {
+    "unverified_relationship": 1,
+    "repeated_wording_is_not_authorship": 1,
+    "shared_address_is_not_control": 1,
+    "missing_report_is_not_noncompliance": 1,
+    "role_not_admitted": 1,
+    "missing_evidence_locator": 1,
+    "unsupported_kind": 1
+  },
+  "clause_diff": {
+    "before_label": "2021 agreement, clause 4",
+    "after_label": "2024 agreement, clause 4",
+    "before": "The operator shall submit a written report to the agency within thirty days of the end of each quarter.",
+    "after": "The operator shall submit a written report to the agency and the community board within sixty days of the end of each quarter."
+  },
+  "expected_action": {
+    "duty": "Example Agency publishes the Example quarterly report for each quarter.",
+    "basis": {
+      "source": "Example local law",
+      "locator": "section 3(b)"
+    },
+    "expected_periods": [
+      "2023-Q3",
+      "2023-Q4",
+      "2024-Q1",
+      "2024-Q2",
+      "2024-Q3"
+    ],
+    "retained_window": {
+      "start": "2023-Q4",
+      "end": "2024-Q3"
+    },
+    "found": [
+      {
+        "period": "2023-Q4",
+        "evidence": {
+          "source": "Example reports page",
+          "locator": "row 2"
+        }
+      },
+      {
+        "period": "2024-Q1",
+        "evidence": {
+          "source": "Example reports page",
+          "locator": "row 3"
+        }
+      },
+      {
+        "period": "2024-Q3",
+        "evidence": {
+          "source": "Example reports page",
+          "locator": "row 5"
+        }
+      }
+    ]
+  }
+}

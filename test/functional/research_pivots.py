@@ -1,8 +1,10 @@
-"""Browser proof for inspectable comparison populations and unit switches.
+"""Browser proof for the research pivots: comparison populations and connections.
 
-Renders the pinned fixture populations through site/research_compare.mjs into a
-self-contained HTML page, then exercises the unit switch and small-cohort state
-in Chromium. No live warehouse row is read.
+Renders the pinned fixture populations through site/research_compare.mjs and the
+pinned connection cases through site/research_connections.mjs into
+self-contained HTML pages, then exercises the unit switch, the small-cohort
+state and following a documented link in both directions in Chromium. No live
+warehouse row is read.
 """
 
 from __future__ import annotations
@@ -18,6 +20,11 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "test/fixtures/research_compare/populations.json"
 MANIFEST = ROOT / "test/fixtures/research_compare/capture-manifest.json"
 RENDER_HELPER = ROOT / "test/fixtures/research_compare/render_pivots.mjs"
+CONNECTIONS_DIR = ROOT / "test/fixtures/research_connections"
+CONNECTIONS_MANIFEST = CONNECTIONS_DIR / "capture-manifest.json"
+CONNECTIONS_RENDER_HELPER = CONNECTIONS_DIR / "render_pivots.mjs"
+# Conclusions the connection surface must never print about a link.
+REFUSED_COPY = ("authored", "written by", "controlled by", "noncomplian", "violat", "failed to", "fulfilled", "funded by")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cityscroll_browser import sync_playwright  # noqa: E402
@@ -29,10 +36,10 @@ VIEWPORTS = (
 )
 
 
-def render_html() -> str:
-    """Ask Node to render the pinned populations into one HTML document."""
+def render_html(helper: Path = RENDER_HELPER) -> str:
+    """Ask Node to render the pinned cases into one HTML document."""
     result = subprocess.run(
-        ["node", str(RENDER_HELPER)],
+        ["node", str(helper)],
         cwd=ROOT,
         check=True,
         capture_output=True,
@@ -60,6 +67,133 @@ def assert_case(page, case_id: str, *, state: str, unit: str | None = None, must
     text = article.inner_text()
     for needle in must_contain or []:
         assert needle in text, f"{case_id} missing {needle!r}"
+
+
+def case_text(page, case_id: str, must_contain: list[str]) -> str:
+    article = page.locator(f'article[data-case="{case_id}"]')
+    assert article.count() == 1, case_id
+    text = article.inner_text()
+    for needle in must_contain:
+        assert needle in text, f"{case_id} missing {needle!r}"
+    return text
+
+
+def connection_pivots(browser) -> None:
+    """Follow a documented link in both directions and check what the page refuses to say."""
+    html = render_html(CONNECTIONS_RENDER_HELPER)
+    render_digest = sha256_text(html)
+    captures = []
+    for viewport in VIEWPORTS:
+        page = browser.new_page(viewport={"width": viewport["width"], "height": viewport["height"]})
+        page.set_content(html, wait_until="domcontentloaded")
+        page.wait_for_selector("#research-connections-root", timeout=10000)
+
+        # Three requests across two boards reach one project; its budget appears once.
+        project = case_text(page, "project_to_requests", [
+            "Links: 3", "Records reached: 3", "3 records across 2 boards",
+            "Brooklyn Community Board 4", "Queens Community Board 5",
+            "Counted once across 3 links", "Back to where you started",
+        ])
+        assert project.count("$58,387,416.35") == 1, "project budget must appear exactly once"
+        section = page.locator('article[data-case="project_to_requests"] [data-research-connections="1"]')
+        assert section.get_attribute("data-origin") == "project:HWK876"
+        assert section.get_attribute("data-direction") == "in"
+        assert page.locator('article[data-case="project_to_requests"] [data-connection-link]').count() == 3
+
+        # And back from one request, carrying the originating scope.
+        follow = page.locator('article[data-case="project_to_requests"] a[data-connection-follow="request:405202716C"]')
+        href = follow.get_attribute("href") or ""
+        assert "cx_from=request%3A405202716C" in href, href
+        assert "agency=transportation" in href, href
+        assert "cx_return=" in href, href
+        back = page.locator('article[data-case="project_to_requests"] .research-connections-return a')
+        assert back.get_attribute("href") == "/browse/contracts/?agency=transportation"
+        request = case_text(page, "request_back_to_project", ["names the capital project: 1 record", "HWK876"])
+        assert request.count("$58,387,416.35") == 1
+
+        # Reused wording beside different decisions, each with its own dates.
+        case_text(page, "reused_wording", [
+            "Same published wording in 2 records",
+            "Decision: Agency supports and can accommodate",
+            "Decision: Agency does not support but can address the need alternatively",
+            "Published 2026-05-12 and 2026-06-30",
+            "It does not show who wrote it",
+        ])
+        wording = page.locator('article[data-case="reused_wording"] [data-recurring-language="1"]')
+        assert wording.get_attribute("data-distinct-decisions") == "2"
+
+        case_text(page, "dated_role", [
+            "operator of record, 2019-01-01 through 2022-06-30",
+            "from 2022-07-01, no end date published",
+            "A shared address alone links nothing.",
+            "Unverified or unsupported links not shown: 7",
+        ])
+        assert "Example Holdings" not in page.locator('article[data-case="dated_role"]').inner_text()
+
+        case_text(page, "clause_diff", ["1 words removed, 5 added, 18 unchanged"])
+        assert page.locator('article[data-case="clause_diff"] del[data-span="removed"]').inner_text() == "thirty"
+        assert page.locator('article[data-case="clause_diff"] ins[data-span="added"]').count() == 2
+
+        case_text(page, "duty_incomplete_coverage", [
+            "Expected periods: 5 · Found: 3 · Not found in retained sources: 1 · Outside retained coverage: 1",
+            "2024-Q2: not found in retained sources",
+            "2023-Q3: outside retained coverage",
+            "That is a limit of coverage, not a finding about the duty holder.",
+        ])
+        duty = page.locator('article[data-case="duty_incomplete_coverage"] [data-expected-action]')
+        assert duty.get_attribute("data-expected-action") == "incomplete_coverage"
+
+        # Absent links: the Browse view shows nothing, and a direct ask is unavailable.
+        absent = page.locator('article[data-case="absent_links"] [data-absent-render]')
+        assert absent.get_attribute("data-absent-render") == "omitted"
+        case_text(page, "absent_links", ["Connections are not available: missing connections input."])
+
+        whole = page.locator("#research-connections-root").inner_text().lower()
+        for refused in REFUSED_COPY:
+            assert refused not in whole, f"refused conclusion printed: {refused!r}"
+
+        overflow = page.evaluate("() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
+        assert overflow is False, f"horizontal overflow at {viewport['name']}"
+
+        captures.append({
+            "assertion": (
+                f"At {viewport['width']} by {viewport['height']} three requests across two boards reach one project "
+                "whose budget is printed once, each request leads back to it with the originating scope kept, "
+                "reused wording sits beside two different decisions with both publication dates, a dated operator "
+                "role, a clause comparison and a duty with incomplete coverage render, held links are counted and "
+                "not shown, absent links render nothing, and no authorship, control or noncompliance wording appears."
+            ),
+            "population": "pinned extract of published records plus synthetic fixture",
+            "viewport": {"width": viewport["width"], "height": viewport["height"]},
+            "route": "fixture:research-connection-pivots",
+            "sha256": render_digest,
+        })
+        page.close()
+
+    manifest = {
+        "schema": "cityscroll.render_capture_manifest.v1",
+        "note": "Textual capture manifest. No image binaries are committed; local captures stay under the ignored .artifacts/ path.",
+        "route": "fixture rendered from site/research_connections.mjs and site/browse_view.mjs with pinned inputs",
+        "surface": "Documented connections followed in either direction with role, dates, evidence locator, common source, counts and limitations.",
+        "revision": fixture_revision(),
+        "runner": "test/functional/research_pivots.py",
+        "data_vintage": "request-to-project links reviewed 2026-09-07 (pinned extract); every other case synthetic",
+        "render_digest": render_digest,
+        "captures": captures,
+    }
+    if os.environ.get("RESEARCH_CONNECTIONS_WRITE_CAPTURE") == "1":
+        CONNECTIONS_MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n")
+        print(f"Wrote {CONNECTIONS_MANIFEST}")
+    committed = json.loads(CONNECTIONS_MANIFEST.read_text())
+    # The absolute render digest may move with markup; compare assertions and structure.
+    for key in ("schema", "runner", "data_vintage", "route", "surface"):
+        assert committed[key] == manifest[key], key
+    assert len(committed["captures"]) == len(manifest["captures"])
+    for left, right in zip(committed["captures"], manifest["captures"]):
+        for key in ("assertion", "viewport", "route", "population"):
+            assert left[key] == right[key], key
+    print("PASS: research connection pivots follow links both ways, count the project once and refuse inferred conclusions")
+    print(f"connections_render_digest={render_digest}")
 
 
 def main() -> None:
@@ -146,6 +280,7 @@ def main() -> None:
                 "sha256": render_digest,
             })
             page.close()
+        connection_pivots(browser)
         browser.close()
 
     manifest = {

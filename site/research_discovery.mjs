@@ -77,6 +77,22 @@ export const RESEARCH_CAPABILITY_FAMILIES = Object.freeze({
   }),
 });
 
+/**
+ * Relation pivot beside the evidence inspector: follow the documented links of
+ * one record from either end. It is offered only when the caller names both the
+ * surface that renders the trace and a record with a reviewed link.
+ */
+export const CONNECTIONS_TOOL = Object.freeze({
+  id: "connections",
+  label: "Follow documented connections",
+  handler: "site/research_connections.mjs",
+  guideTopic: "connection",
+  role: AFFORDANCE_ACTION_ROLES.navigate,
+});
+
+/** Query keys the connection trace reads; a return to scope drops them. */
+export const CONNECTIONS_QUERY_KEYS = Object.freeze(["cx_from", "cx_dir", "cx_kind", "cx_return"]);
+
 const FAMILY_ORDER = Object.freeze([
   "evidence",
   "asOf",
@@ -157,6 +173,38 @@ export function evidenceContextHref({ path = null, claimId = null } = {}) {
   return `${url.pathname}${url.search}${url.hash}`;
 }
 
+/** A same-site path a reader may return to; anything else is refused. */
+export function safeReturnPath(value) {
+  const path = clean(value);
+  if (!path || !path.startsWith("/") || path.startsWith("//") || /[\\\s]/.test(path)) return null;
+  return path;
+}
+
+/**
+ * Connection-trace entrance. Keeps the record, direction and link kind in the
+ * query and carries the originating scope so the reader can return to it.
+ */
+export function connectionsContextHref({
+  path = null,
+  subject = null,
+  direction = "both",
+  kind = null,
+  returnTo = null,
+} = {}) {
+  const base = safeReturnPath(path);
+  const record = clean(subject);
+  if (!base || !record || !/^[a-z][a-z-]{1,31}:[^\s]{1,120}$/.test(record)) return null;
+  if (!["out", "in", "both"].includes(direction)) return null;
+  const url = new URL(base, "https://cityscroll.org");
+  for (const key of CONNECTIONS_QUERY_KEYS) url.searchParams.delete(key);
+  url.searchParams.set("cx_from", record);
+  url.searchParams.set("cx_dir", direction);
+  if (clean(kind)) url.searchParams.set("cx_kind", clean(kind));
+  const back = safeReturnPath(returnTo);
+  if (back) url.searchParams.set("cx_return", back);
+  return `${url.pathname}${url.search}#research-connections`;
+}
+
 /** As-of entrance that only emits a day the caller already supports. */
 export function asOfContextHref({ path = null, asOfDay = null } = {}) {
   const base = clean(path);
@@ -176,6 +224,7 @@ export function asOfContextHref({ path = null, asOfDay = null } = {}) {
  * - evidencePath / evidenceClaimId
  * - asOfPath / asOfDay / asOfSupported
  * - comparativeAgency / comparativeVendor / comparativeFiscalYear / comparativeMeasure
+ * - connectionsPath / connectionsSubject / connectionsDirection / connectionsReturnTo
  */
 export function projectResearchTools(context = {}) {
   const surface = clean(context.surface) || "record";
@@ -193,6 +242,19 @@ export function projectResearchTools(context = {}) {
     });
   } else if (context.requireEvidence === true) {
     available.push({ ...RESEARCH_CAPABILITY_FAMILIES.evidence, href: null, eligible: false });
+  }
+
+  const connectionsHref = connectionsContextHref({
+    path: context.connectionsPath,
+    subject: context.connectionsSubject,
+    direction: context.connectionsDirection || "both",
+    kind: context.connectionsKind,
+    returnTo: context.connectionsReturnTo,
+  });
+  if (connectionsHref) {
+    available.push({ ...CONNECTIONS_TOOL, href: connectionsHref, eligible: true });
+  } else if (context.requireConnections === true) {
+    available.push({ ...CONNECTIONS_TOOL, href: null, eligible: false });
   }
 
   const asOfSupported = context.asOfSupported === true;
@@ -246,7 +308,10 @@ export function projectResearchTools(context = {}) {
   }
 
   const byId = new Map(available.map((item) => [item.id, item]));
-  const ordered = FAMILY_ORDER.map((id) => byId.get(id)).filter(Boolean);
+  // The relation pivot sits directly after the evidence inspector it extends.
+  const ordered = FAMILY_ORDER.flatMap((id) => (
+    id === "evidence" ? [byId.get(id), byId.get(CONNECTIONS_TOOL.id)] : [byId.get(id)]
+  )).filter(Boolean);
   return Object.freeze({
     surface,
     tools: Object.freeze(ordered),
