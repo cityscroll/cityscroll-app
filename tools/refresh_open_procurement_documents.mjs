@@ -1225,6 +1225,7 @@ export async function refreshOpenProcurementDocuments({
   // A shard whose notice was not observed in this run (it left the open list, or its
   // download failed) is otherwise published again exactly as it was last read. Read
   // its rows again when the rules have changed or OCR is unfinished.
+  const observedShardCount = observedShards.size;
   const rereadRows = [];
   const rereadLeft = [];
   const rereadStartedMs = performance.now();
@@ -1333,7 +1334,7 @@ export async function refreshOpenProcurementDocuments({
     targets_selected: totalTargets,
     passport_targets_selected: rfpIds.length,
     city_record_targets_selected: cityRecordTargets.length,
-    observed_shards: observedShards.size,
+    observed_shards: observedShardCount,
     preserved_shards: staged.preserved_rfp_ids.length,
     added_shards: staged.added_rfp_ids.length,
     updated_shards: staged.updated_rfp_ids.length,

@@ -2708,7 +2708,8 @@ test("pages still waiting for OCR are read after their notice has left the open 
     }
 
     const summary = await run({ enableOcr: true, ocrPageImpl: scannedPageText });
-    assert.deepEqual([summary.targets_selected, summary.rows_reread_from_fetch, summary.ocr_pages_run], [0, 1, 3]);
+    assert.deepEqual([summary.targets_selected, summary.observed_shards, summary.rows_reread_from_fetch, summary.ocr_pages_run], [0, 0, 1, 3]);
+    assert.match(refreshSummaryLine(summary), /^open procurement documents refresh: targets=0 observed=0 /);
     assert.deepEqual([row().ocr_pending_pages, row().ocr_required_pages], [[], []]);
     assert.ok(row().facts.some((fact) => fact.id === "mwbe-participation-goal" && fact.text_source === "ocr"));
   } finally {
