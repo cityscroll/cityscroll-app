@@ -25,6 +25,24 @@ outputs:
 runs:
   using: composite
   steps:
+    # The check receipt accepts a model only from the same generator import graph.
+    # Key the cache on that same fingerprint, so a changed module is a miss.
+    - name: Fingerprint the shared procurement read model generator
+      id: procurement-generator
+      shell: bash
+      env:
+        SOURCE_DIR: ${{ inputs.source-dir }}
+      run: |
+        set -euo pipefail
+        cd "$SOURCE_DIR"
+        fingerprint="$(node --input-type=module -e '
+          import { resolve } from "node:path";
+          import { moduleSourceFingerprint } from "./tools/lib/module_source_fingerprint.mjs";
+          const generator = resolve("tools/build_shared_procurement_read_model.mjs");
+          console.log(moduleSourceFingerprint(generator, resolve(".")).fingerprint);
+        ')"
+        echo "procurement-read-model generator-fingerprint=${fingerprint}"
+        echo "fingerprint=${fingerprint}" >> "$GITHUB_OUTPUT"
     - name: Check exact-input shared procurement read model cache
       id: procurement-lookup
       if: inputs.seed-only == 'true'
@@ -45,7 +63,7 @@ runs:
           ${{ inputs.source-dir }}/site/data/procurement_browse_capability.json
           ${{ inputs.source-dir }}/site/data/procurement_browse_capability
           ${{ inputs.source-dir }}/site/data/procurement_digest_snapshot.json
-        key: procurement-read-model-v1-${{ runner.os }}-${{ hashFiles('tools/build_shared_procurement_read_model.mjs', 'tools/lib/procurement_*.mjs', 'tools/lib/generated_artifact_check_receipt.mjs', 'tools/lib/module_source_fingerprint.mjs', 'site/*procurement*.mjs', 'site/contract_search_bridge.mjs', 'site/crol_notice_publication_policy.mjs', 'site/passport_*.mjs', 'site/notice_subject_projection.mjs', 'capabilities/procurement_lifecycle_spine_read.mjs', 'worker/src/lib/passport_parse.mjs', 'worker/src/lib/mta_procurement_source_records.mjs', 'warehouse/lib/mta_opportunities.mjs', 'site/data/procurement_spine_sources.json', 'site/data/procurement_search_aliases.json', 'site/data/passport_sources/retained_contract_families.json', 'warehouse/fixtures/authority-native-procurement/mta-opportunities.v1.json', 'site/data/ocp_awards_warehouse_lookup.json', 'site/data/mta_procurement_sources.json', 'site/data/analytics_registered_contracts.json', 'site/data/analytics_payments.json') }}
+        key: procurement-read-model-v2-${{ runner.os }}-${{ steps.procurement-generator.outputs.fingerprint }}-${{ hashFiles('site/data/procurement_spine_sources.json', 'site/data/passport_sources/retained_contract_families.json', 'site/data/ocp_awards_warehouse_lookup.json', 'warehouse/fixtures/authority-native-procurement/mta-opportunities.v1.json', 'site/data/mta_procurement_sources.json', 'site/data/analytics_registered_contracts.json', 'site/data/analytics_payments.json') }}
     - name: Restore cached deterministic shared procurement read model
       id: procurement-cache
       if: inputs.seed-only != 'true'
@@ -65,7 +83,7 @@ runs:
           ${{ inputs.source-dir }}/site/data/procurement_browse_capability.json
           ${{ inputs.source-dir }}/site/data/procurement_browse_capability
           ${{ inputs.source-dir }}/site/data/procurement_digest_snapshot.json
-        key: procurement-read-model-v1-${{ runner.os }}-${{ hashFiles('tools/build_shared_procurement_read_model.mjs', 'tools/lib/procurement_*.mjs', 'tools/lib/generated_artifact_check_receipt.mjs', 'tools/lib/module_source_fingerprint.mjs', 'site/*procurement*.mjs', 'site/contract_search_bridge.mjs', 'site/crol_notice_publication_policy.mjs', 'site/passport_*.mjs', 'site/notice_subject_projection.mjs', 'capabilities/procurement_lifecycle_spine_read.mjs', 'worker/src/lib/passport_parse.mjs', 'worker/src/lib/mta_procurement_source_records.mjs', 'warehouse/lib/mta_opportunities.mjs', 'site/data/procurement_spine_sources.json', 'site/data/procurement_search_aliases.json', 'site/data/passport_sources/retained_contract_families.json', 'warehouse/fixtures/authority-native-procurement/mta-opportunities.v1.json', 'site/data/ocp_awards_warehouse_lookup.json', 'site/data/mta_procurement_sources.json', 'site/data/analytics_registered_contracts.json', 'site/data/analytics_payments.json') }}
+        key: procurement-read-model-v2-${{ runner.os }}-${{ steps.procurement-generator.outputs.fingerprint }}-${{ hashFiles('site/data/procurement_spine_sources.json', 'site/data/passport_sources/retained_contract_families.json', 'site/data/ocp_awards_warehouse_lookup.json', 'warehouse/fixtures/authority-native-procurement/mta-opportunities.v1.json', 'site/data/mta_procurement_sources.json', 'site/data/analytics_registered_contracts.json', 'site/data/analytics_payments.json') }}
     - name: Materialize shared procurement read model when the exact cache cannot be used
       id: procurement-evidence
       if: steps.procurement-lookup.outcome == 'success' || steps.procurement-cache.outcome == 'success'
@@ -108,4 +126,4 @@ runs:
           ${{ inputs.source-dir }}/site/data/procurement_browse_capability.json
           ${{ inputs.source-dir }}/site/data/procurement_browse_capability
           ${{ inputs.source-dir }}/site/data/procurement_digest_snapshot.json
-        key: procurement-read-model-v1-${{ runner.os }}-${{ hashFiles('tools/build_shared_procurement_read_model.mjs', 'tools/lib/procurement_*.mjs', 'tools/lib/generated_artifact_check_receipt.mjs', 'tools/lib/module_source_fingerprint.mjs', 'site/*procurement*.mjs', 'site/contract_search_bridge.mjs', 'site/crol_notice_publication_policy.mjs', 'site/passport_*.mjs', 'site/notice_subject_projection.mjs', 'capabilities/procurement_lifecycle_spine_read.mjs', 'worker/src/lib/passport_parse.mjs', 'worker/src/lib/mta_procurement_source_records.mjs', 'warehouse/lib/mta_opportunities.mjs', 'site/data/procurement_spine_sources.json', 'site/data/procurement_search_aliases.json', 'site/data/passport_sources/retained_contract_families.json', 'warehouse/fixtures/authority-native-procurement/mta-opportunities.v1.json', 'site/data/ocp_awards_warehouse_lookup.json', 'site/data/mta_procurement_sources.json', 'site/data/analytics_registered_contracts.json', 'site/data/analytics_payments.json') }}
+        key: procurement-read-model-v2-${{ runner.os }}-${{ steps.procurement-generator.outputs.fingerprint }}-${{ hashFiles('site/data/procurement_spine_sources.json', 'site/data/passport_sources/retained_contract_families.json', 'site/data/ocp_awards_warehouse_lookup.json', 'warehouse/fixtures/authority-native-procurement/mta-opportunities.v1.json', 'site/data/mta_procurement_sources.json', 'site/data/analytics_registered_contracts.json', 'site/data/analytics_payments.json') }}
