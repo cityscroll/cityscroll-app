@@ -1,0 +1,93 @@
+{
+  "schema": "cityscroll.research_read_replay.v1",
+  "command": "node --test test/research-reads.test.mjs",
+  "data": "synthetic fixture; no live or published record is read",
+  "inputs": [
+    {
+      "path": "test/fixtures/research_reads/releases.json",
+      "sha256": "f8c9be3c49f16c2e780b2db935081127479411bf88fa33a550739cba5b7bbf8c",
+      "bytes": 22728
+    }
+  ],
+  "input_digest": "f8c9be3c49f16c2e780b2db935081127479411bf88fa33a550739cba5b7bbf8c",
+  "controls_compared": 5,
+  "rows_compared": 30,
+  "adverse_cases": [
+    {
+      "case": "wrong_schema",
+      "expected": "wrong_schema",
+      "actual": "wrong_schema",
+      "pass": true
+    },
+    {
+      "case": "mixed_generations",
+      "expected": "mixed_generations",
+      "actual": "mixed_generations",
+      "pass": true
+    },
+    {
+      "case": "implied_snapshot_release",
+      "expected": "implied_historical_graph_snapshot",
+      "actual": "implied_historical_graph_snapshot",
+      "pass": true
+    },
+    {
+      "case": "unsupported_access_release",
+      "expected": "unsupported_access",
+      "actual": "unsupported_access",
+      "pass": true
+    },
+    {
+      "case": "unsupported_access_read",
+      "expected": "unsupported_access",
+      "actual": "unsupported_access",
+      "pass": true
+    },
+    {
+      "case": "implied_snapshot_read",
+      "expected": "implied_historical_graph_snapshot",
+      "actual": "implied_historical_graph_snapshot",
+      "pass": true
+    },
+    {
+      "case": "stale_cursor",
+      "expected": "stale_cursor",
+      "actual": "stale_cursor",
+      "pass": true
+    },
+    {
+      "case": "induced_resource_limit",
+      "expected": "resource_limit",
+      "actual": "resource_limit",
+      "pass": true
+    }
+  ],
+  "differences": [],
+  "verdict": "pass",
+  "resource": {
+    "limits": {
+      "maxReleaseRows": 5000,
+      "maxFamilies": 16,
+      "maxRowsPerEntity": 200,
+      "maxPageSize": 50,
+      "defaultPageSize": 25,
+      "maxScannedRows": 200
+    },
+    "rows_scanned": 42,
+    "largest_single_read_scan": 10,
+    "induced_limit": {
+      "applied": {
+        "maxScannedRows": 4
+      },
+      "outcome": "resource_limit",
+      "required": 10,
+      "resumable": true
+    }
+  },
+  "cost": {
+    "elapsed_ms": 1.842,
+    "input_bytes": 22728,
+    "network_requests": 0,
+    "dollar_cost": 0
+  }
+}
