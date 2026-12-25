@@ -104,8 +104,6 @@ export function readingToExtraction(reading) {
     reason: null,
     method: EXTRACTION_METHODS[reading.kind],
     ...(reading.kind === "pdf" ? { pdf_library: reading.reader.text_layer } : {}),
-    // The tier that read the text. For a Word or spreadsheet file it is not the PDF text library.
-    ...(reading.reader?.text_layer ? { text_reader: reading.reader.text_layer } : {}),
     pages: reading.pages.map(({ method, ...page }) => ({ ocr_attempted: false, ...page })),
     ocr_applied_pages: reading.ocr_applied_pages,
     ocr_pending_pages: reading.ocr_pending_pages,

@@ -136,8 +136,8 @@ function readingFromExtractor(request, extracted, { ocrPageImpl, textLayer }) {
 }
 
 async function refreshOpenProcurementDocuments(options = {}) {
-  const { extractor, ocrPageImpl, pdfLibraryVersion, ...rest } = options;
-  if (!extractor && !ocrPageImpl && !pdfLibraryVersion) return refreshOpenProcurementDocumentsProduction(options);
+  const { extractor, ocrPageImpl, pdfLibraryVersion, officeTextLayer, ...rest } = options;
+  if (!extractor && !ocrPageImpl && !pdfLibraryVersion && !officeTextLayer) return refreshOpenProcurementDocumentsProduction(options);
   const textLayer = pdfLibraryVersion || "test-pdf 1.0";
   return runWithDocumentReader(standInReader, () => withStandIn({
     textLayer,
@@ -145,7 +145,7 @@ async function refreshOpenProcurementDocuments(options = {}) {
     read: async (request) => {
       const kind = detectFileKind(Buffer.from(request.bytes));
       // As the production reader does, an office reading names its own tier, never the PDF text library.
-      if (kind === "docx" || kind === "xlsx") return officeReading(request, kind, kind === "docx" ? "docx_xml" : "xlsx_cells");
+      if (kind === "docx" || kind === "xlsx") return officeReading(request, kind, officeTextLayer || (kind === "docx" ? "docx_xml" : "xlsx_cells"));
       if (kind !== "pdf") {
         return readingFromPageTexts({
           sha256: request.sha256, bytes: request.bytes.length, kind, status: "unsupported",
@@ -2026,7 +2026,6 @@ test("a Word or spreadsheet reading cached under the PDF text library's name is 
     for (const name of readdirSync(extractionDir)) {
       const cached = JSON.parse(readFileSync(path.join(extractionDir, name), "utf8"));
       cached.extraction_key.extractor = "pdftotext 26.12.0";
-      delete cached.text_reader;
       writeFileSync(path.join(extractionDir, name), JSON.stringify(cached));
     }
     const second = await run([BID_SHEET, WORD_FILE]);
@@ -2036,6 +2035,22 @@ test("a Word or spreadsheet reading cached under the PDF text library's name is 
     ]);
     const third = await run([BID_SHEET, WORD_FILE]);
     assert.equal(third.extraction_cache_misses, 0);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a reader naming another text layer for an office file still publishes and caches its own tier", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-office-other-tier-"));
+  try {
+    const { run, shard } = mixedPacket(root);
+    const first = await run([BID_SHEET, WORD_FILE], { officeTextLayer: "some-other-reader 9" });
+    assert.equal(first.extraction_cache_misses, 2);
+    assert.deepEqual(shard().rows.map((row) => [row.file_kind, row.extraction_key.extractor, row.extractions.map((item) => item.extraction_key.extractor)]), [
+      ["spreadsheet", "xlsx_cells", ["xlsx_cells"]], ["word", "docx_xml", ["docx_xml"]],
+    ]);
+    const second = await run([BID_SHEET, WORD_FILE], { officeTextLayer: "some-other-reader 9" });
+    assert.equal(second.extraction_cache_misses, 0);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -2506,6 +2521,33 @@ test("with no cached page text the file is fetched from its recorded address, an
     downloads.length = 0;
     const givenUp = await runUnlisted({ served: replaced });
     assert.deepEqual([downloads.length, givenUp.rows_left_unread_reasons, givenUp.updated_shards], [0, { "rules_version:given_up": 1 }, 0]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a same-reader cached reading that leaves more pages unread is not published in place of the row", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "refresh-reread-cache-regression-"));
+  try {
+    const { rows, asFirstRead, runUnlisted, siteDataDir, stagingDir } = await unlistedNoticeFixture(root);
+    const extractionDir = path.join(stagingDir, "extractions");
+    for (const name of readdirSync(extractionDir)) {
+      const file = path.join(extractionDir, name);
+      const cached = JSON.parse(readFileSync(file, "utf8"));
+      if (cached.extraction_key?.sha256 !== asFirstRead[0].sha256) continue;
+      cached.ocr_required_pages = [1, 2, 3];
+      cached.ocr_given_up_pages = [1, 2, 3];
+      writeFileSync(file, JSON.stringify(cached));
+    }
+    rewritePublishedShard(siteDataDir, (shard) => {
+      readUnderOlderRules(shard);
+      shard.rows[0].ocr_required_pages = [1, 2];
+    });
+    const before = rows()[0];
+    const summary = await runUnlisted({ rereadFetchSeconds: 0 });
+    assert.deepEqual(rows()[0], before);
+    assert.deepEqual([summary.rows_reread_from_cache, summary.rows_reread_from_fetch, summary.rows_left_unread], [1, 0, 1]);
+    assert.deepEqual(summary.rows_left_unread_reasons, { "rules_version:not_fetched": 1 });
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

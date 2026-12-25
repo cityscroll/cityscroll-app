@@ -515,7 +515,7 @@ function validateTransport(result, { requestUrl, maxBytes = MAX_DOCUMENT_BYTES }
   return null;
 }
 
-/** The page method the reader contract fixes for each office kind. A reading may name its own engine. */
+/** The page method the reader contract fixes for each office kind. */
 const OFFICE_TEXT_READERS = Object.freeze({ docx: "docx_xml", xlsx: "xlsx_cells" });
 
 /** True for the name of a PDF text library, which reads no Word or spreadsheet file. */
@@ -667,8 +667,8 @@ async function extractStoredDocument({
     ontologyVersion,
     rulesVersion,
   });
-  let key = keyFor(kind === "pdf" ? extractorVersion : OFFICE_TEXT_READERS[kind] ?? extractorVersion);
-  let cacheKey = extractionKeyString(key);
+  const key = keyFor(kind === "pdf" ? extractorVersion : OFFICE_TEXT_READERS[kind] ?? extractorVersion);
+  const cacheKey = extractionKeyString(key);
   const cached = state.extractions.get(cacheKey);
   // The same bytes may be listed again under a label that lets OCR run.
   if (cached && !isProvisionalExtraction(cached)) {
@@ -696,11 +696,6 @@ async function extractStoredDocument({
         observed: result.pdf_library,
       }),
     };
-  }
-  // A reader that names its own office engine is taken at its word.
-  if (kind !== "pdf" && typeof result.text_reader === "string" && result.text_reader.trim() && result.text_reader !== key.extractor) {
-    key = keyFor(result.text_reader);
-    cacheKey = extractionKeyString(key);
   }
   const pages = (result.pages || []).map((page) => ({
     ...page,
@@ -922,9 +917,21 @@ export function publishedRowRereadReason(row, { rulesVersion } = {}) {
 }
 
 /**
+ * A read by the row's own extractor may not leave more pages unread, or fewer
+ * pages OCR read, than the published row. Two readers do not flag the same
+ * pages as scanned, so counts from different extractors are not compared.
+ */
+function sameReaderLeavesNoMoreUnread(row, reading) {
+  const count = (pages) => pages?.length ?? 0;
+  if (reading.extraction_key?.extractor !== row.extraction_key?.extractor) return true;
+  return count(reading.ocr_required_pages) <= count(row.ocr_required_pages)
+    && count(reading.ocr_applied_pages) >= count(row.ocr_applied_pages);
+}
+
+/**
  * The newest cached reading of these bytes, preferring one already made under
  * the current rules. With none, a rules change may use the last unfinished read
- * of the file, unless that read left more pages unread than the row did.
+ * of the file. A same-reader read that leaves more pages unread is not used.
  */
 function cachedExtractionForRow(state, row, sha256, { rulesVersion, reason }) {
   const count = (pages) => pages?.length ?? 0;
@@ -932,17 +939,16 @@ function cachedExtractionForRow(state, row, sha256, { rulesVersion, reason }) {
   if (cached.length) {
     const newestFirst = [...cached].sort((left, right) => String(right.extracted_at || "").localeCompare(String(left.extracted_at || "")));
     const newest = newestFirst.find((entry) => entry.extraction_key.rules_version === rulesVersion) || newestFirst[0];
+    if (!sameReaderLeavesNoMoreUnread(row, newest)) return null;
     // A row waiting for OCR gains nothing from a read that leaves as many pages unread.
-    if (reason === "ocr_pending" && count(newest.ocr_required_pages) >= count(row.ocr_required_pages)) return null;
+    if (reason === "ocr_pending"
+      && newest.extraction_key.extractor === row.extraction_key?.extractor
+      && count(newest.ocr_required_pages) >= count(row.ocr_required_pages)) return null;
     return newest;
   }
   const unfinished = reason === "rules_version" ? state.unfinished?.get(sha256) : null;
   if (!unfinished) return null;
-  // Two readers do not flag the same pages as scanned, so only one reader's two reads are compared.
-  const sameReader = unfinished.extraction_key.extractor === row.extraction_key?.extractor;
-  const readsNoLess = count(unfinished.ocr_required_pages) <= count(row.ocr_required_pages)
-    && count(unfinished.ocr_applied_pages) >= count(row.ocr_applied_pages);
-  return !sameReader || readsNoLess ? unfinished : null;
+  return sameReaderLeavesNoMoreUnread(row, unfinished) ? unfinished : null;
 }
 
 function documentSourceFor(url) {
@@ -1120,8 +1126,9 @@ export async function rereadPublishedShard({
       continue;
     }
     // The same reader leaving more pages unread means its OCR cache was lost, not that the file changed.
-    if (extraction.extraction_key.extractor === row.extraction_key?.extractor
-      && extraction.ocr_required_pages.length > (row.ocr_required_pages?.length ?? 0)) {
+    if (!sameReaderLeavesNoMoreUnread(row, extraction)) {
+      const storedKey = extractionKeyString(extraction.extraction_key);
+      if (state.extractions?.get(storedKey) === extraction) state.extractions.delete(storedKey);
       leave("ocr_regression", { tried: true });
       continue;
     }
