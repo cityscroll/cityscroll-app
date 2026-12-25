@@ -2144,6 +2144,25 @@
         "worker/src/lib/zap_warehouse_lookup.mjs",
         "worker/src/project_connections.mjs"
       ]
+    },
+    {
+      "dataset_id": "agency-year-in-review",
+      "tier": "wave3",
+      "git_commit": false,
+      "paths": [
+        "site/data/agency-year-in-review"
+      ],
+      "served_reader_files": [
+        "site/agency_year_review.mjs"
+      ]
+    },
+    {
+      "dataset_id": "vendor-paths",
+      "tier": "wave3",
+      "git_commit": false,
+      "paths": [
+        "site/data/vendor-paths"
+      ]
     }
   ]
 }
