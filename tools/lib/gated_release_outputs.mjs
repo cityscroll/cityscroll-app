@@ -21,6 +21,7 @@ import {
   RETAINED_PIN_DATASETS,
   RETAINED_PIN_OWNER,
 } from "./linked_release_generation.mjs";
+import { NOTICE_SUBJECT_BUCKETS_DATASET, PROCUREMENT_INPUT_PIN_TOOL } from "./release_input_paths.mjs";
 
 export const GATED_OUTPUT_PIN_OWNER = "tools/refresh_gated_output_pins.mjs";
 export const DEFER_GATED_PIN_INPUTS = "CITYSCROLL_DEFER_GATED_PIN_INPUTS";
@@ -577,6 +578,11 @@ export function namedHostedPinPublishers(root = MODULE_ROOT) {
     publishers.set(DISTRICT_ACTIVITY_PIN_DATASET.dataset_id, RETAINED_PIN_OWNER);
   }
   rememberOutputs(publishers, LAND_LINKED_DATASETS, "tools/refresh_linked_land_generation.mjs", false);
+  // Derived from the sealed procurement model: the row is carried with the
+  // spine and awards rows of that cohort, never by the catalog publication.
+  if (!publishers.has(NOTICE_SUBJECT_BUCKETS_DATASET.dataset_id)) {
+    publishers.set(NOTICE_SUBJECT_BUCKETS_DATASET.dataset_id, PROCUREMENT_INPUT_PIN_TOOL);
+  }
   // Every other pin row is published by the warehouse data-plane refresh, which
   // is the only rail allowed to advance a release pin from published bytes.
   rememberOutputs(

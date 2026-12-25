@@ -85,7 +85,13 @@ fi
 # derived from the inputs the pull request pins. The rows are adopted only
 # when the producer's pin reproduces its own sealed model; otherwise the prior
 # pin stays and the newest group that matches it remains the reproducible one.
+#
+# The notice-subject buckets are derived from that same sealed model, and the
+# catalog publication that serves them writes no pin row. The same command
+# carries their row in the lookup-tail pin when production serves exactly the
+# buckets this cohort derives; otherwise that row keeps its prior release.
 procurement_input_pin=ops/first-class-refresh/contracts-awards-release-pin.json
+notice_subject_pin=ops/first-class-refresh/lookup-tail-release-pin.json
 pinned_replay_input_pin=test/pinned-replay/input-pin.json
 if [ -f "$source_checkout/tools/refresh_procurement_input_pins.mjs" ] \
     && [ -f "$source_checkout/site/data/shared_procurement_read_model.json" ]; then
@@ -94,12 +100,18 @@ if [ -f "$source_checkout/tools/refresh_procurement_input_pins.mjs" ] \
       && "$node" tools/hydrate_contracts_awards_release.mjs --disposable-tree \
       && { [ ! -f tools/pinned_replay.mjs ] || "$node" tools/pinned_replay.mjs --write-input-pin; }; then
     git add -u -- "$procurement_input_pin"
+    if [ -f "$notice_subject_pin" ]; then
+      git add -u -- "$notice_subject_pin"
+    fi
     if [ -f "$pinned_replay_input_pin" ]; then
       git add -u -- "$pinned_replay_input_pin"
     fi
   else
     echo "The procurement input pin was not advanced. Retaining the prior pin." >&2
     git checkout --quiet -- "$procurement_input_pin"
+    if [ -f "$notice_subject_pin" ]; then
+      git checkout --quiet -- "$notice_subject_pin"
+    fi
     if [ -f "$pinned_replay_input_pin" ]; then
       git checkout --quiet -- "$pinned_replay_input_pin"
     fi
