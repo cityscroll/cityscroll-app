@@ -6,8 +6,15 @@ import { constellationLink, officialSourceLink } from "./affordance_grammar.mjs"
 import { agencyRouteAliasTarget, resolveAgencyIdentity } from "./agency_identity.mjs";
 import {
   agencyYearReviewPath,
+  agencyYearReviewSharePath,
+  buildAgencyYearReview,
+  cityYearReviewPath,
   loadAgencyYearReview,
+  loadCityYearReview,
   renderAgencyYearReviewDocument,
+  renderCityYearReviewDocument,
+  renderCityYearReviewShareImage,
+  renderYearReviewShareImage,
   reviewedAgencyId,
 } from "./agency_year_review.mjs";
 import { renderAgencyIdentityCoverageSection } from "./civic_institution_identity_coverage.mjs";
@@ -333,8 +340,15 @@ function entityDocument(pathname) {
 }
 
 function agencyYearReviewRoute(pathname) {
-  const match = String(pathname || "").match(/^\/(agency|agencies)\/([^/]{1,320})\/(\d{4})-year-in-review\/?$/);
-  return match ? { family: match[1], segment: match[2], year: match[3] } : null;
+  const match = String(pathname || "").match(/^\/(agency|agencies)\/([^/]{1,320})\/(\d{4})-year-in-review(?:\/(share\.svg)?)?$/);
+  return match ? { family: match[1], segment: match[2], year: match[3], share: match[4] === "share.svg" } : null;
+}
+
+// The City-wide edition. This must match before the entity route, which would
+// otherwise read the year segment as an agency named "2025-year-in-review".
+function cityYearReviewRoute(pathname) {
+  const match = String(pathname || "").match(/^\/agencies\/(\d{4})-year-in-review(?:\/(share\.svg)?)?$/);
+  return match ? { year: match[1], share: match[2] === "share.svg" } : null;
 }
 
 export function edgeRequestKind(urlValue) {
@@ -356,6 +370,7 @@ export function edgeRequestKind(urlValue) {
   if (safeAdminCode(url.pathname)) return "legal-code";
   if (safeConsultations(url.pathname)) return "consultation";
   if (browseFacet(url.pathname) || browseConcept(url.pathname) || browseObject(url.pathname) || browseRoute(url.pathname).kind === "landing") return "browse";
+  if (cityYearReviewRoute(url.pathname)) return "city-year-review";
   if (agencyYearReviewRoute(url.pathname)) return "agency-year-review";
   if (entityDocument(url.pathname)) return "entity";
   if (isVendorDirectoryPath(url.pathname)) return "vendor-directory";
@@ -2703,17 +2718,38 @@ async function handleAgencyYearReview(request, env, route) {
   const { object, index, publishedYears, publishedAgencies } = loaded;
   let segment = route.segment;
   try { segment = decodeURIComponent(route.segment); } catch { segment = route.segment; }
-  const path = agencyYearReviewPath(canonicalId, year);
+  const path = route.share ? agencyYearReviewSharePath(canonicalId, year) : agencyYearReviewPath(canonicalId, year);
   const origin = new URL(request.url).origin;
   if (route.family !== "agencies" || segment !== canonicalId) return Response.redirect(`${origin}${path}`, 308);
-  if (!new URL(request.url).pathname.endsWith("/")) return Response.redirect(`${origin}${path}`, 301);
-  const headers = {
-    "Content-Type": "text/html; charset=utf-8",
-    "Cache-Control": "public, max-age=300",
-    "X-Content-Type-Options": "nosniff",
-    "X-Robots-Tag": "noindex",
-  };
+  if (!route.share && !new URL(request.url).pathname.endsWith("/")) return Response.redirect(`${origin}${path}`, 301);
+  const headers = route.share
+    ? {
+      "Content-Type": "image/svg+xml; charset=utf-8",
+      "Cache-Control": "public, max-age=300",
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex",
+    }
+    : {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "public, max-age=300",
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex",
+    };
   if (request.method === "HEAD") return new Response(null, { status: 200, headers });
+  if (route.share) {
+    const built = buildAgencyYearReview({
+      agency: object.agency,
+      edition: {
+        year: index.year,
+        status: index.status,
+        open_until: index.open_until,
+        read_through: index.read_through,
+        agencies: index.agencies,
+      },
+    });
+    const svg = renderYearReviewShareImage({ headline: built.headline, agencyName: built.names.full, year: built.year });
+    return new Response(svg, { status: 200, headers });
+  }
   const html = renderAgencyYearReviewDocument({
     agency: object.agency,
     edition: {
@@ -2725,6 +2761,57 @@ async function handleAgencyYearReview(request, env, route) {
     },
     publishedYears,
     publishedAgencies,
+  });
+  return new Response(html, { status: 200, headers });
+}
+
+async function handleCityYearReview(request, env, route) {
+  const year = Number(route.year);
+  if (!Number.isInteger(year)) return agencyYearReviewNotFound(request);
+  // determinism-lint: allow clock the edge worker reads the New York calendar year and only requests editions through that year; the article renderer stays a pure function of its arguments.
+  const currentYear = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric" }).format(new Date()));
+  const readRequest = request.method === "HEAD" ? new Request(request, { method: "GET" }) : request;
+  const readBytes = async (pathname) => {
+    const response = await staticAsset(env, readRequest, pathname);
+    if (isMissingDataAsset(response, pathname)) return null;
+    try { return new Uint8Array(await response.arrayBuffer()); } catch { return null; }
+  };
+  const loaded = await loadCityYearReview(readBytes, currentYear, year);
+  if (!loaded) return agencyYearReviewNotFound(request);
+  const origin = new URL(request.url).origin;
+  if (!route.share && !new URL(request.url).pathname.endsWith("/")) return Response.redirect(`${origin}${cityYearReviewPath(year)}`, 301);
+  const headers = route.share
+    ? {
+      "Content-Type": "image/svg+xml; charset=utf-8",
+      "Cache-Control": "public, max-age=300",
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex",
+    }
+    : {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "public, max-age=300",
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex",
+    };
+  if (request.method === "HEAD") return new Response(null, { status: 200, headers });
+  if (route.share) {
+    return new Response(renderCityYearReviewShareImage(year), { status: 200, headers });
+  }
+  let buildCommit = null;
+  const reportBytes = await readBytes("/data/first_class_freshness_report.json");
+  if (reportBytes) {
+    try {
+      const report = JSON.parse(new TextDecoder().decode(reportBytes));
+      if (/^[a-f0-9]{40}$/.test(String(report?.deployment_identity || ""))) buildCommit = report.deployment_identity;
+    } catch { buildCommit = null; }
+  }
+  const digest = await crypto.subtle.digest("SHA-256", loaded.indexBytes);
+  const inputSha256 = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  const html = renderCityYearReviewDocument({
+    index: loaded.index,
+    publishedYears: loaded.publishedYears,
+    inputSha256,
+    buildCommit,
   });
   return new Response(html, { status: 200, headers });
 }
@@ -2849,6 +2936,8 @@ const routes = {
       }
       return handleVendorDirectory(request, env, ctx);
     }
+    const cityReview = cityYearReviewRoute(url.pathname);
+    if (cityReview) return handleCityYearReview(request, env, cityReview);
     const yearReview = agencyYearReviewRoute(url.pathname);
     if (yearReview) return handleAgencyYearReview(request, env, yearReview);
     const entity = entityDocument(url.pathname);

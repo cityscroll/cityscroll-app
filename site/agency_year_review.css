@@ -82,6 +82,31 @@
   color: var(--color-text);
 }
 
+.year-review-extremes,
+.year-review-agencies {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.year-review-extremes li,
+.year-review-agencies li {
+  margin: 0 0 0.6rem;
+}
+
+.year-review-extreme-label {
+  font-weight: 600;
+}
+
+.year-review-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.year-review-small,
+.year-review-source {
+  font-size: 0.95rem;
+  margin: 0 0 1rem;
+}
+
 .year-review-panel {
   display: none;
 }
