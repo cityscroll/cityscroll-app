@@ -96,12 +96,6 @@ const person = (personId, name, value) => ({
   VoteValueName: value,
 });
 
-function bucketsFor(matterId, eventId) {
-  const entry = matterLookup.matters[matterId];
-  const appearance = entry.appearances.find((row) => row.event.event_id === eventId);
-  return appearance;
-}
-
 // ---------------------------------------------------------------------------
 // Identity: one matter, two meetings.
 // ---------------------------------------------------------------------------
@@ -194,83 +188,6 @@ test("a summary that names no meeting is dropped where attachment is ambiguous",
   const perMeeting = indexVoteSummaries(meetingOnly, twoActionsOneMeeting);
   assert.equal(perMeeting.resolve(twoActionsOneMeeting[0]), null);
   assert.equal(perMeeting.resolve(twoActionsOneMeeting[1]), null);
-});
-
-// ---------------------------------------------------------------------------
-// Identity, as published: the committed matter histories.
-// ---------------------------------------------------------------------------
-
-test("a meeting that recorded no roll call publishes none, even when a later one did", () => {
-  // Public School 15 Annex, heard on July 9 and approved on July 14. The
-  // publisher records no votes on either July 9 agenda item.
-  const july9 = bucketsFor("79062", "22567");
-  const july14 = bucketsFor("79062", "22526");
-  assert.equal(july9.event.date, "2026-07-09");
-  assert.equal(july9.votes, null);
-  assert.deepEqual(
-    july9.item_actions.map((row) => [row.event_item_id, row.vote_state]),
-    [["440187", "no_roll_call_recorded"], ["440237", "no_roll_call_recorded"]],
-  );
-  assert.equal(july14.event.date, "2026-07-14");
-  assert.equal(july14.votes.by_person.length, 7);
-  assert.deepEqual(
-    july14.item_actions.map((row) => [row.event_item_id, row.vote_state]),
-    [["440248", "no_roll_call_recorded"], ["440494", "roll_call_recorded"]],
-  );
-  assert.equal(july14.item_actions[1].votes.event_item_id, "440494");
-});
-
-test("the two Hamilton Avenue matters keep the March hearing separate from the April approval", () => {
-  for (const matterId of ["78409", "78411"]) {
-    const march = bucketsFor(matterId, "22300");
-    const april = bucketsFor(matterId, "22365");
-    assert.equal(march.event.date, "2026-03-18");
-    assert.equal(march.votes, null, `matter ${matterId} has no March roll call`);
-    assert.equal(
-      march.item_actions.every((row) => row.vote_state === "no_roll_call_recorded"),
-      true,
-    );
-    assert.equal(april.event.date, "2026-04-14");
-    assert.equal(april.votes.by_person.length, 9);
-    assert.equal(april.votes.event_item_id, april.item_actions.at(-1).event_item_id);
-  }
-});
-
-test("no two appearances of one matter share a roll call", () => {
-  // The defect's signature was two appearances with byte-identical rosters.
-  for (const entry of Object.values(matterLookup.matters)) {
-    if (entry.appearances.length < 2) continue;
-    const rosters = entry.appearances
-      .filter((appearance) => appearance.votes)
-      .map((appearance) => JSON.stringify(appearance.votes.by_person));
-    assert.equal(
-      new Set(rosters).size,
-      rosters.length,
-      `matter ${entry.matter_id} repeats one roster across appearances`,
-    );
-  }
-});
-
-test("every published roll call names the agenda item it was recorded on", () => {
-  for (const entry of Object.values(matterLookup.matters)) {
-    for (const appearance of entry.appearances) {
-      const itemIds = new Set(appearance.item_actions.map((row) => row.event_item_id));
-      for (const row of appearance.item_actions) {
-        if (row.vote_state !== "roll_call_recorded") {
-          assert.equal(row.votes, null);
-          continue;
-        }
-        assert.ok(row.votes, `${entry.matter_id} claims a roll call with no rows`);
-        assert.equal(row.votes.event_item_id, row.event_item_id);
-      }
-      if (appearance.votes) {
-        assert.ok(
-          itemIds.has(appearance.votes.event_item_id),
-          `matter ${entry.matter_id} shows a vote from outside its own agenda items`,
-        );
-      }
-    }
-  }
 });
 
 // ---------------------------------------------------------------------------

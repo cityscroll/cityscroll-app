@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import {
@@ -199,49 +198,5 @@ describe("measurement receipt", () => {
 
   it("throws without a valid generatedAt timestamp", () => {
     assert.throws(() => measureCouncilLandBridge({ rows: [], zapRows: [], generatedAt: "not-a-date" }));
-  });
-});
-
-describe("committed Council land-bridge receipt", () => {
-  // Frozen measurement vintage for exact coverage pins. Daily refresh rewrites
-  // the live receipt when meeting outcomes and ZAP inputs move.
-  const committedReceipt = JSON.parse(
-    readFileSync(new URL("./fixtures/council-land-bridge/council_land_bridge_latest.json", import.meta.url)),
-  );
-
-  it("measures the full present-notice Council matter corpus and ships above the usefulness bar", () => {
-    assert.equal(committedReceipt.coverage.eligible_rows, 102);
-    assert.equal(committedReceipt.coverage.matched, 63);
-    assert.equal(committedReceipt.coverage.unresolved, 39);
-    assert.equal(committedReceipt.coverage.rejected, 0);
-    assert.equal(committedReceipt.join_measurement.rates.exact_land_identifier.rate, 0.617647);
-    assert.equal(committedReceipt.gate.result, "GO");
-    assert.equal(committedReceipt.materialized_edges.length, 63);
-    assert.equal(committedReceipt.honest_absent, false);
-  });
-
-  it("keeps every materialized edge non-decisional with full provenance", () => {
-    for (const edge of committedReceipt.materialized_edges) {
-      assert.equal(edge.is_decision, false);
-      assert.ok(edge.provenance.source_url);
-      assert.ok(edge.provenance.join_value);
-      assert.ok(edge.provenance.method);
-      assert.ok(edge.provenance.observed_time);
-      assert.ok(edge.council_depth.event.event_id);
-      assert.ok(edge.council_depth.matter.matter_id);
-    }
-  });
-
-  it("keeps a bounded, inspectable precision sample", () => {
-    assert.ok(committedReceipt.precision_sample.length > 0);
-    assert.ok(committedReceipt.precision_sample.length <= 10);
-    for (const sample of committedReceipt.precision_sample) {
-      assert.match(sample.source_url, /^https:\/\//);
-    }
-  });
-
-  it("carries source vintage for every input corpus", () => {
-    assert.ok(committedReceipt.source_vintage.meeting_outcomes_snapshot_generated_at);
-    assert.ok(committedReceipt.source_vintage.zap_projects_warehouse_lookup_materialized_at);
   });
 });

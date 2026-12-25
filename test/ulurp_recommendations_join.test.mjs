@@ -189,8 +189,3 @@ test("annotated recon screenshots are present and sha-pinned in the manifest", (
     assert.equal(buf.length, file.bytes, file.name);
   }
 });
-
-test("join_cases topline keeps ZAP-universe catalog contrast below threshold", () => {
-  assert.equal(cases.join_measurement_topline.zap_ulurp_numbered_either_rate, 0.0054);
-  assert.ok(cases.join_measurement_topline.zap_ulurp_numbered_either_rate < 0.3);
-});

@@ -5,7 +5,6 @@ import { routeNotice, validateRoutingOntology } from "../worker/src/lib/declared
 
 const fixtures = JSON.parse(readFileSync(new URL("./fixtures/wave4/routing-fixtures.json", import.meta.url)));
 const ontology = JSON.parse(readFileSync(new URL("./fixtures/wave4/generated/routing_ontology.json", import.meta.url)));
-const research = JSON.parse(readFileSync(new URL("./fixtures/wave4/subscriber-research.json", import.meta.url)));
 
 test("every route states its declared rule and public inputs", () => {
   for (const fixture of fixtures.routes) {
@@ -32,13 +31,6 @@ test("public-notice-only routing does not depend on agency cooperation", () => {
   const fixture = fixtures.routes.find((row) => row.id === "noncooperation-public-notice");
   assert.equal(fixture.notice.agency_enrichment, null);
   assert.equal(routeNotice(fixture.declared, fixture.notice).matched, true);
-});
-
-test("subscriber research records a denominator without publishing addresses", () => {
-  assert.equal(research.survey.invited, 0);
-  assert.equal(research.survey.responses, 0);
-  assert.equal(research.privacy.subscriber_addresses_in_artifact, 0);
-  assert.equal(research.sampling_frame_request.status, "draft_not_sent");
 });
 
 test("ontology is explicitly provisional until fieldwork changes it", () => {

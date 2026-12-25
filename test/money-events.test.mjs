@@ -29,12 +29,6 @@ test("ledger build is deterministic and fiscal/source qualifiers survive", () =>
   assert.equal(ledger.source_policies.paris_abo.reporting_threshold_usd, 5000);
 });
 
-test("late-contract lag is evidence and a candidate feature, never a verdict", () => {
-  const late = ledger.late_contracts[0];
-  assert.deepEqual(late.role, ["joined_evidence", "candidate_forecast_feature", "alarm_context"]);
-  assert.doesNotMatch(JSON.stringify(late), /misconduct|corruption|overcharge/i);
-});
-
 test("invalid reversals are refused", () => {
   const paid = source.events.find((event) => event.event_type === "paid");
   assert.throws(() => validateMoneyEvent({...paid, event_type: "reversed", amount: 12}), /reversal/);

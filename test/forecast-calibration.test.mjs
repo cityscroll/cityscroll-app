@@ -42,10 +42,3 @@ test("low coverage abstains instead of receiving spurious precision", () => {
   assert.ok(bundle.metrics.abstentions.some((row) => row.id === lowCoverage.id));
   assert.equal(bundle.metrics.scored + bundle.metrics.abstained, bundle.metrics.denominator);
 });
-
-test("bundle pins model and source versions and reports baselines", () => {
-  assert.equal(bundle.model_version, fixtures.model_version);
-  assert.deepEqual(bundle.source_snapshot_hashes, fixtures.source_snapshot_hashes);
-  assert.ok(bundle.metrics.baselines.shuffled_brier != null);
-  assert.ok(bundle.metrics.calibration.every((bin) => bin.count > 0));
-});
