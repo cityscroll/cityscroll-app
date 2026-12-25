@@ -2957,6 +2957,18 @@ test("the replay reads a release again from its files, then from the cache alone
     const short = await replay();
     assert.equal(short.verdict, "fail");
     assert.deepEqual([short.checks.every_needed_file_supplied, short.after_reading_files.rows_below_current_rules], [false, 1]);
+
+    // A pending row left for any reason other than OCR not running fails the check.
+    writeFileSync(path.join(documentsDir, "not-a-sha"), "");
+    rewritePublishedShard(siteDataDir, (shard) => {
+      for (const row of shard.rows) row.extraction_key.rules_version = NAVIGATOR_DOCUMENT_FACTS_VERSION;
+      shard.rows[0].ocr_pending_pages = [1];
+      shard.rows[0].sha256 = "not-a-sha";
+    });
+    const pending = await replay();
+    assert.equal(pending.verdict, "fail");
+    assert.equal(pending.checks.no_row_left_unread, false);
+    assert.deepEqual(pending.after_reading_files.run.rows_left_unread_reasons, { "ocr_pending:no_recorded_hash": 1 });
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

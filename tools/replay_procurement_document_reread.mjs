@@ -250,7 +250,7 @@ async function replayRelease({ releaseDir, manifestBytes, workIndexPresent, docu
     const pending = [afterFetch.counts.ocr_pending_pages, ...ocrChain.map((item) => item.ocr_pending_pages)];
     const checks = {
       every_needed_file_supplied: [...needed].every((sha) => existsSync(path.join(documentsDir, sha))),
-      no_row_left_unread: fetched.rows_left_unread_reasons && Object.keys(fetched.rows_left_unread_reasons).every((reason) => reason.startsWith("ocr_pending:")),
+      no_row_left_unread: fetched.rows_left_unread_reasons && Object.keys(fetched.rows_left_unread_reasons).every((reason) => reason === "ocr_pending:ocr_not_run"),
       rows_below_current_rules_are_only_reviewed_reference_rows: afterFetch.counts.rows_below_current_rules === reviewed,
       no_word_or_spreadsheet_row_named_by_pdf_library: !afterFetch.counts.rows_to_read_again.extractor_name,
       cache_only_pass_reads_the_same_rows: differing.length === 0 && compared === fetched.rows_reread_from_fetch + fetched.rows_reread_from_cache

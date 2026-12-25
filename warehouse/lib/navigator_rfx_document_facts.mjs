@@ -1378,7 +1378,7 @@ export function isProvisionalExtraction(extraction) {
   return Boolean(extraction?.ocr_pending_pages?.length || extraction?.ocr_label_skipped || stillRequired.length);
 }
 
-export function navigatorDocumentFactsProjectionKey(extractionKey = {}) {
+function projectionCacheKey(extractionKey = {}) {
   return JSON.stringify([
     extractionKey.sha256,
     extractionKey.extractor,
@@ -1387,10 +1387,6 @@ export function navigatorDocumentFactsProjectionKey(extractionKey = {}) {
     NAVIGATOR_DOCUMENT_FACTS_ONTOLOGY_VERSION,
     NAVIGATOR_DOCUMENT_FACTS_VERSION,
   ]);
-}
-
-function projectionCacheKey(extractionKey = {}) {
-  return navigatorDocumentFactsProjectionKey(extractionKey);
 }
 
 function ensureFactsState(state) {
