@@ -85,12 +85,24 @@ jobs:
           sparse-checkout: |
             /*
             !/site/data/
+      # A pull_request checkout is the merge of the head into the current main,
+      # but pull_request.base.sha is the main recorded at the last event. Diffing
+      # from that older commit counts files other people merged since. Use the
+      # merge commit's first parent; without one, the filter keeps base.sha.
+      - name: Resolve the pull request diff base
+        id: pr_base
+        if: github.event_name == 'pull_request'
+        run: |
+          set -euo pipefail
+          if git rev-parse --verify --quiet 'HEAD^2' > /dev/null; then
+            echo "sha=$(git rev-parse 'HEAD^1')" >> "$GITHUB_OUTPUT"
+          fi
       - uses: dorny/paths-filter@v3
         id: filter
         with:
           # workflow_dispatch / push have no PR file list; without `base`, dorny
           # treats every filter as true and would skip the changelog_only fast path.
-          base: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || (github.event_name == 'merge_group' && github.event.merge_group.base_sha || 'main') }}
+          base: ${{ github.event_name == 'pull_request' && (steps.pr_base.outputs.sha || github.event.pull_request.base.sha) || (github.event_name == 'merge_group' && github.event.merge_group.base_sha || 'main') }}
           # Empty token forces dorny's git-diff fallback instead of the GitHub
           # REST pulls/files API, which returns a not_available error and no
           # file list once a PR's diff is too large for GitHub to render (seen
