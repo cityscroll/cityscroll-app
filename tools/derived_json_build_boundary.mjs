@@ -129,12 +129,17 @@ function outputHashes(sourceDir, paths) {
   }));
 }
 
-function run(sourceDir, tool, args = [], { stdio = "inherit" } = {}) {
+function run(sourceDir, tool, args = [], { stdio = "inherit", explainFailure = false } = {}) {
   const command = process.execPath;
   const target = absolute(sourceDir, tool);
   console.log(`$ ${command} ${tool} ${args.join(" ")}`);
   const result = spawnSync(command, [target, ...args], { cwd: sourceDir, stdio });
   if (result.error) throw result.error;
+  if (explainFailure && result.status !== 0) {
+    // The probe's output is captured, so say why it declined instead of rebuilding silently.
+    const reason = String(result.stderr || "").trim().split("\n").slice(0, 5).join("\n");
+    if (reason) console.log(`receipt-only probe declined: ${reason}`);
+  }
   return result.status ?? 1;
 }
 
@@ -145,7 +150,7 @@ function runOrExit(sourceDir, tool, args = []) {
 
 /** Probe only retained receipts; a cold check must not compute before the build. */
 export function familyCheckCurrent(sourceDir, generator) {
-  return run(sourceDir, generator, ["--check", "--receipt-only"], { stdio: ["ignore", "pipe", "pipe"] }) === 0;
+  return run(sourceDir, generator, ["--check", "--receipt-only"], { stdio: ["ignore", "pipe", "pipe"], explainFailure: true }) === 0;
 }
 
 /**
