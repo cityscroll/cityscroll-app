@@ -71,7 +71,7 @@
       "vintage_field": "sources.city_record.generated_at",
       "vintage_basis": "single",
       "state": "measured",
-      "value": 1225,
+      "value": 1241,
       "reason": null
     },
     {
@@ -633,7 +633,7 @@
           {
             "unit_id": "public-meetings",
             "route": "/browse/meetings/",
-            "served_records": 1225,
+            "served_records": 1241,
             "evidence_vintage": "2026-12-10T22:52:06.314Z"
           },
           {
