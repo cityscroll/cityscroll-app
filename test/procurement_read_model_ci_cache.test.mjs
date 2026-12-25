@@ -3,13 +3,18 @@
 // could reserve the key. Runner time there is repeated work; a longer leg is
 // runner variance, not a second contract. A hit is not a validation result.
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
+import { moduleSourceFingerprint } from "../tools/lib/module_source_fingerprint.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SEED_JOB = "procurement-read-model";
+const GENERATOR = "tools/build_shared_procurement_read_model.mjs";
 
 function read(rel) {
   return fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -24,7 +29,7 @@ function jobBlock(source, jobId) {
 }
 
 function cacheKeyExpressions(source) {
-  return [...source.matchAll(/^ +key: (procurement-read-model-v1-.*)$/gm)].map((match) => match[1]);
+  return [...source.matchAll(/^ +key: (procurement-read-model-v.*)$/gm)].map((match) => match[1]);
 }
 
 function usesEnsure(block) {
@@ -124,9 +129,10 @@ test("the seed reuses the exact cache key and does not download it on a hit", ()
   assert.equal(actionKeys.length, 3);
   assert.equal(buildKeys.length, 1);
   assert.equal(new Set([...actionKeys, ...buildKeys]).size, 1);
-  assert.match(actionKeys[0], /hashFiles\('tools\/build_shared_procurement_read_model\.mjs'/);
-  assert.match(actionKeys[0], /'site\/data\/procurement_search_aliases\.json'/);
-  assert.match(actionKeys[0], /site\/data\/analytics_payments\.json'\) \}\}/);
+  assert.match(
+    actionKeys[0],
+    /^procurement-read-model-v2-\$\{\{ runner\.os \}\}-\$\{\{ steps\.procurement-generator\.outputs\.fingerprint \}\}-\$\{\{ hashFiles\(/,
+  );
   assert.doesNotMatch(action, /restore-keys:/);
   assert.match(action, /lookup-only:\s*\$\{\{\s*inputs\.seed-only == 'true'\s*\}\}/);
   assert.match(action, /seed-only:[\s\S]*default:\s*"false"/);
@@ -141,6 +147,57 @@ test("the seed reuses the exact cache key and does not download it on a hit", ()
   assert.match(action, /continue-on-error:\s*true/);
   assert.match(action, /inputs\.seed-only == 'true' && steps\.procurement-evidence\.outputs\.cache-hit == 'false'/);
   assert.doesNotMatch(action, /A hit is a validation/);
+});
+
+// The key once listed generator modules by hand. The list covered 40 of the 115
+// modules the check receipt fingerprints, so an edit to any other module kept
+// restoring a model that the receipt check then rejected.
+test("the cache key follows the generator import graph and the receipt's data inputs", () => {
+  const actions = [
+    ".github/actions/ensure-procurement-read-model/action.yml",
+    ".github/actions/build-site/action.yml",
+  ];
+  const generator = read(GENERATOR);
+  const inputNames = generator.match(/^const INPUTS = \[([^\]]+)\];$/m)[1].split(",").map((name) => name.trim());
+  const receiptInputs = inputNames.map((name) => (
+    generator.match(new RegExp(`^const ${name} = new URL\\("\\.\\./([^"]+)", import\\.meta\\.url\\);$`, "m"))[1]
+  ));
+  const { fingerprint, files } = moduleSourceFingerprint(path.join(ROOT, GENERATOR), ROOT);
+
+  for (const rel of actions) {
+    const source = read(rel);
+    for (const key of cacheKeyExpressions(source)) {
+      assert.match(key, /steps\.procurement-generator\.outputs\.fingerprint/);
+      const hashed = [...key.matchAll(/'([^']+)'/g)].map((match) => match[1]);
+      assert.deepEqual([...hashed].sort(), [...receiptInputs].sort(), `${rel} must hash exactly the receipt's data inputs`);
+      assert.deepEqual(hashed.filter((file) => files.includes(file) || !file.endsWith(".json")), [], `${rel} lists generator sources by hand`);
+    }
+
+    const { steps } = parseWorkflowText(source, { filename: rel })[0].runs;
+    const at = steps.findIndex((step) => step.id === "procurement-generator");
+    const cacheSteps = steps.filter((step) => step.with?.key?.startsWith("procurement-read-model-"));
+    assert.ok(at >= 0 && cacheSteps.length > 0, `${rel} needs the fingerprint step`);
+    for (const step of cacheSteps) assert.ok(steps.indexOf(step) > at, `${rel}: ${step.name} runs before the fingerprint`);
+    assert.ok(
+      steps[at].if === undefined || cacheSteps.every((step) => step.if === steps[at].if),
+      `${rel}: the fingerprint must run whenever the cache does`,
+    );
+
+    // The step must report the same value the receipt check computes.
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "procurement-cache-key-"));
+    try {
+      const output = path.join(dir, "output");
+      const run = spawnSync("bash", ["-c", steps[at].run], {
+        cwd: dir,
+        encoding: "utf8",
+        env: { ...process.env, SOURCE_DIR: ROOT, GITHUB_OUTPUT: output },
+      });
+      assert.equal(run.status, 0, run.stderr);
+      assert.equal(fs.readFileSync(output, "utf8"), `fingerprint=${fingerprint}\n`);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
 });
 
 test("the focused procurement cold path restores tracked data before hydrating releases and building", () => {
