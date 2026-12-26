@@ -1084,6 +1084,11 @@ function stagedNight(expected) {
       ["rules-domain", "site/data/rules_domain_observations.json"],
       ["bsa-calendar", "site/data/bsa_calendar.json"],
       ["contracts-open", "site/data/money_default_open.json"],
+      ["contracts-resident-snapshot", "site/data/money_resident_snapshot.json"],
+      ["meetings-domain", "site/data/meetings_domain_observations.json"],
+      ["staffing-hires", "site/data/staffing_default_hires.json"],
+      ["community-board-people", "site/data/community_board_people.json"],
+      ["community-board-committees", "site/data/non_council_outcome_sources/community_board_committees.json"],
     ];
     put("site/data/source_contracts.json", JSON.stringify({
       first_class_artifacts: artifacts.map(([id, public_artifact_path]) => ({ id, public_artifact_path })),
