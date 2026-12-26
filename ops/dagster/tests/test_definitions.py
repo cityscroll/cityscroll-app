@@ -15,6 +15,7 @@ from cityscroll_dagster.assets import (
 )
 
 from cityscroll_dagster.definitions import (
+    bid_openings_capture_job,
     ALL_ASSETS,
     CODE_REVISION_TAG,
     SINGLE_WRITER_RUN_TAGS,
@@ -45,6 +46,7 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
             "cohort_entity_geo_lookup",
             "r2_full_catalog_publish",
             "r2_city_record_editions_publish",
+            "r2_bid_openings_publish",
             "r2_gap_refresh",
             "r2_parcel_spines",
             "warehouse_data_pr",
@@ -148,7 +150,8 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
         expected_non_pr = {
             k.to_user_string()
             for k in asset_graph.materializable_asset_keys
-            if k.to_user_string() != "warehouse_data_pr"
+            # Each of these two has its own job and clock, outside the subgroups.
+            if k.to_user_string() not in {"warehouse_data_pr", "r2_bid_openings_publish"}
         }
         subgroups = (
             procurement_fast_refresh_job,
@@ -157,12 +160,13 @@ class CityScrollDagsterDefinitionsTest(unittest.TestCase):
             catalog_publish_refresh_job,
         )
         covered: set[str] = set()
-        for job in (*subgroups, warehouse_data_pr_job):
+        for job in (*subgroups, warehouse_data_pr_job, bid_openings_capture_job):
             resolved = defs.resolve_job_def(job.name)
             for key, value in SINGLE_WRITER_RUN_TAGS.items():
                 self.assertEqual(resolved.tags.get(key), value)
-            if job is not warehouse_data_pr_job:
+            if job in subgroups:
                 self.assertFalse(resolved.graph.has_node_named("warehouse_data_pr"))
+                self.assertFalse(resolved.graph.has_node_named("r2_bid_openings_publish"))
                 covered.update(
                     key for key in expected_non_pr if resolved.graph.has_node_named(key)
                 )

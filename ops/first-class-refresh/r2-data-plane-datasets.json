@@ -2173,6 +2173,17 @@
       "owner_files": [
         "ops/dagster/cityscroll_dagster/assets.py"
       ]
+    },
+    {
+      "dataset_id": "bid-openings",
+      "tier": "wave3",
+      "git_commit": false,
+      "paths": [
+        "site/data/bid-openings"
+      ],
+      "owner_files": [
+        "ops/dagster/cityscroll_dagster/assets.py"
+      ]
     }
   ]
 }

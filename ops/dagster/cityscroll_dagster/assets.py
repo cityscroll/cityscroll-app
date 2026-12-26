@@ -143,6 +143,7 @@ CIVIC_UNBUILT_DATASET_IDS = (
     "agency-lobbying-funding",
     "agency-year-in-review",
     "vendor-paths",
+    "bid-openings",
 )
 R2_CATALOG = "ops/first-class-refresh/r2-data-plane-datasets.json"
 # The optional refresh builds beside the staging worktree. Its `active` link
@@ -1537,6 +1538,118 @@ def r2_city_record_editions_publish(context: AssetExecutionContext) -> Materiali
                 "build_commit": commit,
                 "source_read_on": source_read_on,
                 "releases": MetadataValue.json(receipts),
+            }
+        )
+    finally:
+        shutil.rmtree(stage_dir, ignore_errors=True)
+
+
+BID_OPENINGS_DATASET = "bid-openings"
+BID_OPENINGS_PATH = "site/data/bid-openings"
+# A first run fetches every listed PDF a second apart and reads each one.
+BID_OPENINGS_CAPTURE_BUDGET_S = 45 * 60
+
+
+@asset(
+    group_name="publish",
+    retry_policy=RetryPolicy(max_retries=2, delay=300, backoff=Backoff.EXPONENTIAL),
+    op_tags={"cityscroll/resource_class": "r2_publish"},
+    description=(
+        "Capture the bid tabulations DCAS publishes (list, fetch the new PDFs, read them) "
+        "and publish the openings to the R2 data plane through the channel manifest."
+    ),
+)
+def r2_bid_openings_publish(context: AssetExecutionContext) -> MaterializeResult:
+    env = build_refresh_env()
+    script = env.get("CITYSCROLL_BID_OPENINGS_PUBLISHER_SCRIPT", "").strip()
+    if not script:
+        return MaterializeResult(
+            metadata={"published": MetadataValue.bool(False), "reason": "publisher_script_not_configured"}
+        )
+    state_dir = env.get("CITYSCROLL_DATA_STATE_DIR", "").strip()
+    if not state_dir:
+        return MaterializeResult(
+            metadata={"published": MetadataValue.bool(False), "reason": "state_dir_not_configured"}
+        )
+    r2_args = _r2_common_args(env)
+    if not r2_args:
+        return MaterializeResult(
+            metadata={"published": MetadataValue.bool(False), "reason": "r2_not_configured"}
+        )
+    commit = _resolve_producer_commit(context, script, env, "Bid openings")
+    if commit is None:
+        return MaterializeResult(
+            metadata={"published": MetadataValue.bool(False), "reason": "producer_commit_unavailable"}
+        )
+
+    workspace = resolve_staging_workspace()
+    node = _node_bin(env)
+    stage_dir = workspace / ".artifacts" / "bid-openings-stage"
+    summary_path = workspace / ".artifacts" / "bid-openings-summary.json"
+    receipt_path = workspace / ".artifacts" / f"r2-receipt-{BID_OPENINGS_DATASET}.json"
+    single_args = r2_args[r2_args.index("--r2-api-bucket"):]
+
+    shutil.rmtree(stage_dir, ignore_errors=True)
+    summary_path.unlink(missing_ok=True)
+    receipt_path.unlink(missing_ok=True)
+    try:
+        # The capture exits nonzero when it stages nothing (the listing could not
+        # be read, or the list would get shorter), so the published file stays.
+        run_step(
+            [
+                node,
+                script,
+                "--state-dir", state_dir,
+                "--out-dir", str(stage_dir),
+                "--build-commit", commit,
+                "--prior-origin", "https://api.cityscroll.org",
+                "--summary-out", str(summary_path),
+            ],
+            cwd=workspace,
+            env=env,
+            timeout_s=BID_OPENINGS_CAPTURE_BUDGET_S,
+            check=True,
+        )
+        summary = read_json_if_exists(summary_path) or {}
+        if summary.get("ok") is not True:
+            raise RuntimeError(f"Bid openings capture staged nothing: {summary}")
+        source_read_on = str(summary.get("source_read_on") or "").strip()
+        observed_at = (
+            f"{source_read_on}T00:00:00.000Z"
+            if len(source_read_on) == 10
+            else _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        )
+        _require_owner_epoch(workspace, env, "publish")
+        run_step(
+            [
+                node,
+                "tools/publish_data_release.mjs",
+                *single_args,
+                "--dataset", BID_OPENINGS_DATASET,
+                "--path", BID_OPENINGS_PATH,
+                "--root-dir", str(stage_dir),
+                "--observed-at", observed_at,
+                "--receipt-out", str(receipt_path),
+            ],
+            cwd=workspace,
+            env=env,
+            timeout_s=600,
+            check=True,
+        )
+        failed = summary.get("failed") if isinstance(summary.get("failed"), list) else []
+        return MaterializeResult(
+            metadata={
+                "published": MetadataValue.bool(True),
+                "build_commit": commit,
+                "source_read_on": source_read_on,
+                "release": (read_json_if_exists(receipt_path) or {}).get("release_id"),
+                "openings": MetadataValue.int(int(summary.get("openings") or 0)),
+                "partial": MetadataValue.int(int(summary.get("partial") or 0)),
+                "pending": MetadataValue.int(int(summary.get("pending") or 0)),
+                "requests": MetadataValue.int(int(summary.get("requests") or 0)),
+                "fetched": MetadataValue.int(int(summary.get("fetched") or 0)),
+                "failed": MetadataValue.json(failed[:20]),
+                "stopped": str(summary.get("stopped") or ""),
             }
         )
     finally:

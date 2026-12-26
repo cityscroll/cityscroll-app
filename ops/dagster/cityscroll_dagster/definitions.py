@@ -52,6 +52,7 @@ from cityscroll_dagster.assets import (
     cohort_meetings_publish,
     cohort_procurement,
     cohort_procurement_catalog_publish,
+    r2_bid_openings_publish,
     r2_city_record_editions_publish,
     r2_full_catalog_publish,
     r2_gap_refresh,
@@ -77,6 +78,7 @@ ALL_ASSETS = [
     r2_gap_refresh,
     r2_parcel_spines,
     warehouse_data_pr,
+    r2_bid_openings_publish,
     # Leaf steps, so a refused cohort publication never stops the catalog,
     # parcel or optional refresh publications.
     *COHORT_PUBLISH_ASSETS,
@@ -108,11 +110,13 @@ procurement_fast_refresh_job = define_asset_job(
 )
 
 # Full 12-hour civic catalog refresh across all isolated cohorts (excluding the
-# optional nightly Git-PR tail, which runs in warehouse_data_pr_job).
+# optional nightly Git-PR tail, which runs in warehouse_data_pr_job, and the
+# bid openings capture, which has its own clock so that an outage at DCAS never
+# fails or repeats a civic refresh).
 full_civic_refresh_job = define_asset_job(
     name="full_civic_refresh_job",
-    selection=AssetSelection.all() - AssetSelection.assets(warehouse_data_pr),
-    description="Full civic cohort refresh with per-cohort isolation and R2 publication (12h cadence, excludes warehouse_data_pr).",
+    selection=AssetSelection.all() - AssetSelection.assets(warehouse_data_pr, r2_bid_openings_publish),
+    description="Full civic cohort refresh with per-cohort isolation and R2 publication (12h cadence, excludes warehouse_data_pr and r2_bid_openings_publish).",
     tags=SINGLE_WRITER_RUN_TAGS,
     config=SINGLE_WRITER_EXECUTION,
 )
@@ -160,6 +164,16 @@ catalog_publish_refresh_job = define_asset_job(
     name="catalog_publish_refresh_job",
     selection=AssetSelection.assets(*CATALOG_PUBLISH_ASSETS),
     description="Isolated R2 full-catalog publish, parcel spines, gap refresh, and civic/land-use cohort publish.",
+    tags=SINGLE_WRITER_RUN_TAGS,
+    config=SINGLE_WRITER_EXECUTION,
+)
+
+# One request to DCAS on most days. It shares the staging worktree and the
+# channel manifest with the other writers, so it waits its turn behind them.
+bid_openings_capture_job = define_asset_job(
+    name="bid_openings_capture_job",
+    selection=AssetSelection.assets(r2_bid_openings_publish),
+    description="Standalone capture and publication of DCAS bid tabulations, decoupled from full_civic_refresh_job.",
     tags=SINGLE_WRITER_RUN_TAGS,
     config=SINGLE_WRITER_EXECUTION,
 )
@@ -227,6 +241,16 @@ warehouse_data_pr_daily_schedule = ScheduleDefinition(
     tags_fn=_warehouse_data_pr_tags,
     default_status=DefaultScheduleStatus.RUNNING,
     description="Deliver due Git-tracked warehouse outputs nightly, decoupled from full_civic_refresh_job.",
+)
+
+
+bid_openings_daily_schedule = ScheduleDefinition(
+    name="bid_openings_daily_schedule",
+    job=bid_openings_capture_job,
+    cron_schedule="40 9,15 * * *",
+    execution_timezone="America/New_York",
+    default_status=DefaultScheduleStatus.RUNNING,
+    description="Capture newly published DCAS bid tabulations mid-morning and mid-afternoon, New York time.",
 )
 
 
@@ -539,11 +563,13 @@ defs = Definitions(
         land_entity_geo_refresh_job,
         catalog_publish_refresh_job,
         warehouse_data_pr_job,
+        bid_openings_capture_job,
     ],
     schedules=[
         procurement_6h_schedule,
         full_civic_12h_schedule,
         warehouse_data_pr_daily_schedule,
+        bid_openings_daily_schedule,
     ],
     sensors=[notify_on_run_failure, notify_on_failed_builder, catch_up_after_failed_full_refresh],
 )
