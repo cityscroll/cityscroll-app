@@ -421,6 +421,7 @@ const PROCUREMENT_OVERSIGHT_OUTPUT_SCHEMA = Object.freeze({
               classification: { type: "string", const: "measured" },
               evidentiary_status: { type: "string", enum: [...PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES] },
               scope_note: { type: "string" },
+              does_not_establish: { type: "array", items: { type: "string" } },
             },
           },
           vintage: { type: "object" },
@@ -428,12 +429,20 @@ const PROCUREMENT_OVERSIGHT_OUTPUT_SCHEMA = Object.freeze({
           detail: { type: "object" },
           source: {
             type: "object", additionalProperties: false,
-            required: ["publisher", "summary_schema", "receipt_schema", "receipt_sha256"],
+            required: ["publisher", "summary_schema", "receipt_schema", "receipt_sha256", "receipts"],
             properties: {
               publisher: { type: "string" },
               summary_schema: { type: "string" },
               receipt_schema: { type: "string" },
               receipt_sha256: { type: "string", pattern: "^[0-9a-f]{64}$" },
+              receipts: {
+                type: "array", minItems: 1, maxItems: 8,
+                items: {
+                  type: "object", additionalProperties: false,
+                  required: ["schema", "sha256"],
+                  properties: { schema: { type: "string" }, sha256: { type: "string", pattern: "^[0-9a-f]{64}$" } },
+                },
+              },
             },
           },
         },
@@ -732,11 +741,11 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
   },
   {
     name: "get_procurement_oversight",
-    description: "Read six procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; and Comptroller audit recommendations left unresolved, disagreed with or not addressed. Omit indicator for every headline; name one for its detail. Counts are whole numbers; dollar amounts and shares are exact decimal strings. Indicators describe population patterns, carry the source's scope note, and name no party.",
+    description: "Read eleven procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; Comptroller audit recommendations left unresolved, disagreed with or not addressed; City Record notices with short, expired or far-off due dates and notices that state a special-case reason or a non-competitive method; solicitation addenda, postponements and question sheets, with M/WBE goal tables and the printed sums in them that do not add up; bid openings at DOT, DEP and DCAS, with single-bidder rates and how bidders were told apart; owners of record for lots the City leases or does not own, and owners that share a deed mailing address; and City vendor names on corporate registers and Doing Business filings, with pairs of vendors that publish a value in common. Omit indicator for every headline; name one for its detail. Counts are whole numbers; dollar amounts are exact decimal strings. Indicators describe population patterns and carry the source's scope note. A count of matched records always states its status: accepted, candidate, contradicted or homonym. Names appear only in detail, as the source prints them; no tax number is returned.",
     inputSchema: {
       type: "object", additionalProperties: false,
       properties: {
-        indicator: { type: "string", enum: [...PROCUREMENT_OVERSIGHT_INDICATORS], description: "One indicator id, returned with its detail. Omit for the headline figures of all six." },
+        indicator: { type: "string", enum: [...PROCUREMENT_OVERSIGHT_INDICATORS], description: "One indicator id, returned with its detail. Omit for the headline figures of all eleven." },
       },
     },
     outputSchema: PROCUREMENT_OVERSIGHT_OUTPUT_SCHEMA,

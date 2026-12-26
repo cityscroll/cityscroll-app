@@ -10,9 +10,14 @@
         "renewal_chains",
         "capital_project_overruns",
         "vendor_exclusion_overlaps",
-        "audit_recommendation_accountability"
+        "audit_recommendation_accountability",
+        "city_record_notice_timing",
+        "solicitation_changes_and_mwbe_goals",
+        "bid_competition",
+        "parcel_ownership_and_city_leases",
+        "vendor_registry_connections"
       ],
-      "description": "One indicator id, returned with its detail. Omit for the headline figures of all six."
+      "description": "One indicator id, returned with its detail. Omit for the headline figures of all eleven."
     },
     "identifier_path": {
       "type": "string",

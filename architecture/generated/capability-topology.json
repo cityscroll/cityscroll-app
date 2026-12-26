@@ -2106,7 +2106,7 @@
     {
       "reference": "procurement.oversight.get@1",
       "id": "procurement.oversight.get",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "owner": "procurement",
       "operation": "read",
       "authority": {
@@ -2123,11 +2123,11 @@
       "bounds": {
         "input": {
           "indicatorMaximumLength": 64,
-          "maximumIndicators": 6,
+          "maximumIndicators": 11,
           "maximumResponseBytes": 57344
         },
         "output": {
-          "maximumIndicators": 6,
+          "maximumIndicators": 11,
           "maximumBytes": 57344
         }
       },
@@ -2138,7 +2138,7 @@
             "availability": "complete",
             "indicator": null,
             "coverage": {
-              "returned": 6,
+              "returned": 11,
               "population_basis": "full_population_receipt"
             }
           }
@@ -2152,6 +2152,22 @@
             "indicator": "vendor_exclusion_overlaps",
             "evidentiary_status": "candidate"
           }
+        },
+        {
+          "input": {
+            "indicator": "vendor_registry_connections"
+          },
+          "output": {
+            "availability": "complete",
+            "indicator": "vendor_registry_connections",
+            "evidentiary_status": "candidate",
+            "match_statuses": [
+              "accepted",
+              "candidate",
+              "contradicted",
+              "homonym"
+            ]
+          }
         }
       ],
       "availability": [
@@ -2161,8 +2177,8 @@
       "provenance": {
         "readModel": "site/data/procurement_oversight_indicators.json",
         "identity": "indicator.id",
-        "sourceObservation": "indicator.source.receipt_schema and indicator.source.receipt_sha256, the content digest of the full-population receipt the summary was read from",
-        "coverage": "six declared indicators; the read model is accepted only when every summary reconciles with itself"
+        "sourceObservation": "indicator.source.receipts, the schema and content digest of every full-population receipt the summary was read from; receipt_schema and receipt_sha256 repeat the first of them",
+        "coverage": "eleven declared indicators; the read model is accepted only when every summary reconciles with itself"
       },
       "freshness": {
         "owner": "committed procurement oversight read model",
@@ -2173,7 +2189,7 @@
         "module": "worker/src/procurement_oversight.mjs",
         "export": "workerProcurementOversight",
         "store": "committed procurement oversight read model",
-        "readModel": "cityscroll.procurement_oversight_indicators.v1"
+        "readModel": "cityscroll.procurement_oversight_indicators.v2"
       },
       "adapters": [
         {
@@ -2756,11 +2772,11 @@
         "bounds": {
           "input": {
             "indicatorMaximumLength": 64,
-            "maximumIndicators": 6,
+            "maximumIndicators": 11,
             "maximumResponseBytes": 57344
           },
           "output": {
-            "maximumIndicators": 6,
+            "maximumIndicators": 11,
             "maximumBytes": 57344
           }
         },
@@ -2771,7 +2787,7 @@
               "availability": "complete",
               "indicator": null,
               "coverage": {
-                "returned": 6,
+                "returned": 11,
                 "population_basis": "full_population_receipt"
               }
             }
@@ -2784,6 +2800,22 @@
               "availability": "complete",
               "indicator": "vendor_exclusion_overlaps",
               "evidentiary_status": "candidate"
+            }
+          },
+          {
+            "input": {
+              "indicator": "vendor_registry_connections"
+            },
+            "output": {
+              "availability": "complete",
+              "indicator": "vendor_registry_connections",
+              "evidentiary_status": "candidate",
+              "match_statuses": [
+                "accepted",
+                "candidate",
+                "contradicted",
+                "homonym"
+              ]
             }
           }
         ],
@@ -3609,6 +3641,13 @@
         "disposition": "inherited_chrome",
         "render_owner": "site/civic_document_chrome.mjs",
         "ai_entry": "mast"
+      },
+      {
+        "surface_id": "oversight",
+        "route_family": "information-oversight",
+        "disposition": "standalone_link",
+        "render_owner": "site/oversight/index.html",
+        "ai_entry": "body"
       },
       {
         "surface_id": "capability-compare",

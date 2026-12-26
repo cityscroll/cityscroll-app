@@ -64,8 +64,21 @@ test("GET /procurement/oversight answers every indicator from the committed read
   assert.deepEqual(body.indicators.map(({ id }) => id), [...PROCUREMENT_OVERSIGHT_INDICATORS]);
   assert.equal(body.freshness.as_of, COMMITTED.generated_at);
   for (const indicator of body.indicators) {
-    assert.equal(indicator.source.receipt_sha256, COMMITTED.summaries[indicator.id].source_receipt.sha256);
+    assert.deepEqual(indicator.source.receipts, COMMITTED.summaries[indicator.id].source_receipts);
+    assert.equal(indicator.source.receipt_sha256, COMMITTED.summaries[indicator.id].source_receipts[0].sha256);
   }
+});
+
+test("a domain read from several receipts returns each match count under its status", async () => {
+  const response = await worker.fetch(get("/procurement/oversight?indicator=vendor_registry_connections"), {}, { waitUntil() {} });
+  assert.equal(response.status, 200);
+  const [indicator] = (await response.json()).indicators;
+  assert.equal(indicator.source.receipts.length, 5);
+  assert.deepEqual(indicator.figures.register_links.by_status.map((row) => row.evidentiary_status), ["accepted", "candidate", "contradicted"]);
+  assert.equal(indicator.figures.doing_business.one_name_on_more_than_one_person.evidentiary_status, "homonym");
+  assert.ok(indicator.evidence.does_not_establish.length > 0);
+  const bids = await (await worker.fetch(get("/procurement/oversight?indicator=bid_competition"), {}, { waitUntil() {} })).text();
+  assert.doesNotMatch(bids, /"tax_numbers?":\s*("|\[)/);
 });
 
 test("the Worker routes the path, and one indicator returns its detail", async () => {

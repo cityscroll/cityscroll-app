@@ -1,14 +1,16 @@
 {
-  "schema": "cityscroll.procurement_oversight_indicators.v1",
-  "version": 1,
+  "schema": "cityscroll.procurement_oversight_indicators.v2",
+  "version": 2,
   "generated_at": "2026-12-26",
   "summaries": {
     "purchase_order_threshold_bunching": {
       "summary_schema": "cityscroll.purchase_order_bunching.v1",
-      "source_receipt": {
-        "schema": "cityscroll.purchase_order_spending_receipt.v1",
-        "sha256": "1936f94ade026855c6c06558d0b58095a0cec077903886d7c5b073d4af84fb0f"
-      },
+      "source_receipts": [
+        {
+          "schema": "cityscroll.purchase_order_spending_receipt.v1",
+          "sha256": "1936f94ade026855c6c06558d0b58095a0cec077903886d7c5b073d4af84fb0f"
+        }
+      ],
       "summary_sha256": "00c83ca501f432f4b386c9c0d113e5e090e581f4b3e97e8c201c8918ef2ac0a2",
       "summary": {
         "schema": "cityscroll.purchase_order_bunching.v1",
@@ -630,10 +632,12 @@
     },
     "sub_vendor_reporting": {
       "summary_schema": "cityscroll.sub_vendor_reporting_summary.v1",
-      "source_receipt": {
-        "schema": "cityscroll.sub_vendor_links_receipt.v1",
-        "sha256": "5ea8609386bfdc6aedf912e3e4c33f4874c83430e05dbac709f99170dd8586d2"
-      },
+      "source_receipts": [
+        {
+          "schema": "cityscroll.sub_vendor_links_receipt.v1",
+          "sha256": "5ea8609386bfdc6aedf912e3e4c33f4874c83430e05dbac709f99170dd8586d2"
+        }
+      ],
       "summary_sha256": "b21ef8a66bdf8e017f5e5d07c3a4bcfaf74442c4166699f2b8bffeabcc878a15",
       "summary": {
         "schema": "cityscroll.sub_vendor_reporting_summary.v1",
@@ -773,10 +777,12 @@
     },
     "renewal_chains": {
       "summary_schema": "cityscroll.renewal_history_summary.v1",
-      "source_receipt": {
-        "schema": "cityscroll.data.checkbook_history_replay.v1",
-        "sha256": "67d6de254682658a6818b63dc8b3e1f9985fa1497e94f0c8b5f9dab0733053ba"
-      },
+      "source_receipts": [
+        {
+          "schema": "cityscroll.data.checkbook_history_replay.v1",
+          "sha256": "67d6de254682658a6818b63dc8b3e1f9985fa1497e94f0c8b5f9dab0733053ba"
+        }
+      ],
       "summary_sha256": "ce106a1adc316f4fdbe3f9ea9cd883972fd047cc389a03b558178603988f2e12",
       "summary": {
         "schema": "cityscroll.renewal_history_summary.v1",
@@ -900,10 +906,12 @@
     },
     "capital_project_overruns": {
       "summary_schema": "cityscroll.capital_overrun_receipt_summary.v1",
-      "source_receipt": {
-        "schema": "cityscroll.capital_project_snapshots_replay.v1",
-        "sha256": "ebff98d15240417124149cf9ef1e0ab208f19582434b9c6772a7b446953e7ad4"
-      },
+      "source_receipts": [
+        {
+          "schema": "cityscroll.capital_project_snapshots_replay.v1",
+          "sha256": "ebff98d15240417124149cf9ef1e0ab208f19582434b9c6772a7b446953e7ad4"
+        }
+      ],
       "summary_sha256": "861ec34e9d1e5f7e33c294933b71ec70716b9ad98d6d87a164e54cc24c157aec",
       "summary": {
         "schema": "cityscroll.capital_overrun_receipt_summary.v1",
@@ -955,10 +963,12 @@
     },
     "vendor_exclusion_overlaps": {
       "summary_schema": "cityscroll.exclusion_overlap_receipt_summary.v1",
-      "source_receipt": {
-        "schema": "cityscroll.vendor_exclusion_ledger_replay.v1",
-        "sha256": "29f3023af4ac740599c57ea3bfa2b259ef81b2d592daff71102114d9f1838d04"
-      },
+      "source_receipts": [
+        {
+          "schema": "cityscroll.vendor_exclusion_ledger_replay.v1",
+          "sha256": "29f3023af4ac740599c57ea3bfa2b259ef81b2d592daff71102114d9f1838d04"
+        }
+      ],
       "summary_sha256": "4cda6658b65ae4ad184c4edf34f557dd64fcd4003aea19a417d097e32cbe02ee",
       "summary": {
         "schema": "cityscroll.exclusion_overlap_receipt_summary.v1",
@@ -1110,10 +1120,12 @@
     },
     "audit_recommendation_accountability": {
       "summary_schema": "cityscroll.audit_accountability_receipt_summary.v1",
-      "source_receipt": {
-        "schema": "cityscroll.audit_recommendations_replay.v1",
-        "sha256": "a16b76f78c561d2fc35cf38e4f8930e4b8b63c4d63fea4297e6009a88973bc97"
-      },
+      "source_receipts": [
+        {
+          "schema": "cityscroll.audit_recommendations_replay.v1",
+          "sha256": "a16b76f78c561d2fc35cf38e4f8930e4b8b63c4d63fea4297e6009a88973bc97"
+        }
+      ],
       "summary_sha256": "cfa39790f09b53945b50810e51057ad9196ea16a0b9d5abcc620af9971d587dd",
       "summary": {
         "schema": "cityscroll.audit_accountability_receipt_summary.v1",
@@ -1160,6 +1172,2700 @@
           "matched_issue_day_differs": 18
         },
         "scope_note": "Summarizes NYC Comptroller Audit Recommendations Tracker implementation status and agency responses. Pending or not-implemented status reflects the Comptroller's latest tracker update and can include recommendations under multi-year system remediation or subject to legal/policy disagreement."
+      }
+    },
+    "city_record_notice_timing": {
+      "summary_schema": "cityscroll.procurement_oversight.city_record_notice_timing.v1",
+      "source_receipts": [
+        {
+          "schema": "cityscroll.city_record_timing_indicators_receipt.v1",
+          "sha256": "1b96dc585f46dd7e56d4b3581e9b5dc698d2254cf1b8cadf523960f1ce7a093f"
+        },
+        {
+          "schema": "cityscroll.city_record_notice_fields_receipt.v1",
+          "sha256": "95731df11d15e62177f16c75a093b941f9978a070c5c05ed37b93ea3eff3fb6a"
+        }
+      ],
+      "summary_sha256": "f6f1dbbcec1d4258d7cdfb134bc163b0b8327f108078bd31b72658b7531594b0",
+      "summary": {
+        "schema": "cityscroll.procurement_oversight.city_record_notice_timing.v1",
+        "timing": {
+          "source_receipt_schema": "cityscroll.city_record_timing_indicators_receipt.v1",
+          "city_record": {
+            "source": "NYC Open Data, City Record Online (dg92-zbpx)",
+            "snapshot_date": "2026-12-04",
+            "rows": 1121958
+          },
+          "notice_rows": 139517,
+          "thresholds": {
+            "short_window_days": 7,
+            "max_normal_window_days": 730
+          },
+          "counts": {
+            "notices_read": 139517,
+            "notices_with_due_days": 51932,
+            "expired_or_same_day": 188,
+            "short_window": 6012,
+            "far_future_deadline": 147,
+            "special_case_or_noncompetitive": 26724,
+            "agencies": 144
+          },
+          "flags": {
+            "expired_or_same_day": {
+              "notices": 188,
+              "by_notice_type": [
+                [
+                  "Solicitation",
+                  99
+                ],
+                [
+                  "Intent to Award",
+                  88
+                ],
+                [
+                  "Vendor List",
+                  1
+                ]
+              ],
+              "by_notice_year": [
+                [
+                  2003,
+                  11
+                ],
+                [
+                  2004,
+                  17
+                ],
+                [
+                  2005,
+                  5
+                ],
+                [
+                  2006,
+                  9
+                ],
+                [
+                  2007,
+                  1
+                ],
+                [
+                  2008,
+                  6
+                ],
+                [
+                  2009,
+                  1
+                ],
+                [
+                  2010,
+                  2
+                ],
+                [
+                  2011,
+                  1
+                ],
+                [
+                  2013,
+                  1
+                ],
+                [
+                  2014,
+                  1
+                ],
+                [
+                  2015,
+                  1
+                ],
+                [
+                  2017,
+                  3
+                ],
+                [
+                  2018,
+                  4
+                ],
+                [
+                  2020,
+                  9
+                ],
+                [
+                  2021,
+                  55
+                ],
+                [
+                  2022,
+                  18
+                ],
+                [
+                  2023,
+                  13
+                ],
+                [
+                  2024,
+                  14
+                ],
+                [
+                  2025,
+                  13
+                ],
+                [
+                  2026,
+                  3
+                ]
+              ]
+            },
+            "short_window": {
+              "notices": 6012,
+              "by_notice_type": [
+                [
+                  "Intent to Award",
+                  3123
+                ],
+                [
+                  "Solicitation",
+                  2889
+                ]
+              ],
+              "by_notice_year": [
+                [
+                  2003,
+                  207
+                ],
+                [
+                  2004,
+                  184
+                ],
+                [
+                  2005,
+                  173
+                ],
+                [
+                  2006,
+                  281
+                ],
+                [
+                  2007,
+                  274
+                ],
+                [
+                  2008,
+                  212
+                ],
+                [
+                  2009,
+                  214
+                ],
+                [
+                  2010,
+                  206
+                ],
+                [
+                  2011,
+                  251
+                ],
+                [
+                  2012,
+                  188
+                ],
+                [
+                  2013,
+                  213
+                ],
+                [
+                  2014,
+                  246
+                ],
+                [
+                  2015,
+                  246
+                ],
+                [
+                  2016,
+                  266
+                ],
+                [
+                  2017,
+                  340
+                ],
+                [
+                  2018,
+                  336
+                ],
+                [
+                  2019,
+                  377
+                ],
+                [
+                  2020,
+                  272
+                ],
+                [
+                  2021,
+                  308
+                ],
+                [
+                  2022,
+                  268
+                ],
+                [
+                  2023,
+                  282
+                ],
+                [
+                  2024,
+                  285
+                ],
+                [
+                  2025,
+                  159
+                ],
+                [
+                  2026,
+                  224
+                ]
+              ]
+            },
+            "far_future_deadline": {
+              "notices": 147,
+              "by_notice_type": [
+                [
+                  "Solicitation",
+                  146
+                ],
+                [
+                  "Intent to Award",
+                  1
+                ]
+              ],
+              "by_notice_year": [
+                [
+                  2007,
+                  1
+                ],
+                [
+                  2008,
+                  1
+                ],
+                [
+                  2012,
+                  2
+                ],
+                [
+                  2015,
+                  10
+                ],
+                [
+                  2016,
+                  14
+                ],
+                [
+                  2017,
+                  4
+                ],
+                [
+                  2019,
+                  2
+                ],
+                [
+                  2020,
+                  25
+                ],
+                [
+                  2021,
+                  10
+                ],
+                [
+                  2022,
+                  11
+                ],
+                [
+                  2023,
+                  11
+                ],
+                [
+                  2024,
+                  22
+                ],
+                [
+                  2025,
+                  18
+                ],
+                [
+                  2026,
+                  16
+                ]
+              ]
+            },
+            "special_case_or_noncompetitive": {
+              "notices": 26724,
+              "by_notice_type": [
+                [
+                  "Award",
+                  18513
+                ],
+                [
+                  "Intent to Award",
+                  4315
+                ],
+                [
+                  "Solicitation",
+                  3881
+                ],
+                [
+                  "Notice",
+                  9
+                ],
+                [
+                  "Public Hearings",
+                  3
+                ],
+                [
+                  "Public Comment",
+                  2
+                ],
+                [
+                  "Vendor List",
+                  1
+                ]
+              ],
+              "by_notice_year": [
+                [
+                  2003,
+                  1043
+                ],
+                [
+                  2004,
+                  1174
+                ],
+                [
+                  2005,
+                  1002
+                ],
+                [
+                  2006,
+                  986
+                ],
+                [
+                  2007,
+                  1064
+                ],
+                [
+                  2008,
+                  956
+                ],
+                [
+                  2009,
+                  1001
+                ],
+                [
+                  2010,
+                  801
+                ],
+                [
+                  2011,
+                  1018
+                ],
+                [
+                  2012,
+                  853
+                ],
+                [
+                  2013,
+                  1064
+                ],
+                [
+                  2014,
+                  1127
+                ],
+                [
+                  2015,
+                  774
+                ],
+                [
+                  2016,
+                  864
+                ],
+                [
+                  2017,
+                  912
+                ],
+                [
+                  2018,
+                  1506
+                ],
+                [
+                  2019,
+                  1608
+                ],
+                [
+                  2020,
+                  1284
+                ],
+                [
+                  2021,
+                  1145
+                ],
+                [
+                  2022,
+                  1429
+                ],
+                [
+                  2023,
+                  1577
+                ],
+                [
+                  2024,
+                  1117
+                ],
+                [
+                  2025,
+                  1109
+                ],
+                [
+                  2026,
+                  1310
+                ]
+              ]
+            }
+          },
+          "by_agency": {
+            "agencies": 144,
+            "order": "most expired, same-day and short-window notices first, then most special-case or non-competitive notices, then name",
+            "first": [
+              {
+                "agency_name": "Citywide Administrative Services",
+                "total_notices": 22446,
+                "with_due_days": 7267,
+                "expired_or_same_day": 9,
+                "short_window": 842,
+                "far_future_deadline": 3,
+                "special_case_or_noncompetitive": 4424,
+                "short_or_expired_rate": "0.117105",
+                "special_case_rate": "0.197095"
+              },
+              {
+                "agency_name": "Dept. of Social Svcs/Human Resources Administration",
+                "total_notices": 5817,
+                "with_due_days": 1050,
+                "expired_or_same_day": 5,
+                "short_window": 526,
+                "far_future_deadline": 1,
+                "special_case_or_noncompetitive": 2669,
+                "short_or_expired_rate": "0.505714",
+                "special_case_rate": "0.458828"
+              },
+              {
+                "agency_name": "NYC Health + Hospitals",
+                "total_notices": 5845,
+                "with_due_days": 5842,
+                "expired_or_same_day": 8,
+                "short_window": 437,
+                "far_future_deadline": 0,
+                "special_case_or_noncompetitive": 101,
+                "short_or_expired_rate": "0.076173",
+                "special_case_rate": "0.017280"
+              },
+              {
+                "agency_name": "Youth and Community Development",
+                "total_notices": 3753,
+                "with_due_days": 509,
+                "expired_or_same_day": 3,
+                "short_window": 370,
+                "far_future_deadline": 0,
+                "special_case_or_noncompetitive": 1935,
+                "short_or_expired_rate": "0.732809",
+                "special_case_rate": "0.515588"
+              },
+              {
+                "agency_name": "Parks and Recreation",
+                "total_notices": 8097,
+                "with_due_days": 4416,
+                "expired_or_same_day": 2,
+                "short_window": 320,
+                "far_future_deadline": 7,
+                "special_case_or_noncompetitive": 1147,
+                "short_or_expired_rate": "0.072917",
+                "special_case_rate": "0.141657"
+              },
+              {
+                "agency_name": "Housing Authority",
+                "total_notices": 7770,
+                "with_due_days": 7534,
+                "expired_or_same_day": 6,
+                "short_window": 313,
+                "far_future_deadline": 0,
+                "special_case_or_noncompetitive": 78,
+                "short_or_expired_rate": "0.042341",
+                "special_case_rate": "0.010039"
+              },
+              {
+                "agency_name": "Health and Mental Hygiene",
+                "total_notices": 7961,
+                "with_due_days": 1062,
+                "expired_or_same_day": 10,
+                "short_window": 288,
+                "far_future_deadline": 32,
+                "special_case_or_noncompetitive": 2005,
+                "short_or_expired_rate": "0.280603",
+                "special_case_rate": "0.251853"
+              },
+              {
+                "agency_name": "Homeless Services",
+                "total_notices": 3199,
+                "with_due_days": 700,
+                "expired_or_same_day": 6,
+                "short_window": 274,
+                "far_future_deadline": 6,
+                "special_case_or_noncompetitive": 1135,
+                "short_or_expired_rate": "0.400000",
+                "special_case_rate": "0.354798"
+              },
+              {
+                "agency_name": "Human Resources Administration",
+                "total_notices": 1209,
+                "with_due_days": 316,
+                "expired_or_same_day": 10,
+                "short_window": 258,
+                "far_future_deadline": 1,
+                "special_case_or_noncompetitive": 200,
+                "short_or_expired_rate": "0.848101",
+                "special_case_rate": "0.165426"
+              },
+              {
+                "agency_name": "Environmental Protection",
+                "total_notices": 6128,
+                "with_due_days": 2606,
+                "expired_or_same_day": 5,
+                "short_window": 230,
+                "far_future_deadline": 0,
+                "special_case_or_noncompetitive": 1109,
+                "short_or_expired_rate": "0.090177",
+                "special_case_rate": "0.180973"
+              }
+            ]
+          },
+          "does_not_establish": [
+            "That a flagged notice broke a rule. A short window can be a comment period on an intended award, an emergency purchase or a notice published again after a change; the notice text has to be read.",
+            "That a due date is right. Due dates are as the City Record holds them; a date before publication or far in the future is counted, not corrected.",
+            "That a notice counted as special-case or non-competitive was improper. The count joins notices that state a special-case reason with notices whose selection method names a non-competitive method.",
+            "Anything about notices published after the snapshot, about Changes in Personnel, or about a notice with no due date beyond its selection method and special-case reason."
+          ]
+        },
+        "notice_fields": {
+          "schema": "cityscroll.city_record_timing_receipt_summary.v1",
+          "source_receipt_schema": "cityscroll.city_record_notice_fields_receipt.v1",
+          "output_sha256": "225521a2331423f687ed28745baf0ad6e442f1e270334e3fdb39833ac27e0799",
+          "coverage_summary": {
+            "total_notices": 139517,
+            "with_due_at": 51932,
+            "due_at_coverage": "0.372227",
+            "with_selection_method": 106190,
+            "selection_method_coverage": "0.761126",
+            "with_special_case_reason": 25135,
+            "special_case_share": "0.180157",
+            "with_pin_join_key": 93952,
+            "pin_join_key_coverage": "0.673409",
+            "with_description_or_printout": 122639,
+            "text_coverage": "0.879025"
+          },
+          "deadline_anomalies": {
+            "due_dates_total": 51932,
+            "due_dates_with_time_of_day": 43561,
+            "due_before_start": 17,
+            "due_more_than_two_years_after_start": 147,
+            "due_in_2099_or_later": 78
+          },
+          "join_linkage": {
+            "award_rows": 54155,
+            "award_found_by_request_id": 54155,
+            "award_match_rate": "1.000000",
+            "contracts_total": 30450,
+            "contracts_with_join_key": 17269,
+            "contracts_with_a_notice": 6645,
+            "contracts_with_an_award_notice": 6582,
+            "contract_pin_notice_match_rate": "0.384794",
+            "notices_with_exactly_one_contract": 6575
+          },
+          "scope_note": "Summarizes City Record notice field coverage, deadline anomalies, special-case justifications, and downstream PIN/request_id join fidelity. The deadline counts overlap and are not added together. Anomalous deadlines (e.g., 2099 sentinel dates or due dates before start) can reflect open-ended lists or publisher entry errors rather than truncated solicitation windows.",
+          "does_not_establish": [
+            "That a notice and a contract with the same PIN are the same procurement action. A PIN can cover several contracts and several notices; the receipt counts the keys that do.",
+            "Anything about notices before the first registration in the registered-contract file. That file holds contracts registered in fiscal years 2025 to 2027, so earlier notices have nothing to match.",
+            "That the description text is complete where the publisher cut it, or correct where the held text carries a substitute character in place of a quotation mark.",
+            "Anything about Changes in Personnel, contacts, vendors, amounts, attachments, event dates or locations. Those columns are not in the file."
+          ]
+        }
+      }
+    },
+    "solicitation_changes_and_mwbe_goals": {
+      "summary_schema": "cityscroll.procurement_oversight.solicitation_changes_and_mwbe_goals.v1",
+      "source_receipts": [
+        {
+          "schema": "cityscroll.solicitation_notice_replay.v1",
+          "sha256": "deb73300d0a8e866059c62ee082a83e8e134ab334a063952f73b0246f64af900"
+        },
+        {
+          "schema": "cityscroll.mwbe_goal_tables_replay.v1",
+          "sha256": "d5d48262209667a6ec97edc285ad18d1855fd4cf1a1063fc1210f79b2ae0befc"
+        }
+      ],
+      "summary_sha256": "5f6464b172597eb435edc9667e828c69b5eb188122ccaa7a4b6fca4496f0130a",
+      "summary": {
+        "schema": "cityscroll.procurement_oversight.solicitation_changes_and_mwbe_goals.v1",
+        "solicitation_changes": {
+          "schema": "cityscroll.solicitation_churn_receipt_summary.v1",
+          "source_receipt_schema": "cityscroll.solicitation_notice_replay.v1",
+          "corpus_summary": {
+            "documents": 155,
+            "listed_as": {
+              "addendum": 116,
+              "postponement_notice": 15,
+              "questions_and_answers": 24
+            },
+            "by_state": {
+              "clean": 84,
+              "empty": 21,
+              "partial": 45,
+              "unreadable": 5
+            },
+            "total_records": 1507,
+            "deadline_changes": 113,
+            "deadlines_stated": 16,
+            "eligibility_records": 75,
+            "specification_revisions": 107,
+            "question_answers": 1196,
+            "questions_rescued_by_grid_table": 295,
+            "clean_document_share": "0.541935"
+          },
+          "problem_counts": {
+            "deadline_change_without_a_date": 2,
+            "issue_date_not_read": 5,
+            "long_notice_gave_no_record": 12,
+            "new_date_is_before_the_notice": 4,
+            "notice_names_no_new_date": 1,
+            "page_without_text": 21,
+            "question_number_repeated": 2,
+            "question_table_not_read": 2,
+            "question_without_an_answer": 3,
+            "questions_not_read": 3,
+            "text_cut_at_a_limit": 1,
+            "text_not_decoded": 10,
+            "weekday_does_not_match_date": 1
+          },
+          "high_churn_document_count": 82,
+          "anomalous_document_count": 9,
+          "high_churn_documents_carried": 5,
+          "high_churn_documents": [
+            {
+              "id": "259927281",
+              "filename": "C547B Addendum No. 11 Notice.pdf",
+              "listed_as": "addendum",
+              "issued_on": "2026-12-08",
+              "addendum_number": 11,
+              "deadline_changes": 0,
+              "eligibility_revisions": 0,
+              "specification_revisions": 0,
+              "question_answers": 0,
+              "flags": [
+                "high_addendum_number"
+              ]
+            },
+            {
+              "id": "258625313",
+              "filename": "C547B Addendum No. 10 Notice.pdf",
+              "listed_as": "addendum",
+              "issued_on": "2026-11-24",
+              "addendum_number": 10,
+              "deadline_changes": 0,
+              "eligibility_revisions": 0,
+              "specification_revisions": 0,
+              "question_answers": 0,
+              "flags": [
+                "high_addendum_number"
+              ]
+            },
+            {
+              "id": "257004134",
+              "filename": "C547B Addendum No. 9 Notice.pdf",
+              "listed_as": "addendum",
+              "issued_on": "2026-11-09",
+              "addendum_number": 9,
+              "deadline_changes": 0,
+              "eligibility_revisions": 0,
+              "specification_revisions": 0,
+              "question_answers": 0,
+              "flags": [
+                "high_addendum_number"
+              ]
+            },
+            {
+              "id": "258732810",
+              "filename": "Addendum 9 85624B0007.pdf",
+              "listed_as": "addendum",
+              "issued_on": "2026-11-25",
+              "addendum_number": 9,
+              "deadline_changes": 1,
+              "eligibility_revisions": 0,
+              "specification_revisions": 0,
+              "question_answers": 0,
+              "flags": [
+                "high_addendum_number"
+              ]
+            },
+            {
+              "id": "260101469",
+              "filename": "Addendum 9  85624B0012.pdf",
+              "listed_as": "addendum",
+              "issued_on": "2026-12-09",
+              "addendum_number": 9,
+              "deadline_changes": 1,
+              "eligibility_revisions": 0,
+              "specification_revisions": 0,
+              "question_answers": 0,
+              "flags": [
+                "high_addendum_number"
+              ]
+            }
+          ],
+          "anomalous_documents": [
+            {
+              "id": "256799695",
+              "filename": "CSO-GC-SFS-OH-CP3 Questions Extension Notice No. 2.pdf",
+              "listed_as": "postponement_notice",
+              "state": "partial",
+              "reason": "deadline_change_without_a_date"
+            },
+            {
+              "id": "258951126",
+              "filename": "GI-CONS-4_Questions-Answers.pdf",
+              "listed_as": "questions_and_answers",
+              "state": "partial",
+              "reason": "question_without_an_answer"
+            },
+            {
+              "id": "259149291",
+              "filename": "Addendum 8 85624B0012.pdf",
+              "listed_as": "addendum",
+              "state": "partial",
+              "reason": "page_without_text, question_without_an_answer, question_number_repeated"
+            },
+            {
+              "id": "259323757",
+              "filename": "Addendum 3  85625P0004.pdf",
+              "listed_as": "addendum",
+              "state": "partial",
+              "reason": "new_date_is_before_the_notice"
+            },
+            {
+              "id": "259337340",
+              "filename": "Addendum 8 85624B0012 CORRECTION.pdf",
+              "listed_as": "addendum",
+              "state": "partial",
+              "reason": "page_without_text, question_without_an_answer, question_number_repeated"
+            },
+            {
+              "id": "259656755",
+              "filename": "Addendum 5 85625P0005(1).pdf",
+              "listed_as": "addendum",
+              "state": "partial",
+              "reason": "new_date_is_before_the_notice"
+            },
+            {
+              "id": "260931356",
+              "filename": "Addendum No. 2 EPIN 84126B0028 .pdf",
+              "listed_as": "addendum",
+              "state": "partial",
+              "reason": "new_date_is_before_the_notice"
+            },
+            {
+              "id": "260932093",
+              "filename": "Addendum No. 2  EPIN 84126B0029 .pdf",
+              "listed_as": "addendum",
+              "state": "partial",
+              "reason": "new_date_is_before_the_notice"
+            },
+            {
+              "id": "261032362",
+              "filename": "KENS-EAST-3 Questions Extension Notice.pdf",
+              "listed_as": "postponement_notice",
+              "state": "partial",
+              "reason": "deadline_change_without_a_date"
+            }
+          ],
+          "scope_note": "Summarizes structured solicitation addenda, postponements, and Q&A sheets extracted from public procurement notices. Multiple addenda or spec revisions can reflect legitimate bidder-question clarifications rather than improper tailoring."
+        },
+        "mwbe_goal_tables": {
+          "schema": "cityscroll.mwbe_compliance_receipt_summary.v1",
+          "source_receipt_schema": "cityscroll.mwbe_goal_tables_replay.v1",
+          "corpus_summary": {
+            "files": 58,
+            "records": 67615,
+            "goals": 1082,
+            "actuals": 66533,
+            "goal_versus_actual_pairs": 961,
+            "numeric_cells_read": 160731,
+            "page_text_verified_cells": 160731,
+            "page_text_verification_rate": "1.000000"
+          },
+          "arithmetic_audit": {
+            "identities_checked": 57356,
+            "identities_passed": 55387,
+            "identities_within_rounding": 1845,
+            "identities_failed": 124,
+            "identity_failure_rate": "0.002162",
+            "cells_in_failed_identities": 516,
+            "failed_cells_confirmed_as_printed": 516,
+            "documents_with_failed_identities": 14
+          },
+          "by_document_kind": {
+            "utilization_plan": {
+              "files": 4,
+              "records": 1082,
+              "goal_versus_actual": 961,
+              "identities_failed": 0
+            },
+            "compliance_report": {
+              "files": 50,
+              "records": 60038,
+              "identities_failed": 86
+            },
+            "comptroller_annual_report": {
+              "files": 4,
+              "records": 6495,
+              "identities_failed": 38
+            }
+          },
+          "documents_with_printed_arithmetic_discrepancies": [
+            {
+              "filename": "fy16_q1_mwbe_compliance_rpt.pdf",
+              "kind": "compliance_report",
+              "fiscal_year": 2016,
+              "period": "q1",
+              "records": 5803,
+              "identities_passed": 6621,
+              "identities_within_rounding": 203,
+              "identities_failed": 29,
+              "cells_disputed": 170,
+              "disputed_cells_confirmed_in_print": 170
+            },
+            {
+              "filename": "Annual-Report-on-MWBE-Procurement-FY23-Findings-and-Recommendations.pdf",
+              "kind": "comptroller_annual_report",
+              "fiscal_year": 2023,
+              "period": "final",
+              "records": 1635,
+              "identities_passed": 2111,
+              "identities_within_rounding": 37,
+              "identities_failed": 18,
+              "cells_disputed": 34,
+              "disputed_cells_confirmed_in_print": 34
+            },
+            {
+              "filename": "fy16_q1q2_mwbe_compliance_rpt.pdf",
+              "kind": "compliance_report",
+              "fiscal_year": 2016,
+              "period": "q1_q2",
+              "records": 5329,
+              "identities_passed": 2685,
+              "identities_within_rounding": 46,
+              "identities_failed": 16,
+              "cells_disputed": 64,
+              "disputed_cells_confirmed_in_print": 64
+            },
+            {
+              "filename": "fy15_q1toq3_mwbe_compliance_rpt.pdf",
+              "kind": "compliance_report",
+              "fiscal_year": 2015,
+              "period": "q1_q3",
+              "records": 6383,
+              "identities_passed": 3772,
+              "identities_within_rounding": 114,
+              "identities_failed": 10,
+              "cells_disputed": 30,
+              "disputed_cells_confirmed_in_print": 30
+            },
+            {
+              "filename": "fy16_q1toq3_mwbe_compliance_rpt.pdf",
+              "kind": "compliance_report",
+              "fiscal_year": 2016,
+              "period": "q1_q3",
+              "records": 20443,
+              "identities_passed": 17782,
+              "identities_within_rounding": 328,
+              "identities_failed": 8,
+              "cells_disputed": 24,
+              "disputed_cells_confirmed_in_print": 24
+            },
+            {
+              "filename": "fy17_q1_mwbe_compliance_rpt.pdf",
+              "kind": "compliance_report",
+              "fiscal_year": 2017,
+              "period": "q1",
+              "records": 49,
+              "identities_passed": 99,
+              "identities_within_rounding": 7,
+              "identities_failed": 7,
+              "cells_disputed": 29,
+              "disputed_cells_confirmed_in_print": 29
+            },
+            {
+              "filename": "FY24-Annual-Report-on-MWBE-Procurement.pdf",
+              "kind": "comptroller_annual_report",
+              "fiscal_year": 2024,
+              "period": "final",
+              "records": 1589,
+              "identities_passed": 2099,
+              "identities_within_rounding": 31,
+              "identities_failed": 7,
+              "cells_disputed": 27,
+              "disputed_cells_confirmed_in_print": 27
+            },
+            {
+              "filename": "Annual-Report-on-MWBE-Procurement.pdf",
+              "kind": "comptroller_annual_report",
+              "fiscal_year": 2022,
+              "period": "final",
+              "records": 1858,
+              "identities_passed": 2285,
+              "identities_within_rounding": 249,
+              "identities_failed": 7,
+              "cells_disputed": 17,
+              "disputed_cells_confirmed_in_print": 17
+            },
+            {
+              "filename": "fy14_q1toq3_mwbe_compliance_rpt.pdf",
+              "kind": "compliance_report",
+              "fiscal_year": 2014,
+              "period": "q1_q3",
+              "records": 10830,
+              "identities_passed": 6547,
+              "identities_within_rounding": 319,
+              "identities_failed": 6,
+              "cells_disputed": 45,
+              "disputed_cells_confirmed_in_print": 45
+            },
+            {
+              "filename": "Annual-Report-on-MWBE-Procurement-FY25-Findings-and-Recommendations.pdf",
+              "kind": "comptroller_annual_report",
+              "fiscal_year": 2025,
+              "period": "final",
+              "records": 1413,
+              "identities_passed": 1659,
+              "identities_within_rounding": 24,
+              "identities_failed": 6,
+              "cells_disputed": 24,
+              "disputed_cells_confirmed_in_print": 24
+            },
+            {
+              "filename": "fy26_q1toq3_mwbe_compliance_rpt.pdf",
+              "kind": "compliance_report",
+              "fiscal_year": 2026,
+              "period": "q1_q3",
+              "records": 69,
+              "identities_passed": 140,
+              "identities_within_rounding": 17,
+              "identities_failed": 4,
+              "cells_disputed": 24,
+              "disputed_cells_confirmed_in_print": 24
+            },
+            {
+              "filename": "fy17_q1q2_mwbe_compliance_rpt.pdf",
+              "kind": "compliance_report",
+              "fiscal_year": 2017,
+              "period": "q1_q2",
+              "records": 49,
+              "identities_passed": 102,
+              "identities_within_rounding": 9,
+              "identities_failed": 2,
+              "cells_disputed": 10,
+              "disputed_cells_confirmed_in_print": 10
+            },
+            {
+              "filename": "fy22_q1q2_mwbe_compliance_rpt.pdf",
+              "kind": "compliance_report",
+              "fiscal_year": 2022,
+              "period": "q1_q2",
+              "records": 54,
+              "identities_passed": 104,
+              "identities_within_rounding": 12,
+              "identities_failed": 2,
+              "cells_disputed": 10,
+              "disputed_cells_confirmed_in_print": 10
+            },
+            {
+              "filename": "fy20_q1_mwbe_compliance_rpt.pdf",
+              "kind": "compliance_report",
+              "fiscal_year": 2020,
+              "period": "q1",
+              "records": 53,
+              "identities_passed": 105,
+              "identities_within_rounding": 10,
+              "identities_failed": 2,
+              "cells_disputed": 8,
+              "disputed_cells_confirmed_in_print": 8
+            }
+          ],
+          "scope_note": "Audits extracted NYC M/WBE utilization plan, agency compliance, and Comptroller annual report tables. Failed arithmetic identities whose cells match the PDF page text verbatim reflect discrepancies printed in the source publication rather than parser errors."
+        }
+      }
+    },
+    "bid_competition": {
+      "summary_schema": "cityscroll.procurement_oversight.bid_competition.v1",
+      "source_receipts": [
+        {
+          "schema": "cityscroll.bid_results_population_replay.v1",
+          "sha256": "15ddf1ccc523e7145e832515b43aad107d5aa541de15a9d2205135cf445d0b16"
+        },
+        {
+          "schema": "cityscroll.bid_openings_capture_replay.v1",
+          "sha256": "023eefb221dd0935f071437cb7d1e7d267d214db29a745255662dda7596a2275"
+        }
+      ],
+      "summary_sha256": "6b996588281534a0e66fd3e0cfc7ad3fea688d275773737275586582794b6aee",
+      "summary": {
+        "schema": "cityscroll.procurement_oversight.bid_competition.v1",
+        "population": {
+          "source_receipt_schema": "cityscroll.bid_results_population_replay.v1",
+          "pinned_on": "2026-12-26",
+          "documents": 636,
+          "complete": true,
+          "verdict": "match",
+          "sources": [
+            {
+              "agency": "DOT",
+              "what": "Closed solicitations of the online bids site, one page of 500 rows",
+              "rows": 449,
+              "files_linked": 437,
+              "files_pinned": 437
+            },
+            {
+              "agency": "DEP",
+              "what": "Bid results, one file that DEP replaces as projects open",
+              "files_pinned": 1
+            },
+            {
+              "agency": "DCAS",
+              "what": "Recent citywide bid tabulations",
+              "files_linked": 70,
+              "files_pinned": 70
+            },
+            {
+              "agency": "DCAS",
+              "what": "Citywide bid tabulations of 2024",
+              "files_linked": 79,
+              "files_pinned": 79
+            },
+            {
+              "agency": "DCAS",
+              "what": "Recent DCAS bid tabulations, the agency's own bids",
+              "files_linked": 49,
+              "files_pinned": 49
+            },
+            {
+              "agency": "DCAS",
+              "what": "Bid Tabulations (Historical), NYC Open Data dataset 9k82-ys7w: rows of citywide tabulations opened 2016 to 2021",
+              "rows": 57704
+            }
+          ],
+          "not_reached": [
+            {
+              "agency": "DDC",
+              "checked_on": "2026-12-26",
+              "found": "The page frames a list of three recent openings (PIN, project, type of work, bid date). The page of each opening, which would hold the bidders and amounts, answered HTTP 500 on two tries a minute apart. That is a fault of the server and not a refusal; no bid amount was reached, and nothing was retried further."
+            },
+            {
+              "agency": "NYCHA",
+              "checked_on": "2026-12-26",
+              "found": "The public site lists awarded contracts (vendor, amount, method). It posts no list of bidders and no bid amounts; those are inside the supplier portal, which needs a login and was not entered."
+            },
+            {
+              "agency": "DCAS",
+              "checked_on": "2026-12-26",
+              "found": "The citywide pages of 2021, 2022 and 2023 list 345 more tabulations, which were left unfetched to bound the corpus; the page of 2025 lists none."
+            }
+          ],
+          "totals": {
+            "overall": {
+              "files": 636,
+              "files_by_state": {
+                "clean": 254,
+                "empty": 6,
+                "partial": 371,
+                "unreadable": 5
+              },
+              "files_by_reader": {
+                "agency_bid_results": 476,
+                "bid_tabulation": 160
+              },
+              "solicitations": 634,
+              "solicitations_with_a_whole_bidder_list": 583,
+              "solicitations_with_a_bidder": 608,
+              "lots": 1021,
+              "lots_repeating_another_sheet": 170,
+              "bids": 3655,
+              "bids_with_an_amount": 3619,
+              "bids_with_a_tax_number": 2275,
+              "amounts": {
+                "read": 3619,
+                "confirmed_by_the_page_text": 3591,
+                "single_reading": 28,
+                "not_in_the_page_text": 0
+              },
+              "names": {
+                "read": 3655,
+                "found_in_the_page_text": 3583,
+                "found_across_lines_of_the_page_text": 34,
+                "found_on_another_page_of_the_file": 10,
+                "single_reading": 28,
+                "not_found": 0
+              },
+              "text_lines": {
+                "checked": 2730,
+                "agree": 2723
+              },
+              "ranks": {
+                "checked": 2522,
+                "agree": 2518
+              },
+              "tax_numbers": {
+                "checked": 2260,
+                "agree": 2256
+              }
+            },
+            "DCAS": {
+              "files": 198,
+              "files_by_state": {
+                "clean": 168,
+                "empty": 3,
+                "partial": 27
+              },
+              "files_by_reader": {
+                "agency_bid_results": 38,
+                "bid_tabulation": 160
+              },
+              "solicitations": 198,
+              "solicitations_with_a_whole_bidder_list": 173,
+              "solicitations_with_a_bidder": 178,
+              "lots": 305,
+              "lots_repeating_another_sheet": 0,
+              "bids": 1015,
+              "bids_with_an_amount": 1013,
+              "bids_with_a_tax_number": 0,
+              "amounts": {
+                "read": 1013,
+                "confirmed_by_the_page_text": 1013,
+                "single_reading": 0,
+                "not_in_the_page_text": 0
+              },
+              "names": {
+                "read": 1015,
+                "found_in_the_page_text": 976,
+                "found_across_lines_of_the_page_text": 29,
+                "found_on_another_page_of_the_file": 10,
+                "single_reading": 0,
+                "not_found": 0
+              },
+              "text_lines": {
+                "checked": 150,
+                "agree": 150
+              },
+              "ranks": {
+                "checked": 80,
+                "agree": 80
+              },
+              "tax_numbers": {
+                "checked": 0,
+                "agree": 0
+              }
+            },
+            "DEP": {
+              "files": 1,
+              "files_by_state": {
+                "partial": 1
+              },
+              "files_by_reader": {
+                "agency_bid_results": 1
+              },
+              "solicitations": 6,
+              "solicitations_with_a_whole_bidder_list": 6,
+              "solicitations_with_a_bidder": 6,
+              "lots": 6,
+              "lots_repeating_another_sheet": 0,
+              "bids": 52,
+              "bids_with_an_amount": 52,
+              "bids_with_a_tax_number": 0,
+              "amounts": {
+                "read": 52,
+                "confirmed_by_the_page_text": 24,
+                "single_reading": 28,
+                "not_in_the_page_text": 0
+              },
+              "names": {
+                "read": 52,
+                "found_in_the_page_text": 22,
+                "found_across_lines_of_the_page_text": 2,
+                "found_on_another_page_of_the_file": 0,
+                "single_reading": 28,
+                "not_found": 0
+              },
+              "text_lines": {
+                "checked": 24,
+                "agree": 24
+              },
+              "ranks": {
+                "checked": 0,
+                "agree": 0
+              },
+              "tax_numbers": {
+                "checked": 0,
+                "agree": 0
+              }
+            },
+            "DOT": {
+              "files": 437,
+              "files_by_state": {
+                "clean": 86,
+                "empty": 3,
+                "partial": 343,
+                "unreadable": 5
+              },
+              "files_by_reader": {
+                "agency_bid_results": 437
+              },
+              "solicitations": 430,
+              "solicitations_with_a_whole_bidder_list": 404,
+              "solicitations_with_a_bidder": 424,
+              "lots": 710,
+              "lots_repeating_another_sheet": 170,
+              "bids": 2588,
+              "bids_with_an_amount": 2554,
+              "bids_with_a_tax_number": 2275,
+              "amounts": {
+                "read": 2554,
+                "confirmed_by_the_page_text": 2554,
+                "single_reading": 0,
+                "not_in_the_page_text": 0
+              },
+              "names": {
+                "read": 2588,
+                "found_in_the_page_text": 2585,
+                "found_across_lines_of_the_page_text": 3,
+                "found_on_another_page_of_the_file": 0,
+                "single_reading": 0,
+                "not_found": 0
+              },
+              "text_lines": {
+                "checked": 2556,
+                "agree": 2549
+              },
+              "ranks": {
+                "checked": 2442,
+                "agree": 2438
+              },
+              "tax_numbers": {
+                "checked": 2260,
+                "agree": 2256
+              }
+            }
+          },
+          "indicators": {
+            "schema": "cityscroll.bid_competition_indicators.v2",
+            "screen": {
+              "min_priced_bidders": 4,
+              "relative_distance_over": "1.000000",
+              "losing_cv_under": "0.050000"
+            },
+            "min_shared_solicitations": 2,
+            "overall": {
+              "solicitations": 634,
+              "solicitations_with_a_known_bidder_list": 574,
+              "single_bidder_solicitations": 81,
+              "lots": 851,
+              "lots_with_a_known_bidder_list": 775,
+              "single_bidder_lots": 127,
+              "tied_low_bids": 2,
+              "single_bidder_rate": "0.141115",
+              "single_bidder_lot_rate": "0.163871",
+              "median_bidders_per_solicitation": "3.000000",
+              "lots_with_a_spread": 618,
+              "median_low_to_second_spread": "0.111785",
+              "lots_with_a_spread_under_1_percent": 41,
+              "lots_with_a_spread_under_5_percent": 153,
+              "lots_by_flag": {
+                "cover_bid_pattern": 24,
+                "identical_amounts": 9,
+                "losing_bids_clustered": 31,
+                "low_bid_isolated": 81
+              },
+              "bidders": 833
+            },
+            "by_agency": [
+              {
+                "agency": "DCAS",
+                "solicitations": 198,
+                "solicitations_with_a_known_bidder_list": 170,
+                "single_bidder_solicitations": 41,
+                "lots": 305,
+                "lots_with_a_known_bidder_list": 285,
+                "single_bidder_lots": 67,
+                "tied_low_bids": 2,
+                "single_bidder_rate": "0.241176",
+                "single_bidder_lot_rate": "0.235088",
+                "median_bidders_per_solicitation": "3.000000",
+                "lots_with_a_spread": 209,
+                "median_low_to_second_spread": "0.131816",
+                "lots_with_a_spread_under_1_percent": 12,
+                "lots_with_a_spread_under_5_percent": 40,
+                "lots_by_flag": {
+                  "cover_bid_pattern": 3,
+                  "identical_amounts": 8,
+                  "losing_bids_clustered": 3,
+                  "low_bid_isolated": 21
+                }
+              },
+              {
+                "agency": "DEP",
+                "solicitations": 6,
+                "solicitations_with_a_known_bidder_list": 6,
+                "single_bidder_solicitations": 0,
+                "lots": 6,
+                "lots_with_a_known_bidder_list": 6,
+                "single_bidder_lots": 0,
+                "tied_low_bids": 0,
+                "single_bidder_rate": "0.000000",
+                "single_bidder_lot_rate": "0.000000",
+                "median_bidders_per_solicitation": "8.000000",
+                "lots_with_a_spread": 6,
+                "median_low_to_second_spread": "0.090377",
+                "lots_with_a_spread_under_1_percent": 1,
+                "lots_with_a_spread_under_5_percent": 2,
+                "lots_by_flag": {
+                  "identical_amounts": 1,
+                  "low_bid_isolated": 1
+                }
+              },
+              {
+                "agency": "DOT",
+                "solicitations": 430,
+                "solicitations_with_a_known_bidder_list": 398,
+                "single_bidder_solicitations": 40,
+                "lots": 540,
+                "lots_with_a_known_bidder_list": 484,
+                "single_bidder_lots": 60,
+                "tied_low_bids": 0,
+                "single_bidder_rate": "0.100503",
+                "single_bidder_lot_rate": "0.123967",
+                "median_bidders_per_solicitation": "4.000000",
+                "lots_with_a_spread": 403,
+                "median_low_to_second_spread": "0.099241",
+                "lots_with_a_spread_under_1_percent": 28,
+                "lots_with_a_spread_under_5_percent": 111,
+                "lots_by_flag": {
+                  "cover_bid_pattern": 21,
+                  "losing_bids_clustered": 28,
+                  "low_bid_isolated": 59
+                }
+              }
+            ],
+            "identity": {
+              "bidders": 833,
+              "bidders_with_a_tax_number": 402,
+              "bidders_by_name": 955,
+              "names_merged_by_tax_number": 153,
+              "bidders_added_by_tax_number": 31,
+              "bids_with_a_tax_number": 2275,
+              "bids_without_a_tax_number": 1380,
+              "bids_without_a_tax_number_given_one_by_name": 182,
+              "tax_numbers_with_two_names": 106
+            },
+            "exclusions": {
+              "bidder_list_incomplete": 51,
+              "solicitations_without_a_bidder": 9,
+              "lots_with_incomplete_amounts": 28,
+              "lots_ranked_highest_first": 7,
+              "lots_printed_on_another_sheet": 170,
+              "rows_without_a_bidder_name": 0,
+              "zero_amount_rows": 10,
+              "duplicate_solicitation_ids": 0,
+              "tax_numbers_not_nine_digits": 0
+            },
+            "bidders": {
+              "total": 833,
+              "listed": [
+                {
+                  "name": "Hellman Electric, Corp.",
+                  "solicitations": 92,
+                  "lots": 128,
+                  "low_lots": 24
+                },
+                {
+                  "name": "Welsbach Electric Corp.",
+                  "solicitations": 92,
+                  "lots": 113,
+                  "low_lots": 38
+                },
+                {
+                  "name": "E-J Electric Installation Co.",
+                  "solicitations": 90,
+                  "lots": 130,
+                  "low_lots": 58
+                },
+                {
+                  "name": "Denville Line Painting, Inc.",
+                  "solicitations": 41,
+                  "lots": 46,
+                  "low_lots": 6
+                },
+                {
+                  "name": "Hylan Datacom & Electrical, LLC",
+                  "solicitations": 38,
+                  "lots": 62,
+                  "low_lots": 14
+                },
+                {
+                  "name": "Metro Express Services, Inc.",
+                  "solicitations": 31,
+                  "lots": 42,
+                  "low_lots": 23
+                },
+                {
+                  "name": "Tully Construction Co., Inc.",
+                  "solicitations": 30,
+                  "lots": 38,
+                  "low_lots": 7
+                },
+                {
+                  "name": "Beaver Concrete Construction Co., Inc.",
+                  "solicitations": 25,
+                  "lots": 25,
+                  "low_lots": 7
+                },
+                {
+                  "name": "Daidone Electric, Inc.",
+                  "solicitations": 24,
+                  "lots": 31,
+                  "low_lots": 0
+                },
+                {
+                  "name": "FINESSE CREATIONS INC",
+                  "solicitations": 24,
+                  "lots": 30,
+                  "low_lots": 4
+                }
+              ]
+            },
+            "pairs": {
+              "total": 617,
+              "listed": [
+                {
+                  "bidders": [
+                    "E-J Electric Installation Co.",
+                    "Hellman Electric, Corp."
+                  ],
+                  "shared_solicitations": 84,
+                  "shared_lots": 113,
+                  "solicitations_of_each": [
+                    90,
+                    92
+                  ],
+                  "overlap_share": "0.933333",
+                  "shared_lots_where_one_of_them_was_low": 65,
+                  "agencies": [
+                    "DOT"
+                  ]
+                },
+                {
+                  "bidders": [
+                    "Hellman Electric, Corp.",
+                    "Welsbach Electric Corp."
+                  ],
+                  "shared_solicitations": 83,
+                  "shared_lots": 97,
+                  "solicitations_of_each": [
+                    92,
+                    92
+                  ],
+                  "overlap_share": "0.902174",
+                  "shared_lots_where_one_of_them_was_low": 58,
+                  "agencies": [
+                    "DOT"
+                  ]
+                },
+                {
+                  "bidders": [
+                    "E-J Electric Installation Co.",
+                    "Welsbach Electric Corp."
+                  ],
+                  "shared_solicitations": 79,
+                  "shared_lots": 86,
+                  "solicitations_of_each": [
+                    90,
+                    92
+                  ],
+                  "overlap_share": "0.877778",
+                  "shared_lots_where_one_of_them_was_low": 53,
+                  "agencies": [
+                    "DOT"
+                  ]
+                },
+                {
+                  "bidders": [
+                    "E-J Electric Installation Co.",
+                    "Hylan Datacom & Electrical, LLC"
+                  ],
+                  "shared_solicitations": 38,
+                  "shared_lots": 62,
+                  "solicitations_of_each": [
+                    90,
+                    38
+                  ],
+                  "overlap_share": "1.000000",
+                  "shared_lots_where_one_of_them_was_low": 41,
+                  "agencies": [
+                    "DOT"
+                  ]
+                },
+                {
+                  "bidders": [
+                    "Hellman Electric, Corp.",
+                    "Hylan Datacom & Electrical, LLC"
+                  ],
+                  "shared_solicitations": 36,
+                  "shared_lots": 60,
+                  "solicitations_of_each": [
+                    92,
+                    38
+                  ],
+                  "overlap_share": "0.947368",
+                  "shared_lots_where_one_of_them_was_low": 21,
+                  "agencies": [
+                    "DOT"
+                  ]
+                }
+              ]
+            },
+            "does_not_establish": [
+              "that any bidder coordinated a bid: a screen marks a sheet to read, and ordinary markets produce the same patterns",
+              "that a solicitation with one bidder was steered: the count is of bids opened, not of firms that were able to bid",
+              "who was awarded the contract: an opening lists what was read aloud, before any review of responsiveness",
+              "that two printed names are one legal entity, or that one printed name is one: bidders are matched by the tax number a sheet prints, as the agency typed it, and by the letters and digits of the name where it prints none",
+              "that an amount is what the bidder meant: amounts are those the agency printed, and agencies correct them later"
+            ]
+          },
+          "history": {
+            "dataset": "9k82-ys7w",
+            "opened_from": "2016-01-05",
+            "opened_to": "2021-03-24",
+            "tabulations": 945,
+            "items": 14029,
+            "prices": 28947,
+            "rows": 57704,
+            "overall": {
+              "solicitations": 945,
+              "solicitations_with_a_known_bidder_list": 934,
+              "single_bidder_solicitations": 305,
+              "lots": 14029,
+              "lots_with_a_known_bidder_list": 12408,
+              "single_bidder_lots": 4660,
+              "tied_low_bids": 468,
+              "single_bidder_rate": "0.326552",
+              "single_bidder_lot_rate": "0.375564",
+              "median_bidders_per_solicitation": "2.000000",
+              "lots_with_a_spread": 7563,
+              "median_low_to_second_spread": "0.150000",
+              "lots_with_a_spread_under_1_percent": 815,
+              "lots_with_a_spread_under_5_percent": 1959,
+              "lots_by_flag": {
+                "cover_bid_pattern": 161,
+                "identical_amounts": 652,
+                "losing_bids_clustered": 240,
+                "low_bid_isolated": 583
+              },
+              "bidders": 1379
+            }
+          }
+        },
+        "daily_capture": {
+          "source_receipt_schema": "cityscroll.bid_openings_capture_replay.v1",
+          "listing": {
+            "url": "https://www.nyc.gov/site/dcas/business/recent-citywide-bid-tabulations.page",
+            "served_on": "2026-11-17"
+          },
+          "documents": {
+            "set": "dcas_bid_tabulations",
+            "pinned": 65,
+            "at_hand": 65
+          },
+          "published": {
+            "openings": 65,
+            "clean": 65,
+            "partial": 0,
+            "amounts": 501,
+            "pinned_amounts": 501,
+            "pin_equals_listing": 65,
+            "pending": 0
+          },
+          "complete": true,
+          "verdict": "match"
+        }
+      }
+    },
+    "parcel_ownership_and_city_leases": {
+      "summary_schema": "cityscroll.procurement_oversight.parcel_ownership_and_city_leases.v1",
+      "source_receipts": [
+        {
+          "schema": "cityscroll.parcel_ownership_ledger_replay.v1",
+          "sha256": "cb09c075096170a8fcf0199884925217573b660c1bbbbce15d6dd85f0307b76f"
+        }
+      ],
+      "summary_sha256": "fc4e01cb201ec6d5748b3fae20d76d0e93c8db2c7d2a68e09d64360db45f4c05",
+      "summary": {
+        "schema": "cityscroll.procurement_oversight.parcel_ownership_and_city_leases.v1",
+        "source_receipt_schema": "cityscroll.parcel_ownership_ledger_replay.v1",
+        "scope": {
+          "lots": 2132,
+          "by_reason": {
+            "colp_leased": 591,
+            "colp_not_city_owned": 2108,
+            "facility_site": 1
+          }
+        },
+        "pluto": {
+          "rows_read": 858644,
+          "valid_bbl_rows": 858643,
+          "invalid_bbl_rows": 1,
+          "distinct_bbls": 858643,
+          "with_ownername": 857812,
+          "ownername_coverage": "0.999032",
+          "truncated_ownername_count": 197149,
+          "by_ownertype": {
+            "C": 13015,
+            "M": 77,
+            "O": 1406,
+            "P": 570,
+            "X": 20120,
+            "private_blank": 823455
+          },
+          "owner_name_lengths": {
+            "under_21_characters": 660663,
+            "exactly_21_characters": 31088,
+            "over_21_characters": 166061
+          }
+        },
+        "colp": {
+          "rows_read": 17298,
+          "valid_bbl_rows": 17298,
+          "by_non_city_ownership": {
+            "C": 14894,
+            "M": 104,
+            "O": 1525,
+            "P": 774,
+            "S": 1
+          },
+          "leased_or_private_rows": 861,
+          "leased_matched_in_pluto": 826,
+          "vacant_or_no_use_all_rows": 3136,
+          "vacant_or_no_use_leased_rows": 1
+        },
+        "facilities": {
+          "sites_total": 2,
+          "sites_with_bbl": 1,
+          "sites_without_bbl": 1,
+          "sites_matched_in_pluto": 1,
+          "sites_matched_in_colp": 1
+        },
+        "contracts": {
+          "rows": 296576,
+          "prime_vendor_rows": 224811,
+          "contracts_read": 224807,
+          "lease_contracts_read": 999,
+          "lease_total_usd": "15671242818.67",
+          "vendors_matching_pluto_ownername": 763,
+          "lease_vendors_matching_pluto_ownername": 167,
+          "matched_lease_usd": "3028297218.51",
+          "matched_lease_dollar_share": "0.193239"
+        },
+        "acris": {
+          "master_rows_read": 35569,
+          "legal_rows_read": 62563,
+          "valid_legal_rows": 62563,
+          "party_rows_read": 89031,
+          "resolved_documents": 35569,
+          "distinct_bbls": 2051,
+          "deed_documents": 6564,
+          "lease_documents": 1085,
+          "nominal_consideration_deeds": 6066,
+          "related_name_transfer_deeds": 274,
+          "documents_by_class": {
+            "deed": 6564,
+            "lease": 1085,
+            "mortgage": 19380,
+            "other": 8540
+          },
+          "document_types": 78
+        },
+        "timing": {
+          "windows": {
+            "pre_window_days": 365,
+            "post_window_days": 180,
+            "nominal_deed_max_usd": 10
+          },
+          "events": {
+            "recorded_lease": 743,
+            "lease_proposal": 1,
+            "land_use_application": 1,
+            "contract_action": 1
+          },
+          "events_checked": 746,
+          "events_missing_bbl_or_date": 0,
+          "events_with_deed_history": 689,
+          "timing_matches_total": 371,
+          "acquisition_before_event_matches": 310,
+          "priced_acquisition_before_event_matches": 30,
+          "transfer_after_event_matches": 61,
+          "grantee_vendor_exact_matches": 109
+        },
+        "landlords": {
+          "controls": {
+            "max_shared_address_entities": 8,
+            "min_cluster_parcels": 2,
+            "registered_agent_rows_suppressed": 1,
+            "suppressed_common_address_count": 4,
+            "sites_suppressed_only_by_common_address": 0
+          },
+          "counts": {
+            "sites_with_bbl": 862,
+            "sites_with_resolved_owner": 831,
+            "related_party_candidates": 0,
+            "landlord_clusters": 50,
+            "multi_entity_llc_clusters": 24
+          }
+        },
+        "ledger": {
+          "records": 2132,
+          "with_colp_record": 2132,
+          "with_mappluto_parcel": 2100,
+          "with_acris_documents": 2051,
+          "with_latest_deed": 1616,
+          "with_owner_of_record": 2111
+        },
+        "cross_check": {
+          "colp_leased": {
+            "rows": 861,
+            "lots": 666,
+            "lots_in_mappluto": 641,
+            "lots_with_acris_documents": 623,
+            "lots_with_a_recorded_deed": 549,
+            "lots_with_a_recorded_lease": 229,
+            "lots_in_mappluto_and_acris": 598,
+            "lots_owner_named_by_latest_deed": 549,
+            "lots_owner_from_mappluto_only": 99,
+            "lots_with_no_owner_named": 18,
+            "lots_with_a_mappluto_owner_and_a_latest_deed_grantee": {
+              "lots": 531,
+              "a_grantee_is_the_parcel_owner_name": 362,
+              "a_grantee_name_begins_with_the_parcel_owner_name_and_runs_longer": 26,
+              "no_grantee_matches_the_parcel_owner_name": 143
+            },
+            "of_those_with_a_parcel_owner_name_of_21_or_more_characters": {
+              "lots": 321,
+              "a_grantee_is_the_parcel_owner_name": 213,
+              "a_grantee_name_begins_with_the_parcel_owner_name_and_runs_longer": 8,
+              "no_grantee_matches_the_parcel_owner_name": 100
+            }
+          },
+          "colp_no_use": {
+            "rows": 3136,
+            "rows_also_marked_leased": 1,
+            "lots": 3002,
+            "lots_in_mappluto": 2984,
+            "lots_in_acris_scope": 33,
+            "lots_with_acris_documents": 30,
+            "lots_not_asked_of_acris": 2969
+          },
+          "landlord_clusters": {
+            "shared_address_limit": 8,
+            "clusters": 50,
+            "clusters_of_more_than_one_entity": 24,
+            "clusters_of_more_than_one_entity_not_naming_the_city": 21,
+            "lots_in_clusters_of_more_than_one_entity": 83,
+            "most_entities_in_one_cluster": 7,
+            "most_lots_in_one_cluster": 23,
+            "addresses_held_back_by_the_limit": 4,
+            "registered_agent_rows_held_back": 1,
+            "without_the_limit": {
+              "clusters": 46,
+              "clusters_of_more_than_one_entity": 22,
+              "clusters_of_more_than_one_entity_not_naming_the_city": 21,
+              "lots_in_clusters_of_more_than_one_entity": 100,
+              "most_entities_in_one_cluster": 27,
+              "most_lots_in_one_cluster": 48
+            }
+          },
+          "lease_contracts": {
+            "contracts": 999,
+            "vendors": 637,
+            "total_usd": "15671242818.67",
+            "exact_mappluto_owner_name": {
+              "vendors": 167,
+              "contracts": 288,
+              "lots": 606,
+              "usd": "3028297218.51"
+            },
+            "acris_latest_deed_grantee": {
+              "contracts": 147,
+              "lots": 252
+            },
+            "acris_recorded_lessor": {
+              "contracts": 86,
+              "lots": 557
+            },
+            "acris_either": {
+              "contracts": 167,
+              "vendors": 92,
+              "lots": 693,
+              "contracts_matching_a_lot_marked_leased": 167,
+              "vendors_not_naming_the_city_or_state": 89,
+              "contracts_of_those_vendors": 137
+            }
+          },
+          "contract_vendors": {
+            "contracts": 224807,
+            "vendors": 27817,
+            "vendors_matching_a_mappluto_owner_name": 763,
+            "vendors_named_owner_of_a_leased_or_facility_lot": 155,
+            "lots_those_vendors_own": 182
+          }
+        },
+        "examples": {
+          "largest_clusters_of_more_than_one_entity": [
+            {
+              "owner_entities": [
+                "CITY OF NEW YORK",
+                "NEW YORK CITY ECONOMIC DEVELOPMENT CORP",
+                "THE CITY OF NEW YORK"
+              ],
+              "owner_entity_count": 3,
+              "parcel_count": 23,
+              "bbls": [
+                "1001530001",
+                "1005330001",
+                "1006920028",
+                "1006940040",
+                "1006970027",
+                "1006980028",
+                "1013370014",
+                "1019100001",
+                "1019670024",
+                "1020010005",
+                "1021240001",
+                "2028820130"
+              ],
+              "agencies": [
+                "BLDGS",
+                "CB102",
+                "CB112",
+                "DA-MN",
+                "DHS",
+                "DOITT",
+                "EDUC",
+                "FIRE",
+                "HRA",
+                "MAYOR",
+                "NYPD",
+                "PARKS"
+              ],
+              "connecting_addresses": [
+                "CITY HALL, NEW YORK, NY, 10007",
+                "CITY HALL, NY, NY"
+              ]
+            },
+            {
+              "owner_entities": [
+                "114-15 GUY BREWER BOULEVARD, LLC",
+                "165-25 147TH AVENUE, LLC",
+                "85-01 24TH AVENUE, LLC"
+              ],
+              "owner_entity_count": 3,
+              "parcel_count": 9,
+              "bbls": [
+                "4010800001",
+                "4123270001",
+                "4123270008",
+                "4123270030",
+                "4132960007",
+                "4132960014",
+                "4132960101",
+                "4132980011",
+                "4133020171"
+              ],
+              "agencies": [
+                "MTA"
+              ],
+              "connecting_addresses": [
+                "C/O G.T.J. CO., INC., 444 MERRICK ROAD, SUITE 370, LYNBROOK, NY, 11563"
+              ]
+            },
+            {
+              "owner_entities": [
+                "NEW YORK CITY HOUSING AUTHORITY",
+                "NYC HOUSING AUTHORITY"
+              ],
+              "owner_entity_count": 2,
+              "parcel_count": 4,
+              "bbls": [
+                "2030620006",
+                "3043690001",
+                "4003320002",
+                "4004700100"
+              ],
+              "agencies": [
+                "EDUC",
+                "QPL"
+              ],
+              "connecting_addresses": [
+                "250 BROADWAY, NEW YORK, NY, 10007"
+              ]
+            },
+            {
+              "owner_entities": [
+                "NEW YORK STATE",
+                "PEOPLE STATE OF NEWYORK",
+                "STATE OF NEW YORK"
+              ],
+              "owner_entity_count": 3,
+              "parcel_count": 4,
+              "bbls": [
+                "4081140104",
+                "4081140105",
+                "4081140109",
+                "4081140110"
+              ],
+              "agencies": [
+                "PARKS"
+              ],
+              "connecting_addresses": [
+                "50  WOLF RD, ALBANY, NY, 00000"
+              ]
+            },
+            {
+              "owner_entities": [
+                "108 & 219 LLC",
+                "17 HWY LLC",
+                "95 KINGS LLC",
+                "95-17 LLC"
+              ],
+              "owner_entity_count": 4,
+              "parcel_count": 3,
+              "bbls": [
+                "2046510044",
+                "3046500015",
+                "4017490007"
+              ],
+              "agencies": [
+                "EDUC"
+              ],
+              "connecting_addresses": [
+                "124-19 METROPOLITAN AVENUE, KEW GARDENS, NY, 11415"
+              ]
+            }
+          ],
+          "addresses_held_back_by_the_limit": [
+            {
+              "sample_address": "00000",
+              "distinct_entity_count": 31
+            },
+            {
+              "sample_address": "C/O STEEL EQUITIES, 999 SOUTH OYSTER BAY ROAD, SUITE 200, BETHPAGE, NY, 11714",
+              "distinct_entity_count": 19
+            },
+            {
+              "sample_address": "250  BROADWAY, NY, NY, 00000",
+              "distinct_entity_count": 10
+            },
+            {
+              "sample_address": "250  BROADWAY, NY, NY, 10007",
+              "distinct_entity_count": 10
+            }
+          ],
+          "lease_contract_vendors_matched": [
+            {
+              "vendor": "NEW YORK CITY ECONOMIC DEVELOPMENT CORPORATION",
+              "contracts": 16,
+              "lots_as_latest_deed_grantee": 1,
+              "lots_as_recorded_lessor": 2
+            },
+            {
+              "vendor": "STATE OF NEW YORK",
+              "contracts": 12,
+              "lots_as_latest_deed_grantee": 3,
+              "lots_as_recorded_lessor": 1
+            },
+            {
+              "vendor": "19-20 Bush Terminal Owner LP",
+              "contracts": 8,
+              "lots_as_latest_deed_grantee": 2,
+              "lots_as_recorded_lessor": 1
+            },
+            {
+              "vendor": "32-42 BROADWAY OWNER LLC",
+              "contracts": 6,
+              "lots_as_latest_deed_grantee": 2,
+              "lots_as_recorded_lessor": 1
+            },
+            {
+              "vendor": "108 & 219 LLC",
+              "contracts": 3,
+              "lots_as_latest_deed_grantee": 2,
+              "lots_as_recorded_lessor": 0
+            },
+            {
+              "vendor": "250 LIVINGSTON OWNER LLC",
+              "contracts": 3,
+              "lots_as_latest_deed_grantee": 1,
+              "lots_as_recorded_lessor": 1
+            },
+            {
+              "vendor": "ARC NYC123WILLIAM LLC",
+              "contracts": 3,
+              "lots_as_latest_deed_grantee": 1,
+              "lots_as_recorded_lessor": 0
+            },
+            {
+              "vendor": "BEDFORD STUYVESANT RESTORATION CORP",
+              "contracts": 3,
+              "lots_as_latest_deed_grantee": 0,
+              "lots_as_recorded_lessor": 3
+            },
+            {
+              "vendor": "BVK 55 West 125th Street LLC",
+              "contracts": 3,
+              "lots_as_latest_deed_grantee": 1,
+              "lots_as_recorded_lessor": 0
+            },
+            {
+              "vendor": "LSS LEASING CORP.",
+              "contracts": 3,
+              "lots_as_latest_deed_grantee": 0,
+              "lots_as_recorded_lessor": 1
+            }
+          ],
+          "lease_contract_vendors_matched_not_naming_the_city_or_state": [
+            {
+              "vendor": "19-20 Bush Terminal Owner LP",
+              "contracts": 8,
+              "lots_as_latest_deed_grantee": 2,
+              "lots_as_recorded_lessor": 1
+            },
+            {
+              "vendor": "32-42 BROADWAY OWNER LLC",
+              "contracts": 6,
+              "lots_as_latest_deed_grantee": 2,
+              "lots_as_recorded_lessor": 1
+            },
+            {
+              "vendor": "108 & 219 LLC",
+              "contracts": 3,
+              "lots_as_latest_deed_grantee": 2,
+              "lots_as_recorded_lessor": 0
+            },
+            {
+              "vendor": "250 LIVINGSTON OWNER LLC",
+              "contracts": 3,
+              "lots_as_latest_deed_grantee": 1,
+              "lots_as_recorded_lessor": 1
+            },
+            {
+              "vendor": "ARC NYC123WILLIAM LLC",
+              "contracts": 3,
+              "lots_as_latest_deed_grantee": 1,
+              "lots_as_recorded_lessor": 0
+            },
+            {
+              "vendor": "BEDFORD STUYVESANT RESTORATION CORP",
+              "contracts": 3,
+              "lots_as_latest_deed_grantee": 0,
+              "lots_as_recorded_lessor": 3
+            },
+            {
+              "vendor": "BVK 55 West 125th Street LLC",
+              "contracts": 3,
+              "lots_as_latest_deed_grantee": 1,
+              "lots_as_recorded_lessor": 0
+            },
+            {
+              "vendor": "LSS LEASING CORP.",
+              "contracts": 3,
+              "lots_as_latest_deed_grantee": 0,
+              "lots_as_recorded_lessor": 1
+            },
+            {
+              "vendor": "RIVERBAY CORPORATION",
+              "contracts": 3,
+              "lots_as_latest_deed_grantee": 0,
+              "lots_as_recorded_lessor": 1
+            },
+            {
+              "vendor": "SOR SAN REALTY CORP.",
+              "contracts": 3,
+              "lots_as_latest_deed_grantee": 1,
+              "lots_as_recorded_lessor": 1
+            }
+          ]
+        },
+        "reference": {
+          "values_compared": 7992,
+          "difference_count": 0
+        },
+        "verdict": "pass",
+        "does_not_establish": [
+          "That a lot's owner of record is its landlord, or that the City pays rent to that party. The property file marks a lot leased and names no landlord, lease term or rent.",
+          "That two owners at one address are one business. A shared address is a reason to look; an address shared by eight or more names is held back and listed apart.",
+          "That a contract vendor and a deed grantee or parcel owner of the same name are one entity. No contract row carries a lot or an owner identifier, so every match is a candidate.",
+          "Ownership behind a named entity. No state corporate filing, officer or agent record is read here, so only deed addresses and co-ownership tie owners together.",
+          "Related-party leasing by a funded provider. No table that names the provider at a site was read, so no provider is compared with an owner.",
+          "Anything about a lot outside the stated scope. Recorded documents were asked only for lots the property file marks leased or not City-owned, and for facility sites that state a lot.",
+          "That a deed shortly before a recorded lease was made for that lease. The interval is measured; the reason is not in any of these files.",
+          "The parcel file's owner after its release, or a recorded document after the day the rows were retrieved."
+        ]
+      }
+    },
+    "vendor_registry_connections": {
+      "summary_schema": "cityscroll.procurement_oversight.vendor_registry_connections.v1",
+      "source_receipts": [
+        {
+          "schema": "cityscroll.registry_links_population.v1",
+          "sha256": "dd044e3a30e0ac1b34aee127fe9fe4fa2afe290ee18e98862114fbbcc8c745da"
+        },
+        {
+          "schema": "cityscroll.doing_business_research_input_replay.v1",
+          "sha256": "d6295ecab9a18ac99e8651eac26284b427ab99f34199dec7549bfe0ac6cbc1fd"
+        },
+        {
+          "schema": "cityscroll.doing_business_vendor_crosswalk_replay.v1",
+          "sha256": "0c12b02397de20aaae0de16d9730f0e9deb60efabf87e8541831c5a0dc2d3b9d"
+        },
+        {
+          "schema": "cityscroll.vendor_connection_leads_replay.v1",
+          "sha256": "5dbc40723269f51c67f5ca39dc5b7ed7047c4f22c77f3ad5476f529a5ded158c"
+        },
+        {
+          "schema": "cityscroll.research_vendor_leads_judged_sample.v1",
+          "sha256": "4b7c5453a436b4d8019f52c41a72086ced0741e22207336c8962307922f42a91"
+        }
+      ],
+      "summary_sha256": "657a708494df79af4877f9635ca0638263afa77c6c4e60a8791bf3a0673139c2",
+      "summary": {
+        "schema": "cityscroll.procurement_oversight.vendor_registry_connections.v1",
+        "registry_links": {
+          "schema": "cityscroll.registry_governance_indicators.v1",
+          "source_schema": "cityscroll.registry_links_population.v1",
+          "name_key_method": "vendor_stem_v1+designator_fold+and_fold+the_fold",
+          "mass_address_rows": 25,
+          "population": {
+            "observations": 34473,
+            "vendors": 14131,
+            "linkable_vendors": 13872,
+            "vendors_carrying_an_identifier": 0,
+            "records_sharing_a_key": 18216,
+            "links": 17256,
+            "links_by_status": {
+              "accepted": 8728,
+              "candidate": 8056,
+              "contradicted": 472
+            },
+            "linkable_share_of_vendors": 0.981672,
+            "accepted_share_of_links": 0.505795,
+            "candidate_share_of_links": 0.466852,
+            "contradicted_share_of_links": 0.027353
+          },
+          "governance_signals": {
+            "formed_after_first_award_links": 86,
+            "legal_form_conflict_links": 355,
+            "legal_form_conflict_by_register": {
+              "ny_dos_entities": 278,
+              "irs_eo_bmf": 76,
+              "nyc_cfb_contributors": 1
+            },
+            "another_record_has_legal_name_links": 31,
+            "other_contradicted_links": 0,
+            "total_contradicted_links": 472,
+            "contradicted_reconciles": true,
+            "cfb_contributor_overlap_links": 32,
+            "cfb_contributor_overlap_by_status": {
+              "accepted": 0,
+              "candidate": 31,
+              "contradicted": 1
+            },
+            "cfb_contributor_overlap_vendors": 28,
+            "cfb_named_as_employer": {
+              "vendors": 2292,
+              "rows": 35267,
+              "share_of_vendors": 0.162197
+            },
+            "sam_adverse_overlap_links": 5,
+            "sam_adverse_overlap_vendors": 5,
+            "dos_unmatched_linkable_vendors": 4616,
+            "dos_unmatched_share_of_linkable": 0.332757,
+            "dos_name_not_linkable_vendors": 259
+          },
+          "register_coverage": {
+            "ny_dos_entities": {
+              "vendors": 14131,
+              "accepted": 8187,
+              "candidate": 845,
+              "contradicted": 224,
+              "unknown": 4875,
+              "any_key_vendors": 9256,
+              "unknown_reasons": {
+                "name_not_linkable": 259,
+                "no_shared_key": 4616
+              },
+              "accepted_share": 0.579365,
+              "any_key_share": 0.655014,
+              "contradicted_share": 0.015852,
+              "unknown_share": 0.344986
+            },
+            "irs_eo_bmf": {
+              "vendors": 14131,
+              "accepted": 541,
+              "candidate": 1802,
+              "contradicted": 52,
+              "unknown": 11736,
+              "any_key_vendors": 2395,
+              "unknown_reasons": {
+                "name_not_linkable": 259,
+                "no_shared_key": 11477
+              },
+              "accepted_share": 0.038285,
+              "any_key_share": 0.169486,
+              "contradicted_share": 0.00368,
+              "unknown_share": 0.830514
+            },
+            "sam_exclusions": {
+              "vendors": 14131,
+              "accepted": 0,
+              "candidate": 5,
+              "contradicted": 0,
+              "unknown": 14126,
+              "any_key_vendors": 5,
+              "unknown_reasons": {
+                "name_not_linkable": 259,
+                "no_shared_key": 13867
+              },
+              "accepted_share": 0,
+              "any_key_share": 0.000354,
+              "contradicted_share": 0,
+              "unknown_share": 0.999646
+            },
+            "nyc_cfb_contributors": {
+              "vendors": 14131,
+              "accepted": 0,
+              "candidate": 27,
+              "contradicted": 1,
+              "unknown": 14103,
+              "any_key_vendors": 28,
+              "unknown_reasons": {
+                "name_not_linkable": 259,
+                "no_shared_key": 13844
+              },
+              "accepted_share": 0,
+              "any_key_share": 0.001981,
+              "contradicted_share": 0.000071,
+              "unknown_share": 0.998019
+            }
+          },
+          "shared_address_network": {
+            "eligible_shared_attributes": 134,
+            "stopped_shared_attributes": 389,
+            "total_shared_attributes": 523,
+            "stopped_share_of_shared_attributes": 0.743786,
+            "eligible_share_of_shared_attributes": 0.256214,
+            "stopped_by_class": {
+              "commercial_registered_agent": 60,
+              "law_office": 21,
+              "mass_address": 301,
+              "professional_office": 7
+            },
+            "address_stops": {
+              "addresses": 1782,
+              "addresses_with_stopped_holder_in_full_register": 1217,
+              "rows_stopped_by_another_record": 230,
+              "rows_stopped": 5441,
+              "rows_eligible": 5041
+            }
+          },
+          "identifier_control": {
+            "master_rows": 1990059,
+            "linkable_filer_names": 644091,
+            "name_key_finds_true_record": 461387,
+            "name_key_recall": 0.716338,
+            "unique_name_pairs": 421590,
+            "unique_name_true": 419310,
+            "unique_name_precision": 0.994592,
+            "multi_record_pairs": 44761,
+            "multi_record_true_among_them": 42077
+          },
+          "held_files_count": 9,
+          "caveats": [
+            "This replay does not establish that an accepted link is the legal entity that holds a contract: no vendor row in the pinned release carries an EIN, a DOS id or an address, so every vendor link rests on a name. Gold labels marked clerical were adjudicated from published rows and have not been reviewed by a person. The NYS DOS file lists active entities only, so a dissolved vendor can be absent or can share its name with a newer entity.",
+            "NYS DOS active corporations exclude dissolved entities; a formed_after_first_award contradiction or unmatched linkable vendor can reflect a dissolved predecessor, successor re-incorporation, out-of-state entity, or DBA and requires primary-document verification.",
+            "NYC CFB contributor links and SAM.gov exclusion links without a shared secondary identifier remain candidate-status name matches and are separated from CFB employer-field mentions (named_as_employer)."
+          ]
+        },
+        "doing_business": {
+          "schema": "cityscroll.doing_business_interlock_indicators.v1",
+          "source_schema": "cityscroll.doing_business_research_input_replay.v1",
+          "snapshot_date": "2026-12-15",
+          "edition": "doing-business-2026-12-15",
+          "verdict": "approved",
+          "population": {
+            "people_rows": 64499,
+            "role_rows_served": 58614,
+            "role_rows_repeated": 95,
+            "role_rows_staged": 5790,
+            "rows_reconcile": true,
+            "served_share_of_people_rows": 0.908758,
+            "staged_share_of_people_rows": 0.089769,
+            "organization_rows": 11148,
+            "organizations_served": 11086,
+            "organizations_with_served_role": 9863,
+            "persons_with_served_role": 38530,
+            "active_org_share_of_served": 0.889681,
+            "avg_served_roles_per_person": 1.521256,
+            "avg_served_roles_per_active_org": 5.942817
+          },
+          "staging_hygiene": {
+            "staged_by_reason": {
+              "ambiguous_organization": 342,
+              "homonym": 5441,
+              "no_organization_match": 3,
+              "uncertain_id_reuse": 4
+            },
+            "staged_reconciles": true,
+            "homonym_rows_staged": 5441,
+            "homonym_share_of_people_rows": 0.084358,
+            "exact_links": 58709,
+            "exact_link_share": 0.910231,
+            "person_id_stability": {
+              "status": "unstable",
+              "reused_person_refs": 1,
+              "homonym_names": 1207,
+              "homonym_rows": 5442,
+              "pair_claims_withheld": true
+            }
+          },
+          "control_role_network": {
+            "multi_org_control_people": 1259,
+            "multi_org_control_rows": 4215,
+            "multi_org_control_share_of_persons": 0.032676,
+            "avg_control_rows_per_multi_org_person": 3.347895,
+            "unstable_id_withheld_rows": 4215,
+            "every_served_role_network_verdict": "refused",
+            "every_served_role_breached": [
+              "max_datasets"
+            ]
+          },
+          "vendor_crosswalk": {
+            "source_schema": "cityscroll.doing_business_vendor_crosswalk_replay.v1",
+            "snapshot_date": "2026-12-15",
+            "entity_rows": 11148,
+            "organization_keys": 11117,
+            "one_to_one": 10695,
+            "one_to_one_share": 0.96204,
+            "contract_name_differs": 181,
+            "stem_too_short": 183,
+            "organization_key_shared": 31,
+            "shared_stem": 27,
+            "status_reconciles": true,
+            "vendor_keys_reached": 11103,
+            "org_keys_with_contract_name_on_stem": 3642,
+            "contract_name_match_share": 0.327606,
+            "vendors_in_linker_result": 14131,
+            "vendors_not_in_doing_business": 3028,
+            "doing_business_reach_of_linker_vendors": 0.785719
+          },
+          "contact_hygiene": {
+            "roles_contact_field_names": 0,
+            "roles_telephone_values": 0,
+            "orgs_contact_field_names": 0,
+            "orgs_telephone_values": 0,
+            "public_fields_preserved": [
+              "doing_business_start_date",
+              "end_date",
+              "official_name",
+              "org_key",
+              "organization_name",
+              "ownership_structure_code",
+              "person_ref",
+              "relationship_code",
+              "role_family",
+              "role_rows",
+              "source_dataset",
+              "source_row",
+              "start_date"
+            ]
+          },
+          "caveats": [
+            "That a listed organization holds a contract, or that a role is current: the People export gives no end day on any row.",
+            "That two rows with one name are one person. A name carried by two people IDs is staged, not served.",
+            "Any pair of organizations. Pair claims stay in the relationship manifest and are withheld while one people ID carries two spellings of a name.",
+            "That the institutional network can read every served role in one run: it stops at its shared row limit.",
+            "A scheduled pull. Each export was fetched once.",
+            "That an organization is the legal entity a register record names. The crosswalk carries no outcome. An accepted link read through it is the linker's, rests on a name, and stays accepted, candidate, contradicted or unknown as the linker gave it.",
+            "That a one-to-one organization is the only name behind its vendor key. A contract name with the same legal name key under another spelling is held by the linker as the same vendor, and a name the two inputs do not carry is not seen.",
+            "That organizations which share a vendor key are one organization, or that they are not. Their rows are kept apart and nothing is read through them.",
+            "Anything about an organization whose vendor key the linker result does not hold. The pinned result holds a vendor for every organization key of the pinned export. An export or a result of another day need not.",
+            "That an organization holds a contract. A contract name under the same vendor key shares a stem with it and nothing more.",
+            "A crosswalk for any other Entities export, linker result or key method. A result keyed by another method is refused."
+          ]
+        },
+        "connection_leads": {
+          "source_receipt_schema": "cityscroll.vendor_connection_leads_replay.v1",
+          "as_of": "2026-12-26",
+          "edition": "vendor-connection-leads-2026-12-26",
+          "verdict": "approved",
+          "counts": {
+            "vendors_read": 14131,
+            "vendors_in_a_lead": 4153,
+            "leads": 10032,
+            "leads_by_status": {
+              "one_strand": 5856,
+              "two_strands": 3129,
+              "three_or_more_strands": 1047
+            },
+            "facts": 22065,
+            "facts_by_kind": {
+              "address": 202,
+              "filing_day": 138,
+              "named_holder": 122,
+              "names_the_other": 163,
+              "officer_is_principal": 18,
+              "officer_name": 33,
+              "organization_phone": 4595,
+              "principal_id": 11247,
+              "principal_name": 3442,
+              "rare_name_word": 2105
+            },
+            "names_the_other_by_role": {
+              "named_on_record": 157,
+              "named_professional_firm": 6
+            },
+            "strands": {
+              "address": {
+                "pairs": 194,
+                "with_no_other_strand": 56,
+                "with_another_strand": 138,
+                "with_another_pair_making_strand": 115,
+                "also_has": {
+                  "filing_day": 7,
+                  "holder": 35,
+                  "name_word": 54,
+                  "officer": 6,
+                  "person_across_sources": 2,
+                  "phone": 68,
+                  "principal": 79
+                }
+              },
+              "principal": {
+                "pairs": 8427,
+                "with_no_other_strand": 4525,
+                "with_another_strand": 3902,
+                "with_another_pair_making_strand": 3234,
+                "also_has": {
+                  "address": 79,
+                  "filing_day": 113,
+                  "holder": 173,
+                  "name_word": 1493,
+                  "officer": 19,
+                  "person_across_sources": 12,
+                  "phone": 3143
+                }
+              },
+              "phone": {
+                "pairs": 4595,
+                "with_no_other_strand": 1225,
+                "with_another_strand": 3370,
+                "with_another_pair_making_strand": 3209,
+                "also_has": {
+                  "address": 68,
+                  "filing_day": 112,
+                  "holder": 174,
+                  "name_word": 975,
+                  "officer": 7,
+                  "person_across_sources": 6,
+                  "principal": 3143
+                }
+              },
+              "officer": {
+                "pairs": 33,
+                "with_no_other_strand": 7,
+                "with_another_strand": 26,
+                "with_another_pair_making_strand": 22,
+                "also_has": {
+                  "address": 6,
+                  "filing_day": 1,
+                  "name_word": 17,
+                  "phone": 7,
+                  "principal": 19
+                }
+              },
+              "holder": {
+                "pairs": 284,
+                "with_no_other_strand": 43,
+                "with_another_strand": 241,
+                "with_another_pair_making_strand": 231,
+                "also_has": {
+                  "address": 35,
+                  "filing_day": 23,
+                  "name_word": 51,
+                  "person_across_sources": 2,
+                  "phone": 174,
+                  "principal": 173
+                }
+              },
+              "filing_day": {
+                "pairs": 138,
+                "with_no_other_strand": 0,
+                "with_another_strand": 138,
+                "with_another_pair_making_strand": 138,
+                "also_has": {
+                  "address": 7,
+                  "holder": 23,
+                  "name_word": 90,
+                  "officer": 1,
+                  "phone": 112,
+                  "principal": 113
+                }
+              },
+              "name_word": {
+                "pairs": 1694,
+                "with_no_other_strand": 0,
+                "with_another_strand": 1694,
+                "with_another_pair_making_strand": 1694,
+                "also_has": {
+                  "address": 54,
+                  "filing_day": 90,
+                  "holder": 51,
+                  "officer": 17,
+                  "person_across_sources": 6,
+                  "phone": 975,
+                  "principal": 1493
+                }
+              },
+              "person_across_sources": {
+                "pairs": 18,
+                "with_no_other_strand": 0,
+                "with_another_strand": 18,
+                "with_another_pair_making_strand": 18,
+                "also_has": {
+                  "address": 2,
+                  "holder": 2,
+                  "name_word": 6,
+                  "phone": 6,
+                  "principal": 12
+                }
+              }
+            },
+            "ceiling": 25,
+            "values_shared_by_more_than_the_ceiling": {
+              "organization_phone": 2,
+              "principal_id": 5,
+              "principal_name": 9
+            },
+            "names_on_more_register_rows_than_the_ceiling": {
+              "irs_group": 1,
+              "named_holder": 50,
+              "officer_name": 3
+            }
+          },
+          "rows": 32097,
+          "release": {
+            "verdict": "reconciled",
+            "served_rows": 32097,
+            "duplicate_rows": 0
+          },
+          "does_not_establish": [
+            "That two vendors in a lead are related. A lead is a pair that shares a published value. One strand is one sign, and several strands are several signs.",
+            "That the same name is the same person. A principal or an officer matched by name may be two people. The count of vendors that share the name is on the fact.",
+            "That a pair with no lead is unrelated. A fact is read only from an accepted register record or a Doing Business row, and only when both vendors publish the same value exactly.",
+            "A rate of true relationships for any strand. No pair has been judged by a person. The share of pairs of one strand that also have another is a measure of agreement between sources and not a precision.",
+            "Anything about a value more vendors share than the ceiling. It makes no pair and is only counted.",
+            "Leads for any other result, register file or export. A file whose bytes differ from the pin is refused."
+          ]
+        },
+        "judged_sample": {
+          "source_schema": "cityscroll.research_vendor_leads_judged_sample.v1",
+          "judged_on": "2026-12-26",
+          "draw": {
+            "seed": 20261226,
+            "per_stratum": 10,
+            "note": "Drawn from the leads as built before a group number was held to the register-row ceiling. Draw 7 of other_single_strand is a group-number lead that the build no longer makes; the same command on the present build draws that stratum differently."
+          },
+          "method": "One reader read each pair against the published register rows behind it (addresses as written, named holders, officers, listed principals) and against public web sources, and gave one verdict. No second reader. A basis of reader_knowledge marks a verdict that leans on what the reader recalled and no source in hand confirmed.",
+          "verdicts": {
+            "common_control": "A public source or the register rows show the two under one owner, parent or sponsor.",
+            "real_tie": "A documented tie short of common control: one person on both, a joint venture partner, a shared management office.",
+            "service_provider": "One is, or both use, a law firm or managing agent named on the record. A tie of service, not of ownership.",
+            "no_tie_found": "A cause for the shared fact was found and it is not a tie: one building, one name on two people, a national umbrella.",
+            "undetermined": "Neither the register rows nor a public source settled it."
+          },
+          "by_stratum": {
+            "address_only": {
+              "common_control": 3,
+              "real_tie": 1,
+              "service_provider": 0,
+              "no_tie_found": 4,
+              "undetermined": 2
+            },
+            "principal_only": {
+              "common_control": 4,
+              "real_tie": 3,
+              "service_provider": 0,
+              "no_tie_found": 2,
+              "undetermined": 1
+            },
+            "phone_only": {
+              "common_control": 4,
+              "real_tie": 5,
+              "service_provider": 0,
+              "no_tie_found": 0,
+              "undetermined": 1
+            },
+            "other_single_strand": {
+              "common_control": 4,
+              "real_tie": 0,
+              "service_provider": 4,
+              "no_tie_found": 2,
+              "undetermined": 0
+            },
+            "two_strands": {
+              "common_control": 9,
+              "real_tie": 1,
+              "service_provider": 0,
+              "no_tie_found": 0,
+              "undetermined": 0
+            },
+            "three_or_more_strands": {
+              "common_control": 9,
+              "real_tie": 1,
+              "service_provider": 0,
+              "no_tie_found": 0,
+              "undetermined": 0
+            }
+          },
+          "totals": {
+            "common_control": 33,
+            "real_tie": 11,
+            "service_provider": 4,
+            "no_tie_found": 8,
+            "undetermined": 4
+          },
+          "does_not_establish": [
+            "A rate for any stratum beyond ten pairs: the interval on ten is wide.",
+            "That a verdict is right: one reader, public sources only.",
+            "That no_tie_found means unrelated: a tie no public source shows is not seen."
+          ]
+        }
       }
     }
   }

@@ -772,6 +772,7 @@
 /site/organization_record.mjs
 /site/organization_search.mjs
 /site/outcome_not_located_state.mjs
+/site/oversight/
 /site/pages_edge.mjs
 /site/paper_trail_phase.mjs
 /site/parcel_biography_ui.mjs
