@@ -7,8 +7,12 @@ import { spawnSync } from "node:child_process";
 import test from "node:test";
 
 import {
+  classifyInstrumentClass,
+  inferDocumentCode,
   normalizeContractId,
+  originalAmountBand,
   readRelatedContractValues,
+  registrationAgeMonths,
   runRelatedContractValuesCli,
 } from "../capabilities/related_contract_values.mjs";
 import {
@@ -308,4 +312,107 @@ test("a scope filter drops other agencies and an incomplete manifest is refused"
   const broken = releaseFrom({ contracts: rows });
   broken.files[0].row_count = 9;
   assert.throws(() => readRelatedContractValues(broken), /row count/);
+});
+
+test("growth_rankings ranks positive-original increases within instrument class, award method, original band, and registration age", () => {
+  assert.equal(inferDocumentCode(null, "MMA180120250001"), "MMA1");
+  assert.equal(classifyInstrumentClass(null, "MA104020250001"), "master_agreement_pool");
+  assert.equal(classifyInstrumentClass("CTA1", "CT-X"), "master_agreement_order");
+  assert.equal(classifyInstrumentClass("CT1", "CT180620250001"), "standard_prime");
+  assert.equal(originalAmountBand(499_999), "<$5,000");
+  assert.equal(originalAmountBand(10_000_000), "$100,000-$999,999");
+  assert.equal(originalAmountBand(1_000_000_000), "$10M+");
+  assert.equal(originalAmountBand(0), "non_positive_original");
+  assert.equal(registrationAgeMonths("2024-07-15", "2024-12-10"), 4);
+  assert.equal(registrationAgeMonths("2024-07-15", "2025-07-15"), 12);
+
+  const rows = [
+    // Two standard primes in the exact same peer cell (standard_prime x RFP x $1M-$9.99M x 12-23m), plus one unchanged peer
+    contract({
+      prime_contract_id: "CT104320250001",
+      document_code: "CT1",
+      award_method: "REQUEST FOR PROPOSAL (RFP)",
+      registration_date: "2024-07-24",
+      original_registered_amount: 1_500_000,
+      current_registered_amount: 51_500_000,
+    }),
+    contract({
+      prime_contract_id: "CT104320250002",
+      document_code: "CT1",
+      award_method: "REQUEST FOR PROPOSAL (RFP)",
+      registration_date: "2024-08-15",
+      original_registered_amount: 2_000_000,
+      current_registered_amount: 4_000_000,
+    }),
+    contract({
+      prime_contract_id: "CT104320250003",
+      document_code: "CT1",
+      award_method: "REQUEST FOR PROPOSAL (RFP)",
+      registration_date: "2024-09-01",
+      original_registered_amount: 3_000_000,
+      current_registered_amount: 3_000_000,
+    }),
+    // Tiny-base small purchase (<$5,000): huge percent ratio stays isolated in <$5,000 band
+    contract({
+      prime_contract_id: "CT104320250004",
+      document_code: "CT1",
+      award_method: "REQUEST FOR PROPOSAL (RFP)",
+      registration_date: "2024-07-24",
+      original_registered_amount: 1,
+      current_registered_amount: 5000,
+    }),
+    // Master-agreement pool limit (MMA1) separated from standard primes
+    contract({
+      prime_contract_id: "MMA180120250001",
+      document_code: "MMA1",
+      award_method: "REQUEST FOR PROPOSAL (RFP)",
+      registration_date: "2024-07-24",
+      original_registered_amount: 5_000_000,
+      current_registered_amount: 25_000_000,
+    }),
+    // Child order (CTA1) separated from standard primes
+    contract({
+      prime_contract_id: "CTA180120250001",
+      document_code: "CTA1",
+      award_method: "REQUEST FOR PROPOSAL (RFP)",
+      registration_date: "2024-07-24",
+      original_registered_amount: 1_000_000,
+      current_registered_amount: 3_000_000,
+    }),
+    // Zero-original increase excluded from percent ranking (no divide by zero)
+    contract({
+      prime_contract_id: "CT104320250005",
+      document_code: "CT1",
+      award_method: "REQUEST FOR PROPOSAL (RFP)",
+      registration_date: "2024-07-24",
+      original_registered_amount: 0,
+      current_registered_amount: 100_000,
+    }),
+  ];
+
+  const { report } = readRelatedContractValues(releaseFrom({ contracts: rows }, { asOf: "2025-12-26" }));
+  const gr = report.growth_rankings;
+  assert.deepEqual(gr.counts, {
+    total_increases: 5,
+    standard_prime_increases: 3,
+    pool_limit_increases: 1,
+    child_order_increases: 1,
+    standard_prime_ge_100k_doubled: 2,
+    standard_prime_delta_ge_10m: 1,
+  });
+  const byId = Object.fromEntries(gr.ranked_increases.map((r) => [r.prime_contract_id, r]));
+  assert.equal(byId.CT104320250001.rank_in_peer_group, 1);
+  assert.equal(byId.CT104320250001.peer_group_size, 3);
+  assert.equal(byId.CT104320250001.peer_increase_count, 2);
+  assert.equal(byId.CT104320250001.registration_age_band, "12-23m");
+  assert.equal(byId.CT104320250001.original_amount_band, "$1M-$9.99M");
+  assert.equal(byId.CT104320250001.percent_change, 3333.33);
+  assert.equal(byId.CT104320250002.rank_in_peer_group, 2);
+  assert.equal(byId.CT104320250002.percent_change, 100);
+  // Tiny base is isolated in its own band and never outranks the $1M-$9.99M cell
+  assert.equal(byId.CT104320250004.original_amount_band, "<$5,000");
+  assert.equal(byId.CT104320250004.peer_group_size, 1);
+  assert.equal(byId.MMA180120250001.instrument_class, "master_agreement_pool");
+  assert.equal(byId.CTA180120250001.instrument_class, "master_agreement_order");
+  assert.equal(byId.CT104320250005, undefined);
 });
