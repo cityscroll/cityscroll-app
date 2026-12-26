@@ -189,12 +189,13 @@ as `document_reader` in its results. This repository ships no reader. A run with
 
 The same record carries what the bid-document refresh read again and what it
 left: `documents_reread_from_cache`, `documents_reread_from_fetch`,
-`documents_left_unread` with its reasons, each row left unread by notice and
-document (the first 40), the OCR page counts as `document_ocr_pages`, and
-`document_failures`. They are copied from that refresh's own summary, which
-stays on the scheduler's work volume. A count the summary does not give is left
-out of the record, and a step that fails on another dataset after the documents
-finished records them in its failure.
+`documents_left_unread` with `documents_left_unread_reasons`, each row left
+unread by notice and document as `documents_left_unread_rows` (the first 40,
+then a final `and N more` line), the OCR page counts and pending documents as
+`document_ocr_pages`, and `document_failures`. They are copied from that
+refresh's own summary, which stays on the scheduler's work volume. A count the
+summary does not give is left out of the record, and a step that fails on
+another dataset after the documents finished records them in its failure.
 
 ## When a run fails
 
