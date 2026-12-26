@@ -155,7 +155,7 @@ test("the page uses the shared header and footer, one h1 and ordered headings", 
   levels.reduce((previous, level) => { assert.ok(level <= previous + 1); return level; }, 0);
   assert.match(built, /class="document-mast/);
   assert.match(built, /class="node-footer/);
-  assert.match(built, /href="mailto:feedback@cityscroll\.org"/);
+  assert.match(built, /href="https:\/\/cityscroll\.org\/about\.html#contact"/);
   assert.match(built, /a place to start asking, not a finding/);
   assert.doesNotMatch(built, /<table\b/);
   assert.doesNotMatch(textOf(built), /\d{4}-\d{2}-\d{2}/, "a date is printed as a machine date");

@@ -10,7 +10,7 @@ export const INVESTIGATE_PATH = "/investigate/";
 export const INVESTIGATE_SCHEMA = "cityscroll.investigate_questions.v1";
 const TITLE = "Questions you can check against the record";
 const DESCRIPTION = "Questions about New York City contracts, bids and capital projects, with what was counted, the usual explanation and what the count does not show.";
-const FEEDBACK = "feedback@cityscroll.org";
+const CONTACT_URL = "https://cityscroll.org/about.html#contact";
 const PROSE = Object.freeze(["read", "found", "usual_explanation", "does_not_show"]);
 
 export function formatFigure({ value, unit } = {}) {
@@ -118,7 +118,7 @@ ${renderCivicDocumentMast({ current: "browse" })}
 <section aria-labelledby="how-to-read">
 <h2 id="how-to-read">How to read this page</h2>
 <p>These are counts from public records. A count is a place to start asking, not a finding about any agency or vendor. Each one is true of the records on the day they were read, and the official source may have changed since.</p>
-<p>See something wrong? <a href="mailto:${FEEDBACK}">Write to ${FEEDBACK}</a></p>
+<p>See something wrong? <a href="${CONTACT_URL}">Tell us how to fix it</a></p>
 </section>
 <section aria-labelledby="to-check">
 <h2 id="to-check">Questions with something to check</h2>
