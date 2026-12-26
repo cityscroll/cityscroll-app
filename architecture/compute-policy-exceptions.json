@@ -535,7 +535,7 @@
       },
       "evidence_digest": "bd2fa835c2a0d41c3f91ca8d7843c3eadeca2e9abc0bac785104abb6e09fd2f4",
       "expires_at": "2027-12-31",
-      "code_digest": "4b452f80125a745836b54731aa2eb95642c232bd568016ccd259c9ad43494a25"
+      "code_digest": "44eb1603118e8a2c458ff48072e35870922d7cb92cf111de7b71821f6a387b18"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -580,7 +580,7 @@
       },
       "evidence_digest": "1e53726b32a4db31dabf84a36eca3e3d10b1c9b62fa42e3fc20082a4cac84ed7",
       "expires_at": "2027-12-31",
-      "code_digest": "eeaae3aa859a863f0a0aafe3de1152a9e0ac67ce4a23c7e1dbc4f928e9b3c9a7"
+      "code_digest": "1262a0fcd2576e65964429041d4237c80f9fcf3e21d85dbfb42437a30e973713"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2382,7 +2382,7 @@
       },
       "evidence_digest": "8f5c1b05393be4f957ad3e5a7ea9a5500f06b5b6d5f139239e4aad5343e9c501",
       "expires_at": "2027-12-31",
-      "code_digest": "61f5507b39b7019bf540f1554e11a187e00bf82c607b224fe62bb02aeec968ef"
+      "code_digest": "20f74396f1ee44faf6f410a9b24255fb830eb71d06d3b4740b6c81ba7e77ffed"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -3313,7 +3313,7 @@
       },
       "evidence_digest": "f248dd2af3f8a7581b4daae43688a231173bdfc52e0e50cefefecdaf8d405661",
       "expires_at": "2027-12-31",
-      "code_digest": "40a6de9244b903cd25b280d77ce8c8240ca3649627d26442b732b0b8490fe521"
+      "code_digest": "af7173ffddfdff3ab72ef15b9fcd7b9cb74070c2f97d9e5a2baf064682e3d49e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4465,7 +4465,7 @@
         }
       },
       "evidence_digest": "c08d1746e243b75dbd6e106feb3769b9dc636f336d0043e59008294816538dc5",
-      "code_digest": "3dee40cd002545b8209cc3bc318fa1568f55f67a494e8a78b1cd91f975b57c10",
+      "code_digest": "408f780edffd0933418dd7df28cb79ddca145cda8deddc410e23c39685d88f85",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -7177,7 +7177,7 @@
       },
       "evidence_digest": "4e922539f2b7e871b1c6211527611e08fe0d6f384e325f3b55b71545260ee318",
       "expires_at": "2027-06-30",
-      "code_digest": "6bed22555bed5fe7bd0fbea22f272e7a90c5c762635ab9ce8027e7402fa1b815"
+      "code_digest": "ac15ecb7b1011135dd95d74f39c5dc9035b5bb4417da6132eaa7fa8cf29f936c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8539,7 +8539,7 @@
         }
       },
       "evidence_digest": "b035a77f979f7772b4d9761163d4f5e463745e7ef7d554bbfc450fab3d6d1c6a",
-      "code_digest": "de17c2ae9a41f16281b98208084719ba94fdb326af6df5e6840e75fce5009d70",
+      "code_digest": "8675ebfdefd3dcc752cc9413af89f3b7acd7f54ca861dec4c4cad5e68327256c",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -8585,7 +8585,7 @@
         }
       },
       "evidence_digest": "e5513e46807e852471b23dfb80fcdfe5e864269735db5e6069cddf13169e8971",
-      "code_digest": "6b19aee3905e19cf7380980c466236c738f9125e39bd03614974838cb99b9185",
+      "code_digest": "a08052a2274a1e6e785e9bfe1eb236b8e297122918fb90ec8cf6124eddd301e6",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -8874,7 +8874,7 @@
       },
       "evidence_digest": "7feb3ec30afeb5666493dc97db669f8c9678525afec3b42150e70d1fd3f1fc9a",
       "expires_at": "2027-12-31",
-      "code_digest": "23e557ceea4640dfa75c08b7bf30b35db0d071358255245cc374e9983e2b243f"
+      "code_digest": "422ecfeee6c41f18ce9e21f9704a925fa98d9e58eb05053838dcdfa9e96675e7"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8921,7 +8921,7 @@
       },
       "evidence_digest": "4466e8a43e520a1dfb44ba0959d27517794e5ea3af0e85fd77e7bcc86b8d22f6",
       "expires_at": "2027-12-31",
-      "code_digest": "336bef6792846f7f660f515e48f870a035788ad3de477431626bc7c957dbed6f"
+      "code_digest": "71636e08b58a24621be1bf5081283bf369926829387d16983a4e3c1cea76080c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8969,7 +8969,7 @@
       },
       "evidence_digest": "90caf2b529664143777205a2c39bd00cbd5c8a3a8a84b982670be15c672ed793",
       "expires_at": "2027-12-31",
-      "code_digest": "e88dd41b2ec1eb15576b5134396ff443574284b532b9137075d94346efcab52d"
+      "code_digest": "2a35625b50adfb023a2c01933aeadbee7a9375c446e549c7d57a3ba00923cd73"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9016,7 +9016,7 @@
       },
       "evidence_digest": "f3621a9e8027e25ba03e30de3fc9b76bc034e038512a12af39a408dfeb80e15c",
       "expires_at": "2027-12-31",
-      "code_digest": "6daffe2ac8cf10a70f769366815e17029ce9bd43a95e6f60d0aefc2caa5f3dc2"
+      "code_digest": "4b4405f82f849cca4e112ad7677ac24f66dcad5ce583c3ab3d370945b4a3609b"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9064,7 +9064,7 @@
       },
       "evidence_digest": "93b92a9cd43989268c065b27175d4c82ae69e396da62cf626c0e02166b4c77cc",
       "expires_at": "2027-12-31",
-      "code_digest": "ddc9bfa73041f2c80b1d81e95ffa842115b8a1b97293bc8a9f97f8540aaa5deb"
+      "code_digest": "e3526bd49711be20e6bc97d1712e583b39cf214641d9e7641763d090760f933e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9111,7 +9111,7 @@
       },
       "evidence_digest": "1e3bb19ddea18dabede1d6f2deca61d3467dc2c63098d741826e04919b685d85",
       "expires_at": "2027-12-31",
-      "code_digest": "787ea25e180faf7337e8e5153c55701fed764b04e8b3664f69b710a27d968e33"
+      "code_digest": "8f6d1d7c04c882d27da5563af30fc8273d553936377323f4e3cfa4f57ad5d7ce"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9158,7 +9158,7 @@
       },
       "evidence_digest": "51669b33c2284a92c557d0739d14157412b833a11ef92cada3e2f7c4ac2116d8",
       "expires_at": "2027-12-31",
-      "code_digest": "13fd3828b09a18499dbbdd5b1d6ac078c6fc255150fe746106290a06b265d75c"
+      "code_digest": "c73b76b42a60332c8da672983b68a165672a9dcde1e7eeebfc334a94636dc1c8"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -9204,7 +9204,7 @@
       },
       "evidence_digest": "bd25af3cf696f5582c26c9c7797ed77644b2e1491c2df2e7c954a6f7a768b633",
       "expires_at": "2027-12-31",
-      "code_digest": "1e346ba08b6a2d9ece9051587e83cd0805a0d193d2b17f5b6ea1c2cc79cb4aa0"
+      "code_digest": "5e731e396571290a56da4db0e32a8008847d8f54ba4b9bf3ce5de0c76a2bf4a5"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10420,7 +10420,7 @@
       },
       "expires_at": "2027-12-31",
       "evidence_digest": "0d3bc63db42b73fc01cc4896a04a40ad6eabba22fc68ee42b79f55f8ab3179de",
-      "code_digest": "60c3252f6912ba6cb885a048106db6aac97a9515bf3f2c3869f87ce3c9a3657b"
+      "code_digest": "7438420ebb7e41b88496b565993abc7185120daceb1ba6859e8eccf0e466b57e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10728,7 +10728,7 @@
       },
       "evidence_digest": "f2328ad67f214668226ceb60099cd4b13ca324a133b71a3cdbf62b0479239f08",
       "expires_at": "2027-06-30",
-      "code_digest": "a3627f30ace991466d6debd91582487a34c6a2b817b1d5098c61e1e406a4e5b5"
+      "code_digest": "7d042aa768e54af75d59bc309de7bf633900f8c1beb60c1e495554ddd9def544"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10774,7 +10774,7 @@
         }
       },
       "expires_at": "2027-12-31",
-      "code_digest": "00e0dc1e2957dc18865dfa10af4ca58bed55ed06466aa65987fe0ea388c2bb69",
+      "code_digest": "47e8e8cd25926771d86757fef6362bc6a2c966f26a02827bb30fecd32e426eba",
       "evidence_digest": "12d7d0c4a2030ab8e54248f925aa3a56bdffb8c0ac18ad5dec98337a5bc019a7"
     },
     {
@@ -10917,6 +10917,187 @@
       "expires_at": "2027-12-31",
       "code_digest": "afa1424121a78c36bcbbbaaecc17e81e2012a17ced3879ac3f87366f3c12c0af",
       "evidence_digest": "06bf4ce6b11f80eaf336e2bee7b1cbae0c08b2d5ac7e4d923b687707399d6501"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/near_you_land_handoff.mjs",
+      "symbol": "nearYouLandHandoffFindings",
+      "owner": "place-navigation",
+      "input_scale": {
+        "max_hrefs": 3,
+        "unit": "handoff hrefs audited per call (measured as 100 calls)"
+      },
+      "budget": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "rationale": "Audit helper over the three Near You land hrefs of one handoff; runs in tests and fixtures, never per row. Measured median 0.078 ms over seven runs.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "6a8b57f83711980d28b0090abb3da647db1c1840494c32a425f3aebaaa75ba89",
+          "revisions": {
+            "incumbent": "origin/main@152dfdb8407c31a16bf26e5ba110e03d9812fe32",
+            "candidate": "convoy/g1-land-record-page"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 21.018,
+          "samples": [
+            0.08016700000007404,
+            0.16941700000006676,
+            0.08966599999985192,
+            0.07083400000010442,
+            0.05949999999938882,
+            0.06291700000019773,
+            0.07825000000048021
+          ],
+          "median": 0.07825000000048021
+        }
+      },
+      "evidence_digest": "fff2c7294f381911c519d9f71bfb74a733b5c8b28206f35cd32819d6e7ca47e2",
+      "expires_at": "2027-12-31",
+      "code_digest": "47bdc4c37d5d1a938eb8c29701f9dbf41fafcd9738f4238aa9fb85856658bb0f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/project_connections.mjs",
+      "symbol": "buildProjectConnectionEvidence",
+      "owner": "land-surfaces",
+      "input_scale": {
+        "max_projects": 300,
+        "unit": "retained land project rows scanned for one project's connections"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Builds one project's connection evidence from the retained land rows already loaded; runs once per opened project. Measured median 0.005 ms over seven runs.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "9da0adf78638102eb9cc2ab27ac00e201d451403595dbccd497c96c6f358ac8b",
+          "revisions": {
+            "incumbent": "origin/main@152dfdb8407c31a16bf26e5ba110e03d9812fe32",
+            "candidate": "convoy/g1-land-record-page"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 22.706,
+          "samples": [
+            0.006209000000126252,
+            0.005415999999968335,
+            0.005290999999488122,
+            0.005165999999917403,
+            0.005166999999346444,
+            0.005541999999877589,
+            0.006457999999838648
+          ],
+          "median": 0.005415999999968335
+        }
+      },
+      "evidence_digest": "d35e7bb057c6ba794de73f7d9232ccb64ec3eae0b9abba68b071346561587214",
+      "expires_at": "2027-12-31",
+      "code_digest": "b914da8ad731443dd10a08e7e35ea65f75ba9d6e6e153236ca7a94f3fd8edac0"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/site_lifecycle_projection.mjs",
+      "symbol": "projectMembers",
+      "owner": "land-surfaces",
+      "input_scale": {
+        "max_projects": 300,
+        "max_lots_per_project": 50,
+        "unit": "land project rows and their lots projected into lifecycle members"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Projects each land row's lots and application numbers into lifecycle members; measured through materializeSiteLifecycle over the committed land rows. Measured median 0.492 ms over seven runs.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "8306468f60f421802ba9ef0a8eb09b21bd2f8197653953beb4de5c67aec87913",
+          "revisions": {
+            "incumbent": "origin/main@152dfdb8407c31a16bf26e5ba110e03d9812fe32",
+            "candidate": "convoy/g1-land-record-page"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": 24.706,
+          "samples": [
+            0.582166999999572,
+            0.5918329999994967,
+            0.49037500000031287,
+            0.5495420000006561,
+            0.43249999999989086,
+            0.4922919999999067,
+            0.4327499999999418
+          ],
+          "median": 0.4922919999999067
+        }
+      },
+      "evidence_digest": "496d9550d1444939a52770a607861d51c57c6f58a766260317a6771d35538f76",
+      "expires_at": "2027-12-31",
+      "code_digest": "73c656314c18a7df1e6d8502bf0634f3f03973f5dbdf8dc400cbd071184e5a1f"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/capture_documented_history_journeys.py",
+      "symbol": "<module>",
+      "owner": "connected-history",
+      "input_scale": {
+        "max_links": 12,
+        "unit": "journey links activated by one local capture run"
+      },
+      "budget": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "rationale": "Offline capture tool run by hand or by its own test, never by a resident read; measured as one import plus the retired Land address check. Measured median 83.142 ms over seven runs.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "b425c360ee4e7491a4b99fb00c33de594d880a8903ebe914dd7116b75ed52d89",
+          "revisions": {
+            "incumbent": "origin/main@152dfdb8407c31a16bf26e5ba110e03d9812fe32",
+            "candidate": "convoy/g1-land-record-page"
+          },
+          "engine_counts": {
+            "python": 1
+          },
+          "errors": 0,
+          "peak_memory": 24.722,
+          "samples": [
+            83.44849999999951,
+            82.65579199999956,
+            83.21495899999991,
+            83.1420420000004,
+            82.92979100000048,
+            84.257791,
+            82.31837499999983
+          ],
+          "median": 83.1420420000004
+        }
+      },
+      "evidence_digest": "031f26bf7e8ada5a346341ce31bdf81b488273f7e8735c22c2ce04b2071f974b",
+      "expires_at": "2027-12-31",
+      "code_digest": "36766e703394bf5d2ea81f4d0aa27302ee2bf9eccb93cc2517617696044bc76c"
     }
   ]
 }
