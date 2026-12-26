@@ -8,7 +8,12 @@ import {
 import { buildNowSurface, nowDataDay, renderNowHeadHTML } from "./now_surface.mjs";
 import { migrateLegacyUrl } from "./route_migration.mjs";
 import { BROWSE_CONCEPTS, buildBrowseConceptLanding, renderBrowseConceptLanding } from "./browse_concept_view.mjs";
-import { renderNodeBack } from "./civic_document_chrome.mjs";
+import {
+  ALL_DOCUMENT_LANGUAGES,
+  renderCivicDocumentMast,
+  renderDocumentLanguage,
+  renderNodeBack,
+} from "./civic_document_chrome.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import { renderFollowDiscoveryForNow } from "./follow_discovery.mjs";
 import {
@@ -78,7 +83,7 @@ function activateTab(html, tab) {
   return out;
 }
 
-function pageMetadata(html, { title, description, canonical, primaryHref, primaryContext }) {
+function pageMetadata(html, { title, description, canonical, primaryContext }) {
   let out = html
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${esc(canonical)}">`)
@@ -92,10 +97,40 @@ function pageMetadata(html, { title, description, canonical, primaryHref, primar
     }
   }
   if (!/<base\b/i.test(out)) out = out.replace("<head>", '<head>\n<base href="/">');
-  if (primaryHref) {
-    out = out.replace(`href="${primaryHref}"`, `href="${primaryHref}" aria-current="page"`);
-  }
-  return out;
+  return useHubChrome(out, primaryContext);
+}
+
+/**
+ * Give a document built from the application shell the header every other hub
+ * page has. The shell keeps its own masthead for the app itself; here only the
+ * parts the client still writes to are carried over: the record-type tabs, the
+ * translation notice and the signed-in banner. The page name stays the h1.
+ * The language select moves to the footer with the shell's own early binding,
+ * so a pick made before the application starts is still applied.
+ */
+function useHubChrome(html, current) {
+  const masthead = /<header class="masthead">[\s\S]*?<\/header>\n?/.exec(html)?.[0];
+  if (!masthead) throw new Error("Missing the application masthead in document shell");
+  const carried = (id) => {
+    const range = findElementRange(masthead, id);
+    return masthead.slice(range.openingStart, range.closingEnd);
+  };
+  const earlyBinding = /<script data-lang-select-early-bind="true">[\s\S]*?<\/script>/.exec(masthead)?.[0];
+  if (!earlyBinding) throw new Error("Missing the early language binding in document shell");
+  const tabs = current === "browse" ? `\n<div class="wrap hub-tabs">${carried("browse-child-nav")}</div>` : "";
+  const status = `
+<div class="wrap hub-status">
+  <h1 class="sr-only">CityScroll</h1>
+  ${carried("langNotice")}
+  ${carried("sessionBanner")}
+</div>`;
+  const language = renderDocumentLanguage({ languages: ALL_DOCUMENT_LANGUAGES, after: earlyBinding });
+  const out = html
+    .replace(masthead, () => `${renderCivicDocumentMast({ current, surfaceClass: "hub-mast" })}${tabs}\n`)
+    .replace(/<main id="main"[^>]*>/, (opening) => `${opening}${status}`);
+  const footerEnd = out.lastIndexOf("</div>", out.lastIndexOf("</footer>"));
+  if (footerEnd < 0) throw new Error("Missing the footer in document shell");
+  return `${out.slice(0, footerEnd)}${language}\n  ${out.slice(footerEnd)}`;
 }
 
 function addRouteStyles(html, paths) {
@@ -175,12 +210,10 @@ export function buildNowDocument(shell, sources, options = {}) {
     title: "Now · CityScroll",
     description: options.strings.now_deck,
     canonical: canonicalRoute("/now/"),
-    primaryHref: "/now/",
     primaryContext: "now",
   });
   html = activateTab(html, "now");
   html = html.replace('id="nowview" hidden', 'id="nowview"');
-  html = replaceElementContent(html, "browse-child-nav", "");
   return replaceElementContent(html, "nowview", renderNowBuildView(sources, today, options.strings));
 }
 
@@ -189,7 +222,6 @@ export function buildBrowseLandingDocument(shell, payloads, options = {}) {
     title: "Browse NYC’s public record · CityScroll",
     description: "Browse NYC contracts, people and organizations, land, rules, meetings, and exams from linked public sources.",
     canonical: canonicalRoute("/browse/"),
-    primaryHref: "/browse/",
     primaryContext: "browse",
   });
   html = activateTab(html, "browse");
@@ -203,7 +235,6 @@ export function buildOwnedBrowseDocument(shell, surface, { container, view }) {
     title: `${surface.title} · Browse · CityScroll`,
     description: surface.description,
     canonical: canonicalRoute(surface.canonicalRoute),
-    primaryHref: "/browse/",
     primaryContext: "browse",
   });
   // Runtime ownership follows the unique surface ID. navigationFamily only
@@ -231,7 +262,6 @@ export function buildBrowseDocument(shell, facet, payload, params = new URLSearc
     title: `${config.label} · Browse · CityScroll`,
     description: `Browse NYC ${config.label.toLowerCase()} public records by agency, place, status, date, or keyword.`,
     canonical: canonicalRoute(route),
-    primaryHref: "/browse/",
     primaryContext: "browse",
   });
   html = activateTab(html, config.tab);
@@ -250,7 +280,6 @@ export function buildBrowseConceptDocument(shell, kind, sources, options = {}) {
     title: `${title} · Browse · CityScroll`,
     description: options.description || config.description,
     canonical: canonicalRoute(route),
-    primaryHref: "/browse/",
     primaryContext: "browse",
   });
   // Concept landings live in the Browse document pane; unlike lens routes they do
@@ -355,7 +384,7 @@ export function buildSearchDocument() {
     route: "/search/",
     title: "Search NYC records",
     description: "Search NYC public records by topic before choosing a record type.",
-    activeNav: "browse",
+    activeNav: "search",
     canonicalHref: "https://cityscroll.org/search/",
     bodyHtml,
     bodyAttributes: ' data-primary-context="search"',

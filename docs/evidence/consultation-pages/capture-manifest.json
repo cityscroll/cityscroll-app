@@ -15,7 +15,7 @@
         "height": 900
       },
       "assertion": "Desktop collection renders the selected consultation scope with category, place, and lifecycle controls plus separate inspect and detail links.",
-      "render_sha256": "0ed4ce39db2a44513c06e216f63b09c33cea335fdcec40b3df37ab740cb95b18"
+      "render_sha256": "43c7fa1fc3bbe181dafbee85dc0c01e56dd333f4243e7f819fcef3b558be2917"
     },
     {
       "case": "consultations-desktop-detail",
@@ -26,7 +26,7 @@
         "height": 900
       },
       "assertion": "Desktop detail keeps the response destination separate from source details and provides a scoped return link.",
-      "render_sha256": "8d035bd5a0995c8dcbaedd6045ae16b2d4449a149858c25dd3d9c9ad1d1a4f1d"
+      "render_sha256": "d0813452e52f7ca210702c6a344af43970bfdbd202ff447be4e21923bea4735b"
     },
     {
       "case": "consultations-narrow-touch",
@@ -37,7 +37,7 @@
         "height": 844
       },
       "assertion": "Narrow touch scope keeps one place-matched row and native disclosure/detail destinations without horizontal interaction requirements.",
-      "render_sha256": "1e44957a5d8da2fd3db522e4c50b6b4865811ca31c0717f2f45f20ae7d49c818"
+      "render_sha256": "abd6c2711aa5da491759637d1b0657bdb3fde0a410b37d2b036d53d08235d1af"
     },
     {
       "case": "consultations-narrow-touch-detail",
@@ -48,7 +48,7 @@
         "height": 844
       },
       "assertion": "Narrow touch detail retains the place query on Back and exposes a real source destination.",
-      "render_sha256": "360a34ac3717551fb3bd24106abc5588130571598901dcdb75be433404b31d8a"
+      "render_sha256": "8e09885276525d65606f377982afc9f933dff070f0a2359a8953c459cd2f891c"
     },
     {
       "case": "consultations-keyboard",
@@ -59,7 +59,7 @@
         "height": 900
       },
       "assertion": "Keyboard path reaches the GET filter, native Inspect context disclosure, canonical detail link, and real response links without a submit action.",
-      "render_sha256": "2546f025b5be9e1e4d7b303ed021bdb98de0ebf792a6061ba7899a5b842d7f86"
+      "render_sha256": "a357e20137beb4400bcf946ca58d0ec2947d5a6ea5f35c1dde6502134663e283"
     },
     {
       "case": "consultations-keyboard-detail",
@@ -70,7 +70,7 @@
         "height": 900
       },
       "assertion": "Keyboard detail path exposes a focus-target return attribute and preserves the dated scope.",
-      "render_sha256": "64d8cc90c9b01d0bca021be16018485e97da32a9989970bf4d28f39a278abfca"
+      "render_sha256": "3713bba1850357e3ce935c77c949665c85f955c7cc7ae6b2c522b6f6dcb49190"
     },
     {
       "case": "consultations-no-javascript",
@@ -81,7 +81,7 @@
         "height": 900
       },
       "assertion": "The static collection contains no script element and remains navigable through ordinary links and GET controls.",
-      "render_sha256": "0ed4ce39db2a44513c06e216f63b09c33cea335fdcec40b3df37ab740cb95b18"
+      "render_sha256": "43c7fa1fc3bbe181dafbee85dc0c01e56dd333f4243e7f819fcef3b558be2917"
     },
     {
       "case": "consultations-no-javascript-detail",
@@ -92,7 +92,7 @@
         "height": 900
       },
       "assertion": "The static detail contains no script element, has native source disclosure, and cannot post a form to a provider.",
-      "render_sha256": "8d035bd5a0995c8dcbaedd6045ae16b2d4449a149858c25dd3d9c9ad1d1a4f1d"
+      "render_sha256": "d0813452e52f7ca210702c6a344af43970bfdbd202ff447be4e21923bea4735b"
     },
     {
       "case": "consultations-failed-detail-load",

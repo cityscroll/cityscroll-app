@@ -105,7 +105,7 @@ test("A6: complete guide renders cover desktop, mobile, keyboard, and no-JavaScr
 
   // The guide markup is deterministic across widths; the served stylesheet supplies the
   // actual desktop/mobile difference. Keep the inspection tied to that source of truth.
-  const documentStyles = readFileSync("site/civic-documents.css", "utf8");
+  const documentStyles = readFileSync("site/brand.css", "utf8");
   const narrowStyles = documentStyles.slice(documentStyles.indexOf("@media (max-width: 560px)"));
   assert.match(documentStyles, /\.document-mast-inner \{[\s\S]*?display: flex;[\s\S]*?align-items: center;/, "desktop guide masthead keeps its horizontal flex layout");
   assert.match(narrowStyles, /\.document-mast-inner \{[\s\S]*?flex-direction: column;/, "mobile guide masthead stacks at the narrow breakpoint");

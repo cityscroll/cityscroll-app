@@ -31,6 +31,7 @@ import {
 } from "../site/guide_source_coverage.mjs";
 import { renderGuideArticle, renderGuideHome, GUIDE_HOME_URL } from "../site/guide_view.mjs";
 import { loadGuideCatalog, guideTranslator, markGuideSourceLanguage, guideUnitIsSourceOnly } from "./guide_translation_catalog.mjs";
+import { renderDocumentLanguage } from "../site/civic_document_chrome.mjs";
 import { guideDocumentHref } from "../site/guide_navigation.mjs";
 import { ROUTE_INVENTORY } from "./pages_route_parity.mjs";
 
@@ -283,12 +284,23 @@ export function guideTranslationUnits(catalog = loadGuideCatalog()) {
   return translate.units;
 }
 
-function languageLinks(route, locale, catalog, locales) {
-  return `<nav class="guide-languages" aria-label="${catalog.STRINGS[locale].lang_switcher_label}">` +
-    locales.map(lang => {
+// Where the footer leaves room for the language control. It is filled in after
+// the page's own links are localized, because its links each keep their language.
+const LANGUAGE_CONTROL_SLOT = '<!--guide-language-->';
+
+// Each translation is its own address, so without script the same footer control
+// is a list of links; guide_navigation.mjs opens the same address from the select.
+function guideLanguageControl(route, locale, catalog, locales) {
+  const links = locales.map(lang => {
       const href = guideDocumentHref(route, lang) + (lang === 'en' ? '?lang=en' : '');
       return `<a href="${href}" lang="${lang}" hreflang="${lang}" dir="${catalog.LANG_META[lang].dir}" data-guide-language="${lang}"${lang === locale ? ' aria-current="true"' : ''}>${catalog.LANG_META[lang].label}</a>`;
-    }).join('') + '</nav>';
+    }).join('');
+  return renderDocumentLanguage({
+    languages: locales,
+    current: locale,
+    translate: () => catalog.STRINGS[locale].lang_switcher_label,
+    after: `<noscript><span class="guide-languages">${links}</span></noscript>`,
+  });
 }
 
 function localizedDocument(html, route, locale, catalog, units, locales) {
@@ -301,7 +313,7 @@ function localizedDocument(html, route, locale, catalog, units, locales) {
     return `href="${(target.pathname + target.search + target.hash).replaceAll('&', '&amp;')}"`;
   });
   const notice = locale === 'en' ? '' : `<p class="guide-notice" data-guide-translation-state="${catalog.I18N_PROVENANCE[locale].state}">${catalog.STRINGS[locale].mt_disclaimer}</p>`;
-  const result = rewritten.replace('<main ', languageLinks(route, locale, catalog, locales) + '\n<main ')
+  const result = rewritten.replace(LANGUAGE_CONTROL_SLOT, () => guideLanguageControl(route, locale, catalog, locales))
     .replace('  <header class="node-hero', notice + '\n  <header class="node-hero')
     .replace(`href="https://cityscroll.org${route}"`, `href="https://cityscroll.org${guideDocumentHref(route, locale)}"`);
   return locale === 'en' ? result : markGuideSourceLanguage(result, units);
@@ -313,7 +325,7 @@ export function renderGuideDocuments({ catalog = loadGuideCatalog(), locales = [
   for (const locale of locales) {
     const translate = guideTranslator(catalog, locale);
     const { home, articles } = loadGuide({ translate, locale });
-    const options = { translate, locale, dir: catalog.LANG_META[locale].dir };
+    const options = { translate, locale, dir: catalog.LANG_META[locale].dir, languageControl: LANGUAGE_CONTROL_SLOT };
     for (const [route, html] of [[GUIDE_HOME_URL, renderGuideHome(home, articles, options)],
       ...articles.map(article => [article.url, renderGuideArticle(article, options)])]) {
       documents.set(outputPathFor(guideDocumentHref(route, locale)), localizedDocument(html, route, locale, catalog, translate.units, locales));

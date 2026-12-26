@@ -246,9 +246,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: .5rem 1rem;
-  max-width: var(--measure, 72rem);
-  margin: 1rem auto;
-  padding-inline: 1rem;
   font-family: var(--font-interface);
 }
 .guide-languages a { min-height: 24px; overflow-wrap: anywhere; }
