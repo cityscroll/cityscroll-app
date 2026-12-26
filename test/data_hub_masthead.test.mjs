@@ -35,6 +35,7 @@ test("every Data Hub route opens on its records under the shared header, without
     assert.ok(html.indexOf('id="langNotice"') > html.indexOf('<main id="main"'), `${route} keeps the translation notice`);
     assert.ok(html.indexOf('id="sessionBanner"') > html.indexOf('<main id="main"'), `${route} keeps the signed-in banner`);
     assert.equal(html.includes('id="browse-child-nav"'), route !== "/now/", `${route} record-type tabs`);
+    if (route !== "/now/") assert.match(html, /<section class="wrap hub-tabs" aria-label="Browse by type"[^>]*><div class="browse-child-nav"/, `${route} names the region its tabs sit in`);
   }
 });
 

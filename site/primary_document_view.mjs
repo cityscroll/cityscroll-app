@@ -117,7 +117,11 @@ function useHubChrome(html, current) {
   };
   const earlyBinding = /<script data-lang-select-early-bind="true">[\s\S]*?<\/script>/.exec(masthead)?.[0];
   if (!earlyBinding) throw new Error("Missing the early language binding in document shell");
-  const tabs = current === "browse" ? `\n<div class="wrap hub-tabs">${carried("browse-child-nav")}</div>` : "";
+  // The client turns the inner nav into a tablist, which is not a landmark, so the
+  // row needs a named region of its own now that it sits outside the header.
+  const tabs = current === "browse"
+    ? `\n<section class="wrap hub-tabs" aria-label="Browse by type" data-i18n-aria="browse_facet_label">${carried("browse-child-nav")}</section>`
+    : "";
   const status = `
 <div class="wrap hub-status">
   <h1 class="sr-only">CityScroll</h1>
