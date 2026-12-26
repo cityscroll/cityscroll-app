@@ -298,6 +298,49 @@ function assertContractDetail(result) {
   }
 }
 
+function assertRegistrationTimingBucket(bucket, label) {
+  if (!bucket || typeof bucket !== "object"
+      || !Number.isInteger(bucket.eligible_contract_count) || bucket.eligible_contract_count < 0
+      || !Number.isInteger(bucket.after_start_count) || bucket.after_start_count < 0
+      || !Number.isInteger(bucket.over_30_days_count) || bucket.over_30_days_count < 0
+      || !Number.isInteger(bucket.over_90_days_count) || bucket.over_90_days_count < 0
+      || !Number.isInteger(bucket.over_365_days_count) || bucket.over_365_days_count < 0
+      || !Number.isInteger(bucket.over_730_days_count) || bucket.over_730_days_count < 0) {
+    throw new TypeError(`Contracts analysis population.registration_timing.${label} is incomplete`);
+  }
+  if (bucket.over_730_days_count > bucket.over_365_days_count
+      || bucket.over_365_days_count > bucket.over_90_days_count
+      || bucket.over_90_days_count > bucket.over_30_days_count
+      || bucket.over_30_days_count > bucket.after_start_count
+      || bucket.after_start_count > bucket.eligible_contract_count) {
+    throw new TypeError(`Contracts analysis population.registration_timing.${label} lag thresholds are inconsistent`);
+  }
+}
+
+function assertRegistrationTiming(result) {
+  const timing = result.population?.registration_timing;
+  if (timing === undefined) return;
+  if (!timing || typeof timing !== "object" || Array.isArray(timing)
+      || !Number.isInteger(timing.total_contract_count) || timing.total_contract_count < 0
+      || !Number.isInteger(timing.withheld_contract_count) || timing.withheld_contract_count < 0
+      || !timing.all_eligible || !timing.strata || typeof timing.strata !== "object"
+      || typeof timing.controls_note !== "string" || !timing.controls_note) {
+    throw new TypeError("Contracts analysis population.registration_timing is incomplete");
+  }
+  assertRegistrationTimingBucket(timing.all_eligible, "all_eligible");
+  if (timing.all_eligible.eligible_contract_count + timing.withheld_contract_count !== timing.total_contract_count) {
+    throw new TypeError("Contracts analysis population.registration_timing eligible and withheld counts disagree");
+  }
+  let strataEligible = 0;
+  for (const name of ["standard_prime", "discretionary_or_mandated", "master_agreement_order", "renewal_or_extension"]) {
+    assertRegistrationTimingBucket(timing.strata[name], `strata.${name}`);
+    strataEligible += timing.strata[name].eligible_contract_count;
+  }
+  if (strataEligible !== timing.all_eligible.eligible_contract_count) {
+    throw new TypeError("Contracts analysis population.registration_timing strata do not partition all_eligible");
+  }
+}
+
 export function validateContractsAnalysisOutput(result, input) {
   validateContractsAnalysisInput(input);
   if (!result || typeof result !== "object" || Array.isArray(result)) throw new TypeError("contracts.analysis provider must return an object");
@@ -327,6 +370,7 @@ export function validateContractsAnalysisOutput(result, input) {
   }
   if (!result.filters || typeof result.filters !== "object" || Array.isArray(result.filters)) throw new TypeError("Contracts analysis filters are required");
   assertContractDetail(result);
+  assertRegistrationTiming(result);
   if (result.error !== null) throw new TypeError("available Contracts analysis output cannot carry an error");
   assertNoPrivateFields(result);
   return result;

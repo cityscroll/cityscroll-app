@@ -326,6 +326,22 @@ test("analytical projection pure helpers stay aligned", () => {
     engineAnalytical.analyticalDrillThroughHref(drill),
     siteAnalytical.analyticalDrillThroughHref(drill),
   );
+  const stratRows = [
+    { prime_contract_id: "CT-P1", contract_version: "1", award_method: "COMPETITIVE SEALED BIDDING", document_code: "CT1", start_date: "2023-01-01", registration_date: "2025-05-01" },
+    { prime_contract_id: "CT-P2", contract_version: "1", award_method: "BORO NEEDS/DISCRETIONARY FUND", document_code: "CT1", start_date: "2023-07-01", registration_date: "2025-01-01" },
+    { prime_contract_id: "CTA1-P3", contract_version: "1", award_method: "MULTIPLE AWARDS", document_code: "CTA1", start_date: "2025-01-01", registration_date: "2025-06-01" },
+    { prime_contract_id: "CT-P4", contract_version: "1", award_method: "RENEWAL OF CONTRACT", document_code: "CT1", start_date: "2023-07-01", registration_date: "2025-01-01" },
+  ];
+  for (const stratRow of stratRows) {
+    assert.equal(
+      engineAnalytical.classifyRegistrationLagControlStratum(stratRow),
+      siteAnalytical.classifyRegistrationLagControlStratum(stratRow),
+    );
+  }
+  assert.deepEqual(
+    engineAnalytical.registrationLagStratification(stratRows),
+    siteAnalytical.registrationLagStratification(stratRows),
+  );
 });
 
 test("contracts analysis projection filters stay aligned", () => {

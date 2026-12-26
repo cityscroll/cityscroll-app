@@ -15,6 +15,7 @@ import {
   cityRecordCoverage,
   filterAnalyticalContracts,
   groupAnalyticalContracts,
+  registrationLagStratification,
 } from "./analytical_projection.mjs";
 import {
   ANALYTICAL_PROJECTION_SCHEMA,
@@ -215,6 +216,7 @@ export function analyzeContractsProjection(projection, input = {}, detailIndex =
     return measure === "count" || Number.isFinite(Number(row[field]));
   }).length;
   const coverage = cityRecordCoverage(filtered, { min_amount: -Number.MAX_VALUE });
+  const registrationTiming = registrationLagStratification(filtered);
   const selectedDescription = denominatorContractCount
     ? `${denominatorContractCount.toLocaleString("en-US")} exact registered-contract rows after the requested filters`
     : "No exact registered-contract rows after the requested filters";
@@ -243,6 +245,7 @@ export function analyzeContractsProjection(projection, input = {}, detailIndex =
         contract_count: denominatorContractCount,
         source_population: projection.source_population || {},
         snapshot_date: projection.snapshot_date || null,
+        registration_timing: registrationTiming,
       },
       coverage: {
         statement: `CityScroll found an exact City Record notice for ${coverage.matched_contract_count.toLocaleString("en-US")} of ${coverage.eligible_contract_count.toLocaleString("en-US")} eligible registered contracts; contracts without a PIN cannot be evaluated and stay a separate count.`,

@@ -28,8 +28,12 @@ import {
   groupAnalyticalContracts,
   normalizeAnalyticalContractRow,
   REGISTRATION_BADGE_MIN_DAYS,
+  REGISTRATION_LAG_CONTROL_STRATA,
+  REGISTRATION_LAG_THRESHOLDS,
   REGISTRATION_TIMING_PREFILTER,
+  classifyRegistrationLagControlStratum,
   registrationLagDaysBetween,
+  registrationLagStratification,
   registrationTimingSummary,
   registrationTimingView,
   registrationFiscalYear,
@@ -381,6 +385,56 @@ describe("registered contract analytical projection contract", () => {
     assert.equal(registrationTimingView(summary, { projection_contract: "cityscroll.analytical_projection.v1" }).reconciled, true);
     assert.equal(registrationTimingView(summary, { schema: "cityscroll.analytical_projection.v2" }).reconciled, false);
     assert.equal(registrationTimingView(summary, { schema: "cityscroll.analytical_projection.v2" }).retroactive_contract_count, summary.retroactive_contract_count);
+  });
+
+  it("stratifies registration lag thresholds (>90d, >365d, >730d) across method and document-code control strata", () => {
+    const rows = [
+      // Standard prime: >730d late
+      { prime_contract_id: "CT-STD-1", contract_version: "1", award_method: "COMPETITIVE SEALED BIDDING", document_code: "CT1", start_date: "2023-01-01", registration_date: "2025-05-01" },
+      // Standard prime: >365d but <=730d late
+      { prime_contract_id: "CT-STD-2", contract_version: "1", award_method: "REQUEST FOR PROPOSAL (RFP)", document_code: "CT1", start_date: "2024-01-01", registration_date: "2025-05-01" },
+      // Standard prime: on time
+      { prime_contract_id: "CT-STD-3", contract_version: "1", award_method: "REQUEST FOR PROPOSAL (RFP)", document_code: "CT1", start_date: "2025-05-01", registration_date: "2025-05-01" },
+      // Discretionary fund: >365d late
+      { prime_contract_id: "CT-DISC-1", contract_version: "1", award_method: "BORO NEEDS/DISCRETIONARY FUND", document_code: "CT1", start_date: "2023-07-01", registration_date: "2025-01-01" },
+      // Master-agreement order (CTA1): >90d but <=365d late
+      { prime_contract_id: "CTA1-ORD-1", contract_version: "1", award_method: "MULTIPLE AWARDS", document_code: "CTA1", start_date: "2025-01-01", registration_date: "2025-06-01" },
+      // Renewal/extension: >365d late
+      { prime_contract_id: "CT-REN-1", contract_version: "1", award_method: "RENEWAL OF CONTRACT", document_code: "CT1", start_date: "2023-07-01", registration_date: "2025-01-01" },
+      // Missing start date: withheld from eligible denominators
+      { prime_contract_id: "CT-MISS-1", contract_version: "1", award_method: "SOLE SOURCE", document_code: "CT1", start_date: null, registration_date: "2025-01-01" },
+    ];
+    assert.deepEqual(REGISTRATION_LAG_THRESHOLDS, [90, 365, 730]);
+    assert.deepEqual(REGISTRATION_LAG_CONTROL_STRATA, ["standard_prime", "discretionary_or_mandated", "master_agreement_order", "renewal_or_extension"]);
+    assert.equal(classifyRegistrationLagControlStratum(rows[0]), "standard_prime");
+    assert.equal(classifyRegistrationLagControlStratum(rows[3]), "discretionary_or_mandated");
+    assert.equal(classifyRegistrationLagControlStratum(rows[4]), "master_agreement_order");
+    assert.equal(classifyRegistrationLagControlStratum(rows[5]), "renewal_or_extension");
+
+    const strat = registrationLagStratification(rows);
+    assert.equal(strat.total_contract_count, 7);
+    assert.equal(strat.withheld_contract_count, 1);
+    assert.equal(strat.all_eligible.eligible_contract_count, 6);
+    assert.equal(strat.all_eligible.over_90_days_count, 5);
+    assert.equal(strat.all_eligible.over_365_days_count, 4);
+    assert.equal(strat.all_eligible.over_730_days_count, 1);
+    assert.equal(strat.strata.standard_prime.eligible_contract_count, 3);
+    assert.equal(strat.strata.standard_prime.over_365_days_count, 2);
+    assert.equal(strat.strata.standard_prime.over_730_days_count, 1);
+    assert.equal(strat.strata.discretionary_or_mandated.over_365_days_count, 1);
+    assert.equal(strat.strata.master_agreement_order.over_90_days_count, 1);
+    assert.equal(strat.strata.master_agreement_order.over_365_days_count, 0);
+    assert.equal(strat.strata.renewal_or_extension.over_365_days_count, 1);
+    assert.equal(strat.by_document_code.CT1.over_365_days_count, 4);
+    assert.equal(strat.by_document_code.CTA1.over_90_days_count, 1);
+    const sumEligible = REGISTRATION_LAG_CONTROL_STRATA.reduce((sum, name) => sum + strat.strata[name].eligible_contract_count, 0);
+    assert.equal(sumEligible, strat.all_eligible.eligible_contract_count);
+    assert.match(strat.controls_note, /does not establish unauthorized work/i);
+
+    const empty = registrationLagStratification([]);
+    assert.equal(empty.all_eligible.eligible_contract_count, 0);
+    assert.equal(empty.all_eligible.over_365_share, null);
+    assert.equal(empty.all_eligible.median_lag_days, null);
   });
 
   it("preserves linked agency and vendor scopes across the cold document-route handoff", () => {

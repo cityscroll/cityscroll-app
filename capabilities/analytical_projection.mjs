@@ -393,6 +393,110 @@ export function registrationTimingView(summary, document = null) {
   return { reconciled: true, population: "reconciled", ...summary };
 }
 
+export const REGISTRATION_LAG_THRESHOLDS = Object.freeze([90, 365, 730]);
+export const REGISTRATION_LAG_CONTROL_STRATA = Object.freeze([
+  "standard_prime",
+  "discretionary_or_mandated",
+  "master_agreement_order",
+  "renewal_or_extension",
+]);
+
+const DISCRETIONARY_OR_MANDATED_MARKERS = Object.freeze([
+  "BORO NEEDS",
+  "DISCRETIONARY",
+  "COUNCIL",
+  "LINE ITEM",
+  "GOVERNMENT TO GOVERNMENT",
+  "REQUIRED SOURCE",
+  "GOV'T MANDATE",
+  "GOVT MANDATE",
+]);
+const MASTER_AGREEMENT_ORDER_CODES = new Set(["CTA1", "DO1", "PO1"]);
+const RENEWAL_OR_EXTENSION_MARKERS = Object.freeze(["RENEWAL", "EXTENSION", "EXTN"]);
+
+/**
+ * Partition a registered contract into mutually exclusive control strata so
+ * discretionary allocations, master-agreement orders, and renewals/extensions
+ * can be read separately from standard prime registrations.
+ */
+export function classifyRegistrationLagControlStratum(row) {
+  const method = String(row?.award_method || "").trim().toUpperCase();
+  if (method && DISCRETIONARY_OR_MANDATED_MARKERS.some((marker) => method.includes(marker))) {
+    return "discretionary_or_mandated";
+  }
+  const docCode = String(row?.document_code || "").trim().toUpperCase();
+  if (docCode && MASTER_AGREEMENT_ORDER_CODES.has(docCode)) {
+    return "master_agreement_order";
+  }
+  if (method && RENEWAL_OR_EXTENSION_MARKERS.some((marker) => method.includes(marker))) {
+    return "renewal_or_extension";
+  }
+  return "standard_prime";
+}
+
+function summarizeLagBucket(eligibleRows) {
+  const lags = eligibleRows.map((row) => Number(row.registration_lag_days));
+  const count = lags.length;
+  const over30 = lags.filter((lag) => lag > REGISTRATION_BADGE_MIN_DAYS).length;
+  const over90 = lags.filter((lag) => lag > 90).length;
+  const over365 = lags.filter((lag) => lag > 365).length;
+  const over730 = lags.filter((lag) => lag > 730).length;
+  return {
+    eligible_contract_count: count,
+    after_start_count: lags.filter((lag) => lag > 0).length,
+    over_30_days_count: over30,
+    over_90_days_count: over90,
+    over_365_days_count: over365,
+    over_730_days_count: over730,
+    over_365_share: count ? over365 / count : null,
+    over_730_share: count ? over730 / count : null,
+    median_lag_days: nearestRank(lags, 0.5),
+    p90_lag_days: nearestRank(lags, 0.9),
+  };
+}
+
+/**
+ * Compute threshold-stratified registration timing (>90d, >365d, >730d) across
+ * mutually exclusive method and document-code control strata on the reconciled
+ * prime-owned cohort.
+ */
+export function registrationLagStratification(rows) {
+  const uniqueRows = reconcileRegistrationCohort(rows);
+  const eligibleRows = uniqueRows.filter((row) => row.registration_cohort_status === "eligible"
+    && Number.isFinite(Number(row.registration_lag_days)));
+  const buckets = Object.fromEntries(REGISTRATION_LAG_CONTROL_STRATA.map((name) => [name, []]));
+  const docBuckets = new Map();
+  for (const row of eligibleRows) {
+    buckets[classifyRegistrationLagControlStratum(row)].push(row);
+    const doc = String(row?.document_code || "").trim().toUpperCase() || "UNKNOWN";
+    if (!docBuckets.has(doc)) docBuckets.set(doc, []);
+    docBuckets.get(doc).push(row);
+  }
+  const strata = {};
+  for (const name of REGISTRATION_LAG_CONTROL_STRATA) {
+    strata[name] = summarizeLagBucket(buckets[name]);
+  }
+  const byDocumentCode = {};
+  for (const doc of [...docBuckets.keys()].sort()) {
+    const lags = docBuckets.get(doc).map((row) => Number(row.registration_lag_days));
+    byDocumentCode[doc] = {
+      eligible_contract_count: lags.length,
+      over_90_days_count: lags.filter((lag) => lag > 90).length,
+      over_365_days_count: lags.filter((lag) => lag > 365).length,
+      over_730_days_count: lags.filter((lag) => lag > 730).length,
+    };
+  }
+  return {
+    total_contract_count: uniqueRows.length,
+    withheld_contract_count: uniqueRows.length - eligibleRows.length,
+    thresholds_days: [...REGISTRATION_LAG_THRESHOLDS],
+    all_eligible: summarizeLagBucket(eligibleRows),
+    strata,
+    by_document_code: byDocumentCode,
+    controls_note: "Separates discretionary/mandated awards, master-agreement orders (CTA1/DO1/PO1), and renewals/extensions from standard prime contracts. Signed lag compares published registration_date against start_date on the current registered version; a positive lag does not establish unauthorized work.",
+  };
+}
+
 export function groupAnalyticalContracts(rows, { groupBy = "agency", measure = "current", topN = 10 } = {}) {
   const dimension = ANALYTICAL_GROUPS[groupBy] || groupBy;
   const measureId = ANALYTICAL_MEASURES[measure] || measure;

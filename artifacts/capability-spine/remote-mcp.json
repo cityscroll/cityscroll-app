@@ -242,7 +242,7 @@
     },
     {
       "adapter_id": "mcp.analyze_contracts@1",
-      "adapter_semantic_sha256": "4682d17699b47a2439968f7b0d5f7c2a26786a7a356f0b52079b54ea6760c062",
+      "adapter_semantic_sha256": "3f05f3a68469ec1678935924d9b6f950d549d23ed1f8d789d54cb381caace10e",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -261,7 +261,7 @@
       },
       "calls": 1,
       "capability_reference": "contracts.analysis@1",
-      "direct_semantic_sha256": "4682d17699b47a2439968f7b0d5f7c2a26786a7a356f0b52079b54ea6760c062",
+      "direct_semantic_sha256": "3f05f3a68469ec1678935924d9b6f950d549d23ed1f8d789d54cb381caace10e",
       "name": "analyze_contracts",
       "operation_class": "read",
       "parity": "pass",
