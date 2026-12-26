@@ -1,4 +1,4 @@
-import { buildNowSurface } from "./now_surface.mjs";
+import { buildNowSurface, nowDataDay, renderNowHeadHTML } from "./now_surface.mjs";
 import { nowItemMatchesScope } from "./scope_now_adapter.mjs";
 import { buildNowCalendarView, stableNowCalendarUid } from "./now_calendar.mjs";
 import { bindCompactMonthCalendar, renderCompactMonth } from "./compact_calendar.mjs";
@@ -280,10 +280,15 @@ export function renderNowSurface(surface, options = {}) {
   const followDiscovery = renderFollowDiscoveryForNow(surface, {
     scope: options.scope || surface.scope || null,
     lens: options.lens || null,
+    followLabel: t("now_email_me"),
   });
   box.innerHTML = `<div class="now-surface">
     <p class="now-back"><a href="/browse/">${t("back_browse")}</a></p>
-    <header class="now-head"><p class="now-kicker">${t("now_kicker")}</p><h2>${t("now_title")}</h2><p>${t("now_deck")}</p><p class="now-bounded-note">${t("now_bounded_note")}</p></header>
+    ${renderNowHeadHTML({
+      t,
+      dataDay: options.dataDay || surface.generated_for,
+      lang: globalThis.LANG,
+    })}
     ${followDiscovery}
     ${coverage}
     <div class="now-calview-row">
@@ -323,7 +328,7 @@ export async function showNow(options = {}) {
     today: todayISO(), scope: options.scope || null,
     matchesScope: options.matchesScope || nowItemMatchesScope,
     compileActionRail: window.CrolActions?.compileActionRail,
-  }), { view: options.view, currentHash: options.currentHash });
+  }), { view: options.view, currentHash: options.currentHash, dataDay: nowDataDay(sources) });
 }
 
 globalThis.loadNowSources = loadNowSources;

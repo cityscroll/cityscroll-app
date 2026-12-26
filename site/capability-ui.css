@@ -251,6 +251,10 @@
   font-size: 0.8125rem;
 }
 
+.node-footer-developers {
+  display: block;
+}
+
 .cap-utility-row a {
   display: inline-flex;
   align-items: center;

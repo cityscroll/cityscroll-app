@@ -229,6 +229,7 @@ ${renderFreshness(directory)}</div>`;
     canonicalHref: `https://cityscroll.org${BROWSE_DIRECTORY_ROUTE}`,
     currentHref: BROWSE_DIRECTORY_ROUTE,
     xmlHref: `${BROWSE_DIRECTORY_ROUTE}?format=xml`,
+    developerLinksInFooter: true,
     externalReturn: opts.externalReturn || null,
     externalBridge: opts.externalBridge || null,
     bodyHtml: body,

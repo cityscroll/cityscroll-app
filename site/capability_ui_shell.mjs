@@ -81,6 +81,7 @@ export function renderCapabilityPageShell({
   bodyHtml = "",
   xmlHref = "",
   showMcpLink = true,
+  developerLinksInFooter = false,
   islandScript = "",
   assetPrefix = "/",
   mastScope = null,
@@ -110,8 +111,11 @@ export function renderCapabilityPageShell({
   const xmlLinkTag = xmlHref
     ? `\n  <link rel="alternate" type="application/xml" title="Semantic XML view" href="${esc(xmlHref)}">`
     : "";
-  const xmlUtility = xmlHref
-    ? `<div class="cap-prov-bar"><span class="cap-utility-row"><span>Structured view:</span> <a href="${esc(xmlHref)}">Semantic XML →</a>${showMcpLink ? ' <a href="/use-with-ai/">Use with AI (MCP) →</a>' : ""}</span></div>`
+  const structuredLinks = xmlHref
+    ? `<a href="${esc(xmlHref)}">Semantic XML →</a>${showMcpLink ? ' <a href="/use-with-ai/">Use with AI (MCP) →</a>' : ""}`
+    : "";
+  const xmlUtility = structuredLinks && !developerLinksInFooter
+    ? `<div class="cap-prov-bar"><span class="cap-utility-row"><span>Structured view:</span> ${structuredLinks}</span></div>`
     : "";
   const islandTag = islandScript
     ? `\n  <script type="module" src="${esc(islandScript)}"></script>`
@@ -145,7 +149,7 @@ export function renderCapabilityPageShell({
   <main id="main" class="cap-main" data-capability-ui-shell="${esc(CAPABILITY_UI_SHELL_SCHEMA)}" data-route="${esc(cleanRoute)}"${capabilityRef ? ` data-capability-ref="${esc(capabilityRef)}"` : ""}>
     ${backHtml}${tabsHtml}${bodyHtml}${xmlUtility}
   </main>
-  ${renderNodeFooter({ extraClass: "civic-object-footer" })}${islandTag}${collectorTag}
+  ${renderNodeFooter({ extraClass: "civic-object-footer", developerLinks: developerLinksInFooter ? structuredLinks : "" })}${islandTag}${collectorTag}
 </body>
 </html>
 `;

@@ -1700,6 +1700,10 @@ function renderNearYouRecordsRecovery(view) {
     </div>`;
 }
 
+function boundaryVintageLine(view) {
+  return `<p class="near-vintage">Map boundaries: ${esc(view.boundaryVintage || "not published")}</p>`;
+}
+
 function renderNearYouMapState(view) {
   const state = view.mapState;
   let notice = "";
@@ -1762,8 +1766,8 @@ function renderNearYouMapState(view) {
             <g aria-hidden="true">${labels}</g>
           </svg>
           <div id="near-map-enhanced" class="near-map-enhanced" hidden></div>
-          <p class="map-legend"><span></span> Fewer to more qualifying records</p>
-          <p class="near-vintage">Map boundaries: ${esc(view.boundaryVintage || "not published")}</p>
+          <p class="map-legend"><span></span> Fewer to more qualifying records</p>${view.hasPlace ? "" : `
+          <details class="near-map-about"><summary>About this map</summary>${boundaryVintageLine(view)}</details>`}
         </div>
         ${renderNearYouLocalRecovery(view, "map")}${notice}
         ${navigationAreasHtml}
@@ -1815,7 +1819,7 @@ function renderNearYouMapSection(view) {
           || (view.overlapModel?.selected
             ? `${view.overlapModel.selected.type}:${view.overlapModel.selected.id}`
             : null),
-      })}</details>` : ""}
+      })}${boundaryVintageLine(view)}</details>` : ""}
     </section>`;
 }
 

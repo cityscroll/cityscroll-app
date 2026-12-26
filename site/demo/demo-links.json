@@ -845,8 +845,8 @@
             "text": "Follow what you care about"
           },
           {
-            "selector": "[data-following-choice-boundary]",
-            "text": "does not start a watch"
+            "selector": "[data-following-preview-form] .following-form-action-preview",
+            "text": "Preview matches"
           }
         ],
         "notVisible": [
@@ -1051,8 +1051,8 @@
             "text": "What do you want to follow?"
           },
           {
-            "selector": "[data-following-choice-boundary]",
-            "text": "does not start a watch"
+            "selector": "[data-following-preview-form] .following-form-action-preview",
+            "text": "Preview matches"
           },
           {
             "selector": "[data-following-preview-form]"

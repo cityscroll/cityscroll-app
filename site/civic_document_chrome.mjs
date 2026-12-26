@@ -158,8 +158,12 @@ export function renderNodeFooter({
   guideHref = "/guide/",
   extraClass = "",
   translate = value => value,
+  developerLinks = "",
 } = {}) {
-  return `<footer class="${esc(classNames("node-footer", extraClass))}">${esc(translate(text))} <a href="${esc(guideHref)}">${esc(translate("Guide"))}</a> · ${renderAskWithAiLink({ translate })} · <a href="${esc(aboutHref)}">${esc(translate("About the data"))}</a>.</footer>`;
+  const developers = developerLinks
+    ? ` <span class="node-footer-developers">${esc(translate("For developers"))}: ${developerLinks}</span>`
+    : "";
+  return `<footer class="${esc(classNames("node-footer", extraClass))}">${esc(translate(text))} <a href="${esc(guideHref)}">${esc(translate("Guide"))}</a> · ${renderAskWithAiLink({ translate })} · <a href="${esc(aboutHref)}">${esc(translate("About the data"))}</a>.${developers}</footer>`;
 }
 
 /**

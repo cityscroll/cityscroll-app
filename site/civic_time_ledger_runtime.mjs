@@ -159,11 +159,16 @@ function updateHero(root, nowView, asOfView, day) {
   if (nowView.kind !== "agency-constellation") return;
   const kicker = root.querySelector(".node-kicker, .civic-object-kicker");
   const lede = root.querySelector(".node-lede");
+  // Keep the document's own kind label (City agency, Commission, …) across repaints.
+  const kindLabel = kicker
+    ? (kicker.dataset.kindLabel ||= kicker.textContent.split(" · as of ")[0])
+    : "";
   if (day && asOfView) {
     if (kicker) {
-      kicker.textContent = `Agency constellation · as of ${day}`;
+      kicker.textContent = `${kindLabel} · as of ${day}`;
     }
     if (lede) {
+      lede.hidden = false;
       const matched = asOfView.summary?.matched_categories ?? 0;
       const total = asOfView.summary?.category_count ?? nowView.summary?.category_count ?? 0;
       lede.textContent = matched
@@ -171,12 +176,12 @@ function updateHero(root, nowView, asOfView, day) {
         : `No linked records dated on or before ${day}.`;
     }
   } else {
-    if (kicker) kicker.textContent = "Agency constellation";
+    if (kicker) kicker.textContent = kindLabel;
     if (lede) {
       const matched = nowView.summary?.matched_categories ?? 0;
-      const total = nowView.summary?.category_count ?? 0;
+      lede.hidden = matched > 0;
       lede.textContent = matched
-        ? `Public records connected with this agency across ${matched} of ${total} categories.`
+        ? ""
         : "Public records for this agency appear here when contracts, meetings, rules, mandates, or staffing exams join to its published identity.";
     }
   }

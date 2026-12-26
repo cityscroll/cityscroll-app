@@ -2849,6 +2849,15 @@ select {
   font: .9375rem/1.55 var(--font-body);
 }
 
+.near-map-about > summary {
+  min-height: 44px;
+  padding-block: 10px;
+  box-sizing: border-box;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font: .9375rem/1.55 var(--font-body);
+}
+
 .map-legend span {
   display: inline-block;
   width: 70px;

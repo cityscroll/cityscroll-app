@@ -596,7 +596,9 @@ test("shared agency template leads with follow + primary browse action and omits
   const primaryActions = html.match(/<nav class="node-actions civic-object-actions agency-primary-actions"[\s\S]*?<\/nav>/)?.[0] || "";
 
   assert.match(html, /<header class="node-hero civic-object-hero agency-constellation-hero"/);
-  assert.match(html, /<p class="node-kicker civic-object-kicker">Agency constellation<\/p>/);
+  assert.match(html, /<p class="node-kicker civic-object-kicker">City agency<\/p>/);
+  assert.match(html, /<title>[^<]* · City agency · CityScroll<\/title>/);
+  assert.doesNotMatch(html, /Explore \d+ kinds? of public record/);
   assert.doesNotMatch(html, /class="node-pivot civic-object-pivot"/);
   const hero = html.match(/<header class="node-hero[\s\S]*?<\/header>/)?.[0] || "";
   assert.doesNotMatch(hero, /class="agency-hero-meta"|Records updated|As of 2024-06-01/);

@@ -77,6 +77,10 @@ test("the Browse directory keeps every record family, its links and the search b
   assert.deepEqual(auditCapabilityHtml(html, { route: "/browse/", maxBytes: BROWSE_DIRECTORY_MAX_BYTES, requireShellMarker: true }).failures, []);
   assert.ok(!html.includes(APPLICATION_SHELL_SENTINEL));
   assert.doesNotMatch(html, /<script\b/);
+  const main = html.match(/<main\b[\s\S]*?<\/main>/)[0];
+  const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+  assert.doesNotMatch(main, /Semantic XML|Use with AI|Structured view/);
+  assert.match(footer, /For developers: <a href="\/browse\/\?format=xml">Semantic XML →<\/a> <a href="\/use-with-ai\/">Use with AI \(MCP\) →<\/a>/);
   const text = visible(html);
   for (const group of BROWSE_GROUPS) {
     assert.ok(text.includes(group.label), group.label);

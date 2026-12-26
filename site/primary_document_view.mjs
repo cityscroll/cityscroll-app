@@ -5,7 +5,7 @@ import {
   renderBrowseLanding,
   renderBrowseView,
 } from "./browse_view.mjs";
-import { buildNowSurface } from "./now_surface.mjs";
+import { buildNowSurface, nowDataDay, renderNowHeadHTML } from "./now_surface.mjs";
 import { migrateLegacyUrl } from "./route_migration.mjs";
 import { BROWSE_CONCEPTS, buildBrowseConceptLanding, renderBrowseConceptLanding } from "./browse_concept_view.mjs";
 import { renderNodeBack } from "./civic_document_chrome.mjs";
@@ -148,24 +148,24 @@ function nowCard(item) {
   </article>`;
 }
 
-function nowLane(id, title, deck, items) {
+function nowLane(id, title, deck, items, emptyText) {
   return `<section class="now-lane" aria-labelledby="${id}-title">
     <header class="now-lane-head"><div><h3 id="${id}-title">${esc(title)}</h3><p>${esc(deck)}</p></div><span class="now-count">${items.length} ${items.length === 1 ? "item" : "items"}</span></header>
-    <div class="now-list" data-now-list="${id}" data-now-count="${items.length}">${items.length ? items.map(nowCard).join("") : '<div class="empty">No dated items in the bounded snapshot.</div>'}</div>
+    <div class="now-list" data-now-list="${id}" data-now-count="${items.length}">${items.length ? items.map(nowCard).join("") : `<div class="empty">${esc(emptyText)}</div>`}</div>
   </section>`;
 }
 
-export function renderNowBuildView(sources, today) {
+export function renderNowBuildView(sources, today, strings) {
+  const t = (key, vars = {}) => esc(Object.entries(vars)
+    .reduce((text, [name, value]) => text.replaceAll(`{${name}}`, value), strings[key]));
   const surface = buildNowSurface(sources, { today, compileActionRail: staticAction });
   const actions = [...surface.act_by.dated, ...surface.act_by.open_without_date];
-  const unavailable = surface.coverage.unavailable_sources;
-  const followDiscovery = renderFollowDiscoveryForNow(surface);
+  const followDiscovery = renderFollowDiscoveryForNow(surface, { followLabel: strings.now_email_me });
   return `<div class="now-surface" data-build-rendered="now" data-generated-for="${esc(surface.generated_for)}">
     ${renderNodeBack({ href: "/browse/", label: "Browse city topics", extraClass: "now-back" })}
-    <header class="now-head"><p class="now-kicker">Time + action</p><h2>Now</h2><p>Deadlines that require action and public events happening soon.</p><p class="now-bounded-note">Build-rendered from bounded public snapshots; live sources refresh when JavaScript is available.</p></header>
+    ${renderNowHeadHTML({ t, dataDay: nowDataDay(sources) || surface.generated_for })}
     ${followDiscovery}
-    ${unavailable.length ? `<div class="note warn" role="status">Live refresh adds: ${esc(unavailable.join(", "))}.</div>` : ""}
-    <div class="now-lanes">${nowLane("act-by", "Act by", "Applications, responses, comments, and objections with a published date.", actions)}${nowLane("happening-soon", "Happening soon", "Hearings, meetings, auctions, effective dates, and decisions.", surface.happening_soon.items)}</div>
+    <div class="now-lanes">${nowLane("act-by", "Act by", "Applications, responses, comments, and objections with a published date.", actions, strings.now_empty_act)}${nowLane("happening-soon", "Happening soon", "Hearings, meetings, auctions, effective dates, and decisions.", surface.happening_soon.items, strings.now_empty_events)}</div>
   </div>`;
 }
 
@@ -173,7 +173,7 @@ export function buildNowDocument(shell, sources, options = {}) {
   const today = options.today || sources.money?.open_as_of || sources.money?.generated_at;
   let html = pageMetadata(shell, {
     title: "Now · CityScroll",
-    description: "NYC public deadlines that require action and public events happening soon.",
+    description: options.strings.now_deck,
     canonical: canonicalRoute("/now/"),
     primaryHref: "/now/",
     primaryContext: "now",
@@ -181,7 +181,7 @@ export function buildNowDocument(shell, sources, options = {}) {
   html = activateTab(html, "now");
   html = html.replace('id="nowview" hidden', 'id="nowview"');
   html = replaceElementContent(html, "browse-child-nav", "");
-  return replaceElementContent(html, "nowview", renderNowBuildView(sources, today));
+  return replaceElementContent(html, "nowview", renderNowBuildView(sources, today, options.strings));
 }
 
 export function buildBrowseLandingDocument(shell, payloads, options = {}) {
