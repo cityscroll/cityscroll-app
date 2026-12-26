@@ -30,7 +30,7 @@ export const NOTICE_HEAD_STRINGS = Object.freeze({
   notice_official_record: "Official record",
   notice_reference_numbers: "Reference numbers",
   notice_ref_pin: "PIN",
-  notice_ref_reference: "Reference",
+  notice_ref_reference: "Reference number",
   notice_ref_notice: "Notice",
   notice_copy_value: "Copy",
   notice_copy_value_label: "Copy {label} {value}",

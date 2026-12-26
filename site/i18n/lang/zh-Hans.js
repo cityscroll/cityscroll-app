@@ -915,7 +915,7 @@
     guide_text_fd1cd576c887d26c: "使用**{control_b}**下的**{control_a}**，在市政府的**Zoning Application Portal**中打开完整记录。核对项目编号是否一致，并在那里打开已提交的文件。如果{name_c}上未列出文件，可使用同一门户记录核对已发布的材料包。",
     guide_text_c1ce24efe41cb60c: "**尚未观察到**的报告并不自动意味着逾期或申请人的提交中缺失。页面将其显示为“No report has been observed for this filing yet”。请将其与发布者明确认定未按时提交的情况区分开。",
     guide_text_267581e4d566b744: "[CCRB公开审理页面]({link_a})是当前审理日程表的官方链接；CCRB表示会提前四个月公布审理安排。请在计划前往当天临近时再打开，因为日期可能变动。表格可能显示事件发生的行政区、警员和指控，但事件发生的行政区并非审理地点，指控也只是指称，并非已裁定的结论。",
-    guide_text_336e3bbe17b746cf: "打开[Sanitation最终规则公告]({link_a})。无需账户，公告和职责页面无需{name_c}即可阅读。核对标题：**{name_d} Final Rule re Implementation Dates for the {name_e} North and Upper {name_f} Commercial Waste Zones**。在公告操作中打开**{control_b}**（无{name_g}时为**Official record**），对照市政府副本，然后返回。",
+    guide_text_e75df181dadedf74: "打开[Sanitation最终规则公告]({link_a})。无需账户，公告和职责页面无需{name_d}即可阅读。核对标题：**{name_e} Final Rule re Implementation Dates for the {name_f} North and Upper {name_g} Commercial Waste Zones**。在公告操作中打开**{control_b}**（无{name_h}时为**{control_c}**），对照市政府副本，然后返回。",
     guide_text_0dab8ac909030973: "打开另一条带**Connected mandate**的公告，例如[某条Homeless Services庇护所续约公告]({link_a})，然后查看其职责文本和**Source law**。如果该区块缺失，表示未显示有依据的关联，这不代表没有适用的法律。请直接核对该公告自身的官方副本。",
     guide_text_44e0dce078d40d75: "在有**Connected mandate**的公告上，选择关联旁的**Watch this mandate**。提醒页面打开时已选中该职责；创建关注需要启用{name_e}。在那里检查**{control_a}**列表。预览不会订阅。只有想收到邮件更新时，才选择频率、在**{control_c}**下输入**{control_b}**并按**{control_d}**。页面的订阅确认表示保存成功。",
     guide_text_f2b5bb3fb2bb80bb: "启用{name_c}后打开[Homeless Services]({link_a})。无需账户。在**{control_b}**的关联记录列表中查找供应商条目，通过组织名称和关联标签识别。本例使用出现时的**Lantern Community Services**。",

@@ -59,7 +59,7 @@ test("open bid reads as a titled brief with a human deadline and the record firs
   assert.match(html, /<h1 [^>]*>Replacement of the Multi-Rake Climber Screen &amp; Degritting System Installation<\/h1>/);
   assert.match(html, /data-raw-title="82626B0015-BWT-TI-181 Replacement/);
   assert.match(html, /data-notice-deadline="open">Due tomorrow · Dec 2, 2026, 10:00 AM ET</);
-  assert.match(html, /<dt data-i18n="notice_ref_reference">Reference<\/dt><dd><span class="notice-reference-value"[^>]*>82626B0015-BWT-TI-181</);
+  assert.match(html, /<dt data-i18n="notice_ref_reference">Reference number<\/dt><dd><span class="notice-reference-value"[^>]*>82626B0015-BWT-TI-181</);
   assert.match(html, /data-external-bridge-slot="notice-fit"/);
   const bridged = renderEdgeNotice(OPEN_BID, OPEN_BID.request_id, null, null, {
     now: NOW,
