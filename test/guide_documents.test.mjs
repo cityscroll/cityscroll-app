@@ -22,6 +22,7 @@ import { GuideSourceCoverageError, guideSourceCoverageTable } from "../site/guid
 import { renderGuideArticle, renderGuideHome } from "../site/guide_view.mjs";
 import { guideWordCounts } from "../tools/guide_word_counts.mjs";
 import { internalLinkFailures, loadGuide, renderGuideDocuments, guideTranslationUnits } from "../tools/build_guide_documents.mjs";
+import { formatHumanDate } from "../site/human_date.mjs";
 
 const { home, articles } = loadGuide();
 const allDocuments = renderGuideDocuments();
@@ -92,7 +93,7 @@ test("the tutorial shows one outcome, its review date and a way back to the task
   assert.match(text, /Start here · Tutorial/);
   assert.ok(text.includes(tutorial.purpose));
   assert.doesNotMatch(tutorialHtml, /class="guide-question"/);
-  assert.match(text, new RegExp(`Last reviewed ${tutorial.last_reviewed}`));
+  assert.match(text, new RegExp(`Last reviewed ${formatHumanDate(tutorial.last_reviewed)}`));
   assert.ok(tutorialHtml.includes(`href="${tutorial.return_to_task.href}"`));
   assert.ok(tutorialHtml.includes('href="/guide/"'), "an article must link back to the guide home");
   for (const source of tutorial.sources) assert.ok(tutorialHtml.includes(`href="${source.href}"`));
@@ -449,7 +450,7 @@ test("every explanation and reference page stands on its own", () => {
       !/(after|once) you (have )?(finish|complet)/i.test(text),
       `${article.id} asks the reader to complete something first`,
     );
-    assert.match(text, new RegExp(`Last reviewed ${article.last_reviewed}`));
+    assert.match(text, new RegExp(`Last reviewed ${formatHumanDate(article.last_reviewed)}`));
     assert.ok(text.includes(article.purpose), `${article.id} does not show its outcome`);
   }
 });
@@ -599,9 +600,9 @@ test("an unchanged rebuild reproduces the same bytes", () => {
 });
 
 test("every review date on a page was recorded in a source", () => {
-  const recorded = new Set([home.last_reviewed, ...articles.map((article) => article.last_reviewed)]);
+  const recorded = new Set([home.last_reviewed, ...articles.map((article) => article.last_reviewed)].map((day) => formatHumanDate(day)));
   for (const [path, html] of documents) {
-    const dates = [...html.matchAll(/Last reviewed (\d{4}-\d{2}-\d{2})/g)].map((match) => match[1]);
+    const dates = [...html.matchAll(/Last reviewed ([A-Z][a-z]{2} \d{1,2}, \d{4})/g)].map((match) => match[1]);
     assert.ok(dates.length, `${path} shows no review date`);
     for (const date of dates) {
       assert.ok(recorded.has(date), `${path} shows a review date no source recorded: ${date}`);

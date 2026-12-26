@@ -115,7 +115,7 @@ test("A2: an ordinary two-date application range never renders a grid", () => {
   assert.doesNotMatch(html, CALENDAR_SECTION);
   assert.doesNotMatch(html, STYLESHEET);
   // The existing compact application range is preserved untouched.
-  assert.match(html, /Application window: 03\/02\/2026–03\/23\/2026/);
+  assert.match(html, /Application window: Mar 2, 2026 – Mar 23, 2026/);
   assert.deepEqual(detectNodePageCruft(html), []);
 });
 
@@ -190,7 +190,7 @@ test("A4: continuous filing never renders a grid even with a dense date bundle",
   assert.doesNotMatch(html, GRID);
   assert.doesNotMatch(html, CALENDAR_SECTION);
   // The explicit application range remains as the only presentation.
-  assert.match(html, /Application window: 03\/02\/2026–03\/23\/2026/);
+  assert.match(html, /Application window: Mar 2, 2026 – Mar 23, 2026/);
 });
 
 test("A4: rolling and until-expended filing labels are equally withheld", () => {

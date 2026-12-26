@@ -1,5 +1,6 @@
 import { materializeConsultations } from "./consultation_acquisition.mjs";
 import { consultationMatchesScope } from "./consultation_place_time.mjs";
+import { humanDateText } from "./human_date.mjs";
 
 export const CONSULTATION_DOCUMENT_SCHEMA = "cityscroll.consultation_document.v1";
 export const CONSULTATIONS_ROUTE = "/consultations/";
@@ -107,9 +108,7 @@ export function consultationHref(id, query = "") {
 
 function dateLabel(deadline) {
   if (!deadline?.value) return null;
-  const value = String(deadline.value);
-  const parsed = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  return parsed ? `${parsed[2]}/${parsed[3]}/${parsed[1]}` : value;
+  return humanDateText(deadline.value, { time: true });
 }
 
 function normalizeRecord(record) {

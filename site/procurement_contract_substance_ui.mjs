@@ -33,6 +33,7 @@ import {
 } from "./procurement_contract_service_geography.mjs";
 import { nearYouUrlFromScope } from "./scope_v0.mjs";
 import { renderNodeSection } from "./civic_document_chrome.mjs";
+import { humanDateText } from "./human_date.mjs";
 
 export const SUBSTANCE_SECTION_ID = "procurement-contract-substance";
 export const SUBSTANCE_HEADING_ID = "procurement-contract-substance-heading";
@@ -622,7 +623,7 @@ function pricingGroupHtml(pricing) {
     : "";
   let noSchedule = "";
   if (pricing.no_rate_schedule && !pricing.rate_rows.length) {
-    noSchedule = `<p class="substance-no-rate-schedule" data-substance-no-rate-schedule="not_located">No public rate schedule was located in the checked public sources${pricing.no_rate_schedule.observed_at ? ` as of ${esc(String(pricing.no_rate_schedule.observed_at).slice(0, 10))}` : ""}. This is a bounded search result, and does not establish that no rate schedule exists.</p>`;
+    noSchedule = `<p class="substance-no-rate-schedule" data-substance-no-rate-schedule="not_located">No public rate schedule was located in the checked public sources${pricing.no_rate_schedule.observed_at ? ` as of ${esc(humanDateText(String(pricing.no_rate_schedule.observed_at).slice(0, 10)))}` : ""}. This is a bounded search result, and does not establish that no rate schedule exists.</p>`;
   }
   const content = [totals, rates, noSchedule].filter(Boolean).join("");
   return content

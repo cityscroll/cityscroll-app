@@ -9,6 +9,7 @@
  */
 
 import { lifecyclePaymentRowsHTML } from "./payment_rows_ui.mjs";
+import { humanDateText } from "./human_date.mjs";
 
 export const PROCUREMENT_CONTRACT_LIFECYCLE_MATERIALIZATION_SCHEMA =
   "cityscroll.procurement_contract_lifecycle_materialization.v1";
@@ -397,7 +398,7 @@ export function renderProcurementPaymentEvidenceHtml(evidence, {
       ? `<div><dt>Source acquisition</dt><dd data-payment-acquisition-at="${esc(evidence.acquisition_observed_at)}">${esc(evidence.acquisition_observed_at)}</dd></div>`
       : "",
     evidence.payment_as_of
-      ? `<div><dt>Payment vintage</dt><dd data-payment-as-of="${esc(evidence.payment_as_of)}">${esc(evidence.payment_as_of)}</dd></div>`
+      ? `<div><dt>Payment vintage</dt><dd data-payment-as-of="${esc(evidence.payment_as_of)}">${esc(humanDateText(evidence.payment_as_of))}</dd></div>`
       : "",
     evidence.checkbook_search_href
       ? `<div><dt>Payment source</dt><dd><a href="${esc(evidence.checkbook_search_href)}" rel="noopener noreferrer">Open Checkbook for this contract</a></dd></div>`

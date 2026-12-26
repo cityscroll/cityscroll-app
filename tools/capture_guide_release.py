@@ -45,6 +45,7 @@ import re
 import subprocess
 import sys
 import threading
+from datetime import date
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
@@ -92,6 +93,12 @@ RECORD_ROUTE_PATTERNS = (
 )
 
 
+def worded_day(value):
+    """The guide page's spelling of a recorded ISO day, e.g. Dec 2, 2026."""
+    day = date.fromisoformat(value)
+    return f"{day:%b} {day.day}, {day.year}"
+
+
 def is_record_document(path: str) -> bool:
     return any(pattern.match(path) for pattern in RECORD_ROUTE_PATTERNS)
 
@@ -124,7 +131,7 @@ def derived_route_spec(article: dict) -> dict:
     expect_text = [
         article["title"],
         SECTION_AND_TYPE[article["type"]],
-        f"Last reviewed {article['last_reviewed']}",
+        f"Last reviewed {worded_day(article['last_reviewed'])}",
         article["return_to_task"]["label"],
     ]
     return {
@@ -700,7 +707,7 @@ def reference_reached_without_script(page: Page, base: str) -> dict:
             headerCells: document.querySelectorAll('main th[scope="col"]').length,
             namedRegions: [...document.querySelectorAll('main .guide-table')]
                 .every((node) => !!node.getAttribute('aria-label')),
-            reviewed: /Last reviewed \\d{4}-\\d{2}-\\d{2}/.test(document.querySelector('main').innerText),
+            reviewed: /Last reviewed [A-Z][a-z]{2} \\d{1,2}, \\d{4}/.test(document.querySelector('main').innerText),
             backToGuide: !!document.querySelector('main a[href="/guide/"]'),
         })"""
     )

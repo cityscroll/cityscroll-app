@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { renderProcurementDocument } from "../site/procurement_document.mjs";
+import { formatHumanDate } from "../site/human_date.mjs";
 import { contractAmountBand, groupAnalyticalContracts } from "../site/analytical_projection.mjs";
 import { projectProcurementFacts } from "../site/procurement_fact_projection.mjs";
 import { materializeProcurementSearchDocument } from "../site/procurement_search_producer.mjs";
@@ -273,7 +274,6 @@ test("A4 retains each original revision amount and registration date in the serv
     const html = renderProcurementDocument(family, [observation]);
     const renderedAmount = Number(expected.current_amount).toLocaleString("en-US");
     assert.match(html, new RegExp(`\\$${renderedAmount.replaceAll(",", "\\,")}`));
-    const [month, day, year] = expected.registration_date.split("/");
-    assert.match(html, new RegExp(`<dd>${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`));
+    assert.match(html, new RegExp(`<dd>${formatHumanDate(expected.registration_date)}`));
   }
 });

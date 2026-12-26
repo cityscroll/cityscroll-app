@@ -352,7 +352,7 @@ test("the parcel document renders provenance-stamped spine sections", () => {
   assert.match(html, /Owner of record: FIXTURE OWNER LLC/);
   assert.match(html, /data-parcel-spine-provenance="1"/);
   assert.match(html, /Showing the 1 most recent of 31 rows matched by exact BBL\./);
-  assert.match(html, /Source checked 2026-12-01\./);
+  assert.match(html, /Source checked Dec 1, 2026\./);
   assert.match(html, /href="https:\/\/data\.cityofnewyork\.us\/d\/3h2n-5cm9"/);
   assert.equal(renderComposedObjectDocument(view), html, "rendering is deterministic");
 });

@@ -17,6 +17,7 @@ import {
   councilCommitteeRolesForCommittee,
   landMatterJoinState,
 } from "./civic_institution_council_committees.mjs";
+import { formatHumanDateRange, humanDateText } from "./human_date.mjs";
 
 const clean = (value, max = 500) => String(value ?? "")
   .replace(/[\u0000-\u001f\u007f]/g, " ")
@@ -116,7 +117,7 @@ export function buildCommitteeDocumentView(graph = {}, people = {}, value, extra
 
 function periodMarkup(period) {
   const dates = period.start
-    ? ` · ${esc(period.start)}${period.end ? `–${esc(period.end)}` : ""}`
+    ? ` · ${esc(period.end ? formatHumanDateRange(period.start, period.end) : humanDateText(period.start))}`
     : "";
   return `${esc(period.role)}${dates}`;
 }

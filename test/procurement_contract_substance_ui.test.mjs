@@ -351,7 +351,7 @@ test("A3: totals without a rate schedule say so only when the bounded access rec
     serviceGeography: null,
   });
   const section = sectionHtml(renderContractSubstanceHtml(view));
-  assert.match(section, /No public rate schedule was located in the checked public sources as of 2026-09-18/);
+  assert.match(section, /No public rate schedule was located in the checked public sources as of Sep 18, 2026/);
   assert.match(section, /does not establish that no rate schedule exists/);
 
   // An account-gated pricing schedule never reads as "not located".

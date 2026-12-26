@@ -15,7 +15,7 @@
         "height": 900
       },
       "assertion": "Desktop collection renders the selected consultation scope with category, place, and lifecycle controls plus separate inspect and detail links.",
-      "render_sha256": "3b31453073c7a9b85dab5301fa321aa7754afe03d549d59713fe5452f1e2cb5b"
+      "render_sha256": "0ed4ce39db2a44513c06e216f63b09c33cea335fdcec40b3df37ab740cb95b18"
     },
     {
       "case": "consultations-desktop-detail",
@@ -26,7 +26,7 @@
         "height": 900
       },
       "assertion": "Desktop detail keeps the response destination separate from source details and provides a scoped return link.",
-      "render_sha256": "08dfaf760f264eff033aca652b352f0bde36a74ad54ba478f07ec62569943f9a"
+      "render_sha256": "8d035bd5a0995c8dcbaedd6045ae16b2d4449a149858c25dd3d9c9ad1d1a4f1d"
     },
     {
       "case": "consultations-narrow-touch",
@@ -59,7 +59,7 @@
         "height": 900
       },
       "assertion": "Keyboard path reaches the GET filter, native Inspect context disclosure, canonical detail link, and real response links without a submit action.",
-      "render_sha256": "be1a213de11e8c343f80e93db9f9d0469765fde566e97da03ca27af7ce22ce68"
+      "render_sha256": "2546f025b5be9e1e4d7b303ed021bdb98de0ebf792a6061ba7899a5b842d7f86"
     },
     {
       "case": "consultations-keyboard-detail",
@@ -70,7 +70,7 @@
         "height": 900
       },
       "assertion": "Keyboard detail path exposes a focus-target return attribute and preserves the dated scope.",
-      "render_sha256": "7bfc2c9fe85915db35daca19e5952b3fa7a4225ed8bcbf432513bf0ea712b012"
+      "render_sha256": "64d8cc90c9b01d0bca021be16018485e97da32a9989970bf4d28f39a278abfca"
     },
     {
       "case": "consultations-no-javascript",
@@ -81,7 +81,7 @@
         "height": 900
       },
       "assertion": "The static collection contains no script element and remains navigable through ordinary links and GET controls.",
-      "render_sha256": "3b31453073c7a9b85dab5301fa321aa7754afe03d549d59713fe5452f1e2cb5b"
+      "render_sha256": "0ed4ce39db2a44513c06e216f63b09c33cea335fdcec40b3df37ab740cb95b18"
     },
     {
       "case": "consultations-no-javascript-detail",
@@ -92,7 +92,7 @@
         "height": 900
       },
       "assertion": "The static detail contains no script element, has native source disclosure, and cannot post a form to a provider.",
-      "render_sha256": "08dfaf760f264eff033aca652b352f0bde36a74ad54ba478f07ec62569943f9a"
+      "render_sha256": "8d035bd5a0995c8dcbaedd6045ae16b2d4449a149858c25dd3d9c9ad1d1a4f1d"
     },
     {
       "case": "consultations-failed-detail-load",

@@ -4,6 +4,7 @@ import {
   buildDerivedFeatureRollup,
 } from "./derived_feature_rollup.mjs";
 import { renderGuideHelpLink } from "./guide_contextual_links.mjs";
+import { humanDateText } from "./human_date.mjs";
 
 /**
  * Civic Time Ledger — as-of filter for agency constellation pages.
@@ -521,7 +522,7 @@ export function renderCivicTimeLedgerPanel({
     ? `<p class="ctl-comparison" data-ctl-comparison>
         <strong>${escCivicTime(String(asOfCount ?? 0))}</strong> of
         <strong>${escCivicTime(String(nowCount ?? 0))}</strong> dated records on or before
-        <strong>${escCivicTime(day)}</strong>${arrived != null && arrived > 0
+        <strong>${escCivicTime(humanDateText(day))}</strong>${arrived != null && arrived > 0
           ? ` · ${escCivicTime(String(arrived))} later` : ""}
       </p>`
     : `<p class="ctl-comparison muted node-muted" data-ctl-comparison data-ctl-idle>
@@ -532,7 +533,7 @@ export function renderCivicTimeLedgerPanel({
     ? `<details class="ctl-arrived">
         <summary><span data-i18n="as_of_later_control">${escCivicTime(globalThis.window?.t?.("as_of_later_control") || "Later records")}</span> (${escCivicTime(String(summary.arrived_after.length))}${summary.arrived_after.length >= 40 ? "+" : ""})</summary>
         <ul class="node-record-list ctl-arrived-list">${summary.arrived_after.map((row) =>
-          `<li class="node-record"><div class="node-record-main">${escCivicTime(row.label || row.id)}</div><span class="muted node-muted">${escCivicTime(row.category_id || "")}${row.date ? ` · ${escCivicTime(row.date)}` : ""}</span></li>`).join("")}</ul>
+          `<li class="node-record"><div class="node-record-main">${escCivicTime(row.label || row.id)}</div><span class="muted node-muted">${escCivicTime(row.category_id || "")}${row.date ? ` · ${escCivicTime(humanDateText(row.date))}` : ""}</span></li>`).join("")}</ul>
       </details>`
     : "";
 

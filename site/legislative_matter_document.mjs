@@ -23,6 +23,7 @@ import {
   MATTER_APPEARANCES_ANCHOR,
   renderMatterAppearanceCalendar,
 } from "./legislative_matter_calendar.mjs";
+import { humanDateText } from "./human_date.mjs";
 
 export const LEGISLATIVE_MATTER_SCHEMA = "cityscroll.legislative_matter_document.v1";
 
@@ -391,7 +392,7 @@ function appearanceMarkup(appearance) {
     itemActionsMarkup(appearance),
   ].filter(Boolean).join("");
   return `<article class="matter-appearance" data-matter-appearance="${esc(appearance.event.event_id)}" data-request-id="${esc(appearance.request_id)}" data-notice-reference-count="${esc(String(appearance.notice_references.length))}">
-    <header class="matter-appearance-head"><p class="node-kicker">${esc(event.date || "Dated meeting")}</p><h3>${eventSource}</h3><p class="matter-appearance-links">${sourceList}</p>${repeatedNoticeNote(appearance)}</header>
+    <header class="matter-appearance-head"><p class="node-kicker">${esc(humanDateText(event.date) || "Dated meeting")}</p><h3>${eventSource}</h3><p class="matter-appearance-links">${sourceList}</p>${repeatedNoticeNote(appearance)}</header>
     <p class="matter-committee"><strong>Committee:</strong> ${committeeMarkup(appearance.committee)}</p>
     ${sections}
   </article>`;
@@ -425,7 +426,7 @@ function landProjectMarkup(view) {
   const lead = `<p class="matter-land-project">This matter is part of the land use project ${projectLink}.${esc(application)}</p>`;
   const companions = context.companions.filter((companion) => companion.href);
   const companionList = companions.length
-    ? `<p class="node-muted matter-land-companion-note">${esc(`${spelled(companions.length).charAt(0).toUpperCase()}${spelled(companions.length).slice(1)} other Council matter${companions.length === 1 ? "" : "s"} name${companions.length === 1 ? "s" : ""} the same project application.`)}</p><ul class="node-record-list matter-land-companion-list">${companions.map((companion) => `<li><a href="${esc(companion.href)}" data-council-land-companion="${esc(companion.matter_id)}">${esc(companion.label)}</a>${companion.when ? ` <span class="node-muted">${esc(companion.when)}</span>` : ""}</li>`).join("")}</ul>`
+    ? `<p class="node-muted matter-land-companion-note">${esc(`${spelled(companions.length).charAt(0).toUpperCase()}${spelled(companions.length).slice(1)} other Council matter${companions.length === 1 ? "" : "s"} name${companions.length === 1 ? "s" : ""} the same project application.`)}</p><ul class="node-record-list matter-land-companion-list">${companions.map((companion) => `<li><a href="${esc(companion.href)}" data-council-land-companion="${esc(companion.matter_id)}">${esc(companion.label)}</a>${companion.when ? ` <span class="node-muted">${esc(humanDateText(companion.when))}</span>` : ""}</li>`).join("")}</ul>`
     : `<p class="node-muted matter-land-companion-note">No other Council matter in this materialization names the same project application.</p>`;
   const limit = `<p class="node-muted matter-land-project-limit">The connection is the shared application number, not a match on the titles. A recorded hearing or layover is a step in the review, not a decision on the project.</p>`;
   return renderNodeSection({
@@ -483,10 +484,10 @@ function historyScopeMarkup(view) {
   const vintage = view.generated_at ? clean(view.generated_at, 80).slice(0, 10) : "";
   const held = `CityScroll holds ${spelled(count)} observed appearance${single ? "" : "s"} for this matter`;
   const dated = latest.event.date
-    ? `, ${single ? "dated" : "the most recent dated"} ${latest.event.date}`
+    ? `, ${single ? "dated" : "the most recent dated"} ${humanDateText(latest.event.date)}`
     : "";
   const source = vintage
-    ? ` ${single ? "It comes" : "They come"} from the Council meeting records materialized on ${vintage}.`
+    ? ` ${single ? "It comes" : "They come"} from the Council meeting records materialized on ${humanDateText(vintage)}.`
     : "";
   const incomplete = view.coverage_state === MATTER_COVERAGE_STATE.INCOMPLETE_HISTORY
     ? " This history is incomplete."
@@ -503,7 +504,7 @@ function historyScopeMarkup(view) {
 function labelRevisionItems(view) {
   return (Array.isArray(view.label_revisions) ? view.label_revisions : []).map((revision) => {
     const label = [revision.matter_file, revision.title].filter(Boolean).join(" — ");
-    const when = revision.observed_event_date ? ` when observed on ${revision.observed_event_date}` : "";
+    const when = revision.observed_event_date ? ` when observed on ${humanDateText(revision.observed_event_date)}` : "";
     return `Previously listed as ${label}${when}.`;
   });
 }
@@ -538,10 +539,10 @@ export function renderLegislativeMatterDocument(view, { currentHref = "", legalC
       view.matter_ref ? `Publisher identity ${view.matter_ref}.` : null,
       view.generation_id ? `Published generation ${view.generation_id}.` : null,
       view.land_project?.generated_at
-        ? `Land use project connections materialized at ${view.land_project.generated_at}.`
+        ? `Land use project connections materialized at ${humanDateText(view.land_project.generated_at)}.`
         : null,
       ...labelRevisionItems(view),
-      `Materialized at ${view.generated_at || "an unspecified source vintage"}.`,
+      `Materialized at ${humanDateText(view.generated_at) || "an unspecified source vintage"}.`,
     ].filter(Boolean),
     exportClass: "matter_provenance",
   });

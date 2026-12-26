@@ -28,7 +28,7 @@ test("A5: the base procurement document survives missing optional enrichment", a
     const html = renderProcurementDocument(fixture.object, fixture.observations, { lookups: {} });
     assert.match(html, /<h1>City Sanctuary Facility for Families with Children, Comfort Inn Sheepsheads Bay<\/h1>/);
     assert.match(html, /CT107120258801626/);
-    assert.match(html, /2023-10-11|2026-06-30/);
+    assert.match(html, /Oct 11, 2023|Jun 30, 2026/);
     assert.doesNotMatch(html, /procurement-opportunity-window|procurement-opportunity-month/);
   });
 });
