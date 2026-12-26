@@ -1958,9 +1958,11 @@ def _document_refresh_counts(summary_path: Path) -> dict[str, Any]:
     if not isinstance(summary, dict):
         return {}
 
-    def number(name: str) -> int | None:
-        value = summary.get(name)
+    def count(value: Any) -> int | None:
         return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+    def number(name: str) -> int | None:
+        return count(summary.get(name))
 
     counts: dict[str, Any] = {}
     for label, name in (
@@ -1972,8 +1974,13 @@ def _document_refresh_counts(summary_path: Path) -> dict[str, Any]:
         if number(name) is not None:
             counts[label] = number(name)
     reasons = summary.get("rows_left_unread_reasons")
-    if isinstance(reasons, dict) and reasons:
-        counts["documents_left_unread_reasons"] = {str(reason): count for reason, count in sorted(reasons.items())}
+    if isinstance(reasons, dict):
+        counted: dict[str, int] = {}
+        for reason, value in sorted(reasons.items()):
+            if (value_count := count(value)) is not None:
+                counted[str(reason)] = value_count
+        if counted:
+            counts["documents_left_unread_reasons"] = counted
     rows = [row for row in summary.get("reread_left") or [] if isinstance(row, dict)]
     if rows:
         lines = [

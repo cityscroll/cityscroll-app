@@ -412,11 +412,29 @@ class OptionalRefreshContractTest(unittest.TestCase):
         )
 
     def test_a_count_that_is_not_a_number_is_left_out(self) -> None:
-        self.document_summary = {**self._document_counts(), "rows_reread_from_cache": "49", "ocr_pages_run": None}
+        self.document_summary = {
+            **self._document_counts(),
+            "rows_reread_from_cache": "49",
+            "ocr_pages_run": None,
+            "rows_left_unread_reasons": {
+                "ocr_pending:ocr_not_run": 1,
+                "rules_version:not_fetched": "1",
+                "rules_version:extract_failed": True,
+            },
+        }
         metadata = self._refresh().metadata
         self.assertNotIn("documents_reread_from_cache", metadata)
         self.assertEqual(metadata["documents_reread_from_fetch"], 202)
+        self.assertEqual(metadata["documents_left_unread_reasons"], {"ocr_pending:ocr_not_run": 1})
         self.assertEqual(metadata["document_ocr_pages"], {"failed": 1, "deferred": 1234, "given_up": 0, "documents_pending": 31})
+
+    def test_reasons_with_no_numeric_count_are_left_out(self) -> None:
+        self.document_summary = {
+            **self._document_counts(),
+            "rows_left_unread_reasons": {"rules_version:not_fetched": "1", "ocr_pending:ocr_not_run": None},
+        }
+        metadata = self._refresh().metadata
+        self.assertNotIn("documents_left_unread_reasons", metadata)
 
     def test_a_gap_in_another_dataset_still_records_what_the_documents_read(self) -> None:
         self._refresh()
