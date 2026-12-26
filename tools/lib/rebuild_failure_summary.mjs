@@ -16,10 +16,27 @@ function listed(items, max = MAX_LISTED) {
   return `${items.slice(0, max).join(", ")} (+${items.length - max} more)`;
 }
 
+// Per-line matchers stay in helpers so each line is tested once, outside the
+// loops that call them.
+function isErrorHead(entry) {
+  return /^(\w*Error\b|Error \[)/.test(entry);
+}
+
+function mentionsError(entry) {
+  return /error/i.test(entry);
+}
+
+function withoutDuration(name) {
+  return name.replace(/\s*\([\d.]+m?s\)\s*$/, "");
+}
+
+function shortGateReason(reason) {
+  return reason.replace(/^check gates failed:\s*/, "check gates: ");
+}
+
 function firstErrorLine(tail, root) {
   const lines = String(tail || "").split("\n").map((line) => line.trim()).filter(Boolean);
-  const line = lines.find((entry) => /^(\w*Error\b|Error \[)/.test(entry))
-    || lines.find((entry) => /error/i.test(entry)) || lines.at(-1) || "";
+  const line = lines.find(isErrorHead) || lines.find(mentionsError) || lines.at(-1) || "";
   const local = root ? line.split(`${root}/`).join("") : line;
   return local.length > 160 ? `${local.slice(0, 157)}...` : local;
 }
@@ -28,8 +45,8 @@ function failingTests(summary) {
   const names = [];
   for (const raw of String(summary || "").split("\n")) {
     const line = raw.trim();
-    if (!line.startsWith("✖ ") || /failing tests:/.test(line)) continue;
-    const name = line.slice(2).replace(/\s*\([\d.]+m?s\)\s*$/, "");
+    if (!line.startsWith("✖ ") || line.includes("failing tests:")) continue;
+    const name = withoutDuration(line.slice(2));
     if (!names.includes(name)) names.push(name);
   }
   return names;
@@ -67,7 +84,7 @@ export function summarizeRebuildFailure(rebuild, refreshes = [], options = {}) {
   for (const family of failedFamilies) {
     const tests = failingTests(family.failure_summary);
     const detail = family.reason
-      ? family.reason.replace(/^check gates failed:\s*/, "check gates: ")
+      ? shortGateReason(family.reason)
       : tests.length ? `tests: ${listed(tests, MAX_TESTS)}` : `exit ${family.exit_code ?? "unknown"}`;
     lines.push(`Gate ${family.family} failed: ${detail}`);
   }
