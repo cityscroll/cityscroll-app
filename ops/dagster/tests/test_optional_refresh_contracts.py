@@ -393,13 +393,13 @@ class OptionalRefreshContractTest(unittest.TestCase):
         ))
 
     def test_a_long_list_of_rows_left_unread_is_cut_and_says_how_many_it_left_out(self) -> None:
-        self.document_summary = self._document_counts(left=assets.DOCUMENT_ROWS_LISTED + 5)
+        self.document_summary = self._document_counts(left=45)
         metadata = self._refresh().metadata
         lines = metadata["documents_left_unread_rows"].splitlines()
-        self.assertEqual(len(lines), assets.DOCUMENT_ROWS_LISTED + 1)
+        self.assertEqual(len(lines), 41)
         self.assertEqual(lines[0], "39293/256122124 rules_version:extract_failed")
         self.assertEqual(lines[-1], "and 5 more")
-        self.assertEqual(metadata["documents_left_unread"], assets.DOCUMENT_ROWS_LISTED + 5)
+        self.assertEqual(metadata["documents_left_unread"], 45)
 
     def test_a_summary_without_the_counts_records_none(self) -> None:
         # A refresh in which the documents were not due writes no summary, and

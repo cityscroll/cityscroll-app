@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: cityscroll-dagster
+Version: 0.1.0
+Summary: Dagster asset-based orchestration for CityScroll civic data cohorts, DuckDB warehouse refresh, and R2 data-plane publication.
+Requires-Python: >=3.11
+Requires-Dist: dagster>=1.9.0
+Requires-Dist: dagster-webserver>=1.9.0
