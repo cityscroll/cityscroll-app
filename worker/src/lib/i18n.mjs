@@ -193,13 +193,12 @@ const EMAIL_STRINGS = {
  */
 export function emailT(lang, key, vars) {
   const dict = EMAIL_STRINGS[lang] || EMAIL_STRINGS.en;
-  let str = dict[key] !== undefined ? dict[key] : (EMAIL_STRINGS.en[key] !== undefined ? EMAIL_STRINGS.en[key] : key);
-  if (vars) {
-    for (const [k, v] of Object.entries(vars)) {
-      str = str.replace(new RegExp("\\{" + k + "\\}", "g"), String(v == null ? "" : v));
-    }
-  }
-  return str;
+  const str = dict[key] !== undefined ? dict[key] : (EMAIL_STRINGS.en[key] !== undefined ? EMAIL_STRINGS.en[key] : key);
+  if (!vars) return str;
+  // One pass over the template; a {name} without a supplied value stays as written.
+  return str.replace(/\{(\w+)\}/g, (match, name) => (
+    Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name] == null ? "" : vars[name]) : match
+  ));
 }
 
 export { EMAIL_STRINGS };

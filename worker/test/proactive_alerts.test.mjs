@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { runAlerts } from "../src/alerts.mjs";
+import { withPinnedClock } from "../../test/helpers/test_clock.mjs";
 
 function kv(map = {}) {
   return {
@@ -16,7 +17,7 @@ function kv(map = {}) {
   };
 }
 
-test("runAlerts matches checkbook warning_date and sends email containing forecast", async () => {
+test("runAlerts matches checkbook warning_date and sends email containing forecast", () => withPinnedClock("2026-09-14T12:00:00.000Z", async () => {
   const sentEmails = [];
   
   const originalFetch = globalThis.fetch;
@@ -137,4 +138,4 @@ test("runAlerts matches checkbook warning_date and sends email containing foreca
   globalThis.fetch = originalFetch; // restore
 
   assert.equal(sentEmails.length, 0); // No email sent!
-});
+}));
