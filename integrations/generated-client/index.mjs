@@ -35,6 +35,8 @@ import schema16Input from "./schemas/rules_browse.input.schema.json" with { type
 import schema16Output from "./schemas/rules_browse.output.schema.json" with { type: "json" };
 import schema17Input from "./schemas/exams_browse.input.schema.json" with { type: "json" };
 import schema17Output from "./schemas/exams_browse.output.schema.json" with { type: "json" };
+import schema18Input from "./schemas/procurement_oversight_get.input.schema.json" with { type: "json" };
+import schema18Output from "./schemas/procurement_oversight_get.output.schema.json" with { type: "json" };
 import manifest from "./manifest.json" with { type: "json" };
 
 const SCHEMAS = new Map([
@@ -56,6 +58,7 @@ const SCHEMAS = new Map([
   ["meetings.browse@1", { input: schema15Input, output: schema15Output }],
   ["rules.browse@1", { input: schema16Input, output: schema16Output }],
   ["exams.browse@1", { input: schema17Input, output: schema17Output }],
+  ["procurement.oversight.get@1", { input: schema18Input, output: schema18Output }],
 ]);
 const OPERATIONS = new Map(manifest.capabilities.map((operation) => [operation.reference, operation]));
 
@@ -210,6 +213,10 @@ export class IntegrationClient {
 
   async examsBrowse(input) {
     return this.#invoke("exams.browse@1", input);
+  }
+
+  async procurementOversightGet(input) {
+    return this.#invoke("procurement.oversight.get@1", input);
   }
 
   async #invoke(reference, input) {

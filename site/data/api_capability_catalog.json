@@ -3055,6 +3055,170 @@
           ]
         }
       ]
+    },
+    {
+      "reference": "procurement.oversight.get@1",
+      "id": "procurement.oversight.get",
+      "version": "1.0.0",
+      "title": "Procurement Oversight Get",
+      "description": "Read six procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; and Comptroller audit recommendations left unresolved, disagreed with or not addressed. Omit indicator for every headline; name one for its detail. Counts are whole numbers; dollar amounts and shares are exact decimal strings. Indicators describe population patterns, carry the source's scope note, and name no party.",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-static-read-model",
+        "machineFanOut": "one-materialized-model"
+      },
+      "input_schema": "cityscroll.capability.procurement_oversight_get.input.v1",
+      "input_contract": {
+        "schema": "cityscroll.capability.procurement_oversight_get.input.v1",
+        "indicators": [
+          "purchase_order_threshold_bunching",
+          "sub_vendor_reporting",
+          "renewal_chains",
+          "capital_project_overruns",
+          "vendor_exclusion_overlaps",
+          "audit_recommendation_accountability"
+        ],
+        "filters": {
+          "indicator": "exact indicator id; omit it for the headline figures of every indicator, name one for that indicator with its detail"
+        },
+        "limits": {
+          "indicatorMaximumLength": 64,
+          "maximumIndicators": 6,
+          "maximumResponseBytes": 57344
+        }
+      },
+      "output_schema": "cityscroll.capability.procurement_oversight_get.output.v1",
+      "output_contract": {
+        "schema": "cityscroll.capability.procurement_oversight_get.output.v1",
+        "fields": [
+          "capability_reference",
+          "availability",
+          "indicator",
+          "indicators",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "availability": [
+          "complete",
+          "unavailable"
+        ],
+        "evidentiaryStatuses": [
+          "screening_indicator",
+          "candidate"
+        ],
+        "representations": [
+          {
+            "id": "json",
+            "mediaType": "application/json",
+            "projection": "bounded oversight indicators with evidentiary status, vintage and source digests"
+          },
+          {
+            "id": "text-summary",
+            "mediaType": "text/plain",
+            "projection": "one headline sentence and scope note per indicator"
+          }
+        ],
+        "recordStates": "every indicator is measured over a whole published population and carries the source's scope note; counts are whole numbers and dollar amounts and shares are exact decimal strings; vendor_exclusion_overlaps keeps evidentiary_status candidate on every count because no identifier confirms a name match; renewal_chains publishes its stated links as a lower bound and counts renewals it could not link; detail is present only when one indicator is requested"
+      },
+      "bounds": {
+        "input": {
+          "indicatorMaximumLength": 64,
+          "maximumIndicators": 6,
+          "maximumResponseBytes": 57344
+        },
+        "output": {
+          "maximumIndicators": 6,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {},
+          "output": {
+            "availability": "complete",
+            "indicator": null,
+            "coverage": {
+              "returned": 6,
+              "population_basis": "full_population_receipt"
+            }
+          }
+        },
+        {
+          "input": {
+            "indicator": "vendor_exclusion_overlaps"
+          },
+          "output": {
+            "availability": "complete",
+            "indicator": "vendor_exclusion_overlaps",
+            "evidentiary_status": "candidate"
+          }
+        }
+      ],
+      "provenance": {
+        "readModel": "site/data/procurement_oversight_indicators.json",
+        "identity": "indicator.id",
+        "sourceObservation": "indicator.source.receipt_schema and indicator.source.receipt_sha256, the content digest of the full-population receipt the summary was read from",
+        "coverage": "six declared indicators; the read model is accepted only when every summary reconciles with itself"
+      },
+      "freshness": {
+        "owner": "committed procurement oversight read model",
+        "projection": "freshness.as_of is the day the summaries were pinned; indicator.vintage names the fiscal years, reporting periods or register day each one measures"
+      },
+      "provider": {
+        "id": "worker-static.procurement-oversight.get",
+        "module": "worker/src/procurement_oversight.mjs",
+        "export": "workerProcurementOversight",
+        "store": "committed procurement oversight read model",
+        "readModel": "cityscroll.procurement_oversight_indicators.v1"
+      },
+      "transports": [
+        {
+          "id": "worker-http.procurement-oversight@1",
+          "module": "worker/src/procurement_oversight.mjs",
+          "kind": "http-route",
+          "route": "GET /procurement/oversight",
+          "surface": "Procurement oversight indicators",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "bounded oversight indicators with evidentiary status, vintage and source digests"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "one headline sentence and scope note per indicator"
+            }
+          ]
+        },
+        {
+          "id": "mcp.get_procurement_oversight@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "get_procurement_oversight",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "bounded oversight indicators with evidentiary status, vintage and source digests"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "one headline sentence and scope note per indicator"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

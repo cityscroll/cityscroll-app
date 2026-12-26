@@ -777,6 +777,30 @@
       "canonical_link_fields": [],
       "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
       "evidence_class": "local_contract"
+    },
+    {
+      "schema": "cityscroll.integration_recipe.v1",
+      "id": "procurement.capability-recipe",
+      "family": "procurement",
+      "capability_reference": "procurement.oversight.get@1",
+      "method": "procurementOversightGet",
+      "input": {},
+      "bounded_output": {
+        "availability": "complete",
+        "indicator": null,
+        "coverage": {
+          "returned": 6,
+          "population_basis": "full_population_receipt"
+        }
+      },
+      "output_schema": "schemas/procurement_oversight_get.output.schema.json",
+      "availability": [
+        "complete",
+        "unavailable"
+      ],
+      "canonical_link_fields": [],
+      "canonical_link_policy": "Validated responses are returned without projection; canonical links remain in their public response fields.",
+      "evidence_class": "local_contract"
     }
   ],
   "unsupported_question": {

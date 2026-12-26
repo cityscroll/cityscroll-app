@@ -1,0 +1,151 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+
+import {
+  PROCUREMENT_OVERSIGHT_CAPABILITY,
+  PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE,
+  PROCUREMENT_OVERSIGHT_PROVIDER_ID,
+  executeProcurementOversight,
+  formatProcurementOversightText,
+} from "../../capabilities/procurement_oversight.mjs";
+import { PROCUREMENT_OVERSIGHT_INDICATORS } from "../../capabilities/procurement_oversight_projection.mjs";
+import { MCP_PUBLIC_CAPABILITY_TOOL_BINDINGS, MCP_TOOLS } from "../../capabilities/mcp_tool_declarations.mjs";
+import { RESEARCH_RESPONSE_MAX_BYTES, researchResponseBytes } from "../../capabilities/research_response_limits.mjs";
+import { handleMcp } from "../src/mcp.mjs";
+import {
+  PROCUREMENT_OVERSIGHT_HTTP_ADAPTER,
+  handleProcurementOversight,
+  mcpProcurementOversightInput,
+  workerProcurementOversight,
+} from "../src/procurement_oversight.mjs";
+import worker from "../src/worker.mjs";
+
+const COMMITTED = JSON.parse(readFileSync(new URL("../../site/data/procurement_oversight_indicators.json", import.meta.url), "utf8"));
+const ORIGIN = "https://api.cityscroll.org";
+
+function get(path, headers = {}) {
+  return new Request(`${ORIGIN}${path}`, { method: "GET", headers });
+}
+
+async function callTool(args, env = {}) {
+  const response = await handleMcp(new Request(`${ORIGIN}/mcp`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "CF-Connecting-IP": "203.0.113.71" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_procurement_oversight", arguments: args } }),
+  }), env);
+  return (await response.json()).result;
+}
+
+async function quietly(run) {
+  const original = console.error;
+  console.error = () => {};
+  try { return await run(); } finally { console.error = original; }
+}
+
+test("the HTTP adapter and provider are the ones the capability registers", () => {
+  const registered = PROCUREMENT_OVERSIGHT_CAPABILITY.adapters.find(({ kind }) => kind === "http-route");
+  assert.equal(PROCUREMENT_OVERSIGHT_HTTP_ADAPTER.id, registered.id);
+  assert.equal(PROCUREMENT_OVERSIGHT_HTTP_ADAPTER.route, registered.route);
+  assert.equal(PROCUREMENT_OVERSIGHT_HTTP_ADAPTER.capabilityReference, PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE);
+  const provider = workerProcurementOversight({});
+  assert.equal(provider.providerId, PROCUREMENT_OVERSIGHT_PROVIDER_ID);
+  assert.equal(provider.providerId, PROCUREMENT_OVERSIGHT_CAPABILITY.provider.id);
+});
+
+test("GET /procurement/oversight answers every indicator from the committed read model", async () => {
+  const response = await handleProcurementOversight(get("/procurement/oversight"), {});
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type"), /^application\/json/);
+  assert.match(response.headers.get("cache-control"), /public/);
+  assert.equal(response.headers.get("access-control-allow-origin"), "*");
+  const body = await response.json();
+  assert.deepEqual(body, await executeProcurementOversight(workerProcurementOversight({}), {}));
+  assert.deepEqual(body.indicators.map(({ id }) => id), [...PROCUREMENT_OVERSIGHT_INDICATORS]);
+  assert.equal(body.freshness.as_of, COMMITTED.generated_at);
+  for (const indicator of body.indicators) {
+    assert.equal(indicator.source.receipt_sha256, COMMITTED.summaries[indicator.id].source_receipt.sha256);
+  }
+});
+
+test("the Worker routes the path, and one indicator returns its detail", async () => {
+  const response = await worker.fetch(get("/procurement/oversight?indicator=vendor_exclusion_overlaps"), {}, { waitUntil() {} });
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.capability_reference, PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE);
+  assert.equal(body.indicator, "vendor_exclusion_overlaps");
+  assert.equal(body.indicators.length, 1);
+  assert.equal(body.indicators[0].evidence.evidentiary_status, "candidate");
+  assert.ok(body.indicators[0].detail.candidate_pairs_by_register_and_match.every((row) => row.evidentiary_status === "candidate"));
+});
+
+test("the text representation is negotiated by query or Accept", async () => {
+  for (const request of [get("/procurement/oversight?format=text"), get("/procurement/oversight", { accept: "text/plain" })]) {
+    const response = await handleProcurementOversight(request, {});
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("content-type"), /^text\/plain/);
+    assert.equal(await response.text(), formatProcurementOversightText(await executeProcurementOversight(workerProcurementOversight({}), {})));
+  }
+});
+
+test("an unknown indicator, a wrong method and an unreadable model each get their own status", async () => {
+  const invalid = await handleProcurementOversight(get("/procurement/oversight?indicator=bid_rigging"), {});
+  assert.equal(invalid.status, 400);
+  assert.deepEqual(await invalid.json(), { ok: false, reason: "invalid-request", field: "indicator", accepted: [...PROCUREMENT_OVERSIGHT_INDICATORS] });
+
+  const post = await handleProcurementOversight(new Request(`${ORIGIN}/procurement/oversight`, { method: "POST" }), {});
+  assert.equal(post.status, 405);
+  const preflight = await handleProcurementOversight(new Request(`${ORIGIN}/procurement/oversight`, { method: "OPTIONS" }), {});
+  assert.equal(preflight.status, 204);
+
+  const broken = structuredClone(COMMITTED);
+  broken.summaries.renewal_chains.summary.after_window.renewals_stated += 1;
+  const unavailable = await quietly(() => handleProcurementOversight(get("/procurement/oversight"), { PROCUREMENT_OVERSIGHT_READ_MODEL: broken }));
+  assert.equal(unavailable.status, 503);
+  assert.equal(unavailable.headers.get("cache-control"), "no-store");
+  assert.equal((await unavailable.json()).availability, "unavailable");
+});
+
+test("an injected read model replaces the committed one for the provider", async () => {
+  const later = structuredClone(COMMITTED);
+  later.generated_at = "2027-01-15";
+  const result = await executeProcurementOversight(workerProcurementOversight({ PROCUREMENT_OVERSIGHT_READ_MODEL: later }), {});
+  assert.equal(result.freshness.as_of, "2027-01-15");
+  const overridden = await executeProcurementOversight(workerProcurementOversight({ PROCUREMENT_OVERSIGHT_READ_MODEL: later }, COMMITTED), {});
+  assert.equal(overridden.freshness.as_of, COMMITTED.generated_at);
+});
+
+test("the MCP tool is a registered public read with a closed input schema", () => {
+  const tool = MCP_TOOLS.find(({ name }) => name === "get_procurement_oversight");
+  assert.ok(tool);
+  assert.deepEqual(tool.annotations, { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
+  assert.equal(tool.inputSchema.additionalProperties, false);
+  assert.deepEqual(tool.inputSchema.properties.indicator.enum, [...PROCUREMENT_OVERSIGHT_INDICATORS]);
+  assert.equal(tool.outputSchema.additionalProperties, false);
+  assert.deepEqual(tool.outputSchema.required, PROCUREMENT_OVERSIGHT_CAPABILITY.output.fields);
+  const binding = MCP_PUBLIC_CAPABILITY_TOOL_BINDINGS.find(({ name }) => name === "get_procurement_oversight");
+  assert.equal(binding.capabilityReference, PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE);
+  assert.equal(binding.operationClass, "read");
+  assert.equal(binding.adapterId, PROCUREMENT_OVERSIGHT_CAPABILITY.adapters.find(({ kind }) => kind === "mcp-tool").id);
+});
+
+test("tools/call returns the same answer as the provider, inside the research response budget", async () => {
+  for (const args of [{}, ...PROCUREMENT_OVERSIGHT_INDICATORS.map((indicator) => ({ indicator }))]) {
+    const result = await callTool(args);
+    assert.notEqual(result.isError, true, JSON.stringify(args));
+    assert.deepEqual(result.structuredContent, await executeProcurementOversight(workerProcurementOversight({}), mcpProcurementOversightInput(args)));
+    assert.equal(result.content[0].text, formatProcurementOversightText(result.structuredContent));
+    assert.ok(researchResponseBytes(result) <= RESEARCH_RESPONSE_MAX_BYTES, JSON.stringify(args));
+  }
+});
+
+test("tools/call refuses an unknown indicator or field instead of answering something else", async () => {
+  const unknown = await callTool({ indicator: "bid_rigging" });
+  assert.equal(unknown.isError, true);
+  assert.match(unknown.content[0].text, /indicator must be one of/);
+  const extra = await callTool({ vendor: "Example Vendor" });
+  assert.equal(extra.isError, true);
+  assert.match(extra.content[0].text, /does not accept field: vendor/);
+  assert.throws(() => mcpProcurementOversightInput({ agency: "Example" }), /does not accept field: agency/);
+  assert.deepEqual(mcpProcurementOversightInput({ indicator: " renewal_chains ", identifier_limit: 10 }), { indicator: "renewal_chains" });
+});

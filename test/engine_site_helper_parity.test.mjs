@@ -23,6 +23,8 @@ import * as engineAnalytical from "../capabilities/analytical_projection.mjs";
 import * as siteAnalytical from "../site/analytical_projection.mjs";
 import * as engineContractsProjection from "../capabilities/contracts_analysis_projection.mjs";
 import * as siteContractsProjection from "../site/contracts_analysis_projection.mjs";
+import * as engineOversight from "../capabilities/procurement_oversight_projection.mjs";
+import * as siteOversight from "../site/procurement_oversight_projection.mjs";
 import * as engineDetailIndex from "../capabilities/procurement_detail_index.mjs";
 import * as siteDetailIndex from "../site/procurement_detail_index.mjs";
 import * as engineBrowseRead from "../capabilities/procurement_browse_capability_read.mjs";
@@ -38,6 +40,7 @@ const BROWSER_SAFE_SITE_MODULES = [
   "site/meeting_process_profile.mjs",
   "site/analytical_projection.mjs",
   "site/procurement_browse_capability_index.mjs",
+  "site/procurement_oversight_projection.mjs",
 ];
 
 function meetingRow(id, schedule, extra = {}) {
@@ -488,4 +491,37 @@ test("procurementBrowseCapabilityEntryMatches folds vendor punctuation and posse
     assert.equal(engineRes, expected, `engine mismatch for ${entryVendor} vs ${queryVendor}`);
     assert.equal(siteRes, expected, `site mismatch for ${entryVendor} vs ${queryVendor}`);
   }
+});
+
+test("procurement oversight projection is identical in engine and site", () => {
+  // The module has no imports, so the two copies are kept byte-identical.
+  assert.equal(
+    readFileSync(join(root, "site/procurement_oversight_projection.mjs"), "utf8"),
+    readFileSync(join(root, "capabilities/procurement_oversight_projection.mjs"), "utf8"),
+  );
+  assert.deepEqual(Object.keys(siteOversight).sort(), Object.keys(engineOversight).sort());
+  assert.deepEqual(siteOversight.PROCUREMENT_OVERSIGHT_INDICATORS, engineOversight.PROCUREMENT_OVERSIGHT_INDICATORS);
+  assert.deepEqual(siteOversight.PROCUREMENT_OVERSIGHT_SOURCES, engineOversight.PROCUREMENT_OVERSIGHT_SOURCES);
+
+  const model = JSON.parse(readFileSync(join(root, "site", engineOversight.PROCUREMENT_OVERSIGHT_URL), "utf8"));
+  const inputs = [{}, ...engineOversight.PROCUREMENT_OVERSIGHT_INDICATORS.map((indicator) => ({ indicator }))];
+  for (const input of inputs) {
+    const engineResult = engineOversight.projectProcurementOversight(model, input);
+    const siteResult = siteOversight.projectProcurementOversight(model, input);
+    assert.deepEqual(siteResult, engineResult, `projection diverged for ${JSON.stringify(input)}`);
+    assert.equal(JSON.stringify(siteResult), JSON.stringify(engineResult));
+    assert.deepEqual(
+      siteResult.indicators.map(siteOversight.procurementOversightHeadline),
+      engineResult.indicators.map(engineOversight.procurementOversightHeadline),
+    );
+  }
+
+  // Both copies refuse the same unreconciled read model for the same reason.
+  const broken = structuredClone(model);
+  broken.summaries.vendor_exclusion_overlaps.summary.cross_check_summary.total_pairs += 1;
+  const refusal = (projection) => {
+    try { projection.validateProcurementOversightDocument(broken); return null; } catch (error) { return error.message; }
+  };
+  assert.ok(refusal(engineOversight));
+  assert.equal(refusal(siteOversight), refusal(engineOversight));
 });

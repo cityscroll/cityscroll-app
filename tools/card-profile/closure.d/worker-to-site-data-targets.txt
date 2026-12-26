@@ -18,6 +18,7 @@ site/data/money_default_open.json
 site/data/money_resident_snapshot.json
 site/data/ontology_inventory_baseline.json
 site/data/performance-classification-manifest.v1.json
+site/data/procurement_oversight_indicators.json
 site/data/procurement_plan_index.json
 site/data/regulatory_agenda.json
 site/data/rule_versions.json

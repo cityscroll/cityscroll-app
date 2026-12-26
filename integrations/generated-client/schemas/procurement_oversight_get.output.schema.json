@@ -1,0 +1,158 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capability_reference",
+    "availability",
+    "indicator",
+    "indicators",
+    "coverage",
+    "freshness",
+    "error"
+  ],
+  "properties": {
+    "capability_reference": {
+      "type": "string",
+      "const": "procurement.oversight.get@1"
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "unavailable"
+      ]
+    },
+    "indicator": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "purchase_order_threshold_bunching",
+        "sub_vendor_reporting",
+        "renewal_chains",
+        "capital_project_overruns",
+        "vendor_exclusion_overlaps",
+        "audit_recommendation_accountability",
+        null
+      ]
+    },
+    "indicators": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "evidence",
+          "vintage",
+          "figures",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "purchase_order_threshold_bunching",
+              "sub_vendor_reporting",
+              "renewal_chains",
+              "capital_project_overruns",
+              "vendor_exclusion_overlaps",
+              "audit_recommendation_accountability"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "basis",
+              "classification",
+              "evidentiary_status",
+              "scope_note"
+            ],
+            "properties": {
+              "basis": {
+                "type": "string",
+                "const": "full_population_receipt"
+              },
+              "classification": {
+                "type": "string",
+                "const": "measured"
+              },
+              "evidentiary_status": {
+                "type": "string",
+                "enum": [
+                  "screening_indicator",
+                  "candidate"
+                ]
+              },
+              "scope_note": {
+                "type": "string"
+              }
+            }
+          },
+          "vintage": {
+            "type": "object"
+          },
+          "figures": {
+            "type": "object"
+          },
+          "detail": {
+            "type": "object"
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "publisher",
+              "summary_schema",
+              "receipt_schema",
+              "receipt_sha256"
+            ],
+            "properties": {
+              "publisher": {
+                "type": "string"
+              },
+              "summary_schema": {
+                "type": "string"
+              },
+              "receipt_schema": {
+                "type": "string"
+              },
+              "receipt_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "freshness": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

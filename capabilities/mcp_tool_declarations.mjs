@@ -57,6 +57,17 @@ import {
   CONTRACTS_ANALYSIS_PROVIDER_ID,
 } from "./contracts_analysis.mjs";
 import {
+  PROCUREMENT_OVERSIGHT_AVAILABILITY,
+  PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE,
+  PROCUREMENT_OVERSIGHT_LIMITS,
+  PROCUREMENT_OVERSIGHT_PROVIDER_ID,
+  PROCUREMENT_OVERSIGHT_REPRESENTATIONS,
+} from "./procurement_oversight.mjs";
+import {
+  PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES,
+  PROCUREMENT_OVERSIGHT_INDICATORS,
+} from "./procurement_oversight_projection.mjs";
+import {
   PEOPLE_GET_CAPABILITY_REFERENCE,
   PEOPLE_GET_LIMITS,
   PEOPLE_GET_PROVIDER_ID,
@@ -220,6 +231,7 @@ export const MCP_CONTRACTS_ANALYSIS_ADAPTER = Object.freeze({
   surface: "MCP",
 });
 
+export const MCP_PROCUREMENT_OVERSIGHT_ADAPTER = Object.freeze({ id: "mcp.get_procurement_oversight@1", capabilityReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, providerId: PROCUREMENT_OVERSIGHT_PROVIDER_ID, route: "POST /mcp", tool: "get_procurement_oversight", surface: "MCP", representations: PROCUREMENT_OVERSIGHT_REPRESENTATIONS });
 export const MCP_PEOPLE_GET_ADAPTER = Object.freeze({ id: "mcp.get_person_or_organization@1", capabilityReference: PEOPLE_GET_CAPABILITY_REFERENCE, providerId: PEOPLE_GET_PROVIDER_ID, route: "POST /mcp", tool: "get_person_or_organization", surface: "MCP" });
 export const MCP_ORGANIZATIONS_BROWSE_ADAPTER = Object.freeze({ id: "mcp.browse_organizations@1", capabilityReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, providerId: ORGANIZATIONS_BROWSE_PROVIDER_ID, route: "POST /mcp", tool: "browse_organizations", surface: "MCP" });
 export const MCP_MEETING_GET_ADAPTER = Object.freeze({ id: "mcp.get_meeting@1", capabilityReference: MEETING_GET_CAPABILITY_REFERENCE, providerId: MEETING_GET_PROVIDER_ID, route: "POST /mcp", tool: "get_meeting", surface: "MCP", representations: MEETING_GET_REPRESENTATIONS });
@@ -381,6 +393,52 @@ const EXAMS_BROWSE_OUTPUT_SCHEMA = Object.freeze({
     pagination: { type: ["object", "null"] },
     filters: { type: ["object", "null"] },
     source_check: { type: ["object", "null"] },
+    coverage: { type: ["object", "null"] },
+    freshness: { type: ["object", "null"] },
+    error: { type: ["string", "null"] },
+  },
+});
+const PROCUREMENT_OVERSIGHT_OUTPUT_SCHEMA = Object.freeze({
+  type: "object", additionalProperties: false,
+  required: ["capability_reference", "availability", "indicator", "indicators", "coverage", "freshness", "error"],
+  properties: {
+    capability_reference: { type: "string", const: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE },
+    availability: { type: "string", enum: [...PROCUREMENT_OVERSIGHT_AVAILABILITY] },
+    indicator: { type: ["string", "null"], enum: [...PROCUREMENT_OVERSIGHT_INDICATORS, null] },
+    indicators: {
+      type: ["array", "null"], maxItems: PROCUREMENT_OVERSIGHT_LIMITS.maximumIndicators,
+      items: {
+        type: "object", additionalProperties: false,
+        required: ["id", "title", "evidence", "vintage", "figures", "source"],
+        properties: {
+          id: { type: "string", enum: [...PROCUREMENT_OVERSIGHT_INDICATORS] },
+          title: { type: "string" },
+          evidence: {
+            type: "object", additionalProperties: false,
+            required: ["basis", "classification", "evidentiary_status", "scope_note"],
+            properties: {
+              basis: { type: "string", const: "full_population_receipt" },
+              classification: { type: "string", const: "measured" },
+              evidentiary_status: { type: "string", enum: [...PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES] },
+              scope_note: { type: "string" },
+            },
+          },
+          vintage: { type: "object" },
+          figures: { type: "object" },
+          detail: { type: "object" },
+          source: {
+            type: "object", additionalProperties: false,
+            required: ["publisher", "summary_schema", "receipt_schema", "receipt_sha256"],
+            properties: {
+              publisher: { type: "string" },
+              summary_schema: { type: "string" },
+              receipt_schema: { type: "string" },
+              receipt_sha256: { type: "string", pattern: "^[0-9a-f]{64}$" },
+            },
+          },
+        },
+      },
+    },
     coverage: { type: ["object", "null"] },
     freshness: { type: ["object", "null"] },
     error: { type: ["string", "null"] },
@@ -673,6 +731,18 @@ const MCP_REGISTERED_AND_PILOT_TOOLS = [
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   },
   {
+    name: "get_procurement_oversight",
+    description: "Read six procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; and Comptroller audit recommendations left unresolved, disagreed with or not addressed. Omit indicator for every headline; name one for its detail. Counts are whole numbers; dollar amounts and shares are exact decimal strings. Indicators describe population patterns, carry the source's scope note, and name no party.",
+    inputSchema: {
+      type: "object", additionalProperties: false,
+      properties: {
+        indicator: { type: "string", enum: [...PROCUREMENT_OVERSIGHT_INDICATORS], description: "One indicator id, returned with its detail. Omit for the headline figures of all six." },
+      },
+    },
+    outputSchema: PROCUREMENT_OVERSIGHT_OUTPUT_SCHEMA,
+    annotations: MCP_PUBLIC_READ_ANNOTATIONS,
+  },
+  {
     name: "get_person_or_organization",
     description: "Get one exact typed person or organization row from the published People and organizations read model. Display names never create identity; relation states and source fields are preserved.",
     inputSchema: { type: "object", additionalProperties: false, properties: { entity_id: { type: "string", minLength: 1, maxLength: PEOPLE_GET_LIMITS.entityIdMaximumLength, description: "Exact row id such as official:... or agency:id:..." } }, required: ["entity_id"] },
@@ -959,6 +1029,7 @@ const MCP_REGISTERED_AND_PILOT_TOOL_BINDINGS = Object.freeze([
     bounds: CONTRACTS_ANALYSIS_LIMITS,
     annotations: MCP_PUBLIC_READ_ANNOTATIONS,
   }),
+  Object.freeze({ name: "get_procurement_oversight", operationClass: "read", schemaReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, capabilityReference: PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE, adapterId: MCP_PROCUREMENT_OVERSIGHT_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: PROCUREMENT_OVERSIGHT_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_person_or_organization", operationClass: "read", schemaReference: PEOPLE_GET_CAPABILITY_REFERENCE, capabilityReference: PEOPLE_GET_CAPABILITY_REFERENCE, adapterId: MCP_PEOPLE_GET_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: PEOPLE_GET_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "browse_organizations", operationClass: "read", schemaReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, capabilityReference: ORGANIZATIONS_BROWSE_CAPABILITY_REFERENCE, adapterId: MCP_ORGANIZATIONS_BROWSE_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: ORGANIZATIONS_BROWSE_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),
   Object.freeze({ name: "get_meeting", operationClass: "read", schemaReference: MEETING_GET_CAPABILITY_REFERENCE, capabilityReference: MEETING_GET_CAPABILITY_REFERENCE, adapterId: MCP_MEETING_GET_ADAPTER.id, authorityClass: "public_read", storeAccess: "provider-only", bounds: MEETING_GET_LIMITS, annotations: MCP_PUBLIC_READ_ANNOTATIONS }),

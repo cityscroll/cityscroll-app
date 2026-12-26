@@ -15,6 +15,7 @@ import { LAND_PROJECT_GET_CAPABILITY, LAND_PROJECTS_BROWSE_CAPABILITY } from "./
 import { LAND_DECISION_PATH_GET_CAPABILITY } from "./land_decision_path.mjs";
 import { RULES_BROWSE_CAPABILITY } from "./rules.mjs";
 import { EXAMS_BROWSE_CAPABILITY } from "./exams.mjs";
+import { PROCUREMENT_OVERSIGHT_CAPABILITY } from "./procurement_oversight.mjs";
 
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 
@@ -84,6 +85,7 @@ export const CAPABILITY_REGISTRY = deepFreeze([
   MEETINGS_BROWSE_CAPABILITY,
   RULES_BROWSE_CAPABILITY,
   EXAMS_BROWSE_CAPABILITY,
+  PROCUREMENT_OVERSIGHT_CAPABILITY,
 ]);
 
 validateCapabilityRegistry(CAPABILITY_REGISTRY);

@@ -1,0 +1,1166 @@
+{
+  "schema": "cityscroll.procurement_oversight_indicators.v1",
+  "version": 1,
+  "generated_at": "2026-12-26",
+  "summaries": {
+    "purchase_order_threshold_bunching": {
+      "summary_schema": "cityscroll.purchase_order_bunching.v1",
+      "source_receipt": {
+        "schema": "cityscroll.purchase_order_spending_receipt.v1",
+        "sha256": "1936f94ade026855c6c06558d0b58095a0cec077903886d7c5b073d4af84fb0f"
+      },
+      "summary_sha256": "00c83ca501f432f4b386c9c0d113e5e090e581f4b3e97e8c201c8918ef2ac0a2",
+      "summary": {
+        "schema": "cityscroll.purchase_order_bunching.v1",
+        "source_receipt_schema": "cityscroll.purchase_order_spending_receipt.v1",
+        "spending_capture_digest": "df462bc6c8134d1e55095b33bd9066a1628d08bc756c96b1ac4142724905b4da",
+        "fiscal_years": [
+          2026
+        ],
+        "window_usd": 100,
+        "control_code": "PON",
+        "cliff_policy": {
+          "min_at_or_below": 10,
+          "min_asymmetry_ratio": 5
+        },
+        "controlled_comparisons": [
+          {
+            "document_code": "PCC1",
+            "control_code": "PON",
+            "ceiling_usd": 35000,
+            "window_usd": 100,
+            "authority": "nyc.ppb.3-08.c.1.ii.micropurchase_limits",
+            "threshold_note": "construction",
+            "order_level": {
+              "target": {
+                "document_code": "PCC1",
+                "usd": 35000,
+                "exactly_at": 9,
+                "within_window_below": 4,
+                "within_window_above": 0,
+                "at_or_within_below": 13,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": null,
+                "cliff_signal": true,
+                "zero_above_cliff": true
+              },
+              "control": {
+                "document_code": "PON",
+                "usd": 35000,
+                "exactly_at": 8,
+                "within_window_below": 18,
+                "within_window_above": 15,
+                "at_or_within_below": 26,
+                "asymmetry_ratio": 1.73,
+                "below_vs_above_ratio": 1.2,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              "relative_asymmetry_multiple": null,
+              "relative_below_vs_above_multiple": null,
+              "control_symmetric": true,
+              "controlled_cliff_confirmed": true
+            },
+            "line_level": {
+              "target": {
+                "document_code": "PCC1",
+                "usd": 35000,
+                "exactly_at": 9,
+                "within_window_below": 4,
+                "within_window_above": 0,
+                "at_or_within_below": 13,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": null,
+                "cliff_signal": true,
+                "zero_above_cliff": true
+              },
+              "control": {
+                "document_code": "PON",
+                "usd": 35000,
+                "exactly_at": 20,
+                "within_window_below": 47,
+                "within_window_above": 50,
+                "at_or_within_below": 67,
+                "asymmetry_ratio": 1.34,
+                "below_vs_above_ratio": 0.94,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              "relative_asymmetry_multiple": null,
+              "relative_below_vs_above_multiple": null,
+              "control_symmetric": true,
+              "controlled_cliff_confirmed": true
+            }
+          },
+          {
+            "document_code": "POC",
+            "control_code": "PON",
+            "ceiling_usd": 20000,
+            "window_usd": 100,
+            "authority": "nyc.ppb.3-08.c.1.ii.micropurchase_limits",
+            "threshold_note": "goods and non-construction services",
+            "order_level": {
+              "target": {
+                "document_code": "POC",
+                "usd": 20000,
+                "exactly_at": 277,
+                "within_window_below": 209,
+                "within_window_above": 0,
+                "at_or_within_below": 486,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": null,
+                "cliff_signal": true,
+                "zero_above_cliff": true
+              },
+              "control": {
+                "document_code": "PON",
+                "usd": 20000,
+                "exactly_at": 78,
+                "within_window_below": 41,
+                "within_window_above": 31,
+                "at_or_within_below": 119,
+                "asymmetry_ratio": 3.84,
+                "below_vs_above_ratio": 1.32,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              "relative_asymmetry_multiple": null,
+              "relative_below_vs_above_multiple": null,
+              "control_symmetric": true,
+              "controlled_cliff_confirmed": true
+            },
+            "line_level": {
+              "target": {
+                "document_code": "POC",
+                "usd": 20000,
+                "exactly_at": 180,
+                "within_window_below": 130,
+                "within_window_above": 0,
+                "at_or_within_below": 310,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": null,
+                "cliff_signal": true,
+                "zero_above_cliff": true
+              },
+              "control": {
+                "document_code": "PON",
+                "usd": 20000,
+                "exactly_at": 88,
+                "within_window_below": 80,
+                "within_window_above": 87,
+                "at_or_within_below": 168,
+                "asymmetry_ratio": 1.93,
+                "below_vs_above_ratio": 0.92,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              "relative_asymmetry_multiple": null,
+              "relative_below_vs_above_multiple": null,
+              "control_symmetric": true,
+              "controlled_cliff_confirmed": true
+            }
+          },
+          {
+            "document_code": "POD",
+            "control_code": "PON",
+            "ceiling_usd": 20000,
+            "window_usd": 100,
+            "authority": "nyc.ppb.3-08.c.1.ii.micropurchase_limits",
+            "threshold_note": "goods and non-construction services",
+            "order_level": {
+              "target": {
+                "document_code": "POD",
+                "usd": 20000,
+                "exactly_at": 139,
+                "within_window_below": 382,
+                "within_window_above": 6,
+                "at_or_within_below": 521,
+                "asymmetry_ratio": 86.83,
+                "below_vs_above_ratio": 63.67,
+                "cliff_signal": true,
+                "zero_above_cliff": false
+              },
+              "control": {
+                "document_code": "PON",
+                "usd": 20000,
+                "exactly_at": 78,
+                "within_window_below": 41,
+                "within_window_above": 31,
+                "at_or_within_below": 119,
+                "asymmetry_ratio": 3.84,
+                "below_vs_above_ratio": 1.32,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              "relative_asymmetry_multiple": 22.61,
+              "relative_below_vs_above_multiple": 48.23,
+              "control_symmetric": true,
+              "controlled_cliff_confirmed": true
+            },
+            "line_level": {
+              "target": {
+                "document_code": "POD",
+                "usd": 20000,
+                "exactly_at": 102,
+                "within_window_below": 287,
+                "within_window_above": 0,
+                "at_or_within_below": 389,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": null,
+                "cliff_signal": true,
+                "zero_above_cliff": true
+              },
+              "control": {
+                "document_code": "PON",
+                "usd": 20000,
+                "exactly_at": 88,
+                "within_window_below": 80,
+                "within_window_above": 87,
+                "at_or_within_below": 168,
+                "asymmetry_ratio": 1.93,
+                "below_vs_above_ratio": 0.92,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              "relative_asymmetry_multiple": null,
+              "relative_below_vs_above_multiple": null,
+              "control_symmetric": true,
+              "controlled_cliff_confirmed": true
+            }
+          }
+        ],
+        "order_edges": [
+          {
+            "document_code": "PCC1",
+            "edges": [
+              {
+                "usd": 20000,
+                "exactly_at": 3,
+                "within_window_below": 2,
+                "within_window_above": 0,
+                "at_or_within_below": 5,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": null,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 35000,
+                "exactly_at": 9,
+                "within_window_below": 4,
+                "within_window_above": 0,
+                "at_or_within_below": 13,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": null,
+                "cliff_signal": true,
+                "zero_above_cliff": true
+              },
+              {
+                "usd": 100000,
+                "exactly_at": 0,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 0,
+                "asymmetry_ratio": 1,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 1500000,
+                "exactly_at": 0,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 0,
+                "asymmetry_ratio": 1,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              }
+            ]
+          },
+          {
+            "document_code": "POC",
+            "edges": [
+              {
+                "usd": 20000,
+                "exactly_at": 277,
+                "within_window_below": 209,
+                "within_window_above": 0,
+                "at_or_within_below": 486,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": null,
+                "cliff_signal": true,
+                "zero_above_cliff": true
+              },
+              {
+                "usd": 35000,
+                "exactly_at": 0,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 0,
+                "asymmetry_ratio": 1,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 100000,
+                "exactly_at": 0,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 0,
+                "asymmetry_ratio": 1,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 1500000,
+                "exactly_at": 0,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 0,
+                "asymmetry_ratio": 1,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              }
+            ]
+          },
+          {
+            "document_code": "POD",
+            "edges": [
+              {
+                "usd": 20000,
+                "exactly_at": 139,
+                "within_window_below": 382,
+                "within_window_above": 6,
+                "at_or_within_below": 521,
+                "asymmetry_ratio": 86.83,
+                "below_vs_above_ratio": 63.67,
+                "cliff_signal": true,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 35000,
+                "exactly_at": 0,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 0,
+                "asymmetry_ratio": 1,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 100000,
+                "exactly_at": 0,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 0,
+                "asymmetry_ratio": 1,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 1500000,
+                "exactly_at": 0,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 0,
+                "asymmetry_ratio": 1,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              }
+            ]
+          },
+          {
+            "document_code": "PON",
+            "edges": [
+              {
+                "usd": 20000,
+                "exactly_at": 78,
+                "within_window_below": 41,
+                "within_window_above": 31,
+                "at_or_within_below": 119,
+                "asymmetry_ratio": 3.84,
+                "below_vs_above_ratio": 1.32,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 35000,
+                "exactly_at": 8,
+                "within_window_below": 18,
+                "within_window_above": 15,
+                "at_or_within_below": 26,
+                "asymmetry_ratio": 1.73,
+                "below_vs_above_ratio": 1.2,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 100000,
+                "exactly_at": 27,
+                "within_window_below": 2,
+                "within_window_above": 3,
+                "at_or_within_below": 29,
+                "asymmetry_ratio": 9.67,
+                "below_vs_above_ratio": 0.67,
+                "cliff_signal": true,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 1500000,
+                "exactly_at": 1,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 1,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              }
+            ]
+          }
+        ],
+        "line_edges": [
+          {
+            "document_code": "PCC1",
+            "edges": [
+              {
+                "usd": 20000,
+                "exactly_at": 3,
+                "within_window_below": 1,
+                "within_window_above": 1,
+                "at_or_within_below": 4,
+                "asymmetry_ratio": 4,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 35000,
+                "exactly_at": 9,
+                "within_window_below": 4,
+                "within_window_above": 0,
+                "at_or_within_below": 13,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": null,
+                "cliff_signal": true,
+                "zero_above_cliff": true
+              },
+              {
+                "usd": 100000,
+                "exactly_at": 0,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 0,
+                "asymmetry_ratio": 1,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 1500000,
+                "exactly_at": 0,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 0,
+                "asymmetry_ratio": 1,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              }
+            ]
+          },
+          {
+            "document_code": "POC",
+            "edges": [
+              {
+                "usd": 20000,
+                "exactly_at": 180,
+                "within_window_below": 130,
+                "within_window_above": 0,
+                "at_or_within_below": 310,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": null,
+                "cliff_signal": true,
+                "zero_above_cliff": true
+              },
+              {
+                "usd": 35000,
+                "exactly_at": 0,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 0,
+                "asymmetry_ratio": 1,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 100000,
+                "exactly_at": 2,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 2,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 1500000,
+                "exactly_at": 5,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 5,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              }
+            ]
+          },
+          {
+            "document_code": "POD",
+            "edges": [
+              {
+                "usd": 20000,
+                "exactly_at": 102,
+                "within_window_below": 287,
+                "within_window_above": 0,
+                "at_or_within_below": 389,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": null,
+                "cliff_signal": true,
+                "zero_above_cliff": true
+              },
+              {
+                "usd": 35000,
+                "exactly_at": 0,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 0,
+                "asymmetry_ratio": 1,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 100000,
+                "exactly_at": 0,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 0,
+                "asymmetry_ratio": 1,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 1500000,
+                "exactly_at": 0,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 0,
+                "asymmetry_ratio": 1,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              }
+            ]
+          },
+          {
+            "document_code": "PON",
+            "edges": [
+              {
+                "usd": 20000,
+                "exactly_at": 88,
+                "within_window_below": 80,
+                "within_window_above": 87,
+                "at_or_within_below": 168,
+                "asymmetry_ratio": 1.93,
+                "below_vs_above_ratio": 0.92,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 35000,
+                "exactly_at": 20,
+                "within_window_below": 47,
+                "within_window_above": 50,
+                "at_or_within_below": 67,
+                "asymmetry_ratio": 1.34,
+                "below_vs_above_ratio": 0.94,
+                "cliff_signal": false,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 100000,
+                "exactly_at": 48,
+                "within_window_below": 7,
+                "within_window_above": 4,
+                "at_or_within_below": 55,
+                "asymmetry_ratio": 13.75,
+                "below_vs_above_ratio": 1.75,
+                "cliff_signal": true,
+                "zero_above_cliff": false
+              },
+              {
+                "usd": 1500000,
+                "exactly_at": 12,
+                "within_window_below": 0,
+                "within_window_above": 0,
+                "at_or_within_below": 12,
+                "asymmetry_ratio": null,
+                "below_vs_above_ratio": 1,
+                "cliff_signal": true,
+                "zero_above_cliff": true
+              }
+            ]
+          }
+        ],
+        "scope_note": "Measures Checkbook NYC disbursement concentration within the stated dollar window around statutory ceilings, benchmarked against the non-micropurchase control code. Threshold bunching is a screening indicator of ceiling-bounded purchasing and does not by itself establish improper order splitting or rule violations."
+      }
+    },
+    "sub_vendor_reporting": {
+      "summary_schema": "cityscroll.sub_vendor_reporting_summary.v1",
+      "source_receipt": {
+        "schema": "cityscroll.sub_vendor_links_receipt.v1",
+        "sha256": "5ea8609386bfdc6aedf912e3e4c33f4874c83430e05dbac709f99170dd8586d2"
+      },
+      "summary_sha256": "b21ef8a66bdf8e017f5e5d07c3a4bcfaf74442c4166699f2b8bffeabcc878a15",
+      "summary": {
+        "schema": "cityscroll.sub_vendor_reporting_summary.v1",
+        "source_receipt_schema": "cityscroll.sub_vendor_links_receipt.v1",
+        "spending_capture_digest": "df462bc6c8134d1e55095b33bd9066a1628d08bc756c96b1ac4142724905b4da",
+        "contracts_capture_digest": "e93f4a14d353b3fff66da7429af0959859860a4152fe265a5aa712fa7a5f9ba1",
+        "spending_fiscal_years": [
+          2026
+        ],
+        "contracts_fiscal_years": [
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "reporting_gaps": {
+          "total_sub_contract_rows": 71765,
+          "distinct_contract_reference_keys": 70087,
+          "duplicate_rows_above_distinct_keys": 1678,
+          "rows_identical_to_another_row": 1140,
+          "rows_above_largest_prime_current_amount": 56,
+          "sub_current_amount_duplication_gap_usd": "1136787931.24",
+          "no_payments_submitted_rows": 33421,
+          "no_payments_submitted_row_share": "0.465701",
+          "no_payments_submitted_amount_usd": "16107415586.87",
+          "no_payments_submitted_amount_share": "0.463760",
+          "declared_yes_total_primes": 11180,
+          "declared_yes_with_sub_rows": 9532,
+          "declared_yes_without_sub_rows": 1648,
+          "declared_yes_missing_row_rate": "0.147406",
+          "declared_no_with_sub_rows": 3,
+          "prior_year_exclusions_with_sub_rows": 313,
+          "no_data_entered_primes": 33867,
+          "not_required_primes": 103181,
+          "by_status": [
+            {
+              "sub_contract_status": "ACCO Approved Subcontract",
+              "rows": 23722,
+              "row_share": "0.330551",
+              "sub_contract_current_amount_usd": "10470626807.73",
+              "amount_share": "0.301467"
+            },
+            {
+              "sub_contract_status": "ACCO Canceled Subcontract",
+              "rows": 1329,
+              "row_share": "0.018519",
+              "sub_contract_current_amount_usd": "2213404364.15",
+              "amount_share": "0.063728"
+            },
+            {
+              "sub_contract_status": "ACCO Rejected Subcontract",
+              "rows": 3697,
+              "row_share": "0.051515",
+              "sub_contract_current_amount_usd": "1370968663.17",
+              "amount_share": "0.039473"
+            },
+            {
+              "sub_contract_status": "ACCO Reviewing Subcontract",
+              "rows": 9596,
+              "row_share": "0.133714",
+              "sub_contract_current_amount_usd": "4569775864.01",
+              "amount_share": "0.131572"
+            },
+            {
+              "sub_contract_status": "No Subcontract Payments Submitted",
+              "rows": 33421,
+              "row_share": "0.465701",
+              "sub_contract_current_amount_usd": "16107415586.87",
+              "amount_share": "0.463760"
+            }
+          ]
+        },
+        "paid_to_date_discrepancy": {
+          "sub_contracts_with_payments_in_year": 1739,
+          "without_a_paid_to_date": 0,
+          "paid_in_year_above_largest_paid_to_date": 673,
+          "discrepancy_rate": "0.387004",
+          "excess_amount_above_paid_to_date_usd": "212140968.84",
+          "excess_share_of_reported_sub_payments": "0.445017"
+        },
+        "pass_through_concentration": {
+          "prime_contracts_with_sub_payments": 422,
+          "sub_paid_total_usd": "476703040.46",
+          "citywide_prime_paid_usd": "73466936885.77",
+          "citywide_reported_sub_share": "0.006489",
+          "reported_cohort_prime_paid_usd": "1802692227.32",
+          "reported_cohort_sub_share": "0.264255",
+          "above_50_to_100_pct": {
+            "prime_contracts": 50,
+            "sub_paid_usd": "253889546.08",
+            "prime_paid_usd": "423122216.92",
+            "share_of_sub_payments": "0.532595"
+          },
+          "above_100_pct": {
+            "prime_contracts": 15,
+            "sub_paid_usd": "6311637.23",
+            "prime_paid_usd": "4974742.24",
+            "share_of_sub_payments": "0.013240"
+          },
+          "no_prime_payment_in_year": {
+            "prime_contracts": 12,
+            "sub_paid_usd": "333334.76",
+            "share_of_sub_payments": "0.000699"
+          },
+          "combined_high_pass_through": {
+            "prime_contracts": 65,
+            "share_of_paying_primes": "0.154028",
+            "sub_paid_usd": "260201183.31",
+            "prime_paid_usd": "428096959.16",
+            "share_of_sub_payments": "0.545835"
+          }
+        },
+        "payment_linkage": {
+          "total_sub_payment_rows": 14106,
+          "total_sub_payment_amount_usd": "476703040.46",
+          "negative_rows": 103,
+          "negative_amount_usd": "-901103.66",
+          "without_sub_contract_row_rows": 7,
+          "orphan_payment_rows": 7,
+          "orphan_payment_amount_usd": "383050.28"
+        },
+        "scope_note": "Summarizes Checkbook NYC sub-vendor contract and disbursement reporting completeness, paid-to-date reconciliation gaps, and prime-to-sub payment ratios. Reporting gaps and fiscal-year ratios exceeding 100% can reflect PIP filing lags, multi-year billing timing differences, or accrual boundaries rather than improper pass-through conduct."
+      }
+    },
+    "renewal_chains": {
+      "summary_schema": "cityscroll.renewal_history_summary.v1",
+      "source_receipt": {
+        "schema": "cityscroll.data.checkbook_history_replay.v1",
+        "sha256": "67d6de254682658a6818b63dc8b3e1f9985fa1497e94f0c8b5f9dab0733053ba"
+      },
+      "summary_sha256": "ce106a1adc316f4fdbe3f9ea9cd883972fd047cc389a03b558178603988f2e12",
+      "summary": {
+        "schema": "cityscroll.renewal_history_summary.v1",
+        "source_receipt_schema": "cityscroll.data.checkbook_history_replay.v1",
+        "pin_sha256": "15a8f9a0505efe25bcb61d3e3a1a2b5b30f8fd84f9011dc1484bb22512c14e3a",
+        "partitions_verified": true,
+        "partition_count": 13,
+        "before_window": {
+          "fiscal_years": [
+            2025,
+            2026,
+            2027
+          ],
+          "contracts": 30700,
+          "contracts_past_version_1": 10103,
+          "contracts_awarded_as_a_renewal": 3885,
+          "renewal_pin_contracts": 2008,
+          "renewal_pins_without_the_renewal_method": 278,
+          "renewals_stated": 204,
+          "stated_renewal_coverage_of_awards": "0.052510",
+          "unlinked_renewal_awards": 3681,
+          "unlinked_renewal_breakdown": {
+            "without_renewal_pin_suffix": 2155,
+            "without_earlier_term_in_window": 1510,
+            "not_one_to_one": 13,
+            "not_later_than_earlier_term": 3
+          },
+          "renewal_chains": 195,
+          "renewal_chains_over_one_fiscal_year": 195,
+          "renewal_chain_terms": {
+            "2": 188,
+            "3": 6,
+            "4": 0,
+            "5 or more": 1
+          },
+          "chains_three_or_more_terms": 7,
+          "chains_three_or_more_share": "0.035897",
+          "span_years": {
+            "median": 2.5,
+            "p90": 5,
+            "longest": 7
+          },
+          "longest_renewal_chain": {
+            "terms": 2,
+            "span_years": 7,
+            "starts_on": "2020-10-19",
+            "ends_on": "2027-10-18"
+          },
+          "peer_cohorts": 8749,
+          "peer_pairs": 1119186
+        },
+        "after_window": {
+          "fiscal_years": [
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026,
+            2027
+          ],
+          "contracts": 170743,
+          "contracts_past_version_1": 51103,
+          "contracts_awarded_as_a_renewal": 14092,
+          "renewal_pin_contracts": 4941,
+          "renewal_pins_without_the_renewal_method": 1161,
+          "renewals_stated": 1640,
+          "stated_renewal_coverage_of_awards": "0.116378",
+          "unlinked_renewal_awards": 12452,
+          "unlinked_renewal_breakdown": {
+            "without_renewal_pin_suffix": 10312,
+            "without_earlier_term_in_window": 2066,
+            "not_one_to_one": 71,
+            "not_later_than_earlier_term": 3
+          },
+          "renewal_chains": 1510,
+          "renewal_chains_over_one_fiscal_year": 1508,
+          "renewal_chain_terms": {
+            "2": 1399,
+            "3": 102,
+            "4": 8,
+            "5 or more": 1
+          },
+          "chains_three_or_more_terms": 111,
+          "chains_three_or_more_share": "0.073510",
+          "span_years": {
+            "median": 5,
+            "p90": 6,
+            "longest": 10
+          },
+          "longest_renewal_chain": {
+            "terms": 2,
+            "span_years": 10,
+            "starts_on": "2021-07-01",
+            "ends_on": "2031-06-30"
+          },
+          "peer_cohorts": 47978,
+          "peer_pairs": 6314230
+        },
+        "longitudinal_lift": {
+          "contracts_multiple": "5.561661",
+          "renewals_stated_delta": 1436,
+          "renewals_stated_multiple": "8.039216",
+          "renewal_chains_delta": 1315,
+          "renewal_chains_multiple": "7.743590",
+          "chains_three_or_more_delta": 104,
+          "chains_three_or_more_multiple": "15.857143",
+          "peer_cohorts_delta": 39229,
+          "peer_cohorts_multiple": "5.483827",
+          "median_span_years_delta": 2.5,
+          "longest_span_years_delta": 3
+        },
+        "scope_note": "Quantifies stated PIN-suffix renewal chains and longitudinal peer-cohort expansion from the verified Checkbook NYC multi-year replay. Stated renewal links are a strict lower bound because renewals without an R00x PIN suffix, renewals whose prior term lies outside the captured fiscal-year window, or non-one-to-one PIN families are counted separately rather than inferred."
+      }
+    },
+    "capital_project_overruns": {
+      "summary_schema": "cityscroll.capital_overrun_receipt_summary.v1",
+      "source_receipt": {
+        "schema": "cityscroll.capital_project_snapshots_replay.v1",
+        "sha256": "ebff98d15240417124149cf9ef1e0ab208f19582434b9c6772a7b446953e7ad4"
+      },
+      "summary_sha256": "861ec34e9d1e5f7e33c294933b71ec70716b9ad98d6d87a164e54cc24c157aec",
+      "summary": {
+        "schema": "cityscroll.capital_overrun_receipt_summary.v1",
+        "source_receipt_schema": "cityscroll.capital_project_snapshots_replay.v1",
+        "dashboard_rows": 62354,
+        "legacy_rows": 3320,
+        "budget_history_rows": 56862,
+        "schedule_history_rows": 24822,
+        "budget_overrun_summary": {
+          "budget_units": 8849,
+          "budget_units_measured": 7565,
+          "budget_units_increased": 3173,
+          "budget_units_decreased": 1892,
+          "budget_units_unchanged": 2500,
+          "budget_increase_rate": "0.419432",
+          "budget_decrease_rate": "0.250099",
+          "budget_increase_to_decrease_ratio": "1.677061",
+          "budget_units_with_history_baseline": 5869,
+          "budget_units_above_history_baseline": 3170,
+          "budget_units_below_history_baseline": 1237,
+          "above_history_baseline_rate": "0.540126",
+          "budget_units_not_in_latest_period": 3201
+        },
+        "schedule_slippage_summary": {
+          "schedule_units": 3794,
+          "schedule_units_measured": 2710,
+          "schedule_units_slipped_later": 1544,
+          "schedule_units_earlier": 358,
+          "schedule_units_same": 808,
+          "schedule_slip_rate": "0.569742",
+          "schedule_early_rate": "0.132103",
+          "slip_to_early_ratio": "4.312849",
+          "unforecasted_schedule_units": 857,
+          "unforecasted_share": "0.225883"
+        },
+        "snapshot_freshness_controls": {
+          "period_count": 11,
+          "first_period": "202305",
+          "last_period": "202609",
+          "stale_financial_date_periods": [
+            "202609"
+          ],
+          "stale_period_count": 1,
+          "budget_conflict_total": 0,
+          "schedule_conflict_total": 29
+        },
+        "scope_note": "Quantifies capital project budget expansion and schedule slippage across NYC Capital Projects Dashboard snapshots. Budget increases can reflect intentional scope additions or multi-phase consolidation rather than unit-cost overruns, and stale financial-date periods (such as a period repeating the prior period's FMS financial date) are flagged explicitly so longitudinal deltas are not double-counted."
+      }
+    },
+    "vendor_exclusion_overlaps": {
+      "summary_schema": "cityscroll.exclusion_overlap_receipt_summary.v1",
+      "source_receipt": {
+        "schema": "cityscroll.vendor_exclusion_ledger_replay.v1",
+        "sha256": "29f3023af4ac740599c57ea3bfa2b259ef81b2d592daff71102114d9f1838d04"
+      },
+      "summary_sha256": "4cda6658b65ae4ad184c4edf34f557dd64fcd4003aea19a417d097e32cbe02ee",
+      "summary": {
+        "schema": "cityscroll.exclusion_overlap_receipt_summary.v1",
+        "source_receipt_schema": "cityscroll.vendor_exclusion_ledger_replay.v1",
+        "as_of": "2026-12-19",
+        "ledger_digest": "f908d695f2c056a8468f4273cc87fe6e3bb5e2226896389e5a18a41ac6eefc69",
+        "ledger_summary": {
+          "total_records": 179385,
+          "in_force_records": 168243,
+          "ended_records": 43,
+          "not_yet_effective_records": 84,
+          "undated_records": 11015,
+          "with_identifier": 73963,
+          "identifier_coverage": "0.412314",
+          "by_party_kind": {
+            "organization": 35292,
+            "unclassified": 8172,
+            "individual": 134599,
+            "vessel": 1322
+          },
+          "by_source": [
+            {
+              "source": "nys_dol_contractor_registry",
+              "scope": "registrant_statement",
+              "records": 30,
+              "in_force": 0,
+              "ended": 30,
+              "not_yet_effective": 0,
+              "undated": 0
+            },
+            {
+              "source": "nys_dol_debarment_list",
+              "scope": "nys_public_work",
+              "records": 181,
+              "in_force": 181,
+              "ended": 0,
+              "not_yet_effective": 0,
+              "undated": 0
+            },
+            {
+              "source": "nys_ogs_non_responsible",
+              "scope": "nys_state_contracts",
+              "records": 18,
+              "in_force": 18,
+              "ended": 0,
+              "not_yet_effective": 0,
+              "undated": 0
+            },
+            {
+              "source": "nys_omig_exclusions",
+              "scope": "nys_medicaid",
+              "records": 9254,
+              "in_force": 9240,
+              "ended": 0,
+              "not_yet_effective": 14,
+              "undated": 0
+            },
+            {
+              "source": "sam_exclusions",
+              "scope": "federal_awards",
+              "records": 169902,
+              "in_force": 158804,
+              "ended": 13,
+              "not_yet_effective": 70,
+              "undated": 11015
+            }
+          ]
+        },
+        "cross_check_summary": {
+          "observations": 23325,
+          "vendor_names": 6675,
+          "vendor_names_with_key": 6635,
+          "vendor_names_active": 4669,
+          "vendor_names_with_candidate": 10,
+          "active_vendor_names_with_candidate_in_force": 6,
+          "overall_vendor_candidate_rate": "0.001498",
+          "active_vendor_in_force_rate": "0.001285",
+          "total_pairs": 12,
+          "exact_name_in_force_overlapping_contract": 4,
+          "stem_only_in_force_overlapping_contract": 4,
+          "in_force_without_contract_overlap": 0,
+          "ended_historical_pairs": 4,
+          "pending_or_undated_pairs": 0,
+          "by_party_kind": {
+            "organization": 9,
+            "individual": 2,
+            "unclassified": 1
+          },
+          "by_source_and_match": [
+            {
+              "source": "nys_dol_contractor_registry",
+              "scope": "registrant_statement",
+              "match": "exact_name",
+              "pairs": 4,
+              "in_force": 0,
+              "ended": 4,
+              "not_yet_effective": 0,
+              "undated": 0,
+              "overlaps_a_contract": 0
+            },
+            {
+              "source": "nys_ogs_non_responsible",
+              "scope": "nys_state_contracts",
+              "match": "exact_name",
+              "pairs": 2,
+              "in_force": 2,
+              "ended": 0,
+              "not_yet_effective": 0,
+              "undated": 0,
+              "overlaps_a_contract": 2
+            },
+            {
+              "source": "nys_omig_exclusions",
+              "scope": "nys_medicaid",
+              "match": "stem_only",
+              "pairs": 1,
+              "in_force": 1,
+              "ended": 0,
+              "not_yet_effective": 0,
+              "undated": 0,
+              "overlaps_a_contract": 1
+            },
+            {
+              "source": "sam_exclusions",
+              "scope": "federal_awards",
+              "match": "exact_name",
+              "pairs": 2,
+              "in_force": 2,
+              "ended": 0,
+              "not_yet_effective": 0,
+              "undated": 0,
+              "overlaps_a_contract": 2
+            },
+            {
+              "source": "sam_exclusions",
+              "scope": "federal_awards",
+              "match": "stem_only",
+              "pairs": 3,
+              "in_force": 3,
+              "ended": 0,
+              "not_yet_effective": 0,
+              "undated": 0,
+              "overlaps_a_contract": 3
+            }
+          ]
+        },
+        "scope_note": "Reconciles candidate overlaps between City vendor names and five statutory exclusion/debarment registers. Every match is a candidate requiring identifier or corporate-record verification because vendor observations lack FEIN/UEI identifiers, individual names can collide as homonyms, and federal/NYS exclusion scope is distinct from NYC responsibility determinations."
+      }
+    },
+    "audit_recommendation_accountability": {
+      "summary_schema": "cityscroll.audit_accountability_receipt_summary.v1",
+      "source_receipt": {
+        "schema": "cityscroll.audit_recommendations_replay.v1",
+        "sha256": "a16b76f78c561d2fc35cf38e4f8930e4b8b63c4d63fea4297e6009a88973bc97"
+      },
+      "summary_sha256": "cfa39790f09b53945b50810e51057ad9196ea16a0b9d5abcc620af9971d587dd",
+      "summary": {
+        "schema": "cityscroll.audit_accountability_receipt_summary.v1",
+        "source_receipt_schema": "cityscroll.audit_recommendations_replay.v1",
+        "implementation_summary": {
+          "total_recommendations": 810,
+          "applicable_recommendations": 796,
+          "implemented": 491,
+          "open": 204,
+          "not_implemented": 101,
+          "unresolved_total": 305,
+          "not_applicable": 11,
+          "unknown": 3,
+          "implemented_share_of_total": "0.606173",
+          "unresolved_share_of_total": "0.376543",
+          "implemented_share_of_applicable": "0.616834",
+          "unresolved_share_of_applicable": "0.383166",
+          "status_conflicts": 0
+        },
+        "agency_resistance_summary": {
+          "agreed_with": 494,
+          "partially_agreed_with": 84,
+          "disagreed_with": 129,
+          "not_addressed": 103,
+          "resisted_or_unaddressed_total": 232,
+          "agreed_share": "0.609877",
+          "resisted_or_unaddressed_share": "0.286420"
+        },
+        "procurement_scope": {
+          "procurement_and_contracts_recommendations": 188,
+          "procurement_topic_share": "0.232099",
+          "with_contract_term": 239,
+          "with_contract_term_share": "0.295062",
+          "with_program_term": 96,
+          "with_counterparty_term": 27
+        },
+        "index_linkage": {
+          "audit_index_entries": 7846,
+          "tracker_audits": 131,
+          "tracker_audits_matched": 120,
+          "tracker_audits_unmatched": 11,
+          "tracker_match_rate": "0.916031",
+          "matched_issue_day_agrees": 102,
+          "matched_issue_day_differs": 18
+        },
+        "scope_note": "Summarizes NYC Comptroller Audit Recommendations Tracker implementation status and agency responses. Pending or not-implemented status reflects the Comptroller's latest tracker update and can include recommendations under multi-year system remediation or subject to legal/policy disagreement."
+      }
+    }
+  }
+}
