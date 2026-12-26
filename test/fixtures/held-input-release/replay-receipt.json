@@ -96,6 +96,24 @@
       "people-organizations-read-model": "20261225T103057Z-20c9cd81d3bc",
       "process-conformance-lookup": "20261219T133045Z-a7e47efad993",
       "shared-meeting-read-model": "20261211T153346Z-3fa3b2cb177e"
+    },
+    "recorded_active_releases": {
+      "path": "test/fixtures/held-input-release/active_releases.recorded.json",
+      "sha256": "860eae13f1080f79fb12280988ea90ca5946dc74a0452da447782147aaa443f2",
+      "bytes": 1577
+    },
+    "active_releases": {
+      "agency-constellation-lookup": "20261225T125312Z-1b4ec7e6b029",
+      "agency-entity-publication": "20261225T131950Z-d684033e3133",
+      "community-board-activity-lookup": "20261217T005303Z-8f6471e2a49e",
+      "community-board-constellation-lookup": "20261213T151929Z-f4f02238e26f",
+      "district-activity": "20261217T125259Z-754fcabfc973",
+      "entity-intelligence-lookup": "20261226T122718Z-875d8df400f6",
+      "entity-intelligence-shards-passport-graph": "20261226T122848Z-a1125f6b22a7",
+      "notice-context-lookup": "20261213T152028Z-4a40b1883486",
+      "people-organizations-read-model": "20261226T001442Z-20c9cd81d3bc",
+      "process-conformance-lookup": "20261219T133045Z-a7e47efad993",
+      "shared-meeting-read-model": "20261225T122521Z-3fa3b2cb177e"
     }
   },
   "before": {
@@ -209,6 +227,21 @@
           ],
           "commit": "refused"
         },
+        "owner_commands_comparing_with_the_pins": {
+          "uploads_requested": 4,
+          "uploads_refused": [
+            "district-activity",
+            "entity-intelligence-lookup",
+            "entity-intelligence-shards-passport-graph",
+            "shared-meeting-read-model"
+          ],
+          "releases_not_pinned_at_rebuilt_bytes": [
+            "agency-constellation-lookup",
+            "entity-intelligence-lookup",
+            "entity-intelligence-shards-passport-graph"
+          ],
+          "commit": "refused"
+        },
         "owner_commands": {
           "uploads_requested": [
             {
@@ -226,18 +259,18 @@
             {
               "dataset_id": "district-activity",
               "files": 1,
-              "expected_previous_release": "20261217T010138Z-17b10a9af69c",
+              "expected_previous_release": "20261217T125259Z-754fcabfc973",
               "observed_at": "2026-12-16T21:22:06.498Z"
             },
             {
               "dataset_id": "entity-intelligence-lookup",
               "files": 1,
-              "expected_previous_release": "objects-b1e34e0183a1"
+              "expected_previous_release": "20261226T122718Z-875d8df400f6"
             },
             {
               "dataset_id": "entity-intelligence-shards-passport-graph",
               "files": 1,
-              "expected_previous_release": "20261213T151951Z-f43356367430",
+              "expected_previous_release": "20261226T122848Z-a1125f6b22a7",
               "observed_at": "2026-12-19T11:59:45.428Z"
             },
             {
@@ -259,10 +292,11 @@
             {
               "dataset_id": "shared-meeting-read-model",
               "files": 3,
-              "expected_previous_release": "20261211T153346Z-3fa3b2cb177e",
+              "expected_previous_release": "20261225T122521Z-3fa3b2cb177e",
               "observed_at": "2026-12-10T22:52:06.314Z"
             }
           ],
+          "uploads_refused": [],
           "held_release_step": "proposed",
           "unpinned_inputs_of_derived_lookups": {
             "before_the_held_release_step": [
@@ -356,6 +390,22 @@
             ],
             "commit": "refused"
           },
+          "owner_commands_comparing_with_the_pins": {
+            "uploads_requested": 4,
+            "uploads_refused": [
+              "district-activity",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph",
+              "people-organizations-read-model",
+              "shared-meeting-read-model"
+            ],
+            "releases_not_pinned_at_rebuilt_bytes": [
+              "agency-constellation-lookup",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph"
+            ],
+            "commit": "refused"
+          },
           "owner_commands": {
             "uploads_requested": [
               {
@@ -373,18 +423,18 @@
               {
                 "dataset_id": "district-activity",
                 "files": 1,
-                "expected_previous_release": "20261217T010138Z-17b10a9af69c",
+                "expected_previous_release": "20261217T125259Z-754fcabfc973",
                 "observed_at": "2026-12-16T21:22:06.498Z"
               },
               {
                 "dataset_id": "entity-intelligence-lookup",
                 "files": 1,
-                "expected_previous_release": "objects-b1e34e0183a1"
+                "expected_previous_release": "20261226T122718Z-875d8df400f6"
               },
               {
                 "dataset_id": "entity-intelligence-shards-passport-graph",
                 "files": 1,
-                "expected_previous_release": "20261213T151951Z-f43356367430",
+                "expected_previous_release": "20261226T122848Z-a1125f6b22a7",
                 "observed_at": "2026-12-19T11:59:45.428Z"
               },
               {
@@ -406,16 +456,17 @@
               {
                 "dataset_id": "people-organizations-read-model",
                 "files": 1,
-                "expected_previous_release": "20261225T103057Z-20c9cd81d3bc",
+                "expected_previous_release": "20261226T001442Z-20c9cd81d3bc",
                 "observed_at": "2026-12-10T22:55:11.776Z"
               },
               {
                 "dataset_id": "shared-meeting-read-model",
                 "files": 3,
-                "expected_previous_release": "20261211T153346Z-3fa3b2cb177e",
+                "expected_previous_release": "20261225T122521Z-3fa3b2cb177e",
                 "observed_at": "2026-12-10T22:52:06.314Z"
               }
             ],
+            "uploads_refused": [],
             "held_release_step": "proposed",
             "unpinned_inputs_of_derived_lookups": {
               "before_the_held_release_step": [
@@ -501,6 +552,23 @@
             ],
             "commit": "refused"
           },
+          "owner_commands_comparing_with_the_pins": {
+            "uploads_requested": 4,
+            "uploads_refused": [
+              "district-activity",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph",
+              "people-organizations-read-model",
+              "shared-meeting-read-model"
+            ],
+            "releases_not_pinned_at_rebuilt_bytes": [
+              "agency-constellation-lookup",
+              "district-activity",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph"
+            ],
+            "commit": "refused"
+          },
           "owner_commands": {
             "uploads_requested": [
               {
@@ -518,18 +586,18 @@
               {
                 "dataset_id": "district-activity",
                 "files": 1,
-                "expected_previous_release": "20261217T010138Z-17b10a9af69c",
+                "expected_previous_release": "20261217T125259Z-754fcabfc973",
                 "observed_at": "2026-12-25T04:00:50.857Z"
               },
               {
                 "dataset_id": "entity-intelligence-lookup",
                 "files": 1,
-                "expected_previous_release": "objects-b1e34e0183a1"
+                "expected_previous_release": "20261226T122718Z-875d8df400f6"
               },
               {
                 "dataset_id": "entity-intelligence-shards-passport-graph",
                 "files": 1,
-                "expected_previous_release": "20261213T151951Z-f43356367430",
+                "expected_previous_release": "20261226T122848Z-a1125f6b22a7",
                 "observed_at": "2026-12-19T11:59:45.428Z"
               },
               {
@@ -551,16 +619,17 @@
               {
                 "dataset_id": "people-organizations-read-model",
                 "files": 1,
-                "expected_previous_release": "20261225T103057Z-20c9cd81d3bc",
+                "expected_previous_release": "20261226T001442Z-20c9cd81d3bc",
                 "observed_at": "2026-12-10T22:55:11.776Z"
               },
               {
                 "dataset_id": "shared-meeting-read-model",
                 "files": 3,
-                "expected_previous_release": "20261211T153346Z-3fa3b2cb177e",
+                "expected_previous_release": "20261225T122521Z-3fa3b2cb177e",
                 "observed_at": "2026-12-10T22:52:06.314Z"
               }
             ],
+            "uploads_refused": [],
             "held_release_step": "proposed",
             "unpinned_inputs_of_derived_lookups": {
               "before_the_held_release_step": [
@@ -642,6 +711,24 @@
             ],
             "commit": "refused"
           },
+          "owner_commands_comparing_with_the_pins": {
+            "uploads_requested": 4,
+            "uploads_refused": [
+              "district-activity",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph",
+              "people-organizations-read-model",
+              "shared-meeting-read-model"
+            ],
+            "releases_not_pinned_at_rebuilt_bytes": [
+              "agency-constellation-lookup",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph",
+              "people-organizations-read-model",
+              "shared-meeting-read-model"
+            ],
+            "commit": "refused"
+          },
           "owner_commands": {
             "uploads_requested": [
               {
@@ -659,18 +746,18 @@
               {
                 "dataset_id": "district-activity",
                 "files": 1,
-                "expected_previous_release": "20261217T010138Z-17b10a9af69c",
+                "expected_previous_release": "20261217T125259Z-754fcabfc973",
                 "observed_at": "2026-12-16T21:22:06.498Z"
               },
               {
                 "dataset_id": "entity-intelligence-lookup",
                 "files": 1,
-                "expected_previous_release": "objects-b1e34e0183a1"
+                "expected_previous_release": "20261226T122718Z-875d8df400f6"
               },
               {
                 "dataset_id": "entity-intelligence-shards-passport-graph",
                 "files": 1,
-                "expected_previous_release": "20261213T151951Z-f43356367430",
+                "expected_previous_release": "20261226T122848Z-a1125f6b22a7",
                 "observed_at": "2026-12-19T11:59:45.428Z"
               },
               {
@@ -692,16 +779,17 @@
               {
                 "dataset_id": "people-organizations-read-model",
                 "files": 1,
-                "expected_previous_release": "20261225T103057Z-20c9cd81d3bc",
+                "expected_previous_release": "20261226T001442Z-20c9cd81d3bc",
                 "observed_at": "2026-12-10T22:55:11.776Z"
               },
               {
                 "dataset_id": "shared-meeting-read-model",
                 "files": 3,
-                "expected_previous_release": "20261211T153346Z-3fa3b2cb177e",
+                "expected_previous_release": "20261225T122521Z-3fa3b2cb177e",
                 "observed_at": "2026-12-10T22:52:06.314Z"
               }
             ],
+            "uploads_refused": [],
             "held_release_step": "proposed",
             "unpinned_inputs_of_derived_lookups": {
               "before_the_held_release_step": [
@@ -789,6 +877,24 @@
             ],
             "commit": "refused"
           },
+          "owner_commands_comparing_with_the_pins": {
+            "uploads_requested": 4,
+            "uploads_refused": [
+              "district-activity",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph",
+              "people-organizations-read-model",
+              "shared-meeting-read-model"
+            ],
+            "releases_not_pinned_at_rebuilt_bytes": [
+              "agency-constellation-lookup",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph",
+              "people-organizations-read-model",
+              "shared-meeting-read-model"
+            ],
+            "commit": "refused"
+          },
           "owner_commands": {
             "uploads_requested": [
               {
@@ -806,18 +912,18 @@
               {
                 "dataset_id": "district-activity",
                 "files": 1,
-                "expected_previous_release": "20261217T010138Z-17b10a9af69c",
+                "expected_previous_release": "20261217T125259Z-754fcabfc973",
                 "observed_at": "2026-12-16T21:22:06.498Z"
               },
               {
                 "dataset_id": "entity-intelligence-lookup",
                 "files": 1,
-                "expected_previous_release": "objects-b1e34e0183a1"
+                "expected_previous_release": "20261226T122718Z-875d8df400f6"
               },
               {
                 "dataset_id": "entity-intelligence-shards-passport-graph",
                 "files": 1,
-                "expected_previous_release": "20261213T151951Z-f43356367430",
+                "expected_previous_release": "20261226T122848Z-a1125f6b22a7",
                 "observed_at": "2026-12-19T11:59:45.428Z"
               },
               {
@@ -839,16 +945,17 @@
               {
                 "dataset_id": "people-organizations-read-model",
                 "files": 1,
-                "expected_previous_release": "20261225T103057Z-20c9cd81d3bc",
+                "expected_previous_release": "20261226T001442Z-20c9cd81d3bc",
                 "observed_at": "2026-12-10T22:55:11.776Z"
               },
               {
                 "dataset_id": "shared-meeting-read-model",
                 "files": 3,
-                "expected_previous_release": "20261211T153346Z-3fa3b2cb177e",
+                "expected_previous_release": "20261225T122521Z-3fa3b2cb177e",
                 "observed_at": "2026-12-10T22:52:06.314Z"
               }
             ],
+            "uploads_refused": [],
             "held_release_step": "proposed",
             "unpinned_inputs_of_derived_lookups": {
               "before_the_held_release_step": [
@@ -935,6 +1042,22 @@
             ],
             "commit": "refused"
           },
+          "owner_commands_comparing_with_the_pins": {
+            "uploads_requested": 4,
+            "uploads_refused": [
+              "district-activity",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph",
+              "shared-meeting-read-model"
+            ],
+            "releases_not_pinned_at_rebuilt_bytes": [
+              "agency-constellation-lookup",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph",
+              "shared-meeting-read-model"
+            ],
+            "commit": "refused"
+          },
           "owner_commands": {
             "uploads_requested": [
               {
@@ -952,18 +1075,18 @@
               {
                 "dataset_id": "district-activity",
                 "files": 1,
-                "expected_previous_release": "20261217T010138Z-17b10a9af69c",
+                "expected_previous_release": "20261217T125259Z-754fcabfc973",
                 "observed_at": "2026-12-16T21:22:06.498Z"
               },
               {
                 "dataset_id": "entity-intelligence-lookup",
                 "files": 1,
-                "expected_previous_release": "objects-b1e34e0183a1"
+                "expected_previous_release": "20261226T122718Z-875d8df400f6"
               },
               {
                 "dataset_id": "entity-intelligence-shards-passport-graph",
                 "files": 1,
-                "expected_previous_release": "20261213T151951Z-f43356367430",
+                "expected_previous_release": "20261226T122848Z-a1125f6b22a7",
                 "observed_at": "2026-12-19T11:59:45.428Z"
               },
               {
@@ -985,10 +1108,11 @@
               {
                 "dataset_id": "shared-meeting-read-model",
                 "files": 3,
-                "expected_previous_release": "20261211T153346Z-3fa3b2cb177e",
+                "expected_previous_release": "20261225T122521Z-3fa3b2cb177e",
                 "observed_at": "2026-12-10T22:52:06.314Z"
               }
             ],
+            "uploads_refused": [],
             "held_release_step": "proposed",
             "unpinned_inputs_of_derived_lookups": {
               "before_the_held_release_step": [
@@ -1068,6 +1192,21 @@
             ],
             "commit": "refused"
           },
+          "owner_commands_comparing_with_the_pins": {
+            "uploads_requested": 4,
+            "uploads_refused": [
+              "district-activity",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph",
+              "shared-meeting-read-model"
+            ],
+            "releases_not_pinned_at_rebuilt_bytes": [
+              "agency-constellation-lookup",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph"
+            ],
+            "commit": "refused"
+          },
           "owner_commands": {
             "uploads_requested": [
               {
@@ -1085,18 +1224,18 @@
               {
                 "dataset_id": "district-activity",
                 "files": 1,
-                "expected_previous_release": "20261217T010138Z-17b10a9af69c",
+                "expected_previous_release": "20261217T125259Z-754fcabfc973",
                 "observed_at": "2026-12-16T21:22:06.498Z"
               },
               {
                 "dataset_id": "entity-intelligence-lookup",
                 "files": 1,
-                "expected_previous_release": "objects-b1e34e0183a1"
+                "expected_previous_release": "20261226T122718Z-875d8df400f6"
               },
               {
                 "dataset_id": "entity-intelligence-shards-passport-graph",
                 "files": 1,
-                "expected_previous_release": "20261213T151951Z-f43356367430",
+                "expected_previous_release": "20261226T122848Z-a1125f6b22a7",
                 "observed_at": "2026-12-19T11:59:45.428Z"
               },
               {
@@ -1118,10 +1257,11 @@
               {
                 "dataset_id": "shared-meeting-read-model",
                 "files": 3,
-                "expected_previous_release": "20261211T153346Z-3fa3b2cb177e",
+                "expected_previous_release": "20261225T122521Z-3fa3b2cb177e",
                 "observed_at": "2026-12-10T22:52:06.314Z"
               }
             ],
+            "uploads_refused": [],
             "held_release_step": "proposed",
             "unpinned_inputs_of_derived_lookups": {
               "before_the_held_release_step": [

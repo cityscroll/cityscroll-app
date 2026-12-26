@@ -9,6 +9,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, unlinkSync } from "
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { replacingTheActiveRelease } from "./lib/active_release_baseline.mjs";
 import {
   LAND_BUILDERS,
   LAND_CATALOG_PATH,
@@ -311,6 +312,11 @@ if (isMain) {
       : runLandLinkedPropose({
         sourceRoot: args.sourceRoot,
         worktree: args.worktree,
+        // An upload replaces the release the channel has active, not the one a pin names.
+        spawn: replacingTheActiveRelease({
+          spawn: defaultSpawn,
+          datasetIds: LAND_LINKED_DATASETS.map((row) => row.dataset_id),
+        }),
         receiptPath: args.receiptPath || join(args.worktree, ".artifacts/land-linked-generation.json"),
       });
     process.stdout.write(`${JSON.stringify({ status: decision.status, gaps: decision.gaps })}\n`);

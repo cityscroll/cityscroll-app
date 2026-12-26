@@ -19,6 +19,7 @@ import {
   sha256Hex,
   splicePinDataset,
 } from "./lib/linked_release_generation.mjs";
+import { replacingTheActiveRelease } from "./lib/active_release_baseline.mjs";
 import { r2ArgsFromEnv } from "./refresh_linked_land_generation.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -402,6 +403,11 @@ if (isMain) {
       sourceRoot: args.sourceRoot,
       worktree: args.worktree,
       receiptPath: args.receiptPath || join(args.worktree, ".artifacts/retained-pin-generations.json"),
+      // An upload replaces the release the channel has active, not the one a pin names.
+      spawn: replacingTheActiveRelease({
+        spawn: defaultSpawn,
+        datasetIds: (selected || RETAINED_PIN_DATASETS).map((row) => row.dataset_id),
+      }),
       ...(selected ? { datasets: selected, companions: [] } : {}),
       ...(vintages ? { vintages } : {}),
     });

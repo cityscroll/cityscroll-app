@@ -1,0 +1,27 @@
+{
+  "schema": "cityscroll.held_input_release.recorded_active_releases.v1",
+  "recorded_on": "2026-12-26",
+  "read_from": "the production channel document, read on the warehouse host with the publisher's own store settings",
+  "datasets": {
+    "agency-constellation-lookup": "20261225T125312Z-1b4ec7e6b029",
+    "agency-entity-publication": "20261225T131950Z-d684033e3133",
+    "community-board-activity-lookup": "20261217T005303Z-8f6471e2a49e",
+    "community-board-budget-register": "20261130T061952Z-ec7c59105890",
+    "community-board-constellation-lookup": "20261213T151929Z-f4f02238e26f",
+    "community-board-geography-lookup": "20261226T001428Z-210e0fa965c6",
+    "district-activity": "20261217T125259Z-754fcabfc973",
+    "entity-intelligence-lookup": "20261226T122718Z-875d8df400f6",
+    "entity-intelligence-shards-passport-graph": "20261226T122848Z-a1125f6b22a7",
+    "exam-sources": "20261225T103121Z-2ce56f94a111",
+    "meeting-geography-backfill": "20261211T153339Z-7bf4eeccaf9b",
+    "notice-context-lookup": "20261213T152028Z-4a40b1883486",
+    "official-cfb-influence-lookup": "20261213T152042Z-16d6b6d12cb4",
+    "people-organizations-read-model": "20261226T001442Z-20c9cd81d3bc",
+    "person-hub-lookup": "20261213T152106Z-691b824f6201",
+    "person-votes-lookup": "20261225T103104Z-7a3d612c69b1",
+    "process-conformance-lookup": "20261219T133045Z-a7e47efad993",
+    "property-resident-snapshot": "20261213T152130Z-73fb884ecde1",
+    "shared-meeting-read-model": "20261225T122521Z-3fa3b2cb177e",
+    "staffing-exams": "20261225T103116Z-21a0cf0d8e5d"
+  }
+}

@@ -490,10 +490,22 @@ test("the committed replay receipt is the record of this change: frozen inputs, 
     assert.deepEqual(check.owner_commands.unpinned_inputs_of_derived_lookups.after_it, [], id);
     assert.equal(check.owner_commands.retained_pin_step, "proposed", id);
     assert.equal(check.owner_commands.held_release_step, "proposed", id);
+    // Each upload expects the release the channel had active, which for a
+    // release another publisher replaced is not the one its pin names. None
+    // is refused.
     const uploads = new Map(check.owner_commands.uploads_requested.map((upload) => [upload.dataset_id, upload]));
     for (const dataset of stale) {
-      assert.equal(uploads.get(dataset)?.expected_previous_release, receipt.inputs.pinned_releases[dataset], `${id}: ${dataset}`);
+      assert.equal(uploads.get(dataset)?.expected_previous_release, receipt.inputs.active_releases[dataset], `${id}: ${dataset}`);
     }
+    assert.deepEqual(check.owner_commands.uploads_refused, [], id);
+    // Expecting the pinned release instead, the publisher refuses every stale
+    // release the channel no longer has at its pin, and the commit stays refused.
+    const byPin = check.owner_commands_comparing_with_the_pins;
+    const replaced = stale.filter((dataset) => receipt.inputs.active_releases[dataset] !== receipt.inputs.pinned_releases[dataset]);
+    assert.ok(replaced.length > 0, `${id}: a stale release whose pin is not the active release`);
+    assert.deepEqual(byPin.uploads_refused.filter((dataset) => stale.includes(dataset)), replaced, id);
+    assert.equal(byPin.commit, "refused", id);
+    assert.ok(replaced.every((dataset) => byPin.releases_not_pinned_at_rebuilt_bytes.includes(dataset)), id);
     assert.deepEqual(check.after_the_owner_commands, { releases_not_pinned_at_rebuilt_bytes: [], commit: "allowed" }, id);
     assert.ok(row.pull_request_checks.failing_with_the_old_pins.length > 0, id);
     assert.deepEqual(row.pull_request_checks.failing_with_the_pins_the_owner_commands_advanced, [], id);

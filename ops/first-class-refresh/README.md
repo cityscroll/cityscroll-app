@@ -754,6 +754,21 @@ or not the release was published. Before the commit it reads every release,
 the retained pin step's too. `HELD_INPUT_RELEASES` in the same module names
 the releases each held input owes.
 
+An upload from these steps replaces the release the channel has active, not the
+release its pin names. A pin records what the repository last proposed. The
+scheduler's catalog publication uploads some of the same releases and writes no
+pin, and a night whose pull request does not merge leaves its upload active
+with the old pin on `main`; either way the pinned release stops being the
+active one. A step that told the publisher to expect the pinned release was
+then refused on every later night, and with the commit check above that
+stopped the whole refresh. `tools/lib/active_release_baseline.mjs` wraps the
+publisher call of the retained pin, held release and land generation commands:
+before the first upload it runs `tools/read_active_releases.mjs` once against
+the channel document, and each upload goes out expecting that release. The
+publisher still refuses an upload when the channel changes after the read.
+When the channel cannot be read, an upload expects the pinned release as
+before.
+
 `test/held_input_release.test.mjs` lists the withheld inputs that have no
 installed schedule. The list is empty and may only stay that way: an input
 added to the hold, or a schedule that stops acquiring one, has to name its
@@ -776,8 +791,9 @@ tracked file fails the test until a step lists it.
 
 Replay the rebuild alone, the delivery of every held input and the movement of
 a tracked file the rebuild writes offline, from the pinned releases, one
-recorded acquisition of each input and one recorded generation of the board
-land positions, with nothing uploaded:
+recorded acquisition of each input, one recorded generation of the board
+land positions and the releases production had active on 2026-12-26, with
+nothing uploaded:
 
 ```sh
 node tools/hydrate_r2_inputs.mjs --disposable-tree
@@ -792,7 +808,10 @@ request checks twice: with the old pins, and with the pins the two owner
 commands advanced, after putting every release they did not publish back to
 the bytes its pin names. The second run must fail nothing. It also records
 which inputs of a derived lookup are off their pins before the held release
-step and after it; none may be after.
+step and after it; none may be after. Its stand-in publisher refuses an upload
+as the real one does, so each rebuild is also replayed with the uploads
+expecting the pinned releases: those are refused for the three releases the
+channel no longer has at their pins, and the commit stays refused.
 
 A test that expects a particular row of a refreshed snapshot stops every
 delivery from this rail the day that row rolls off. Bind such an expectation
