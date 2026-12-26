@@ -829,11 +829,12 @@ from the same pinned releases and recordings:
 node test/helpers/held_input_put_back_replay.mjs --disposable-tree
 ```
 
-It rebuilds from the committed inputs alone, then with every recording in
-place, then with the held inputs put back, and runs the checks on the last
-two. The third rebuild must leave the tracked files and pinned releases the
-first one left, apart from the releases that carry the time they were built.
-It times each command and takes most of an hour on a laptop;
+It rebuilds from the committed inputs alone, twice, then with every recording
+in place, then with the held inputs put back, and runs the checks on the last
+two. About a hundred files and three releases carry the time they were built
+and differ between the first two rebuilds. The last rebuild must differ from
+the first in nothing else. It times each command and takes over an hour on a
+laptop;
 `test/fixtures/held-input-release/put-back-replay-receipt.json` is its last
 recorded result.
 
