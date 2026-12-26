@@ -51,6 +51,7 @@ import {
   classifyRebuiltReleases,
 } from "../../tools/lib/held_input_release.mjs";
 import { RETAINED_DERIVED_PINNED_INPUTS, RETAINED_PIN_DATASETS, sha256Hex } from "../../tools/lib/linked_release_generation.mjs";
+import { replacingTheActiveRelease } from "../../tools/lib/active_release_baseline.mjs";
 import { driftedRetainedPinnedInputs, runRetainedPinPropose, vintageOverrides } from "../../tools/refresh_retained_pin_generations.mjs";
 import { heldInputPinGaps, releasesOwed } from "../../tools/release_held_inputs.mjs";
 
@@ -169,6 +170,10 @@ export const BUILT_AT_THE_CLOCK = new Set([
 const PIN_FILES = [...new Set([...RETAINED_PIN_DATASETS, ...HELD_RELEASE_DATASETS].map((row) => row.pin))].sort();
 const RELEASE_ROWS = new Map([...RETAINED_PIN_DATASETS, ...HELD_RELEASE_DATASETS].map((row) => [row.dataset_id, row]));
 const OWED = [...new Set(COMMIT_CHECK_ROWS.flatMap((row) => row.releases))].sort();
+// The release production had active for each release on the day of the
+// recording, where it could be read. Three held releases were no longer the
+// ones their pins name: the catalog publication had replaced them.
+export const RECORDED_ACTIVE_RELEASES = "test/fixtures/held-input-release/active_releases.recorded.json";
 const CHECKED_PATHS = [...new Set(COMMIT_CHECK_ROWS.map((row) => row.path))].sort();
 const NEEDED = [
   "site/data/ocp_awards_warehouse_lookup.json",
@@ -436,14 +441,29 @@ function unpinnedInputs(root, pinRoot) {
 // built from, and the second, which refuses a derived lookup whose inputs are
 // not pinned, then uploads it. The publisher is answered here; its requests
 // are kept for the receipt.
-function proposeWithRecordedPublisher(root, pinRoot) {
+// The channel as the recording found it: the recorded release where one was
+// read, and otherwise the release the pin names.
+function recordedChannel(root) {
+  const recorded = readJson(root, RECORDED_ACTIVE_RELEASES).datasets;
+  return new Map([...RELEASE_ROWS.keys()].map((id) => [id, recorded[id] || pinRow(root, id).release_id]));
+}
+
+function proposeWithRecordedPublisher(root, pinRoot, { readChannel = true } = {}) {
   const uploads = [];
+  const refusals = [];
+  const channel = recordedChannel(root);
+  // Refuses as tools/publish_data_release.mjs does: the release an upload
+  // expects to replace must be the one the channel has active.
   const spawn = (_executable, args) => {
     const value = (flag) => args[args.indexOf(flag) + 1];
     const dataset = value("--dataset");
     const paths = args.flatMap((arg, index) => (arg === "--path" ? [args[index + 1]] : []));
     const digest = sha256Hex(paths.map((rel) => hashOf(value("--root-dir"), rel).sha256).join("\n"));
     const previous = args.includes("--expected-previous-release") ? value("--expected-previous-release") : null;
+    if (previous && previous !== channel.get(dataset)) {
+      refusals.push(dataset);
+      return { status: 1 };
+    }
     uploads.push({
       dataset_id: dataset,
       files: paths.length,
@@ -457,14 +477,22 @@ function proposeWithRecordedPublisher(root, pinRoot) {
       previous_release_id: previous,
       changed: true,
     }));
+    channel.set(dataset, `replay-${digest.slice(0, 12)}`);
     return { status: 0 };
   };
+  // Each step reads the channel as its installed command does, through
+  // tools/lib/active_release_baseline.mjs; the answer is what
+  // tools/read_active_releases.mjs would write from the same channel.
+  const readActive = ({ datasetIds }) => Object.fromEntries(datasetIds.map((id) => [id, channel.get(id) ?? null]));
+  const publisher = (rows) => (readChannel
+    ? replacingTheActiveRelease({ spawn, datasetIds: rows.map((row) => row.dataset_id), readActive })
+    : spawn);
   const env = { CITYSCROLL_R2_PUBLISH_BUCKET: "replay-not-a-bucket" };
   const unpinnedBefore = unpinnedInputs(root, pinRoot);
   const held = runRetainedPinPropose({
     sourceRoot: root,
     worktree: pinRoot,
-    spawn,
+    spawn: publisher(HELD_RELEASE_DATASETS),
     env,
     datasets: HELD_RELEASE_DATASETS,
     companions: [],
@@ -475,13 +503,14 @@ function proposeWithRecordedPublisher(root, pinRoot) {
   const retained = runRetainedPinPropose({
     sourceRoot: root,
     worktree: pinRoot,
-    spawn,
+    spawn: publisher(RETAINED_PIN_DATASETS),
     env,
     datasets: RETAINED_PIN_DATASETS.filter((row) => !refused.has(row.dataset_id)),
     companions: [],
   });
   return {
     uploads_requested: uploads,
+    uploads_refused: [...new Set(refusals)].sort(),
     held_release_step: held.status,
     unpinned_inputs_of_derived_lookups: {
       before_the_held_release_step: unpinnedBefore,
@@ -532,6 +561,11 @@ function replayRebuild(root, scratch, tree, name, releaseIds = null) {
   toRebuilt();
 
   const before = commitCheck(root, pinRoot, moved);
+  // The same owner commands as they ran before they read the channel, each
+  // upload expecting the release its pin names, on pins of their own.
+  const byPinRoot = freshPins(root, scratch, `pins-${name}-compared-with-the-pins`);
+  const byPin = proposeWithRecordedPublisher(root, byPinRoot, { readChannel: false });
+  const afterByPin = commitCheck(root, byPinRoot, moved);
   const owner = proposeWithRecordedPublisher(root, pinRoot);
   const after = commitCheck(root, pinRoot, moved);
 
@@ -548,6 +582,11 @@ function replayRebuild(root, scratch, tree, name, releaseIds = null) {
     commit_check: {
       paths_the_check_reads_that_moved: moved,
       before_the_owner_commands: before,
+      owner_commands_comparing_with_the_pins: {
+        uploads_requested: byPin.uploads_requested.length,
+        uploads_refused: byPin.uploads_refused,
+        ...afterByPin,
+      },
       owner_commands: owner,
       after_the_owner_commands: after,
     },
@@ -681,6 +720,8 @@ export function replayInputs(root = ROOT) {
     committed_inputs: committed,
     release_pins: Object.fromEntries(PIN_FILES.map((pin) => [pin, hashOf(root, pin)])),
     pinned_releases: Object.fromEntries(OWED.map((id) => [id, pinRow(root, id).release_id])),
+    recorded_active_releases: { path: RECORDED_ACTIVE_RELEASES, ...hashOf(root, RECORDED_ACTIVE_RELEASES) },
+    active_releases: Object.fromEntries(OWED.map((id) => [id, recordedChannel(root).get(id)])),
   };
 }
 
@@ -706,7 +747,9 @@ function parseArgs(argv) {
 function summary(after) {
   return Object.entries({ ...after.acquisitions, ...after.rebuilt_inputs }).map(([id, row]) => {
     const check = row.commit_check;
-    return `${id}: commit ${check.before_the_owner_commands.commit} before the pins advance, ${check.after_the_owner_commands.commit} after`;
+    const byPin = check.owner_commands_comparing_with_the_pins;
+    return `${id}: commit ${check.before_the_owner_commands.commit} before the pins advance, ${check.after_the_owner_commands.commit} after`
+      + ` (${byPin.commit} with ${byPin.uploads_refused.length} uploads refused when they expect the pinned release)`;
   }).join("\n");
 }
 
