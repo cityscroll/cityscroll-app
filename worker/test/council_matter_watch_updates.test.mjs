@@ -569,7 +569,7 @@ test("A7: digest selection, temporal reconciliation, outbox identity, rendering,
     "https://example.test/unsub",
     "2026-08-01",
   );
-  assert.match(html, /View matter history/);
+  assert.match(html, /See the matter/);
   assert.match(html, /Officials recorded/);
   assert.doesNotMatch(html, /held/i);
   const sent = [];
@@ -579,7 +579,7 @@ test("A7: digest selection, temporal reconciliation, outbox identity, rendering,
     assert.equal(result.error, undefined, JSON.stringify(result));
     assert.equal(result.sent, true);
     assert.equal(result.new, 1);
-    assert.match(sent[0].body.html, /View matter history/);
+    assert.match(sent[0].body.html, /See the matter/);
     assert.equal(sqlite.prepare("SELECT status FROM digest_outbox_items").get().status, "delivered");
     const replay = await processOneSub(env, record, ctx("2026-08-11"));
     assert.equal(replay.new, 0);

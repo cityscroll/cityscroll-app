@@ -82,7 +82,7 @@ test("property digest copy shows matched-at stage and the positive transition", 
     "property-stage:bbl%3A3025180036:current:hearing",
   ])).rows;
   const html = subDigestHtml("Brooklyn hearing-stage parcels", "property", transitioned, "https://example.com/unsubscribe", "2026-08-01");
-  assert.match(html, /Matched at:<\/b> hearing/);
+  assert.match(html, /Matched at: hearing/);
   assert.match(html, /moved to auction \/ RFP/);
   assert.doesNotMatch(html, /no longer listed|removed from/i);
 });

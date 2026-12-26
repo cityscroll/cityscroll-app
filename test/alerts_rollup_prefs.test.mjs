@@ -75,7 +75,7 @@ test("rollup preview model uses multi-watch subject and section-per-watch body",
   assert.equal(model.rollupApplies, true);
   assert.equal(model.watchCount, 3);
   assert.ok(model.totalNew >= 1);
-  assert.match(model.subject, /3 watches/);
+  assert.equal(model.subject, "CityScroll: 3 new updates — 3 watches");
   assert.match(model.summaryLine, /of 3 watches/);
   assert.match(model.summaryLine, /\d+ new ·/);
   assert.equal(model.sections.length, 3);

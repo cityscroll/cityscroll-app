@@ -307,7 +307,7 @@ test("processOneSub lag recovery: stamps traffic_class catch_up; email stays mat
     assert.equal(r.traffic_class, "catch_up");
     assert.equal(sent.length, 1);
     assert.match(sent[0].subject, /catching up/i);
-    assert.match(sent[0].html, /Catching up: 2 items since your last digest on Jul 28/);
+    assert.match(sent[0].html, /Catching up: 2 items since your last digest on Tue, Jul 28/);
     const entry = toDayLogEntry(r, { day: "2026-07-31" });
     assert.equal(entry.traffic_class, "catch_up");
     assert.equal(entry.action, "match");

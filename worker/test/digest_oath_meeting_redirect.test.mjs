@@ -106,7 +106,7 @@ test("rollup and single-sub meetings sections render current OATH rows without r
   );
   assert.match(single, /data-digest-item="1"/);
   assert.match(single, /\/meetings\/meeting%3Aoath_trial_calendar%3A/);
-  assert.match(single, /View meeting details/);
+  assert.match(single, /See the meeting/);
 });
 
 test("captured OATH calendar parser emits digest-safe session ids that resolve to /meetings/", () => {

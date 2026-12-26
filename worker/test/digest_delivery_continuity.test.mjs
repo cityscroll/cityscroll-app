@@ -544,7 +544,7 @@ test("e2e continuity: processOneSub with main-era seen keys neither floods nor s
     assert.equal(again.sent, true, "new deadline must still fire through upgraded path");
     assert.equal(again.new, 1);
     assert.equal(sent.length, 1);
-    assert.match(sent[0].html, /Comments open through Sep 30/i);
+    assert.match(sent[0].html, /Comments open through Wed, Sep 30/i);
     // Upgraded awareness chrome may also be present; must not break the classic line.
     assert.match(sent[0].html, /Comment on NYC Rules|example\.com\/rules/i);
 
@@ -584,6 +584,6 @@ test("e2e continuity: upgraded subDigestHtml still renders under continuity keys
     "en",
     [],
   );
-  assert.match(html, /Solicitation|Closing soon|Next step|example\.com\/rfps/i);
+  assert.match(html, /Mon, Aug 10/);
   assert.doesNotMatch(html, /use the response instructions in the official notice/i);
 });

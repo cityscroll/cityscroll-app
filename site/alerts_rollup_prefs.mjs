@@ -12,6 +12,7 @@
  * "no filter set on that watch", not "city withheld data".
  */
 
+import { newsHeadline, newsNounFor } from "./digest_news_headline.mjs";
 import { buildProcurementAlertAtom, procurementAlertSubject } from "./procurement_alert_atom.mjs";
 
 export const ALERTS_ROLLUP_PREFS_SCHEMA_VERSION = 1;
@@ -97,6 +98,14 @@ export function demoRollupWatches() {
       ],
     },
   ];
+}
+
+// The digest query kind behind a preview section, which names the news in its subject.
+const LENS_NEWS_KIND = Object.freeze({ land: "rezone", money: "rfp" });
+
+function newsKind(section, row) {
+  if (section.lens === "money" && /Award/i.test(String(row.type_of_notice_description || ""))) return "award";
+  return LENS_NEWS_KIND[section.lens] || section.lens;
 }
 
 /** Normalize a watch-like row for grouping (SUBS shape or local draft). */
@@ -226,15 +235,17 @@ export function buildRollupPreviewModel(watches = [], { groupBy = "topic", dest 
   const procurementAtoms = allMoneyLens
     ? sections.flatMap((s) => (Array.isArray(s.rows) ? s.rows : []).map((row) => buildProcurementAlertAtom(row)))
     : [];
+  // Same wording as the outbound rollup subject. Sample rows carry no dates ahead,
+  // so no "next due" clause appears here.
+  const news = totalNew > 0
+    ? newsHeadline({
+      count: totalNew,
+      noun: newsNounFor(sections.flatMap((s) => s.rows.map((row) => ({ rows: [row], kind: newsKind(s, row) })))),
+    })
+    : "still watching";
   const subject = procurementAtoms.length && totalNew > 0
     ? procurementAlertSubject({ atoms: procurementAtoms })
-    : multi
-      ? totalNew > 0
-        ? `CityScroll: ${totalNew} new — ${watchCount} watches`
-        : `CityScroll: still watching — ${watchCount} watches`
-      : totalNew > 0
-        ? `CityScroll: ${totalNew} new — ${sections[0]?.label || "watch"}`
-        : `CityScroll: still watching — ${sections[0]?.label || "watch"}`;
+    : `CityScroll: ${news} — ${multi ? `${watchCount} watches` : sections[0]?.label || "watch"}`;
   const toc = sections.map((s, i) => ({
     id: `watch-${i}`,
     label: s.label,

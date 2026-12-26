@@ -163,7 +163,7 @@ test("processOneSub folds a multi-day owed backlog into the next digest and labe
     assert.match(sent[0].subject, /catching up/i);
     assert.match(sent[0].subject, /Aug 5|last digest/i);
     assert.match(sent[0].html, /data-digest-coverage="catch-up"/);
-    assert.match(sent[0].html, /Catching up: 4 items since your last digest on Aug 5/);
+    assert.match(sent[0].html, /Catching up: 4 items since your last digest on Wed, Aug 5/);
     assert.doesNotMatch(sent[0].html, /subscriber:|watch:/);
   }});
   sqlite.close();
@@ -292,7 +292,7 @@ test("processAccountRollup folds owed items for every watch and drops none since
     assert.match(sent[0].subject, /catching up/i);
     assert.match(sent[0].subject, /Aug 5|last digest/i);
     assert.match(html, /data-digest-coverage="catch-up"/);
-    assert.match(html, /Catching up: 5 items since your last digest on Aug 5/);
+    assert.match(html, /Catching up: 5 items since your last digest on Wed, Aug 5/);
     assert.match(html, /Queens rezoning held Monday[\s\S]*Queens rezoning held Wednesday/);
     assert.doesNotMatch(html, /subscriber:test|watch:sub:/);
   }});
@@ -349,7 +349,7 @@ test("a normal one-period window does not use the catching-up label", async () =
     assert.match(sent[0].html, /Same-period harbor project/);
     assert.doesNotMatch(sent[0].subject, /catching up/i);
     assert.match(sent[0].html, /data-digest-coverage="current"/);
-    assert.match(sent[0].html, /1 new .+ since Aug 9/);
+    assert.match(sent[0].html, /1 new land use project[\s\S]+since Sun, Aug 9/);
   }});
   sqlite.close();
 });
@@ -376,7 +376,7 @@ test("field case: consecutive mixed-rollup deliveries do not repeat catching-up 
     assert.equal(first.new, 1);
     assert.equal(sent.length, 1);
     const firstText = sent[0].html.replace(/<[^>]+>/g, "");
-    assert.match(firstText, /Catching up: 1 items since your last digest on Aug 25/);
+    assert.match(firstText, /Catching up: 1 items since your last digest on Tue, Aug 25/);
     assert.equal(await state.get(`lastsent:${matching.key}`), "2026-08-29");
     assert.equal(
       await state.get(`lastsent:${quiet.key}`),
@@ -397,7 +397,7 @@ test("field case: consecutive mixed-rollup deliveries do not repeat catching-up 
     assert.equal(sent.length, 2);
     const secondText = sent[1].html.replace(/<[^>]+>/g, "");
     assert.match(secondText, /Sunday harbor item/);
-    assert.doesNotMatch(secondText, /Catching up: 1 items since your last digest on Aug 25/);
+    assert.doesNotMatch(secondText, /Catching up: 1 items since your last digest on Tue, Aug 25/);
     assert.doesNotMatch(sent[1].subject, /catching up/i);
     assert.equal(await state.get(`lastsent:${matching.key}`), "2026-08-30");
     assert.equal(await state.get(`lastsent:${quiet.key}`), "2026-08-30");

@@ -147,7 +147,7 @@ export function rollupSendDecision(sections = []) {
  * multi-watch form — even if only one section had matches. Naming the single wanting
  * label made a real account-level rollup look like a single-watch notification.
  */
-export function rollupSubject({ totalNew, totalForecasts, labels = [], quiet = false, watchCount = null, catchUp = false, sinceDate = null } = {}) {
+export function rollupSubject({ totalNew, totalForecasts, labels = [], quiet = false, watchCount = null, catchUp = false, sinceDate = null, news = null, nextLine = "" } = {}) {
   const nWatches = Number(watchCount);
   const multi = (Number.isFinite(nWatches) && nWatches > 1) || labels.length > 1;
   const multiN = (Number.isFinite(nWatches) && nWatches > 1) ? nWatches : (labels.length || 1);
@@ -156,12 +156,15 @@ export function rollupSubject({ totalNew, totalForecasts, labels = [], quiet = f
     if (multi) return `CityScroll: still watching — ${multiN} watches`;
     return `CityScroll: still watching — ${labels[0] || "your watches"}`;
   }
+  // `news` ("3 new bids") names the kind; without it the count stands alone.
   const parts = [];
   if (totalNew > 0) parts.push(`${totalNew} new`);
   if (totalForecasts > 0) parts.push(`${totalForecasts} forecast(s)`);
-  const head = parts.join(" & ") || "update";
+  const counted = news || parts.join(" & ") || "update";
+  const next = nextLine ? `, ${nextLine}` : "";
+  const head = `${counted}${next}`;
   if (catchUp && sinceDate) {
-    const range = `catching up — ${head} since your last digest on ${sinceDate}`;
+    const range = `catching up — ${counted} since your last digest on ${sinceDate}${next}`;
     if (multi) return `CityScroll: ${range} — ${multiN} watches`;
     if (labels.length === 1) return `CityScroll: ${range} — ${labels[0]}`;
     return `CityScroll: ${range}`;

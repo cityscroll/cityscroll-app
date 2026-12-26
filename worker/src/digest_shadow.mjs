@@ -114,7 +114,7 @@ export function isExpectedCatchUpExplosion(funnel, previews = []) {
   const normalized = normalizeFunnel(funnel);
   const owedDrainDominates = normalized.owed_drained > normalized.content_deduped * EXPLOSION_RATIO;
   const hasCatchUpSubject = (Array.isArray(previews) ? previews : [])
-    .some((preview) => /\bcatching up\b[\s\S]*\bnew since your last digest\b/i.test(String(preview?.subject || "")));
+    .some((preview) => /\bcatching up\b[\s\S]*\bnew\b[\s\S]*\bsince your last digest\b/i.test(String(preview?.subject || "")));
   return owedDrainDominates || hasCatchUpSubject;
 }
 
@@ -649,7 +649,7 @@ export function buildDigestShadowSummary({
       if (expectedCatchUpExplosion) {
         const catchUpSubjects = previews
           .map((preview) => preview.subject)
-          .filter((subject) => /\bcatching up\b[\s\S]*\bnew since your last digest\b/i.test(String(subject || "")));
+          .filter((subject) => /\bcatching up\b[\s\S]*\bnew\b[\s\S]*\bsince your last digest\b/i.test(String(subject || "")));
         observations.push({
           code: "expected_catch_up_explosion",
           severity: "info",
