@@ -152,6 +152,8 @@ PROCUREMENT_NOTICE_LISTINGS = "site/data/open_notice_document_listings.json"
 PROCUREMENT_DOCUMENTS = "site/data/procurement_documents.json"
 # Where the bid-document refresh writes its run summary, inside its checkout.
 DOCUMENT_REFRESH_SUMMARY = ".artifacts/open-procurement-documents-summary.json"
+# Rows the bid-document refresh left unread that the step's record names one by one.
+DOCUMENT_ROWS_LISTED = 40
 # The bid documents are read from the listings, so the two are one generation.
 # Neither is published while the other is unfinished.
 OPTIONAL_REFRESH_UNITS = (
@@ -1822,10 +1824,12 @@ def r2_gap_refresh(context: AssetExecutionContext) -> MaterializeResult:
         if incomplete:
             command = "refresh"
             detail["published"] = ", ".join(sorted(finished))
+            detail.update(_document_refresh_counts(document_summary))
             raise RefreshIncomplete(detail["failed_commands"])
         return MaterializeResult(metadata={
             "status": "published",
             "document_reader": _document_reader_used(document_summary),
+            **_document_refresh_counts(document_summary),
             "commands": _command_times(receipt["commands"]),
         })
     except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
@@ -1941,6 +1945,53 @@ def _document_reader_used(summary_path: Path) -> str:
     if not reader.get("name"):
         return "not recorded"
     return f'{reader["name"]} {reader.get("version")} ({reader.get("source")})'
+
+
+def _document_refresh_counts(summary_path: Path) -> dict[str, Any]:
+    """What the bid-document refresh read again and what it left, from its own summary.
+
+    The summary file stays on the scheduler's work volume, where a remote
+    session cannot read it, so the step's record carries the counts. A count
+    the summary does not give as a number is left out, never recorded as zero.
+    """
+    summary = read_json_if_exists(summary_path)
+    if not isinstance(summary, dict):
+        return {}
+
+    def number(name: str) -> int | None:
+        value = summary.get(name)
+        return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+    counts: dict[str, Any] = {}
+    for label, name in (
+        ("documents_reread_from_cache", "rows_reread_from_cache"),
+        ("documents_reread_from_fetch", "rows_reread_from_fetch"),
+        ("documents_left_unread", "rows_left_unread"),
+        ("document_failures", "failure_count"),
+    ):
+        if number(name) is not None:
+            counts[label] = number(name)
+    reasons = summary.get("rows_left_unread_reasons")
+    if isinstance(reasons, dict) and reasons:
+        counts["documents_left_unread_reasons"] = {str(reason): count for reason, count in sorted(reasons.items())}
+    rows = [row for row in summary.get("reread_left") or [] if isinstance(row, dict)]
+    if rows:
+        lines = [
+            f'{row.get("rfp_id")}/{row.get("document_id")} {row.get("reason")}:{row.get("left")}'
+            for row in rows[:DOCUMENT_ROWS_LISTED]
+        ]
+        if len(rows) > DOCUMENT_ROWS_LISTED:
+            lines.append(f"and {len(rows) - DOCUMENT_ROWS_LISTED} more")
+        counts["documents_left_unread_rows"] = "\n".join(lines)
+    pages = {
+        label: number(name) for label, name in (
+            ("run", "ocr_pages_run"), ("failed", "ocr_pages_failed"), ("deferred", "ocr_pages_deferred"),
+            ("given_up", "ocr_pages_given_up"), ("documents_pending", "ocr_documents_pending"),
+        ) if number(name) is not None
+    }
+    if pages:
+        counts["document_ocr_pages"] = pages
+    return counts
 
 
 def _forward_retirement_decision(env: dict[str, str]) -> str:
