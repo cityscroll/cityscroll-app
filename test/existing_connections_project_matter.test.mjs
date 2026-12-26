@@ -28,6 +28,7 @@ import {
   councilLandMatterProjectItems,
 } from "../site/council_land_matter_links.mjs";
 import { buildProjectConnectionEvidence } from "../site/project_connections.mjs";
+import { humanDateText } from "../site/human_date.mjs";
 import {
   buildLegislativeMatterDocument,
   renderLegislativeMatterDocument,
@@ -322,7 +323,7 @@ test("a joined matter document returns to its project and to its companions", ()
   assert.match(html, /not a decision on the project/);
 
   // One generation, stated on the page rather than implied.
-  assert.match(html, new RegExp(`Land use project connections materialized at ${LOOKUP.generated_at}`));
+  assert.match(html, new RegExp(`Land use project connections materialized at ${humanDateText(LOOKUP.generated_at)}`));
 });
 
 test("an unjoined matter document renders no land use project section at all", () => {

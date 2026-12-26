@@ -5789,31 +5789,33 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "a77e81cdab033b2b9e0bfd24beba6a1a8760dff17179833c0ebafcb9d9a2d2e4",
+          "input_digest": "5ef74b4f34bd8e4416d18d625e5fd8b894f82cb280a73580f3f32e1aa5bca851",
           "revisions": {
-            "candidate": "convoy/rm-cb-calendars uncommitted, bound by code_digest"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 33755744,
-            "unit": "bytes rss"
+            "value": 64976,
+            "unit": "KiB process rss"
           },
           "samples": [
-            2.8256250000000023,
-            1.8500419999999735,
-            2.268292000000031,
-            2.2613339999999766,
-            1.1434580000000096
+            1.0202089999999941,
+            0.7707089999999965,
+            0.8093329999999952,
+            0.8219589999999997,
+            0.8117079999999959
           ],
-          "median": 2.2613339999999766
-        }
+          "median": 0.8117079999999959
+        },
+        "fixture": "test/community_board_signal_harvest.test.mjs",
+        "sampling": "One warm-up pass, then five timed passes over 2,000 titles cycled from the committee-title cases in the named test."
       },
-      "evidence_digest": "d0ccb0ee67e4edbefe81f8428a301fdc8c9692b044a1ae01ee1444b117fe0e2f",
+      "evidence_digest": "4e1273a04e252dc6ad5a85ece90a7e2a08c3b9d2661acfa7204fecedb519b92a",
       "expires_at": "2027-12-31",
-      "code_digest": "ecac7c7fa1f03bc17f24d04cc8e9d33ab3621f0ca74e94023f044c49d3a4995a"
+      "code_digest": "21d8cf12994524da5e2396ac07eb31dba7758edfe696c0324884407443eea4ce"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6889,31 +6891,32 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "3ce2aad896f2ad83cefc1a87ca5936ea795c62be840d302fad58fe4d0c18f6b4",
+          "input_digest": "438510de69ecaf8040544fbf0257d5ecd3aca718815e3de55a90a7fc94f8eac4",
           "revisions": {
-            "candidate": "5f4e463ecee391b55be3a9b0142e3d4dfe15b53e"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 85963,
+            "value": 44672,
             "unit": "KiB process rss"
           },
           "samples": [
-            96.053791,
-            78.136625,
-            64.039458,
-            56.157083,
-            61.54754200000001
+            43.405625,
+            43.933583,
+            45.847292,
+            44.571334,
+            43.915541
           ],
-          "median": 64.039458
-        }
+          "median": 43.933583
+        },
+        "sampling": "One warm-up cold load, then five cold module loads, each in a new Node process."
       },
-      "evidence_digest": "7f0a7038153132b16eda1a182c90bd78036a6b6ac654fa7d4ba372efa417e3fe",
+      "evidence_digest": "37fa0ddb877b3b2aff4f7a1c175dcc1d168840cc934337543b792e82e9f475da",
       "expires_at": "2027-06-30",
-      "code_digest": "0702a865c80d70be70e657964dae124f48bf49cac991839196747f852d3f5da6"
+      "code_digest": "b83b4b3e8b4e68529faaf45e54ba888c41678b7d3537ca53b2951572b2c12007"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -6934,31 +6937,32 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "74c95746212708f87a9ed57964900c769642fa1091f07972ba558bc131bcb045",
+          "input_digest": "9e67a2e0a384e9e2e3e1c9febf1fb3d034d2f6259f645a11658be84d5d17b053",
           "revisions": {
-            "candidate": "5f4e463ecee391b55be3a9b0142e3d4dfe15b53e"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 85883,
+            "value": 233744,
             "unit": "KiB process rss"
           },
           "samples": [
-            79.12412499999999,
-            70.4375,
-            62.35504100000003,
-            80.26779199999999,
-            59.68012500000009
+            119.51670900000002,
+            111.25091700000002,
+            107.2065,
+            105.93820800000003,
+            109.90079199999991
           ],
-          "median": 70.4375
-        }
+          "median": 109.90079199999991
+        },
+        "sampling": "One warm-up call, then five timed calls with an empty publisher crosswalk and no other optional sources."
       },
-      "evidence_digest": "62c594ca12bc7eb42001ebb1ddda28b4f37274068d0fb3af56236d99c9af945c",
+      "evidence_digest": "4e922539f2b7e871b1c6211527611e08fe0d6f384e325f3b55b71545260ee318",
       "expires_at": "2027-06-30",
-      "code_digest": "9ef155d2f368e5c45e0a72f461c9e2771831d643dbaa5b1ded441ea56c31809d"
+      "code_digest": "d02528cf2b33df9be73e530a967f37bd97136e63a1f088f1c4106d20c422dae8"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8532,7 +8536,7 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "edccec8b7c65a93474e6f15cb396d89636af72695c706b69bc063ff601ab5b20",
+          "input_digest": "038a5200ed2aa5c6b0fe12707a835e3162a9ce421b06e6feea0491379fe11c8a",
           "revisions": {
             "base": "origin/main"
           },
@@ -8541,24 +8545,24 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 97904,
-            "unit": "KiB process high-water RSS"
+            "value": 100240,
+            "unit": "KiB process rss"
           },
           "samples": [
-            6.265792,
-            6.067792,
-            4.876917,
-            4.726708,
-            5.641834,
-            4.8135,
-            5.624542
+            6.115791999999999,
+            5.580375000000004,
+            4.899832999999994,
+            5.15475,
+            5.131333999999995,
+            4.717375000000004,
+            4.997374999999991
           ],
-          "median": 5.624542
+          "median": 5.131333999999995
         }
       },
-      "evidence_digest": "d196bf43a2835ee490bfa581cd3129a13d9522e08c1f0f20581bbd7d273c963b",
+      "evidence_digest": "9e35f3e1732cbd958ec49d53d73e83e0f75ebacabd1d506fe6ef20047eabfd00",
       "expires_at": "2027-12-31",
-      "code_digest": "ef965353985772f9f4ab40f799802431d1ff5fcdf7cd64cac2a410e6432b5abb"
+      "code_digest": "e96b626255162f3f649bc74f830f1a41c67a0254dbe41d6caf9d2005b61b5cf0"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8577,11 +8581,11 @@
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "test/research-reads.test.mjs",
-        "sampling": "Seven timed calls after one warm-up call on a synthetic release at the shared ceiling: 5,000 rows, 25 entities of 200 rows each, every row of an entity on one counterpart with open intervals so each pair overlaps.",
+        "sampling": "Seven timed whole reads of one 50-row page after one warm-up read, on a synthetic release at the shared ceiling: 5,000 rows, 25 entities of 200 rows each, every row of an entity on one counterpart with open intervals so each pair overlaps.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "edccec8b7c65a93474e6f15cb396d89636af72695c706b69bc063ff601ab5b20",
+          "input_digest": "038a5200ed2aa5c6b0fe12707a835e3162a9ce421b06e6feea0491379fe11c8a",
           "revisions": {
             "base": "origin/main"
           },
@@ -8590,24 +8594,24 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 97904,
-            "unit": "KiB process high-water RSS"
+            "value": 73520,
+            "unit": "KiB process rss"
           },
           "samples": [
-            0.720917,
-            0.664459,
-            0.642708,
-            0.484792,
-            0.408834,
-            0.41625,
-            1.146791
+            0.3719999999999999,
+            0.4934170000000009,
+            0.32204100000000224,
+            0.3582090000000022,
+            0.40616699999999994,
+            0.4582499999999996,
+            0.29237499999999983
           ],
-          "median": 0.642708
+          "median": 0.3719999999999999
         }
       },
-      "evidence_digest": "f4a2b6d3a13113f73a5d35b9e463f5db3bc986d4c037326fd7ef8c78509ba473",
+      "evidence_digest": "66fba65edcc6ec198f16abd38de17dc1fbf9bcdb409cae8011963099b997bf0a",
       "expires_at": "2027-12-31",
-      "code_digest": "9c372366822d74da55b2106a678a14680458e89178850f60a4f4c408ca640015"
+      "code_digest": "59fd147ec99b0c5328ffc9bfe0d7bdc1e03f6b26631085162cfa5a48e455852c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8631,31 +8635,31 @@
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "40a9672bde12665ef52569b70053932913c4ab686b1020d2df1b7433bdbe06fe",
+          "input_digest": "8f9ddb57f12e5457a7a629832f2e941bff813236f7c840aa3980bd80d080ecda",
           "revisions": {
-            "caller": "documents-route"
+            "base": "origin/main"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 98288,
+            "value": 90064,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.483375,
-            0.779708,
-            0.41275,
-            0.422791,
-            0.483042
+            0.5259159999999952,
+            0.5869169999999997,
+            0.4324579999999969,
+            0.38862500000000466,
+            0.48741700000000776
           ],
-          "median": 0.483042
+          "median": 0.48741700000000776
         }
       },
-      "evidence_digest": "bcfbf2b5057fc593cc2053903a81f427772c15867a0fb70798f61bce8d63b81c",
+      "evidence_digest": "129a080fc17e5bdbf0e90b58ef0ca15a39b7da789387f5b719bee5e7348d6945",
       "expires_at": "2027-12-31",
-      "code_digest": "b0f32295a4fddf634f5ef0ce666547080758d3d5388bcc1ef1756d40363fc915"
+      "code_digest": "6ddd01fd49d44056bbbf5f0e22d141690dc9c36552f3ee3bdfb0583f0ae95e9e"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10108,6 +10112,53 @@
       "evidence_digest": "9aedcacf2daf1df0c594282d826ea5cba0366ec16b7c3c83c998bd01b1c5e3ab",
       "expires_at": "2027-12-31",
       "code_digest": "704b6192681f0531fd2446009fcb217892533c16ca41933abce607346ae8f133"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/guide_view.mjs",
+      "symbol": "groupSection",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_articles": 40,
+        "unit": "guide articles in one section"
+      },
+      "budget": {
+        "value": 5,
+        "unit": "ms"
+      },
+      "rationale": "Each guide home section sorts its own articles by id so they read in the order they were written. The guide has a few dozen hand-written articles and the home is rendered once per language at build time.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "test/guide_documents.test.mjs",
+        "sampling": "One warm-up render, then five timed renders of the whole English guide home over every committed guide article.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "6ec2a099fdd9f8e570075f20433c7ee70a3e08bf3f51bb0d79eaa772b6b71ae1",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 161296,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            0.1255000000000166,
+            0.09841699999998355,
+            0.09399999999999409,
+            0.08504199999998718,
+            0.07587499999999636
+          ],
+          "median": 0.09399999999999409
+        }
+      },
+      "evidence_digest": "db4e9bcfd4b5099a5d0d9c0c01f6cba8c84f885dc25d8e96d19ef3e66b169fab",
+      "expires_at": "2027-06-30",
+      "code_digest": "647122d39aa1ad8f1a54385fb878ee52e4c16c9b2ea040ce8703aa0106cd9792"
     }
   ]
 }

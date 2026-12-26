@@ -314,7 +314,7 @@ test("agency document embeds compact ledger when useful; asOf pre-filters", () =
   assert.doesNotMatch(htmlNow, /Sources and limits/);
   assert.doesNotMatch(htmlNow, /Why do we believe this\? ·/);
   assert.match(htmlNow, /civic_time_ledger_runtime\.mjs/);
-  assert.match(htmlNow, /As of 2024-06-01/);
+  assert.match(htmlNow, /As of Jun 1, 2024/);
   assert.match(htmlNow, /as_of=2024-06-01/);
 
   const htmlAsOf = renderAgencyConstellationDocument(now, { asOf: "2024-06-01" });

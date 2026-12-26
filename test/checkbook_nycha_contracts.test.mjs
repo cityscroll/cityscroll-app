@@ -123,8 +123,8 @@ test("frozen native row reaches shared search, agency, vendor, and detail artifa
   assert.match(detail, /VITAL PLUMBING INC/);
   assert.match(detail, /Citywide with Borough of Brooklyn Focus/);
   assert.match(detail, /4,348,681\.74|4348681\.74/);
-  assert.match(detail, /2025-01-14/);
-  assert.match(detail, /2028-01-13/);
+  assert.match(detail, /Jan 14, 2025/);
+  assert.match(detail, /Jan 13, 2028/);
   assert.match(detail, /Checkbook NYC/);
   assert.match(detail, /nycha_contract_details\/agency\/162/);
   assert.doesNotMatch(detail, /City Record/);
