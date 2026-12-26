@@ -39,10 +39,14 @@ night's date tag and a new cutoff tag. When only the push or the pull request
 failed, launch `warehouse_data_pr` alone: it continues from the commit it
 already made. Neither asks the publishers again, which is most of the night.
 The verify step first carries the night onto the current base branch, so the
-checks run on the fix. It refuses, and the night has to be acquired again,
-when the record is more than 12 hours old, when the base has moved a release
-pin, or when the base has changed a file the night also changed. The next
-acquisition resets the worktree and the record with it.
+checks run on the fix. When the base has moved a release pin, or has changed
+a file the night also changed, the night cannot be carried: the step checks
+it on the commit it was acquired on and says so, and the deliver step replays
+the night's commit onto the base, as it does for a night run in one process.
+A fix for the checks then has to land before the next acquisition, not this
+one. The step refuses, and the night has to be acquired again, when the
+record is more than 12 hours old. The next acquisition resets the worktree
+and the record with it.
 
 The checks read the whole tree, so one input can fail a night's worth of
 others. When they fail on a night that staged a held input (an input the
