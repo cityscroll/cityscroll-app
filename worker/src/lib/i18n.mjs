@@ -7,11 +7,45 @@
 
 const EMAIL_STRINGS = {
   en: {
-    digest_new_item_singular: "item",
-    digest_new_item_plural:   "items",
-    // {n} = count, {item} = singular/plural word, {date} = short date string
-    digest_new_items:     "{n} new {item} since {date}.",
-    digest_no_date:       "{n} new {item}.",
+    digest_since:         "since {date}",
+    digest_next_due:      "next due {date}",
+    digest_next_meeting:  "next on {date}",
+
+    // One date per item, in words.
+    digest_days_left:     "{n} days left",
+    digest_today:         "today",
+    digest_tomorrow:      "tomorrow",
+    digest_when_due:      "Due {date}",
+    digest_when_closed:   "Closed {date}",
+    digest_when_event:    "On {date}",
+    digest_when_comments_close: "Comments close {date}",
+    digest_when_apply:    "Apply {start} to {end}",
+    digest_when_expected: "Expected by {date}",
+    digest_when_statutory: "Statutory deadline {date}",
+    digest_when_deadline_text: "Deadline: {text}",
+    digest_when_no_deadline: "No computed deadline",
+    digest_when_unconfirmed: "Deadline unconfirmed",
+    digest_when_bid_opening: "Bid opening {date}",
+    digest_when_expires:  "Expected to expire {date}",
+    digest_deadline_rolling: "No fixed deadline (rolling)",
+    digest_intent_when:   "The agency plans to award this without a bid, and you have until {date} to tell the agency you can do the work",
+    digest_intent_no_date: "The agency plans to award this without a bid; contact the agency buyer named on the notice to tell them you can do the work.",
+
+    // The one button on each item.
+    digest_button_notice:   "Read the notice",
+    digest_button_meeting:  "See the meeting",
+    digest_button_exam:     "See the exam",
+    digest_button_contract: "See the contract",
+    digest_button_project:  "See the project on ZAP",
+    digest_button_matter:   "See the matter",
+    digest_button_mandate:  "See the agency's mandates",
+    digest_source_city_record: "City Record",
+    digest_source_noe:      "Official NOE",
+    digest_source_law:      "Source law",
+    digest_source_official: "Official source",
+    digest_add_to_calendar: "Add to calendar",
+    digest_join_online:     "Join online",
+
     digest_subscribed:    "You subscribed to this on cityscroll.org.",
     digest_unsubscribe:   "Unsubscribe",
     digest_unsubscribe_all: "Unsubscribe from all watches",
@@ -25,7 +59,6 @@ const EMAIL_STRINGS = {
     // Digest item time + action awareness (event-clock deadline state + next-action rail).
     digest_next_action_label:        "Next step:",
     digest_next_action_default:      "Follow the steps below",
-    digest_deadline_rolling:         "No fixed deadline (rolling)",
     digest_deadline_closed:          "Closed",
     digest_deadline_closed_on:       "Closed (was {date})",
     digest_deadline_closes_today:    "Closes today",
@@ -36,12 +69,10 @@ const EMAIL_STRINGS = {
     digest_deadline_open_date:       "Open through {date}",
     digest_deadline_open_bare:       "Open",
 
-    quiet_nothing_week:  "No new items this week for {label} — nothing new {since}.",
-    quiet_still_watching:"Still watching {label} — nothing new {since}.",
-    // Plain still-subscribed sentence so quiet days are never mistaken for outage.
-    quiet_still_subscribed: "No new matches since {date} — you are still subscribed.",
-    quiet_still_subscribed_week: "No new matches since {date} — you are still subscribed (weekly check-in).",
-    quiet_working:       "This note just confirms your alert is working — we'll email the moment something matches.",
+    // One statement, so a quiet week is never mistaken for an outage.
+    quiet_still_subscribed: "Nothing new for {label} since {date}. You are still subscribed.",
+    quiet_still_subscribed_week: "Nothing new for {label} since {date}. You are still subscribed (weekly check-in).",
+    quiet_last_check_in: "your last check-in",
     quiet_subscribed:    "You subscribed to this on cityscroll.org.",
 
     // {snippet}/{term} are pre-built HTML (a <mark>-wrapped hit) -- see matchEvidence() in
@@ -66,15 +97,48 @@ const EMAIL_STRINGS = {
 
     // catch_up: next regular digest after a stall. The owed backlog since last
     // successful delivery folds in; name the coverage range so it is not "since yesterday."
-    catch_up_subject: "CityScroll: catching up — {n} new since your last digest on {date} — {label}",
+    catch_up_subject: "CityScroll: catching up — {news} since your last digest on {date}{next} — {label}",
     catch_up_intro:   "Catching up: {n} items since your last digest on {date}.",
   },
 
   es: {
-    digest_new_item_singular: "aviso",
-    digest_new_item_plural:   "avisos",
-    digest_new_items:     "{n} {item} nuevo(s) desde {date}.",
-    digest_no_date:       "{n} {item} nuevo(s).",
+    digest_since:         "desde {date}",
+    digest_next_due:      "próximo vencimiento {date}",
+    digest_next_meeting:  "próxima reunión {date}",
+
+    digest_days_left:     "quedan {n} días",
+    digest_today:         "hoy",
+    digest_tomorrow:      "mañana",
+    digest_when_due:      "Vence {date}",
+    digest_when_closed:   "Cerró {date}",
+    digest_when_event:    "Fecha: {date}",
+    digest_when_comments_close: "Los comentarios cierran {date}",
+    digest_when_apply:    "Solicite del {start} al {end}",
+    digest_when_expected: "Se espera antes del {date}",
+    digest_when_statutory: "Plazo legal {date}",
+    digest_when_deadline_text: "Plazo: {text}",
+    digest_when_no_deadline: "Sin plazo calculado",
+    digest_when_unconfirmed: "Fecha límite sin confirmar",
+    digest_when_bid_opening: "Apertura de ofertas {date}",
+    digest_when_expires:  "Vencimiento previsto {date}",
+    digest_deadline_rolling: "Sin fecha límite fija (continua)",
+    digest_intent_when:   "La agencia planea adjudicar esto sin licitación; tiene hasta {date} para avisar a la agencia que puede hacer el trabajo",
+    digest_intent_no_date: "La agencia planea adjudicar esto sin licitación. Avise al comprador indicado en el aviso que puede hacer el trabajo.",
+
+    digest_button_notice:   "Leer el aviso",
+    digest_button_meeting:  "Ver la reunión",
+    digest_button_exam:     "Ver el examen",
+    digest_button_contract: "Ver el contrato",
+    digest_button_project:  "Ver el proyecto en ZAP",
+    digest_button_matter:   "Ver el asunto",
+    digest_button_mandate:  "Ver los mandatos de la agencia",
+    digest_source_city_record: "City Record",
+    digest_source_noe:      "Aviso oficial (NOE)",
+    digest_source_law:      "Ley de origen",
+    digest_source_official: "Fuente oficial",
+    digest_add_to_calendar: "Agregar al calendario",
+    digest_join_online:     "Unirse en línea",
+
     digest_subscribed:    "Se suscribió a esto en cityscroll.org.",
     digest_unsubscribe:   "Darse de baja",
     digest_unsubscribe_all: "Darse de baja de todas las alertas",
@@ -86,7 +150,6 @@ const EMAIL_STRINGS = {
 
     digest_next_action_label:        "Siguiente paso:",
     digest_next_action_default:      "Siga los pasos a continuación",
-    digest_deadline_rolling:         "Sin fecha límite fija (continua)",
     digest_deadline_closed:          "Cerrado",
     digest_deadline_closed_on:       "Cerrado (era {date})",
     digest_deadline_closes_today:    "Cierra hoy",
@@ -97,11 +160,9 @@ const EMAIL_STRINGS = {
     digest_deadline_open_date:       "Abierto hasta {date}",
     digest_deadline_open_bare:       "Abierto",
 
-    quiet_nothing_week:  "No hay avisos nuevos esta semana para {label} — nada nuevo {since}.",
-    quiet_still_watching:"Seguimos monitoreando {label} — nada nuevo {since}.",
-    quiet_still_subscribed: "Sin coincidencias nuevas desde {date} — sigue suscrito.",
-    quiet_still_subscribed_week: "Sin coincidencias nuevas desde {date} — sigue suscrito (revisión semanal).",
-    quiet_working:       "Esta nota confirma que su alerta está funcionando — le avisaremos en cuanto haya coincidencias.",
+    quiet_still_subscribed: "Nada nuevo para {label} desde {date}. Sigue suscrito.",
+    quiet_still_subscribed_week: "Nada nuevo para {label} desde {date}. Sigue suscrito (revisión semanal).",
+    quiet_last_check_in: "su última revisión",
     quiet_subscribed:    "Se suscribió a esto en cityscroll.org.",
 
     digest_match_snippet: "Coincidencia: \"{snippet}\"",
@@ -118,7 +179,7 @@ const EMAIL_STRINGS = {
     award_watch_vendor_unlisted:"proveedor no indicado",
     award_watch_view_notice:    "Ver el aviso en CityScroll →",
 
-    catch_up_subject: "CityScroll: puesta al día — {n} nuevos desde su último resumen del {date} — {label}",
+    catch_up_subject: "CityScroll: puesta al día — {news} desde su último resumen del {date}{next} — {label}",
     catch_up_intro:   "Puesta al día: {n} avisos desde su último resumen del {date}.",
   },
 };

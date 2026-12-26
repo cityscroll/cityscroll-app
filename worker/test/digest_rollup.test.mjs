@@ -125,7 +125,7 @@ test("multi-watch same email: one rollup email, one send unit", async () => {
     assert.equal(sentEmails.length, 1, "exactly one consolidated email");
     assert.equal(summary.sentThisRun, 1, "one send unit");
     const html = sentEmails[0].html;
-    assert.match(html, /your daily digest/i);
+    assert.match(html, /data-rollup-summary="1"/);
     assert.match(html, /Manage watches|manage/i);
     assert.match(html, /Unsubscribe from all|unsubscribe/i);
     // Day log marks rollup
@@ -154,8 +154,8 @@ test("single watch same email: still one single-path email (not rollup shell)", 
   await withMockFetch(sentEmails, null, async () => {
     await runAlerts(env, [], { now: FIXTURE_NOW });
     assert.equal(sentEmails.length, 1);
-    // Single path uses per-watch title, not "your daily digest"
-    assert.doesNotMatch(sentEmails[0].html, /your daily digest/i);
+    // Single path has no account-level summary line
+    assert.doesNotMatch(sentEmails[0].html, /data-rollup-summary/);
   });
 });
 
@@ -184,7 +184,7 @@ test("paused watch excluded from rollup active set → single path when only one
   await withMockFetch(sentEmails, null, async () => {
     await runAlerts(env, [], { now: FIXTURE_NOW });
     assert.equal(sentEmails.length, 1);
-    assert.doesNotMatch(sentEmails[0].html, /your daily digest/i);
+    assert.doesNotMatch(sentEmails[0].html, /data-rollup-summary/);
   });
 });
 
@@ -323,9 +323,9 @@ test("multi-watch with only one matching section: subject names N watches, body 
     assert.equal(summary.sentThisRun, 1);
     const mail = sentEmails[0];
     // Multi-watch subject even when only one section had content.
-    assert.match(mail.subject, /\d+ new — 3 watches/);
+    assert.match(mail.subject, /\d+ new bids? — 3 watches/);
     assert.doesNotMatch(mail.subject, /^CityScroll: \d+ new — contract money/);
-    assert.match(mail.html, /your daily digest/i);
+    assert.match(mail.html, /data-rollup-summary="1"/);
     assert.match(mail.html, /of 3 watches with updates/i);
     // Multi-watch TOC jump index for scan recovery.
     assert.match(mail.html, /data-rollup-toc="1"/);
@@ -395,7 +395,7 @@ test("queue path: multi-watch account enqueues one rollup job and consumeDigestJ
     // opportunity itself (procurement-pursuit-decision, Card 1) rather than a
     // bare "N watches" count — the every-watch rollup body is unaffected.
     assert.match(sentEmails[0].subject, /DOE.*School construction services.*\(\+1\)/);
-    assert.match(sentEmails[0].html, /your daily digest/i);
+    assert.match(sentEmails[0].html, /data-rollup-summary="1"/);
     assert.match(sentEmails[0].html, /Manage watches|manage/i);
     assert.equal(await ALERT_STATE.get("lastsent:sub:q-a"), today);
     assert.equal(await ALERT_STATE.get("lastsent:sub:q-b"), today);
@@ -438,7 +438,7 @@ test("queue path: type=rollup with only one key still uses rollup path (no singl
     }, { now: FIXTURE_NOW });
     assert.equal(result.kind, "rollup");
     assert.equal(sentEmails.length, 1);
-    assert.match(sentEmails[0].html, /your daily digest/i);
+    assert.match(sentEmails[0].html, /data-rollup-summary="1"/);
     assert.doesNotMatch(sentEmails[0].html, /^CityScroll — contract money/i);
   });
 });

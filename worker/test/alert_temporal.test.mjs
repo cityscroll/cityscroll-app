@@ -121,7 +121,7 @@ test("a Rules RSS enrichment observed after its City Record notice still sends o
     assert.equal(first.sent, true, "late enrichment should create a fresh delivery event");
     assert.equal(first.new, 1);
     assert.equal(sent.length, 1);
-    assert.match(sent[0].html, /Comments open through Sep 15/i);
+    assert.match(sent[0].html, /Comments open through Tue, Sep 15/i);
     assert.match(sent[0].html, /rules\.cityofnewyork\.us\/rule\/commercial-curb-use/i);
 
     // The publisher may republish the same item with a new publication timestamp and the
@@ -179,7 +179,7 @@ test("the actionable late-arrival line follows the digest language", () => {
     [],
     "es",
   );
-  assert.match(html, /Comentarios abiertos hasta Sep 15/);
+  assert.match(html, /Comentarios abiertos hasta mar, 15 sep/);
   assert.match(html, /Comentar en NYC Rules/);
   assert.doesNotMatch(html, /Comments open through/);
 });

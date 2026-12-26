@@ -208,6 +208,7 @@ test("meeting digest entries carry access facts and a materialized calendar link
   assert.match(html, /data-meeting-access="1"/);
   assert.match(html, /Mode: Hybrid/);
   assert.match(html, /Location: Room 120 · 1 Centre Street/);
+  assert.match(html, /See the meeting/);
   assert.match(html, /Join online/);
   assert.match(html, /meeting\.ics\?id=FIX-MEETING-1/);
 });
@@ -294,9 +295,8 @@ test("subDigestHtml embeds awareness for solicitation and award items", () => {
     null,
     TODAY,
   );
-  assert.match(html, /Closing soon|Open through|Solicitation/i);
-  assert.match(html, /Next step:/);
-  assert.match(html, /example\.com\/rfps/);
+  assert.match(html, /Due Mon, Aug 10 · 8 days left/);
+  assert.doesNotMatch(html, /Next step:|example\.com\/rfps/);
 
   const awardHtml = subDigestHtml(
     "big awards",
@@ -316,7 +316,7 @@ test("subDigestHtml embeds awareness for solicitation and award items", () => {
   );
   assert.match(awardHtml, /Award/);
   assert.match(awardHtml, /Acme Snow &amp; Ice LLC|Acme Snow & Ice LLC/);
-  assert.match(awardHtml, /Awarded to Acme|Next step:/i);
+  assert.doesNotMatch(awardHtml, /Next step:/);
 });
 
 // ---- idempotent reconciliation contract intact ----------------------------

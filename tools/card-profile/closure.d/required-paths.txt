@@ -515,6 +515,7 @@ site/data_health_page.mjs
 site/dcas_vehicle_auctions.mjs
 site/derived_feature_rollup.mjs
 site/digest_item_awareness.mjs
+site/digest_news_headline.mjs
 site/display_title.mjs
 site/district_scope_facets.mjs
 site/district_weekly_digest.mjs
@@ -2175,6 +2176,7 @@ worker/src/lib/delivery_reconciliation.mjs
 worker/src/lib/deprecated_opt_in_recovery_manifest.mjs
 worker/src/lib/desk_release_authorization.mjs
 worker/src/lib/digest.mjs
+worker/src/lib/digest_email.mjs
 worker/src/lib/digest_funnel.mjs
 worker/src/lib/digest_item_awareness.mjs
 worker/src/lib/digest_ops.mjs

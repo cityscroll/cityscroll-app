@@ -85,7 +85,7 @@ const EXPIRED_INTENT_ROW = {
 };
 
 const SITE_PLAIN_SENTENCE =
-  "The agency plans to award this without a bid, and you have until December 30, 2026 to tell the agency you can do the work.";
+  "The agency plans to award this without a bid, and you have until Wed, Dec 30 to tell the agency you can do the work";
 
 function memoryKV() {
   const values = new Map();
@@ -268,7 +268,7 @@ test("saved search matching one solicitation and one open intent notice renders 
   assert.match(mail.html, /data-intent-section="1"/, "intent notice rendered in its own section");
   assert.match(mail.html, /Intent to award · Challenge window/, "section carries site heading");
   assert.match(mail.html, /Investigative<\/mark> Techniques|Investigative Techniques/, "open intent notice rendered");
-  assert.match(mail.html, /December 30, 2026/, "response date rendered");
+  assert.match(mail.html, /Wed, Dec 30/, "response date rendered");
   assert.ok(mail.html.includes(SITE_PLAIN_SENTENCE), "plain site sentence rendered");
   assert.doesNotMatch(mail.html, /Past Investigative Contract/, "expired intent notice excluded");
 
@@ -316,7 +316,7 @@ test("saved search with no intent match renders unchanged output byte for byte",
   assert.doesNotMatch(mail.html, /data-intent-section/);
   assert.doesNotMatch(mail.html, /without a bid/);
 
-  // Compare directly against exact pre-change baseline HTML (byte for byte).
+  // Compare the whole email body against the expected markup.
   const expectedRow = {
     request_id: SOLICITATION_ROW.request_id,
     digest_id: SOLICITATION_ROW.request_id,
@@ -358,21 +358,14 @@ test("saved search with no intent match renders unchanged output byte for byte",
     false,
     null,
   );
-  // Byte-for-byte identity against baseline markup captured on unmodified main.
+  // Byte-for-byte identity against baseline markup for a section with no intent notices.
   const expectedBaseline = `<div style="font-family:Georgia,serif;max-width:620px">
-    <h2 style="font-family:system-ui">CityScroll — money: investigative</h2>
-    <p data-digest-coverage="current" style="color:#555">1 new item since Dec 1.</p>
-    <ul style="list-style:none;padding:0"><li data-digest-item="1" style="margin:0 0 14px"><b><a href="https://api.cityscroll.org/r/rfp/20261220001"><mark style="background:#ffe58a;padding:0 1px">Investigative</mark> Audit Support</a></b>
-      
-      <span style="color:#555;font-size:13px">Campaign Finance Board · due 2027-01-15</span><br>
-      
-      
-      <div style="color:#8a3d12;font-size:13px;margin:3px 0 2px">Solicitation · Open through Jan 15 (24 days left)</div><div style="font-size:13px;margin:2px 0"><b>Next step:</b> Follow the response steps below</div><ul style="margin:4px 0 6px;padding-left:18px;font-size:12px;color:#444"><li style="margin:0 0 2px">Method: Competitive Sealed Proposal</li><li style="margin:0 0 2px">PIN / EPIN: PIN-SOL-001</li></ul>
-      
-      <span style="font-size:13px"><a href="https://api.cityscroll.org/r/rfp/20261220001">↗ View on CityScroll</a> &nbsp; <a href="https://a856-cityrecord.nyc.gov/RequestDetail/20261220001">City Record</a></span></li></ul>
+    <h2 style="font-family:system-ui;margin:0 0 4px">1 new bid</h2>
+    <p data-digest-coverage="current" style="color:#5b6470;font-size:14px">money: investigative · since Tue, Dec 1 · next due Fri, Jan 15, 2027</p>
+    <ul style="list-style:none;padding:0"><li data-digest-item="1" style="margin:0 0 18px"><b><mark style="background:#ffe58a;padding:0 1px">Investigative</mark> Audit Support</b><div style="color:#555;font-size:14px;margin:3px 0">Campaign Finance Board</div><div style="color:#8a3d12;font-size:14px;margin:3px 0">Due Fri, Jan 15, 2027 · 24 days left</div><div style="margin:8px 0 0"><a href="https://api.cityscroll.org/r/rfp/20261220001" style="display:inline-block;background:#1a44e0;color:#ffffff;font:bold 15px system-ui,sans-serif;text-decoration:none;padding:11px 18px;border-radius:8px">Read the notice</a> &nbsp; <a href="https://a856-cityrecord.nyc.gov/RequestDetail/20261220001" style="font-size:14px">City Record</a></div></li></ul>
     
     
-    <p style="color:#999;font-size:12px;margin-top:20px">You subscribed to this on cityscroll.org. <a href="https://api.cityscroll.org/unsubscribe?token=fixed">Unsubscribe</a> (one-click — takes effect immediately) · <a href="https://api.cityscroll.org/following">Manage watches</a>. Changes apply to the next digest (about 9am Eastern).</p>
+    <p style="color:#5b6470;font-size:13.5px;margin-top:20px">You subscribed to this on cityscroll.org. <a href="https://api.cityscroll.org/unsubscribe?token=fixed" style="color:#5b6470;font-size:13.5px">Unsubscribe</a> (one-click — takes effect immediately) · <a href="https://api.cityscroll.org/following" style="color:#5b6470;font-size:13.5px">Manage watches</a>. Changes apply to the next digest (about 9am Eastern).</p>
   </div>`;
   assert.equal(directHtml, expectedBaseline);
 });
@@ -420,7 +413,7 @@ test("multi-watch rollup renders matching intent notices in their own section an
   assert.match(mail.html, /Investigative<\/mark> Techniques|Investigative Techniques/);
   assert.ok(mail.html.includes(SITE_PLAIN_SENTENCE));
 
-  // Rollup HTML with zero intent notices matches unmodified baseline byte for byte.
+  // Rollup HTML with zero intent notices matches the expected markup byte for byte.
   const noIntentRollup = rollupDigestHtml({
     sections: [{
       label: "Investigative",
@@ -443,22 +436,15 @@ test("multi-watch rollup renders matching intent notices in their own section an
     today: TODAY,
   });
   const expectedRollupBaseline = `<div style="font-family:Georgia,serif;max-width:620px">
-    <h2 style="font-family:system-ui">CityScroll — your daily digest</h2>
-    <p data-rollup-summary="1" data-digest-coverage="current" style="color:#555;font-size:14px">0 new · 0 watches with updates</p>
+    <h2 style="font-family:system-ui;margin:0 0 4px">1 new bid</h2>
+    <p data-rollup-summary="1" data-digest-coverage="current" style="color:#5b6470;font-size:14px">0 watches with updates · next due Fri, Jan 15, 2027</p>
     
     <section id="watch-0-investigative" data-rollup-section="1" style="margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid #e5dfd3">
       <h3 style="font-family:system-ui;font-size:15px;margin:0 0 8px;color:#12181f">Investigative <span style="font-weight:500;color:#5b6470;font-size:13px">· 1 new</span></h3>
-      <ul style="list-style:none;padding:0;margin:0"><li data-digest-item="1" style="margin:0 0 12px"><b><a href="https://api.cityscroll.org/r/rfp/20261220001">Investigative Audit Support</a></b>
-        
-        <span style="color:#555;font-size:13px">Campaign Finance Board · due 2027-01-15</span><br>
-        
-        
-        <div style="color:#8a3d12;font-size:13px;margin:3px 0 2px">Solicitation · Open through Jan 15 (24 days left)</div><div style="font-size:13px;margin:2px 0"><b>Next step:</b> Follow the response steps below</div><ul style="margin:4px 0 6px;padding-left:18px;font-size:12px;color:#444"><li style="margin:0 0 2px">Method: Competitive Sealed Proposal</li><li style="margin:0 0 2px">PIN / EPIN: PIN-SOL-001</li></ul>
-        
-        <span style="font-size:13px"><a href="https://api.cityscroll.org/r/rfp/20261220001">↗ View on CityScroll</a> · <a href="https://a856-cityrecord.nyc.gov/RequestDetail/20261220001">City Record</a></span></li></ul>
+      <ul style="list-style:none;padding:0;margin:0"><li data-digest-item="1" style="margin:0 0 18px"><b>Investigative Audit Support</b><div style="color:#555;font-size:14px;margin:3px 0">Campaign Finance Board</div><div style="color:#8a3d12;font-size:14px;margin:3px 0">Due Fri, Jan 15, 2027 · 24 days left</div><div style="margin:8px 0 0"><a href="https://api.cityscroll.org/r/rfp/20261220001" style="display:inline-block;background:#1a44e0;color:#ffffff;font:bold 15px system-ui,sans-serif;text-decoration:none;padding:11px 18px;border-radius:8px">Read the notice</a> &nbsp; <a href="https://a856-cityrecord.nyc.gov/RequestDetail/20261220001" style="font-size:14px">City Record</a></div></li></ul>
     </section>
-    <p style="color:#999;font-size:12px;margin-top:20px">
-      <a href="https://api.cityscroll.org/following">Manage watches</a> · <a href="https://api.cityscroll.org/unsubscribe?all=1">Unsubscribe from all watches</a> (one-click — takes effect immediately).
+    <p style="color:#5b6470;font-size:13.5px;margin-top:20px">
+      <a href="https://api.cityscroll.org/following" style="color:#5b6470;font-size:13.5px">Manage watches</a> · <a href="https://api.cityscroll.org/unsubscribe?all=1" style="color:#5b6470;font-size:13.5px">Unsubscribe from all watches</a> (one-click — takes effect immediately).
       Changes apply to the next digest (about 9am Eastern).
     </p>
   </div>`;

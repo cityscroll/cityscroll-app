@@ -39,8 +39,18 @@ import {
 import { buildNoticesQuery, searchNotices } from "./lib/notices.mjs";
 import { describeFilter } from "./lib/confirm_email.mjs";
 import { emailT } from "./lib/i18n.mjs";
-import { digestDecision, digestCoversBacklogWindow, dedupeFreshByContent, shortDate, matchEvidence, matchEvidenceFromTextQuery } from "./lib/digest.mjs";
-import { itemAwarenessHtml } from "./lib/digest_item_awareness.mjs";
+import { digestDecision, digestCoversBacklogWindow, dedupeFreshByContent, matchEvidence, matchEvidenceFromTextQuery } from "./lib/digest.mjs";
+import {
+  FOOTER_STYLE,
+  actionLine,
+  emailDate,
+  itemPhase,
+  itemWhen,
+  newsHeadline,
+  newsNounFor,
+  nextDateLine,
+  wordDates,
+} from "./lib/digest_email.mjs";
 import { emptyFunnel, mergeFunnels, normalizeFunnel } from "./lib/digest_funnel.mjs";
 import { TRANSIENT_UPSTREAM_STATUSES, markUpstreamFailure, upstreamResultFields } from "./lib/upstream_failure.mjs";
 import { buildProcurementAlertAtom, procurementAlertSubject } from "./lib/procurement_alert_atom.mjs";
@@ -701,7 +711,9 @@ export async function runAlerts(env, watches = cfg.watches || [], options = {}) 
       let preview = null;
       let suppressed = null;
       if (underCap) {
-        const subject = `CityScroll: ${fresh.length} new for "${w.label}"`;
+        const groups = [{ rows: fresh, kind: w.type === "awards" ? "award" : "rfp" }];
+        const nextLine = nextDateLine(groups);
+        const subject = `CityScroll: ${newsHeadline({ count: fresh.length, noun: newsNounFor(groups) })}${nextLine ? `, ${nextLine}` : ""} — ${w.label}`;
         const html = digestHtml(w, fresh);
         const listUnsub = listUnsubscribe(FROM, w.id);
         const payload = emailPayload(env, FROM, w.email, subject, html, listUnsub);
@@ -1022,25 +1034,6 @@ function isOpenIntentNoticeRow(row, today) {
   if (!isIntentNoticeRow(row)) return false;
   const due = String(row.due_date || "").trim();
   return Boolean(due) && due > String(today || "");
-}
-
-function formatIntentResponseDate(dueDate) {
-  const raw = String(dueDate || "").trim();
-  const match = /^(\d{4}-\d{2}-\d{2})/.exec(raw);
-  if (!match) return "";
-  const date = new Date(`${match[1]}T12:00:00Z`);
-  if (Number.isNaN(date.getTime())) return match[1];
-  return new Intl.DateTimeFormat("en-US", {
-    dateStyle: "long",
-    timeZone: "America/New_York",
-  }).format(date);
-}
-
-function intentPlainSentence(dueDate) {
-  const formatted = formatIntentResponseDate(dueDate);
-  return formatted
-    ? `The agency plans to award this without a bid, and you have until ${formatted} to tell the agency you can do the work.`
-    : "The agency plans to award this without a bid; contact the agency buyer named on the notice to tell them you can do the work.";
 }
 
 function intentUpperDueDate(filter, todayISO) {
@@ -1497,22 +1490,24 @@ export async function processOneSub(env, s, ctx) {
       const manageUrl = followingManageUrl({ base, sessionTok }) || await prefsLink(env, s.email);
       manageUrlPresent = !!manageUrl;
       if (hasActivity) {
-        const freshLabel = fresh.length > 0 ? `${fresh.length} new` : "";
-        const forecastLabel = forecasts.length > 0 ? `${forecasts.length} forecast(s)` : "";
-        const parts = [freshLabel, forecastLabel].filter(Boolean).join(" & ");
         const catchUp = digestCoversBacklogWindow({ lastSentDate: since, today: ctx.today, freq: s.freq });
         // Opportunity-first subject (procurement-pursuit-decision, Card 1): a
         // money-lens watch with fresh procurement/City Record matches leads the
         // subject with the opportunity itself instead of a bare count/label.
-        // Catch-up and every other lens keep their existing subject shape.
+        // Catch-up and every other lens state the news: count and kind, the
+        // nearest date ahead, then the label.
         const procurementAtoms = (!catchUp && s.lens === "money")
           ? fresh.map((row) => buildProcurementAlertAtom(row))
           : [];
+        const groups = [{ rows: fresh, kind: q.kind }];
+        const news = newsHeadline({ count: fresh.length, noun: newsNounFor(groups), forecasts: forecasts.length, lang });
+        const nextLine = nextDateLine(groups, { lang, today: ctx.today });
+        const next = nextLine ? `, ${nextLine}` : "";
         subject = procurementAtoms.length
           ? procurementAlertSubject({ atoms: procurementAtoms })
           : catchUp
-            ? emailT(lang, "catch_up_subject", { n: fresh.length, date: shortDate(since), label })
-            : `CityScroll: ${parts} — ${label}`;
+            ? emailT(lang, "catch_up_subject", { news, next, date: emailDate(since, lang, ctx.today), label })
+            : `CityScroll: ${news}${next} — ${label}`;
         const keywords = Array.isArray(s.filter && s.filter.keywords) ? s.filter.keywords : [];
         // w12-12: carry this watch's own {lens, filter} into every notice link so the site can
         // re-render the same Matched-evidence + interpretation-echo the subscriber would see
@@ -1786,18 +1781,24 @@ export async function processAccountRollup(env, subs, ctx) {
       // Opportunity-first subject (procurement-pursuit-decision, Card 1): when
       // every active watch on this account is money-lens (procurement), lead the
       // subject with the opportunity itself. A mixed-lens account keeps the
-      // existing rollup subject; this only ever replaces `subject`, so the
+      // rollup subject; this only ever replaces `subject`, so the
       // section-per-watch body (every-watch honesty) below is unaffected.
       const allMoneyLens = sections.length > 0 && sections.every((s) => s.lens === "money");
       const procurementAtoms = (!catchUp && allMoneyLens)
         ? sections.flatMap((s) => (Array.isArray(s.freshRows) ? s.freshRows : []).map((row) => buildProcurementAlertAtom(row)))
         : [];
+      const newsGroups = rollupNewsGroups(bodySections.length ? bodySections : wanting);
+      const news = decision.totalNew > 0 || decision.totalForecasts > 0
+        ? newsHeadline({ count: decision.totalNew, noun: newsNounFor(newsGroups), forecasts: decision.totalForecasts, lang })
+        : null;
+      const nextLine = nextDateLine(newsGroups, { lang, today: ctx.today });
       const subject = procurementAtoms.length
         ? procurementAlertSubject({ atoms: procurementAtoms })
         : catchUp
           ? emailT(lang, "catch_up_subject", {
-            n: decision.totalNew,
-            date: shortDate(sinceDates[0]),
+            news,
+            next: nextLine ? `, ${nextLine}` : "",
+            date: emailDate(sinceDates[0], lang, ctx.today),
             label: catchUpLabel,
           })
           : rollupSubject({
@@ -1806,6 +1807,8 @@ export async function processAccountRollup(env, subs, ctx) {
             labels: decision.labels,
             quiet: decision.totalNew === 0 && decision.totalForecasts === 0,
             watchCount,
+            news,
+            nextLine,
           });
       const html = rollupDigestHtml({
         sections: bodySections.length ? bodySections : wanting,
@@ -2242,7 +2245,7 @@ function awardWatchDigestHtml(candidates, filter, unsubUrl, lang = "en", session
   const items = candidates.map((c) => {
     const vendorName = c.vendor || c.vendor_name;
     const vendor = vendorName ? esc(vendorName) : esc(emailT(lang, "award_watch_vendor_unlisted"));
-    const meta = [vendor, usd(c.amount), c.date ? esc(String(c.date).slice(0, 10)) : ""].filter(Boolean).join(" · ");
+    const meta = [vendor, usd(c.amount), esc(emailDate(c.date, lang))].filter(Boolean).join(" · ");
     if (c.kind === "exact") {
       return `<li data-digest-item="1" style="margin:0 0 14px"><b>${esc(emailT(lang, "award_watch_exact_label"))}</b><br>
         <span style="color:#555;font-size:13px">${meta}</span></li>`;
@@ -2255,7 +2258,7 @@ function awardWatchDigestHtml(candidates, filter, unsubUrl, lang = "en", session
     <h2 style="font-family:system-ui">CityScroll — ${esc(emailT(lang, "award_watch_heading"))}</h2>
     <ul style="list-style:none;padding:0">${items}</ul>
     <p style="font-size:13px"><a href="${noticeUrl}">${esc(emailT(lang, "award_watch_view_notice"))}</a></p>
-    <p style="color:#999;font-size:12px;margin-top:20px">${esc(emailT(lang, "digest_subscribed"))} <a href="${esc(unsubUrl)}">${esc(emailT(lang, "digest_unsubscribe"))}</a> (one-click).</p>
+    <p style="${FOOTER_STYLE};margin-top:20px">${esc(emailT(lang, "digest_subscribed"))} <a href="${esc(unsubUrl)}" style="${FOOTER_STYLE}">${esc(emailT(lang, "digest_unsubscribe"))}</a> (one-click).</p>
   </div>`;
 }
 
@@ -3117,30 +3120,33 @@ function evidenceLineHtml(ev, esc, lang) {
   return `<div data-match-evidence="1" style="margin:5px 0 6px;padding:5px 8px;border-left:3px solid #1a44e0;background:#f4f6fb;color:#12181f;font:13px/1.45 system-ui,sans-serif">${html}</div>`;
 }
 
-// Time + action awareness (phase, open/closing-soon/closed, extracted next step).
-// Pure render in digest_item_awareness.mjs — reuses site action_registry handoffs.
-// opts.kind is the digest query kind (rfp/award/rules/meetings/property/rezone/…).
-function temporalActionHtml(row, esc, lang = "en", opts = {}) {
-  return itemAwarenessHtml(row, esc, lang, opts);
-}
-
-function digestMeetingDetailsHtml(row, esc, calendarBase = "https://api.cityscroll.org") {
+// A hearing notice's attendance facts and the two actions the email exists for.
+// Dial-in numbers stay on the notice page behind the item's button.
+function digestMeetingAccess(row) {
   const isMeeting = row?.section_name === "Public Hearings and Meetings"
     || (row?.section_name === "Agency Rules" && row?.event_date);
-  if (!isMeeting || !row?.event_date) return "";
-  const normalized = normalizeHearing(row);
-  const access = normalized.meeting_access || {};
+  if (!isMeeting || !row?.event_date) return null;
+  return normalizeHearing(row).meeting_access || {};
+}
+
+function digestMeetingAccessHtml(row, esc) {
+  const access = digestMeetingAccess(row);
+  if (!access) return "";
   const mode = access.mode === "remote" ? "Online" : access.mode === "hybrid" ? "Hybrid" : access.mode === "in-person" ? "In person" : "Mode not stated";
   const facts = [`Mode: ${mode}`];
   if (access.in_person_location) facts.push(`Location: ${access.in_person_location}`);
-  const join = access.remote_join_url;
-  if (join) facts.push(`<a href="${esc(join)}">Join online</a>`);
-  if (access.dial_in?.length) facts.push(`Dial-in: ${access.dial_in.join(", ")}`);
-  const calendar = row.request_id
-    ? `${calendarBase}/meeting.ics?id=${encodeURIComponent(row.request_id)}`
-    : null;
-  if (calendar) facts.push(`<a href="${esc(calendar)}">Add to calendar</a>`);
-  return `<div data-meeting-access="1" style="color:#444;font-size:13px;margin:3px 0">${facts.map((fact) => fact.includes("<a ") ? fact : esc(fact)).join(" · ")}</div>`;
+  return `<span data-meeting-access="1">${esc(facts.join(" · "))}</span>`;
+}
+
+function digestMeetingActions(row, calendarBase) {
+  const access = digestMeetingAccess(row);
+  if (!access) return [];
+  const actions = [];
+  if (row.request_id) {
+    actions.push({ href: `${calendarBase}/meeting.ics?id=${encodeURIComponent(row.request_id)}`, key: "digest_add_to_calendar" });
+  }
+  if (access.remote_join_url) actions.push({ href: access.remote_join_url, key: "digest_join_online" });
+  return actions;
 }
 
 function attachMaterializedHearing(rows, hearingView) {
@@ -3175,36 +3181,25 @@ async function hearingViewForAlertRows(env, rows) {
 }
 
 function digestHtml(w, rows) {
-  const money = (n) => (n == null || n === "" ? "" : "$" + Number(n).toLocaleString("en-US"));
   const esc = (s) => String(s == null ? "" : s).replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
-  const keywords = w.q ? [String(w.q)] : [];
-  const digestKind = w.type === "awards" ? "award" : "rfp";
+  const kind = w.type === "awards" ? "award" : "rfp";
   const today = new Date().toISOString().slice(0, 10);
-  const items = rows
-    .map((r) => {
-      const titleText = r.short_title || r.section_name || "Notice";
-      const ev = r.text_query_evidence
-        ? matchEvidenceFromTextQuery(r)
-        : matchEvidence(titleText, r.additional_description_1, keywords);
-      const acts = [];
-      if (r.email) acts.push(`<a href="mailto:${esc(r.email)}">✉ Email</a>`);
-      if (r.contact_phone) acts.push(`<a href="tel:${esc(String(r.contact_phone).replace(/[^0-9+]/g, ""))}">☎ Call</a>`);
-      acts.push(`<a href="${REQ_URL(r.request_id)}">↗ View in City Record</a>`);
-      const sub = [r.agency_name, r.pin ? "PIN " + r.pin : "", money(r.contract_amount), dueLabel(r)]
-        .filter(Boolean).map(esc).join(" · ");
-      return `<li data-digest-item="1" style="margin:0 0 14px"><b><a href="${REQ_URL(r.request_id)}">${titleHtml(titleText, ev, esc)}</a></b>
-        ${evidenceLineHtml(ev, esc, "en")}
-        <span style="color:#555;font-size:13px">${sub}</span><br>
-        ${temporalActionHtml(r, esc, "en", { kind: digestKind, today })}
-        ${digestMeetingDetailsHtml(r, esc)}
-        <span style="font-size:13px">${acts.join(" &nbsp; ")}</span></li>`;
-    })
-    .join("");
+  const groups = [{ rows, kind }];
+  const items = rows.map((r) => digestItemHtml(r, {
+    kind,
+    esc,
+    today,
+    keywords: w.q ? [String(w.q)] : [],
+    // No watch link or click counting here: these rows go straight to the notice page.
+    noticeHref: digestPermalinkUrl(kind, r.request_id),
+  })).join("");
+  const headline = newsHeadline({ count: rows.length, noun: newsNounFor(groups) });
+  const next = nextDateLine(groups, { today });
   return `<div style="font-family:Georgia,serif;max-width:620px">
-    <h2 style="font-family:system-ui">CityScroll — ${esc(w.label)}</h2>
-    <p style="color:#555">${rows.length} new ${rows.length === 1 ? "notice" : "notices"} in The City Record.</p>
+    <h2 style="font-family:system-ui;margin:0 0 4px">${esc(headline)}</h2>
+    <p style="color:#5b6470;font-size:14px">${esc([w.label, next].filter(Boolean).join(" · "))}</p>
     <ul style="list-style:none;padding:0">${items}</ul>
-    <p style="color:#999;font-size:12px">You subscribed to this slice on cityscroll.org. <a href="mailto:alerts@cityscroll.org?subject=unsubscribe">Unsubscribe</a>.</p>
+    <p style="${FOOTER_STYLE}">You subscribed to this slice on cityscroll.org. <a href="mailto:alerts@cityscroll.org?subject=unsubscribe" style="${FOOTER_STYLE}">Unsubscribe</a>.</p>
   </div>`;
 }
 
@@ -3463,9 +3458,9 @@ function rulesGroupedListHtml(rows, renderItem, esc, today) {
       rule_band_comment_open: "Comment window open",
       rule_band_comment_open_days: (v) => `Comment window open (${v?.n ?? "?"} days left)`,
       rule_band_hearing: "Hearing scheduled — attend",
-      rule_band_hearing_dated: (v) => `Hearing scheduled — attend on ${v?.date || ""}`,
+      rule_band_hearing_dated: "Hearing scheduled — attend",
       rule_band_adopted: "Adopted",
-      rule_band_adopted_effective: (v) => `Adopted — takes effect ${v?.date || ""}`,
+      rule_band_adopted_effective: (v) => `Adopted — takes effect ${emailDate(v?.date, "en", today)}`,
       rule_band_other: "Other rule notices",
     };
     const renderEntry = (e) => {
@@ -3507,220 +3502,226 @@ function judgeNoteHtml(row, esc) {
   return row.watch_judge_note ? ` <span style="color:#555;font-size:13px">${esc(row.watch_judge_note)}</span>` : "";
 }
 
+// One digest item: title, why it matched, facts, one date, then one button and at
+// most one official-source link. Contact and submission details stay on the page.
+function digestItemHtml(r, {
+  kind,
+  district = false,
+  esc,
+  lang = "en",
+  today,
+  base = "https://api.cityscroll.org",
+  sessionTok = null,
+  w = null,
+  keywords = [],
+  showJudge = false,
+  intent = false,
+  noticeHref = null,
+}) {
+  const usd = (n) => (n == null || n === "" ? "" : "$" + Number(n).toLocaleString("en-US"));
+  const t = (key) => esc(emailT(lang, key));
+  const itemKind = district ? r.district_kind : kind;
+  const itemClass = district ? ' class="district-item"' : "";
+  const facts = (values) => wordDates(values.filter(Boolean).join(" · "), lang, today);
+  const line = (html, color = "#555") => (html ? `<div style="color:${color};font-size:14px;margin:3px 0">${html}</div>` : "");
+  const when = (rowKind) => line(esc(itemWhen(r, { kind: rowKind, lang, today, intent }).text), "#8a3d12");
+  const block = ({ attrs = "", title, note = "", evidence = "", meta = "", whenHtml = "", primary, source = null, extra = [] }) => (
+    `<li data-digest-item="1"${attrs}${itemClass} style="margin:0 0 18px"><b>${title}</b>${note}${evidence}${meta}${whenHtml}${actionLine(primary, source, extra)}</li>`
+  );
+  const link = (href, key) => ({ href, label: t(key) });
+
+  if (itemKind === "council-matter" || r.matter_update_key || r.council_matter_watch?.update_key) {
+    const href = r.href
+      ? (String(r.href).startsWith("http") ? r.href : `https://cityscroll.org${r.href}`)
+      : `https://cityscroll.org/matters/${encodeURIComponent(r.matter_id || "")}/`;
+    const updateKind = r.kind || r.council_matter_watch?.kind || "occurred";
+    const official = r.legistar_url || r.source_url;
+    return block({
+      attrs: ` data-matter-update-kind="${esc(updateKind)}"`,
+      title: esc(r.short_title || "Council matter update"),
+      meta: line(esc(facts([`Council matter ${r.matter_id || ""}`, updateKind]))),
+      primary: link(esc(href), "digest_button_matter"),
+      source: official ? link(esc(official), "digest_source_official") : null,
+    });
+  }
+  if (itemKind === "meetings" && r.meeting_id) {
+    const materials = (r.meeting_documents || [])
+      .filter((document) => document.attachment_status === "attached")
+      .map((document) => document.title || document.role)
+      .filter(Boolean);
+    const official = (Array.isArray(r.official_source_actions) ? r.official_source_actions : []).find((action) => action?.href)
+      || (r.source_url ? {
+        label: r.source_system === "nyc_legistar_events" || r.source_system === "legistar" ? "NYC Council Legistar" : null,
+        href: r.source_url,
+      } : null);
+    return block({
+      title: esc(r.title || "Meeting"),
+      meta: line(esc(facts([
+        r.board_name || r.agency || r.agency_name,
+        r.committee?.name,
+        r.venue?.address || r.venue?.name,
+        ...materials,
+      ]))),
+      whenHtml: when("meetings"),
+      primary: link(`${digestPermalinkUrl("meetings", r.meeting_id)}/`, "digest_button_meeting"),
+      source: official ? { href: esc(official.href), label: esc(official.label || emailT(lang, "digest_source_official")) } : null,
+    });
+  }
+  if (itemKind === "exam") {
+    return block({
+      title: esc(r.title || "Civil-service exam"),
+      meta: line(esc(facts([`Exam ${r.exam_number}`, r.open_window_band, r.notice_url ? "NOE posted" : ""]))),
+      whenHtml: when("exam"),
+      primary: link(`https://cityscroll.org/exams/${encodeURIComponent(r.exam_number)}/`, "digest_button_exam"),
+      source: r.notice_url ? link(esc(r.notice_url), "digest_source_noe") : null,
+    });
+  }
+  if (itemKind === "obligation") {
+    // Statutory mandate world-state: never assert compliance / non-compliance.
+    // Prediction branch frames the expected public-record event + window plainly.
+    const agencySlug = r.agency_id
+      || String(r.agency_name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const agencyPath = agencySlug
+      ? `https://cityscroll.org/agencies/${encodeURIComponent(agencySlug)}/`
+      : "https://cityscroll.org/agencies/";
+    const isPredicted = r.predicted_event === true || !!r.expected_event_kind;
+    return block({
+      attrs: isPredicted ? ' data-predicted-event="1"' : "",
+      title: esc(r.duty_text || r.short_title || "Statutory mandate"),
+      meta: line(esc(facts([
+        r.agency_name,
+        isPredicted ? r.expected_event_label : "",
+        r.deliverable_type,
+        isPredicted ? (r.prediction_band_label || r.prediction_band) : "",
+        r.recurrence,
+        r.citation,
+      ]))),
+      whenHtml: when("obligation"),
+      primary: link(isPredicted && agencySlug ? `${agencyPath}#mandates-predictions` : agencyPath, "digest_button_mandate"),
+      source: r.legistar_url ? link(esc(r.legistar_url), "digest_source_law") : null,
+    });
+  }
+  if (itemKind === "rezone") {
+    const projectId = encodeURIComponent(r.project_id);
+    return block({
+      title: esc(landProjectDisplayTitle(r)),
+      meta: line(esc(facts([
+        r.borough,
+        r.community_district ? "CD " + r.community_district : "",
+        r.public_status,
+        r.primary_applicant,
+        /^[ty1]/i.test(String(r.mih_flag || "")) ? "affordable housing" : "",
+      ]))),
+      whenHtml: when("rezone"),
+      primary: link(`https://zap.planning.nyc.gov/projects/${projectId}`, "digest_button_project"),
+    });
+  }
+  if (r.procurement_id && !r.request_id) {
+    const stage = r.primary_stage || (Array.isArray(r.procurement_stages) ? r.procurement_stages.at(-1) : "");
+    return block({
+      attrs: ` data-procurement-id="${esc(r.procurement_id)}"`,
+      title: esc(r.short_title || "Contract"),
+      meta: line(esc(facts([
+        r.agency_name,
+        r.vendor_name,
+        usd(r.contract_amount),
+        stage ? String(stage).replaceAll("_", " ") : "",
+      ]))),
+      whenHtml: when(itemKind),
+      primary: link(`https://cityscroll.org/procurements/${encodeURIComponent(r.procurement_id)}`, "digest_button_contract"),
+    });
+  }
+
+  const titleText = r.short_title || r.section_name || "Notice";
+  const ev = r.text_query_evidence
+    ? matchEvidenceFromTextQuery(r)
+    : matchEvidence(titleText, r.additional_description_1, keywords);
+  const rowKind = intent ? "rfp" : (itemKind || "rfp");
+  // Count-only click-through (R·B tier 3, team-approved 2026-07-02): /r bumps a per-day
+  // counter and 302s to the permalink — no per-recipient tracking (see src/redirect.mjs).
+  // The ?w= param (w12-12) rides along through the redirect unread and lands in the
+  // permalink's own hash fragment. `w` is already encodeWatchFilter()'s own percent-encoded
+  // output, so it's placed directly. Optional `s=` carries a pins-scoped magic-link token;
+  // /r exchanges it for a session cookie and never forwards it to the final URL.
+  const noticeLink = noticeHref || digestRedirectUrl(base, rowKind, r.request_id, {
+    sessionToken: sessionTok,
+    watchParam: w,
+  });
+  const meetingNotice = r.section_name === "Public Hearings and Meetings" || rowKind === "meetings";
+  const access = digestMeetingAccessHtml(r, esc);
+  // Awards: show the published vendor when City Record provides it (same shape
+  // as digItemHTML). "vendor unlisted" is reserved for award-arrival watches
+  // that lack a counterparty, not money award notice digests.
+  const factText = esc(facts([
+    r.agency_name,
+    rowKind === "award" || intent ? r.vendor_name : "",
+    usd(r.contract_amount),
+    itemPhase(r, { kind: rowKind, today }),
+    itemKind === "property" && r.property_watch
+      ? `Matched at: ${propertyWatchStageLabel(r.property_watch.matched_at_stage)}${r.property_watch.transition ? ` · ${r.property_watch.transition.label}` : ""}`
+      : "",
+  ]));
+  // A recorded outcome takes the date line; its source becomes the item's one source link.
+  const outcome = itemKind === "rules" && r.post_event_outcome ? r.post_event_outcome : null;
+  const outcomeHtml = outcome ? renderCivicOutcomeTransition({
+    ...outcome,
+    evidence: [],
+    transition: outcome.transition?.event ? {
+      ...outcome.transition,
+      event: { ...outcome.transition.event, valid_at: emailDate(outcome.transition.event.valid_at, lang, today) },
+    } : outcome.transition,
+  }) : "";
+  const outcomeUrl = outcomeHtml ? outcome.evidence?.[0]?.source_url : null;
+  let source = link(`https://a856-cityrecord.nyc.gov/RequestDetail/${encodeURIComponent(r.request_id)}`, "digest_source_city_record");
+  if (outcomeUrl) {
+    source = link(esc(outcomeUrl), "digest_source_official");
+  } else if (itemKind === "rules" && r.action_band?.action_url) {
+    const bandAct = r.action_band.band_id === "comment_open"
+      ? "Comment on NYC Rules"
+      : r.action_band.band_id === "hearing"
+        ? "Hearing details"
+        : "Official rule page";
+    source = { href: esc(r.action_band.action_url), label: esc(bandAct) };
+  } else if (r.temporal_action?.kind === "rules-comment-open" && r.temporal_action.url) {
+    source = link(esc(r.temporal_action.url), "rules_comment_action");
+  }
+  return block({
+    attrs: intent ? ' data-intent-notice="1"' : "",
+    title: titleHtml(titleText, ev, esc),
+    note: showJudge ? judgeNoteHtml(r, esc) : "",
+    evidence: evidenceLineHtml(ev, esc, lang),
+    meta: line([factText, access].filter(Boolean).join(" · ")),
+    whenHtml: outcomeHtml ? line(outcomeHtml) : when(rowKind),
+    primary: link(noticeLink, meetingNotice ? "digest_button_meeting" : "digest_button_notice"),
+    source,
+    extra: digestMeetingActions(r, base).map((action) => ({ href: esc(action.href), label: t(action.key) })),
+  });
+}
+
 export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https://api.cityscroll.org", forecasts = [], lang = "en", keywords = [], w = null, healthNote = "", sessionTok = null, manageUrl = null, todayOverride = null, catchUp = false, judgeFloor = null) {
   const usd = (n) => (n == null || n === "" ? "" : "$" + Number(n).toLocaleString("en-US"));
   const esc = (s) => String(s == null ? "" : s).replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
-  const cr = (id) => `https://a856-cityrecord.nyc.gov/RequestDetail/${encodeURIComponent(id)}`;
   // Event-clock "today" for open / closing-soon / closed — render-only; does not affect send timing.
   // Prefer the digest run clock (ctx.today) so awareness matches the evaluated day and tests can pin it.
   const today = /^\d{4}-\d{2}-\d{2}/.test(String(todayOverride || ""))
     ? String(todayOverride).slice(0, 10)
     : new Date().toISOString().slice(0, 10);
-  const item = (r) => {
-    const itemKind = kind === "district" ? r.district_kind : kind;
-    const itemClass = kind === "district" ? ' class="district-item"' : "";
-    if (itemKind === "council-matter" || r.matter_update_key || r.council_matter_watch?.update_key) {
-      const link = r.href
-        ? (String(r.href).startsWith("http") ? r.href : `https://cityscroll.org${r.href}`)
-        : `https://cityscroll.org/matters/${encodeURIComponent(r.matter_id || "")}/`;
-      const kind = r.kind || r.council_matter_watch?.kind || "occurred";
-      const meta = [`Council matter ${r.matter_id || ""}`, kind].filter(Boolean).map(esc).join(" · ");
-      return `<li data-digest-item="1" data-matter-update-kind="${esc(kind)}"${itemClass} style="margin:0 0 14px"><b><a href="${esc(link)}">${esc(r.short_title || "Council matter update")}</a></b><br>
-        <span style="color:#555;font-size:13px">${meta}</span><br>
-        <span style="font-size:13px"><a href="${esc(link)}">View matter history</a></span></li>`;
-    }
-    if (itemKind === "meetings" && r.meeting_id) {
-      const meetingLink = `${digestPermalinkUrl("meetings", r.meeting_id)}/`;
-      const institution = r.board_name || r.agency || r.agency_name || "";
-      const committee = r.committee?.name || "";
-      const venue = r.venue?.address || r.venue?.name || "";
-      const materials = (r.meeting_documents || [])
-        .filter((document) => document.attachment_status === "attached")
-        .map((document) => document.title || document.role)
-        .filter(Boolean);
-      const meta = [institution, committee, r.event_date ? `event ${String(r.event_date).slice(0, 10)}` : "", venue]
-        .filter(Boolean).map(esc).join(" · ");
-      const records = materials.length ? `<br><span style="color:#555;font-size:13px">${esc(materials.join(" · "))}</span>` : "";
-      const sourceActions = Array.isArray(r.official_source_actions) && r.official_source_actions.length
-        ? r.official_source_actions
-        : (r.source_url ? [{
-          label: r.source_system === "nyc_legistar_events" || r.source_system === "legistar"
-            ? "NYC Council Legistar"
-            : "Official source",
-          href: r.source_url,
-        }] : []);
-      const sourceLinks = sourceActions
-        .filter((action) => action?.href)
-        .map((action) => ` &nbsp; <a href="${esc(action.href)}">${esc(action.label || "Official source")}</a>`)
-        .join("");
-      return `<li data-digest-item="1"${itemClass} style="margin:0 0 14px"><b><a href="${meetingLink}">${esc(r.title || "Meeting")}</a></b><br>
-        <span style="color:#555;font-size:13px">${meta}</span>${records}<br>
-        <span style="font-size:13px"><a href="${meetingLink}">↗ View meeting details</a>${sourceLinks}</span></li>`;
-    }
-    if (itemKind === "exam") {
-      const link = `https://cityscroll.org/exams/${encodeURIComponent(r.exam_number)}/`;
-      const dates = r.application_start && r.application_end
-        ? `${String(r.application_start).slice(0, 10)}–${String(r.application_end).slice(0, 10)}`
-        : "";
-      const meta = [`Exam ${r.exam_number}`, dates, r.open_window_band].filter(Boolean).map(esc).join(" · ");
-      const noe = r.notice_url ? `<span style="color:#33691e;font-size:13px">NOE posted</span><br>` : "";
-      return `<li data-digest-item="1"${itemClass} style="margin:0 0 14px"><b><a href="${link}">${esc(r.title || "Civil-service exam")}</a></b><br>
-        <span style="color:#555;font-size:13px">${meta}</span><br>${noe}
-        <span style="font-size:13px"><a href="${link}">↗ View exam on CityScroll</a>${r.notice_url ? ` &nbsp; <a href="${esc(r.notice_url)}">Official NOE</a>` : ""}</span></li>`;
-    }
-    if (itemKind === "obligation") {
-      // Statutory mandate world-state: never assert compliance / non-compliance.
-      // Prediction branch frames the expected public-record event + window plainly.
-      const agencySlug = r.agency_id
-        || String(r.agency_name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      const agencyPath = agencySlug
-        ? `https://cityscroll.org/agencies/${encodeURIComponent(agencySlug)}/`
-        : "https://cityscroll.org/agencies/";
-      const predictionsPath = agencySlug
-        ? `https://cityscroll.org/agencies/${encodeURIComponent(agencySlug)}/#mandates-predictions`
-        : agencyPath;
-      const isPredicted = r.predicted_event === true || !!r.expected_event_kind;
-      const deadline = r.deadline_date
-        ? (isPredicted
-          ? (Number.isFinite(r.days_to_deadline) && r.days_to_deadline >= 0
-            ? `Expected by ${String(r.deadline_date).slice(0, 10)} · ${r.days_to_deadline} day${r.days_to_deadline === 1 ? "" : "s"}`
-            : `Expected by ${String(r.deadline_date).slice(0, 10)}`)
-          : `Statutory deadline ${String(r.deadline_date).slice(0, 10)}`)
-        : (r.deadline_text ? `Deadline: ${r.deadline_text}` : "No computed deadline");
-      const eventLine = isPredicted && r.expected_event_label
-        ? r.expected_event_label
-        : null;
-      const band = isPredicted
-        ? (r.prediction_band_label || r.prediction_band || null)
-        : null;
-      const meta = [r.agency_name, eventLine, r.deliverable_type, deadline, band, r.recurrence, r.citation]
-        .filter(Boolean).map(esc).join(" · ");
-      const source = r.legistar_url
-        ? `<a href="${esc(r.legistar_url)}">Source law</a>`
-        : "";
-      const openLabel = isPredicted ? "↗ Expected mandate events" : "↗ Agency constellation";
-      const openHref = isPredicted ? predictionsPath : agencyPath;
-      return `<li data-digest-item="1"${itemClass}${isPredicted ? ' data-predicted-event="1"' : ""} style="margin:0 0 14px"><b>${esc(r.duty_text || r.short_title || "Statutory mandate")}</b><br>
-        <span style="color:#555;font-size:13px">${meta}</span><br>
-        <span style="font-size:13px"><a href="${openHref}">${openLabel}</a>${source ? ` &nbsp; ${source}` : ""}</span></li>`;
-    }
-    if (itemKind === "rezone") {
-      // ZAP rows: project_name/public_status shape. Action rail uses zoningHandoff via
-      // itemAwarenessHtml (View/comment on ZAP + phase status when published).
-      const meta = [r.borough, r.community_district ? "CD " + r.community_district : "", r.public_status, r.primary_applicant, /^[ty1]/i.test(String(r.mih_flag || "")) ? "affordable housing" : ""]
-        .filter(Boolean).map(esc).join(" · ");
-      return `<li data-digest-item="1"${itemClass} style="margin:0 0 14px"><b><a href="https://zap.planning.nyc.gov/projects/${encodeURIComponent(r.project_id)}">${esc(landProjectDisplayTitle(r))}</a></b><br>
-        <span style="color:#555;font-size:13px">${meta}</span><br>
-        ${temporalActionHtml(r, esc, lang, { kind: "rezone", today })}
-        <span style="font-size:13px"><a href="https://zap.planning.nyc.gov/projects/${encodeURIComponent(r.project_id)}">↗ View &amp; comment on ZAP</a></span></li>`;
-    }
-    if (r.procurement_id && !r.request_id) {
-      const link = `https://cityscroll.org/procurements/${encodeURIComponent(r.procurement_id)}`;
-      const stage = r.primary_stage || (Array.isArray(r.procurement_stages) ? r.procurement_stages.at(-1) : "");
-      const meta = [
-        r.agency_name,
-        r.vendor_name,
-        usd(r.contract_amount),
-        stage ? String(stage).replaceAll("_", " ") : "",
-        dueLabel(r),
-      ]
-        .filter(Boolean).map(esc).join(" · ");
-      return `<li data-digest-item="1" data-procurement-id="${esc(r.procurement_id)}"${itemClass} style="margin:0 0 14px"><b><a href="${link}">${esc(r.short_title || "Contract")}</a></b><br>
-        <span style="color:#555;font-size:13px">${meta}</span><br>
-        <span style="font-size:13px"><a href="${link}">↗ View contract on CityScroll</a></span></li>`;
-    }
-    const titleText = r.short_title || "Notice";
-    const ev = r.text_query_evidence
-      ? matchEvidenceFromTextQuery(r)
-      : matchEvidence(titleText, r.additional_description_1, keywords);
-    const acts = [];
-    if (r.email) acts.push(`<a href="mailto:${esc(r.email)}">✉ Email</a>`);
-    const tel = String(r.contact_phone || "").replace(/[^0-9+]/g, "");
-    if (tel.length >= 7) acts.push(`<a href="tel:${tel}">☎ Call</a>`);
-    // Count-only click-through (R·B tier 3, team-approved 2026-07-02): /r bumps a per-day
-    // counter and 302s to the permalink — no per-recipient tracking (see src/redirect.mjs).
-    // The ?w= param (w12-12) rides along through the redirect unread and lands in the
-    // permalink's own hash fragment — see src/redirect.mjs. `w` is already encodeWatchFilter()'s
-    // own percent-encoded output, so it's placed directly, not re-encoded (that would double-encode).
-    // Optional `s=` carries a pins-scoped magic-link token; /r exchanges it for a session
-    // cookie and never forwards the token to the final cityscroll.org URL.
-    const noticeLink = digestRedirectUrl(base, itemKind, r.request_id, {
-      sessionToken: sessionTok,
-      watchParam: w,
-    });
-    acts.push(`<a href="${noticeLink}">↗ View on CityScroll</a>`);
-    acts.push(`<a href="${cr(r.request_id)}">City Record</a>`);
-    if (kind === "rules" && r.action_band?.action_url) {
-      const bandAct = r.action_band.band_id === "comment_open"
-        ? "Comment on NYC Rules"
-        : r.action_band.band_id === "hearing"
-          ? "Hearing details"
-          : "Official rule page";
-      acts.unshift(`<a href="${esc(r.action_band.action_url)}">${esc(bandAct)}</a>`);
-    }
-    // Awards: show the published vendor when City Record provides it (same shape
-    // as digItemHTML). "vendor unlisted" is reserved for award-arrival watches
-    // that lack a counterparty, not money award notice digests.
-    const meta = [r.agency_name,
-      itemKind === "award" && r.vendor_name ? r.vendor_name : "",
-      usd(r.contract_amount),
-      dueLabel(r),
-      r.event_date ? "event " + String(r.event_date).slice(0, 10) : ""]
-      .filter(Boolean).map(esc).join(" · ");
-    const propertyStage = itemKind === "property" && r.property_watch
-      ? `<span style="color:#555;font-size:13px"><b>Matched at:</b> ${esc(propertyWatchStageLabel(r.property_watch.matched_at_stage))}${r.property_watch.transition ? ` · <b>${esc(r.property_watch.transition.label)}</b>` : ""}</span><br>`
-      : "";
-    const outcome = itemKind === "rules" ? renderCivicOutcomeTransition(r.post_event_outcome) : "";
-    return `<li data-digest-item="1"${itemClass} style="margin:0 0 14px"><b><a href="${noticeLink}">${titleHtml(titleText, ev, esc)}</a></b>${judgeFloor ? judgeNoteHtml(r, esc) : ""}
-      ${evidenceLineHtml(ev, esc, lang)}
-      <span style="color:#555;font-size:13px">${meta}</span><br>
-      ${propertyStage}
-      ${outcome}
-      ${temporalActionHtml(r, esc, lang, { kind: itemKind, today })}
-      ${digestMeetingDetailsHtml(r, esc, base)}
-      <span style="font-size:13px">${acts.join(" &nbsp; ")}</span></li>`;
-  };
+  const itemOptions = { kind, district: kind === "district", esc, lang, today, base, sessionTok, w, keywords };
+  const item = (r) => digestItemHtml(r, { ...itemOptions, showJudge: !!judgeFloor });
 
   let forecastsHtml = "";
   if (forecasts.length > 0) {
     const fItems = forecasts.map(f => (
       `<li data-digest-item="1" style="margin:0 0 14px"><b>Forecast renewal: ${esc(f.vendor_name || "Vendor")}</b><br>
-        <span style="color:#555;font-size:13px">${esc(f.agency_name)} · Amount ${usd(f.amount)}</span><br>
-        <span style="color:#a42;font-size:13px">Predicted Expiration: ${f.expiration_date} · 6-Month Warning: ${f.warning_date}</span></li>`
+        <span style="color:#555;font-size:14px">${esc(f.agency_name)} · Amount ${usd(f.amount)}</span><br>
+        <span style="color:#a42;font-size:14px">${esc(emailT(lang, "digest_when_expires", { date: emailDate(f.expiration_date, lang, today) }))}</span></li>`
     )).join("");
     forecastsHtml = `<h3 style="margin-top:20px;border-top:1px solid #ddd;padding-top:15px;font-family:system-ui">Upcoming Procurement Forecasts (Early Warning)</h3>
       <p style="font-size:13px;color:#666;font-style:italic;margin-bottom:12px">These are estimated contract expirations, not active open solicitations.</p>
       <ul style="list-style:none;padding:0">${fItems}</ul>`;
   }
 
-  const renderIntentItem = (r) => {
-    const titleText = r.short_title || "Notice";
-    const ev = r.text_query_evidence
-      ? matchEvidenceFromTextQuery(r)
-      : matchEvidence(titleText, r.additional_description_1, keywords);
-    const acts = [];
-    if (r.email) acts.push(`<a href="mailto:${esc(r.email)}">✉ Email</a>`);
-    const tel = String(r.contact_phone || "").replace(/[^0-9+]/g, "");
-    if (tel.length >= 7) acts.push(`<a href="tel:${tel}">☎ Call</a>`);
-    const noticeLink = digestRedirectUrl(base, "rfp", r.request_id, {
-      sessionToken: sessionTok,
-      watchParam: w,
-    });
-    acts.push(`<a href="${noticeLink}">↗ View on CityScroll</a>`);
-    acts.push(`<a href="${cr(r.request_id)}">City Record</a>`);
-    const responseDate = formatIntentResponseDate(r.due_date);
-    const meta = [
-      r.agency_name,
-      r.vendor_name,
-      usd(r.contract_amount),
-      responseDate ? `Response by ${responseDate}` : dueLabel(r),
-    ].filter(Boolean).map(esc).join(" · ");
-    return `<li data-digest-item="1" data-intent-notice="1" style="margin:0 0 14px"><b><a href="${noticeLink}">${titleHtml(titleText, ev, esc)}</a></b>
-      ${evidenceLineHtml(ev, esc, lang)}
-      <span style="color:#555;font-size:13px">${meta}</span><br>
-      <p style="margin:6px 0 8px;font-size:13px;color:#12181f">${esc(intentPlainSentence(r.due_date))}</p>
-      <span style="font-size:13px">${acts.join(" &nbsp; ")}</span></li>`;
-  };
+  const renderIntentItem = (r) => digestItemHtml(r, { ...itemOptions, kind: "rfp", district: false, intent: true });
 
   // Rules digests: group by what you can do now (comment open / hearing / adopted / other).
   const intentRows = kind === "rfp" ? rows.filter(isIntentNoticeRow) : [];
@@ -3741,26 +3742,27 @@ export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https:
   } else {
     listHtml = `<ul style="list-style:none;padding:0">${rows.map(item).join("")}</ul>`;
   }
-  const itemWord = rows.length === 1
-    ? emailT(lang, "digest_new_item_singular")
-    : emailT(lang, "digest_new_item_plural");
+  const groups = [{ rows, kind }];
+  const headline = newsHeadline({ count: rows.length, noun: newsNounFor(groups), forecasts: forecasts.length, lang });
   const gapFill = !!catchUp && !!since;
-  const countLine = gapFill
-    ? emailT(lang, "catch_up_intro", { n: rows.length, date: shortDate(since) })
-    : since
-      ? emailT(lang, "digest_new_items", { n: rows.length, item: itemWord, date: shortDate(since) })
-      : emailT(lang, "digest_no_date", { n: rows.length, item: itemWord });
+  const sinceDate = emailDate(since, lang, today);
+  const coverage = [
+    gapFill ? emailT(lang, "catch_up_intro", { n: rows.length, date: sinceDate }) : "",
+    label,
+    !gapFill && sinceDate ? emailT(lang, "digest_since", { date: sinceDate }) : "",
+    nextDateLine(groups, { lang, today }),
+  ].filter(Boolean).join(" · ");
 
   const manageLine = manageUrl
-    ? ` · <a href="${esc(manageUrl)}">${esc(emailT(lang, "digest_manage"))}</a>`
+    ? ` · <a href="${esc(manageUrl)}" style="${FOOTER_STYLE}">${esc(emailT(lang, "digest_manage"))}</a>`
     : "";
   return `<div style="font-family:Georgia,serif;max-width:620px">
-    <h2 style="font-family:system-ui">CityScroll — ${esc(label)}</h2>
-    <p data-digest-coverage="${gapFill ? "catch-up" : "current"}" style="color:#555">${esc(countLine + judgeCoverage(judgeFloor))}</p>
+    <h2 style="font-family:system-ui;margin:0 0 4px">${esc(headline)}</h2>
+    <p data-digest-coverage="${gapFill ? "catch-up" : "current"}" style="color:#5b6470;font-size:14px">${esc(coverage + judgeCoverage(judgeFloor))}</p>
     ${listHtml}
     ${forecastsHtml}
     ${healthNote}
-    <p style="color:#999;font-size:12px;margin-top:20px">${esc(emailT(lang, "digest_subscribed"))} <a href="${esc(unsubUrl)}">${esc(emailT(lang, "digest_unsubscribe"))}</a> (one-click — ${esc(emailT(lang, "digest_unsub_immediate"))})${manageLine}. ${esc(emailT(lang, "digest_prefs_cutover"))}</p>
+    <p style="${FOOTER_STYLE};margin-top:20px">${esc(emailT(lang, "digest_subscribed"))} <a href="${esc(unsubUrl)}" style="${FOOTER_STYLE}">${esc(emailT(lang, "digest_unsubscribe"))}</a> (one-click — ${esc(emailT(lang, "digest_unsub_immediate"))})${manageLine}. ${esc(emailT(lang, "digest_prefs_cutover"))}</p>
   </div>`;
 }
 
@@ -3769,24 +3771,31 @@ export function subDigestHtml(label, kind, rows, unsubUrl, since, base = "https:
 // Explicit still-subscribed sentence so quiet is never confused with an outage.
 export function quietHtml(label, action, since, unsubUrl, lang = "en", healthNote = "", manageUrl = null, judgeFloor = null) {
   const esc = (s) => String(s == null ? "" : s).replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
-  const sinceStr = since ? `since ${shortDate(since)}` : "so far";
-  const leadKey = action === "weekly-empty" ? "quiet_nothing_week" : "quiet_still_watching";
-  const leadTpl = emailT(lang, leadKey, { label, since: sinceStr });
-  // Replace the label placeholder with bold markup (emailT escapes nothing; we escape the label)
-  const lead = leadTpl.replace(esc(label), `<b>${esc(label)}</b>`);
   const stillKey = action === "weekly-empty" ? "quiet_still_subscribed_week" : "quiet_still_subscribed";
-  const stillTpl = emailT(lang, stillKey, { date: since ? shortDate(since) : "your last check-in" });
+  const statement = emailT(lang, stillKey, {
+    label: `<b>${esc(label)}</b>`,
+    date: esc(emailDate(since, lang) || emailT(lang, "quiet_last_check_in")),
+  });
+  const coverage = judgeCoverage(judgeFloor).trim();
   const manageLine = manageUrl
-    ? ` · <a href="${esc(manageUrl)}">${esc(emailT(lang, "digest_manage"))}</a>`
+    ? ` · <a href="${esc(manageUrl)}" style="${FOOTER_STYLE}">${esc(emailT(lang, "digest_manage"))}</a>`
     : "";
   return `<div style="font-family:Georgia,serif;max-width:620px">
     <h2 style="font-family:system-ui">CityScroll</h2>
-    <p style="color:#333">${lead}</p>
-    <p data-quiet-still-subscribed="1" style="color:#12181f;font-size:14px;margin:10px 0">${esc(stillTpl)}</p>
-    <p style="color:#666;font-size:13px">${esc(emailT(lang, "quiet_working") + judgeCoverage(judgeFloor))}</p>
+    <p data-quiet-still-subscribed="1" style="color:#12181f;font-size:15px;margin:10px 0">${statement}</p>
+    ${coverage ? `<p style="color:#666;font-size:13px">${esc(coverage)}</p>` : ""}
     ${healthNote}
-    <p style="color:#999;font-size:12px">${esc(emailT(lang, "quiet_subscribed"))} <a href="${esc(unsubUrl)}">${esc(emailT(lang, "digest_unsubscribe"))}</a> (one-click — ${esc(emailT(lang, "digest_unsub_immediate"))})${manageLine}. ${esc(emailT(lang, "digest_prefs_cutover"))}</p>
+    <p style="${FOOTER_STYLE}">${esc(emailT(lang, "quiet_subscribed"))} <a href="${esc(unsubUrl)}" style="${FOOTER_STYLE}">${esc(emailT(lang, "digest_unsubscribe"))}</a> (one-click — ${esc(emailT(lang, "digest_unsub_immediate"))})${manageLine}. ${esc(emailT(lang, "digest_prefs_cutover"))}</p>
   </div>`;
+}
+
+// Rows that are news in a rollup, grouped by kind for the headline and next date.
+function rollupNewsGroups(sections = []) {
+  return sections
+    .filter((sec) => !sec.skipped && !isQuietRollupSection(sec))
+    .map((sec) => (isAwardWatchSection(sec) && Array.isArray(sec.awardCandidates)
+      ? { rows: sec.awardCandidates.map(() => ({})), kind: "award" }
+      : { rows: sec.freshRows || [], kind: sec.kind }));
 }
 
 /**
@@ -3810,28 +3819,35 @@ export function rollupDigestHtml({
 } = {}) {
   const esc = (s) => String(s == null ? "" : s).replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
   const usd = (n) => (n == null || n === "" ? "" : "$" + Number(n).toLocaleString("en-US"));
-  const cr = (id) => `https://a856-cityrecord.nyc.gov/RequestDetail/${encodeURIComponent(id)}`;
   const nTotal = Number.isFinite(Number(watchCount)) ? Number(watchCount) : sections.length;
   const nWant = wantingCount != null && Number.isFinite(Number(wantingCount))
     ? Math.min(Number(wantingCount), rollupUpdatedCount(sections))
     : (wantingCount === null ? 0 : rollupUpdatedCount(sections));
-  const totalNew = Number.isFinite(Number(totalNewOverride))
+  const totalNew = totalNewOverride != null && Number.isFinite(Number(totalNewOverride))
     ? Number(totalNewOverride)
     : sections.reduce((n, s) => n + (Number(s.new) || (Array.isArray(s.freshRows) ? s.freshRows.length : 0)), 0);
   const gapFill = !!catchUp && !!since;
-  const sinceBit = since ? ` · since ${shortDate(since)}` : "";
   const watchBit = nTotal > 1
     ? `${nWant} of ${nTotal} watches with updates`
     : `${nWant} watch${nWant === 1 ? "" : "es"} with updates`;
-  const summaryLine = gapFill
-    ? `${emailT(lang, "catch_up_intro", { n: totalNew, date: shortDate(since) })} · ${watchBit}`
-    : `${totalNew} new · ${watchBit}${sinceBit}`;
   const judgedCoverage = sections.filter((sec) => !sec.skipped && sec.filter?.judge)
     .map((sec) => `${sections.length > 1 ? ` · ${sec.label || sec.queryLabel || "Watch"}:` : ""}${judgeCoverage(sec.filter.judge.floor)}`)
     .join("");
   const today = /^\d{4}-\d{2}-\d{2}/.test(String(todayOverride || ""))
     ? String(todayOverride).slice(0, 10)
     : new Date().toISOString().slice(0, 10);
+  const newsGroups = rollupNewsGroups(sections);
+  const forecastTotal = sections.reduce((n, s) => n + (s.forecastRows?.length || 0), 0);
+  const headline = totalNew > 0 || forecastTotal > 0
+    ? newsHeadline({ count: totalNew, noun: newsNounFor(newsGroups), forecasts: forecastTotal, lang })
+    : "CityScroll — your daily digest";
+  const sinceDate = emailDate(since, lang, today);
+  const summaryLine = [
+    gapFill ? emailT(lang, "catch_up_intro", { n: totalNew, date: sinceDate }) : "",
+    watchBit,
+    !gapFill && sinceDate ? emailT(lang, "digest_since", { date: sinceDate }) : "",
+    nextDateLine(newsGroups, { lang, today }),
+  ].filter(Boolean).join(" · ");
 
   const toc = rollupTocEntries(sections);
   // Jump index only when multi-watch — single section does not need a TOC.
@@ -3865,7 +3881,7 @@ export function rollupDigestHtml({
       const items = sec.awardCandidates.map((c) => {
         const vendorName = c.vendor || c.vendor_name;
         const vendor = vendorName ? esc(vendorName) : esc(emailT(lang, "award_watch_vendor_unlisted"));
-        const meta = [vendor, usd(c.amount), c.date ? esc(String(c.date).slice(0, 10)) : ""].filter(Boolean).join(" · ");
+        const meta = [vendor, usd(c.amount), esc(emailDate(c.date, lang, today))].filter(Boolean).join(" · ");
         return `<li data-digest-item="1" style="margin:0 0 10px">${meta}</li>`;
       }).join("");
       const requestId = sec.awardFilter?.requestId;
@@ -3883,128 +3899,9 @@ export function rollupDigestHtml({
     const forecasts = sec.forecastRows || [];
     const keywords = sec.keywords || [];
     const w = sec.w || null;
-    const renderRow = (r) => {
-      const itemKind = sec.kind === "district" ? r.district_kind : sec.kind;
-      const itemClass = sec.kind === "district" ? ' class="district-item"' : "";
-      if (itemKind === "council-matter" || r.matter_update_key || r.council_matter_watch?.update_key) {
-        const link = r.href
-          ? (String(r.href).startsWith("http") ? r.href : `https://cityscroll.org${r.href}`)
-          : `https://cityscroll.org/matters/${encodeURIComponent(r.matter_id || "")}/`;
-        const kind = r.kind || r.council_matter_watch?.kind || "occurred";
-        const meta = [`Council matter ${r.matter_id || ""}`, kind].filter(Boolean).map(esc).join(" · ");
-        return `<li data-digest-item="1" data-matter-update-kind="${esc(kind)}"${itemClass} style="margin:0 0 12px"><b><a href="${esc(link)}">${esc(r.short_title || "Council matter update")}</a></b><br>
-          <span style="color:#555;font-size:13px">${meta}</span><br>
-          <span style="font-size:13px"><a href="${esc(link)}">View matter history</a></span></li>`;
-      }
-      if (itemKind === "meetings" && r.meeting_id) {
-        const meetingLink = `${digestPermalinkUrl("meetings", r.meeting_id)}/`;
-        const institution = r.board_name || r.agency || r.agency_name || "";
-        const committee = r.committee?.name || "";
-        const venue = r.venue?.address || r.venue?.name || "";
-        const materials = (r.meeting_documents || [])
-          .filter((document) => document.attachment_status === "attached")
-          .map((document) => document.title || document.role)
-          .filter(Boolean);
-        const meta = [institution, committee, r.event_date ? `event ${String(r.event_date).slice(0, 10)}` : "", venue]
-          .filter(Boolean).map(esc).join(" · ");
-        const records = materials.length ? `<br><span style="color:#555;font-size:13px">${esc(materials.join(" · "))}</span>` : "";
-        const sourceActions = Array.isArray(r.official_source_actions) && r.official_source_actions.length
-          ? r.official_source_actions
-          : (r.source_url ? [{
-            label: r.source_system === "nyc_legistar_events" || r.source_system === "legistar"
-              ? "NYC Council Legistar"
-              : "Official source",
-            href: r.source_url,
-          }] : []);
-        const sourceLinks = sourceActions
-          .filter((action) => action?.href)
-          .map((action) => ` &nbsp; <a href="${esc(action.href)}">${esc(action.label || "Official source")}</a>`)
-          .join("");
-        return `<li data-digest-item="1"${itemClass} style="margin:0 0 12px"><b><a href="${meetingLink}">${esc(r.title || "Meeting")}</a></b><br>
-          <span style="color:#555;font-size:13px">${meta}</span>${records}<br>
-          <span style="font-size:13px"><a href="${meetingLink}">↗ View meeting details</a>${sourceLinks}</span></li>`;
-      }
-      if (itemKind === "exam") {
-        const link = `https://cityscroll.org/exams/${encodeURIComponent(r.exam_number)}/`;
-        const dates = r.application_start && r.application_end ? `${String(r.application_start).slice(0, 10)}–${String(r.application_end).slice(0, 10)}` : "";
-        const meta = [`Exam ${r.exam_number}`, dates, r.open_window_band].filter(Boolean).map(esc).join(" · ");
-        return `<li data-digest-item="1"${itemClass} style="margin:0 0 12px"><b><a href="${link}">${esc(r.title || "Civil-service exam")}</a></b><br>
-          <span style="color:#555;font-size:13px">${meta}</span><br>
-          ${r.notice_url ? `<span style="color:#33691e;font-size:13px">NOE posted</span><br>` : ""}
-          <span style="font-size:13px"><a href="${link}">↗ View exam on CityScroll</a>${r.notice_url ? ` · <a href="${esc(r.notice_url)}">Official NOE</a>` : ""}</span></li>`;
-      }
-      if (itemKind === "rezone") {
-        const meta = [r.borough, r.community_district ? "CD " + r.community_district : "", r.public_status]
-          .filter(Boolean).map(esc).join(" · ");
-        return `<li data-digest-item="1"${itemClass} style="margin:0 0 12px"><b><a href="https://zap.planning.nyc.gov/projects/${encodeURIComponent(r.project_id)}">${esc(landProjectDisplayTitle(r))}</a></b><br>
-          <span style="color:#555;font-size:13px">${meta}</span><br>
-          ${temporalActionHtml(r, esc, lang, { kind: "rezone", today })}</li>`;
-      }
-      if (r.procurement_id && !r.request_id) {
-        const link = `https://cityscroll.org/procurements/${encodeURIComponent(r.procurement_id)}`;
-        const stage = r.primary_stage || (Array.isArray(r.procurement_stages) ? r.procurement_stages.at(-1) : "");
-        const meta = [
-          r.agency_name,
-          r.vendor_name,
-          usd(r.contract_amount),
-          stage ? String(stage).replaceAll("_", " ") : "",
-          dueLabel(r),
-        ]
-          .filter(Boolean).map(esc).join(" · ");
-        return `<li data-digest-item="1" data-procurement-id="${esc(r.procurement_id)}"${itemClass} style="margin:0 0 12px"><b><a href="${link}">${esc(r.short_title || "Contract")}</a></b><br>
-          <span style="color:#555;font-size:13px">${meta}</span><br>
-          <span style="font-size:13px"><a href="${link}">↗ View contract on CityScroll</a></span></li>`;
-      }
-      const titleText = r.short_title || "Notice";
-      const ev = r.text_query_evidence
-        ? matchEvidenceFromTextQuery(r)
-        : matchEvidence(titleText, r.additional_description_1, keywords);
-      const rowKind = itemKind || "rfp";
-      const noticeLink = digestRedirectUrl(base, rowKind, r.request_id, {
-        sessionToken: sessionTok,
-        watchParam: w,
-      });
-      // Money awards share query kind "award" with award-arrival watches; still
-      // render City Record vendor_name on the notice meta line.
-      const meta = [r.agency_name,
-        rowKind === "award" && r.vendor_name ? r.vendor_name : "",
-        usd(r.contract_amount),
-        dueLabel(r)].filter(Boolean).map(esc).join(" · ");
-      const propertyStage = itemKind === "property" && r.property_watch
-        ? `<span style="color:#555;font-size:13px"><b>Matched at:</b> ${esc(propertyWatchStageLabel(r.property_watch.matched_at_stage))}${r.property_watch.transition ? ` · <b>${esc(r.property_watch.transition.label)}</b>` : ""}</span><br>`
-        : "";
-      const outcome = itemKind === "rules" ? renderCivicOutcomeTransition(r.post_event_outcome) : "";
-      return `<li data-digest-item="1"${itemClass} style="margin:0 0 12px"><b><a href="${noticeLink}">${titleHtml(titleText, ev, esc)}</a></b>${sec.filter?.judge ? judgeNoteHtml(r, esc) : ""}
-        ${evidenceLineHtml(ev, esc, lang)}
-        <span style="color:#555;font-size:13px">${meta}</span><br>
-        ${propertyStage}
-        ${outcome}
-        ${temporalActionHtml(r, esc, lang, { kind: rowKind, today })}
-        ${digestMeetingDetailsHtml(r, esc, base)}
-        <span style="font-size:13px"><a href="${noticeLink}">↗ View on CityScroll</a> · <a href="${cr(r.request_id)}">City Record</a></span></li>`;
-    };
-    const renderIntentRow = (r) => {
-      const titleText = r.short_title || "Notice";
-      const ev = r.text_query_evidence
-        ? matchEvidenceFromTextQuery(r)
-        : matchEvidence(titleText, r.additional_description_1, keywords);
-      const noticeLink = digestRedirectUrl(base, "rfp", r.request_id, {
-        sessionToken: sessionTok,
-        watchParam: w,
-      });
-      const responseDate = formatIntentResponseDate(r.due_date);
-      const meta = [
-        r.agency_name,
-        r.vendor_name,
-        usd(r.contract_amount),
-        responseDate ? `Response by ${responseDate}` : dueLabel(r),
-      ].filter(Boolean).map(esc).join(" · ");
-      return `<li data-digest-item="1" data-intent-notice="1" style="margin:0 0 12px"><b><a href="${noticeLink}">${titleHtml(titleText, ev, esc)}</a></b>
-        ${evidenceLineHtml(ev, esc, lang)}
-        <span style="color:#555;font-size:13px">${meta}</span><br>
-        <p style="margin:6px 0 8px;font-size:13px;color:#12181f">${esc(intentPlainSentence(r.due_date))}</p>
-        <span style="font-size:13px"><a href="${noticeLink}">↗ View on CityScroll</a> · <a href="${cr(r.request_id)}">City Record</a></span></li>`;
-    };
+    const itemOptions = { kind: sec.kind, district: sec.kind === "district", esc, lang, today, base, sessionTok, w, keywords };
+    const renderRow = (r) => digestItemHtml(r, { ...itemOptions, showJudge: !!sec.filter?.judge });
+    const renderIntentRow = (r) => digestItemHtml(r, { ...itemOptions, kind: "rfp", district: false, intent: true });
     const intentRows = sec.kind === "rfp" ? rows.filter(isIntentNoticeRow) : [];
     let rowsHtml;
     if (sec.kind === "district") {
@@ -4024,7 +3921,7 @@ export function rollupDigestHtml({
     let forecastsHtml = "";
     if (forecasts.length) {
       forecastsHtml = `<p style="font-size:13px;color:#666;margin:10px 0 6px">Forecasts</p><ul style="list-style:none;padding:0">${forecasts.map((f) =>
-        `<li data-digest-item="1" style="margin:0 0 8px;font-size:13px">${esc(f.vendor_name || "Vendor")} · ${usd(f.amount)} · exp ${esc(f.expiration_date || "")}</li>`
+        `<li data-digest-item="1" style="margin:0 0 8px;font-size:14px">${esc([f.vendor_name || "Vendor", usd(f.amount), emailT(lang, "digest_when_expires", { date: emailDate(f.expiration_date, lang, today) })].filter(Boolean).join(" · "))}</li>`
       ).join("")}</ul>`;
     }
 
@@ -4037,17 +3934,17 @@ export function rollupDigestHtml({
   }).join("");
 
   const manageLine = manageUrl
-    ? `<a href="${esc(manageUrl)}">${esc(emailT(lang, "digest_manage"))}</a> · `
+    ? `<a href="${esc(manageUrl)}" style="${FOOTER_STYLE}">${esc(emailT(lang, "digest_manage"))}</a> · `
     : "";
   const cutover = emailT(lang, "digest_prefs_cutover") || CUTOVER_COPY;
   const unsubImmediate = emailT(lang, "digest_unsub_immediate") || UNSUB_IMMEDIATE_COPY;
   return `<div style="font-family:Georgia,serif;max-width:620px">
-    <h2 style="font-family:system-ui">CityScroll — your daily digest</h2>
-    <p data-rollup-summary="1" data-digest-coverage="${gapFill ? "catch-up" : "current"}" style="color:#555;font-size:14px">${esc(summaryLine + judgedCoverage)}</p>
+    <h2 style="font-family:system-ui;margin:0 0 4px">${esc(headline)}</h2>
+    <p data-rollup-summary="1" data-digest-coverage="${gapFill ? "catch-up" : "current"}" style="color:#5b6470;font-size:14px">${esc(summaryLine + judgedCoverage)}</p>
     ${tocHtml}
     ${sectionHtml}
-    <p style="color:#999;font-size:12px;margin-top:20px">
-      ${manageLine}<a href="${esc(unsubAllUrl)}">${esc(emailT(lang, "digest_unsubscribe_all"))}</a> (one-click — ${esc(unsubImmediate)}).
+    <p style="${FOOTER_STYLE};margin-top:20px">
+      ${manageLine}<a href="${esc(unsubAllUrl)}" style="${FOOTER_STYLE}">${esc(emailT(lang, "digest_unsubscribe_all"))}</a> (one-click — ${esc(unsubImmediate)}).
       ${esc(cutover)}
     </p>
   </div>`;

@@ -110,7 +110,7 @@ test("runAlerts matches checkbook warning_date and sends email containing foreca
   // Assert email was sent
   assert.equal(sentEmails.length, 1);
   assert.equal(sentEmails[0].to, "test@example.com");
-  assert.match(sentEmails[0].subject, /1 forecast\(s\)/);
+  assert.match(sentEmails[0].subject, /^CityScroll: 1 forecast — /);
   assert.match(sentEmails[0].html, /Upcoming Procurement Forecasts/);
   assert.match(sentEmails[0].html, /SINERGIA INC/);
   assert.match(sentEmails[0].html, /1,000,000/);

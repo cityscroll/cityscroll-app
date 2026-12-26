@@ -475,7 +475,7 @@ test("the bound row judge selects source order and renders escaped notes in both
       assert.equal(sent.length, 1);
       const html = sent[0].html;
       const judgedHtml = html.split("Only strong and possible fits for your company.")[1].split("</section>")[0];
-      assert.match(judgedHtml, /<\/a><\/b> <span[^>]+>Note &lt;fit&gt; &amp; details/);
+      assert.match(judgedHtml, /<\/b> <span[^>]+>Note &lt;fit&gt; &amp; details/);
       assert.match(judgedHtml, /Roofing[\s\S]+Repair/);
       assert.doesNotMatch(judgedHtml, /Cleaning|<fit>|synthetic private company answer/);
       assert.ok(analytics.length > 0);

@@ -492,6 +492,7 @@
 /site/demo/
 /site/derived_feature_rollup.mjs
 /site/digest_item_awareness.mjs
+/site/digest_news_headline.mjs
 /site/display_title.mjs
 /site/district_scope_facets.mjs
 /site/district_topic_index.mjs

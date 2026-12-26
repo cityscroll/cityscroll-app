@@ -180,7 +180,7 @@ test("agency award watches deliver CROL-negative snapshot rows when City Record 
       assert.equal(result.action, "match");
       assert.equal(result.new, 1);
       assert.match(sent[0].html, /Small purchase legal services/);
-      assert.match(sent[0].html, /View contract on CityScroll/);
+      assert.match(sent[0].html, /See the contract/);
       assert.doesNotMatch(sent[0].html, /RequestDetail/);
     }});
   } finally {

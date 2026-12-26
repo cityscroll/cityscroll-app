@@ -44,7 +44,7 @@ test("quietHtml states still-subscribed and unsub/prefs latency honesty", () => 
     "https://cityscroll.org/prefs?token=y",
   );
   assert.match(html, /data-quiet-still-subscribed="1"/);
-  assert.match(html, /No new matches since/i);
+  assert.match(html, /Nothing new for [\s\S]* since [\s\S]*You are still subscribed/i);
   assert.match(html, /still subscribed/i);
   assert.match(html, /takes effect immediately/i);
   assert.match(html, /next digest/i);
@@ -93,8 +93,8 @@ test("rollupDigestHtml: TOC jump links + one-line quiet sections", () => {
   assert.match(html, /data-rollup-toc="1"/);
   assert.match(html, /In this email/);
   assert.match(html, /href="#watch-0-construction"/);
-  assert.match(html, /1 new · 1 of 3 watches with updates/);
-  assert.match(html, /since Jul 20|since 7\/20|since July/i);
+  assert.match(html, /1 of 3 watches with updates/);
+  assert.match(html, /since Mon, Jul 20/);
   assert.match(html, /data-rollup-quiet="1"/);
   assert.match(html, /Hearings — no new matches/);
   assert.match(html, /Weekly parks — weekly/i);
@@ -125,7 +125,7 @@ test("subDigestHtml places match evidence under title and before actions", () =>
   );
   const titleAt = html.indexOf("Fixture street materials");
   const evidenceAt = html.indexOf('data-match-evidence="1"');
-  const actionAt = html.indexOf("View on CityScroll");
+  const actionAt = html.indexOf("Read the notice");
   assert.ok(titleAt >= 0 && evidenceAt > titleAt, "evidence after title");
   assert.ok(actionAt > evidenceAt, "actions after evidence");
   assert.match(html, /border-left:3px solid #1a44e0/);
@@ -169,27 +169,17 @@ test("meeting digests render materialized meeting identity and searchable contex
   assert.match(html, /\/meetings\/meeting%3Acommunity_board%3Aevent-rich\//);
 });
 
-test("preview awareness ≡ email awareness for phase + next-step strings", () => {
-  const emailAwareness = itemAwarenessHtml(solicitation, esc, "en", { kind: "rfp", today: TODAY });
+test("preview awareness and email share one deadline model; the email states the date once", () => {
   const model = digestItemAwareness(solicitation, { kind: "rfp", today: TODAY });
   assert.equal(model.deadline.state, "closing-soon");
   assert.ok(model.action?.label || model.action?.guide?.label);
+  assert.match(itemAwarenessHtml(solicitation, esc, "en", { kind: "rfp", today: TODAY }), /Closing soon/);
 
   const emailHtml = subDigestHtml(
     "fixture", "rfp", [solicitation], "https://u", "2026-07-20",
     "https://api.cityscroll.org", [], "en", [], null, "", null, null, TODAY,
   );
-  // Strip tags to compare the shared pure-model strings.
-  const strip = (s) => String(s).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-  const emailPlain = strip(emailHtml);
-  const awarenessPlain = strip(emailAwareness);
-  // Every non-empty awareness token must appear in the email body.
-  for (const token of awarenessPlain.split(" ").filter((w) => w.length > 3)) {
-    assert.ok(
-      emailPlain.toLowerCase().includes(token.toLowerCase()),
-      `email missing awareness token "${token}"`,
-    );
-  }
+  assert.ok(emailHtml.includes(`${model.deadline.days_left} days left`));
   // Site digItemHTML must import the same pure module (no third renderer).
   const resultMatch = readFileSync(join(ROOT, "site/app/result-match.mjs"), "utf8");
   const alerts = readFileSync(join(ROOT, "site/app/alerts.mjs"), "utf8");
@@ -226,7 +216,7 @@ test("subDigestHtml catch-up coverage names the last digest date, not a one-day 
     true,
   );
   assert.match(html, /data-digest-coverage="catch-up"/);
-  assert.match(html, /Catching up: 1 items since your last digest on Aug 5/);
+  assert.match(html, /Catching up: 1 items since your last digest on Wed, Aug 5/);
   assert.doesNotMatch(html, /subscriber:|watch:/);
 });
 
@@ -260,6 +250,6 @@ test("rollupDigestHtml catch-up coverage names the last digest date", () => {
     catchUp: true,
   });
   assert.match(html, /data-digest-coverage="catch-up"/);
-  assert.match(html, /Catching up: 1 items since your last digest on Aug 5/);
+  assert.match(html, /Catching up: 1 items since your last digest on Wed, Aug 5/);
   assert.match(html, /1 of 2 watches with updates/);
 });
