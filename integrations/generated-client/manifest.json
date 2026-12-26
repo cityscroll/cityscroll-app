@@ -534,7 +534,7 @@
     {
       "reference": "procurement.oversight.get@1",
       "id": "procurement.oversight.get",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "family": "procurement",
       "method": "procurementOversightGet",
       "tool": "get_procurement_oversight",
@@ -543,11 +543,11 @@
       "bounds": {
         "input": {
           "indicatorMaximumLength": 64,
-          "maximumIndicators": 6,
+          "maximumIndicators": 11,
           "maximumResponseBytes": 57344
         },
         "output": {
-          "maximumIndicators": 6,
+          "maximumIndicators": 11,
           "maximumBytes": 57344
         }
       },

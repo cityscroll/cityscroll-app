@@ -2238,7 +2238,7 @@
         "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
       },
       "authority_class": "public_read",
-      "description": "Read six procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; and Comptroller audit recommendations left unresolved, disagreed with or not addressed. Omit indicator for every headline; name one for its detail. Counts are whole numbers; dollar amounts and shares are exact decimal strings. Indicators describe population patterns, carry the source's scope note, and name no party.",
+      "description": "Read eleven procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; Comptroller audit recommendations left unresolved, disagreed with or not addressed; City Record notices with short, expired or far-off due dates and notices that state a special-case reason or a non-competitive method; solicitation addenda, postponements and question sheets, with M/WBE goal tables and the printed sums in them that do not add up; bid openings at DOT, DEP and DCAS, with single-bidder rates and how bidders were told apart; owners of record for lots the City leases or does not own, and owners that share a deed mailing address; and City vendor names on corporate registers and Doing Business filings, with pairs of vendors that publish a value in common. Omit indicator for every headline; name one for its detail. Counts are whole numbers; dollar amounts are exact decimal strings. Indicators describe population patterns and carry the source's scope note. A count of matched records always states its status: accepted, candidate, contradicted or homonym. Names appear only in detail, as the source prints them; no tax number is returned.",
       "schema_reference": "procurement.oversight.get@1",
       "capability_reference": "procurement.oversight.get@1",
       "input_schema": {
@@ -2253,9 +2253,14 @@
               "renewal_chains",
               "capital_project_overruns",
               "vendor_exclusion_overlaps",
-              "audit_recommendation_accountability"
+              "audit_recommendation_accountability",
+              "city_record_notice_timing",
+              "solicitation_changes_and_mwbe_goals",
+              "bid_competition",
+              "parcel_ownership_and_city_leases",
+              "vendor_registry_connections"
             ],
-            "description": "One indicator id, returned with its detail. Omit for the headline figures of all six."
+            "description": "One indicator id, returned with its detail. Omit for the headline figures of all eleven."
           },
           "identifier_path": {
             "type": "string",
@@ -2312,6 +2317,11 @@
               "capital_project_overruns",
               "vendor_exclusion_overlaps",
               "audit_recommendation_accountability",
+              "city_record_notice_timing",
+              "solicitation_changes_and_mwbe_goals",
+              "bid_competition",
+              "parcel_ownership_and_city_leases",
+              "vendor_registry_connections",
               null
             ]
           },
@@ -2320,13 +2330,14 @@
               "array",
               "null"
             ],
-            "maxItems": 6,
+            "maxItems": 11,
             "items": {
               "type": "object",
               "additionalProperties": false,
               "required": [
                 "id",
                 "title",
+                "headline",
                 "evidence",
                 "vintage",
                 "figures",
@@ -2341,10 +2352,18 @@
                     "renewal_chains",
                     "capital_project_overruns",
                     "vendor_exclusion_overlaps",
-                    "audit_recommendation_accountability"
+                    "audit_recommendation_accountability",
+                    "city_record_notice_timing",
+                    "solicitation_changes_and_mwbe_goals",
+                    "bid_competition",
+                    "parcel_ownership_and_city_leases",
+                    "vendor_registry_connections"
                   ]
                 },
                 "title": {
+                  "type": "string"
+                },
+                "headline": {
                   "type": "string"
                 },
                 "evidence": {
@@ -2374,6 +2393,12 @@
                     },
                     "scope_note": {
                       "type": "string"
+                    },
+                    "does_not_establish": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
                     }
                   }
                 },
@@ -2393,7 +2418,8 @@
                     "publisher",
                     "summary_schema",
                     "receipt_schema",
-                    "receipt_sha256"
+                    "receipt_sha256",
+                    "receipts"
                   ],
                   "properties": {
                     "publisher": {
@@ -2408,6 +2434,28 @@
                     "receipt_sha256": {
                       "type": "string",
                       "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "receipts": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "schema",
+                          "sha256"
+                        ],
+                        "properties": {
+                          "schema": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -2437,11 +2485,11 @@
       "bounds": {
         "input": {
           "indicatorMaximumLength": 64,
-          "maximumIndicators": 6,
+          "maximumIndicators": 11,
           "maximumResponseBytes": 57344
         },
         "output": {
-          "maximumIndicators": 6,
+          "maximumIndicators": 11,
           "maximumBytes": 57344
         }
       },
@@ -2452,7 +2500,7 @@
             "availability": "complete",
             "indicator": null,
             "coverage": {
-              "returned": 6,
+              "returned": 11,
               "population_basis": "full_population_receipt"
             }
           }
@@ -2465,6 +2513,22 @@
             "availability": "complete",
             "indicator": "vendor_exclusion_overlaps",
             "evidentiary_status": "candidate"
+          }
+        },
+        {
+          "input": {
+            "indicator": "vendor_registry_connections"
+          },
+          "output": {
+            "availability": "complete",
+            "indicator": "vendor_registry_connections",
+            "evidentiary_status": "candidate",
+            "match_statuses": [
+              "accepted",
+              "candidate",
+              "contradicted",
+              "homonym"
+            ]
           }
         }
       ],

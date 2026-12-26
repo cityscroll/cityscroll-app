@@ -1,20 +1,21 @@
-// Transport-neutral contract for the procurement oversight indicators: six
-// full-population screening indicators read from one pinned read model. The
-// HTTP route, the MCP tool and their text summaries all read this one
-// projection; none of them reach a publisher at request time.
+// Transport-neutral contract for the procurement oversight indicators: eleven
+// full-population indicators read from one published read model, in which each
+// indicator is already shaped. The HTTP route, the MCP tool, their text
+// summaries and the public /oversight page all read it through one reader; none
+// of them computes a figure or reaches a publisher at request time.
 
 import { RESEARCH_STRUCTURED_MAX_BYTES, researchResponseBytes } from "./research_response_limits.mjs";
 import {
   PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES,
   PROCUREMENT_OVERSIGHT_INDICATORS,
+  PROCUREMENT_OVERSIGHT_MATCH_STATUSES,
   PROCUREMENT_OVERSIGHT_SCHEMA,
-  PROCUREMENT_OVERSIGHT_SOURCES,
   procurementOversightHeadline,
   projectProcurementOversight,
 } from "./procurement_oversight_projection.mjs";
 
 export const PROCUREMENT_OVERSIGHT_CAPABILITY_ID = "procurement.oversight.get";
-export const PROCUREMENT_OVERSIGHT_CAPABILITY_VERSION = "1.0.0";
+export const PROCUREMENT_OVERSIGHT_CAPABILITY_VERSION = "1.1.0";
 export const PROCUREMENT_OVERSIGHT_CAPABILITY_REFERENCE = "procurement.oversight.get@1";
 export const PROCUREMENT_OVERSIGHT_PROVIDER_ID = "worker-static.procurement-oversight.get";
 export const PROCUREMENT_OVERSIGHT_LIMITS = Object.freeze({
@@ -62,14 +63,15 @@ export const PROCUREMENT_OVERSIGHT_CAPABILITY = deepFreeze({
     fields: OUTPUT_FIELDS,
     availability: PROCUREMENT_OVERSIGHT_AVAILABILITY,
     evidentiaryStatuses: PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES,
+    matchStatuses: PROCUREMENT_OVERSIGHT_MATCH_STATUSES,
     representations: PROCUREMENT_OVERSIGHT_REPRESENTATIONS,
-    recordStates: "every indicator is measured over a whole published population and carries the source's scope note; counts are whole numbers and dollar amounts and shares are exact decimal strings; vendor_exclusion_overlaps keeps evidentiary_status candidate on every count because no identifier confirms a name match; renewal_chains publishes its stated links as a lower bound and counts renewals it could not link; detail is present only when one indicator is requested",
+    recordStates: "every indicator is measured over a whole published population and carries the source's scope note; counts are whole numbers and dollar amounts are exact decimal strings; vendor_exclusion_overlaps, parcel_ownership_and_city_leases and vendor_registry_connections keep an evidentiary status on every count of matched records, because no identifier confirms a name match: register links are counted apart as accepted, candidate and contradicted, one name carried by more than one person is counted as homonym and never merged, and a lead between two vendors stays a candidate; renewal_chains publishes its stated links as a lower bound and counts renewals it could not link; bid_competition carries no tax number; names of agencies, bidders, owners of record and addresses are carried as the source prints them, in detail only; every indicator carries headline, one published sentence of its headline figures; detail and evidence.does_not_establish are present only when one indicator is requested",
   },
   provenance: {
     readModel: "site/data/procurement_oversight_indicators.json",
     identity: "indicator.id",
-    sourceObservation: "indicator.source.receipt_schema and indicator.source.receipt_sha256, the content digest of the full-population receipt the summary was read from",
-    coverage: "six declared indicators; the read model is accepted only when every summary reconciles with itself",
+    sourceObservation: "indicator.source.receipts, the schema and content digest of every full-population receipt the summary was read from; receipt_schema and receipt_sha256 repeat the first of them",
+    coverage: "eleven declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones",
   },
   freshness: {
     owner: "committed procurement oversight read model",
@@ -85,11 +87,15 @@ export const PROCUREMENT_OVERSIGHT_CAPABILITY = deepFreeze({
   examples: [
     {
       input: {},
-      output: { availability: "complete", indicator: null, coverage: { returned: 6, population_basis: "full_population_receipt" } },
+      output: { availability: "complete", indicator: null, coverage: { returned: 11, population_basis: "full_population_receipt" } },
     },
     {
       input: { indicator: "vendor_exclusion_overlaps" },
       output: { availability: "complete", indicator: "vendor_exclusion_overlaps", evidentiary_status: "candidate" },
+    },
+    {
+      input: { indicator: "vendor_registry_connections" },
+      output: { availability: "complete", indicator: "vendor_registry_connections", evidentiary_status: "candidate", match_statuses: ["accepted", "candidate", "contradicted", "homonym"] },
     },
   ],
   adapters: [
@@ -154,18 +160,6 @@ export function procurementOversightFromModel(model, input = {}) {
   };
 }
 
-// A candidate must still read as a candidate wherever it is counted: a count
-// that lost its status would read as a confirmed match.
-function assertCandidateStatusKept(value, path) {
-  if (Array.isArray(value)) return value.forEach((child, index) => assertCandidateStatusKept(child, `${path}[${index}]`));
-  if (!value || typeof value !== "object") return undefined;
-  if (Object.hasOwn(value, "pairs") && value.evidentiary_status !== "candidate") {
-    throw new TypeError(`procurement.oversight.get candidate count lost its evidentiary status at ${path}`);
-  }
-  for (const [key, child] of Object.entries(value)) assertCandidateStatusKept(child, `${path}.${key}`);
-  return undefined;
-}
-
 export function validateProcurementOversightOutput(result, input = {}) {
   const normalized = normalizeProcurementOversightInput(input);
   if (!result || typeof result !== "object" || Array.isArray(result)) throw new TypeError("procurement.oversight.get provider must return an object");
@@ -186,17 +180,22 @@ export function validateProcurementOversightOutput(result, input = {}) {
   result.indicators.forEach((indicator, index) => {
     const id = expected[index];
     if (indicator?.id !== id) throw new TypeError("procurement.oversight.get returned the wrong indicators");
-    const source = PROCUREMENT_OVERSIGHT_SOURCES[id];
-    if (indicator.evidence?.evidentiary_status !== source.evidentiary_status
+    if (!PROCUREMENT_OVERSIGHT_EVIDENTIARY_STATUSES.includes(indicator.evidence?.evidentiary_status)
         || typeof indicator.evidence.scope_note !== "string" || !indicator.evidence.scope_note
+        || typeof indicator.headline !== "string" || !indicator.headline
         || !indicator.figures || typeof indicator.figures !== "object"
         || !/^[0-9a-f]{64}$/.test(String(indicator.source?.receipt_sha256 || ""))) {
       throw new TypeError(`procurement.oversight.get indicator is incomplete: ${id}`);
     }
+    const receipts = indicator.source.receipts;
+    if (!Array.isArray(receipts) || !receipts.length
+        || receipts.some((receipt) => typeof receipt?.schema !== "string" || !/^[0-9a-f]{64}$/.test(String(receipt.sha256 || "")))
+        || receipts[0].sha256 !== indicator.source.receipt_sha256) {
+      throw new TypeError(`procurement.oversight.get indicator does not name its source receipts: ${id}`);
+    }
     if (Object.hasOwn(indicator, "detail") !== (normalized.indicator !== null)) {
       throw new TypeError(`procurement.oversight.get detail does not match the request: ${id}`);
     }
-    if (source.evidentiary_status === "candidate") assertCandidateStatusKept(indicator, id);
   });
   if (!result.coverage || typeof result.coverage.statement !== "string" || result.coverage.returned !== expected.length
       || !result.freshness || typeof result.freshness.as_of !== "string") {
@@ -218,8 +217,8 @@ export async function executeProcurementOversight(provider, input = {}) {
 
 /**
  * The registered provider over a read-model loader. A read model that cannot be
- * loaded, or that no longer reconciles, answers unavailable rather than serving
- * figures that do not add up.
+ * loaded, or whose shape is not the declared one, answers unavailable rather
+ * than serving figures it cannot vouch for.
  */
 export function procurementOversightProvider(loadModel) {
   return Object.freeze({

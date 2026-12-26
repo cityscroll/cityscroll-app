@@ -2,7 +2,7 @@
   "schema": "cityscroll.architecture-evidence-entry.v1",
   "id": "cityscroll-engineering/procurement-oversight-indicators",
   "status": "implemented",
-  "fingerprint": "procurement-oversight-indicators.v1",
+  "fingerprint": "procurement-oversight-indicators.v2",
   "updated_at": "2026-12-26T00:00:00.000Z",
   "projections": [
     {
@@ -12,10 +12,6 @@
     {
       "id": "procurement-oversight-engine-projection",
       "path": "capabilities/procurement_oversight_projection.mjs"
-    },
-    {
-      "id": "procurement-oversight-site-projection",
-      "path": "site/procurement_oversight_projection.mjs"
     },
     {
       "id": "procurement-oversight-read-model",
@@ -32,6 +28,18 @@
     {
       "id": "procurement-oversight-worker-contract-test",
       "path": "worker/test/procurement_oversight_capability.test.mjs"
+    },
+    {
+      "id": "procurement-oversight-public-page",
+      "path": "site/oversight/index.html"
+    },
+    {
+      "id": "procurement-oversight-page-builder",
+      "path": "tools/build_oversight_page.mjs"
+    },
+    {
+      "id": "procurement-oversight-page-test",
+      "path": "test/oversight_page.test.mjs"
     }
   ]
 }

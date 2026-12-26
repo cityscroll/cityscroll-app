@@ -114,6 +114,7 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
 <li data-research-task="comparative"><a href="/browse/contracts/?mode=award">Compare registered contracts</a></li>
 <li data-research-task="api-analysis"><a href="/api.html#research-read-scope">Contracts analysis API</a></li>
 </ul>
+<p>Related page: <a href="/oversight/">Contracting oversight measures</a>.</p>
 </section>
 
 <section aria-labelledby="research-read-scope">
@@ -3194,9 +3195,9 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
     {
       "reference": "procurement.oversight.get@1",
       "id": "procurement.oversight.get",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Procurement Oversight Get",
-      "description": "Read six procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; and Comptroller audit recommendations left unresolved, disagreed with or not addressed. Omit indicator for every headline; name one for its detail. Counts are whole numbers; dollar amounts and shares are exact decimal strings. Indicators describe population patterns, carry the source's scope note, and name no party.",
+      "description": "Read eleven procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; Comptroller audit recommendations left unresolved, disagreed with or not addressed; City Record notices with short, expired or far-off due dates and notices that state a special-case reason or a non-competitive method; solicitation addenda, postponements and question sheets, with M/WBE goal tables and the printed sums in them that do not add up; bid openings at DOT, DEP and DCAS, with single-bidder rates and how bidders were told apart; owners of record for lots the City leases or does not own, and owners that share a deed mailing address; and City vendor names on corporate registers and Doing Business filings, with pairs of vendors that publish a value in common. Omit indicator for every headline; name one for its detail. Counts are whole numbers; dollar amounts are exact decimal strings. Indicators describe population patterns and carry the source's scope note. A count of matched records always states its status: accepted, candidate, contradicted or homonym. Names appear only in detail, as the source prints them; no tax number is returned.",
       "owner": "procurement",
       "operation": "read",
       "authority": {
@@ -3217,14 +3218,19 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
           "renewal_chains",
           "capital_project_overruns",
           "vendor_exclusion_overlaps",
-          "audit_recommendation_accountability"
+          "audit_recommendation_accountability",
+          "city_record_notice_timing",
+          "solicitation_changes_and_mwbe_goals",
+          "bid_competition",
+          "parcel_ownership_and_city_leases",
+          "vendor_registry_connections"
         ],
         "filters": {
           "indicator": "exact indicator id; omit it for the headline figures of every indicator, name one for that indicator with its detail"
         },
         "limits": {
           "indicatorMaximumLength": 64,
-          "maximumIndicators": 6,
+          "maximumIndicators": 11,
           "maximumResponseBytes": 57344
         }
       },
@@ -3248,6 +3254,12 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
           "screening_indicator",
           "candidate"
         ],
+        "matchStatuses": [
+          "accepted",
+          "candidate",
+          "contradicted",
+          "homonym"
+        ],
         "representations": [
           {
             "id": "json",
@@ -3260,16 +3272,16 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
             "projection": "one headline sentence and scope note per indicator"
           }
         ],
-        "recordStates": "every indicator is measured over a whole published population and carries the source's scope note; counts are whole numbers and dollar amounts and shares are exact decimal strings; vendor_exclusion_overlaps keeps evidentiary_status candidate on every count because no identifier confirms a name match; renewal_chains publishes its stated links as a lower bound and counts renewals it could not link; detail is present only when one indicator is requested"
+        "recordStates": "every indicator is measured over a whole published population and carries the source's scope note; counts are whole numbers and dollar amounts are exact decimal strings; vendor_exclusion_overlaps, parcel_ownership_and_city_leases and vendor_registry_connections keep an evidentiary status on every count of matched records, because no identifier confirms a name match: register links are counted apart as accepted, candidate and contradicted, one name carried by more than one person is counted as homonym and never merged, and a lead between two vendors stays a candidate; renewal_chains publishes its stated links as a lower bound and counts renewals it could not link; bid_competition carries no tax number; names of agencies, bidders, owners of record and addresses are carried as the source prints them, in detail only; every indicator carries headline, one published sentence of its headline figures; detail and evidence.does_not_establish are present only when one indicator is requested"
       },
       "bounds": {
         "input": {
           "indicatorMaximumLength": 64,
-          "maximumIndicators": 6,
+          "maximumIndicators": 11,
           "maximumResponseBytes": 57344
         },
         "output": {
-          "maximumIndicators": 6,
+          "maximumIndicators": 11,
           "maximumBytes": 57344
         }
       },
@@ -3280,7 +3292,7 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
             "availability": "complete",
             "indicator": null,
             "coverage": {
-              "returned": 6,
+              "returned": 11,
               "population_basis": "full_population_receipt"
             }
           }
@@ -3294,13 +3306,29 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
             "indicator": "vendor_exclusion_overlaps",
             "evidentiary_status": "candidate"
           }
+        },
+        {
+          "input": {
+            "indicator": "vendor_registry_connections"
+          },
+          "output": {
+            "availability": "complete",
+            "indicator": "vendor_registry_connections",
+            "evidentiary_status": "candidate",
+            "match_statuses": [
+              "accepted",
+              "candidate",
+              "contradicted",
+              "homonym"
+            ]
+          }
         }
       ],
       "provenance": {
         "readModel": "site/data/procurement_oversight_indicators.json",
         "identity": "indicator.id",
-        "sourceObservation": "indicator.source.receipt_schema and indicator.source.receipt_sha256, the content digest of the full-population receipt the summary was read from",
-        "coverage": "six declared indicators; the read model is accepted only when every summary reconciles with itself"
+        "sourceObservation": "indicator.source.receipts, the schema and content digest of every full-population receipt the summary was read from; receipt_schema and receipt_sha256 repeat the first of them",
+        "coverage": "eleven declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones"
       },
       "freshness": {
         "owner": "committed procurement oversight read model",
@@ -3311,7 +3339,7 @@ rate-limited and cached, and none touches a paid service. Base URL: <code>https:
         "module": "worker/src/procurement_oversight.mjs",
         "export": "workerProcurementOversight",
         "store": "committed procurement oversight read model",
-        "readModel": "cityscroll.procurement_oversight_indicators.v1"
+        "readModel": "cityscroll.procurement_oversight_indicators.v3"
       },
       "transports": [
         {
@@ -3448,7 +3476,7 @@ Per-IP and daily model-call ceilings apply. Machine-readable catalog: <code>JSON
   <li><code>get_contract</code> <span aria-hidden="true">·</span> read — Get one public contract by its exact ID. Uses the same Contracts record as CityScroll. Includes source links, coverage, freshness, amount validity, and lifecycle facts when available.</li>
   <li><code>browse_contracts</code> <span aria-hidden="true">·</span> read — List contracts in bounded pages. Each row keeps its exact identity, even when records share a PIN. Follow an analysis group to page through every registration, including those with no individual detail record.</li>
   <li><code>analyze_contracts</code> <span aria-hidden="true">·</span> read — Rank agencies, vendors, fiscal years, or amount bands by registered contract value or count. Each group links to its contracts when held. Start with no agency filter to get the accepted labels. An unknown label gets suggestions. The fiscal year uses the registration date, from July 1 through June 30. These totals do not measure payments or spending.</li>
-  <li><code>get_procurement_oversight</code> <span aria-hidden="true">·</span> read — Read six procurement oversight indicators, each measured over a whole published population. They cover purchase orders at the micropurchase ceiling, sub-vendor reporting, renewal chains, capital project budgets and schedules, vendor names on exclusion registers, and audit recommendations. Each one states its scope and its source. Register matches are candidates that no identifier has confirmed. Renewal chains are a lower bound. No indicator names a party.</li>
+  <li><code>get_procurement_oversight</code> <span aria-hidden="true">·</span> read — Read eleven procurement oversight indicators, each measured over a whole published population. They cover purchase orders at the micropurchase ceiling, sub-vendor reporting, renewal chains, capital project budgets and schedules, vendor names on exclusion registers, audit recommendations, City Record notice deadlines, solicitation changes and M/WBE goal tables, bid openings, owners of lots the City leases, and vendor names on corporate registers. Each one states its scope and its source. A match that rests on a name is a candidate, and says so. Renewal chains are a lower bound. Detail shows names only as the source prints them.</li>
   <li><code>get_person_or_organization</code> <span aria-hidden="true">·</span> read — Get one exact typed person or organization row from the published People and organizations read model. Display names never create identity. Relation states and source fields are preserved.</li>
   <li><code>browse_organizations</code> <span aria-hidden="true">·</span> read — Browse the bounded typed People and organizations snapshot with exact row-kind and token filters. Results retain published, empty, or unknown relation states and read-model freshness.</li>
   <li><code>get_meeting</code> <span aria-hidden="true">·</span> read — Read one exact source meeting, with its ID, board, source date, and documents intact. The record states whether the meeting is held, whether minutes were published, and whether a City Record notice is linked. A missing notice link does not mean the source meeting is absent.</li>

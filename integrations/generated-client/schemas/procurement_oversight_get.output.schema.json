@@ -34,6 +34,11 @@
         "capital_project_overruns",
         "vendor_exclusion_overlaps",
         "audit_recommendation_accountability",
+        "city_record_notice_timing",
+        "solicitation_changes_and_mwbe_goals",
+        "bid_competition",
+        "parcel_ownership_and_city_leases",
+        "vendor_registry_connections",
         null
       ]
     },
@@ -42,13 +47,14 @@
         "array",
         "null"
       ],
-      "maxItems": 6,
+      "maxItems": 11,
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": [
           "id",
           "title",
+          "headline",
           "evidence",
           "vintage",
           "figures",
@@ -63,10 +69,18 @@
               "renewal_chains",
               "capital_project_overruns",
               "vendor_exclusion_overlaps",
-              "audit_recommendation_accountability"
+              "audit_recommendation_accountability",
+              "city_record_notice_timing",
+              "solicitation_changes_and_mwbe_goals",
+              "bid_competition",
+              "parcel_ownership_and_city_leases",
+              "vendor_registry_connections"
             ]
           },
           "title": {
+            "type": "string"
+          },
+          "headline": {
             "type": "string"
           },
           "evidence": {
@@ -96,6 +110,12 @@
               },
               "scope_note": {
                 "type": "string"
+              },
+              "does_not_establish": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               }
             }
           },
@@ -115,7 +135,8 @@
               "publisher",
               "summary_schema",
               "receipt_schema",
-              "receipt_sha256"
+              "receipt_sha256",
+              "receipts"
             ],
             "properties": {
               "publisher": {
@@ -130,6 +151,28 @@
               "receipt_sha256": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$"
+              },
+              "receipts": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "schema",
+                    "sha256"
+                  ],
+                  "properties": {
+                    "schema": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                }
               }
             }
           }

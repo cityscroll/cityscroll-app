@@ -774,6 +774,7 @@
 /site/organization_record.mjs
 /site/organization_search.mjs
 /site/outcome_not_located_state.mjs
+/site/oversight/
 /site/pages_edge.mjs
 /site/paper_trail_phase.mjs
 /site/parcel_biography_ui.mjs
@@ -844,7 +845,6 @@
 /site/procurement_method_group.mjs
 /site/procurement_object_contract.mjs
 /site/procurement_opportunity_window.mjs
-/site/procurement_oversight_projection.mjs
 /site/procurement_payment_place_context.mjs
 /site/procurement_phase_spine.mjs
 /site/procurement_pin.mjs

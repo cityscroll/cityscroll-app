@@ -53,6 +53,7 @@ export const ROUTE_INVENTORY = Object.freeze([
   { path: "/guide/reference/glossary/", id: "guide-reference-glossary", kind: "html", marker: CONTENT_MARKER },
   { path: "/guide/reference/controls-and-outputs/", id: "guide-reference-controls", kind: "html", marker: CONTENT_MARKER },
   { path: "/guide/reference/sources-and-coverage/", id: "guide-reference-sources", kind: "html", marker: CONTENT_MARKER },
+  { path: "/oversight/", id: "oversight", kind: "html", marker: CONTENT_MARKER },
   { path: "/investigate/", id: "investigate", kind: "html", marker: CONTENT_MARKER },
   { path: "/about.html", id: "about", kind: "html", marker: CONTENT_MARKER, externalSameOrigin: true },
   { path: "/api.html", id: "api", kind: "html", marker: CONTENT_MARKER },

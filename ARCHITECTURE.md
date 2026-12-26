@@ -101,7 +101,7 @@ Separate capability ownership from navigation prominence across distinct planes 
 1. **Products (such as `/wincitywork/`):** Job-to-be-done workflows tailored to one concrete actor and decision sequence, served from separate edge-mounted Workers.
 2. **Organization front door and campaigns:** Outreach redirects, event/handout QR targets, team booking/intake forms, and organization marketing pages are mounted on separate edge zone routes outside this repository so changing an outreach slug or form never modifies the public civic engine or runs its full CI suite.
 3. **Civic Hub (`cityscroll-app`):** Open-source NYC public records, timeline and action (`Now`, `Near you`, `Following`, `Browse`, and canonical record permalinks served by [`site/pages_edge.mjs`](site/pages_edge.mjs)). Primary navigation in [`site/civic_document_chrome.mjs`](site/civic_document_chrome.mjs) stays focused on deadlines, places, watches, and core record discovery rather than documentation or research tooling.
-4. **Research and data plane:** Comparative analyses, provenance walkers (`/assertions`), point-in-time views (`?as_of=`), corpus statistics (`/stats`), data health (`/data-health`), questions checked against the record (`/investigate`), API documentation (`/api`), and assistant integration (`/use-with-ai`), tracked in [`site/analytics_surface_taxonomy.mjs`](site/analytics_surface_taxonomy.mjs). These stay live, URL-stable, and machine-readable, but belong in contextual disclosures ([`site/research_discovery.mjs`](site/research_discovery.mjs)), footers, or assistant endpoints rather than primary hub navigation.
+4. **Research and data plane:** Comparative analyses, provenance walkers (`/assertions`), point-in-time views (`?as_of=`), corpus statistics (`/stats`), contracting oversight measures (`/oversight`), data health (`/data-health`), questions checked against the record (`/investigate`), API documentation (`/api`), and assistant integration (`/use-with-ai`), tracked in [`site/analytics_surface_taxonomy.mjs`](site/analytics_surface_taxonomy.mjs). These stay live, URL-stable, and machine-readable, but belong in contextual disclosures ([`site/research_discovery.mjs`](site/research_discovery.mjs)), footers, or assistant endpoints rather than primary hub navigation.
 
 The open-core repository boundary is enforced by [`architecture/civic-engine-boundary.json`](architecture/civic-engine-boundary.json), checked by [`tools/civic_engine_boundary_guard.mjs`](tools/civic_engine_boundary_guard.mjs) and [`test/civic_engine_boundary_guard.test.mjs`](test/civic_engine_boundary_guard.test.mjs). New undeclared top-level `site/` surfaces, `worker/wrangler.toml` zone routes, `site/_routes.json` entries, `site/_worker.js` pathname branches, or external product/outreach couplings fail CI immediately. About, privacy, standards, and changelog are served outside this repository, so those four site files are no longer grandfathered excision debt and cannot be re-added. Any other pre-existing organization surface that is still in this repository stays on the downward-only ratchet until it is mounted outside the repository as well. Runtime cross-plane links and signup channel attribution are injected through configuration (`EXTERNAL_BRIDGES_JSON` parsed by [`site/external_bridge.mjs`](site/external_bridge.mjs), and `EXTERNAL_SIGNUP_SOURCES` in [`worker/src/lib/subscriptions.mjs`](worker/src/lib/subscriptions.mjs)) so standalone open-source deployments stay self-contained without hardcoded external product routes.
 
@@ -353,29 +353,38 @@ holds the projections, the parity, the byte budgets and the edge routes, and
 `node tools/verify_capability_ui_tier1.mjs --base <built-site-server> --routes /browse/rules/ /browse/exams/`
 audits the served documents without a browser.
 
-Procurement oversight indicators are one registered read over one small committed read model.
+Procurement oversight indicators are one registered read over one small committed read model, and one public
+page built from it.
 `procurement.oversight.get@1` ([`capabilities/procurement_oversight.mjs`](capabilities/procurement_oversight.mjs))
 answers `GET /procurement/oversight` and the public read-only MCP tool `get_procurement_oversight`, which
-brings `POST /mcp` to 19 public tools. It publishes six indicators, each measured over a whole published
+brings `POST /mcp` to 19 public tools. It publishes eleven indicators, each measured over a whole published
 population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the `PON`
 control, sub-vendor reporting gaps and pass-through, multi-year renewal chains, capital project budget growth
-and schedule slippage, City vendor names on five exclusion and debarment registers, and Comptroller audit
-recommendations left unresolved. [`site/data/procurement_oversight_indicators.json`](site/data/procurement_oversight_indicators.json)
-carries the six receipt-level summaries verbatim, each pinned to the SHA-256 of the full-population receipt
-it was read from and to the SHA-256 of the summary itself; the app never recomputes a summary. It is a
-43 KB document of counts and exact decimal strings with no record-level rows, so it stays in Git under
-the 64 KiB ceiling [`tools/build_procurement_oversight_indicators.mjs`](tools/build_procurement_oversight_indicators.mjs)
-enforces, and the Worker bundles it rather than fetching it. The projection
-([`capabilities/procurement_oversight_projection.mjs`](capabilities/procurement_oversight_projection.mjs), with a
-byte-identical copy at [`site/procurement_oversight_projection.mjs`](site/procurement_oversight_projection.mjs))
-accepts the read model only whole: every summary must reconcile with itself (parts sum to their totals), or
-the capability answers `unavailable` rather than serving a figure that no longer adds up. An indicator is a
-population pattern, not a finding about a party. Each one carries the source's own scope note and an
-evidentiary status: `screening_indicator`, or `candidate` for register overlaps, where no identifier confirms
-a name match and the output contract refuses any count that has lost that status. Renewal chains are
-published as a lower bound beside the renewal awards that could not be linked. Check with
-`node tools/build_procurement_oversight_indicators.mjs --check` and
-`node --test test/procurement_oversight_projection.test.mjs test/engine_site_helper_parity.test.mjs worker/test/procurement_oversight_capability.test.mjs`.
+and schedule slippage, City vendor names on five exclusion and debarment registers, Comptroller audit
+recommendations left unresolved, City Record notice deadlines and special-case purchases, solicitation
+addenda with M/WBE goal tables and their printed arithmetic, bid competition at DOT, DEP and DCAS, owners of
+lots the City leases or does not own, and vendor names on corporate registers and Doing Business filings with
+the pairs of vendors that share a published fact.
+[`site/data/procurement_oversight_indicators.json`](site/data/procurement_oversight_indicators.json)
+is a published read model: the summaries are pinned to the SHA-256 of every full-population receipt they were
+read from (one to five per indicator, eighteen in all), reconciled and shaped where the model is built, outside
+this repository, and each indicator arrives in its overview form and its detail form with one headline
+sentence. It is a 211 KB document of counts, exact decimal strings and short bounded lists of names as the
+public source prints them, with no tax number and no record-level rows, so it stays in Git and the Worker
+bundles it rather than fetching it. The reader
+([`capabilities/procurement_oversight_projection.mjs`](capabilities/procurement_oversight_projection.mjs))
+computes no figure: it accepts the read model only when its shape and indicator ids are the declared ones and
+selects the forms a request asks for, or the capability answers `unavailable`. An indicator is a population
+pattern, not a finding about a party. Each one carries a scope note, a list of what it does not establish, and
+an evidentiary status: `screening_indicator`, or `candidate` where a name is the only tie. A name match keeps
+the status its source gave it (`accepted`, `candidate`, `contradicted` or `homonym`), and the read model is
+refused before it is published if any match count has lost its status. Renewal chains are published as a
+lower bound beside the renewal awards that could not be linked. The public page [`/oversight/`](site/oversight/index.html) is a static document that
+[`tools/build_oversight_page.mjs`](tools/build_oversight_page.mjs) writes through the same reader: one
+section per indicator with its figures, what it measures and what it does not prove, each match count printed
+beside its status, and the builder stops when a count has lost one. Check with
+`node tools/build_oversight_page.mjs --check` and
+`node --test test/procurement_oversight_projection.test.mjs test/oversight_page.test.mjs test/engine_site_helper_parity.test.mjs worker/test/procurement_oversight_capability.test.mjs`.
 
 The Meetings list at `/browse/meetings/` is a server-rendered document projected from one
 `meetings.browse@1` read over the committed shared meeting read model
