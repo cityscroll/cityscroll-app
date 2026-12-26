@@ -273,6 +273,18 @@ NODE
   esac
 }
 
+# Name each publisher failure a retained pin receipt recorded, on stderr. It
+# only reports, so it always succeeds.
+retained_pin_failures() {
+  local line
+  while IFS= read -r line; do
+    if [ -n "$line" ]; then
+      echo "Retained pin publication failed: $line" >&2
+    fi
+  done < <("$node" tools/lib/retained_pin_failure_summary.mjs --receipt "$1" 2>&1 || true)
+  return 0
+}
+
 # The other Git datasets can be quiet on a night when Land is still due.
 # Land publication below still runs. These refreshes do not.
 if [ "$due_count" != 0 ]; then
@@ -414,10 +426,21 @@ rules_receipt=.artifacts/warehouse-rules-refresh.json
 refresh "$rules" "$rules_receipt"
 stage_complete "$rules_receipt" "$rules" site/data/rules_domain_observations.json
 if git diff --cached --name-only -- site/data/rules_domain_observations.json | grep -q .; then
-  if ! "$node" tools/build_district_activity.mjs \
-    || ! "$node" tools/refresh_retained_pin_generations.mjs --propose \
+  district_activity_receipt=.artifacts/warehouse-district-activity-pin.json
+  rm -f "$district_activity_receipt"
+  district_activity_published=1
+  if ! "$node" tools/build_district_activity.mjs; then
+    district_activity_published=0
+    echo "District activity could not be rebuilt from the rules snapshot." >&2
+  elif ! "$node" tools/refresh_retained_pin_generations.mjs --propose \
       --source-root "$PWD" --worktree "$PWD" --only district-activity \
-      --receipt-out .artifacts/warehouse-district-activity-pin.json; then
+      --receipt-out "$district_activity_receipt"; then
+    district_activity_published=0
+    # The publisher's own reason is in the receipt; repeat it here so the
+    # scheduler's output tail names it beside the refusal.
+    retained_pin_failures "$district_activity_receipt"
+  fi
+  if [ "$district_activity_published" != 1 ]; then
     echo "District activity was not published with the rules snapshot. Retaining the prior rules generation." >&2
     git reset -q HEAD -- site/data/rules_domain_observations.json ops/first-class-refresh/org-entity-geo-release-pin.json || true
     git checkout --quiet -- site/data/rules_domain_observations.json ops/first-class-refresh/org-entity-geo-release-pin.json || true
@@ -652,6 +675,7 @@ if [ -f "$source_checkout/tools/refresh_retained_pin_generations.mjs" ]; then
   if ! "$node" "$source_checkout/tools/refresh_retained_pin_generations.mjs" --propose \
       --source-root "$source_checkout" --worktree "$PWD" --receipt-out "$retained_receipt"; then
     failed=1
+    retained_pin_failures "$retained_receipt"
     echo "A retained pin generation kept its prior release. Other pin rows were left in place." >&2
   fi
   git add -u -- \

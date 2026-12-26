@@ -247,6 +247,91 @@ export function runRetainedPinPropose({
   return decision;
 }
 
+// The publisher explains a refusal on stderr (an active release that moved, a
+// missing writer authority, a store error). Keep the end of it with the gap so
+// the receipt and the scheduler log name the cause instead of upload_failure
+// alone. Only the tail is kept; a token file is passed by path, never by value.
+export const PUBLISH_STDERR_TAIL_CHARS = 2000;
+
+export function publishFailure(datasetId, result) {
+  const stderr = String(result?.stderr ?? "").trimEnd();
+  const failure = { dataset_id: datasetId, exit_status: result?.status ?? null };
+  if (result?.signal) failure.signal = result.signal;
+  if (result?.error) failure.error = String(result.error.message || result.error);
+  failure.stderr_tail = stderr.length > PUBLISH_STDERR_TAIL_CHARS
+    ? stderr.slice(-PUBLISH_STDERR_TAIL_CHARS)
+    : stderr;
+  return failure;
+}
+
+function failureCause(failure) {
+  if (failure.stderr_tail) return failure.stderr_tail;
+  if (failure.error) return failure.error;
+  return failure.signal ? `killed by ${failure.signal}` : `exit status ${failure.exit_status}`;
+}
+
+function flagValue(args, flag) {
+  const at = args.indexOf(flag);
+  return at === -1 ? null : args[at + 1];
+}
+
+function unreadableReceipt(path) {
+  if (!path) return null;
+  try {
+    JSON.parse(readFileSync(path, "utf8"));
+    return null;
+  } catch (error) {
+    return `publisher receipt unreadable: ${error.message}`;
+  }
+}
+
+// The failure a publisher call left, or null when it succeeded.
+function callFailure(args, result) {
+  const rollbackOf = flagValue(args, "--rollback");
+  const datasetId = rollbackOf || flagValue(args, "--dataset");
+  if (!datasetId) return null;
+  if ((result?.status ?? 1) !== 0) {
+    const failure = publishFailure(datasetId, result);
+    if (rollbackOf) failure.rollback_to = flagValue(args, "--to-release");
+    return failure;
+  }
+  const unreadable = rollbackOf ? null : unreadableReceipt(flagValue(args, "--receipt-out"));
+  return unreadable ? { ...publishFailure(datasetId, result), error: unreadable } : null;
+}
+
+/**
+ * Retained pin propose that keeps what each failed publisher call said. The
+ * receipt gains publication_failures, and each failure is written to stderr
+ * as it happens. Without a store no publisher runs; an upload gap then says so.
+ */
+export function runRetainedPinProposeReportingFailures({ log = (line) => console.error(line), ...options }) {
+  const spawn = options.spawn || defaultSpawn;
+  const failures = [];
+  const decision = runRetainedPinPropose({
+    ...options,
+    receiptPath: null,
+    spawn(executable, args, spawnOptions) {
+      const result = spawn(executable, args, spawnOptions);
+      const failure = callFailure(args, result);
+      if (failure) {
+        failures.push(failure);
+        log(`publish ${failure.dataset_id} failed:\n${failureCause(failure)}`);
+      }
+      return result;
+    },
+  });
+  if (!r2ArgsFromEnv(options.env || process.env)) {
+    for (const gap of decision.gaps.filter((row) => row.reason === "upload_failure")) {
+      const failure = { dataset_id: gap.dataset_id, exit_status: null, error: "CITYSCROLL_R2_PUBLISH_BUCKET is not set", stderr_tail: "" };
+      failures.push(failure);
+      log(`publish ${failure.dataset_id} failed:\n${failure.error}`);
+    }
+  }
+  if (failures.length) decision.publication_failures = failures;
+  writeReceipt(options.receiptPath ?? null, decision);
+  return decision;
+}
+
 function readPinIfPresent(worktree, rel) {
   const file = join(worktree, rel);
   return existsSync(file) ? readJson(file) : null;
@@ -294,17 +379,16 @@ function datasetArgument(args) {
  */
 export function runPinnedInputGatedPropose(options) {
   const refused = new Map(unpinnedDerivedDatasets(options.worktree, options.datasets || RETAINED_PIN_DATASETS));
-  if (!refused.size) return runRetainedPinPropose(options);
+  if (!refused.size) return runRetainedPinProposeReportingFailures(options);
   const spawn = options.spawn || defaultSpawn;
-  const decision = runRetainedPinPropose({
+  const decision = runRetainedPinProposeReportingFailures({
     ...options,
     receiptPath: null,
     spawn(executable, args, spawnOptions) {
       const datasetId = datasetArgument(args);
       if (!refused.has(datasetId)) return spawn(executable, args, spawnOptions);
       const paths = refused.get(datasetId).map((row) => row.path).join(", ");
-      console.error(`skipping ${datasetId}: pinned inputs drifted (${paths})`);
-      return { status: 1 };
+      return { status: 1, stderr: `skipping ${datasetId}: pinned inputs drifted (${paths})` };
     },
   });
   for (const gap of decision.gaps) {
