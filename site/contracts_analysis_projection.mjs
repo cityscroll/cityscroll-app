@@ -15,6 +15,7 @@ import {
   cityRecordCoverage,
   filterAnalyticalContracts,
   groupAnalyticalContracts,
+  registrationLagStratification,
 } from "./analytical_projection.mjs";
 import {
   ANALYTICAL_PROJECTION_SCHEMA,
@@ -215,6 +216,7 @@ export function analyzeContractsProjection(projection, input = {}, detailIndex =
     return measure === "count" || Number.isFinite(Number(row[field]));
   }).length;
   const coverage = cityRecordCoverage(filtered, { min_amount: -Number.MAX_VALUE });
+  const registrationTiming = registrationLagStratification(filtered);
   const selectedDescription = denominatorContractCount
     ? `${denominatorContractCount.toLocaleString("en-US")} exact registered-contract rows after the requested filters`
     : "No exact registered-contract rows after the requested filters";
@@ -255,6 +257,7 @@ export function analyzeContractsProjection(projection, input = {}, detailIndex =
         matched_registered_value: coverage.matched_registered_value,
         buckets: coverage.buckets,
       },
+      registration_timing: registrationTiming,
       contract_detail: {
         capability: "contract.get@1",
         identifier_field: input.identifiers === "full" ? "contract_procurement_ids" : "contract_sample[].procurement_id",

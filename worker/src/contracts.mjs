@@ -537,6 +537,7 @@ export function workerContractsAnalysis(env) {
           denominator: null,
           population: null,
           coverage: null,
+          registration_timing: null,
           contract_detail: null,
           filters: null,
           freshness: null,

@@ -2042,6 +2042,12 @@
               "null"
             ]
           },
+          "registration_timing": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
           "contract_detail": {
             "type": [
               "object",

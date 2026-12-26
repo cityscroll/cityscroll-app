@@ -15,6 +15,11 @@ test("Contracts analysis UI projection and Worker adapter share the capability e
   assert.deepEqual(ui.groups, worker.groups);
   assert.deepEqual(ui.denominator, worker.denominator);
   assert.equal(ui.coverage.statement, worker.coverage.statement);
+  assert.deepEqual(ui.registration_timing, worker.registration_timing);
+  assert.equal(
+    Object.values(ui.registration_timing.strata).reduce((sum, s) => sum + s.eligible_contract_count, 0),
+    ui.registration_timing.all_eligible.eligible_contract_count,
+  );
   assert.equal(ui.freshness.as_of, worker.freshness.as_of);
 });
 

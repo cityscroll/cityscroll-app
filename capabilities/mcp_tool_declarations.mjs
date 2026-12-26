@@ -398,6 +398,7 @@ const CONTRACTS_ANALYSIS_OUTPUT_SCHEMA = Object.freeze({
     denominator: { type: ["object", "null"] },
     population: { type: ["object", "null"] },
     coverage: { type: ["object", "null"] },
+    registration_timing: { type: ["object", "null"] },
     contract_detail: { type: ["object", "null"] },
     filters: { type: ["object", "null"], properties: {
       discovery: { type: "object", required: ["agency", "fiscal_year"], properties: {
