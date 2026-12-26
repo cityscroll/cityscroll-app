@@ -118,7 +118,7 @@ while a City Council District takes one. A board number on its own does not iden
 - **An estimate is not a deadline.** Where CityScroll shows how long something usually takes, that is
   drawn from past records and is never an official date.
 - **No published outcome is not a decision against.** Many proceedings publish an outcome long after
-  the event, and some never publish one in a form that can be joined to the record you are reading.
+  the event, and some never publish one in a form that can be matched to the record you are reading.
 
 When you need certainty rather than orientation, open the official source on the record and read the
 city's own copy. That is what the source link is there for.

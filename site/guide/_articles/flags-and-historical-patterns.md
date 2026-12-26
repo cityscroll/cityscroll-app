@@ -60,7 +60,7 @@ CityScroll compares past exams by exam number, from the filing deadline to list 
 
 ## Property sale timing {#property-sale-timing}
 
-The public sample is small. Hearing notices rarely join to later auctions by lot number. The displayed comparison measures auction publication to the scheduled event, not hearing to sale. A real sale date replaces the pattern. See the [property timing formula](https://github.com/cityscroll/cityscroll-app/blob/main/docs/formulas/property-disposition-timing.md).
+The public sample is small. Hearing notices rarely match later auctions by lot number. The displayed comparison measures auction publication to the scheduled event, not hearing to sale. A real sale date replaces the pattern. See the [property timing formula](https://github.com/cityscroll/cityscroll-app/blob/main/docs/formulas/property-disposition-timing.md).
 
 ## Tax lien progression {#tax-lien-progression}
 

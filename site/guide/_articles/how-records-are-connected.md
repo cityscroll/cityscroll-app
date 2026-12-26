@@ -34,7 +34,7 @@ score. The labels distinguish three kinds of evidence.
 
 | Basis | What it means | How much weight it carries |
 | --- | --- | --- |
-| Matched by a published record | The two records carry the same identifier the publisher issued — a procurement identifier, an agency code, a project number | The strongest kind. The city's own key did the joining |
+| Matched by a published record | The two records carry the same identifier the publisher issued — a procurement identifier, an agency code, a project number | The strongest kind. The city's own identifier made the connection |
 | Record-linkage match | The records were matched on their content, such as an organization's name, rather than on a shared identifier | Weaker. Names are written inconsistently, and different organizations share names |
 | Person-accepted | Someone reviewed the pair and accepted it | As good as the review, which is why it is labelled rather than hidden |
 
@@ -53,11 +53,11 @@ A connection that plainly exists in the world can still be absent here, and none
 means the relationship is not real.
 
 - **No shared identifier was published.** Two records can describe the same contract without either
-  one carrying a key the other has. There is then nothing exact to join on.
+  one carrying an identifier the other has. There is then nothing exact to match them on.
 - **The name is written differently.** A vendor filed as one spelling on a notice and another on a
   payment record may not resolve to one organization.
-- **The city has not published the joining record.** Some links exist only inside an agency's own
-  systems, or are released in a form that cannot be joined.
+- **The city has not published the connecting record.** Some links exist only inside an agency's own
+  systems, or are released in a form that cannot be matched to other records.
 - **The match was not good enough to show.** A connection that could not be classified is left off
   the page rather than shown wrapped in hedges. An absent connection is not a denial that the
   relationship exists.

@@ -8,7 +8,7 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
-      "required_segments": 37,
+      "required_segments": 36,
       "intentional_source_segments": 1
     },
     {
@@ -16,7 +16,7 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
-      "required_segments": 43,
+      "required_segments": 42,
       "intentional_source_segments": 1
     },
     {
@@ -24,15 +24,15 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
-      "required_segments": 111,
+      "required_segments": 110,
       "intentional_source_segments": 1
     },
     {
       "article": "dates-and-missing-information",
       "locale": "en",
       "status": "complete",
-      "source_sha256": "da5c1cd835c6714901f7288b38206cbed93d3835e7ff512a663bcae8102e0001",
-      "required_segments": 55,
+      "source_sha256": "afdd7b35a49220a28addc45370ca5858ace42e7c2c4f20bc71cdd6e2d78059ba",
+      "required_segments": 54,
       "intentional_source_segments": 1
     },
     {
@@ -40,7 +40,7 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
-      "required_segments": 42,
+      "required_segments": 41,
       "intentional_source_segments": 1
     },
     {
@@ -48,15 +48,15 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
-      "required_segments": 39,
+      "required_segments": 38,
       "intentional_source_segments": 1
     },
     {
       "article": "flags-and-historical-patterns",
       "locale": "en",
       "status": "complete",
-      "source_sha256": "8e0cdaed706de3309c3ce367508e31d3c7b42f2db45113aa500bd323713ad546",
-      "required_segments": 44,
+      "source_sha256": "804b48b5997103f395dc7b67c2763d09148464461508d0fef846ab156f762e2d",
+      "required_segments": 43,
       "intentional_source_segments": 1
     },
     {
@@ -64,7 +64,7 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
-      "required_segments": 47,
+      "required_segments": 46,
       "intentional_source_segments": 1
     },
     {
@@ -72,23 +72,23 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
-      "required_segments": 40,
+      "required_segments": 39,
       "intentional_source_segments": 1
     },
     {
       "article": "glossary",
       "locale": "en",
       "status": "complete",
-      "source_sha256": "b5fc3a086e7d9073898a3b653b6bb9abe3452b0ee940eef2a29efe717520a0f2",
-      "required_segments": 125,
+      "source_sha256": "2b7ee9795097867f364ed824bb1ea21071f8c8ae3901e12e744e5dbe93f73ae2",
+      "required_segments": 124,
       "intentional_source_segments": 2
     },
     {
       "article": "how-records-are-connected",
       "locale": "en",
       "status": "complete",
-      "source_sha256": "48ac4f06eb54ec70e51fda592c467ea257fc28744b4f47689502d65277a3bb7c",
-      "required_segments": 45,
+      "source_sha256": "50d5aa63fef65a279f2f708b355796b157c70df2276b662e53b82127bb0513cc",
+      "required_segments": 44,
       "intentional_source_segments": 1
     },
     {
@@ -96,7 +96,7 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
-      "required_segments": 38,
+      "required_segments": 37,
       "intentional_source_segments": 1
     },
     {
@@ -104,7 +104,7 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
-      "required_segments": 58,
+      "required_segments": 57,
       "intentional_source_segments": 1
     },
     {
@@ -112,7 +112,7 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
-      "required_segments": 46,
+      "required_segments": 45,
       "intentional_source_segments": 1
     },
     {
@@ -120,7 +120,7 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
-      "required_segments": 72,
+      "required_segments": 71,
       "intentional_source_segments": 1
     },
     {
@@ -128,7 +128,7 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
-      "required_segments": 40,
+      "required_segments": 39,
       "intentional_source_segments": 1
     },
     {
@@ -136,15 +136,15 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
-      "required_segments": 34,
+      "required_segments": 33,
       "intentional_source_segments": 1
     },
     {
       "article": "sources-and-coverage",
       "locale": "en",
       "status": "complete",
-      "source_sha256": "a450c64f0cb957d3f115171f7eb25c54148a3a42be250ade18166ff8c0f587b8",
-      "required_segments": 123,
+      "source_sha256": "d9ce9ff80189c29d200cee8f807814b8fadb82af2e950befe4a3d62b888bae1f",
+      "required_segments": 122,
       "intentional_source_segments": 2
     },
     {
@@ -152,7 +152,7 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
-      "required_segments": 43,
+      "required_segments": 42,
       "intentional_source_segments": 1
     },
     {
@@ -160,20 +160,356 @@
       "locale": "en",
       "status": "complete",
       "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
-      "required_segments": 46,
+      "required_segments": 45,
       "intentional_source_segments": 1
     },
     {
       "article": "what-a-public-record-tells-you",
       "locale": "en",
       "status": "complete",
-      "source_sha256": "82d71be63bad25bae8967a10c98ef241e14e92f4991a1da4a94624de2f88b1bd",
-      "required_segments": 76,
+      "source_sha256": "afa6c059694f6bd1de1027c77b66d6fc7277cc35c9bc6df033724d9da5be8be1",
+      "required_segments": 75,
       "intentional_source_segments": 1
     },
     {
       "article": "check-the-evidence-behind-a-connection",
       "locale": "es",
+      "status": "complete",
+      "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
+      "required_segments": 35,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "collect-records-and-export-them",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
+      "required_segments": 41,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "controls-and-outputs",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
+      "required_segments": 110,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "dates-and-missing-information",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "afdd7b35a49220a28addc45370ca5858ace42e7c2c4f20bc71cdd6e2d78059ba",
+      "required_segments": 54,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "explore-housing-across-city-records",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
+      "required_segments": 41,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "find-and-narrow-records",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
+      "required_segments": 37,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "flags-and-historical-patterns",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "804b48b5997103f395dc7b67c2763d09148464461508d0fef846ab156f762e2d",
+      "required_segments": 43,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "follow-a-community-board",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
+      "required_segments": 45,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "follow-a-search",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
+      "required_segments": 38,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "glossary",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "2b7ee9795097867f364ed824bb1ea21071f8c8ae3901e12e744e5dbe93f73ae2",
+      "required_segments": 124,
+      "intentional_source_segments": 2
+    },
+    {
+      "article": "how-records-are-connected",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "50d5aa63fef65a279f2f708b355796b157c70df2276b662e53b82127bb0513cc",
+      "required_segments": 44,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "look-at-records-as-of-a-day",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
+      "required_segments": 36,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "observe-city-government",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
+      "required_segments": 57,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "put-dates-in-your-calendar",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
+      "required_segments": 44,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "read-a-budget-request-and-the-answer",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
+      "required_segments": 71,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "read-a-land-use-projects-next-step",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
+      "required_segments": 39,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "request-trial-observation",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
+      "required_segments": 33,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "sources-and-coverage",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "d9ce9ff80189c29d200cee8f807814b8fadb82af2e950befe4a3d62b888bae1f",
+      "required_segments": 122,
+      "intentional_source_segments": 2
+    },
+    {
+      "article": "trace-a-notice-to-the-duty-behind-it",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
+      "required_segments": 42,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "trace-an-award-and-keep-the-trail",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
+      "required_segments": 45,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "what-a-public-record-tells-you",
+      "locale": "es",
+      "status": "complete",
+      "source_sha256": "afa6c059694f6bd1de1027c77b66d6fc7277cc35c9bc6df033724d9da5be8be1",
+      "required_segments": 75,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "check-the-evidence-behind-a-connection",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
+      "required_segments": 35,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "collect-records-and-export-them",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
+      "required_segments": 41,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "controls-and-outputs",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
+      "required_segments": 110,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "dates-and-missing-information",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "afdd7b35a49220a28addc45370ca5858ace42e7c2c4f20bc71cdd6e2d78059ba",
+      "required_segments": 54,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "explore-housing-across-city-records",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
+      "required_segments": 41,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "find-and-narrow-records",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
+      "required_segments": 37,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "flags-and-historical-patterns",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "804b48b5997103f395dc7b67c2763d09148464461508d0fef846ab156f762e2d",
+      "required_segments": 43,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "follow-a-community-board",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
+      "required_segments": 45,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "follow-a-search",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
+      "required_segments": 38,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "glossary",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "2b7ee9795097867f364ed824bb1ea21071f8c8ae3901e12e744e5dbe93f73ae2",
+      "required_segments": 124,
+      "intentional_source_segments": 2
+    },
+    {
+      "article": "how-records-are-connected",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "50d5aa63fef65a279f2f708b355796b157c70df2276b662e53b82127bb0513cc",
+      "required_segments": 44,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "look-at-records-as-of-a-day",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
+      "required_segments": 36,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "observe-city-government",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
+      "required_segments": 57,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "put-dates-in-your-calendar",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
+      "required_segments": 44,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "read-a-budget-request-and-the-answer",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
+      "required_segments": 71,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "read-a-land-use-projects-next-step",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
+      "required_segments": 39,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "request-trial-observation",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
+      "required_segments": 33,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "sources-and-coverage",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "d9ce9ff80189c29d200cee8f807814b8fadb82af2e950befe4a3d62b888bae1f",
+      "required_segments": 122,
+      "intentional_source_segments": 2
+    },
+    {
+      "article": "trace-a-notice-to-the-duty-behind-it",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
+      "required_segments": 42,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "trace-an-award-and-keep-the-trail",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
+      "required_segments": 45,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "what-a-public-record-tells-you",
+      "locale": "zh-Hans",
+      "status": "complete",
+      "source_sha256": "afa6c059694f6bd1de1027c77b66d6fc7277cc35c9bc6df033724d9da5be8be1",
+      "required_segments": 75,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "check-the-evidence-behind-a-connection",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
       "required_segments": 36,
@@ -181,7 +517,7 @@
     },
     {
       "article": "collect-records-and-export-them",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
       "required_segments": 42,
@@ -189,31 +525,31 @@
     },
     {
       "article": "controls-and-outputs",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
-      "required_segments": 111,
+      "required_segments": 110,
       "intentional_source_segments": 1
     },
     {
       "article": "dates-and-missing-information",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
-      "source_sha256": "da5c1cd835c6714901f7288b38206cbed93d3835e7ff512a663bcae8102e0001",
-      "required_segments": 55,
+      "source_sha256": "afdd7b35a49220a28addc45370ca5858ace42e7c2c4f20bc71cdd6e2d78059ba",
+      "required_segments": 54,
       "intentional_source_segments": 1
     },
     {
       "article": "explore-housing-across-city-records",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
-      "required_segments": 42,
+      "required_segments": 41,
       "intentional_source_segments": 1
     },
     {
       "article": "find-and-narrow-records",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
       "required_segments": 38,
@@ -221,15 +557,15 @@
     },
     {
       "article": "flags-and-historical-patterns",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
-      "source_sha256": "8e0cdaed706de3309c3ce367508e31d3c7b42f2db45113aa500bd323713ad546",
-      "required_segments": 44,
+      "source_sha256": "804b48b5997103f395dc7b67c2763d09148464461508d0fef846ab156f762e2d",
+      "required_segments": 43,
       "intentional_source_segments": 1
     },
     {
       "article": "follow-a-community-board",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
       "required_segments": 46,
@@ -237,7 +573,7 @@
     },
     {
       "article": "follow-a-search",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
       "required_segments": 39,
@@ -245,23 +581,23 @@
     },
     {
       "article": "glossary",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
-      "source_sha256": "b5fc3a086e7d9073898a3b653b6bb9abe3452b0ee940eef2a29efe717520a0f2",
-      "required_segments": 125,
+      "source_sha256": "2b7ee9795097867f364ed824bb1ea21071f8c8ae3901e12e744e5dbe93f73ae2",
+      "required_segments": 124,
       "intentional_source_segments": 2
     },
     {
       "article": "how-records-are-connected",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
-      "source_sha256": "48ac4f06eb54ec70e51fda592c467ea257fc28744b4f47689502d65277a3bb7c",
-      "required_segments": 45,
+      "source_sha256": "50d5aa63fef65a279f2f708b355796b157c70df2276b662e53b82127bb0513cc",
+      "required_segments": 44,
       "intentional_source_segments": 1
     },
     {
       "article": "look-at-records-as-of-a-day",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
       "required_segments": 37,
@@ -269,15 +605,15 @@
     },
     {
       "article": "observe-city-government",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
-      "required_segments": 58,
+      "required_segments": 57,
       "intentional_source_segments": 1
     },
     {
       "article": "put-dates-in-your-calendar",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
       "required_segments": 45,
@@ -285,63 +621,63 @@
     },
     {
       "article": "read-a-budget-request-and-the-answer",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
-      "required_segments": 72,
+      "required_segments": 71,
       "intentional_source_segments": 1
     },
     {
       "article": "read-a-land-use-projects-next-step",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
-      "required_segments": 40,
+      "required_segments": 39,
       "intentional_source_segments": 1
     },
     {
       "article": "request-trial-observation",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
-      "required_segments": 34,
+      "required_segments": 33,
       "intentional_source_segments": 1
     },
     {
       "article": "sources-and-coverage",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
-      "source_sha256": "a450c64f0cb957d3f115171f7eb25c54148a3a42be250ade18166ff8c0f587b8",
-      "required_segments": 123,
+      "source_sha256": "d9ce9ff80189c29d200cee8f807814b8fadb82af2e950befe4a3d62b888bae1f",
+      "required_segments": 122,
       "intentional_source_segments": 2
     },
     {
       "article": "trace-a-notice-to-the-duty-behind-it",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
-      "required_segments": 43,
+      "required_segments": 42,
       "intentional_source_segments": 1
     },
     {
       "article": "trace-an-award-and-keep-the-trail",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
       "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
-      "required_segments": 46,
+      "required_segments": 45,
       "intentional_source_segments": 1
     },
     {
       "article": "what-a-public-record-tells-you",
-      "locale": "es",
+      "locale": "ru",
       "status": "complete",
-      "source_sha256": "82d71be63bad25bae8967a10c98ef241e14e92f4991a1da4a94624de2f88b1bd",
-      "required_segments": 76,
+      "source_sha256": "afa6c059694f6bd1de1027c77b66d6fc7277cc35c9bc6df033724d9da5be8be1",
+      "required_segments": 75,
       "intentional_source_segments": 1
     },
     {
       "article": "check-the-evidence-behind-a-connection",
-      "locale": "zh-Hans",
+      "locale": "bn",
       "status": "complete",
       "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
       "required_segments": 36,
@@ -349,7 +685,7 @@
     },
     {
       "article": "collect-records-and-export-them",
-      "locale": "zh-Hans",
+      "locale": "bn",
       "status": "complete",
       "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
       "required_segments": 42,
@@ -357,354 +693,18 @@
     },
     {
       "article": "controls-and-outputs",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
-      "required_segments": 111,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "dates-and-missing-information",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "da5c1cd835c6714901f7288b38206cbed93d3835e7ff512a663bcae8102e0001",
-      "required_segments": 55,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "explore-housing-across-city-records",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
-      "required_segments": 42,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "find-and-narrow-records",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
-      "required_segments": 38,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "flags-and-historical-patterns",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "8e0cdaed706de3309c3ce367508e31d3c7b42f2db45113aa500bd323713ad546",
-      "required_segments": 44,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "follow-a-community-board",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
-      "required_segments": 46,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "follow-a-search",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
-      "required_segments": 39,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "glossary",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "b5fc3a086e7d9073898a3b653b6bb9abe3452b0ee940eef2a29efe717520a0f2",
-      "required_segments": 125,
-      "intentional_source_segments": 2
-    },
-    {
-      "article": "how-records-are-connected",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "48ac4f06eb54ec70e51fda592c467ea257fc28744b4f47689502d65277a3bb7c",
-      "required_segments": 45,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "look-at-records-as-of-a-day",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
-      "required_segments": 37,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "observe-city-government",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
-      "required_segments": 58,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "put-dates-in-your-calendar",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
-      "required_segments": 45,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "read-a-budget-request-and-the-answer",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
-      "required_segments": 72,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "read-a-land-use-projects-next-step",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
-      "required_segments": 40,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "request-trial-observation",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
-      "required_segments": 34,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "sources-and-coverage",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "a450c64f0cb957d3f115171f7eb25c54148a3a42be250ade18166ff8c0f587b8",
-      "required_segments": 123,
-      "intentional_source_segments": 2
-    },
-    {
-      "article": "trace-a-notice-to-the-duty-behind-it",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
-      "required_segments": 43,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "trace-an-award-and-keep-the-trail",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
-      "required_segments": 46,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "what-a-public-record-tells-you",
-      "locale": "zh-Hans",
-      "status": "complete",
-      "source_sha256": "82d71be63bad25bae8967a10c98ef241e14e92f4991a1da4a94624de2f88b1bd",
-      "required_segments": 76,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "check-the-evidence-behind-a-connection",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
-      "required_segments": 37,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "collect-records-and-export-them",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
-      "required_segments": 43,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "controls-and-outputs",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
-      "required_segments": 111,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "dates-and-missing-information",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "da5c1cd835c6714901f7288b38206cbed93d3835e7ff512a663bcae8102e0001",
-      "required_segments": 55,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "explore-housing-across-city-records",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
-      "required_segments": 42,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "find-and-narrow-records",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
-      "required_segments": 39,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "flags-and-historical-patterns",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "8e0cdaed706de3309c3ce367508e31d3c7b42f2db45113aa500bd323713ad546",
-      "required_segments": 44,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "follow-a-community-board",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
-      "required_segments": 47,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "follow-a-search",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
-      "required_segments": 40,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "glossary",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "b5fc3a086e7d9073898a3b653b6bb9abe3452b0ee940eef2a29efe717520a0f2",
-      "required_segments": 125,
-      "intentional_source_segments": 2
-    },
-    {
-      "article": "how-records-are-connected",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "48ac4f06eb54ec70e51fda592c467ea257fc28744b4f47689502d65277a3bb7c",
-      "required_segments": 45,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "look-at-records-as-of-a-day",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
-      "required_segments": 38,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "observe-city-government",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
-      "required_segments": 58,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "put-dates-in-your-calendar",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
-      "required_segments": 46,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "read-a-budget-request-and-the-answer",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
-      "required_segments": 72,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "read-a-land-use-projects-next-step",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
-      "required_segments": 40,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "request-trial-observation",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
-      "required_segments": 34,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "sources-and-coverage",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "a450c64f0cb957d3f115171f7eb25c54148a3a42be250ade18166ff8c0f587b8",
-      "required_segments": 123,
-      "intentional_source_segments": 2
-    },
-    {
-      "article": "trace-a-notice-to-the-duty-behind-it",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
-      "required_segments": 43,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "trace-an-award-and-keep-the-trail",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
-      "required_segments": 46,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "what-a-public-record-tells-you",
-      "locale": "ru",
-      "status": "complete",
-      "source_sha256": "82d71be63bad25bae8967a10c98ef241e14e92f4991a1da4a94624de2f88b1bd",
-      "required_segments": 76,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "check-the-evidence-behind-a-connection",
-      "locale": "bn",
-      "status": "complete",
-      "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
-      "required_segments": 37,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "collect-records-and-export-them",
-      "locale": "bn",
-      "status": "complete",
-      "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
-      "required_segments": 43,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "controls-and-outputs",
       "locale": "bn",
       "status": "complete",
       "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
-      "required_segments": 111,
+      "required_segments": 110,
       "intentional_source_segments": 1
     },
     {
       "article": "dates-and-missing-information",
       "locale": "bn",
       "status": "complete",
-      "source_sha256": "da5c1cd835c6714901f7288b38206cbed93d3835e7ff512a663bcae8102e0001",
-      "required_segments": 55,
+      "source_sha256": "afdd7b35a49220a28addc45370ca5858ace42e7c2c4f20bc71cdd6e2d78059ba",
+      "required_segments": 54,
       "intentional_source_segments": 1
     },
     {
@@ -712,7 +712,7 @@
       "locale": "bn",
       "status": "complete",
       "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
-      "required_segments": 42,
+      "required_segments": 41,
       "intentional_source_segments": 1
     },
     {
@@ -720,15 +720,15 @@
       "locale": "bn",
       "status": "complete",
       "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
-      "required_segments": 39,
+      "required_segments": 38,
       "intentional_source_segments": 1
     },
     {
       "article": "flags-and-historical-patterns",
       "locale": "bn",
       "status": "complete",
-      "source_sha256": "8e0cdaed706de3309c3ce367508e31d3c7b42f2db45113aa500bd323713ad546",
-      "required_segments": 44,
+      "source_sha256": "804b48b5997103f395dc7b67c2763d09148464461508d0fef846ab156f762e2d",
+      "required_segments": 43,
       "intentional_source_segments": 1
     },
     {
@@ -736,7 +736,7 @@
       "locale": "bn",
       "status": "complete",
       "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
-      "required_segments": 47,
+      "required_segments": 46,
       "intentional_source_segments": 1
     },
     {
@@ -744,23 +744,23 @@
       "locale": "bn",
       "status": "complete",
       "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
-      "required_segments": 40,
+      "required_segments": 39,
       "intentional_source_segments": 1
     },
     {
       "article": "glossary",
       "locale": "bn",
       "status": "complete",
-      "source_sha256": "b5fc3a086e7d9073898a3b653b6bb9abe3452b0ee940eef2a29efe717520a0f2",
-      "required_segments": 125,
+      "source_sha256": "2b7ee9795097867f364ed824bb1ea21071f8c8ae3901e12e744e5dbe93f73ae2",
+      "required_segments": 124,
       "intentional_source_segments": 2
     },
     {
       "article": "how-records-are-connected",
       "locale": "bn",
       "status": "complete",
-      "source_sha256": "48ac4f06eb54ec70e51fda592c467ea257fc28744b4f47689502d65277a3bb7c",
-      "required_segments": 45,
+      "source_sha256": "50d5aa63fef65a279f2f708b355796b157c70df2276b662e53b82127bb0513cc",
+      "required_segments": 44,
       "intentional_source_segments": 1
     },
     {
@@ -768,756 +768,84 @@
       "locale": "bn",
       "status": "complete",
       "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
-      "required_segments": 38,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "observe-city-government",
-      "locale": "bn",
-      "status": "complete",
-      "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
-      "required_segments": 58,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "put-dates-in-your-calendar",
-      "locale": "bn",
-      "status": "complete",
-      "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
-      "required_segments": 46,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "read-a-budget-request-and-the-answer",
-      "locale": "bn",
-      "status": "complete",
-      "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
-      "required_segments": 72,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "read-a-land-use-projects-next-step",
-      "locale": "bn",
-      "status": "complete",
-      "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
-      "required_segments": 40,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "request-trial-observation",
-      "locale": "bn",
-      "status": "complete",
-      "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
-      "required_segments": 34,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "sources-and-coverage",
-      "locale": "bn",
-      "status": "complete",
-      "source_sha256": "a450c64f0cb957d3f115171f7eb25c54148a3a42be250ade18166ff8c0f587b8",
-      "required_segments": 123,
-      "intentional_source_segments": 2
-    },
-    {
-      "article": "trace-a-notice-to-the-duty-behind-it",
-      "locale": "bn",
-      "status": "complete",
-      "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
-      "required_segments": 43,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "trace-an-award-and-keep-the-trail",
-      "locale": "bn",
-      "status": "complete",
-      "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
-      "required_segments": 46,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "what-a-public-record-tells-you",
-      "locale": "bn",
-      "status": "complete",
-      "source_sha256": "82d71be63bad25bae8967a10c98ef241e14e92f4991a1da4a94624de2f88b1bd",
-      "required_segments": 76,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "check-the-evidence-behind-a-connection",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
       "required_segments": 37,
       "intentional_source_segments": 1
     },
     {
-      "article": "collect-records-and-export-them",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
-      "required_segments": 43,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "controls-and-outputs",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
-      "required_segments": 111,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "dates-and-missing-information",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "da5c1cd835c6714901f7288b38206cbed93d3835e7ff512a663bcae8102e0001",
-      "required_segments": 55,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "explore-housing-across-city-records",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
-      "required_segments": 42,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "find-and-narrow-records",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
-      "required_segments": 39,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "flags-and-historical-patterns",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "8e0cdaed706de3309c3ce367508e31d3c7b42f2db45113aa500bd323713ad546",
-      "required_segments": 44,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "follow-a-community-board",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
-      "required_segments": 47,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "follow-a-search",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
-      "required_segments": 40,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "glossary",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "b5fc3a086e7d9073898a3b653b6bb9abe3452b0ee940eef2a29efe717520a0f2",
-      "required_segments": 125,
-      "intentional_source_segments": 2
-    },
-    {
-      "article": "how-records-are-connected",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "48ac4f06eb54ec70e51fda592c467ea257fc28744b4f47689502d65277a3bb7c",
-      "required_segments": 45,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "look-at-records-as-of-a-day",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
-      "required_segments": 38,
-      "intentional_source_segments": 1
-    },
-    {
       "article": "observe-city-government",
-      "locale": "ht",
+      "locale": "bn",
       "status": "complete",
       "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
-      "required_segments": 58,
+      "required_segments": 57,
       "intentional_source_segments": 1
     },
     {
       "article": "put-dates-in-your-calendar",
-      "locale": "ht",
+      "locale": "bn",
       "status": "complete",
       "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
-      "required_segments": 46,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "read-a-budget-request-and-the-answer",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
-      "required_segments": 72,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "read-a-land-use-projects-next-step",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
-      "required_segments": 40,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "request-trial-observation",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
-      "required_segments": 34,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "sources-and-coverage",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "a450c64f0cb957d3f115171f7eb25c54148a3a42be250ade18166ff8c0f587b8",
-      "required_segments": 123,
-      "intentional_source_segments": 2
-    },
-    {
-      "article": "trace-a-notice-to-the-duty-behind-it",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
-      "required_segments": 43,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "trace-an-award-and-keep-the-trail",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
-      "required_segments": 46,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "what-a-public-record-tells-you",
-      "locale": "ht",
-      "status": "complete",
-      "source_sha256": "82d71be63bad25bae8967a10c98ef241e14e92f4991a1da4a94624de2f88b1bd",
-      "required_segments": 76,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "check-the-evidence-behind-a-connection",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
-      "required_segments": 37,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "collect-records-and-export-them",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
-      "required_segments": 43,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "controls-and-outputs",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
-      "required_segments": 111,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "dates-and-missing-information",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "da5c1cd835c6714901f7288b38206cbed93d3835e7ff512a663bcae8102e0001",
-      "required_segments": 55,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "explore-housing-across-city-records",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
-      "required_segments": 42,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "find-and-narrow-records",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
-      "required_segments": 39,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "flags-and-historical-patterns",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "8e0cdaed706de3309c3ce367508e31d3c7b42f2db45113aa500bd323713ad546",
-      "required_segments": 44,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "follow-a-community-board",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
-      "required_segments": 47,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "follow-a-search",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
-      "required_segments": 40,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "glossary",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "b5fc3a086e7d9073898a3b653b6bb9abe3452b0ee940eef2a29efe717520a0f2",
-      "required_segments": 125,
-      "intentional_source_segments": 2
-    },
-    {
-      "article": "how-records-are-connected",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "48ac4f06eb54ec70e51fda592c467ea257fc28744b4f47689502d65277a3bb7c",
       "required_segments": 45,
       "intentional_source_segments": 1
     },
     {
-      "article": "look-at-records-as-of-a-day",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
-      "required_segments": 38,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "observe-city-government",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
-      "required_segments": 58,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "put-dates-in-your-calendar",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
-      "required_segments": 46,
-      "intentional_source_segments": 1
-    },
-    {
       "article": "read-a-budget-request-and-the-answer",
-      "locale": "ko",
+      "locale": "bn",
       "status": "complete",
       "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
-      "required_segments": 72,
+      "required_segments": 71,
       "intentional_source_segments": 1
     },
     {
       "article": "read-a-land-use-projects-next-step",
-      "locale": "ko",
+      "locale": "bn",
       "status": "complete",
       "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
-      "required_segments": 40,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "request-trial-observation",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
-      "required_segments": 34,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "sources-and-coverage",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "a450c64f0cb957d3f115171f7eb25c54148a3a42be250ade18166ff8c0f587b8",
-      "required_segments": 123,
-      "intentional_source_segments": 2
-    },
-    {
-      "article": "trace-a-notice-to-the-duty-behind-it",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
-      "required_segments": 43,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "trace-an-award-and-keep-the-trail",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
-      "required_segments": 46,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "what-a-public-record-tells-you",
-      "locale": "ko",
-      "status": "complete",
-      "source_sha256": "82d71be63bad25bae8967a10c98ef241e14e92f4991a1da4a94624de2f88b1bd",
-      "required_segments": 76,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "check-the-evidence-behind-a-connection",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
-      "required_segments": 37,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "collect-records-and-export-them",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
-      "required_segments": 43,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "controls-and-outputs",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
-      "required_segments": 111,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "dates-and-missing-information",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "da5c1cd835c6714901f7288b38206cbed93d3835e7ff512a663bcae8102e0001",
-      "required_segments": 55,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "explore-housing-across-city-records",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
-      "required_segments": 42,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "find-and-narrow-records",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
       "required_segments": 39,
       "intentional_source_segments": 1
     },
     {
-      "article": "flags-and-historical-patterns",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "8e0cdaed706de3309c3ce367508e31d3c7b42f2db45113aa500bd323713ad546",
-      "required_segments": 44,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "follow-a-community-board",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
-      "required_segments": 47,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "follow-a-search",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
-      "required_segments": 40,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "glossary",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "b5fc3a086e7d9073898a3b653b6bb9abe3452b0ee940eef2a29efe717520a0f2",
-      "required_segments": 125,
-      "intentional_source_segments": 2
-    },
-    {
-      "article": "how-records-are-connected",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "48ac4f06eb54ec70e51fda592c467ea257fc28744b4f47689502d65277a3bb7c",
-      "required_segments": 45,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "look-at-records-as-of-a-day",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
-      "required_segments": 38,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "observe-city-government",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
-      "required_segments": 58,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "put-dates-in-your-calendar",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
-      "required_segments": 46,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "read-a-budget-request-and-the-answer",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
-      "required_segments": 72,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "read-a-land-use-projects-next-step",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
-      "required_segments": 40,
-      "intentional_source_segments": 1
-    },
-    {
       "article": "request-trial-observation",
-      "locale": "fr",
+      "locale": "bn",
       "status": "complete",
       "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
-      "required_segments": 34,
+      "required_segments": 33,
       "intentional_source_segments": 1
     },
     {
       "article": "sources-and-coverage",
-      "locale": "fr",
+      "locale": "bn",
       "status": "complete",
-      "source_sha256": "a450c64f0cb957d3f115171f7eb25c54148a3a42be250ade18166ff8c0f587b8",
-      "required_segments": 123,
+      "source_sha256": "d9ce9ff80189c29d200cee8f807814b8fadb82af2e950befe4a3d62b888bae1f",
+      "required_segments": 122,
       "intentional_source_segments": 2
     },
     {
       "article": "trace-a-notice-to-the-duty-behind-it",
-      "locale": "fr",
+      "locale": "bn",
       "status": "complete",
       "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
-      "required_segments": 43,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "trace-an-award-and-keep-the-trail",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
-      "required_segments": 46,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "what-a-public-record-tells-you",
-      "locale": "fr",
-      "status": "complete",
-      "source_sha256": "82d71be63bad25bae8967a10c98ef241e14e92f4991a1da4a94624de2f88b1bd",
-      "required_segments": 76,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "check-the-evidence-behind-a-connection",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
-      "required_segments": 37,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "collect-records-and-export-them",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
-      "required_segments": 43,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "controls-and-outputs",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
-      "required_segments": 111,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "dates-and-missing-information",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "da5c1cd835c6714901f7288b38206cbed93d3835e7ff512a663bcae8102e0001",
-      "required_segments": 55,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "explore-housing-across-city-records",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
       "required_segments": 42,
       "intentional_source_segments": 1
     },
     {
-      "article": "find-and-narrow-records",
-      "locale": "pl",
+      "article": "trace-an-award-and-keep-the-trail",
+      "locale": "bn",
       "status": "complete",
-      "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
-      "required_segments": 39,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "flags-and-historical-patterns",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "8e0cdaed706de3309c3ce367508e31d3c7b42f2db45113aa500bd323713ad546",
-      "required_segments": 44,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "follow-a-community-board",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
-      "required_segments": 47,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "follow-a-search",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
-      "required_segments": 40,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "glossary",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "b5fc3a086e7d9073898a3b653b6bb9abe3452b0ee940eef2a29efe717520a0f2",
-      "required_segments": 125,
-      "intentional_source_segments": 2
-    },
-    {
-      "article": "how-records-are-connected",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "48ac4f06eb54ec70e51fda592c467ea257fc28744b4f47689502d65277a3bb7c",
+      "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
       "required_segments": 45,
       "intentional_source_segments": 1
     },
     {
-      "article": "look-at-records-as-of-a-day",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
-      "required_segments": 38,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "observe-city-government",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
-      "required_segments": 58,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "put-dates-in-your-calendar",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
-      "required_segments": 46,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "read-a-budget-request-and-the-answer",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
-      "required_segments": 72,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "read-a-land-use-projects-next-step",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
-      "required_segments": 40,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "request-trial-observation",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
-      "required_segments": 34,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "sources-and-coverage",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "a450c64f0cb957d3f115171f7eb25c54148a3a42be250ade18166ff8c0f587b8",
-      "required_segments": 123,
-      "intentional_source_segments": 2
-    },
-    {
-      "article": "trace-a-notice-to-the-duty-behind-it",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
-      "required_segments": 43,
-      "intentional_source_segments": 1
-    },
-    {
-      "article": "trace-an-award-and-keep-the-trail",
-      "locale": "pl",
-      "status": "complete",
-      "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
-      "required_segments": 46,
-      "intentional_source_segments": 1
-    },
-    {
       "article": "what-a-public-record-tells-you",
-      "locale": "pl",
+      "locale": "bn",
       "status": "complete",
-      "source_sha256": "82d71be63bad25bae8967a10c98ef241e14e92f4991a1da4a94624de2f88b1bd",
-      "required_segments": 76,
+      "source_sha256": "afa6c059694f6bd1de1027c77b66d6fc7277cc35c9bc6df033724d9da5be8be1",
+      "required_segments": 75,
       "intentional_source_segments": 1
     },
     {
       "article": "check-the-evidence-behind-a-connection",
-      "locale": "ar",
+      "locale": "ht",
       "status": "complete",
       "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
       "required_segments": 36,
@@ -1525,7 +853,7 @@
     },
     {
       "article": "collect-records-and-export-them",
-      "locale": "ar",
+      "locale": "ht",
       "status": "complete",
       "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
       "required_segments": 42,
@@ -1533,31 +861,31 @@
     },
     {
       "article": "controls-and-outputs",
-      "locale": "ar",
+      "locale": "ht",
       "status": "complete",
       "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
-      "required_segments": 111,
+      "required_segments": 110,
       "intentional_source_segments": 1
     },
     {
       "article": "dates-and-missing-information",
-      "locale": "ar",
+      "locale": "ht",
       "status": "complete",
-      "source_sha256": "da5c1cd835c6714901f7288b38206cbed93d3835e7ff512a663bcae8102e0001",
-      "required_segments": 55,
+      "source_sha256": "afdd7b35a49220a28addc45370ca5858ace42e7c2c4f20bc71cdd6e2d78059ba",
+      "required_segments": 54,
       "intentional_source_segments": 1
     },
     {
       "article": "explore-housing-across-city-records",
-      "locale": "ar",
+      "locale": "ht",
       "status": "complete",
       "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
-      "required_segments": 42,
+      "required_segments": 41,
       "intentional_source_segments": 1
     },
     {
       "article": "find-and-narrow-records",
-      "locale": "ar",
+      "locale": "ht",
       "status": "complete",
       "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
       "required_segments": 38,
@@ -1565,15 +893,15 @@
     },
     {
       "article": "flags-and-historical-patterns",
-      "locale": "ar",
+      "locale": "ht",
       "status": "complete",
-      "source_sha256": "8e0cdaed706de3309c3ce367508e31d3c7b42f2db45113aa500bd323713ad546",
-      "required_segments": 44,
+      "source_sha256": "804b48b5997103f395dc7b67c2763d09148464461508d0fef846ab156f762e2d",
+      "required_segments": 43,
       "intentional_source_segments": 1
     },
     {
       "article": "follow-a-community-board",
-      "locale": "ar",
+      "locale": "ht",
       "status": "complete",
       "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
       "required_segments": 46,
@@ -1581,7 +909,7 @@
     },
     {
       "article": "follow-a-search",
-      "locale": "ar",
+      "locale": "ht",
       "status": "complete",
       "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
       "required_segments": 39,
@@ -1589,23 +917,23 @@
     },
     {
       "article": "glossary",
-      "locale": "ar",
+      "locale": "ht",
       "status": "complete",
-      "source_sha256": "b5fc3a086e7d9073898a3b653b6bb9abe3452b0ee940eef2a29efe717520a0f2",
-      "required_segments": 125,
+      "source_sha256": "2b7ee9795097867f364ed824bb1ea21071f8c8ae3901e12e744e5dbe93f73ae2",
+      "required_segments": 124,
       "intentional_source_segments": 2
     },
     {
       "article": "how-records-are-connected",
-      "locale": "ar",
+      "locale": "ht",
       "status": "complete",
-      "source_sha256": "48ac4f06eb54ec70e51fda592c467ea257fc28744b4f47689502d65277a3bb7c",
-      "required_segments": 45,
+      "source_sha256": "50d5aa63fef65a279f2f708b355796b157c70df2276b662e53b82127bb0513cc",
+      "required_segments": 44,
       "intentional_source_segments": 1
     },
     {
       "article": "look-at-records-as-of-a-day",
-      "locale": "ar",
+      "locale": "ht",
       "status": "complete",
       "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
       "required_segments": 37,
@@ -1613,15 +941,15 @@
     },
     {
       "article": "observe-city-government",
-      "locale": "ar",
+      "locale": "ht",
       "status": "complete",
       "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
-      "required_segments": 58,
+      "required_segments": 57,
       "intentional_source_segments": 1
     },
     {
       "article": "put-dates-in-your-calendar",
-      "locale": "ar",
+      "locale": "ht",
       "status": "complete",
       "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
       "required_segments": 45,
@@ -1629,10 +957,682 @@
     },
     {
       "article": "read-a-budget-request-and-the-answer",
+      "locale": "ht",
+      "status": "complete",
+      "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
+      "required_segments": 71,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "read-a-land-use-projects-next-step",
+      "locale": "ht",
+      "status": "complete",
+      "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
+      "required_segments": 39,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "request-trial-observation",
+      "locale": "ht",
+      "status": "complete",
+      "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
+      "required_segments": 33,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "sources-and-coverage",
+      "locale": "ht",
+      "status": "complete",
+      "source_sha256": "d9ce9ff80189c29d200cee8f807814b8fadb82af2e950befe4a3d62b888bae1f",
+      "required_segments": 122,
+      "intentional_source_segments": 2
+    },
+    {
+      "article": "trace-a-notice-to-the-duty-behind-it",
+      "locale": "ht",
+      "status": "complete",
+      "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
+      "required_segments": 42,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "trace-an-award-and-keep-the-trail",
+      "locale": "ht",
+      "status": "complete",
+      "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
+      "required_segments": 45,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "what-a-public-record-tells-you",
+      "locale": "ht",
+      "status": "complete",
+      "source_sha256": "afa6c059694f6bd1de1027c77b66d6fc7277cc35c9bc6df033724d9da5be8be1",
+      "required_segments": 75,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "check-the-evidence-behind-a-connection",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
+      "required_segments": 36,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "collect-records-and-export-them",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
+      "required_segments": 42,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "controls-and-outputs",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
+      "required_segments": 110,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "dates-and-missing-information",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "afdd7b35a49220a28addc45370ca5858ace42e7c2c4f20bc71cdd6e2d78059ba",
+      "required_segments": 54,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "explore-housing-across-city-records",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
+      "required_segments": 41,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "find-and-narrow-records",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
+      "required_segments": 38,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "flags-and-historical-patterns",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "804b48b5997103f395dc7b67c2763d09148464461508d0fef846ab156f762e2d",
+      "required_segments": 43,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "follow-a-community-board",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
+      "required_segments": 46,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "follow-a-search",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
+      "required_segments": 39,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "glossary",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "2b7ee9795097867f364ed824bb1ea21071f8c8ae3901e12e744e5dbe93f73ae2",
+      "required_segments": 124,
+      "intentional_source_segments": 2
+    },
+    {
+      "article": "how-records-are-connected",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "50d5aa63fef65a279f2f708b355796b157c70df2276b662e53b82127bb0513cc",
+      "required_segments": 44,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "look-at-records-as-of-a-day",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
+      "required_segments": 37,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "observe-city-government",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
+      "required_segments": 57,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "put-dates-in-your-calendar",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
+      "required_segments": 45,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "read-a-budget-request-and-the-answer",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
+      "required_segments": 71,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "read-a-land-use-projects-next-step",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
+      "required_segments": 39,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "request-trial-observation",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
+      "required_segments": 33,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "sources-and-coverage",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "d9ce9ff80189c29d200cee8f807814b8fadb82af2e950befe4a3d62b888bae1f",
+      "required_segments": 122,
+      "intentional_source_segments": 2
+    },
+    {
+      "article": "trace-a-notice-to-the-duty-behind-it",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
+      "required_segments": 42,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "trace-an-award-and-keep-the-trail",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
+      "required_segments": 45,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "what-a-public-record-tells-you",
+      "locale": "ko",
+      "status": "complete",
+      "source_sha256": "afa6c059694f6bd1de1027c77b66d6fc7277cc35c9bc6df033724d9da5be8be1",
+      "required_segments": 75,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "check-the-evidence-behind-a-connection",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
+      "required_segments": 36,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "collect-records-and-export-them",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
+      "required_segments": 42,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "controls-and-outputs",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
+      "required_segments": 110,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "dates-and-missing-information",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "afdd7b35a49220a28addc45370ca5858ace42e7c2c4f20bc71cdd6e2d78059ba",
+      "required_segments": 54,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "explore-housing-across-city-records",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
+      "required_segments": 41,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "find-and-narrow-records",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
+      "required_segments": 38,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "flags-and-historical-patterns",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "804b48b5997103f395dc7b67c2763d09148464461508d0fef846ab156f762e2d",
+      "required_segments": 43,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "follow-a-community-board",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
+      "required_segments": 46,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "follow-a-search",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
+      "required_segments": 39,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "glossary",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "2b7ee9795097867f364ed824bb1ea21071f8c8ae3901e12e744e5dbe93f73ae2",
+      "required_segments": 124,
+      "intentional_source_segments": 2
+    },
+    {
+      "article": "how-records-are-connected",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "50d5aa63fef65a279f2f708b355796b157c70df2276b662e53b82127bb0513cc",
+      "required_segments": 44,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "look-at-records-as-of-a-day",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
+      "required_segments": 37,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "observe-city-government",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
+      "required_segments": 57,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "put-dates-in-your-calendar",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
+      "required_segments": 45,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "read-a-budget-request-and-the-answer",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
+      "required_segments": 71,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "read-a-land-use-projects-next-step",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
+      "required_segments": 39,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "request-trial-observation",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
+      "required_segments": 33,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "sources-and-coverage",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "d9ce9ff80189c29d200cee8f807814b8fadb82af2e950befe4a3d62b888bae1f",
+      "required_segments": 122,
+      "intentional_source_segments": 2
+    },
+    {
+      "article": "trace-a-notice-to-the-duty-behind-it",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
+      "required_segments": 42,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "trace-an-award-and-keep-the-trail",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
+      "required_segments": 45,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "what-a-public-record-tells-you",
+      "locale": "fr",
+      "status": "complete",
+      "source_sha256": "afa6c059694f6bd1de1027c77b66d6fc7277cc35c9bc6df033724d9da5be8be1",
+      "required_segments": 75,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "check-the-evidence-behind-a-connection",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
+      "required_segments": 36,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "collect-records-and-export-them",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
+      "required_segments": 42,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "controls-and-outputs",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
+      "required_segments": 110,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "dates-and-missing-information",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "afdd7b35a49220a28addc45370ca5858ace42e7c2c4f20bc71cdd6e2d78059ba",
+      "required_segments": 54,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "explore-housing-across-city-records",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
+      "required_segments": 41,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "find-and-narrow-records",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
+      "required_segments": 38,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "flags-and-historical-patterns",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "804b48b5997103f395dc7b67c2763d09148464461508d0fef846ab156f762e2d",
+      "required_segments": 43,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "follow-a-community-board",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
+      "required_segments": 46,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "follow-a-search",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
+      "required_segments": 39,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "glossary",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "2b7ee9795097867f364ed824bb1ea21071f8c8ae3901e12e744e5dbe93f73ae2",
+      "required_segments": 124,
+      "intentional_source_segments": 2
+    },
+    {
+      "article": "how-records-are-connected",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "50d5aa63fef65a279f2f708b355796b157c70df2276b662e53b82127bb0513cc",
+      "required_segments": 44,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "look-at-records-as-of-a-day",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
+      "required_segments": 37,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "observe-city-government",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
+      "required_segments": 57,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "put-dates-in-your-calendar",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
+      "required_segments": 45,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "read-a-budget-request-and-the-answer",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
+      "required_segments": 71,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "read-a-land-use-projects-next-step",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
+      "required_segments": 39,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "request-trial-observation",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
+      "required_segments": 33,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "sources-and-coverage",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "d9ce9ff80189c29d200cee8f807814b8fadb82af2e950befe4a3d62b888bae1f",
+      "required_segments": 122,
+      "intentional_source_segments": 2
+    },
+    {
+      "article": "trace-a-notice-to-the-duty-behind-it",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
+      "required_segments": 42,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "trace-an-award-and-keep-the-trail",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
+      "required_segments": 45,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "what-a-public-record-tells-you",
+      "locale": "pl",
+      "status": "complete",
+      "source_sha256": "afa6c059694f6bd1de1027c77b66d6fc7277cc35c9bc6df033724d9da5be8be1",
+      "required_segments": 75,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "check-the-evidence-behind-a-connection",
+      "locale": "ar",
+      "status": "complete",
+      "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
+      "required_segments": 35,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "collect-records-and-export-them",
+      "locale": "ar",
+      "status": "complete",
+      "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
+      "required_segments": 41,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "controls-and-outputs",
+      "locale": "ar",
+      "status": "complete",
+      "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
+      "required_segments": 110,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "dates-and-missing-information",
+      "locale": "ar",
+      "status": "complete",
+      "source_sha256": "afdd7b35a49220a28addc45370ca5858ace42e7c2c4f20bc71cdd6e2d78059ba",
+      "required_segments": 54,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "explore-housing-across-city-records",
+      "locale": "ar",
+      "status": "complete",
+      "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
+      "required_segments": 41,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "find-and-narrow-records",
+      "locale": "ar",
+      "status": "complete",
+      "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
+      "required_segments": 37,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "flags-and-historical-patterns",
+      "locale": "ar",
+      "status": "complete",
+      "source_sha256": "804b48b5997103f395dc7b67c2763d09148464461508d0fef846ab156f762e2d",
+      "required_segments": 43,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "follow-a-community-board",
+      "locale": "ar",
+      "status": "complete",
+      "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
+      "required_segments": 45,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "follow-a-search",
+      "locale": "ar",
+      "status": "complete",
+      "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
+      "required_segments": 38,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "glossary",
+      "locale": "ar",
+      "status": "complete",
+      "source_sha256": "2b7ee9795097867f364ed824bb1ea21071f8c8ae3901e12e744e5dbe93f73ae2",
+      "required_segments": 124,
+      "intentional_source_segments": 2
+    },
+    {
+      "article": "how-records-are-connected",
+      "locale": "ar",
+      "status": "complete",
+      "source_sha256": "50d5aa63fef65a279f2f708b355796b157c70df2276b662e53b82127bb0513cc",
+      "required_segments": 44,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "look-at-records-as-of-a-day",
+      "locale": "ar",
+      "status": "complete",
+      "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
+      "required_segments": 36,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "observe-city-government",
+      "locale": "ar",
+      "status": "complete",
+      "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
+      "required_segments": 57,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "put-dates-in-your-calendar",
+      "locale": "ar",
+      "status": "complete",
+      "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
+      "required_segments": 44,
+      "intentional_source_segments": 1
+    },
+    {
+      "article": "read-a-budget-request-and-the-answer",
       "locale": "ar",
       "status": "complete",
       "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
-      "required_segments": 72,
+      "required_segments": 71,
       "intentional_source_segments": 1
     },
     {
@@ -1640,7 +1640,7 @@
       "locale": "ar",
       "status": "complete",
       "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
-      "required_segments": 40,
+      "required_segments": 39,
       "intentional_source_segments": 1
     },
     {
@@ -1648,15 +1648,15 @@
       "locale": "ar",
       "status": "complete",
       "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
-      "required_segments": 34,
+      "required_segments": 33,
       "intentional_source_segments": 1
     },
     {
       "article": "sources-and-coverage",
       "locale": "ar",
       "status": "complete",
-      "source_sha256": "a450c64f0cb957d3f115171f7eb25c54148a3a42be250ade18166ff8c0f587b8",
-      "required_segments": 123,
+      "source_sha256": "d9ce9ff80189c29d200cee8f807814b8fadb82af2e950befe4a3d62b888bae1f",
+      "required_segments": 122,
       "intentional_source_segments": 2
     },
     {
@@ -1664,7 +1664,7 @@
       "locale": "ar",
       "status": "complete",
       "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
-      "required_segments": 43,
+      "required_segments": 42,
       "intentional_source_segments": 1
     },
     {
@@ -1672,15 +1672,15 @@
       "locale": "ar",
       "status": "complete",
       "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
-      "required_segments": 46,
+      "required_segments": 45,
       "intentional_source_segments": 1
     },
     {
       "article": "what-a-public-record-tells-you",
       "locale": "ar",
       "status": "complete",
-      "source_sha256": "82d71be63bad25bae8967a10c98ef241e14e92f4991a1da4a94624de2f88b1bd",
-      "required_segments": 76,
+      "source_sha256": "afa6c059694f6bd1de1027c77b66d6fc7277cc35c9bc6df033724d9da5be8be1",
+      "required_segments": 75,
       "intentional_source_segments": 1
     },
     {
@@ -1688,7 +1688,7 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "5fa378e2fe3876c09dce08ce2d2adaaeda2c76e1bc48e5248f814d3b3ed89430",
-      "required_segments": 37,
+      "required_segments": 36,
       "intentional_source_segments": 1
     },
     {
@@ -1696,7 +1696,7 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "282597b7bb84dabce744bd4aa7dde8a1e86776864a873bc8a515ce8e2b649bfd",
-      "required_segments": 43,
+      "required_segments": 42,
       "intentional_source_segments": 1
     },
     {
@@ -1704,15 +1704,15 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "641d735defab245f61ec681893a291d5b3b50806b9ff827ece24be06d1c4455f",
-      "required_segments": 111,
+      "required_segments": 110,
       "intentional_source_segments": 1
     },
     {
       "article": "dates-and-missing-information",
       "locale": "ur",
       "status": "complete",
-      "source_sha256": "da5c1cd835c6714901f7288b38206cbed93d3835e7ff512a663bcae8102e0001",
-      "required_segments": 55,
+      "source_sha256": "afdd7b35a49220a28addc45370ca5858ace42e7c2c4f20bc71cdd6e2d78059ba",
+      "required_segments": 54,
       "intentional_source_segments": 1
     },
     {
@@ -1720,7 +1720,7 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "e2590fc9bf81ea687ac5ab2bb296f8e81819a64c0e6efedb3c3c44ab2e66f6e2",
-      "required_segments": 42,
+      "required_segments": 41,
       "intentional_source_segments": 1
     },
     {
@@ -1728,15 +1728,15 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "c52530e4343ad5b3c1a6a78ac09c60f12068ad5fb2c79192fa89dd389ab9fb22",
-      "required_segments": 39,
+      "required_segments": 38,
       "intentional_source_segments": 1
     },
     {
       "article": "flags-and-historical-patterns",
       "locale": "ur",
       "status": "complete",
-      "source_sha256": "8e0cdaed706de3309c3ce367508e31d3c7b42f2db45113aa500bd323713ad546",
-      "required_segments": 44,
+      "source_sha256": "804b48b5997103f395dc7b67c2763d09148464461508d0fef846ab156f762e2d",
+      "required_segments": 43,
       "intentional_source_segments": 1
     },
     {
@@ -1744,7 +1744,7 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "9cd6a46342ecb97a0f5b83fd3398e257d1589da51bf02e76cbe650dd61357587",
-      "required_segments": 47,
+      "required_segments": 46,
       "intentional_source_segments": 1
     },
     {
@@ -1752,23 +1752,23 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "6afc10665c4fbc1715b3461bb4dffa8b230abd4fbd5fd157390314f0462df2cf",
-      "required_segments": 40,
+      "required_segments": 39,
       "intentional_source_segments": 1
     },
     {
       "article": "glossary",
       "locale": "ur",
       "status": "complete",
-      "source_sha256": "b5fc3a086e7d9073898a3b653b6bb9abe3452b0ee940eef2a29efe717520a0f2",
-      "required_segments": 125,
+      "source_sha256": "2b7ee9795097867f364ed824bb1ea21071f8c8ae3901e12e744e5dbe93f73ae2",
+      "required_segments": 124,
       "intentional_source_segments": 2
     },
     {
       "article": "how-records-are-connected",
       "locale": "ur",
       "status": "complete",
-      "source_sha256": "48ac4f06eb54ec70e51fda592c467ea257fc28744b4f47689502d65277a3bb7c",
-      "required_segments": 45,
+      "source_sha256": "50d5aa63fef65a279f2f708b355796b157c70df2276b662e53b82127bb0513cc",
+      "required_segments": 44,
       "intentional_source_segments": 1
     },
     {
@@ -1776,7 +1776,7 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "b0e939b76604e16cb3a2befe496ba9649f800e6b9242b9c7c9b71e44e1945834",
-      "required_segments": 38,
+      "required_segments": 37,
       "intentional_source_segments": 1
     },
     {
@@ -1784,7 +1784,7 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "6bc16d91a8f2b26a18b9ffa5c45b1ec6a43d942bff8b885d9721293bdd84be15",
-      "required_segments": 58,
+      "required_segments": 57,
       "intentional_source_segments": 1
     },
     {
@@ -1792,7 +1792,7 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "22b5519b9acf52d528787a144ae0b21a66f4d903341e1e93e1c2832a7b8ac8d1",
-      "required_segments": 46,
+      "required_segments": 45,
       "intentional_source_segments": 1
     },
     {
@@ -1800,7 +1800,7 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "91c2469e7fd86f9037f3a1be2a5fe611edac74a67d63757290cc52bd69499e65",
-      "required_segments": 72,
+      "required_segments": 71,
       "intentional_source_segments": 1
     },
     {
@@ -1808,7 +1808,7 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "ee1158d3f9c7b5131ab1856707765e284760e952faf1f9be9673efb02071235c",
-      "required_segments": 40,
+      "required_segments": 39,
       "intentional_source_segments": 1
     },
     {
@@ -1816,15 +1816,15 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "f99051d7d8c0fad6f443f42f5bf4ec4663af15c6e3b73d864328a2e452d19f75",
-      "required_segments": 34,
+      "required_segments": 33,
       "intentional_source_segments": 1
     },
     {
       "article": "sources-and-coverage",
       "locale": "ur",
       "status": "complete",
-      "source_sha256": "a450c64f0cb957d3f115171f7eb25c54148a3a42be250ade18166ff8c0f587b8",
-      "required_segments": 123,
+      "source_sha256": "d9ce9ff80189c29d200cee8f807814b8fadb82af2e950befe4a3d62b888bae1f",
+      "required_segments": 122,
       "intentional_source_segments": 2
     },
     {
@@ -1832,7 +1832,7 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "ec8660b64770164fb4e8cd7f546e0a47ee2d7b4339501a5abfb38e01f8868ab3",
-      "required_segments": 43,
+      "required_segments": 42,
       "intentional_source_segments": 1
     },
     {
@@ -1840,15 +1840,15 @@
       "locale": "ur",
       "status": "complete",
       "source_sha256": "a23e93b1951bca9db2e04792f5e359c9816326f9d97d9fa4675bfb381714b342",
-      "required_segments": 46,
+      "required_segments": 45,
       "intentional_source_segments": 1
     },
     {
       "article": "what-a-public-record-tells-you",
       "locale": "ur",
       "status": "complete",
-      "source_sha256": "82d71be63bad25bae8967a10c98ef241e14e92f4991a1da4a94624de2f88b1bd",
-      "required_segments": 76,
+      "source_sha256": "afa6c059694f6bd1de1027c77b66d6fc7277cc35c9bc6df033724d9da5be8be1",
+      "required_segments": 75,
       "intentional_source_segments": 1
     }
   ]
