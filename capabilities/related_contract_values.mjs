@@ -19,6 +19,62 @@ export const RELATED_CONTRACT_VALUES_RECEIPT_SCHEMA = "cityscroll.contract_cohor
 export const RELATED_CONTRACT_VALUES_RELEASE_SCHEMA = "cityscroll.contract_cohort_values_release.v1";
 export const RELATED_CONTRACT_VALUES_READER = "related_contract_values";
 export const ONE_DOLLAR_CENTS = 100;
+export const INSTRUMENT_CLASSES = Object.freeze([
+  "standard_prime",
+  "master_agreement_pool",
+  "master_agreement_order",
+]);
+export const ORIGINAL_AMOUNT_BANDS = Object.freeze([
+  "<$5,000",
+  "$5,000-$99,999",
+  "$100,000-$999,999",
+  "$1M-$9.99M",
+  "$10M+",
+  "non_positive_original",
+]);
+export const REGISTRATION_AGE_BANDS = Object.freeze([
+  "0-5m",
+  "6-11m",
+  "12-23m",
+  "24m+",
+  "unknown",
+]);
+
+const GROWTH_RANKING_BASIS =
+  "Percent change (current - original) / original on positive-original primes, ranked within instrument_class x award_method x original_amount_band x registration_age_band. Master-agreement pools (MA1/MMA1) and child orders (CTA1) are separated from standard primes; original < $5,000 is isolated in its own band.";
+
+export function inferDocumentCode(documentCode, primeContractId) {
+  const explicit = emptyToNull(documentCode);
+  if (explicit) return explicit.toUpperCase();
+  const id = String(primeContractId || "").trim().toUpperCase();
+  const match = /^(MMA1|CTA1|MA1|CT1|DO1|PO1)\b/.exec(id) || /^(MMA1|CTA1|MA1|CT1|DO1|PO1)(?=[0-9-])/.exec(id);
+  return match ? match[1] : null;
+}
+
+export function classifyInstrumentClass(documentCode, primeContractId = null) {
+  const code = inferDocumentCode(documentCode, primeContractId);
+  if (code === "MA1" || code === "MMA1") return "master_agreement_pool";
+  if (code === "CTA1" || code === "DO1" || code === "PO1") return "master_agreement_order";
+  return "standard_prime";
+}
+
+export function originalAmountBand(originalCents) {
+  if (!Number.isFinite(originalCents) || originalCents <= 0) return "non_positive_original";
+  if (originalCents < 500_000) return "<$5,000";
+  if (originalCents < 10_000_000) return "$5,000-$99,999";
+  if (originalCents < 100_000_000) return "$100,000-$999,999";
+  if (originalCents < 1_000_000_000) return "$1M-$9.99M";
+  return "$10M+";
+}
+
+export function registrationAgeMonths(registrationDate, asOfDate) {
+  const reg = utcDay(registrationDate);
+  const asOf = utcDay(asOfDate);
+  if (!reg || !asOf || reg > asOf) return null;
+  const [ry, rm, rd] = reg.split("-").map(Number);
+  const [ay, am, ad] = asOf.split("-").map(Number);
+  return (ay - ry) * 12 + (am - rm) - (ad < rd ? 1 : 0);
+}
 
 const COMPARISON_LIMIT = "Registered amounts are compared inside one release. No transfer, service-loss, or fraud conclusion is made.";
 
@@ -113,6 +169,8 @@ function openDatabase() {
       agency TEXT,
       vendor TEXT,
       award_method TEXT,
+      document_code TEXT,
+      instrument_class TEXT NOT NULL,
       start_date TEXT,
       registration_date TEXT,
       end_date TEXT,
@@ -153,20 +211,25 @@ function insertContract(sqlite, row, lineNo, sourceFile, releaseId) {
   const paid = amountState(first(row, ["paid_to_date", "paid", "amount_paid"]));
   const epin = emptyToNull(first(row, ["epin"]));
   const pin = emptyToNull(first(row, ["pin"]));
+  const prime = emptyToNull(first(row, ["prime_contract_id", "primeContractId"]));
+  const documentCode = inferDocumentCode(first(row, ["document_code", "documentCode"]), prime);
+  const instrumentClass = classifyInstrumentClass(documentCode, prime);
   sqlite.prepare(`
     INSERT INTO raw_contract (
-      line_no, source_file, prime, version, agency, vendor, award_method, start_date,
+      line_no, source_file, prime, version, agency, vendor, award_method, document_code, instrument_class, start_date,
       registration_date, end_date, original_cents, original_state, current_cents, current_state,
       paid_cents, paid_state, epin, passport_contract_id, row_release_id
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `).run(
     lineNo,
     sourceFile,
-    emptyToNull(first(row, ["prime_contract_id", "primeContractId"])),
+    prime,
     emptyToNull(first(row, ["contract_version", "contractVersion"])),
     emptyToNull(first(row, ["agency"])),
     emptyToNull(first(row, ["prime_vendor", "vendor_label", "vendor"])),
     emptyToNull(first(row, ["award_method", "awardMethod"])),
+    documentCode,
+    instrumentClass,
     emptyToNull(first(row, ["start_date", "startDate", "start"])),
     emptyToNull(first(row, ["registration_date", "registrationDate"])),
     emptyToNull(first(row, ["end_date", "endDate", "end"])),
@@ -231,15 +294,22 @@ function recordsFromText(text) {
 
 function ingestRecords(sqlite, records, sourceFile, kind, releaseId) {
   let count = 0;
-  for (let index = 0; index < records.length; index += 1) {
-    const row = records[index];
-    if (row == null || typeof row !== "object" || Array.isArray(row)) {
-      refusal("input_mismatch", "A release row was not an object.");
+  sqlite.exec("BEGIN");
+  try {
+    for (let index = 0; index < records.length; index += 1) {
+      const row = records[index];
+      if (row == null || typeof row !== "object" || Array.isArray(row)) {
+        refusal("input_mismatch", "A release row was not an object.");
+      }
+      count += 1;
+      if (kind === "contracts") insertContract(sqlite, row, count, sourceFile, releaseId);
+      else if (kind === "passport") insertPassport(sqlite, row, count, sourceFile);
+      else insertNotice(sqlite, row, count, sourceFile);
     }
-    count += 1;
-    if (kind === "contracts") insertContract(sqlite, row, count, sourceFile, releaseId);
-    else if (kind === "passport") insertPassport(sqlite, row, count, sourceFile);
-    else insertNotice(sqlite, row, count, sourceFile);
+    sqlite.exec("COMMIT");
+  } catch (error) {
+    sqlite.exec("ROLLBACK");
+    throw error;
   }
   return count;
 }
@@ -414,6 +484,7 @@ SELECT
 FROM scoped
 LEFT JOIN passport_status ON passport_status.contract_key = scoped.passport_contract_id
 LEFT JOIN notice_status ON notice_status.epin = scoped.epin;
+CREATE INDEX idx_cohort_member_key ON cohort_member(cohort_key, prime, version);
 
 CREATE TABLE cohort_hold AS
 SELECT cohort_key, 'conflicting_versions' AS reason
@@ -461,6 +532,7 @@ LEFT JOIN (
   SELECT cohort_key, MIN(reason) AS reason FROM cohort_hold GROUP BY cohort_key
 ) AS hold USING (cohort_key)
 GROUP BY cohort_key;
+CREATE INDEX idx_cohort_summary_key ON cohort_summary(cohort_key);
 
 CREATE TABLE procurement AS
 SELECT
@@ -473,6 +545,76 @@ SELECT
   CASE WHEN member.prime IS NULL THEN 0 ELSE 1 END AS present_member
 FROM scope_prime AS prime
 LEFT JOIN cohort_member AS member ON member.prime = prime.prime;
+
+CREATE TABLE growth_member AS
+SELECT
+  cm.*,
+  CASE
+    WHEN cm.original_cents <= 0 THEN 'non_positive_original'
+    WHEN cm.original_cents < 500000 THEN '<$5,000'
+    WHEN cm.original_cents < 10000000 THEN '$5,000-$99,999'
+    WHEN cm.original_cents < 100000000 THEN '$100,000-$999,999'
+    WHEN cm.original_cents < 1000000000 THEN '$1M-$9.99M'
+    ELSE '$10M+'
+  END AS original_amount_band,
+  CASE
+    WHEN cm.original_cents > 0 THEN ROUND((CAST(cm.delta_cents AS REAL) * 100.0) / CAST(cm.original_cents AS REAL), 2)
+    ELSE NULL
+  END AS percent_change,
+  CASE
+    WHEN cm.registration_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+      AND (SELECT value FROM meta WHERE key = 'as_of') GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+      AND cm.registration_date <= (SELECT value FROM meta WHERE key = 'as_of')
+    THEN (
+      (CAST(substr((SELECT value FROM meta WHERE key = 'as_of'), 1, 4) AS INTEGER) - CAST(substr(cm.registration_date, 1, 4) AS INTEGER)) * 12
+      + (CAST(substr((SELECT value FROM meta WHERE key = 'as_of'), 6, 2) AS INTEGER) - CAST(substr(cm.registration_date, 6, 2) AS INTEGER))
+      - CASE WHEN CAST(substr((SELECT value FROM meta WHERE key = 'as_of'), 9, 2) AS INTEGER) < CAST(substr(cm.registration_date, 9, 2) AS INTEGER) THEN 1 ELSE 0 END
+    )
+    ELSE NULL
+  END AS registration_age_months
+FROM cohort_member AS cm;
+
+CREATE TABLE growth_banded AS
+SELECT
+  gm.*,
+  CASE
+    WHEN gm.registration_age_months IS NULL THEN 'unknown'
+    WHEN gm.registration_age_months < 6 THEN '0-5m'
+    WHEN gm.registration_age_months < 12 THEN '6-11m'
+    WHEN gm.registration_age_months < 24 THEN '12-23m'
+    ELSE '24m+'
+  END AS registration_age_band
+FROM growth_member AS gm;
+CREATE INDEX idx_growth_banded_cell ON growth_banded(instrument_class, award_method, original_amount_band, registration_age_band);
+
+CREATE TABLE growth_peer_cell AS
+SELECT
+  instrument_class,
+  award_method,
+  original_amount_band,
+  registration_age_band,
+  COUNT(*) AS peer_group_size,
+  SUM(CASE WHEN movement = 'increase' THEN 1 ELSE 0 END) AS peer_increase_count
+FROM growth_banded
+WHERE original_cents > 0
+GROUP BY instrument_class, award_method, original_amount_band, registration_age_band;
+
+CREATE TABLE growth_ranked_increase AS
+SELECT
+  gb.*,
+  pc.peer_group_size,
+  pc.peer_increase_count,
+  ROW_NUMBER() OVER (
+    PARTITION BY gb.instrument_class, gb.award_method, gb.original_amount_band, gb.registration_age_band
+    ORDER BY gb.percent_change DESC, gb.delta_cents DESC, gb.prime ASC, gb.version ASC
+  ) AS rank_in_peer_group
+FROM growth_banded AS gb
+JOIN growth_peer_cell AS pc
+  ON pc.instrument_class = gb.instrument_class
+  AND pc.award_method = gb.award_method
+  AND pc.original_amount_band = gb.original_amount_band
+  AND pc.registration_age_band = gb.registration_age_band
+WHERE gb.movement = 'increase' AND gb.original_cents > 0;
 `;
 
 function attachMeta(sqlite, manifest, filters) {
@@ -483,6 +625,7 @@ function attachMeta(sqlite, manifest, filters) {
     ["schema", RELATED_CONTRACT_VALUES_SCHEMA],
     ["reader", RELATED_CONTRACT_VALUES_READER],
     ["limit", COMPARISON_LIMIT],
+    ["growth_basis", GROWTH_RANKING_BASIS],
     ["contracts_source_date", sourceDates.contracts ?? null],
     ["passport_source_date", sourceDates.passport ?? null],
     ["notices_source_date", sourceDates.notices ?? null],
@@ -708,7 +851,56 @@ function buildOutputs(sqlite) {
             ELSE 'pass'
           END
         )
-      END
+      END,
+      'growth_rankings', json_object(
+        'basis', (SELECT value FROM meta WHERE key = 'growth_basis'),
+        'counts', json_object(
+          'total_increases', (SELECT COUNT(*) FROM growth_ranked_increase),
+          'standard_prime_increases', (SELECT COUNT(*) FROM growth_ranked_increase WHERE instrument_class = 'standard_prime'),
+          'pool_limit_increases', (SELECT COUNT(*) FROM growth_ranked_increase WHERE instrument_class = 'master_agreement_pool'),
+          'child_order_increases', (SELECT COUNT(*) FROM growth_ranked_increase WHERE instrument_class = 'master_agreement_order'),
+          'standard_prime_ge_100k_doubled', (SELECT COUNT(*) FROM growth_ranked_increase WHERE instrument_class = 'standard_prime' AND original_cents >= 10000000 AND percent_change >= 100.0),
+          'standard_prime_delta_ge_10m', (SELECT COUNT(*) FROM growth_ranked_increase WHERE instrument_class = 'standard_prime' AND delta_cents >= 1000000000)
+        ),
+        'ranked_increases', json(COALESCE((
+          SELECT json_group_array(json_object(
+            'prime_contract_id', prime,
+            'contract_version', version,
+            'agency', agency,
+            'vendor_label', vendor,
+            'award_method', award_method,
+            'document_code', document_code,
+            'instrument_class', instrument_class,
+            'original_amount_band', original_amount_band,
+            'registration_date', registration_date,
+            'registration_age_months', registration_age_months,
+            'registration_age_band', registration_age_band,
+            'original_cents', original_cents,
+            'current_cents', current_cents,
+            'delta_cents', delta_cents,
+            'original_amount', ${moneySql("original_cents")},
+            'current_amount', ${moneySql("current_cents")},
+            'delta_amount', ${moneySql("delta_cents")},
+            'percent_change', percent_change,
+            'peer_group_size', peer_group_size,
+            'peer_increase_count', peer_increase_count,
+            'rank_in_peer_group', rank_in_peer_group
+          ))
+          FROM (
+            SELECT * FROM growth_ranked_increase
+            ORDER BY
+              CASE instrument_class
+                WHEN 'standard_prime' THEN 1
+                WHEN 'master_agreement_order' THEN 2
+                ELSE 3
+              END,
+              delta_cents DESC,
+              percent_change DESC,
+              prime ASC,
+              version ASC
+          )
+        ), json('[]')))
+      )
     ) AS report
   `).get().report;
 
