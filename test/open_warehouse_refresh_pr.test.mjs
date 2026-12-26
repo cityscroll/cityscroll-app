@@ -1054,3 +1054,274 @@ test("a partial warehouse refresh stages generated source-health dependents and 
     rmSync(f.root, { recursive: true, force: true });
   }
 });
+
+// The nightly delivery in stages. One dataset is due and its acquisition
+// writes the vintage the run names. The checks stand in for the pull
+// request's test families: they pass only when a file on the base branch
+// expects the vintage the night acquired, so a night can fail them and be
+// continued after the base is fixed.
+function stagedNight(expected) {
+  const f = fixture();
+  try {
+    git(f.work, "checkout", "main");
+    const put = (path, text) => {
+      const parts = path.split("/");
+      mkdirSync(join(f.work, ...parts.slice(0, -1)), { recursive: true });
+      writeFileSync(join(f.work, ...parts), text);
+    };
+    const pin = "site/data/city_record_pin_chain_warehouse_lookup.json";
+    const pinWorker = "worker/src/data/city_record_pin_chain_warehouse_lookup.json";
+    const sbsPin = "ops/first-class-refresh/org-entity-geo-release-pin.json";
+    const expectation = "checks/expected_vintage.txt";
+    const artifacts = [
+      ["upcoming-council-meetings", "site/data/upcoming_council_meetings.json"],
+      ["official-roll-call-session", "site/data/person_votes_lookup.json"],
+      ["procurement-codes-naics-2022", "site/data/procurement_codes/naics-2022.json"],
+      ["procurement-codes-nyc-commodity-directory", "site/data/procurement_codes/nyc-commodity-status.json"],
+      ["city-record-pin-chain", pin],
+      ["agency-procurement-history", "site/data/agency_procurement_history.json"],
+      ["staffing-exams", "site/data/staffing_exams.json"],
+      ["rules-domain", "site/data/rules_domain_observations.json"],
+      ["bsa-calendar", "site/data/bsa_calendar.json"],
+      ["contracts-open", "site/data/money_default_open.json"],
+    ];
+    put("site/data/source_contracts.json", JSON.stringify({
+      first_class_artifacts: artifacts.map(([id, public_artifact_path]) => ({ id, public_artifact_path })),
+    }));
+    for (const path of [...artifacts.map(([, path]) => path), pinWorker]) put(path, '{"vintage":"stale"}');
+    put(sbsPin, '{"release":"current"}');
+    put(expectation, `${expected}\n`);
+    for (const [name, path] of Object.entries({
+      "open_warehouse_refresh_pr.sh": scriptPath,
+      "publish_refresh_data_commit.sh": publishPath,
+      "queue_automation_pr_after_checks.sh": new URL("../tools/queue_automation_pr_after_checks.sh", import.meta.url),
+      "first_class_refresh_run_receipt.mjs": new URL("../tools/first_class_refresh_run_receipt.mjs", import.meta.url),
+    })) put(`tools/${name}`, readFileSync(path, "utf8"));
+    put("ops/first-class-refresh/rebuild-committed-read-models.mjs", `
+      import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+      export function readRegistry() { return { rebuild_sequence: [] }; }
+      if (process.env.WAREHOUSE_REFRESH_PROOF) {
+        appendFileSync(process.env.FIXTURE_CALLS, "checks\\n");
+        const expected = readFileSync(${JSON.stringify(expectation)}, "utf8").trim();
+        const { vintage } = JSON.parse(readFileSync(${JSON.stringify(pin)}, "utf8"));
+        if (vintage !== expected) {
+          console.error("the checks expect " + expected + " and the night acquired " + vintage);
+          process.exit(1);
+        }
+        writeFileSync(process.env.WAREHOUSE_REFRESH_PROOF, "verified\\n");
+      }
+    `);
+    put("tools/first_class_refresh.mjs", `
+      import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+      const { first_class_artifacts } = JSON.parse(readFileSync("site/data/source_contracts.json"));
+      const args = process.argv.slice(2);
+      const selected = args[args.indexOf("--datasets") + 1].split(",");
+      const due = first_class_artifacts.filter(({ id }) => id === "city-record-pin-chain");
+      if (args.includes("--list-due")) {
+        console.log(JSON.stringify({ due, due_count: due.length }));
+      } else {
+        appendFileSync(process.env.FIXTURE_CALLS, "acquire " + selected.join(",") + "\\n");
+        const commands = due.filter(({ id }) => selected.includes(id)).map(({ public_artifact_path }) => {
+          writeFileSync(public_artifact_path, JSON.stringify({ vintage: process.env.FIXTURE_VINTAGE }));
+          writeFileSync(${JSON.stringify(pinWorker)}, JSON.stringify({ vintage: process.env.FIXTURE_VINTAGE }));
+          return { kind: "owning-builder", status: "succeeded", artifact_paths: [public_artifact_path] };
+        });
+        writeFileSync(args[args.indexOf("--receipt-out") + 1], JSON.stringify({ status: "succeeded", commands }));
+      }
+    `);
+    put("tools/check_refresh_mergeability.sh", "exit 0\n");
+    for (const tool of ["check_unmerged_refresh_pr.mjs", "check_retired_refresh_paths.mjs", "hydrate_r2_inputs.mjs",
+      "hydrate_org_entity_geo_release.mjs", "build_procurement_evidence.mjs"]) put(`tools/${tool}`, "");
+    put("warehouse/scripts/checkbook_contracts.mjs", "");
+    git(f.work, "add", ".");
+    git(f.work, "commit", "-m", "Seed a staged night");
+    git(f.work, "push", "origin", "main");
+
+    const warehouse = join(f.root, "retained-warehouse");
+    mkdirSync(join(warehouse, "duckdb"), { recursive: true });
+    writeFileSync(join(warehouse, "duckdb", "cityscroll.duckdb"), "");
+    const calls = join(f.root, "stage-calls.log");
+    const daily = fileURLToPath(new URL("../ops/dagster/warehouse-data-pr.sh", import.meta.url));
+    const start = (stage, { date = "20260907", tree = "night", vintage = "fresh" } = {}) =>
+      run("bash", [daily, date, join(f.root, tree)], f.work, {
+        PATH: `${f.binDir}:${process.env.PATH}`,
+        CITYSCROLL_REPO: f.work,
+        CITYSCROLL_WAREHOUSE_ROOT: warehouse,
+        CITYSCROLL_NODE_BIN: process.execPath,
+        GH_TOKEN: "fixture-credential",
+        FIXTURE_VINTAGE: vintage,
+        FIXTURE_CALLS: calls,
+        WAREHOUSE_DATA_PR_STAGE: stage,
+      });
+    const called = (kind) => (existsSync(calls) ? readFileSync(calls, "utf8") : "")
+      .split("\n").filter((line) => line.split(" ")[0] === kind).length;
+    const landOnBase = (path, text, message) => {
+      put(path, text);
+      git(f.work, "add", path);
+      git(f.work, "commit", "-m", message);
+      git(f.work, "push", "origin", "main");
+      return git(f.work, "rev-parse", "HEAD");
+    };
+    return { f, start, called, landOnBase, pin, pinWorker, sbsPin, expectation, tree: join(f.root, "night") };
+  } catch (error) {
+    rmSync(f.root, { recursive: true, force: true });
+    throw error;
+  }
+}
+
+const stagedBranch = "data/warehouse-refresh-20260907";
+const stagedHistory = "site/data/warehouse_refresh_run_history.json";
+
+test("a night that fails its checks is continued from its acquisition once the base is fixed", () => {
+  const night = stagedNight("stale");
+  const { f, start, called } = night;
+  try {
+    const acquired = start("acquire");
+    assert.equal(acquired.status, 0, acquired.stderr);
+    assert.match(acquired.stdout, /night of 20260907 is acquired/);
+    const acquisitions = called("acquire");
+    assert.ok(acquisitions > 0);
+    assert.equal(called("checks"), 0);
+
+    // Nothing is delivered before the checks have passed, or after they fail.
+    const early = start("deliver");
+    assert.equal(early.status, 1);
+    assert.match(early.stderr, /has not been verified/);
+    const refused = start("verify");
+    assert.equal(refused.status, 1);
+    assert.match(refused.stderr, /the checks expect stale and the night acquired fresh/);
+    assert.match(refused.stderr, /did not verify; refusing to publish this refresh/);
+    assert.match(start("deliver").stderr, /has not been verified/);
+    assert.equal(git(f.work, "ls-remote", "origin", stagedBranch), "");
+    assert.equal(ghCalls(f), "");
+
+    // The fix lands on the base. The night is carried onto it and checked
+    // there, and its publishers are not asked a second time.
+    const fixed = night.landOnBase(night.expectation, "fresh\n", "Expect the refreshed vintage");
+    const verified = start("verify");
+    assert.equal(verified.status, 0, verified.stderr);
+    assert.match(verified.stdout, /Continuing the night acquired on [0-9a-f]{9} on main at [0-9a-f]{9}/);
+    assert.equal(git(night.tree, "rev-parse", "HEAD"), fixed);
+    assert.equal(called("checks"), 2);
+
+    const delivered = start("deliver");
+    assert.equal(delivered.status, 0, delivered.stderr);
+    assert.equal(called("acquire"), acquisitions);
+    assert.equal(called("checks"), 2);
+    const dataCommit = `origin/${stagedBranch}`;
+    assert.equal(git(f.work, "rev-parse", `${dataCommit}^`), fixed);
+    assert.deepEqual(git(f.work, "diff", "--name-only", fixed, dataCommit).split("\n"), [
+      night.pin, stagedHistory, night.pinWorker,
+    ]);
+    assert.equal(JSON.parse(git(f.work, "show", `${dataCommit}:${night.pin}`)).vintage, "fresh");
+    assert.match(ghCalls(f), /pr create --head data\/warehouse-refresh-20260907 --base main/);
+
+    // The three stages deliver what the single process delivers.
+    const single = start("all", { date: "20260908", tree: "single" });
+    assert.equal(single.status, 0, single.stderr);
+    const singleCommit = "origin/data/warehouse-refresh-20260908";
+    assert.deepEqual(
+      git(f.work, "diff", "--name-only", fixed, singleCommit).split("\n"),
+      git(f.work, "diff", "--name-only", fixed, dataCommit).split("\n"),
+    );
+    for (const path of [night.pin, night.pinWorker]) {
+      assert.equal(git(f.work, "rev-parse", `${singleCommit}:${path}`), git(f.work, "rev-parse", `${dataCommit}:${path}`), path);
+    }
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test("a push that is refused is repeated from the night's commit", () => {
+  const night = stagedNight("fresh");
+  const { f, start, called } = night;
+  try {
+    assert.equal(start("acquire").status, 0);
+    assert.equal(start("verify").status, 0);
+
+    // Delivery is of the tree the checks passed on, and of nothing else.
+    writeFileSync(join(night.tree, night.sbsPin), '{"release":"unverified"}');
+    git(night.tree, "add", night.sbsPin);
+    const changed = start("deliver");
+    assert.equal(changed.status, 1);
+    assert.match(changed.stderr, /worktree changed after the night of 20260907 was verified/);
+    git(night.tree, "reset", "-q", "HEAD", "--", night.sbsPin);
+    git(night.tree, "checkout", "--", night.sbsPin);
+
+    // The push is refused, as the privacy scan or the forge can refuse it.
+    const block = join(f.root, "push-refused");
+    const hook = join(f.work, ".git", "hooks", "pre-push");
+    mkdirSync(join(f.work, ".git", "hooks"), { recursive: true });
+    writeFileSync(hook, `#!/bin/sh\nif [ -f "${block}" ]; then echo "push refused by the scan" >&2; exit 1; fi\n`);
+    chmodSync(hook, 0o755);
+    writeFileSync(block, "");
+    const refused = start("deliver");
+    assert.notEqual(refused.status, 0);
+    assert.match(refused.stderr, /push refused by the scan/);
+    assert.equal(git(f.work, "ls-remote", "origin", stagedBranch), "");
+    assert.equal(ghCalls(f), "");
+    const committed = git(night.tree, "rev-parse", "HEAD");
+    assert.equal(git(night.tree, "rev-parse", "HEAD^"), git(f.work, "rev-parse", "origin/main"));
+
+    // Checks that passed are not asked again, and a committed night is not
+    // rebuilt under the commit that is waiting to be pushed.
+    const again = start("verify");
+    assert.equal(again.status, 1);
+    assert.match(again.stderr, /already committed/);
+
+    rmSync(block);
+    const delivered = start("deliver");
+    assert.equal(delivered.status, 0, delivered.stderr);
+    // The same commit: the run history was written once.
+    assert.equal(git(f.work, "rev-parse", `origin/${stagedBranch}`), committed);
+    assert.deepEqual(JSON.parse(git(f.work, "show", `${committed}:${stagedHistory}`)).prior_runs, []);
+    assert.equal(ghCalls(f).split("\n").filter((line) => line.startsWith("pr create ")).length, 1);
+    assert.equal(called("checks"), 1);
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test("a stage started alone refuses a night it cannot continue", () => {
+  const night = stagedNight("fresh");
+  const { f, start } = night;
+  try {
+    assert.equal(start("rebuild").status, 2);
+    const nothing = start("verify");
+    assert.equal(nothing.status, 1);
+    assert.match(nothing.stderr, /No acquisition is recorded/);
+
+    assert.equal(start("acquire").status, 0);
+    const base = git(night.tree, "rev-parse", "HEAD");
+    const other = start("verify", { date: "20260908" });
+    assert.equal(other.status, 1);
+    assert.match(other.stderr, /holds the night of 20260907, not 20260908/);
+
+    // The base changed a file the night also changed: nothing is carried, and
+    // the night is left as it was.
+    night.landOnBase(night.pin, '{"vintage":"hosted"}', "Refresh the same lookup on another rail");
+    const overlap = start("verify");
+    assert.equal(overlap.status, 1);
+    assert.match(overlap.stderr, /changed files this night also changed/);
+    assert.equal(git(night.tree, "rev-parse", "HEAD"), base);
+    assert.deepEqual(git(night.tree, "diff", "--cached", "--name-only").split("\n"), [night.pin, night.pinWorker]);
+
+    // The base moved a release pin: the inputs restored for the old pin are
+    // what the night was acquired against.
+    night.landOnBase(night.sbsPin, '{"release":"next"}', "Advance a release pin");
+    const pinned = start("verify");
+    assert.equal(pinned.status, 1);
+    assert.match(pinned.stderr, /moved a release pin after this night was acquired/);
+    assert.equal(git(night.tree, "rev-parse", "HEAD"), base);
+
+    // Kept work is never yesterday's.
+    const record = join(night.tree, ".artifacts", "warehouse-data-pr-night", "started_at");
+    writeFileSync(record, `${new Date(Date.now() - 13 * 3600 * 1000).toISOString()}\n`);
+    const old = start("verify");
+    assert.equal(old.status, 1);
+    assert.match(old.stderr, /more than 12 hours ago/);
+    assert.equal(git(f.work, "ls-remote", "origin", stagedBranch), "");
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
