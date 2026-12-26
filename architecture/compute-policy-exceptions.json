@@ -8859,22 +8859,22 @@
           },
           "errors": 0,
           "peak_memory": {
-            "value": 88880,
+            "value": 119153,
             "unit": "KiB process rss"
           },
           "samples": [
-            0.5855839999999972,
-            0.7846669999999989,
-            0.5407089999999926,
-            0.6053330000000017,
-            0.4640409999999946
+            0.7833329999999705,
+            0.7912910000000011,
+            0.8107499999999845,
+            0.7289160000000265,
+            0.7728329999999914
           ],
-          "median": 0.5855839999999972
+          "median": 0.7833329999999705
         }
       },
-      "evidence_digest": "7252f0d2ab468be4894ea2c38926856ab4da3b47dca7e752e916f4aa18e4427f",
+      "evidence_digest": "7feb3ec30afeb5666493dc97db669f8c9678525afec3b42150e70d1fd3f1fc9a",
       "expires_at": "2027-12-31",
-      "code_digest": "c20514d522392137734f4769542859f8eaba3c632776fb4e1890da460fc4c912"
+      "code_digest": "29ee183e7e5fdbc094e416c8f87bceac3339b74030c35d9cce1509dcc98aa33f"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10729,6 +10729,53 @@
       "evidence_digest": "f2328ad67f214668226ceb60099cd4b13ca324a133b71a3cdbf62b0479239f08",
       "expires_at": "2027-06-30",
       "code_digest": "16cb9e50e3c82111a1654b71d39a643a60b5591e072e833d1d2f98ef83ee96eb"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/app/map.mjs",
+      "symbol": "installNearYouLocalization",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_elements": 100,
+        "unit": "tagged labels on one Near you page"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "Fill the three strings the Near you page carries itself and leave every other tagged label as rendered. It runs over one page's labels when that page starts or changes language, and the only replacement is a plain string one.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "site/near-you/index.html",
+        "sampling": "One warm-up pass, then five timed passes installing the fallback and applying it to the committed Near you document in jsdom.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "2ed4ddcb1fd104ac617fcda188e541d6469192862af67508dbe8cd8c4971b910",
+          "revisions": {
+            "base": "origin/main"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 216157,
+            "unit": "KiB process rss"
+          },
+          "samples": [
+            1.3352499999999736,
+            1.0467499999999745,
+            1.0251670000000104,
+            0.9490419999999631,
+            3.2305840000000217
+          ],
+          "median": 1.0467499999999745
+        }
+      },
+      "expires_at": "2027-12-31",
+      "code_digest": "00e0dc1e2957dc18865dfa10af4ca58bed55ed06466aa65987fe0ea388c2bb69",
+      "evidence_digest": "12d7d0c4a2030ab8e54248f925aa3a56bdffb8c0ac18ad5dec98337a5bc019a7"
     }
   ]
 }
