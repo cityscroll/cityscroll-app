@@ -5498,7 +5498,7 @@
         "threshold": 30450,
         "action": "Repeat the benchmark when the input exceeds the measured row count."
       },
-      "code_digest": "9147d6195a274e5521624cef1b4b83a6a8c4e03f678fbc1991cad6dcf6da384c"
+      "code_digest": "43192d4a0a499f96adead13efaf853b35f41b986343bb56c082bb0efa45b0d11"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5549,7 +5549,7 @@
         "threshold": 100000,
         "action": "Repeat the benchmark when the collector's raw-row bound exceeds the measured row count."
       },
-      "code_digest": "4ce5e8800ae9950005a7680e11c529f44ba18118373fb76ecbfc7fd87561f108"
+      "code_digest": "df6a5fdc382c606c20d263d1829f9c724cb7cd5478542909dcbdd3f0778d9334"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -5600,7 +5600,7 @@
         "threshold": 100000,
         "action": "Repeat the benchmark when the collector's raw-row bound exceeds the measured row count."
       },
-      "code_digest": "7ba44006946a475bdf72ba1667c55635830a856fefd8b3a14e60e4250847c097"
+      "code_digest": "6e54c0b942d3e6ebe15e557e1565477a728a0e7d79d4fae06c3fe1d5e13cdab9"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10422,6 +10422,164 @@
       "expires_at": "2027-12-31",
       "evidence_digest": "923489a1ddb6fff00b1ff5897476e84b855be98f49b65158e148367b8b9d6fae",
       "code_digest": "c2121628c98416ee33ea046e5e885f8aa57dad82406599e13f497b413f7e071a"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "warehouse/lib/checkbook_contracts.mjs",
+      "symbol": "classifyCheckbookCityRecordMatches",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 84686,
+        "unit": "registered contracts plus City Record award notices"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "One pass over the award notices puts each normalized PIN in a set, and one pass over the registered contracts looks each PIN up. It replaces a call that built the same set and also counted the whole overlap. It runs once per build of the registered-contract file, offline, where reading the inputs takes most of the time.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Seven timed calls after one warm-up call, in one process, over the registered-contract file and award lookup pinned in test/pinned-replay/registered-contract-award-match-pin.json (30,450 registered contracts, 54,236 award notices); the input digest is the SHA-256 of that pin's file list.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "afa4ebdebf6e40e21ddee9dee78ffdd3c6be85f2864f7610fad472e454573119",
+          "revisions": {
+            "base": "origin/main@69da85c30431",
+            "node": "v26.15.1"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 326.1,
+            "unit": "MiB process high-water RSS, including both parsed inputs"
+          },
+          "samples": [
+            12.942,
+            9.745,
+            9.512,
+            9.844,
+            8.689,
+            9.251,
+            11.19
+          ],
+          "median": 9.745
+        }
+      },
+      "evidence_digest": "ca23eb6ed1dfe350fe55ccd6ebb42815dc3e8ef7a4c8189e75396ebef2179518",
+      "recheck_trigger": {
+        "metric": "registered contract rows plus award notice rows",
+        "threshold": 250000,
+        "action": "Repeat the benchmark when the two inputs together exceed 250,000 rows, about three times the measured 84,686."
+      },
+      "code_digest": "ea08dc4a684127653ed694129ba313f10482daf9c3532dbe6994398acb069d31"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/replay_registered_contract_award_match.mjs",
+      "symbol": "compareAwardMatchRules",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 84686,
+        "unit": "registered contracts plus City Record award notices"
+      },
+      "budget": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "rationale": "The pinned replay's comparison: it groups award notices by PIN once, runs the previous rule and the shipped rule over every registered contract, and counts the differences by period, fiscal year and document code. Each sort is over one PIN's few notices or over a handful of count labels. It runs only in the offline replay and its test, started by hand or by the test suite, never in a build or a request.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Seven timed calls after one warm-up call, in one process, over the registered-contract file and award lookup pinned in test/pinned-replay/registered-contract-award-match-pin.json (30,450 registered contracts, 54,236 award notices); the input digest is the SHA-256 of that pin's file list.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "afa4ebdebf6e40e21ddee9dee78ffdd3c6be85f2864f7610fad472e454573119",
+          "revisions": {
+            "base": "origin/main@69da85c30431",
+            "node": "v26.15.1"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 400.9,
+            "unit": "MiB process high-water RSS, including both parsed inputs"
+          },
+          "samples": [
+            50.728,
+            48.294,
+            46.581,
+            70.121,
+            42.812,
+            42.367,
+            40.84
+          ],
+          "median": 46.581
+        }
+      },
+      "evidence_digest": "92544cbc980711ca1bedbd42b6c7cbe3366b4ceaf04d75a89429f326bd4da107",
+      "recheck_trigger": {
+        "metric": "registered contract rows plus award notice rows",
+        "threshold": 250000,
+        "action": "Repeat the benchmark when the two inputs together exceed 250,000 rows, about three times the measured 84,686."
+      },
+      "code_digest": "a8d232e57fd812af32f200321370fb7ca62d0b2b7f3833f27d6dee8887474ad5"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/replay_registered_contract_award_match.mjs",
+      "symbol": "main",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_files": 5,
+        "max_bytes": 59866035,
+        "unit": "pinned files checked against their SHA-256 before the replay reads them"
+      },
+      "budget": {
+        "value": 6000,
+        "unit": "ms"
+      },
+      "rationale": "The replay command freezes its inputs through the release hydrator, which hashes each pinned file in the cache and fetches only a file that is missing, then reads them and runs the comparison. It is an offline command started by hand; hashing and parsing 60 MB of JSON take nearly all of its time.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Five timed runs of the whole command as a child process after one warm-up run, with every pinned file already in the cache so nothing is fetched, over the registered-contract file and award lookup pinned in test/pinned-replay/registered-contract-award-match-pin.json (30,450 registered contracts, 54,236 award notices); the input digest is the SHA-256 of that pin's file list.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "afa4ebdebf6e40e21ddee9dee78ffdd3c6be85f2864f7610fad472e454573119",
+          "revisions": {
+            "base": "origin/main@69da85c30431",
+            "node": "v26.15.1"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 478.6,
+            "unit": "MiB high-water RSS of one run of the command"
+          },
+          "samples": [
+            327.645,
+            320.329,
+            321.2,
+            310.64,
+            323.556
+          ],
+          "median": 321.2
+        }
+      },
+      "evidence_digest": "fcf09d3cfbcdb6e60749ed2e98256959245c65ccff91c03c40f3432ec9c79ad6",
+      "recheck_trigger": {
+        "metric": "bytes of pinned input",
+        "threshold": 180000000,
+        "action": "Repeat the benchmark when the pinned inputs exceed 180 MB, three times the measured 60 MB."
+      },
+      "code_digest": "9638bdbeb0ff1126a43a5c53050d5bc3d4eeea0b55845d5da918b3689ff3f5e4"
     }
   ]
 }

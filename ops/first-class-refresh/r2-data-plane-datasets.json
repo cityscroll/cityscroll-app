@@ -247,7 +247,8 @@
         "worker/src/contracts.mjs"
       ],
       "release_recording_reader_files": [
-        "tools/pinned_replay.mjs"
+        "tools/pinned_replay.mjs",
+        "tools/replay_registered_contract_award_match.mjs"
       ]
     },
     {
@@ -650,7 +651,8 @@
         "worker/src/lib/data_plane_production_head.mjs"
       ],
       "release_recording_reader_files": [
-        "tools/pinned_replay.mjs"
+        "tools/pinned_replay.mjs",
+        "tools/replay_registered_contract_award_match.mjs"
       ]
     },
     {
