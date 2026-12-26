@@ -353,6 +353,30 @@ holds the projections, the parity, the byte budgets and the edge routes, and
 `node tools/verify_capability_ui_tier1.mjs --base <built-site-server> --routes /browse/rules/ /browse/exams/`
 audits the served documents without a browser.
 
+Procurement oversight indicators are one registered read over one small committed read model.
+`procurement.oversight.get@1` ([`capabilities/procurement_oversight.mjs`](capabilities/procurement_oversight.mjs))
+answers `GET /procurement/oversight` and the public read-only MCP tool `get_procurement_oversight`, which
+brings `POST /mcp` to 19 public tools. It publishes six indicators, each measured over a whole published
+population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the `PON`
+control, sub-vendor reporting gaps and pass-through, multi-year renewal chains, capital project budget growth
+and schedule slippage, City vendor names on five exclusion and debarment registers, and Comptroller audit
+recommendations left unresolved. [`site/data/procurement_oversight_indicators.json`](site/data/procurement_oversight_indicators.json)
+carries the six receipt-level summaries verbatim, each pinned to the SHA-256 of the full-population receipt
+it was read from and to the SHA-256 of the summary itself; the app never recomputes a summary. It is a
+43 KB document of counts and exact decimal strings with no record-level rows, so it stays in Git under
+the 64 KiB ceiling [`tools/build_procurement_oversight_indicators.mjs`](tools/build_procurement_oversight_indicators.mjs)
+enforces, and the Worker bundles it rather than fetching it. The projection
+([`capabilities/procurement_oversight_projection.mjs`](capabilities/procurement_oversight_projection.mjs), with a
+byte-identical copy at [`site/procurement_oversight_projection.mjs`](site/procurement_oversight_projection.mjs))
+accepts the read model only whole: every summary must reconcile with itself (parts sum to their totals), or
+the capability answers `unavailable` rather than serving a figure that no longer adds up. An indicator is a
+population pattern, not a finding about a party. Each one carries the source's own scope note and an
+evidentiary status: `screening_indicator`, or `candidate` for register overlaps, where no identifier confirms
+a name match and the output contract refuses any count that has lost that status. Renewal chains are
+published as a lower bound beside the renewal awards that could not be linked. Check with
+`node tools/build_procurement_oversight_indicators.mjs --check` and
+`node --test test/procurement_oversight_projection.test.mjs test/engine_site_helper_parity.test.mjs worker/test/procurement_oversight_capability.test.mjs`.
+
 The Meetings list at `/browse/meetings/` is a server-rendered document projected from one
 `meetings.browse@1` read over the committed shared meeting read model
 ([`site/meetings_capability_page.mjs`](site/meetings_capability_page.mjs)). The capability owns every

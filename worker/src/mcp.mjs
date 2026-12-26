@@ -66,6 +66,8 @@ import {
   executeMeetingsBrowse,
   MEETINGS_BROWSE_LIMITS,
 } from "../../capabilities/meetings.mjs";
+import { executeProcurementOversight, formatProcurementOversightText } from "../../capabilities/procurement_oversight.mjs";
+import { mcpProcurementOversightInput, workerProcurementOversight } from "./procurement_oversight.mjs";
 import { executeRulesBrowse, rulesBrowseProvider, RULES_BROWSE_LIMITS } from "../../capabilities/rules.mjs";
 import { executeExamsBrowse, examsBrowseProvider, EXAMS_BROWSE_LIMITS } from "../../capabilities/exams.mjs";
 import {
@@ -532,6 +534,14 @@ async function callTool(env, req, name, args, { federatedProvider = null } = {})
       }
       const result = await executeContractsAnalysis(workerProcurementContracts(env).analysis, input);
       return structuredResult(result, formatContractsAnalysisText(result));
+    }
+    case "get_procurement_oversight": {
+      try {
+        const result = await executeProcurementOversight(workerProcurementOversight(env), mcpProcurementOversightInput(args));
+        return structuredResult(result, formatProcurementOversightText(result));
+      } catch (error) {
+        return toolError(error?.message || "Procurement oversight request is invalid.");
+      }
     }
     case "get_person_or_organization": {
       const input = mcpPeopleGetInput(args);

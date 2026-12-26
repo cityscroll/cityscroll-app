@@ -148,6 +148,7 @@ import { handleSearch } from "./search.mjs";
 import { handleSemanticCandidates } from "./semantic_candidates.mjs";
 import { handleCitedPassages } from "./cited_retrieval.mjs";
 import { handleContract, handleContractsAnalysis, handleContractsBrowse } from "./contracts.mjs";
+import { handleProcurementOversight } from "./procurement_oversight.mjs";
 import "../../site/land_projects_attach.mjs";
 import { handleLandDecisionPath, handleLandProject, handleLandProjectsBrowse } from "./land_projects.mjs";
 import { startMorningZapOutcomes, withWorkerAcquisitionReceipt } from "./lib/worker_acquisition_runtime.mjs";
@@ -606,6 +607,7 @@ const worker = {
     if (pathname === "/contract") return handleContract(request, env);
     if (pathname === "/contracts") return handleContractsBrowse(request, env);
     if (pathname === "/contracts/analysis") return handleContractsAnalysis(request, env, { ctx });
+    if (pathname === "/procurement/oversight") return handleProcurementOversight(request, env);
     if (pathname === "/land-project") return handleLandProject(request, env);
     if (pathname === "/land-decision-path") return handleLandDecisionPath(request, env);
     if (pathname === "/land-projects") return handleLandProjectsBrowse(request, env);

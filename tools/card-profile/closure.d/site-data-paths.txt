@@ -27,6 +27,7 @@ site/data/non_council_outcome_sources/community_board_committees.json
 site/data/ontology_inventory_baseline.json
 site/data/people_examples.json
 site/data/performance-classification-manifest.v1.json
+site/data/procurement_oversight_indicators.json
 site/data/procurement_plan_index.json
 site/data/property_domain_observations.json
 site/data/regulatory_agenda.json

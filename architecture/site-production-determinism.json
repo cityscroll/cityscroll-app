@@ -630,6 +630,7 @@
     "site/procurement_method_group.mjs",
     "site/procurement_object_contract.mjs",
     "site/procurement_opportunity_window.mjs",
+    "site/procurement_oversight_projection.mjs",
     "site/procurement_payment_place_context.mjs",
     "site/procurement_phase_spine.mjs",
     "site/procurement_pin.mjs",

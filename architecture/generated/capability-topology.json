@@ -2102,6 +2102,120 @@
           ]
         }
       ]
+    },
+    {
+      "reference": "procurement.oversight.get@1",
+      "id": "procurement.oversight.get",
+      "version": "1.0.0",
+      "owner": "procurement",
+      "operation": "read",
+      "authority": {
+        "class": "public-read",
+        "sideEffect": "none",
+        "approval": "none"
+      },
+      "cost": {
+        "class": "bounded-static-read-model",
+        "machineFanOut": "one-materialized-model"
+      },
+      "input_schema": "cityscroll.capability.procurement_oversight_get.input.v1",
+      "output_schema": "cityscroll.capability.procurement_oversight_get.output.v1",
+      "bounds": {
+        "input": {
+          "indicatorMaximumLength": 64,
+          "maximumIndicators": 6,
+          "maximumResponseBytes": 57344
+        },
+        "output": {
+          "maximumIndicators": 6,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {},
+          "output": {
+            "availability": "complete",
+            "indicator": null,
+            "coverage": {
+              "returned": 6,
+              "population_basis": "full_population_receipt"
+            }
+          }
+        },
+        {
+          "input": {
+            "indicator": "vendor_exclusion_overlaps"
+          },
+          "output": {
+            "availability": "complete",
+            "indicator": "vendor_exclusion_overlaps",
+            "evidentiary_status": "candidate"
+          }
+        }
+      ],
+      "availability": [
+        "complete",
+        "unavailable"
+      ],
+      "provenance": {
+        "readModel": "site/data/procurement_oversight_indicators.json",
+        "identity": "indicator.id",
+        "sourceObservation": "indicator.source.receipt_schema and indicator.source.receipt_sha256, the content digest of the full-population receipt the summary was read from",
+        "coverage": "six declared indicators; the read model is accepted only when every summary reconciles with itself"
+      },
+      "freshness": {
+        "owner": "committed procurement oversight read model",
+        "projection": "freshness.as_of is the day the summaries were pinned; indicator.vintage names the fiscal years, reporting periods or register day each one measures"
+      },
+      "provider": {
+        "id": "worker-static.procurement-oversight.get",
+        "module": "worker/src/procurement_oversight.mjs",
+        "export": "workerProcurementOversight",
+        "store": "committed procurement oversight read model",
+        "readModel": "cityscroll.procurement_oversight_indicators.v1"
+      },
+      "adapters": [
+        {
+          "id": "worker-http.procurement-oversight@1",
+          "module": "worker/src/procurement_oversight.mjs",
+          "kind": "http-route",
+          "route": "GET /procurement/oversight",
+          "surface": "Procurement oversight indicators",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "bounded oversight indicators with evidentiary status, vintage and source digests"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "one headline sentence and scope note per indicator"
+            }
+          ]
+        },
+        {
+          "id": "mcp.get_procurement_oversight@1",
+          "module": "worker/src/mcp.mjs",
+          "kind": "mcp-tool",
+          "tool": "get_procurement_oversight",
+          "route": "POST /mcp",
+          "surface": "MCP",
+          "representations": [
+            {
+              "id": "json",
+              "mediaType": "application/json",
+              "projection": "bounded oversight indicators with evidentiary status, vintage and source digests"
+            },
+            {
+              "id": "text-summary",
+              "mediaType": "text/plain",
+              "projection": "one headline sentence and scope note per indicator"
+            }
+          ]
+        }
+      ]
     }
   ],
   "mcp": {
@@ -2619,6 +2733,57 @@
               "availability": "complete",
               "measure": "unique registered contracts",
               "drillThrough": "contract_sample and exact registered-population contracts.browse@1 continuation"
+            }
+          }
+        ],
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "store_access": "provider-only"
+      },
+      {
+        "name": "get_procurement_oversight",
+        "operation_class": "read",
+        "authority_class": "public_read",
+        "schema_reference": "procurement.oversight.get@1",
+        "capability_reference": "procurement.oversight.get@1",
+        "adapter_id": "mcp.get_procurement_oversight@1",
+        "contract_reference": null,
+        "pilot_exception": null,
+        "bounds": {
+          "input": {
+            "indicatorMaximumLength": 64,
+            "maximumIndicators": 6,
+            "maximumResponseBytes": 57344
+          },
+          "output": {
+            "maximumIndicators": 6,
+            "maximumBytes": 57344
+          }
+        },
+        "examples": [
+          {
+            "input": {},
+            "output": {
+              "availability": "complete",
+              "indicator": null,
+              "coverage": {
+                "returned": 6,
+                "population_basis": "full_population_receipt"
+              }
+            }
+          },
+          {
+            "input": {
+              "indicator": "vendor_exclusion_overlaps"
+            },
+            "output": {
+              "availability": "complete",
+              "indicator": "vendor_exclusion_overlaps",
+              "evidentiary_status": "candidate"
             }
           }
         ],

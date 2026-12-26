@@ -23,6 +23,8 @@ import { workerD1EntityDossier } from "../src/entity_dossier.mjs";
 import { workerD1NoticeSearch } from "../src/lib/notices.mjs";
 import { mcpCitedPassagesInput, mcpExamsBrowseInput, mcpFederatedSearchInput, mcpMeetingsBrowseInput, mcpNoticeGetInput, mcpNoticeSearchInput, mcpRulesBrowseInput, workerExamsBrowse, workerRulesBrowse } from "../src/mcp.mjs";
 import { mcpContractsAnalysisInput } from "../src/contracts.mjs";
+import { executeProcurementOversight } from "../../capabilities/procurement_oversight.mjs";
+import { mcpProcurementOversightInput, workerProcurementOversight } from "../src/procurement_oversight.mjs";
 import { workerNoticeGet } from "../src/notice.mjs";
 import { workerD1EntityRelationships } from "../src/public_relationship_graph.mjs";
 import { workerFederatedSearch } from "../src/search.mjs";
@@ -89,6 +91,13 @@ export const CAPABILITY_TOOL_CASES = Object.freeze([
     capabilityReference: "contracts.analysis@1",
     name: "analyze_contracts",
     arguments: Object.freeze({ group_by: "agency", measure: "count", limit: 10 }),
+  }),
+  // Answered from the committed oversight read model the Worker bundles, so the
+  // receipt's hash is the hash of the published answer.
+  Object.freeze({
+    capabilityReference: "procurement.oversight.get@1",
+    name: "get_procurement_oversight",
+    arguments: Object.freeze({ indicator: "vendor_exclusion_overlaps" }),
   }),
   Object.freeze({
     capabilityReference: "people.get@1",
@@ -427,6 +436,10 @@ export async function directCapabilityResults(env) {
   results.set("analyze_contracts", await executeContractsAnalysis(
     workerContractsAnalysis(env),
     mcpContractsAnalysisInput(analysisArgs),
+  ));
+  results.set("get_procurement_oversight", await executeProcurementOversight(
+    workerProcurementOversight(env),
+    mcpProcurementOversightInput(argsFor("get_procurement_oversight")),
   ));
   const peopleGetArgs = argsFor("get_person_or_organization");
   results.set("get_person_or_organization", await executePeopleGet(

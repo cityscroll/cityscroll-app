@@ -20,7 +20,8 @@
     "land.decision_path.get@1",
     "meetings.browse@1",
     "rules.browse@1",
-    "exams.browse@1"
+    "exams.browse@1",
+    "procurement.oversight.get@1"
   ],
   "tools": [
     {
@@ -2214,6 +2215,256 @@
             "availability": "complete",
             "measure": "unique registered contracts",
             "drillThrough": "contract_sample and exact registered-population contracts.browse@1 continuation"
+          }
+        }
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "store_access": "provider-only"
+    },
+    {
+      "name": "get_procurement_oversight",
+      "operation_class": "read",
+      "research_response": {
+        "maximum_bytes": 65536,
+        "byte_basis": "UTF-8 JSON tool result, including content and structuredContent",
+        "identifier_default": 10,
+        "identifier_maximum": 50,
+        "continuation": "Analysis: group.browse and filters.pagination. Other identifier arrays: counts and replay arguments in content, with identifier_offset/identifier_limit.",
+        "overflow": "An explicit tool error asks for a smaller page or narrower filters; civic facts are never silently removed."
+      },
+      "authority_class": "public_read",
+      "description": "Read six procurement oversight indicators, each measured over a whole published population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the PON control; sub-vendor reporting gaps, paid-to-date discrepancies and pass-through concentration; multi-year renewal chains, published as a lower bound with the renewals that could not be linked; capital project budget growth, schedule slippage and stale reporting periods; City vendor names on five exclusion and debarment registers, counted by tier and always as candidates; and Comptroller audit recommendations left unresolved, disagreed with or not addressed. Omit indicator for every headline; name one for its detail. Counts are whole numbers; dollar amounts and shares are exact decimal strings. Indicators describe population patterns, carry the source's scope note, and name no party.",
+      "schema_reference": "procurement.oversight.get@1",
+      "capability_reference": "procurement.oversight.get@1",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "indicator": {
+            "type": "string",
+            "enum": [
+              "purchase_order_threshold_bunching",
+              "sub_vendor_reporting",
+              "renewal_chains",
+              "capital_project_overruns",
+              "vendor_exclusion_overlaps",
+              "audit_recommendation_accountability"
+            ],
+            "description": "One indicator id, returned with its detail. Omit for the headline figures of all six."
+          },
+          "identifier_path": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "JSON Pointer to the identifier array named by a continuation."
+          },
+          "identifier_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Offset for identifier arrays only; use the returned continuation with unchanged result filters."
+          },
+          "identifier_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Maximum identifiers per array; counts and replay continuations accompany sampled arrays."
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability_reference",
+          "availability",
+          "indicator",
+          "indicators",
+          "coverage",
+          "freshness",
+          "error"
+        ],
+        "properties": {
+          "capability_reference": {
+            "type": "string",
+            "const": "procurement.oversight.get@1"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "unavailable"
+            ]
+          },
+          "indicator": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "purchase_order_threshold_bunching",
+              "sub_vendor_reporting",
+              "renewal_chains",
+              "capital_project_overruns",
+              "vendor_exclusion_overlaps",
+              "audit_recommendation_accountability",
+              null
+            ]
+          },
+          "indicators": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title",
+                "evidence",
+                "vintage",
+                "figures",
+                "source"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "purchase_order_threshold_bunching",
+                    "sub_vendor_reporting",
+                    "renewal_chains",
+                    "capital_project_overruns",
+                    "vendor_exclusion_overlaps",
+                    "audit_recommendation_accountability"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "basis",
+                    "classification",
+                    "evidentiary_status",
+                    "scope_note"
+                  ],
+                  "properties": {
+                    "basis": {
+                      "type": "string",
+                      "const": "full_population_receipt"
+                    },
+                    "classification": {
+                      "type": "string",
+                      "const": "measured"
+                    },
+                    "evidentiary_status": {
+                      "type": "string",
+                      "enum": [
+                        "screening_indicator",
+                        "candidate"
+                      ]
+                    },
+                    "scope_note": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "vintage": {
+                  "type": "object"
+                },
+                "figures": {
+                  "type": "object"
+                },
+                "detail": {
+                  "type": "object"
+                },
+                "source": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "publisher",
+                    "summary_schema",
+                    "receipt_schema",
+                    "receipt_sha256"
+                  ],
+                  "properties": {
+                    "publisher": {
+                      "type": "string"
+                    },
+                    "summary_schema": {
+                      "type": "string"
+                    },
+                    "receipt_schema": {
+                      "type": "string"
+                    },
+                    "receipt_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "coverage": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "freshness": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "bounds": {
+        "input": {
+          "indicatorMaximumLength": 64,
+          "maximumIndicators": 6,
+          "maximumResponseBytes": 57344
+        },
+        "output": {
+          "maximumIndicators": 6,
+          "maximumBytes": 57344
+        }
+      },
+      "examples": [
+        {
+          "input": {},
+          "output": {
+            "availability": "complete",
+            "indicator": null,
+            "coverage": {
+              "returned": 6,
+              "population_basis": "full_population_receipt"
+            }
+          }
+        },
+        {
+          "input": {
+            "indicator": "vendor_exclusion_overlaps"
+          },
+          "output": {
+            "availability": "complete",
+            "indicator": "vendor_exclusion_overlaps",
+            "evidentiary_status": "candidate"
           }
         }
       ],
