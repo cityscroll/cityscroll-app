@@ -74,7 +74,7 @@ test("real ZAP field case is present verbatim and leads with place/boundary/stag
   assert.equal(presentation.lead.boundary, "PP");
   assert.equal(presentation.lead.stage, "In Public Review");
   assert.ok(presentation.facts.brief && presentation.facts.brief.length > 40);
-  assert.equal(presentation.land_hash, "#land/2026X0362");
+  assert.equal(presentation.land_href, "/projects/2026X0362/");
   assert.ok(TaskFirst.officialFieldsIntact(example, presentation));
 });
 

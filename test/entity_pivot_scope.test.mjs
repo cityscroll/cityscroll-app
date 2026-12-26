@@ -43,7 +43,7 @@ test("typed entity refs fail closed and mint canonical document routes", () => {
   assert.equal(parseEntityRef("vendor:stem:CAM BA"), null);
 
   assert.equal(entityHref({ ref: CAMBA, label: "CAMBA" }), "/vendors/CAMBA/");
-  assert.equal(entityHref({ ref: TIMBALE, label: "Timbale Terrace" }), "#land/2022M0258");
+  assert.equal(entityHref({ ref: TIMBALE, label: "Timbale Terrace" }), "/projects/2022M0258/");
   assert.equal(
     entityHref({ ref: DSS, label: "Homeless Services" }, { tab: "forecast" }),
     "/agencies/homeless-services/?tab=forecast",
@@ -56,7 +56,7 @@ test("typed entity refs fail closed and mint canonical document routes", () => {
     "/officials/7801/?event=22526&notice=20260706036",
   );
   assert.equal(entityHref({ ref: "notice:1", label: "not an entity" }), "");
-  assert.deepEqual(entityFromHref("#land/2022M0258", "Timbale Terrace"), {
+  assert.deepEqual(entityFromHref("/projects/2022M0258/", "Timbale Terrace"), {
     ref: TIMBALE,
     label: "Timbale Terrace",
     options: { tab: "", eventId: "", noticeId: "" },

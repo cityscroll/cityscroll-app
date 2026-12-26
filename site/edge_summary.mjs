@@ -129,6 +129,7 @@ const VERIFIED_INTERNAL_ROUTES = [
   /^\/community-boards\/[A-Za-z0-9_%~-]+\/?(?:\?.*)?(?:#.*)?$/,
   /^#parcel-biography-(?:property|land|tax_lien|ll48|cofo)$/,
   /^#notice\/[A-Za-z0-9_%~-]+$/,
+  /^\/projects\/[A-Za-z0-9_%~-]+\/(?:\?.*)?$/,
   /^\/#land\/[A-Za-z0-9_%~-]+(?:\?.*)?$/,
   /^#land\/[A-Za-z0-9_%~-]+(?:\?.*)?$/,
 ];

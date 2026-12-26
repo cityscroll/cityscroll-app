@@ -10,6 +10,7 @@ import {
 } from "./report_target.mjs";
 import { landRegulatoryEffectForRow } from "./land_regulatory_effect.mjs";
 
+import { landProjectHref } from "./land_project_route.mjs";
 export const REPORT_CATEGORIES = Object.freeze([
   { value: "information_wrong", label: "Information is wrong" },
   { value: "connection_wrong", label: "Connection is wrong" },
@@ -332,7 +333,7 @@ export function buildProjectParcelRelationshipReportTarget(evidence = {}, item =
     return buildRelationshipReportTarget({
       object_type: "land_use_project",
       object_id: projectRef,
-      canonical_url: `/browse/zoning/#land/${encodeURIComponent(projectId)}`,
+      canonical_url: landProjectHref(projectId),
       object_label: projectLabel,
       anchor: `landuse:${projectId}#parcel:${bbl}`,
       relation_type: reportClean(item?.relation) || "sited_on_parcel",
@@ -695,7 +696,7 @@ export function buildLandRegulatoryEffectReportTarget(record = {}) {
     const target = buildReportTarget({
       object_type: "land_use_project",
       object_id: objectId,
-      canonical_url: `/browse/zoning/#land/${encodeURIComponent(projectId.replace(/^project:/, ""))}`,
+      canonical_url: landProjectHref(projectId.replace(/^project:/, "")),
       object_label: reportClean(record?.project_name || record?.title, 1_000) || `Land-use project ${projectId.replace(/^project:/, "")}`,
       claim_anchor: {
         anchor: `landuse:${projectId.replace(/^project:/, "")}#regulatory-effect`,

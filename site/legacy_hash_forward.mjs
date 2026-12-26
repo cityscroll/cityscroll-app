@@ -1,5 +1,6 @@
 import { migrateLegacyUrl } from "./route_migration.mjs";
 import { matchSpaHashRoute } from "./spa_hash_routes.mjs";
+import { legacyLandProjectHashId } from "./land_project_route.mjs";
 
 function isRootIngressPath(pathname) {
   const normalized = String(pathname || "").replace(/\/+$/, "") || "/";
@@ -22,8 +23,43 @@ export function legacyForwardTarget(value) {
   return mapped.migrated ? mapped.target : null;
 }
 
+// Documents where a retired `#land/<id>` fragment can still arrive: the root
+// ingress and the Land list, which once opened records in place.
+const LAND_PROJECT_FORWARD_PATHS = new Set(["/", "/index.html", "/browse/zoning"]);
+
+/** Query marker the project route reads to tell a forwarded retired address apart. */
+export const LAND_PROJECT_FORWARD_PARAM = "via";
+export const LAND_PROJECT_FORWARD_VALUE = "land-hash";
+
+/**
+ * Plan for a retired land-use project fragment. The browser replaces the
+ * address at once with the project record page; that route serves the record
+ * and drops the marker, and only for an id it cannot serve does it send the
+ * reader to the retained application (see `handleLandProject` in pages_edge).
+ */
+export function landProjectForward(locationObject = globalThis.location) {
+  if (!locationObject?.hash) return null;
+  const pathname = String(locationObject.pathname || "").replace(/\/+$/, "") || "/";
+  if (!LAND_PROJECT_FORWARD_PATHS.has(pathname)) return null;
+  const search = String(locationObject.search || "");
+  // The Land map keeps its selected project in the fragment.
+  if (new URLSearchParams(search).get("view") === "map") return null;
+  const id = legacyLandProjectHashId(locationObject.hash);
+  if (!id) return null;
+  const record = legacyForwardTarget(`https://cityscroll.org/${search}${locationObject.hash}`);
+  if (!record) return null;
+  const url = new URL(record, "https://cityscroll.org");
+  url.searchParams.set(LAND_PROJECT_FORWARD_PARAM, LAND_PROJECT_FORWARD_VALUE);
+  return { id, record, target: `${url.pathname}${url.search}` };
+}
+
 export function forwardLegacyFragment(locationObject = globalThis.location) {
   if (!locationObject?.hash) return false;
+  const landProject = landProjectForward(locationObject);
+  if (landProject) {
+    locationObject.replace(landProject.target);
+    return true;
+  }
   // Legacy fragments are translated once at the root ingress. Canonical
   // documents own their own fragments and never re-enter the compatibility
   // runtime.

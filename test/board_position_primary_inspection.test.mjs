@@ -65,11 +65,11 @@ test("primary inspection keeps the static fallback and explicit full-record link
   const titleLink = row.match(/<a class="ui-constellation-link board-land-position-link"[^>]*>[\s\S]*?<\/a>/)?.[0];
   const primary = row.match(/<button class="board-land-position-inspect"[^>]*>[\s\S]*?<\/button>/)?.[0];
   const fullRecord = row.match(/<a class="ui-constellation-link board-land-position-full-record"[^>]*>[\s\S]*?<\/a>/)?.[0];
-  assert.match(titleLink, new RegExp(`href="/browse/zoning/#land/${KENT}"`));
+  assert.match(titleLink, new RegExp(`href="/projects/${KENT}/"`));
   assert.match(primary, /type="button"/);
   assert.match(primary, new RegExp(`aria-label="Inspect the position recorded on ${escapeRegex(PRIMARY.project_name)}"`));
   assert.match(primary, new RegExp(`<strong[^>]*>${escapeRegex(PRIMARY.project_name)}</strong>`));
-  assert.match(fullRecord, new RegExp(`href="/browse/zoning/#land/${KENT}"`));
+  assert.match(fullRecord, new RegExp(`href="/projects/${KENT}/"`));
   assert.match(fullRecord, />Open this project<\/a>/);
   assert.equal((row.match(/<button/g) || []).length, 1);
   assert.doesNotMatch(titleLink, /<button/);
@@ -129,7 +129,7 @@ test("the primary board's records remain distinct and recommendation tallies nev
   // One application can carry two recorded positions. They stay separate
   // records and open the same project route.
   assert.equal(new Set(positions.map((row) => `${row.source_record_id}|${row.project_id}`)).size, positions.length);
-  assert.ok(positions.every((row) => row.href.endsWith(`/${row.project_id}`)));
+  assert.ok(positions.every((row) => row.href === `/projects/${row.project_id}/`));
   assert.equal(new Set(positions.map((row) => row.source_record_id)).size, positions.length);
   assert.deepEqual(positions.map((row) => [
     row.recorded_on,

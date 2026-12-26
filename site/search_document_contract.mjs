@@ -92,6 +92,7 @@ const SAFE_ROUTE_ROOTS = Object.freeze([
   "/parcels/",
   "/people/",
   "/procurements/",
+  "/projects/",
   "/consultations/",
   "/administrative-code/",
   "/vendors/",

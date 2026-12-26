@@ -35,6 +35,7 @@ import {
   civicInstitutionPartyFor,
 } from "./civic_institution_party_spellings.mjs";
 
+import { landProjectHref } from "./land_project_route.mjs";
 export {
   BOROUGH_BOARD_NOTICE_ID,
   NYCEDC_CANONICAL_ID,
@@ -116,7 +117,7 @@ function rowList(single, many) {
 }
 
 function projectHref(projectId) {
-  return `/browse/zoning/#land/${encodeURIComponent(projectId)}`;
+  return landProjectHref(projectId);
 }
 
 /**

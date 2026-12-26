@@ -90,8 +90,8 @@ function normalizeReportTargetForFeedback(value) {
     && target.object_id.startsWith("procurement:contract:")
     && target.canonical_url.startsWith("/procurements/");
   const isLandProject = target.object_type === "land_use_project"
-    && /^project:[A-Za-z0-9][A-Za-z0-9_-]{2,24}$/.test(target.object_id)
-    && target.canonical_url.startsWith("/browse/zoning/#land/");
+    && /^project:[A-Za-z0-9][A-Za-z0-9_-]{2,31}$/.test(target.object_id)
+    && (target.canonical_url.startsWith("/projects/") || target.canonical_url.startsWith("/browse/zoning/#land/"));
   const isEntity = target.object_type === "entity"
     && isPublicEntityRef(target.object_id)
     && isEntityProfileHref(target.object_id, target.canonical_url);

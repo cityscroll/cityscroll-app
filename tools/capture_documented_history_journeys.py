@@ -237,6 +237,14 @@ def screenshot_receipt(page, capture_id: str, screenshot_dir: Path | None) -> di
     return {"local_path": str(path), "sha256": sha256_bytes(path.read_bytes())}
 
 
+def retired_land_record_path(url) -> str | None:
+    """Record page a retired Land list `#land/<id>` address forwards to, if any."""
+    match = re.fullmatch(r"land/([A-Za-z0-9][A-Za-z0-9_-]{3,31})", url.fragment or "")
+    if url.path.rstrip("/") not in {"", "/browse/zoning"} or not match:
+        return None
+    return f"/projects/{match.group(1)}/"
+
+
 def activate_link(
     page,
     link,
@@ -307,7 +315,7 @@ def activate_link(
     if same_origin:
         assert departed, f"same-origin link did not load {expected}"
         assert (destination_url.hostname or "").lower() == initial_host
-        assert destination_url.path == expected_url.path
+        assert destination_url.path in {expected_url.path, retired_land_record_path(expected_url)}
     if fixture and expected_url.hostname not in {"127.0.0.1", "localhost"}:
         assert page.get_by_role("heading", name="Official source").is_visible()
     return destination, departed

@@ -234,12 +234,9 @@ describe("near_you_land_handoff", () => {
     assert.deepEqual(decodeGeoParams(resultsHref), [ANCHORS.si0105]);
     assert.match(resultsHref, /status=all/);
     assert.match(resultsHref, /stage=any/);
-    // Bare id keeps the legacy document-hash form; scope-aware calls carry geo.
-    assert.equal(recordHref, `/browse/zoning/#land/${ANCHORS.fdny}`);
-    const continuityRecordHref = nearYouLandRecordHref(ANCHORS.fdny, { scope });
-    assert.match(continuityRecordHref, /^\/browse\/zoning\/\?/);
-    assert.deepEqual(decodeGeoParams(continuityRecordHref), [ANCHORS.si0105]);
-    assert.match(continuityRecordHref, new RegExp(`#land/${ANCHORS.fdny}`));
+    // A project opens its own record page; place context stays on the list addresses.
+    assert.equal(recordHref, `/projects/${ANCHORS.fdny}/`);
+    assert.equal(nearYouLandRecordHref(ANCHORS.fdny, { scope }), recordHref);
     assert.match(returnHref, /^\/near-you\/\?/);
     assert.match(returnHref, /lens=land/);
     assert.deepEqual(
@@ -305,7 +302,7 @@ describe("near_you_land_handoff", () => {
     assert.equal(kept.status, "selected");
     assert.equal(kept.project_id, ANCHORS.fdny);
     assert.equal(kept.record_href, nearYouLandRecordHref(ANCHORS.fdny, { scope }));
-    assert.deepEqual(decodeGeoParams(kept.record_href), [ANCHORS.si0105]);
+    assert.equal(kept.record_href, `/projects/${ANCHORS.fdny}/`);
 
     const withoutFdny = ids.filter((id) => id !== ANCHORS.fdny);
     const cleared = resolveNearYouLandSelection({
@@ -393,11 +390,7 @@ describe("near_you_land_handoff", () => {
     const fdny = (view.results?.records || []).find((row) => row.id === ANCHORS.fdny);
     assert.ok(fdny, `${ANCHORS.si0105} land results must include ${ANCHORS.fdny}`);
     assert.equal(fdny.route, nearYouLandRecordHref(ANCHORS.fdny, { scope: landScope }));
-    assert.match(
-      fdny.route,
-      new RegExp(`geo=${encodeURIComponent(ANCHORS.si0105).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}|#land/${ANCHORS.fdny}`),
-    );
-    assert.deepEqual(decodeGeoParams(fdny.route), [ANCHORS.si0105]);
+    assert.equal(fdny.route, `/projects/${ANCHORS.fdny}/`);
     assert.equal(affordanceActionRole({ href: fdny.route }), AFFORDANCE_ACTION_ROLES.navigate);
     assert.equal(affordanceActionRole({ href: view.browseHref }), AFFORDANCE_ACTION_ROLES.navigate);
 
@@ -409,7 +402,7 @@ describe("near_you_land_handoff", () => {
     const deferred = renderNearYouDeferredBody(view);
     // Inspect remains a button; Land results and full-record destinations are real anchors.
     assert.match(deferred, /<button[^>]*class="[^"]*near-record-inspect/);
-    assert.match(deferred, new RegExp(`href="/browse/zoning/\\?[^"]*#land/${ANCHORS.fdny}"`));
+    assert.match(deferred, new RegExp(`href="/projects/${ANCHORS.fdny}/"`));
     assert.match(body, /<a[^>]*href="\/browse\/zoning\/\?/);
 
     const packet = buildNearYouLandHandoff({

@@ -16,5 +16,5 @@ test("list entity mentions use constellation links only for typed routable ident
   assert.doesNotMatch(unknown, /href=/);
 
   const project = listEntityMentionHTML({ kind: "project", value: "2024Q0135", label: "Willets Point", escape });
-  assert.match(project, /href="#land\/2024Q0135"/);
+  assert.match(project, /href="\/projects\/2024Q0135\/"/);
 });

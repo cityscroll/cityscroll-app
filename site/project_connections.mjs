@@ -24,6 +24,7 @@ import {
   materializeExactNoticeProjectEdge,
 } from "./land_project_decision_relations.mjs";
 
+import { landProjectHref } from "./land_project_route.mjs";
 export const PROJECT_CONNECTION_GROUPS = Object.freeze([
   { id: "applicant", relation: "applicant_agency", surface: "land" },
   { id: "parcels", relation: "sited_on_parcel", surface: "land" },
@@ -392,7 +393,7 @@ export function buildProjectConnectionEvidence({
           object_ref: `project:${id}:decision:${clean(item.id, 120) || index}`,
           title: `${clean(item.representing) || "Project review"} — ${clean(project?.project_name) || id}`,
           event_date: calendarWhen,
-          canonical_url: `https://cityscroll.org/#land/${encodeURIComponent(id)}`,
+          canonical_url: `https://cityscroll.org${landProjectHref(id)}`,
           source: {
             system: "zap-api-outcomes",
             record_id: clean(item.id, 120) || `${id}:decision:${index}`,

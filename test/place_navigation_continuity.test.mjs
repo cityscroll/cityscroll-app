@@ -108,8 +108,8 @@ describe("place_navigation_continuity", () => {
       placeMembership: membership,
     });
     assert.equal(handoff.selection.status, "selected");
-    assert.match(handoff.record_href, new RegExp(`geo=${encodeURIComponent(ANCHORS.si0105).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
-    assert.match(handoff.record_href, new RegExp(`#land/${ANCHORS.fdny}`));
+    // The record link opens the project's own page; place context stays on the list addresses.
+    assert.equal(handoff.record_href, `/projects/${ANCHORS.fdny}/`);
 
     const journey = placeNavigationSi0105BoardJourney({
       view: "map",

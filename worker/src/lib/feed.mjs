@@ -12,6 +12,7 @@ import {
   deduplicateCalendarOccurrences,
 } from "../../../site/calendar_occurrence.mjs";
 
+import { landProjectHref } from "../../../site/land_project_route.mjs";
 const esc = (s) => String(s == null ? "" : s).replace(/[<>&"']/g, (c) => ({
   "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;",
 }[c]));
@@ -170,7 +171,7 @@ export function feedItems(kind, rows) {
       const date = r.hearing_at || r.hearing_date || null;
       return {
         id,
-        url: r.portal_url || `https://cityscroll.org/browse/zoning/#land/${encodeURIComponent(id)}`,
+        url: r.portal_url || `https://cityscroll.org${landProjectHref(id)}`,
         title: `Public hearing — ${r.project_name || id}`,
         date,
         summary: [r.representing, r.venue_address || r.hearing_location_raw, r.livestream_url ? "Online" : ""]

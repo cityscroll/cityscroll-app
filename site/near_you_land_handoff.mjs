@@ -19,10 +19,6 @@ import {
 } from "./land_filter_parity.mjs";
 import { landProjectPath } from "./land_project_route.mjs";
 import { nextLandMapSelection } from "./land_map_selection.mjs";
-import {
-  placeNavigationLandDetailHref,
-  placeNavigationStateFromParts,
-} from "./place_navigation_continuity.mjs";
 import { filterLandSnapshot } from "./resident_snapshot_queries.mjs";
 import {
   geographyKeysFromScope,
@@ -129,29 +125,13 @@ export function nearYouLandResultsHref(input = {}, { base = NEAR_YOU_LAND_RESULT
 }
 
 /**
- * Full-record destination for one project id.
- *
- * When a Near You / Land filter state (or scope) is supplied, the href carries
- * allowlisted geography and facet query params beside `#land/{id}` so Back and
- * copied links restore the same place context.
+ * Full-record destination for one project id: the project's own record page.
+ * Place context stays with the Near You and Land list addresses; the record
+ * page is the same for every reader. The second argument is accepted for
+ * existing callers and does not change the address.
  */
-export function nearYouLandRecordHref(projectId, input = null) {
-  const bare = landProjectPath(projectId);
-  if (!bare) return null;
-  if (!input || typeof input !== "object") return bare;
-  const filter = input.landFilter
-    || input.state
-    || (input.scope ? landFilterStateFromNearYouScope(input.scope) : null);
-  if (!filter && !input.geographies && input.view == null && !input.boundaries) return bare;
-  const continuity = placeNavigationStateFromParts({
-    landFilter: filter || landFilterStateFromRouteParams(new URLSearchParams()),
-    geographies: input.geographies || null,
-    projectId,
-    view: input.view ?? filter?.view ?? null,
-    boundaries: input.boundaries || null,
-    surface: "land",
-  });
-  return placeNavigationLandDetailHref(continuity) || bare;
+export function nearYouLandRecordHref(projectId, _input = null) {
+  return landProjectPath(projectId);
 }
 
 /** Near You return path for the same geography and land lens. */
@@ -343,7 +323,7 @@ export function nearYouLandHandoffFindings(input = {}) {
   }
 
   if (recordHref) {
-    const match = String(recordHref).match(/\/browse\/zoning\/(?:\?[^#]*)?#land\/([^/?#]+)/);
+    const match = String(recordHref).match(/^\/projects\/([^/?#]+)\/$/);
     if (!match) {
       findings.push("record_href_not_land_project");
     } else {

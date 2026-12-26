@@ -31,6 +31,7 @@ import { resolveAgencyIdentity } from "./agency_identity.mjs";
 import { readerLabel } from "./reader_surface_labels.mjs";
 import { residentOfficialSource } from "./provenance_disclosure.mjs";
 
+import { landProjectHref } from "./land_project_route.mjs";
 export const PUBLIC_ASSERTION_GRAPH_SCHEMA = "cityscroll.public_assertion_graph.v1";
 export const ASSERTION_INSPECTOR_SCHEMA = "cityscroll.assertion_inspector.v1";
 
@@ -87,7 +88,7 @@ function objectDescriptor(ref, bundle = {}) {
       ref: value,
       kind: "project",
       label: `Land-use project ${parsed.id}`,
-      href: `/browse/zoning/#land/${encodeURIComponent(parsed.id)}`,
+      href: landProjectHref(parsed.id),
     };
   }
   if (parsed.kind === "agency") {

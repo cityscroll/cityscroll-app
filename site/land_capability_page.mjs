@@ -7,6 +7,7 @@ import { LAND_PROJECTS_BROWSE_CAPABILITY_REFERENCE, LAND_PROJECTS_BROWSE_LIMITS 
 import { serializeCapabilityXml } from "../capabilities/semantic_view_projection.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 
+import { landProjectHref } from "./land_project_route.mjs";
 export const LAND_PAGE_SCHEMA = "cityscroll.land_capability_page.v1";
 export const LAND_PAGE_ROUTE = "/browse/zoning/";
 export const LAND_PAGE_CAPABILITY = LAND_PROJECTS_BROWSE_CAPABILITY_REFERENCE;
@@ -200,7 +201,7 @@ function renderChips(state) {
 function renderRow(project) {
   const id = clean(project.project_id, 40);
   const name = clean(project.project_name, 200) || id;
-  const href = `/browse/zoning/#land/${encodeURIComponent(id)}`;
+  const href = landProjectHref(id);
   const meta = [
     project.primary_applicant ? clean(project.primary_applicant, 120) : "",
     project.borough ? clean(project.borough, 40) : "",

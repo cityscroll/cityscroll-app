@@ -84,7 +84,7 @@ test("each worked path opens a real record and hands the reader on to the guide"
   const award = demoUrl("graph-walk-agency-vendor-award");
   const notice = demoUrl("notice-sanitation-connected-mandate");
   const land = landProjectPath("2022M0258");
-  assert.equal(land, "/browse/zoning/#land/2022M0258");
+  assert.equal(land, "/projects/2022M0258/");
 
   for (const href of [award, notice, land.replace(/^\//, "")]) {
     assert.ok(PAGE.includes(`href="${href}"`), `the page does not open ${href}`);

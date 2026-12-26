@@ -1,5 +1,6 @@
 import { createCalendarOccurrence } from "./calendar_occurrence.mjs";
 
+import { landProjectHref } from "./land_project_route.mjs";
 const ZONING_ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const DISTRICT = /^(?:[1-9]|[1-4]\d|5[01])$/;
 const COMMUNITY_DISTRICT = /^(?:M|X|K|Q|R)\d{2}$/i;
@@ -149,7 +150,7 @@ export function zoningHearingCalendarOccurrence(row, { scope_ref = "land:hearing
   const location = clean(row.venue_address || row.hearing_location_raw)
     || (row.livestream_url ? `Online — ${row.livestream_url}` : null);
   const canonicalUrl = clean(row.portal_url)
-    || `https://cityscroll.org/browse/zoning/#land/${encodeURIComponent(projectId)}`;
+    || `https://cityscroll.org${landProjectHref(projectId)}`;
   return createCalendarOccurrence({
     uid: `land-hearing:${stableToken(hearingKey(row))}`,
     scope_ref,
