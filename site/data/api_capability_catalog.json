@@ -1420,7 +1420,6 @@
           "denominator",
           "population",
           "coverage",
-          "registration_timing",
           "contract_detail",
           "filters",
           "freshness",

@@ -107,7 +107,7 @@ export const CONTRACTS_ANALYSIS_CAPABILITY = deepFreeze({
     schema: "cityscroll.capability.contracts_analysis.output.v1",
     fields: [
       "capability_reference", "availability", "group_by", "measure", "groups",
-      "denominator", "population", "coverage", "registration_timing", "contract_detail", "filters",
+      "denominator", "population", "coverage", "contract_detail", "filters",
       "freshness", "error",
     ],
     filterDiscovery: "filters.discovery publishes accepted agency labels, suggestions for unrecognized labels, and registration fiscal-year semantics independently of the selected result population",
@@ -306,30 +306,30 @@ function assertRegistrationTimingBucket(bucket, label) {
       || !Number.isInteger(bucket.over_90_days_count) || bucket.over_90_days_count < 0
       || !Number.isInteger(bucket.over_365_days_count) || bucket.over_365_days_count < 0
       || !Number.isInteger(bucket.over_730_days_count) || bucket.over_730_days_count < 0) {
-    throw new TypeError(`Contracts analysis registration_timing.${label} is incomplete`);
+    throw new TypeError(`Contracts analysis population.registration_timing.${label} is incomplete`);
   }
   if (bucket.over_730_days_count > bucket.over_365_days_count
       || bucket.over_365_days_count > bucket.over_90_days_count
       || bucket.over_90_days_count > bucket.over_30_days_count
       || bucket.over_30_days_count > bucket.after_start_count
       || bucket.after_start_count > bucket.eligible_contract_count) {
-    throw new TypeError(`Contracts analysis registration_timing.${label} lag thresholds are inconsistent`);
+    throw new TypeError(`Contracts analysis population.registration_timing.${label} lag thresholds are inconsistent`);
   }
 }
 
 function assertRegistrationTiming(result) {
-  if (result.registration_timing === undefined) return;
-  const timing = result.registration_timing;
+  const timing = result.population?.registration_timing;
+  if (timing === undefined) return;
   if (!timing || typeof timing !== "object" || Array.isArray(timing)
       || !Number.isInteger(timing.total_contract_count) || timing.total_contract_count < 0
       || !Number.isInteger(timing.withheld_contract_count) || timing.withheld_contract_count < 0
       || !timing.all_eligible || !timing.strata || typeof timing.strata !== "object"
       || typeof timing.controls_note !== "string" || !timing.controls_note) {
-    throw new TypeError("Contracts analysis registration_timing is incomplete");
+    throw new TypeError("Contracts analysis population.registration_timing is incomplete");
   }
   assertRegistrationTimingBucket(timing.all_eligible, "all_eligible");
   if (timing.all_eligible.eligible_contract_count + timing.withheld_contract_count !== timing.total_contract_count) {
-    throw new TypeError("Contracts analysis registration_timing eligible and withheld counts disagree");
+    throw new TypeError("Contracts analysis population.registration_timing eligible and withheld counts disagree");
   }
   let strataEligible = 0;
   for (const name of ["standard_prime", "discretionary_or_mandated", "master_agreement_order", "renewal_or_extension"]) {
@@ -337,7 +337,7 @@ function assertRegistrationTiming(result) {
     strataEligible += timing.strata[name].eligible_contract_count;
   }
   if (strataEligible !== timing.all_eligible.eligible_contract_count) {
-    throw new TypeError("Contracts analysis registration_timing strata do not partition all_eligible");
+    throw new TypeError("Contracts analysis population.registration_timing strata do not partition all_eligible");
   }
 }
 

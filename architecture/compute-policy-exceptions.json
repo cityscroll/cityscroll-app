@@ -2427,7 +2427,169 @@
       },
       "evidence_digest": "7a4c556ad9494e0bc4ad5473a27b9ede70de461efd4f8e549a94e57edc1bf42d",
       "expires_at": "2027-12-31",
-      "code_digest": "004329e7032339c012c0e8b8a0ff6a1befff77357094cbfddc598af475553db8"
+      "code_digest": "e2c75f258fad42ea32bc2a106c6bb114b6f5632c9356454c99c0cc442c42f503"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/analytical_projection.mjs",
+      "symbol": "registrationLagStratification",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 30450,
+        "unit": "registered-contract rows in the selected Contracts analysis population"
+      },
+      "budget": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "rationale": "Registration-lag stratification reconciles the selected cohort once, buckets eligible rows by control stratum and document code, and counts threshold crossings per bucket. Every pass is linear in the selected population except the sort over the handful of distinct document codes. Seven runs over 30450 synthetic rows measured a 41.152 ms median, under a 100 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Seven timed runs after one warm-up over 30450 synthetic registered-contract rows (deterministic award methods, document codes, versions, and start/registration dates, including missing start dates).",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d9dec48a69e86a96734b8bdf7dc7d7da72a3c0144bcdfab4be18a22f6e363860",
+          "revisions": {
+            "base": "339f36d0dffceef09ae6e00313fd5ed583f882b8",
+            "node": "v26.15.1"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 107.474,
+            "unit": "MiB heap growth"
+          },
+          "samples": [
+            44.347,
+            40.307,
+            41.308,
+            41.498,
+            41.152,
+            40.007,
+            39.475
+          ],
+          "median": 41.152
+        }
+      },
+      "evidence_digest": "b750a2496ce99802dce658053dab0d3c3c8601f49e71118384c6f586035f6020",
+      "expires_at": "2027-12-31",
+      "recheck_trigger": {
+        "metric": "registered contract input rows",
+        "threshold": 30450,
+        "action": "Repeat the benchmark when the input exceeds the measured row count."
+      },
+      "code_digest": "75675095387bb16bbcfb4964cad6779b388879443c6001a0ba16cff1d7608df0"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/contracts_analysis_projection.mjs",
+      "symbol": "analyzeContractsProjection",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 30450,
+        "unit": "registered-contract rows in the selected Contracts analysis population"
+      },
+      "budget": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "rationale": "Contracts analysis groups the filtered registered-contract population and now adds the registration-lag stratification over the same rows. Seven full calls over 30450 synthetic rows measured a 85.301 ms median, under a 200 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Seven timed runs after one warm-up over 30450 synthetic registered-contract rows (deterministic award methods, document codes, versions, and start/registration dates, including missing start dates).",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d9dec48a69e86a96734b8bdf7dc7d7da72a3c0144bcdfab4be18a22f6e363860",
+          "revisions": {
+            "base": "339f36d0dffceef09ae6e00313fd5ed583f882b8",
+            "node": "v26.15.1"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 107.474,
+            "unit": "MiB heap growth"
+          },
+          "samples": [
+            87.624,
+            85.301,
+            85.028,
+            84.184,
+            84.013,
+            86.576,
+            85.744
+          ],
+          "median": 85.301
+        }
+      },
+      "evidence_digest": "e3ce57dcdf97c2161cfd8b9f0cc984d6aadeec8429f677d86847dc55cadf21e7",
+      "expires_at": "2027-12-31",
+      "recheck_trigger": {
+        "metric": "registered contract input rows",
+        "threshold": 30450,
+        "action": "Repeat the benchmark when the input exceeds the measured row count."
+      },
+      "code_digest": "687944987d6df51e307d7489ae5f06da36f938052ba7f9b618e8de7e41b21c01"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "site/contracts_analysis_projection.mjs",
+      "symbol": "<module>",
+      "owner": "procurement-records",
+      "input_scale": {
+        "max_rows": 30450,
+        "unit": "registered-contract rows in the selected Contracts analysis population"
+      },
+      "budget": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "rationale": "Module scope only imports the registration-lag stratification helper; no work runs at import. Its only heavy path is analyzeContractsProjection, measured here: seven full calls over 30450 synthetic rows at a 85.301 ms median, under a 200 ms budget.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "sampling": "Seven timed runs after one warm-up over 30450 synthetic registered-contract rows (deterministic award methods, document codes, versions, and start/registration dates, including missing start dates).",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d9dec48a69e86a96734b8bdf7dc7d7da72a3c0144bcdfab4be18a22f6e363860",
+          "revisions": {
+            "base": "339f36d0dffceef09ae6e00313fd5ed583f882b8",
+            "node": "v26.15.1"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 107.474,
+            "unit": "MiB heap growth"
+          },
+          "samples": [
+            87.624,
+            85.301,
+            85.028,
+            84.184,
+            84.013,
+            86.576,
+            85.744
+          ],
+          "median": 85.301
+        }
+      },
+      "evidence_digest": "e3ce57dcdf97c2161cfd8b9f0cc984d6aadeec8429f677d86847dc55cadf21e7",
+      "expires_at": "2027-12-31",
+      "recheck_trigger": {
+        "metric": "registered contract input rows",
+        "threshold": 30450,
+        "action": "Repeat the benchmark when the input exceeds the measured row count."
+      },
+      "code_digest": "bd3e4c230f5c7241993de500f491838809456744707fdcbae2ea1a7782ef49a8"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -2472,7 +2634,7 @@
       },
       "evidence_digest": "8e1d8d091067f86f4ad82b12c734873bea868a1b6660006ff81f28e5c5a39842",
       "expires_at": "2027-12-31",
-      "code_digest": "6b5b47e8b6e5284d6a1dfbc17f55949ef6ca00a43f382e48bdaca68746333d23"
+      "code_digest": "b5b034397ed01c4f7377a2e53737127ed0a305a45194e7a28774eac29ed6badf"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -4250,7 +4412,7 @@
         }
       },
       "evidence_digest": "c08d1746e243b75dbd6e106feb3769b9dc636f336d0043e59008294816538dc5",
-      "code_digest": "f91ec3a7b83f43b13c5bb1b91c610d563f7cfe7c9f9f8d5f671ab7164d52c14f",
+      "code_digest": "ed000c09fac04f8a831f98a97e6dec366c27a979b2396ce4be79b1eb63df6334",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -5282,7 +5444,7 @@
         "threshold": 30450,
         "action": "Repeat the benchmark when the input exceeds the measured row count."
       },
-      "code_digest": "57d6e07b3939ae87d6b882197d503a8bafe725c56008f3c5e758a0093c3f7ecd"
+      "code_digest": "a467d173d6d8c6dc05df7a1fb1568da3edec11116cc03a27bfbe5d490d8a4a1c"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -8324,7 +8486,7 @@
         }
       },
       "evidence_digest": "b035a77f979f7772b4d9761163d4f5e463745e7ef7d554bbfc450fab3d6d1c6a",
-      "code_digest": "bf79e1e3e19dea0f56377794a3ca9c36a72a139ac7bd1452c387402d021777cb",
+      "code_digest": "dc14e3b0f6ae5f7f63667562b8f83d5fa5af1fff2f45dee009814b695b532457",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
@@ -8370,7 +8532,7 @@
         }
       },
       "evidence_digest": "e5513e46807e852471b23dfb80fcdfe5e864269735db5e6069cddf13169e8971",
-      "code_digest": "d8fe284942e0c2e50cd94696c6ce4d443bc5f896284d75d2ad7cc88a337416ab",
+      "code_digest": "dea0a81f8f291219b174aefd95d031f21f071c0aa808b6cf4660c4a2658ee2aa",
       "recheck_trigger": {
         "metric": "first-class registry artifact count",
         "threshold": 80,
