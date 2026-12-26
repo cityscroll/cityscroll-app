@@ -1598,14 +1598,23 @@ function budgetRequestBoroughOf(boardId) {
  * is listed after the groups, never assigned to one.
  */
 function budgetRequestBoroughGroupsMarkup(boards, t, lang) {
-  const groups = BUDGET_REQUEST_BOROUGHS.map(([slug, name]) => ({
-    slug,
-    name,
-    boards: boards.filter((board) => budgetRequestBoroughOf(board.board_id)?.[0] === slug),
-  })).filter((group) => group.boards.length);
-  const loose = boards.filter((board) => !budgetRequestBoroughOf(board.board_id));
+  const bySlug = new Map(BUDGET_REQUEST_BOROUGHS.map(([slug, name]) => [slug, { slug, name, boards: [], markup: "", requests: 0 }]));
+  let looseMarkup = "";
+  for (const board of boards) {
+    const borough = budgetRequestBoroughOf(board.board_id);
+    const group = borough ? bySlug.get(borough[0]) : null;
+    const markup = budgetRequestBoardMarkup(board, t, lang);
+    if (!group) {
+      looseMarkup += markup;
+      continue;
+    }
+    group.boards.push(board);
+    group.markup += markup;
+    group.requests += board.request_count;
+  }
+  const groups = [...bySlug.values()].filter((group) => group.boards.length);
   const groupMarkup = groups.map((group) => {
-    const requests = group.boards.reduce((sum, board) => sum + board.request_count, 0);
+    const requests = group.requests;
     const boardText = group.boards.length === 1
       ? t("abr_borough_boards_one")
       : t("abr_borough_boards", { count: budgetRequestFormatCount(group.boards.length, lang) });
@@ -1616,10 +1625,10 @@ function budgetRequestBoroughGroupsMarkup(boards, t, lang) {
       + ` data-request-count="${budgetRequestEsc(String(requests))}">`
       + `<summary><span class="agency-budget-requests-borough-name" lang="en" dir="ltr">${budgetRequestEsc(group.name)}</span>`
       + ` <span class="agency-budget-requests-borough-count">${budgetRequestEsc(requestText)} · ${budgetRequestEsc(boardText)}</span></summary>`
-      + group.boards.map((board) => budgetRequestBoardMarkup(board, t, lang)).join("")
+      + group.markup
       + `</details>`;
   }).join("");
-  return groupMarkup + loose.map((board) => budgetRequestBoardMarkup(board, t, lang)).join("");
+  return groupMarkup + looseMarkup;
 }
 
 /**

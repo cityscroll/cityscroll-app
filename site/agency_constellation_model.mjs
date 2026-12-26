@@ -999,11 +999,16 @@ export function buildAgencyEdgeSummary(viewOrCategories, options = {}) {
 
 // The earliest published due date on or after the record date. A row with no
 // published due date is skipped, never guessed.
+function isoDayPrefix(value) {
+  const day = String(value ?? "").slice(0, 10);
+  return day.length === 10 && day[4] === "-" && day[7] === "-" ? day : "";
+}
+
 function nextPublishedClose(rows, asOf) {
-  const floor = String(asOf ?? "").match(/\d{4}-\d{2}-\d{2}/)?.[0] || "";
+  const floor = isoDayPrefix(asOf);
   let best = null;
   for (const row of Array.isArray(rows) ? rows : []) {
-    const day = String(row?.due_date ?? "").match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+    const day = isoDayPrefix(row?.due_date);
     if (!day || (floor && day < floor)) continue;
     if (!best || day < best) best = day;
   }
