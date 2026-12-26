@@ -306,15 +306,12 @@ export async function showNotice(id, watch){
   });
   const noticeFootTools = renderNoticeClientActionRegions(r, link, {
         resolveAgencyIdentity,
-        officialSourceLink,
         // App helpers are published on globalThis by their owning modules; read
         // them explicitly so this ESM module does not throw on free bindings.
         qrButtonHTML: globalThis.qrButtonHTML,
         pinBtn: globalThis.pinBtn,
-        REQ_URL: globalThis.REQ_URL,
         cleanText: globalThis.cleanText,
         fdate: globalThis.fdate,
-        escape: globalThis.taskEsc,
         translate: globalThis.t,
       });
   // Replace once with the shared quiet hierarchy. Named tools/enrichment regions

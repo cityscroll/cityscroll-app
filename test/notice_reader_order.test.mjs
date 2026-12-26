@@ -4,6 +4,7 @@ import { test } from "node:test";
 
 import { renderEdgeNotice, renderNoticeDocument } from "../site/pages_edge.mjs";
 import { renderClientNoticeReaderParts } from "../site/notice_subject_client.mjs";
+import { renderNoticeClientActionRegions } from "../site/research_discovery.mjs";
 
 // Rows trimmed from published City Record notices; the clock is pinned.
 const OPEN_BID = Object.freeze({
@@ -125,6 +126,31 @@ test("every button on the rendered notice page is a styled control", () => {
       assert.ok(styled, `unstyled button: <button${attrs.slice(0, 120)}>`);
     }
   }
+});
+
+test("the notice foot does not repeat the official City Record link from the head", () => {
+  const html = renderNoticeClientActionRegions({
+    request_id: "20260701099",
+    short_title: "Rehabilitation of public restrooms",
+    agency_name: "Housing Preservation and Development",
+    type_of_notice_description: "Solicitation",
+    start_date: "2026-07-01T00:00:00.000",
+  }, "https://cityscroll.org/notices/20260701099/", {
+    resolveAgencyIdentity: () => ({ matched: false }),
+    officialSourceLink: () => {
+      throw new Error("the foot must not build a second official source link");
+    },
+    qrButtonHTML: () => `<button type="button" id="nqr">QR</button>`,
+    pinBtn: () => "",
+    REQ_URL: () => "https://a856-cityrecord.nyc.gov/RequestDetail/20260701099",
+    cleanText: (value) => String(value || ""),
+    fdate: () => "Jul 1, 2026",
+    escape: (value) => String(value ?? ""),
+    translate: (key) => key,
+  });
+  assert.match(html, /id="ncopy"/);
+  assert.match(html, /id="notice-more-tools"/);
+  assert.doesNotMatch(html, /a856-cityrecord|view_in_city_record|Official record/);
 });
 
 test("the browser route composes the same head and reference row as the edge", () => {
