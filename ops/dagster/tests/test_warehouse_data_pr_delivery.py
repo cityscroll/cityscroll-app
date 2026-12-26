@@ -6,8 +6,10 @@ recorded as a success with a warning in the step log. The causes were a
 two-hour limit the tail no longer fits in, and browser capture steps started
 with a Python that has no browser driver.
 
-* the asset runs in process with the tail's launch recorded, so the limit, the
-  environment and the failure are the asset's own;
+* the assets run in process with the tail's launch recorded, so the limit, the
+  environment and the failure are the assets' own;
+* the job runs its three stages in process, so their order, what a failed or
+  retired stage stops and which stages a run can select are the job's own;
 * the browser runtime check runs the real `run_step` against stand-in
   interpreters written to a temporary directory.
 
@@ -39,6 +41,11 @@ BROWSER_BIN = Path("/fixture/browser-python/bin")
 # call alone took 66), 7 of rebuild and 34 of verification, before the capture
 # steps, the pin publications and the push.
 MEASURED_DELIVERY_S = (73 + 7 + 34) * 60
+STAGES = {
+    "warehouse_data_pr_acquire": "acquire",
+    "warehouse_data_pr_verify": "verify",
+    "warehouse_data_pr": "deliver",
+}
 
 
 def _interpreter(directory: Path, body: str) -> Path:
@@ -50,14 +57,19 @@ def _interpreter(directory: Path, body: str) -> Path:
     return bin_dir
 
 
-def _deliver(*, remaining: float = 4 * 60 * 60, tail=None, browser_bin=BROWSER_BIN, tags=None):
-    """Run the asset once. Return its result, the tail launches and the log."""
+def _deliver(
+    *, remaining: float = 4 * 60 * 60, tail=None, browser_bin=BROWSER_BIN, tags=None, asset=assets.warehouse_data_pr,
+):
+    """Run one stage's asset alone. Return its result, the tail launches and the log."""
     now = dt.datetime.fromisoformat(RUN_AT).timestamp()
     run_tags = {
         assets.WAREHOUSE_DATA_PR_DATE_TAG: "20261222",
         assets.OPTIONAL_REFRESH_CUTOFF_TAG: str(now + remaining),
     } if tags is None else tags
-    context = SimpleNamespace(run=SimpleNamespace(tags=run_tags), log=mock.Mock())
+    context = SimpleNamespace(
+        run=SimpleNamespace(tags=run_tags), log=mock.Mock(),
+        instance=mock.Mock(get_latest_materialization_event=mock.Mock(return_value=None)),
+    )
     launches: list[dict] = []
 
     def step(command, *, cwd, env=None, **kwargs) -> StepResult:
@@ -81,7 +93,7 @@ def _deliver(*, remaining: float = 4 * 60 * 60, tail=None, browser_bin=BROWSER_B
         mock.patch.object(assets, "run_step", side_effect=step),
     ):
         try:
-            result = assets.warehouse_data_pr.op.compute_fn.decorated_fn(context)
+            result = asset.op.compute_fn.decorated_fn(context)
         except Failure as failure:
             return failure, launches, context.log
     return result, launches, context.log
@@ -91,6 +103,115 @@ def _exits(code: int, stderr: str = "", stdout: str = ""):
     return lambda command: StepResult(
         command=command, returncode=code, duration_s=0.01, stdout_tail=stdout, stderr_tail=stderr,
     )
+
+
+def _run_job(*, tail=None, **execute):
+    """Run the delivery job in process. Return its result and the tail launches in order."""
+    now = dt.datetime.fromisoformat(RUN_AT).timestamp()
+    tags = {
+        assets.WAREHOUSE_DATA_PR_DATE_TAG: "20261222",
+        assets.OPTIONAL_REFRESH_CUTOFF_TAG: str(now + 4 * 60 * 60),
+    }
+    launches: list[dict] = []
+
+    def step(command, *, cwd, env=None, **_kwargs) -> StepResult:
+        command = list(command)
+        if command[:2] == TAIL:
+            stage = env[assets.WAREHOUSE_DATA_PR_STAGE_ENV]
+            launches.append({"command": command, "stage": stage})
+            if tail is not None:
+                return tail(stage)(command)
+        return StepResult(command=command, returncode=0, duration_s=0.01, stdout_tail="", stderr_tail="")
+
+    with (
+        mock.patch.object(assets.time, "time", return_value=now),
+        mock.patch.object(assets, "resolve_staging_workspace", return_value=Path("/fixture/staging")),
+        mock.patch.object(assets, "build_refresh_env", side_effect=lambda *_: {"GH_TOKEN": "fixture"}),
+        mock.patch.object(assets, "_browser_python_bin", return_value=BROWSER_BIN),
+        mock.patch.object(assets, "run_step", side_effect=step),
+    ):
+        result = defs.resolve_job_def(warehouse_data_pr_job.name).execute_in_process(
+            instance=DagsterInstance.ephemeral(), tags=tags, raise_on_error=False, **execute,
+        )
+    return result, launches
+
+
+def _materialized(result) -> dict[str, dict]:
+    """What each stage recorded, keyed by asset, in the order the stages finished."""
+    return {
+        event.asset_key.to_user_string(): {
+            name: value.value for name, value in event.materialization.metadata.items()
+        }
+        for event in result.get_asset_materialization_events()
+    }
+
+
+class DeliveryStagesTest(unittest.TestCase):
+    def test_each_stage_launches_the_same_tail_with_its_own_stage(self) -> None:
+        commands = []
+        for name, stage in STAGES.items():
+            with self.subTest(asset=name):
+                outcome, launches, _log = _deliver(asset=getattr(assets, name), tail=_exits(0))
+                self.assertEqual(len(launches), 1)
+                self.assertEqual(launches[0]["env"][assets.WAREHOUSE_DATA_PR_STAGE_ENV], stage)
+                self.assertEqual(outcome.metadata["stage"], stage)
+                commands.append(launches[0]["command"])
+        self.assertEqual(commands, [[*TAIL, "20261222", "/fixture/staging-data-pr"]] * 3)
+
+    def test_every_outcome_names_its_stage(self) -> None:
+        def stopped(command):
+            raise subprocess.TimeoutExpired(command, 1)
+
+        for name, stage in STAGES.items():
+            asset = getattr(assets, name)
+            with self.subTest(asset=name):
+                unscheduled, _launches, _log = _deliver(asset=asset, tags={})
+                self.assertEqual(unscheduled.metadata["stage"], stage)
+                for case in (
+                    {"remaining": 0},
+                    {"browser_bin": RuntimeError("not installed")},
+                    {"tail": stopped},
+                    {"tail": _exits(1, "refused")},
+                ):
+                    failure, _launches, _log = _deliver(asset=asset, **case)
+                    self.assertIsInstance(failure, Failure)
+                    self.assertEqual(failure.metadata["stage"].value, stage)
+
+    def test_the_job_runs_acquire_then_verify_then_deliver(self) -> None:
+        nodes = {node.name for node in defs.resolve_job_def(warehouse_data_pr_job.name).graph.nodes}
+        self.assertEqual(nodes, set(STAGES))
+        result, launches = _run_job()
+        self.assertTrue(result.success)
+        self.assertEqual([launch["stage"] for launch in launches], ["acquire", "verify", "deliver"])
+        self.assertEqual(list(_materialized(result)), list(STAGES))
+
+    def test_a_failed_acquisition_stops_the_later_stages(self) -> None:
+        result, launches = _run_job(tail=lambda stage: _exits(1 if stage == "acquire" else 0, "hard stop"))
+        self.assertFalse(result.success)
+        self.assertEqual([launch["stage"] for launch in launches], ["acquire"])
+        self.assertEqual(
+            [event.step_key for event in result.get_step_failure_events()], ["warehouse_data_pr_acquire"],
+        )
+        self.assertEqual(_materialized(result), {})
+
+    def test_a_run_can_select_only_the_later_stages(self) -> None:
+        result, launches = _run_job(asset_selection=[
+            assets.warehouse_data_pr_verify.key, assets.warehouse_data_pr.key,
+        ])
+        self.assertTrue(result.success)
+        self.assertEqual([launch["stage"] for launch in launches], ["verify", "deliver"])
+
+    def test_a_retired_trigger_stops_after_acquisition(self) -> None:
+        retired = f"{assets.WAREHOUSE_DATA_PR_RETIRED_MARKER}\n"
+        result, launches = _run_job(tail=lambda _stage: _exits(0, stdout=retired))
+        self.assertTrue(result.success)
+        self.assertEqual([launch["stage"] for launch in launches], ["acquire"])
+        recorded = _materialized(result)
+        self.assertEqual(recorded["warehouse_data_pr_acquire"]["retirement"], "deactivated")
+        for name in ("warehouse_data_pr_verify", "warehouse_data_pr"):
+            self.assertEqual(
+                recorded[name], {"status": "retired", "retirement": "deactivated", "stage": STAGES[name]},
+            )
 
 
 class MissedDeliveryFailsTheStepTest(unittest.TestCase):
@@ -155,7 +276,7 @@ class MissedDeliveryFailsTheStepTest(unittest.TestCase):
 
         def step(command, *, cwd, env=None, **_kwargs) -> StepResult:
             command = list(command)
-            failed = command[:2] == TAIL
+            failed = command[:2] == TAIL and env[assets.WAREHOUSE_DATA_PR_STAGE_ENV] == "deliver"
             return StepResult(
                 command=command, returncode=1 if failed else 0, duration_s=0.01, stdout_tail="",
                 stderr_tail="The committed read-model rebuild did not verify; refusing to publish this refresh.\n"
@@ -184,7 +305,10 @@ class MissedDeliveryFailsTheStepTest(unittest.TestCase):
                 self.assertEqual([event.step_key for event in failures], ["warehouse_data_pr"])
                 self.assertIn("refusing to publish", failures[0].step_failure_data.error.message)
                 # A missed delivery is reported once. It is not retried.
-                self.assertEqual(len(result.filter_events(lambda event: event.is_step_start)), 1)
+                self.assertEqual(
+                    [event.step_key for event in result.filter_events(lambda event: event.is_step_start)],
+                    list(STAGES),
+                )
 
                 sensor_context = build_run_status_sensor_context(
                     sensor_name=notify_on_run_failure.name,
@@ -203,12 +327,11 @@ class MissedDeliveryFailsTheStepTest(unittest.TestCase):
     def test_a_failed_delivery_fails_only_its_own_job(self) -> None:
         for job in defs.jobs:
             resolved = defs.resolve_job_def(job.name)
-            with self.subTest(job=job.name):
-                self.assertEqual(
-                    resolved.graph.has_node_named("warehouse_data_pr"), job.name == warehouse_data_pr_job.name,
-                )
-        nodes = [node.name for node in defs.resolve_job_def(warehouse_data_pr_job.name).graph.nodes]
-        self.assertEqual(nodes, ["warehouse_data_pr"])
+            for stage in STAGES:
+                with self.subTest(job=job.name, stage=stage):
+                    self.assertEqual(
+                        resolved.graph.has_node_named(stage), job.name == warehouse_data_pr_job.name,
+                    )
 
 
 class DeliveryLimitTest(unittest.TestCase):

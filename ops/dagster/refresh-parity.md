@@ -402,6 +402,8 @@ The hosted rail also retains every artifact whose bytes are in a release pin, pl
 
 **H (withheld)** marks an input the hosted rail acquires and puts back on every run: a pinned release is built from it, and that rail cannot publish one. This step acquires each of them instead, before the committed read-model rebuild. One acquisition that does not complete puts its own files back and leaves the others staged. The rebuild then rebuilds every release from the staged inputs. The retained pin step publishes the people and organizations model, the shared meeting model and the agency constellation. A second owner command, `tools/release_held_inputs.mjs --propose`, publishes the releases that step does not own: the board constellation, district activity, the notice context, process conformance, the entity intelligence lookup, its passport graph and the agency entity publication. It uses the same publisher under the same rules, and reads each release's recorded age from the rebuilt file. The last three are not built from a withheld input alone: the rebuild's entity intelligence step reads the domain snapshots and rewrites the tracked `worker/src/data/passport_ei_graph.json` whenever the procurement vintage moves, and agency pages, the search index and the agency entity publication are rebuilt from them. The same command with `--check` then refuses the commit while any staged held input, or that tracked graph, has a release whose pin does not name the rebuilt bytes. The meetings acquisition reads City Record once and writes the rules snapshot beside the meetings one, so both travel together.
 
+The checks after the rebuild read the whole tree and do not say which input failed them. When they fail on a night that staged any of these inputs, the verify step puts every one of them back to the committed bytes, with the files acquired beside them, rebuilds every read model and runs the checks once more. A pass delivers the other datasets and still ends the run as failed, naming the inputs held back and the checks that failed with them; a second failure delivers nothing. District activity is published with the rules snapshot before the rebuild, so `tools/release_held_inputs.mjs --put-back` rolls the store back to the release the committed pin names and restores that pin row before the second rebuild. If the store cannot be rolled back the night is refused, because the tree and the store would be two generations. [`test/warehouse_publisher_held_input_fallback.test.mjs`](../../test/warehouse_publisher_held_input_fallback.test.mjs) runs each of those nights.
+
 `official-roll-call-session` is acquired earlier on the warehouse credential path. A rejected `LEGISTAR_API_TOKEN` records that credential unavailable and leaves the previous tranche in place. The pin step runs after the committed read-model rebuild and publishes the person-votes lookup that acquisition or the rebuild wrote, preferring the refreshed worktree copy over any prior hydrated copy in the shared checkout. It does not open its own network read. A missing lookup keeps the prior release.
 
 The same step proposes the Land generation. The cohort builds tracked defaults
@@ -414,19 +416,21 @@ dependency, upload failure, mismatched digest, or failed check rolls the set
 back and leaves every other pin row and Git dataset staged. The hosted rail
 still retains that pair; this evening schedule is what advances it.
 
-The step requires a change to a declared data path before it writes history or
-opens a pull request. It keeps earlier pull requests open when only part of
-the refresh succeeds. The existing exact-head checks govern queue admission.
-The step runs once a day, with no retries and a four-hour wall-clock limit
-including setup, refresh, and publication. The same 15-minute procurement
-margin can shorten that budget. A delivery that exits nonzero, is stopped at
-its limit, or starts after its window has closed fails the step and its job,
-which holds no other step, and the failure sensor notifies. That includes a
+The delivery requires a change to a declared data path before it writes
+history or opens a pull request. It keeps earlier pull requests open when
+only part of the refresh succeeds. The existing exact-head checks govern
+queue admission. The job runs once a day, with no retries, and holds three
+steps: `warehouse_data_pr_acquire`, `warehouse_data_pr_verify`, and
+`warehouse_data_pr`. Each step has a four-hour wall-clock limit bounded by
+the run's cutoff, including setup, refresh, and publication. The same
+15-minute procurement margin can shorten that budget. A step that exits
+nonzero, is stopped at its limit, or starts after its window has closed fails
+the step and its run, and the failure sensor notifies. That includes a
 delivery that opened a pull request and left one dataset on its prior
-generation. On 2026-12-22 the step took 73 minutes to acquire (66 of them the
-Council session roll call), 7 to rebuild and 34 to verify.
+generation. On 2026-12-22 the delivery took 73 minutes to acquire (66 of them
+the Council session roll call), 7 to rebuild and 34 to verify.
 
-Before acquisition the step checks that the shared browser Python environment
+Before it starts, each step checks that the shared browser Python environment
 can open Chromium, and fails at once when it cannot. The read-model rebuild
 and its verification run with that environment first on `PATH`, because the
 capture steps and the site test family start `python3`.
