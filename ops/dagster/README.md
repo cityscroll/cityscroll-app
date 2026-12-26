@@ -51,7 +51,9 @@ every held input back to the committed bytes, rebuilds and checks once more.
 If that passes, the rest of the night is delivered and the run still fails:
 its last line names the inputs held back and the checks that failed with
 them. If it fails again, or the night staged no held input, nothing is
-delivered, as before. District activity is the one release published before
+delivered, as before; after a second failure the held inputs are staged
+again as acquired, so the verify step launched again after a fix checks
+the whole night. District activity is the one release published before
 the rebuild, with the rules snapshot; it goes back with that snapshot, in the
 store and in its pin row, and a store that cannot be rolled back refuses the
 night. Nothing is acquired again. The second pass is one more rebuild and

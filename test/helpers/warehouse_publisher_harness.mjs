@@ -77,7 +77,8 @@ const TRACKED = [OPEN, SNAPSHOT, MEETINGS, RULES, HIRES, BOARD_PEOPLE, BOARD_COM
  * answers, and `pinsCurrent` what the commit check answers. `breaks` lists
  * the files whose acquired bytes make the rebuild's checks fail, `checksFail`
  * makes them fail whatever the tree holds, and `activityPutBack` is what the
- * put-back of district activity answers. `stages` runs the script once per
+ * put-back of district activity answers, and `stoppedInSecondPass` stops the
+ * script once, in the rebuild that follows the put-back. `stages` runs the script once per
  * stage named, in order, instead of once for the whole night; `result` is
  * then the last run and `results` holds every run.
  */
@@ -91,6 +92,7 @@ export function publish({
   breaks = [],
   checksFail = false,
   activityPutBack = true,
+  stoppedInSecondPass = false,
   stages = null,
 }, check) {
   const root = mkdtempSync(join(tmpdir(), "held-input-publisher-"));
@@ -174,13 +176,20 @@ export function publish({
     // case names holds acquired bytes: it then leaves the receipt the real
     // rebuild leaves, naming the test that failed, and no proof.
     put("ops/first-class-refresh/rebuild-committed-read-models.mjs", `
-      import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+      import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
       const proof = process.env.WAREHOUSE_REFRESH_PROOF;
       const tree = proof ? Object.fromEntries(${JSON.stringify(TRACKED)}.map((path) => [path, readFileSync(path, "utf8")])) : null;
       ${record("rebuild", ", tree")}
       if (process.argv.includes("--published-paths")) console.log("worker/src/data");
       if (proof) {
         const broken = ${JSON.stringify(checksFail)} || ${JSON.stringify(breaks)}.some((path) => tree[path] === ${JSON.stringify(ACQUIRED)});
+        const stopped = ${JSON.stringify(join(root, "stopped"))};
+        if (!broken && ${JSON.stringify(stoppedInSecondPass)} && !existsSync(stopped)) {
+          // The step is stopped at its limit while the second pass runs.
+          writeFileSync(stopped, "");
+          process.kill(process.ppid, "SIGKILL");
+          process.exit(1);
+        }
         if (broken) {
           mkdirSync(".artifacts", { recursive: true });
           writeFileSync(".artifacts/first-class-rebuild-receipt.json", JSON.stringify({
@@ -225,7 +234,11 @@ export function publish({
     const refs = run("git", ["--git-dir", remote, "for-each-ref", "--format=%(refname)", "refs/heads"], root);
     assert.equal(refs.status, 0, refs.stderr);
     const pushed = (path, branch = DATED_BRANCH) => run("git", ["--git-dir", remote, "show", `${branch}:${path}`], root).stdout;
-    check({ result, results, rows, branches: refs.stdout.trim().split("\n"), pushed });
+    // The night's worktree as the script left it: the files staged in it, and one file's bytes.
+    const night = join(root, "daily");
+    const staged = () => run("git", ["diff", "--cached", "--name-only"], night).stdout.trim().split("\n").filter(Boolean);
+    const left = (path) => readFileSync(join(night, path), "utf8");
+    check({ result, results, rows, branches: refs.stdout.trim().split("\n"), pushed, staged, left });
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

@@ -735,10 +735,10 @@ if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
   }
   if ! rebuild_and_check; then
     # The checks read the whole tree, so a failure does not say which input
-    # caused it. The held inputs are the ones no other rail delivers and the
-    # ones whose tests most often expect a row that has rolled out of the
-    # window. Rather than lose the whole night, put every one of them back
-    # and check once more: what passes then is delivered without them.
+    # caused it. The held inputs are the ones only this rail delivers, and
+    # nothing else the night acquired is built from them. Rather than lose the
+    # whole night, put every one of them back and check once more: what
+    # passes then is delivered without them.
     staged_ids=()
     for ((index = 0; index < ${#held_inputs[@]}; index += 1)); do
       if ! git diff --cached --quiet -- "${held_inputs[$index]}"; then
@@ -755,27 +755,46 @@ if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
     echo "The committed read-model rebuild did not verify with the held inputs this night acquired ($held_back_checks). Putting back $held_back and checking once more." >&2
     # Kept beside the second pass's receipt, which replaces the first.
     cp .artifacts/first-class-rebuild-receipt.json .artifacts/first-class-rebuild-receipt-with-held-inputs.json 2>/dev/null || true
-    # The committed bytes, in the index and in the tree. The files the first
-    # rebuild derived from the acquired bytes are not restored one by one: the
-    # second rebuild writes every read model again from this tree.
-    git checkout --quiet HEAD -- "${held_inputs[@]}"
     # District activity is the one release published before the rebuild, with
     # the rules snapshot. It goes back with that snapshot: the store serves the
     # release the committed pin names again, and the pin row is the committed
     # one. If the store cannot be put back, the tree cannot be made one
-    # generation, and nothing is delivered.
+    # generation: nothing has been put back yet, and nothing is delivered.
     if ! "$node" tools/release_held_inputs.mjs --put-back --worktree "$PWD" \
         --receipt-out .artifacts/warehouse-held-input-put-back.json; then
       echo "District activity could not be put back with the rules snapshot; refusing to publish this refresh ($held_back_checks)." >&2
       exit 1
     fi
+    # The index still holds the night as acquired. Keep it, so a second
+    # failure can leave the night as it was.
+    acquired_tree="$(git write-tree)"
+    # The record says so before the tree changes: a stage that is stopped
+    # here and started again still reports what it held back.
+    printf '%s\n' "$held_back" > "$night/held_back"
+    printf '%s\n' "$held_back_checks" > "$night/held_back_checks"
     git add -u -- ops/first-class-refresh/org-entity-geo-release-pin.json
+    # The committed bytes, in the index and in the tree. The files the first
+    # rebuild derived from the acquired bytes are not restored one by one: the
+    # second rebuild writes every read model again from this tree.
+    git checkout --quiet HEAD -- "${held_inputs[@]}"
     if ! rebuild_and_check; then
-      echo "The committed read-model rebuild did not verify with the held inputs put back either; refusing to publish this refresh${headline:+ ($headline)}. With them it failed on: $held_back_checks." >&2
+      # The held inputs were not the cause, or not the only one. Stage them
+      # again as acquired, so this stage started again after a fix checks the
+      # whole night. District activity stays on its committed release until a
+      # night that verifies publishes it from the rebuilt tree.
+      git checkout --quiet "$acquired_tree" -- "${held_inputs[@]}"
+      : > "$night/held_back"
+      : > "$night/held_back_checks"
+      echo "The held inputs are staged again as acquired; with them the checks failed on: $held_back_checks." >&2
+      echo "The committed read-model rebuild did not verify with the held inputs put back either; refusing to publish this refresh${headline:+ ($headline)}." >&2
       exit 1
     fi
-    failed=1
     echo "The checks passed with $held_back put back. Delivering the rest of this night without them." >&2
+  fi
+  # Read from the record, so a stage that was stopped after the put-back and
+  # started again still ends the night as failed for the inputs it held back.
+  if [ -n "$held_back" ]; then
+    failed=1
   fi
   rebuilt=1
   published_specs=()

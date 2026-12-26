@@ -1321,6 +1321,7 @@ test("a stage started alone refuses a night it cannot continue", () => {
 
     // Kept work is never yesterday's.
     const record = join(night.tree, ".artifacts", "warehouse-data-pr-night", "started_at");
+    // test-clock: allow-real-clock the script under test compares this record with the machine's own clock
     writeFileSync(record, `${new Date(Date.now() - 13 * 3600 * 1000).toISOString()}\n`);
     const old = start("verify");
     assert.equal(old.status, 1);

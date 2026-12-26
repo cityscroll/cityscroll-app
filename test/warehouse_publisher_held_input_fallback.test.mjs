@@ -69,7 +69,7 @@ test("one held input that breaks a check is held back with the others, and the r
 });
 
 test("nothing is delivered when the checks still fail with the held inputs put back", () => {
-  publish({ due: NIGHT, checksFail: true, pinsCurrent: true }, ({ result, rows, branches }) => {
+  publish({ due: NIGHT, checksFail: true, pinsCurrent: true }, ({ result, rows, branches, staged, left }) => {
     assert.equal(result.status, 1, result.stderr);
     assert.deepEqual(branches, ["refs/heads/main"]);
     const trees = rebuiltTrees(rows);
@@ -80,6 +80,12 @@ test("nothing is delivered when the checks still fail with the held inputs put b
     assert.ok(line.includes("did not verify with the held inputs put back either"), line);
     assert.ok(line.includes(REFUSAL), line);
     assert.ok(line.includes("gates failed: site"), line);
+    // The held inputs were not the cause. The night is left as acquired, so
+    // the verify stage started again after a fix checks all of it.
+    for (const path of [MEETINGS, RULES, HIRES]) {
+      assert.equal(left(path), ACQUIRED, path);
+      assert.ok(staged().includes(path), path);
+    }
   });
 });
 
@@ -115,11 +121,15 @@ test("a held input whose acquisition did not complete is not what the checks fai
   });
 });
 
-test("district activity that cannot be put back refuses the night", () => {
-  publish({ due: NIGHT, breaks: [HIRES], pinsCurrent: true, activityPutBack: false }, ({ result, rows, branches }) => {
+test("district activity that cannot be put back refuses the night and puts nothing back", () => {
+  publish({ due: NIGHT, breaks: [HIRES], pinsCurrent: true, activityPutBack: false }, ({ result, rows, branches, staged, left }) => {
     assert.equal(result.status, 1, result.stderr);
     assert.deepEqual(branches, ["refs/heads/main"]);
     assert.equal(rebuiltTrees(rows).length, 1);
+    for (const path of [MEETINGS, RULES, HIRES]) {
+      assert.equal(left(path), ACQUIRED, path);
+      assert.ok(staged().includes(path), path);
+    }
     const line = lastLine(result.stderr);
     assert.ok(line.startsWith("District activity could not be put back with the rules snapshot"), line);
     assert.ok(line.includes(REFUSAL), line);
@@ -135,6 +145,25 @@ test("a night run stage by stage holds the inputs back in verify and reports the
     assert.ok(lastLine(verify.stderr).startsWith(`Held back this night: ${HELD_THIS_NIGHT}.`), verify.stderr);
     assert.equal(rebuiltTrees(rows).length, 2);
     // The deliver stage reads the record, delivers the rest and fails for the inputs held back.
+    assert.equal(deliver.status, 1, deliver.stderr);
+    const line = lastLine(deliver.stderr);
+    assert.ok(line.startsWith(`Held back this night: ${HELD_THIS_NIGHT}.`), line);
+    assert.ok(line.includes("gates failed: site"), line);
+    assert.deepEqual(branches, [DATED_BRANCH, "refs/heads/main"]);
+    assert.equal(pushed(BSA), ACQUIRED);
+    assert.equal(pushed(HIRES), COMMITTED);
+  });
+});
+
+test("a verify stage stopped after the put-back and started again still fails the night for the inputs held back", () => {
+  const stages = ["acquire", "verify", "verify", "deliver"];
+  publish({ due: NIGHT, breaks: [HIRES], pinsCurrent: true, stoppedInSecondPass: true, stages }, ({ results, branches, pushed }) => {
+    const [acquire, stopped, verify, deliver] = results;
+    assert.equal(acquire.status, 0, acquire.stderr);
+    assert.equal(stopped.signal, "SIGKILL", stopped.stderr);
+    // Started again, it finds the held inputs already put back and passes at once.
+    assert.equal(verify.status, 0, verify.stderr);
+    assert.ok(lastLine(verify.stderr).startsWith(`Held back this night: ${HELD_THIS_NIGHT}.`), verify.stderr);
     assert.equal(deliver.status, 1, deliver.stderr);
     const line = lastLine(deliver.stderr);
     assert.ok(line.startsWith(`Held back this night: ${HELD_THIS_NIGHT}.`), line);
