@@ -6,7 +6,8 @@
   "not_here": {
     "folio evidence": "judges the pull request description, which does not exist before the push",
     "affected unit shard": "shard selection lives in ci.yml's changes job; copying it would fork it",
-    "@jimdc/sendcap gates": "need installed packages; CI runs them"
+    "@jimdc/sendcap gates": "need installed packages; CI runs them",
+    "translation checks in CI": "the two translations gates run only here, before the push, so a string is translated by whoever writes it; CI does not run them"
   },
   "gates": [
     {
@@ -1165,6 +1166,46 @@
       ],
       "timeout_s": 180,
       "measured_s": 1.2
+    },
+    {
+      "name": "translations: strings this change adds or rewrites are translated in every language",
+      "family": "translations",
+      "paths": [
+        "site/i18n.js",
+        "site/i18n/lang/**",
+        "site/guide/_articles/**",
+        "site/guide/_home.md",
+        "tools/check_new_strings_translated.mjs"
+      ],
+      "run": [
+        "node",
+        "tools/check_new_strings_translated.mjs"
+      ],
+      "timeout_s": 120,
+      "measured_s": 0.8
+    },
+    {
+      "name": "translations: guide pages and their language coverage are rebuilt",
+      "family": "translations",
+      "paths": [
+        "site/i18n.js",
+        "site/i18n/lang/**",
+        "site/guide/_articles/**",
+        "site/guide/_home.md",
+        "tools/check_new_strings_translated.mjs",
+        "site/guide_view.mjs",
+        "site/guide_article_source.mjs",
+        "tools/build_guide_documents.mjs",
+        "tools/guide_translation_catalog.mjs",
+        "site/i18n/glossary.json"
+      ],
+      "run": [
+        "node",
+        "tools/build_guide_documents.mjs",
+        "--check"
+      ],
+      "timeout_s": 180,
+      "measured_s": 18.4
     },
     {
       "name": "architecture evidence: Check compute language policy",

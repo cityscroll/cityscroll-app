@@ -1189,6 +1189,8 @@ test/helpers/mandate_subject.mjs
 test/helpers/near_you_local_escape_fixture.mjs
 test/helpers/near_you_place_suggestions_fixture.mjs
 test/helpers/near_you_section_isolation_fixture.mjs
+test/helpers/parks_meetings_window.mjs
+test/helpers/parks_rules_window.mjs
 test/helpers/site_source.mjs
 test/helpers/test_clock.mjs
 test/home_cold_load.test.mjs
