@@ -426,6 +426,7 @@ family_static_standards() {
   run_and_fail node tools/build_geography_crosswalks.mjs --check
   run_and_fail node tools/build_following_page.mjs --check
   run_and_fail node tools/build_guide_documents.mjs --check
+  run_and_fail node tools/build_investigate_page.mjs --check
   run_and_fail node tools/build_guide_review.mjs --check
   run_and_fail node tools/audit_bare_records.mjs --check
   run_and_fail node tools/build_data_health_page.mjs --check

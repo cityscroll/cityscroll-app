@@ -1,0 +1,319 @@
+{
+  "schema": "cityscroll.investigate_questions.v1",
+  "sources": {
+    "checkbook-contracts": { "name": "Checkbook NYC registered contracts", "url": "https://www.checkbooknyc.com/" },
+    "passport-contracts": { "name": "PASSPort Public contracts", "url": "https://a0333-passportpublic.nyc.gov/contracts.html" },
+    "city-record": { "name": "City Record Online", "url": "https://data.cityofnewyork.us/d/dg92-zbpx" },
+    "elobbyist": { "name": "City Clerk eLobbyist Data", "url": "https://data.cityofnewyork.us/d/fmf3-knd8" },
+    "award-tracker": { "name": "Discretionary Award Tracker", "url": "https://www.nyc.gov/site/mocs/opportunities/discretionary-award-tracker.page" },
+    "capital-dashboard": { "name": "Capital Projects Dashboard", "url": "https://data.cityofnewyork.us/d/fb86-vt7u" },
+    "capital-plan-dollars": { "name": "Capital Commitment Plan, budgets", "url": "https://data.cityofnewyork.us/d/wa2y-rh4b" },
+    "capital-plan-dates": { "name": "Capital Commitment Plan, dates", "url": "https://data.cityofnewyork.us/d/s7yh-frbm" }
+  },
+  "questions": [
+    {
+      "id": "registered-after-end",
+      "question": "Which contracts were registered after their recorded end date?",
+      "sources": [{ "id": "checkbook-contracts", "read_on": "2026-12-19" }],
+      "figures": {
+        "read": { "value": 10498 },
+        "after_end": { "value": 69 },
+        "fewest_days": { "value": 2 },
+        "most_days": { "value": 177 },
+        "short": { "value": 11 },
+        "short_days": { "value": 30 }
+      },
+      "read": "{read} contracts that started between {date:2025-12-19} and {date:2026-12-18}.",
+      "found": "{after_end} were registered after the end date on their own record, by {fewest_days} to {most_days} days.",
+      "usual_explanation": "The contract was short. {short} of them were registered within {short_days} days of their start. The City also corrects start and end dates, which can move a contract in or out of this count.",
+      "does_not_show": "When the work was done, or whether it was approved in some other way first."
+    },
+    {
+      "id": "registered-year-after-start",
+      "question": "Which contracts were registered more than a year after they started?",
+      "sources": [{ "id": "checkbook-contracts", "read_on": "2026-12-26" }],
+      "figures": {
+        "read": { "value": 30700 },
+        "after_start": { "value": 16886 },
+        "median_days": { "value": 7 },
+        "over_year": { "value": 3738 },
+        "year_days": { "value": 365 },
+        "remaining": { "value": 692 },
+        "over_two_years": { "value": 287 },
+        "two_year_days": { "value": 730 }
+      },
+      "read": "{read} registered contracts from fiscal years 2025 to 2027.",
+      "found": "{after_start} were registered after their start date. The middle gap across all contracts was {median_days} days. {over_year} were registered more than {year_days} days after they started. Leaving out discretionary awards, awards to other governments or required sources, orders under master agreements and renewals, {remaining} remain. Of those, {over_two_years} took more than {two_year_days} days.",
+      "usual_explanation": "Discretionary awards, orders and renewals are often registered after they start, so they are left out of the smaller count. That count still includes leases and contracts passed from one vendor to another. The start date shown can also be a corrected one.",
+      "does_not_show": "Why any one contract took that long, or when its vendor was paid.",
+      "example": {
+        "contract_id": "CT180120268807568",
+        "agency": "Department of Small Business Services",
+        "vendor": "Brooklyn Navy Yard Development Corporation",
+        "text": "started {date:2025-07-01} and was registered {date:2026-10-21}."
+      }
+    },
+    {
+      "id": "grew-after-registration",
+      "question": "Which contracts grew after registration?",
+      "sources": [{ "id": "checkbook-contracts", "read_on": "2026-12-26" }],
+      "figures": {
+        "read": { "value": 30700 },
+        "rose": { "value": 746 },
+        "fell": { "value": 107 },
+        "same": { "value": 29843 },
+        "no_amount": { "value": 4 },
+        "base": { "value": 100000, "unit": "usd" },
+        "doubled": { "value": 80 },
+        "threshold": { "value": 10000000, "unit": "usd" },
+        "ten_million": { "value": 10 },
+        "matched": { "value": 2 }
+      },
+      "read": "{read} registered contracts, comparing each contract's original amount with its current amount.",
+      "found": "{rose} rose, {fell} fell and {same} did not change. {no_amount} had no amount to compare. Leaving out master agreements and orders under them, {doubled} contracts that began at {base} or more at least doubled. {ten_million} rose by {threshold} or more.",
+      "usual_explanation": "A renewal, added work approved later, or a corrected amount. A rise can also be matched by a fall on another contract with the same agency and vendor. That is so for at least {matched} of these {ten_million}.",
+      "does_not_show": "Each step between the two amounts, the reason for the change, or money paid. The amount is a limit on spending.",
+      "example": {
+        "contract_id": "CT180620251409887",
+        "agency": "Housing Preservation and Development",
+        "vendor": "New York City Housing Authority",
+        "text": "went from {money:41038802.39} to {money:84497802.39}."
+      }
+    },
+    {
+      "id": "spent-above-amount",
+      "question": "Where is recorded spending above the contract amount?",
+      "sources": [
+        { "id": "checkbook-contracts", "read_on": "2026-12-19" },
+        { "id": "passport-contracts", "read_on": "2026-08-06" }
+      ],
+      "figures": {
+        "read": { "value": 10497 },
+        "over": { "value": 19 },
+        "total_over": { "value": 1432236.12, "unit": "usd" },
+        "master": { "value": 5 },
+        "both": { "value": 6 },
+        "covered": { "value": 2 }
+      },
+      "read": "{read} contracts that started between {date:2025-12-19} and {date:2026-12-18} and have an amount above zero.",
+      "found": "{over} show more spent than their current amount, by {total_over} in all. {both} are also above the amount PASSPort gives.",
+      "usual_explanation": "The amount was raised and one source does not show it yet. PASSPort gives a higher amount that covers {covered} of them. Another {master} are master agreements, which set terms for later orders.",
+      "does_not_show": "A payment error. The two figures may have been updated on different days."
+    },
+    {
+      "id": "ended-nothing-spent",
+      "question": "Which contracts ended with nothing recorded as spent?",
+      "sources": [{ "id": "checkbook-contracts", "read_on": "2026-12-19" }],
+      "figures": {
+        "read": { "value": 2775 },
+        "days": { "value": 90 },
+        "unspent": { "value": 187 },
+        "share": { "value": 6.7, "unit": "percent" },
+        "unused": { "value": 19316244, "unit": "usd" },
+        "after_end": { "value": 46 },
+        "after_end_unspent": { "value": 7 }
+      },
+      "read": "{read} contracts that ended more than {days} days before the data was read. Master agreements and orders under them are left out.",
+      "found": "{unspent} show no spending, or {share}. Their amounts add up to {unused}.",
+      "usual_explanation": "Payments had not been posted yet, or the City did not need the work. Registration timing may matter too: {after_end_unspent} of the {after_end} contracts registered after their end date show no spending, a larger share than for the rest.",
+      "does_not_show": "Whether work was done, or whether a payment is still due. The City does not have to spend the full amount of a contract."
+    },
+    {
+      "id": "bid-more-than-once",
+      "question": "Which purchases were put out to bid more than once before an award?",
+      "sources": [{ "id": "city-record", "read_on": "2026-12-04" }],
+      "figures": {
+        "read": { "value": 39735 },
+        "rebid": { "value": 1146 },
+        "repeat": { "value": 83 },
+        "checked": { "value": 24 },
+        "ended_award": { "value": 22 },
+        "no_award": { "value": 2 }
+      },
+      "read": "{read} rounds of competitive bidding advertised in the City Record through {date:2026-12-03}.",
+      "found": "{rebid} rounds call themselves a re-bid or a new advertisement. {repeat} purchases had two or more such rounds. For {checked} of them, award notices can be checked and none was found for an earlier round. {ended_award} of those ended with an award notice, and {no_award} did not.",
+      "usual_explanation": "Bids came in too high or incomplete, nobody bid, or the agency changed what it asked for.",
+      "does_not_show": "Why a round closed without an award. An award may also have been made under another number, or never printed."
+    },
+    {
+      "id": "emergency-snow",
+      "question": "When the City signed emergency snow contracts, were other snow contracts already in place?",
+      "sources": [{ "id": "checkbook-contracts", "read_on": "2026-12-19" }],
+      "figures": {
+        "emergency": { "value": 5 },
+        "existing": { "value": 10 },
+        "registered": { "value": 52017348, "unit": "usd" },
+        "spent": { "value": 19763595.02, "unit": "usd" },
+        "fewest_days": { "value": 4 },
+        "most_days": { "value": 59 }
+      },
+      "read": "{emergency} emergency snow equipment contracts and {existing} contracts for extra snow piling and hauling, all at the Department of Sanitation.",
+      "found": "Yes. All {existing} hauling contracts were registered by {date:2026-01-20}. The emergency contracts started on or after {date:2026-01-27}. They total {registered}, with {spent} recorded as spent, and were registered {fewest_days} to {most_days} days after their end dates.",
+      "usual_explanation": "A storm can call for more equipment, shifts or areas than existing contracts supply. Emergency work can also start before the contract is registered.",
+      "does_not_show": "Whether the earlier contracts had equipment to spare that week. Dispatch records would."
+    },
+    {
+      "id": "capital-budgets-and-dates",
+      "question": "How many capital projects now cost more, or finish later, than earlier reports said?",
+      "sources": [{ "id": "capital-dashboard", "read_on": "2026-12-26" }],
+      "figures": {
+        "periods": { "value": 11 },
+        "budgets": { "value": 7565 },
+        "rose": { "value": 3173 },
+        "fell": { "value": 1892 },
+        "same": { "value": 2500 },
+        "schedules": { "value": 2710 },
+        "later": { "value": 1544 },
+        "earlier": { "value": 358 }
+      },
+      "read": "{periods} reports from May {year:2023} to September {year:2026}, covering {budgets} project budgets and {schedules} project schedules that appear more than once.",
+      "found": "{rose} budgets rose, {fell} fell and {same} did not change. {later} finish dates moved later and {earlier} moved earlier.",
+      "usual_explanation": "Work was added or the design changed. Permits, site conditions and funding also move dates, and the City prints reasons like these for some projects.",
+      "does_not_show": "How much of a rise is added work and how much is higher cost. No field in the data separates the two."
+    }
+  ],
+  "set_aside": [
+    {
+      "id": "holiday-deadlines",
+      "question": "Are bid deadlines timed to holidays?",
+      "sources": [{ "id": "city-record", "read_on": "2026-12-04" }],
+      "figures": { "read": { "value": 44584 }, "squeezed": { "value": 491 }, "shifted": { "value": 52 } },
+      "read": "{read} bidding periods, from {year:2003} to {date:2026-12-03}.",
+      "found": "Holidays are no more common in them than on the same calendar shifted by some weeks. {squeezed} periods had a holiday and five or fewer working days. That is a lower rate than on any of the {shifted} shifted calendars.",
+      "does_not_show": "Whether any one deadline was too short for the work being bid."
+    },
+    {
+      "id": "before-holidays",
+      "question": "Do agencies publish more notices just before holidays?",
+      "sources": [{ "id": "city-record", "read_on": "2026-12-04" }],
+      "figures": { "read": { "value": 500 }, "stood_out": { "value": 35 }, "chance": { "value": 25 }, "held": { "value": 3 } },
+      "read": "{read} pairings of an agency and a type of notice with a holiday.",
+      "found": "{stood_out} stood out, where chance alone would give about {chance}. {held} passed a stricter test. Each had an everyday cause: a busy season, a new fiscal year, or a batch of awards under one title.",
+      "does_not_show": "Why any one notice ran on the day it did."
+    },
+    {
+      "id": "lobbying-then-awards",
+      "question": "Do groups win more awards after they start lobbying an agency?",
+      "sources": [{ "id": "elobbyist", "read_on": "2026-12-25" }, { "id": "city-record", "read_on": "2026-12-04" }],
+      "figures": { "read": { "value": 1205 }, "after": { "value": 38 }, "before": { "value": 34 } },
+      "read": "{read} pairings of a lobbying client and an agency it reported lobbying about buying.",
+      "found": "{after} had a new award from that agency in the year after the first report, and {before} in the year before. Clients who lobby win more often than similar vendors, but they already did a year earlier.",
+      "does_not_show": "That lobbying never matters. The counts are small, so a modest effect is possible."
+    },
+    {
+      "id": "discretionary-replacing-ordinary",
+      "question": "Is discretionary funding taking the place of ordinary contracts?",
+      "sources": [{ "id": "checkbook-contracts", "read_on": "2026-12-25" }, { "id": "city-record", "read_on": "2026-12-04" }],
+      "figures": { "read": { "value": 1872 }, "testable": { "value": 17 }, "pattern": { "value": 2 }, "other": { "value": 559 }, "other_pattern": { "value": 134 } },
+      "read": "{read} pairings of a vendor and an agency with a discretionary contract.",
+      "found": "{testable} had repeat discretionary funding and an earlier ordinary human services award. {pattern} of them have no ordinary contract now. That is no more often than for vendors with no discretionary money: {other_pattern} of {other}.",
+      "does_not_show": "A long trend. The contract data covers three fiscal years."
+    },
+    {
+      "id": "discretionary-matches-awards",
+      "question": "Do discretionary contracts match what the City Council awarded?",
+      "sources": [{ "id": "award-tracker", "read_on": "2026-12-25" }, { "id": "checkbook-contracts", "read_on": "2026-12-25" }],
+      "figures": {
+        "read": { "value": 294 }, "at_limit": { "value": 178 }, "within": { "value": 256 }, "multiple": { "value": 3.75 },
+        "left": { "value": 4 }, "left_total": { "value": 92160, "unit": "usd" }, "left_strict": { "value": 12 },
+        "unchecked": { "value": 2063 }, "current": { "value": 2455 }
+      },
+      "read": "{read} groups of contracts, each for one organization, agency and fiscal year from fiscal 2025 to 2027.",
+      "found": "The City writes these contracts for three years, at up to {multiple} times the first award. {at_limit} groups are exactly at that limit and {within} are within it. Once awards from other years and agencies are counted, {left} remain above it, by {left_total} in all. Without counting other agencies, {left_strict} remain.",
+      "does_not_show": "Earlier years. {unchecked} of {current} discretionary contracts now on record come from fiscal 2022 to 2024, which the award file does not cover."
+    },
+    {
+      "id": "few-suppliers",
+      "question": "Do a few suppliers hold an unusual share of an agency's contracts?",
+      "sources": [{ "id": "checkbook-contracts", "read_on": "2026-12-25" }],
+      "figures": { "read": { "value": 45 }, "quarter": { "value": 19 }, "single": { "value": 12 } },
+      "read": "{read} agencies with ten or more registered contracts.",
+      "found": "In {quarter}, one vendor holds a quarter or more of the total amount. In {single} of those, one large contract makes up most of that share. Public bodies and renewals explain much of the rest.",
+      "does_not_show": "Who else could have done the work, or how much was paid."
+    },
+    {
+      "id": "competed-then-not",
+      "question": "Are purchases that were put out to bid later bought without bidding?",
+      "sources": [{ "id": "city-record", "read_on": "2026-12-04" }],
+      "figures": { "read": { "value": 6279 }, "later": { "value": 64 }, "extended": { "value": 55 } },
+      "read": "{read} competitive purchases advertised since {year:2010}.",
+      "found": "{later} have a later notice for buying without competition. In {extended} of them it extends the same contract. The rest have readings such as a renewal, an unfilled site, or a method label that does not match its number.",
+      "does_not_show": "Much after {year:2021}, when extension notices stopped carrying the first contract's number."
+    },
+    {
+      "id": "sole-source",
+      "question": "Do the same vendors keep getting sole-source contracts?",
+      "sources": [{ "id": "checkbook-contracts", "read_on": "2026-12-26" }],
+      "figures": { "read": { "value": 279 }, "vendors": { "value": 177 }, "repeat": { "value": 20 } },
+      "read": "{read} contracts recorded as sole source.",
+      "found": "Leaving out orders under master agreements and a set of public bodies and utilities, {vendors} vendors remain. {repeat} of them hold more than one.",
+      "does_not_show": "Whether another supplier could have done the work."
+    },
+    {
+      "id": "spent-early",
+      "question": "Do contracts run through their money early?",
+      "sources": [{ "id": "checkbook-contracts", "read_on": "2026-12-19" }],
+      "figures": { "read": { "value": 7333 }, "days": { "value": 90 }, "early": { "value": 488 }, "share": { "value": 90, "unit": "percent" } },
+      "read": "{read} contracts still running, with terms of {days} days or more.",
+      "found": "{early} had spent {share} of their amount before half their term was over. Most are one-time purchases, grants, insurance or software paid up front.",
+      "does_not_show": "Older contracts. These all started within the past year."
+    },
+    {
+      "id": "vendor-spellings",
+      "question": "Are large vendors hard to see because their names are spelled in different ways?",
+      "sources": [{ "id": "checkbook-contracts", "read_on": "2026-12-26" }],
+      "figures": { "read": { "value": 8626 }, "folded": { "value": 8600 }, "groups": { "value": 26 }, "large": { "value": 1 }, "threshold": { "value": 10000000, "unit": "usd" } },
+      "read": "{read} vendor names as printed.",
+      "found": "Ignoring punctuation and endings such as Inc leaves {folded} names. That combines {groups} groups, and only {large} adds up to {threshold} or more.",
+      "does_not_show": "Companies that are related but have different names."
+    },
+    {
+      "id": "two-systems-agree",
+      "question": "Do two City systems disagree about the same contract?",
+      "sources": [{ "id": "checkbook-contracts", "read_on": "2026-12-19" }, { "id": "passport-contracts", "read_on": "2026-08-06" }],
+      "figures": { "read": { "value": 1585 }, "same_dates": { "value": 1543 }, "dates_differ": { "value": 41 }, "incomplete": { "value": 1 } },
+      "read": "{read} contracts found in both systems by contract number.",
+      "found": "{same_dates} have the same start, end and registration dates. {dates_differ} differ on a date and {incomplete} is incomplete. No vendor names conflict.",
+      "does_not_show": "That either one is right. Both draw on the same City records, and they were read four months apart."
+    },
+    {
+      "id": "budgets-keep-rising",
+      "question": "Do capital budgets that rose keep rising?",
+      "sources": [{ "id": "capital-dashboard", "read_on": "2026-12-25" }, { "id": "capital-plan-dollars", "read_on": "2026-12-25" }],
+      "figures": {
+        "rise": { "value": 5, "unit": "percent" }, "first": { "value": 233 }, "first_again": { "value": 89 }, "first_expected": { "value": 70.5 },
+        "earlier": { "value": 56 }, "earlier_again": { "value": 21 }, "earlier_expected": { "value": 21.7 }
+      },
+      "read": "Construction projects compared from one year to the next, first in recent reports and then in one earlier year.",
+      "found": "In recent years, {first_again} of {first} budgets that rose by more than {rise} did so again, against {first_expected} expected from similar projects. The earlier year did not repeat that: {earlier_again} of {earlier}, against {earlier_expected} expected.",
+      "does_not_show": "Whether a weaker pattern exists. The earlier year is a small set."
+    },
+    {
+      "id": "dates-keep-slipping",
+      "question": "Do projects whose finish dates moved later keep moving later?",
+      "sources": [{ "id": "capital-dashboard", "read_on": "2026-12-25" }],
+      "figures": { "read": { "value": 2282 }, "moved": { "value": 1175 }, "again": { "value": 739 }, "expected": { "value": 712.5 }, "days": { "value": 90 } },
+      "read": "{read} cases of a project followed over two years in a row.",
+      "found": "{moved} moved more than {days} days later in the first year, and {again} of those did so again. Similar projects at the same agency would give {expected}. Later dates are common, with no clear group of repeat cases.",
+      "does_not_show": "Why any one project's date moved."
+    },
+    {
+      "id": "original-budgets",
+      "question": "Are the original budgets of capital projects rewritten?",
+      "sources": [{ "id": "capital-plan-dollars", "read_on": "2026-12-25" }],
+      "figures": { "read": { "value": 7718 }, "editions": { "value": 14 }, "replaced": { "value": 12 } },
+      "read": "{read} projects in {editions} editions of the capital plan, from April {year:2019} to October {year:2023}.",
+      "found": "{replaced} projects had a stated original budget replaced. That is as rare as a project changing borough in the same file.",
+      "does_not_show": "Changes after October {year:2023}, when the plan's last edition here was published."
+    },
+    {
+      "id": "original-dates",
+      "question": "Are the original finish dates of capital projects reset?",
+      "sources": [{ "id": "capital-plan-dates", "read_on": "2026-12-25" }],
+      "figures": { "read": { "value": 6923 }, "changed": { "value": 13 }, "editions": { "value": 8 } },
+      "read": "{read} projects in the capital plan.",
+      "found": "At first the file seems to show nearly all of them reset. That is a date error in {editions} editions, which print the year where the day should be. Once it is corrected, {changed} projects changed.",
+      "does_not_show": "Resets after October {year:2023}. The newer dashboard does not publish an original finish date."
+    }
+  ]
+}
