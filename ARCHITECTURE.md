@@ -231,11 +231,11 @@ A default surface states each fact once and only when it applies. A source list 
 
 ## Data Hub routes open on records
 
-Browse, each record-type lens and Now share one slim masthead: brand, one row of primary links, one
-row of record-type tabs, and the topic search only where the page does not carry its own. The
-homepage address card and its wrapped link ovals belong to the homepage alone, so no hub route
-pushes its first record below the fold. The default is set once for the hub contexts in
-[`site/index.html`](site/index.html), not opted into route by route. A trail with no hops is an absent
+Browse, each record-type lens and Now carry the shared document header: brand, one row of primary
+links ending in Search, and on Browse routes one row of record-type tabs. The homepage address card
+and its wrapped link ovals belong to the homepage alone, so no hub route pushes its first record
+below the fold. The header is applied once, where these documents are built from the application
+shell ([`site/primary_document_view.mjs`](site/primary_document_view.mjs)), not opted into route by route. A trail with no hops is an absent
 trail, so a direct load renders no traversal bar ([`site/traversal_path.mjs`](site/traversal_path.mjs)).
 [`test/data_hub_masthead.test.mjs`](test/data_hub_masthead.test.mjs) reads the emitted documents to hold
 both, and the browser geometry gate runs against the built site.
