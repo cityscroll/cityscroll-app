@@ -197,7 +197,8 @@ function renderFreshness(directory) {
   const vintage = oldest && newest && oldest !== newest
     ? `Counts on this page were read from ${directoryEsc(oldest)} through ${directoryEsc(newest)}.`
     : newest ? `Counts on this page were read on ${directoryEsc(newest)}.` : "";
-  return `<p class="cap-provenance">${vintage ? `${vintage} ` : ""}<a href="/guide/reference/sources-and-coverage/">See where these records come from</a></p>`;
+  return `<p class="cap-provenance">${vintage ? `${vintage} ` : ""}<a href="/guide/reference/sources-and-coverage/">See where these records come from</a></p>
+<p class="cap-provenance"><a href="/investigate/">See questions you can check against the record</a></p>`;
 }
 
 /**
