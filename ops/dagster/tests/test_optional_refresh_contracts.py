@@ -342,6 +342,111 @@ class OptionalRefreshContractTest(unittest.TestCase):
         stale.write_text(json.dumps({"document_reader": {"name": "old-reader", "version": "0", "source": "external"}}), encoding="utf-8")
         self.assertEqual(self._refresh().metadata["document_reader"], "not recorded")
 
+    def _document_counts(self, left: int = 2) -> dict:
+        rows = [
+            {"rfp_id": "39293", "document_id": "256122124", "sha256": "a" * 64, "reason": "rules_version", "left": "extract_failed"},
+            {"rfp_id": "39334", "document_id": "256130007", "sha256": "b" * 64, "reason": "ocr_pending", "left": "ocr_not_run"},
+        ]
+        rows += [
+            {"rfp_id": "40000", "document_id": str(index), "sha256": "c" * 64, "reason": "rules_version", "left": "not_fetched"}
+            for index in range(left - 2)
+        ]
+        return {
+            "document_reader": {"name": "outside-reader", "version": "4", "source": "external"},
+            "rows_reread_from_cache": 49,
+            "rows_reread_from_fetch": 202,
+            "rows_left_unread": left,
+            "rows_left_unread_reasons": {"ocr_pending:ocr_not_run": 1, "rules_version:extract_failed": 1},
+            "reread_left": rows,
+            "ocr_pages_run": 289,
+            "ocr_pages_failed": 1,
+            "ocr_pages_deferred": 1234,
+            "ocr_pages_given_up": 0,
+            "ocr_documents_pending": 31,
+            "failure_count": 3,
+        }
+
+    def test_the_published_step_records_what_the_document_refresh_read_again(self) -> None:
+        # The summary file is on a volume a remote session cannot read. The
+        # step's own record is the only place these counts can be read from.
+        self.document_summary = self._document_counts()
+        metadata = self._refresh().metadata
+        self.assertEqual(metadata["documents_reread_from_cache"], 49)
+        self.assertEqual(metadata["documents_reread_from_fetch"], 202)
+        self.assertEqual(metadata["documents_left_unread"], 2)
+        self.assertEqual(
+            metadata["documents_left_unread_reasons"],
+            {"ocr_pending:ocr_not_run": 1, "rules_version:extract_failed": 1},
+        )
+        self.assertEqual(
+            metadata["document_ocr_pages"],
+            {"run": 289, "failed": 1, "deferred": 1234, "given_up": 0, "documents_pending": 31},
+        )
+        self.assertEqual(metadata["document_failures"], 3)
+        self.assertEqual(metadata["document_reader"], "outside-reader 4 (external)")
+
+    def test_each_row_left_unread_is_named_by_notice_and_document(self) -> None:
+        self.document_summary = self._document_counts()
+        self.assertEqual(self._refresh().metadata["documents_left_unread_rows"], (
+            "39293/256122124 rules_version:extract_failed\n"
+            "39334/256130007 ocr_pending:ocr_not_run"
+        ))
+
+    def test_a_long_list_of_rows_left_unread_is_cut_and_says_how_many_it_left_out(self) -> None:
+        self.document_summary = self._document_counts(left=45)
+        metadata = self._refresh().metadata
+        lines = metadata["documents_left_unread_rows"].splitlines()
+        self.assertEqual(len(lines), 41)
+        self.assertEqual(lines[0], "39293/256122124 rules_version:extract_failed")
+        self.assertEqual(lines[-1], "and 5 more")
+        self.assertEqual(metadata["documents_left_unread"], 45)
+
+    def test_a_summary_without_the_counts_records_none(self) -> None:
+        # A refresh in which the documents were not due writes no summary, and
+        # an older tool wrote one without these fields. Neither is a zero.
+        self.document_summary = {"document_reader": {"name": "outside-reader", "version": "4", "source": "external"}}
+        metadata = self._refresh().metadata
+        self.assertEqual(
+            [name for name in metadata if name.startswith("documents_") or name in ("document_ocr_pages", "document_failures")],
+            [],
+        )
+
+    def test_a_count_that_is_not_a_number_is_left_out(self) -> None:
+        self.document_summary = {
+            **self._document_counts(),
+            "rows_reread_from_cache": "49",
+            "ocr_pages_run": None,
+            "rows_left_unread_reasons": {
+                "ocr_pending:ocr_not_run": 1,
+                "rules_version:not_fetched": "1",
+                "rules_version:extract_failed": True,
+            },
+        }
+        metadata = self._refresh().metadata
+        self.assertNotIn("documents_reread_from_cache", metadata)
+        self.assertEqual(metadata["documents_reread_from_fetch"], 202)
+        self.assertEqual(metadata["documents_left_unread_reasons"], {"ocr_pending:ocr_not_run": 1})
+        self.assertEqual(metadata["document_ocr_pages"], {"failed": 1, "deferred": 1234, "given_up": 0, "documents_pending": 31})
+
+    def test_reasons_with_no_numeric_count_are_left_out(self) -> None:
+        self.document_summary = {
+            **self._document_counts(),
+            "rows_left_unread_reasons": {"rules_version:not_fetched": "1", "ocr_pending:ocr_not_run": None},
+        }
+        metadata = self._refresh().metadata
+        self.assertNotIn("documents_left_unread_reasons", metadata)
+
+    def test_a_gap_in_another_dataset_still_records_what_the_documents_read(self) -> None:
+        self._refresh()
+        self._partial(performance="unfinished")
+        self.document_summary = self._document_counts()
+        with self.assertRaises(Failure) as raised:
+            self._refresh()
+        metadata = {name: value.value for name, value in raised.exception.metadata.items()}
+        self.assertEqual(metadata["documents_reread_from_fetch"], 202)
+        self.assertEqual(metadata["documents_left_unread_reasons"], {"ocr_pending:ocr_not_run": 1, "rules_version:extract_failed": 1})
+        self.assertIn("39293/256122124 rules_version:extract_failed", metadata["documents_left_unread_rows"])
+
     def test_a_run_no_schedule_started_promises_no_refresh(self) -> None:
         self.tags = {}
         self.assertEqual(self._refresh().metadata["status"], "not_scheduled")
