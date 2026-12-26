@@ -148,10 +148,10 @@ function nowCard(item) {
   </article>`;
 }
 
-function nowLane(id, title, deck, items) {
+function nowLane(id, title, deck, items, emptyText) {
   return `<section class="now-lane" aria-labelledby="${id}-title">
     <header class="now-lane-head"><div><h3 id="${id}-title">${esc(title)}</h3><p>${esc(deck)}</p></div><span class="now-count">${items.length} ${items.length === 1 ? "item" : "items"}</span></header>
-    <div class="now-list" data-now-list="${id}" data-now-count="${items.length}">${items.length ? items.map(nowCard).join("") : '<div class="empty">No dated items in the bounded snapshot.</div>'}</div>
+    <div class="now-list" data-now-list="${id}" data-now-count="${items.length}">${items.length ? items.map(nowCard).join("") : `<div class="empty">${esc(emptyText)}</div>`}</div>
   </section>`;
 }
 
@@ -165,7 +165,7 @@ export function renderNowBuildView(sources, today, strings) {
     ${renderNodeBack({ href: "/browse/", label: "Browse city topics", extraClass: "now-back" })}
     ${renderNowHeadHTML({ t, dataDay: nowDataDay(sources) || surface.generated_for })}
     ${followDiscovery}
-    <div class="now-lanes">${nowLane("act-by", "Act by", "Applications, responses, comments, and objections with a published date.", actions)}${nowLane("happening-soon", "Happening soon", "Hearings, meetings, auctions, effective dates, and decisions.", surface.happening_soon.items)}</div>
+    <div class="now-lanes">${nowLane("act-by", "Act by", "Applications, responses, comments, and objections with a published date.", actions, strings.now_empty_act)}${nowLane("happening-soon", "Happening soon", "Hearings, meetings, auctions, effective dates, and decisions.", surface.happening_soon.items, strings.now_empty_events)}</div>
   </div>`;
 }
 
@@ -173,7 +173,7 @@ export function buildNowDocument(shell, sources, options = {}) {
   const today = options.today || sources.money?.open_as_of || sources.money?.generated_at;
   let html = pageMetadata(shell, {
     title: "Now · CityScroll",
-    description: "NYC public deadlines that require action and public events happening soon.",
+    description: options.strings.now_deck,
     canonical: canonicalRoute("/now/"),
     primaryHref: "/now/",
     primaryContext: "now",

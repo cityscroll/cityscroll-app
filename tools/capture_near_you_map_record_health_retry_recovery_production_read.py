@@ -142,7 +142,7 @@ def capture_retry_recovery(page, base: str, width: int, height: int, rev: str) -
             deferred_state: root?.dataset.nearDeferredState || null,
             retry_present: Boolean(retry),
             retry_label: retry?.textContent?.trim() || null,
-            geometry_vintage_present: /Map boundaries:\\s*26B/.test(root?.innerText || ''),
+            geometry_vintage_present: /Map boundaries:\\s*26B/.test(root?.querySelector('.near-vintage')?.textContent || ''),
           };
         }"""
     )
@@ -172,7 +172,7 @@ def capture_retry_recovery(page, base: str, width: int, height: int, rev: str) -
           const results = document.querySelector('.near-results');
           const empty = results?.querySelector('.near-empty');
           const heading = results?.querySelector('#near-results-heading');
-          const vintage = /Map boundaries:\\s*(\\S+)/.exec(root?.innerText || '');
+          const vintage = /Map boundaries:\\s*(\\S+)/.exec(root?.querySelector('.near-vintage')?.textContent || '');
           return {
             heading: document.querySelector('.near-hero h1')?.textContent?.trim() || null,
             deferred_state: root?.dataset.nearDeferredState || null,

@@ -14,6 +14,7 @@
 //   node --test test/now_view.test.mjs
 
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createRequire } from "node:module";
 
@@ -44,7 +45,7 @@ globalThis.t = (key, values = {}) => {
 };
 
 const { renderNowSurface } = await import("../site/now_view.mjs");
-const { renderNowBuildView } = await import("../site/primary_document_view.mjs");
+const { buildNowDocument, renderNowBuildView } = await import("../site/primary_document_view.mjs");
 
 function renderCards() {
   box.innerHTML = "";
@@ -309,9 +310,23 @@ test("the built /now/ page and the client repaint share one heading, with no kic
   const head = (html) => html.match(/<header class="now-head">[\s\S]*?<\/header>/)[0];
   assert.equal(head(built), head(box.innerHTML));
   assert.ok(head(built).includes(`<p>${STRINGS.now_deck}</p>`));
-  assert.match(head(built), /Updated Dec 25\. <a href="\/about\.html">About the data<\/a>/);
+  assert.match(head(built), /Updated Dec 25, 2026\. <a href="\/about\.html">About the data<\/a>/);
   for (const html of [built, box.innerHTML]) {
     assert.doesNotMatch(html, /class="now-kicker"/);
     assert.match(html, /data-follow-discovery-action="email_follow"[^>]*>Email me these<\/a>/);
   }
+});
+
+test("the /now/ description and empty lanes use the same strings as the page", () => {
+  const empty = { money: { open_as_of: "2026-12-25", notices: [] } };
+  const built = renderNowBuildView(empty, TODAY, STRINGS);
+  box.innerHTML = "";
+  renderNowSurface(buildNowSurface(empty, { today: TODAY }), { dataDay: "2026-12-25" });
+  for (const html of [built, box.innerHTML]) {
+    assert.ok(html.includes(`<div class="empty">${STRINGS.now_empty_act}</div>`));
+    assert.ok(html.includes(`<div class="empty">${STRINGS.now_empty_events}</div>`));
+  }
+  const shell = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+  const page = buildNowDocument(shell, empty, { today: TODAY, strings: STRINGS });
+  assert.ok(page.includes(`<meta name="description" content="${STRINGS.now_deck}">`));
 });

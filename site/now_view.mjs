@@ -287,7 +287,7 @@ export function renderNowSurface(surface, options = {}) {
     ${renderNowHeadHTML({
       t,
       dataDay: options.dataDay || surface.generated_for,
-      locale: globalThis.LANG_META?.[globalThis.LANG]?.intlDate,
+      lang: globalThis.LANG,
     })}
     ${followDiscovery}
     ${coverage}
