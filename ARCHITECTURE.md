@@ -366,166 +366,25 @@ addenda with M/WBE goal tables and their printed arithmetic, bid competition at 
 lots the City leases or does not own, and vendor names on corporate registers and Doing Business filings with
 the pairs of vendors that share a published fact.
 [`site/data/procurement_oversight_indicators.json`](site/data/procurement_oversight_indicators.json)
-carries one summary per indicator, pinned to the SHA-256 of every full-population receipt it was read from
-(one to four per indicator, eighteen in all) and to the SHA-256 of the summary itself; the app never
-recomputes a summary. It is a 141 KB document of counts, exact decimal strings and short bounded lists of
-names as the public source prints them, with no tax number and no record-level rows, so it stays in Git under
-the 192 KiB ceiling [`tools/build_procurement_oversight_indicators.mjs`](tools/build_procurement_oversight_indicators.mjs)
-enforces, and the Worker bundles it rather than fetching it. `--write` carries forward any indicator it is
-not given, and `--check --receipts-dir <dir>` confirms each pinned digest against the receipt files. The
-projection
-([`capabilities/procurement_oversight_projection.mjs`](capabilities/procurement_oversight_projection.mjs), with a
-byte-identical copy at [`site/procurement_oversight_projection.mjs`](site/procurement_oversight_projection.mjs))
-accepts the read model only whole: every summary must reconcile with itself (parts sum to their totals) and
-carry no tax number, or the capability answers `unavailable` rather than serving a figure that no longer adds
-up. An indicator is a population pattern, not a finding about a party. Each one carries a scope note, a list
-of what it does not establish, and an evidentiary status: `screening_indicator`, or `candidate` where a name
-is the only tie. A name match keeps the status its source gave it (`accepted`, `candidate`, `contradicted` or
-`homonym`), and the output contract refuses any match count that has lost its status or carries one its
-indicator does not allow. Renewal chains are published as a lower bound beside the renewal awards that could
-not be linked. The public page [`/oversight/`](site/oversight/index.html) is a static document that
-[`tools/build_oversight_page.mjs`](tools/build_oversight_page.mjs) writes from the same projection: one
+is a published read model: the summaries are pinned to the SHA-256 of every full-population receipt they were
+read from (one to five per indicator, eighteen in all), reconciled and shaped where the model is built, outside
+this repository, and each indicator arrives in its overview form and its detail form with one headline
+sentence. It is a 211 KB document of counts, exact decimal strings and short bounded lists of names as the
+public source prints them, with no tax number and no record-level rows, so it stays in Git and the Worker
+bundles it rather than fetching it. The reader
+([`capabilities/procurement_oversight_projection.mjs`](capabilities/procurement_oversight_projection.mjs))
+computes no figure: it accepts the read model only when its shape and indicator ids are the declared ones and
+selects the forms a request asks for, or the capability answers `unavailable`. An indicator is a population
+pattern, not a finding about a party. Each one carries a scope note, a list of what it does not establish, and
+an evidentiary status: `screening_indicator`, or `candidate` where a name is the only tie. A name match keeps
+the status its source gave it (`accepted`, `candidate`, `contradicted` or `homonym`), and the read model is
+refused before it is published if any match count has lost its status. Renewal chains are published as a
+lower bound beside the renewal awards that could not be linked. The public page [`/oversight/`](site/oversight/index.html) is a static document that
+[`tools/build_oversight_page.mjs`](tools/build_oversight_page.mjs) writes through the same reader: one
 section per indicator with its figures, what it measures and what it does not prove, each match count printed
 beside its status, and the builder stops when a count has lost one. Check with
-`node tools/build_procurement_oversight_indicators.mjs --check`, `node tools/build_oversight_page.mjs --check` and
+`node tools/build_oversight_page.mjs --check` and
 `node --test test/procurement_oversight_projection.test.mjs test/oversight_page.test.mjs test/engine_site_helper_parity.test.mjs worker/test/procurement_oversight_capability.test.mjs`.
-
-The Meetings list at `/browse/meetings/` is one page of 25 rows
-and a "Next 25" link (the Meetings document below). The hydrated Meetings lens that remains in the
-application shell writes 12 cards and a native "Show 24 more" button; both counts are multiples of 12
-so a card grid of one to four columns ends on a whole row and never leaves one tall card beside an
-empty column. Search, filters, counts and export keep reading every match, and the window restarts
-when the filters change ([`site/list_window.mjs`](site/list_window.mjs),
-[`test/list_window.test.mjs`](test/list_window.test.mjs)). A card states a fact once: a Meetings card
-leaves out an agency tag that repeats its heading and a venue line the attend guide already carries,
-and an Exams card carries one status badge ("Open now · 12 days left") with the fee and salary in
-its fact row only ([`test/meetings_card_dedupe.test.mjs`](test/meetings_card_dedupe.test.mjs),
-[`test/exam_status_badge.test.mjs`](test/exam_status_badge.test.mjs)). A publisher rule title set in
-capitals is recased and a lost apostrophe restored at display time
-([`site/readable_title.mjs`](site/readable_title.mjs)); the published string is untouched.
-[`test/functional/visual_hygiene_sitewide.py`](test/functional/visual_hygiene_sitewide.py) loads every hub
-and entity route of the built site through the real edge worker at 1440x900 and 390x844, scripting off
-and on, and fails on a diamond, overflow, a clipped or mashed control, a console or network error, a
-leaked tag or timestamp, a jammed label and count, a labelled filter row that holds no option, or a
-large blank region (half a viewport of one side of the content column left unpainted); entity routes
-are chosen by rule from the read models, so a record leaving its publisher window cannot fail it.
-
-Meetings open on what is next. The shared read model is newest-first, and a community calendar can
-publish a recurring series years ahead, so a list orders its rows soonest first within one year of
-the as-of day, then held meetings most recent first, then meetings dated beyond that year, then
-undated rows. The `/browse/meetings/` document gets that order from the `upcoming_first` order of
-`meetings.browse@1` ([`orderMeetingsUpcomingFirst`](capabilities/meetings.mjs)); the static browse
-document and the agency constellation edge lists keep using
-[`orderMeetingsByUpcomingFirst`](site/meetings_explorer.mjs), and a test holds the two equal on the
-same rows ([`test/meetings_default_order.test.mjs`](test/meetings_default_order.test.mjs),
-[`test/meetings_capability_page.test.mjs`](test/meetings_capability_page.test.mjs)). No distinct occurrence is dropped
-or re-dated, so counts and calendar export still read every occurrence the publisher lists; the
-browser gate fails a list whose first meeting is dated more than a year out. A WordPress Tribe
-Events calendar can publish that same community-board meeting at two URLs, a recurring series
-slug and a dated clone. Those are one meeting. [`dedupeSharedMeetingRows`](site/shared_meeting_read_model.mjs)
-keeps a single canonical id for the same board, instant, and title, and
-[`assembleCommunityBoardMeetingIndex`](tools/build_community_board_meeting_index.mjs) publishes
-that id in `rows` and `by_board`. Raw publisher records stay on `source_records_by_board`.
-[`test/community_board_meeting_index.test.mjs`](test/community_board_meeting_index.test.mjs)
-checks the index against the shared read model, and
-[`test/shared_meeting_read_model.test.mjs`](test/shared_meeting_read_model.test.mjs) holds the
-collapse rule. A static list document
-spans the content column and flows its records as the hydrated card grid does
-([`site/browse.css`](site/browse.css)), and a filter label stays hidden until its row has options, so
-a document with scripting off never shows a label over an empty row.
-
-Procurement headings follow the same rule. A solicitation is shown under the title the publisher
-wrote with a leading PIN or EPIN moved into an identifier line and a mostly-uppercase title
-recased; the published string stays on `raw_title`. Every surface that shows a solicitation (the
-static and hydrated Contracts list, the contract detail, the Notice document, and Now) reads the
-title through [`normalizeProcurementTitle`](site/procurement_title_normalizer.mjs) at display time,
-so a snapshot written under earlier rules never keeps a shouting title on screen. The Notice
-document states the response deadline in Eastern time and shows the notice text inline as plain
-paragraphs and lists; markup in the published text is read as structure and never displayed.
-[`test/notice_edge_reader_polish.test.mjs`](test/notice_edge_reader_polish.test.mjs) and
-[`test/procurement_title_normalizer.test.mjs`](test/procurement_title_normalizer.test.mjs) check
-both.
-
-The Contracts list at `/browse/contracts/` is a server-rendered document, not the browser
-application shell. [`site/contracts_capability_page.mjs`](site/contracts_capability_page.mjs) turns one
-query into one result shaped like `contracts.browse@1`, and that single object feeds the HTML, the
-semantic XML view (`?format=xml` or an XML `Accept`) and the parity checks, so a title, count or
-identifier cannot differ between them. Open RFPs read the committed open-solicitation snapshot,
-because the browse capability's own population holds almost no solicitation rows; Recent awards read
-the registered population through the Worker `contracts.browse@1` adapter, newest registration first.
-Every active URL filter is one removable chip and one selected control, and `agency` and `ap_agency`
-are one filter, so a list is never narrowed by a filter the page does not show. An agency with no
-registered Checkbook contracts, such as a public authority, gets a plain reason and links to its City
-Record solicitations and agency page instead of a zero total, and Market context stays a closed
-disclosure unless the link opens it. The progressive-enhancement island
-([`site/contracts_island.mjs`](site/contracts_island.mjs)) swaps only the results region and falls
-back to a normal navigation. [`test/contracts_capability_page.test.mjs`](test/contracts_capability_page.test.mjs)
-holds the projection, the chips, the empty states, the freshness markers and the edge route, and
-`node tools/verify_capability_ui_tier1.mjs` audits the emitted document's byte budget and leak classes
-without a browser.
-
-The document always states the snapshot day it was read from (the `As of` provenance line), and an
-open-solicitation list that is out of date or unreadable carries `data-contracts-freshness="stale"`
-or `"unavailable"` on the note or empty state that says so, so a stale list is never presented as
-current or as an ordinary empty result. The post-deploy smoke
-[`test/functional/48_contracts_freshness_live.py`](test/functional/48_contracts_freshness_live.py)
-reads that visible signal and the served snapshot's vintage, and fails when either is stale.
-
-Rules at `/browse/rules/` and Exams at `/browse/exams/` are the same shape: each is a server-rendered
-document over one registered capability, not the browser application shell. `rules.browse@1`
-([`capabilities/rules.mjs`](capabilities/rules.mjs)) and `exams.browse@1`
-([`capabilities/exams.mjs`](capabilities/exams.mjs)) read the committed Rules and staffing-exams read
-models, page by an opaque cursor bound to the filters and the read-model vintage, and are bounded to
-25 rows a page; both are public read-only MCP tools (`browse_rules`, `browse_exams`), which is what
-brings `POST /mcp` to 18 public tools. The Pages edge executes the capability and hands that one result
-to [`site/rules_capability_page.mjs`](site/rules_capability_page.mjs) or
-[`site/exams_capability_page.mjs`](site/exams_capability_page.mjs), so the HTML, the semantic XML view
-and the MCP JSON carry the same ids, titles and counts. The capability, not the page, does the
-normalizing. A rulemaking title the City Record publishes in capitals is returned in title case with
-agency acronyms and apostrophes kept and the published string on `raw_title`; each notice carries a
-stage, and the stage counts are structured numbers the page prints with a space (`All stages 88`).
-An exam carries one status label (`Open · N days left`, `Upcoming`, `Closed`, or `Dates not published`),
-one pay line built only from a published fee and salary (an unpublished one is omitted, never shown as
-zero), and one application window. No date is supplied that DCAS did not publish. The date the DCAS
-open-exam schedule was last checked is always on the page and is marked stale once it is older than that
-source's own refresh window. The Rules agency filter is a display name served as written; the legacy
-agency-to-facet rewrite does not apply to the route. The Exams document is the published civil-service
-exam guide, so it keeps the stable `#career-guide` anchor around the guide and `#career-results` around
-its exam cards (`.career-card[data-status]`), the selectors the public demo-link contract and the
-post-deploy smoke wait on; nothing else of the browser application comes with them, and the Rules
-demo link reads `[data-rules-list]` rows instead of the retired feed. A rule notice that carries a stamped
-affected area returns its boroughs as `places` in `rules.browse@1`, so the Rules document, the XML view
-and the MCP tool all name them ("Affects Brooklyn"), and a citywide rule names none; the
-`rules-hearing-affected-area` demo link opens the commercial waste zone notices, whose affected boroughs
-differ from the agency's office.
-[`test/rules_exams_capability_pages.test.mjs`](test/rules_exams_capability_pages.test.mjs)
-holds the projections, the parity, the byte budgets and the edge routes, and
-`node tools/verify_capability_ui_tier1.mjs --base <built-site-server> --routes /browse/rules/ /browse/exams/`
-audits the served documents without a browser.
-
-Procurement oversight indicators are one registered read over one small committed read model.
-`procurement.oversight.get@1` ([`capabilities/procurement_oversight.mjs`](capabilities/procurement_oversight.mjs))
-answers `GET /procurement/oversight` and the public read-only MCP tool `get_procurement_oversight`, which
-brings `POST /mcp` to 19 public tools. It publishes six indicators, each measured over a whole published
-population: purchase orders clustered at the $20,000 and $35,000 micropurchase ceilings against the `PON`
-control, sub-vendor reporting gaps and pass-through, multi-year renewal chains, capital project budget growth
-and schedule slippage, City vendor names on five exclusion and debarment registers, and Comptroller audit
-recommendations left unresolved. [`site/data/procurement_oversight_indicators.json`](site/data/procurement_oversight_indicators.json)
-carries the six receipt-level summaries verbatim, each pinned to the SHA-256 of the full-population receipt
-it was read from and to the SHA-256 of the summary itself; the app never recomputes a summary. It is a
-43 KB document of counts and exact decimal strings with no record-level rows, so it stays in Git under
-the 64 KiB ceiling [`tools/build_procurement_oversight_indicators.mjs`](tools/build_procurement_oversight_indicators.mjs)
-enforces, and the Worker bundles it rather than fetching it. The projection
-([`capabilities/procurement_oversight_projection.mjs`](capabilities/procurement_oversight_projection.mjs), with a
-byte-identical copy at [`site/procurement_oversight_projection.mjs`](site/procurement_oversight_projection.mjs))
-accepts the read model only whole: every summary must reconcile with itself (parts sum to their totals), or
-the capability answers `unavailable` rather than serving a figure that no longer adds up. An indicator is a
-population pattern, not a finding about a party. Each one carries the source's own scope note and an
-evidentiary status: `screening_indicator`, or `candidate` for register overlaps, where no identifier confirms
-a name match and the output contract refuses any count that has lost that status. Renewal chains are
-published as a lower bound beside the renewal awards that could not be linked. Check with
-`node tools/build_procurement_oversight_indicators.mjs --check` and
-`node --test test/procurement_oversight_projection.test.mjs test/engine_site_helper_parity.test.mjs worker/test/procurement_oversight_capability.test.mjs`.
 
 The Meetings list at `/browse/meetings/` is a server-rendered document projected from one
 `meetings.browse@1` read over the committed shared meeting read model

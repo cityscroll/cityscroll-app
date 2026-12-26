@@ -54,6 +54,7 @@
         "required": [
           "id",
           "title",
+          "headline",
           "evidence",
           "vintage",
           "figures",
@@ -77,6 +78,9 @@
             ]
           },
           "title": {
+            "type": "string"
+          },
+          "headline": {
             "type": "string"
           },
           "evidence": {

@@ -2178,7 +2178,7 @@
         "readModel": "site/data/procurement_oversight_indicators.json",
         "identity": "indicator.id",
         "sourceObservation": "indicator.source.receipts, the schema and content digest of every full-population receipt the summary was read from; receipt_schema and receipt_sha256 repeat the first of them",
-        "coverage": "eleven declared indicators; the read model is accepted only when every summary reconciles with itself"
+        "coverage": "eleven declared indicators, reconciled and shaped where the read model is built; the reader accepts it only when its shape and indicator ids are the declared ones"
       },
       "freshness": {
         "owner": "committed procurement oversight read model",
@@ -2189,7 +2189,7 @@
         "module": "worker/src/procurement_oversight.mjs",
         "export": "workerProcurementOversight",
         "store": "committed procurement oversight read model",
-        "readModel": "cityscroll.procurement_oversight_indicators.v2"
+        "readModel": "cityscroll.procurement_oversight_indicators.v3"
       },
       "adapters": [
         {

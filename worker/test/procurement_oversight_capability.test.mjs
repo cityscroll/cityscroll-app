@@ -64,8 +64,8 @@ test("GET /procurement/oversight answers every indicator from the committed read
   assert.deepEqual(body.indicators.map(({ id }) => id), [...PROCUREMENT_OVERSIGHT_INDICATORS]);
   assert.equal(body.freshness.as_of, COMMITTED.generated_at);
   for (const indicator of body.indicators) {
-    assert.deepEqual(indicator.source.receipts, COMMITTED.summaries[indicator.id].source_receipts);
-    assert.equal(indicator.source.receipt_sha256, COMMITTED.summaries[indicator.id].source_receipts[0].sha256);
+    assert.deepEqual(indicator, COMMITTED.indicators[indicator.id].overview);
+    assert.equal(indicator.source.receipt_sha256, indicator.source.receipts[0].sha256);
   }
 });
 
@@ -112,7 +112,7 @@ test("an unknown indicator, a wrong method and an unreadable model each get thei
   assert.equal(preflight.status, 204);
 
   const broken = structuredClone(COMMITTED);
-  broken.summaries.renewal_chains.summary.after_window.renewals_stated += 1;
+  delete broken.indicators.renewal_chains.overview.headline;
   const unavailable = await quietly(() => handleProcurementOversight(get("/procurement/oversight"), { PROCUREMENT_OVERSIGHT_READ_MODEL: broken }));
   assert.equal(unavailable.status, 503);
   assert.equal(unavailable.headers.get("cache-control"), "no-store");

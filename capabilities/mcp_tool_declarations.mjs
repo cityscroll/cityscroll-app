@@ -409,10 +409,11 @@ const PROCUREMENT_OVERSIGHT_OUTPUT_SCHEMA = Object.freeze({
       type: ["array", "null"], maxItems: PROCUREMENT_OVERSIGHT_LIMITS.maximumIndicators,
       items: {
         type: "object", additionalProperties: false,
-        required: ["id", "title", "evidence", "vintage", "figures", "source"],
+        required: ["id", "title", "headline", "evidence", "vintage", "figures", "source"],
         properties: {
           id: { type: "string", enum: [...PROCUREMENT_OVERSIGHT_INDICATORS] },
           title: { type: "string" },
+          headline: { type: "string" },
           evidence: {
             type: "object", additionalProperties: false,
             required: ["basis", "classification", "evidentiary_status", "scope_note"],
