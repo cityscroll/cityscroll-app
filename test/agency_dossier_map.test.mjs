@@ -4,9 +4,11 @@ import test from "node:test";
 import {
   AGENCY_DOSSIER_MAP_SCHEMA,
   AGENCY_DOSSIER_TILE_IDS,
+  AGENCY_SUMMARY_ROW_ORDER,
   projectAgencyDossierMap,
-  renderAgencyDossier,
+  projectAgencySummaryRows,
   renderAgencyPetitionDrawer,
+  renderAgencySummary,
 } from "../site/agency_dossier_map.mjs";
 import { renderResidentInstitutionIdentity } from "../site/civic_institution_resident_identity.mjs";
 
@@ -30,13 +32,9 @@ test("dossier map always has six tiles and does not invent a count", () => {
   assert.deepEqual(map.tiles.map((tile) => tile.id), [...AGENCY_DOSSIER_TILE_IDS]);
   assert.deepEqual(map.tiles.map((tile) => tile.figure), Array(6).fill("Not available"));
   assert.equal(map.buyer, null);
-  const html = renderAgencyDossier(map);
-  assert.match(html, /data-agency-dossier-map="1"/);
-  assert.equal((html.match(/data-agency-dossier-tile="/g) || []).length, 6);
-  assert.match(html, /data-source-field="categories.contracts.open_solicitations.count"/);
-  assert.match(html, /data-vintage=""/);
-  assert.doesNotMatch(html, /\$|%/);
-  assert.doesNotMatch(html, /OMB|not available yet|no data/i);
+  // With nothing measured there is no summary row to show, and no zero.
+  assert.deepEqual(projectAgencySummaryRows(map), []);
+  assert.equal(renderAgencySummary(map), "");
 });
 
 test("open solicitations use the open measure, not a linked contract count", () => {
@@ -118,9 +116,11 @@ test("registered value and linked count stay side by side with their own dates",
   assert.equal(tile.vintage, "2026-10-01");
   assert.equal(tile.raw.linked_as_of, "2026-11-29");
   assert.equal(tile.href, "#agency-fiscal-context");
-  const html = renderAgencyDossier(map);
-  assert.match(html, /Linked records as of 2026-11-29/);
-  assert.match(html, /As of 2026-10-01/);
+  const html = renderAgencySummary(map);
+  assert.match(html, /data-agency-summary-row="contracts" href="#agency-fiscal-context"/);
+  assert.match(html, />900 <span data-i18n="agency_summary_registered_other">registered contracts<\/span>/);
+  assert.match(html, /\$1,420,000,000 <span data-i18n="agency_summary_registered_in_year">registered in fiscal year<\/span> 2024/);
+  assert.match(html, /<time datetime="2026-10-01">Oct 1, 2026<\/time>/);
 });
 
 test("an open-universe contract count is not reused as registered value", () => {
@@ -155,9 +155,9 @@ test("vendor tile names the award window and omits an unobserved M/WBE share", (
   assert.equal(tile.detail, "Top vendors by award value, last 12 months");
   assert.equal(tile.mwbe, "not_observed");
   assert.equal(tile.raw.mwbe_share_percent, null);
-  const html = renderAgencyDossier(map);
-  assert.match(html, /data-mwbe="not_observed"/);
-  assert.doesNotMatch(html, /M\/WBE/);
+  // A top-vendors list length is not a count of vendors, so it is not a
+  // summary row; the vendor section below still names it as a top list.
+  assert.equal(renderAgencySummary(map), "");
 });
 
 test("rules and mandates are summed only when both counts are integers", () => {
@@ -275,11 +275,9 @@ test("buyer link renders only when an external procurement bridge is configured 
 });
 
 test("fiscal strip cites IBO measures and does not label them as an expense budget", () => {
-  const missing = renderAgencyDossier(projectAgencyDossierMap(view()));
-  assert.match(missing, /data-agency-dossier-fiscal="unavailable"/);
-  assert.match(missing, /Not available/);
-  assert.doesNotMatch(missing, /\$|OMB|positions/);
-  const strip = renderAgencyDossier(projectAgencyDossierMap(view({
+  const missing = renderAgencySummary(projectAgencyDossierMap(view()));
+  assert.doesNotMatch(missing, /data-agency-dossier-fiscal|Not available|\$|OMB|positions/);
+  const strip = renderAgencySummary(projectAgencyDossierMap(view({
     fiscal_context: {
       status: "matched",
       fiscal_history: { years: [2021, 2022] },
@@ -292,12 +290,14 @@ test("fiscal strip cites IBO measures and does not label them as an expense budg
   assert.match(strip, /IBO actual expenditures, FY2022: \$2,500\. Publisher vintage FY2022\./);
   assert.match(strip, /IBO staffing, FY2022: 40 positions\. Publisher vintage FY2022\./);
   assert.match(strip, /IBO fiscal years FY2021–FY2022\./);
+  assert.match(strip, /<details class="agency-fold" data-agency-fold="fiscal-history">/);
+  assert.doesNotMatch(strip.match(/<details[^>]*>/)?.[0] || "", /\sopen/);
   assert.match(strip, /href="#agency-fiscal-context"/);
   assert.doesNotMatch(strip, /OMB/);
 });
 
 test("fiscal strip reads the latest year the publisher reported, never a later year with no figure", () => {
-  const strip = renderAgencyDossier(projectAgencyDossierMap(view({
+  const strip = renderAgencySummary(projectAgencyDossierMap(view({
     fiscal_context: {
       status: "matched",
       fiscal_history: { years: [2021, 2022] },
@@ -338,4 +338,108 @@ test("inline former names keep the default disclosure for other callers", () => 
   const closed = renderResidentInstitutionIdentity(projection);
   assert.match(closed, /<summary>Former names<\/summary>/);
   assert.match(closed, /<details class="institution-statutory-history"/);
+});
+
+function fullView() {
+  return view({
+    categories: [
+      category({
+        id: "contracts",
+        universe: "linked",
+        count: 770,
+        as_of: "2026-12-10",
+        open_solicitations: {
+          consulted: true, count: 2, as_of: "2026-12-25", total: 2, next_close: "2027-01-08T14:00:00.000",
+        },
+      }),
+      category({ id: "vendors", count: 8, method: "agency_vendor_awards_12mo_v1", as_of: "2026-12-19" }),
+      category({ id: "rules", count: 1, as_of: "2026-12-01" }),
+      category({ id: "obligations", count: 142, as_of: "2026-12-01" }),
+      category({
+        id: "meetings",
+        count: 1,
+        total_count: 1,
+        as_of: "2026-12-16",
+        items: [{ date: "2026-12-30" }],
+      }),
+    ],
+    fiscal_context: {
+      status: "matched",
+      years: [{ fiscal_year: 2027, current_registered_value: 1814679572, registered_contract_count: 46 }],
+      provenance: { registered_contract_source: { snapshot_date: "2026-08-18" } },
+    },
+    budget_requests: {
+      state: "available",
+      request_count: 194,
+      board_count: 51,
+      source: { as_of: "2026-11-24" },
+    },
+  });
+}
+
+test("summary rows come in reading order, each a link to its own section", () => {
+  const rows = projectAgencySummaryRows(projectAgencyDossierMap(fullView()));
+  assert.deepEqual(rows.map((row) => row.id), [...AGENCY_SUMMARY_ROW_ORDER]);
+  assert.deepEqual(rows.map((row) => row.href), [
+    "#agency-section-contracts",
+    "#agency-fiscal-context",
+    "#agency-budget-requests",
+    "#agency-section-rules",
+    "#agency-section-meetings",
+  ]);
+  const html = renderAgencySummary(projectAgencyDossierMap(fullView()));
+  assert.equal((html.match(/<a class="agency-summary-row"/g) || []).length, 5);
+  assert.match(html, /<h2 id="agency-summary-heading" data-i18n="agency_summary_heading">Records at a glance<\/h2>/);
+});
+
+test("every summary count sits beside the noun it counts, with dates in words", () => {
+  const html = renderAgencySummary(projectAgencyDossierMap(fullView()));
+  const row = (id) => html.match(new RegExp(`data-agency-summary-row="${id}"[\\s\\S]*?</a>`))?.[0] || "";
+  assert.match(row("buying_now"), />2 <span data-i18n="agency_summary_open_other">open solicitations<\/span>/);
+  assert.match(row("buying_now"), /next closes<\/span> <time datetime="2027-01-08">Jan 8, 2027<\/time>/);
+  assert.match(row("contracts"), />46 <span data-i18n="agency_summary_registered_other">registered contracts<\/span>/);
+  assert.match(row("contracts"), /\$1,814,679,572 <span[^>]*>registered in fiscal year<\/span> 2027/);
+  assert.match(row("contracts"), /<time datetime="2026-08-18">Aug 18, 2026<\/time>/);
+  assert.match(row("board_requests"), />194 <span data-i18n="agency_summary_requests_other">budget requests<\/span>/);
+  assert.match(row("board_requests"), />51 <span data-i18n="agency_summary_boards_other">community boards<\/span>/);
+  assert.match(row("board_requests"), /<time datetime="2026-11-24">Nov 24, 2026<\/time>/);
+  assert.match(row("rules_mandates"), />1 <span data-i18n="agency_summary_rule_one">rule<\/span>/);
+  assert.match(row("rules_mandates"), />142 <span data-i18n="agency_summary_mandate_other">mandates<\/span>/);
+  assert.match(row("hearings"), />1 <span data-i18n="agency_summary_upcoming_one">upcoming meeting or hearing<\/span>/);
+  // No bare figure is left without its noun, no ISO date reaches reader text,
+  // and the top-vendors list length is not presented as a vendor count.
+  const text = html.replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(text, /\d{4}-\d{2}-\d{2}/);
+  assert.doesNotMatch(html, /Vendors|vendor/i);
+  assert.doesNotMatch(text, /\b0\b|Not available|0 observed/);
+});
+
+test("a kind with no records is left out, not shown as zero", () => {
+  const base = fullView();
+  const map = projectAgencyDossierMap({
+    ...base,
+    categories: base.categories.map((entry) => (entry.id === "contracts"
+      ? { ...entry, open_solicitations: { consulted: true, count: 0, as_of: "2026-12-25", total: 0 } }
+      : entry.id === "rules" ? { ...entry, count: 0 } : entry)),
+    budget_requests: { state: "none_recorded", request_count: 0, source: { as_of: "2026-11-24" } },
+  });
+  const rows = projectAgencySummaryRows(map);
+  assert.deepEqual(rows.map((row) => row.id), ["contracts", "rules_mandates", "hearings"]);
+  const html = renderAgencySummary(map);
+  assert.doesNotMatch(html, /Buying now|What boards asked it for|agency_summary_rule_/);
+  assert.match(html, />142 <span data-i18n="agency_summary_mandate_other">mandates<\/span>/);
+});
+
+test("past meetings without an upcoming count are not called upcoming", () => {
+  const base = fullView();
+  const map = projectAgencyDossierMap({
+    ...base,
+    categories: base.categories.map((entry) => (entry.id === "meetings"
+      ? { ...entry, count: 3, total_count: 3, items: [{ date: "2026-01-02" }, { date: "2026-02-02" }, { date: "2026-03-02" }] }
+      : entry)),
+  });
+  const hearings = projectAgencySummaryRows(map).find((row) => row.id === "hearings");
+  assert.ok(hearings);
+  assert.match(hearings.parts.join(""), /^3 <span data-i18n="agency_summary_meetings_other">meetings and hearings<\/span>/);
+  assert.doesNotMatch(hearings.parts.join(""), /upcoming/);
 });

@@ -550,6 +550,10 @@ const BUDGET_REQUEST_STRINGS = {
     abr_unavailable: "The community board budget requests naming this agency could not be loaded, so none are shown here. That is a failure to read the register, not an agency no board asked anything of.",
     abr_more_one: "One of this board's requests to this agency is listed on the board's own page.",
     abr_more: "{count} of this board's requests to this agency are listed on the board's own page.",
+    abr_borough_boards: "{count} boards",
+    abr_borough_boards_one: "1 board",
+    abr_borough_requests: "{count} requests",
+    abr_borough_requests_one: "1 request",
   },
   es: {
     cbbr_heading: "Solicitudes presupuestarias que este distrito hizo a las agencias municipales",
@@ -607,6 +611,10 @@ const BUDGET_REQUEST_STRINGS = {
     abr_unavailable: "No se pudieron cargar las solicitudes presupuestarias de juntas comunitarias que señalan a esta agencia, así que no se muestra ninguna. Es un fallo al leer el registro, no una agencia a la que ninguna junta haya pedido nada.",
     abr_more_one: "Una de las solicitudes de esta junta a esta agencia figura en la página de la propia junta.",
     abr_more: "{count} de las solicitudes de esta junta a esta agencia figuran en la página de la propia junta.",
+    abr_borough_boards: "{count} juntas",
+    abr_borough_boards_one: "1 junta",
+    abr_borough_requests: "{count} solicitudes",
+    abr_borough_requests_one: "1 solicitud",
   },
   fr: {
     cbbr_heading: "Demandes budgétaires que ce district a adressées aux agences municipales",
@@ -664,6 +672,10 @@ const BUDGET_REQUEST_STRINGS = {
     abr_unavailable: "Les demandes budgétaires de conseils de quartier désignant cette agence n'ont pas pu être chargées, aucune n'est donc affichée ici. C'est un échec de lecture du registre, pas une agence à laquelle aucun conseil n'a rien demandé.",
     abr_more_one: "Une des demandes de ce conseil à cette agence figure sur la page du conseil lui-même.",
     abr_more: "{count} des demandes de ce conseil à cette agence figurent sur la page du conseil lui-même.",
+    abr_borough_boards: "{count} conseils",
+    abr_borough_boards_one: "1 conseil",
+    abr_borough_requests: "{count} demandes",
+    abr_borough_requests_one: "1 demande",
   },
   ht: {
     cbbr_heading: "Demann bidjè distrik sa a fè bay ajans vil la",
@@ -721,6 +733,10 @@ const BUDGET_REQUEST_STRINGS = {
     abr_unavailable: "Demann bidjè konsèy kominotè ki nonmen ajans sa a pa t ka chaje, kidonk pa gen okenn ki parèt isit la. Se yon echèk pou li rejis la, se pa yon ajans okenn konsèy pa t mande anyen.",
     abr_more_one: "Youn nan demann konsèy sa a bay ajans sa a parèt sou pwòp paj konsèy la.",
     abr_more: "{count} nan demann konsèy sa a bay ajans sa a parèt sou pwòp paj konsèy la.",
+    abr_borough_boards: "{count} konsèy",
+    abr_borough_boards_one: "1 konsèy",
+    abr_borough_requests: "{count} demann",
+    abr_borough_requests_one: "1 demann",
   },
   ru: {
     cbbr_heading: "Бюджетные запросы, которые этот округ направил городским ведомствам",
@@ -778,6 +794,10 @@ const BUDGET_REQUEST_STRINGS = {
     abr_unavailable: "Бюджетные запросы общественных советов, называющие это ведомство, не удалось загрузить, поэтому здесь они не показаны. Это сбой чтения реестра, а не ведомство, к которому ни один совет не обращался.",
     abr_more_one: "Один из запросов этого совета к этому ведомству указан на собственной странице совета.",
     abr_more: "Запросов этого совета к этому ведомству, указанных на собственной странице совета: {count}.",
+    abr_borough_boards: "Советов: {count}",
+    abr_borough_boards_one: "Советов: 1",
+    abr_borough_requests: "Запросов: {count}",
+    abr_borough_requests_one: "Запросов: 1",
   },
   bn: {
     cbbr_heading: "এই জেলা শহরের সংস্থাগুলিকে যে বাজেট অনুরোধ করেছে",
@@ -835,6 +855,10 @@ const BUDGET_REQUEST_STRINGS = {
     abr_unavailable: "এই সংস্থাকে উল্লেখ করা কমিউনিটি বোর্ড বাজেট অনুরোধগুলি লোড করা যায়নি, তাই এখানে কিছু দেখানো হয়নি। এটি নিবন্ধ পড়তে ব্যর্থতা, কোনো বোর্ড কিছু চায়নি এমন সংস্থা নয়।",
     abr_more_one: "এই সংস্থার কাছে এই বোর্ডের একটি অনুরোধ বোর্ডের নিজস্ব পাতায় তালিকাভুক্ত রয়েছে।",
     abr_more: "এই সংস্থার কাছে এই বোর্ডের {count}টি অনুরোধ বোর্ডের নিজস্ব পাতায় তালিকাভুক্ত রয়েছে।",
+    abr_borough_boards: "{count}টি বোর্ড",
+    abr_borough_boards_one: "১টি বোর্ড",
+    abr_borough_requests: "{count}টি অনুরোধ",
+    abr_borough_requests_one: "১টি অনুরোধ",
   },
   "zh-Hans": {
     cbbr_heading: "本区向市政机构提出的预算请求",
@@ -892,6 +916,10 @@ const BUDGET_REQUEST_STRINGS = {
     abr_unavailable: "指明该机构的社区委员会预算请求无法载入，因此此处未显示任何请求。这是读取登记册失败，而不是没有委员会向该机构提出过请求。",
     abr_more_one: "该委员会向该机构提出的请求中，有 1 项列在该委员会自己的页面上。",
     abr_more: "该委员会向该机构提出的请求中，有 {count} 项列在该委员会自己的页面上。",
+    abr_borough_boards: "{count} 个委员会",
+    abr_borough_boards_one: "1 个委员会",
+    abr_borough_requests: "{count} 项请求",
+    abr_borough_requests_one: "1 项请求",
   },
   ko: {
     cbbr_heading: "이 구가 시 기관에 제출한 예산 요청",
@@ -949,6 +977,10 @@ const BUDGET_REQUEST_STRINGS = {
     abr_unavailable: "이 기관을 지목한 커뮤니티 위원회 예산 요청을 불러오지 못해 여기에는 아무것도 표시되지 않습니다. 등록부를 읽지 못한 것이지, 어떤 위원회도 요청하지 않은 기관이 아닙니다.",
     abr_more_one: "이 위원회가 이 기관에 제출한 요청 가운데 1건은 위원회 자체 페이지에 실려 있습니다.",
     abr_more: "이 위원회가 이 기관에 제출한 요청 가운데 {count}건은 위원회 자체 페이지에 실려 있습니다.",
+    abr_borough_boards: "위원회 {count}곳",
+    abr_borough_boards_one: "위원회 1곳",
+    abr_borough_requests: "요청 {count}건",
+    abr_borough_requests_one: "요청 1건",
   },
   ar: {
     cbbr_heading: "طلبات الميزانية التي قدّمها هذا الحي إلى وكالات المدينة",
@@ -1006,6 +1038,10 @@ const BUDGET_REQUEST_STRINGS = {
     abr_unavailable: "تعذّر تحميل طلبات ميزانية المجالس المحلية التي تذكر هذه الوكالة، لذا لا يظهر أي منها هنا. هذا إخفاق في قراءة السجل، وليست وكالة لم يطلب منها أي مجلس شيئًا.",
     abr_more_one: "أحد طلبات هذا المجلس إلى هذه الوكالة مدرج في صفحة المجلس نفسه.",
     abr_more: "{count} من طلبات هذا المجلس إلى هذه الوكالة مدرجة في صفحة المجلس نفسه.",
+    abr_borough_boards: "{count} مجالس",
+    abr_borough_boards_one: "مجلس واحد",
+    abr_borough_requests: "{count} طلبات",
+    abr_borough_requests_one: "طلب واحد",
   },
   ur: {
     cbbr_heading: "اس ضلع نے شہری اداروں سے جو بجٹ درخواستیں کیں",
@@ -1063,6 +1099,10 @@ const BUDGET_REQUEST_STRINGS = {
     abr_unavailable: "اس ادارے کا نام لینے والی کمیونٹی بورڈ بجٹ درخواستیں لوڈ نہیں ہو سکیں، اس لیے یہاں کوئی نہیں دکھائی گئی۔ یہ رجسٹر پڑھنے میں ناکامی ہے، ایسا ادارہ نہیں جس سے کسی بورڈ نے کچھ نہ مانگا ہو۔",
     abr_more_one: "اس ادارے کو دی گئی اس بورڈ کی ایک درخواست خود بورڈ کے صفحے پر درج ہے۔",
     abr_more: "اس ادارے کو دی گئی اس بورڈ کی {count} درخواستیں خود بورڈ کے صفحے پر درج ہیں۔",
+    abr_borough_boards: "{count} بورڈ",
+    abr_borough_boards_one: "1 بورڈ",
+    abr_borough_requests: "{count} درخواستیں",
+    abr_borough_requests_one: "1 درخواست",
   },
   pl: {
     cbbr_heading: "Wnioski budżetowe, które ta dzielnica złożyła do agencji miejskich",
@@ -1120,6 +1160,10 @@ const BUDGET_REQUEST_STRINGS = {
     abr_unavailable: "Nie udało się wczytać wniosków budżetowych rad osiedli wskazujących tę agencję, więc żaden nie jest tu pokazany. To niepowodzenie odczytu rejestru, a nie agencja, do której żadna rada nic nie skierowała.",
     abr_more_one: "Jeden z wniosków tej rady do tej agencji jest wymieniony na własnej stronie rady.",
     abr_more: "Wniosków tej rady do tej agencji wymienionych na własnej stronie rady: {count}.",
+    abr_borough_boards: "Rady: {count}",
+    abr_borough_boards_one: "Rady: 1",
+    abr_borough_requests: "Wnioski: {count}",
+    abr_borough_requests_one: "Wnioski: 1",
   },
 };
 
@@ -1536,6 +1580,48 @@ function budgetRequestBoardMarkup(board, t, lang) {
     + `</section>`;
 }
 
+const BUDGET_REQUEST_BOROUGHS = Object.freeze([
+  ["bronx", "Bronx"],
+  ["brooklyn", "Brooklyn"],
+  ["manhattan", "Manhattan"],
+  ["queens", "Queens"],
+  ["staten-island", "Staten Island"],
+]);
+
+function budgetRequestBoroughOf(boardId) {
+  return BUDGET_REQUEST_BOROUGHS.find(([slug]) => String(boardId).startsWith(`${slug}-`)) || null;
+}
+
+/**
+ * An agency's boards grouped by borough, each borough closed until opened.
+ * Boards keep their order inside a borough. A board whose id names no borough
+ * is listed after the groups, never assigned to one.
+ */
+function budgetRequestBoroughGroupsMarkup(boards, t, lang) {
+  const groups = BUDGET_REQUEST_BOROUGHS.map(([slug, name]) => ({
+    slug,
+    name,
+    boards: boards.filter((board) => budgetRequestBoroughOf(board.board_id)?.[0] === slug),
+  })).filter((group) => group.boards.length);
+  const loose = boards.filter((board) => !budgetRequestBoroughOf(board.board_id));
+  const groupMarkup = groups.map((group) => {
+    const requests = group.boards.reduce((sum, board) => sum + board.request_count, 0);
+    const boardText = group.boards.length === 1
+      ? t("abr_borough_boards_one")
+      : t("abr_borough_boards", { count: budgetRequestFormatCount(group.boards.length, lang) });
+    const requestText = requests === 1
+      ? t("abr_borough_requests_one")
+      : t("abr_borough_requests", { count: budgetRequestFormatCount(requests, lang) });
+    return `<details class="agency-budget-requests-borough" data-budget-requests-borough="${budgetRequestEsc(group.slug)}"`
+      + ` data-request-count="${budgetRequestEsc(String(requests))}">`
+      + `<summary><span class="agency-budget-requests-borough-name" lang="en" dir="ltr">${budgetRequestEsc(group.name)}</span>`
+      + ` <span class="agency-budget-requests-borough-count">${budgetRequestEsc(requestText)} · ${budgetRequestEsc(boardText)}</span></summary>`
+      + group.boards.map((board) => budgetRequestBoardMarkup(board, t, lang)).join("")
+      + `</details>`;
+  }).join("");
+  return groupMarkup + loose.map((board) => budgetRequestBoardMarkup(board, t, lang)).join("");
+}
+
 /**
  * The agency section markup, or "" when there is nothing to render.
  *
@@ -1609,7 +1695,7 @@ export function renderAgencyBudgetRequestsSection(view, options = {}) {
       + `<p class="muted node-muted agency-budget-requests-boundary">${budgetRequestEsc(t("cbbr_boundary"))}</p>`
       + `<p class="muted node-muted agency-budget-requests-scope">${budgetRequestEsc(t("abr_scope"))}</p>`
       + `</details>`
-      + view.boards.map((board) => budgetRequestBoardMarkup(board, t, lang)).join("")
+      + budgetRequestBoroughGroupsMarkup(view.boards, t, lang)
       + budgetRequestSourceMarkup(view, t, lang, "agency-budget-requests"),
   });
 }

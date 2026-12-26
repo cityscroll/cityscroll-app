@@ -997,6 +997,19 @@ export function buildAgencyEdgeSummary(viewOrCategories, options = {}) {
   }), { source_kind: sourceKind, source_id: sourceId });
 }
 
+// The earliest published due date on or after the record date. A row with no
+// published due date is skipped, never guessed.
+function nextPublishedClose(rows, asOf) {
+  const floor = String(asOf ?? "").match(/\d{4}-\d{2}-\d{2}/)?.[0] || "";
+  let best = null;
+  for (const row of Array.isArray(rows) ? rows : []) {
+    const day = String(row?.due_date ?? "").match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+    if (!day || (floor && day < floor)) continue;
+    if (!best || day < best) best = day;
+  }
+  return best;
+}
+
 function measureOpenSolicitations(identity, moneyOpen, relation) {
   if (!moneyOpen || typeof moneyOpen !== "object") {
     return {
@@ -1013,7 +1026,8 @@ function measureOpenSolicitations(identity, moneyOpen, relation) {
     payload: moneyOpen,
     relation,
     mode: "open",
-    limit: 1,
+    // Every matched row, so the earliest published closing date can be read.
+    limit: 10000,
   });
   if (!browse) {
     return {
@@ -1025,10 +1039,12 @@ function measureOpenSolicitations(identity, moneyOpen, relation) {
     };
   }
   const total = browse.total;
+  const asOf = browse.asOf || moneyOpen.open_as_of || moneyOpen.generated_at || null;
   return {
     consulted: true,
     count: Number.isInteger(total) ? total : null,
-    as_of: browse.asOf || moneyOpen.open_as_of || moneyOpen.generated_at || null,
+    as_of: asOf,
+    next_close: nextPublishedClose(browse.rows, asOf),
     source_system: moneyOpen.source?.system || moneyOpen.source?.name || null,
     total: total ?? null,
   };
