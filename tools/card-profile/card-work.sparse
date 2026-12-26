@@ -1217,6 +1217,7 @@
 /worker/src/performance_events.mjs
 /worker/src/pins.mjs
 /worker/src/prefs.mjs
+/worker/src/prefs_request.mjs
 /worker/src/prior_cycle.mjs
 /worker/src/procurement_oversight.mjs
 /worker/src/procurement_plans.mjs

@@ -3065,40 +3065,41 @@
         "value": 25,
         "unit": "ms"
       },
-      "rationale": "Keep the existing compute budget after rechecking the caller against its offline fixtures with this dependency change.",
+      "rationale": "Keep the existing compute budget after rechecking the caller on its offline fixture: the dictionary gained the alerts-page strings and applyStrings itself is unchanged.",
       "evidence": {
         "schema": "cityscroll.compute-policy-evidence.v1",
         "fixture": "site/i18n.js",
-        "sampling": "Five independent runs of the named offline fixture after a warm-up run. Each sample is the slowest observed invocation of the caller in one run.",
+        "sampling": "Five timed runs after one warm-up run, each a fresh jsdom page of 500 elements tagged with the first 500 English dictionary keys, repainted in Spanish from site/i18n.js and site/i18n/lang/es.js (Node v26.15.1, load average about 4.5). The input digest is the SHA-256 of site/i18n.js, site/i18n/lang/es.js and the generated page, in that order.",
         "measurement": {
           "method": "within_budget",
           "unit": "ms",
-          "input_digest": "0cbd9bf9b35084162f8048cff245bd49a5c7677e7f0ee74f66d361d1014b38f7",
+          "input_digest": "2dd4e32d6258957f81dc7a36f34103bf25b226fe88c2cf9ce9b71012705d6bc2",
           "revisions": {
-            "base": "a227fd238638ee47b879ea2e5590729f99da7170",
-            "caller": "12ed31ffae592cf62711f59aeaa74a978789bfeaa49fcf90dbcb175fd54839f4"
+            "base": "ad0bf9ebe152c3e427e5f94323bf1154eebb552d",
+            "caller": "8cb4fba753360ed97fa3adf5e9b8b9d19c61fc0a30e3cf685c851ac3eb4555b0",
+            "node": "v26.15.1"
           },
           "engine_counts": {
             "javascript": 1
           },
           "errors": 0,
           "peak_memory": {
-            "value": 125776,
+            "value": 172816,
             "unit": "KiB process high-water RSS"
           },
           "samples": [
-            19.562667,
-            14.258375,
-            14.173292,
-            19.821,
-            12.81775
+            8.919375,
+            6.514791,
+            5.023875,
+            9.960667,
+            5.221666
           ],
-          "median": 14.258375
+          "median": 6.514791
         }
       },
-      "evidence_digest": "59b38401ce1b257e76178eb99fab43c2be4a550e2fad1b8b8ba505736418c252",
+      "evidence_digest": "d593cfd134b3630cc62e6582d30b68351ef99ce74a8284cf96c367aea9a0e692",
       "expires_at": "2027-12-31",
-      "code_digest": "b38bda064c1e511335d33dbd696aba79e3afd1fcad6ece6b4dbe24af22b9c369"
+      "code_digest": "bb4bb12b008390e4f8154593a1670b2748601bdffbdbe3590abd3c65814d7185"
     },
     {
       "schema": "cityscroll.compute-policy-exception.v1",
@@ -10633,6 +10634,56 @@
         "action": "Repeat the measurement when the English dictionary exceeds 15,000 keys, about three times the measured 4,380."
       },
       "code_digest": "888f01482587871b81627544cfbf434fbc42aaa13552a034b0d2c3d99a41d4f4"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "worker/src/prefs_request.mjs",
+      "symbol": "handleSendLink",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_watches": 40,
+        "max_subscriptions_scanned": 2000,
+        "unit": "watches read for one address from its index, or subscription records scanned once when the address has no index yet"
+      },
+      "budget": {
+        "value": 25,
+        "unit": "ms"
+      },
+      "rationale": "One \"Send link\" request reads the watches for the one address it names through the existing listWatchesForEmail helper, the same read the preference center already does on every visit. The read runs after the response when the runtime allows it, behind the signup bot check and the per-network and per-address daily limits.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "worker/test/prefs_request_page.test.mjs",
+        "sampling": "Five timed runs after one warm-up run on Node v26.15.1 (load average about 4.5), each calling the /prefs route with action=send_link for one address twice: once with 40 indexed watches and once with a cold scan of 2,000 in-memory subscription records (40 of them the address's). Each sample is the slower of the two calls. The bot check and mail send are stubbed. The input digest is the SHA-256 of both generated fixtures as JSON.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "d15ae04e5f91dece322c5d6c9ce9d1b90fc1e71e1f01ab3e15b36f88e523b35d",
+          "revisions": {
+            "base": "ad0bf9ebe152c3e427e5f94323bf1154eebb552d",
+            "caller": "5c5d3824d6ca993052b5bd1da122e47ae90dd0129b2ff67bfefac40038a53753",
+            "node": "v26.15.1"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 186112,
+            "unit": "KiB process high-water RSS"
+          },
+          "samples": [
+            2.832125,
+            2.425834,
+            2.494125,
+            2.72725,
+            2.326625
+          ],
+          "median": 2.494125
+        }
+      },
+      "evidence_digest": "b87c085e8de0dbc850e06308dfd6a23406ca031cf7827834f5ad62b9bdd63520",
+      "expires_at": "2027-12-31",
+      "code_digest": "5c5d3824d6ca993052b5bd1da122e47ae90dd0129b2ff67bfefac40038a53753"
     }
   ]
 }
