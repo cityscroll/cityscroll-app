@@ -131,6 +131,7 @@ export const PAGE_FAMILY_AI_CONTEXT = Object.freeze([
   Object.freeze({ surface_id: "guide", handoff: "general", family: null, reason: "Guide prose links to setup without inventing an exact tool task." }),
   Object.freeze({ surface_id: "guide-article", handoff: "general", family: null, reason: "Guide articles are explanatory prose without exact MCP identity." }),
   Object.freeze({ surface_id: "home", handoff: "general", family: null, reason: "Homepage keeps citizen search primary; shared Ask with AI covers general setup." }),
+  Object.freeze({ surface_id: "investigate", handoff: "general", family: null, reason: "Counts over many records are not one exact record scope." }),
   Object.freeze({ surface_id: "mandate", handoff: "general", family: null, reason: "Mandate pages have no exact public MCP get tool." }),
   Object.freeze({ surface_id: "meeting", handoff: "exact", family: "meetings", kind: "meeting", tools: Object.freeze(["get_meeting"]) }),
   Object.freeze({ surface_id: "near-you", handoff: "general", family: null, reason: "Near You is place navigation, not an exact MCP record handoff." }),

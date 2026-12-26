@@ -50,6 +50,7 @@ PROMOTED_DOCUMENTS = [
     "https://cityscroll.org/guide/reference/controls-and-outputs/",
     "https://cityscroll.org/guide/reference/sources-and-coverage/",
     "https://cityscroll.org/oversight/",
+    "https://cityscroll.org/investigate/",
 ]
 RETIRED_DESTINATIONS = {
     "data.html": "https://cityscroll.org/api.html#upstream",

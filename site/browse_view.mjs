@@ -1607,6 +1607,7 @@ function browseFreshnessFooter(landing) {
   return `<footer class="browse-source-ledger" data-browse-freshness>
     ${vintage}
     <p><a href="/guide/reference/sources-and-coverage/">See where these records come from</a></p>
+    <p><a href="/investigate/">See questions you can check against the record</a></p>
   </footer>`;
 }
 

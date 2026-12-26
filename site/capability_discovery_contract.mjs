@@ -95,6 +95,7 @@ export const PAGE_FAMILY_DISCOVERY = Object.freeze([
   Object.freeze({ surface_id: "data-guide", route_family: "information-data", disposition: "standalone_link", render_owner: "site/data.html", ai_entry: "body" }),
   Object.freeze({ surface_id: "data-health", route_family: "information-data-health", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "oversight", route_family: "information-oversight", disposition: "standalone_link", render_owner: "site/oversight/index.html", ai_entry: "body" }),
+  Object.freeze({ surface_id: "investigate", route_family: "information-investigate", disposition: "inherited_chrome", render_owner: "site/civic_document_chrome.mjs", ai_entry: "mast" }),
   Object.freeze({ surface_id: "capability-compare", route_family: "information-capability-compare", disposition: "standalone_link", render_owner: "site/contracts-capability-compare.html", ai_entry: "backhome" }),
   Object.freeze({ surface_id: "program-history", route_family: "information-program-history", disposition: "standalone_link", render_owner: "site/contracts-program-history.html", ai_entry: "backhome" }),
   Object.freeze({ surface_id: "changelog", route_family: "information-changelog", disposition: "justified_omission", render_owner: "site/pages_edge.mjs", ai_entry: "", omission_reason: "Served outside this repository." }),

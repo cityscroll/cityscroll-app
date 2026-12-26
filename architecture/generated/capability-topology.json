@@ -3650,6 +3650,13 @@
         "ai_entry": "body"
       },
       {
+        "surface_id": "investigate",
+        "route_family": "information-investigate",
+        "disposition": "inherited_chrome",
+        "render_owner": "site/civic_document_chrome.mjs",
+        "ai_entry": "mast"
+      },
+      {
         "surface_id": "capability-compare",
         "route_family": "information-capability-compare",
         "disposition": "standalone_link",

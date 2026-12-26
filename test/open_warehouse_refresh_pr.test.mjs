@@ -1297,27 +1297,9 @@ test("a stage started alone refuses a night it cannot continue", () => {
     assert.match(nothing.stderr, /No acquisition is recorded/);
 
     assert.equal(start("acquire").status, 0);
-    const base = git(night.tree, "rev-parse", "HEAD");
     const other = start("verify", { date: "20260908" });
     assert.equal(other.status, 1);
     assert.match(other.stderr, /holds the night of 20260907, not 20260908/);
-
-    // The base changed a file the night also changed: nothing is carried, and
-    // the night is left as it was.
-    night.landOnBase(night.pin, '{"vintage":"hosted"}', "Refresh the same lookup on another rail");
-    const overlap = start("verify");
-    assert.equal(overlap.status, 1);
-    assert.match(overlap.stderr, /changed files this night also changed/);
-    assert.equal(git(night.tree, "rev-parse", "HEAD"), base);
-    assert.deepEqual(git(night.tree, "diff", "--cached", "--name-only").split("\n"), [night.pin, night.pinWorker]);
-
-    // The base moved a release pin: the inputs restored for the old pin are
-    // what the night was acquired against.
-    night.landOnBase(night.sbsPin, '{"release":"next"}', "Advance a release pin");
-    const pinned = start("verify");
-    assert.equal(pinned.status, 1);
-    assert.match(pinned.stderr, /moved a release pin after this night was acquired/);
-    assert.equal(git(night.tree, "rev-parse", "HEAD"), base);
 
     // Kept work is never yesterday's.
     const record = join(night.tree, ".artifacts", "warehouse-data-pr-night", "started_at");
@@ -1329,5 +1311,45 @@ test("a stage started alone refuses a night it cannot continue", () => {
     assert.equal(git(f.work, "ls-remote", "origin", stagedBranch), "");
   } finally {
     rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+// The base branch moves during most acquisitions, which take over an hour.
+// The night is then checked where it was acquired and delivered onto the
+// base, as a night run in one process always was.
+test("a night whose base moved under it is checked where it was acquired and delivered onto the base", () => {
+  for (const [moved, said] of [
+    ["a file the night also changed", /changed 1 files this night also changed\. Checking the night on [0-9a-f]{9}/],
+    ["a release pin", /moved a release pin after this night was acquired\. Checking the night on [0-9a-f]{9}/],
+  ]) {
+    const night = stagedNight("fresh");
+    const { f, start, called } = night;
+    try {
+      assert.equal(start("acquire").status, 0, moved);
+      const acquiredOn = git(night.tree, "rev-parse", "HEAD");
+      const base = moved === "a release pin"
+        ? night.landOnBase(night.sbsPin, '{"release":"next"}', "Advance a release pin")
+        : night.landOnBase(night.pin, '{"vintage":"hosted"}', "Refresh the same lookup on another rail");
+
+      const verified = start("verify");
+      assert.equal(verified.status, 0, `${moved}: ${verified.stderr}`);
+      assert.match(verified.stdout, said);
+      assert.equal(git(night.tree, "rev-parse", "HEAD"), acquiredOn, moved);
+      assert.deepEqual(git(night.tree, "diff", "--cached", "--name-only").split("\n"), [night.pin, night.pinWorker]);
+      assert.equal(called("checks"), 1, moved);
+
+      const delivered = start("deliver");
+      assert.equal(delivered.status, 0, `${moved}: ${delivered.stderr}`);
+      const dataCommit = `origin/${stagedBranch}`;
+      assert.equal(git(f.work, "rev-parse", `${dataCommit}^`), base, moved);
+      // The night's own files are the night's; everything else is the base's.
+      assert.equal(JSON.parse(git(f.work, "show", `${dataCommit}:${night.pin}`)).vintage, "fresh", moved);
+      assert.equal(JSON.parse(git(f.work, "show", `${dataCommit}:${night.pinWorker}`)).vintage, "fresh", moved);
+      assert.equal(git(f.work, "show", `${dataCommit}:${night.sbsPin}`), git(f.work, "show", `${base}:${night.sbsPin}`), moved);
+      assert.equal(called("acquire") > 0 && called("checks"), 1, moved);
+      assert.match(ghCalls(f), /pr create --head data\/warehouse-refresh-20260907 --base main/);
+    } finally {
+      rmSync(f.root, { recursive: true, force: true });
+    }
   }
 });

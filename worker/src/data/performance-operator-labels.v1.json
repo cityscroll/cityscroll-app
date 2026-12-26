@@ -2,7 +2,7 @@
   "schema": "cityscroll.performance.operator_inventory.v1",
   "manifest_version": "rum-surfaces-v1",
   "registry_version": "1.0.0",
-  "registry_hash": "42f16b63d31d765ae2ad88d6054f7b8258926f1cd78d60326a69863494cd4ae3",
+  "registry_hash": "4856e0d0584d9c218ff070debf037c005e5b28f647ad6e810a6ef3a0b1b0c549",
   "surfaces": [
     {
       "surface_id": "about",
@@ -954,6 +954,39 @@
       "supersedes": [],
       "introduced_version": "1.0.0",
       "owner_source_path": "site/index.html"
+    },
+    {
+      "surface_id": "investigate",
+      "operator_label": "Questions checked against the record",
+      "kind": "surface",
+      "parent": null,
+      "route_family": "information-investigate",
+      "architecture_container_ref": "browser_site",
+      "delivery_class": "static",
+      "applicable_metric_ids": [
+        "cls_score",
+        "content_ready_ms",
+        "fcp_ms",
+        "inp_ms",
+        "lcp_ms",
+        "ttfb_ms"
+      ],
+      "semantic_readiness": {
+        "contract_id": "page-content-ready-v1",
+        "metric_id": "content_ready_ms",
+        "terminal_result_states": [
+          "content",
+          "empty",
+          "unavailable",
+          "error"
+        ],
+        "definition": "The surface has meaningful primary content or an honest empty, unavailable, or error state. DOM presence and spinner removal alone are insufficient."
+      },
+      "lifecycle_state": "planned",
+      "aliases": [],
+      "supersedes": [],
+      "introduced_version": "1.0.0",
+      "owner_source_path": "tools/lib/investigate_page.mjs"
     },
     {
       "surface_id": "mandate",

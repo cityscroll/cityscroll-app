@@ -1,0 +1,228 @@
+{
+  "schema": "cityscroll.production_release_observation.v1",
+  "origin": "https://cityscroll.org",
+  "measured_at": "2026-12-26T17:34:30.174Z",
+  "method": "One GET of each path, one at a time, reading x-cityscroll-data-plane and x-cityscroll-data-release and hashing the body.",
+  "planes": {
+    "r2": "The channel answered. The release id is the one the publisher compares an upload's expected release with.",
+    "r2-group-head": "A release group head answered before the channel. The release id is the head's member, which the publisher does not compare with, and the bytes are the head's own."
+  },
+  "observations": [
+    {
+      "dataset_id": "agency-constellation-lookup",
+      "path": "site/data/agency_constellation_lookup.json",
+      "status": 200,
+      "plane": "r2-group-head",
+      "release_id": "20261225T093210Z-978dc40f82f5",
+      "sha256": "ed4635eb272a543de5aa772588ef08d6e3a770950f4868dc1e446a0df50b0f8b",
+      "bytes": 1117242
+    },
+    {
+      "dataset_id": "agency-entity-publication",
+      "path": "site/data/agency_entity_publication.json",
+      "status": 200,
+      "plane": "r2",
+      "release_id": "20261225T131950Z-d684033e3133",
+      "sha256": "9dc15a74c5e776ecf2c129006e85f14024f6d8aa17166d2546aed0736fb92145",
+      "bytes": 795827
+    },
+    {
+      "dataset_id": "community-board-activity-lookup",
+      "path": "site/data/community_board_activity_lookup.json",
+      "status": 200,
+      "plane": "r2",
+      "release_id": "20261217T005303Z-8f6471e2a49e",
+      "sha256": "b25d2a302a1d4e70591be377e383e2f03c06ad59101ef88b00a0561c03fad3bb",
+      "bytes": 731995
+    },
+    {
+      "dataset_id": "community-board-budget-register",
+      "path": "site/data/community_board_budget_register.json",
+      "status": 200,
+      "plane": "r2-group-head",
+      "release_id": "20261124T185501Z-209057ba42d6",
+      "sha256": "beb45a0a6f83039f96814552bc887f55d85981dcdaaa1f19b6a38bf3384e6955",
+      "bytes": 20830
+    },
+    {
+      "dataset_id": "community-board-constellation-lookup",
+      "path": "site/data/community_board_constellation_lookup.json",
+      "status": 200,
+      "plane": "r2",
+      "release_id": "20261213T151929Z-f4f02238e26f",
+      "sha256": "ae5d43ab5f8cf9807937ee577c9abc7ec4f528109ea7da83c4d8e7bdb36aab36",
+      "bytes": 593514
+    },
+    {
+      "dataset_id": "community-board-geography-lookup",
+      "path": "site/data/community_board_geography_lookup.json",
+      "status": 200,
+      "plane": "r2-group-head",
+      "release_id": "20261226T122909Z-ad3e08d6a481",
+      "sha256": "f3acc4c580db08c0f5dfb7a8af136418c036a8169e61147f6c6b527ac1ca784d",
+      "bytes": 841405
+    },
+    {
+      "dataset_id": "district-activity",
+      "path": "site/data/district_activity.json",
+      "status": 200,
+      "plane": "r2",
+      "release_id": "20261217T125259Z-754fcabfc973",
+      "sha256": "17b10a9af69cc7e6a1b2d2a0f7d523e7c0745362623871b8c6392ad96ad7cf10",
+      "bytes": 11590971
+    },
+    {
+      "dataset_id": "entity-intelligence-lookup",
+      "path": "site/data/entity_intelligence_lookup.json",
+      "status": 200,
+      "plane": "r2",
+      "release_id": "20261226T122718Z-875d8df400f6",
+      "sha256": "6d15d243566e0581c611f7fdb820953639e1f44a7cb4825618f4b78e915dd54c",
+      "bytes": 12792632
+    },
+    {
+      "dataset_id": "entity-intelligence-shards-passport-graph",
+      "path": "site/data/entity_intelligence_shards/passport_graph.json",
+      "status": 200,
+      "plane": "r2",
+      "release_id": "20261226T122848Z-a1125f6b22a7",
+      "sha256": "433d53a990992d3ef363c2794362f84f0324cee3ce918a7d32302d5a508a7e7a",
+      "bytes": 1128000
+    },
+    {
+      "dataset_id": "exam-sources",
+      "path": "site/data/exam_sources/annual_schedule.json",
+      "status": 200,
+      "plane": "r2",
+      "release_id": "20261225T103121Z-2ce56f94a111",
+      "sha256": "0d26cd97c6626c2d37ac55edd74616c3b2d45faa0fbc116259e56355ea169a46",
+      "bytes": 53427
+    },
+    {
+      "dataset_id": "land-project-catalog",
+      "path": "site/data/land_project_catalog.json",
+      "status": 200,
+      "plane": "r2-group-head",
+      "release_id": "20261226T115529Z-21f6c2001795",
+      "sha256": "59eb2b96a5f6aa4d4f848b36b305ecb7634a82982b6fe4c81d1e514b7b4397d4",
+      "bytes": 1564277
+    },
+    {
+      "dataset_id": "legislative-matter-lookup",
+      "path": "site/data/legislative_matter_lookup.json",
+      "status": 200,
+      "plane": "r2",
+      "release_id": "20261213T152012Z-4ca84e369dad",
+      "sha256": "8613b4ef58ee6199830440b42431d8646af1574b8197932480fdb8366782971d",
+      "bytes": 502510
+    },
+    {
+      "dataset_id": "meeting-geography-backfill",
+      "path": "site/data/meeting-geography-backfill/manifest.json",
+      "status": 200,
+      "plane": "r2-group-head",
+      "release_id": "20261211T143330Z-fba721e35519",
+      "sha256": "745f6809faded1dcae7f2c75b5e09d236083a17efa7f0dbdb79bed117eb75a4c",
+      "bytes": 1007
+    },
+    {
+      "dataset_id": "notice-context-lookup",
+      "path": "site/data/notice_context_lookup.json",
+      "status": 200,
+      "plane": "r2",
+      "release_id": "20261213T152028Z-4a40b1883486",
+      "sha256": "747b8d6ff90843957581044eed2e5c8364c18d0d0f49db1b687cc9ef7b1e428e",
+      "bytes": 110137
+    },
+    {
+      "dataset_id": "official-cfb-influence-lookup",
+      "path": "site/data/official_cfb_influence_lookup.json",
+      "status": 200,
+      "plane": "r2-group-head",
+      "release_id": "20261210T231659Z-e8dc6963c7a5",
+      "sha256": "5792634064d8d5920febe734f4480c0cf5490ef01da455ca1ec0095a9768f54d",
+      "bytes": 319513
+    },
+    {
+      "dataset_id": "people-organizations-read-model",
+      "path": "site/data/people_organizations_read_model.json",
+      "status": 200,
+      "plane": "r2-group-head",
+      "release_id": "20261210T225511Z-218cc0a494b1",
+      "sha256": "add6068e6eeb5a01bbdceccaadb6543459f7e2d53e49887c7fe4dc95e2f047d8",
+      "bytes": 8523819
+    },
+    {
+      "dataset_id": "person-hub-lookup",
+      "path": "site/data/person_hub_lookup.json",
+      "status": 200,
+      "plane": "r2-group-head",
+      "release_id": "20261210T225511Z-17231261131e",
+      "sha256": "557203db750a3110757d450720335beb6bc61b6c07c7a68f5f61beaef5c97c08",
+      "bytes": 134617
+    },
+    {
+      "dataset_id": "person-votes-lookup",
+      "path": "site/data/person_votes_lookup.json",
+      "status": 200,
+      "plane": "r2-group-head",
+      "release_id": "20261225T092727Z-8e338d87f579",
+      "sha256": "305a98c4f1b86c24b5fdce83d4ac13168eb49d7a8b24f23302aa0180d2ca4c98",
+      "bytes": 1014655
+    },
+    {
+      "dataset_id": "process-conformance-lookup",
+      "path": "site/data/process_conformance_lookup.json",
+      "status": 200,
+      "plane": "r2",
+      "release_id": "20261219T133045Z-a7e47efad993",
+      "sha256": "f5de775ba79bb285540229f3da9e5cceb3a36e68ac94fb27f9a0a174c25b23b2",
+      "bytes": 2683532
+    },
+    {
+      "dataset_id": "property-resident-snapshot",
+      "path": "site/data/property_resident_snapshot.json",
+      "status": 200,
+      "plane": "r2-group-head",
+      "release_id": "20261210T140100Z-edbdc0b6de2b",
+      "sha256": "e505edfa0a49fa7df1e5f2f237d7549f53067bf5c0cb571460e55b16f73b4ed8",
+      "bytes": 401365
+    },
+    {
+      "dataset_id": "shared-meeting-read-model",
+      "path": "site/data/shared_meeting_read_model.json",
+      "status": 200,
+      "plane": "r2-group-head",
+      "release_id": "20261210T225206Z-0b99901c6559",
+      "sha256": "d7bacf4c05973dbb8e6cb719e6f2a040504e85609b6fd25411663a543af8f63c",
+      "bytes": 41215
+    },
+    {
+      "dataset_id": "staffing-exams",
+      "path": "site/data/staffing_exams.json",
+      "status": 200,
+      "plane": "r2-group-head",
+      "release_id": "20261225T000000Z-b1bb7d34f416",
+      "sha256": "3137f59cba4918a88c3ff749756de5cab47cd0f3426ae69ece747f00b09d924f",
+      "bytes": 841907
+    },
+    {
+      "dataset_id": "zap-bbl-warehouse-lookup",
+      "path": "site/data/zap_bbl_warehouse_lookup.json",
+      "status": 200,
+      "plane": "r2-group-head",
+      "release_id": "20261226T115528Z-e0cb847cfc5d",
+      "sha256": "5a4c22e852bd7a648a6402099d0541fdfea638cd1ab4f053e923d7688a519e67",
+      "bytes": 1571855
+    },
+    {
+      "dataset_id": "zap-projects-warehouse-lookup",
+      "path": "site/data/zap_projects_warehouse_lookup.json",
+      "status": 200,
+      "plane": "r2-group-head",
+      "release_id": "20261226T115529Z-8babb9a41b25",
+      "sha256": "9b418be11f2e16059ba237f921828f51206e1950c4d778e644c5d16cd1126bf2",
+      "bytes": 1561038
+    }
+  ]
+}
