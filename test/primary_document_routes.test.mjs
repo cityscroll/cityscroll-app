@@ -1581,7 +1581,7 @@ test("notice response renderer supplies semantic HTML before the enhancement isl
   assert.match(html, /RequestDetail\/20240515016/);
   assert.match(html, /class="ui-constellation-link notice-agency-link"[^>]*href="\/agencies\/parks-and-recreation\/"/);
   assert.match(html, /target="_blank" rel="noopener noreferrer"/);
-  assert.match(html, /class="ui-official-source-link"[^>]*>Official record<span aria-hidden="true">↗<\/span>/);
+  assert.match(html, /class="ui-official-source-link notice-source-link"[^>]*>Official record<span aria-hidden="true">↗<\/span>/);
   assert.doesNotMatch(html, /ui-official-source-link act primary|class="act primary"[^>]+a856-cityrecord/);
   assert.doesNotMatch(html, /class="loading"/);
 });

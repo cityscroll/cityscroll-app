@@ -7035,9 +7035,24 @@ select {
   gap: var(--space-3) var(--space-5);
 }
 
-.notice-route .notice-primary-actions .ui-official-source-link {
+.notice-route .notice-head {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.notice-route .notice-summary {
+  margin: 0;
+  max-width: var(--measure, 70ch);
+  color: var(--color-text);
+  font: 400 1rem/1.5 var(--font-interface);
+}
+
+/* The two reader actions carry equal weight; the official record is a link. */
+.notice-route .notice-action {
+  display: inline-flex;
   min-height: 44px;
   align-items: center;
+  justify-content: center;
   padding: 0 var(--space-4);
   border: 1px solid var(--color-action);
   border-radius: var(--radius-sm);
@@ -7047,20 +7062,87 @@ select {
   text-decoration: none;
 }
 
-.notice-route .notice-primary-actions .ui-official-source-link:hover,
-.notice-route .notice-primary-actions .ui-official-source-link:focus-visible {
+.notice-route .notice-action:hover,
+.notice-route .notice-action:focus-visible {
   background: var(--color-action-hover);
 }
 
-.notice-route .notice-fit-link {
+.notice-route .notice-source-link,
+.notice-route .notice-save-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   color: var(--color-action);
-  font: 600 .875rem/1.4 var(--font-interface);
-  text-decoration: none;
+  font: 600 .9375rem/1.4 var(--font-interface);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.notice-route .notice-fit-link:hover,
-.notice-route .notice-fit-link:focus-visible {
-  text-decoration: underline;
+.notice-route .notice-references h2 {
+  margin: 0 0 var(--space-2);
+  font: 700 1rem/1.3 var(--font-display);
+}
+
+.notice-route .notice-references dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+}
+
+.notice-route .notice-reference dt {
+  color: var(--color-text-soft);
+  font: 700 .8125rem/1.4 var(--font-label);
+}
+
+.notice-route .notice-reference dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.notice-route .notice-reference-value {
+  font-family: ui-monospace, Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* Every button on the notice document is a styled control, never a browser default. */
+.notice-route .notice-edge button.act,
+.notice-route .notice-copy-ref {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 600 .875rem/1.2 var(--font-interface);
+  cursor: pointer;
+}
+
+.notice-route .notice-edge button.act:hover,
+.notice-route .notice-copy-ref:hover {
+  background: var(--color-canvas-subtle);
+}
+
+.notice-route .notice-edge button.act:focus-visible,
+.notice-route .notice-copy-ref:focus-visible,
+.notice-route .notice-action:focus-visible,
+.notice-route .notice-source-link:focus-visible {
+  outline: 2px solid var(--color-focus, var(--color-action));
+  outline-offset: 2px;
+}
+
+.notice-route .notice-foot {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
 }
 
 .notice-route .notice-parties {
@@ -7188,9 +7270,8 @@ select {
     margin-bottom: var(--space-2);
   }
 
-  .notice-route .notice-primary-actions .ui-official-source-link {
-    justify-content: center;
-    width: 100%;
+  .notice-route .notice-primary-actions .notice-action {
+    flex: 1 1 100%;
   }
 }
 

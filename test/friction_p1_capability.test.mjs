@@ -164,33 +164,26 @@ test("A2 City Record notices save and clear on published detail paths without na
     subjectsLookup: noticeProcurementSubjectsLookup,
   });
   assert.match(htmlA, /data-edge-rendered="notice"/);
-  assert.match(htmlA, /data-pursuit-controls/);
-  assert.match(htmlB, /data-pursuit-controls/);
-  assert.match(htmlA, /data-pursuit-matter-ref="20260707026"/);
-  assert.match(htmlB, /data-pursuit-matter-ref="20260727019"/);
-  assert.doesNotMatch(htmlA, /data-pursuit-matter-ref="procurement:/);
-  assert.doesNotMatch(htmlB, /data-pursuit-matter-ref="procurement:/);
+  // The notice page hands saving to the operator's product; the browser note
+  // stays on /procurements/. The notice-keyed state still saves and clears.
+  assert.doesNotMatch(htmlA, /data-pursuit-controls/);
+  assert.doesNotMatch(htmlB, /data-pursuit-controls/);
+  assert.match(htmlA, /data-external-bridge-slot="notice-save" data-request-id="20260707026"/);
+  assert.equal(resolvePursuitMatterRef(NOTICE_20260707026, { subjectsLookup: noticeProcurementSubjectsLookup }).matter_ref, "20260707026");
+  assert.equal(resolvePursuitMatterRef(NOTICE_20260727019, { subjectsLookup: noticeProcurementSubjectsLookup }).matter_ref, "20260727019");
 
   // Sparse City Record rows — no solicitation_id / contract_reporter_number required.
   assert.equal(NOTICE_20260707026.solicitation_id, undefined);
   assert.equal(NOTICE_20260727019.contract_reporter_number, undefined);
 
   const store = new FakeStorage();
-  const pageA = mountControls(htmlA, store);
-  click(decisionButton(pageA.host, "pursuing"));
+  recordPursuitDecision(store, { matter_ref: "20260707026", decision: "pursuing" });
+  recordPursuitDecision(store, { matter_ref: "20260727019", decision: "passed" });
   assert.equal(pursuitStateFor(store, "20260707026").decision, "pursuing");
-
-  const pageB = mountControls(htmlB, store);
-  click(decisionButton(pageB.host, "passed"));
   assert.equal(pursuitStateFor(store, "20260727019").decision, "passed");
-
-  click(pageA.host.querySelector("[data-pursuit-clear]"));
+  assert.equal(tryClearPursuitDecision(store, "20260707026").ok, true);
   assert.equal(pursuitStateFor(store, "20260707026"), null);
   assert.equal(pursuitStateFor(store, "20260727019").decision, "passed");
-
-  const reloadB = mountControls(htmlB, store);
-  click(reloadB.host.querySelector("[data-pursuit-clear]"));
-  assert.equal(pursuitStateFor(store, "20260727019"), null);
 });
 
 test("A3 proven notice alias shares state; unjoined similarly named notices stay independent", () => {
@@ -232,10 +225,7 @@ test("A3 proven notice alias shares state; unjoined similarly named notices stay
   }, PROVEN_ALIAS_NOTICE_ID, null, null, {
     subjectsLookup: noticeProcurementSubjectsLookup,
   });
-  assert.match(noticeHtml, new RegExp(`data-pursuit-matter-ref="${PROVEN_ALIAS_PROCUREMENT_ID}"`));
-
-  const noticePage = mountControls(noticeHtml, store);
-  assert.equal(decisionButton(noticePage.host, "pursuing").getAttribute("aria-pressed"), "true");
+  assert.doesNotMatch(noticeHtml, /data-pursuit-controls/);
 
   const canonicalResolved = resolvePursuitMatterRef({
     pathname: `/procurements/${encodeURIComponent(PROVEN_ALIAS_PROCUREMENT_ID)}`,
@@ -343,9 +333,10 @@ test("A5 keyboard, narrow layout, clear/reload, cross-entry, and list membership
   click(pursuing);
   assert.equal(pursuitStateFor(store, NATIVE_S48020.procurement_id).decision, "pursuing");
 
-  // Cross-entry: same store, notice path for an independent unjoined record.
-  const noticePage = mountControls(noticeHtml, store);
-  click(decisionButton(noticePage.host, "passed"));
+  // Cross-entry: same store, an independent unjoined notice record. The notice
+  // page itself carries no browser note.
+  assert.doesNotMatch(noticeHtml, /data-pursuit-controls/);
+  recordPursuitDecision(store, { matter_ref: "20260707026", decision: "passed" });
   assert.equal(pursuitStateFor(store, "20260707026").decision, "passed");
   assert.equal(pursuitStateFor(store, NATIVE_S48020.procurement_id).decision, "pursuing");
 

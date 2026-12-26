@@ -31,6 +31,57 @@ import {
   resolveNoticeProjectContextHtml,
 } from "./procurement_project_context.mjs";
 import { cityRecordRequestUrl } from "./city_record_id.mjs";
+import { noticeDeadline } from "./notice_reader_presentation.mjs";
+import {
+  noticeHeading,
+  renderNoticeFootHtml,
+  renderNoticeHeadHtml,
+  renderNoticeReferenceRowHtml,
+} from "./notice_reader_head.mjs";
+
+function plainEscape(value){
+  return String(value ?? "").replace(/[<>&"']/g, (char)=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"}[char]));
+}
+
+/**
+ * The head and the reference row of the browser notice route, composed by the
+ * same functions as the edge document so the order and words match.
+ */
+export function renderClientNoticeReaderParts(row, {
+  now = null,
+  translate = globalThis.t,
+  translateSection = globalThis.tSection,
+  escape = plainEscape,
+  titleHtml = null,
+  titleTag = "h2",
+  afterTitleHtml = "",
+  bridgeOptions = {},
+} = {}){
+  const id = String(row?.request_id || "");
+  const heading = noticeHeading(row, id);
+  const section = row?.section_name ? (typeof translateSection === "function" ? translateSection(row.section_name) : row.section_name) : "";
+  const kind = row?.type_of_notice_description || section || "Public record";
+  const kindLine = `${escape(kind)}${section && section !== kind ? ` · ${escape(section)}` : ""}`;
+  const sourceHref = cityRecordRequestUrl(id) || `https://a856-cityrecord.nyc.gov/RequestDetail/${encodeURIComponent(id)}`;
+  return {
+    heading,
+    head: renderNoticeHeadHtml({
+      row,
+      id,
+      kindLine,
+      titleHtml: titleHtml ?? escape(heading.title),
+      titleTag,
+      titleAttrs: heading.raw_title && heading.raw_title !== heading.title ? ` data-raw-title="${escape(heading.raw_title)}"` : "",
+      deadline: noticeDeadline(row?.due_date, now),
+      sourceHref,
+      bridgeOptions,
+      translate,
+      escape,
+      afterTitleHtml,
+    }),
+    references: renderNoticeReferenceRowHtml({ row, id, reference: heading.reference, translate, escape }),
+  };
+}
 
 function noticeLink(id) {
   const currentLanguageURL = globalThis.currentLanguageURL || ((href) => href);
@@ -231,11 +282,11 @@ export async function showNotice(id, watch){
   }
   const link = noticeLink(r.request_id);
   const scope = cleanText(r.additional_description_1);
-  const title = noticeDisplayTitle(r);
+  const title = noticeHeading(r, r.request_id).title || noticeDisplayTitle(r);
   const ev = watch ? matchEvidence(title, matchText(r), watch.filter.keywords||[], null, matchAttachmentText(r)) : null;
   const titleInner = (ev && ev.field==="title")
-    ? `${title.slice(0,ev.index)}<mark>${title.slice(ev.index, ev.index+ev.term.length)}</mark>${title.slice(ev.index+ev.term.length)}`
-    : title;
+    ? `${plainEscape(title.slice(0,ev.index))}<mark>${plainEscape(title.slice(ev.index, ev.index+ev.term.length))}</mark>${plainEscape(title.slice(ev.index+ev.term.length))}`
+    : plainEscape(title);
   const watchChips = watch ? watchChipsFor(watch.lens, watch.filter) : [];
   const initialActionsForGlance = window.CrolActions
     ? CrolActions.compileActionRail(noticeActionMatter(r), { today: todayISO() })
@@ -248,25 +299,12 @@ export async function showNotice(id, watch){
     agency: r.agency_name || null,
     vendor: r.vendor_name || null,
   };
-  const typeLine = `${r.type_of_notice_description||t("notice_fallback")}${r.section_name?" · "+tSection(r.section_name):""}`;
-  // Replace once with the shared quiet hierarchy. Named tools/enrichment regions
-  // keep deferred owners from appending a second toolbar or restating primary facts.
-  box.innerHTML = `<div style="max-width:880px;margin:0 auto" data-notice-id="${escUiHtml(r.request_id)}">
-    <p style="margin:4px 0 12px">${routeBackHTML("#money")}</p>
-    <div class="panel route-item" tabindex="-1" style="padding:22px 24px">
-      <div class="ftype" style="margin-bottom:6px">${typeLine}</div>
-      <h2 class="rolename" lang="en" dir="ltr">${titleInner}</h2>
-      ${digEvidenceHTML(ev)}
-      ${watchChips.length ? `<div class="nlunderstood" role="status">${t("deeplink_watch_context_label")} ${watchChips.join(" ")}</div>` : ""}
-      <div id="nactions" data-export-class="actions">${initialActionRail}</div>
-      ${r.type_of_notice_description==="Solicitation"?'<div id="napply" data-export-class="actions"></div>':""}
-      <div id="nplain" data-export-class="plain_summary"></div><div id="ncontext" data-export-class="notice_context"></div>
-      <dl class="glance" data-notice-primary-facts="1"><dt>Agency</dt><dd lang="en" dir="ltr">${r.agency_name ? pivotA(agencyHref(r.agency_name), r.agency_name) : "—"}</dd>${r.vendor_name ? `<dt>Vendor</dt><dd lang="en" dir="ltr">${pivotA(vendorHref(r.vendor_name), cleanText(r.vendor_name))}</dd>` : ""}${r.start_date ? `<dt>Published</dt><dd lang="en" dir="ltr">${fdate(r.start_date)}</dd>` : ""}${usablePin(r.pin) ? `<dt>PIN</dt><dd lang="en" dir="ltr">${escUiHtml(r.pin)}</dd>` : ""}</dl>
-      <div id="nglance" data-export-class="notice_context"></div>
-      ${renderNoticeBitemporalHistory({ notice: r, events: r.civic_time?.events || [], state: r.civic_time?.state || "ok" })}
-      <div id="nproject" data-export-class="project_context">${projectContextFirstPaint}</div>
-      <div id="naddr" data-export-class="address_geography"></div><div id="nmwbe" data-export-class="mwbe_context"></div><div id="nrules" data-export-class="rule_lifecycle"></div><div id="nlifecycle" data-export-class="procurement_lifecycle"></div><div id="nregdwell" data-export-class="award_registration_dwell"></div><div id="nsuboutreach" data-export-class="sub_outreach"></div><div id="ndollars" data-export-class="dollars"></div><div id="nsubsidy" data-export-class="subsidy"></div><div id="naboaward" data-export-class="authority_award"></div><div id="ncommercial" data-export-class="commercial"></div><div id="ndisposition" data-export-class="property_disposition"></div><div id="npropertyxd" data-export-class="property_cross_domain"></div><div id="ntaxlien" data-export-class="tax_lien"></div><div id="nfranchise" data-export-class="franchise"></div><div id="nland" data-export-class="land_project"></div><div id="nmeet" data-export-class="meeting_outcomes">${meetingFirstPaint}</div><div id="nexternal" data-export-class="external_award"></div>
-      ${renderNoticeClientActionRegions(r, link, {
+  const readerParts = renderClientNoticeReaderParts(r, {
+    now: new Date(), // determinism-lint: allow clock the browser route reads today once to state the deadline, like the edge boundary.
+    titleHtml: titleInner,
+    afterTitleHtml: `${digEvidenceHTML(ev)}${watchChips.length ? `<div class="nlunderstood" role="status">${t("deeplink_watch_context_label")} ${watchChips.join(" ")}</div>` : ""}`,
+  });
+  const noticeFootTools = renderNoticeClientActionRegions(r, link, {
         resolveAgencyIdentity,
         officialSourceLink,
         // App helpers are published on globalThis by their owning modules; read
@@ -278,12 +316,28 @@ export async function showNotice(id, watch){
         fdate: globalThis.fdate,
         escape: globalThis.taskEsc,
         translate: globalThis.t,
-      })}
+      });
+  // Replace once with the shared quiet hierarchy. Named tools/enrichment regions
+  // keep deferred owners from appending a second toolbar or restating primary facts.
+  box.innerHTML = `<div style="max-width:880px;margin:0 auto" data-notice-id="${escUiHtml(r.request_id)}">
+    <p style="margin:4px 0 12px">${routeBackHTML("#money")}</p>
+    <div class="panel route-item" tabindex="-1" style="padding:22px 24px">
+      ${readerParts.head}
+      <div id="nactions" data-export-class="actions">${initialActionRail}</div>
+      ${r.type_of_notice_description==="Solicitation"?'<div id="napply" data-export-class="actions"></div>':""}
+      <div id="nplain" data-export-class="plain_summary"></div><div id="ncontext" data-export-class="notice_context"></div>
+      <dl class="glance" data-notice-primary-facts="1"><dt>Agency</dt><dd lang="en" dir="ltr">${r.agency_name ? pivotA(agencyHref(r.agency_name), r.agency_name) : "—"}</dd>${r.vendor_name ? `<dt>Vendor</dt><dd lang="en" dir="ltr">${pivotA(vendorHref(r.vendor_name), cleanText(r.vendor_name))}</dd>` : ""}${r.start_date ? `<dt>Published</dt><dd lang="en" dir="ltr">${fdate(r.start_date)}</dd>` : ""}</dl>
+      <div id="nglance" data-export-class="notice_context"></div>
+      ${renderNoticeBitemporalHistory({ notice: r, events: r.civic_time?.events || [], state: r.civic_time?.state || "ok" })}
+      <div id="nproject" data-export-class="project_context">${projectContextFirstPaint}</div>
+      <div id="naddr" data-export-class="address_geography"></div><div id="nmwbe" data-export-class="mwbe_context"></div><div id="nrules" data-export-class="rule_lifecycle"></div><div id="nlifecycle" data-export-class="procurement_lifecycle"></div><div id="nregdwell" data-export-class="award_registration_dwell"></div><div id="nsuboutreach" data-export-class="sub_outreach"></div><div id="ndollars" data-export-class="dollars"></div><div id="nsubsidy" data-export-class="subsidy"></div><div id="naboaward" data-export-class="authority_award"></div><div id="ncommercial" data-export-class="commercial"></div><div id="ndisposition" data-export-class="property_disposition"></div><div id="npropertyxd" data-export-class="property_cross_domain"></div><div id="ntaxlien" data-export-class="tax_lien"></div><div id="nfranchise" data-export-class="franchise"></div><div id="nland" data-export-class="land_project"></div><div id="nmeet" data-export-class="meeting_outcomes">${meetingFirstPaint}</div><div id="nexternal" data-export-class="external_award"></div>
       ${scope?`<details class="fulltext" data-export-class="official_notice_text"${scope.length<=600?" open":""}><summary>${t("read_full_notice")}</summary><div class="scope" lang="en" dir="ltr" style="margin-top:10px">${scope.slice(0,6000)}${scope.length>6000?"…":""}</div></details>`:""}
       <div class="xlate" id="nxlate" data-export-class="unofficial_translation"></div>
+      ${readerParts.references}
       <div id="nprior" data-export-class="paper_trail"></div>
       <div id="nforecast" data-export-class="agency_forecast"></div>
       <div id="nchain" data-export-class="paper_trail"></div>
+      ${renderNoticeFootHtml(`${noticeFootTools}`)}
       <div class="note" style="margin-top:14px">${t("permalink_note_html",{link, id:r.request_id})}</div>
   </div></div>`;
   const clientPrimaryAt=noticePrimaryOwnerNow();
@@ -291,6 +345,9 @@ export async function showNotice(id, watch){
   noticePrimaryReady(runtimeRumSemanticMilestones(),{resultState:"content"},clientPrimaryAt);
   const copyBtn = $("#ncopy");
   if (copyBtn) copyBtn.addEventListener("click", ()=>copyText(link, copyBtn));
+  box.querySelectorAll("[data-notice-references] [data-object-copy]").forEach((button)=>{
+    button.addEventListener("click", ()=>copyText(button.getAttribute("data-copy-url") || "", button));
+  });
   bindQRShare($("#nqr"), link);
   const xlsxBtn = $("#nxlsx");
   if (xlsxBtn) xlsxBtn.addEventListener("click", async ()=>exportNoticeXlsx(r,await noticeProcurementChain(r)));

@@ -59,7 +59,7 @@ test("open bid reads as a titled brief with a human deadline and the record firs
   assert.match(html, /<h1 [^>]*>Replacement of the Multi-Rake Climber Screen &amp; Degritting System Installation<\/h1>/);
   assert.match(html, /data-raw-title="82626B0015-BWT-TI-181 Replacement/);
   assert.match(html, /data-notice-deadline="open">Due tomorrow · Dec 2, 2026, 10:00 AM ET</);
-  assert.match(html, /<span class="notice-identifier-label">Reference<\/span> <span class="notice-identifier-value"[^>]*>82626B0015-BWT-TI-181</);
+  assert.match(html, /<dt data-i18n="notice_ref_reference">Reference<\/dt><dd><span class="notice-reference-value"[^>]*>82626B0015-BWT-TI-181</);
   assert.match(html, /data-external-bridge-slot="notice-fit"/);
   const bridged = renderEdgeNotice(OPEN_BID, OPEN_BID.request_id, null, null, {
     now: NOW,
@@ -68,15 +68,15 @@ test("open bid reads as a titled brief with a human deadline and the record firs
       label: "Partner Tool",
       basePath: "/partner/",
       noticeFitHrefTemplate: "/partner/?request_id={request_id}",
-      noticeFitLabel: "Check bid fit in Partner Tool →",
+      noticeFitLabel: "Check fit in Partner Tool",
     },
   });
-  assert.match(bridged, /Check bid fit in Partner Tool →/);
+  assert.match(bridged, /Check fit in Partner Tool/);
   const official = html.indexOf("Official record");
   assert.ok(official > 0);
   assert.ok(official < html.indexOf('data-notice-primary-facts'), "Official record precedes the facts");
-  assert.ok(html.indexOf('data-notice-primary-facts') < html.indexOf("Add browser note"), "browser note follows the facts");
-  assert.ok(html.indexOf("notice-text") < html.indexOf("Add browser note"), "notice text precedes the browser note");
+  assert.doesNotMatch(html, /Add browser note/, "the notice page carries no browser note");
+  assert.ok(html.indexOf("notice-text-heading") < html.indexOf("data-notice-references"), "reference numbers follow the notice text");
 });
 
 test("notice text renders inline and open, never inside a closed disclosure", () => {
