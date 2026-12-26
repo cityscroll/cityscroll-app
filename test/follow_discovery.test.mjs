@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import { test } from "node:test";
 
 import {
@@ -46,6 +47,11 @@ import {
   defaultRetainedMatterRoster,
 } from "../site/council_matter_watch.mjs";
 import { withPinnedClock } from "./helpers/test_clock.mjs";
+
+// Read the shipping English strings in a sandbox: a global `t` would change what the Browse renderer prints.
+const i18nSandbox = { window: {}, location: { search: "", href: "https://cityscroll.org/" }, localStorage: { getItem: () => "en", setItem: () => {} }, navigator: { language: "en" }, document: { documentElement: {}, addEventListener: () => {}, querySelectorAll: () => [], getElementById: () => null }, URL, URLSearchParams };
+runInNewContext(readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8"), i18nSandbox);
+const STRINGS = i18nSandbox.window.STRINGS.en;
 
 const PINNED = "2026-09-15T12:00:00.000Z";
 const GROUNDED_REVISION = "grounded at 008423660a08901f7914cf15759ad20c4fc0a281";
@@ -424,13 +430,14 @@ test("Now build-rendered and enhanced paths both mount the discovery group", asy
       rules: { generated_at: "2026-09-15", rows: [] },
       meetings: { generated_at: "2026-09-15", rows: datedMeetingRows() },
       people: { generated_at: "2026-09-15", rows: [] },
-    }, "2026-09-15");
+    }, "2026-09-15", STRINGS);
     assert.match(renderFollowDiscoveryForNow(surface), /data-follow-discovery-surface="now"/);
-    assert.match(renderFollowDiscoveryForNow(surface), /Get email updates/);
+    assert.match(renderFollowDiscoveryForNow(surface), />Email me these<\/a>/);
+    assert.doesNotMatch(renderFollowDiscoveryForNow(surface), /data-semantics="email_updates"|Nothing is enrolled/);
 
     const enhanced = renderFollowDiscoveryForNow(surface, { regionId: "now-follow-discovery-enhanced" });
     assert.match(enhanced, /data-follow-discovery-region="now-follow-discovery-enhanced"/);
-    assert.match(enhanced, /Get email updates/);
+    assert.match(enhanced, /Email me these/);
     assert.match(enhanced, /Feed reader links|Subscribe to calendar/);
     assert.equal(renderFollowDiscoveryForNow(surface, { existingHtml: enhanced, regionId: "now-follow-discovery-enhanced" }), "");
 
@@ -611,7 +618,7 @@ test("follow-calendar browser case fixture records routes and content hashes", a
       rules: { generated_at: "2026-09-15", rows: [] },
       meetings: { generated_at: "2026-09-15", rows: datedMeetingRows() },
       people: { generated_at: "2026-09-15", rows: [] },
-    }, "2026-09-15");
+    }, "2026-09-15", STRINGS);
     for (const capture of localCaptures.filter((row) => row.route === "/now/")) {
       assert.equal(capture.sha256, digest(nowHtml), capture.viewport);
     }

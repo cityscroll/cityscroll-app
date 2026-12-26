@@ -224,7 +224,7 @@ export function renderAgencyConstellationDocument(view, options = {}) {
       ? `${matched} ${matched === 1 ? "kind" : "kinds"} of connected public record dated on or before ${effectiveAsOf}.`
       : `No linked records dated on or before ${effectiveAsOf}.`)
     : (matched
-      ? `Explore ${matched} ${matched === 1 ? "kind" : "kinds"} of public record connected with this agency.`
+      ? ""
       : "Public records for this agency appear here when contracts, vendors, meetings, rules, mandates, or staffing exams join to its published identity.");
   const secondaryActions = renderNodeActions([
     { kind: "link", label: "Interactive profile", href: view.interactive_profile_href, className: "civic-object-action" },
@@ -328,7 +328,7 @@ export function renderAgencyConstellationDocument(view, options = {}) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>${esc(title)}${effectiveAsOf ? ` · as of ${esc(effectiveAsOf)}` : ""} · Agency constellation · CityScroll</title>
+  <title>${esc(title)}${effectiveAsOf ? ` · as of ${esc(effectiveAsOf)}` : ""} · ${esc(residentIdentity?.kind_label || "City agency")} · CityScroll</title>
   <meta name="description" content="${esc(`Cross-category public records for ${title}: contracts, vendors, meetings, rules, mandates, and staffing exams.`)}">
   <link rel="canonical" href="${esc(canonical)}">
   <meta property="og:url" content="${esc(canonical)}">
@@ -342,13 +342,13 @@ export function renderAgencyConstellationDocument(view, options = {}) {
   <main id="main" class="node-document civic-object-document" data-civic-object-kind="agency-constellation" data-subject-ref="${esc(view.subject_ref)}" data-er-match-basis="${esc(view.summary.er_match_basis)}" data-edge-provenance="1" data-node-document="1" data-as-of="${esc(effectiveAsOf || "")}" data-ctl-useful="${showAsOf ? "1" : "0"}" data-civic-object-deferred-href="${esc(options.deferredDataHref || `${view.path}relationships.json`)}" data-civic-object-view-href="${esc(options.deferredViewHref || `${view.path}relationships-data.json`)}" data-civic-object-settled="false">
     ${renderNodeBack({ href: "/agencies/", label: "Back to agencies", extraClass: "civic-object-back" })}
     <header class="node-hero civic-object-hero agency-constellation-hero" data-export-class="object_identity">
-      <p class="node-kicker civic-object-kicker">${esc(residentIdentity?.kind_label || "Agency constellation")}</p>
+      <p class="node-kicker civic-object-kicker">${esc(residentIdentity?.kind_label || "City agency")}</p>
       <h1>${esc(title)}</h1>
       ${view.statutory_identity
         ? renderStatutoryInstitutionIdentity(view.statutory_identity)
         : renderResidentInstitutionIdentity(residentIdentity, { formerNames: "inline" })}
       ${renderRelatedPublicBodiesFor(view.canonical_id || view.id)}
-      <p class="node-lede">${esc(lead)}</p>
+      <p class="node-lede"${lead ? "" : " hidden"}>${esc(lead)}</p>
     </header>
     <div class="agency-primary-bar">
       ${primaryActions}

@@ -325,8 +325,11 @@ export function renderFollowDiscoveryGroup(projection, {
     ].filter(Boolean).join("")
     : "";
 
+  // Now's email button stands on its own; Following asks for the address before anything is saved.
+  const explainEmail = projection.surface !== "now"
+    && primary.some((a) => a.kind === FOLLOW_DISCOVERY_ACTION_KINDS.email_follow);
   const semantics = `<ul class="follow-discovery-semantics" data-follow-discovery-semantics>
-    ${primary.some((a) => a.kind === FOLLOW_DISCOVERY_ACTION_KINDS.email_follow) ? `<li data-semantics="email_updates"><strong>Get email updates</strong> opens Following so you can preview and confirm a watch. Nothing is enrolled until you create the watch.</li>` : ""}
+    ${explainEmail ? `<li data-semantics="email_updates"><strong>Get email updates</strong> opens Following so you can preview and confirm a watch. Nothing is enrolled until you create the watch.</li>` : ""}
     ${primary.some((a) => a.kind === FOLLOW_DISCOVERY_ACTION_KINDS.calendar_subscription) ? `<li data-semantics="updating_calendar_subscription"><strong>Subscribe to calendar</strong> hands an updating feed to your calendar app. Copying the URL does not enroll anyone.</li>` : ""}
     ${primary.some((a) => a.kind === FOLLOW_DISCOVERY_ACTION_KINDS.single_event_download) ? `<li data-semantics="single_event_download"><strong>Download this event</strong> saves one dated occurrence as a file. It is not a standing subscription.</li>` : ""}
     ${primary.some((a) => a.kind === FOLLOW_DISCOVERY_ACTION_KINDS.saved_search) ? `<li data-semantics="local_saved_search"><strong>Save search on this device</strong> keeps filters in this browser only.</li>` : ""}
@@ -509,7 +512,7 @@ export function renderFollowDiscoveryForNow(surface, options = {}) {
     lens,
     rows: datedRows,
     followHref: options.followHref || "/following/",
-    followLabel: "Get email updates",
+    followLabel: options.followLabel || "Email me these",
     omitKinds: options.omitKinds || [],
   });
   return renderFollowDiscoveryGroup(projection, {

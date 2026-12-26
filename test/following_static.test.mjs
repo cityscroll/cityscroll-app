@@ -88,7 +88,7 @@ test("Following demo permalinks prove the compact create journey", () => {
   assert.match(html, /Follow what you care about/);
   assert.match(html, /data-following-choice-boundary/);
   assert.doesNotMatch(html, /data-following-subscribe-panel/);
-  assert.equal(carry.expectations.visible[1].selector, "[data-following-choice-boundary]");
+  assert.equal(carry.expectations.visible[1].text, "Preview matches");
 });
 
 test("Following create flow presents preview-first CTA text", () => {
@@ -480,7 +480,8 @@ test("compact Following create journey reaches a Brooklyn rezoning preview with 
   assert.doesNotMatch(empty, /following-cadence-card/);
   assert.doesNotMatch(empty, /data-following-subscribe-form/);
   assert.doesNotMatch(empty, /name="email"/);
-  assert.match(empty, /Choosing a topic or place does not start a watch/);
+  assert.match(empty, /class="following-form-action-preview"[^>]*>Preview matches<\/button>/);
+  assert.doesNotMatch(empty, /data-following-next-action/);
 
   const zoningHref = empty.match(
     /data-following-scope-value="land"[^>]*data-filter-href="([^"]+)"/,

@@ -57,6 +57,19 @@ disclaimer_slop.PATTERNS += (
             re.IGNORECASE,
         ),
     ),
+    # A page narrating how it was built or refreshed. Seen on /now/ on
+    # 2026-12-25: "Build-rendered from bounded public snapshots; live sources
+    # refresh when JavaScript is available." and "Live refresh adds: rules".
+    disclaimer_slop.Pattern(
+        "page_build_mechanics",
+        "page build or refresh mechanics",
+        re.compile(
+            r"\bbuild-rendered from\b|"
+            r"\brefresh(?:es)? when javascript is available\b|"
+            r"\blive refresh adds\b",
+            re.IGNORECASE,
+        ),
+    ),
 )
 
 

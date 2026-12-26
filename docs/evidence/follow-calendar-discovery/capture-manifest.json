@@ -22,14 +22,14 @@
       "viewport": "1440x1000",
       "data_vintage": "site build",
       "assertion": "Build-rendered Now mounts Keep following this selection without creating a subscription on open",
-      "sha256": "11e9cdd2bee687addbce624df760f77b92a8fc875c9c31906f6f434cb126a60a"
+      "sha256": "92e9958e77158378b35d9f49fa849b98ed10f240dcf3ddc8555c463fd29f7546"
     },
     {
       "route": "/now/",
       "viewport": "390x844",
       "data_vintage": "site build",
       "assertion": "Phone Now keeps Keep following this selection beside the primary deadlines reading without a subscription on open",
-      "sha256": "11e9cdd2bee687addbce624df760f77b92a8fc875c9c31906f6f434cb126a60a"
+      "sha256": "92e9958e77158378b35d9f49fa849b98ed10f240dcf3ddc8555c463fd29f7546"
     },
     {
       "route": "/#meetings?agency=Buildings&q=scaffold",

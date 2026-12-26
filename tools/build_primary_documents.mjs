@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { runInNewContext } from "node:vm";
 
 import { BROWSE_FACETS, BROWSE_OBJECTS, buildBrowseLanding, renderBrowseLanding } from "../site/browse_view.mjs";
 import { renderDocumentCorpusLanding } from "../site/document_corpus_view.mjs";
@@ -29,6 +30,21 @@ import { EXAMS_SURFACE, PEOPLE_ORGANIZATIONS_SURFACE, STAFFING_SURFACE } from ".
 import { buildPeopleOrganizationsReadModel } from "../site/people_organizations_read_model.mjs";
 import { buildConsultationCollection, buildConsultationDetail, renderConsultationCollectionDocument, renderConsultationDetailDocument } from "../site/consultation_documents.mjs";
 import { buildObserveSurface, renderObserveDocument } from "../site/government_observe.mjs";
+
+/** The English strings the client script uses, read from `site/i18n.js`. */
+function englishStrings() {
+  const window = {};
+  runInNewContext(readFileSync(new URL("../site/i18n.js", import.meta.url), "utf8"), {
+    window,
+    location: { search: "", href: "https://cityscroll.org/" },
+    localStorage: { getItem: () => "en", setItem: () => {} },
+    navigator: { language: "en" },
+    document: { documentElement: {}, addEventListener: () => {}, querySelectorAll: () => [], getElementById: () => null },
+    URL,
+    URLSearchParams,
+  });
+  return window.STRINGS.en;
+}
 
 export { slimSharedMeetingReadModel };
 
@@ -190,7 +206,7 @@ export function primaryDocumentOutputs(options = {}) {
     // refresh completes as well as after the browser refreshes it.
     meetings: { ...sharedMeetings, status: "available", hearings: sharedMeetings.rows },
   };
-  const outputs = [output("now", buildNowDocument(shell, nowSources))];
+  const outputs = [output("now", buildNowDocument(shell, nowSources, { strings: englishStrings() }))];
   outputs.push(output("observe", renderObserveDocument(buildObserveSurface(sharedMeetings))));
   const consultationView = buildConsultationCollection();
   outputs.push(output("consultations", renderConsultationCollectionDocument(consultationView)));

@@ -1442,14 +1442,12 @@ function controlsHtml(view) {
     ${noticeField}${projectField}${originField}
     ${borough ? `<input type="hidden" name="boro" value="${esc(borough)}">` : ""}
     ${view.requested ? "" : `<input type="hidden" name="freq" value="${esc(view.frequency)}" data-following-choose-freq>`}
-    <p class="following-next-action" data-following-next-action data-following-choice-boundary>${
+    ${exactMatter || view.requested ? `<p class="following-next-action" data-following-next-action data-following-choice-boundary>${
       exactMatter
         ? "This watch is for one Council matter. Review the latest observed action, then enter your email to save it."
-        : view.requested
-        ? "Review the matching records, then enter your email to create this watch."
-        : "Next: preview matching records. Choosing a topic or place does not start a watch."
+        : "Review the matching records, then enter your email to create this watch."
     }</p>
-    ${exactMatter ? "" : `<details class="following-refinements"${refinementsOpen}>
+    ` : ""}${exactMatter ? "" : `<details class="following-refinements"${refinementsOpen}>
       <summary data-i18n="following_refine">Narrow it down</summary>
       <div class="following-refinement-grid">
         <label>Keyword<input name="q" value="${esc(query)}" placeholder="housing, school buses, curb…" data-following-refine="keywords"></label>

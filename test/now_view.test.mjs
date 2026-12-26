@@ -44,6 +44,7 @@ globalThis.t = (key, values = {}) => {
 };
 
 const { renderNowSurface } = await import("../site/now_view.mjs");
+const { renderNowBuildView } = await import("../site/primary_document_view.mjs");
 
 function renderCards() {
   box.innerHTML = "";
@@ -295,4 +296,22 @@ test("mixed sources: consultation cards render beside other domains with SOURCE_
   assert.match(consultation, /now-source-badge/);
   assert.match(consultation, /Public consultations/);
   assert.doesNotMatch(box.innerHTML, /Loading/);
+});
+
+test("the built /now/ page and the client repaint share one heading, with no kicker", () => {
+  const data = { ...sources(), money: { ...sources().money, open_as_of: "2026-12-25" } };
+  const built = renderNowBuildView(data, TODAY, STRINGS);
+  box.innerHTML = "";
+  renderNowSurface(
+    buildNowSurface(data, { today: TODAY, compileActionRail: CrolActions.compileActionRail }),
+    { dataDay: "2026-12-25" },
+  );
+  const head = (html) => html.match(/<header class="now-head">[\s\S]*?<\/header>/)[0];
+  assert.equal(head(built), head(box.innerHTML));
+  assert.ok(head(built).includes(`<p>${STRINGS.now_deck}</p>`));
+  assert.match(head(built), /Updated Dec 25\. <a href="\/about\.html">About the data<\/a>/);
+  for (const html of [built, box.innerHTML]) {
+    assert.doesNotMatch(html, /class="now-kicker"/);
+    assert.match(html, /data-follow-discovery-action="email_follow"[^>]*>Email me these<\/a>/);
+  }
 });

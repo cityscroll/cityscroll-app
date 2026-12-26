@@ -24,6 +24,25 @@ const SOURCE_META = Object.freeze({
   consultations: { label: "Public consultations", system: "consultations" },
 });
 
+/**
+ * The Now page heading, shared by the built document and the client repaint so
+ * both show one wording. `t` supplies the strings from `i18n.js`.
+ */
+export function renderNowHeadHTML({ t, dataDay, locale = "en-US" }) {
+  const day = isoDay(dataDay);
+  const date = day
+    ? new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", timeZone: "UTC" })
+      .format(new Date(`${day}T00:00:00Z`))
+    : "";
+  const updated = date ? `${t("now_updated", { date })} ` : "";
+  return `<header class="now-head"><h2>${t("now_title")}</h2><p>${t("now_deck")}</p><p class="now-bounded-note">${updated}<a href="/about.html">${t("now_about_data")}</a></p></header>`;
+}
+
+/** The date the published data carries, not the reader's clock. */
+export function nowDataDay(sources) {
+  return isoDay(sources?.money?.open_as_of || sources?.money?.generated_at);
+}
+
 function isoDay(value) {
   const match = String(value || "").match(/^(\d{4}-\d{2}-\d{2})/);
   return match ? match[1] : null;
