@@ -53,7 +53,15 @@ if (process.env.LIVE_PROCUREMENT_CANARY !== "1") {
       "https://a0333-passportpublic.nyc.gov/contracts.html",
       "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT107120258801626",
     ]) assert.ok(html.includes(`href="${href}"`), href);
-    for (const copy of ["2023-10-11", "2026-06-30", "2024-08-28", "2024-09-05", "Homeless Services", "BHRAGS HOME CARE CORP"]) {
+    // Each date is proven twice in one element: the ISO day a machine reads and the words a resident reads.
+    for (const date of [
+      '<dt>Contract start</dt><dd><time datetime="2023-10-11">Oct 11, 2023</time>',
+      '<dt>Contract end</dt><dd><time datetime="2026-06-30">Jun 30, 2026</time>',
+      '<dt>Registration date</dt><dd><time datetime="2024-08-28">Aug 28, 2024</time>',
+      'data-lifecycle-date="2024-08-28">Aug 28, 2024<',
+      'data-lifecycle-date="2024-09-05">Sep 5, 2024<',
+    ]) assert.ok(html.includes(date), date);
+    for (const copy of ["Homeless Services", "BHRAGS HOME CARE CORP"]) {
       assert.ok(html.includes(copy), copy);
     }
     assert.doesNotMatch(html, /Lookup not run|NYS ABO|procurement-opportunity-window|procurement-opportunity-month/);

@@ -274,6 +274,8 @@ test("A4 retains each original revision amount and registration date in the serv
     const html = renderProcurementDocument(family, [observation]);
     const renderedAmount = Number(expected.current_amount).toLocaleString("en-US");
     assert.match(html, new RegExp(`\\$${renderedAmount.replaceAll(",", "\\,")}`));
-    assert.match(html, new RegExp(`<dd>${formatHumanDate(expected.registration_date)}`));
+    // PASSPort publishes MM/DD/YYYY; the page keeps the same day machine-readable as an ISO datetime.
+    const isoDay = expected.registration_date.replace(/^(\d{2})\/(\d{2})\/(\d{4})$/, "$3-$1-$2");
+    assert.match(html, new RegExp(`<dd><time datetime="${isoDay}">${formatHumanDate(expected.registration_date)}</time>`));
   }
 });

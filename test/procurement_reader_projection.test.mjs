@@ -417,10 +417,10 @@ test("A6: canonical payment, date, and place behavior survive when those fields 
     });
 
     assert.match(html, /<dt>Paid amount<\/dt><dd>\$0<\/dd>/);
-    assert.match(html, /<dt>Contract start<\/dt><dd>Jan 1, 2026<\/dd>/);
-    assert.match(html, /<dt>Contract end<\/dt><dd>Dec 31, 2026<\/dd>/);
+    assert.match(html, /<dt>Contract start<\/dt><dd><time datetime="2026-01-01">Jan 1, 2026<\/time><\/dd>/);
+    assert.match(html, /<dt>Contract end<\/dt><dd><time datetime="2026-12-31">Dec 31, 2026<\/time><\/dd>/);
     assert.match(html, /data-date-basis="publication"/);
-    assert.match(html, /Award-notice publication[\s\S]*?2026-01-20/);
+    assert.match(html, /<dt>Award-notice publication<\/dt><dd><time datetime="2026-01-20[^"]*">Jan 20, 2026<\/time> <span class="procurement-date-basis"/);
     assert.match(html, /data-site-lifecycle-context="1"/);
     assert.match(html, /data-site-lifecycle-parcel="3073670011"/);
     assert.match(html, /shared place/);

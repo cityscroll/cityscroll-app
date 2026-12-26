@@ -563,12 +563,13 @@ test("served procurement route reads one bounded shard and preserves the complet
       "https://a0333-passportpublic.nyc.gov/contracts.html",
       "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT107120258801626",
     ]) assert.ok(html.includes(`href="${href}"`), href);
-    assert.match(html, /Contract start<\/dt><dd>Oct 11, 2023/);
-    assert.match(html, /Contract end<\/dt><dd>Jun 30, 2026/);
-    assert.match(html, /Registration date<\/dt><dd>Aug 28, 2024/);
+    // Each date is written in words and keeps its ISO day machine-readable, which the live canary asserts.
+    assert.match(html, /Contract start<\/dt><dd><time datetime="2023-10-11">Oct 11, 2023<\/time>/);
+    assert.match(html, /Contract end<\/dt><dd><time datetime="2026-06-30">Jun 30, 2026<\/time>/);
+    assert.match(html, /Registration date<\/dt><dd><time datetime="2024-08-28">Aug 28, 2024<\/time>/);
     // Both events sit alone on their spine stage, so the spine reads them and no second list restates them.
     assert.doesNotMatch(html, /<h2[^>]*>Observed events<\/h2>/);
-    assert.match(html, /data-lifecycle-date="2024-09-05"/);
+    assert.match(html, /data-lifecycle-date="2024-09-05">Sep 5, 2024</);
     assert.doesNotMatch(html, /Lookup not run/);
     assert.doesNotMatch(html, /NYS ABO/);
     assert.doesNotMatch(html, /procurement-opportunity-window|procurement-opportunity-month/);
@@ -663,8 +664,8 @@ test("canonical procurement route shows exact-contract payments and notice place
     assert.doesNotMatch(placeSection, /City Record notice/);
     assert.match(html, /Original contract amount<\/dt><dd>\$10,869,881/);
     assert.match(html, /Current contract total<\/dt><dd>\$10,869,881/);
-    assert.match(html, /Contract start<\/dt><dd>Oct 11, 2023/);
-    assert.match(html, /Contract end<\/dt><dd>Jun 30, 2026/);
+    assert.match(html, /Contract start<\/dt><dd><time datetime="2023-10-11">Oct 11, 2023<\/time>/);
+    assert.match(html, /Contract end<\/dt><dd><time datetime="2026-06-30">Jun 30, 2026<\/time>/);
     assert.match(html, /href="https:\/\/www\.checkbooknyc\.com\/smart_search\/citywide\?search_term=CT107120258801626"/);
     assert.doesNotMatch(html, /had no exact payment match in this snapshot/);
     assert.doesNotMatch(html, /javascript:/i);
