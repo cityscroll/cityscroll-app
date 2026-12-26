@@ -7,6 +7,7 @@ import "../tools/test_network.cjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { fetchUntilOk } from "./helpers/fetch_until_ok.mjs";
+import { humanDateText } from "../site/human_date.mjs";
 
 const PROCUREMENT_ID = "procurement:contract:CT107120258801626";
 const ROUTE = `/procurements/${encodeURIComponent(PROCUREMENT_ID)}`;
@@ -53,7 +54,9 @@ if (process.env.LIVE_PROCUREMENT_CANARY !== "1") {
       "https://a0333-passportpublic.nyc.gov/contracts.html",
       "https://www.checkbooknyc.com/smart_search/citywide?search_term=CT107120258801626",
     ]) assert.ok(html.includes(`href="${href}"`), href);
-    for (const copy of ["2023-10-11", "2026-06-30", "2024-08-28", "2024-09-05", "Homeless Services", "BHRAGS HOME CARE CORP"]) {
+    // Record pages write dates as a reader sees them (Oct 11, 2023), not as ISO days.
+    const readerDates = ["2023-10-11", "2026-06-30", "2024-08-28", "2024-09-05"].map((day) => humanDateText(day));
+    for (const copy of [...readerDates, "Homeless Services", "BHRAGS HOME CARE CORP"]) {
       assert.ok(html.includes(copy), copy);
     }
     assert.doesNotMatch(html, /Lookup not run|NYS ABO|procurement-opportunity-window|procurement-opportunity-month/);
