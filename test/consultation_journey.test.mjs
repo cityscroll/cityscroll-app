@@ -43,7 +43,10 @@ test("selection, expanded row, scroll, and return focus are represented by nativ
   assert.match(detail, /data-return-focus="consultation-dot-public-ebike-charging"/);
   assert.match(detail, /category=Facility\+siting\+and\+program\+design/);
   assert.match(detail, /place=New\+York\+City/);
-  assert.match(detail, /href="\/consultations\/"/);
+  // The way back to the collection is the page's own back link; the shared
+  // header names the hub's sections, and consultations are not one of them.
+  assert.match(detail, /<p class="node-back"><a href="\/consultations\/\?/);
+  assert.match(detail, /<a aria-current="page" href="\/browse\/"/);
 });
 
 test("dismissal leaves the native Inspect context disclosure closed by default", () => {

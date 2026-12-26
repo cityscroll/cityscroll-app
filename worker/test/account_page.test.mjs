@@ -156,3 +156,59 @@ test("account pages honor validated same-origin return_to and bridge return labe
     window.close();
   }
 });
+
+test("both account pages sit in the site's header and footer, styled from the site origin", async () => {
+  for (const path of ["/account", "/account/confirm"]) {
+    const res = await get(path);
+    const html = await res.text();
+    const document = new JSDOM(html).window.document;
+    const header = document.querySelectorAll("header.document-mast");
+    assert.equal(header.length, 1, path);
+    assert.deepEqual([...header[0].querySelectorAll("nav a")].map((link) => link.textContent.trim()),
+      ["Now", "Near you", "Following", "Browse", "Search"]);
+    // The page can be served on another host, so nothing shared may be relative.
+    for (const link of document.querySelectorAll("header a, footer a, link[rel=stylesheet]")) {
+      assert.match(link.getAttribute("href"), /^https:\/\/(?:cityscroll\.org\/|fonts\.googleapis\.com\/)/, path);
+    }
+    assert.equal(document.querySelectorAll("link[href='https://cityscroll.org/brand.css']").length, 1);
+    assert.equal(document.querySelector("footer .document-language").textContent, "Language: English");
+    assert.equal(document.querySelectorAll("main#main h1").length, 1);
+    // The primary button is the brand action colour, not the page's old green.
+    assert.doesNotMatch(html, /#0a4\b/);
+    assert.match(html, /\.card button,\.return-cta\{[^}]*background:var\(--color-action\)/);
+    // Styles and fonts are admitted by name; everything else stays closed.
+    const csp = res.headers.get("content-security-policy") || "";
+    assert.match(csp, /default-src 'none'/);
+    assert.match(csp, /style-src 'unsafe-inline' https:\/\/cityscroll\.org https:\/\/fonts\.googleapis\.com;/);
+    assert.match(csp, /font-src https:\/\/fonts\.gstatic\.com;/);
+    assert.equal(res.headers.get("referrer-policy"), "no-referrer");
+    assert.equal(res.headers.get("cache-control"), "no-store");
+  }
+});
+
+test("the account pages keep their exact wording", async () => {
+  const text = async (path) => new JSDOM(await (await get(path)).text()).window.document.querySelector("main").textContent;
+  const signIn = await text("/account");
+  for (const sentence of [
+    "Sign in to CityScroll",
+    "One CityScroll account, by email. The same account works across CityScroll services. We send a one-time sign-in link; there is no password, and this does not sign you up for any email updates.",
+    "Email address",
+    "Continue",
+  ]) assert.ok(signIn.includes(sentence), sentence);
+  const confirm = await text("/account/confirm");
+  for (const sentence of [
+    "Finish signing in",
+    "For your security, finishing sign-in is an explicit step. Open this link in the same browser where you started.",
+    "Continue to CityScroll",
+    "Return to CityScroll",
+    "Request a new sign-in link",
+  ]) assert.ok(confirm.includes(sentence), sentence);
+  const scripts = await (await get("/account")).text();
+  for (const status of [
+    "Enter a complete email address.",
+    "Checking your browser…",
+    "Sending your sign-in link…",
+    "If that address can sign in, we just sent a link. Open it in this browser to continue.",
+    "Could not verify your browser or send a link right now. Please try again shortly.",
+  ]) assert.ok(scripts.includes(status), status);
+});

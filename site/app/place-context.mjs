@@ -128,7 +128,7 @@ function ensureBanner() {
 
 function decorateLinks(context) {
   if (!context) return;
-  document.querySelectorAll(".now-entry-row a, .browse-child-tabs a")
+  document.querySelectorAll(".now-entry-row a, .document-nav a, .browse-child-tabs a")
     .forEach((link) => {
       link.href = appendPlaceContextToHref(link.href, context);
     });

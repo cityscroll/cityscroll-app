@@ -87,7 +87,8 @@ test("the open list is a thin document that leads with its records and ships onl
   const { html, result } = openPage();
   assert.ok(Buffer.byteLength(html) <= 30 * 1024, `open list is ${Buffer.byteLength(html)} bytes`);
   assert.ok(result.results.length >= 3 && result.results.length <= CONTRACTS_PAGE_LIMIT);
-  assert.doesNotMatch(html, /id="tab-money"|data-i18n=/, "the application shell is not copied into the response");
+  // The shared header names its translation keys on every page that carries it.
+  assert.doesNotMatch(html.replace(/<header class="document-mast[\s\S]*?<\/header>/, ""), /id="tab-money"|data-i18n=/, "the application shell is not copied into the response");
   const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map((match) => match[0]);
   assert.deepEqual(scripts, [
     '<script type="module" src="/contracts_island.mjs">',

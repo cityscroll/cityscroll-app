@@ -105,7 +105,7 @@ Separate capability ownership from navigation prominence across distinct planes 
 
 The open-core repository boundary is enforced by [`architecture/civic-engine-boundary.json`](architecture/civic-engine-boundary.json), checked by [`tools/civic_engine_boundary_guard.mjs`](tools/civic_engine_boundary_guard.mjs) and [`test/civic_engine_boundary_guard.test.mjs`](test/civic_engine_boundary_guard.test.mjs). New undeclared top-level `site/` surfaces, `worker/wrangler.toml` zone routes, `site/_routes.json` entries, `site/_worker.js` pathname branches, or external product/outreach couplings fail CI immediately. About, privacy, standards, and changelog are served outside this repository, so those four site files are no longer grandfathered excision debt and cannot be re-added. Any other pre-existing organization surface that is still in this repository stays on the downward-only ratchet until it is mounted outside the repository as well. Runtime cross-plane links and signup channel attribution are injected through configuration (`EXTERNAL_BRIDGES_JSON` parsed by [`site/external_bridge.mjs`](site/external_bridge.mjs), and `EXTERNAL_SIGNUP_SOURCES` in [`worker/src/lib/subscriptions.mjs`](worker/src/lib/subscriptions.mjs)) so standalone open-source deployments stay self-contained without hardcoded external product routes.
 
-Analyst and verification capabilities enter resident pages as plain-English inline context or a `More tools` drill-down from an individual record rather than claiming top-level navigation slots. Primary document navigation in [`site/civic_document_chrome.mjs`](site/civic_document_chrome.mjs) renders the four timeline-and-action routes (`Now`, `Near you`, `Following`, `Browse`), while `Guide` and `Ask with AI` live in the shared document footer (`renderNodeFooter`) and contextual links.
+Analyst and verification capabilities enter resident pages as plain-English inline context or a `More tools` drill-down from an individual record rather than claiming top-level navigation slots. Primary document navigation in [`site/civic_document_chrome.mjs`](site/civic_document_chrome.mjs) renders the four timeline-and-action routes (`Now`, `Near you`, `Following`, `Browse`) and one `Search` entry, while `Guide` and `Ask with AI` live in the shared document footer (`renderNodeFooter`) and contextual links. Every hub document uses that one header, including the ones built from the application shell and the account pages the Worker renders, so moving between pages never changes the way back. Its mark opens `/browse/`, because the site root belongs to the front door. Language has one place, the footer (`renderDocumentLanguage`): a select listing only the languages the document can show, or `Language: English` where there is no choice. [`test/hub_header_template.test.mjs`](test/hub_header_template.test.mjs) compares the emitted headers and counts the controls.
 
 WinCityWork owns the procurement alarm evaluator and its methodology fixtures. The Civic Hub keeps the procurement code its own pages, search, and data-plane builders use. The [publication gate](test/wave4-publication-gate.test.mjs) checks that the fixture alarm ledger stays out of the public site.
 
@@ -231,11 +231,11 @@ A default surface states each fact once and only when it applies. A source list 
 
 ## Data Hub routes open on records
 
-Browse, each record-type lens and Now share one slim masthead: brand, one row of primary links, one
-row of record-type tabs, and the topic search only where the page does not carry its own. The
-homepage address card and its wrapped link ovals belong to the homepage alone, so no hub route
-pushes its first record below the fold. The default is set once for the hub contexts in
-[`site/index.html`](site/index.html), not opted into route by route. A trail with no hops is an absent
+Browse, each record-type lens and Now carry the shared document header: brand, one row of primary
+links ending in Search, and on Browse routes one row of record-type tabs. The homepage address card
+and its wrapped link ovals belong to the homepage alone, so no hub route pushes its first record
+below the fold. The header is applied once, where these documents are built from the application
+shell ([`site/primary_document_view.mjs`](site/primary_document_view.mjs)), not opted into route by route. A trail with no hops is an absent
 trail, so a direct load renders no traversal bar ([`site/traversal_path.mjs`](site/traversal_path.mjs)).
 [`test/data_hub_masthead.test.mjs`](test/data_hub_masthead.test.mjs) reads the emitted documents to hold
 both, and the browser geometry gate runs against the built site.

@@ -22,7 +22,13 @@ a{color:var(--oxblood)}li{margin:.45em 0}
 </style>
 </head>
 <body>
-<header class="document-mast"><div class="document-mast-inner"><a class="document-brand brand-lockup home" href="/" aria-label="CityScroll home"><span>CityScroll</span></a><nav class="document-nav" aria-label="Primary"><a href="/now/">Now</a> <a href="/near-you/">Near you</a> <a href="/following/">Following</a> <a href="/browse/">Browse</a></nav></div></header>
+<header class="document-mast"><div class="document-mast-inner">
+    <a class="document-brand brand-lockup home" href="/browse/" aria-label="CityScroll Data Hub" data-i18n-aria="brand_hub_aria"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M14 5h29l8 8v42a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M43 5v10h8M20 23h22M20 31h22M20 49v-9h7v9h5V36h7v13h5v-6h7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg><span>CityScroll</span></a>
+    <nav class="document-nav" aria-label="Primary" data-i18n-aria="guide_text_efe10c80ec8a9f38"><a href="/now/" data-i18n="now_title">Now</a> <a href="/near-you/" data-i18n="near_you_entry_title">Near you</a> <a href="/following/" data-i18n="tab_alerts">Following</a> <a href="/browse/" data-i18n="guide_text_3227aa9666253f7a">Browse</a> <a href="/search/" class="document-nav-search"><svg class="document-nav-search-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.25"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/></svg><span data-i18n="search_label">Search</span></a></nav>
+  </div></header>
 <div class="wrap">
 <main id="main" tabindex="-1"><p class="node-kicker">A public connection</p><h1>Ask an assistant about CityScroll</h1>
 <p class="lede">CityScroll publishes linked New York City records. An MCP-compatible assistant can search those records, open exact public records, inspect cited passages, and compare supported contract measures. It does not create watches, send email, or access a private account.</p>
@@ -35,7 +41,7 @@ a{color:var(--oxblood)}li{margin:.45em 0}
 <div data-ai-context-mount></div>
 <section aria-labelledby="try"><h2 id="try">Try a question</h2><ol><li>“Search CityScroll for heat-pump notices, then open notice 20260824035 and show its source date.”</li><li>“Open contract CT107120258801626 and summarize the public record with its source.”</li><li>“Look up land-use project 2024Q0356 and explain its next recorded decision step.”</li></ol><details><summary>Show tool bindings</summary><ul><li>Notice example: <code>search_notices</code>, then <code>get_notice</code>, for notice 20260824035.</li><li>Contract example: <code>get_contract</code> for contract CT107120258801626.</li><li>Land-use example: <code>get_land_project</code> and <code>get_land_decision_path</code> for project 2024Q0356.</li></ul></details><p class="note">These examples use CityScroll’s public MCP tool bindings and exact public records. See the <a href="/api.html#mcp">MCP tool reference</a> for the available public capabilities. Results remain bounded by the records CityScroll has published.</p></section>
 <section aria-labelledby="next"><h2 id="next">If the connection fails</h2><p>Return to <a href="/">CityScroll home</a> to continue reading without an assistant, or review the <a href="/api.html#mcp">machine interface details</a>. A browser response from the endpoint is not a sign-in page and does not change your account or subscriptions.</p></section>
-</main><footer class="foot">CityScroll is an unofficial reading aid. <a href="/guide/">Guide</a> · <a class="ask-with-ai-link" aria-current="page" href="/use-with-ai/">Ask with AI</a> · <a href="/about.html">About the data</a> · <a href="/api.html">API and feeds</a></footer>
+</main><footer class="foot">CityScroll is an unofficial reading aid. <a href="/guide/">Guide</a> · <a class="ask-with-ai-link" aria-current="page" href="/use-with-ai/">Ask with AI</a> · <a href="/about.html">About the data</a> · <a href="/api.html">API and feeds</a><p class="document-language" data-document-language="only">Language: English</p></footer>
 </div>
 <script type="module">
 import { installEndpointCopyControl, copyEndpointAddress } from "/ai_discovery.mjs";

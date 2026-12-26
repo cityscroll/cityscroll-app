@@ -131,12 +131,15 @@ function installNearYouLocalization() {
     };
   }
   if (typeof globalThis.applyStrings !== "function") {
+    // This page carries three strings of its own. Any other label, such as the
+    // shared header's, keeps the words it was rendered with.
+    const known = (key) => Object.hasOwn(NEAR_YOU_STRING_DATASETS, key);
     globalThis.applyStrings = () => {
       document.querySelectorAll("[data-i18n]").forEach((node) => {
-        if (node.children.length === 0) node.textContent = globalThis.t(node.dataset.i18n);
+        if (node.children.length === 0 && known(node.dataset.i18n)) node.textContent = globalThis.t(node.dataset.i18n);
       });
       document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
-        node.setAttribute("aria-label", globalThis.t(node.dataset.i18nAria));
+        if (known(node.dataset.i18nAria)) node.setAttribute("aria-label", globalThis.t(node.dataset.i18nAria));
       });
     };
   }

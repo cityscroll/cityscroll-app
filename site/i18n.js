@@ -4388,6 +4388,7 @@ const STRINGS = {
     nl_aria: "Describe what you're looking for in plain English",
     invnote_aria: "Note for this pinned item",
     brand_home_aria: "CityScroll home",
+    brand_hub_aria: "CityScroll Data Hub",
 
     // ---- Subpage chrome + content (about/data/stats/api/changelog) ----
     site_kicker: "NYC’s public record, linked",

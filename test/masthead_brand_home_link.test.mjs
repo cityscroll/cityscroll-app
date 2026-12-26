@@ -24,7 +24,10 @@ function* walkHtml(dir) {
 }
 
 const BRAND_LOCKUP_OPEN = /<([a-z0-9]+)\b[^>]*\bclass="[^"]*\bbrand-lockup\b[^"]*"[^>]*>/g;
-const HOME_HREFS = new Set(["/", "/index.html", "index.html"]);
+// The application's masthead opens the site root; every document header opens
+// the hub's own home, because the root belongs to the front door.
+const HOME_HREFS = new Set(["/", "/index.html", "index.html", "/browse/"]);
+const LOCALIZED_HOME = /^\/(?:browse\/)?\?lang=(.+)$/;
 
 function brandLockupAnchors(html) {
   // Anchor lockups: match the full <a ...>...</a> span (brand lockups never nest anchors).
@@ -58,7 +61,7 @@ test("masthead brand inventory: every public brand lockup is a home link", () =>
       lockups += 1;
       assert.ok(
         anchor.href && (HOME_HREFS.has(anchor.href) ||
-          (/^\/\?lang=/.test(anchor.href) && SELECTABLE_LANGS.includes(anchor.href.slice(7)))),
+          SELECTABLE_LANGS.includes(LOCALIZED_HOME.exec(anchor.href)?.[1])),
         `${file}: brand lockup must link home, found href=${JSON.stringify(anchor.href)}`,
       );
       assert.ok(
@@ -103,23 +106,24 @@ for (const rel of ["index.html"]) {
 }
 
 for (const rel of ["following/index.html", "near-you/index.html", "search/index.html"]) {
-  test(`${rel}: shared document-brand lockup links home with the CityScroll home name`, () => {
+  test(`${rel}: shared document-brand lockup opens the hub and is named for it`, () => {
     const html = readSite(rel);
     const anchors = brandLockupAnchors(html).filter((a) =>
       a.classes.split(/\s+/).includes("document-brand"),
     );
     assert.equal(anchors.length, 1, `${rel}: one document-brand lockup`);
-    assert.equal(anchors[0].href, "/", `${rel}: document-brand destination`);
-    assert.match(anchors[0].tag, /aria-label="CityScroll home"/, `${rel}: accessible name`);
+    assert.equal(anchors[0].href, "/browse/", `${rel}: document-brand destination`);
+    assert.match(anchors[0].tag, /aria-label="CityScroll Data Hub"/, `${rel}: accessible name`);
+    assert.match(anchors[0].tag, /data-i18n-aria="brand_hub_aria"/, `${rel}: translated accessible name`);
     assert.match(anchors[0].inner, /<svg class="brand-mark"[^>]*aria-hidden="true"/);
     assert.match(anchors[0].inner, /<span>CityScroll<\/span>/);
   });
 }
 
-test("renderCivicDocumentMast: shared builder emits the CityScroll home lockup", () => {
+test("renderCivicDocumentMast: shared builder emits the CityScroll Data Hub lockup", () => {
   for (const [options, home] of [
-    [{ current: "browse" }, "/"],
-    [{ current: "following", siteBase: "/preview" }, "/preview"],
+    [{ current: "browse" }, "/browse/"],
+    [{ current: "following", siteBase: "/preview" }, "/preview/browse/"],
   ]) {
     const html = renderCivicDocumentMast(options);
     const anchors = brandLockupAnchors(html).filter((a) =>
@@ -127,7 +131,7 @@ test("renderCivicDocumentMast: shared builder emits the CityScroll home lockup",
     );
     assert.equal(anchors.length, 1, "one document-brand lockup");
     assert.equal(anchors[0].href, home, `destination for siteBase=${JSON.stringify(options.siteBase)}`);
-    assert.match(anchors[0].tag, /aria-label="CityScroll home"/);
+    assert.match(anchors[0].tag, /aria-label="CityScroll Data Hub"/);
     assert.match(anchors[0].inner, /<svg class="brand-mark"[^>]*aria-hidden="true"/);
     assert.match(anchors[0].inner, /<span>CityScroll<\/span>/);
     assert.ok(!anchors[0].href.includes("cityscroll.org"), "never a hard-coded production hostname");
@@ -140,7 +144,8 @@ test("brand.css: brand lockup links render without underline and with a visible 
   assert.match(css, /a\.brand-lockup:focus-visible\s*\{[^}]*outline:\s*2px solid/);
 });
 
-test("i18n: brand_home_aria ships the CityScroll home accessible name", () => {
+test("i18n: both brand links ship their accessible names", () => {
   const i18n = readSite("i18n.js");
   assert.match(i18n, /brand_home_aria: "CityScroll home"/);
+  assert.match(i18n, /brand_hub_aria: "CityScroll Data Hub"/);
 });

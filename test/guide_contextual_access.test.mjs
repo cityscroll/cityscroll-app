@@ -37,7 +37,7 @@ function helpCount(html, topic) {
 }
 
 function primaryNavHrefs(html) {
-  const nav = html.match(/<nav class="document-nav" aria-label="Primary">([\s\S]*?)<\/nav>/)?.[1] || "";
+  const nav = html.match(/<nav class="document-nav" aria-label="Primary"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || "";
   return [...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
 }
 
@@ -67,8 +67,9 @@ test("shared document mast stays timeline-and-action focused while footer carrie
     "/near-you/",
     "/following/",
     "/browse/",
+    "/search/",
   ]);
-  assert.match(mast, /<a aria-current="page" href="\/browse\/">Browse<\/a>/);
+  assert.match(mast, /<a aria-current="page" href="\/browse\/"[^>]*>Browse<\/a>/);
   assert.doesNotMatch(mast, /href="\/guide\/"/);
   assert.doesNotMatch(mast, /href="\/use-with-ai\/"/);
 
@@ -138,7 +139,7 @@ test("calendar handoff, connection evidence, as-of, and empty collections each g
 test("guide documents keep timeline-and-action primary nav and link Guide, Ask with AI, and About in footer", () => {
   const { home: homeSource, articles } = loadGuide();
   const html = renderGuideHome(homeSource, articles);
-  assert.deepEqual(primaryNavHrefs(html), ["/now/", "/near-you/", "/following/", "/browse/"]);
+  assert.deepEqual(primaryNavHrefs(html), ["/now/", "/near-you/", "/following/", "/browse/", "/search/"]);
   assert.match(html, /<a href="\/about.html">About the data<\/a>/);
   assert.match(html, /<a href="\/guide\/">Guide<\/a>/);
   assert.match(html, /class="ask-with-ai-link"/);
@@ -265,4 +266,61 @@ test('investigation links retain language despite the document root base URL', (
     assert.equal(documentLink.hash, '#investigation/shared/example');
     assert.ok(!documentLink.searchParams.has('token'));
   }
+});
+
+test("the guide's footer select opens the picked translation and lets a keyboard reader pass the others", async () => {
+  const { bindGuideLanguageSelect, guideLanguageChoiceHref } = await import("../site/guide_navigation.mjs");
+  assert.equal(guideLanguageChoiceHref("/guide/es/how-to/follow-a-search/", "ar"), "/guide/ar/how-to/follow-a-search/");
+  assert.equal(guideLanguageChoiceHref("/guide/es/how-to/follow-a-search/", "en"), "/guide/how-to/follow-a-search/?lang=en");
+
+  const previous = globalThis.addEventListener;
+  globalThis.addEventListener = () => {};
+  try {
+    const make = (saveFails = false) => {
+      const select = new EventTarget();
+      select.value = "en";
+      const opened = [];
+      const saved = [];
+      bindGuideLanguageSelect(select, {
+        pathname: "/guide/",
+        open: (href) => opened.push(href),
+        save: (language) => { if (saveFails) throw new Error("storage denied"); saved.push(language); },
+      });
+      const fire = (type, key) => select.dispatchEvent(Object.assign(new Event(type), { key }));
+      return { select, opened, saved, fire };
+    };
+
+    const pointer = make();
+    pointer.select.value = "es";
+    pointer.fire("change");
+    pointer.fire("blur");
+    assert.deepEqual(pointer.opened, ["/guide/es/"], "one navigation for one pick");
+    assert.deepEqual(pointer.saved, ["es"]);
+
+    const keyboard = make();
+    for (const language of ["es", "zh-Hans", "ru"]) {
+      keyboard.fire("keydown", "ArrowDown");
+      keyboard.select.value = language;
+      keyboard.fire("change");
+    }
+    assert.deepEqual(keyboard.opened, [], "stepping past a language does not open it");
+    keyboard.fire("keydown", "Enter");
+    assert.deepEqual(keyboard.opened, ["/guide/ru/"]);
+
+    const denied = make(true);
+    denied.select.value = "ar";
+    denied.fire("change");
+    assert.deepEqual(denied.opened, ["/guide/ar/"], "a browser that refuses storage still changes language");
+  } finally {
+    globalThis.addEventListener = previous;
+  }
+});
+
+test("without script the guide footer lists each translation as a link", () => {
+  const html = readFileSync(new URL("../site/guide/how-to/follow-a-search/index.html", import.meta.url), "utf8");
+  const footer = html.slice(html.lastIndexOf("<footer"));
+  const links = [...footer.match(/<noscript>([\s\S]*?)<\/noscript>/)[1].matchAll(/<a href="([^"]+)" lang="([^"]+)"/g)];
+  assert.equal(links.length, 11);
+  assert.ok(links.some(([, href, lang]) => lang === "ur" && href === "/guide/ur/how-to/follow-a-search/"));
+  assert.doesNotMatch(html.slice(0, html.lastIndexOf("<footer")), /data-guide-language/);
 });
