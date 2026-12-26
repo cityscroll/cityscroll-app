@@ -118,9 +118,11 @@ with sync_playwright() as pw:
     p3.wait_for_selector("#ncopy", timeout=30000)
     view = p3.locator("#noticeview").inner_text()
     acts = {b: p3.locator(f"#noticeview {b}").count() for b in ["#ncopy", "#nprint"]}
-    cr = p3.locator('#noticeview a:has-text("View in City Record")').count()
+    # The notice head owns the single official-record link. The old foot copy
+    # ("View in City Record") repeated the same City Record URL.
+    cr = p3.locator('#noticeview [data-notice-head] a.ui-official-source-link[href*="a856-cityrecord.nyc.gov"]').count()
     email = p3.locator('#noticeview a:has-text("Email")').count()
-    ok = all(acts.values()) and cr and email and req_id in view
+    ok = all(acts.values()) and cr == 1 and email and req_id in view
     step("OK" if ok else "FAIL", "permalink notice view", f"id={req_id}, buttons={acts}, CR-link={cr}, email={email}")
     step("OK" if p3.evaluate("document.querySelector('#tab-notice').classList.contains('active')") else "FAIL",
          "notice pane active, others hidden", "")

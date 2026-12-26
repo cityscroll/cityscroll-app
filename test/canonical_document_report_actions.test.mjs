@@ -98,7 +98,7 @@ test("canonical meeting board relationship reports only when the board join is d
 test("canonical notice documents expose document and selected displayed relationship actions", () => {
   const html = renderEdgeNotice(noticeRow, noticeRow.request_id);
   const targets = reportTargetsFromHtml(html);
-  assert.match(html, /class="ui-official-source-link"[^>]*>Official record/);
+  assert.match(html, /class="ui-official-source-link[^"]*"[^>]*>Official record/);
   assert.match(html, /class="ui-constellation-link notice-agency-link"/);
   assert.doesNotMatch(html, /data-report-fallback/);
   const document = targets.find((target) => !target.claim_anchor);

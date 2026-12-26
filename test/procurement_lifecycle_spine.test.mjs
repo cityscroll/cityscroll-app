@@ -430,7 +430,7 @@ test("the browser note starts closed and shows a failure only after a save the r
   assert.equal(host.querySelector("[data-pursuit-error-text]").textContent, PURSUIT_CONTROLS_UNSAVED_MESSAGE);
 });
 
-test("the Notice document shows the spine under its title, then the facts, then the browser note", () => {
+test("the Notice document shows the spine under its title, then the facts, then the reference numbers", () => {
   const observations = [awardNotice(), registeredContract()];
   const spine = buildProcurementLifecycleSpine(object(observations), observations);
   const row = { ...awardNotice().snapshot, section_name: "Procurement" };
@@ -451,16 +451,17 @@ test("the Notice document shows the spine under its title, then the facts, then 
   });
   const title = withSpine.indexOf("<h1");
   const track = withSpine.indexOf("data-lifecycle-spine");
-  const note = withSpine.indexOf("data-pursuit-controls=");
+  const note = withSpine.indexOf("data-notice-references=");
   const facts = withSpine.indexOf("data-notice-primary-facts");
-  assert.ok(title > 0 && track > title && facts > track && note > facts, "title, spine, facts, note");
+  assert.ok(title > 0 && track > title && facts > track && note > facts, "title, spine, facts, reference numbers");
+  assert.doesNotMatch(withSpine, /data-pursuit-controls=/);
   assert.match(withSpine, /id="notice-lifecycle-tab-award"/);
   assert.match(withSpine, /Value \+80%/);
   assert.doesNotMatch(withSpine, /Could not save in this browser/);
 
   const without = renderEdgeNotice(row, "20241021007", null, null, { titleElement: "h1", subjectsLookup });
   assert.doesNotMatch(without, /data-lifecycle-spine/);
-  assert.match(without, /data-pursuit-controls=/);
+  assert.match(without, /data-notice-references=/);
 });
 
 test("amendment rows never stand in for the contract total", () => {

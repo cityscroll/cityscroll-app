@@ -70,13 +70,11 @@ import {
   renderNoticeSubjectLinksHtml,
 } from "./notice_subject_projection.mjs";
 import {
-  noticeSupportsPursuitControls,
-  resolvePursuitMatterRef,
-} from "./procurement_pursuit_identity.mjs";
-import {
-  pursuitControlsAssetTags,
-  renderPursuitControlsHtml,
-} from "./procurement_pursuit_controls.mjs";
+  noticeHeading,
+  renderNoticeFootHtml,
+  renderNoticeHeadHtml,
+  renderNoticeReferenceRowHtml,
+} from "./notice_reader_head.mjs";
 import {
   findMandateById,
   noticeEvidenceForMandate,
@@ -103,7 +101,6 @@ import {
   renderNoticeTextHtml,
   representedNoticeRelationships,
 } from "./notice_reader_presentation.mjs";
-import { normalizeProcurementTitle } from "./procurement_title_normalizer.mjs";
 import {
   communityBoardMeetingEdgeAccepted,
   communityBoardMeetingEdgeFromRow,
@@ -964,32 +961,7 @@ function noticeRelationshipReportTarget(row, id, title, {
   });
 }
 
-/**
- * The heading a notice is read under. A procurement title keeps the published
- * words; a leading PIN or EPIN moves to the identifier line and a shouting
- * title is recased. The published string stays on `raw_title`.
- */
-export function noticeHeading(row, id) {
-  const kind = row?.type_of_notice_description || row?.section_name || "Public record";
-  const published = row?.short_title || "";
-  if (row && published && row.section_name === "Procurement") {
-    const normalized = normalizeProcurementTitle(published, { pin: row.pin, request_id: id });
-    if (normalized.display_title) {
-      return {
-        title: normalized.display_title,
-        raw_title: published,
-        reference: normalized.leading_identifier && normalized.leading_identifier !== row.pin
-          ? normalized.leading_identifier
-          : null,
-      };
-    }
-  }
-  return {
-    title: published || (row ? `${kind} ${id}` : `CityScroll public record ${id}`),
-    raw_title: published || null,
-    reference: null,
-  };
-}
+export { noticeHeading };
 
 export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklinksLookup = null, options = {}) {
   const kind = row?.type_of_notice_description || row?.section_name || "Public record";
@@ -1046,17 +1018,8 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       provenance: null,
     }] : [];
   const noticeSubjectLinksHTML = renderNoticeSubjectLinksHtml(subjectLinks, { escape: esc });
-  const subjectsLookup = options.subjectsLookup || null;
-  const pursuitIdentity = row && noticeSupportsPursuitControls(row, subjectLinks)
-    ? resolvePursuitMatterRef({ ...row, request_id: id }, { subjectsLookup })
-    : null;
-  const pursuitControlsHtml = pursuitIdentity?.matter_ref
-    ? `${pursuitControlsAssetTags("/")}${renderPursuitControlsHtml({
-      matterRef: pursuitIdentity.matter_ref,
-      noticeId: pursuitIdentity.notice_id || id,
-      aliasBasis: pursuitIdentity.alias_basis,
-    })}`
-    : "";
+  // The notice page hands saving to the operator's product (the Save link in
+  // the head); the browser-local pursuit note stays on /procurements/ only.
   const projectIdForNeighbors = String(row?.project_id || row?.project || row?.ulurp_number || "").trim();
   const projectNeighbor = /^[A-Za-z0-9][A-Za-z0-9_-]{2,24}$/.test(projectIdForNeighbors)
     ? {
@@ -1203,11 +1166,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
     : "";
   const attachmentUrl = !row.additional_description_1 ? firstNoticeAttachmentUrl(row) : null;
   const deadline = noticeDeadline(row.due_date, options.now);
-  const identifierLine = [
-    row.pin ? ["PIN", row.pin] : null,
-    heading.reference ? ["Reference", heading.reference] : null,
-    ["Notice", id],
-  ].filter(Boolean);
+  const referenceRowHtml = renderNoticeReferenceRowHtml({ row, id, reference: heading.reference, escape: esc });
   const facts = [
     ["Published", formatNoticeMoment(row.start_date) || row.start_date],
     ["Event", formatNoticeMoment(row.event_date) || row.event_date],
@@ -1215,14 +1174,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
     ["Category", row.category_description],
     ["Selection method", row.selection_method_description], ["Address", row.street_address_1],
   ].filter(([, value]) => value);
-  const opensForResponses = deadline?.state === "open" && row.type_of_notice_description === "Solicitation";
   const externalBridge = resolveProcurementBridge(options);
-  const fitHref = opensForResponses && externalBridge?.noticeFitHrefTemplate
-    ? formatBridgeHref(externalBridge.noticeFitHrefTemplate, { request_id: id })
-    : "";
-  const fitLink = fitHref && externalBridge?.noticeFitLabel
-    ? `<a class="notice-fit-link" href="${esc(fitHref)}">${esc(externalBridge.noticeFitLabel)}</a>`
-    : (opensForResponses ? `<span data-external-bridge-slot="notice-fit" data-request-id="${esc(id)}"></span>` : "");
   const docDigest = options.procurementDocumentDigest ?? null;
   const bidDocsHtml = docDigest && Number.isInteger(docDigest.documents_read) && docDigest.documents_read > 0
     ? (() => {
@@ -1309,6 +1261,21 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
     : "";
   const noticeCanonicalHref = `https://cityscroll.org/notices/${encodeURIComponent(id)}`;
   const edgeEmailHref = `mailto:?subject=${encodeURIComponent(`City Record notice: ${title}`)}&body=${encodeURIComponent(`${noticeCanonicalHref}\n\nVia CityScroll — NYC’s public record, linked.`)}`;
+  // The as-of research link moves from the page's exits into More tools.
+  const edgeResearchHtml = (() => {
+    const agencyPath = identity.matched
+      ? `/agencies/${encodeURIComponent(identity.canonical_id)}/`
+      : null;
+    const publishedDay = String(row.start_date || "").match(/\d{4}-\d{2}-\d{2}/)?.[0] || null;
+    return renderResearchNavigation(projectResearchTools({
+      surface: "notice",
+      // Never emit a bare #edge-provenance link without a real claimId.
+      evidencePath: null,
+      asOfSupported: Boolean(agencyPath && publishedDay),
+      asOfPath: agencyPath,
+      asOfDay: publishedDay,
+    }));
+  })();
   // Edge first paint is English; data-i18n lets the client retarget after hydrate.
   const edgeMoreTools = renderNoticeMoreToolsDisclosure({
     summary: noticeMoreToolsSummaryLabel((key) => (key === "more_tools" ? "More tools" : key)),
@@ -1316,6 +1283,7 @@ export function renderEdgeNotice(row, id, meetingOutcome = null, mandateBacklink
       `<button type="button" class="act" data-object-copy="1" data-copy-url="${esc(noticeCanonicalHref)}">Copy link</button>`,
       `<button type="button" class="act" data-object-print="1">Print / save PDF</button>`,
       `<a class="act" href="${esc(edgeEmailHref)}">Email</a>`,
+      edgeResearchHtml,
     ].join(""),
     escape: esc,
   });
@@ -1346,11 +1314,18 @@ function noticeBackFallback(row, kind) {
       env: options.env,
     })}
     <article class="panel route-item" tabindex="-1">
-      <p class="ftype">${typeLine}</p>
-      <${titleTag} class="rolename" lang="en" dir="ltr"${heading.raw_title && heading.raw_title !== title ? ` data-raw-title="${esc(heading.raw_title)}"` : ""}>${esc(title)}</${titleTag}>
-      <p class="notice-identifiers" data-notice-identifiers="1">${identifierLine.map(([label, value]) => `<span class="notice-identifier"><span class="notice-identifier-label">${esc(label)}</span> <span class="notice-identifier-value" lang="en" dir="ltr">${esc(value)}</span></span>`).join("")}</p>
-      ${deadline ? `<p class="notice-deadline notice-deadline-${deadline.state}" data-notice-deadline="${deadline.state}">${esc(deadline.text)}</p>` : ""}
-      <div class="notice-primary-actions" data-notice-primary-actions="1">${sourceLink}${fitLink}</div>
+      ${renderNoticeHeadHtml({
+        row,
+        id,
+        kindLine: typeLine,
+        titleHtml: esc(title),
+        titleTag,
+        titleAttrs: heading.raw_title && heading.raw_title !== title ? ` data-raw-title="${esc(heading.raw_title)}"` : "",
+        deadline,
+        sourceHref: source,
+        bridgeOptions: { externalBridge, env: options.env },
+        escape: esc,
+      })}
       ${bidDocsHtml}
       ${noticeLifecycleHtml}
       ${noticeSubjectLinksHTML}
@@ -1363,30 +1338,11 @@ function noticeBackFallback(row, kind) {
       ${renderNoticeEnrichmentRegion({ region: "payment-evidence", bodyHtml: paymentEvidenceHTML, escape: esc })}
       ${attachmentUrl ? `<p class="notice-attachment-fallback">The official notice content is in an attachment: <a href="${esc(attachmentUrl)}" target="_blank" rel="noopener noreferrer">Read the attachment</a>.</p>` : ""}
       ${noticeTextHtml ? `<section class="notice-text scope" aria-labelledby="notice-text-heading" lang="en" dir="ltr"><h2 id="notice-text-heading">Notice text</h2>${noticeTextHtml}</section>` : ""}
-      ${pursuitControlsHtml}
+      ${referenceRowHtml}
       ${renderNoticeEnrichmentRegion({ region: "mandate-backlinks", bodyHtml: mandateBacklinksHTML, escape: esc })}
       ${noticeLocalConstellationHTML}
       ${renderNoticeEnrichmentRegion({ region: "meeting-outcomes", bodyHtml: renderMeetingOutcomesFirstPaint(meetingOutcome, id), escape: esc })}
-      ${(() => {
-        // Edge keeps connect-notice "View contract" handoff as the contract entrance.
-        // Do not emit comparative award-browse hrefs here; client More tools owns that.
-        const agencyPath = identity.matched
-          ? `/agencies/${encodeURIComponent(identity.canonical_id)}/`
-          : null;
-        const publishedDay = String(row.start_date || "").match(/\d{4}-\d{2}-\d{2}/)?.[0] || null;
-        const research = projectResearchTools({
-          surface: "notice",
-          // Never emit a bare #edge-provenance link without a real claimId.
-          evidencePath: null,
-          asOfSupported: Boolean(agencyPath && publishedDay),
-          asOfPath: agencyPath,
-          asOfDay: publishedDay,
-        });
-        const researchHtml = renderResearchNavigation(research);
-        return `<div class="actions record-action-regions" data-record-action-regions="1">${browseLink}${followingLink}${researchHtml}</div>
-      <div class="actions notice-report-actions" data-notice-report-actions="1">${agencyReport}${vendorReport}${documentReport}${relatedObjectReport}</div>`;
-      })()}
-      ${edgeMoreTools}
+      ${renderNoticeFootHtml(`<div class="actions notice-report-actions" data-notice-report-actions="1">${agencyReport}${vendorReport}${documentReport}${relatedObjectReport}</div>${edgeMoreTools}`)}
     </article>
   </div>`;
 }

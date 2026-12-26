@@ -539,13 +539,10 @@ export function agencyEvidencePath(identity) {
  */
 export function renderNoticeClientActionRegions(notice, link, {
   resolveAgencyIdentity,
-  officialSourceLink,
   qrButtonHTML,
   pinBtn,
-  REQ_URL,
   cleanText,
   fdate,
-  escape,
   translate = globalThis.window?.t,
 } = {}) {
   const t = typeof translate === "function" ? translate : ((key) => key);
@@ -553,14 +550,7 @@ export function renderNoticeClientActionRegions(notice, link, {
   const identity = notice?.agency_name && resolveAgencyIdentity
     ? resolveAgencyIdentity(notice.agency_name)
     : null;
-  const source = officialSourceLink
-    ? officialSourceLink({
-      href: REQ_URL(notice.request_id),
-      label: t("view_in_city_record"),
-      className: "notice-source-link",
-      escape,
-    })
-    : "";
+  // The notice head is the one official City Record link on this page.
   const pin = pinBtn
     ? pinBtn(
       "notice",
@@ -576,7 +566,7 @@ export function renderNoticeClientActionRegions(notice, link, {
     evidencePath: agencyEvidencePath(identity),
     comparativeAgency: notice?.agency_name || null,
     handlers: { share: true, collection: true, export: true, print: true },
-    primaryHtml: `<button class="act primary" type="button" id="ncopy">${esc(t("copy_link"))}</button>${source}`,
+    primaryHtml: `<button class="act primary" type="button" id="ncopy">${esc(t("copy_link"))}</button>`,
     moreToolsHtml: `${qrButtonHTML("nqr","act")}<a class="act" href="${esc(emailHref)}">${esc(t("notice_email_btn"))}</a><button class="act export-control" type="button" id="nxlsx">${esc(t("export_xlsx"))}</button><button class="act export-control" type="button" id="nprint">${esc(t("print_save_pdf"))}</button>${pin}`,
     moreToolsId: "notice-more-tools",
     translate: t,

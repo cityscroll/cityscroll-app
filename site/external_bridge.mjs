@@ -58,6 +58,8 @@ function normalizeProcurementDescriptor(raw) {
     noticeFitLabel: cleanText(raw.noticeFitLabel, 120),
     noticeDocsHrefTemplate: safeTemplate(raw.noticeDocsHrefTemplate),
     noticeDocsLabel: cleanText(raw.noticeDocsLabel, 140),
+    noticeSaveHrefTemplate: safeTemplate(raw.noticeSaveHrefTemplate),
+    noticeSaveLabel: cleanText(raw.noticeSaveLabel, 120),
     agencyHrefTemplate: safeTemplate(raw.agencyHrefTemplate),
     agencyLabel: cleanText(raw.agencyLabel, 120),
     moneyReadinessLabel: cleanText(raw.moneyReadinessLabel, 120),
