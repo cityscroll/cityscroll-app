@@ -555,11 +555,13 @@ const worker = {
       return handleCostControlProbe(request, env);
     }
     if (MIRROR_HOSTS.has(hostname)) {
-      // Keep the key independent of query variants and the crawler's IP pool.
-      if (env.REFLECTIONBOT_LIMIT && (request.method === "GET" || request.method === "HEAD")
-          && /^\/(near-you|following)\/?$/.test(pathname)
-          && /\bReflectionbot\b/i.test(request.headers.get("User-Agent") || "")) {
-        const { success } = await env.REFLECTIONBOT_LIMIT.limit({ key: "reflectionbot" });
+      // One budget per named crawler across both documents and query variants.
+      // The binding keeps its deployed name and the original counter key.
+      const crawler = env.REFLECTIONBOT_LIMIT && (request.method === "GET" || request.method === "HEAD")
+        && /^\/(near-you|following)\/?$/.test(pathname)
+        && /\b(Reflectionbot|GPTBot|Amazonbot|SemrushBot|ClaudeBot)\b/i.exec(request.headers.get("User-Agent") || "");
+      if (crawler) {
+        const { success } = await env.REFLECTIONBOT_LIMIT.limit({ key: crawler[1].toLowerCase() });
         if (!success) {
           return new Response(null, {
             status: 429,

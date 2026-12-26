@@ -577,3 +577,26 @@ test("anonymous Land geography Following preview shows the empty state when memb
   assert.match(html, /data-session-recognized="false"/);
   assert.match(html, /type="email"/);
 });
+
+test("only anonymous public Following documents share a cache across tracking variants", async () => {
+  const entries = new Map();
+  let hits = 0;
+  const prior = globalThis.caches;
+  globalThis.caches = { default: {
+    async match(key) { const hit = entries.get(key.url); if (hit) hits++; return hit?.clone(); },
+    async put(key, response) { entries.set(key.url, response); },
+  } };
+  try {
+    const read = (path, headers = {}) => handleFollowing(new Request("https://cityscroll.org" + path, { headers }));
+    const first = await read("/following?utm_source=one");
+    const second = await read("/following/");
+    assert.equal(await first.text(), await second.text());
+    assert.equal(hits, 1);
+    await read("/following", { Cookie: "session=test" });
+    await read("/following", { Authorization: "Bearer test" });
+    await read("/following?edit=private");
+    assert.equal(hits, 1);
+    assert.equal(entries.size, 1);
+    assert.equal((await read("/following/personal")).headers.get("Cache-Control"), "no-store");
+  } finally { globalThis.caches = prior; }
+});

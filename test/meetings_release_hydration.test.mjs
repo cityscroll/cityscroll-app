@@ -311,3 +311,29 @@ test("builds and the hosted refresh hydrate the pin before they read the trees",
   const acquireAt = workflow.indexOf('node tools/first_class_refresh.mjs "$mode"');
   assert.ok(refreshMeetings > 0 && refreshMeetings < refreshProcurement && refreshProcurement < acquireAt);
 });
+
+test("a fresh checkout replays verified pins offline and refuses a cold or poisoned cache", async () => {
+  await withTempDir("meetings-replay", async (root) => {
+    const bytes = Buffer.from("verified");
+    const pinPath = writePin(root, pinFor(bytes));
+    const cacheDir = join(root, "cache");
+    let calls = 0;
+    const opts = { root, cacheDir, pinPath, disposableTree: true, fetchImpl: async () => {
+      calls++;
+      return new Response(bytes, { headers: r2Headers("ignored") });
+    } };
+    await assert.rejects(hydrateMeetingsRelease(opts), /seed-pins/);
+    assert.equal(calls, 0);
+    await hydrateMeetingsRelease({ ...opts, mode: "seed" });
+    assert.equal(calls, 1);
+    const other = { ...opts, root: join(root, "another") };
+    const receipt = await hydrateMeetingsRelease(other);
+    assert.equal(receipt.sources.cache, 1);
+    assert.deepEqual(readFileSync(join(other.root, pinFor(bytes).datasets[0].files[0].path)), bytes);
+    writeFileSync(join(cacheDir, digestOf(bytes)), "tampered");
+    await assert.rejects(hydrateMeetingsRelease({ ...opts, root: join(root, "third") }), /seed-pins/);
+    assert.equal(calls, 1);
+    await hydrateMeetingsRelease({ ...opts, root: join(root, "live"), mode: "live" });
+    assert.equal(calls, 2);
+  });
+});

@@ -3,6 +3,7 @@
 // Each dataset keeps its own verified release. The hydrator prefers the
 // content-addressed object route and falls back to the channel path, and it
 // refuses bytes whose digest does not match the pin. It never publishes.
+import { pinnedObject } from "./lib/pinned_object_cache.mjs";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
@@ -105,7 +106,7 @@ function ensureBaseline(root, baselineDir, relativePath, bytes, digest) {
   writeBytes(root, join(baselineDir, relativePath), bytes);
 }
 
-async function readPinnedFile(fetchImpl, origin, dataset, file) {
+export async function readPinnedFile(fetchImpl, origin, dataset, file) {
   const path = assertSafeRepoPath(file.path);
   const expected = String(file.sha256 || "");
   if (!/^[a-f0-9]{64}$/.test(expected)) throw dataError(`invalid pin digest for ${path}`);
@@ -136,6 +137,8 @@ export async function hydrateContractsAwardsRelease({
   fixtures = false,
   disposableTree = false,
   fetchImpl = globalThis.fetch,
+  mode = origin ? "live" : undefined,
+  cacheDir,
   receiptOut = DEFAULT_RECEIPT,
   baselineDir = BASELINE_DIR,
   fixtureRoot = FIXTURE_ROOT,
@@ -191,7 +194,8 @@ export async function hydrateContractsAwardsRelease({
             continue;
           }
         }
-        const fetched = await readPinnedFile(fetchImpl, base, dataset, file);
+        const fetched = await pinnedObject({ ...file, path },
+          () => readPinnedFile(fetchImpl, base, dataset, file), { mode, cacheDir });
         placed.push({ ...fetched, dataset_id: dataset.dataset_id, release_id: dataset.release_id });
       }
     }

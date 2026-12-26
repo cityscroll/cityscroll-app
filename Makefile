@@ -33,3 +33,7 @@ hooks-help:
 # Validate the live module graph and print its check-time fingerprint.
 module-graph-digest:
 	node tools/site_module_architecture.mjs --check
+
+.PHONY: seed-pins
+seed-pins:
+	node tools/seed_pins.mjs

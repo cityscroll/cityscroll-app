@@ -36,6 +36,19 @@ function referencedKeys(generation) {
   ]);
 }
 
+// Observe churn without listing customer keys or deleting immutable data.
+// A key outside these two generations may still have other readers.
+function retentionAudit(previous, current) {
+  const active = referencedKeys(current.active);
+  const rollback = referencedKeys(current.rollback);
+  return {
+    active_keys: active.size,
+    rollback_only_keys: [...rollback].filter(key => !active.has(key)).length,
+    newly_unreferenced_keys: [...referencedKeys(previous?.rollback)]
+      .filter(key => !active.has(key) && !rollback.has(key)).length,
+  };
+}
+
 export function loadRoutePublicationCandidate(routeDir) {
   const nearYou = readJson(join(routeDir, "near-you.manifest.json"));
   const meetings = readJson(join(routeDir, "meetings.manifest.json"));
@@ -205,7 +218,7 @@ export async function publishRouteReadModels({
   const candidate = loadRoutePublicationCandidate(routeDir);
   const plan = planRoutePublication(candidate, prior || null, { stateReadIssued: attempted.kv_reads === 1 });
   if (plan.decision === "unchanged-content") {
-    return { ...plan, attempted, confirmed };
+    return { ...plan, attempted, confirmed, retention: retentionAudit(prior, prior) };
   }
 
   const temp = mkdtempSync(join(tmpdir(), "cityscroll-route-publication-"));
@@ -233,7 +246,7 @@ export async function publishRouteReadModels({
     attempted.state_puts += 1;
     await invoke(["kv", "key", "put", ROUTE_PUBLICATION_STATE_KEY, "--path", statePath, ...kvArgs(configPath)]);
     confirmed.state_puts = 1;
-    return { ...plan, state, attempted, confirmed };
+    return { ...plan, state, attempted, confirmed, retention: retentionAudit(prior, state) };
   } catch (error) {
     error.publication_receipt = {
       schema: "cityscroll.worker_route_publication_failure.v1",

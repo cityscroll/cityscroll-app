@@ -47,3 +47,15 @@ test("other readers, adjacent routes and other methods bypass the crawler budget
   }
   assert.equal(calls, 0);
 });
+
+test("high-volume crawlers have separate budgets, independent of query variants", async () => {
+  const keys = [];
+  const env = { REFLECTIONBOT_LIMIT: { async limit({ key }) { keys.push(key); return { success: false }; } } };
+  for (const agent of ["GPTBot", "Amazonbot", "SemrushBot", "ClaudeBot"]) {
+    for (const route of ["/near-you?utm_source=x", "/following/"]) {
+      const res = await worker.fetch(request(route, agent + "/1.0"), env, {});
+      assert.equal(res.status, 429);
+    }
+  }
+  assert.equal(new Set(keys).size, 4);
+});
