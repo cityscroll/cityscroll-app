@@ -547,6 +547,9 @@ export async function handleDocumentCorpusRequest(request, env, servedPath, { re
     }
     if (route.kind === "checksums") return jsonDocument(request, checksumsView(release.manifest), context);
     if (route.kind === "export") {
+      if (String(env?.DOCUMENT_CORPUS_BULK_DOWNLOADS_ENABLED || "").trim().toLowerCase() !== "true") {
+        return errorResponse(404, "bulk_downloads_disabled", { release_id: releaseId });
+      }
       // Current withdrawals apply to every edition: an export built before the latest withdrawal is revoked.
       const row = (head.history ?? []).find((item) => item.release_id === releaseId);
       if (release.manifest.withdrawal_generation < head.withdrawal_generation || row?.revoked === true) {
