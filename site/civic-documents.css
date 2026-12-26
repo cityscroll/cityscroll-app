@@ -7354,3 +7354,23 @@ select {
     white-space: nowrap;
   }
 }
+
+/* Questions checked against the record (/investigate/). */
+.investigate-body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--font-body); }
+.investigate-page { box-sizing: border-box; max-width: 860px; margin: 0 auto; padding: 28px 20px 56px; overflow-wrap: anywhere; }
+.investigate-page h1 { margin: 0 0 14px; font: 600 clamp(2rem, 6vw, 3rem)/1.1 var(--font-nameplate); }
+.investigate-page h2 { margin: 44px 0 12px; font: 600 1.55rem/1.2 var(--font-nameplate); }
+.investigate-page h3 { margin: 0 0 12px; font: 600 1.2rem/1.35 var(--font-nameplate); }
+.investigate-page p { max-width: 68ch; margin: 0 0 12px; }
+.investigate-lede { font-size: 1.12rem; }
+.investigate-list { margin: 0; padding: 0; list-style: none; }
+.investigate-list > li { padding: 24px 0; border-top: 1px solid var(--rule); }
+.investigate-entry dl { display: grid; gap: 10px; margin: 0; }
+.investigate-entry dl > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2px 20px; align-items: baseline; }
+.investigate-entry dt { color: var(--ink-soft); font-weight: 600; }
+.investigate-entry dd { margin: 0; }
+.investigate-page a { display: inline-flex; align-items: center; min-height: 44px; color: var(--oxblood); }
+.investigate-read-on { color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .investigate-entry dl > div { grid-template-columns: minmax(0, 1fr); }
+}
