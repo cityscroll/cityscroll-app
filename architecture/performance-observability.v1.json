@@ -1746,6 +1746,40 @@
       ]
     },
     {
+      "surface_id": "investigate",
+      "operator_label": "Questions checked against the record",
+      "kind": "surface",
+      "parent": null,
+      "route_family": "information-investigate",
+      "public_safe_matcher": [
+        {
+          "kind": "exact",
+          "pathname": "/investigate"
+        }
+      ],
+      "architecture_container_ref": "browser_site",
+      "delivery_class": "static",
+      "applicable_metric_ids": [
+        "ttfb_ms",
+        "fcp_ms",
+        "lcp_ms",
+        "cls_score",
+        "inp_ms",
+        "content_ready_ms"
+      ],
+      "semantic_readiness_contract": "page-content-ready-v1",
+      "lifecycle_state": "planned",
+      "aliases": [],
+      "supersedes": [],
+      "introduced_version": "1.0.0",
+      "owner_source_path": "tools/lib/investigate_page.mjs",
+      "projections": [
+        "browser",
+        "worker",
+        "operator"
+      ]
+    },
+    {
       "surface_id": "mandate",
       "operator_label": "Mandate document",
       "kind": "surface",

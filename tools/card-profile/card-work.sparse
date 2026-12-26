@@ -576,6 +576,7 @@
 /site/index.html
 /site/institution_follow_scope.mjs
 /site/interpret_preview.mjs
+/site/investigate/
 /site/investigation_comparative_signal.mjs
 /site/json_prefer_worker.mjs
 /site/keyword_matcher.mjs
