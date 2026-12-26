@@ -32,6 +32,8 @@ import {
   REGISTRATION_LAG_THRESHOLDS,
   REGISTRATION_TIMING_PREFILTER,
   classifyRegistrationLagControlStratum,
+  emergencyVendorConcentration,
+  isPublicOrQuasiPublicVendor,
   registrationLagDaysBetween,
   registrationLagStratification,
   registrationTimingSummary,
@@ -435,6 +437,51 @@ describe("registered contract analytical projection contract", () => {
     assert.equal(empty.all_eligible.eligible_contract_count, 0);
     assert.equal(empty.all_eligible.over_365_share, null);
     assert.equal(empty.all_eligible.median_lag_days, null);
+  });
+
+  it("measures emergency vendor concentration separating child orders, public entities, and bounded payment windows", () => {
+    assert.equal(isPublicOrQuasiPublicVendor("NEW YORK CITY ECONOMIC DEVELOPMENT CORPORATION"), true);
+    assert.equal(isPublicOrQuasiPublicVendor("GRANITE ENVIRONMENTAL INC"), false);
+    const rows = [
+      // Private high-value shelter vendor (2 contracts)
+      { prime_contract_id: "CT107120250001", agency: "DHS", prime_vendor: "ALPHA SHELTER CORP", award_method: "EMERGENCY", document_code: "CT1", current_registered_amount: 400_000_000 },
+      { prime_contract_id: "CT107120250002", agency: "DSS", prime_vendor: "ALPHA SHELTER CORP", award_method: "EMERGENCY", document_code: "CT1", current_registered_amount: 100_000_000 },
+      // Private high-count demolition vendor (3 contracts)
+      { prime_contract_id: "CT180620250001", agency: "HPD", prime_vendor: "BETA DEMOLITION INC", award_method: "EMERGENCY", document_code: "CT1", current_registered_amount: 10_000_000 },
+      { prime_contract_id: "CT180620250002", agency: "HPD", prime_vendor: "BETA DEMOLITION INC", award_method: "EMERGENCY", document_code: "CT1", current_registered_amount: 10_000_000 },
+      { prime_contract_id: "CT180620250003", agency: "HPD", prime_vendor: "BETA DEMOLITION INC", award_method: "EMERGENCY", document_code: "CT1", current_registered_amount: 10_000_000 },
+      // Child order under master agreement (excluded from private prime pool to avoid double counting)
+      { prime_contract_id: "CTA180120250001", agency: "SBS", prime_vendor: "GAMMA SERVICES LLC", award_method: "EMERGENCY", document_code: "CTA1", current_registered_amount: 50_000_000 },
+      // Public/quasi-public development corporation (separated)
+      { prime_contract_id: "CT180120250009", agency: "SBS", prime_vendor: "NEW YORK CITY ECONOMIC DEVELOPMENT CORPORATION", award_method: "EMERGENCY", document_code: "CT1", current_registered_amount: 200_000_000 },
+      // Non-emergency contract (ignored)
+      { prime_contract_id: "CT184120250099", agency: "DOT", prime_vendor: "COMPETITIVE BUILDERS INC", award_method: "COMPETITIVE SEALED BIDDING", document_code: "CT1", current_registered_amount: 900_000_000 },
+    ];
+    const payments = [
+      { contract_id: "CT107120250001", fiscal_year: 2026, actual_payment_amount: 25_000_000 },
+    ];
+    const withoutPayments = emergencyVendorConcentration(rows);
+    assert.equal(withoutPayments.all_emergency_contract_count, 7);
+    assert.equal(withoutPayments.controls.child_order_count, 1);
+    assert.equal(withoutPayments.controls.public_or_quasi_public_count, 1);
+    assert.equal(withoutPayments.private_prime_emergencies.contract_count, 5);
+    assert.equal(withoutPayments.private_prime_emergencies.vendor_count, 2);
+    assert.equal(withoutPayments.private_prime_emergencies.repeat_vendor_count, 2);
+    assert.equal(withoutPayments.private_prime_emergencies.denominator, 530_000_000);
+    assert.equal(withoutPayments.private_prime_emergencies.top_by_value[0].label, "ALPHA SHELTER CORP");
+    assert.equal(withoutPayments.private_prime_emergencies.top_by_count[0].label, "BETA DEMOLITION INC");
+    assert.equal(withoutPayments.private_prime_emergencies.top_by_count[0].contract_count, 3);
+    assert.equal(withoutPayments.payment_coverage.status, "not_supplied");
+
+    const withPayments = emergencyVendorConcentration(rows, { payments });
+    assert.equal(withPayments.payment_coverage.status, "bounded_fiscal_years");
+    assert.deepEqual(withPayments.payment_coverage.observed_fiscal_years, [2026]);
+    assert.equal(withPayments.payment_coverage.matched_contract_count, 1);
+    assert.equal(withPayments.payment_coverage.unmatched_contract_count, 4);
+    assert.equal(withPayments.payment_coverage.observed_paid_total, 25_000_000);
+    assert.equal(withPayments.private_prime_emergencies.top_by_value[0].observed_paid_amount, 25_000_000);
+    assert.equal(withPayments.private_prime_emergencies.top_by_value[1].observed_paid_amount, null);
+    assert.match(withPayments.payment_coverage.note, /not zero-paid/i);
   });
 
   it("preserves linked agency and vendor scopes across the cold document-route handoff", () => {
