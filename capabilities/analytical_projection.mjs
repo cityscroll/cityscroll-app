@@ -613,6 +613,215 @@ export function vendorConcentration(rows, { measure = "current", topN = 10 } = {
   };
 }
 
+export const PUBLIC_OR_QUASI_PUBLIC_VENDOR_MARKERS = Object.freeze([
+  "NEW YORK CITY ECONOMIC DEVELOPMENT",
+  "ECONOMIC DEVELOPMENT CORP",
+  "NYCEDC",
+  "HEALTH AND HOSPITALS",
+  "HEALTH + HOSPITALS",
+  "NEW YORK CITY HOUSING AUTHORITY",
+  "NYCHA",
+  "TRUST FOR GOVERNORS ISLAND",
+  "GOVERNORS ISLAND CORPORATION",
+  "BROOKLYN NAVY YARD DEVELOPMENT",
+  "BROOKLYN BRIDGE PARK",
+  "HUDSON RIVER PARK",
+  "BATTERY PARK CITY",
+  "METROPOLITAN TRANSPORTATION",
+  "PORT AUTHORITY",
+  "NEW YORK STATE",
+  "CITY UNIVERSITY OF NEW YORK",
+  "RESEARCH FOUNDATION OF CUNY",
+  "FUND FOR THE CITY OF NEW YORK",
+  "NEW YORK PUBLIC LIBRARY",
+  "BROOKLYN PUBLIC LIBRARY",
+  "QUEENS BOROUGH PUBLIC LIBRARY",
+  "CONSOLIDATED EDISON",
+  "CON EDISON",
+  "VERIZON",
+  "NATIONAL GRID",
+]);
+
+function normalizedVendorLabel(value) {
+  return String(value || "").toUpperCase().replace(/[^A-Z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+export function isPublicOrQuasiPublicVendor(vendorName) {
+  const normalized = normalizedVendorLabel(vendorName);
+  if (!normalized) return false;
+  return PUBLIC_OR_QUASI_PUBLIC_VENDOR_MARKERS.some((marker) => normalized.includes(marker));
+}
+
+function emergencyDocumentCode(row) {
+  const explicit = String(row?.document_code || "").trim().toUpperCase();
+  if (explicit) return explicit;
+  const id = String(row?.prime_contract_id || "").trim().toUpperCase();
+  const match = /^(MMA1|CTA1|MA1|CT1|DO1|PO1)(?=[0-9-])/.exec(id);
+  return match ? match[1] : "";
+}
+
+/**
+ * Controlled emergency-procurement vendor concentration. Separates child orders
+ * (CTA1/DO1/PO1) and public/quasi-public entities from private prime emergency
+ * contracts, reports both registered-ceiling dollar share and contract-count
+ * concentration, and attaches bounded payment coverage when payment rows are
+ * supplied without treating unmatched contracts outside those fiscal years as zero-paid.
+ */
+export function emergencyVendorConcentration(rows, { measure = "current", topN = 10, payments = null } = {}) {
+  const valueField = ANALYTICAL_VALUE_MEASURES[measure] || measure;
+  if (!Object.values(ANALYTICAL_VALUE_MEASURES).includes(valueField)) {
+    throw new Error(`Unsupported emergency vendor concentration measure: ${measure}`);
+  }
+  const limit = Math.max(1, Number(topN) || 10);
+  const uniqueRows = uniqueAnalyticalRows(rows);
+  const emergencyRows = uniqueRows.filter((row) => String(row?.award_method || "").toUpperCase().includes("EMERGENCY"));
+
+  let allEmergencyValue = 0;
+  let childOrderCount = 0;
+  let childOrderValue = 0;
+  let publicEntityCount = 0;
+  let publicEntityValue = 0;
+  const privateRows = [];
+
+  for (const row of emergencyRows) {
+    const value = Number(row?.[valueField]);
+    const numericValue = Number.isFinite(value) ? value : 0;
+    allEmergencyValue += numericValue;
+    const docCode = emergencyDocumentCode(row);
+    if (MASTER_AGREEMENT_ORDER_CODES.has(docCode)) {
+      childOrderCount += 1;
+      childOrderValue += numericValue;
+      continue;
+    }
+    if (isPublicOrQuasiPublicVendor(row?.prime_vendor)) {
+      publicEntityCount += 1;
+      publicEntityValue += numericValue;
+      continue;
+    }
+    privateRows.push(row);
+  }
+
+  const hasPayments = Array.isArray(payments);
+  const paidByContract = new Map();
+  const observedPaymentFYs = new Set();
+  if (hasPayments) {
+    for (const payment of payments) {
+      const fy = Number(payment?.fiscal_year);
+      if (Number.isInteger(fy)) observedPaymentFYs.add(fy);
+      const cid = String(payment?.contract_id || payment?.prime_contract_id || "").trim();
+      const amt = Number(payment?.actual_payment_amount ?? payment?.check_amount ?? payment?.amount);
+      if (!cid || !Number.isFinite(amt)) continue;
+      paidByContract.set(cid, (paidByContract.get(cid) || 0) + amt);
+    }
+  }
+
+  const vendorMap = new Map();
+  let privateDenominator = 0;
+  let excludedValueCount = 0;
+  let matchedPaymentContracts = 0;
+  let observedPaidTotal = 0;
+  for (const row of privateRows) {
+    const value = Number(row?.[valueField]);
+    if (!Number.isFinite(value)) {
+      excludedValueCount += 1;
+      continue;
+    }
+    privateDenominator += value;
+    const label = readerDimensionValue(row?.prime_vendor);
+    if (!vendorMap.has(label)) {
+      vendorMap.set(label, {
+        label,
+        vendor_name: label === UNKNOWN_DIMENSION_LABEL ? null : label,
+        contract_ids: [],
+        agencies: new Set(),
+        registered_value: 0,
+        matched_payment_contracts: 0,
+        observed_paid_amount: 0,
+      });
+    }
+    const entry = vendorMap.get(label);
+    entry.contract_ids.push(row.prime_contract_id);
+    entry.registered_value += value;
+    const agency = readerDimensionValue(row?.agency);
+    if (agency !== UNKNOWN_DIMENSION_LABEL) entry.agencies.add(agency);
+    if (hasPayments && paidByContract.has(row.prime_contract_id)) {
+      const paid = paidByContract.get(row.prime_contract_id);
+      entry.matched_payment_contracts += 1;
+      entry.observed_paid_amount += paid;
+      matchedPaymentContracts += 1;
+      observedPaidTotal += paid;
+    }
+  }
+
+  const namedVendors = [...vendorMap.values()].filter((entry) => entry.label !== UNKNOWN_DIMENSION_LABEL);
+  const totalPrivateContracts = privateRows.length;
+  const toPublicVendor = (entry, rank) => ({
+    rank,
+    label: entry.label,
+    vendor_name: entry.vendor_name,
+    contract_count: new Set(entry.contract_ids).size,
+    registered_value: entry.registered_value,
+    value_share: shareOf(entry.registered_value, privateDenominator),
+    count_share: shareOf(new Set(entry.contract_ids).size, totalPrivateContracts),
+    agencies: [...entry.agencies].sort(),
+    ...(hasPayments ? {
+      matched_payment_contracts: entry.matched_payment_contracts,
+      observed_paid_amount: entry.matched_payment_contracts > 0 ? entry.observed_paid_amount : null,
+    } : {}),
+  });
+
+  const byValue = [...namedVendors].sort((a, b) => b.registered_value - a.registered_value || a.label.localeCompare(b.label));
+  const byCount = [...namedVendors].sort((a, b) => new Set(b.contract_ids).size - new Set(a.contract_ids).size || b.registered_value - a.registered_value || a.label.localeCompare(b.label));
+  const sumTopValue = (count) => byValue.slice(0, count).reduce((sum, entry) => sum + entry.registered_value, 0);
+  const sumTopCount = (count) => byCount.slice(0, count).reduce((sum, entry) => sum + new Set(entry.contract_ids).size, 0);
+
+  return {
+    measure,
+    value_field: valueField,
+    all_emergency_contract_count: emergencyRows.length,
+    all_emergency_registered_value: allEmergencyValue,
+    controls: {
+      child_order_count: childOrderCount,
+      child_order_value: childOrderValue,
+      public_or_quasi_public_count: publicEntityCount,
+      public_or_quasi_public_value: publicEntityValue,
+    },
+    private_prime_emergencies: {
+      contract_count: totalPrivateContracts,
+      vendor_count: namedVendors.length,
+      repeat_vendor_count: namedVendors.filter((entry) => new Set(entry.contract_ids).size >= 2).length,
+      denominator: privateDenominator,
+      excluded_value_count: excludedValueCount,
+      top_5_value: sumTopValue(5),
+      top_5_value_share: shareOf(sumTopValue(5), privateDenominator),
+      top_10_value: sumTopValue(10),
+      top_10_value_share: shareOf(sumTopValue(10), privateDenominator),
+      top_2_count: sumTopCount(2),
+      top_2_count_share: shareOf(sumTopCount(2), totalPrivateContracts),
+      top_5_count: sumTopCount(5),
+      top_5_count_share: shareOf(sumTopCount(5), totalPrivateContracts),
+      top_by_value: byValue.slice(0, limit).map((entry, idx) => toPublicVendor(entry, idx + 1)),
+      top_by_count: byCount.slice(0, limit).map((entry, idx) => toPublicVendor(entry, idx + 1)),
+    },
+    payment_coverage: hasPayments ? {
+      status: "bounded_fiscal_years",
+      observed_fiscal_years: [...observedPaymentFYs].sort((a, b) => a - b),
+      matched_contract_count: matchedPaymentContracts,
+      unmatched_contract_count: totalPrivateContracts - matchedPaymentContracts,
+      observed_paid_total: observedPaidTotal,
+      note: "Registered amounts are contract ceilings, not money paid. Unmatched contracts are unobserved outside the supplied payment fiscal years, not zero-paid.",
+    } : {
+      status: "not_supplied",
+      observed_fiscal_years: [],
+      matched_contract_count: 0,
+      unmatched_contract_count: totalPrivateContracts,
+      observed_paid_total: null,
+      note: "Registered amounts are contract ceilings, not money paid. Payment rows were not supplied.",
+    },
+    scope_note: "Registered amounts are contract ceilings, not actual spending. Child orders (CTA1/DO1/PO1) and public/quasi-public entities are separated from private prime emergency awards.",
+  };
+}
+
 export function populationSummary(rows, { snapshot_date, population_definition } = {}) {
   const list = Array.isArray(rows) ? rows : [];
   const current = list.map((row) => Number(row.current_registered_amount)).filter(Number.isFinite);

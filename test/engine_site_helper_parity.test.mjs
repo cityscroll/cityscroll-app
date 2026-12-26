@@ -342,6 +342,15 @@ test("analytical projection pure helpers stay aligned", () => {
     engineAnalytical.registrationLagStratification(stratRows),
     siteAnalytical.registrationLagStratification(stratRows),
   );
+  const emergencyRows = [
+    { prime_contract_id: "CT107120250001", agency: "DHS", prime_vendor: "ALPHA SHELTER CORP", award_method: "EMERGENCY", document_code: "CT1", current_registered_amount: 1000 },
+    { prime_contract_id: "CTA180120250001", agency: "SBS", prime_vendor: "ORDER VENDOR LLC", award_method: "EMERGENCY", document_code: "CTA1", current_registered_amount: 500 },
+    { prime_contract_id: "CT180120250009", agency: "SBS", prime_vendor: "NEW YORK CITY ECONOMIC DEVELOPMENT CORPORATION", award_method: "EMERGENCY", document_code: "CT1", current_registered_amount: 900 },
+  ];
+  assert.deepEqual(
+    engineAnalytical.emergencyVendorConcentration(emergencyRows, { payments: [{ contract_id: "CT107120250001", fiscal_year: 2026, actual_payment_amount: 250 }] }),
+    siteAnalytical.emergencyVendorConcentration(emergencyRows, { payments: [{ contract_id: "CT107120250001", fiscal_year: 2026, actual_payment_amount: 250 }] }),
+  );
 });
 
 test("contracts analysis projection filters stay aligned", () => {
