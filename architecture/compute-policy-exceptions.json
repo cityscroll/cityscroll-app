@@ -10580,6 +10580,59 @@
         "action": "Repeat the benchmark when the pinned inputs exceed 180 MB, three times the measured 60 MB."
       },
       "code_digest": "9638bdbeb0ff1126a43a5c53050d5bc3d4eeea0b55845d5da918b3689ff3f5e4"
+    },
+    {
+      "schema": "cityscroll.compute-policy-exception.v1",
+      "path": "tools/check_new_strings_translated.mjs",
+      "symbol": "untranslatedStrings",
+      "owner": "product-desk",
+      "input_scale": {
+        "max_keys": 4380,
+        "max_languages": 10,
+        "unit": "dictionary keys compared across the shipping languages in one run before a push"
+      },
+      "budget": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "rationale": "One pass over the English dictionary with a fixed number of string comparisons per key and language, plus one pass over the guide entries to collect the labels each language already shows in English. It runs once in the working copy before a push, never in a request or a page build, and takes tens of milliseconds at the current dictionary size.",
+      "evidence": {
+        "schema": "cityscroll.compute-policy-evidence.v1",
+        "fixture": "site/i18n.js",
+        "sampling": "One warm-up pass, then five timed passes in one process on Node v26.15.1 (load average about 15) over the committed English dictionary and all ten language files (4,380 keys, 10 languages), compared with a copy in which every English string is marked as rewritten so that every branch of the walk runs. The input digest is the SHA-256 of site/i18n.js followed by the ten site/i18n/lang files in shipping order.",
+        "measurement": {
+          "method": "within_budget",
+          "unit": "ms",
+          "input_digest": "e9e6f5a378c9d880466ef6c248dbeee078237b5fa953f8c8090210672a69d2a7",
+          "revisions": {
+            "base": "origin/main@980174ea9a1c",
+            "node": "v26.15.1"
+          },
+          "engine_counts": {
+            "javascript": 1
+          },
+          "errors": 0,
+          "peak_memory": {
+            "value": 124.5,
+            "unit": "MiB high-water RSS of the measuring process"
+          },
+          "samples": [
+            43.664,
+            42.497,
+            46.93,
+            40.224,
+            63.136
+          ],
+          "median": 43.664
+        }
+      },
+      "evidence_digest": "6239488b1f4259d6313f7d8204acbd055a70d0517c4b3168cc629c111d42aaa6",
+      "recheck_trigger": {
+        "metric": "dictionary keys",
+        "threshold": 15000,
+        "action": "Repeat the measurement when the English dictionary exceeds 15,000 keys, about three times the measured 4,380."
+      },
+      "code_digest": "888f01482587871b81627544cfbf434fbc42aaa13552a034b0d2c3d99a41d4f4"
     }
   ]
 }
