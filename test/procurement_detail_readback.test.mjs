@@ -49,7 +49,10 @@ test("A6: identity, search order, and follow URLs match the retained baseline", 
 test("A7: measured layout boxes show no overflow and the two viewports differ", () => {
   const html = renderProcurementDocument(fixture.object, fixture.observations);
   const links = [...html.matchAll(/<a\b([^>]*)>/g)].map((match) => match[1]);
-  assert.equal(links.length, routeProof.layout.keyboard.visible_native_links);
+  // The retained reading was taken before the shared header had its Search link.
+  const headerSearch = links.filter((attrs) => /\bdocument-nav-search\b/.test(attrs));
+  assert.equal(headerSearch.length, 1);
+  assert.equal(links.length - headerSearch.length, routeProof.layout.keyboard.visible_native_links);
   assert.ok(links.every((attrs) => /\bhref=/.test(attrs)));
   assert.equal((html.match(/tabindex=["']-1["']/gi) || []).length, routeProof.layout.keyboard.negative_tabindex);
   const desktop = routeProof.layout.desktop;

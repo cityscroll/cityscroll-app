@@ -612,7 +612,7 @@ test("A4: public projection refuses private Desk text, credential-bearing URLs, 
   }
 
   const chrome = read("site/civic_document_chrome.mjs");
-  assert.match(chrome, /renderAskWithAiLink\(\{\s*translate\s*\}/);
+  assert.match(chrome, /renderAskWithAiLink\(\{ href: `\$\{siteBase\}\/use-with-ai\/`, translate \}\)/);
   assert.doesNotMatch(chrome, /renderAskWithAiLink\([\s\S]{0,240}target=/);
   assert.doesNotMatch(chrome, /renderAskWithAiLink\([\s\S]{0,240}external/);
   assert.match(read("site/guide/es/index.html"), /href="\/use-with-ai\/\?lang=es"/);

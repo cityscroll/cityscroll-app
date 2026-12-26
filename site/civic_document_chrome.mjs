@@ -60,24 +60,44 @@ function brandMark() {
   </svg>`;
 }
 
+/** The magnifier beside the Search link. Decorative: the link text names it. */
+function searchMark() {
+  return `<svg class="document-nav-search-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.25"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/></svg>`;
+}
+
+/**
+ * Primary routes, with the catalog key each label is read from. Documents that
+ * load i18n.js translate the label in place through data-i18n; documents built
+ * per language pass `translate` instead. "Browse" and "Primary" have no short
+ * key of their own: the guide binds any phrase that matches a short key, so a
+ * new one would change the identity of guide sentences already translated.
+ */
+const MAST_ROUTES = Object.freeze([
+  ["now", "Now", "now_title"],
+  ["near-you", "Near you", "near_you_entry_title"],
+  ["following", "Following", "tab_alerts"],
+  ["browse", "Browse", "guide_text_3227aa9666253f7a"],
+]);
+
+/**
+ * The one header every hub document carries. Its mark opens the hub's own home,
+ * /browse/; the site root belongs to the organization's front door.
+ */
 export function renderCivicDocumentMast({ current, siteBase = "", surfaceClass = "", scope = null, translate = value => value } = {}) {
   const base = String(siteBase || "").replace(/\/$/, "");
-  const home = base || "/";
   const context = placeContextFromScope(scope);
-  const links = [
-    ["now", "Now"],
-    ["near-you", "Near you"],
-    ["following", "Following"],
-    ["browse", "Browse"],
-  ].map(([route, label]) => {
-    const raw = `${base}/${route}/`;
-    const href = appendPlaceContextToHref(raw, context);
-    return `<a${current === route ? ' aria-current="page"' : ""} href="${esc(href)}">${esc(translate(label))}</a>`;
-  }).join(" ");
+  const anchor = (route) => {
+    const href = appendPlaceContextToHref(`${base}/${route}/`, context);
+    return `${current === route ? ' aria-current="page"' : ""} href="${esc(href)}"`;
+  };
+  const links = MAST_ROUTES
+    .map(([route, label, key]) => `<a${anchor(route)} data-i18n="${key}">${esc(translate(label))}</a>`)
+    .concat(`<a${anchor("search")} class="document-nav-search">${searchMark()}<span data-i18n="search_label">${esc(translate("Search"))}</span></a>`)
+    .join(" ");
   const classes = classNames("document-mast", surfaceClass);
   return `<header class="${esc(classes)}"><div class="document-mast-inner">
-    <a class="document-brand brand-lockup home" href="${esc(home)}" aria-label="${esc(translate("CityScroll home"))}">${brandMark()}<span>CityScroll</span></a>
-    <nav class="document-nav" aria-label="${esc(translate("Primary"))}">${links}</nav>
+    <a class="document-brand brand-lockup home" href="${esc(`${base}/browse/`)}" aria-label="${esc(translate("CityScroll Data Hub"))}" data-i18n-aria="brand_hub_aria">${brandMark()}<span>CityScroll</span></a>
+    <nav class="document-nav" aria-label="${esc(translate("Primary"))}" data-i18n-aria="guide_text_efe10c80ec8a9f38">${links}</nav>
   </div></header>`;
 }
 
@@ -151,19 +171,57 @@ export function renderNodeActions(items = [], { ariaLabel = "Document actions", 
   return `<nav class="${esc(classNames("node-actions", extraClass))}" aria-label="${esc(ariaLabel)}"${exportAttr}>${buttons}</nav>`;
 }
 
+/** Every language a CityScroll document can ship in, as its readers name it. */
+export const DOCUMENT_LANGUAGES = Object.freeze([
+  { code: "en", label: "English" },
+  { code: "es", label: "Español" },
+  { code: "zh-Hans", label: "中文（简体）" },
+  { code: "ru", label: "Русский" },
+  { code: "bn", label: "বাংলা" },
+  { code: "ht", label: "Kreyòl ayisyen" },
+  { code: "ko", label: "한국어" },
+  { code: "fr", label: "Français" },
+  { code: "pl", label: "Polski" },
+  { code: "ar", label: "العربية", dir: "rtl" },
+  { code: "ur", label: "اردو", dir: "rtl" },
+].map(Object.freeze));
+
+export const ALL_DOCUMENT_LANGUAGES = Object.freeze(DOCUMENT_LANGUAGES.map(({ code }) => code));
+
+/**
+ * The one language control, always in the footer. `languages` lists what this
+ * document can actually render: with a choice to make it is a labelled select,
+ * and an English-only document says so in words rather than offering a language
+ * it cannot show. `after` carries a document's own no-script links or script.
+ */
+export function renderDocumentLanguage({
+  languages = ["en"],
+  current = "en",
+  translate = value => value,
+  after = "",
+} = {}) {
+  const offered = DOCUMENT_LANGUAGES.filter(({ code }) => languages.includes(code));
+  if (offered.length < 2) return '<p class="document-language" data-document-language="only">Language: English</p>';
+  const options = offered.map(({ code, label, dir }) =>
+    `<option value="${esc(code)}" lang="${esc(code)}"${dir ? ` dir="${dir}"` : ""}${code === current ? " selected" : ""}>${esc(label)}</option>`).join("");
+  return `<div class="document-language" data-document-language="choice"><label for="langSelect" data-i18n="lang_switcher_label">${esc(translate("Language"))}</label> <select id="langSelect" autocomplete="off">${options}</select>${after}</div>`;
+}
+
 /** Shared footer line for static node documents. */
 export function renderNodeFooter({
   text = "CityScroll is an unofficial reading aid.",
-  aboutHref = "/about.html",
-  guideHref = "/guide/",
+  siteBase = "",
+  aboutHref = `${siteBase}/about.html`,
+  guideHref = `${siteBase}/guide/`,
   extraClass = "",
   translate = value => value,
   developerLinks = "",
+  languageControl = renderDocumentLanguage(),
 } = {}) {
   const developers = developerLinks
     ? ` <span class="node-footer-developers">${esc(translate("For developers"))}: ${developerLinks}</span>`
     : "";
-  return `<footer class="${esc(classNames("node-footer", extraClass))}">${esc(translate(text))} <a href="${esc(guideHref)}">${esc(translate("Guide"))}</a> · ${renderAskWithAiLink({ translate })} · <a href="${esc(aboutHref)}">${esc(translate("About the data"))}</a>.${developers}</footer>`;
+  return `<footer class="${esc(classNames("node-footer", extraClass))}">${esc(translate(text))} <a href="${esc(guideHref)}">${esc(translate("Guide"))}</a> · ${renderAskWithAiLink({ href: `${siteBase}/use-with-ai/`, translate })} · <a href="${esc(aboutHref)}">${esc(translate("About the data"))}</a>.${developers}${languageControl}</footer>`;
 }
 
 /**

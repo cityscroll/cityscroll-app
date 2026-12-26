@@ -87,36 +87,14 @@
   [data-primary-context="search"] .home-cta{display:none}
   [data-primary-context="search"] .ask-cityscroll,
   [data-primary-context="search"] .ask-context{display:none}
-  /* Data Hub routes (Browse, its record-type lenses, and Now) open on records, not on the
-     homepage shell. One slim masthead serves all of them: brand + inline search, one row of
-     primary links, one row of record-type tabs. Contracts and its lens keep their own search. */
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;padding:8px 22px 0}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .wrap>:is(.cr-rule,.now-entry-row,.browse-child-nav,.lang-notice,.session-banner){grid-column:1/-1}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-local-entry,
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .cr-rule--mid,
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .cr-tagline,
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .browse-facet-label,
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .now-entry span,
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-entry :is(h2,p),
+  /* Data Hub documents (Browse, its record-type lenses, and Now) carry the shared hub header
+     from brand.css. Below it sits one row of record-type tabs, then the records. */
   body:has(#tab-money.active) .home-topic-entry,
   body:has(.browse-landing-search) .home-topic-entry{display:none}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .brand-lockup--masthead{gap:8px}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .brand-lockup--masthead .brand-mark{width:28px;height:28px}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .brand-lockup--masthead .cr-title{font-size:1.35rem;line-height:1;margin:0}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .nameplate{padding:2px 0}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-entry{justify-self:end;width:min(100%,520px);max-width:none;margin:0 9rem 0 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-form{margin:0}
-  @media(min-width:721px){body:has(#tab-money.active) .masthead .nameplate,body:has(.browse-landing-search) .masthead .nameplate{grid-column:1/-1;justify-self:center}}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-form-row{flex-wrap:nowrap;gap:6px}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-form input{flex:1 1 auto;min-height:34px;padding:4px 10px;font-size:14px}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-form button{min-height:34px;padding:4px 12px;font-size:13px}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .now-entry-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:none;padding:6px 0 0}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .now-entry{flex-direction:row;gap:0;min-height:32px;padding:4px 14px;box-shadow:none}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .now-entry strong{font-size:13px}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .browse-child-nav{margin-top:6px;padding:4px 8px 0}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .browse-child-tabs{display:flex;flex-wrap:wrap;justify-content:center}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .browse-child-tabs .tabbtn{flex:0 0 auto;min-height:32px;padding:6px 12px}
-  :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .cr-rule--bottom{margin-top:0}
+  .hub-tabs .browse-facet-label,.notice-route .hub-tabs{display:none}
+  .hub-tabs .browse-child-nav{width:min(100%,920px);margin-top:6px;padding:4px 8px 0}
+  .hub-tabs .browse-child-tabs{display:flex;flex-wrap:wrap;justify-content:center}
+  .hub-tabs .browse-child-tabs .tabbtn{flex:0 0 auto;min-height:32px;padding:6px 12px}
   :is([data-primary-context="browse"],[data-primary-context="now"]) .tabpane{padding-top:12px}
   .money-domain-intro .home-cta{max-width:none;margin:12px 0 0;padding:12px 14px 10px;text-align:left}
   .money-domain-intro .home-cta-form{justify-content:flex-start}
@@ -137,7 +115,6 @@
   .now-entry strong{font:800 14px/1 var(--font-display);color:var(--oxblood)}.now-entry:hover{border-color:var(--oxblood)}
   .now-entry[aria-current=page]{border-color:var(--oxblood);box-shadow:0 0 0 2px color-mix(in srgb,var(--oxblood),transparent 82%)}
   .browse-child-nav{width:min(100%,920px);margin:7px auto 0;padding:8px 10px 9px;border-top:1px solid var(--rule);background:var(--paper-2);border-radius:9px 9px 0 0}
-  [data-primary-context="now"] .browse-child-nav:empty{display:none}
   .browse-facet-label{margin:0 0 3px;color:var(--muted);font:750 9px/1.2 ui-sans-serif,system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}
   .browse-child-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0;gap:2px}
   .browse-child-tabs .tabbtn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 13px;font-size:11px;letter-spacing:.1em;text-decoration:none;border-radius:7px 7px 0 0}
@@ -1058,18 +1035,8 @@
   #list .contracts-scope-receipt[hidden]{display:none}
   #contracts-market-context:not([open]) > :not(summary){display:none}
   @media(max-width:720px){
-    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .wrap{grid-template-columns:minmax(0,1fr);padding-inline:14px}
-    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .lang-switcher{position:absolute;width:auto;margin:0;top:12px;inset-inline-end:8px}
-    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .nameplate{display:flex;align-items:center;min-height:46px;padding-inline-end:11rem;text-align:start}
-    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .brand-lockup--masthead{max-width:100%}
-    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .brand-lockup--masthead .cr-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(1rem,4.6vw,1.35rem)}
-    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-entry{justify-self:stretch;width:auto;margin:4px 0 0}
-    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .home-topic-form :is(input,button){min-height:44px}
-    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .now-entry-row{gap:4px}
-    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .now-entry{flex-direction:row;padding:4px 9px}
-    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .now-entry strong{font-size:12px}
-    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .browse-child-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-    :is([data-primary-context="browse"],[data-primary-context="now"]) .masthead .browse-child-tabs .tabbtn{min-width:0;padding-inline:4px;font-size:10.5px}
+    .hub-tabs .browse-child-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .hub-tabs .browse-child-tabs .tabbtn{min-width:0;padding-inline:4px;font-size:10.5px}
     #tab-money .lens-intro-deck,#tab-money .lens-intro-signpost{display:none}
     #tab-money .money-domain-intro{margin:0;padding:0}
     #tab-money .lens-toolbar.money-toolbar{gap:6px}

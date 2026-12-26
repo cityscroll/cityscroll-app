@@ -56,20 +56,56 @@ export function guideNavigationHref(href, current, savedLanguage = "en") {
   return `${target.pathname}${target.search}${target.hash}`;
 }
 
+/** Each translation is its own address; an explicit English pick beats a saved preference. */
+export function guideLanguageChoiceHref(pathname, language) {
+  return guideDocumentHref(pathname, language) + (language === "en" ? "?lang=en" : "");
+}
+
+/**
+ * Open the picked translation. Some browsers change a closed select on every
+ * arrow key, so a change made by the key itself waits for Enter or for focus to
+ * leave; otherwise a keyboard reader could never get past the first language in
+ * the list. A pick from the open list goes straight through.
+ */
+export function bindGuideLanguageSelect(select, {
+  pathname = location.pathname,
+  open = href => location.assign(href),
+  save = language => localStorage.setItem("crol_lang", language),
+} = {}) {
+  const shown = guidePathLocale(pathname) || "en";
+  let stepping = false;
+  let opened = null;
+  const commit = () => {
+    if (select.value === shown || select.value === opened) return;
+    opened = select.value;
+    try { save(opened); } catch { /* Private browsing. */ }
+    open(guideLanguageChoiceHref(pathname, opened));
+  };
+  const step = (event) => {
+    if (event.key === "Enter") return commit();
+    stepping = true;
+    setTimeout(() => { stepping = false; });
+  };
+  select.addEventListener("keydown", step);
+  select.addEventListener("keypress", step);
+  select.addEventListener("change", () => { if (!stepping) commit(); });
+  select.addEventListener("blur", commit);
+  // Back to this page from another translation: name the language on screen.
+  addEventListener("pageshow", () => { select.value = shown; opened = null; });
+}
+
 if (typeof document !== "undefined") {
   let savedLanguage = "en";
   try { savedLanguage = localStorage.getItem("crol_lang") || "en"; } catch {}
   const redirect = guideLocaleRedirect(location.href, savedLanguage);
   if (redirect) location.replace(redirect);
-  document.addEventListener("click", event => {
-    const choice = event.target.closest?.("a[data-guide-language]");
-    if (choice) { try { localStorage.setItem("crol_lang", choice.dataset.guideLanguage); } catch {} }
-  });
+  const select = document.getElementById("langSelect");
+  if (select) bindGuideLanguageSelect(select);
   const authored = new WeakMap();
   const update = () => {
     let saved = "en";
     try { saved = localStorage.getItem("crol_lang") || "en"; } catch { /* Private browsing. */ }
-    for (const link of document.querySelectorAll('a[href^="/"]:not([data-guide-language])')) {
+    for (const link of document.querySelectorAll('a[href^="/"]')) {
       if (!authored.has(link)) authored.set(link, link.getAttribute("href"));
       link.setAttribute("href", guideNavigationHref(authored.get(link), location.href, saved));
     }

@@ -1,4 +1,5 @@
 import { communityBoardPageHref } from "./community_board_links.mjs";
+import { renderCivicDocumentMast, renderNodeFooter } from "./civic_document_chrome.mjs";
 import { resolveAgencyIdentity } from "./agency_identity.mjs";
 import { entityHref } from "./entity_pivot.mjs";
 import { renderEntityPivotLink } from "./edge_summary.mjs";
@@ -1010,7 +1011,7 @@ export function renderMeetingDocument(record = {}, readModel = {}, options = {})
 <script type="module" src="/report_issue.mjs"></script>
 </head>
 <body>
-<header class="document-mast"><div class="document-mast-inner"><a class="document-brand brand-lockup home" href="/" aria-label="CityScroll home">CityScroll</a><nav class="document-nav" aria-label="Primary"><a href="/now/">Now</a><a href="/near-you/">Near you</a><a href="/following/">Following</a><a href="/browse/">Browse</a><a href="/guide/">Guide</a></nav></div></header>
+${renderCivicDocumentMast({ current: "browse" })}
 <main id="main" class="civic-document node-document meeting-document" data-civic-object-kind="meeting" data-meeting-id="${esc(id)}" data-source-record-id="${esc(record.source_record_id || "")}" data-capability-reference="meeting.get@1" tabindex="-1">
   <p class="node-back"><a href="${esc(returnHref)}" data-observe-return="${returnHref.startsWith("/observe/") ? "preserved" : "fallback"}">${returnHref.startsWith("/observe/") ? "Back to observations" : "Browse meetings and hearings"}</a></p>
   ${guideReturn}
@@ -1046,6 +1047,7 @@ export function renderMeetingDocument(record = {}, readModel = {}, options = {})
   ${sourceUnavailable}
   ${sourceDetails ? `<details class="node-section meeting-source-details"><summary>Source details</summary><p>${sourceDetails}</p></details>` : ""}
 </main>
+${renderNodeFooter()}
 </body>
 </html>`;
 }

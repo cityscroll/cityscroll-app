@@ -111,8 +111,10 @@ test("civic documents inherit control fonts from the reading body role", () => {
     /body\s*\{[^}]*font:\s*400 1\.0625rem\/1\.6 var\(--font-body,\s*"Noto Sans"/s,
   );
   assert.match(docs, /button,\s*input,\s*select\s*\{\s*font:\s*inherit;/);
-  assert.match(docs, /\.document-brand\s*\{[^}]*var\(--font-brand\)/s);
-  assert.match(docs, /\.document-nav\s*\{[^}]*var\(--font-label\)/s);
+  // The shared header's rules live in the sheet every hub document loads.
+  const brand = read("site/brand.css");
+  assert.match(brand, /\.document-brand\s*\{[^}]*var\(--font-brand\)/s);
+  assert.match(brand, /\.document-nav\s*\{[^}]*var\(--font-label\)/s);
 });
 
 test("client route-back links use the shared interface role instead of inline system fonts", () => {
