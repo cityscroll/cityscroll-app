@@ -408,19 +408,21 @@ dependency, upload failure, mismatched digest, or failed check rolls the set
 back and leaves every other pin row and Git dataset staged. The hosted rail
 still retains that pair; this evening schedule is what advances it.
 
-The step requires a change to a declared data path before it writes history or
-opens a pull request. It keeps earlier pull requests open when only part of
-the refresh succeeds. The existing exact-head checks govern queue admission.
-The step runs once a day, with no retries and a four-hour wall-clock limit
-including setup, refresh, and publication. The same 15-minute procurement
-margin can shorten that budget. A delivery that exits nonzero, is stopped at
-its limit, or starts after its window has closed fails the step and its job,
-which holds no other step, and the failure sensor notifies. That includes a
+The delivery requires a change to a declared data path before it writes
+history or opens a pull request. It keeps earlier pull requests open when
+only part of the refresh succeeds. The existing exact-head checks govern
+queue admission. The job runs once a day, with no retries, and holds three
+steps: `warehouse_data_pr_acquire`, `warehouse_data_pr_verify`, and
+`warehouse_data_pr`. Each step has a four-hour wall-clock limit bounded by
+the run's cutoff, including setup, refresh, and publication. The same
+15-minute procurement margin can shorten that budget. A step that exits
+nonzero, is stopped at its limit, or starts after its window has closed fails
+the step and its run, and the failure sensor notifies. That includes a
 delivery that opened a pull request and left one dataset on its prior
-generation. On 2026-12-22 the step took 73 minutes to acquire (66 of them the
-Council session roll call), 7 to rebuild and 34 to verify.
+generation. On 2026-12-22 the delivery took 73 minutes to acquire (66 of them
+the Council session roll call), 7 to rebuild and 34 to verify.
 
-Before acquisition the step checks that the shared browser Python environment
+Before it starts, each step checks that the shared browser Python environment
 can open Chromium, and fails at once when it cannot. The read-model rebuild
 and its verification run with that environment first on `PATH`, because the
 capture steps and the site test family start `python3`.
