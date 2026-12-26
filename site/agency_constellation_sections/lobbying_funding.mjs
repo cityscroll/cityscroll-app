@@ -1,5 +1,6 @@
 import { renderNodeSection } from "../civic_document_chrome.mjs";
 import { agencyCategoryArchiveHref } from "../agency_constellation_model.mjs";
+import { humanDateText } from "../human_date.mjs";
 
 const CITY_CLERK_FILINGS = "https://data.cityofnewyork.us/d/fmf3-knd8";
 const COUNCIL_EXPENSE_FUNDING = "https://rnd.council.nyc.gov/expense_funding/";
@@ -38,11 +39,11 @@ function lobbyingColumn(lobbying, asOf, awardsHref) {
     ? `<p>In those filings, ${countLink(CITY_CLERK_FILINGS, budget)} name budget and ${countLink(CITY_CLERK_FILINGS, procurement)} name procurement.</p>`
     : "";
   const recipientLine = recipients
-    ? `<p>Award notices name ${countLink(awardsHref, recipients)} ${recipients === 1 ? "organization" : "organizations"}. ${countLink(CITY_CLERK_FILINGS, filing)} of them ${filing === 1 ? "files" : "file"} lobbying reports. Award notices as of ${esc(asOf?.awards || "")}.</p>`
+    ? `<p>Award notices name ${countLink(awardsHref, recipients)} ${recipients === 1 ? "organization" : "organizations"}. ${countLink(CITY_CLERK_FILINGS, filing)} of them ${filing === 1 ? "files" : "file"} lobbying reports. Award notices as of ${esc(humanDateText(asOf?.awards))}.</p>`
     : "";
   return `<div class="agency-lobbying-funding-column">
     <h3>Lobbying filings</h3>
-    <p>${years ? `Report years ${esc(years)}. ` : ""}<a href="${CITY_CLERK_FILINGS}">City Clerk lobbying reports</a>. Filings as of ${esc(asOf?.lobbying || "")}.</p>
+    <p>${years ? `Report years ${esc(years)}. ` : ""}<a href="${CITY_CLERK_FILINGS}">City Clerk lobbying reports</a>. Filings as of ${esc(humanDateText(asOf?.lobbying))}.</p>
     <p>${countLink(CITY_CLERK_FILINGS, orgs)} ${orgs === 1 ? "organization" : "organizations"} reported lobbying this agency.</p>
     <p>${countLink(awardsHref, withAward)} of them ${withAward === 1 ? "holds" : "hold"} an award from this agency.</p>
     ${recipientLine}
@@ -68,7 +69,7 @@ function councilColumn(rows, asOf) {
   }).join("");
   return `<div class="agency-lobbying-funding-column">
     <h3>Council funding</h3>
-    <p>City Council expense funding this agency manages. <a href="${COUNCIL_EXPENSE_FUNDING}">City Council expense funding</a>. Funding as of ${esc(asOf?.council_funding || "")}.</p>
+    <p>City Council expense funding this agency manages. <a href="${COUNCIL_EXPENSE_FUNDING}">City Council expense funding</a>. Funding as of ${esc(humanDateText(asOf?.council_funding))}.</p>
     <table class="agency-council-funding-table">
       <caption>Council funding by fiscal year</caption>
       <thead><tr>

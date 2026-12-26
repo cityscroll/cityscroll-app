@@ -20,6 +20,7 @@ import {
 import { buildCommitteeCoServiceView } from "./committee_coservice.mjs";
 import { communityBoardPageHref } from "./community_board_links.mjs";
 import { publishedMatterHref } from "./legislative_matter_availability.mjs";
+import { formatHumanDateRange, humanDateText } from "./human_date.mjs";
 
 export const OFFICIAL_DOCUMENT_SCHEMA = "cityscroll.official_document.v1";
 /** The whole document, markup included, stays under this many bytes. */
@@ -328,7 +329,7 @@ export function renderOfficialDocument(view, { currentHref = "" } = {}) {
     extraClass: "node-card civic-object-section",
     attrs: { "data-official-committees": String(view.committees.length) },
     body: committees.length
-      ? `<p class="muted node-muted">Memberships recorded by the Council on ${esc(view.committee_day)}.</p><ul class="node-record-list">${committees.map((row) => record(
+      ? `<p class="muted node-muted">Memberships recorded by the Council on ${esc(humanDateText(view.committee_day))}.</p><ul class="node-record-list">${committees.map((row) => record(
         link(row.href, row.name, { kind: "committee", targetId: row.committee_id, relation: "member of", id }),
         esc([row.roles.join(", "), row.since ? `since ${row.since}` : ""].filter(Boolean).join(" · ")),
       )).join("")}</ul>${more(view.committees.length - committees.length, "committees")}`
@@ -342,7 +343,7 @@ export function renderOfficialDocument(view, { currentHref = "" } = {}) {
     extraClass: "node-card civic-object-section",
     attrs: { "data-official-coservice": String(view.colleague_count) },
     body: view.colleagues.length
-      ? `<p class="muted node-muted">Members who sat on the same committee on ${esc(view.committee_day)}. Sharing a committee says nothing about how either member votes.</p><ul class="node-record-list">${view.colleagues.map((row) => record(
+      ? `<p class="muted node-muted">Members who sat on the same committee on ${esc(humanDateText(view.committee_day))}. Sharing a committee says nothing about how either member votes.</p><ul class="node-record-list">${view.colleagues.map((row) => record(
         link(row.href, row.name, { kind: "official", targetId: row.official_id, relation: "serves with", id }),
         esc(row.shared.slice(0, 3).join("; ") + (row.shared.length > 3 ? `; and ${row.shared.length - 3} more` : "")),
       )).join("")}</ul>${more(view.colleague_count - view.colleagues.length, "colleagues")}`
@@ -355,10 +356,10 @@ export function renderOfficialDocument(view, { currentHref = "" } = {}) {
     const main = vote.matter_href
       ? link(vote.matter_href, label, { kind: "matter", targetId: vote.matter_id, relation: "voted on", id })
       : esc(label);
-    return `<li class="node-record" data-event-id="${esc(vote.event_id)}"><div class="node-record-main"><strong>${esc(vote.vote)}</strong> · ${main}</div><span class="muted node-muted">${esc([vote.event_date, vote.body, vote.action].filter(Boolean).join(" · "))}</span></li>`;
+    return `<li class="node-record" data-event-id="${esc(vote.event_id)}"><div class="node-record-main"><strong>${esc(vote.vote)}</strong> · ${main}</div><span class="muted node-muted">${esc([humanDateText(vote.event_date), vote.body, vote.action].filter(Boolean).join(" · "))}</span></li>`;
   }).join("");
   const votesBody = view.vote_count > 0
-    ? `<p class="muted node-muted" data-official-votes-state="recorded">Showing ${view.votes.length} of ${view.vote_count} recorded roll-call votes in this collection${view.votes_day ? `, gathered ${esc(view.votes_day)}` : ""}. Each row is the Council's own published vote label.</p><ul class="node-record-list">${voteRows}</ul><p><a class="ui-constellation-link" id="official-skim" href="${esc(view.interactive_href)}#official-skim">See every recorded vote by meeting</a></p>`
+    ? `<p class="muted node-muted" data-official-votes-state="recorded">Showing ${view.votes.length} of ${view.vote_count} recorded roll-call votes in this collection${view.votes_day ? `, gathered ${esc(humanDateText(view.votes_day))}` : ""}. Each row is the Council's own published vote label.</p><ul class="node-record-list">${voteRows}</ul><p><a class="ui-constellation-link" id="official-skim" href="${esc(view.interactive_href)}#official-skim">See every recorded vote by meeting</a></p>`
     : view.vote_state === "no_recorded_vote"
       ? `<p data-official-votes-state="no_recorded_vote">This completed session collection holds no roll-call vote recorded under this member's ID. That is the publisher's record for this collection. It does not say how this member voted on items that were not taken by roll call.</p>`
       : view.vote_state === "unavailable"

@@ -13,6 +13,7 @@
  */
 
 import { renderNodeSection } from "../civic_document_chrome.mjs";
+import { humanDateText } from "../human_date.mjs";
 
 const recordCapacityEsc = (value) => String(value ?? "").replace(/[<>&"']/g, (char) => ({
   "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;",
@@ -64,7 +65,7 @@ function recordCapacityGroup(group) {
     ? `<p class="node-inline-actions civic-object-inline-actions"><a class="node-action civic-object-action" href="${recordCapacityEsc(group.view_all_href)}">Browse all ${recordCapacityEsc(group.label.toLowerCase())}</a></p>`
     : "";
   const snapshot = group.as_of
-    ? `<p class="muted node-muted agency-category-asof" data-as-of="${recordCapacityEsc(group.as_of)}">Records as of ${recordCapacityEsc(group.as_of)}</p>`
+    ? `<p class="muted node-muted agency-category-asof" data-as-of="${recordCapacityEsc(group.as_of)}">Records as of ${recordCapacityEsc(humanDateText(group.as_of))}</p>`
     : "";
   const unavailable = group.availability === "matched"
     ? ""

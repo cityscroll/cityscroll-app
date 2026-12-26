@@ -9,6 +9,7 @@ import { buildExamProcessSpine } from "../site/exam_process_spine.mjs";
 import { buildExamPhaseView } from "../site/exam_phase_spine.mjs";
 import { renderExamDocument, examDocumentPath, ELIGIBLE_LIST_GUIDE_HREF } from "../site/exam_document.mjs";
 import { buildTitleCodeFamilyIndex } from "../site/title_code_family.mjs";
+import { formatHumanDate, formatHumanDateRange } from "../site/human_date.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = join(ROOT, "site");
@@ -86,9 +87,19 @@ export function refreshRetainedExamListTiming(html) {
   );
 }
 
+/** Reword the numeric dates earlier builds composed into a retained page. */
+export function refreshRetainedExamDates(html) {
+  const day = String.raw`\d{2}/\d{2}/\d{4}`;
+  return html
+    .replace(new RegExp(`(>|Application window: )(${day})–(${day})(?=<)`, "g"),
+      (whole, lead, start, end) => `${lead}${formatHumanDateRange(start, end)}`)
+    .replace(new RegExp(`(<span>|<dd>|Published )(${day})(?=</span>|</dd>|\\. )`, "g"),
+      (whole, lead, value) => `${lead}${formatHumanDate(value) || value}`);
+}
+
 export function refreshRetainedExamNavigation(retained) {
   // A retained page keeps its published facts, but never the retired link prefix.
-  const html = retireLegacyDiamondLinks(retained);
+  const html = refreshRetainedExamDates(retireLegacyDiamondLinks(retained));
   const oldHref = "/about.html#staffing-list-establishment-formula";
   if (!html.includes(oldHref) && !html.includes(ELIGIBLE_LIST_GUIDE_HREF)
       && !html.includes("Expect the eligible list about")) return html;

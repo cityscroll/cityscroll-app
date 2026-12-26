@@ -27,6 +27,7 @@ import { parcelOpenDataSectionLabel } from "./parcel_open_data_spines.mjs";
 import { asOfFilterCanNarrow, buildLedgerSummary, projectAgencyConstellationAsOf, renderCivicTimeLedgerPanel } from "./civic_time_ledger.mjs";
 import { ENTITY_PIVOT_SCHEMA, renderEdgeSummaryRail } from "./edge_summary.mjs";
 import { readerLabel } from "./reader_surface_labels.mjs";
+import { humanDateText } from "./human_date.mjs";
 
 export const CIVIC_OBJECT_EXPORT_REGISTRY = Object.freeze({
   "monitor-pack": Object.freeze({ classes: Object.freeze(["object_identity", "object_actions", "object_members", "object_provenance"]) }),
@@ -298,7 +299,7 @@ function parcelRecordItem(item, view, kind = "") {
     })}`
     : "";
   const detail = parcelItemDetails(item, kind);
-  const date = clean(item.date);
+  const date = humanDateText(clean(item.date));
   const meta = [detail, date].filter(Boolean).join(" · ");
   return `<li class="node-record">
     <div class="node-record-main">${main}${provenance}</div>
@@ -414,7 +415,7 @@ function parcelSectionProvenanceMarkup(section) {
   const total = Number.isFinite(section.row_count) ? section.row_count : shown;
   const scope = total > shown ? `Showing the ${shown} most recent of ${total} rows matched by exact BBL.` : "Matched by exact BBL.";
   const vintage = clean(section.coverage?.vintage).slice(0, 10);
-  return `<p class="muted node-muted" data-parcel-spine-provenance="1">${esc(scope)}${vintage ? ` ${esc(`Source checked ${vintage}.`)}` : ""} ${links}</p>`;
+  return `<p class="muted node-muted" data-parcel-spine-provenance="1">${esc(scope)}${vintage ? ` ${esc(`Source checked ${humanDateText(vintage)}.`)}` : ""} ${links}</p>`;
 }
 
 function parcelMembersMarkup(view) {

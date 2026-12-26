@@ -26,6 +26,7 @@ import { vendorFootprintScopeHref } from "./vendor_footprint.mjs";
 import { vendorStem, vendorStemMatchKey } from "./vendor_stem.mjs";
 import { lookupRelationship, sharedAddressHref } from "./nys_vendor_relationship.mjs";
 import defaultDosVendorLookup from "./data/dos_entities_vendor_lookup.json" with { type: "json" };
+import { formatHumanDate, humanDateText } from "./human_date.mjs";
 
 export const VENDOR_DOCUMENT_SCHEMA = "cityscroll.vendor_document.v1";
 /** Rows requested from the capability and rows rendered inline. */
@@ -68,9 +69,7 @@ export function vendorDate(value) {
   const text = clean(value, 40);
   const match = text.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!match) return "";
-  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
-  if (Number.isNaN(date.valueOf())) return "";
-  return new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(date);
+  return formatHumanDate(match[0]);
 }
 
 function stageEntry(stages, stage) {
@@ -597,7 +596,7 @@ export function renderVendorEvidence(view) {
     heading: "Awards, registrations and payments by agency",
     headingId: "vendor-checkbook-spending",
     exportClass: "vendor_checkbook_spending",
-    body: `<p>Awards and registrations come from this page’s contract records. Checkbook payments cover the matching payee${years ? ` in ${esc(years)}` : ""}${spending.as_of ? ` as of ${esc(spending.as_of)}` : ""}.</p><ul class="node-record-list">${paidRows}</ul><p>${vendorSource(spending, "Checkbook NYC spending")}</p>`,
+    body: `<p>Awards and registrations come from this page’s contract records. Checkbook payments cover the matching payee${years ? ` in ${esc(years)}` : ""}${spending.as_of ? ` as of ${esc(humanDateText(spending.as_of))}` : ""}.</p><ul class="node-record-list">${paidRows}</ul><p>${vendorSource(spending, "Checkbook NYC spending")}</p>`,
   }) : "";
   const mwbe = view.checkbook_mwbe
     ? `<li><strong>M/WBE category in Checkbook contracts</strong> <span>${esc(view.checkbook_mwbe.categories.join(", "))}</span> · ${vendorSource(view.checkbook_mwbe, "Checkbook NYC contracts")}</li>`
@@ -646,7 +645,7 @@ export function renderVendorProvenance(view) {
   const spellings = (view.names || []).length > 1
     ? ` Published spellings: ${view.names.map(esc).join("; ")}.`
     : "";
-  const asOf = view.as_of ? ` As of ${esc(view.as_of)}.` : "";
+  const asOf = view.as_of ? ` As of ${esc(humanDateText(view.as_of))}.` : "";
   return `<aside class="vendor-provenance" aria-label="Sources"><p>Contracts are grouped by the vendor name as published.${spellings} Sources: ${SOURCE_LINE}.${asOf}</p></aside>`;
 }
 

@@ -45,6 +45,7 @@ import {
 } from "./search_recent_history.mjs";
 import { renderRecentSearches } from "./search_recent_history_view.mjs";
 import { paintConnectedHistoryJourney } from "./connected_history_journeys.mjs";
+import { humanDateText } from "./human_date.mjs";
 
 const MAX_QUERY_LENGTH = 240;
 const SEARCH_TIMEOUT_MS = 12000;
@@ -420,8 +421,8 @@ function appendFamilyReceipt(body, family) {
   receipt.textContent = [
     clean(family.source, 240),
     family.coverage?.freshness_state === "hybrid" && family.as_of
-      ? `as of ${clean(family.as_of, 160)} · published snapshot plus live records`
-      : family.as_of ? `as of ${clean(family.as_of, 160)}` : null,
+      ? `as of ${humanDateText(clean(family.as_of, 160))} · published snapshot plus live records`
+      : family.as_of ? `as of ${humanDateText(clean(family.as_of, 160))}` : null,
     "Keyword search",
   ].filter(Boolean).join(" · ");
   body.append(receipt);

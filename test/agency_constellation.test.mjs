@@ -371,7 +371,7 @@ test("agency previews and Browse destinations share open/linked totals and snaps
   const html = renderAgencyConstellationDeferredFragment(view);
   assert.match(html, /Showing 8 of 10 open/);
   assert.match(html, /data-total-count="10"/);
-  assert.match(html, /Open records as of 2026-08-11/);
+  assert.match(html, /Open records as of Aug 11, 2026/);
   assert.match(html, /Browse archived awards and contracts/);
 });
 

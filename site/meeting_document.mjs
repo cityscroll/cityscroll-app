@@ -40,6 +40,7 @@ import {
   renderMoreToolsRegion,
 } from "./ai_context_handoff.mjs";
 import { meetingIntentSurfaceHtmlFromOptions } from "./procurement_intent_public_surfaces.mjs";
+import { humanDateText } from "./human_date.mjs";
 
 export const MEETING_DOCUMENT_SCHEMA = "cityscroll.meeting_document.v1";
 export const MEETING_DOCUMENT_ROLES = Object.freeze([
@@ -782,7 +783,7 @@ function consequenceSection(record) {
   const nextAction = purpose.next_official_action;
   const nextActionHref = nextAction ? safeHref(nextAction.source_url) : null;
   rows.push(nextAction
-    ? `<p class="meeting-consequence-next-action">Next official step: ${esc(nextAction.label)}${nextAction.date ? ` <time datetime="${esc(nextAction.date)}">(${esc(nextAction.date)})</time>` : ""}${nextActionHref ? ` — <a href="${esc(nextActionHref)}" rel="noopener noreferrer">official source</a>` : ""}.</p>`
+    ? `<p class="meeting-consequence-next-action">Next official step: ${esc(nextAction.label)}${nextAction.date ? ` <time datetime="${esc(nextAction.date)}">(${esc(humanDateText(nextAction.date, { time: true }))})</time>` : ""}${nextActionHref ? ` — <a href="${esc(nextActionHref)}" rel="noopener noreferrer">official source</a>` : ""}.</p>`
     : `<p class="meeting-consequence-next-action meeting-consequence-unknown">The next official step has not been published yet.</p>`);
   return `<section class="node-section civic-object-section meeting-section meeting-consequence" data-meeting-consequence="1"><h2>What this means</h2>${rows.join("")}</section>`;
 }
@@ -877,7 +878,7 @@ export function renderMeetingDocument(record = {}, readModel = {}, options = {})
   ].filter(Boolean).join(" · ");
   const agendaDocuments = documentLinks.filter((document) => ["Agenda", "Materials", "Recording"].includes(document.label) && safeHref(document.href));
   const documents = agendaDocuments.length
-    ? `<section class="node-section civic-object-section meeting-section meeting-documents" data-meeting-documents="1"><h2>Agenda and materials</h2><ul>${agendaDocuments.map((document) => `<li><a href="${esc(safeHref(document.href))}" rel="noopener noreferrer">${esc(document.label)}</a>${document.date ? ` <time datetime="${esc(document.date)}">(${esc(document.date)})</time>` : ""}</li>`).join("")}</ul></section>`
+    ? `<section class="node-section civic-object-section meeting-section meeting-documents" data-meeting-documents="1"><h2>Agenda and materials</h2><ul>${agendaDocuments.map((document) => `<li><a href="${esc(safeHref(document.href))}" rel="noopener noreferrer">${esc(document.label)}</a>${document.date ? ` <time datetime="${esc(document.date)}">(${esc(humanDateText(document.date))})</time>` : ""}</li>`).join("")}</ul></section>`
     : "";
   const pdcAgenda = record.source_system === "pdc_calendar" && Array.isArray(record.agenda_sections)
     ? `<section class="node-section civic-object-section meeting-section meeting-agenda-context"><h2>Presentation context</h2><ul>${record.agenda_sections.map((section) => `<li><strong>${esc(section.section_type === "presentation" ? "Presentation" : section.section_type === "consent" ? "Consent listing" : "Committee")}</strong>${Array.isArray(section.items) && section.items.length ? `: ${esc(section.items.slice(0, 8).join("; "))}` : ""}</li>`).join("")}</ul>${record.arrival_advice ? `<p>${esc(record.arrival_advice)}</p>` : ""}</section>`
@@ -887,7 +888,7 @@ export function renderMeetingDocument(record = {}, readModel = {}, options = {})
   const minutes = documentLinks.filter((document) => document.label === "Minutes" && safeHref(document.href));
   const minutesPublished = record.minutes_freshness?.status === "published" || (!record.minutes_freshness && minutes.length);
   const minutesSection = minutesPublished
-    ? `<section class="node-section civic-object-section meeting-section meeting-minutes" data-meeting-minutes="1"><h2>Minutes</h2>${minutes.length ? `<ul>${minutes.map((document) => `<li><a href="${esc(safeHref(document.href))}" rel="noopener noreferrer">Minutes</a>${document.date ? ` <time datetime="${esc(document.date)}">(${esc(document.date)})</time>` : ""}</li>`).join("")}</ul>` : ""}<p class="meeting-freshness">Minutes published${record.minutes_freshness?.latest_date ? ` through <time datetime="${esc(record.minutes_freshness.latest_date)}">${esc(record.minutes_freshness.latest_date)}</time>` : ""}.</p></section>`
+    ? `<section class="node-section civic-object-section meeting-section meeting-minutes" data-meeting-minutes="1"><h2>Minutes</h2>${minutes.length ? `<ul>${minutes.map((document) => `<li><a href="${esc(safeHref(document.href))}" rel="noopener noreferrer">Minutes</a>${document.date ? ` <time datetime="${esc(document.date)}">(${esc(humanDateText(document.date))})</time>` : ""}</li>`).join("")}</ul>` : ""}<p class="meeting-freshness">Minutes published${record.minutes_freshness?.latest_date ? ` through <time datetime="${esc(record.minutes_freshness.latest_date)}">${esc(humanDateText(record.minutes_freshness.latest_date))}</time>` : ""}.</p></section>`
     : "";
   const locationRows = locationDetails(record);
   const locationSection = locationRows.length

@@ -14,6 +14,7 @@ import { buildExamCalendarView, renderExamApplicationCalendar } from "./exam_cal
 import { bindCompactMonthCalendar } from "./compact_calendar.mjs";
 import { constellationLink, filterChip, installFilterChipNavigation, officialSourceLink, staticFact } from "./affordance_grammar.mjs";
 import { titleCodeFamilyView } from "./title_code_family.mjs";
+import { formatHumanDate, formatHumanDateRange } from "./human_date.mjs";
 
 export const ELIGIBLE_LIST_GUIDE_HREF = "/guide/understand/flags-and-historical-patterns/#eligible-list-timing";
 
@@ -35,8 +36,11 @@ function clean(value) {
 }
 
 function date(value) {
-  const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
-  return match ? `${match[2]}/${match[3]}/${match[1]}` : "";
+  return formatHumanDate(value);
+}
+
+function dateRange(start, end) {
+  return formatHumanDateRange(start, end);
 }
 
 function money(value) {
@@ -70,7 +74,7 @@ function processHTML(phaseView) {
     const state = phase.matched ? "done" : "todo";
     // Matched stages show dates; unmatched stages stay unlabeled (no absence copy).
     const when = phase.primary?.when
-      ? phase.primary.when_to ? `${date(phase.primary.when)}–${date(phase.primary.when_to)}` : date(phase.primary.when)
+      ? phase.primary.when_to ? dateRange(phase.primary.when, phase.primary.when_to) : date(phase.primary.when)
       : "";
     const count = phase.count != null ? `<span>${Number(phase.count).toLocaleString("en-US")} observed</span>` : "";
     const source = sourceLink(phase.source_url, "Source");
@@ -193,7 +197,7 @@ function predictionHTML(exam) {
       : "Historical cohort from the current exam snapshot.";
     return [
       `<p class="exam-prediction-claim" data-prediction-subject="eligible-list-establishment" data-prediction-value="${esc(monthsValue)}">Expect the eligible list about <strong>${monthsText} months after applications close.</strong></p>`,
-      window ? `<p class="exam-prediction-window">Statistical range ${date(window.p10)}–${date(window.p90)}; median ${date(window.p50)}.</p>` : "",
+      window ? `<p class="exam-prediction-window">Statistical range ${dateRange(window.p10, window.p90)}; median ${date(window.p50)}.</p>` : "",
       `<p class="exam-muted">${basis} <a href="${ELIGIBLE_LIST_GUIDE_HREF}">How this range is calculated</a>.</p>`,
     ].filter(Boolean).join("\n");
   }
@@ -283,7 +287,7 @@ export function renderExamDocument(exam, options = {}) {
   const watchURL = examWatchUrl(id);
   const facts = [
     ["Exam number", id],
-    ["Application window", exam.application_start && exam.application_end ? `${date(exam.application_start)}–${date(exam.application_end)}` : ""],
+    ["Application window", exam.application_start && exam.application_end ? dateRange(exam.application_start, exam.application_end) : ""],
     ["Application fee", feeSalary.fee != null ? money(feeSalary.fee) : ""],
     ["Starting salary", feeSalary.salary_min != null ? `${money(feeSalary.salary_min)}${feeSalary.salary_max != null ? `–${money(feeSalary.salary_max)}` : ""}` : ""],
     ["Eligibility", exam.eligibility === "promotion" ? "Promotion" : "Open competitive"],
@@ -317,7 +321,7 @@ export function renderExamDocument(exam, options = {}) {
   <header class="node-hero exam-hero" data-export-class="exam_identity">
     <p class="node-kicker exam-kicker">Civil-service exam</p><h1>${esc(title)}</h1>
     <p class="exam-subject-line"><span class="exam-number">Exam ${esc(id)}</span> · ${DCAS_AGENCY_HREF ? constellationLink({ href: DCAS_AGENCY_HREF, label: "Published by DCAS", className: "exam-publisher-link", attributes: { "data-subject-ref": DCAS_AGENCY_REF }, escape: esc }) : "Published by DCAS"}</p>
-    <div class="exam-status-row"><span class="exam-status exam-status-${esc(status.toLowerCase())}" data-exam-status="${esc(status.toLowerCase())}">${esc(status)}</span>${exam.application_start && exam.application_end ? `<span>Application window: ${esc(`${date(exam.application_start)}–${date(exam.application_end)}`)}</span>` : ""}</div>
+    <div class="exam-status-row"><span class="exam-status exam-status-${esc(status.toLowerCase())}" data-exam-status="${esc(status.toLowerCase())}">${esc(status)}</span>${exam.application_start && exam.application_end ? `<span>Application window: ${esc(dateRange(exam.application_start, exam.application_end))}</span>` : ""}</div>
   </header>
   ${actions}
   ${renderNodeSection({

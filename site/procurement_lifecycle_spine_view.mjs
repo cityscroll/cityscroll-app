@@ -18,6 +18,7 @@ import {
   isLifecycleStageList,
   lifecycleSystemLabel,
 } from "./procurement_lifecycle_spine.mjs";
+import { humanDateText } from "./human_date.mjs";
 
 export const LIFECYCLE_SPINE_ATTRIBUTE = "data-lifecycle-spine";
 export const LIFECYCLE_SPINE_READY_ATTRIBUTE = "data-lifecycle-spine-ready";
@@ -38,7 +39,8 @@ function esc(value) {
 }
 
 function dayLabel(value) {
-  return /^\d{4}-\d{2}-\d{2}/.test(String(value ?? "")) ? String(value).slice(0, 10) : null;
+  const day = String(value ?? "").match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+  return day ? humanDateText(day) : null;
 }
 
 export function lifecycleSpineAssetTags(assetPrefix = "/") {
@@ -89,7 +91,7 @@ function provenanceText(entry) {
   return [
     entry.source_system ? lifecycleSystemLabel(entry.source_system) : null,
     entry.source_field ? `field ${entry.source_field}` : null,
-    entry.observed_at ? `observed ${String(entry.observed_at).slice(0, 10)}` : null,
+    entry.observed_at ? `observed ${humanDateText(String(entry.observed_at).slice(0, 10))}` : null,
   ].filter(Boolean).join(" · ");
 }
 
@@ -149,7 +151,7 @@ function provenanceDrawer(stages, valueDelta, idPrefix) {
       stage.match_key ? `<div><dt>Match key</dt><dd><code data-lifecycle-match-key="1">${esc(stage.match_key)}</code></dd></div>` : "",
       (stage.source_ids || []).length
         ? `<div><dt>Records</dt><dd>${stage.source_ids.map((ref) => `<code>${esc(ref)}</code>`).join(" ")}</dd></div>` : "",
-      stage.observed_at ? `<div><dt>Retained as of</dt><dd data-lifecycle-observed-at="${esc(stage.observed_at)}">${esc(String(stage.observed_at).slice(0, 10))}</dd></div>` : "",
+      stage.observed_at ? `<div><dt>Retained as of</dt><dd data-lifecycle-observed-at="${esc(stage.observed_at)}">${esc(humanDateText(String(stage.observed_at).slice(0, 10)))}</dd></div>` : "",
       stage.stage === "registered_contract" && valueDelta?.original
         ? `<div><dt>Original amount from</dt><dd>${esc(provenanceText(valueDelta.original))}</dd></div>` : "",
       stage.stage === "registered_contract" && valueDelta?.current

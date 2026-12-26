@@ -16,6 +16,7 @@ import { ENTITY_PIVOT_SCHEMA } from "./edge_summary.mjs";
 import { entityHref, entityRouteRef } from "./entity_pivot.mjs";
 import { followingUrlFromWatch } from "./following_view.mjs";
 import { publishedMatterHref } from "./legislative_matter_availability.mjs";
+import { humanDateText } from "./human_date.mjs";
 
 export const LAND_PROJECT_DOCUMENT_SCHEMA = "cityscroll.land_project_document.v1";
 const PROJECT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{3,31}$/;
@@ -317,7 +318,7 @@ export function renderLandProjectDocument(view, { currentHref = "", assetPrefix 
       extraClass: "node-card civic-object-section",
       attrs: { "data-project-hearings": "1" },
       body: `<ul class="node-record-list">${view.hearings.map((hearing) => {
-        const meta = [hearing.date, hearing.location].filter(Boolean).join(" · ");
+        const meta = [humanDateText(hearing.date, { time: true }), hearing.location].filter(Boolean).join(" · ");
         return `<li class="node-record"><div class="node-record-main">${esc(hearing.body)}</div>${meta ? `<span class="muted node-muted">${esc(meta)}</span>` : ""}</li>`;
       }).join("")}</ul>`,
       exportClass: "object_members",

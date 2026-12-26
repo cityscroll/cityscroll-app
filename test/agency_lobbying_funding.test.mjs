@@ -142,8 +142,8 @@ test("section renders both numbers, Council funding alone, and nothing when the 
   assert.match(both, /After school/);
   assert.match(both, /https:\/\/data\.cityofnewyork\.us\/d\/fmf3-knd8/);
   assert.match(both, /https:\/\/rnd\.council\.nyc\.gov\/expense_funding\//);
-  assert.match(both, /2026-12-22/);
-  assert.match(both, /2026-12-20/);
+  assert.match(both, /Dec 22, 2026/);
+  assert.match(both, /Dec 20, 2026/);
   assert.doesNotMatch(both, /met with|influenced|won because/i);
   assert.match(both, /href="\/browse\/contracts\//);
 

@@ -56,6 +56,7 @@ const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
 }[char]));
 
 import { externalReturnSpec } from "./external_bridge.mjs";
+import { humanDateText } from "./human_date.mjs";
 
 const count = (value) => Number(value).toLocaleString("en-US");
 
@@ -427,7 +428,7 @@ function directoryBody(view) {
   const registered = view.registered.length
     ? `<section class="vendor-directory-section" aria-labelledby="vendor-registered"><h2 id="vendor-registered">Largest registered value</h2><ol class="cap-list vendor-directory-list">${view.registered.map(renderRegisteredItem).join("")}</ol></section>`
     : "";
-  const asOf = view.as_of ? ` As of ${esc(view.as_of)}.` : "";
+  const asOf = view.as_of ? ` As of ${esc(humanDateText(view.as_of))}.` : "";
   const provenance = `<aside class="vendor-provenance" aria-label="Sources"><p>Vendors are grouped by the name published in City Record award notices. Registered values are Checkbook contract registrations.${asOf}</p></aside>`;
   return `${header}${renderSearch(view)}${ranked}${registered}${provenance}`;
 }

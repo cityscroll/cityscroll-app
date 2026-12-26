@@ -20,6 +20,7 @@ import {
   renderNodeFooter,
 } from "./civic_document_chrome.mjs";
 import { GUIDE_GROUPS, escapeHtml as esc } from "./guide_article_source.mjs";
+import { humanDateText } from "./human_date.mjs";
 
 export const GUIDE_HOME_URL = "/guide/";
 const TYPE_LABELS = Object.freeze({
@@ -57,19 +58,23 @@ function foot(t = identity) {
 </body></html>`;
 }
 
-function reviewLine(date, t = identity) {
-  return `<p class="node-meta guide-reviewed">${esc(t("Last reviewed {date}").replace("{date}", date))}</p>`;
+function reviewedText(date, t, locale) {
+  return t("Last reviewed {date}").replace("{date}", humanDateText(date, { lang: locale }));
 }
 
-function articleListItem(article, t = identity) {
+function reviewLine(date, t = identity, locale = "en") {
+  return `<p class="node-meta guide-reviewed">${esc(reviewedText(date, t, locale))}</p>`;
+}
+
+function articleListItem(article, t = identity, locale = "en") {
   return `<li class="guide-article-item">
       <a class="guide-article-link" href="${esc(article.url)}">${esc(t(article.title))}</a>
       <span class="guide-article-question">${esc(t(article.reader_question))}</span>
-      <span class="guide-article-meta">${esc(t(TYPE_LABELS[article.type]))} · ${esc(t("Last reviewed {date}").replace("{date}", article.last_reviewed))}</span>
+      <span class="guide-article-meta">${esc(t(TYPE_LABELS[article.type]))} · ${esc(reviewedText(article.last_reviewed, t, locale))}</span>
     </li>`;
 }
 
-function groupSection(group, articles, description, t = identity) {
+function groupSection(group, articles, description, t = identity, locale = "en") {
   // Sources are loaded in filename order, which is not the order a reader should
   // meet them in. A section lists its articles by their own id, so "follow a
   // search" precedes "follow a Community Board" the way the section was written.
@@ -77,7 +82,7 @@ function groupSection(group, articles, description, t = identity) {
     .filter((article) => article.type === group.type)
     .sort((left, right) => left.id.localeCompare(right.id, "en", { numeric: true }));
   const body = published.length
-    ? `<ul class="guide-article-list">\n${published.map(article => articleListItem(article, t)).join("\n")}\n    </ul>`
+    ? `<ul class="guide-article-list">\n${published.map(article => articleListItem(article, t, locale)).join("\n")}\n    </ul>`
     : `<p class="guide-group-empty">${esc(t(EMPTY_GROUP_NOTE))}</p>`;
   return `<section class="node-section guide-group" aria-labelledby="group-${esc(group.id)}">
     <h2 id="group-${esc(group.id)}">${esc(t(group.label))}</h2>
@@ -90,7 +95,7 @@ function groupSection(group, articles, description, t = identity) {
 export function renderGuideHome(home, articles, { translate: t = identity, locale = "en", dir = "ltr" } = {}) {
   const sections = home.sections;
   const groups = GUIDE_GROUPS
-    .map((group) => groupSection(group, articles, sections.get(group.label), t))
+    .map((group) => groupSection(group, articles, sections.get(group.label), t, locale))
     .join("\n  ");
   return `${head({
     title: home.page_title,
@@ -102,7 +107,7 @@ export function renderGuideHome(home, articles, { translate: t = identity, local
     <p class="node-kicker">${esc(t("Guide"))}</p>
     <h1>${esc(t(home.title))}</h1>
     <p class="node-lede">${esc(t(home.purpose))}</p>
-    ${reviewLine(home.last_reviewed, t)}
+    ${reviewLine(home.last_reviewed, t, locale)}
   </header>
   <section class="node-section guide-orientation" aria-labelledby="guide-orientation">
     <h2 id="guide-orientation">${esc(t("Where to start"))}</h2>
@@ -183,7 +188,7 @@ export function renderGuideArticle(article, { translate: t = identity, locale = 
     <p class="node-kicker">${esc(articleKicker(article, t))}</p>
     <h1>${esc(t(article.title))}</h1>
     <p class="node-lede">${esc(t(article.purpose))}</p>
-    ${reviewLine(article.last_reviewed, t)}
+    ${reviewLine(article.last_reviewed, t, locale)}
   </header>${noticeSection(article, t)}
   <div class="guide-body">
 ${article.bodyHtml}

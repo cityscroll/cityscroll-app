@@ -13,6 +13,7 @@ import {
   renderSearchResultInspectButton,
   searchResultInspectionFacts,
 } from "./search_result_inspection.mjs";
+import { formatHumanDate, formatHumanDateRange } from "./human_date.mjs";
 
 export const UNIVERSAL_SEARCH_RELEVANCE_VIEW_SCHEMA =
   "cityscroll.universal_search_relevance_view.v1";
@@ -254,6 +255,67 @@ export function relevanceResultHref(record = {}) {
     : null;
 }
 
+const STAMP = String.raw`\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?`;
+const EXAM_WINDOW = new RegExp(`(^| · )(${STAMP}) · (${STAMP})(?= · |$)`);
+const SEGMENT_STAMP = new RegExp(`(^| · )(deadline )?(${STAMP})(?= · |$)`, "g");
+const TRAILING_STAMP = new RegExp(`(?:^|\\s)(${STAMP})$`);
+const SEGMENTED_SUMMARY_TYPES = new Set(["civil_service_exam", "community_board_decision", "consultation"]);
+
+/**
+ * Reword the dates this product composed into a summary. A meeting summary is
+ * the publisher's description followed by the event date, so only that last
+ * token is ours. Publisher text anywhere else is left as published.
+ */
+function composedSummary(entityType, summary) {
+  const stamps = [];
+  if (!summary) return { summary, stamps };
+  if (entityType === "meeting") {
+    const stamp = summary.match(TRAILING_STAMP)?.[1];
+    const words = stamp && formatHumanDate(stamp, { time: true });
+    if (!words) return { summary, stamps };
+    stamps.push(stamp);
+    return { summary: `${summary.slice(0, -stamp.length)}${words}`, stamps, time: true };
+  }
+  if (!SEGMENTED_SUMMARY_TYPES.has(entityType)) return { summary, stamps };
+  let text = summary;
+  if (entityType === "civil_service_exam") {
+    text = text.replace(EXAM_WINDOW, (whole, lead, start, end) => {
+      stamps.push(start, end);
+      return `${lead}${formatHumanDateRange(start, end)}`;
+    });
+  }
+  text = text.replace(SEGMENT_STAMP, (whole, lead, label = "", stamp) => {
+    const words = formatHumanDate(stamp);
+    if (!words) return whole;
+    stamps.push(stamp);
+    return `${lead}${label}${words}`;
+  });
+  return { summary: text, stamps };
+}
+
+/** Apply the same words to the match excerpt, keeping its highlight offsets true. */
+function composedEvidence(evidence, { stamps, time = false }) {
+  if (!stamps.length || ["title", "display_name", "name"].includes(evidence.field)) return evidence;
+  let { value, mark_start: markStart, mark_end: markEnd } = evidence;
+  for (const stamp of new Set(stamps)) {
+    const start = value.lastIndexOf(stamp);
+    const end = start + stamp.length;
+    // A highlight on the date itself stays on what the reader searched for.
+    if (start < 0 || (evidence.offset_backed && start < markEnd && end > markStart)) continue;
+    const words = formatHumanDate(stamp, { time });
+    value = `${value.slice(0, start)}${words}${value.slice(end)}`;
+    if (evidence.offset_backed && end <= markStart) {
+      markStart += words.length - stamp.length;
+      markEnd += words.length - stamp.length;
+    }
+  }
+  return Object.freeze({
+    ...evidence,
+    value,
+    ...(evidence.offset_backed ? { mark_start: markStart, mark_end: markEnd } : {}),
+  });
+}
+
 /** Build an immutable card model without changing source-owned evidence. */
 export function buildUniversalSearchResultView(record = {}) {
   const href = relevanceResultHref(record);
@@ -262,10 +324,11 @@ export function buildUniversalSearchResultView(record = {}) {
   const lifecycle = lifecycleView(record);
   const entityType = clean(record.entity_type || record.object_type, 80) || "unclassified";
   const lens = clean(record.lens, 80) || clean(record.domain, 80) || "notices";
+  const composed = composedSummary(entityType, clean(record.summary, 1_200) || null);
   return Object.freeze({
     schema: UNIVERSAL_SEARCH_RELEVANCE_VIEW_SCHEMA,
     title: clean(record.title, 500) || "Public record",
-    summary: clean(record.summary, 1_200) || null,
+    summary: composed.summary,
     href,
     entity_type: entityType,
     entity_type_label: clean(record?.provenance?.kind_label, 80)
@@ -275,7 +338,7 @@ export function buildUniversalSearchResultView(record = {}) {
     lens,
     lens_label: LENS_LABELS[lens] || titleCase(lens) || "Published records",
     lifecycle,
-    evidence,
+    evidence: composedEvidence(evidence, composed),
     edge_provenance: Object.freeze({
       source_observation_ref: evidence.source_observation_ref,
       source_observation_refs: Object.freeze([...(record.source_observation_refs || [])]),

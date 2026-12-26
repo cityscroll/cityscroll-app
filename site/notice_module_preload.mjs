@@ -57,6 +57,7 @@ export const NOTICE_MODULE_PRELOADS = Object.freeze([
   "/watch_family_capabilities.mjs",
   "/search_document_contract.mjs",
   "/search_result_inspection.mjs",
+  "/human_date.mjs",
   "/zoning_hearing_calendar.mjs",
   "/guide_contextual_links.mjs",
   "/app/feed-actions.mjs",

@@ -12,6 +12,7 @@ import {
   renderEntityPivotLink,
 } from "../edge_summary.mjs";
 import { capacityForRecordRef } from "../civic_institution_record_capacity.mjs";
+import { humanDateText } from "../human_date.mjs";
 
 const esc = (value) => String(value ?? "").replace(/[<>&"']/g, (char) => ({
   "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;",
@@ -156,7 +157,7 @@ export function renderAgencyCategorySection(category, source = {}, capacities = 
     ? `<p class="node-muted muted">${esc(category.honesty)}</p>`
     : "";
   const snapshot = category.as_of
-    ? `<p class="muted node-muted agency-category-asof" data-as-of="${esc(category.as_of)}">${category.universe === "open" ? "Open records" : "Linked records"} as of ${esc(category.as_of)}</p>`
+    ? `<p class="muted node-muted agency-category-asof" data-as-of="${esc(category.as_of)}">${category.universe === "open" ? "Open records" : "Linked records"} as of ${esc(humanDateText(category.as_of))}</p>`
     : "";
   const followLabel = category.id === "obligations"
     ? "Watch mandates and deadlines"

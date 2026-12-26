@@ -29,6 +29,8 @@
  * pursuit snapshot's official-notice link, never in place of it.
  */
 
+import { humanDateText } from "./human_date.mjs";
+
 export const PROCUREMENT_PROJECT_CONTEXT_SCHEMA = "cityscroll.procurement_project_context.v1";
 
 // The one relation this surface will read. A row carrying any other relation
@@ -228,8 +230,8 @@ function projectContextObservationHtml(project, capital) {
   const lines = [
     projectContextReportingPeriod(capital?.reporting_period)
       ? `City capital project record published for ${projectContextReportingPeriod(capital.reporting_period)}.` : "",
-    dates.agency_data_date ? `Agency record dated ${dates.agency_data_date}.` : "",
-    dates.financial_data_date ? `Financial record dated ${dates.financial_data_date}.` : "",
+    dates.agency_data_date ? `Agency record dated ${humanDateText(dates.agency_data_date)}.` : "",
+    dates.financial_data_date ? `Financial record dated ${humanDateText(dates.financial_data_date)}.` : "",
   ].filter(Boolean);
   if (!lines.length && !project.source_url) return "";
   const link = project.source_url
