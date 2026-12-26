@@ -12,6 +12,7 @@ import {
   hydrateContractsAwardsRelease,
   publicDataPath,
 } from "../tools/hydrate_contracts_awards_release.mjs";
+import { PINNED_COHORT_DATASETS } from "../tools/refresh_procurement_input_pins.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 
 const REPO = new URL("..", import.meta.url).pathname;
@@ -224,8 +225,21 @@ test("the committed pin records the verified contracts and awards releases", () 
   assert.equal(file("analytics-registered-contracts", "site/data/analytics_registered_contracts/shard-000.json").sha256, "f66b63c708291cd92e15521ad91bde060060faa6265bed2114b7551c8c7b6e35");
   assert.equal(file("analytics-registered-contracts", "site/data/analytics_registered_contracts/shard-001.json").sha256, "c6ea6f776cf2152a0ebb3c5528d877a806baee7d11fe264b00ec237b06f0a43f");
   assert.equal(file("analytics-registered-contracts", "site/data/analytics_registered_contracts/shard-002.json").sha256, "39e281edc18ab4ceba32c9eccd42ad6f24b889524f5d2d131a86e8da8f3d45b4");
-  assert.equal(file("procurement-spine-sources", "site/data/procurement_spine_sources.json").sha256, "d642fa20d9d27eb186a75e4c7968cac5d3d242b537651dde81992584a75e1f55");
-  assert.equal(file("ocp-awards-warehouse-lookup", "site/data/ocp_awards_warehouse_lookup.json").sha256, "dfd84da7f3a55ff24394b6852ceef5cfec31e446a21fe254b928ecceb8a51cb1");
+  // The nightly data delivery carries the producer's spine and awards rows
+  // into this pin, so their release and digest change with each adoption.
+  // Hold those two rows to the pin's shape; the other two rows are not part of
+  // that cohort and keep their recorded digests.
+  const cohortPaths = {
+    "procurement-spine-sources": "site/data/procurement_spine_sources.json",
+    "ocp-awards-warehouse-lookup": "site/data/ocp_awards_warehouse_lookup.json",
+  };
+  assert.deepEqual(Object.values(PINNED_COHORT_DATASETS).sort(), Object.keys(cohortPaths).sort());
+  for (const [datasetId, path] of Object.entries(cohortPaths)) {
+    const dataset = pin.datasets.find((entry) => entry.dataset_id === datasetId);
+    assert.deepEqual(dataset.files.map((entry) => entry.path), [path], datasetId);
+    assert.match(dataset.files[0].sha256, /^[a-f0-9]{64}$/, datasetId);
+    assert.ok(Number.isInteger(dataset.files[0].bytes) && dataset.files[0].bytes > 0, datasetId);
+  }
   assert.deepEqual(file("analytics-payments", "site/data/analytics_payments.json"), {
     path: "site/data/analytics_payments.json",
     sha256: "fa5e0c26ffbc64076dbe69128f09bd69aec91b3e0241bd3b225c6feff9445e28",
