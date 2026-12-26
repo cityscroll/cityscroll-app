@@ -55,6 +55,17 @@ export const GATED_PIN_OUTPUTS = Object.freeze([
       "test/agency_constellation_document_freshness.test.mjs",
     ]),
   }),
+  // Built from the constellation above and the contract graph, so it follows
+  // the constellation: a moved input republishes it and advances its pin row.
+  Object.freeze({
+    dataset_id: "agency-entity-publication",
+    pin: LOOKUP_TAIL_PIN,
+    path: "site/data/agency_entity_publication.json",
+    builder: "tools/build_agency_entity_publication.mjs",
+    freshness_gates: Object.freeze([
+      "tools/build_agency_entity_publication.mjs",
+    ]),
+  }),
   Object.freeze({
     dataset_id: "legislative-matter-lookup",
     pin: LOOKUP_TAIL_PIN,
