@@ -2213,14 +2213,14 @@
       "source_receipts": [
         {
           "schema": "cityscroll.bid_results_population_replay.v1",
-          "sha256": "15ddf1ccc523e7145e832515b43aad107d5aa541de15a9d2205135cf445d0b16"
+          "sha256": "0753eb11cbc5805f9c89a060adcfe25b7ac8ffefce8552910fc52fe5ca8504dd"
         },
         {
           "schema": "cityscroll.bid_openings_capture_replay.v1",
           "sha256": "023eefb221dd0935f071437cb7d1e7d267d214db29a745255662dda7596a2275"
         }
       ],
-      "summary_sha256": "6b996588281534a0e66fd3e0cfc7ad3fea688d275773737275586582794b6aee",
+      "summary_sha256": "a092520c0445adf4dec83babf1b08f6f8b1fafda7bddc3ff048e7dfb620e5f2b",
       "summary": {
         "schema": "cityscroll.procurement_oversight.bid_competition.v1",
         "population": {
@@ -2496,7 +2496,7 @@
                 "losing_bids_clustered": 31,
                 "low_bid_isolated": 81
               },
-              "bidders": 833
+              "bidders": 810
             },
             "by_agency": [
               {
@@ -2567,15 +2567,15 @@
               }
             ],
             "identity": {
-              "bidders": 833,
-              "bidders_with_a_tax_number": 402,
+              "bidders": 810,
+              "bidders_with_a_tax_number": 388,
               "bidders_by_name": 955,
-              "names_merged_by_tax_number": 153,
-              "bidders_added_by_tax_number": 31,
+              "names_merged_by_tax_number": 146,
+              "bidders_added_by_tax_number": 1,
               "bids_with_a_tax_number": 2275,
               "bids_without_a_tax_number": 1380,
-              "bids_without_a_tax_number_given_one_by_name": 182,
-              "tax_numbers_with_two_names": 106
+              "bids_without_a_tax_number_given_one_by_name": 370,
+              "tax_numbers_with_two_names": 103
             },
             "exclusions": {
               "bidder_list_incomplete": 51,
@@ -2589,13 +2589,19 @@
               "tax_numbers_not_nine_digits": 0
             },
             "bidders": {
-              "total": 833,
+              "total": 810,
               "listed": [
                 {
-                  "name": "Hellman Electric, Corp.",
-                  "solicitations": 92,
-                  "lots": 128,
-                  "low_lots": 24
+                  "name": "EJ Electric Installation Co.",
+                  "solicitations": 101,
+                  "lots": 155,
+                  "low_lots": 70
+                },
+                {
+                  "name": "Hellman Electric Corp.",
+                  "solicitations": 100,
+                  "lots": 143,
+                  "low_lots": 25
                 },
                 {
                   "name": "Welsbach Electric Corp.",
@@ -2604,22 +2610,16 @@
                   "low_lots": 38
                 },
                 {
-                  "name": "E-J Electric Installation Co.",
-                  "solicitations": 90,
-                  "lots": 130,
-                  "low_lots": 58
+                  "name": "Hylan Datacom & Electrical, LLC",
+                  "solicitations": 48,
+                  "lots": 70,
+                  "low_lots": 14
                 },
                 {
                   "name": "Denville Line Painting, Inc.",
-                  "solicitations": 41,
-                  "lots": 46,
-                  "low_lots": 6
-                },
-                {
-                  "name": "Hylan Datacom & Electrical, LLC",
-                  "solicitations": 38,
-                  "lots": 62,
-                  "low_lots": 14
+                  "solicitations": 43,
+                  "lots": 48,
+                  "low_lots": 7
                 },
                 {
                   "name": "Metro Express Services, Inc.",
@@ -2629,21 +2629,21 @@
                 },
                 {
                   "name": "Tully Construction Co., Inc.",
-                  "solicitations": 30,
-                  "lots": 38,
+                  "solicitations": 29,
+                  "lots": 37,
                   "low_lots": 7
+                },
+                {
+                  "name": "Daidone Electric, Inc.",
+                  "solicitations": 27,
+                  "lots": 34,
+                  "low_lots": 0
                 },
                 {
                   "name": "Beaver Concrete Construction Co., Inc.",
                   "solicitations": 25,
                   "lots": 25,
                   "low_lots": 7
-                },
-                {
-                  "name": "Daidone Electric, Inc.",
-                  "solicitations": 24,
-                  "lots": 31,
-                  "low_lots": 0
                 },
                 {
                   "name": "FINESSE CREATIONS INC",
@@ -2654,89 +2654,89 @@
               ]
             },
             "pairs": {
-              "total": 617,
+              "total": 614,
               "listed": [
                 {
                   "bidders": [
-                    "E-J Electric Installation Co.",
-                    "Hellman Electric, Corp."
+                    "EJ Electric Installation Co.",
+                    "Hellman Electric Corp."
                   ],
-                  "shared_solicitations": 84,
-                  "shared_lots": 113,
+                  "shared_solicitations": 97,
+                  "shared_lots": 140,
                   "solicitations_of_each": [
-                    90,
-                    92
+                    101,
+                    100
                   ],
-                  "overlap_share": "0.933333",
-                  "shared_lots_where_one_of_them_was_low": 65,
+                  "overlap_share": "0.970000",
+                  "shared_lots_where_one_of_them_was_low": 81,
                   "agencies": [
                     "DOT"
                   ]
                 },
                 {
                   "bidders": [
-                    "Hellman Electric, Corp.",
+                    "Hellman Electric Corp.",
                     "Welsbach Electric Corp."
                   ],
-                  "shared_solicitations": 83,
-                  "shared_lots": 97,
+                  "shared_solicitations": 91,
+                  "shared_lots": 112,
                   "solicitations_of_each": [
-                    92,
+                    100,
                     92
                   ],
-                  "overlap_share": "0.902174",
-                  "shared_lots_where_one_of_them_was_low": 58,
+                  "overlap_share": "0.989130",
+                  "shared_lots_where_one_of_them_was_low": 61,
                   "agencies": [
                     "DOT"
                   ]
                 },
                 {
                   "bidders": [
-                    "E-J Electric Installation Co.",
+                    "EJ Electric Installation Co.",
                     "Welsbach Electric Corp."
                   ],
-                  "shared_solicitations": 79,
-                  "shared_lots": 86,
+                  "shared_solicitations": 90,
+                  "shared_lots": 111,
                   "solicitations_of_each": [
-                    90,
+                    101,
                     92
                   ],
-                  "overlap_share": "0.877778",
-                  "shared_lots_where_one_of_them_was_low": 53,
+                  "overlap_share": "0.978261",
+                  "shared_lots_where_one_of_them_was_low": 74,
                   "agencies": [
                     "DOT"
                   ]
                 },
                 {
                   "bidders": [
-                    "E-J Electric Installation Co.",
+                    "EJ Electric Installation Co.",
                     "Hylan Datacom & Electrical, LLC"
                   ],
-                  "shared_solicitations": 38,
-                  "shared_lots": 62,
+                  "shared_solicitations": 48,
+                  "shared_lots": 70,
                   "solicitations_of_each": [
-                    90,
-                    38
+                    101,
+                    48
                   ],
                   "overlap_share": "1.000000",
-                  "shared_lots_where_one_of_them_was_low": 41,
+                  "shared_lots_where_one_of_them_was_low": 45,
                   "agencies": [
                     "DOT"
                   ]
                 },
                 {
                   "bidders": [
-                    "Hellman Electric, Corp.",
+                    "Hellman Electric Corp.",
                     "Hylan Datacom & Electrical, LLC"
                   ],
-                  "shared_solicitations": 36,
-                  "shared_lots": 60,
+                  "shared_solicitations": 47,
+                  "shared_lots": 69,
                   "solicitations_of_each": [
-                    92,
-                    38
+                    100,
+                    48
                   ],
-                  "overlap_share": "0.947368",
-                  "shared_lots_where_one_of_them_was_low": 21,
+                  "overlap_share": "0.979167",
+                  "shared_lots_where_one_of_them_was_low": 22,
                   "agencies": [
                     "DOT"
                   ]
