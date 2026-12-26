@@ -1,41 +1,98 @@
 {
-  "schema": "cityscroll.held_input_release_replay.v1",
+  "schema": "cityscroll.held_input_release_replay.v2",
   "inputs": {
-    "acquired_open_contracts": {
-      "path": "test/fixtures/held-input-release/money_default_open.acquired.json",
-      "sha256": "9e3450951a8a65b45c1201c7f9642aff5a4f3e0324cf5bb767b28d7dab014c3d",
-      "bytes": 33501
+    "recorded_acquisitions": {
+      "site/data/money_default_open.json": {
+        "path": "test/fixtures/held-input-release/money_default_open.acquired.json",
+        "sha256": "8274391b5d0dd7dfeb534161a2a6a7ad8620acbcaaaada5f175b9c66437a14e8",
+        "bytes": 33699
+      },
+      "site/data/meetings_domain_observations.json": {
+        "path": "test/fixtures/held-input-release/meetings_domain_observations.acquired.json",
+        "sha256": "36d83b68fc974fcac1122f9838c045d620a3fa5378b71e3f5428ce9e84b8c6e0",
+        "bytes": 186894
+      },
+      "site/data/rules_domain_observations.json": {
+        "path": "test/fixtures/held-input-release/rules_domain_observations.acquired.json",
+        "sha256": "819090b2e40cd5c16fe8702c8c15c0335f727b5c315a024fb3ff20eb0ba4e107",
+        "bytes": 458359
+      },
+      "site/data/staffing_default_hires.json": {
+        "path": "test/fixtures/held-input-release/staffing_default_hires.acquired.json",
+        "sha256": "2e406cdfae9313933ebb7d938204c6314e1a964e72c1c696d862d0f31ff35611",
+        "bytes": 29828
+      },
+      "site/data/community_board_people.json": {
+        "path": "test/fixtures/held-input-release/community_board_people.acquired.json",
+        "sha256": "4b19c086ebad7a21fed57ace544f504855ff5c6c875abd98d49d7b8b505adc16",
+        "bytes": 802382
+      },
+      "site/data/non_council_outcome_sources/community_board_committees.json": {
+        "path": "test/fixtures/held-input-release/community_board_committees.acquired.json",
+        "sha256": "70a1f0eec9f9003c5ea0c5a1568c880b64ceb86c7d335c5a72ca37140c388ecb",
+        "bytes": 1142
+      }
     },
-    "committed_open_contracts": {
-      "path": "site/data/money_default_open.json",
-      "sha256": "44f32895e46a53b7a6f24dea4ac8e0a38b2a800b9d8ffeab290c8f051958c668",
-      "bytes": 33833
+    "committed_inputs": {
+      "site/data/money_default_open.json": {
+        "sha256": "b090a0ec9e91101ed105db98085823ae5c7daf0bb00ee9d0da164eb4d33af968",
+        "bytes": 33501
+      },
+      "site/data/meetings_domain_observations.json": {
+        "sha256": "7190b6a94b26ae03667ebba4df53c70d0bd6772732608f2b0b1779274c38ff8b",
+        "bytes": 187886
+      },
+      "site/data/rules_domain_observations.json": {
+        "sha256": "ec7ea56a5e8ce2d388fe06701cc7a43e8cacb82d2db9ecb9713af1c7b6d58af4",
+        "bytes": 466654
+      },
+      "site/data/staffing_default_hires.json": {
+        "sha256": "b61ac3649ae9cb0c19c5f88d01a88e0c40e55ab4ea5dac7f7d1a04186db7b113",
+        "bytes": 29891
+      },
+      "site/data/community_board_people.json": {
+        "sha256": "7bd8b13fc001b3c43c5e9af625dea2f6f5f471e9498eb83c28e131c6da95e022",
+        "bytes": 806181
+      },
+      "site/data/non_council_outcome_sources/community_board_committees.json": {
+        "sha256": "a78369bf0e2c637a63586ad26a4002a763bc40ffcdfad74553beb16d5f9d94ba",
+        "bytes": 1142
+      }
     },
-    "release_pin": {
-      "path": "ops/first-class-refresh/lookup-tail-release-pin.json",
-      "sha256": "3f644e6845e8527860c226b3527edb72789bf10812361d8329d80f4dea837a3d",
-      "bytes": 27640
+    "release_pins": {
+      "ops/first-class-refresh/lookup-tail-release-pin.json": {
+        "sha256": "aea330bad5622d50f89d64f5c3f63d6323bef50dcdcc0ba8ee6ccc94f6b607d1",
+        "bytes": 26633
+      },
+      "ops/first-class-refresh/meetings-release-pin.json": {
+        "sha256": "baf81388165535b6be61286333edca6c98bdc520611c776b5fd794e5c270cf48",
+        "bytes": 20460
+      },
+      "ops/first-class-refresh/org-entity-geo-release-pin.json": {
+        "sha256": "de48a2cbc83d20444c824743ee8ed5c41a5790a61b0a5858b206523c55bb9bb4",
+        "bytes": 4138
+      }
     },
-    "pinned_release": {
-      "agency-constellation-lookup": "20261219T133041Z-0ee4c5cbf58f"
+    "pinned_releases": {
+      "agency-constellation-lookup": "20261225T125312Z-1b4ec7e6b029",
+      "agency-entity-publication": "20261225T131950Z-d684033e3133",
+      "community-board-constellation-lookup": "20261213T151929Z-f4f02238e26f",
+      "district-activity": "20261217T010138Z-17b10a9af69c",
+      "entity-intelligence-lookup": "objects-b1e34e0183a1",
+      "entity-intelligence-shards-passport-graph": "20261213T151951Z-f43356367430",
+      "notice-context-lookup": "20261213T152028Z-4a40b1883486",
+      "people-organizations-read-model": "20261225T103057Z-20c9cd81d3bc",
+      "process-conformance-lookup": "20261219T133045Z-a7e47efad993",
+      "shared-meeting-read-model": "20261211T153346Z-3fa3b2cb177e"
     }
   },
   "before": {
-    "measured_at": "c746544cbed913b15a42c5e9d11b5f7e6d7afd79",
-    "installed_schedules": {
-      "withheld_inputs": 11,
-      "with_an_installed_schedule": 5,
-      "without_one": [
-        "community-board-committees",
-        "community-board-people",
-        "contracts-open",
-        "contracts-resident-snapshot",
-        "meetings-domain",
-        "staffing-hires"
-      ]
-    }
-  },
-  "after": {
+    "measured_at": "origin/main",
+    "schedules": {
+      "ops/dagster/cityscroll_dagster/assets.py": "2ba10e12e4ae72271395e47ce1808ac5b138ed0b6cabc7947ebd24ca19bddbb2",
+      "ops/dagster/warehouse-data-pr.sh": "5aeb491164a9b827634bad601191fe99d103790bcd8b4b2dfa98125bd840ba66",
+      "ops/dagster/cityscroll_dagster/definitions.py": "d56ac337a40adb26cd9b1514342119122f8f517573410924dc09fffabce6e2e6"
+    },
     "installed_schedules": {
       "withheld_inputs": 11,
       "with_an_installed_schedule": 6,
@@ -46,68 +103,825 @@
         "meetings-domain",
         "staffing-hires"
       ]
+    }
+  },
+  "after": {
+    "installed_schedules": {
+      "withheld_inputs": 11,
+      "with_an_installed_schedule": 11,
+      "without_one": []
     },
-    "open_contracts": {
-      "committed": {
-        "open_as_of": "2026-12-16",
-        "generated_at": "2026-12-16T21:21:44.574Z",
-        "notices": 40
+    "pull_request_checks_failing_before_any_acquisition": [],
+    "rebuilt_from_committed_inputs": {
+      "releases": {
+        "agency-constellation-lookup": {
+          "pinned_release": "20261225T125312Z-1b4ec7e6b029",
+          "pin_names_rebuilt_bytes": false
+        },
+        "agency-entity-publication": {
+          "pinned_release": "20261225T131950Z-d684033e3133",
+          "rebuilt_sha256": "9dc15a74c5e776ecf2c129006e85f14024f6d8aa17166d2546aed0736fb92145",
+          "pin_names_rebuilt_bytes": true
+        },
+        "community-board-constellation-lookup": {
+          "pinned_release": "20261213T151929Z-f4f02238e26f",
+          "rebuilt_sha256": "579275d6a12daf33cbd1b78d1b272b3e6ee0d69008f17d3203746bcf85d54362",
+          "pin_names_rebuilt_bytes": false
+        },
+        "district-activity": {
+          "pinned_release": "20261217T010138Z-17b10a9af69c",
+          "rebuilt_sha256": "b44be538d8f9d25042c579c11569012fb26bdfe7d85e26d5afd4e6258a4c9ef2",
+          "pin_names_rebuilt_bytes": false
+        },
+        "entity-intelligence-lookup": {
+          "pinned_release": "objects-b1e34e0183a1",
+          "pin_names_rebuilt_bytes": false
+        },
+        "entity-intelligence-shards-passport-graph": {
+          "pinned_release": "20261213T151951Z-f43356367430",
+          "rebuilt_sha256": "433d53a990992d3ef363c2794362f84f0324cee3ce918a7d32302d5a508a7e7a",
+          "pin_names_rebuilt_bytes": false
+        },
+        "notice-context-lookup": {
+          "pinned_release": "20261213T152028Z-4a40b1883486",
+          "rebuilt_sha256": "0474f23fa158d519953bafb2a1529c1199681df5369a54b0fc09a1533ce3acd0",
+          "pin_names_rebuilt_bytes": false
+        },
+        "people-organizations-read-model": {
+          "pinned_release": "20261225T103057Z-20c9cd81d3bc",
+          "rebuilt_sha256": "6ec45c8bf699bc975f7b69b791a74272cccb4d66b91c4d6bacfdd012a029f759",
+          "pin_names_rebuilt_bytes": true
+        },
+        "process-conformance-lookup": {
+          "pinned_release": "20261219T133045Z-a7e47efad993",
+          "pin_names_rebuilt_bytes": false
+        },
+        "shared-meeting-read-model": {
+          "pinned_release": "20261211T153346Z-3fa3b2cb177e",
+          "rebuilt_sha256": "bfe9c6c30e0e62ea7d2534e6d2522e48a99a2960e4068aa033d30922bb426863",
+          "pin_names_rebuilt_bytes": false
+        }
       },
-      "acquired": {
-        "open_as_of": "2026-12-25",
-        "generated_at": "2026-12-25T02:50:04.600Z",
-        "notices": 40
+      "pull_request_checks": {
+        "failing_with_the_old_pins": [
+          "tools/build_agency_constellation_documents.mjs --check",
+          "tools/build_agency_entity_publication.mjs --check",
+          "tools/build_keyword_search_index.mjs --check"
+        ],
+        "failing_with_the_pins_the_owner_commands_advanced": []
       },
-      "notices_not_in_the_committed_file": 24,
-      "hours_between_generations": 197.5,
-      "hard_maximum_age_hours": 36
-    },
-    "rebuilt_from_committed_open_contracts": {
-      "agency-constellation-lookup": {
-        "pinned_release": "20261219T133041Z-0ee4c5cbf58f",
-        "rebuilt_sha256": "6003324b4bf76a7509f5e1543398ae5512e8add61cc970c9262049f44dc6a127",
-        "pin_names_rebuilt_bytes": true
-      },
-      "notice-context-lookup": {
-        "pinned_release": "20261213T152028Z-4a40b1883486",
-        "rebuilt_sha256": "489447bc57a35f8fc6b6d9a9fafe861a8cd1441ce1e869b63649b4b6295ceea7",
-        "pin_names_rebuilt_bytes": false
+      "commit_check": {
+        "paths_the_check_reads_that_moved": [
+          "worker/src/data/passport_ei_graph.json"
+        ],
+        "before_the_owner_commands": {
+          "releases_not_pinned_at_rebuilt_bytes": [
+            "agency-constellation-lookup",
+            "entity-intelligence-lookup",
+            "entity-intelligence-shards-passport-graph"
+          ],
+          "commit": "refused"
+        },
+        "owner_commands": {
+          "uploads_requested": [
+            {
+              "dataset_id": "community-board-constellation-lookup",
+              "files": 1,
+              "expected_previous_release": "20261213T151929Z-f4f02238e26f",
+              "observed_at": "2026-12-16"
+            },
+            {
+              "dataset_id": "district-activity",
+              "files": 1,
+              "expected_previous_release": "20261217T010138Z-17b10a9af69c",
+              "observed_at": "2026-12-16T21:22:06.498Z"
+            },
+            {
+              "dataset_id": "entity-intelligence-lookup",
+              "files": 1,
+              "expected_previous_release": "objects-b1e34e0183a1"
+            },
+            {
+              "dataset_id": "entity-intelligence-shards-passport-graph",
+              "files": 1,
+              "expected_previous_release": "20261213T151951Z-f43356367430",
+              "observed_at": "2026-12-19T11:59:45.428Z"
+            },
+            {
+              "dataset_id": "notice-context-lookup",
+              "files": 1,
+              "expected_previous_release": "20261213T152028Z-4a40b1883486",
+              "observed_at": "2026-12-25T09:32:10.729Z"
+            },
+            {
+              "dataset_id": "process-conformance-lookup",
+              "files": 1,
+              "expected_previous_release": "20261219T133045Z-a7e47efad993"
+            },
+            {
+              "dataset_id": "agency-constellation-lookup",
+              "files": 1,
+              "expected_previous_release": "20261225T125312Z-1b4ec7e6b029"
+            },
+            {
+              "dataset_id": "shared-meeting-read-model",
+              "files": 3,
+              "expected_previous_release": "20261211T153346Z-3fa3b2cb177e",
+              "observed_at": "2026-12-10T22:52:06.314Z"
+            }
+          ],
+          "held_release_step": "proposed",
+          "unpinned_inputs_of_derived_lookups": {
+            "before_the_held_release_step": [
+              "agency-constellation-lookup: site/data/entity_intelligence_lookup.json",
+              "agency-constellation-lookup: site/data/entity_intelligence_shards/passport_graph.json"
+            ],
+            "after_it": []
+          },
+          "retained_pin_step": "proposed",
+          "gaps": []
+        },
+        "after_the_owner_commands": {
+          "releases_not_pinned_at_rebuilt_bytes": [],
+          "commit": "allowed"
+        }
       }
     },
-    "rebuilt_from_acquired_open_contracts": {
-      "agency-constellation-lookup": {
-        "pinned_release": "20261219T133041Z-0ee4c5cbf58f",
-        "rebuilt_sha256": "9a813eaf18618898cc0de2b04eb2d9dc767d1a9fd71c7eabcbcf0be7dcfc7cb6",
-        "pin_names_rebuilt_bytes": false
-      },
-      "resident_snapshot_sha256": "aad62149e2221d48530f3e8351c5b75f2f932ca53eac7bb640cf59f09fbacef7"
-    },
-    "pull_request_check_on_acquired_open_contracts": {
-      "with_the_old_pin": "fails",
-      "with_the_rebuilt_release": "passes"
-    },
-    "commit_check_on_acquired_open_contracts": {
-      "before_the_owner_command": {
-        "releases_not_pinned_at_rebuilt_bytes": [
-          "agency-constellation-lookup"
+    "acquisitions": {
+      "contracts-open": {
+        "delivers": [
+          "contracts-open",
+          "contracts-resident-snapshot"
         ],
-        "commit": "refused"
-      },
-      "owner_command": {
-        "uploads_requested": [
-          {
-            "dataset_id": "agency-constellation-lookup",
-            "files": 1,
-            "expected_previous_release": "20261219T133041Z-0ee4c5cbf58f",
-            "observed_at": "2026-12-25T02:50:04.600Z"
+        "input": {
+          "committed": "2026-12-25T00:00:00.000Z",
+          "acquired": "2026-12-26T00:00:00.000Z",
+          "hours_between": 24,
+          "hard_maximum_age_hours": 36
+        },
+        "releases_rebuilt_from_the_acquisition": {
+          "agency-constellation-lookup": {
+            "pinned_release": "20261225T125312Z-1b4ec7e6b029",
+            "pin_names_rebuilt_bytes": false
+          },
+          "agency-entity-publication": {
+            "pinned_release": "20261225T131950Z-d684033e3133",
+            "rebuilt_sha256": "9dc15a74c5e776ecf2c129006e85f14024f6d8aa17166d2546aed0736fb92145",
+            "pin_names_rebuilt_bytes": true
+          },
+          "entity-intelligence-lookup": {
+            "pinned_release": "objects-b1e34e0183a1",
+            "pin_names_rebuilt_bytes": false
+          },
+          "entity-intelligence-shards-passport-graph": {
+            "pinned_release": "20261213T151951Z-f43356367430",
+            "rebuilt_sha256": "433d53a990992d3ef363c2794362f84f0324cee3ce918a7d32302d5a508a7e7a",
+            "pin_names_rebuilt_bytes": false
+          },
+          "notice-context-lookup": {
+            "pinned_release": "20261213T152028Z-4a40b1883486",
+            "rebuilt_sha256": "75cd334e86f70a7038eecd32879dac6ca163fe0d08ecaaa90dfce1a218774463",
+            "pin_names_rebuilt_bytes": false
           }
-        ],
-        "decision": "proposed",
-        "gaps": []
+        },
+        "pull_request_checks": {
+          "failing_with_the_old_pins": [
+            "tools/build_agency_constellation_documents.mjs --check",
+            "tools/build_agency_entity_publication.mjs --check",
+            "tools/build_keyword_search_index.mjs --check"
+          ],
+          "failing_with_the_pins_the_owner_commands_advanced": []
+        },
+        "commit_check": {
+          "paths_the_check_reads_that_moved": [
+            "site/data/money_default_open.json",
+            "site/data/money_resident_snapshot.json",
+            "worker/src/data/passport_ei_graph.json"
+          ],
+          "before_the_owner_commands": {
+            "releases_not_pinned_at_rebuilt_bytes": [
+              "agency-constellation-lookup",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph",
+              "notice-context-lookup"
+            ],
+            "commit": "refused"
+          },
+          "owner_commands": {
+            "uploads_requested": [
+              {
+                "dataset_id": "community-board-constellation-lookup",
+                "files": 1,
+                "expected_previous_release": "20261213T151929Z-f4f02238e26f",
+                "observed_at": "2026-12-16"
+              },
+              {
+                "dataset_id": "district-activity",
+                "files": 1,
+                "expected_previous_release": "20261217T010138Z-17b10a9af69c",
+                "observed_at": "2026-12-16T21:22:06.498Z"
+              },
+              {
+                "dataset_id": "entity-intelligence-lookup",
+                "files": 1,
+                "expected_previous_release": "objects-b1e34e0183a1"
+              },
+              {
+                "dataset_id": "entity-intelligence-shards-passport-graph",
+                "files": 1,
+                "expected_previous_release": "20261213T151951Z-f43356367430",
+                "observed_at": "2026-12-19T11:59:45.428Z"
+              },
+              {
+                "dataset_id": "notice-context-lookup",
+                "files": 1,
+                "expected_previous_release": "20261213T152028Z-4a40b1883486",
+                "observed_at": "2026-12-26T15:32:04.474Z"
+              },
+              {
+                "dataset_id": "process-conformance-lookup",
+                "files": 1,
+                "expected_previous_release": "20261219T133045Z-a7e47efad993"
+              },
+              {
+                "dataset_id": "agency-constellation-lookup",
+                "files": 1,
+                "expected_previous_release": "20261225T125312Z-1b4ec7e6b029"
+              },
+              {
+                "dataset_id": "people-organizations-read-model",
+                "files": 1,
+                "expected_previous_release": "20261225T103057Z-20c9cd81d3bc",
+                "observed_at": "2026-12-10T22:55:11.776Z"
+              },
+              {
+                "dataset_id": "shared-meeting-read-model",
+                "files": 3,
+                "expected_previous_release": "20261211T153346Z-3fa3b2cb177e",
+                "observed_at": "2026-12-10T22:52:06.314Z"
+              }
+            ],
+            "held_release_step": "proposed",
+            "unpinned_inputs_of_derived_lookups": {
+              "before_the_held_release_step": [
+                "agency-constellation-lookup: site/data/entity_intelligence_lookup.json",
+                "agency-constellation-lookup: site/data/entity_intelligence_shards/passport_graph.json"
+              ],
+              "after_it": []
+            },
+            "retained_pin_step": "proposed",
+            "gaps": []
+          },
+          "after_the_owner_commands": {
+            "releases_not_pinned_at_rebuilt_bytes": [],
+            "commit": "allowed"
+          }
+        }
       },
-      "after_the_owner_command": {
-        "releases_not_pinned_at_rebuilt_bytes": [],
-        "commit": "allowed"
+      "meetings-domain": {
+        "delivers": [
+          "meetings-domain",
+          "rules-domain"
+        ],
+        "input": {
+          "committed": "2026-12-16T21:22:06.498Z",
+          "acquired": "2026-12-25T04:00:50.857Z",
+          "hours_between": 198.6,
+          "hard_maximum_age_hours": 168
+        },
+        "releases_rebuilt_from_the_acquisition": {
+          "agency-constellation-lookup": {
+            "pinned_release": "20261225T125312Z-1b4ec7e6b029",
+            "pin_names_rebuilt_bytes": false
+          },
+          "agency-entity-publication": {
+            "pinned_release": "20261225T131950Z-d684033e3133",
+            "rebuilt_sha256": "9dc15a74c5e776ecf2c129006e85f14024f6d8aa17166d2546aed0736fb92145",
+            "pin_names_rebuilt_bytes": true
+          },
+          "district-activity": {
+            "pinned_release": "20261217T010138Z-17b10a9af69c",
+            "rebuilt_sha256": "795eb4433eb32bf03b5413b7062aeb90745944935158fcc1cb5dc5e6fde050ee",
+            "pin_names_rebuilt_bytes": false
+          },
+          "entity-intelligence-lookup": {
+            "pinned_release": "objects-b1e34e0183a1",
+            "pin_names_rebuilt_bytes": false
+          },
+          "entity-intelligence-shards-passport-graph": {
+            "pinned_release": "20261213T151951Z-f43356367430",
+            "rebuilt_sha256": "433d53a990992d3ef363c2794362f84f0324cee3ce918a7d32302d5a508a7e7a",
+            "pin_names_rebuilt_bytes": false
+          },
+          "process-conformance-lookup": {
+            "pinned_release": "20261219T133045Z-a7e47efad993",
+            "pin_names_rebuilt_bytes": false
+          }
+        },
+        "pull_request_checks": {
+          "failing_with_the_old_pins": [
+            "tools/build_agency_constellation_documents.mjs --check",
+            "tools/build_agency_entity_publication.mjs --check",
+            "tools/build_keyword_search_index.mjs --check",
+            "test/process_conformance.test.mjs",
+            "test/map_exploration.test.mjs",
+            "test/cross_domain_object_links.test.mjs"
+          ],
+          "failing_with_the_pins_the_owner_commands_advanced": []
+        },
+        "commit_check": {
+          "paths_the_check_reads_that_moved": [
+            "site/data/meetings_domain_observations.json",
+            "site/data/rules_domain_observations.json",
+            "worker/src/data/passport_ei_graph.json"
+          ],
+          "before_the_owner_commands": {
+            "releases_not_pinned_at_rebuilt_bytes": [
+              "agency-constellation-lookup",
+              "district-activity",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph",
+              "process-conformance-lookup"
+            ],
+            "commit": "refused"
+          },
+          "owner_commands": {
+            "uploads_requested": [
+              {
+                "dataset_id": "community-board-constellation-lookup",
+                "files": 1,
+                "expected_previous_release": "20261213T151929Z-f4f02238e26f",
+                "observed_at": "2026-12-16"
+              },
+              {
+                "dataset_id": "district-activity",
+                "files": 1,
+                "expected_previous_release": "20261217T010138Z-17b10a9af69c",
+                "observed_at": "2026-12-25T04:00:50.857Z"
+              },
+              {
+                "dataset_id": "entity-intelligence-lookup",
+                "files": 1,
+                "expected_previous_release": "objects-b1e34e0183a1"
+              },
+              {
+                "dataset_id": "entity-intelligence-shards-passport-graph",
+                "files": 1,
+                "expected_previous_release": "20261213T151951Z-f43356367430",
+                "observed_at": "2026-12-19T11:59:45.428Z"
+              },
+              {
+                "dataset_id": "notice-context-lookup",
+                "files": 1,
+                "expected_previous_release": "20261213T152028Z-4a40b1883486",
+                "observed_at": "2026-12-25T09:32:10.729Z"
+              },
+              {
+                "dataset_id": "process-conformance-lookup",
+                "files": 1,
+                "expected_previous_release": "20261219T133045Z-a7e47efad993"
+              },
+              {
+                "dataset_id": "agency-constellation-lookup",
+                "files": 1,
+                "expected_previous_release": "20261225T125312Z-1b4ec7e6b029"
+              },
+              {
+                "dataset_id": "people-organizations-read-model",
+                "files": 1,
+                "expected_previous_release": "20261225T103057Z-20c9cd81d3bc",
+                "observed_at": "2026-12-10T22:55:11.776Z"
+              },
+              {
+                "dataset_id": "shared-meeting-read-model",
+                "files": 3,
+                "expected_previous_release": "20261211T153346Z-3fa3b2cb177e",
+                "observed_at": "2026-12-10T22:52:06.314Z"
+              }
+            ],
+            "held_release_step": "proposed",
+            "unpinned_inputs_of_derived_lookups": {
+              "before_the_held_release_step": [
+                "agency-constellation-lookup: site/data/entity_intelligence_lookup.json",
+                "agency-constellation-lookup: site/data/entity_intelligence_shards/passport_graph.json"
+              ],
+              "after_it": []
+            },
+            "retained_pin_step": "proposed",
+            "gaps": []
+          },
+          "after_the_owner_commands": {
+            "releases_not_pinned_at_rebuilt_bytes": [],
+            "commit": "allowed"
+          }
+        }
+      },
+      "staffing-hires": {
+        "delivers": [
+          "staffing-hires"
+        ],
+        "input": {
+          "committed": "2026-12-16T03:17:18.051Z",
+          "acquired": "2026-12-25T04:00:20.488Z",
+          "hours_between": 216.7,
+          "hard_maximum_age_hours": 168
+        },
+        "releases_rebuilt_from_the_acquisition": {
+          "agency-constellation-lookup": {
+            "pinned_release": "20261225T125312Z-1b4ec7e6b029",
+            "pin_names_rebuilt_bytes": false
+          },
+          "agency-entity-publication": {
+            "pinned_release": "20261225T131950Z-d684033e3133",
+            "rebuilt_sha256": "9dc15a74c5e776ecf2c129006e85f14024f6d8aa17166d2546aed0736fb92145",
+            "pin_names_rebuilt_bytes": true
+          },
+          "entity-intelligence-lookup": {
+            "pinned_release": "objects-b1e34e0183a1",
+            "pin_names_rebuilt_bytes": false
+          },
+          "entity-intelligence-shards-passport-graph": {
+            "pinned_release": "20261213T151951Z-f43356367430",
+            "rebuilt_sha256": "433d53a990992d3ef363c2794362f84f0324cee3ce918a7d32302d5a508a7e7a",
+            "pin_names_rebuilt_bytes": false
+          },
+          "people-organizations-read-model": {
+            "pinned_release": "20261225T103057Z-20c9cd81d3bc",
+            "rebuilt_sha256": "465c21b8ed68ff7719496935c89df3edc4e6e472db774e540e5e23cad2f90dc1",
+            "pin_names_rebuilt_bytes": false
+          },
+          "shared-meeting-read-model": {
+            "pinned_release": "20261211T153346Z-3fa3b2cb177e",
+            "rebuilt_sha256": "bfe9c6c30e0e62ea7d2534e6d2522e48a99a2960e4068aa033d30922bb426863",
+            "pin_names_rebuilt_bytes": false
+          }
+        },
+        "pull_request_checks": {
+          "failing_with_the_old_pins": [
+            "tools/build_agency_constellation_documents.mjs --check",
+            "tools/build_agency_entity_publication.mjs --check",
+            "tools/build_keyword_search_index.mjs --check"
+          ],
+          "failing_with_the_pins_the_owner_commands_advanced": []
+        },
+        "commit_check": {
+          "paths_the_check_reads_that_moved": [
+            "site/data/staffing_default_hires.json",
+            "worker/src/data/passport_ei_graph.json"
+          ],
+          "before_the_owner_commands": {
+            "releases_not_pinned_at_rebuilt_bytes": [
+              "agency-constellation-lookup",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph",
+              "people-organizations-read-model",
+              "shared-meeting-read-model"
+            ],
+            "commit": "refused"
+          },
+          "owner_commands": {
+            "uploads_requested": [
+              {
+                "dataset_id": "community-board-constellation-lookup",
+                "files": 1,
+                "expected_previous_release": "20261213T151929Z-f4f02238e26f",
+                "observed_at": "2026-12-16"
+              },
+              {
+                "dataset_id": "district-activity",
+                "files": 1,
+                "expected_previous_release": "20261217T010138Z-17b10a9af69c",
+                "observed_at": "2026-12-16T21:22:06.498Z"
+              },
+              {
+                "dataset_id": "entity-intelligence-lookup",
+                "files": 1,
+                "expected_previous_release": "objects-b1e34e0183a1"
+              },
+              {
+                "dataset_id": "entity-intelligence-shards-passport-graph",
+                "files": 1,
+                "expected_previous_release": "20261213T151951Z-f43356367430",
+                "observed_at": "2026-12-19T11:59:45.428Z"
+              },
+              {
+                "dataset_id": "notice-context-lookup",
+                "files": 1,
+                "expected_previous_release": "20261213T152028Z-4a40b1883486",
+                "observed_at": "2026-12-25T09:32:10.729Z"
+              },
+              {
+                "dataset_id": "process-conformance-lookup",
+                "files": 1,
+                "expected_previous_release": "20261219T133045Z-a7e47efad993"
+              },
+              {
+                "dataset_id": "agency-constellation-lookup",
+                "files": 1,
+                "expected_previous_release": "20261225T125312Z-1b4ec7e6b029"
+              },
+              {
+                "dataset_id": "people-organizations-read-model",
+                "files": 1,
+                "expected_previous_release": "20261225T103057Z-20c9cd81d3bc",
+                "observed_at": "2026-12-10T22:55:11.776Z"
+              },
+              {
+                "dataset_id": "shared-meeting-read-model",
+                "files": 3,
+                "expected_previous_release": "20261211T153346Z-3fa3b2cb177e",
+                "observed_at": "2026-12-10T22:52:06.314Z"
+              }
+            ],
+            "held_release_step": "proposed",
+            "unpinned_inputs_of_derived_lookups": {
+              "before_the_held_release_step": [
+                "agency-constellation-lookup: site/data/entity_intelligence_lookup.json",
+                "agency-constellation-lookup: site/data/entity_intelligence_shards/passport_graph.json"
+              ],
+              "after_it": []
+            },
+            "retained_pin_step": "proposed",
+            "gaps": []
+          },
+          "after_the_owner_commands": {
+            "releases_not_pinned_at_rebuilt_bytes": [],
+            "commit": "allowed"
+          }
+        }
+      },
+      "community-board-people": {
+        "delivers": [
+          "community-board-people"
+        ],
+        "input": {
+          "committed": "2026-12-16T00:00:00.000Z",
+          "acquired": "2026-12-25T00:00:00.000Z",
+          "hours_between": 216,
+          "hard_maximum_age_hours": 1080
+        },
+        "releases_rebuilt_from_the_acquisition": {
+          "agency-constellation-lookup": {
+            "pinned_release": "20261225T125312Z-1b4ec7e6b029",
+            "pin_names_rebuilt_bytes": false
+          },
+          "agency-entity-publication": {
+            "pinned_release": "20261225T131950Z-d684033e3133",
+            "rebuilt_sha256": "9dc15a74c5e776ecf2c129006e85f14024f6d8aa17166d2546aed0736fb92145",
+            "pin_names_rebuilt_bytes": true
+          },
+          "community-board-constellation-lookup": {
+            "pinned_release": "20261213T151929Z-f4f02238e26f",
+            "rebuilt_sha256": "b114dc02d771d173b6399d36d9d0e05294adbc5a242e2f0ceafac13ba408b08f",
+            "pin_names_rebuilt_bytes": false
+          },
+          "entity-intelligence-lookup": {
+            "pinned_release": "objects-b1e34e0183a1",
+            "pin_names_rebuilt_bytes": false
+          },
+          "entity-intelligence-shards-passport-graph": {
+            "pinned_release": "20261213T151951Z-f43356367430",
+            "rebuilt_sha256": "433d53a990992d3ef363c2794362f84f0324cee3ce918a7d32302d5a508a7e7a",
+            "pin_names_rebuilt_bytes": false
+          },
+          "people-organizations-read-model": {
+            "pinned_release": "20261225T103057Z-20c9cd81d3bc",
+            "rebuilt_sha256": "2ad43b2d582106e34d24dbcbe520adeb7cd20345dab3018103234660072d93ce",
+            "pin_names_rebuilt_bytes": false
+          },
+          "shared-meeting-read-model": {
+            "pinned_release": "20261211T153346Z-3fa3b2cb177e",
+            "rebuilt_sha256": "bfe9c6c30e0e62ea7d2534e6d2522e48a99a2960e4068aa033d30922bb426863",
+            "pin_names_rebuilt_bytes": false
+          }
+        },
+        "pull_request_checks": {
+          "failing_with_the_old_pins": [
+            "tools/build_agency_constellation_documents.mjs --check",
+            "tools/build_agency_entity_publication.mjs --check",
+            "tools/build_keyword_search_index.mjs --check"
+          ],
+          "failing_with_the_pins_the_owner_commands_advanced": []
+        },
+        "commit_check": {
+          "paths_the_check_reads_that_moved": [
+            "site/data/community_board_people.json",
+            "worker/src/data/passport_ei_graph.json"
+          ],
+          "before_the_owner_commands": {
+            "releases_not_pinned_at_rebuilt_bytes": [
+              "agency-constellation-lookup",
+              "community-board-constellation-lookup",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph",
+              "people-organizations-read-model",
+              "shared-meeting-read-model"
+            ],
+            "commit": "refused"
+          },
+          "owner_commands": {
+            "uploads_requested": [
+              {
+                "dataset_id": "community-board-constellation-lookup",
+                "files": 1,
+                "expected_previous_release": "20261213T151929Z-f4f02238e26f",
+                "observed_at": "2026-12-25"
+              },
+              {
+                "dataset_id": "district-activity",
+                "files": 1,
+                "expected_previous_release": "20261217T010138Z-17b10a9af69c",
+                "observed_at": "2026-12-16T21:22:06.498Z"
+              },
+              {
+                "dataset_id": "entity-intelligence-lookup",
+                "files": 1,
+                "expected_previous_release": "objects-b1e34e0183a1"
+              },
+              {
+                "dataset_id": "entity-intelligence-shards-passport-graph",
+                "files": 1,
+                "expected_previous_release": "20261213T151951Z-f43356367430",
+                "observed_at": "2026-12-19T11:59:45.428Z"
+              },
+              {
+                "dataset_id": "notice-context-lookup",
+                "files": 1,
+                "expected_previous_release": "20261213T152028Z-4a40b1883486",
+                "observed_at": "2026-12-25T09:32:10.729Z"
+              },
+              {
+                "dataset_id": "process-conformance-lookup",
+                "files": 1,
+                "expected_previous_release": "20261219T133045Z-a7e47efad993"
+              },
+              {
+                "dataset_id": "agency-constellation-lookup",
+                "files": 1,
+                "expected_previous_release": "20261225T125312Z-1b4ec7e6b029"
+              },
+              {
+                "dataset_id": "people-organizations-read-model",
+                "files": 1,
+                "expected_previous_release": "20261225T103057Z-20c9cd81d3bc",
+                "observed_at": "2026-12-10T22:55:11.776Z"
+              },
+              {
+                "dataset_id": "shared-meeting-read-model",
+                "files": 3,
+                "expected_previous_release": "20261211T153346Z-3fa3b2cb177e",
+                "observed_at": "2026-12-10T22:52:06.314Z"
+              }
+            ],
+            "held_release_step": "proposed",
+            "unpinned_inputs_of_derived_lookups": {
+              "before_the_held_release_step": [
+                "agency-constellation-lookup: site/data/entity_intelligence_lookup.json",
+                "agency-constellation-lookup: site/data/entity_intelligence_shards/passport_graph.json"
+              ],
+              "after_it": []
+            },
+            "retained_pin_step": "proposed",
+            "gaps": []
+          },
+          "after_the_owner_commands": {
+            "releases_not_pinned_at_rebuilt_bytes": [],
+            "commit": "allowed"
+          }
+        }
+      },
+      "community-board-committees": {
+        "delivers": [
+          "community-board-committees"
+        ],
+        "input": {
+          "committed": "2026-12-16T00:00:00.000Z",
+          "acquired": "2026-12-25T00:00:00.000Z",
+          "hours_between": 216,
+          "hard_maximum_age_hours": 1080
+        },
+        "releases_rebuilt_from_the_acquisition": {
+          "agency-constellation-lookup": {
+            "pinned_release": "20261225T125312Z-1b4ec7e6b029",
+            "pin_names_rebuilt_bytes": false
+          },
+          "agency-entity-publication": {
+            "pinned_release": "20261225T131950Z-d684033e3133",
+            "rebuilt_sha256": "9dc15a74c5e776ecf2c129006e85f14024f6d8aa17166d2546aed0736fb92145",
+            "pin_names_rebuilt_bytes": true
+          },
+          "community-board-constellation-lookup": {
+            "pinned_release": "20261213T151929Z-f4f02238e26f",
+            "rebuilt_sha256": "579275d6a12daf33cbd1b78d1b272b3e6ee0d69008f17d3203746bcf85d54362",
+            "pin_names_rebuilt_bytes": false
+          },
+          "entity-intelligence-lookup": {
+            "pinned_release": "objects-b1e34e0183a1",
+            "pin_names_rebuilt_bytes": false
+          },
+          "entity-intelligence-shards-passport-graph": {
+            "pinned_release": "20261213T151951Z-f43356367430",
+            "rebuilt_sha256": "433d53a990992d3ef363c2794362f84f0324cee3ce918a7d32302d5a508a7e7a",
+            "pin_names_rebuilt_bytes": false
+          },
+          "people-organizations-read-model": {
+            "pinned_release": "20261225T103057Z-20c9cd81d3bc",
+            "rebuilt_sha256": "6ec45c8bf699bc975f7b69b791a74272cccb4d66b91c4d6bacfdd012a029f759",
+            "pin_names_rebuilt_bytes": true
+          },
+          "shared-meeting-read-model": {
+            "pinned_release": "20261211T153346Z-3fa3b2cb177e",
+            "rebuilt_sha256": "bfe9c6c30e0e62ea7d2534e6d2522e48a99a2960e4068aa033d30922bb426863",
+            "pin_names_rebuilt_bytes": false
+          }
+        },
+        "pull_request_checks": {
+          "failing_with_the_old_pins": [
+            "tools/build_agency_constellation_documents.mjs --check",
+            "tools/build_agency_entity_publication.mjs --check",
+            "tools/build_keyword_search_index.mjs --check"
+          ],
+          "failing_with_the_pins_the_owner_commands_advanced": []
+        },
+        "commit_check": {
+          "paths_the_check_reads_that_moved": [
+            "site/data/non_council_outcome_sources/community_board_committees.json",
+            "worker/src/data/passport_ei_graph.json"
+          ],
+          "before_the_owner_commands": {
+            "releases_not_pinned_at_rebuilt_bytes": [
+              "agency-constellation-lookup",
+              "community-board-constellation-lookup",
+              "entity-intelligence-lookup",
+              "entity-intelligence-shards-passport-graph",
+              "shared-meeting-read-model"
+            ],
+            "commit": "refused"
+          },
+          "owner_commands": {
+            "uploads_requested": [
+              {
+                "dataset_id": "community-board-constellation-lookup",
+                "files": 1,
+                "expected_previous_release": "20261213T151929Z-f4f02238e26f",
+                "observed_at": "2026-12-16"
+              },
+              {
+                "dataset_id": "district-activity",
+                "files": 1,
+                "expected_previous_release": "20261217T010138Z-17b10a9af69c",
+                "observed_at": "2026-12-16T21:22:06.498Z"
+              },
+              {
+                "dataset_id": "entity-intelligence-lookup",
+                "files": 1,
+                "expected_previous_release": "objects-b1e34e0183a1"
+              },
+              {
+                "dataset_id": "entity-intelligence-shards-passport-graph",
+                "files": 1,
+                "expected_previous_release": "20261213T151951Z-f43356367430",
+                "observed_at": "2026-12-19T11:59:45.428Z"
+              },
+              {
+                "dataset_id": "notice-context-lookup",
+                "files": 1,
+                "expected_previous_release": "20261213T152028Z-4a40b1883486",
+                "observed_at": "2026-12-25T09:32:10.729Z"
+              },
+              {
+                "dataset_id": "process-conformance-lookup",
+                "files": 1,
+                "expected_previous_release": "20261219T133045Z-a7e47efad993"
+              },
+              {
+                "dataset_id": "agency-constellation-lookup",
+                "files": 1,
+                "expected_previous_release": "20261225T125312Z-1b4ec7e6b029"
+              },
+              {
+                "dataset_id": "shared-meeting-read-model",
+                "files": 3,
+                "expected_previous_release": "20261211T153346Z-3fa3b2cb177e",
+                "observed_at": "2026-12-10T22:52:06.314Z"
+              }
+            ],
+            "held_release_step": "proposed",
+            "unpinned_inputs_of_derived_lookups": {
+              "before_the_held_release_step": [
+                "agency-constellation-lookup: site/data/entity_intelligence_lookup.json",
+                "agency-constellation-lookup: site/data/entity_intelligence_shards/passport_graph.json"
+              ],
+              "after_it": []
+            },
+            "retained_pin_step": "proposed",
+            "gaps": []
+          },
+          "after_the_owner_commands": {
+            "releases_not_pinned_at_rebuilt_bytes": [],
+            "commit": "allowed"
+          }
+        }
       }
     }
   }

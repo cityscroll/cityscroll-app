@@ -12,6 +12,8 @@ import {
 } from "../src/lib/entity_intelligence_read_model.mjs";
 import { entityIntelligenceD1 } from "./helpers/entity_intelligence_d1.mjs";
 import { readKeywordSearchIndexFromShards } from "../../site/keyword_search_index_shards.mjs";
+import { parksMeetingsWindow } from "../../test/helpers/parks_meetings_window.mjs";
+import { parksRulesWindow } from "../../test/helpers/parks_rules_window.mjs";
 
 const SCHEMA = readFileSync(new URL("../migrations/0025_search_and_ocp_read_models.sql", import.meta.url), "utf8");
 const keyword = readKeywordSearchIndexFromShards(new URL(
@@ -99,7 +101,16 @@ test("production-like D1 keyword canary preserves exact-token evidence", async (
   try {
     const result = await searchKeywordFamilyFromD1(DB, "people", resolveKeywordQuery("Christopher Marte"));
     assert.equal(keyword.families.people.indexed_count, keyword.families.people.documents.length);
-    assert.equal(keyword.families.people.indexed_count, 1043);
+    // Council people and community board people are both indexed. The count
+    // follows the roster, which a refresh replaces, so it is read from the
+    // producers the index records and not pinned here.
+    const producers = keyword.families.people.coverage;
+    assert.deepEqual(producers.map((row) => row.state), ["matched", "matched"]);
+    assert.ok(producers.every((row) => row.indexed_count > 0));
+    assert.equal(
+      keyword.families.people.indexed_count,
+      producers.reduce((sum, row) => sum + row.indexed_count, 0),
+    );
     assert.equal(result.family.indexed_count, keyword.families.people.indexed_count);
     assert.equal(result.matches.length, 1);
     assert.equal(result.matches[0].object_ref, "person:7801");
@@ -161,7 +172,11 @@ test("production-like D1 entity-intelligence canary returns the Parks keyed doss
     assert.equal(view.ok, true);
     assert.equal(view.serve, "materialization");
     assert.equal(view.root.ref, "agency:id:parks-and-recreation");
-    assert.ok(view.metrics.domains_matched >= 3);
+    // Money and land always match; rules and meetings follow their snapshots.
+    assert.ok(
+      view.metrics.domains_matched
+        >= 2 + Number(parksRulesWindow().present) + Number(parksMeetingsWindow().present),
+    );
     assert.equal(view.domains.money.status, "matched");
     assert.equal(view.domains.people.status, "empty");
   } finally {

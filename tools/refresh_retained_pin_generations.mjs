@@ -9,6 +9,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { vintageFrom } from "./first_class_refresh.mjs";
+import { HELD_RELEASE_DATASETS } from "./lib/held_input_release.mjs";
 import {
   DISTRICT_ACTIVITY_PIN_DATASET,
   RETAINED_DERIVED_PINNED_INPUTS,
@@ -348,10 +349,15 @@ function withoutOnlyFlag(argv) {
   return { only, rest };
 }
 
+// A release built from a held input is selectable by id too. Its row says
+// where its recorded age is read; district activity is one of them.
 function selectPinDatasets(only) {
   const selected = [];
-  for (const row of [DISTRICT_ACTIVITY_PIN_DATASET, ...RETAINED_PIN_DATASETS]) {
-    if (only.has(row.dataset_id)) selected.push(row);
+  const seen = new Set();
+  for (const row of [...HELD_RELEASE_DATASETS, DISTRICT_ACTIVITY_PIN_DATASET, ...RETAINED_PIN_DATASETS]) {
+    if (!only.has(row.dataset_id) || seen.has(row.dataset_id)) continue;
+    seen.add(row.dataset_id);
+    selected.push(row);
   }
   return selected;
 }
@@ -367,15 +373,17 @@ function readVintageField(root, rel, field) {
 }
 
 // District activity has no first-class artifact row, so its recorded age is the
-// built_at on the file the warehouse just rebuilt. Pass that age in only when
-// every selected dataset carries one. The two roots are the same checkout in
-// the data pull request; prefer the worktree copy when they differ.
-function vintageOverrides(datasets, sourceRoot, worktree) {
+// built_at on the file the warehouse just rebuilt. A release built from a held
+// input names the file and field its age is read from. Pass that age in only
+// when every selected dataset carries one. The two roots are the same checkout
+// in the data pull request; prefer the worktree copy when they differ.
+export function vintageOverrides(datasets, sourceRoot, worktree) {
   const pairs = [];
   for (const dataset of datasets) {
     if (!dataset.vintage_field || !dataset.artifact_id) return null;
-    const value = readVintageField(worktree, dataset.path, dataset.vintage_field)
-      || readVintageField(sourceRoot, dataset.path, dataset.vintage_field);
+    const rel = dataset.vintage_path || dataset.path;
+    const value = readVintageField(worktree, rel, dataset.vintage_field)
+      || readVintageField(sourceRoot, rel, dataset.vintage_field);
     if (!value) return null;
     pairs.push([dataset.artifact_id, value]);
   }

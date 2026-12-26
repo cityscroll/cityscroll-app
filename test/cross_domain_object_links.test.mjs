@@ -11,6 +11,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
+import { parksMeetingsWindow } from "./helpers/parks_meetings_window.mjs";
 import { parksRulesWindow } from "./helpers/parks_rules_window.mjs";
 
 import {
@@ -602,8 +603,9 @@ describe("entity intelligence view — Parks multi-domain", () => {
     assert.equal(hit.domains.money.status, "matched");
     assert.ok(hit.domains.money.count >= 1);
     const parksRules = parksRulesWindow();
+    const parksMeetings = parksMeetingsWindow();
     assert.equal(hit.domains.rules.status, parksRules.status);
-    assert.equal(hit.domains.meetings.status, "matched");
+    assert.equal(hit.domains.meetings.status, parksMeetings.status);
     if (parksRules.present) {
       assert.ok(hit.domains.rules.count >= 1);
       assert.ok(
@@ -614,11 +616,16 @@ describe("entity intelligence view — Parks multi-domain", () => {
       assert.equal(hit.domains.rules.count, 0);
       assert.ok(!(hit.links || []).some((l) => l.type === "issued_rule"));
     }
-    assert.ok(hit.domains.meetings.count >= 1);
-    assert.ok(
-      (hit.links || []).some((l) => l.type === "hosts_meeting" && l.provenance?.source_record_id),
-      "Parks hosts_meeting edges carry provenance",
-    );
+    if (parksMeetings.present) {
+      assert.ok(hit.domains.meetings.count >= 1);
+      assert.ok(
+        (hit.links || []).some((l) => l.type === "hosts_meeting" && l.provenance?.source_record_id),
+        "Parks hosts_meeting edges carry provenance",
+      );
+    } else {
+      assert.equal(hit.domains.meetings.count, 0);
+      assert.ok(!(hit.links || []).some((l) => l.type === "hosts_meeting"));
+    }
     assert.ok(hit.metrics.join_key_link_count > 0);
     assert.ok(!(hit.links || []).some((link) => /FIX\d|FIXZAP|FIXTURE/.test(JSON.stringify(link))));
 
@@ -687,7 +694,11 @@ describe("entity intelligence view — Parks multi-domain", () => {
     assert.equal(fromIndex.ok, true);
     assert.equal(fromIndex.serve, "warehouse_index");
     assert.equal(fromIndex.root.ref, "agency:id:parks-and-recreation");
-    assert.ok(fromIndex.metrics.domains_matched >= 3);
+    // Money and land always match; rules and meetings follow their snapshots.
+    assert.ok(
+      fromIndex.metrics.domains_matched
+        >= 2 + Number(parksRulesWindow().present) + Number(parksMeetingsWindow().present),
+    );
 
     // Vendor payment chain: award named_vendor + payment paid_to_vendor share stem
     const vendorHit = lookupFromIndex(indexDoc, {
@@ -712,7 +723,7 @@ describe("entity intelligence view — Parks multi-domain", () => {
     assert.equal(parks.domains.money.status, "matched");
     assert.equal(parks.domains.land.status, "matched");
     assert.equal(parks.domains.rules.status, parksRulesWindow().status);
-    assert.equal(parks.domains.meetings.status, "matched");
+    assert.equal(parks.domains.meetings.status, parksMeetingsWindow().status);
     assert.ok(parks.links[0].provenance.source_record_id);
 
     const exactTypes = new Set([

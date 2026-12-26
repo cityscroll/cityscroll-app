@@ -5,7 +5,10 @@
 // pinned at the bytes rebuilt from that input. Pull request checks rebuild
 // those releases from the committed input and compare them with the pins.
 import {
+  DISTRICT_ACTIVITY_PIN_DATASET,
   LAND_BUILDERS,
+  LOOKUP_TAIL_PIN,
+  ORG_ENTITY_GEO_PIN,
   PUBLISHED_SOURCE_ARTIFACT_IDS,
   PUBLISHED_SOURCE_OWNER,
   RETAINED_PIN_ARTIFACT_IDS,
@@ -14,15 +17,144 @@ import {
 } from "./linked_release_generation.mjs";
 
 export const HELD_INPUT_OWNER = "tools/release_held_inputs.mjs";
+
+const BOARD_RELEASES = Object.freeze([
+  "community-board-constellation-lookup",
+  "people-organizations-read-model",
+  "shared-meeting-read-model",
+]);
+const DOMAIN_RELEASES = Object.freeze(["district-activity", "process-conformance-lookup"]);
+
+// One row per withheld input the warehouse data pull request delivers, with
+// every pinned release built from it.
 export const HELD_INPUT_RELEASES = Object.freeze([
+  Object.freeze({
+    artifact_id: "community-board-committees",
+    path: "site/data/non_council_outcome_sources/community_board_committees.json",
+    releases: BOARD_RELEASES,
+  }),
+  Object.freeze({
+    artifact_id: "community-board-people",
+    path: "site/data/community_board_people.json",
+    releases: BOARD_RELEASES,
+  }),
   Object.freeze({
     artifact_id: "contracts-open",
     path: "site/data/money_default_open.json",
     releases: Object.freeze(["agency-constellation-lookup"]),
   }),
+  Object.freeze({
+    artifact_id: "contracts-resident-snapshot",
+    path: "site/data/money_resident_snapshot.json",
+    releases: Object.freeze(["notice-context-lookup"]),
+  }),
+  Object.freeze({
+    artifact_id: "meetings-domain",
+    path: "site/data/meetings_domain_observations.json",
+    releases: DOMAIN_RELEASES,
+  }),
+  Object.freeze({
+    artifact_id: "rules-domain",
+    path: "site/data/rules_domain_observations.json",
+    releases: DOMAIN_RELEASES,
+  }),
+  Object.freeze({
+    artifact_id: "staffing-hires",
+    path: "site/data/staffing_default_hires.json",
+    releases: Object.freeze(["people-organizations-read-model", "shared-meeting-read-model"]),
+  }),
+]);
+
+// The entity intelligence lookup and its passport graph, and the two releases
+// built from them in turn: the agency constellation, and the agency entity
+// publication built from that constellation.
+const ENTITY_RELEASES = Object.freeze([
+  "agency-constellation-lookup",
+  "agency-entity-publication",
+  "entity-intelligence-lookup",
+  "entity-intelligence-shards-passport-graph",
+]);
+
+// Tracked files the warehouse data pull request commits that the hosted
+// refresh does not list as withheld inputs, with the pinned releases built
+// from them. The entity intelligence step reads the three domain snapshots
+// and writes the lookup. The same step rewrites the tracked passport graph
+// whenever the procurement vintage moves. Pull request checks rebuild agency
+// pages, the search index and the agency entity publication from these
+// releases, so a commit that carries one of these files ahead of a release
+// fails them.
+export const REBUILT_INPUT_RELEASES = Object.freeze([
+  Object.freeze({ path: "site/data/meetings_domain_observations.json", releases: ENTITY_RELEASES }),
+  Object.freeze({ path: "site/data/people_domain_observations.json", releases: ENTITY_RELEASES }),
+  Object.freeze({ path: "site/data/rules_domain_observations.json", releases: ENTITY_RELEASES }),
+  Object.freeze({ path: "worker/src/data/passport_ei_graph.json", releases: ENTITY_RELEASES }),
+]);
+
+// Every path the commit check reads, with the releases each one owes.
+export const COMMIT_CHECK_ROWS = Object.freeze([...HELD_INPUT_RELEASES, ...REBUILT_INPUT_RELEASES]);
+
+// Releases the commit check reads that the retained pin step does not
+// publish. The owner command publishes each one from the rebuilt tree and
+// advances its pin row, through the same publisher and under the same rules
+// as that step. `vintage_field` names the recorded source age the release is
+// published with. It is read from the release itself, or from `vintage_path`
+// when the release carries no dated field of its own: the board constellation
+// is dated by its minutes scorecard, not by the rosters it is rebuilt from.
+export const HELD_RELEASE_DATASETS = Object.freeze([
+  Object.freeze({
+    dataset_id: "agency-entity-publication",
+    artifact_id: "agency-entity-publication",
+    pin: LOOKUP_TAIL_PIN,
+    path: "site/data/agency_entity_publication.json",
+    vintage_field: "generated_at",
+  }),
+  Object.freeze({
+    dataset_id: "community-board-constellation-lookup",
+    artifact_id: "community-board-constellation-lookup",
+    pin: LOOKUP_TAIL_PIN,
+    path: "site/data/community_board_constellation_lookup.json",
+    vintage_path: "site/data/community_board_people.json",
+    vintage_field: "observed_on",
+  }),
+  DISTRICT_ACTIVITY_PIN_DATASET,
+  Object.freeze({
+    dataset_id: "entity-intelligence-lookup",
+    artifact_id: "entity-intelligence-lookup",
+    pin: ORG_ENTITY_GEO_PIN,
+    path: "site/data/entity_intelligence_lookup.json",
+    vintage_field: "generated_at",
+  }),
+  Object.freeze({
+    dataset_id: "entity-intelligence-shards-passport-graph",
+    artifact_id: "entity-intelligence-shards-passport-graph",
+    pin: LOOKUP_TAIL_PIN,
+    path: "site/data/entity_intelligence_shards/passport_graph.json",
+    vintage_field: "generated_at",
+  }),
+  Object.freeze({
+    dataset_id: "notice-context-lookup",
+    artifact_id: "notice-context-lookup",
+    pin: LOOKUP_TAIL_PIN,
+    path: "site/data/notice_context_lookup.json",
+    vintage_field: "source_generated_at",
+  }),
+  Object.freeze({
+    dataset_id: "process-conformance-lookup",
+    artifact_id: "process-conformance-lookup",
+    pin: LOOKUP_TAIL_PIN,
+    path: "site/data/process_conformance_lookup.json",
+    vintage_field: "as_of",
+  }),
 ]);
 
 const LAND_OWNER = "tools/refresh_linked_land_generation.mjs";
+
+// A schedule that only mentions an input in a comment does not acquire it.
+// The installed schedules are shell and Python, so a comment is a line that
+// starts with `#`.
+function withoutComments(scheduledText) {
+  return scheduledText.replace(/^[ \t]*#.*$/gm, "");
+}
 
 // The warehouse publisher selects a dataset for the shared refresh command by
 // id, so its acquisition script is never spelled out in the schedule. The id
@@ -81,13 +213,15 @@ function heldInputRow(input, artifact, { scheduledCommands, scheduledText, produ
  * schedule acquires is withheld on every run and delivered by none, so it
  * ages without a failure anywhere. An input is scheduled when those schedules
  * name its acquisition command, select it by id, or run an owner command
- * that names it. Rows keep the order of the withheld inputs they were given.
+ * that names it, outside a comment. Rows keep the order of the withheld
+ * inputs they were given.
  */
 export function classifyHeldInputs({ artifacts, heldInputs, scheduledText, producerIds = [] }) {
   const byId = new Map(artifacts.map((artifact) => [artifact.id, artifact]));
+  const running = withoutComments(scheduledText);
   const context = {
-    scheduledCommands: scheduledCommandKeys(artifacts, scheduledText),
-    scheduledText,
+    scheduledCommands: scheduledCommandKeys(artifacts, running),
+    scheduledText: running,
     produced: new Set(producerIds),
   };
   const rows = [];

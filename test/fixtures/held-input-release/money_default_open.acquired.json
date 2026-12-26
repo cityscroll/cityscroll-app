@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "delivery_tier": "inline-at-build",
-  "generated_at": "2026-12-25T02:50:04.600Z",
-  "open_as_of": "2026-12-25",
+  "generated_at": "2026-12-26T15:32:04.474Z",
+  "open_as_of": "2026-12-26",
   "source": {
     "name": "City Record Online",
     "dataset": "dg92-zbpx",
@@ -10,7 +10,7 @@
   },
   "query": {
     "$select": "request_id,start_date,agency_name,type_of_notice_description,category_description,short_title,pin,contract_amount,vendor_name,due_date,selection_method_description",
-    "$where": "type_of_notice_description='Solicitation' AND due_date > '2026-12-25'",
+    "$where": "type_of_notice_description='Solicitation' AND due_date > '2026-12-26'",
     "$order": "due_date ASC",
     "$limit": "40",
     "note": "Default Money tab acquisition: open solicitations, all agencies, no keyword/method. Resident reads filter the committed snapshot."
@@ -75,25 +75,6 @@
       }
     },
     {
-      "request_id": "20261006017",
-      "start_date": "2026-10-13T00:00:00.000",
-      "agency_name": "Citywide Administrative Services",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Goods",
-      "short_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
-      "pin": "85727B0029",
-      "due_date": "2026-12-29T10:30:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
-      "display_title": "Bid Extension: Stump Grinder - PARKS",
-      "identifiers": {
-        "pin": "85727B0029",
-        "epin": "85727B0029-2700014",
-        "contract_id": null,
-        "request_id": "20261006017"
-      }
-    },
-    {
       "request_id": "20261201016",
       "start_date": "2026-12-07T00:00:00.000",
       "agency_name": "Parks and Recreation",
@@ -129,6 +110,25 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261201015"
+      }
+    },
+    {
+      "request_id": "20261006017",
+      "start_date": "2026-10-13T00:00:00.000",
+      "agency_name": "Citywide Administrative Services",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods",
+      "short_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
+      "pin": "85727B0029",
+      "due_date": "2026-12-29T10:30:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: 85727B0029-2700014 - Stump Grinder - PARKS",
+      "display_title": "Bid Extension: Stump Grinder - PARKS",
+      "identifiers": {
+        "pin": "85727B0029",
+        "epin": "85727B0029-2700014",
+        "contract_id": null,
+        "request_id": "20261006017"
       }
     },
     {
@@ -341,25 +341,6 @@
       }
     },
     {
-      "request_id": "20261013013",
-      "start_date": "2026-10-21T00:00:00.000",
-      "agency_name": "NYC Health + Hospitals",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Bid Extension: 22202201- NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
-      "pin": "22202201- ENY- ADA-",
-      "due_date": "2027-01-05T11:00:00.000",
-      "selection_method_description": "Competitive Sealed Bids",
-      "raw_title": "Bid Extension: 22202201- NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
-      "display_title": "Bid Extension: NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
-      "identifiers": {
-        "pin": "22202201- ENY- ADA-",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261013013"
-      }
-    },
-    {
       "request_id": "20260917021",
       "start_date": "2026-09-24T00:00:00.000",
       "agency_name": "NYC Health + Hospitals",
@@ -376,6 +357,25 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20260917021"
+      }
+    },
+    {
+      "request_id": "20261013013",
+      "start_date": "2026-10-21T00:00:00.000",
+      "agency_name": "NYC Health + Hospitals",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction/Construction Services",
+      "short_title": "Bid Extension: 22202201- NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
+      "pin": "22202201- ENY- ADA-",
+      "due_date": "2027-01-05T11:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: 22202201- NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
+      "display_title": "Bid Extension: NYC H+H - Gotham/ East New York - ADA Restroom, Office Storage and Lounge Renovation",
+      "identifiers": {
+        "pin": "22202201- ENY- ADA-",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261013013"
       }
     },
     {
@@ -455,25 +455,6 @@
       }
     },
     {
-      "request_id": "20261116018",
-      "start_date": "2026-11-23T00:00:00.000",
-      "agency_name": "Transportation",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction Related Services",
-      "short_title": "REI SRVS CONNECT WITH REHAB UNION TURNPIKE BRIDGE OVR CROSS ISLAND PKWY, QUEENS",
-      "pin": "84127P0006",
-      "due_date": "2027-01-06T14:00:00.000",
-      "selection_method_description": "Competitive Sealed Proposals",
-      "raw_title": "REI SRVS CONNECT WITH REHAB UNION TURNPIKE BRIDGE OVR CROSS ISLAND PKWY, QUEENS",
-      "display_title": "Rei Srvs Connect with Rehab Union Turnpike Bridge Ovr Cross Island Pkwy, Queens",
-      "identifiers": {
-        "pin": "84127P0006",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261116018"
-      }
-    },
-    {
       "request_id": "20261021030",
       "start_date": "2026-10-28T00:00:00.000",
       "agency_name": "Citywide Administrative Services",
@@ -512,6 +493,25 @@
       }
     },
     {
+      "request_id": "20261116018",
+      "start_date": "2026-11-23T00:00:00.000",
+      "agency_name": "Transportation",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Construction Related Services",
+      "short_title": "REI SRVS CONNECT WITH REHAB UNION TURNPIKE BRIDGE OVR CROSS ISLAND PKWY, QUEENS",
+      "pin": "84127P0006",
+      "due_date": "2027-01-06T14:00:00.000",
+      "selection_method_description": "Competitive Sealed Proposals",
+      "raw_title": "REI SRVS CONNECT WITH REHAB UNION TURNPIKE BRIDGE OVR CROSS ISLAND PKWY, QUEENS",
+      "display_title": "Rei Srvs Connect with Rehab Union Turnpike Bridge Ovr Cross Island Pkwy, Queens",
+      "identifiers": {
+        "pin": "84127P0006",
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261116018"
+      }
+    },
+    {
       "request_id": "20260421016",
       "start_date": "2026-04-28T00:00:00.000",
       "agency_name": "Citywide Administrative Services",
@@ -528,6 +528,24 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20260421016"
+      }
+    },
+    {
+      "request_id": "20261113002",
+      "start_date": "2026-11-24T00:00:00.000",
+      "agency_name": "Housing Authority",
+      "type_of_notice_description": "Solicitation",
+      "category_description": "Goods and Services",
+      "short_title": "Bid Extension: Bid Extension and RFQ Amendment SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
+      "due_date": "2027-01-07T10:00:00.000",
+      "selection_method_description": "Competitive Sealed Bids",
+      "raw_title": "Bid Extension: Bid Extension and RFQ Amendment SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
+      "display_title": "Bid Extension: Bid Extension and RFQ Amendment SMD_Services_IDIQ Contract for Mold Remediation at Various NYCHA Developments, Citywide",
+      "identifiers": {
+        "pin": null,
+        "epin": null,
+        "contract_id": null,
+        "request_id": "20261113002"
       }
     },
     {
@@ -756,25 +774,6 @@
         "epin": null,
         "contract_id": null,
         "request_id": "20261120020"
-      }
-    },
-    {
-      "request_id": "20261112006",
-      "start_date": "2026-11-19T00:00:00.000",
-      "agency_name": "City University",
-      "type_of_notice_description": "Solicitation",
-      "category_description": "Construction/Construction Services",
-      "short_title": "Hunter College - West Building Lower Roofs Replacement",
-      "pin": "HC-CUCF-20-26",
-      "due_date": "2027-01-11T23:59:00.000",
-      "selection_method_description": "Public Bid",
-      "raw_title": "Hunter College - West Building Lower Roofs Replacement",
-      "display_title": "Hunter College - West Building Lower Roofs Replacement",
-      "identifiers": {
-        "pin": "HC-CUCF-20-26",
-        "epin": null,
-        "contract_id": null,
-        "request_id": "20261112006"
       }
     }
   ]

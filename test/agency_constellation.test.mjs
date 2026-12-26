@@ -39,6 +39,7 @@ import { detectNodePageCruft } from "../site/civic_document_chrome.mjs";
 import { renderEdgeProvenanceInspector } from "../site/graph_edge_provenance.mjs";
 import { buildAgencyObligationsLookup } from "../site/agency_obligations.mjs";
 import * as CrolScope from "../site/scope_v0.mjs";
+import { parksMeetingsWindow } from "./helpers/parks_meetings_window.mjs";
 import { parksRulesWindow } from "./helpers/parks_rules_window.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -247,7 +248,7 @@ test("Parks constellation spans contracts, meetings, rules, obligations, and sta
   assert.equal(byId.contracts.status, "matched");
   assert.ok(byId.contracts.count >= 1);
   assert.ok(byId.contracts.items.length >= 1);
-  assert.equal(byId.meetings.status, "matched");
+  assert.equal(byId.meetings.status, parksMeetingsWindow().status);
   const parksRules = parksRulesWindow();
   assert.equal(byId.rules.status, parksRules.status);
   assert.equal(byId.obligations.status, "matched");
@@ -504,7 +505,11 @@ test("rendered document is a parcel-shaped civic object with ER basis stamp", ()
   assert.doesNotMatch(html, /data-agency-constellation-category=/);
   const deferred = renderAgencyConstellationDeferredFragment(view);
   assert.match(deferred, /data-agency-constellation-category="contracts"/);
-  assert.match(deferred, /data-agency-constellation-category="meetings"/);
+  if (parksMeetingsWindow().present) {
+    assert.match(deferred, /data-agency-constellation-category="meetings"/);
+  } else {
+    assert.doesNotMatch(deferred, /data-agency-constellation-category="meetings"/);
+  }
   const parksRules = parksRulesWindow();
   if (parksRules.present) {
     assert.match(deferred, /data-agency-constellation-category="rules"/);
