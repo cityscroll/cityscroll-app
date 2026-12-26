@@ -331,7 +331,16 @@ test("People uses its complete production provider for worker recall and coverag
     indexed_count: KEYWORD_INDEX.families.people.indexed_count,
   });
   assert.equal(KEYWORD_INDEX.families.people.documents.length, KEYWORD_INDEX.families.people.indexed_count);
-  assert.equal(KEYWORD_INDEX.families.people.indexed_count, 1043);
+  // Council people and community board people are both indexed. The count
+  // follows the roster, which a refresh replaces, so it is read from the
+  // producers the index records and not pinned here.
+  const producers = KEYWORD_INDEX.families.people.coverage;
+  assert.deepEqual(producers.map((row) => row.state), ["matched", "matched"]);
+  assert.ok(producers.every((row) => row.indexed_count > 0));
+  assert.equal(
+    KEYWORD_INDEX.families.people.indexed_count,
+    producers.reduce((sum, row) => sum + row.indexed_count, 0),
+  );
 
   const peopleCoverage = buildUniversalSearchCoverageView(body.coverage).lenses
     .find((lens) => lens.lens === "people");

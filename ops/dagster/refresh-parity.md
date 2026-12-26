@@ -152,22 +152,22 @@ Schedule frequency is the opportunity to run, not a replacement for cadence.
 | `community-board-geography` | H; the `cohort_civic_publish` step before its offer | 720 / 17520 | R2 |
 | `address-geography-refresh` | H | 24 / 336 | R2 |
 | `community-board-meetings` | H, M | 24 / 168 | R2 |
-| `community-board-people` | H | 168 / 1080 | Git |
-| `community-board-committees` | H | 168 / 1080 | Git |
+| `community-board-people` | H (withheld), G | 168 / 1080 | Git |
+| `community-board-committees` | H (withheld), G | 168 / 1080 | Git |
 | `land-default` | L, G | 24 / 168 | Git + pin |
 | `land-upcoming-hearings` | H | 24 / 168 | Git |
 | `meeting-notices` | H | 24 / 168 | Git |
 | `upcoming-council-meetings` | M acquisition, G | 24 / 168 | Git |
 | `meeting-outcomes` | H, M | 24 / 168 | Git |
-| `meetings-domain` | H | 24 / 168 | Git |
-| `contracts-open` | H | 24 / 36 | Git |
+| `meetings-domain` | H (withheld), G | 24 / 168 | Git |
+| `contracts-open` | H (withheld), G | 24 / 36 | Git |
 | `contracts-open-population` | H | 24 / 36 | Git |
 | `open-notice-document-listings` | None → D | 24 / 36 | R2 |
 | `open-procurement-documents` | None → D | 24 / 72 | R2 |
 | `contracts-nycha-awarded-contracts` | H, P | 24 / 720 | R2 |
 | `contracts-award-links` | P | 24 / 36 | Group |
 | `contracts-agency-filter` | H | 24 / 36 | Git |
-| `contracts-resident-snapshot` | H | 24 / 720 | Git |
+| `contracts-resident-snapshot` | H (withheld), G | 24 / 720 | Git |
 | `contracts-procurement-rows` | P | 24 / 720 | Group |
 | `contracts-procurement-query` | P | 24 / 720 | Group |
 | `ocp-awards` | P, S | 24 / 720 | R2 |
@@ -180,7 +180,7 @@ Schedule frequency is the opportunity to run, not a replacement for cadence.
 | `rules-semantic-lane` | H | 24 / 168 | Git |
 | `bsa-calendar` | G | 24 / 168 | Git |
 | `shared-meetings` | H | 24 / 168 | R2 |
-| `staffing-hires` | H | 24 / 168 | Git |
+| `staffing-hires` | H (withheld), G | 24 / 168 | Git |
 | `staffing-exams` | H | 24 / 168 | R2 |
 | `zap-projects` | H, L, S | 24 / 168 | R2 |
 | `zap-bbl` | H, L, S | 24 / 720 | R2 |
@@ -244,7 +244,7 @@ rebuilds. The hosted rail excludes procurement group commands even here.
 | `build_primary_documents.mjs` | H, D (scratch) | Git + R2 |
 | `build_keyword_search_index.mjs` | H | Git |
 | `build_agency_source_identity_snapshot.mjs` | H, E | Git |
-| `build_process_conformance.mjs` | H | R2 |
+| `build_process_conformance.mjs` | H, G | R2 |
 | `build_analytical_performance_evidence.mjs` | H via registered contracts, D | R2 |
 | `build_shared_procurement_read_model.mjs` | P | Group |
 | `build_procurement_evidence.mjs` | H, P | Git + R2 |
@@ -252,17 +252,17 @@ rebuilds. The hosted rail excludes procurement group commands even here.
 | `build_district_activity.mjs` | H, G | Git + R2 |
 | `build_worker_route_read_models.mjs` | H | [Worker deployment](../../.github/workflows/deploy-worker.yml) |
 | `build_near_you_pages.mjs` | H | Git |
-| `build_community_board_constellation_documents.mjs` | H | Git + R2 |
+| `build_community_board_constellation_documents.mjs` | H, G | Git + R2 |
 | `build_land_project_map_points.mjs` | H, L | Git |
 | `build_remote_mcp_evidence.mjs` | H | Git |
 | `build_land_authority_summary.mjs` | H, L | Git |
-| `build_rules_meetings_domain_observations.mjs` | H | Git |
-| `build_entity_intelligence.mjs` | H, E | R2 |
+| `build_rules_meetings_domain_observations.mjs` | H, G | Git |
+| `build_entity_intelligence.mjs` | H, E, G | R2 |
 | `build_project_agency_vendor_evidence.mjs` | H, E | Git + R2 |
-| `build_money_resident_snapshot.mjs` | H | Git |
+| `build_money_resident_snapshot.mjs` | H, G | Git |
 | `build_source_health_observations.mjs` | H, D (scratch) | Git |
 | `build_money_award_links.mjs` | P | Group |
-| `build_notice_context_lookup.mjs` | H | R2 |
+| `build_notice_context_lookup.mjs` | H, G | R2 |
 | `build_property_resident_snapshot.mjs` | H | R2 |
 | `build_rules_semantic_lane.mjs` | H | Git |
 | `build_exam_documents.mjs` | H | Git |
@@ -288,7 +288,7 @@ and address acquisition remain subject to the first-class due list.
 | `ceqr-milestone-reconciliation` | H | Git |
 | `procurement-crosswalk` | H | R2 |
 | `pin-family-review` | H | Git |
-| `entity-intelligence` | H, E | R2 |
+| `entity-intelligence` | H, E, G | R2 |
 | `rules-semantic` | H | Git |
 | `legislative-matters` | H | Git + R2 |
 | `board-land-positions` | H | Git |
@@ -298,7 +298,7 @@ and address acquisition remain subject to the first-class due list.
 | `council-land-links` | H | Git |
 | `property-cohort` | H | Git |
 | `derived-json-build-boundary` | H | Git + R2 |
-| `agency-entity-records` | H | Git + R2 |
+| `agency-entity-records` | H, G | Git + R2 |
 | `full-board-meetings` | H | Git |
 | `procurement-evidence` | H, P | Git + R2 |
 | `source-health-observations` | H | Git |
@@ -349,19 +349,19 @@ with tracked boundary files and a separate R2 overlay.
 | --- | --- | --- |
 | procurement | P, H derivations | Group + R2 projections |
 | money | H | Git |
-| notice-context | H | R2 |
+| notice-context | H, G | R2 |
 | property | H | R2 |
 | following | H | Git |
 | following-page | H | Git |
 | data-health-page | H | Git |
 | exam-documents | H | Git |
-| process-conformance | H | R2 |
+| process-conformance | H, G | R2 |
 | agency-lifecycle | H | Git |
 | agency-constellation | H | Git + R2 |
 | agency-documents | H | Git + site build |
 | community-board-geography | H | Git + R2 |
 | board-neighborhood-refresh | H | Git |
-| community-board-constellation | H | Git + R2 |
+| community-board-constellation | H, G | Git + R2 |
 | community-board-activity-lookup | H | R2 |
 | community-board-district-projects | H | Git |
 | primary-documents | H | Git + R2 |
@@ -386,6 +386,10 @@ publication opportunity.
 - City Record PIN-chain lookup twins for the site and Worker.
 - Agency procurement history, its Checkbook acquisition receipt, procurement
   evidence capabilities, and source-health observations.
+- The inputs the hosted rail withholds because a pinned release is built from
+  them: open contracts with the resident money snapshot, the meetings and
+  rules snapshots, staffing hires, and the community board rosters and
+  committees.
 
 The existing due runner owns acquisition and build order. Council's dependent
 builders preserve the pinned shared meeting model used by the required search
@@ -395,6 +399,8 @@ uses the existing run-history format and retains earlier dated branch receipts
 separately from the hosted refresh's ledger.
 
 The hosted rail also retains every artifact whose bytes are in a release pin, plus any artifact that shares that command. The catalog step acquires `oath-trial-calendar` and individually served SBS releases. The organization and geography cohort acquires SBS while its head serves the list. The evening warehouse delivery verifies and adopts the newer SBS release in the build pin. The evening warehouse step publishes the other retained generations from the checkout, and it does not add a network read: `address-geography-refresh`, `agency-constellation`, `community-board-budget-register`, `community-board-geography`, `meeting-notices`, `official-cfb-influence`, `people-organizations`, `person-hub`, `property-domain`, `property-resident`, `shared-meetings`, and `staffing-exams`. Staffing exams, the property pair, and meeting notices are the 168-hour cases. A moved dependency, an upload failure, or a mismatched digest keeps that dataset's prior generation and leaves every other pin row in place. The release age is the vintage already stored on the artifact. Land defaults are not in that list.
+
+**H (withheld)** marks an input the hosted rail acquires and puts back on every run: a pinned release is built from it, and that rail cannot publish one. This step acquires each of them instead, before the committed read-model rebuild. One acquisition that does not complete puts its own files back and leaves the others staged. The rebuild then rebuilds every release from the staged inputs. The retained pin step publishes the people and organizations model, the shared meeting model and the agency constellation. A second owner command, `tools/release_held_inputs.mjs --propose`, publishes the releases that step does not own: the board constellation, district activity, the notice context, process conformance, the entity intelligence lookup, its passport graph and the agency entity publication. It uses the same publisher under the same rules, and reads each release's recorded age from the rebuilt file. The last three are not built from a withheld input alone: the rebuild's entity intelligence step reads the domain snapshots and rewrites the tracked `worker/src/data/passport_ei_graph.json` whenever the procurement vintage moves, and agency pages, the search index and the agency entity publication are rebuilt from them. The same command with `--check` then refuses the commit while any staged held input, or that tracked graph, has a release whose pin does not name the rebuilt bytes. The meetings acquisition reads City Record once and writes the rules snapshot beside the meetings one, so both travel together.
 
 `official-roll-call-session` is acquired earlier on the warehouse credential path. A rejected `LEGISTAR_API_TOKEN` records that credential unavailable and leaves the previous tranche in place. The pin step runs after the committed read-model rebuild and publishes the person-votes lookup that acquisition or the rebuild wrote, preferring the refreshed worktree copy over any prior hydrated copy in the shared checkout. It does not open its own network read. A missing lookup keeps the prior release.
 

@@ -1,0 +1,580 @@
+{
+  "schema_version": 1,
+  "delivery_tier": "inline-at-build",
+  "generated_at": "2026-12-25T04:00:20.488Z",
+  "source": {
+    "name": "City Record Online — Changes in Personnel (APPOINTED)",
+    "dataset": "dg92-zbpx",
+    "url": "https://data.cityofnewyork.us/d/dg92-zbpx"
+  },
+  "query": {
+    "$select": "request_id,start_date,agency_name,short_title,additional_description_1",
+    "$where": "section_name='Changes in Personnel' AND short_title='APPOINTED'",
+    "$order": "start_date DESC, request_id DESC",
+    "$limit": "80",
+    "note": "Staffing appointments materialized for resident keyword and agency filtering."
+  },
+  "count": 80,
+  "notices": [
+    {
+      "request_id": "1007292",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 60421; Reason For Change: APPOINTED; Salary: 58843.00; Employee Name: MURRAY,DANTE L."
+    },
+    {
+      "request_id": "1007289",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF SANITATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 05045; Reason For Change: APPOINTED; Salary: 140000.00; Employee Name: TOBIAS,LEV J."
+    },
+    {
+      "request_id": "1007287",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56058; Reason For Change: APPOINTED; Salary: 62868.00; Employee Name: GINSBERG,DARIAN N."
+    },
+    {
+      "request_id": "1007278",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 60421; Reason For Change: APPOINTED; Salary: 58843.00; Employee Name: HAWKINS,RAYMOND J."
+    },
+    {
+      "request_id": "1007274",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 06/05/2026; Provisional Status: Yes; Title Code: 90641; Reason For Change: APPOINTED; Salary: 22.22; Employee Name: CORDERO,JOHAN C."
+    },
+    {
+      "request_id": "1007271",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 10124; Reason For Change: APPOINTED; Salary: 63371.00; Employee Name: ROSA,VIVIANA  ."
+    },
+    {
+      "request_id": "1007265",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 06797; Reason For Change: APPOINTED; Salary: 124315.00; Employee Name: SHAIK,ABDUL MO  ."
+    },
+    {
+      "request_id": "1007264",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 13389; Reason For Change: APPOINTED; Salary: 120000.00; Employee Name: SCANLON,FINLAY B."
+    },
+    {
+      "request_id": "1007257",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 30086; Reason For Change: APPOINTED; Salary: 72510.00; Employee Name: KOHLI,KIRPA K."
+    },
+    {
+      "request_id": "1007254",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 40523; Reason For Change: APPOINTED; Salary: 101000.00; Employee Name: CHENG,YING  ."
+    },
+    {
+      "request_id": "1007253",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 35007; Reason For Change: APPOINTED; Salary: 37499.00; Employee Name: BONAMASSA,PRESTON  ."
+    },
+    {
+      "request_id": "1007251",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 40523; Reason For Change: APPOINTED; Salary: 60710.00; Employee Name: SHI,JINGFENG  ."
+    },
+    {
+      "request_id": "1007250",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 0667A; Reason For Change: APPOINTED; Salary: 65.43; Employee Name: MCKEONE,RUADHAN C."
+    },
+    {
+      "request_id": "1007240",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 90641; Reason For Change: APPOINTED; Salary: 46395.00; Employee Name: JOHNSON,BISHME M."
+    },
+    {
+      "request_id": "1007239",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 51227.00; Employee Name: PHILLIPS,JAMIE  ."
+    },
+    {
+      "request_id": "1007235",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 95093; Reason For Change: APPOINTED; Salary: 170000.00; Employee Name: MAHONEY,ELAINE  ."
+    },
+    {
+      "request_id": "1007233",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 56058; Reason For Change: APPOINTED; Salary: 62868.00; Employee Name: KUMAR,MEERA  ."
+    },
+    {
+      "request_id": "1007229",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/15/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 28.04; Employee Name: MEJIA,ASHLEY J."
+    },
+    {
+      "request_id": "1007220",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 06955; Reason For Change: APPOINTED; Salary: 110000.00; Employee Name: FEFER,JULIAN E."
+    },
+    {
+      "request_id": "1007218",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/15/2026; Provisional Status: Yes; Title Code: 90702; Reason For Change: APPOINTED; Salary: 331.92; Employee Name: DIAZ,ANDRE  ."
+    },
+    {
+      "request_id": "1007217",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 56058; Reason For Change: APPOINTED; Salary: 62868.00; Employee Name: SMITH,ISABELLA H."
+    },
+    {
+      "request_id": "1007216",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/09/2026; Provisional Status: Yes; Title Code: 56058; Reason For Change: APPOINTED; Salary: 62868.00; Employee Name: GIBSON,LILLIAN G."
+    },
+    {
+      "request_id": "1007211",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 90702; Reason For Change: APPOINTED; Salary: 331.92; Employee Name: TRACEY,BRANDON J."
+    },
+    {
+      "request_id": "1007204",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 55046; Reason For Change: APPOINTED; Salary: 105000.00; Employee Name: BOBADILLA,JATNNA  ."
+    },
+    {
+      "request_id": "1007201",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 10124; Reason For Change: APPOINTED; Salary: 73915.00; Employee Name: PADULA,TANYA A."
+    },
+    {
+      "request_id": "1007200",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 05345; Reason For Change: APPOINTED; Salary: 225000.00; Employee Name: GALBRAITH,DAVID J."
+    },
+    {
+      "request_id": "1007199",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 60421; Reason For Change: APPOINTED; Salary: 58843.00; Employee Name: KHAN,SALMAN H."
+    },
+    {
+      "request_id": "1007195",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 95979; Reason For Change: APPOINTED; Salary: 191638.00; Employee Name: HOAHING,MICHAEL H."
+    },
+    {
+      "request_id": "1007194",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 90642; Reason For Change: APPOINTED; Salary: 59636.00; Employee Name: WILLIAMS JR,DERRICK  ."
+    },
+    {
+      "request_id": "1007189",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 60421; Reason For Change: APPOINTED; Salary: 58843.00; Employee Name: KAICHI,YOUSSAF S."
+    },
+    {
+      "request_id": "1007186",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 56058; Reason For Change: APPOINTED; Salary: 87748.00; Employee Name: DUCKWORTH,SEAN  ."
+    },
+    {
+      "request_id": "1007185",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 10209; Reason For Change: APPOINTED; Salary: 21.90; Employee Name: GREEN,ARIA V."
+    },
+    {
+      "request_id": "1007183",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 91611; Reason For Change: APPOINTED; Salary: 632.10; Employee Name: PETRAGLIA,ANTONIO M."
+    },
+    {
+      "request_id": "1007179",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 95350; Reason For Change: APPOINTED; Salary: 85876.00; Employee Name: CARRASQUILLO,MARIAH  ."
+    },
+    {
+      "request_id": "1007174",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 21310; Reason For Change: APPOINTED; Salary: 76279.00; Employee Name: JANESKI,KOVE M."
+    },
+    {
+      "request_id": "1007173",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/17/2026; Provisional Status: Yes; Title Code: 20310; Reason For Change: APPOINTED; Salary: 76279.00; Employee Name: ABID,ABDULLAH  ."
+    },
+    {
+      "request_id": "1007172",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF SANITATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 08/30/2026; Provisional Status: Yes; Title Code: 70112; Reason For Change: APPOINTED; Salary: 47752.00; Employee Name: SAVAGE,CHARLES J."
+    },
+    {
+      "request_id": "1007171",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 56058; Reason For Change: APPOINTED; Salary: 82600.00; Employee Name: LUO,THERESA  ."
+    },
+    {
+      "request_id": "1007166",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 90642; Reason For Change: APPOINTED; Salary: 42049.00; Employee Name: COUNCIL,KHARI O."
+    },
+    {
+      "request_id": "1007163",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 20215; Reason For Change: APPOINTED; Salary: 130000.00; Employee Name: SIEN,JAMIN  ."
+    },
+    {
+      "request_id": "1007162",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 90642; Reason For Change: APPOINTED; Salary: 42049.00; Employee Name: MCDONALD,JAMES D."
+    },
+    {
+      "request_id": "1007157",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 60421; Reason For Change: APPOINTED; Salary: 58843.00; Employee Name: LESSER,PAUL  ."
+    },
+    {
+      "request_id": "1007156",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 60421; Reason For Change: APPOINTED; Salary: 58843.00; Employee Name: BLOUNT,SHAKEEMA M."
+    },
+    {
+      "request_id": "1007155",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BUSINESS INTEGRITY COMMISSION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 56058; Reason For Change: APPOINTED; Salary: 62868.00; Employee Name: TALAPATRA,ISHIR  ."
+    },
+    {
+      "request_id": "1007153",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 90641; Reason For Change: APPOINTED; Salary: 46395.00; Employee Name: CHIMILIO,DANIEL G."
+    },
+    {
+      "request_id": "1007142",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "BUSINESS INTEGRITY COMMISSION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 95005; Reason For Change: APPOINTED; Salary: 115000.00; Employee Name: PICCOLO,TERESA  ."
+    },
+    {
+      "request_id": "1007136",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 60421; Reason For Change: APPOINTED; Salary: 58843.00; Employee Name: BACCHUS,NYREE D."
+    },
+    {
+      "request_id": "1007134",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/16/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 28.04; Employee Name: FOX,JOSHUA  ."
+    },
+    {
+      "request_id": "1007129",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPT OF PARKS & RECREATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 60421; Reason For Change: APPOINTED; Salary: 58843.00; Employee Name: FERDINAND,AFIYA A."
+    },
+    {
+      "request_id": "1007126",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 40523; Reason For Change: APPOINTED; Salary: 60710.00; Employee Name: MEI,KAILING  ."
+    },
+    {
+      "request_id": "1007122",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 06797; Reason For Change: APPOINTED; Salary: 140000.00; Employee Name: VONTERU,SILPA  ."
+    },
+    {
+      "request_id": "1007119",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 40910; Reason For Change: APPOINTED; Salary: 91800.00; Employee Name: MCKNIGHT,AARON J."
+    },
+    {
+      "request_id": "1007118",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF FINANCE",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 10124; Reason For Change: APPOINTED; Salary: 70904.00; Employee Name: MURRAY,SHAWANDA  ."
+    },
+    {
+      "request_id": "1007116",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 1020B; Reason For Change: APPOINTED; Salary: 22.43; Employee Name: LESPERANCE,IVO  ."
+    },
+    {
+      "request_id": "1007089",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 10209; Reason For Change: APPOINTED; Salary: 21.90; Employee Name: ZHAO,XIN YAN  ."
+    },
+    {
+      "request_id": "1007086",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 30086; Reason For Change: APPOINTED; Salary: 72510.00; Employee Name: RAFFERTY,THOMAS J."
+    },
+    {
+      "request_id": "1007084",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 10209; Reason For Change: APPOINTED; Salary: 21.90; Employee Name: SHUHOOD,GUHFRAN  ."
+    },
+    {
+      "request_id": "1007082",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF TRANSPORTATION",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/13/2026; Provisional Status: Yes; Title Code: 10209; Reason For Change: APPOINTED; Salary: 19.30; Employee Name: FILPO,SAMUEL D."
+    },
+    {
+      "request_id": "1007076",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 174.22; Employee Name: RAHMAN,TARAQUR  ."
+    },
+    {
+      "request_id": "1007075",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/14/2026; Provisional Status: Yes; Title Code: 10102; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: CODALLOS,LARISSA  ."
+    },
+    {
+      "request_id": "1007072",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/09/2026; Provisional Status: Yes; Title Code: 51221; Reason For Change: APPOINTED; Salary: 85047.00; Employee Name: BELSKAYA,AKILINA  ."
+    },
+    {
+      "request_id": "1007071",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/11/2026; Provisional Status: Yes; Title Code: 51221; Reason For Change: APPOINTED; Salary: 82807.00; Employee Name: CONIDI,GIANNA M."
+    },
+    {
+      "request_id": "1007068",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/01/2026; Provisional Status: Yes; Title Code: 56056; Reason For Change: APPOINTED; Salary: 37697.00; Employee Name: LAU,JADEN  ."
+    },
+    {
+      "request_id": "1007066",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 08/10/2026; Provisional Status: Yes; Title Code: 10102; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: RODRIGUEZ,MIGUEL  ."
+    },
+    {
+      "request_id": "1007065",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 51221; Reason For Change: APPOINTED; Salary: 82807.00; Employee Name: MOSES,SAMANTHA R."
+    },
+    {
+      "request_id": "1007064",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 07/01/2026; Provisional Status: Yes; Title Code: 10102; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: LEE,HAE YOUN  ."
+    },
+    {
+      "request_id": "1007058",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/08/2026; Provisional Status: Yes; Title Code: 10102; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: PANDEY,TIRUPATI  ."
+    },
+    {
+      "request_id": "1007057",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 149.88; Employee Name: ROWE,JERMAINE A."
+    },
+    {
+      "request_id": "1007056",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 87.33; Employee Name: LAMARRE,RACQUEL  ."
+    },
+    {
+      "request_id": "1007055",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/14/2026; Provisional Status: Yes; Title Code: 04861; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: WILLIAMS,DONIQUE  ."
+    },
+    {
+      "request_id": "1007054",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 187.59; Employee Name: ELIYAHU SHTRAIZ,EFRAT  ."
+    },
+    {
+      "request_id": "1007053",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 87.11; Employee Name: WIJESINGHE,VAJIRA H."
+    },
+    {
+      "request_id": "1007052",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 109.16; Employee Name: TELLES,LACY  ."
+    },
+    {
+      "request_id": "1007051",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 187.59; Employee Name: PUERTA MARTINEZ,FRANCISC  ."
+    },
+    {
+      "request_id": "1007049",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "DEPARTMENT OF EDUCATION ADMIN",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/11/2026; Provisional Status: Yes; Title Code: 56057; Reason For Change: APPOINTED; Salary: 53000.00; Employee Name: MENDEZ,KATHERIN  ."
+    },
+    {
+      "request_id": "1007046",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 08/10/2026; Provisional Status: Yes; Title Code: 10102; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: RON,HAZEL U."
+    },
+    {
+      "request_id": "1007045",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04293; Reason For Change: APPOINTED; Salary: 117.24; Employee Name: HU,HAISI  ."
+    },
+    {
+      "request_id": "1007044",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (MANHATTAN)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 08/23/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 218.06; Employee Name: SCHADER-KELL,STEFAN D."
+    },
+    {
+      "request_id": "1007043",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 09/06/2026; Provisional Status: Yes; Title Code: 04294; Reason For Change: APPOINTED; Salary: 109.16; Employee Name: FRANCIS,SHERESE V."
+    },
+    {
+      "request_id": "1007042",
+      "start_date": "2026-09-25T00:00:00.000",
+      "agency_name": "COMMUNITY COLLEGE (LAGUARDIA)",
+      "short_title": "APPOINTED",
+      "additional_description_1": "Effective Date: 08/10/2026; Provisional Status: Yes; Title Code: 10102; Reason For Change: APPOINTED; Salary: 19.12; Employee Name: ANTONAKOS-GUTIE,SOFIA D."
+    }
+  ]
+}

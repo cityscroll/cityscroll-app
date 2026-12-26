@@ -13,6 +13,8 @@ import { handleEntityIntelligence } from "../src/entity_intelligence.mjs";
 import { lookupEntityIntelligence } from "../../entity_resolution/cross_domain/index.mjs";
 import { resetEntityIntelligenceReadModelCache } from "../src/lib/entity_intelligence_read_model.mjs";
 import { entityIntelligenceD1 } from "./helpers/entity_intelligence_d1.mjs";
+import { parksMeetingsWindow } from "../../test/helpers/parks_meetings_window.mjs";
+import { parksRulesWindow } from "../../test/helpers/parks_rules_window.mjs";
 
 const { env } = entityIntelligenceD1();
 resetEntityIntelligenceReadModelCache();
@@ -65,7 +67,11 @@ describe("GET /entity-intelligence", () => {
     assert.equal(parksRes.status, 200);
     const parks = await parksRes.json();
     assert.equal(parks.root.ref, "agency:id:parks-and-recreation");
-    assert.ok(parks.metrics.domains_matched >= 3);
+    // Money and land always match; rules and meetings follow their snapshots.
+    assert.ok(
+      parks.metrics.domains_matched
+        >= 2 + Number(parksRulesWindow().present) + Number(parksMeetingsWindow().present),
+    );
     assert.equal(parks.domains.money.status, "matched");
     assert.doesNotMatch(JSON.stringify(parks), /FIX\d|FIXZAP|FIXTURE VENDOR/);
     // Parks has no person-vote rows — empty, not permanent not_yet_ingested theater.

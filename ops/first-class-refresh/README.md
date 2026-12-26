@@ -690,28 +690,69 @@ them daily and the evening warehouse publisher never selected them, so the
 committed file stopped on 2026-12-16 against a 36-hour limit while every run
 reported success.
 
-The evening publisher (`ops/dagster/warehouse-data-pr.sh`) now selects
-`contracts-open`. It acquires them before the read-model rebuild, which
-rebuilds the agency constellation from them. Before the retained pin step
-publishes that constellation, the publisher restores the entity-intelligence
-inputs from their pins and rebuilds the constellation from those bytes, so a
-locally restamped lookup that was never published cannot travel with the
-release. The retained pin step then refuses to upload a derived lookup whose
-pinned inputs still drift. `tools/release_held_inputs.mjs --check` runs before
-the commit and refuses the whole refresh unless the pin names the bytes the
-rebuild produced, because a pull request that carried newer open contracts
-than its pin would fail the constellation freshness check and deliver nothing.
-The same acquisition rewrites three files the hosted refresh delivers; the
-publisher puts those back and leaves them with that rail.
+The evening publisher (`ops/dagster/warehouse-data-pr.sh`) selects every such
+input: open contracts and the resident money snapshot built from them, the
+meetings and rules snapshots, staffing hires, and the community board rosters
+and committees. It acquires each before the read-model rebuild, which rebuilds
+every pinned release from them. An acquisition that does not complete puts its
+own files back, so nothing is rebuilt and published from a refused input, and
+the others still travel. The open contracts acquisition also rewrites three
+files the hosted refresh delivers; the publisher puts those back and leaves
+them with that rail. The meetings acquisition writes the rules snapshot beside
+the meetings one, and both are staged together.
 
-`test/held_input_release.test.mjs` lists the withheld inputs that still have no
-installed schedule. The list may only shrink. The resident money snapshot is
-one of them: it is rebuilt with open contracts and travels in the same pull
-request, but the notice context release built from it has no installed
-publisher, so its pin can name older bytes than the committed snapshot.
+Two owner commands publish the rebuilt releases after the rebuild verifies.
+`tools/release_held_inputs.mjs --propose` runs first and publishes the ones
+that had no installed publisher: the board constellation, district activity,
+the notice context, process conformance, the entity intelligence lookup, its
+passport graph and the agency entity publication. `HELD_RELEASE_DATASETS` in
+`tools/lib/held_input_release.mjs` lists them, with the field each release's
+recorded age is read from. A release that cannot be published keeps its prior
+generation and leaves the other pin rows alone.
 
-Replay the delivery offline, from the pinned releases and one recorded
-acquisition, with nothing uploaded:
+The last three move on a night that acquires nothing held. The rebuild's
+entity intelligence step reads the rules, meetings and people snapshots, and
+it rewrites the tracked `worker/src/data/passport_ei_graph.json` whenever the
+procurement vintage moves. Agency pages, the search index and the agency
+entity publication are rebuilt from those releases, and pull request checks
+compare them. The hosted refresh withholds that graph for the same reason.
+`REBUILT_INPUT_RELEASES` in the same module names these tracked files and the
+releases each one owes.
+
+A derived lookup is published only from pinned inputs. The agency
+constellation is built from the entity intelligence lookup and its passport
+graph, so after the held release step the publisher restores both from their
+pins and rebuilds the constellation from those bytes. When the step published
+them, those are the bytes the rebuild wrote and nothing changes. When it did
+not, the prior bytes come back, so a lookup that was never published cannot
+travel inside the constellation. The retained pin step then publishes the
+releases it already owned (the people and organizations model, the shared
+meeting model and the agency constellation) and refuses to upload a derived
+lookup whose pinned inputs still drift.
+
+`tools/release_held_inputs.mjs --check` guards the commit, whenever a held
+input or one of those tracked files is staged. It refuses the whole refresh
+unless every release built from a staged path is pinned at the bytes in the
+tree, because a pull request that carried a newer input than its pins would
+fail its own checks and deliver nothing. It runs twice. Straight after the
+held release step, `--check --held-releases` reads that step's releases while
+the tree still holds what the rebuild wrote: once the entity intelligence
+inputs are restored from their pins, the tree agrees with those pins whether
+or not the release was published. Before the commit it reads every release,
+the retained pin step's too. `HELD_INPUT_RELEASES` in the same module names
+the releases each held input owes.
+
+`test/held_input_release.test.mjs` lists the withheld inputs that have no
+installed schedule. The list is empty and may only stay that way: an input
+added to the hold, or a schedule that stops acquiring one, has to name its
+installed owner first. A new held input needs a row in `HELD_INPUT_RELEASES`, a
+selection in the publisher, and, when the retained pin step does not publish
+one of its releases, a row in `HELD_RELEASE_DATASETS`. That module must then be
+listed in the release's `owner_files` in `r2-data-plane-datasets.json`.
+
+Replay the rebuild alone and the delivery of every held input offline, from
+the pinned releases and one recorded acquisition of each, with nothing
+uploaded:
 
 ```sh
 node tools/hydrate_r2_inputs.mjs --disposable-tree
@@ -719,8 +760,19 @@ node tools/build_shared_procurement_read_model.mjs
 node test/helpers/held_input_release_replay.mjs --disposable-tree
 ```
 
-It compares its result with `test/fixtures/held-input-release/replay-receipt.json`
-and puts back every file it rebuilt.
+It takes about eleven minutes, compares its result with
+`test/fixtures/held-input-release/replay-receipt.json`, and puts back every
+tracked file and pinned release it rebuilt. For each rebuild it runs the pull
+request checks twice: with the old pins, and with the pins the two owner
+commands advanced, after putting every release they did not publish back to
+the bytes its pin names. The second run must fail nothing. It also records
+which inputs of a derived lookup are off their pins before the held release
+step and after it; none may be after.
+
+A test that expects a particular row of a refreshed snapshot stops every
+delivery from this rail the day that row rolls off. Bind such an expectation
+to the committed artifact instead, as `test/helpers/parks_rules_window.mjs`
+and `test/helpers/parks_meetings_window.mjs` do.
 
 ## Running a builder is not publishing it
 

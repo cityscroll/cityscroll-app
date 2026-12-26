@@ -290,6 +290,7 @@
         "tools/capture_guide_journeys.py",
         "tools/d1_deploy_fingerprint.mjs",
         "tools/lib/entity_intelligence_build.mjs",
+        "tools/lib/held_input_release.mjs",
         "tools/lib/linked_release_generation.mjs",
         "tools/measure_passport_ei_densify.mjs"
       ],
@@ -1273,6 +1274,7 @@
         "tools/build_agency_entity_publication.mjs",
         "tools/build_evaluated_agency_fixture.mjs",
         "tools/lib/gated_release_outputs.mjs",
+        "tools/lib/held_input_release.mjs",
         "tools/worker_startup_budget.mjs"
       ],
       "served_reader_files": [
@@ -1376,7 +1378,8 @@
         "tools/build_keyword_search_index.mjs",
         "tools/capture_connected_histories_geographic_discoverability_production_read.py",
         "tools/capture_connected_history_coverage.py",
-        "tools/connected_history_coverage.mjs"
+        "tools/connected_history_coverage.mjs",
+        "tools/lib/held_input_release.mjs"
       ],
       "served_reader_files": [
         "site/agency_directory.mjs",
@@ -1511,6 +1514,7 @@
       ],
       "owner_files": [
         "tools/build_agency_constellation_documents.mjs",
+        "tools/lib/held_input_release.mjs",
         "tools/lib/linked_release_generation.mjs",
         "tools/measure_passport_ei_densify.mjs"
       ]
@@ -1731,7 +1735,8 @@
       ],
       "owner_files": [
         "tools/build_notice_context_lookup.mjs",
-        "tools/capture_guide_journeys.py"
+        "tools/capture_guide_journeys.py",
+        "tools/lib/held_input_release.mjs"
       ],
       "served_reader_files": [
         "site/app/notice-context.mjs"
@@ -1951,6 +1956,7 @@
         "tools/build_notice_mandate_backlinks.mjs",
         "tools/build_process_conformance.mjs",
         "tools/lib/gated_release_outputs.mjs",
+        "tools/lib/held_input_release.mjs",
         "tools/prepare_guide_preview.mjs"
       ],
       "served_reader_files": [
