@@ -12,6 +12,8 @@ import {
   meetingsOverlayPath,
   publicDataPath,
 } from "../tools/hydrate_meetings_release.mjs";
+import { parseWorkflowText } from "../tools/check_github_workflows_yaml.mjs";
+import { pinMode } from "../tools/lib/pinned_object_cache.mjs";
 import { withTempDir } from "../tools/lib/with_temp_dir.mjs";
 
 const REPO = new URL("..", import.meta.url).pathname;
@@ -336,4 +338,50 @@ test("a fresh checkout replays verified pins offline and refuses a cold or poiso
     await hydrateMeetingsRelease({ ...opts, root: join(root, "live"), mode: "live" });
     assert.equal(calls, 2);
   });
+});
+
+test("pin mode keeps development offline while production release runs stay live", () => {
+  assert.equal(pinMode({}), "offline");
+  assert.equal(pinMode({ GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "pull_request" }), "offline");
+  assert.equal(pinMode({ GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "merge_group" }), "offline");
+  assert.equal(pinMode({ GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "push" }), "live");
+  assert.equal(pinMode({ GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "workflow_dispatch" }), "live");
+  assert.equal(pinMode({ CITYSCROLL_PIN_MODE: "offline", GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "push" }), "offline");
+  assert.equal(pinMode({ CITYSCROLL_PIN_MODE: "seed", GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "push" }), "seed");
+});
+
+test("every offline CI job restores the shared pin cache once before hydration", () => {
+  const [workflow] = parseWorkflowText(readFileSync(join(REPO, ".github/workflows/ci.yml"), "utf8"));
+  assert.equal(workflow.env?.CITYSCROLL_PIN_MODE, "offline");
+  const isRestore = (step) => step.uses === "actions/cache/restore@v4"
+    && String(step.with?.path || "").split(/\s+/).includes("~/.cache/cityscroll-pins/v1");
+  const isHydration = (step) => {
+    const uses = String(step.uses || "");
+    if (uses.startsWith("./.github/actions/ensure-") || uses === "./.github/actions/build-site"
+      || uses === "./.github/actions/use-site-artifact") return true;
+    if (typeof step.run !== "string") return false;
+    return /tools\/(?:hydrate_[a-z_]+_release|seed_pins|pinned_replay)\.mjs/.test(step.run);
+  };
+  let checked = 0;
+  for (const [id, job] of Object.entries(workflow.jobs || {})) {
+    const steps = Array.isArray(job.steps) ? job.steps : [];
+    const restores = steps.map((step, index) => ({ step, index })).filter(({ step }) => isRestore(step));
+    assert.ok(restores.length <= 1, `${id} restores the pin cache ${restores.length} times`);
+    const firstHydration = steps.findIndex(isHydration);
+    if (firstHydration === -1) continue;
+    checked += 1;
+    const restore = restores.length === 1 ? restores[0] : null;
+    assert.ok(
+      restore && restore.index < firstHydration,
+      `${id} must restore the pin cache once before hydrating`,
+    );
+    const checkout = steps.slice(0, firstHydration).find((step) => String(step.uses || "").startsWith("actions/checkout@"));
+    if (checkout?.if) {
+      assert.ok(
+        String(restore.step.if || "").startsWith(checkout.if),
+        `${id} must restore the pin cache under the checkout condition`,
+      );
+    }
+  }
+  assert.ok(checked >= 12, `expected offline hydrating jobs, saw ${checked}`);
 });

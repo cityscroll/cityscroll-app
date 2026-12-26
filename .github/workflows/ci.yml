@@ -1346,6 +1346,12 @@ jobs:
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
         with:
           persist-credentials: false
+      - name: Restore offline release inputs
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/cityscroll-pins/v1
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
@@ -1419,6 +1425,12 @@ jobs:
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
         with:
           persist-credentials: false
+      - name: Restore offline release inputs
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/cityscroll-pins/v1
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.perf == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
@@ -1757,6 +1769,7 @@ jobs:
         with:
           node-version-file: .node-version
       - name: Restore offline release inputs
+        if: success() && steps.scope.outputs.run == 'true' && needs.browser-pr-site.result == 'success'
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/cityscroll-pins/v1
@@ -1851,6 +1864,12 @@ jobs:
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
         with:
           persist-credentials: false
+      - name: Restore offline release inputs
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/cityscroll-pins/v1
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
@@ -1916,6 +1935,12 @@ jobs:
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
         with:
           persist-credentials: false
+      - name: Restore offline release inputs
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/cityscroll-pins/v1
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
@@ -1986,6 +2011,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Restore offline release inputs
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/cityscroll-pins/v1
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
         uses: ./.github/actions/use-site-artifact
         with:
@@ -2035,6 +2065,12 @@ jobs:
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
         with:
           persist-credentials: false
+      - name: Restore offline release inputs
+        if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/cityscroll-pins/v1
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
         if: success() && needs.changes.outputs.unit_full == 'true' && needs.changes.outputs.frontend == 'true' && needs.unit.result == 'success' && needs.browser-pr-site.result == 'success'
         uses: ./.github/actions/use-site-artifact
@@ -2088,6 +2124,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Restore offline release inputs
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/cityscroll-pins/v1
+          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
       - name: Restore and verify exact-input site artifact
         uses: ./.github/actions/use-site-artifact
         with:
@@ -2233,31 +2274,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-playwright
-      - name: Restore offline release inputs
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
-      - name: Restore offline release inputs
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
-      - name: Restore offline release inputs
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
-      - name: Restore offline release inputs
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
-      - name: Restore offline release inputs
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.cache/cityscroll-pins/v1
-          key: cityscroll-pins-v1-${{ hashFiles('ops/first-class-refresh/*-release-pin.json') }}
       - name: Restore offline release inputs
         uses: actions/cache/restore@v4
         with:

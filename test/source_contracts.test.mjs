@@ -125,16 +125,18 @@ test("live verification reads the pinned OCP snapshot in isolation and fails clo
     return controlledPinPath;
   };
   let scratch;
-  const hydrate = async ({ root, pinPath, datasetId, disposableTree }) => {
+  const hydrate = async ({ root, pinPath, datasetId, disposableTree, mode }) => {
     scratch = root;
     assert.equal(pinPath, expectedPinPath);
     assert.equal(datasetId, expectedDataset);
     assert.equal(disposableTree, true);
+    assert.equal(mode, "live");
     return hydrateContractsAwardsRelease({
       root,
       pinPath: writeControlledPin(root),
       datasetId,
       disposableTree,
+      mode: "live",
       fetchImpl: async (url) => {
         assert.equal(url, `https://controlled.invalid/data/objects/${digest}`);
         return new Response(body, { headers: { "x-cityscroll-data-plane": "r2" } });
@@ -152,16 +154,18 @@ test("live verification reads the pinned OCP snapshot in isolation and fails clo
   let failedScratch;
   const failedRequests = [];
   await assert.rejects(withMonitorSnapshot(() => assert.fail("no probes on a bad pin"), {
-    hydrate: async ({ root, pinPath, datasetId, disposableTree }) => {
+    hydrate: async ({ root, pinPath, datasetId, disposableTree, mode }) => {
       failedScratch = root;
       assert.equal(pinPath, expectedPinPath);
       assert.equal(datasetId, expectedDataset);
       assert.equal(disposableTree, true);
+      assert.equal(mode, "live");
       return hydrateContractsAwardsRelease({
         root,
         pinPath: writeControlledPin(root),
         datasetId,
         disposableTree,
+        mode: "live",
         fetchImpl: async (url) => {
           failedRequests.push(url);
           return new Response("untrusted", { headers: {
