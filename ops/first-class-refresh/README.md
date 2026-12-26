@@ -813,10 +813,29 @@ as the real one does, so each rebuild is also replayed with the uploads
 expecting the pinned releases: those are refused for the three releases the
 channel no longer has at their pins, and the commit stays refused.
 
-A test that expects a particular row of a refreshed snapshot stops every
-delivery from this rail the day that row rolls off. Bind such an expectation
+A test that expects a particular row of a refreshed snapshot holds back every
+held input on this rail the day that row rolls off. Bind such an expectation
 to the committed artifact instead, as `test/helpers/parks_rules_window.mjs`
 and `test/helpers/parks_meetings_window.mjs` do.
+
+A test like that can still be written, and a publisher can still change a
+snapshot in a way a check refuses. When the publisher's checks fail on a night
+that staged a held input, it puts every held input back, rebuilds and checks
+once more, and delivers the rest of the night without them
+([`ops/dagster/README.md`](../dagster/README.md)). Replay that night offline,
+from the same pinned releases and recordings:
+
+```sh
+node test/helpers/held_input_put_back_replay.mjs --disposable-tree
+```
+
+It rebuilds from the committed inputs alone, then with every recording in
+place, then with the held inputs put back, and runs the checks on the last
+two. The third rebuild must leave the tracked files and pinned releases the
+first one left, apart from the releases that carry the time they were built.
+It times each command and takes most of an hour on a laptop;
+`test/fixtures/held-input-release/put-back-replay-receipt.json` is its last
+recorded result.
 
 ## Running a builder is not publishing it
 

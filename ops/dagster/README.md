@@ -22,14 +22,47 @@ it, and the failure sensor notifies. The evening run then checks five
 Git-tracked datasets for a dated data pull request. Git delivery uses the installed warehouse refresh automation
 token for both the branch push and pull request.
 
-The evening job holds only the delivery step. A delivery that exits nonzero,
-is stopped at its limit, or starts after its window fails that step, so the
-run is reported through the failure sensor. The step has four hours, or until
-the procurement margin if that comes first.
+The evening job holds only the delivery, in three steps.
+`warehouse_data_pr_acquire` fetches what is due from the publishers.
+`warehouse_data_pr_verify` rebuilds the committed read models and runs the
+pull request test families. `warehouse_data_pr` publishes the pins, commits,
+pushes and opens the pull request. A step that exits nonzero, is stopped at
+its limit, or starts after its window fails, the steps after it do not run,
+and the run is reported through the failure sensor. Each step has four hours,
+or until the procurement margin if that comes first.
+
+Each step records what the night has reached in the delivery worktree
+(`.artifacts/warehouse-data-pr-night`), and a run launched on the later steps
+alone continues from that record. When the checks fail, merge the fix and
+launch a run on `warehouse_data_pr_verify` and `warehouse_data_pr` with the
+night's date tag and a new cutoff tag. When only the push or the pull request
+failed, launch `warehouse_data_pr` alone: it continues from the commit it
+already made. Neither asks the publishers again, which is most of the night.
+The verify step first carries the night onto the current base branch, so the
+checks run on the fix. It refuses, and the night has to be acquired again,
+when the record is more than 12 hours old, when the base has moved a release
+pin, or when the base has changed a file the night also changed. The next
+acquisition resets the worktree and the record with it.
+
+The checks read the whole tree, so one input can fail a night's worth of
+others. When they fail on a night that staged a held input (an input the
+hosted refresh withholds and only this job delivers), the verify step puts
+every held input back to the committed bytes, rebuilds and checks once more.
+If that passes, the rest of the night is delivered and the run still fails:
+its last line names the inputs held back and the checks that failed with
+them. If it fails again, or the night staged no held input, nothing is
+delivered, as before; after a second failure the held inputs are staged
+again as acquired, so the verify step launched again after a fix checks
+the whole night. District activity is the one release published before
+the rebuild, with the rules snapshot; it goes back with that snapshot, in the
+store and in its pin row, and a store that cannot be rolled back refuses the
+night. Nothing is acquired again. The second pass is one more rebuild and
+one more run of the checks, about 41 minutes on the 2026-12-22 figures
+below, inside the same step limit.
 
 The delivery rebuilds the committed read models and runs the pull request
-test families, which start `python3` and open Chromium. Before it acquires
-anything, the step checks that the shared browser Python environment
+test families, which start `python3` and open Chromium. Before it starts,
+each step checks that the shared browser Python environment
 (`make setup-a11y`, at `CROL_A11Y_VENV` or
 `~/.local/share/cityscroll/a11y-python`) can open the browser, and fails at
 once when it cannot. The rebuild and its verification then run with that

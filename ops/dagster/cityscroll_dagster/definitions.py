@@ -59,6 +59,8 @@ from cityscroll_dagster.assets import (
     r2_parcel_spines,
     r2_pinned_inputs,
     warehouse_data_pr,
+    warehouse_data_pr_acquire,
+    warehouse_data_pr_verify,
     warehouse_priority_acquire,
 )
 from cityscroll_dagster.failure_records import build_failure_record, failed_builders, write_failure_record
@@ -77,6 +79,8 @@ ALL_ASSETS = [
     r2_city_record_editions_publish,
     r2_gap_refresh,
     r2_parcel_spines,
+    warehouse_data_pr_acquire,
+    warehouse_data_pr_verify,
     warehouse_data_pr,
     r2_bid_openings_publish,
     # Leaf steps, so a refused cohort publication never stops the catalog,
@@ -109,14 +113,17 @@ procurement_fast_refresh_job = define_asset_job(
     config=SINGLE_WRITER_EXECUTION,
 )
 
+# The nightly Git delivery, in the order it runs.
+WAREHOUSE_DATA_PR_ASSETS = [warehouse_data_pr_acquire, warehouse_data_pr_verify, warehouse_data_pr]
+
 # Full 12-hour civic catalog refresh across all isolated cohorts (excluding the
 # optional nightly Git-PR tail, which runs in warehouse_data_pr_job, and the
 # bid openings capture, which has its own clock so that an outage at DCAS never
 # fails or repeats a civic refresh).
 full_civic_refresh_job = define_asset_job(
     name="full_civic_refresh_job",
-    selection=AssetSelection.all() - AssetSelection.assets(warehouse_data_pr, r2_bid_openings_publish),
-    description="Full civic cohort refresh with per-cohort isolation and R2 publication (12h cadence, excludes warehouse_data_pr and r2_bid_openings_publish).",
+    selection=AssetSelection.all() - AssetSelection.assets(*WAREHOUSE_DATA_PR_ASSETS, r2_bid_openings_publish),
+    description="Full civic cohort refresh with per-cohort isolation and R2 publication (12h cadence, excludes the warehouse_data_pr stages and r2_bid_openings_publish).",
     tags=SINGLE_WRITER_RUN_TAGS,
     config=SINGLE_WRITER_EXECUTION,
 )
@@ -180,8 +187,11 @@ bid_openings_capture_job = define_asset_job(
 
 warehouse_data_pr_job = define_asset_job(
     name="warehouse_data_pr_job",
-    selection=AssetSelection.assets(warehouse_data_pr),
-    description="Standalone nightly Git-PR delivery tail, decoupled from full_civic_refresh_job.",
+    selection=AssetSelection.assets(*WAREHOUSE_DATA_PR_ASSETS),
+    description=(
+        "Standalone nightly Git-PR delivery, decoupled from full_civic_refresh_job. It runs in three stages "
+        "(acquire, verify, deliver), and a run can be launched on a subset of them."
+    ),
     tags=SINGLE_WRITER_RUN_TAGS,
     config=SINGLE_WRITER_EXECUTION,
 )

@@ -26,18 +26,38 @@
  *                                from their pins: after that the tree agrees
  *                                with those pins whatever was published.
  *
+ *   --put-back --worktree <dir>  put district activity back when the checks
+ *                                fail and the publisher puts the held inputs
+ *                                back. It is the one release published before
+ *                                the rebuild, with the rules snapshot. If its
+ *                                pin row in <dir> is not the committed one,
+ *                                the store is rolled back to the release the
+ *                                committed row names and the row is restored.
+ *                                Exits non-zero when the store could not be
+ *                                rolled back; the pin row is then left alone.
+ *
  * `--check` reads the index, the pin files and the release files. It publishes
- * nothing and contacts nothing. `--propose` contacts the release store only.
+ * nothing and contacts nothing. `--propose` and `--put-back` contact the
+ * release store only.
  */
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { COMMIT_CHECK_ROWS, HELD_RELEASE_DATASETS } from "./lib/held_input_release.mjs";
-import { RETAINED_PIN_DATASETS, RETAINED_PIN_OWNER, sha256Hex } from "./lib/linked_release_generation.mjs";
+import {
+  DISTRICT_ACTIVITY_PIN_DATASET,
+  RETAINED_PIN_DATASETS,
+  RETAINED_PIN_OWNER,
+  restorePinDataset,
+  sha256Hex,
+} from "./lib/linked_release_generation.mjs";
+import { r2ArgsFromEnv } from "./refresh_linked_land_generation.mjs";
 
 export const HELD_INPUT_RELEASE_SCHEMA = "cityscroll.held_input_release_check.v1";
+export const HELD_INPUT_PUT_BACK_SCHEMA = "cityscroll.held_input_put_back.v1";
+const PUBLISHER = "tools/publish_data_release.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -139,18 +159,75 @@ export function proposeHeldReleases({ worktree, receiptPath, rows = HELD_RELEASE
   return ran.status ?? 1;
 }
 
+function pinRowOf(text, datasetId) {
+  try {
+    return JSON.parse(text).datasets.find((entry) => entry.dataset_id === datasetId) || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Put back a release that was published before the rebuild from an input the
+ * publisher is now putting back. Publishing moved two things: the store's
+ * channel, which is what production reads, and the pin row in the worktree.
+ * Both go back to the release the committed pin names, in that order, so a
+ * store that cannot be rolled back leaves the pin row naming what the store
+ * still serves.
+ *
+ * `status` is `not_published` when the row is already the committed one,
+ * `put_back` when both were restored, and `kept` with a `reason` otherwise.
+ */
+export function putBackPublishedRelease({
+  worktree,
+  dataset = DISTRICT_ACTIVITY_PIN_DATASET,
+  env = process.env,
+  spawn = spawnSync,
+} = {}) {
+  const result = { schema: HELD_INPUT_PUT_BACK_SCHEMA, dataset_id: dataset.dataset_id, pin: dataset.pin };
+  const pinFile = path.join(worktree, dataset.pin);
+  const text = readFileSync(pinFile, "utf8");
+  const shown = spawn("git", ["-C", worktree, "show", `HEAD:${dataset.pin}`], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  if (shown.status !== 0) return { ...result, status: "kept", reason: "committed_pin_unreadable" };
+  const current = pinRowOf(text, dataset.dataset_id);
+  const committed = pinRowOf(shown.stdout, dataset.dataset_id);
+  if (!current?.release_id || !committed?.release_id) return { ...result, status: "kept", reason: "no_pin_row" };
+  if (current.release_id === committed.release_id) {
+    return { ...result, status: "not_published", release_id: committed.release_id };
+  }
+  const moved = { published_release_id: current.release_id, committed_release_id: committed.release_id };
+  const restored = restorePinDataset(text, dataset.dataset_id, shown.stdout);
+  if (restored == null) return { ...result, ...moved, status: "kept", reason: "pin_row_not_found" };
+  const r2 = r2ArgsFromEnv(env);
+  if (!r2) return { ...result, ...moved, status: "kept", reason: "no_release_store" };
+  const rolledBack = spawn(process.execPath, [
+    path.join(worktree, PUBLISHER),
+    ...r2,
+    "--rollback", dataset.dataset_id,
+    "--to-release", committed.release_id,
+  ], { cwd: worktree, env, encoding: "utf8" });
+  if ((rolledBack.status ?? 1) !== 0) {
+    return { ...result, ...moved, status: "kept", reason: "store_rollback_failed" };
+  }
+  writeFileSync(pinFile, restored);
+  return { ...result, ...moved, status: "put_back" };
+}
+
 function parseArgs(argv) {
-  const out = { check: false, propose: false, heldReleasesOnly: false, worktree: ROOT, receiptPath: null };
+  const out = { check: false, propose: false, putBack: false, heldReleasesOnly: false, worktree: ROOT, receiptPath: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--check") out.check = true;
     else if (arg === "--propose") out.propose = true;
+    else if (arg === "--put-back") out.putBack = true;
     else if (arg === "--held-releases") out.heldReleasesOnly = true;
     else if (arg === "--worktree") out.worktree = path.resolve(argv[++i]);
     else if (arg === "--receipt-out") out.receiptPath = path.resolve(argv[++i]);
     else throw new Error(`unexpected argument: ${arg}`);
   }
-  if (out.check === out.propose) throw new Error("specify one of --propose or --check");
+  if ([out.check, out.propose, out.putBack].filter(Boolean).length !== 1) {
+    throw new Error("specify one of --propose, --check or --put-back");
+  }
   if (out.heldReleasesOnly && !out.check) throw new Error("--held-releases narrows --check");
   return out;
 }
@@ -164,6 +241,15 @@ if (isMain) {
         worktree: args.worktree,
         receiptPath: args.receiptPath || path.join(args.worktree, ".artifacts/held-input-releases.json"),
       });
+    } else if (args.putBack) {
+      const result = putBackPublishedRelease({ worktree: args.worktree });
+      const text = `${JSON.stringify(result)}\n`;
+      if (args.receiptPath) {
+        mkdirSync(path.dirname(args.receiptPath), { recursive: true });
+        writeFileSync(args.receiptPath, text);
+      }
+      process.stdout.write(text);
+      if (result.status === "kept") process.exitCode = 1;
     } else {
       const result = checkHeldInputRelease({ root: args.worktree, heldReleasesOnly: args.heldReleasesOnly });
       process.stdout.write(`${JSON.stringify(result)}\n`);
