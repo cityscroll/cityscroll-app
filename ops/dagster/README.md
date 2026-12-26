@@ -44,6 +44,20 @@ when the record is more than 12 hours old, when the base has moved a release
 pin, or when the base has changed a file the night also changed. The next
 acquisition resets the worktree and the record with it.
 
+The checks read the whole tree, so one input can fail a night's worth of
+others. When they fail on a night that staged a held input (an input the
+hosted refresh withholds and only this job delivers), the verify step puts
+every held input back to the committed bytes, rebuilds and checks once more.
+If that passes, the rest of the night is delivered and the run still fails:
+its last line names the inputs held back and the checks that failed with
+them. If it fails again, or the night staged no held input, nothing is
+delivered, as before. District activity is the one release published before
+the rebuild, with the rules snapshot; it goes back with that snapshot, in the
+store and in its pin row, and a store that cannot be rolled back refuses the
+night. Nothing is acquired again. The second pass is one more rebuild and
+one more run of the checks, about 41 minutes on the 2026-12-22 figures
+below, inside the same step limit.
+
 The delivery rebuilds the committed read models and runs the pull request
 test families, which start `python3` and open Chromium. Before it starts,
 each step checks that the shared browser Python environment

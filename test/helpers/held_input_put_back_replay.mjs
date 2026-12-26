@@ -95,6 +95,7 @@ function differing(a, b) {
 }
 
 function seconds(startedAt) {
+  // test-clock: allow-real-clock the replay measures how long each command takes
   return Math.round((Date.now() - startedAt) / 100) / 10;
 }
 
@@ -102,6 +103,7 @@ function run(root, label, args, env = {}) {
   mkdirSync(path.join(root, LOGS), { recursive: true });
   const log = openSync(path.join(root, LOGS, `${label}.log`), "w");
   const load = Math.round(os.loadavg()[0] * 10) / 10;
+  // test-clock: allow-real-clock the replay measures how long each command takes
   const startedAt = Date.now();
   try {
     const ran = spawnSync(process.execPath, args, {

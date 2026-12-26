@@ -176,8 +176,9 @@ export function updatePinText(text, datasetId, { release_id: releaseId, sha256, 
   return text.slice(0, start) + next + text.slice(sliceEnd);
 }
 
-// Replace one dataset object and leave every other byte of the pin document.
-export function splicePinDataset(text, datasetId, dataset) {
+// Where one dataset object starts and ends in a pin document, or null when the
+// document does not hold exactly that object.
+function pinDatasetSpan(text, datasetId) {
   const match = findDatasetMarker(text, datasetId);
   if (!match) return null;
   const objStart = text.lastIndexOf("{", match.index);
@@ -211,7 +212,25 @@ export function splicePinDataset(text, datasetId, dataset) {
   const slice = text.slice(objStart, objEnd);
   const keyMatches = slice.match(/"dataset_id"\s*:/g) || [];
   if (!findDatasetMarker(slice, datasetId) || keyMatches.length !== 1) return null;
-  return text.slice(0, objStart) + JSON.stringify(dataset) + text.slice(objEnd);
+  return { start: objStart, end: objEnd };
+}
+
+// Replace one dataset object and leave every other byte of the pin document.
+export function splicePinDataset(text, datasetId, dataset) {
+  const span = pinDatasetSpan(text, datasetId);
+  if (!span) return null;
+  return text.slice(0, span.start) + JSON.stringify(dataset) + text.slice(span.end);
+}
+
+// Give one dataset object the bytes it has in another copy of the same pin
+// document, and leave every other byte. A row put back this way is the row
+// `from` holds, spacing included, so a pin file with no other change is the
+// file it was.
+export function restorePinDataset(text, datasetId, from) {
+  const span = pinDatasetSpan(text, datasetId);
+  const source = pinDatasetSpan(from, datasetId);
+  if (!span || !source) return null;
+  return text.slice(0, span.start) + from.slice(source.start, source.end) + text.slice(span.end);
 }
 
 function gap(datasetId, reason) {

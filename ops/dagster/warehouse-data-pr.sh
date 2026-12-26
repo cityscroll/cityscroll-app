@@ -59,9 +59,29 @@ meetings="meetings-domain"
 hires="staffing-hires"
 board_people="community-board-people"
 board_committees="community-board-committees"
-# The inputs the hosted refresh withholds and this rail delivers, and the
-# tracked files the rebuild writes that a pinned release is built from.
-# Staging any of them owes the commit check before the commit.
+# The inputs the hosted refresh withholds and this rail delivers, each with
+# the file it is committed as. When the checks fail on a night that staged any
+# of them, the verify stage puts them all back and checks once more.
+held_input_ids=(
+  "$open"
+  "$snapshot"
+  "$meetings"
+  "$rules"
+  "$hires"
+  "$board_people"
+  "$board_committees"
+)
+held_inputs=(
+  site/data/money_default_open.json
+  site/data/money_resident_snapshot.json
+  site/data/meetings_domain_observations.json
+  site/data/rules_domain_observations.json
+  site/data/staffing_default_hires.json
+  site/data/community_board_people.json
+  site/data/non_council_outcome_sources/community_board_committees.json
+)
+# Those inputs, and the tracked files the rebuild writes that a pinned release
+# is built from. Staging any of them owes the commit check before the commit.
 held_paths=(
   site/data/money_default_open.json
   site/data/money_resident_snapshot.json
@@ -92,6 +112,8 @@ fi
 night=.artifacts/warehouse-data-pr-night
 reached=""
 rebuilt=0
+held_back=""
+held_back_checks=""
 if [ "$stage" = all ] || [ "$stage" = acquire ]; then
 if [ ! -f "$worktree/.git" ]; then
   git -C "$CITYSCROLL_REPO" worktree add --quiet --force --detach "$worktree" "origin/$base"
@@ -147,6 +169,8 @@ save_night() {
   printf '%s\n' "$due_count" > "$night/due_count"
   printf '%s\n' "$failed" > "$night/failed"
   printf '%s\n' "$rebuilt" > "$night/rebuilt"
+  printf '%s\n' "$held_back" > "$night/held_back"
+  printf '%s\n' "$held_back_checks" > "$night/held_back_checks"
   printf '%s\n' ${receipt_args[@]+"${receipt_args[@]}"} > "$night/receipt_args"
   printf '%s\n' ${incomplete_paths[@]+"${incomplete_paths[@]}"} > "$night/incomplete_paths"
   git rev-parse HEAD > "$night/head"
@@ -175,6 +199,8 @@ load_night() {
   due_count="$(cat "$night/due_count")"
   failed="$(cat "$night/failed")"
   rebuilt="$(cat "$night/rebuilt" 2>/dev/null || echo 0)"
+  held_back="$(cat "$night/held_back" 2>/dev/null || true)"
+  held_back_checks="$(cat "$night/held_back_checks" 2>/dev/null || true)"
   receipt_args=()
   while IFS= read -r line; do
     [ -n "$line" ] || continue
@@ -211,6 +237,18 @@ continue_on_current_base() {
   fi
   echo "Continuing the night acquired on ${acquired_on:0:9} on $base at ${current:0:9}."
   install_root_packages
+}
+
+# The last lines a stage prints. The scheduler reports the final line of this
+# output as the reason a step failed, so a night that held inputs back ends
+# on their names and the checks that failed with them.
+report_prior_generations() {
+  if [ "$failed" != 0 ] && [ -n "${1:-}" ]; then
+    echo "$1" >&2
+  fi
+  if [ -n "$held_back" ]; then
+    echo "Held back this night: $held_back. The checks failed with them ($held_back_checks) and passed once they were put back; they stay on their committed generation and this night is reported as failed for them." >&2
+  fi
 }
 
 # Stage one. The body keeps its indentation so the history of each step stays
@@ -661,7 +699,6 @@ if [ "$stage" = verify ]; then
 fi
 if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
   export CITYSCROLL_VERIFY_TEST_CONCURRENCY="${CITYSCROLL_VERIFY_TEST_CONCURRENCY:-2}"
-  proof="$(mktemp .artifacts/warehouse-refresh-proof.XXXXXXXX)"
   # The rebuild's capture steps and the site test family start `python3` and
   # open Chromium. The orchestrator names a directory whose interpreter it has
   # just seen do that. Only this command starts from it: acquisition above
@@ -670,24 +707,75 @@ if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
   if [ -n "${CITYSCROLL_REBUILD_PYTHON_BIN:-}" ]; then
     rebuild_path="$CITYSCROLL_REBUILD_PYTHON_BIN:$PATH"
   fi
-  set +e
-  PATH="$rebuild_path" WAREHOUSE_REFRESH_PROOF="$proof" "$node" ops/first-class-refresh/rebuild-committed-read-models.mjs \
-    ${receipt_args[@]+"${receipt_args[@]}"}
-  rebuild_status=$?
-  set -e
-  verification="$(cat "$proof" 2>/dev/null || true)"
-  rm -f "$proof"
-  if [ "$rebuild_status" -ne 0 ] || [ "$verification" != "verified" ]; then
-    # The scheduler keeps only the tail of this output. Name what failed, what
-    # was skipped and what blocked it, read from the rebuild's own receipt.
+  # One rebuild of every committed read model and one run of the pull request
+  # checks on the tree as it stands. On a failure it prints what failed, what
+  # was skipped and what blocked it, read from the rebuild's own receipt: the
+  # scheduler keeps only the tail of this output.
+  headline=""
+  rebuild_and_check() {
+    local proof rebuild_status verification index
+    proof="$(mktemp .artifacts/warehouse-refresh-proof.XXXXXXXX)"
+    set +e
+    PATH="$rebuild_path" WAREHOUSE_REFRESH_PROOF="$proof" "$node" ops/first-class-refresh/rebuild-committed-read-models.mjs \
+      ${receipt_args[@]+"${receipt_args[@]}"}
+    rebuild_status=$?
+    set -e
+    verification="$(cat "$proof" 2>/dev/null || true)"
+    rm -f "$proof"
+    if [ "$rebuild_status" -eq 0 ] && [ "$verification" = "verified" ]; then
+      return 0
+    fi
     summary_args=(--rebuild-receipt .artifacts/first-class-rebuild-receipt.json)
     for ((index = 1; index < ${#receipt_args[@]}; index += 2)); do
       summary_args+=(--refresh-receipt "${receipt_args[$index]}")
     done
     "$node" tools/lib/rebuild_failure_summary.mjs "${summary_args[@]}" >&2 || true
     headline="$("$node" tools/lib/rebuild_failure_summary.mjs --headline "${summary_args[@]}" 2>/dev/null || true)"
-    echo "The committed read-model rebuild did not verify; refusing to publish this refresh${headline:+ ($headline)}." >&2
-    exit 1
+    return 1
+  }
+  if ! rebuild_and_check; then
+    # The checks read the whole tree, so a failure does not say which input
+    # caused it. The held inputs are the ones no other rail delivers and the
+    # ones whose tests most often expect a row that has rolled out of the
+    # window. Rather than lose the whole night, put every one of them back
+    # and check once more: what passes then is delivered without them.
+    staged_ids=()
+    for ((index = 0; index < ${#held_inputs[@]}; index += 1)); do
+      if ! git diff --cached --quiet -- "${held_inputs[$index]}"; then
+        staged_ids+=("${held_input_ids[$index]}")
+      fi
+    done
+    if [ "${#staged_ids[@]}" -eq 0 ]; then
+      echo "The committed read-model rebuild did not verify; refusing to publish this refresh${headline:+ ($headline)}." >&2
+      exit 1
+    fi
+    held_back="$(IFS=,; printf '%s' "${staged_ids[*]}")"
+    held_back="${held_back//,/, }"
+    held_back_checks="${headline:-the rebuild wrote no receipt}"
+    echo "The committed read-model rebuild did not verify with the held inputs this night acquired ($held_back_checks). Putting back $held_back and checking once more." >&2
+    # Kept beside the second pass's receipt, which replaces the first.
+    cp .artifacts/first-class-rebuild-receipt.json .artifacts/first-class-rebuild-receipt-with-held-inputs.json 2>/dev/null || true
+    # The committed bytes, in the index and in the tree. The files the first
+    # rebuild derived from the acquired bytes are not restored one by one: the
+    # second rebuild writes every read model again from this tree.
+    git checkout --quiet HEAD -- "${held_inputs[@]}"
+    # District activity is the one release published before the rebuild, with
+    # the rules snapshot. It goes back with that snapshot: the store serves the
+    # release the committed pin names again, and the pin row is the committed
+    # one. If the store cannot be put back, the tree cannot be made one
+    # generation, and nothing is delivered.
+    if ! "$node" tools/release_held_inputs.mjs --put-back --worktree "$PWD" \
+        --receipt-out .artifacts/warehouse-held-input-put-back.json; then
+      echo "District activity could not be put back with the rules snapshot; refusing to publish this refresh ($held_back_checks)." >&2
+      exit 1
+    fi
+    git add -u -- ops/first-class-refresh/org-entity-geo-release-pin.json
+    if ! rebuild_and_check; then
+      echo "The committed read-model rebuild did not verify with the held inputs put back either; refusing to publish this refresh${headline:+ ($headline)}. With them it failed on: $held_back_checks." >&2
+      exit 1
+    fi
+    failed=1
+    echo "The checks passed with $held_back put back. Delivering the rest of this night without them." >&2
   fi
   rebuilt=1
   published_specs=()
@@ -807,6 +895,7 @@ if git diff --cached --quiet; then
     exit "$failed"
   fi
   echo "No warehouse-backed dataset changes."
+  report_prior_generations
   exit "$failed"
 fi
 if [ "${#receipt_args[@]}" -eq 0 ]; then
@@ -848,6 +937,7 @@ fi
 bash tools/publish_refresh_data_commit.sh "$base"
 if git diff --quiet HEAD^ HEAD -- . ":(exclude)$history"; then
   echo "The current base already contains the warehouse dataset changes."
+  report_prior_generations
   exit "$failed"
 fi
 git -c pack.threads=1 -c pack.windowMemory=128m -c pack.packSizeLimit=256m push --quiet \
@@ -855,9 +945,7 @@ git -c pack.threads=1 -c pack.windowMemory=128m -c pack.packSizeLimit=256m push 
 WAREHOUSE_REFRESH_KEEP_PREDECESSORS="$failed" \
   bash tools/open_warehouse_refresh_pr.sh "${ref#refs/heads/}" "$base" "$prefix"
 "$node" tools/check_unmerged_refresh_pr.mjs || echo "The unmerged refresh check could not finish." >&2
-if [ "$failed" != 0 ]; then
-  echo "The data pull request was opened with at least one dataset left on its prior generation; the lines above name it." >&2
-fi
+report_prior_generations "The data pull request was opened with at least one dataset left on its prior generation; the lines above name it."
 exit "$failed"
 }
 
@@ -866,9 +954,7 @@ exit "$failed"
 # the single process does, after the pull request for the others is open.
 stage_ended() {
   echo "The night of $date_id is $reached. $1"
-  if [ "$failed" != 0 ]; then
-    echo "At least one dataset stayed on its prior generation; the lines above name it." >&2
-  fi
+  report_prior_generations "At least one dataset stayed on its prior generation; the lines above name it."
 }
 
 case "$stage" in
