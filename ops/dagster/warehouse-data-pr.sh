@@ -53,6 +53,8 @@ held_paths=(
   site/data/non_council_outcome_sources/community_board_committees.json
   site/data/people_domain_observations.json
   worker/src/data/passport_ei_graph.json
+  site/data/community_board_land_positions.json
+  site/data/community_board_resolution_pilot.json
 )
 FIRST_CLASS_REFRESH_STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 export FIRST_CLASS_REFRESH_STARTED_AT
@@ -589,8 +591,9 @@ fi
 
 # Releases built from a held input, or from a tracked file the rebuild
 # writes, that the retained pin step does not own: the board constellation,
-# district activity, the notice context, process conformance, the entity
-# intelligence lookup, its passport graph and the agency entity publication.
+# the board activity lookup, district activity, the notice context, process
+# conformance, the entity intelligence lookup, its passport graph and the
+# agency entity publication.
 # Each is published on its own from the tree the rebuild left, so this runs
 # only when that rebuild ran here. District activity can already have been
 # published with the rules snapshot above; it is published again only when

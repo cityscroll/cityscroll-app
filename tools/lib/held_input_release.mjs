@@ -7,11 +7,13 @@
 import {
   DISTRICT_ACTIVITY_PIN_DATASET,
   LAND_BUILDERS,
+  LAND_LINKED_DATASETS,
   LOOKUP_TAIL_PIN,
   ORG_ENTITY_GEO_PIN,
   PUBLISHED_SOURCE_ARTIFACT_IDS,
   PUBLISHED_SOURCE_OWNER,
   RETAINED_PIN_ARTIFACT_IDS,
+  RETAINED_PIN_DATASETS,
   RETAINED_PIN_OWNER,
   commandKey,
 } from "./linked_release_generation.mjs";
@@ -75,6 +77,12 @@ const ENTITY_RELEASES = Object.freeze([
   "entity-intelligence-shards-passport-graph",
 ]);
 
+// The board activity lookup lists what each community board did: its meetings,
+// its budget requests, its decisions and the land use positions it recorded.
+// The decisions and the land positions are tracked files, and the rebuild
+// rewrites the land positions whenever a board position is observed.
+const BOARD_ACTIVITY_RELEASES = Object.freeze(["community-board-activity-lookup"]);
+
 // Tracked files the warehouse data pull request commits that the hosted
 // refresh does not list as withheld inputs, with the pinned releases built
 // from them. The entity intelligence step reads the three domain snapshots
@@ -82,8 +90,12 @@ const ENTITY_RELEASES = Object.freeze([
 // whenever the procurement vintage moves. Pull request checks rebuild agency
 // pages, the search index and the agency entity publication from these
 // releases, so a commit that carries one of these files ahead of a release
-// fails them.
+// fails them. Pull request checks rebuild the board activity lookup before
+// they read it, so a pin left behind its two files fails nothing there: this
+// table is the only place that notices.
 export const REBUILT_INPUT_RELEASES = Object.freeze([
+  Object.freeze({ path: "site/data/community_board_land_positions.json", releases: BOARD_ACTIVITY_RELEASES }),
+  Object.freeze({ path: "site/data/community_board_resolution_pilot.json", releases: BOARD_ACTIVITY_RELEASES }),
   Object.freeze({ path: "site/data/meetings_domain_observations.json", releases: ENTITY_RELEASES }),
   Object.freeze({ path: "site/data/people_domain_observations.json", releases: ENTITY_RELEASES }),
   Object.freeze({ path: "site/data/rules_domain_observations.json", releases: ENTITY_RELEASES }),
@@ -100,12 +112,23 @@ export const COMMIT_CHECK_ROWS = Object.freeze([...HELD_INPUT_RELEASES, ...REBUI
 // published with. It is read from the release itself, or from `vintage_path`
 // when the release carries no dated field of its own: the board constellation
 // is dated by its minutes scorecard, not by the rosters it is rebuilt from.
+// The board activity lookup carries the build time of its meeting index,
+// which stands still when a land position is recorded, so it is dated by the
+// land positions.
 export const HELD_RELEASE_DATASETS = Object.freeze([
   Object.freeze({
     dataset_id: "agency-entity-publication",
     artifact_id: "agency-entity-publication",
     pin: LOOKUP_TAIL_PIN,
     path: "site/data/agency_entity_publication.json",
+    vintage_field: "generated_at",
+  }),
+  Object.freeze({
+    dataset_id: "community-board-activity-lookup",
+    artifact_id: "community-board-activity-lookup",
+    pin: LOOKUP_TAIL_PIN,
+    path: "site/data/community_board_activity_lookup.json",
+    vintage_path: "site/data/community_board_land_positions.json",
     vintage_field: "generated_at",
   }),
   Object.freeze({
@@ -148,6 +171,15 @@ export const HELD_RELEASE_DATASETS = Object.freeze([
 ]);
 
 const LAND_OWNER = "tools/refresh_linked_land_generation.mjs";
+
+// The installed steps that publish a release and advance its pin row, with
+// the releases each one owns. Every one is a command an installed schedule
+// runs with `--propose`.
+export const PIN_PUBLISHING_STEPS = Object.freeze([
+  Object.freeze({ owner: RETAINED_PIN_OWNER, datasets: RETAINED_PIN_DATASETS }),
+  Object.freeze({ owner: HELD_INPUT_OWNER, datasets: HELD_RELEASE_DATASETS }),
+  Object.freeze({ owner: LAND_OWNER, datasets: LAND_LINKED_DATASETS }),
+]);
 
 // A schedule that only mentions an input in a comment does not acquire it.
 // The installed schedules are shell and Python, so a comment is a line that
@@ -230,4 +262,65 @@ export function classifyHeldInputs({ artifacts, heldInputs, scheduledText, produ
     if (artifact) rows.push(heldInputRow(input, artifact, context));
   }
   return rows;
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+// Where an installed schedule starts an owner command with `--propose`.
+function proposalStarts(owner, scheduledText) {
+  const started = new RegExp(`${escapeRegExp(owner)}"?,?\\s+"?--propose\\b`, "g");
+  return Array.from(scheduledText.matchAll(started), (match) => match.index);
+}
+
+// Whether the command that starts at `start` runs for every release its owner
+// lists: nothing up to the end of its last continued line narrows it with
+// `--only`. A run narrowed to one release publishes that release and no other.
+function runsForEveryRelease(scheduledText, start) {
+  const command = scheduledText.slice(start).match(/(?:.*\\\n)*.*/)[0];
+  return !/\s--only\s/.test(`${command} `);
+}
+
+function proposesEveryRelease(owner, scheduledText) {
+  return proposalStarts(owner, scheduledText).some((start) => runsForEveryRelease(scheduledText, start));
+}
+
+function ownedReleases(step) {
+  return step.datasets.map((row) => [row.dataset_id, step.owner]);
+}
+
+function installedPublishers(steps, scheduledText) {
+  const installed = steps.filter((step) => proposesEveryRelease(step.owner, scheduledText));
+  return new Map(installed.flatMap(ownedReleases));
+}
+
+function releasesFedBy(input) {
+  return input.feeds.map((datasetId) => [datasetId, input.path]);
+}
+
+function filesOf(pairs, datasetId) {
+  return [...new Set(pairs.filter(([id]) => id === datasetId).map(([, path]) => path))];
+}
+
+/**
+ * Compare every pinned release built from a tracked file with the installed
+ * steps that publish a release and advance its pin. Pull request checks
+ * restore the release its pin names, so a tracked file that moves while no
+ * installed step publishes the release leaves the pin on the old bytes, with
+ * no failure anywhere. `inputs` are tracked files with the releases each one
+ * feeds, as `GATED_PIN_INPUTS`, `deriveRebuildPinnedInputs` and the commit
+ * check list them. A release has a publisher when an installed schedule runs
+ * a step that owns it for all that step's releases, outside a comment. Rows
+ * and the files in each keep the order in which `inputs` first names them.
+ */
+export function classifyRebuiltReleases({ inputs, scheduledText, steps = PIN_PUBLISHING_STEPS }) {
+  const publishers = installedPublishers(steps, withoutComments(scheduledText));
+  const pairs = inputs.flatMap(releasesFedBy);
+  const releases = [...new Set(pairs.map(([datasetId]) => datasetId))];
+  return releases.map((datasetId) => ({
+    dataset_id: datasetId,
+    built_from: filesOf(pairs, datasetId),
+    publisher: publishers.get(datasetId) || null,
+  }));
 }

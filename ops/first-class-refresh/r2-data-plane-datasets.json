@@ -1337,7 +1337,8 @@
       ],
       "owner_files": [
         "tools/build_community_board_activity_lookup.mjs",
-        "tools/build_near_you_pages.mjs"
+        "tools/build_near_you_pages.mjs",
+        "tools/lib/held_input_release.mjs"
       ],
       "served_reader_files": [
         "site/community_board_activity.mjs",

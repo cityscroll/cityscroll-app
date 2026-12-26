@@ -12,8 +12,10 @@ import {
   HELD_INPUT_OWNER,
   HELD_INPUT_RELEASES,
   HELD_RELEASE_DATASETS,
+  PIN_PUBLISHING_STEPS,
   REBUILT_INPUT_RELEASES,
   classifyHeldInputs,
+  classifyRebuiltReleases,
 } from "../tools/lib/held_input_release.mjs";
 import {
   RETAINED_DERIVED_PINNED_INPUTS,
@@ -31,12 +33,15 @@ import {
 } from "../tools/release_held_inputs.mjs";
 import {
   ACQUISITIONS,
+  BOARD_ACTIVITY_CHECK,
   BUILDERS,
   BUILT_AT_THE_CLOCK,
   PULL_REQUEST_CHECKS,
+  REBUILT_INPUT_MOVEMENTS,
   REPLAY_RECEIPT,
   REPLAY_SCHEMA,
   SCHEDULES,
+  replayPublishers,
   replaySchedule,
 } from "./helpers/held_input_release_replay.mjs";
 
@@ -85,6 +90,89 @@ for (const id of SELECTED_BY_THE_PUBLISHER) {
     assert.ok(GATED_PIN_INPUTS.some((row) => row.artifact_id === id));
   });
 }
+
+// A pinned release built from a tracked file. Pull request checks restore
+// the bytes its pin names, so when the file moves and no installed step
+// publishes the release, the pin stays on the old bytes and nothing fails.
+// This list may only shrink: a newly pinned release, a builder that starts
+// reading a tracked file, or a schedule that stops running a publishing step
+// has to name the installed publisher first. The board activity lookup was on
+// it until the held release step took it.
+const KNOWN_WITHOUT_AN_INSTALLED_PUBLISHER = [
+  // Its only pin command is run by ops/first-class-refresh/run-warehouse-refresh.sh,
+  // a job definition that nothing installs.
+  "legislative-matter-lookup",
+];
+const BOARD_ACTIVITY = "community-board-activity-lookup";
+// The tracked files of every pinned release, from the three places that name
+// one: the inputs the hosted refresh withholds, the tracked inputs of each
+// pinned builder, and the paths the commit check reads.
+const trackedInputs = [
+  ...GATED_PIN_INPUTS,
+  ...deriveRebuildPinnedInputs(),
+  ...COMMIT_CHECK_ROWS.map((row) => ({ path: row.path, feeds: row.releases })),
+];
+const publishers = (text, steps) => classifyRebuiltReleases({ inputs: trackedInputs, scheduledText: text, steps });
+const unpublished = (rows) => rows.filter((row) => !row.publisher).map((row) => row.dataset_id).sort();
+
+test("every pinned release built from a tracked file has an installed publisher, apart from the known gaps", () => {
+  const rows = publishers(scheduledText);
+  assert.deepEqual(unpublished(rows), KNOWN_WITHOUT_AN_INSTALLED_PUBLISHER);
+  for (const row of rows) assert.ok(row.built_from.length > 0, `${row.dataset_id} names the tracked files it is built from`);
+  // Every release a tracked file feeds is classified, so a new one cannot be left out.
+  assert.deepEqual(rows.map((row) => row.dataset_id).sort(), [...new Set(trackedInputs.flatMap((row) => row.feeds))].sort());
+  const lookup = rows.find((row) => row.dataset_id === BOARD_ACTIVITY);
+  assert.equal(lookup.publisher, HELD_INPUT_OWNER);
+  assert.deepEqual([...lookup.built_from].sort(), [
+    "site/data/community_board_land_positions.json",
+    "site/data/community_board_resolution_pilot.json",
+  ]);
+});
+
+test("a release is without a publisher when no step lists it, or its step is not run for every release", () => {
+  // As it stood before the held release step listed the board activity lookup.
+  const before = PIN_PUBLISHING_STEPS.map((step) => ({
+    ...step,
+    datasets: step.datasets.filter((row) => row.dataset_id !== BOARD_ACTIVITY),
+  }));
+  assert.deepEqual(unpublished(publishers(scheduledText, before)), [BOARD_ACTIVITY, ...KNOWN_WITHOUT_AN_INSTALLED_PUBLISHER].sort());
+
+  // The next case: a newly pinned release whose builder reads a tracked file.
+  const added = classifyRebuiltReleases({
+    inputs: [...trackedInputs, { path: "site/data/a_tracked_file.json", feeds: ["a-newly-pinned-lookup"] }],
+    scheduledText,
+  });
+  assert.deepEqual(unpublished(added), ["a-newly-pinned-lookup", ...KNOWN_WITHOUT_AN_INSTALLED_PUBLISHER].sort());
+
+  const held = HELD_RELEASE_DATASETS.map((row) => row.dataset_id).sort();
+  assert.deepEqual(publishers(scheduledText).filter((row) => row.publisher === HELD_INPUT_OWNER).map((row) => row.dataset_id).sort(), held);
+  const gaps = (text) => unpublished(publishers(text)).filter((id) => id !== "legislative-matter-lookup");
+  const proposal = `${HELD_INPUT_OWNER} --propose`;
+  assert.ok(scheduledText.includes(proposal));
+  // The schedule only checks, and no longer publishes.
+  assert.deepEqual(gaps(scheduledText.replaceAll(proposal, `${HELD_INPUT_OWNER} --check`)), held);
+  // The schedule publishes one release, here or on a continued line, and leaves the rest.
+  assert.deepEqual(gaps(scheduledText.replaceAll(proposal, `${proposal} --only district-activity`)), held);
+  assert.deepEqual(gaps(scheduledText.replaceAll(proposal, `${proposal} \\\n      --only district-activity`)), held);
+  // A comment that names the command runs nothing.
+  assert.deepEqual(gaps(`${scheduledText.replaceAll(proposal, "true")}\n  # ${proposal} --worktree "$PWD"\n`), held);
+  // The retained pin step is run twice, once for district activity alone. Only the full run counts.
+  const retained = RETAINED_PIN_DATASETS.map((row) => row.dataset_id);
+  const narrowed = unpublished(publishers(scheduledText.replaceAll("--receipt-out \"$retained_receipt\"", "--only staffing-exams")));
+  for (const row of publishers(scheduledText).filter((entry) => entry.publisher === RETAINED_PIN_OWNER)) {
+    assert.ok(retained.includes(row.dataset_id) && narrowed.includes(row.dataset_id), row.dataset_id);
+  }
+});
+
+test("each tracked file the board activity lookup is built from owes it at the commit check", () => {
+  const builtFrom = deriveRebuildPinnedInputs().filter((row) => row.feeds.includes(BOARD_ACTIVITY)).map((row) => row.path);
+  assert.ok(builtFrom.length > 0);
+  for (const rel of builtFrom) assert.deepEqual(releasesOwed([rel]), [BOARD_ACTIVITY], rel);
+  // The check after the held release step reads it too: that step publishes it.
+  assert.deepEqual(releasesOwed(builtFrom, heldReleaseRows()), [BOARD_ACTIVITY]);
+  const row = HELD_RELEASE_DATASETS.find((entry) => entry.dataset_id === BOARD_ACTIVITY);
+  assert.ok(builtFrom.includes(row.vintage_path), "its recorded age is read from a file it is built from");
+});
 
 test("a delivered held input names every pinned release built from it, and each has an installed publisher", () => {
   const retained = new Set(RETAINED_PIN_DATASETS.map((row) => row.dataset_id));
@@ -335,6 +423,16 @@ test("the replay acquires every held input the publisher delivers, from a record
   }
   assert.ok(checks.has("tools/build_agency_entity_publication.mjs"));
   assert.ok(checks.has("test/cross_domain_object_links.test.mjs"));
+  // The board activity lookup is rebuilt, the check that compares it with the
+  // files it is built from is run, and one of those files is replayed moving.
+  assert.ok(builders.has("tools/build_community_board_activity_lookup.mjs"));
+  assert.ok(checks.has(BOARD_ACTIVITY_CHECK));
+  const rebuiltPaths = new Set(REBUILT_INPUT_RELEASES.map((row) => row.path));
+  for (const movement of REBUILT_INPUT_MOVEMENTS) {
+    assert.ok(rebuiltPaths.has(movement.path), `${movement.path} is a tracked file the rebuild writes`);
+    assert.doesNotThrow(() => movement.summarize(JSON.parse(read(movement.recorded))), movement.recorded);
+  }
+  assert.ok(REBUILT_INPUT_MOVEMENTS.some((movement) => releasesOwed([movement.path]).includes(BOARD_ACTIVITY)));
 });
 
 test("the committed replay receipt is the record of this change: frozen inputs, refusal, then admission, for every held input", () => {
@@ -345,6 +443,11 @@ test("the committed replay receipt is the record of this change: frozen inputs, 
       const bytes = readFileSync(join(ROOT, fixture));
       assert.deepEqual(receipt.inputs.recorded_acquisitions[rel], { path: fixture, sha256: sha256Hex(bytes), bytes: bytes.length });
     }
+  }
+
+  for (const movement of REBUILT_INPUT_MOVEMENTS) {
+    const bytes = readFileSync(join(ROOT, movement.recorded));
+    assert.deepEqual(receipt.inputs.recorded_generations[movement.path], { path: movement.recorded, sha256: sha256Hex(bytes), bytes: bytes.length });
   }
 
   // Before this change five withheld inputs had no installed schedule. Now none does.
@@ -360,7 +463,14 @@ test("the committed replay receipt is the record of this change: frozen inputs, 
     assert.ok(Object.values(after.acquisitions).some((row) => row.delivers.includes(id)), `${id} is replayed`);
   }
 
-  assert.deepEqual(after.pull_request_checks_failing_before_any_acquisition, []);
+  // The one check that may fail on the pinned bytes before anything is rebuilt
+  // is the board activity one, and only while the pinned lookup is not what
+  // the committed files rebuild to. The first publication closes that.
+  const lookup = after.board_activity_lookup;
+  const behind = lookup.pinned.sha256 !== lookup.rebuilt_from_committed_inputs.sha256;
+  assert.deepEqual(after.pull_request_checks_failing_before_any_acquisition, behind ? [BOARD_ACTIVITY_CHECK] : []);
+  assert.equal(lookup.pinned.boards, lookup.rebuilt_from_committed_inputs.boards);
+  if (lookup.boards_with_a_different_count > 0) assert.ok(behind);
 
   // Whatever a rebuild moves, the commit is refused while a release the moved
   // paths owe is off its pin, the owner commands publish each such release
@@ -395,7 +505,13 @@ test("the committed replay receipt is the record of this change: frozen inputs, 
   const alone = after.rebuilt_from_committed_inputs;
   assert.ok(alone.commit_check.paths_the_check_reads_that_moved.includes("worker/src/data/passport_ei_graph.json"));
   assert.ok(alone.pull_request_checks.failing_with_the_old_pins.includes("tools/build_agency_entity_publication.mjs --check"));
-  admitted("the rebuild alone", alone);
+  const rebuiltAlone = admitted("the rebuild alone", alone);
+  // The rebuild alone also publishes the board activity lookup when its pin is
+  // behind the committed files, and the check that failed on the old pin passes.
+  assert.equal(alone.releases[BOARD_ACTIVITY].pin_names_rebuilt_bytes, !behind);
+  assert.equal(alone.releases[BOARD_ACTIVITY].rebuilt_sha256, lookup.rebuilt_from_committed_inputs.sha256);
+  assert.equal(rebuiltAlone.uploads.has(BOARD_ACTIVITY), behind);
+  assert.equal(alone.pull_request_checks.failing_with_the_old_pins.includes(BOARD_ACTIVITY_CHECK), behind);
 
   assert.deepEqual(Object.keys(after.acquisitions), ACQUISITIONS.map((row) => row.id));
   for (const [id, row] of Object.entries(after.acquisitions)) {
@@ -410,12 +526,36 @@ test("the committed replay receipt is the record of this change: frozen inputs, 
       assert.ok(uploads.get(dataset).observed_at, `${id}: ${dataset} is published with a recorded age`);
     }
   }
+
+  // A tracked file the rebuild writes, moved to a recorded generation: every
+  // release built from it is off its pin, the commit is refused, the held
+  // release step publishes it with the age of that generation, and the commit
+  // is then allowed.
+  assert.deepEqual(Object.keys(after.rebuilt_inputs), REBUILT_INPUT_MOVEMENTS.map((row) => row.id));
+  for (const movement of REBUILT_INPUT_MOVEMENTS) {
+    const row = after.rebuilt_inputs[movement.id];
+    assert.equal(row.path, movement.path);
+    assert.notDeepEqual(row.generation.recorded, row.generation.committed, `${movement.id} is another generation`);
+    assert.ok(row.commit_check.paths_the_check_reads_that_moved.includes(movement.path), `${movement.id} moved`);
+    const { owed, stale, uploads } = admitted(movement.id, row);
+    assert.deepEqual(Object.keys(row.releases_rebuilt_from_the_recorded_generation).sort(), owed, movement.id);
+    for (const dataset of releasesOwed([movement.path])) {
+      assert.ok(stale.includes(dataset), `${movement.id}: ${dataset} is off its pin`);
+      assert.equal(row.releases_rebuilt_from_the_recorded_generation[dataset].pin_names_rebuilt_bytes, false);
+      assert.equal(uploads.get(dataset).observed_at, row.generation.recorded.generated_at, `${movement.id}: ${dataset}`);
+    }
+    assert.ok(row.pull_request_checks.failing_with_the_old_pins.includes(BOARD_ACTIVITY_CHECK), movement.id);
+  }
 });
 
 test("the schedule half of the replay is recomputed here and matches the gaps this file allows", () => {
   const now = replaySchedule();
   assert.deepEqual(now.without_one, KNOWN_WITHOUT_AN_INSTALLED_SCHEDULE);
   assert.equal(now.withheld_inputs - now.with_an_installed_schedule, KNOWN_WITHOUT_AN_INSTALLED_SCHEDULE.length);
+  const published = replayPublishers();
+  assert.deepEqual(published.without_one, KNOWN_WITHOUT_AN_INSTALLED_PUBLISHER);
+  assert.equal(published.releases_built_from_a_tracked_file - published.with_an_installed_publisher, KNOWN_WITHOUT_AN_INSTALLED_PUBLISHER.length);
+  assert.deepEqual(JSON.parse(read(REPLAY_RECEIPT)).after.installed_publishers, published);
 });
 
 test("the agency constellation is one of the releases pull request checks rebuild", () => {

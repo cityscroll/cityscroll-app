@@ -39,7 +39,7 @@
     },
     {
       "dataset_id": "community-board-activity-lookup",
-      "release_id": "20261213T151920Z-8f6471e2a49e",
+      "release_id": "20261217T005303Z-8f6471e2a49e",
       "files": [
         {
           "path": "site/data/community_board_activity_lookup.json",
