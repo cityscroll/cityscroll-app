@@ -10,7 +10,7 @@ import { joinCommunityBoardSourceRecord } from "./community_board_source_join.mj
 import { formatMeetingWhen, meetingCalendarHasEventTime } from "./hearing_attend_pack.mjs";
 import { recognizedMeetingUrl } from "./hearing_logistics.mjs";
 import { cleanNoticeText } from "./text_clean.mjs";
-import { stripControlCharacters } from "./meeting_object_contract.mjs";
+import { meetingStartIsPlaceholder, stripControlCharacters } from "./meeting_object_contract.mjs";
 import { canonicalMeetingForRender } from "./meeting_capability_projection.mjs";
 import { buildCouncilHearingActionPath } from "./council_hearing_action_path.mjs";
 import { buildConsequenceProjection } from "./consequence_projection.mjs";
@@ -994,6 +994,9 @@ export function renderMeetingDocument(record = {}, readModel = {}, options = {})
     ? "/browse/meetings/?when=day&day=" + esc(String(record.event_date).slice(0, 10))
     : "/browse/meetings/";
   const returnHref = observeReturnHref(options.currentHref, meetingFallbackHref);
+  // A placeholder midnight is printed as its date alone, without the day-long end.
+  const untimed = meetingStartIsPlaceholder(record);
+  const startStamp = untimed ? String(record.event_date || "").slice(0, 10) : record.event_date;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -1011,7 +1014,7 @@ export function renderMeetingDocument(record = {}, readModel = {}, options = {})
 <main id="main" class="civic-document node-document meeting-document" data-civic-object-kind="meeting" data-meeting-id="${esc(id)}" data-source-record-id="${esc(record.source_record_id || "")}" data-capability-reference="meeting.get@1" tabindex="-1">
   <p class="node-back"><a href="${esc(returnHref)}" data-observe-return="${returnHref.startsWith("/observe/") ? "preserved" : "fallback"}">${returnHref.startsWith("/observe/") ? "Back to observations" : "Browse meetings and hearings"}</a></p>
   ${guideReturn}
-  <section class="node-hero civic-object-hero meeting-hero"${historical ? ` data-meeting-historical="1"` : ""}${record.status === "cancelled" || record.lifecycle === "cancelled" ? ` data-meeting-status="cancelled"` : ""}><p class="node-kicker civic-object-kicker">${esc(sourceLabel)}</p><h1>${esc(title)}</h1>${record.event_date ? `<p class="node-lede"><time datetime="${esc(record.event_date)}">${esc(formatMeetingWhen(record.event_date) || record.event_date)}</time></p>` : ""}${record.event_end ? `<p class="node-muted">Ends <time datetime="${esc(record.event_end)}">${esc(formatMeetingWhen(record.event_end) || record.event_end)}</time></p>` : ""}${historical && historicalDay ? `<p class="meeting-historical-lede" role="status">Historical meeting record for <time datetime="${esc(historicalDay)}">${esc(formatMeetingWhen(historicalDay) || historicalDay)}</time>.</p>` : ""}${record.status === "cancelled" || record.lifecycle === "cancelled" ? `<p class="meeting-status-notice" role="status">This event is cancelled.${record.cancellation_notice ? ` ${esc(String(record.cancellation_notice))}` : ""}</p>` : ""}</section>
+  <section class="node-hero civic-object-hero meeting-hero"${historical ? ` data-meeting-historical="1"` : ""}${record.status === "cancelled" || record.lifecycle === "cancelled" ? ` data-meeting-status="cancelled"` : ""}><p class="node-kicker civic-object-kicker">${esc(sourceLabel)}</p><h1>${esc(title)}</h1>${startStamp ? `<p class="node-lede"><time datetime="${esc(startStamp)}">${esc(formatMeetingWhen(startStamp) || startStamp)}</time></p>` : ""}${record.event_end && !untimed ? `<p class="node-muted">Ends <time datetime="${esc(record.event_end)}">${esc(formatMeetingWhen(record.event_end) || record.event_end)}</time></p>` : ""}${historical && historicalDay ? `<p class="meeting-historical-lede" role="status">Historical meeting record for <time datetime="${esc(historicalDay)}">${esc(formatMeetingWhen(historicalDay) || historicalDay)}</time>.</p>` : ""}${record.status === "cancelled" || record.lifecycle === "cancelled" ? `<p class="meeting-status-notice" role="status">This event is cancelled.${record.cancellation_notice ? ` ${esc(String(record.cancellation_notice))}` : ""}</p>` : ""}</section>
   ${record.text_source === "ocr" ? `<p class="meeting-scan-note" data-calendar-text-source="ocr">This date was read from a scanned calendar. The official calendar governs.${source ? ` <a href="${esc(source)}" rel="noopener noreferrer">Official calendar</a>` : ""}</p>` : ""}
   ${actions ? `<div class="node-actions civic-object-actions meeting-actions">${actions}</div>` : ""}
   ${moreTools}

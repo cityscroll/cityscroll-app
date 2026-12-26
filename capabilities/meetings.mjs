@@ -1,6 +1,7 @@
 import { evaluateMeetingAvailabilityRows } from "./meeting_availability.mjs";
 import { attendanceModeForRecord, MEETINGS_ATTENDANCE_MODES } from "./meetings_attendance.mjs";
 import { scheduleHasExactTime } from "../site/meeting_temporal_evidence.mjs";
+import { MEETING_ENTRY_KINDS, meetingEntryKind } from "../site/meeting_object_contract.mjs";
 import { meetingObservedState, observedMeetingStage } from "./meeting_process_profile.mjs";
 
 // Transport-neutral contract for one source-qualified meeting from the
@@ -61,7 +62,7 @@ const MEETING_INPUT_FIELDS = new Set(["meetingId"]);
 const MEETINGS_BROWSE_INPUT_FIELDS = new Set([
   "from", "to", "dateFrom", "dateTo", "availability", "attendanceModes", "attendance",
   "activity", "speakingRights", "observerAccess", "sourceContractId", "sourceSystem",
-  "institution", "body", "agency", "communityBoard", "geography", "placeScope", "query", "textQuery", "status", "stage", "order", "limit", "cursor",
+  "institution", "body", "agency", "communityBoard", "geography", "placeScope", "query", "textQuery", "status", "stage", "entryKind", "order", "limit", "cursor",
 ]);
 const MEETING_SHARED_READ_MODEL_SCHEMA = "cityscroll.shared_meeting_read_model.v1";
 
@@ -383,6 +384,7 @@ function browseFilters(input) {
     query: input.query,
     status: input.status,
     ...(input.stage ? { stage: input.stage } : {}),
+    ...(input.entryKind ? { entryKind: input.entryKind } : {}),
     ...(input.order && input.order !== "date" ? { order: input.order } : {}),
   };
 }
@@ -422,6 +424,7 @@ export function normalizeMeetingsBrowseInput(input = {}) {
     query: browseString(input.query ?? input.textQuery, "query"),
     status: browseString(input.status, "status"),
     stage: browseEnum(input.stage, "stage", MEETINGS_BROWSE_STAGES),
+    entryKind: browseEnum(input.entryKind, "entryKind", MEETING_ENTRY_KINDS),
     order: browseEnum(input.order, "order", MEETINGS_BROWSE_ORDERS) || "date",
     limit: input.limit == null ? MEETINGS_BROWSE_LIMITS.default : input.limit,
     cursor: input.cursor == null ? null : input.cursor,
@@ -533,6 +536,7 @@ export function meetingsBrowseFromModel(model, input = {}, { today = null } = {}
   }
   const candidates = rows.filter((row) => {
     const date = dateForRow(row);
+    if (normalized.entryKind && meetingEntryKind(row) !== normalized.entryKind) return false;
     if (normalized.from && (!date || date < normalized.from)) return false;
     if (normalized.to && (!date || date > normalized.to)) return false;
     if (normalized.sourceContractId && row.source_contract_id !== normalized.sourceContractId) return false;

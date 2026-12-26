@@ -8,15 +8,16 @@
 //
 // The list opens on what is next (the capability's `upcoming_first` order),
 // lists every meeting in the read model (retained past meetings included),
-// and is a page of 25 with a next-page link. Every active URL filter is one
-// removable chip and one selected control. The module makes no browser request;
-// the optional island only swaps the results region or appends the next 25.
+// leaves office closures and trial calendar entries to the Show filter, and is
+// a page of 25 with a next-page link. Every active URL filter is one removable
+// chip and one selected control. The module makes no browser request; the
+// optional island only swaps the results region or appends the next 25.
 
 import { meetingsBrowseFromModel } from "../capabilities/meetings.mjs";
 import { serializeCapabilityXml } from "../capabilities/semantic_view_projection.mjs";
 import { renderCapabilityPageShell } from "./capability_ui_shell.mjs";
 import { entityRouteRef } from "./entity_pivot.mjs";
-import { meetingCanonicalHref } from "./meeting_object_contract.mjs";
+import { meetingCanonicalHref, meetingStartIsPlaceholder } from "./meeting_object_contract.mjs";
 import { scheduleHasExactTime } from "./meeting_temporal_evidence.mjs";
 import { buildSharedMeetingReadModel } from "./shared_meeting_read_model.mjs";
 
@@ -58,6 +59,13 @@ export const MEETINGS_WHEN_LABELS = Object.freeze({
   past: "Already held",
 });
 
+/** The Show filter: the default is meetings; each other value is one excluded kind. */
+export const MEETINGS_SHOW = Object.freeze({
+  "": Object.freeze({ kind: "meeting", label: "Meetings", one: "meeting", many: "meetings" }),
+  closures: Object.freeze({ kind: "office_closure", label: "Office closures", one: "office closure", many: "office closures" }),
+  trials: Object.freeze({ kind: "trial_calendar", label: "Trial calendars", one: "trial calendar entry", many: "trial calendar entries" }),
+});
+
 export const MEETINGS_BOROUGHS = Object.freeze(["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"]);
 
 const SOURCE_LABELS = Object.freeze({
@@ -70,7 +78,7 @@ const SOURCE_LABELS = Object.freeze({
 
 // Parameters the page applies, plus the ones that carry no filter: the document
 // language, the semantic-view switch, the return-pill origin and traversal metadata.
-const HANDLED_PARAMS = new Set(["q", "kw", "when", "day", "process", "stage", "boro", "agency", "facet", "cursor", "format", "lang", "from", "legacy", "lens", "walk_source", "walk_query"]);
+const HANDLED_PARAMS = new Set(["q", "kw", "when", "day", "process", "stage", "boro", "agency", "show", "facet", "cursor", "format", "lang", "from", "legacy", "lens", "walk_source", "walk_query"]);
 
 // ---------------------------------------------------------------------------
 // Formatting
@@ -107,7 +115,7 @@ export function meetingWhen(row) {
   const raw = clean(row?.schedule?.starts_at || row?.event_date, 60);
   const bareDay = raw.match(/^(\d{4}-\d{2}-\d{2})/)?.[1] || "";
   if (!bareDay) return { day: "", label: "", iso: "" };
-  if (!scheduleHasExactTime(row?.schedule)) {
+  if (!scheduleHasExactTime(row?.schedule) || meetingStartIsPlaceholder(row)) {
     return { day: bareDay, label: meetingsDay(bareDay), iso: bareDay };
   }
   let day = bareDay;
@@ -168,6 +176,7 @@ export function parseMeetingsQuery(input) {
   const process = first(params, "process", "stage").toLowerCase();
   const boro = first(params, "boro");
   const cursor = clean(params.get("cursor"), 512);
+  const show = first(params, "show").toLowerCase();
   const state = {
     q: first(params, "q", "kw"),
     when: isDay(day) ? "day" : (Object.hasOwn(MEETINGS_WHEN_LABELS, when) ? when : ""),
@@ -175,6 +184,7 @@ export function parseMeetingsQuery(input) {
     process: STAGE_ORDER.includes(process) ? process : "",
     boro: MEETINGS_BOROUGHS.find((name) => name.toLowerCase() === boro.toLowerCase()) || "",
     agency: first(params, "agency"),
+    show: Object.hasOwn(MEETINGS_SHOW, show) ? show : "",
     facetAgencyRefs: [],
     cursor: /^[A-Za-z0-9_-]{1,512}$/.test(cursor) ? cursor : "",
     unsupported: [],
@@ -211,10 +221,11 @@ export function meetingsHref(state, set = {}) {
     process: state.process,
     boro: state.boro,
     agency: state.agency,
+    show: state.show,
     ...set,
   };
   const params = new URLSearchParams();
-  for (const key of ["q", "when", "day", "process", "boro", "agency", "cursor"]) {
+  for (const key of ["q", "when", "day", "process", "boro", "agency", "show", "cursor"]) {
     const value = values[key];
     if (value !== "" && value != null) params.set(key, String(value));
   }
@@ -275,7 +286,7 @@ function addDays(day, count) {
 
 /** The `meetings.browse@1` input for one state read on one as-of day. */
 export function meetingsCapabilityInput(state, asOfDay, { agencyNames = [] } = {}) {
-  const input = { order: "upcoming_first", limit: MEETINGS_PAGE_LIMIT };
+  const input = { order: "upcoming_first", limit: MEETINGS_PAGE_LIMIT, entryKind: MEETINGS_SHOW[state.show || ""].kind };
   if (state.q) input.query = state.q;
   if (state.process) input.stage = state.process;
   if (state.boro) input.geography = state.boro;
@@ -382,6 +393,7 @@ function renderCard(card) {
 export function activeMeetingFilterChips(state) {
   const chips = [];
   const add = (key, label, set) => chips.push({ key, label, href: meetingsHref(state, set) });
+  if (state.show) add("show", `Show: ${MEETINGS_SHOW[state.show].label}`, { show: "" });
   if (state.q) add("q", `Keyword: ${state.q}`, { q: "" });
   if (state.when === "day") add("day", `Day: ${meetingsShortDay(state.day)}`, { day: "" });
   else if (state.when) add("when", `When: ${MEETINGS_WHEN_LABELS[state.when]}`, { when: "" });
@@ -407,12 +419,13 @@ function option(value, label, selected) {
 function renderFilterForm(state) {
   const whenOptions = [option("", "Any date", state.when === "" || state.when === "day"), ...Object.entries(MEETINGS_WHEN_LABELS).map(([value, label]) => option(value, label, state.when === value))].join("");
   const boroOptions = [option("", "All boroughs", !state.boro), ...MEETINGS_BOROUGHS.map((name) => option(name, name, state.boro === name))].join("");
+  const showOptions = Object.entries(MEETINGS_SHOW).map(([value, show]) => option(value, show.label, state.show === value)).join("");
   const hidden = [
     state.process ? `<input type="hidden" name="process" value="${esc(state.process)}">` : "",
     state.agency ? `<input type="hidden" name="agency" value="${esc(state.agency)}">` : "",
     state.day ? `<input type="hidden" name="day" value="${esc(state.day)}">` : "",
   ].join("");
-  return `<form class="cap-filter-bar cap-contracts-form" method="get" action="${MEETINGS_PAGE_ROUTE}" role="search" aria-label="Filter meetings" data-meetings-filters>${hidden}<div class="cap-filter-grid"><div class="cap-field cap-field-wide"><label for="meetings-kw">Keyword</label><input id="meetings-kw" type="search" name="q" value="${esc(state.q)}" placeholder="board, committee, street"></div><div class="cap-field"><label for="meetings-when">When</label><select id="meetings-when" name="when">${whenOptions}</select></div><div class="cap-field"><label for="meetings-boro">Borough</label><select id="meetings-boro" name="boro">${boroOptions}</select></div><div class="cap-field cap-field-action"><button type="submit" class="cap-button">Apply filters</button></div></div></form>`;
+  return `<form class="cap-filter-bar cap-contracts-form" method="get" action="${MEETINGS_PAGE_ROUTE}" role="search" aria-label="Filter meetings" data-meetings-filters>${hidden}<div class="cap-filter-grid"><div class="cap-field cap-field-wide"><label for="meetings-kw">Keyword</label><input id="meetings-kw" type="search" name="q" value="${esc(state.q)}" placeholder="board, committee, street"></div><div class="cap-field"><label for="meetings-when">When</label><select id="meetings-when" name="when">${whenOptions}</select></div><div class="cap-field"><label for="meetings-boro">Borough</label><select id="meetings-boro" name="boro">${boroOptions}</select></div><div class="cap-field"><label for="meetings-show">Show</label><select id="meetings-show" name="show">${showOptions}</select></div><div class="cap-field cap-field-action"><button type="submit" class="cap-button">Apply filters</button></div></div></form>`;
 }
 
 /**
@@ -444,12 +457,13 @@ function renderEmptyState(state, result, chips) {
 function renderCount(state, view, sortLabel) {
   if (!view.total_count) return "";
   const total = view.total_count.toLocaleString("en-US");
+  const { one, many } = MEETINGS_SHOW[state.show || ""];
   const start = view.offset + 1;
   const end = view.offset + view.returned;
   const range = view.total_count > view.limit && view.returned
-    ? `Showing ${start.toLocaleString("en-US")}–${end.toLocaleString("en-US")} of ${total} meetings`
-    : `${total} ${view.total_count === 1 ? "meeting" : "meetings"}`;
-  return `<p class="cap-result-count" role="status" data-as-of="${esc(String(view.as_of || "").slice(0, 10))}" data-start="${start}" data-end="${end}" data-total="${view.total_count}">${esc(range)}${view.returned ? ` · ${esc(sortLabel)}` : ""}</p>`;
+    ? `Showing ${start.toLocaleString("en-US")}–${end.toLocaleString("en-US")} of ${total} ${many}`
+    : `${total} ${view.total_count === 1 ? one : many}`;
+  return `<p class="cap-result-count" role="status" data-as-of="${esc(String(view.as_of || "").slice(0, 10))}" data-start="${start}" data-end="${end}" data-total="${view.total_count}" data-noun="${esc(many)}">${esc(range)}${view.returned ? ` · ${esc(sortLabel)}` : ""}</p>`;
 }
 
 function renderPagination(state, view) {

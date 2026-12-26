@@ -31,6 +31,7 @@ import {
   meetingPlaceFromRow,
 } from "../../worker/src/lib/hearings.mjs";
 import { ruleLocationFromRow } from "../../site/rule_location.mjs";
+import { meetingEntryKind } from "../../site/meeting_object_contract.mjs";
 import {
   boroughsIn,
   communityBoardSignals,
@@ -2266,7 +2267,8 @@ export function buildDistrictActivity(opts = {}) {
     // other place signal. Keep those sessions in the meetings calendar, while
     // excluding them from district activity rather than presenting them as
     // residual geography.
-    if (["oath_trial_calendar", "pdc_calendar"].includes(row?.source_system)) {
+    // Office closures and trial calendar entries are not meetings to list.
+    if (["oath_trial_calendar", "pdc_calendar"].includes(row?.source_system) || meetingEntryKind(row) !== "meeting") {
       sources.meetings.counted += 1;
       sources.meetings.excluded += 1;
       sources.meetings.excluded_by_source[row.source_system] =

@@ -39,6 +39,7 @@ import {
   resolveFacetAgency,
   withBsaSessions,
 } from "../site/meetings_capability_page.mjs";
+import { meetingEntryKind } from "../site/meeting_object_contract.mjs";
 import { orderMeetingsByUpcomingFirst } from "../site/meetings_explorer.mjs";
 import { loadSharedMeetingReadModelDocument } from "../site/shared_meeting_read_model_shards.mjs";
 import { assertCapabilityParity, auditCapabilityHtml } from "../tools/verify_capability_ui_tier1.mjs";
@@ -46,6 +47,7 @@ import { assertCapabilityParity, auditCapabilityHtml } from "../tools/verify_cap
 const readSite = (path) => JSON.parse(fs.readFileSync(`site${path}`, "utf8"));
 const MODEL = await loadSharedMeetingReadModelDocument("/data/shared_meeting_read_model.json", async (path) => readSite(path));
 const AS_OF = modelAsOfDay(MODEL);
+const meetingsOnly = (rows) => rows.filter((entry) => meetingEntryKind(entry) === "meeting");
 
 const visible = (html) => html
   .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
@@ -225,7 +227,7 @@ const TEXT = visible(HTML);
 test("the committed read model supplies a real, multi-page list", () => {
   assert.ok(FIRST.result.total_matches > 3 * MEETINGS_PAGE_LIMIT, "population floor: more than three pages of meetings");
   assert.equal(FIRST.result.pagination.limit, MEETINGS_PAGE_LIMIT);
-  assert.equal(FIRST.result.total_matches, MODEL.rows.length, "every meeting in the read model is listed, none dropped");
+  assert.equal(FIRST.result.total_matches, meetingsOnly(MODEL.rows).length, "every meeting in the read model is listed, none dropped");
   assert.equal(FIRST.input.order, "upcoming_first");
 });
 
@@ -431,8 +433,8 @@ test("the Board of Standards and Appeals sessions the earlier page listed are li
   assert.equal(withBsaSessions(merged, bsa).rows.length, merged.rows.length, "a session already in the model is not listed twice");
   assert.equal(withBsaSessions(null, bsa), null);
   const { result } = buildMeetingsResult(merged, STATE);
-  assert.equal(result.total_matches, merged.rows.length);
-  assert.equal(Object.values(result.coverage.stage_counts).reduce((a, b) => a + b, 0), merged.rows.length);
+  assert.equal(result.total_matches, meetingsOnly(merged.rows).length);
+  assert.equal(Object.values(result.coverage.stage_counts).reduce((a, b) => a + b, 0), meetingsOnly(merged.rows).length);
 });
 
 test("when the read model cannot be read the page says so", () => {
@@ -488,7 +490,7 @@ test("the edge serves the capability document, its XML view, and a 503 when the 
     assert.equal(head.status, 200);
 
     const merged = withBsaSessions(MODEL, readSite("/data/bsa_calendar.json"));
-    assert.match(visible(html), new RegExp(`Showing 1–25 of ${merged.rows.length.toLocaleString("en-US")} meetings`), "the edge lists the sessions of the BSA calendar");
+    assert.match(visible(html), new RegExp(`Showing 1–25 of ${meetingsOnly(merged.rows).length.toLocaleString("en-US")} meetings`), "the edge lists the sessions of the BSA calendar");
     const bsaId = merged.rows.find((r) => r.source_system === "bsa_calendar").meeting_id;
     const bsaPage = await edgeWorker.fetch(new Request(`https://cityscroll.org/meetings/${encodeURIComponent(bsaId)}/`), env);
     assert.equal(bsaPage.status, 200, "a listed BSA session opens");

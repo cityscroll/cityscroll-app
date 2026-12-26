@@ -512,6 +512,50 @@ export function normalizeMeetingObject(row = {}) {
   };
 }
 
+/** What a published calendar entry is. Only `meeting` belongs in a default list. */
+export const MEETING_ENTRY_KINDS = Object.freeze(["meeting", "office_closure", "trial_calendar"]);
+
+const HOLIDAY = "(?:new year'?s(?: day| eve)?|(?:dr\\.? )?martin luther king(?:,? jr\\.?)?(?: day)?|mlk day"
+  + "|lincoln'?s birthday|washington'?s birthday|presidents'?s? day|memorial day|juneteenth(?: day)?"
+  + "|independence day|labor day|columbus day|indigenous peoples?'?s? day|election day|veterans?'?s?'? day"
+  + "|thanksgiving(?: day)?|christmas(?: day| eve)?|good friday)";
+
+// Each alternative covers the whole title, or an explicit "office closed" lead or
+// tail, so a meeting that merely mentions a closure or a holiday stays a meeting.
+const CLOSURE_TITLE = new RegExp([
+  "^(?:(?:community )?board(?: \\d+)? |cb ?\\d+ |district )?offices? (?:(?:is|are|will be) )?closed\\b",
+  "[-–—:|(] ?(?:board |district )?offices? closed\\)?$",
+  "^(?:office|holiday) closure(?: ?[-–—:].*)?$",
+  `^${HOLIDAY}(?: ?[/&] ?${HOLIDAY})*(?: holiday| observed| \\(observed\\))?$`,
+  `^(?:closed|no meetings?) ?(?:[-–—:]|for|in observance of) ?${HOLIDAY}$`,
+  `^${HOLIDAY} ?[-–—:] ?(?:closed|no meetings?)$`,
+].join("|"));
+
+/**
+ * Classify one calendar entry. A trial calendar is named by its source; no
+ * source field marks a closure notice, so those are read from the title.
+ */
+export function meetingEntryKind(row) {
+  if (row?.source_system === "oath_trial_calendar") return "trial_calendar";
+  const title = String(row?.title || row?.short_title || "")
+    .replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
+  return CLOSURE_TITLE.test(title) ? "office_closure" : "meeting";
+}
+
+/**
+ * Whether a midnight start stands for "no time given" and must not be printed.
+ * That is so for a City Record stamp (a date column), for an event published as
+ * running 00:00 to 23:59 on one day, and for a closure notice. Any other
+ * published midnight is kept as a time.
+ */
+export function meetingStartIsPlaceholder(row) {
+  const start = String(row?.schedule?.starts_at || row?.event_date || "");
+  if (!/T00:00(?::00(?:\.0+)?)?(?:[+-]\d{2}:?\d{2})?$/.test(start)) return false;
+  if (row.source_system === "city_record") return true;
+  if (String(row.event_end || "").startsWith(`${start.slice(0, 10)}T23:59`)) return true;
+  return meetingEntryKind(row) === "office_closure";
+}
+
 export function normalizeCityRecordMeeting(row = {}) {
   return normalizeMeetingObject({
     ...row,
