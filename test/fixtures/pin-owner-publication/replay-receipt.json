@@ -1,0 +1,1738 @@
+{
+  "schema": "cityscroll.pin_owner_publication_replay.v2",
+  "command": "node test/helpers/pin_owner_publication_replay.mjs",
+  "inputs": {
+    "recorded_active_releases": {
+      "path": "test/fixtures/held-input-release/active_releases.recorded.json",
+      "sha256": "860eae13f1080f79fb12280988ea90ca5946dc74a0452da447782147aaa443f2",
+      "recorded_on": "2026-12-26"
+    },
+    "observed_data_path": {
+      "path": "test/fixtures/pin-owner-publication/production-releases.observed.json",
+      "sha256": "d83a5a134ae99b4e1cd54ccce1e621324f69bfcc0c2f4575dc13ca5a699912f1",
+      "measured_at": "2026-12-26T17:34:30.174Z"
+    },
+    "pin_rows_before": {
+      "path": "test/fixtures/pin-owner-publication/pins-before.json",
+      "sha256": "cbc64db95959528b1212cdf83e974892475754ef1628a3500bd58b738f4de13d"
+    },
+    "catalog_pass_commands": {
+      "path": "test/fixtures/pin-owner-publication/catalog-pass-commands.json",
+      "sha256": "bd09b2308a44d3ca06be99219f582ed27e0e78fb4fe82fcad39b1014829e8e6c"
+    },
+    "release_pins": {
+      "ops/first-class-refresh/lookup-tail-release-pin.json": "0b5a20040d1cf08e8a8e38c10a27d63b0ab7d52dc54cdbdecaca48aea03e3810",
+      "ops/first-class-refresh/meetings-release-pin.json": "a527b36090dd4709df875a45780749769b0c33002029f1f60d9b1d251ed45321",
+      "ops/first-class-refresh/org-entity-geo-release-pin.json": "54af5d72b0cea5eb5d6614479370a27931f606514e2ff4696abc7b40eb7cbcac"
+    },
+    "published_bytes": "Stand-ins written by the replay. Release ids are the publisher's own, minted from those bytes."
+  },
+  "summary": {
+    "pin_owned_releases": 23,
+    "active_release_recorded": 20,
+    "in_step_before": [
+      "meeting-geography-backfill",
+      "agency-constellation-lookup",
+      "community-board-budget-register",
+      "official-cfb-influence-lookup",
+      "person-hub-lookup",
+      "person-votes-lookup",
+      "property-resident-snapshot",
+      "staffing-exams",
+      "exam-sources",
+      "agency-entity-publication",
+      "community-board-activity-lookup",
+      "community-board-constellation-lookup",
+      "district-activity",
+      "notice-context-lookup",
+      "process-conformance-lookup"
+    ],
+    "same_bytes_pin_takes_the_active_id": [
+      "community-board-geography-lookup",
+      "people-organizations-read-model",
+      "shared-meeting-read-model"
+    ],
+    "other_bytes_needs_a_publication": [
+      "entity-intelligence-lookup",
+      "entity-intelligence-shards-passport-graph"
+    ],
+    "active_release_not_recorded": [
+      "zap-bbl-warehouse-lookup",
+      "zap-projects-warehouse-lookup",
+      "land-project-catalog"
+    ],
+    "evening_after_the_catalog_pass": {
+      "uploads_replayed": 20,
+      "earlier_generation_put_back": {
+        "before": [
+          "meeting-geography-backfill",
+          "agency-constellation-lookup",
+          "community-board-budget-register",
+          "community-board-geography-lookup",
+          "official-cfb-influence-lookup",
+          "people-organizations-read-model",
+          "person-hub-lookup",
+          "property-resident-snapshot",
+          "shared-meeting-read-model",
+          "agency-entity-publication",
+          "community-board-activity-lookup",
+          "community-board-constellation-lookup",
+          "district-activity",
+          "entity-intelligence-lookup",
+          "entity-intelligence-shards-passport-graph",
+          "notice-context-lookup",
+          "process-conformance-lookup"
+        ],
+        "after": []
+      },
+      "pin_does_not_name_the_active_release": {
+        "before": [
+          "meeting-geography-backfill",
+          "agency-constellation-lookup",
+          "community-board-budget-register",
+          "community-board-geography-lookup",
+          "official-cfb-influence-lookup",
+          "people-organizations-read-model",
+          "person-hub-lookup",
+          "property-resident-snapshot",
+          "shared-meeting-read-model",
+          "agency-entity-publication",
+          "community-board-activity-lookup",
+          "community-board-constellation-lookup",
+          "district-activity",
+          "entity-intelligence-lookup",
+          "entity-intelligence-shards-passport-graph",
+          "notice-context-lookup",
+          "process-conformance-lookup"
+        ],
+        "after": []
+      },
+      "refused_expecting_the_pinned_release": {
+        "before": [
+          "meeting-geography-backfill",
+          "agency-constellation-lookup",
+          "community-board-budget-register",
+          "community-board-geography-lookup",
+          "official-cfb-influence-lookup",
+          "people-organizations-read-model",
+          "person-hub-lookup",
+          "property-resident-snapshot",
+          "shared-meeting-read-model",
+          "agency-entity-publication",
+          "community-board-activity-lookup",
+          "community-board-constellation-lookup",
+          "district-activity",
+          "entity-intelligence-lookup",
+          "entity-intelligence-shards-passport-graph",
+          "notice-context-lookup",
+          "process-conformance-lookup"
+        ],
+        "after": []
+      },
+      "refused_expecting_the_active_release": {
+        "before": [],
+        "after": []
+      }
+    }
+  },
+  "state": [
+    {
+      "dataset_id": "meeting-geography-backfill",
+      "owner": "tools/refresh_retained_pin_generations.mjs",
+      "pin_file": "ops/first-class-refresh/meetings-release-pin.json",
+      "pin_before": "20261211T153339Z-7bf4eeccaf9b",
+      "active_release": "20261211T153339Z-7bf4eeccaf9b",
+      "data_path_answered_by": "r2-group-head",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261211T153339Z-7bf4eeccaf9b"
+    },
+    {
+      "dataset_id": "agency-constellation-lookup",
+      "owner": "tools/refresh_retained_pin_generations.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261225T125312Z-1b4ec7e6b029",
+      "active_release": "20261225T125312Z-1b4ec7e6b029",
+      "data_path_answered_by": "r2-group-head",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261225T125312Z-1b4ec7e6b029"
+    },
+    {
+      "dataset_id": "community-board-budget-register",
+      "owner": "tools/refresh_retained_pin_generations.mjs",
+      "pin_file": "ops/first-class-refresh/meetings-release-pin.json",
+      "pin_before": "20261130T061952Z-ec7c59105890",
+      "active_release": "20261130T061952Z-ec7c59105890",
+      "data_path_answered_by": "r2-group-head",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261130T061952Z-ec7c59105890"
+    },
+    {
+      "dataset_id": "community-board-geography-lookup",
+      "owner": "tools/refresh_retained_pin_generations.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261225T103052Z-210e0fa965c6",
+      "active_release": "20261226T001428Z-210e0fa965c6",
+      "data_path_answered_by": "r2-group-head",
+      "same_bytes_as_the_pin": true,
+      "group": "same_bytes_pin_takes_the_active_id",
+      "pin_after": "20261226T001428Z-210e0fa965c6"
+    },
+    {
+      "dataset_id": "official-cfb-influence-lookup",
+      "owner": "tools/refresh_retained_pin_generations.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261213T152042Z-16d6b6d12cb4",
+      "active_release": "20261213T152042Z-16d6b6d12cb4",
+      "data_path_answered_by": "r2-group-head",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261213T152042Z-16d6b6d12cb4"
+    },
+    {
+      "dataset_id": "people-organizations-read-model",
+      "owner": "tools/refresh_retained_pin_generations.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261225T103057Z-20c9cd81d3bc",
+      "active_release": "20261226T001442Z-20c9cd81d3bc",
+      "data_path_answered_by": "r2-group-head",
+      "same_bytes_as_the_pin": true,
+      "group": "same_bytes_pin_takes_the_active_id",
+      "pin_after": "20261226T001442Z-20c9cd81d3bc"
+    },
+    {
+      "dataset_id": "person-hub-lookup",
+      "owner": "tools/refresh_retained_pin_generations.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261213T152106Z-691b824f6201",
+      "active_release": "20261213T152106Z-691b824f6201",
+      "data_path_answered_by": "r2-group-head",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261213T152106Z-691b824f6201"
+    },
+    {
+      "dataset_id": "person-votes-lookup",
+      "owner": "tools/refresh_retained_pin_generations.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261225T103104Z-7a3d612c69b1",
+      "active_release": "20261225T103104Z-7a3d612c69b1",
+      "data_path_answered_by": "r2-group-head",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261225T103104Z-7a3d612c69b1"
+    },
+    {
+      "dataset_id": "property-resident-snapshot",
+      "owner": "tools/refresh_retained_pin_generations.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261213T152130Z-73fb884ecde1",
+      "active_release": "20261213T152130Z-73fb884ecde1",
+      "data_path_answered_by": "r2-group-head",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261213T152130Z-73fb884ecde1"
+    },
+    {
+      "dataset_id": "shared-meeting-read-model",
+      "owner": "tools/refresh_retained_pin_generations.mjs",
+      "pin_file": "ops/first-class-refresh/meetings-release-pin.json",
+      "pin_before": "20261211T153346Z-3fa3b2cb177e",
+      "active_release": "20261225T122521Z-3fa3b2cb177e",
+      "data_path_answered_by": "r2-group-head",
+      "same_bytes_as_the_pin": true,
+      "group": "same_bytes_pin_takes_the_active_id",
+      "pin_after": "20261225T122521Z-3fa3b2cb177e"
+    },
+    {
+      "dataset_id": "staffing-exams",
+      "owner": "tools/refresh_retained_pin_generations.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261225T103116Z-21a0cf0d8e5d",
+      "active_release": "20261225T103116Z-21a0cf0d8e5d",
+      "data_path_answered_by": "r2-group-head",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261225T103116Z-21a0cf0d8e5d"
+    },
+    {
+      "dataset_id": "exam-sources",
+      "owner": "tools/refresh_retained_pin_generations.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261225T103121Z-2ce56f94a111",
+      "active_release": "20261225T103121Z-2ce56f94a111",
+      "data_path_answered_by": "r2",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261225T103121Z-2ce56f94a111"
+    },
+    {
+      "dataset_id": "agency-entity-publication",
+      "owner": "tools/release_held_inputs.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261225T131950Z-d684033e3133",
+      "active_release": "20261225T131950Z-d684033e3133",
+      "data_path_answered_by": "r2",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261225T131950Z-d684033e3133"
+    },
+    {
+      "dataset_id": "community-board-activity-lookup",
+      "owner": "tools/release_held_inputs.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261217T005303Z-8f6471e2a49e",
+      "active_release": "20261217T005303Z-8f6471e2a49e",
+      "data_path_answered_by": "r2",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261217T005303Z-8f6471e2a49e"
+    },
+    {
+      "dataset_id": "community-board-constellation-lookup",
+      "owner": "tools/release_held_inputs.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261213T151929Z-f4f02238e26f",
+      "active_release": "20261213T151929Z-f4f02238e26f",
+      "data_path_answered_by": "r2",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261213T151929Z-f4f02238e26f"
+    },
+    {
+      "dataset_id": "district-activity",
+      "owner": "tools/release_held_inputs.mjs",
+      "pin_file": "ops/first-class-refresh/org-entity-geo-release-pin.json",
+      "pin_before": "20261217T125259Z-754fcabfc973",
+      "active_release": "20261217T125259Z-754fcabfc973",
+      "data_path_answered_by": "r2",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261217T125259Z-754fcabfc973"
+    },
+    {
+      "dataset_id": "entity-intelligence-lookup",
+      "owner": "tools/release_held_inputs.mjs",
+      "pin_file": "ops/first-class-refresh/org-entity-geo-release-pin.json",
+      "pin_before": "objects-b1e34e0183a1",
+      "active_release": "20261226T122718Z-875d8df400f6",
+      "data_path_answered_by": "r2",
+      "same_bytes_as_the_pin": false,
+      "group": "other_bytes_needs_a_publication",
+      "pin_after": "objects-b1e34e0183a1"
+    },
+    {
+      "dataset_id": "entity-intelligence-shards-passport-graph",
+      "owner": "tools/release_held_inputs.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261213T151951Z-f43356367430",
+      "active_release": "20261226T122848Z-a1125f6b22a7",
+      "data_path_answered_by": "r2",
+      "same_bytes_as_the_pin": false,
+      "group": "other_bytes_needs_a_publication",
+      "pin_after": "20261213T151951Z-f43356367430"
+    },
+    {
+      "dataset_id": "notice-context-lookup",
+      "owner": "tools/release_held_inputs.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261213T152028Z-4a40b1883486",
+      "active_release": "20261213T152028Z-4a40b1883486",
+      "data_path_answered_by": "r2",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261213T152028Z-4a40b1883486"
+    },
+    {
+      "dataset_id": "process-conformance-lookup",
+      "owner": "tools/release_held_inputs.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261219T133045Z-a7e47efad993",
+      "active_release": "20261219T133045Z-a7e47efad993",
+      "data_path_answered_by": "r2",
+      "same_bytes_as_the_pin": true,
+      "group": "in_step",
+      "pin_after": "20261219T133045Z-a7e47efad993"
+    },
+    {
+      "dataset_id": "zap-bbl-warehouse-lookup",
+      "owner": "tools/refresh_linked_land_generation.mjs",
+      "pin_file": "ops/first-class-refresh/org-entity-geo-release-pin.json",
+      "pin_before": "20261210T122219Z-a5da46201315",
+      "active_release": null,
+      "data_path_answered_by": "r2-group-head",
+      "same_bytes_as_the_pin": null,
+      "group": "active_release_not_recorded",
+      "pin_after": "20261210T122219Z-a5da46201315"
+    },
+    {
+      "dataset_id": "zap-projects-warehouse-lookup",
+      "owner": "tools/refresh_linked_land_generation.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261213T152143Z-27eddf9bc635",
+      "active_release": null,
+      "data_path_answered_by": "r2-group-head",
+      "same_bytes_as_the_pin": null,
+      "group": "active_release_not_recorded",
+      "pin_after": "20261213T152143Z-27eddf9bc635"
+    },
+    {
+      "dataset_id": "land-project-catalog",
+      "owner": "tools/refresh_linked_land_generation.mjs",
+      "pin_file": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "pin_before": "20261213T152007Z-15ae6672bd85",
+      "active_release": null,
+      "data_path_answered_by": "r2-group-head",
+      "same_bytes_as_the_pin": null,
+      "group": "active_release_not_recorded",
+      "pin_after": "20261213T152007Z-15ae6672bd85"
+    }
+  ],
+  "evening_after_the_catalog_pass": {
+    "before": {
+      "catalog_pass_arguments": [
+        "--skip-group-members",
+        "--skip-dataset",
+        "parcel-open-data-spines",
+        "--skip-dataset",
+        "zap-bbl-warehouse-lookup",
+        "--skip-dataset",
+        "zap-projects-warehouse-lookup",
+        "--skip-dataset",
+        "land-project-catalog",
+        "--skip-dataset",
+        "person-votes-lookup",
+        "--skip-dataset",
+        "staffing-exams",
+        "--skip-dataset",
+        "exam-sources",
+        "--skip-dataset",
+        "agency-mwbe-contract-share",
+        "--skip-dataset",
+        "agency-lobbying-funding",
+        "--skip-dataset",
+        "agency-year-in-review",
+        "--skip-dataset",
+        "vendor-paths",
+        "--skip-dataset",
+        "bid-openings",
+        "--skip-published-source-acquisitions"
+      ],
+      "control_dataset": {
+        "catalog_pass_before_the_branch_merges": "left as it was: same bytes as the active release",
+        "catalog_pass_after_the_branch_merges": "left as it was: same bytes as the active release"
+      },
+      "first_evening_decision": {
+        "status": "proposed",
+        "gaps": []
+      },
+      "earlier_generation_put_back": [
+        "meeting-geography-backfill",
+        "agency-constellation-lookup",
+        "community-board-budget-register",
+        "community-board-geography-lookup",
+        "official-cfb-influence-lookup",
+        "people-organizations-read-model",
+        "person-hub-lookup",
+        "property-resident-snapshot",
+        "shared-meeting-read-model",
+        "agency-entity-publication",
+        "community-board-activity-lookup",
+        "community-board-constellation-lookup",
+        "district-activity",
+        "entity-intelligence-lookup",
+        "entity-intelligence-shards-passport-graph",
+        "notice-context-lookup",
+        "process-conformance-lookup"
+      ],
+      "pin_does_not_name_the_active_release": [
+        "meeting-geography-backfill",
+        "agency-constellation-lookup",
+        "community-board-budget-register",
+        "community-board-geography-lookup",
+        "official-cfb-influence-lookup",
+        "people-organizations-read-model",
+        "person-hub-lookup",
+        "property-resident-snapshot",
+        "shared-meeting-read-model",
+        "agency-entity-publication",
+        "community-board-activity-lookup",
+        "community-board-constellation-lookup",
+        "district-activity",
+        "entity-intelligence-lookup",
+        "entity-intelligence-shards-passport-graph",
+        "notice-context-lookup",
+        "process-conformance-lookup"
+      ],
+      "second_evening_refused": {
+        "expecting_the_pinned_release": [
+          "meeting-geography-backfill",
+          "agency-constellation-lookup",
+          "community-board-budget-register",
+          "community-board-geography-lookup",
+          "official-cfb-influence-lookup",
+          "people-organizations-read-model",
+          "person-hub-lookup",
+          "property-resident-snapshot",
+          "shared-meeting-read-model",
+          "agency-entity-publication",
+          "community-board-activity-lookup",
+          "community-board-constellation-lookup",
+          "district-activity",
+          "entity-intelligence-lookup",
+          "entity-intelligence-shards-passport-graph",
+          "notice-context-lookup",
+          "process-conformance-lookup"
+        ],
+        "expecting_the_active_release": []
+      },
+      "datasets": [
+        {
+          "dataset_id": "meeting-geography-backfill",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-d091e22d77fa",
+            "outcome": "accepted",
+            "pin_after": "publication-1-49f37e17588d"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-d091e22d77fa",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-49f37e17588d",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-49f37e17588d",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-49f37e17588d",
+            "outcome": "refused",
+            "refusal": "active release of meeting-geography-backfill changed during acquisition",
+            "pin_after": "publication-1-49f37e17588d",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-49f37e17588d",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-1572567a072b",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "agency-constellation-lookup",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-aca921c02571",
+            "outcome": "accepted",
+            "pin_after": "publication-1-1b7a2fdb9e29"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-aca921c02571",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-1b7a2fdb9e29",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-1b7a2fdb9e29",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-1b7a2fdb9e29",
+            "outcome": "refused",
+            "refusal": "active release of agency-constellation-lookup changed during acquisition",
+            "pin_after": "publication-1-1b7a2fdb9e29",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-1b7a2fdb9e29",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-15288117b6d8",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "community-board-budget-register",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-f78ac6ff8073",
+            "outcome": "accepted",
+            "pin_after": "publication-1-ecb6b993da4d"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-f78ac6ff8073",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-ecb6b993da4d",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-ecb6b993da4d",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-ecb6b993da4d",
+            "outcome": "refused",
+            "refusal": "active release of community-board-budget-register changed during acquisition",
+            "pin_after": "publication-1-ecb6b993da4d",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-ecb6b993da4d",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-16e4eafb482b",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "community-board-geography-lookup",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-b6231f1ab83d",
+            "outcome": "accepted",
+            "pin_after": "publication-1-137e09324acb"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-b6231f1ab83d",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-137e09324acb",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-137e09324acb",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-137e09324acb",
+            "outcome": "refused",
+            "refusal": "active release of community-board-geography-lookup changed during acquisition",
+            "pin_after": "publication-1-137e09324acb",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-137e09324acb",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-a5b3f1238f77",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "official-cfb-influence-lookup",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-32c364d1c968",
+            "outcome": "accepted",
+            "pin_after": "publication-1-6b47187ebbb5"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-32c364d1c968",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-6b47187ebbb5",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-6b47187ebbb5",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-6b47187ebbb5",
+            "outcome": "refused",
+            "refusal": "active release of official-cfb-influence-lookup changed during acquisition",
+            "pin_after": "publication-1-6b47187ebbb5",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-6b47187ebbb5",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-c9c6a27d8cad",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "people-organizations-read-model",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-4c8fbbe2f96f",
+            "outcome": "accepted",
+            "pin_after": "publication-1-edd1330de1ca"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-4c8fbbe2f96f",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-edd1330de1ca",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-edd1330de1ca",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-edd1330de1ca",
+            "outcome": "refused",
+            "refusal": "active release of people-organizations-read-model changed during acquisition",
+            "pin_after": "publication-1-edd1330de1ca",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-edd1330de1ca",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-8d513a86dde2",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "person-hub-lookup",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-87d675f395e7",
+            "outcome": "accepted",
+            "pin_after": "publication-1-2c16e32e77e8"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-87d675f395e7",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-2c16e32e77e8",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-2c16e32e77e8",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-2c16e32e77e8",
+            "outcome": "refused",
+            "refusal": "active release of person-hub-lookup changed during acquisition",
+            "pin_after": "publication-1-2c16e32e77e8",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-2c16e32e77e8",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-da7bd7a2285b",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "person-votes-lookup",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-879e46632536",
+            "outcome": "accepted",
+            "pin_after": "publication-1-611d0ec44dbe"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: linked_generation",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: linked_generation",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-611d0ec44dbe",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-611d0ec44dbe",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-4e0e969abe5c",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-611d0ec44dbe",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-4e0e969abe5c",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "property-resident-snapshot",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-0f69d6176cf0",
+            "outcome": "accepted",
+            "pin_after": "publication-1-630ebf02ace6"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-0f69d6176cf0",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-630ebf02ace6",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-630ebf02ace6",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-630ebf02ace6",
+            "outcome": "refused",
+            "refusal": "active release of property-resident-snapshot changed during acquisition",
+            "pin_after": "publication-1-630ebf02ace6",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-630ebf02ace6",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-b0e3c3d363ac",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "shared-meeting-read-model",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-8181105746d5",
+            "outcome": "accepted",
+            "pin_after": "publication-1-da1ab9fd0ddd"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-8181105746d5",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-da1ab9fd0ddd",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-da1ab9fd0ddd",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-da1ab9fd0ddd",
+            "outcome": "refused",
+            "refusal": "active release of shared-meeting-read-model changed during acquisition",
+            "pin_after": "publication-1-da1ab9fd0ddd",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-da1ab9fd0ddd",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-f668c363abfe",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "staffing-exams",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-0bb673f5d0b3",
+            "outcome": "accepted",
+            "pin_after": "publication-1-4522d5bb8c5c"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: linked_generation",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: linked_generation",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-4522d5bb8c5c",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-4522d5bb8c5c",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-a9ddfa2a3a93",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-4522d5bb8c5c",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-a9ddfa2a3a93",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "exam-sources",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-60cd3a069e25",
+            "outcome": "accepted",
+            "pin_after": "publication-1-a929f6bbd798"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: linked_generation",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: linked_generation",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-a929f6bbd798",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-a929f6bbd798",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-dbc6066f1e98",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-a929f6bbd798",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-dbc6066f1e98",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "agency-entity-publication",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-74fc52bf74ba",
+            "outcome": "accepted",
+            "pin_after": "publication-1-b957e0ce1f75"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-74fc52bf74ba",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-b957e0ce1f75",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-b957e0ce1f75",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-b957e0ce1f75",
+            "outcome": "refused",
+            "refusal": "active release of agency-entity-publication changed during acquisition",
+            "pin_after": "publication-1-b957e0ce1f75",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-b957e0ce1f75",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-647100742c3a",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "community-board-activity-lookup",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-ca0f22fb6281",
+            "outcome": "accepted",
+            "pin_after": "publication-1-311eafc4829f"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-ca0f22fb6281",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-311eafc4829f",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-311eafc4829f",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-311eafc4829f",
+            "outcome": "refused",
+            "refusal": "active release of community-board-activity-lookup changed during acquisition",
+            "pin_after": "publication-1-311eafc4829f",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-311eafc4829f",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-ecf222d024fe",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "community-board-constellation-lookup",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-9c9a3b99531f",
+            "outcome": "accepted",
+            "pin_after": "publication-1-ab113cb38a70"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-9c9a3b99531f",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-ab113cb38a70",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-ab113cb38a70",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-ab113cb38a70",
+            "outcome": "refused",
+            "refusal": "active release of community-board-constellation-lookup changed during acquisition",
+            "pin_after": "publication-1-ab113cb38a70",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-ab113cb38a70",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-6ad14693390e",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "district-activity",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-3dcb6910c538",
+            "outcome": "accepted",
+            "pin_after": "publication-1-5af780dd3291"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-3dcb6910c538",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-5af780dd3291",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-5af780dd3291",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-5af780dd3291",
+            "outcome": "refused",
+            "refusal": "active release of district-activity changed during acquisition",
+            "pin_after": "publication-1-5af780dd3291",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-5af780dd3291",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-e65d216900c9",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "entity-intelligence-lookup",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-912dc145d4d1",
+            "outcome": "accepted",
+            "pin_after": "publication-1-ab888e453dfb"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-912dc145d4d1",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-ab888e453dfb",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-ab888e453dfb",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-ab888e453dfb",
+            "outcome": "refused",
+            "refusal": "active release of entity-intelligence-lookup changed during acquisition",
+            "pin_after": "publication-1-ab888e453dfb",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-ab888e453dfb",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-738650a567f4",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "entity-intelligence-shards-passport-graph",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-38ad46868874",
+            "outcome": "accepted",
+            "pin_after": "publication-1-72b8be256e7a"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-38ad46868874",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-72b8be256e7a",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-72b8be256e7a",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-72b8be256e7a",
+            "outcome": "refused",
+            "refusal": "active release of entity-intelligence-shards-passport-graph changed during acquisition",
+            "pin_after": "publication-1-72b8be256e7a",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-72b8be256e7a",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-d1d995b84d0e",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "notice-context-lookup",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-02df4633ccaa",
+            "outcome": "accepted",
+            "pin_after": "publication-1-bea0d5dcdcda"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-02df4633ccaa",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-bea0d5dcdcda",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-bea0d5dcdcda",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-bea0d5dcdcda",
+            "outcome": "refused",
+            "refusal": "active release of notice-context-lookup changed during acquisition",
+            "pin_after": "publication-1-bea0d5dcdcda",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-bea0d5dcdcda",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-40ba901eff50",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "process-conformance-lookup",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-1f7a516d1811",
+            "outcome": "accepted",
+            "pin_after": "publication-1-34ea37f8970b"
+          },
+          "catalog_pass_before_the_branch_merges": "published publication-2-1f7a516d1811",
+          "earlier_generation_put_back": true,
+          "catalog_pass_after_the_branch_merges": "published publication-3-34ea37f8970b",
+          "serves_the_first_evenings_release_until_the_merge": false,
+          "active_before_the_second_evening": "publication-3-34ea37f8970b",
+          "pin_names_the_active_release": false,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-34ea37f8970b",
+            "outcome": "refused",
+            "refusal": "active release of process-conformance-lookup changed during acquisition",
+            "pin_after": "publication-1-34ea37f8970b",
+            "pin_names_the_active_release": false
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-3-34ea37f8970b",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-4-9be915c5d049",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "zap-bbl-warehouse-lookup",
+          "owner": "tools/refresh_linked_land_generation.mjs",
+          "catalog_pass_before_the_branch_merges": "skipped: linked_generation",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: linked_generation",
+          "evening_uploads": "not replayed: this step needs the land build"
+        },
+        {
+          "dataset_id": "zap-projects-warehouse-lookup",
+          "owner": "tools/refresh_linked_land_generation.mjs",
+          "catalog_pass_before_the_branch_merges": "skipped: linked_generation",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: linked_generation",
+          "evening_uploads": "not replayed: this step needs the land build"
+        },
+        {
+          "dataset_id": "land-project-catalog",
+          "owner": "tools/refresh_linked_land_generation.mjs",
+          "catalog_pass_before_the_branch_merges": "skipped: linked_generation",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: linked_generation",
+          "evening_uploads": "not replayed: this step needs the land build"
+        }
+      ]
+    },
+    "after": {
+      "catalog_pass_arguments": [
+        "--skip-group-members",
+        "--skip-pin-owned-datasets",
+        "--skip-dataset",
+        "parcel-open-data-spines",
+        "--skip-dataset",
+        "agency-mwbe-contract-share",
+        "--skip-dataset",
+        "agency-lobbying-funding",
+        "--skip-dataset",
+        "agency-year-in-review",
+        "--skip-dataset",
+        "vendor-paths",
+        "--skip-dataset",
+        "bid-openings",
+        "--skip-published-source-acquisitions"
+      ],
+      "control_dataset": {
+        "catalog_pass_before_the_branch_merges": "left as it was: same bytes as the active release",
+        "catalog_pass_after_the_branch_merges": "left as it was: same bytes as the active release"
+      },
+      "first_evening_decision": {
+        "status": "proposed",
+        "gaps": []
+      },
+      "earlier_generation_put_back": [],
+      "pin_does_not_name_the_active_release": [],
+      "second_evening_refused": {
+        "expecting_the_pinned_release": [],
+        "expecting_the_active_release": []
+      },
+      "datasets": [
+        {
+          "dataset_id": "meeting-geography-backfill",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-d091e22d77fa",
+            "outcome": "accepted",
+            "pin_after": "publication-1-49f37e17588d"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-49f37e17588d",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-49f37e17588d",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-1572567a072b",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-49f37e17588d",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-1572567a072b",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "agency-constellation-lookup",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-aca921c02571",
+            "outcome": "accepted",
+            "pin_after": "publication-1-1b7a2fdb9e29"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-1b7a2fdb9e29",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-1b7a2fdb9e29",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-15288117b6d8",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-1b7a2fdb9e29",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-15288117b6d8",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "community-board-budget-register",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-f78ac6ff8073",
+            "outcome": "accepted",
+            "pin_after": "publication-1-ecb6b993da4d"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-ecb6b993da4d",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-ecb6b993da4d",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-16e4eafb482b",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-ecb6b993da4d",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-16e4eafb482b",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "community-board-geography-lookup",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-b6231f1ab83d",
+            "outcome": "accepted",
+            "pin_after": "publication-1-137e09324acb"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-137e09324acb",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-137e09324acb",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-a5b3f1238f77",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-137e09324acb",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-a5b3f1238f77",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "official-cfb-influence-lookup",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-32c364d1c968",
+            "outcome": "accepted",
+            "pin_after": "publication-1-6b47187ebbb5"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-6b47187ebbb5",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-6b47187ebbb5",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-c9c6a27d8cad",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-6b47187ebbb5",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-c9c6a27d8cad",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "people-organizations-read-model",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-4c8fbbe2f96f",
+            "outcome": "accepted",
+            "pin_after": "publication-1-edd1330de1ca"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-edd1330de1ca",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-edd1330de1ca",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-8d513a86dde2",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-edd1330de1ca",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-8d513a86dde2",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "person-hub-lookup",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-87d675f395e7",
+            "outcome": "accepted",
+            "pin_after": "publication-1-2c16e32e77e8"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-2c16e32e77e8",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-2c16e32e77e8",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-da7bd7a2285b",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-2c16e32e77e8",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-da7bd7a2285b",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "person-votes-lookup",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-879e46632536",
+            "outcome": "accepted",
+            "pin_after": "publication-1-611d0ec44dbe"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-611d0ec44dbe",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-611d0ec44dbe",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-4e0e969abe5c",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-611d0ec44dbe",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-4e0e969abe5c",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "property-resident-snapshot",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-0f69d6176cf0",
+            "outcome": "accepted",
+            "pin_after": "publication-1-630ebf02ace6"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-630ebf02ace6",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-630ebf02ace6",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-b0e3c3d363ac",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-630ebf02ace6",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-b0e3c3d363ac",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "shared-meeting-read-model",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-8181105746d5",
+            "outcome": "accepted",
+            "pin_after": "publication-1-da1ab9fd0ddd"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-da1ab9fd0ddd",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-da1ab9fd0ddd",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-f668c363abfe",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-da1ab9fd0ddd",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-f668c363abfe",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "staffing-exams",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-0bb673f5d0b3",
+            "outcome": "accepted",
+            "pin_after": "publication-1-4522d5bb8c5c"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-4522d5bb8c5c",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-4522d5bb8c5c",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-a9ddfa2a3a93",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-4522d5bb8c5c",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-a9ddfa2a3a93",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "exam-sources",
+          "owner": "tools/refresh_retained_pin_generations.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-60cd3a069e25",
+            "outcome": "accepted",
+            "pin_after": "publication-1-a929f6bbd798"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-a929f6bbd798",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-a929f6bbd798",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-dbc6066f1e98",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-a929f6bbd798",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-dbc6066f1e98",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "agency-entity-publication",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-74fc52bf74ba",
+            "outcome": "accepted",
+            "pin_after": "publication-1-b957e0ce1f75"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-b957e0ce1f75",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-b957e0ce1f75",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-647100742c3a",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-b957e0ce1f75",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-647100742c3a",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "community-board-activity-lookup",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-ca0f22fb6281",
+            "outcome": "accepted",
+            "pin_after": "publication-1-311eafc4829f"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-311eafc4829f",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-311eafc4829f",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-ecf222d024fe",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-311eafc4829f",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-ecf222d024fe",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "community-board-constellation-lookup",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-9c9a3b99531f",
+            "outcome": "accepted",
+            "pin_after": "publication-1-ab113cb38a70"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-ab113cb38a70",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-ab113cb38a70",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-6ad14693390e",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-ab113cb38a70",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-6ad14693390e",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "district-activity",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-3dcb6910c538",
+            "outcome": "accepted",
+            "pin_after": "publication-1-5af780dd3291"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-5af780dd3291",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-5af780dd3291",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-e65d216900c9",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-5af780dd3291",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-e65d216900c9",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "entity-intelligence-lookup",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-912dc145d4d1",
+            "outcome": "accepted",
+            "pin_after": "publication-1-ab888e453dfb"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-ab888e453dfb",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-ab888e453dfb",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-738650a567f4",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-ab888e453dfb",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-738650a567f4",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "entity-intelligence-shards-passport-graph",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-38ad46868874",
+            "outcome": "accepted",
+            "pin_after": "publication-1-72b8be256e7a"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-72b8be256e7a",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-72b8be256e7a",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-d1d995b84d0e",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-72b8be256e7a",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-d1d995b84d0e",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "notice-context-lookup",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-02df4633ccaa",
+            "outcome": "accepted",
+            "pin_after": "publication-1-bea0d5dcdcda"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-bea0d5dcdcda",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-bea0d5dcdcda",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-40ba901eff50",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-bea0d5dcdcda",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-40ba901eff50",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "process-conformance-lookup",
+          "owner": "tools/release_held_inputs.mjs",
+          "first_evening": {
+            "expected_previous_release": "20261201T000000Z-1f7a516d1811",
+            "outcome": "accepted",
+            "pin_after": "publication-1-34ea37f8970b"
+          },
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "serves_the_first_evenings_release_until_the_merge": true,
+          "active_before_the_second_evening": "publication-1-34ea37f8970b",
+          "pin_names_the_active_release": true,
+          "second_evening_expecting_the_pinned_release": {
+            "expected_previous_release": "publication-1-34ea37f8970b",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-9be915c5d049",
+            "pin_names_the_active_release": true
+          },
+          "second_evening_expecting_the_active_release": {
+            "expected_previous_release": "publication-1-34ea37f8970b",
+            "outcome": "accepted",
+            "refusal": null,
+            "pin_after": "publication-2-9be915c5d049",
+            "pin_names_the_active_release": true
+          }
+        },
+        {
+          "dataset_id": "zap-bbl-warehouse-lookup",
+          "owner": "tools/refresh_linked_land_generation.mjs",
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "evening_uploads": "not replayed: this step needs the land build"
+        },
+        {
+          "dataset_id": "zap-projects-warehouse-lookup",
+          "owner": "tools/refresh_linked_land_generation.mjs",
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "evening_uploads": "not replayed: this step needs the land build"
+        },
+        {
+          "dataset_id": "land-project-catalog",
+          "owner": "tools/refresh_linked_land_generation.mjs",
+          "catalog_pass_before_the_branch_merges": "skipped: pin_owned",
+          "earlier_generation_put_back": false,
+          "catalog_pass_after_the_branch_merges": "skipped: pin_owned",
+          "evening_uploads": "not replayed: this step needs the land build"
+        }
+      ]
+    }
+  }
+}

@@ -115,28 +115,20 @@ OPTIONAL_REFRESH_DATASETS = {
     "open-procurement-documents": "open-procurement-documents",
     "contracts-performance-evidence": "analytics-performance-evidence",
 }
-# The evening data PR publishes these together with the tracked Land defaults.
-# The catalog pass must not activate them on their own.
-LAND_LINKED_DATASET_IDS = (
-    "zap-bbl-warehouse-lookup",
-    "zap-projects-warehouse-lookup",
-    "land-project-catalog",
-)
+# The evening data PR publishes every pinned release its pin steps own and
+# advances the pin row with it. This staging workspace holds the generation
+# main pins and this job writes no pin, so publishing one of them here would
+# put the previous generation back over a fresher release until that PR
+# merges, and then leave a release active that no pin names. The publisher
+# derives the set from the tables those steps read (`pinOwnedReleases`), so
+# this job keeps no list.
+SKIP_PIN_OWNED_DATASETS = "--skip-pin-owned-datasets"
 LAND_COHORT_BUILDERS = [
     ["tools/refresh_linked_land_generation.mjs", "--build"],
     ["tools/build_land_project_map_points.mjs"],
     ["tools/build_land_authority_summary.mjs"],
 ]
 PARCEL_DATASET = "parcel-open-data-spines"
-# official-roll-call-session and staffing exams are acquired in the dated
-# warehouse data PR worktree and published by its retained-pin step. This
-# staging workspace only ever holds the hydrated prior pin, so publishing them
-# here would overwrite a fresher release with the previous generation.
-WORKTREE_RETAINED_DATASET_IDS = (
-    "person-votes-lookup",
-    "staffing-exams",
-    "exam-sources",
-)
 # Registered datasets this job never writes. The hosted and warehouse refresh
 # (or the separate lobbying/Council funding builds) produce them. Publishing
 # from this staging tree finds no input and stops the catalog, so later
@@ -1331,12 +1323,9 @@ def r2_full_catalog_publish(context: AssetExecutionContext) -> MaterializeResult
             [
                 node, "tools/publish_data_release.mjs", *r2_args,
                 "--skip-group-members",
+                SKIP_PIN_OWNED_DATASETS,
                 "--skip-dataset", PARCEL_DATASET,
-                *[arg for dataset_id in (
-                    *LAND_LINKED_DATASET_IDS,
-                    *WORKTREE_RETAINED_DATASET_IDS,
-                    *CIVIC_UNBUILT_DATASET_IDS,
-                ) for arg in ("--skip-dataset", dataset_id)],
+                *[arg for dataset_id in CIVIC_UNBUILT_DATASET_IDS for arg in ("--skip-dataset", dataset_id)],
                 *(["--skip-published-source-acquisitions"] if production else []),
             ],
             cwd=workspace,

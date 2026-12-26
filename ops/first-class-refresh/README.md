@@ -789,6 +789,29 @@ built from a tracked file and fifteen have a publisher. The known gap is
 That list may only shrink too. A newly pinned release whose builder reads a
 tracked file fails the test until a step lists it.
 
+Each of those steps is the only publisher of its releases. A step publishes
+a release and advances its pin row in one pull request; no other job writes a
+pin. The scheduler's catalog pass used to publish the same releases from its
+own tree, which holds the generation `main` pins. Until the evening pull
+request merged it put the earlier generation back over the one the step had
+just published, and after the merge it published the new one again under an id
+no pin names. So the catalog pass skips every release in
+`PIN_PUBLISHING_STEPS` (`--skip-pin-owned-datasets`, which reads
+`pinOwnedReleases` from the same module), and a release moves only when its
+step publishes it.
+
+Replay two evenings with the catalog pass between them, with the catalog pass
+as it was and as it is, offline against a local object store:
+
+```sh
+node test/helpers/pin_owner_publication_replay.mjs
+```
+
+It takes under a minute and compares its result with
+`test/fixtures/pin-owner-publication/replay-receipt.json`. The receipt also
+lists each owned release's pin id beside the release the channel had active on
+2026-12-26.
+
 Replay the rebuild alone, the delivery of every held input and the movement of
 a tracked file the rebuild writes offline, from the pinned releases, one
 recorded acquisition of each input, one recorded generation of the board

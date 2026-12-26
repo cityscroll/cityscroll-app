@@ -47,6 +47,7 @@ import {
   stageReleaseGroup,
 } from "./lib/data_release_group.mjs";
 import { withWriterLock } from "./lib/data_release_writer_lock.mjs";
+import { pinOwnedReleases } from "./lib/held_input_release.mjs";
 import { assertProcurementSourceCohort } from "./lib/procurement_release_input.mjs";
 import { PUBLISHED_ACQUISITION_SOURCES } from "./lib/published_source_acquisition.mjs";
 import {
@@ -715,6 +716,7 @@ function parseCli(argv) {
     verifyBytes: false,
     skipGroupMembers: false,
     skipPublishedSourceAcquisitions: false,
+    skipPinOwnedDatasets: false,
     advanceOwnedGroup: false,
     expectedPreviousRelease: null,
     receiptOut: null,
@@ -756,6 +758,7 @@ function parseCli(argv) {
       parsed.skipDatasets.push(datasetId);
     }
     else if (arg === "--skip-published-source-acquisitions") parsed.skipPublishedSourceAcquisitions = true;
+    else if (arg === "--skip-pin-owned-datasets") parsed.skipPinOwnedDatasets = true;
     else if (arg === "--advance-owned-group") parsed.advanceOwnedGroup = true;
     else if (arg === "--expected-previous-release") {
       parsed.expectedPreviousRelease = argv[++i];
@@ -879,12 +882,20 @@ async function main() {
     const grouped = new Set(Object.values(registry.release_groups || {}).flatMap((g) => g.members.map((m) => m.dataset_id)));
     const separatelyRefreshed = new Set(Object.values(PUBLISHED_ACQUISITION_SOURCES).map(({ datasetId }) => datasetId));
     const datasets = (registry.datasets || []).filter((entry) => !opts.tier || opts.tier === "all" || entry.tier === opts.tier);
+    // A release an installed pin step publishes is that step's alone. Publishing
+    // it from this tree too puts the generation this tree holds over the one the
+    // step published, and leaves a release active that no pin names.
+    const pinOwners = opts.skipPinOwnedDatasets ? pinOwnedReleases() : new Map();
     const receipts = await underLock(async () => {
       const channelDoc = await store.getJson(channelKeyFor(opts.channel));
       const out = [];
       for (const entry of datasets) {
         if (opts.skipDatasets.includes(entry.dataset_id)) {
           out.push({ dataset_id: entry.dataset_id, changed: false, skipped: "linked_generation" });
+          continue;
+        }
+        if (pinOwners.has(entry.dataset_id)) {
+          out.push({ dataset_id: entry.dataset_id, changed: false, skipped: "pin_owned", owner: pinOwners.get(entry.dataset_id) });
           continue;
         }
         if (opts.skipPublishedSourceAcquisitions && separatelyRefreshed.has(entry.dataset_id)) {

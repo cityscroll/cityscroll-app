@@ -72,15 +72,15 @@
     },
     "release_pins": {
       "ops/first-class-refresh/lookup-tail-release-pin.json": {
-        "sha256": "3938a6737000c87bcf2f541f76561d6ff4b3e830ca8f60f897e78fbeb557d2ed",
+        "sha256": "0b5a20040d1cf08e8a8e38c10a27d63b0ab7d52dc54cdbdecaca48aea03e3810",
         "bytes": 26633
       },
       "ops/first-class-refresh/meetings-release-pin.json": {
-        "sha256": "baf81388165535b6be61286333edca6c98bdc520611c776b5fd794e5c270cf48",
+        "sha256": "a527b36090dd4709df875a45780749769b0c33002029f1f60d9b1d251ed45321",
         "bytes": 20460
       },
       "ops/first-class-refresh/org-entity-geo-release-pin.json": {
-        "sha256": "de48a2cbc83d20444c824743ee8ed5c41a5790a61b0a5858b206523c55bb9bb4",
+        "sha256": "54af5d72b0cea5eb5d6614479370a27931f606514e2ff4696abc7b40eb7cbcac",
         "bytes": 4138
       }
     },
@@ -89,13 +89,13 @@
       "agency-entity-publication": "20261225T131950Z-d684033e3133",
       "community-board-activity-lookup": "20261217T005303Z-8f6471e2a49e",
       "community-board-constellation-lookup": "20261213T151929Z-f4f02238e26f",
-      "district-activity": "20261217T010138Z-17b10a9af69c",
+      "district-activity": "20261217T125259Z-754fcabfc973",
       "entity-intelligence-lookup": "objects-b1e34e0183a1",
       "entity-intelligence-shards-passport-graph": "20261213T151951Z-f43356367430",
       "notice-context-lookup": "20261213T152028Z-4a40b1883486",
-      "people-organizations-read-model": "20261225T103057Z-20c9cd81d3bc",
+      "people-organizations-read-model": "20261226T001442Z-20c9cd81d3bc",
       "process-conformance-lookup": "20261219T133045Z-a7e47efad993",
-      "shared-meeting-read-model": "20261211T153346Z-3fa3b2cb177e"
+      "shared-meeting-read-model": "20261225T122521Z-3fa3b2cb177e"
     },
     "recorded_active_releases": {
       "path": "test/fixtures/held-input-release/active_releases.recorded.json",
@@ -173,7 +173,7 @@
           "pin_names_rebuilt_bytes": false
         },
         "district-activity": {
-          "pinned_release": "20261217T010138Z-17b10a9af69c",
+          "pinned_release": "20261217T125259Z-754fcabfc973",
           "rebuilt_sha256": "b44be538d8f9d25042c579c11569012fb26bdfe7d85e26d5afd4e6258a4c9ef2",
           "pin_names_rebuilt_bytes": false
         },
@@ -192,7 +192,7 @@
           "pin_names_rebuilt_bytes": false
         },
         "people-organizations-read-model": {
-          "pinned_release": "20261225T103057Z-20c9cd81d3bc",
+          "pinned_release": "20261226T001442Z-20c9cd81d3bc",
           "rebuilt_sha256": "6ec45c8bf699bc975f7b69b791a74272cccb4d66b91c4d6bacfdd012a029f759",
           "pin_names_rebuilt_bytes": true
         },
@@ -201,7 +201,7 @@
           "pin_names_rebuilt_bytes": false
         },
         "shared-meeting-read-model": {
-          "pinned_release": "20261211T153346Z-3fa3b2cb177e",
+          "pinned_release": "20261225T122521Z-3fa3b2cb177e",
           "rebuilt_sha256": "bfe9c6c30e0e62ea7d2534e6d2522e48a99a2960e4068aa033d30922bb426863",
           "pin_names_rebuilt_bytes": false
         }
@@ -228,12 +228,10 @@
           "commit": "refused"
         },
         "owner_commands_comparing_with_the_pins": {
-          "uploads_requested": 4,
+          "uploads_requested": 6,
           "uploads_refused": [
-            "district-activity",
             "entity-intelligence-lookup",
-            "entity-intelligence-shards-passport-graph",
-            "shared-meeting-read-model"
+            "entity-intelligence-shards-passport-graph"
           ],
           "releases_not_pinned_at_rebuilt_bytes": [
             "agency-constellation-lookup",
@@ -391,13 +389,10 @@
             "commit": "refused"
           },
           "owner_commands_comparing_with_the_pins": {
-            "uploads_requested": 4,
+            "uploads_requested": 7,
             "uploads_refused": [
-              "district-activity",
               "entity-intelligence-lookup",
-              "entity-intelligence-shards-passport-graph",
-              "people-organizations-read-model",
-              "shared-meeting-read-model"
+              "entity-intelligence-shards-passport-graph"
             ],
             "releases_not_pinned_at_rebuilt_bytes": [
               "agency-constellation-lookup",
@@ -506,7 +501,7 @@
             "pin_names_rebuilt_bytes": true
           },
           "district-activity": {
-            "pinned_release": "20261217T010138Z-17b10a9af69c",
+            "pinned_release": "20261217T125259Z-754fcabfc973",
             "rebuilt_sha256": "795eb4433eb32bf03b5413b7062aeb90745944935158fcc1cb5dc5e6fde050ee",
             "pin_names_rebuilt_bytes": false
           },
@@ -553,17 +548,13 @@
             "commit": "refused"
           },
           "owner_commands_comparing_with_the_pins": {
-            "uploads_requested": 4,
+            "uploads_requested": 7,
             "uploads_refused": [
-              "district-activity",
               "entity-intelligence-lookup",
-              "entity-intelligence-shards-passport-graph",
-              "people-organizations-read-model",
-              "shared-meeting-read-model"
+              "entity-intelligence-shards-passport-graph"
             ],
             "releases_not_pinned_at_rebuilt_bytes": [
               "agency-constellation-lookup",
-              "district-activity",
               "entity-intelligence-lookup",
               "entity-intelligence-shards-passport-graph"
             ],
@@ -677,12 +668,12 @@
             "pin_names_rebuilt_bytes": false
           },
           "people-organizations-read-model": {
-            "pinned_release": "20261225T103057Z-20c9cd81d3bc",
+            "pinned_release": "20261226T001442Z-20c9cd81d3bc",
             "rebuilt_sha256": "465c21b8ed68ff7719496935c89df3edc4e6e472db774e540e5e23cad2f90dc1",
             "pin_names_rebuilt_bytes": false
           },
           "shared-meeting-read-model": {
-            "pinned_release": "20261211T153346Z-3fa3b2cb177e",
+            "pinned_release": "20261225T122521Z-3fa3b2cb177e",
             "rebuilt_sha256": "bfe9c6c30e0e62ea7d2534e6d2522e48a99a2960e4068aa033d30922bb426863",
             "pin_names_rebuilt_bytes": false
           }
@@ -712,20 +703,15 @@
             "commit": "refused"
           },
           "owner_commands_comparing_with_the_pins": {
-            "uploads_requested": 4,
+            "uploads_requested": 7,
             "uploads_refused": [
-              "district-activity",
               "entity-intelligence-lookup",
-              "entity-intelligence-shards-passport-graph",
-              "people-organizations-read-model",
-              "shared-meeting-read-model"
+              "entity-intelligence-shards-passport-graph"
             ],
             "releases_not_pinned_at_rebuilt_bytes": [
               "agency-constellation-lookup",
               "entity-intelligence-lookup",
-              "entity-intelligence-shards-passport-graph",
-              "people-organizations-read-model",
-              "shared-meeting-read-model"
+              "entity-intelligence-shards-passport-graph"
             ],
             "commit": "refused"
           },
@@ -842,12 +828,12 @@
             "pin_names_rebuilt_bytes": false
           },
           "people-organizations-read-model": {
-            "pinned_release": "20261225T103057Z-20c9cd81d3bc",
+            "pinned_release": "20261226T001442Z-20c9cd81d3bc",
             "rebuilt_sha256": "2ad43b2d582106e34d24dbcbe520adeb7cd20345dab3018103234660072d93ce",
             "pin_names_rebuilt_bytes": false
           },
           "shared-meeting-read-model": {
-            "pinned_release": "20261211T153346Z-3fa3b2cb177e",
+            "pinned_release": "20261225T122521Z-3fa3b2cb177e",
             "rebuilt_sha256": "bfe9c6c30e0e62ea7d2534e6d2522e48a99a2960e4068aa033d30922bb426863",
             "pin_names_rebuilt_bytes": false
           }
@@ -878,20 +864,15 @@
             "commit": "refused"
           },
           "owner_commands_comparing_with_the_pins": {
-            "uploads_requested": 4,
+            "uploads_requested": 7,
             "uploads_refused": [
-              "district-activity",
               "entity-intelligence-lookup",
-              "entity-intelligence-shards-passport-graph",
-              "people-organizations-read-model",
-              "shared-meeting-read-model"
+              "entity-intelligence-shards-passport-graph"
             ],
             "releases_not_pinned_at_rebuilt_bytes": [
               "agency-constellation-lookup",
               "entity-intelligence-lookup",
-              "entity-intelligence-shards-passport-graph",
-              "people-organizations-read-model",
-              "shared-meeting-read-model"
+              "entity-intelligence-shards-passport-graph"
             ],
             "commit": "refused"
           },
@@ -1008,12 +989,12 @@
             "pin_names_rebuilt_bytes": false
           },
           "people-organizations-read-model": {
-            "pinned_release": "20261225T103057Z-20c9cd81d3bc",
+            "pinned_release": "20261226T001442Z-20c9cd81d3bc",
             "rebuilt_sha256": "6ec45c8bf699bc975f7b69b791a74272cccb4d66b91c4d6bacfdd012a029f759",
             "pin_names_rebuilt_bytes": true
           },
           "shared-meeting-read-model": {
-            "pinned_release": "20261211T153346Z-3fa3b2cb177e",
+            "pinned_release": "20261225T122521Z-3fa3b2cb177e",
             "rebuilt_sha256": "bfe9c6c30e0e62ea7d2534e6d2522e48a99a2960e4068aa033d30922bb426863",
             "pin_names_rebuilt_bytes": false
           }
@@ -1043,18 +1024,15 @@
             "commit": "refused"
           },
           "owner_commands_comparing_with_the_pins": {
-            "uploads_requested": 4,
+            "uploads_requested": 6,
             "uploads_refused": [
-              "district-activity",
               "entity-intelligence-lookup",
-              "entity-intelligence-shards-passport-graph",
-              "shared-meeting-read-model"
+              "entity-intelligence-shards-passport-graph"
             ],
             "releases_not_pinned_at_rebuilt_bytes": [
               "agency-constellation-lookup",
               "entity-intelligence-lookup",
-              "entity-intelligence-shards-passport-graph",
-              "shared-meeting-read-model"
+              "entity-intelligence-shards-passport-graph"
             ],
             "commit": "refused"
           },
@@ -1193,12 +1171,10 @@
             "commit": "refused"
           },
           "owner_commands_comparing_with_the_pins": {
-            "uploads_requested": 4,
+            "uploads_requested": 6,
             "uploads_refused": [
-              "district-activity",
               "entity-intelligence-lookup",
-              "entity-intelligence-shards-passport-graph",
-              "shared-meeting-read-model"
+              "entity-intelligence-shards-passport-graph"
             ],
             "releases_not_pinned_at_rebuilt_bytes": [
               "agency-constellation-lookup",

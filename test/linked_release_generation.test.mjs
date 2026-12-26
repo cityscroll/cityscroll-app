@@ -6,6 +6,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { releaseGroupProducerArtifactIds } from "../tools/first_class_refresh.mjs";
+import { pinOwnedReleases } from "../tools/lib/held_input_release.mjs";
 import {
   LAND_BUILDERS,
   LAND_CATALOG_PATH,
@@ -788,8 +789,11 @@ test("the warehouse data pull request acquires staffing exams before it advances
   assert.ok(refreshAt > 0 && stageAt > refreshAt && publishAt > stageAt, "staffing acquisition stages before retained pin publication");
   assert.match(script, /staffing="staffing-exams"/);
   assert.match(script, /selection="[^"]*\$staffing/);
+  // The catalog pass leaves every release a pin step owns to that step.
+  const owners = pinOwnedReleases();
+  assert.equal(owners.get("staffing-exams"), RETAINED_PIN_OWNER);
+  assert.equal(owners.get("exam-sources"), RETAINED_PIN_OWNER);
   const assets = readFileSync(join(ROOT, "ops/dagster/cityscroll_dagster/assets.py"), "utf8");
-  const retained = /WORKTREE_RETAINED_DATASET_IDS = \(([^)]*)\)/.exec(assets);
-  assert.ok(retained && retained[1].includes('"staffing-exams"') && retained[1].includes('"exam-sources"'),
-    "the catalog pass leaves both retained staffing datasets to the retained-pin publisher");
+  assert.match(assets, /SKIP_PIN_OWNED_DATASETS = "--skip-pin-owned-datasets"/);
+  assert.match(assets, /"--skip-group-members",\s*SKIP_PIN_OWNED_DATASETS,/);
 });

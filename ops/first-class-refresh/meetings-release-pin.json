@@ -151,7 +151,7 @@
     },
     {
       "dataset_id": "shared-meeting-read-model",
-      "release_id": "20261211T153346Z-3fa3b2cb177e",
+      "release_id": "20261225T122521Z-3fa3b2cb177e",
       "files": [
         {
           "path": "site/data/shared_meeting_read_model.json",

@@ -1,0 +1,727 @@
+{
+  "schema": "cityscroll.pin_rows_before.v1",
+  "note": "The pin row of every release an evening pin step owns, as committed before the catalog pass left these releases to their owners.",
+  "rows": [
+    {
+      "dataset_id": "meeting-geography-backfill",
+      "pin": "ops/first-class-refresh/meetings-release-pin.json",
+      "release_id": "20261211T153339Z-7bf4eeccaf9b",
+      "files": [
+        {
+          "path": "site/data/meeting-geography-backfill/ACTIVE",
+          "sha256": "7cbf87af796626727afe61b44c02ad141ff727783c8e8b76703869f26162d7bd",
+          "bytes": 217
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/frozen-baseline-ids.json",
+          "sha256": "e3a98f3c9573ceafd76418e3591bb065db54d8eabcbf7660fbda6900d36f2018",
+          "bytes": 9590
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-688f479a297c-2026-10-05/manifest.json",
+          "sha256": "042a19a81b9d1dfbc51a1a7e9ba282eea803ce3a0f27de2440660c6e1d40b04b",
+          "bytes": 1130
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-688f479a297c-2026-10-05/per-id-outcomes.json",
+          "sha256": "16c13056a695b93bdece3cf2cf3e9f0e24e4763338ac282cab31c8ff6fc7be20",
+          "bytes": 1436828
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-688f479a297c-2026-10-05/projection.json",
+          "sha256": "ab0134224979c04181d8ebd16efb0026ed103d263ac7d85d1655e2e35f43f852",
+          "bytes": 3850445
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-a66499c065e0-2026-11-07/manifest.json",
+          "sha256": "8fd88baca6ab470030be99bfdb4b0bfc40791a33789ca2533bc89f7e1f26b1ae",
+          "bytes": 1135
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-a66499c065e0-2026-11-07/per-id-outcomes.json",
+          "sha256": "17ae2b4a505f2fa9ff7149aa6b1a41b608b496a5ba17b2e0b3a8eae0d0ff0c7c",
+          "bytes": 2349543
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-a66499c065e0-2026-11-07/projection.json",
+          "sha256": "5e337b17eb844576628db8be71d8e27a1ac033d1c3d8c98c91131294269ba4dc",
+          "bytes": 6594699
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-cfcb6c2fbc90-2026-09-25/manifest.json",
+          "sha256": "c80edd91e48bf84dde3277b8de5cb47bf0b713d488db36a66be5db18710c7610",
+          "bytes": 1129
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-cfcb6c2fbc90-2026-09-25/per-id-outcomes.json",
+          "sha256": "d4bb034fb45bb1403662d749d05e7f360d6439a6781c212344277b0f3b1a7d91",
+          "bytes": 1009290
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-cfcb6c2fbc90-2026-09-25/projection.json",
+          "sha256": "9dd45451f74f2919e018ab61222df3f0eed0225d80ac50de8ec6155517637540",
+          "bytes": 2375040
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-cfcb6c2fbc90-2026-09-30/manifest.json",
+          "sha256": "52d3d4a683ed29b0cb978ea202135ef050d2d06687eb6ed3dc415c1cb9fde61e",
+          "bytes": 1129
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-cfcb6c2fbc90-2026-09-30/per-id-outcomes.json",
+          "sha256": "ef5f2dc8ce637ebf71eec67f4d942ce7426f89d1baf08751494d10ba372f3c33",
+          "bytes": 1200142
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-cfcb6c2fbc90-2026-09-30/projection.json",
+          "sha256": "0859d35b70bdb3d68cca8fb0a381652652854a2eb83c1afb338edebf8a76a381",
+          "bytes": 3060825
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-dc5d1edd2022-2026-12-11/manifest.json",
+          "sha256": "5f4b52cfe1663c20a24042d8148ce761c0de4faa520012e4f5a7c320808de928",
+          "bytes": 1135
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-dc5d1edd2022-2026-12-11/per-id-outcomes.json",
+          "sha256": "309c8a587db54c6a3c3ead53160bfb11ec80e821f78d649d9d46345c759e3044",
+          "bytes": 3271381
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/gen-dc5d1edd2022-2026-12-11/projection.json",
+          "sha256": "ba9c784eaa443fe1f359f445687304a114f26393951e65d2d3f18f675528a6cf",
+          "bytes": 9807572
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/manifest.json",
+          "sha256": "39079a5e74dd175d43fcab5be07dfbbd3c03db4de1bb79c7ea92b72e261609bc",
+          "bytes": 1189
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/per-id-outcomes.json",
+          "sha256": "309c8a587db54c6a3c3ead53160bfb11ec80e821f78d649d9d46345c759e3044",
+          "bytes": 3271381
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/refresh-3ae7697ec2e2/manifest.json",
+          "sha256": "f76ead93c499bfb31b9a3f9ffd8e558f095ad994ab0caf7a5311b05da12cd48f",
+          "bytes": 562
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/refresh-3ae7697ec2e2/per-id-outcomes.json",
+          "sha256": "399a88c1b4489d7ff35bcdd5dd2d97f1250e140730bb3880ba2c6fe8641e59fb",
+          "bytes": 4915650
+        },
+        {
+          "path": "site/data/meeting-geography-backfill/refresh-3ae7697ec2e2/projection.json",
+          "sha256": "5151f9924f836c5d0ffcf798f426de1a298264ca77ee2b5d4f52f76f87219dec",
+          "bytes": 7725617
+        }
+      ]
+    },
+    {
+      "dataset_id": "agency-constellation-lookup",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261225T125312Z-1b4ec7e6b029",
+      "files": [
+        {
+          "path": "site/data/agency_constellation_lookup.json",
+          "sha256": "b5e6932d4d586f104ac876d106d5a0563e0c8f69872b8a0683c4df4fb55774c6",
+          "bytes": 1845414
+        }
+      ]
+    },
+    {
+      "dataset_id": "community-board-budget-register",
+      "pin": "ops/first-class-refresh/meetings-release-pin.json",
+      "release_id": "20261130T061952Z-ec7c59105890",
+      "files": [
+        {
+          "path": "site/data/community_board_budget_register.json",
+          "sha256": "6a2b12135e7d9f73e9c67f04a8ef9d75a67a5993142b0e5d6159a535b26c5474",
+          "bytes": 25940
+        },
+        {
+          "path": "site/data/community_board_budget_register/bronx-cb-01.json",
+          "sha256": "db87c510409736835b950f62bd6911115b50daa408ddc04f8f960a144627f67b",
+          "bytes": 85817
+        },
+        {
+          "path": "site/data/community_board_budget_register/bronx-cb-02.json",
+          "sha256": "e8cd5f9bad684f935e2375864b939660ea4bcd46649ef373a47590949b6ccee5",
+          "bytes": 85066
+        },
+        {
+          "path": "site/data/community_board_budget_register/bronx-cb-03.json",
+          "sha256": "869e52badfa3e0adc09c337da8cfaf303e39aec945fefc746003abd373ca14d8",
+          "bytes": 246936
+        },
+        {
+          "path": "site/data/community_board_budget_register/bronx-cb-04.json",
+          "sha256": "6d07c2fc99cc089cf6642f97c8211cf3aeb53f26489e6599c4c94c9c6168bd02",
+          "bytes": 317444
+        },
+        {
+          "path": "site/data/community_board_budget_register/bronx-cb-05.json",
+          "sha256": "4950287a167a0bb93ea2ea5fa0e68e99a1d28646e1a2319920cf3864bb5f7c5f",
+          "bytes": 249085
+        },
+        {
+          "path": "site/data/community_board_budget_register/bronx-cb-06.json",
+          "sha256": "17d76568bfdc9caa05c898067a6c15da920c3a927a29d09a128500ef42f72ced",
+          "bytes": 159555
+        },
+        {
+          "path": "site/data/community_board_budget_register/bronx-cb-07.json",
+          "sha256": "914b5e0f002913f32de9405e5539c7051faec7a1794e510fefa0ce085a7a8a2c",
+          "bytes": 271392
+        },
+        {
+          "path": "site/data/community_board_budget_register/bronx-cb-08.json",
+          "sha256": "c9ee8d6165dfde8734090b9b4e7025feded6c03719807771083d4ffd24312e8c",
+          "bytes": 226062
+        },
+        {
+          "path": "site/data/community_board_budget_register/bronx-cb-09.json",
+          "sha256": "d1493e6bfe46d93199f8435a2556f8b3501418fb87119da2fc2582f09e09bfbe",
+          "bytes": 411479
+        },
+        {
+          "path": "site/data/community_board_budget_register/bronx-cb-10.json",
+          "sha256": "a9c9f6663cb1fa0fe4e946ec4c4a6e5c0793abaf94543696ff93fe6447434537",
+          "bytes": 271463
+        },
+        {
+          "path": "site/data/community_board_budget_register/bronx-cb-11.json",
+          "sha256": "9bc5b06432430a0b78eda4a488226661259a01c410ef3dfcb309d52acfccafa8",
+          "bytes": 96403
+        },
+        {
+          "path": "site/data/community_board_budget_register/bronx-cb-12.json",
+          "sha256": "fdb127b16ed48d0db69f841056c9e9773784f2800dd17e0e0411d8e1cce9a231",
+          "bytes": 51872
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-01.json",
+          "sha256": "d67b2a715340076b8bc831d1ebcb15d6babebe65f00272714e009740d3564b28",
+          "bytes": 353406
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-02.json",
+          "sha256": "1536c2aeaddaf1614637fc31fbf18fa002cf97e8d30302ea45ec3a0873d5c36e",
+          "bytes": 249410
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-03.json",
+          "sha256": "27842304afa348b75b6405b535c9105370a3e71f00b727bdb063237a4d5166e3",
+          "bytes": 372904
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-04.json",
+          "sha256": "12b048eb5b2dec8eb14e0d1aeae65bfbb96b1beedb02ffde2f2d1abbbc106c51",
+          "bytes": 150611
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-05.json",
+          "sha256": "68d822df3a5e65f2262194bfef27096c9dd9383c8b9b44180bd87afc71d6a5f6",
+          "bytes": 180294
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-06.json",
+          "sha256": "b76801d11a814289ce1557b465a53f41a0aeaaf032a95cf18052a20d020797ea",
+          "bytes": 283938
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-07.json",
+          "sha256": "097983777bfbbefc4e5b5e2221b84c376f82a295ba8daa87e9dcd634fd7d5c26",
+          "bytes": 221773
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-08.json",
+          "sha256": "e18ec24a0c66ac1565eb87ac0585d90ddb68330b2881a6dbc9b8866740720b07",
+          "bytes": 381574
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-09.json",
+          "sha256": "cba55061ef7d42351c841d9f54aca4aeb072b6917c2dcbfbb1fbcc0d8f047921",
+          "bytes": 522773
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-10.json",
+          "sha256": "198444eee51c0afbf5e292f09152fa1febddadad4b2c31dbb3d4322a5b2476f7",
+          "bytes": 246015
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-11.json",
+          "sha256": "504fccf1bcb94228b5af4ec169be3ebaa7275c0234aa4ea6d24350d444812f3d",
+          "bytes": 235656
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-12.json",
+          "sha256": "42104b300d2c7b0ecb9135c8c34c4502a50d5ccc7bf7246381cbf7693d1fe38a",
+          "bytes": 207337
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-13.json",
+          "sha256": "5a26ce69c9def8180ad274675f6ac084fdec6c3de051492015bed05b51a0c338",
+          "bytes": 448593
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-14.json",
+          "sha256": "4ebaddc5d701e137ebd66fb1f3071d3e944384e687c965a6079055a6b67becb3",
+          "bytes": 285357
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-15.json",
+          "sha256": "c8872fdfd8a212da2356b4a4e65e61e81ad25295667887ea6e6b25f45a7de157",
+          "bytes": 218877
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-16.json",
+          "sha256": "93c2f32034d11e090b7bb7e2463e071279a74def516f07a7a555907bf54bff03",
+          "bytes": 298390
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-17.json",
+          "sha256": "ff2d1c4dd724e9a42acd72af32c4d9ffad451cd6c9e2579f705ebbe0485d3500",
+          "bytes": 307647
+        },
+        {
+          "path": "site/data/community_board_budget_register/brooklyn-cb-18.json",
+          "sha256": "9c9d3645f9d2a8fdcf3f74fef61a06a3fc4019166e648177687f3dcd875ec2c5",
+          "bytes": 238103
+        },
+        {
+          "path": "site/data/community_board_budget_register/manhattan-cb-01.json",
+          "sha256": "c86e4f8161b20e12e07ecb5f4c7a06f10f18b4ed6b0ba49802dd58ab2b304d34",
+          "bytes": 284932
+        },
+        {
+          "path": "site/data/community_board_budget_register/manhattan-cb-02.json",
+          "sha256": "9a80a7015e59dc562c56054b2639ae6dae23aa7dd28f9a196d403e1ad9af0e8d",
+          "bytes": 347307
+        },
+        {
+          "path": "site/data/community_board_budget_register/manhattan-cb-03.json",
+          "sha256": "a72126b10abff7fb11aee3d511396ba342f9dd4294223e438f63c8bbeb2abb61",
+          "bytes": 186109
+        },
+        {
+          "path": "site/data/community_board_budget_register/manhattan-cb-04.json",
+          "sha256": "f7f47033aa357dfe665eca63dcb40f9626740dd43e10404d6c01a9acadec91f8",
+          "bytes": 400297
+        },
+        {
+          "path": "site/data/community_board_budget_register/manhattan-cb-05.json",
+          "sha256": "21c3caeaf7bf90356558b35ec142724344e22dddd5d2e79c8b7f444915cd541a",
+          "bytes": 437631
+        },
+        {
+          "path": "site/data/community_board_budget_register/manhattan-cb-06.json",
+          "sha256": "8b47eda8b18dbd80f23ee28cc0a64d40416db4d2382ece0916c63222ddf538ad",
+          "bytes": 180245
+        },
+        {
+          "path": "site/data/community_board_budget_register/manhattan-cb-07.json",
+          "sha256": "311536268ab8ed3bfaf94a2d1a472041ff22becb4aed8519e10c45f817eb4089",
+          "bytes": 145283
+        },
+        {
+          "path": "site/data/community_board_budget_register/manhattan-cb-08.json",
+          "sha256": "c676565828c8e9a69ee19ac4def420d66f49c40ff9bff0dc2d39bef080b11901",
+          "bytes": 242114
+        },
+        {
+          "path": "site/data/community_board_budget_register/manhattan-cb-09.json",
+          "sha256": "b2ae4d1ae5beb29ae8f11b3eab3f62df4599816dc8b8a9fb0d90e0b79d5f176d",
+          "bytes": 508722
+        },
+        {
+          "path": "site/data/community_board_budget_register/manhattan-cb-10.json",
+          "sha256": "0bff5e422ff972549a6e14a204dded8eeda0de02f04a3e14b264f7119cd31ccd",
+          "bytes": 190653
+        },
+        {
+          "path": "site/data/community_board_budget_register/manhattan-cb-11.json",
+          "sha256": "7dea3bdff5dcee07c6150a38a68596b4368170223a9cac14ff6f8e5d9ba8c63c",
+          "bytes": 350126
+        },
+        {
+          "path": "site/data/community_board_budget_register/manhattan-cb-12.json",
+          "sha256": "993982222d25eccb67e48b4dcfd59aa12216a91c70c8dca8f49b887e728617be",
+          "bytes": 320921
+        },
+        {
+          "path": "site/data/community_board_budget_register/queens-cb-01.json",
+          "sha256": "1100e250043eebd6a93fcdf87aa65b5cca1c3e2865c8ab2362d96788f99793d8",
+          "bytes": 323772
+        },
+        {
+          "path": "site/data/community_board_budget_register/queens-cb-02.json",
+          "sha256": "e657f86ccb647192566baef59645cbb7179fa39a4b69933b4832cd7825c5e434",
+          "bytes": 232003
+        },
+        {
+          "path": "site/data/community_board_budget_register/queens-cb-03.json",
+          "sha256": "f0f0642d9aca260b190295adf4db419a8136c0c6172dd4d388efa51e21a46250",
+          "bytes": 420333
+        },
+        {
+          "path": "site/data/community_board_budget_register/queens-cb-04.json",
+          "sha256": "ac6e702c43bacf0e77621bab743bcef88557171fae6d7c74e57d3e4afefe48a4",
+          "bytes": 516227
+        },
+        {
+          "path": "site/data/community_board_budget_register/queens-cb-05.json",
+          "sha256": "0fc6c1ccd30f1bf7e2146b4625a2b34f4395e38cae971a9b6a2350f7af93128f",
+          "bytes": 284268
+        },
+        {
+          "path": "site/data/community_board_budget_register/queens-cb-06.json",
+          "sha256": "054acc03a1367326278c890b658b374fa821b02f216f0d157817c87c85b7de09",
+          "bytes": 234836
+        },
+        {
+          "path": "site/data/community_board_budget_register/queens-cb-07.json",
+          "sha256": "33bc9abba5652df6c1dc16a35bd3660134d4f0b61e948eee584a2febdbd0a221",
+          "bytes": 243443
+        },
+        {
+          "path": "site/data/community_board_budget_register/queens-cb-08.json",
+          "sha256": "8a0359817c81fb0a0643c99d207b92d0fdc61eb45c0b65447b25f57c7b0ac0b5",
+          "bytes": 286595
+        },
+        {
+          "path": "site/data/community_board_budget_register/queens-cb-09.json",
+          "sha256": "132eb03f0a7e8eaf831f61fe5d7a7508e950f91eaa955e50b394fd5c70317430",
+          "bytes": 188389
+        },
+        {
+          "path": "site/data/community_board_budget_register/queens-cb-10.json",
+          "sha256": "04e29882be69a1f9dd904daaf13841069a650bf6214e8d1eb31a34a23b729fa1",
+          "bytes": 295462
+        },
+        {
+          "path": "site/data/community_board_budget_register/queens-cb-11.json",
+          "sha256": "51e4f3b23d4c5aefb074b8412c66dbc1607f4ed11fb16a0183b4626422b8fa25",
+          "bytes": 191565
+        },
+        {
+          "path": "site/data/community_board_budget_register/queens-cb-12.json",
+          "sha256": "66ed545be101c69ba88a4cb942f4e237eca265f2b19fc2513321c7a114dd19f2",
+          "bytes": 218471
+        },
+        {
+          "path": "site/data/community_board_budget_register/queens-cb-13.json",
+          "sha256": "70889cdf849f0463a163c3e41bcad1d6e9846a8e6b79cd7b3baa09712798ff44",
+          "bytes": 109295
+        },
+        {
+          "path": "site/data/community_board_budget_register/queens-cb-14.json",
+          "sha256": "61ab4ec3d50e86613fd73f6274ad2b96cc60e8c5ab99d6bd2791c863a4974398",
+          "bytes": 284420
+        },
+        {
+          "path": "site/data/community_board_budget_register/staten-island-cb-01.json",
+          "sha256": "a511f4939240d94d4bc10e4e80c23f7d02684fd0f0a3057712c83b129de6b5e8",
+          "bytes": 170143
+        },
+        {
+          "path": "site/data/community_board_budget_register/staten-island-cb-02.json",
+          "sha256": "7031aaa8b8bae8f3b3293da4623ba664fa1af03ddc1a6d3851fec167cb0b20e2",
+          "bytes": 65096
+        },
+        {
+          "path": "site/data/community_board_budget_register/staten-island-cb-03.json",
+          "sha256": "061a7d2c57d746419eeea0b1d561d335e0c1fa7bb2b8e4e95a7825467dccf108",
+          "bytes": 43751
+        }
+      ]
+    },
+    {
+      "dataset_id": "community-board-geography-lookup",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261225T103052Z-210e0fa965c6",
+      "files": [
+        {
+          "path": "site/data/community_board_geography_lookup.json",
+          "sha256": "be94b21e0135e02755d1bbfa93b44ae39ef211bf45937e13cf2325073d86facc",
+          "bytes": 1269704
+        }
+      ]
+    },
+    {
+      "dataset_id": "official-cfb-influence-lookup",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261213T152042Z-16d6b6d12cb4",
+      "files": [
+        {
+          "path": "site/data/official_cfb_influence_lookup.json",
+          "sha256": "0c0f41779fc8ad690a25db966a3419984a691380849818c507c402adfb807e6d",
+          "bytes": 503899
+        }
+      ]
+    },
+    {
+      "dataset_id": "people-organizations-read-model",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261225T103057Z-20c9cd81d3bc",
+      "files": [
+        {
+          "path": "site/data/people_organizations_read_model.json",
+          "sha256": "6ec45c8bf699bc975f7b69b791a74272cccb4d66b91c4d6bacfdd012a029f759",
+          "bytes": 12405348
+        }
+      ]
+    },
+    {
+      "dataset_id": "person-hub-lookup",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261213T152106Z-691b824f6201",
+      "files": [
+        {
+          "path": "site/data/person_hub_lookup.json",
+          "sha256": "17685c36c790c9e1dd2835daa738b8e2de05a895077e3dd1a049a513474b356b",
+          "bytes": 220741
+        }
+      ]
+    },
+    {
+      "dataset_id": "person-votes-lookup",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261225T103104Z-7a3d612c69b1",
+      "files": [
+        {
+          "path": "site/data/person_votes_lookup.json",
+          "sha256": "1910d1cc264e68fa44437bc79722b354f192462f77ca0335a6a581daae67060f",
+          "bytes": 1434510
+        }
+      ]
+    },
+    {
+      "dataset_id": "property-resident-snapshot",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261213T152130Z-73fb884ecde1",
+      "files": [
+        {
+          "path": "site/data/property_resident_snapshot.json",
+          "sha256": "fe9045935434df383eaf02f1603655abb19a4df29b4297e7a5525010107e65e1",
+          "bytes": 667015
+        }
+      ]
+    },
+    {
+      "dataset_id": "shared-meeting-read-model",
+      "pin": "ops/first-class-refresh/meetings-release-pin.json",
+      "release_id": "20261211T153346Z-3fa3b2cb177e",
+      "files": [
+        {
+          "path": "site/data/shared_meeting_read_model.json",
+          "sha256": "b741456e769309c455357b7ecfa467d3614c7dc365eabaf2f46df7b740db6fbd",
+          "bytes": 61721
+        },
+        {
+          "path": "site/data/shared_meeting_read_model/shard-000.json",
+          "sha256": "6b6d8abe8bf8df4d6d1ac331398e387ae063de56a2b437f0eaefc0547cae0d2c",
+          "bytes": 12568199
+        },
+        {
+          "path": "site/data/shared_meeting_read_model/shard-001.json",
+          "sha256": "81d56186895508b5c13f6976d7cf09b7623ea9c8acf1d706c0ca53f3d69270f1",
+          "bytes": 3413293
+        }
+      ]
+    },
+    {
+      "dataset_id": "staffing-exams",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261225T103116Z-21a0cf0d8e5d",
+      "files": [
+        {
+          "path": "site/data/staffing_exams.json",
+          "sha256": "6b1c81b3f6b78f1c603e1c52f834fc208a0c50bdf0e8f8587d7b606ff1e71737",
+          "bytes": 1282894
+        }
+      ]
+    },
+    {
+      "dataset_id": "exam-sources",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261225T103121Z-2ce56f94a111",
+      "files": [
+        {
+          "path": "site/data/exam_sources/annual_schedule_history.json",
+          "sha256": "8dcefeaadd748435973fd21f32b74827112ccaff36e1bd6bf8e743c262e9c287",
+          "bytes": 329537
+        },
+        {
+          "path": "site/data/exam_sources/annual_schedule.json",
+          "sha256": "0d26cd97c6626c2d37ac55edd74616c3b2d45faa0fbc116259e56355ea169a46",
+          "bytes": 53427
+        },
+        {
+          "path": "site/data/exam_sources/civil_service_list_aggregates.json",
+          "sha256": "89e2756899d61b0c61aa9c07420b5163d2547f9872bbf354cfe5feb662803c6b",
+          "bytes": 167718
+        },
+        {
+          "path": "site/data/exam_sources/eligible_list_utilization.json",
+          "sha256": "6df3241affc84b48eee3a6961401723a922c4109590e8d0986e902c7056cc366",
+          "bytes": 767268
+        },
+        {
+          "path": "site/data/exam_sources/list_depth_closed_exams.json",
+          "sha256": "85e739af03a2a728d1ff8ac732a54497b3a5a61e437ea7fd1b626dd3ecfc016e",
+          "bytes": 30772
+        },
+        {
+          "path": "site/data/exam_sources/noe_differentiators.json",
+          "sha256": "999a03826747705a0d3c52fb78e5c83a010f6dee475d6c4b1fa234df4b417072",
+          "bytes": 42889
+        },
+        {
+          "path": "site/data/exam_sources/oasys_exam_map.json",
+          "sha256": "846058ab4fd855d92ec1ddd23090a1de0e2c95b4142754ec90ed68294d63b638",
+          "bytes": 36288
+        },
+        {
+          "path": "site/data/exam_sources/title_code_alias_registry.json",
+          "sha256": "8914c2360122896cb4909ee6d72db1a42a165338c4a4ed0e848b97b842cffd50",
+          "bytes": 881741
+        }
+      ]
+    },
+    {
+      "dataset_id": "agency-entity-publication",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261225T131950Z-d684033e3133",
+      "files": [
+        {
+          "path": "site/data/agency_entity_publication.json",
+          "sha256": "9dc15a74c5e776ecf2c129006e85f14024f6d8aa17166d2546aed0736fb92145",
+          "bytes": 795827
+        }
+      ]
+    },
+    {
+      "dataset_id": "community-board-activity-lookup",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261217T005303Z-8f6471e2a49e",
+      "files": [
+        {
+          "path": "site/data/community_board_activity_lookup.json",
+          "sha256": "b25d2a302a1d4e70591be377e383e2f03c06ad59101ef88b00a0561c03fad3bb",
+          "bytes": 731995
+        }
+      ]
+    },
+    {
+      "dataset_id": "community-board-constellation-lookup",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261213T151929Z-f4f02238e26f",
+      "files": [
+        {
+          "path": "site/data/community_board_constellation_lookup.json",
+          "sha256": "ae5d43ab5f8cf9807937ee577c9abc7ec4f528109ea7da83c4d8e7bdb36aab36",
+          "bytes": 593514
+        }
+      ]
+    },
+    {
+      "dataset_id": "district-activity",
+      "pin": "ops/first-class-refresh/org-entity-geo-release-pin.json",
+      "release_id": "20261217T125259Z-754fcabfc973",
+      "files": [
+        {
+          "path": "site/data/district_activity.json",
+          "sha256": "17b10a9af69cc7e6a1b2d2a0f7d523e7c0745362623871b8c6392ad96ad7cf10",
+          "bytes": 11590971
+        }
+      ]
+    },
+    {
+      "dataset_id": "entity-intelligence-lookup",
+      "pin": "ops/first-class-refresh/org-entity-geo-release-pin.json",
+      "release_id": "objects-b1e34e0183a1",
+      "files": [
+        {
+          "path": "site/data/entity_intelligence_lookup.json",
+          "sha256": "287a333df5b9f360c7040951ba52c7e96bc3eb3346336379ec6bc8390d8ff818",
+          "bytes": 12713516
+        }
+      ]
+    },
+    {
+      "dataset_id": "entity-intelligence-shards-passport-graph",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261213T151951Z-f43356367430",
+      "files": [
+        {
+          "path": "site/data/entity_intelligence_shards/passport_graph.json",
+          "sha256": "67be81753246f68c601805d37f4a876ce345712131de37a422345c4e1bce2338",
+          "bytes": 1128000
+        }
+      ]
+    },
+    {
+      "dataset_id": "notice-context-lookup",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261213T152028Z-4a40b1883486",
+      "files": [
+        {
+          "path": "site/data/notice_context_lookup.json",
+          "sha256": "747b8d6ff90843957581044eed2e5c8364c18d0d0f49db1b687cc9ef7b1e428e",
+          "bytes": 110137
+        }
+      ]
+    },
+    {
+      "dataset_id": "process-conformance-lookup",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261219T133045Z-a7e47efad993",
+      "files": [
+        {
+          "path": "site/data/process_conformance_lookup.json",
+          "sha256": "f5de775ba79bb285540229f3da9e5cceb3a36e68ac94fb27f9a0a174c25b23b2",
+          "bytes": 2683532
+        }
+      ]
+    },
+    {
+      "dataset_id": "zap-bbl-warehouse-lookup",
+      "pin": "ops/first-class-refresh/org-entity-geo-release-pin.json",
+      "release_id": "20261210T122219Z-a5da46201315",
+      "files": [
+        {
+          "path": "site/data/zap_bbl_warehouse_lookup.json",
+          "sha256": "3ef48f06c0e9c1fbcd21f5ac1f96ebac353dcc688418b42dffbed0dba9400356",
+          "bytes": 2842812
+        }
+      ]
+    },
+    {
+      "dataset_id": "zap-projects-warehouse-lookup",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261213T152143Z-27eddf9bc635",
+      "files": [
+        {
+          "path": "site/data/zap_projects_warehouse_lookup.json",
+          "sha256": "6bb800eb1d499c45290f6d0e02cd6c778cfab16bcc86d4bd566f6203707006d3",
+          "bytes": 2344969
+        }
+      ]
+    },
+    {
+      "dataset_id": "land-project-catalog",
+      "pin": "ops/first-class-refresh/lookup-tail-release-pin.json",
+      "release_id": "20261213T152007Z-15ae6672bd85",
+      "files": [
+        {
+          "path": "site/data/land_project_catalog.json",
+          "sha256": "1077aa3566f0b8e19be8f4c215f1d2e896b430736132c63fdc9dfc74fba2d3dc",
+          "bytes": 2349132
+        }
+      ]
+    }
+  ]
+}
