@@ -788,6 +788,34 @@ export function warehouseRebuildBlockers(sourceContracts, receipt, rebuildSteps)
   return blockers;
 }
 
+/**
+ * The rebuild steps a night's refresh receipts would block on a procurement
+ * input: the spine, awards, payments or registered contracts that an adopted
+ * cohort pins. When any is blocked the rebuild cannot regenerate the files
+ * derived from that cohort, so the delivery tail keeps the previous pins
+ * instead of committing new pins beside the previous cohort's derived files.
+ */
+export function cohortInputBlockers(sourceContracts, receipts, rebuildSteps) {
+  const receipt = { commands: receipts.flatMap((entry) => entry?.commands || []) };
+  return [...warehouseRebuildBlockers(sourceContracts, receipt, rebuildSteps)]
+    .filter(([, input]) => PROCUREMENT_INPUTS.includes(input))
+    .map(([step, input]) => ({ step, input }));
+}
+
+function cohortBlockersMain(argv, root, registry) {
+  const receipts = [];
+  for (let index = 0; index < argv.length; index += 1) {
+    if (argv[index] !== "--refresh-receipt") continue;
+    const path = argv[index + 1];
+    if (!path) throw new Error("--refresh-receipt requires a receipt path");
+    receipts.push(readJson(resolve(root, path)));
+    index += 1;
+  }
+  const steps = readJson(join(root, "ops/first-class-refresh/committed-read-models.json")).rebuild_sequence;
+  const blocked = cohortInputBlockers(registry, receipts, steps);
+  console.log(JSON.stringify({ blocked_count: blocked.length, blocked }));
+}
+
 function needsWarehousePin(root, artifact, pinPath, datasetId) {
   if (datasetId === SPINE) return !existsSync(join(root, SPINE_SOURCE_PATH));
   if (artifact) {
@@ -1340,6 +1368,7 @@ function writeJson(path, value) {
 function main(argv = process.argv.slice(2)) {
   const root = resolve(option(argv, "--source-dir", ROOT));
   const registry = readJson(join(root, "site/data/source_contracts.json"));
+  if (argv.includes("--cohort-blockers")) return cohortBlockersMain(argv, root, registry);
   const errors = validateFirstClassRefreshContracts(registry, { root });
   if (errors.length) throw new Error(`invalid first-class refresh contracts:\n${errors.join("\n")}`);
   if (argv.includes("--list-due") && ["--run-due", "--write-plan", "--write-report", "--check-production", "--check-registry"]

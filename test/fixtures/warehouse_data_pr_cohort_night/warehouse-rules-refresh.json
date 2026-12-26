@@ -1,0 +1,105 @@
+{
+  "schema": "cityscroll.first_class_refresh_receipt.v1",
+  "generated_at": "2026-12-26T00:59:41.000Z",
+  "required_failure_paths": [],
+  "status": "succeeded",
+  "artifacts": [
+    {
+      "id": "rules-domain",
+      "status": "finished"
+    }
+  ],
+  "commands": [
+    {
+      "kind": "acquisition",
+      "command": [
+        "node",
+        "tools/build_rules_meetings_domain_observations.mjs",
+        "--rules-only"
+      ],
+      "status": "succeeded",
+      "exit_code": 0,
+      "source_contract_ids": [
+        "city-record"
+      ],
+      "artifact_paths": [
+        "site/data/rules_domain_observations.json"
+      ],
+      "started_at": "2026-12-26T02:05:31.423Z",
+      "finished_at": "2026-12-26T02:05:31.929Z",
+      "duration_ms": 506
+    },
+    {
+      "kind": "dependent-materializer",
+      "command": [
+        "node",
+        "tools/build_rules_semantic_lane.mjs"
+      ],
+      "status": "succeeded",
+      "exit_code": 0,
+      "source_contract_ids": [
+        "city-record"
+      ],
+      "artifact_paths": [
+        "site/data/rules_domain_observations.json"
+      ],
+      "started_at": "2026-12-26T02:05:32.005Z",
+      "finished_at": "2026-12-26T02:05:32.118Z",
+      "duration_ms": 113
+    },
+    {
+      "kind": "dependent-materializer",
+      "command": [
+        "node",
+        "tools/build_primary_documents.mjs"
+      ],
+      "status": "succeeded",
+      "exit_code": 0,
+      "source_contract_ids": [
+        "city-record"
+      ],
+      "artifact_paths": [
+        "site/data/rules_domain_observations.json"
+      ],
+      "started_at": "2026-12-26T02:05:32.167Z",
+      "finished_at": "2026-12-26T02:05:42.497Z",
+      "duration_ms": 10330
+    },
+    {
+      "kind": "dependent-materializer",
+      "command": [
+        "node",
+        "tools/build_entity_intelligence.mjs"
+      ],
+      "status": "succeeded",
+      "exit_code": 0,
+      "source_contract_ids": [
+        "city-record"
+      ],
+      "artifact_paths": [
+        "site/data/rules_domain_observations.json"
+      ],
+      "started_at": "2026-12-26T02:05:42.577Z",
+      "finished_at": "2026-12-26T02:05:44.772Z",
+      "duration_ms": 2195
+    },
+    {
+      "kind": "dependent-materializer",
+      "command": [
+        "node",
+        "tools/build_project_agency_vendor_evidence.mjs"
+      ],
+      "status": "succeeded",
+      "exit_code": 0,
+      "source_contract_ids": [
+        "city-record"
+      ],
+      "artifact_paths": [
+        "site/data/rules_domain_observations.json"
+      ],
+      "started_at": "2026-12-26T02:05:44.837Z",
+      "finished_at": "2026-12-26T02:05:45.195Z",
+      "duration_ms": 358
+    }
+  ]
+}

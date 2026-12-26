@@ -1,0 +1,86 @@
+{
+  "schema": "cityscroll.first_class_refresh_receipt.v1",
+  "generated_at": "2026-12-26T00:59:41.000Z",
+  "required_failure_paths": [],
+  "status": "partial",
+  "artifacts": [
+    {
+      "id": "agency-procurement-history",
+      "status": "unfinished"
+    }
+  ],
+  "commands": [
+    {
+      "kind": "acquisition",
+      "command": [
+        "node",
+        "warehouse/scripts/checkbook_contracts.mjs",
+        "--refresh",
+        "--publish"
+      ],
+      "status": "failed",
+      "exit_code": 1,
+      "source_contract_ids": [
+        "checkbook-contracts"
+      ],
+      "artifact_paths": [
+        "site/data/agency_procurement_history.json"
+      ],
+      "started_at": "2026-12-26T02:04:21.110Z",
+      "finished_at": "2026-12-26T02:04:21.304Z",
+      "duration_ms": 194,
+      "output_tail": "node:internal/modules/esm/resolve:271\n    throw new ERR_MODULE_NOT_FOUND(\n          ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find module '<worktree>/site/data/staffing_exams.json' imported from <worktree>/worker/src/lib/staffing_exams_kv.mjs\n    at finalizeResolution (node:internal/modules/esm/resolve:271:11)\n    at moduleResolve (node:internal/modules/esm/resolve:865:10)\n    at defaultResolve (node:internal/modules/esm/resolve:992:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)\n    at #resolve (node:internal/modules/esm/loader:673:17)\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)\n    at ModuleJob.link (node:internal/modules/esm/module_job:253:17) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'site/data/staffing_exams.json'\n}\n\nNode.js v24.16.0\n"
+    },
+    {
+      "kind": "owning-builder",
+      "command": [
+        "node",
+        "tools/build_agency_procurement_history.mjs"
+      ],
+      "status": "skipped",
+      "exit_code": null,
+      "source_contract_ids": [
+        "checkbook-contracts"
+      ],
+      "artifact_paths": [
+        "site/data/agency_procurement_history.json"
+      ],
+      "blocked_by": "acquisition",
+      "reason": "required input acquisition did not succeed; retained the last-known-good artifact"
+    },
+    {
+      "kind": "dependent-materializer",
+      "command": [
+        "node",
+        "tools/build_procurement_evidence.mjs"
+      ],
+      "status": "skipped",
+      "exit_code": null,
+      "source_contract_ids": [
+        "checkbook-contracts"
+      ],
+      "artifact_paths": [
+        "site/data/agency_procurement_history.json"
+      ],
+      "blocked_by": "owning refresh",
+      "reason": "required input owning refresh did not succeed; retained the last-known-good artifact"
+    },
+    {
+      "kind": "dependent-materializer",
+      "command": [
+        "node",
+        "tools/build_source_health_observations.mjs"
+      ],
+      "status": "skipped",
+      "exit_code": null,
+      "source_contract_ids": [
+        "checkbook-contracts"
+      ],
+      "artifact_paths": [
+        "site/data/agency_procurement_history.json"
+      ],
+      "blocked_by": "owning refresh",
+      "reason": "required input owning refresh did not succeed; retained the last-known-good artifact"
+    }
+  ]
+}

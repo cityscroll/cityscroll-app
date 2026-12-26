@@ -1,0 +1,67 @@
+{
+  "schema": "cityscroll.first_class_refresh_receipt.v1",
+  "generated_at": "2026-12-26T00:59:41.000Z",
+  "required_failure_paths": [],
+  "status": "partial",
+  "artifacts": [
+    {
+      "id": "bsa-calendar",
+      "status": "unfinished"
+    }
+  ],
+  "commands": [
+    {
+      "kind": "acquisition",
+      "command": [
+        "node",
+        "tools/build_bsa_calendar.mjs"
+      ],
+      "status": "failed",
+      "exit_code": 1,
+      "source_contract_ids": [
+        "city-record"
+      ],
+      "artifact_paths": [
+        "site/data/bsa_calendar.json"
+      ],
+      "started_at": "2026-12-26T02:05:47.688Z",
+      "finished_at": "2026-12-26T02:05:48.577Z",
+      "duration_ms": 889,
+      "output_tail": "tools/build_bsa_calendar.mjs:38\n  if (!agendaMatch) throw new Error(\"BSA upcoming-hearing page did not publish an agenda PDF\");\n                          ^\n\nError: BSA upcoming-hearing page did not publish an agenda PDF\n    at refresh (tools/build_bsa_calendar.mjs:38:27)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async tools/build_bsa_calendar.mjs:105:42\n\nNode.js v24.16.0\n"
+    },
+    {
+      "kind": "dependent-materializer",
+      "command": [
+        "node",
+        "tools/build_primary_documents.mjs"
+      ],
+      "status": "skipped",
+      "exit_code": null,
+      "source_contract_ids": [
+        "city-record"
+      ],
+      "artifact_paths": [
+        "site/data/bsa_calendar.json"
+      ],
+      "blocked_by": "owning refresh",
+      "reason": "required input owning refresh did not succeed; retained the last-known-good artifact"
+    },
+    {
+      "kind": "dependent-materializer",
+      "command": [
+        "node",
+        "tools/build_keyword_search_index.mjs"
+      ],
+      "status": "skipped",
+      "exit_code": null,
+      "source_contract_ids": [
+        "city-record"
+      ],
+      "artifact_paths": [
+        "site/data/bsa_calendar.json"
+      ],
+      "blocked_by": "owning refresh",
+      "reason": "required input owning refresh did not succeed; retained the last-known-good artifact"
+    }
+  ]
+}

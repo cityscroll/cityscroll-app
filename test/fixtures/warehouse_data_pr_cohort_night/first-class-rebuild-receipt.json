@@ -1,0 +1,369 @@
+{
+  "schema": "cityscroll.first_class_rebuild_receipt.v1",
+  "generated_at": "2026-12-26T02:06:13.699Z",
+  "total_steps": 58,
+  "succeeded": 16,
+  "failed": 0,
+  "skipped": 42,
+  "steps": [
+    {
+      "id": "publication-guard",
+      "tool": "ops/first-class-refresh/guard-publication.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "comment-window-refresh",
+      "tool": "tools/build_comment_windows.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "council-committee-proceedings",
+      "tool": "tools/build_council_committee_proceedings.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "person-votes-lookup",
+      "tool": "tools/build_person_votes_lookup.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "procurement-code-manifest",
+      "tool": "tools/build_procurement_code_manifest.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "list-depth-closed-exams",
+      "tool": "tools/rebuild_list_depth_closed_exams.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "staffing-exams",
+      "tool": "tools/build_staffing_exams.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "ceqr-milestone-reconciliation",
+      "tool": "tools/build_ceqr_project_milestone_reconciliation.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "procurement-crosswalk",
+      "tool": "tools/build_procurement_crosswalk.mjs",
+      "status": "skipped",
+      "blocked_by": "procurement-spine-sources"
+    },
+    {
+      "id": "pin-family-review",
+      "tool": "tools/build_pin_family_review.mjs",
+      "status": "skipped",
+      "blocked_by": "procurement-crosswalk"
+    },
+    {
+      "id": "entity-intelligence",
+      "tool": "tools/build_entity_intelligence.mjs",
+      "status": "skipped",
+      "blocked_by": "procurement-crosswalk"
+    },
+    {
+      "id": "project-agency-vendor-evidence",
+      "tool": "tools/build_project_agency_vendor_evidence.mjs",
+      "status": "skipped",
+      "blocked_by": "entity-intelligence"
+    },
+    {
+      "id": "rules-semantic",
+      "tool": "tools/build_rules_semantic_lane.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "legislative-matters",
+      "tool": "tools/build_legislative_matter_documents.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "board-land-positions",
+      "tool": "tools/build_community_board_land_positions.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "board-budget-requests-lookup",
+      "tool": "tools/build_community_board_budget_requests_lookup.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "board-graph-census",
+      "tool": "tools/build_community_board_graph_census.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "council-land-bridge",
+      "tool": "tools/build_council_land_bridge.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "council-land-links",
+      "tool": "tools/build_council_land_matter_links.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "property-cohort",
+      "tool": "tools/build_property_disposition_cohort.mjs",
+      "status": "succeeded"
+    },
+    {
+      "id": "derived-json-build-boundary",
+      "tool": "tools/derived_json_build_boundary.mjs",
+      "status": "skipped",
+      "blocked_by": "contracts-registered"
+    },
+    {
+      "id": "agency-demand-hierarchy",
+      "tool": "tools/build_agency_demand_hierarchy.mjs",
+      "status": "skipped",
+      "blocked_by": "derived-json-build-boundary"
+    },
+    {
+      "id": "action-path-generalization-audit",
+      "tool": "tools/build_action_path_generalization_audit.mjs",
+      "status": "skipped",
+      "blocked_by": "derived-json-build-boundary"
+    },
+    {
+      "id": "title-code-family-coverage",
+      "tool": "tools/build_title_code_family_coverage.mjs",
+      "status": "skipped",
+      "blocked_by": "derived-json-build-boundary"
+    },
+    {
+      "id": "agency-entity-records",
+      "tool": "tools/build_agency_entity_publication.mjs",
+      "status": "skipped",
+      "blocked_by": "derived-json-build-boundary"
+    },
+    {
+      "id": "full-board-meetings",
+      "tool": "tools/build_community_board_full_board_meetings.mjs",
+      "status": "skipped",
+      "blocked_by": "derived-json-build-boundary"
+    },
+    {
+      "id": "procurement-evidence",
+      "tool": "tools/build_procurement_evidence.mjs",
+      "status": "skipped",
+      "blocked_by": "contracts-registered"
+    },
+    {
+      "id": "source-health-observations",
+      "tool": "tools/build_source_health_observations.mjs",
+      "status": "skipped",
+      "blocked_by": "derived-json-build-boundary"
+    },
+    {
+      "id": "source-vintage-observations",
+      "tool": "tools/build_source_vintage_observations.mjs",
+      "status": "skipped",
+      "blocked_by": "source-health-observations"
+    },
+    {
+      "id": "source-health-public",
+      "tool": "tools/build_source_health_public_projection.mjs",
+      "status": "skipped",
+      "blocked_by": "source-health-observations"
+    },
+    {
+      "id": "refresh-report",
+      "tool": "tools/first_class_refresh.mjs",
+      "status": "skipped",
+      "blocked_by": "source-health-public"
+    },
+    {
+      "id": "source-contract-docs",
+      "tool": "tools/generate_source_docs.mjs",
+      "status": "skipped",
+      "blocked_by": "source-health-public"
+    },
+    {
+      "id": "depot-registry",
+      "tool": "tools/depot_rederive.mjs",
+      "status": "skipped",
+      "blocked_by": "source-contract-docs"
+    },
+    {
+      "id": "data-source-graph",
+      "tool": "tools/data_source_graph.mjs",
+      "status": "skipped",
+      "blocked_by": "source-contract-docs"
+    },
+    {
+      "id": "served-coverage-snapshot",
+      "tool": "tools/build_served_coverage_snapshot.mjs",
+      "status": "skipped",
+      "blocked_by": "data-source-graph"
+    },
+    {
+      "id": "data-health-page",
+      "tool": "tools/build_data_health_page.mjs",
+      "status": "skipped",
+      "blocked_by": "source-health-public"
+    },
+    {
+      "id": "agency-identity-snapshot",
+      "tool": "tools/build_agency_source_identity_snapshot.mjs",
+      "status": "skipped",
+      "blocked_by": "agency-entity-records"
+    },
+    {
+      "id": "cross-spine-census",
+      "tool": "tools/build_cross_spine_shadow_census.mjs",
+      "status": "skipped",
+      "blocked_by": "derived-json-build-boundary"
+    },
+    {
+      "id": "constellation-accuracy",
+      "tool": "tools/build_constellation_er_accuracy_receipt.mjs",
+      "status": "skipped",
+      "blocked_by": "cross-spine-census"
+    },
+    {
+      "id": "land-mapability",
+      "tool": "tools/build_land_mapability_census.mjs",
+      "status": "skipped",
+      "blocked_by": "derived-json-build-boundary"
+    },
+    {
+      "id": "land-project-map-points",
+      "tool": "tools/build_land_project_map_points.mjs",
+      "status": "skipped",
+      "blocked_by": "derived-json-build-boundary"
+    },
+    {
+      "id": "land-authority-summary",
+      "tool": "tools/build_land_authority_summary.mjs",
+      "status": "skipped",
+      "blocked_by": "land-project-map-points"
+    },
+    {
+      "id": "land-map-density-receipt",
+      "tool": "tools/build_land_map_density_receipt.mjs",
+      "status": "skipped",
+      "blocked_by": "land-project-map-points"
+    },
+    {
+      "id": "land-filter-parity",
+      "tool": "tools/land_filter_parity_receipt.mjs",
+      "status": "skipped",
+      "blocked_by": "derived-json-build-boundary"
+    },
+    {
+      "id": "comparative-evaluation",
+      "tool": "tools/evaluate_comparative_signals.mjs",
+      "status": "skipped",
+      "blocked_by": "derived-json-build-boundary"
+    },
+    {
+      "id": "story-signal-projection",
+      "tool": "tools/build_story_signal_projection.mjs",
+      "status": "skipped",
+      "blocked_by": "comparative-evaluation"
+    },
+    {
+      "id": "procurement-backtest",
+      "tool": "tools/backtest_procurement_intent_radar.mjs",
+      "status": "skipped",
+      "blocked_by": "derived-json-build-boundary"
+    },
+    {
+      "id": "institution-census-review",
+      "tool": "ops/first-class-refresh/rebuild-institution-census.mjs",
+      "status": "skipped",
+      "blocked_by": "derived-json-build-boundary"
+    },
+    {
+      "id": "capability-topology",
+      "tool": "tools/build_capability_topology.mjs",
+      "status": "skipped",
+      "blocked_by": "agency-entity-records"
+    },
+    {
+      "id": "integration-client",
+      "tool": "tools/generate_integration_client.mjs",
+      "status": "skipped",
+      "blocked_by": "capability-topology"
+    },
+    {
+      "id": "remote-mcp-receipt",
+      "tool": "worker/scripts/build_remote_mcp_evidence.mjs",
+      "status": "skipped",
+      "blocked_by": "integration-client"
+    },
+    {
+      "id": "capture-site",
+      "tool": "tools/build_public_site.mjs",
+      "status": "skipped",
+      "blocked_by": "data-health-page"
+    },
+    {
+      "id": "assistant-setup-capture",
+      "tool": "tools/capture_assistant_setup_evidence.py",
+      "status": "skipped",
+      "blocked_by": "capture-site"
+    },
+    {
+      "id": "official-colleagues-capture",
+      "tool": "tools/capture_official_colleagues.py",
+      "status": "skipped",
+      "blocked_by": "capture-site"
+    },
+    {
+      "id": "committee-capture-fixtures",
+      "tool": "tools/render_committee_shared_members_fixtures.mjs",
+      "status": "skipped",
+      "blocked_by": "capture-site"
+    },
+    {
+      "id": "committee-members-capture",
+      "tool": "tools/capture_committee_shared_members_evidence.py",
+      "status": "skipped",
+      "blocked_by": "capture-site"
+    },
+    {
+      "id": "board-position-capture-fixtures",
+      "tool": "tools/render_board_land_position_fixtures.mjs",
+      "status": "skipped",
+      "blocked_by": "capture-site"
+    },
+    {
+      "id": "board-position-capture",
+      "tool": "tools/capture_board_land_positions_evidence.py",
+      "status": "skipped",
+      "blocked_by": "board-position-capture-fixtures"
+    }
+  ],
+  "verification": {
+    "total_families": 3,
+    "succeeded": 0,
+    "failed": 3,
+    "families": [
+      {
+        "family": "static-standards",
+        "status": "failed",
+        "reason": "check gates failed: tools/data_source_graph.mjs --check; tools/build_served_coverage_snapshot.mjs --check; tools/build_keyword_search_index.mjs --check; tools/build_agency_constellation_documents.mjs --check; tools/build_agency_entity_publication.mjs --check"
+      },
+      {
+        "family": "site-node",
+        "status": "failed",
+        "exit_code": 1,
+        "failure_summary": "rement model and keyword index coherence receipts disagree; artifact_hash_mismatch: coherence receipt hash for advertised procurements does not match the keyword index family; index_only_advertised: keyword index advertises 83 procurement object(s) absent from the served detail model\n✖ committed JSON, report, and coverage receipt stay in lockstep (118.032ms)\n✖ every public contract search document has served detail and Browse coverage (296.550125ms)\n  AssertionError [ERR_ASSERTION]: the committed keyword corpus must be built from the same served object set\n✖ the committed artifacts are what the builder produces from committed evidence (655.812917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n✖ procurement source counts are recounted from served rows, not from declared inputs (171.216958ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n✖ a repeated record counts once under the consumer's own identity (297.52775ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n✖ rebuilding with unchanged evidence leaves every vintage unchanged (1054.686208ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n✖ qualified emission uses cityscroll.prediction.v0 and the registered staffing kind (0.480584ms)\n✖ cohort-only resident copy names the exam-type benchmark, not a title-specific estimate (6.468208ms)\n  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:"
+      },
+      {
+        "family": "worker",
+        "status": "failed",
+        "exit_code": 1,
+        "failure_summary": "✖ GET /admin/pin-family-verify lists the current ambiguous pairs (324.584459ms)\n✖ failing tests:\n✖ GET /admin/pin-family-verify lists the current ambiguous pairs (324.584459ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+      }
+    ]
+  },
+  "deferred_pin_inputs": [],
+  "deferred_rebuild_inputs": [],
+  "deferred_pinned_outputs": []
+}

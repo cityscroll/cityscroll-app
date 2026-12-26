@@ -1,0 +1,116 @@
+{
+  "schema": "cityscroll.pinned_replay_receipt.v1",
+  "question": "Why did the first delivery night that adopted an advanced procurement cohort deliver nothing, and does the changed delivery tail deliver on such a night?",
+  "night": {
+    "started_at": "2026-12-26T00:59:41Z",
+    "code_revision": "2628b1064",
+    "adopted": {
+      "procurement-spine-sources": "20261226T000258Z-db38bcb73d2d",
+      "ocp-awards-warehouse-lookup": "20261226T000307Z-9882b855ef13"
+    }
+  },
+  "inputs": [
+    {
+      "path": "first-class-rebuild-receipt.json",
+      "bytes": 12572,
+      "sha256": "60e60534077d34b49607906876659efe9c47137511dfb32db64e7d550ca2b48f"
+    },
+    {
+      "path": "warehouse-agency-history-refresh.json",
+      "bytes": 3361,
+      "sha256": "676089f6dafb830a2962afc30b7f0d00e2a89026cfdb005b550432a708c3c5a1"
+    },
+    {
+      "path": "warehouse-bsa-calendar-refresh.json",
+      "bytes": 2102,
+      "sha256": "8845aa94537b9dfa5a0643fd1afc88d70bf998ebf999c42be6339ec231a7ed30"
+    },
+    {
+      "path": "warehouse-catalogs-refresh.json",
+      "bytes": 200,
+      "sha256": "68c9f17a8b16a0bb2f2ef7dfd49579b404e4b3dc0814deadad8fb382c439997a"
+    },
+    {
+      "path": "warehouse-open-contracts-refresh.json",
+      "bytes": 1670,
+      "sha256": "0e62b4dcd53f84d9378bee1da24ce3fa3a01b475a9334abf1da7c945322b44dd"
+    },
+    {
+      "path": "warehouse-roll-call-session-refresh.json",
+      "bytes": 1241,
+      "sha256": "ae0b8093da5a1fc7bd7cac3b27935f7f1c6cd98f80f25a3cfae701873e2e0983"
+    },
+    {
+      "path": "warehouse-rules-refresh.json",
+      "bytes": 2632,
+      "sha256": "6fd81a65eb56686c22ba240f7891fba91a61c215a12aab8cfb1623bce73a9ebc"
+    },
+    {
+      "path": "warehouse-staffing-exams-refresh.json",
+      "bytes": 2137,
+      "sha256": "f5c66551c15dd9195514ae7a9c74d305634df7f16870514320943735bdbeb6c4"
+    }
+  ],
+  "external_inputs": [
+    {
+      "path": "site/data/staffing_exams.json",
+      "role": "the staffing artifact that night's live exam refresh rebuilt (gitignored, not committed)",
+      "bytes": 1281713,
+      "sha256": "cfd85e745d875487c9b983e42187a81a019a239c60fd4dca097a6a9c7208efe8"
+    },
+    {
+      "path": "site/data/staffing_exams.json",
+      "role": "the staffing artifact rebuilt offline from the committed exam sources on main",
+      "sha256": "0b845f4a6c909671fa0b120cf45beefc842b394b9341f7b94792677bb4bd5252"
+    }
+  ],
+  "command": "node --test test/warehouse_data_pr_cohort_night.test.mjs test/staffing_list_prediction.test.mjs",
+  "compared": {
+    "rebuild_steps": 58,
+    "skipped_in_receipt": 42,
+    "root_blockers_in_receipt": 3,
+    "root_blockers_reproduced": 3,
+    "staffing_exams": 226
+  },
+  "findings": [
+    {
+      "gate": "refresh: warehouse/scripts/checkbook_contracts.mjs --refresh --publish",
+      "cause": "ERR_MODULE_NOT_FOUND for site/data/staffing_exams.json. The delivery resets the checkout (git clean -x), and only the Council path restored pinned inputs before the agency history refresh. Council was not due, so Checkbook could not import the Worker compiler."
+    },
+    {
+      "gate": "rebuild",
+      "cause": "The failed Checkbook command marks procurement-spine-sources and contracts-registered failed inputs. procurement-crosswalk, derived-json-build-boundary and procurement-evidence were skipped at the root; 39 steps behind them, including pin-family-review, served-coverage-snapshot, data-source-graph, agency-entity-records and the keyword index rebuild covered by derived-json-build-boundary."
+    },
+    {
+      "gate": "static-standards",
+      "cause": "The five --check gates (data source graph, served coverage, keyword search index, agency constellation, agency entity publication) belong to skipped steps, so the committed files are the previous cohort's beside the adopted pins."
+    },
+    {
+      "gate": "site-node keyword parity and served coverage",
+      "cause": "Same: the keyword index and served-coverage snapshot were not rebuilt for the adopted cohort."
+    },
+    {
+      "gate": "worker pin-family-verify 144 vs 145",
+      "cause": "pin-family-review was skipped behind procurement-crosswalk."
+    },
+    {
+      "gate": "site-node staffing list prediction (two tests)",
+      "cause": "Not the cohort. The live exam refresh moved exam 7016 to an established list, so it no longer carries a list-establishment forecast; the tests named exam numbers 7016 and 7006 in an artifact refreshed from the publisher every night. With that night's artifact: 2 of 7 fail before the change, 7 of 7 pass after; with the artifact built from committed sources: 7 of 7 pass."
+    },
+    {
+      "gate": "refresh: tools/build_bsa_calendar.mjs",
+      "cause": "The Board had not published its next agenda; that refresh keeps its prior generation and does not block the rebuild (handled separately)."
+    }
+  ],
+  "differences": "None between the replayed blockers and the receipt: each of the 3 root skips (procurement-crosswalk <- procurement-spine-sources, derived-json-build-boundary <- contracts-registered, procurement-evidence <- contracts-registered) is reproduced from the refresh receipts. With the Checkbook row marked succeeded, no procurement input is blocked and the cohort is carried.",
+  "run_time_ms": {
+    "warehouse_data_pr_cohort_night": 163,
+    "staffing_list_prediction": 76
+  },
+  "verdict": "Cause confirmed from the night's own receipts. Fixed by restoring pinned inputs before the agency history refresh, keeping the prior procurement pins when the rebuild cannot carry the adopted cohort, selecting staffing exams by property, and naming the rebuild's failed and skipped steps and failing gates in the failure output.",
+  "does_not_establish": [
+    "That Checkbook's live acquisition succeeds once it can start; it was never reached that night.",
+    "That a full rebuild and verification with the adopted cohort and every step unblocked passes all gates; that run takes the scheduled host about 90 minutes and needs the retained warehouse.",
+    "That the fallback to prior pins verifies end to end on the host; it is checked here by the shell structure and the blocker decision on real receipts, not by a full night's run."
+  ]
+}

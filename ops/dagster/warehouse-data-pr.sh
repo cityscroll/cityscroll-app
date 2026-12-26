@@ -93,6 +93,7 @@ fi
 procurement_input_pin=ops/first-class-refresh/contracts-awards-release-pin.json
 notice_subject_pin=ops/first-class-refresh/lookup-tail-release-pin.json
 pinned_replay_input_pin=test/pinned-replay/input-pin.json
+cohort_adopted=0
 if [ -f "$source_checkout/tools/refresh_procurement_input_pins.mjs" ] \
     && [ -f "$source_checkout/site/data/shared_procurement_read_model.json" ]; then
   if "$node" "$source_checkout/tools/refresh_procurement_input_pins.mjs" --adopt \
@@ -105,6 +106,9 @@ if [ -f "$source_checkout/tools/refresh_procurement_input_pins.mjs" ] \
     fi
     if [ -f "$pinned_replay_input_pin" ]; then
       git add -u -- "$pinned_replay_input_pin"
+    fi
+    if ! git diff --cached --quiet -- "$procurement_input_pin"; then
+      cohort_adopted=1
     fi
   else
     echo "The procurement input pin was not advanced. Retaining the prior pin." >&2
@@ -290,7 +294,18 @@ stage_complete "$catalogs_receipt" "$pin" \
   site/data/city_record_pin_chain_warehouse_lookup.json \
   worker/src/data/city_record_pin_chain_warehouse_lookup.json
 agency_receipt=.artifacts/warehouse-agency-history-refresh.json
-refresh "$agency" "$agency_receipt"
+# Checkbook imports the Worker compiler, which reads the ignored staffing exams
+# artifact even when the command never queries exams. The reset above removed
+# it, and only the Council path restores pinned inputs before this point. On a
+# night Council is not due Checkbook cannot even start, and a failed Checkbook
+# blocks every read model built from the procurement spine. Restore the pinned
+# inputs here; a refresh below that replaces one of them still runs after this.
+if "$node" tools/hydrate_r2_inputs.mjs --disposable-tree; then
+  refresh "$agency" "$agency_receipt"
+else
+  failed=1
+  echo "The pinned inputs could not be restored before the agency history refresh. Retaining the prior generation." >&2
+fi
 stage_complete "$agency_receipt" "$agency" \
   site/data/agency_procurement_history.json \
   warehouse/receipts/proof/checkbook_contracts_population_latest.json \
@@ -449,6 +464,33 @@ else
   failed=1
   echo "The served SBS release could not be verified. Retaining the prior pin." >&2
 fi
+# An adopted cohort is committed only with every file derived from it. When a
+# refresh above leaves a procurement input the rebuild needs blocked, the
+# rebuild cannot regenerate those files, and committing the new pins beside
+# the previous cohort's derived files fails the pull request's own checks.
+# Keep the previous pins and their inputs instead, so the other datasets this
+# night refreshed are still delivered.
+if [ "$cohort_adopted" = 1 ] && [ "${#receipt_args[@]}" -gt 0 ]; then
+  cohort_blockers="$("$node" tools/first_class_refresh.mjs --cohort-blockers "${receipt_args[@]}" 2>/dev/null)" \
+    || cohort_blockers='{"blocked_count":-1}'
+  cohort_blocked="$("$node" -p 'JSON.parse(require("node:fs").readFileSync(0)).blocked_count' <<< "$cohort_blockers" 2>/dev/null || echo -1)"
+  if [ "$cohort_blocked" != 0 ]; then
+    echo "The adopted procurement cohort cannot be carried: $cohort_blocked read-model step(s) are blocked on its inputs ($cohort_blockers). Keeping the prior procurement pins." >&2
+    git reset -q HEAD -- "$procurement_input_pin" "$notice_subject_pin" "$pinned_replay_input_pin" 2>/dev/null || true
+    git checkout --quiet HEAD -- "$procurement_input_pin"
+    for restored in "$notice_subject_pin" "$pinned_replay_input_pin"; do
+      if git cat-file -e "HEAD:$restored" 2>/dev/null; then
+        git checkout --quiet HEAD -- "$restored"
+      fi
+    done
+    cohort_adopted=0
+    if ! "$node" tools/hydrate_contracts_awards_release.mjs --disposable-tree \
+      || ! "$node" tools/hydrate_r2_inputs.mjs --disposable-tree; then
+      echo "The prior procurement inputs could not be restored; refusing to publish this refresh." >&2
+      exit 1
+    fi
+  fi
+fi
 if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
   export CITYSCROLL_VERIFY_TEST_CONCURRENCY="${CITYSCROLL_VERIFY_TEST_CONCURRENCY:-2}"
   proof="$(mktemp .artifacts/warehouse-refresh-proof.XXXXXXXX)"
@@ -468,7 +510,15 @@ if [ "$due_count" != 0 ] || ! git diff --cached --quiet; then
   verification="$(cat "$proof" 2>/dev/null || true)"
   rm -f "$proof"
   if [ "$rebuild_status" -ne 0 ] || [ "$verification" != "verified" ]; then
-    echo "The committed read-model rebuild did not verify; refusing to publish this refresh." >&2
+    # The scheduler keeps only the tail of this output. Name what failed, what
+    # was skipped and what blocked it, read from the rebuild's own receipt.
+    summary_args=(--rebuild-receipt .artifacts/first-class-rebuild-receipt.json)
+    for ((index = 1; index < ${#receipt_args[@]}; index += 2)); do
+      summary_args+=(--refresh-receipt "${receipt_args[$index]}")
+    done
+    "$node" tools/lib/rebuild_failure_summary.mjs "${summary_args[@]}" >&2 || true
+    headline="$("$node" tools/lib/rebuild_failure_summary.mjs --headline "${summary_args[@]}" 2>/dev/null || true)"
+    echo "The committed read-model rebuild did not verify; refusing to publish this refresh${headline:+ ($headline)}." >&2
     exit 1
   fi
   published_specs=()

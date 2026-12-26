@@ -1,0 +1,8 @@
+{
+  "schema": "cityscroll.first_class_refresh_receipt.v1",
+  "generated_at": "2026-12-26T00:59:41.000Z",
+  "required_failure_paths": [],
+  "status": "succeeded",
+  "artifacts": [],
+  "commands": []
+}
