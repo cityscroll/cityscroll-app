@@ -1456,6 +1456,19 @@ async function main(argv) {
   if (env.WAREHOUSE_REFRESH_PROOF && verifiedPublication(registry, receipt) && rebuildProcessExitCode(receipt) === 0) {
     // determinism-lint: allow write one-shot warehouse publication proof outside check mode
     writeFileSync(env.WAREHOUSE_REFRESH_PROOF, "verified\n");
+    // The installed warehouse refresh stores this verified outcome where the
+    // data repository's retirement evidence reads it. A tree whose measured
+    // digests disagree stores nothing; the publication itself is unaffected.
+    const receiptsDirIndex = argv.indexOf("--consumer-receipts-dir");
+    try {
+      const { storeWarehouseVerificationOutcome } = await import("../../tools/lib/consumer_receipts.mjs");
+      const stored = storeWarehouseVerificationOutcome({
+        root: ROOT, verified: true, env, explicitDir: receiptsDirIndex >= 0 ? argv[receiptsDirIndex + 1] : null,
+      });
+      if (stored) console.log(`stored installed warehouse verification outcome ${stored.file} (sha256 ${stored.sha256})`);
+    } catch (error) {
+      console.error(`warehouse verification outcome not stored: ${error.message}`);
+    }
   }
   if (rebuildProcessExitCode(receipt) !== 0) process.exitCode = 1;
 }
