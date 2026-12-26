@@ -33,7 +33,38 @@ PUBLIC_ACTION_OR_REFERENCE_KEYS = {
     "property_commercial_join_hearing_html",
     "career_step4_title",
     "award_guide_contract_label",
+    # The same "Contract ID" field label on the buyer-history inspector.
+    "buyer_history_inspect_contract_id",
+    # "join by Microsoft Teams": how to attend a public meeting.
+    "guide_text_f4fd1726678b2abd",
     "api_p_upstream_html",
+}
+
+# Strings that already tripped a pattern when this lint was first run as a
+# gate. They are reader-facing copy awaiting an editorial pass, most of them
+# guide sentences that say "joined" for record linkage. The set may only
+# shrink: a key listed here that no longer trips a pattern, or no longer
+# exists, fails the check until it is removed. Guide keys are a hash of their
+# English text, so rewriting a sentence retires its entry and the new text is
+# checked like any other string.
+KNOWN_DEVELOPER_REGISTER_KEYS = {
+    "buyer_history_inspect_unavailable",
+    "guide_text_12dbfd1e8dcd484f",
+    "guide_text_12f4e7154f5724a1",
+    "guide_text_30c508b7518cd89d",
+    "guide_text_409f2dcb4ac6f8d7",
+    "guide_text_4c6be716ade46f8f",
+    "guide_text_88fca929a75091af",
+    "guide_text_8b5342f71c23397b",
+    "guide_text_91b50dc87f834b5a",
+    "guide_text_920ddb6ec9856b5f",
+    "guide_text_9ab7435ec2939939",
+    "guide_text_9fe520297f706517",
+    "guide_text_a4ecf08122deb7a9",
+    "guide_text_b05c4c196c17fc1f",
+    "guide_text_c2f3058772175a58",
+    "guide_text_cca82be8cd14055f",
+    "outcome_prompt_self_report",
 }
 
 
@@ -63,17 +94,27 @@ def main() -> int:
             failures.append(f"{key} uses hedging register: {value!r}")
     if "property_xd_tax_lien_empty" not in PARCEL_UI or "property_xd_date_unknown" not in PARCEL_UI:
         failures.append("parcel biography renderer is not included in reader-register coverage")
+    still_known = set()
     for key, value in english_strings().items():
         if key in PUBLIC_ACTION_OR_REFERENCE_KEYS:
             continue
         for label, pattern in DEVELOPER_REGISTER_PATTERNS:
-            if pattern.search(value):
+            if not pattern.search(value):
+                continue
+            if key in KNOWN_DEVELOPER_REGISTER_KEYS:
+                still_known.add(key)
+            else:
                 failures.append(f"{key} uses developer-register {label}: {value!r}")
+    for key in sorted(KNOWN_DEVELOPER_REGISTER_KEYS - still_known):
+        failures.append(f"{key} no longer trips this lint; remove it from KNOWN_DEVELOPER_REGISTER_KEYS")
     if failures:
         for failure in failures:
             print(f"FAIL: {failure}")
         return 1
-    print("reader-register OK — parcel biography gap copy is positive and covered")
+    print(
+        "reader-register OK — parcel biography gap copy is positive and covered; "
+        f"{len(still_known)} known developer-register strings await an editorial pass"
+    )
     return 0
 
 

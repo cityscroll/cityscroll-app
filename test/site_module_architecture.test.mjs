@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 import { ROUTE_ISLAND_MODULES, SITE_MODULES } from "./helpers/site_source.mjs";
-import { computeModuleGraphDigest } from "../tools/site_module_architecture.mjs";
+import { computeModuleGraphDigest, validateModuleGraph } from "../tools/site_module_architecture.mjs";
 import { bootChain } from "../tools/notice_cold_path.mjs";
 
 const evidence = JSON.parse(
@@ -117,6 +117,13 @@ test("every application module stays below the short-context working bar", () =>
     const bytes = Buffer.byteLength(moduleSource(name));
     assert.ok(bytes < evidence.after.working_bar_bytes, `${name}: ${bytes} bytes`);
   }
+});
+
+test("the command-line check accepts the loader this suite accepts", () => {
+  // The loader registers its route-gated lenses in one block ahead of the eager
+  // imports, so its source order is not the registry order. The check compares
+  // the two as sets, as the first test here does.
+  assert.doesNotThrow(() => validateModuleGraph());
 });
 
 test("module-graph digest is derived from the registered modules at check time", () => {

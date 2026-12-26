@@ -42,20 +42,30 @@ export function computeModuleGraphDigest() {
   };
 }
 
+// Both lists are checked for duplicates before they are compared, so equal
+// length and shared membership means the same set of modules.
+function sameMembers(left, right) {
+  const members = new Set(right);
+  return left.length === right.length && left.every((name) => members.has(name));
+}
+
 export function validateModuleGraph() {
   const loader = readFileSync(LOADER_PATH, "utf8");
   const loaderModules = [...loader.matchAll(/import\("\.\/(.+?)"\)/g)].map(
     (match) => match[1],
   );
   const applicationModules = readdirSync(APP_DIR)
-    .filter((name) => name.endsWith(".mjs") && name !== "main.mjs")
-    .sort();
+    .filter((name) => name.endsWith(".mjs") && name !== "main.mjs");
 
   if (new Set(loaderModules).size !== loaderModules.length) {
     throw new Error("site/app/main.mjs registers a module more than once");
   }
-  if (JSON.stringify(loaderModules) !== JSON.stringify(SITE_MODULES)) {
-    throw new Error("site/app/main.mjs and SITE_MODULES disagree on import order");
+  // The loader registers its route-gated lenses in one block ahead of the eager
+  // imports, so its source order is not the registry order. Compare the two as
+  // sets; test/site_module_architecture.test.mjs reads the wire order from the
+  // boot chain the gate produces.
+  if (!sameMembers(loaderModules, SITE_MODULES)) {
+    throw new Error("site/app/main.mjs and SITE_MODULES register different modules");
   }
   if (new Set(ROUTE_ISLAND_MODULES).size !== ROUTE_ISLAND_MODULES.length) {
     throw new Error("route-only island registry contains a duplicate module");
@@ -63,7 +73,7 @@ export function validateModuleGraph() {
   if (ROUTE_ISLAND_MODULES.some((name) => loaderModules.includes(name))) {
     throw new Error("route-only island is also registered on the home loader");
   }
-  if (JSON.stringify([...loaderModules, ...ROUTE_ISLAND_MODULES].sort()) !== JSON.stringify(applicationModules)) {
+  if (!sameMembers([...loaderModules, ...ROUTE_ISLAND_MODULES], applicationModules)) {
     throw new Error("site/app contains an orphan or unregistered module");
   }
 }

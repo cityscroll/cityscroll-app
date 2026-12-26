@@ -784,6 +784,9 @@ jobs:
       - name: NYC copy lint (NYC Web Content Style Guide)
         if: matrix.family == 'static-standards'
         run: python3 test/standards/nyc_copy_lint.py --gate
+      - name: Reader-register lint (no developer mechanics in reader copy)
+        if: matrix.family == 'static-standards'
+        run: python3 test/standards/reader_register.py
       - name: Public-surface internal-vocabulary lint
         if: matrix.family == 'static-standards'
         run: python3 test/standards/public_surface_vocab.py --gate

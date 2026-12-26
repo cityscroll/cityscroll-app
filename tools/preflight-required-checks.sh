@@ -349,6 +349,7 @@ family_static_standards() {
   run_and_fail python3 test/standards/form_border_contrast.py
   run_and_fail python3 test/standards/civic_token_contract.py
   run_and_fail python3 test/standards/nyc_copy_lint.py --gate
+  run_and_fail python3 test/standards/reader_register.py
   run_banner "Accessibility + language gate (plain-language copy)" "No-disclaimer-slop check" \
     "python3 test/standards/no_disclaimer_slop.py --mode ${NO_DISCLAIMER_SLOP_MODE:-warn}"
   run_and_fail python3 test/standards/no_disclaimer_slop.py \
