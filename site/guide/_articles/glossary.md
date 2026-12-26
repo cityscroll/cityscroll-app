@@ -53,8 +53,8 @@ sources:
 | --- | --- | --- |
 | Connection | A claim that two published records refer to the same thing | Between any two linked records |
 | How this connection was made | The part of the Connection evidence panel, opened from Details, that gives a connection's relation and official source | On a connected record |
-| Matched by a published record | Joined on an identifier the publisher issued — the strongest basis | In that panel |
-| Record-linkage match | Joined on content such as a name rather than an identifier | In that panel |
+| Matched by a published record | Connected by an identifier the publisher issued — the strongest basis | In that panel |
+| Record-linkage match | Connected by content such as a name rather than an identifier | In that panel |
 | Person-accepted | A pairing someone reviewed and accepted | In that panel |
 | Official source | The link to the city's own published copy of the record | On every record |
 | Claim link | The address of a page with one connection already inspected, which can be shared | Your browser's address bar |
@@ -69,8 +69,8 @@ sources:
 | Data vintage | How current the underlying source is | Not a promise nothing has been published since |
 | Last reviewed | When an editor last checked a guide article against the live site | Nothing about the records |
 | Estimate | A range drawn from comparable past records, always labelled | Never an official deadline |
-| Not published | No public, joinable release of this field is known | Not a statement that nothing happened |
-| Not yet shown here | The city publishes this and CityScroll has not joined it | Not a gap in the city's publishing |
+| Not published | No public release of this field that can be matched to other records is known | Not a statement that nothing happened |
+| Not yet shown here | The city publishes this and CityScroll has not connected it | Not a gap in the city's publishing |
 
 ## Identifiers
 
